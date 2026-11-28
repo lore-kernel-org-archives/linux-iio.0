@@ -1,96 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795877762;
-	b=A6ZuA7uatDidanT2PwDwIMTh+EnjD8lP11BIV6ZuEa3Dd4pcB/3W6CxSJIQU6nJkEtFi
-	 3cy3N+Tmefh8w0bXVRnDMJs/pxJKSZJFUEZCl1Pk7z1o9EsUxzsnPWmduK8Mnr4E0N5Ky
-	 SzLSkDR9i548tCEMIVqyxv1YZVuffQf0wRnKco2m99UH/98foEoqWy15vECg0qKOYcNLY
-	 TMS/uA0p1Ggj3jRCKq1snxj85Kv04aA4c+xSNt28OvkdFePeZ1YubKNoSXRW7de98Zoq8
-	 DouCnXvLY3y/7Mpelyn7G3KxksamWe5GESDYx3IBJVdOVT8UCD+LTV1fmUZTS2BaArQ==
+	t=1795883355;
+	b=xicVm6hVwpBaDnRY0dt+aW+W9MZqCS85TFs3mpmvCG6FHGOiWe683BFUSciJt4iqjv2C
+	 LDhKC21TyJVDxMex6gwFeYXFrzVTkztGPQGs8ntNDcDrcSNb4Vn0ZXA4QSFbW/qjq3cuR
+	 pNJQoWkqmfAunJXrblmHDzjwJuQzwIjEO8EwnSGhRqLNW2nrUF16m8uarMKjzMjeZUMox
+	 ypt8fMtNbs+BAA10GeMZB+x6RngJ/iH1SPnuvySx5ScCB4nfpIS/Eev1lBU4+RAJ4GMZD
+	 gvIm2JR0kHXW9SxUcbQdZOKaY1Fr/QqdfeUi5mLTkWDYNUpw7Mp9vzJ7ujfLaxVfebA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795877762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795883355;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dF1xy4UlbGgU46u1ZBn9Wfi17OLjsP8FeQQWUgWQlrs=;
-	b=Hak5/H9oWzqQ0ibIr1rze8BevhCq1/E0YgiQ28Al6CMNeqzVby75NgjB0DEyvcsy1keG
-	 X30chz4mRJuBa1HU2IaB1DlPT+Cgri9lAgjleuSic6ua7hquSSwObanamD7BC1BmL8L/N
-	 uypaMEnNB4ri3h1Bhx/skFYTsvt8PKfdIYu4VX04vPHOn8NgE1vz+iOErw/clpA6XYnkM
-	 UfGU5n9A9t5ErsZpY3dr/jJeuWFQkM0ITlTtSU1+8Jl2mVRiYX4BR1TMfOoshrg5jtzuU
-	 rCjGQAgnK2FeXQWsvYmVH55tsAg2FMmTdY0dtujG/H71yvjfGH9vXt+CLcX+4bLogtg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LFJzERN2VLt9fPmk1K7aSoPfto3qxkknuNn2tRoxvfc=;
+	b=ERWYfu7iu4MSCBQm6cWGZRya13viWYKDvcFTKJvcbWmxsNojQIjL5BkRb9exozF+2Wj6
+	 ibBy0NhYEr65h0N4vVokL8JOREnIrneubGkOfUPoF/7RFKMZKfzdocAnej9hEJJ/luHgP
+	 +QIJN7UjlR5os7k86ylmJodzUzgmHcMhhnSuvUJm0qgnLRN1YbSnSFyH0uXXFKcoBwxkK
+	 GiR8tuhw0O9iouBXo8nJ0WnDucJu/Kd9dYRI9emQOxVZFs7AiI2+CVIV/y5twq/HJ3qXh
+	 h6HEq9qExwN5PJcyeKzZQR7NWJSx986BXeLfTPbhrrb2Uuj4EDDxowztHXizqP3sCkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsNlU3bO;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZzuawVIE;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16AE606A31C
-	for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 14:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16AE606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCE8606A33A
+	for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 16:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCE8606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsNlU3bO
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so11901474eec.1
-        for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 06:56:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZzuawVIE
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso3749296f8f.1
+        for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 08:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795877761; x=1796482561; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795883353; x=1796488153; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dF1xy4UlbGgU46u1ZBn9Wfi17OLjsP8FeQQWUgWQlrs=;
-        b=AsNlU3bOVKeh0pfx7qsHGMiLvSPyc7oJii6HgC/cUV5wMDVohbjgKq7A9TNTXXEaLK
-         7oHFnUd4OredwVsBnUOFoyFFSsfKUXp0MZx21rs3R0w77xsF1Ms3S0E+LD9OpBQMNqRI
-         nM4/3j4wQxQ00lHTgY8zHmkwiLSDbh9+l9fBfboQQGeSXB6sbY+0S/a6qlAzQTO/TRZz
-         HGA7vatB7RTJ7ip0/TQjlYVu7Mu/FOqPiWcHXnT28E+hKz9gH+gBVqOxvo0EYE3CrCqJ
-         DhagkJO3U6ZxGliILrPzNcj/kGWt1S+TsgW+FcRVInI3cxRD1eLBFARXqayBRYrncYLM
-         rL4g==
+        bh=LFJzERN2VLt9fPmk1K7aSoPfto3qxkknuNn2tRoxvfc=;
+        b=ZzuawVIEqoOtwVKzR8+w8mszNFMHibEotHrq2aJaOnOn/Vj2bVZkt1pQvpwdcm7Odt
+         e6SbeUMavyPiQBhSabB50iGAK0pyC63vk9ydNPT0a/SHTaRqLznkLXb/UHeB7zyF53UD
+         0Jlt92nLqf0UhivRRLQoYEgWa3GTibamHVXrFo0jHaiosF4ZhAAuBU9J9r59xFceOWyr
+         AAWEAPGWRoL1VU4oL5FVbFVelgtiItKNF5SJmgkmgCvKc8wR6V5xDHK12H+Zk2zuIrpi
+         3XfYtxvnYINN5Fi7nKVf0rz0jP9saAXjy4OBYQQt7uI0XVj7LCY0yHMuxpwAeKvsU8KX
+         a4Fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795877761; x=1796482561;
+        d=1e100.net; s=20260707; t=1795883353; x=1796488153;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dF1xy4UlbGgU46u1ZBn9Wfi17OLjsP8FeQQWUgWQlrs=;
-        b=01nc5iO4bUmAvvDQ80xbCH4oB0TMYsHv0ztvH4yw5sFXTWP2Y085Y4hs6daB9pvKBj
-         7gx2SqlcsTbtmCCrsRW44tLygLjIQnZWnwp2OOhRQBAwd/yNG7ZJt4TlnTIGVpxIUq2V
-         8yj5NCvERUTpXpMoPxItwrjxe3Cu2jnV1g7MS3WyB/C7CLZt5Fm/TuW2BjcEFUSjA0mO
-         0oTRTUm25KxmNmeHIXmwvrkMA0a+VFn5jfacfLoMgsMEOvzOvezmbq3nZwEdr2GlA3Wv
-         NJNQBHWdzbsBKgxMcUJshVZAczdELrLA/pmQt7Pu3fzGDvrB4fxXJUKX2nsh9l0qDZHV
-         7i6Q==
-X-Gm-Message-State: APuU4Z8bEPSG7BPg9J5b/oNyAwsBGE5kt9lrM14sfOWuO+i7BlnA8j1l
-	gPpLvok0j3/xKa3iHTC8KTDTNP2qKFxiMG0jjrvd8obE2bbokFIZBCZA70+tcPI=
-X-Gm-Gg: AZFdTZc//Nq+mds5XvQmCxxfwG5MV1LzgeiiZhr8O69fqCHReKRUNN42KkRgCg6hdaQ
-	ngGynb74qnZDHTmKRfUxv2eBpsK42jkputgI+no8NPIa6LqYvovDySRNR9DqmO7fZ+EBkLWGyPz
-	mzJkCp6Gs2pJudCzQNF4TFx194ht8CjiSjnguR0l+78Fq85x0ZXbhidzPsV1ooVYYnvonMR//tB
-	w+86SA8/TQtUv61ePrP3EneMY74cdCgmyJP9QrNstUnKbNgJLZBDrgQ7atEGLRWhMjdJUYZBGVs
-	SlEppVfykGFwd/NQyA97J8iUNfh4EO0+04iN1rfL2T29OxrCEW0QoQvcoVnZDu3rnVNbJXFg99V
-	Yy8r8DrWXPYTvRyDbIJkdChVLIBZJMyST45ALp39Ki7PW1l+lZY1ldEkLyv3ez7BkvVzbHUe8g/
-	E4715T9gJX5wboVvIRXEnDLSC2fFDPLG4sxfmGDo+wY+lJytWz/5XyJkvCj52SGymlX/5dyUJaa
-	0vgQcTYvdTC9thjy0SrUyNFZ2lu8RVG5Wz37691Ft0zJHo91inViKECu3MNtEGer5+ZDwqpeuwh
-	R2DMB6fzMl6Tba6x4oq6GJsRNopTDGVp1KR9ZZ+URSSbmTx/PxaPyJFPjk4C0ZtM+Ojqd8+coe8
-	=
-X-Received: by 2002:a05:693c:8211:b0:36f:202c:48 with SMTP id 5a478bee46e88-3857045092emr29007389eec.14.1795877760668;
-        Sat, 28 Nov 2026 06:56:00 -0800 (PST)
-Received: from ryan.localdomain ([223.231.174.128])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm98454305eec.5.2026.11.28.06.55.57
+        bh=LFJzERN2VLt9fPmk1K7aSoPfto3qxkknuNn2tRoxvfc=;
+        b=qQGDx3kEcwiXobundID5rZRNbQ8Z8rSNX1Da/TlfWDVC/VxP6/hO85IgUsk7IgjpeR
+         A7vzSzOjiI+gsa7R2zUQKyWd2SoHqAq4m8G3JEKsfSpgJ/SGFEtvsEcRu4FMwVYh6vZD
+         /RPN2qBuPqnsNMbHonEOlNzRbTKfEnS6AzJkCNv097f8RZht2ojBH7wLNsQtZpFwuTSD
+         yTxY80PI22RsiT0wZnuUA91qWCF6Qzr7FrxrHCJfmNrLglStE+ZKPOb2w7tUthvBJgGA
+         XSPNj9daDv/OdxSz37soqY1Pa3VJ1YFU2e41FAFEiAczt0xhw4xaVv1uSj6/31qrBbzh
+         XlcA==
+X-Forwarded-Encrypted: i=1; AL+hErHcGNPlOOEPnevu6CBW1DprU/DFlmMCe2sbrnd4HqdvbfA4Mnfgoil5JwPhjSkCbhuXE4LdigOPSys=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZJltvDSLDeQRW8LTrJX4hHmShwp2uDv3xZ3DQNfJsLxueITMn
+	LwFHtCg9cIx6rUkAuIqwCQhkFDFz4eiADeEZVToWG02pU4oQrE6vdmYl
+X-Gm-Gg: AZFdTZc4cT+RTgH3b2cMS12k81/yHZk+cviA04N91qBrMZPV2qhLEnFWw4mYTrqymyl
+	ByP/S7WP/a8PNO1tYzvCU0aczI3pR1A8r6G65biHCDHPtKTj9h/Mm+gBZjnxvSU129NNBB1cae0
+	E9k3AfihBv8MTiZy02QFs3doz9heDziHiVOzC3pNgx5tLdMvUtcQxdVC1F3WY7vtpc9xfS1Wq8o
+	l3ILfUalAfy6sCXWv4V2aqqBu17V0x7FNbwfqj3swsfMKGIZw2wnbYDehAOJS/Ie6sOEOQyrq7A
+	3UdBsmmsQlnmBfwK7y6cJ1Z7jmQZcsQRQbxN+NgkLOVFz1HDOntaWp8OZttVCGSVgQv/74srs39
+	nbaba4Aol+/r2YQn2rXTiHCQv7TjYZJ41KhevqmFnc/RNIZiWdEgkAP2rDpQK2ID+qaQPlSvADQ
+	c2K8WhJu9xJpniSGavQ/6hdoQdXSD1cRJvRGLBzH2zSwQw17zJSvvnm5/cwrMMj198Z9l3aCWgc
+	IEi/NoZsUZy/OdglQEOmV4L4gEklwrHZeJcszDx0qIexVx2iUo35M2gDxycUF4Ct22HWxAO65zX
+	V0D3cepjW31NVSLOMi/zSYb0IQCbd7uK2rQPA3wwhkDaCaI79ObzwbTt/12Ad/WMbV+LFx03XHH
+	DLPC23AmmojaJWIaeGO59KSfVeR+bXrZMeRygJryf38CYfw==
+X-Received: by 2002:a05:600c:154c:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bb887c3428mr561273925e9.1.1795883353086;
+        Sat, 28 Nov 2026 08:29:13 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net ([2001:861:39c2:e340:7966:a38c:a84a:d91c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm781525525e9.10.2026.11.28.08.29.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 06:56:00 -0800 (PST)
-From: Mohammed Rayan <mohammedrah1289@gmail.com>
-To: linux-iio@vger.kernel.org
-Cc: jic23@kernel.org,
-	songqiang1304521@gmail.com,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org
-Subject: [PATCH] iio: magnetometer: rm3100: correct TMRC 0x9e sampling frequency
-Date: Sat, 28 Nov 2026 20:25:35 +0530
-Message-Id: <20261128145535.17308-1-mohammedrah1289@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261128034156.773f1e07@jic23-hlaptop>
-References: <20261128034156.773f1e07@jic23-hlaptop>
+        Sat, 28 Nov 2026 08:29:12 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 4/4] iio: adc: Add the PocketGo S30 analog stick MCU
+Date: Sat, 28 Nov 2026 17:29:11 +0100
+Message-ID: <20261128162911.2534778-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261128023333.5873929d@jic23-hlaptop>
+References: <20261127012612.1589039-1-romain.tisserand@gmail.com> <20261127012612.1589039-5-romain.tisserand@gmail.com> <20261128023333.5873929d@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,49 +109,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PNI's RM3100 Breakout Board User Manual lists an update rate of
-approximately 0.15 Hz for TMRC 0x9e, with a 6.7-second interval.
-The driver already stores 6700 ms but exposes the rate as 0.015 Hz.
+Hi Jonathan,
 
-Correct the advertised rate and the lookup table to 0.15 Hz. The
-register value and timing stay the same. As discussed on linux-iio,
-writes of the old 0.015 value now return -EINVAL.
+> I'd guess this is swapping ends of the pot to detect shorts or broken
+> connections? That has to be on consecutive samples.
 
-The RM3100 core, I2C and SPI objects built with W=1. A host test
-using simulated registers verified the rate mappings. No hardware
-testing was performed. Codex assisted with source analysis.
+Most likely a transfer check: the MCU sends each value followed by its
+one's complement. They come from consecutive samples, as you say: they
+differ by a count or two at rest and more while the stick moves fast.
+The comment says so; I'll make it clearer in v2.
 
-Fixes: 121354b2eceb ("iio: magnetometer: Add driver support for PNI RM3100")
+> Does this actually happen?   It is fairly unusual for a recv to fail.
 
-Signed-off-by: Mohammed Rayan <mohammedrah1289@gmail.com>
----
- drivers/iio/magnetometer/rm3100-core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have not seen a short read in testing; the retry exists for the
+complement mismatch. In v2 a short read will be a plain error, no
+retry.
 
-diff --git a/drivers/iio/magnetometer/rm3100-core.c b/drivers/iio/magnetometer/rm3100-core.c
-index 8e80cf679..4e13921f0 100644
---- a/drivers/iio/magnetometer/rm3100-core.c
-+++ b/drivers/iio/magnetometer/rm3100-core.c
-@@ -249,7 +249,7 @@ static const struct iio_chan_spec rm3100_channels[] = {
- };
- 
- static IIO_CONST_ATTR_SAMP_FREQ_AVAIL(
--	"600 300 150 75 37 18 9 4.5 2.3 1.2 0.6 0.3 0.015 0.075"
-+	"600 300 150 75 37 18 9 4.5 2.3 1.2 0.6 0.3 0.15 0.075"
- );
- 
- static struct attribute *rm3100_attributes[] = {
-@@ -272,7 +272,7 @@ static const int rm3100_samp_rates[RM3100_SAMP_NUM][3] = {
- 	{600, 0, 2}, {300, 0, 3}, {150, 0, 7}, {75, 0, 13}, {37, 0, 27},
- 	{18, 0, 55}, {9, 0, 110}, {4, 500000, 220}, {2, 300000, 440},
- 	{1, 200000, 800}, {0, 600000, 1600}, {0, 300000, 3300},
--	{0, 15000, 6700},  {0, 75000, 13000}
-+	{0, 150000, 6700},  {0, 75000, 13000}
- };
- 
- static int rm3100_get_samp_freq(struct rm3100_data *data, int *val, int *val2)
+The rest (loop variables, state in iio_priv() instead of drvdata,
+named initializer) will be in v2, whichever subsystem it ends up in
+(see my answer on the cover letter).
 
-base-commit: 39508411b82d4dc29dd245bb471ec9ecc1111c9d
--- 
-2.34.1
-
+Thanks,
+Romain
