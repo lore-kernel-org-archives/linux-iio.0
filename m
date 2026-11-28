@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795899623;
-	b=JqUOONFZ58BuMNB0+MsiKDWBothThA2pIldaCQFdUKMpyFROnSjkWd9JNes10ErKbAEH
-	 Ca6P6LsXio2weXtLNuYNJ01PlnjzmFCt/3yFjtxaehH9NoCjVET6LUNlmi1WKALe2gWJM
-	 Mbw0NX+fDEaK7Yis3BZ/pgDnx2gRZU2Z42S8S8GUXcOTVjTYYXj26HHP848JxT+lO+00T
-	 53PogkYielCGiGJ+xgdBwLDWO19Z4+aUMxFa1JAukFyoeGW7lciO6ZxfLxPOWSNwaBl4p
-	 lbqHPSKObC+3BKHOWqRIDOyM4nRE23pDqDaqf1e3axa1XyB63kxQreNqC0YkZ6JBYSw==
+	t=1795899784;
+	b=qy+ChlN6J2isbwEPhBnizSHVTxQE/zUCysqswdqA8YbSn8wAvISecg93Bn7YcEIhjkBz
+	 NXusbxKpEiVa5TxdOq5IZ4MAOB6kYiqVPhrR98nva66q7Zo/qbdo+RYfEprm9jx5mqMLG
+	 Dm/UVb1QWClMALS0VdhxmSGFu11ohWl4hny9AIEF3cNhOMDMXngo4zTj1PhnMiDwbdNOf
+	 kgIkBOPyRpj+Tc3JdxEp7M9cIMPjYu7KWIAPJHcoU7e3eqhHV2W5bqRBBkBekfxpI2xzI
+	 ke1MlzoMMSe8qa2Eo+A2wud3fZ73VP2FShVGeltn6wFFvGUqwSki+PjkFGirUqUdyRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795899784;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qI0NAapvX4zyD1aUyiDdrAAXj9jBl+6fx8kC5iiqDho=;
-	b=n2vtkpvi0LHOKJgz4KtYik2qGqZ5+rVtpaTZFo0whkY8I5k2olVz1P/IvOhUrVSboXn2
-	 mkklzRxwM2+rYI9dKOn8uCpcDSkjkbULSjrKGmHvLxUuPyCI3WbEDLg06Raplr5iJYBRs
-	 HcknyDiSlvrSqbWr6NiLxl4+143S+4DJBjJ2t7vgJjXBj6lW5RnkDZkQ4M53FzQ6S1nKd
-	 AGUROP9v1dwpGZKl77VblPGlYMGs0vwJD3R1F9FrQDvLa3TjADC5uXhbeqjaOs0J3Q+I6
-	 a/BD7GEKtZDy0bttKx2akWUONUBjyRmj+yxLZlUpka4pazIsQmDOmYC7gH1VWQp/8DA==
+	bh=ozzDV2LXYmc3SqNg5ZmVrBpODE7tpWmIYMXcaTGxZJU=;
+	b=03E7Mw3lL7Q2bMhAhnU+mcoVV7kOU/hnyd4w8TJN1OpzeGosqGoyH8ErWZt903QnVghi
+	 rhzVXBSuXs3pKckZUgFqXgFBDNwca00niAwhpeke3epNwhBI82/BNOd+DjTNW1m419+Z4
+	 rnsxEf+FZHhqg1T0GmXYnTG8tRlVchrCoSDGKuzj0tVVWjFS9zxwBJ/Jn8lrZ3TK49nvn
+	 fDtrxdCnWo0gwWfxsG9wV25m5Pg/gGE2xc3mQwZrxuR9ORjopGoyxpnAi++wbK+VMA0oc
+	 zVGVyd6rbXNeIetgLCMv88dCF+SiXkPkkR2ws3MC8A3gybOTq0ywve7U3bnOyBvQEXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOt4H9Jj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUhzN1in;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65359606A321
-	for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 21:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAB1606A31C
+	for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 21:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOt4H9Jj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666701F000C1;
-	Sat, 28 Nov 2026 21:00:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUhzN1in
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F89C1F00897;
+	Sat, 28 Nov 2026 21:03:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795899623;
-	bh=qI0NAapvX4zyD1aUyiDdrAAXj9jBl+6fx8kC5iiqDho=;
+	s=k20260515; t=1795899783;
+	bh=ozzDV2LXYmc3SqNg5ZmVrBpODE7tpWmIYMXcaTGxZJU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OOt4H9JjaNL6cK/Wmjn+6WAsaPNj9TL49jnb8EI7pwGLzUQX6YbFWcIEjYpcd4iYj
-	 7F3uz0nG5TbzBs4DzTjR8Ev4UniAQ3hja1OzpGq13J9hiwktN71zWue8fPGg8/6xfl
-	 Bf+luW07sO295TrHcXs2VaCN5Jf4hbczsDhwxbzaGX+Kc7PzGVkJt/7Rn8d+GrGezB
-	 dUF0WuHuBfxCgnKQKd++X/X0Wzz2wmG84Sr1Kayc4V1k7Z+5IX2dU/slkaMJLe34kq
-	 QDr0bYt7nwm/lzW4MgdooyF9UAx3YCBPq5xj7ATSFRy2cRPiYWDXoEBaqSC0Gp6HLg
-	 Ya6ou5xVZmmiA==
-Date: Sat, 28 Nov 2026 21:00:18 +0000
+	b=BUhzN1inPdsKyyDzKhvmLJ3VdhltfM7lI7JqK8w4vClPoaqwT7HOCzAIIViP8Z8TD
+	 qe/HDswTYuRQTX10bd6pca8et7FU2xuABDJuXE56+mYclZsNxopw7Pra3nbK7ZE+YS
+	 ELiwpXkzRZzH1hhcPm7W1Y0FT7sVpLiJD3egQEK9JRDxHktejMwalH+aQ9XtHg4Pos
+	 aJV8ygiVy4gh1Z1DkG2WJ/dwlE+Ov1AV9ttEcxSmj01B5KtbnoC9kj9TVbmITUSj4f
+	 gfWPNKAawDfNPab8dSlarKqvuBugt0PbC5fjcwOxUNwbyOABXvRX0ftsEp48604bkC
+	 nZmhPmfalNMFg==
+Date: Sat, 28 Nov 2026 21:02:58 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v1 1/1] iio: core: Use an API instead of relying on a
- specific error code
-Message-ID: <20261128210018.210c9fa5@jic23-hlaptop>
-In-Reply-To: <20261124103842.600399-1-andriy.shevchenko@linux.intel.com>
-References: <20261124103842.600399-1-andriy.shevchenko@linux.intel.com>
+To: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, Marcelo Schmitt <marcelo.schmitt@analog.com>,
+ Antoniu Miclaus <antoniu.miclaus@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, linux@analog.com, Jagath Jog J
+ <jagathjog1996@gmail.com>, Andrea Merello <andrea.merello@iit.it>
+Subject: Re: [PATCH 0/3] iio: check register fields used as table indices
+Message-ID: <20261128210258.7eecc0c5@jic23-hlaptop>
+In-Reply-To: <20261123135554.2983499-1-maoyixie.tju@gmail.com>
+References: <20261123135554.2983499-1-maoyixie.tju@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,13 +66,35 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 24 Nov 2026 11:38:41 +0100
-Andy Shevchenko <andriy.shevchenko@linux.intel.com> wrote:
+On Mon, 23 Nov 2026 21:55:51 +0800
+Maoyi Xie <maoyixie.tju@gmail.com> wrote:
 
-> Use device_property_present() instead of relying on a specific error code
-> when parsing mount matrix to reliably detect absence of a property.
+> These three patches add a check where a driver uses a register field
+> read from the chip as an index into a lookup table. Each is the same
+> kind of simple check as the recent rm3100 patch and returns -ERANGE
+> for a value that the driver never writes.
 > 
-> No functional changes intended.
+> A few other IIO drivers have the same pattern. I plan to send those
+> after this series, unless another form is preferred.
+LGTM
+
+Applied to the testing branch of iio.git (so queued up for next merge window).
+
+Thanks,
+
+Jonathan
+
 > 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Applied.
+> Maoyi Xie (3):
+>   iio: addac: ad74115: check the rate code in ad74115_get_adc_rate()
+>   iio: imu: bno055: check the hw_xlate lookup in bno055_get_regmask()
+>   iio: imu: bmi323: check the config fields used as table indices
+> 
+>  drivers/iio/addac/ad74115.c          | 3 +++
+>  drivers/iio/imu/bmi323/bmi323_core.c | 9 +++++++++
+>  drivers/iio/imu/bno055/bno055.c      | 5 ++++-
+>  3 files changed, 16 insertions(+), 1 deletion(-)
+> 
+> 
+> base-commit: 7e1392a42ea288d70a266f6553fe06f57f8647ea
+
