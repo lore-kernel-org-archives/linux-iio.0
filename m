@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894410;
-	b=PgpTMLj19lEeyEyxBbLwASG9IXvq5xU9tFHMmK7Fvpfiac2PmemJCF8grFB+CxotAMnf
-	 8XSp8qG/D0kV2XWhOMr8KK/YollNsrGkG1Cpy4fqA3deoIkCMEjxJ1NXKxmqrjy6GBHlv
-	 7Tn9NO8fSb/LRuFOZhO+qrEw2xh/djzjUStY7iHJTXMH+aWlm454ROztTLNhAQHXwegdF
-	 YwEIDfRePSfIYcI7kWUGJKQ6ZiSXTAIfP1xF736IE58hdOvnXcsfOwEKE7zqr/z7+2acx
-	 GRP81n/eCN7M5DJyFBFc+sUzq2Kyt57qVXbg+SlHl3cKPs1ZKfPfj85f9idgHQLl34w==
+	t=1795894856;
+	b=xvD1qmpt/4VevpAFjQFmIFyFFQaK+2wUGFmFrfSNmK+i/KxLSZ0DHTrV7LRUY2O7WbUi
+	 2G+toA5xdzY4YAbPS0n54XAjSwHK7sWqccFsQp8jdRBBRQoA2zJD3OA0/jV4tJqaghJJp
+	 i9lNDCKcj1QDU8l9l8Nudlxg1i5RS3K3Cc6Q7xhzhDyr5b1wRQVdrQbkODmJGoS/CpTj0
+	 A8xVc86Ilwv9tJguAxirzBvLy4y3U0XIL+NIOggY6jlmqtASAOMWHCGZ7iwnogFBMdsJD
+	 KwLNTz2HwqYEFDCVlk5TlcRtown1ZCoq7o/aiEAXH/XMGFohiopur1Aos9q+MFcz+9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894856;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gVZTdzO/K5rGyEW/4iUyLQIkLceoin1ZnWynCBAV3Tw=;
-	b=ETg7KRG35GSgFjd0jzB01uYkrNt7brCFgp/1FBofUdFOMet9ClP/njla8i1yY1JX8EBq
-	 BXPfcJkZZ38EphLqO/YTikdVW1+IvIKYrKpDl//+/3DyM6RW2hZ5PhFMsDGT3WrXG8IUF
-	 5JiIaydgAQr12b5ueSWiBNxaQwmfh9I0rzA6xS1AtGeQz55lUcfi2wQ1SirGoEUhY6vTg
-	 eyzcvBUMaesqJqKZOfd9vNC1djqbvdgNpvFaBh08GOQnL7UXUnrBOML2fxeqwpWYnw+9a
-	 solD+aHQERuN48BcK+z+uIYK/f/f9Cado4W6aObODrdljDuvxglaJpPNcQNv11AIInA==
+	bh=VnqAjgLN9PjiboaSR32bRsaqUsqjUxQQv8ERhVVzOv8=;
+	b=gWvfiP40pbqNjBO9GXnw5std4+KnYfss/Q3Q89AnbZQHJVu1QQ6/TF9BW9OlVIvWzh2T
+	 2BZ43t+t14mp18TqoQkmPymDYUlbf+w229pn6GJXmPrTYC00akr9hVDwjNbAMVURZ4kK+
+	 ISqxjxMdtummukxkOe4Qq9d1tInEvKKlVS2D4BaGEBakkTQyNapfus5BSo1RTM7fj+hoH
+	 pBAVNs+I3tpuWaVZe5npNikrDjeyW0Nw28di4nhScUZDw/ChBUSEDqoGoys7pRBm803Pt
+	 ETcg6qcillezQWmRPRGJxMqMXkyNZwHBAL4bTJnmQqbwJSu0NWo0lqX8+dE4CSxgOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxUkYIOr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ4tqsfs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2346606A31C;
-	Sat, 28 Nov 2026 19:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34463606A31C;
+	Sat, 28 Nov 2026 19:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxUkYIOr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2CF1F000C1;
-	Sat, 28 Nov 2026 19:33:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ4tqsfs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC62F1F000C1;
+	Sat, 28 Nov 2026 19:40:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795894409;
-	bh=gVZTdzO/K5rGyEW/4iUyLQIkLceoin1ZnWynCBAV3Tw=;
+	s=k20260515; t=1795894855;
+	bh=VnqAjgLN9PjiboaSR32bRsaqUsqjUxQQv8ERhVVzOv8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NxUkYIOrTetWTqgJFcp0dCLho3dEnsc8XAI+k3I7J5u5YRN+yprw/UCV9Hx8Ngx/P
-	 h0nZE1wFVgnD0nAdYdFhHEaNa70qOAbFjXjWhWL5BEe6rNgvow6MaRe1I2WzRTtZta
-	 gmGMK2yv6GeOqZJAKlXLR3IwThZzw86UkekvnFlMbKATxUX8j4Rt8EbwRc10Wk512a
-	 Re8JHrTTgVx1sT1epaEw4Exf7triR73siF7J0vF63aD/Lel6Ba/+VQZkoxzq5OP2OJ
-	 ahh5+sVZrrhnI1IIggyozYrivodL04fXj851YfSXJySSM6w/WivK/Z+MBYYnJV72FI
-	 a0SY250TFVzgw==
-Date: Sat, 28 Nov 2026 19:33:22 +0000
+	b=NJ4tqsfsiooZ7OljE70XmSE1bKOHuDMZl2PXu6Y/6ChjohTLj3wD6wCOzE+Ffi7hI
+	 XT6b3TkWtbybckTNbTaFvGUn63fe8jvuhHkGcwgRd6Y/dDrO6D/bcioITfOu8pkWPx
+	 diQugETipWzzJAFe5iMr3YQ8QlU1tBlcEw3TR72bXPgOLJRdZPM4Itly7LNfIoLnk6
+	 knPhn0oKS8ETjYzycGv8rn3+immXsTQ4SEnZj2nvJDnIC2zJlQUwYDVgYSL1b8dn/1
+	 xzE7vSlVMj/KdyvwApLRMvpPiY7zrPsidZ9KoPP07giv8BHvMTR+vQyIHp9ilPHO51
+	 er34dCm4ulu+A==
+Date: Sat, 28 Nov 2026 19:40:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Maoyi Xie <maoyixie.tju@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, Andrea Merello
- <andrea.merello@iit.it>, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: imu: bno055: restore the order of the gyroscope
- range codes
-Message-ID: <20261128193322.7a32cd60@jic23-hlaptop>
-In-Reply-To: <awbovcR_uXgM35WE@ashevche-desk.local>
-References: <20261125082840.1340359-1-maoyixie.tju@gmail.com>
-	<awbovcR_uXgM35WE@ashevche-desk.local>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Shehryar Ahmad <shehryar.amd@gmail.com>, radu.sabau@analog.com,
+ Antoniu.Miclaus@analog.com, Dragos.Bogdan@analog.com,
+ Michael.Hennerich@analog.com, Robert.Budai@analog.com, andy@kernel.org,
+ dlechner@baylibre.com, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH] iio: imu: adis_buffer: fix buffer ordering for IIO core
+ demultiplexing
+Message-ID: <20261128194048.06141200@jic23-hlaptop>
+In-Reply-To: <awlONu_ohrpr6cPx@nsa>
+References: <20261124213118.63979-1-shehryar.amd@gmail.com>
+	<awlONu_ohrpr6cPx@nsa>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,30 +64,60 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 25 Nov 2026 15:55:09 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Fri, 27 Nov 2026 09:33:14 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-> On Wed, Nov 25, 2026 at 04:28:40PM +0800, Maoyi Xie wrote:
-> > Commit 399b883ec828 ("iio: imu: bno055: fix OOB access of hw_xlate
-> > array") also reversed the hw_xlate table of the gyroscope scale.
-> > bno055_gyr_scale_vals[] runs from 125 to 2000 dps, which the chip
-> > encodes as 4 to 0 (datasheet, Table 3-9 "Gyroscope configurations").
-> > 
-> > With fusion off, in_anglvel_scale now reports and selects the ranges in
-> > reverse order. Restore the order.  
-> 
-> > Fixes: 399b883ec828 ("iio: imu: bno055: fix OOB access of hw_xlate array")  
-> 
-> I agree with the fix, it's unclear in the culprit commit why the order was
-> reversed.
-> 
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> 
+> On Wed, Nov 25, 2026 at 02:30:54AM +0500, Shehryar Ahmad wrote:
+> > Fix adis_update_scan_mode() to iterate in scan_index order. The adis
+> > library constructs the SPI transaction in channel array order, while the
+> > IIO core demultiplexes the buffer in scan_index order, causing data to
+> > land in the wrong slots.
+> >=20
+> > Signed-off-by: Shehryar Ahmad <shehryar.amd@gmail.com>
+> > --- =20
+>=20
+> You got some tags in the RFC that you ignored...
+>=20
+Also needs a fixes tag.  The change to iio_for_each_active_channel is
+safe enough that you can keep the tested-by tags from the RFC I think.
 
-I'm letting this sit a while longer in the hope David sees it and
-maybe can provide some background on the original fix. 
+> - Nuno S=C3=A1
+>=20
+> > RFC discussions at [1]. Tested by Radu Sabau, but not carrying tested by
+> > tag, used iio_for_each_active_channel() while RFC patch used
+> > for_each_set_bit().
+> >=20
+> > Link: https://lore.kernel.org/all/20260925110239.59320-1-shehryar.amd@g=
+mail.com/ #[1]
+> > =20
+> > drivers/iio/imu/adis_buffer.c | 8 ++++----
+> >  1 file changed, 4 insertions(+), 4 deletions(-)
+> >=20
+> > diff --git a/drivers/iio/imu/adis_buffer.c b/drivers/iio/imu/adis_buffe=
+r.c
+> > index 501da4eae..17af61c7d 100644
+> > --- a/drivers/iio/imu/adis_buffer.c
+> > +++ b/drivers/iio/imu/adis_buffer.c
+> > @@ -110,10 +110,10 @@ int adis_update_scan_mode(struct iio_dev *indio_d=
+ev,
+> >  		spi_message_add_tail(&adis->xfer[j], &adis->msg);
+> >  	}
+> > =20
+> > -	chan =3D indio_dev->channels;
+> > -	for (i =3D 0; i < indio_dev->num_channels; i++, chan++) {
+> > -		if (!test_bit(chan->scan_index, scan_mask))
+> > -			continue;
+> > +	iio_for_each_active_channel(indio_dev, i) {
+> > +		chan =3D iio_find_channel_from_si(indio_dev, i);
+> > +		if (!chan)
+> > +			return -EINVAL;
+> >  		if (chan->scan_type.storagebits =3D=3D 32)
+> >  			*tx++ =3D cpu_to_be16((chan->address + 2) << 8);
+> >  		*tx++ =3D cpu_to_be16(chan->address << 8);
+> > --=20
+> > 2.56.1
+> >  =20
 
-Jonathan
