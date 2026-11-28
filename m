@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909808;
-	b=q/V9lJbKKUwh5kmVH4LX17IbAu8QLhwGoRfzWq6ijgHCIpQwqWeZa4pdjv4mvKtdUBIb
-	 HjT2h6MzHkGEll0nf3wReD8nwTUQ06BAROQVn/FD7HAup5iXSXoBzKVDQ5rF4VL4mI078
-	 KvxQFKtAEcNs+HX/6+eAWmOW3D126HtyCGOaki3SHS/1rfxHf8hx7H7zFNmwf+ZlA33GX
-	 bZkOKveAJwarWx2ZQz4jPmxf2hQVD/4ZlCk2WRXW/9GQhwa8raScVhhw9HxH73+sR5p6E
-	 Fvm8ylc+3NNyvWIb4eyAFhBxQiyGROWJyIPcxtWV4Ls9gH6htUBSq+cFuKoTkqb2caA==
+	t=1795910103;
+	b=jVOSU3sNcm0Bi43GWqYpPU2bfrioGfhO/PE07CAVlGzMl+PX7D0oRD3j8pF5OJ05poef
+	 8WtD194XeowQqb3yNToeVvJqMaQJ++iX2kc0e8o020Rd0Dcqj2v7duvshFTChlRlcZIFF
+	 b5yoP7qHsNrn5Tu2mCUO/boGU5koXl0lAfW6l3ehsa8DbMuLENJMqI5ySPNRy/qFZe03D
+	 M5ZA1uOVAun94EeMHxm+dk2sI7xWPMzi0sqtoFondvHmffhk3OtpxMQ7w9jjDgoCE3K98
+	 EBav0+/Ow/PCRxgZkMgHFIsgGSA9+uwA0no1I2hi/P1ku6BSM9XV484mD7dehJy89ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910103;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fyobUhE9QxokvJroQNB1aaJ9Jh0Y+dKovYH/NYJ9Gek=;
-	b=Fn3tRp4Y/7Tj5vxwacuaWfhS+dPTsqUDve/m52I6P/FfykGYbEEeUs1ZPHJVDYS787ZW
-	 V8eGWsT/WkBAc17beHybIex8fL8ellKES0wxQrPuZo6b/F/wj4Qj4hB2sG/Y6PNG9PGVw
-	 jdhUqTW/Ez8Z5oNIepBzX7cnuB3TfHNjj/a6L+MWjz6quqtNCgh2O3vOfWQPyI31WhkRa
-	 OW/KGDq6jxhYNs76jU4kMEKGHClquYy4AjutLlhYjdst/88+2QgdhgD1FVRdYr2OYGXgM
-	 WmF7tm2pjK3c+GUZKSTYg4x88Y/yyAQhYlzsADt27EPdMnA3vXi8nlp3/zlbPZebXxQ==
+	bh=FzCqouMy5QQDG2avvqMUawOrf+YLsjU5AHdQH4zr6kE=;
+	b=yBhHr6NfMtUtU5J331pNoU/qOoey3pzYYuqJN0U41Qzn8tqtgU+SzxtsrCMa2ouLZUmc
+	 DGqAE/jaI4n6MkAZ86iTRnn5xQ5pO6T/YPAuMmWDX0muUQCDJz7YTcbv3BFEUtOLyZ2au
+	 o4v0fXScz+vMPg214Z1e+u3q6jjefWkXBkuJymEPb23V4gTikRPE15XFVHDi40IWn0mZq
+	 9aqDOZ1Z8HT/xrJaVMSao/8TqEr+oZXh3mtjZdxzKhtop9oIlwxnt3WkpgdZ16KoUgPGV
+	 TSXIkaLpr335aUidAIuEnSCFKFKuhjvFSn5KMB7zA2qv7qvI3hBbJ7Y1EMgf+BzLr0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLP17ukq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRwRDgVH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E5C606A31C;
-	Sat, 28 Nov 2026 23:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FA3606A31C;
+	Sat, 28 Nov 2026 23:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLP17ukq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585151F00897;
-	Sat, 28 Nov 2026 23:50:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRwRDgVH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75BA91F00893;
+	Sat, 28 Nov 2026 23:55:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795909808;
-	bh=fyobUhE9QxokvJroQNB1aaJ9Jh0Y+dKovYH/NYJ9Gek=;
+	s=k20260515; t=1795910103;
+	bh=FzCqouMy5QQDG2avvqMUawOrf+YLsjU5AHdQH4zr6kE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YLP17ukqKpy1jlRrLJuAjDdc/r/aZQ/KEpI+5SUshwaHpbXTOBBTRf52NAhh3K0yu
-	 BIt1MZ5BSXfxjPRgEBK7sAEPwuoXNWmkOoO9DLk025oh05MLQe9u68RaUhiAos0CE9
-	 rdH+K0mClF3UYbLKP9XC5WWEFc4fQJH7ZEx3qeF8OfY9fbCktTz/ZLwl+XvljrJP1I
-	 YJQTVg6akdBIIZOctCxx2BeTxR4a3541bOxS14rLL15cizM6PMFIBQoylXi/HoaCCj
-	 kOy65h5xF/Q+AztJHUxWRQKqR+z5b6JSoa2VBxUKlt08beD6Cx7ebYsuXtAII4gB1b
-	 3QwL9+/xVIh3Q==
-Date: Sat, 28 Nov 2026 23:50:02 +0000
+	b=VRwRDgVHuPWx49bx8zp+JwBRzmRngulUqin8ShZ6h5HWfbQijfWwv2ozEz068Yo1y
+	 75DrD77wY4BOlmN4KMRhrsEuugEwRW89Gr9EwOZuxYytTFjI1LHoNuRxQ+HlOTtTpz
+	 rb8KFfbFyubIR2nki7WMJNKpYX2Z49nqeoukx3j3TpnLn/evDuRK7mOglZXBzfGuow
+	 1ohWxYkxfv2TJpt7nDeY5qXUba+iI+EZJ7iTAmtTwLJeOGlVfFFByw6Lumd/05/vNA
+	 NvleKc7q5Lhu63lPqq6fn3maqGIScQ8/RKqbBUxIjEcDE1Gbw0ZvbznKw+DCUZClbH
+	 +cAh2U8GXBxWw==
+Date: Sat, 28 Nov 2026 23:54:57 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Arnav Kapoor <kapoorarnav43@gmail.com>
-Cc: Mudit Sharma <muditsharma.info@gmail.com>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, Matti Vaittinen <mazziesaccount@gmail.com>,
- David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] iio: light: bh1745: fix 16-bit register accesses
-Message-ID: <20261128235002.4d2914da@jic23-hlaptop>
-In-Reply-To: <20261122032415.20042-1-kapoorarnav43@gmail.com>
-References: <20261122032415.20042-1-kapoorarnav43@gmail.com>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: "Tsao, Bruce" <Bruce.Tsao@analog.com>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, "linux-iio@vger.kernel.org"
+ <linux-iio@vger.kernel.org>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/2] iio: dac: add support for AD5413
+Message-ID: <20261128235457.525425a5@jic23-hlaptop>
+In-Reply-To: <awWYZBYeVHNiwsiB@nsa>
+References: <20261017-ad5413-upstream-v1-0-61f40c8fef25@analog.com>
+	<atXY4kLEXxmG-tnk@ashevche-desk.local>
+	<DS2PR03MB84188FD41F8847EEB34759D9FB672@DS2PR03MB8418.namprd03.prod.outlook.com>
+	<athZVjaGYmCyuNrW@ashevche-desk.local>
+	<auhqSGR84LUTjBS7@nsa>
+	<DS2PR03MB84187FC75752460484048798FB692@DS2PR03MB8418.namprd03.prod.outlook.com>
+	<DS2PR03MB8418EC84B10A45C01D848D4AFB792@DS2PR03MB8418.namprd03.prod.outlook.com>
+	<awWYZBYeVHNiwsiB@nsa>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -62,193 +71,101 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 22 Nov 2026 08:54:13 +0530
-Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
+On Tue, 24 Nov 2026 14:07:15 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-> The 16-bit colour data and threshold registers are little-endian
-> LSB/MSB pairs, but the driver accesses them through regmap_bulk_read()
-> and regmap_bulk_write() with an int or u16 buffer and no byte-order
-> conversion:
-> 
-> - bh1745_read_raw() reads 2 bytes into an uninitialised int, so the
->   upper 16 bits returned to user space are stack contents.
-> - bh1745_read_thresh() reads 2 bytes straight into *val, which the IIO
->   core leaves uninitialised, with the same result for the event
->   threshold attributes.
-> - bh1745_write_thresh() writes the first 2 bytes of an int, which are
->   the upper (zero) bytes on big-endian.
-> - bh1745_trigger_handler() pushes the raw register bytes, which are
->   little-endian, to a buffer whose scan type is IIO_CPU, so user space
->   gets the samples byte-swapped on big-endian.
-> 
-> Use an __le16 for the sysfs paths and convert with le16_to_cpu() /
-> cpu_to_le16(). For the buffer, read straight into the scan and mark the
-> channels IIO_LE, leaving the conversion to user space as usual.
-> 
-> Fixes: eab35358aae7 ("iio: light: ROHM BH1745 colour sensor")
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-> ---
-Applied to the fixes-togreg branch of iio.git
+> On Thu, Nov 19, 2026 at 07:46:04AM +0000, Tsao, Bruce wrote:
+> > On Tue, Nov 03, 2026 at 10:06:08AM +0000, Tsao, Bruce wrote: =20
+> > > David -- since you have the background here: ad5758 currently carries
+> > > CRC as a TODO and disables it at probe, whereas the AD5413 implements
+> > > per-frame CRC. For the merged driver, would you prefer (a) keeping the
+> > > AD5758 CRC-off via the flag (no behaviour change), or (b) also
+> > > enabling CRC on the AD5758 to finish that TODO?
+> > >
+> > > I'll get started on the no-functional-change refactor in the meantime=
+. =20
+> >=20
+> > Hi Jonathan, David, Nuno,
+> >=20
+> > A short status update on the v2 rework, plus a gentle ping on the open
+> > questions.
+> >=20
+> > Status:
+> >=20
+> > - ad5758 is now chip_info based: the per-device constants (name,
+> >   resolution, full scale and the DC-DC/CRC/reset traits) sit in a
+> >   chip_info selected via the OF/SPI match data. No functional change
+> >   for the AD5758; I checked this by comparing the generated object code
+> >   before and after.
+> >=20
+> > - The AD5413 is added on top as a second chip_info: compatible and SPI
+> >   ID, 14-bit data alignment, an optional reset controller (falling back
+> >   to the existing soft reset) and the avdd/dvdd/avss supplies. These
+> >   are all per variant, so the AD5758 behaves as before.
+> >=20
+> > The main open points are the CRC framing and the output mode, which
+> > is where I would like your input.
+> >=20
+> > David, I would appreciate your view on the CRC question quoted above.
+> >=20
+> > One more point, for David and Nuno: register access still goes
+> > through ad5758's own SPI helpers, which is also where the AD5413 CRC
+> > would go. Should this series move it to regmap, e.g. with a custom
+> > regmap_bus as in ltc2688, or keep the existing helpers? =20
+>=20
+> If the helpers can be reused without much trouble, I'm not seeing a big
+> reason on changing to regmap. I do typically prefer custom regmap buses
+> but now you need to convert the whole thing so really to you.
+>=20
+> As for the CRC, don't just wait for replies. Sometimes things are missed
+> :). I would just not change behavior for the existing devices.
+>=20
+> >=20
+> > Jonathan, on the output mode (your adi,ch-func pointer on the v1
+> > binding): in the ad5758 binding, adi,dc-dc-mode selects voltage or
+> > current output and with it which of adi,range-microvolt/-microamp
+> > applies. The AD5413 has no DC-DC converter and only one range per mode
+> > (+/-10.5 V or 0-24 mA), so only the mode needs describing. Two options
+> > for the merged binding:
+> >=20
+> >   1) Reuse adi,range-microvolt / adi,range-microamp: an AD5413 node
+> >      carries exactly one of them, and that selects the mode. No new
+> >      property.
+> >=20
+> >   2) A top-level adi,ch-func (1 =3D voltage output, 2 =3D current outpu=
+t),
+> >      as adi,ad74115.yaml does for its single channel, with the same
+> >      values ad5710r and max22007 use per channel.
+
+I think option 1 is a bit too obscure even though it does convey the right
+info.  So I'd do 2 but make sure to highlight it in the dt-binding patch
+and we'll see what those folk think of it.
+
+> >=20
+> > Which would you prefer? Or, if you think now is the time for the
+> > generic DAC binding you mentioned, I am happy to go that way instead.
+> >=20
+> > Jonathan, could you also confirm that you are fine with adding the
+> > AD5413 to the ad5758 driver and binding, rather than as a new driver?
+> >  =20
+>=20
+> Again, my reply now might put this again on Jonathan radar but I would
+> say to wait a few more days, take a path and send v2. Worse case
+> scenario, Jonathan has other preferences and you need v3 :)
+
+I'm fine with adding it and indeed Nuno's mail meant I noticed
+this had an outstanding question!
 
 Thanks,
 
 Jonathan
 
-> Changes in v4:
-> - Mark the channels IIO_LE and push the samples little-endian instead
->   of converting them in the trigger handler (Jonathan)
-> - Read straight into scan.chans[] (Jonathan)
-> 
-> v3: https://lore.kernel.org/all/20261118104534.159876-1-kapoorarnav43@gmail.com/
-> v2: https://lore.kernel.org/all/20261117110327.198084-1-kapoorarnav43@gmail.com/
-> v1: https://lore.kernel.org/all/20261116194214.45174-1-kapoorarnav43@gmail.com/
-> 
-> Compile-tested only (W=1, checkpatch --strict clean); I don't have
-> BH1745 hardware.
-> 
->  drivers/iio/light/bh1745.c | 35 ++++++++++++++++++++++-------------
->  1 file changed, 22 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/iio/light/bh1745.c b/drivers/iio/light/bh1745.c
-> index 2b8ff36071b8..68baf5cc14b5 100644
-> --- a/drivers/iio/light/bh1745.c
-> +++ b/drivers/iio/light/bh1745.c
-> @@ -16,6 +16,9 @@
->  #include <linux/regmap.h>
->  #include <linux/bits.h>
->  #include <linux/bitfield.h>
-> +#include <linux/types.h>
-> +
-> +#include <asm/byteorder.h>
->  
->  #include <linux/iio/iio.h>
->  #include <linux/iio/sysfs.h>
-> @@ -210,7 +213,7 @@ static const struct iio_event_spec bh1745_event_spec[] = {
->  			.sign = 'u',                                    \
->  			.realbits = 16,                                 \
->  			.storagebits = 16,                              \
-> -			.endianness = IIO_CPU,                          \
-> +			.endianness = IIO_LE,                           \
->  		},                                                      \
->  	}
->  
-> @@ -421,19 +424,20 @@ static int bh1745_read_raw(struct iio_dev *indio_dev,
->  			   int *val, int *val2, long mask)
->  {
->  	struct bh1745_data *data = iio_priv(indio_dev);
-> +	__le16 value;
->  	int ret;
-> -	int value;
->  
->  	switch (mask) {
->  	case IIO_CHAN_INFO_RAW:
->  		if (!iio_device_claim_direct(indio_dev))
->  			return -EBUSY;
->  
-> -		ret = regmap_bulk_read(data->regmap, chan->address, &value, 2);
-> +		ret = regmap_bulk_read(data->regmap, chan->address, &value,
-> +				       sizeof(value));
->  		iio_device_release_direct(indio_dev);
->  		if (ret)
->  			return ret;
-> -		*val = value;
-> +		*val = le16_to_cpu(value);
->  
->  		return IIO_VAL_INT;
->  
-> @@ -503,6 +507,7 @@ static int bh1745_read_thresh(struct iio_dev *indio_dev,
->  			      enum iio_event_info info, int *val, int *val2)
->  {
->  	struct bh1745_data *data = iio_priv(indio_dev);
-> +	__le16 value;
->  	int ret;
->  
->  	switch (info) {
-> @@ -510,18 +515,22 @@ static int bh1745_read_thresh(struct iio_dev *indio_dev,
->  		switch (dir) {
->  		case IIO_EV_DIR_RISING:
->  			ret = regmap_bulk_read(data->regmap, BH1745_TH_LSB,
-> -					       val, 2);
-> +					       &value, sizeof(value));
->  			if (ret)
->  				return ret;
->  
-> +			*val = le16_to_cpu(value);
-> +
->  			return IIO_VAL_INT;
->  
->  		case IIO_EV_DIR_FALLING:
->  			ret = regmap_bulk_read(data->regmap, BH1745_TL_LSB,
-> -					       val, 2);
-> +					       &value, sizeof(value));
->  			if (ret)
->  				return ret;
->  
-> +			*val = le16_to_cpu(value);
-> +
->  			return IIO_VAL_INT;
->  
->  		default:
-> @@ -547,6 +556,7 @@ static int bh1745_write_thresh(struct iio_dev *indio_dev,
->  			       enum iio_event_info info, int val, int val2)
->  {
->  	struct bh1745_data *data = iio_priv(indio_dev);
-> +	__le16 value;
->  	int ret;
->  
->  	switch (info) {
-> @@ -554,10 +564,12 @@ static int bh1745_write_thresh(struct iio_dev *indio_dev,
->  		if (val < 0x0 || val > 0xFFFF)
->  			return -EINVAL;
->  
-> +		value = cpu_to_le16(val);
-> +
->  		switch (dir) {
->  		case IIO_EV_DIR_RISING:
->  			ret = regmap_bulk_write(data->regmap, BH1745_TH_LSB,
-> -						&val, 2);
-> +						&value, sizeof(value));
->  			if (ret)
->  				return ret;
->  
-> @@ -565,7 +577,7 @@ static int bh1745_write_thresh(struct iio_dev *indio_dev,
->  
->  		case IIO_EV_DIR_FALLING:
->  			ret = regmap_bulk_write(data->regmap, BH1745_TL_LSB,
-> -						&val, 2);
-> +						&value, sizeof(value));
->  			if (ret)
->  				return ret;
->  
-> @@ -738,21 +750,18 @@ static irqreturn_t bh1745_trigger_handler(int interrupt, void *p)
->  	struct iio_dev *indio_dev = pf->indio_dev;
->  	struct bh1745_data *data = iio_priv(indio_dev);
->  	struct {
-> -		u16 chans[4];
-> +		__le16 chans[4];
->  		aligned_s64 timestamp;
->  	} scan = { };
-> -	u16 value;
->  	int ret;
->  	int i;
->  	int j = 0;
->  
->  	iio_for_each_active_channel(indio_dev, i) {
->  		ret = regmap_bulk_read(data->regmap, BH1745_RED_LSB + 2 * i,
-> -				       &value, 2);
-> +				       &scan.chans[j++], sizeof(scan.chans[0]));
->  		if (ret)
->  			goto err;
-> -
-> -		scan.chans[j++] = value;
->  	}
->  
->  	iio_push_to_buffers_with_ts(indio_dev, &scan, sizeof(scan),
-> 
-> base-commit: 51b83d4cb0f5c1342868c7aa1edbf0c4867477aa
+>=20
+> - Nuno S=C3=A1
+>=20
+> > Thanks,
+> > Bruce =20
 
