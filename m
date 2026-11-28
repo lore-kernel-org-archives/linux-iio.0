@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795895972;
-	b=4Ual120NFPTI3h6fEcdmMMohzNdhMsW/pX0Akgaj8NJ5gXpF9eEouOk1r3OW/Ifo+ONx
-	 pwGDBHcGFCx6y/Yw/0r04LZXaDM+M5U1RhNIEd4UEHur1XOJdXVgjZrW1TQMEZQmuvSEV
-	 SozJ/3DMx+tQFu2xDsjVacz8rNhhkzMwPHqoy8nTICMmpk2dUkILgpcBNremltH2TtQub
-	 0MojI0gAPbydWuFKg+TEVusZrOuI0XRGEj3vE8lkDslrCYW6z9ELafQWyNc5Y/iH+gk7h
-	 63Mp5c2lUzjfKbMqlkkXE2qa1SnYl6YC816L+xqQCXRrzJ0R1X8XNc/8YmgP2OtvXWw==
+	t=1795896762;
+	b=4ZqD+klabUl3iKtfhZu89uHStnmtZuBODZZXJiNmN5iYC/M235cO3tiaFL8T8SkNf8eI
+	 05jcW4Dhsp+H45BKBmzPCT5lDocfC6r/XZtex/uUy2CAoct7l5sSGsqy4+g9KJHUUy259
+	 9wTTmbW5R0MDl59//vc3Jw2hAmv/AergxUQrzHYte81psELJOSV4U+HiIOs5bf6/QjEzK
+	 iZUYI0T1pLNVGwWjAkajoUvdDaadYDd0QpmctnITN7Ycr9/cQm5LsLj0og5C34HpaRBHU
+	 oOX5bYOmlTe6x590AA+DgoEK5woX8UCMXDM3odwKDuc8ja88DGn3VSfrlBf60ReXqmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795895972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795896762;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kv6Ss92bnSei/q6ntoyra3FmBqElNyLdWyF6l5edrZ4=;
-	b=dK8s+3LfCormtIp2IscCug0eW4S/mhaitCaqtq9Ca7cNave2wqji6EBfQablO3ybyP6Y
-	 izXrAWhc601M67s1JtAecByWOIITH71WnSgpao92s9rx9eNJK+x/W8RA8RSgEU8s+kasD
-	 nYZx3ByQQ3JFlzNyxZ/II2MobwjD4rjLJmnzRzvAIrn1owv/fNMb8WGpqIHDYEJv7ET8T
-	 e6xxFsj3CLxN+8teiut/K288AEhdp5khbfnKB9o4TifuGkTN56ytqnE8P0qRD9ZiwMWRx
-	 VZke+z+EcoIhxoEYXK66UkTF2AqcPtikNV/JhJP92nxRovlZkWUT6bvJeIbcAiwq1WA==
+	bh=oe0glmVjOHfyHEyFcpknuv6TxRHUTD675oVCgsWYkUY=;
+	b=GrxsDkTeG2IBSFqnSLNnN46ccsSyoFyKBOG9KZNgk0X4i7SkSfLkUNa3yyq9TIDxgFqU
+	 AUVBqCXvQq3TG0CzSkoJRRwkpSB9x4KzVOidjEUIj+vAL5d2BzZJjdXe0i+LT6OhXYbsk
+	 8gUzPG7+v61nTV5KedO57V0viy2z5S8COYRf3Bq1T6dz5Zgo6vDpNQ5em2K6tVz9VXGeh
+	 BCP13DVQ14oWePYjyHgSttepYJ/7SjMS0cpPIPurvDaqzcTt8zBFxw+d2Zwt69oHX9mSz
+	 NLe4tzZA8ZwhEDfG+lo/3BeRaw4Pam8G2HK+MTWmpMPdyMSeIUwts2uP3lNXmRpnWMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAxWemZG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmiNks8p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0869D606A31C;
-	Sat, 28 Nov 2026 19:59:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B53A6606A31C;
+	Sat, 28 Nov 2026 20:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAxWemZG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19E421F00893;
-	Sat, 28 Nov 2026 19:59:30 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmiNks8p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 837E71F000C1;
+	Sat, 28 Nov 2026 20:12:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795895971;
-	bh=kv6Ss92bnSei/q6ntoyra3FmBqElNyLdWyF6l5edrZ4=;
+	s=k20260515; t=1795896762;
+	bh=oe0glmVjOHfyHEyFcpknuv6TxRHUTD675oVCgsWYkUY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lAxWemZGvhsgX/z2YylVDUx3xvwpNE+LfPyrqKiEdtMZOOfAO2VIkySnjfmV4dL6p
-	 +2jq+9g06vB09Qyw8CD32bAcguDaeIBknMQOXGY3Qf68ANU8wjgW1M1hD/SvQ3HFQb
-	 Gpa3Oe4TETwtDtjpAATR901vn1Zft+zu/51VEAmn4vhZFmfzIRU6OZglsbNz+OvDYE
-	 GqFYQNnaN3IOSEMTlQCcdHxlptIlJ9yZQ2u2lRxGC7t9mq9ZmkEHsexQ177Ygq/BKF
-	 VGfpUqAYSKfvDODTfyInre20uMIeOM7zrpbsiSaCWRAet55Dp1O2F5IFoF9CVEQrDJ
-	 5SlZDkRObK14w==
-Date: Sat, 28 Nov 2026 19:59:25 +0000
+	b=LmiNks8pXR4Ku/jPmK1yPX9fS7h6j4rx5HXbSdidBm5Ot1mzXvUAXWr07YlCO5gku
+	 QS1g8Xlu5l0NsrbnEeFySxRMKoWGpvaRUpbbStCPuAjNvF/qbGPlaHWgi4le/Gg5a7
+	 WKD+BTTYlDqIkcA08NlJFEwwwcWVJtQm9uITyOciqfJGL5iWmYj1JC9SRJ16aJsH6s
+	 v5wLHsfO/lLWf58CJj9CyFVb18zqasfDARmD74OtJA3dHaHUCK7lKEI0itP0sAyQNB
+	 6chN6lIceNHGruSEEH2SOcisMaCWIa9QmsomQRnj9vTsMujW7+gIQ9Z637/UK6IN3p
+	 IxWAEe4nKKMEw==
+Date: Sat, 28 Nov 2026 20:12:34 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v2] iio: adc: ti_am335x_adc: Fix potential
- use-after-free on DMA unbind
-Message-ID: <20261128195925.688dc921@jic23-hlaptop>
-In-Reply-To: <20261124135828.2274815-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261124135828.2274815-1-liguangshuo@mail.sdu.edu.cn>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Gerard Marull-Paretas <gerard@teslabs.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Frank Li <Frank.li@nxp.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 4/4] iio: magnetometer: mmc5633: Add mount matrix
+ support
+Message-ID: <20261128201234.17b2a178@jic23-hlaptop>
+In-Reply-To: <awVpcYkY-qXwn6bi@ashevche-desk.local>
+References: <20261124094632.8879-1-gerard@teslabs.com>
+	<20261124094632.8879-5-gerard@teslabs.com>
+	<awVpcYkY-qXwn6bi@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,62 +67,34 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On Tue, 24 Nov 2026 21:58:28 +0800
-Guangshuo Li <liguangshuo@mail.sdu.edu.cn> wrote:
+On Tue, 24 Nov 2026 12:39:45 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> A channel reference does not keep the DMA provider bound. If the EDMA
-> provider is unbound first, ADC removal accesses the freed channel when
-> freeing its DMA buffer and releasing the channel.
->=20
-> Link the ADC platform device to the provider so the ADC is removed first,
-> including when firmware device links are disabled. The driver core drops
-> the link on probe failure or ADC removal.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: f438b9da75eb ("drivers: iio: ti_am335x_adc: add dma support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-=46rom the sashiko review of patch 1 there may be other gremlins hiding=20
-in this driver.  This seems ok though.
+> On Tue, Nov 24, 2026 at 10:46:32AM +0100, Gerard Marull-Paretas wrote:
+> > Read the mount matrix from the firmware and expose it, so that user
+> > space can account for how the sensor is oriented on the board.  
+> 
+> ...
+> 
+> >  	fsleep(MMC5633_POWER_ON_US);
+> >  
+> > +	ret = iio_read_mount_matrix(dev, &data->orientation);
+> > +	if (ret)
+> > +		return dev_err_probe(dev, ret, "Failed to read mount matrix\n");  
+> 
+> Thinking about this more, maybe slightly better to check it before touching
+> the regulators? No need to resend until specifically asked, let's wait what
+> Jonathan says about this.
+> 
+It is only going to fail if we have corrupted DT so I don't think it really matters
+much.  It is always nice to get failure cases out of the way if we can detect
+them early though so if respinning move it up as Andy suggests - otherwise don't
+bother.
 
-Applied to the testing branch of iio.git. So lined up for next merge window
-rather than rushing it in.
+This series looks fine to me. I'm just waiting on a dt review.
 
 Jonathan
 
-
-> ---
-> Changes in v2:
->   - Use dmaengine_get_provider_device() to obtain the supplier device.
->=20
->   Backports need 61527d7e6998 ("dmaengine: add dmaengine_get_provider_dev=
-ice() API").
->=20
->  drivers/iio/adc/ti_am335x_adc.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/iio/adc/ti_am335x_adc.c b/drivers/iio/adc/ti_am335x_=
-adc.c
-> index 0c3e0e9e8364..c7f8bafe0f4a 100644
-> --- a/drivers/iio/adc/ti_am335x_adc.c
-> +++ b/drivers/iio/adc/ti_am335x_adc.c
-> @@ -546,6 +546,11 @@ static int tiadc_request_dma(struct platform_device =
-*pdev,
->  		return ret;
->  	}
-> =20
-> +	if (!device_link_add(&pdev->dev,
-> +			     dmaengine_get_provider_device(dma->chan),
-> +			     DL_FLAG_AUTOREMOVE_CONSUMER))
-> +		goto err;
-> +
->  	/* RX buffer */
->  	dma->buf =3D dma_alloc_coherent(dmaengine_get_dma_device(dma->chan), DM=
-A_BUFFER_SIZE,
->  				      &dma->addr, GFP_KERNEL);
->=20
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
