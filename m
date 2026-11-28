@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891287;
-	b=ycDruM4TVY47ejsUyGWF3COOyQrOpf5pJBdByEPq4NB9xMyVAij4GFLjhHjYxWRf7Txl
-	 yMw6bH5PQWnKAgpSKgc8CNX5dp4H9duLujYEHWSBQ8KNN6NyRmbzRFqIeFv1NMHC9je/6
-	 10kg4K+OT9EJlG86RnM1UPtNjm2yhG5RXLfaVL+HbtQHBPQ2ugU3/HPXfWJAXp/k1hE4l
-	 bmM/IoMZ+9M1Rs25rI5MbJTh42fU2JDVJVbliwthkJ/TWFXGv/GID+EMOELJGEGK7J1QZ
-	 AYdZ2xINLQBUEkX7B04ss/wX/H3kZjAYkwLfKyfWoIFvtG4bJcb/bFyRK9m/MLl5OlQ==
+	t=1795891483;
+	b=XpbtDUyVP8eHH9I2SKnWHYo1dEBEdareItSAwNmCMfaXVIzDDVOx3NupMkKtnPPDp45G
+	 b3n4n4EEYRpebmOOwepUI4bUzqgW2WQjLH/4rG5jDlJzxop5X8qGOhljnUWSsNy4C4XnS
+	 0+rALM92av0fuI1ZQdb12C0DcH6b3Kfjx2R6n3mcH7YZR/xOwdxmH5bTIGJm+i8DgLZeK
+	 fQSjsRzIzQWtWSCNXgE5+I1xLm0BDaai8DnMSQBsUmsGwv3hmmfC+ljDmuHmDt/SWrOge
+	 TiTVJk46HW7oiFFIneET9+EmEhDtlaWo7f6JTPe7d3bv81twlmEJcRHDXWxR7SSar2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891287;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=reMvlZ8TT8KIK4YAWk755VpPuQIWVkt++qefykUN4OI=;
-	b=Ynq9nOiYsA6glG6vdgnFSeIvp8AjfzXlb1qDfYdKIvfW4LP9gD1lu1duYUJBYzx/eKFX
-	 UT245fjg2S1T40dWF6q8qkm3Px7SLnUeWog4BqC3V0vHWyk0Aqs9arA8lcNccMjCu4Y0r
-	 6nQTxEmVXlfucujOV3JP8dcymKL10r1orM71ewqYDHzpir6GZuLeeRshWgBGi8Pq6XWaD
-	 NO35Mxfj4yfRH1gPieYsG9994291cO72x6RAQ1y+GMDpon8tI05TN4qrq/Oq9aGuTZhOT
-	 rUELBB1Q1epimv9B3pyBoYp2q33jrjCjM9TSHPIH5JOQsXyEcbb7vlJQEyYL+pSSAOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795891483;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0mW8neNEAA+rYruHa8oSVmL6R/jULS7vlsuXFmDOZq8=;
+	b=g6DWBxbf0lY4Qz/CCJnJcXYkEUq7uguf3L3bKRyyCdpg+pzIDCOwy4d7kXoHjkMoyvv7
+	 acer+MCCK2RLuZzOIMHzZoHaBCH0lW5ohRr1snCHQ+2pviDMy5EYLchIXwxdNCNKQ0m2z
+	 JPkBbOZSojbLvog9/mHLceKp/UA+5ojIoVilZ+9gZMivkhU9wHZtNBIVbE3+j5WUjbG9q
+	 NJ6JmxU31ILMYlx+To043SPVuo6VBRL5VEVDvyWXWQcALcVdo1GkW95sexACiUczwsuLj
+	 hFPns/LxWTBYOugE7OliBPYBvOUODn4AbcWjMYqAIqb1uPPaK3NE8vGiMpoa88+y2IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kKkGF/q2";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gf+jEdCZ;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098EC606A31C;
-	Sat, 28 Nov 2026 18:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DF0606A325
+	for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 18:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85DF0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKkGF/q2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45D4E1F00893;
-	Sat, 28 Nov 2026 18:41:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795891286;
-	bh=reMvlZ8TT8KIK4YAWk755VpPuQIWVkt++qefykUN4OI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kKkGF/q2oIu0v5V0Y+UNTMNVvup6YaM/lneRFNp/RI/PVQES2izk6xqjfsy9JPAcF
-	 d2y9IWyXeg01jW/08V1x31MxzyMYYRJjSEJAe8D79yskTIqwdg56RSLTMO4eFK86zM
-	 FWuDTFazz25qjppj/h1cGVfzf2g47rIWbhMDSiHyAvrAMV3aeYr/2ntmqnF55JCLLL
-	 n3nbB7uAgzdfXv8kgHt3HfPA1jwlOsIRt105N+8EccomJujl821RfvIbFK1cKO2/CE
-	 VGJaHTQzWuaRhyyvnDIQIx9FFgcE5bkYRTYysSJfb2ciErGOLy4gQvOihqA8fn/lS2
-	 bAbMk0HBphF6g==
-Date: Sat, 28 Nov 2026 18:41:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, Biju Das
- <biju.das.jz@bp.renesas.com>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-renesas-soc@vger.kernel.org, Geert
- Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH] iio: adc: rzg2l_adc: Add fwnode_xlate() callback
-Message-ID: <20261128184120.7110c8f7@jic23-hlaptop>
-In-Reply-To: <CADT+UeBLU=8z+YoVSiW60gHPmpRJ1XHX+G1=pcB4+PkhTuEi+g@mail.gmail.com>
-References: <20261126134826.46044-1-biju.das.au@gmail.com>
-	<20261128034348.5e1de2c7@jic23-hlaptop>
-	<CADT+UeBLU=8z+YoVSiW60gHPmpRJ1XHX+G1=pcB4+PkhTuEi+g@mail.gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gf+jEdCZ
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5363316fa0cso95644941cf.3
+        for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 10:44:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795891482; x=1796496282; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0mW8neNEAA+rYruHa8oSVmL6R/jULS7vlsuXFmDOZq8=;
+        b=gf+jEdCZHDLyR8EqJmCpqVqZeUOX96ieoptWHNDFhXc/77BP/YmP38SVywxf/uQhSc
+         9TMm/gq4RYmdA4LmdJ/4+Gx7m+PjYGm+kxHBNl4a5fxJAlG8wXdn2xu0FQiIXPPz49Vc
+         LmSR+McVblgprkr8b3oiOfPbv4wfJDwPA9j7IvWONQ9d4zSr7mNuZR6FNr3UjO2gOXmK
+         7+IJsIvG/FbZHhBNWVnZaM04oQ5jUnsksGJjRqwg8D6p9H+yJeKgiwRcvCPwSEZzwWeY
+         uj5DKyIPcmRc0flLCbQ7AOAMhBNr94Ny7pXtV2z61SQgRVCB14D5Yw8ekWqeThmp+khI
+         z4MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795891482; x=1796496282;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0mW8neNEAA+rYruHa8oSVmL6R/jULS7vlsuXFmDOZq8=;
+        b=UIk5NPeTY2z0sPcarxqGCQZyTWXevBIatrQq06KKPPKedk85oXobD6L2w1KTTvrH0+
+         dioDy9BN64i5iloibdtVRRUQAYEfXSD7YFPbdRgDWY49GwZuscM8x6yjRhu+HKFlb9EY
+         /GCxPmfEE0cG4NjOBsFIWaf8lwr++kIDdMFNsxizF9DPKKW7EmpxZ1V7R/ZrvSQhFKIv
+         y9R6fgUONV4eLnUcIF2b8vs6VWROgt+ckg/++D2q9AQ9APb63+S0wpLXl7p6/phLPbDj
+         maGQARFTQo1sVHY4vI6JFs1JD3UmdBPvK/2fIQjJVkYX35OITDnfChgA5p5vScMR6NgU
+         rECg==
+X-Forwarded-Encrypted: i=1; AL+hErEqHkP0ZcVoYeLETvJscsze6ndeh+FmsCp7c6FJXjV9LQ7VloD113U8VymzDj7lTAWJJ6dQUb7eJ/w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OPaPBJkQH/C2My4Je2pWqWJt6ktgV/jmnomWFKbXOnHMrRPPX
+	9EDomtKmWZO1ABnSr0y3I3xgtwcHF72Njc+KYTtoetqEbD7jo1B+K6iL
+X-Gm-Gg: AZFdTZfbXCBfmaVZBCtGvdZMwr1dmwfuX6Oc0CGRYlzXTQkp+oyk1QWgK5QVRO7gMh1
+	cgtYdZWXkFDhgqzn/WyXU7qxWS+wvK3nR6oJpmr6hQiOKGf3q3JkH1n7sFQvNH07prO68LdHoWx
+	W24Gpbch9OW1wNBP4qgbg3YqAvfzeKXu7xRqxKpmsPZYHB5hRmzkZ2T8UDk4mJAQht5YsXB0yXg
+	IvuOB9TZb2Og4vXjYHaqZe+Z1bFbzFuy9pu5Yu7DTJgtOUsCNb/tKuY42GXQTLgBLUVeGmmmgzZ
+	9/d2mVzoFc/CWkPJ2mVQ9rm5dzDc++G0AySwl23YkHynpyeHQqKN2Fb0Cbx0/W+gQKHHYqij6Zp
+	AXSEgdhVyG3+paCccRnPhxMVTC0Q7Uc/vxmcz15Jem5Ynl0iWeYTEG0KJBSND9lqO+bqZPXS1Po
+	b75HzbfaMDc2M5LkVgJkHONUnddBqZBR9G4C1GBztWDh9LGOPzpbZVRkKmwSdIMUqWww3xQCiMa
+	h9ZvlsfU6JyOtXN6oyreB+RRFXnbmxG2qZsaUEC5mP4f8fqk75dQ9chuoe9DqDtiMcEwfqwbHy4
+	JqVAnca8CYM5lACGs6hFF2iXD2GMNBENcPRK
+X-Received: by 2002:a05:622a:2283:b0:535:1b18:202 with SMTP id d75a77b69052e-55d769ea03cmr524704221cf.16.1795891482424;
+        Sat, 28 Nov 2026 10:44:42 -0800 (PST)
+Received: from localhost ([2600:4808:5693:8201:394e:8b9f:994c:b59f])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889ea4csm238521611cf.26.2026.11.28.10.44.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 10:44:41 -0800 (PST)
+Date: Sat, 28 Nov 2026 13:44:37 -0500
+From: Marco Chen <marcochen.dev@gmail.com>
+To: David Kahurani <k.kahurani@gmail.com>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
+	Hartmut Knaack <knaack.h@gmx.de>, Linus Walleij <linusw@kernel.org>, linux-iio@vger.kernel.org, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-kernel-mentees@lists.linux.dev
+Subject: Re: [PATCH 0/2] tools: iio: iio_generic_buffer: fix exit status
+Message-ID: <awsbrFOr2w8VF9Ml@xiaolong>
+References: <20261127085722.126797-1-marcochen.dev@gmail.com>
+ <20261127113640.215803-1-kapoorarnav43@gmail.com>
+ <CAAZOf24WuvdmyvpAhZsxafTiscSnjvW8Rt0fZjK9QHkfK8PN9Q@mail.gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,88 +101,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAAZOf24WuvdmyvpAhZsxafTiscSnjvW8Rt0fZjK9QHkfK8PN9Q@mail.gmail.com>
 
-On Sat, 28 Nov 2026 08:37:01 +0000
-Biju Das <biju.das.au@gmail.com> wrote:
-
-> Hi Jonathan,
->=20
-> On Sat, Nov 28, 2026 at 3:43=E2=80=AFAM Jonathan Cameron <jic23@kernel.or=
-g> wrote:
+On Fri, Nov 27, 2026 at 02:59:37PM +0300, David Kahurani wrote:
+> On Fri, Nov 27, 2026, 14:39 Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
+> 
+> > The reason you get that far as non-root, though, is that
+> > enable_disable_all_channels() ignores failed writes: it stores the
+> > write_sysfs_int() result in ret, only prints a message, and always
+> > returns 0 (the ret = -ENOENT at the top is never used either). So the
+> > "Failed to enable all channels" check in main() can't fire for a write
+> > failure. Returning the error from there, as a separate patch, would
+> > make the non-root case fail earlier with -EACCES. Your 2/2 is still
+> > useful as a safety net.
 > >
-> > On Thu, 26 Nov 2026 13:48:19 +0000
-> > Biju Das <biju.das.au@gmail.com> wrote:
-> > =20
-> > > From: Biju Das <biju.das.jz@bp.renesas.com>
-> > >
-> > > On RZ/G3L ADC1, IIO channel indices don't map 1:1 to hardware channel
-> > > numbers. Add a fwnode_xlate() callback that finds the registered chan=
-nel
-> > > whose number matches the specifier argument and returns its index.
-> > >
-> > > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com> =20
-> > Sounds like a fix.  So why no fixes tag?  If it needs one then reply
-> > directly to this email with one and the tools will pick it up when I ap=
-ply. =20
->=20
-> Yes, it is a fix. I missed that.
->=20
-> Fixes: 39e16807997c ("iio: adc: rzg2l_adc: Add RZ/G3L ADC support for TSU=
-")
-Applied to the fixes-togreg branch of iio.git and marked for
-stable.
+> 
+> Not sure about this... But, in a write and possibly read attempt a return
+> code of zero means no operation was performed. That end of file(EOF), zero
+> bytes written, zero bytes read etc
 
-Thanks,
+Thank you Arnav for the review, and thank you David for bringing up your
+point on the return code of zero.
 
-Jonathan
+For this series though, I did not change how write_sysfs_int() reports
+its return value. The value this series changes is only the process's
+exit status, where 0 indicates success. That is a different convention 
+from the number of bytes written from the return code of a read or write
+attempt.
 
->=20
-> Cheers,
-> Biju
->=20
-> >
-> > Thanks,
-> >
-> > Jonathan
-> > =20
-> > > ---
-> > >  drivers/iio/adc/rzg2l_adc.c | 14 ++++++++++++++
-> > >  1 file changed, 14 insertions(+)
-> > >
-> > > diff --git a/drivers/iio/adc/rzg2l_adc.c b/drivers/iio/adc/rzg2l_adc.c
-> > > index 340813f6f890..f00cfb897124 100644
-> > > --- a/drivers/iio/adc/rzg2l_adc.c
-> > > +++ b/drivers/iio/adc/rzg2l_adc.c
-> > > @@ -286,9 +286,23 @@ static int rzg2l_adc_read_label(struct iio_dev *=
-iio_dev,
-> > >       return sysfs_emit(label, "%s\n", rzg2l_adc_channels[chan->chann=
-el].name);
-> > >  }
-> > >
-> > > +static int rzg2l_adc_fwnode_xlate(struct iio_dev *indio_dev,
-> > > +                               const struct fwnode_reference_args *i=
-iospec)
-> > > +{
-> > > +     if (iiospec->nargs !=3D 1)
-> > > +             return -EINVAL;
-> > > +
-> > > +     for (unsigned int i =3D 0; i < indio_dev->num_channels; i++)
-> > > +             if (indio_dev->channels[i].channel =3D=3D iiospec->args=
-[0])
-> > > +                     return i;
-> > > +
-> > > +     return -EINVAL;
-> > > +}
-> > > +
-> > >  static const struct iio_info rzg2l_adc_iio_info =3D {
-> > >       .read_raw =3D rzg2l_adc_read_raw,
-> > >       .read_label =3D rzg2l_adc_read_label,
-> > > +     .fwnode_xlate =3D rzg2l_adc_fwnode_xlate,
-> > >  };
-> > >
-> > >  static irqreturn_t rzg2l_adc_isr(int irq, void *dev_id) =20
-> > =20
->=20
+Returning the write error from enable_disable_all_channels(), as Arnav
+suggested, would be a good solution to make the non-root case fail
+earlier with -EACCES. But, as Arnav said, I think that would belong in a
+separate patch.
 
+Thank you both, again.
+
+Marco
