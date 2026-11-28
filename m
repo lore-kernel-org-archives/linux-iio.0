@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909078;
-	b=PiCtianeDISspMjKIdFyOKnAjm79jQAhz5/21f0btUbJoexUP/hKofpAq86o/1Mqere2
-	 N8hU7524aZxJnAxp/dEDP1EVnWWCHLPq5cZbnmhr6ctZq5H3QxtObRcYeQKj4DjGBJJ4K
-	 L4VPK50GM+LDhnZtQUqjn2Ku0fCgvomzneqjRy9SCA+hDlPtaNYfX0OkrHQ3bXjuUVyM2
-	 LWI6P0Oll2mdi/n6OcT67QIQTZHz7tQAluRrKtQD3xhtzX2RB/UUKXeoRAtaakM4raUy+
-	 VgytM9kiPwqMozlyymhoQHqZ7WH+++wPJP1AOWQ9Q6PiIwa24i6MhVOIyiDtzQa4Rhw==
+	t=1795909284;
+	b=ce0oqYMyEIs9tPNbmrZ9GWOrLXxq0xB727nk5vE5fybVSwNKVW4o8Ql1P5PQRR/DHbQx
+	 mar3k+AewX8l+cNI3h6XbrQjxYs2i2gqS9NCOBAzEpQGB+df98OzsAHly+0r8UisBOsbw
+	 JRkaLKBNpKNhoNTiTKrFsJ2Fr+G0cxStsn8wypTaAD4STv/wEqO63jDP4LFTNtgY8l9fT
+	 AfuATORV3PZRf1MifGW5ipQLKqfQOU1yjmQ2KmztKN8n2LwoVxBo6ihVSSDxx/q8HeyvZ
+	 gugBOHaMEde6wr7USw2zXwirTJ9nLFVWbutcuQ82fPvTWGxR/E9V2cEFDWeUupTJ/ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795909284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BKmuGSVL7pG4QOg5phkSWRm/xmK1oLDnMEBd/Ai24Gc=;
-	b=ETyu3+7yHZPZCbw9jZmyiNsIKLlHJNGGZ3JLw5Y6lPoRBgOLxJ1VE+oAQobDE4SlZKAb
-	 FP/1jTVNS2HZWVxSj8A9v1YB/jHUmTknmS01OU03ijUJIaBYaCBPiTd6LZHR3CyZH9MSY
-	 oZpTY6iyE1zRfdi2B9zyWoN5ZRueFmDzC+1rtsDuFZxnSW8DmOrdcOEEB8Yf98nOJUz8Z
-	 MGhrI+fm7iGZrebVr4bAokedBjpEfqzV7hdRs7B+FrpZKp2dKsInKu+HuKMgIftArRj29
-	 IYpw+7bY8Df5U1+0j97WsBvVAKp3vsgcEXsnoFVUsdoQcmNz2eJlAwAMtA17J+Q6JzA==
+	bh=XBTTihrUOqoq3+nCisje4AUeiy7tt9vvzaJH3AwjEZg=;
+	b=SAXkydvdP/xsFknbEciWAmtgkT2vt3dEvo/8x3Z8d0Tmq5cfKBw8+JZAi8W+srTwJURb
+	 OxUmNC/6XNcMyadHI+D3StYwJxntZT1cBr/8NL+2DfzV8SrdkB61fmrsO/Byq458ojsIj
+	 H+MfaTqSEx6fYM9L5xryG1uQX/OBhhzMCbe+py6V/VOBy3sD592FlP1tf6d3Lp5R+Txsi
+	 V+xNb8OYEYx/Izmuo3cHSubYWT5Y424cq38wM4+DJvkk0BqLvsml7i3rL19DOoZfbXuie
+	 KAxTS650Cgdi+q0snPA/tFN8epZBzsLakbA7h+aNrbS1G0hFU5kcZQXnsue8EAPLo/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpz6THn+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ev7VZD05;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33601606A31C;
-	Sat, 28 Nov 2026 23:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70093606A31C;
+	Sat, 28 Nov 2026 23:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpz6THn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56331F000C1;
-	Sat, 28 Nov 2026 23:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ev7VZD05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0775C1F00893;
+	Sat, 28 Nov 2026 23:41:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795909077;
-	bh=BKmuGSVL7pG4QOg5phkSWRm/xmK1oLDnMEBd/Ai24Gc=;
+	s=k20260515; t=1795909284;
+	bh=XBTTihrUOqoq3+nCisje4AUeiy7tt9vvzaJH3AwjEZg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=cpz6THn+QMinja85W6oG63CDE29XWdNzQhF8rgSKcHkeSKzRb79e9djfh7kfqxxNc
-	 VcAB8CstyW8wO49KHqIFpUsmnMGxpHvCA3tDEGRRXvRpN7XWaCsNfdY0gFqP1NN93K
-	 jg3tq9L/jb2NlMzrriAT44CVRwxCF3Q7bbxw+Bf1o1ZO0CC+GWnNAliYL9XktTyEkO
-	 /4EKzWmwyut8TsXREe9p7hdeB+PnAEOZnwjb2TQR4KqqnvhQOD+mCgxXBCV4Qs79aK
-	 4NanXSimrXt9/0xI4c0Dy7FesebxzrgmlHsw2XTrMKNoIJtybFhI5eDyPXc6I1ZRRV
-	 2p0FrpnwYfFXg==
-Date: Sat, 28 Nov 2026 23:37:53 +0000
+	b=ev7VZD059+caC5gXylS/ap4MYLzJRiSrDMladvzRVUpn6n5wsK3jsIkZKolVeMSlr
+	 bTMjJfN1UhYCBAdJOTrbYRTx3ukC5xrkRqq7zfH1MSp3LvqXty+pZc2FCg6nzV7Rv2
+	 rnc+hky5XQ4217eWWs7kaHHP/ixaATlsK8UQYBMYoZg8g/53KxHbEfnIwTKnknJQ+D
+	 l9EEFc5Z/5slKVgIwPVfB0FiONCR18D9Kzc6NrDurq/i4BWIPM6A5hCKlMuqpI3ioh
+	 QNJqmtmRmybiQEhyPRWB14jM26mwPNg6zuYlAQx15mkUjC9gGJ8YQMAA+mmPzh18x4
+	 yymuO2vCIMEvw==
+Date: Sat, 28 Nov 2026 23:41:16 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: linux-iio@vger.kernel.org, Andreas Kemnade <andreas@kemnade.info>, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] iio: adc: twl6030-gpadc: delete redundant
- dev_err() messages in probe
-Message-ID: <20261128233753.504dd016@jic23-hlaptop>
-In-Reply-To: <20261123035331.1871875-4-fuwh1120@163.com>
-References: <20261123035331.1871875-1-fuwh1120@163.com>
-	<20261123035331.1871875-4-fuwh1120@163.com>
+To: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Cc: rva333@protonmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Joshua Crofts <crofts@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v3 0/7] iio: light: stk3310: refactoring and new chip
+ support
+Message-ID: <20261128234116.1b80809b@jic23-hlaptop>
+In-Reply-To: <20261122-6768-stk3337-v3-0-b0d0a924e843@protonmail.com>
+References: <20261122-6768-stk3337-v3-0-b0d0a924e843@protonmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,16 +67,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 23 Nov 2026 11:53:31 +0800
-Wanhui Fu <fuwh1120@163.com> wrote:
+On Sun, 22 Nov 2026 19:15:41 +0200
+Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wrote:
 
-> twl_i2c_write() already logs error messages on I2C transfer
-> failures, so remove redundant dev_err() to simplify the probe
-> function.
+> This patch series adds support for stk3337 light sensor, found in the
+> Xiaomi Redmi Note 9 phone. The sensor is compatible with stk3310
+> registers, while having Clear channel, similar to the stk36c61.
 > 
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
-This and patch 2 both look good to me, so I'll pick them up
-once we have that extra info for patch 1.
+> It also adds support for stk3331-a sensor in Realme C3 phone.
+> It's stk3337 but in a different package.
+> 
+> Additionally, there's patch for vdd-supply property, since sensor can be
+> wired to the shared power supply.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Applied to the testing branch of iio.git (so lined up for next merge window)
 
 Thanks,
 
