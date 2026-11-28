@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909284;
-	b=ce0oqYMyEIs9tPNbmrZ9GWOrLXxq0xB727nk5vE5fybVSwNKVW4o8Ql1P5PQRR/DHbQx
-	 mar3k+AewX8l+cNI3h6XbrQjxYs2i2gqS9NCOBAzEpQGB+df98OzsAHly+0r8UisBOsbw
-	 JRkaLKBNpKNhoNTiTKrFsJ2Fr+G0cxStsn8wypTaAD4STv/wEqO63jDP4LFTNtgY8l9fT
-	 AfuATORV3PZRf1MifGW5ipQLKqfQOU1yjmQ2KmztKN8n2LwoVxBo6ihVSSDxx/q8HeyvZ
-	 gugBOHaMEde6wr7USw2zXwirTJ9nLFVWbutcuQ82fPvTWGxR/E9V2cEFDWeUupTJ/ew==
+	t=1795909565;
+	b=RxITphYRrQtju1GquPP4Gt6TmmRGR1/9Mqf1SEPM1eK8s8rhvow9TdZu2e3VCvUZcTw0
+	 WPs5LnUlcwQqiPLNf56tysf2daRAQPz+01zJNwrhetG5c1U2ca/9rY37vtvbDtyR0gnn3
+	 aB1GYOJr4m9VI207Mg9Z7gX6uofiYrKw5odHVOYsgrwsgI+9DUNOq7y5REgLntxxoKtYT
+	 NCVvgz0nfsNyxNmpamWWwKF594ZXBJZ32SaHpU5XZofggczy3hzmsKXSXc8nsrrKfyCUK
+	 aBPJs0+z/MgYXB6cmpZYfQQKEQR3/w+UyHr6+/iyUK4TcnRUUenG7G2N2GcOmGM7g/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795909565;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XBTTihrUOqoq3+nCisje4AUeiy7tt9vvzaJH3AwjEZg=;
-	b=SAXkydvdP/xsFknbEciWAmtgkT2vt3dEvo/8x3Z8d0Tmq5cfKBw8+JZAi8W+srTwJURb
-	 OxUmNC/6XNcMyadHI+D3StYwJxntZT1cBr/8NL+2DfzV8SrdkB61fmrsO/Byq458ojsIj
-	 H+MfaTqSEx6fYM9L5xryG1uQX/OBhhzMCbe+py6V/VOBy3sD592FlP1tf6d3Lp5R+Txsi
-	 V+xNb8OYEYx/Izmuo3cHSubYWT5Y424cq38wM4+DJvkk0BqLvsml7i3rL19DOoZfbXuie
-	 KAxTS650Cgdi+q0snPA/tFN8epZBzsLakbA7h+aNrbS1G0hFU5kcZQXnsue8EAPLo/Q==
+	bh=jaIvQ2+zAURh9JoNszZfcyT0WZcaPVRY7yIRSW0gQ4I=;
+	b=zdDDDepVs9bHdIwbKx/Cc7bcb23mL8/RAvU18fNTrK5qW9RJjRgZ5qnMBWZmYYOU/VUC
+	 f9kMK25OjlmN1dUQYDlRyAWw9PLDwC0FieEIwrI4cFKvYtJ4y/xzEJoyFPi4dOY+K5/U8
+	 ejFOmEU30RZpw8oB+hAFfZOFPnQVsQifQ77wavUxXJ41bNSBSQ/7gD15bIrgrYCIy/Wel
+	 sQsLhfGZcyUrl9Cz+fKf+AVT0BOjvSa4UDavamh/T9tj6p4EHmmRaE8zhswmeLEY+0EdY
+	 7FQQ7H2twks8eioTtighUlF35iavf4ZN9nHRD9bu5J+ims5WYObv8AdFS/3vWIDs19w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ev7VZD05;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oX3nGbML;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70093606A31C;
-	Sat, 28 Nov 2026 23:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569A3606A31C;
+	Sat, 28 Nov 2026 23:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ev7VZD05
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0775C1F00893;
-	Sat, 28 Nov 2026 23:41:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oX3nGbML
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F601F000C1;
+	Sat, 28 Nov 2026 23:46:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795909284;
-	bh=XBTTihrUOqoq3+nCisje4AUeiy7tt9vvzaJH3AwjEZg=;
+	s=k20260515; t=1795909564;
+	bh=jaIvQ2+zAURh9JoNszZfcyT0WZcaPVRY7yIRSW0gQ4I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ev7VZD059+caC5gXylS/ap4MYLzJRiSrDMladvzRVUpn6n5wsK3jsIkZKolVeMSlr
-	 bTMjJfN1UhYCBAdJOTrbYRTx3ukC5xrkRqq7zfH1MSp3LvqXty+pZc2FCg6nzV7Rv2
-	 rnc+hky5XQ4217eWWs7kaHHP/ixaATlsK8UQYBMYoZg8g/53KxHbEfnIwTKnknJQ+D
-	 l9EEFc5Z/5slKVgIwPVfB0FiONCR18D9Kzc6NrDurq/i4BWIPM6A5hCKlMuqpI3ioh
-	 QNJqmtmRmybiQEhyPRWB14jM26mwPNg6zuYlAQx15mkUjC9gGJ8YQMAA+mmPzh18x4
-	 yymuO2vCIMEvw==
-Date: Sat, 28 Nov 2026 23:41:16 +0000
+	b=oX3nGbML3jxI5kvkgVgUAKWBoXSbv8uAeLy3FHC78VUTdarfweSLvwfNI//24GUi9
+	 gteih1K17C+XPOa20ZzNa7zby4wJdl0Rt0Inld58pX4eNnkr9TLhX7GVN0aCyYSkR3
+	 mh49OlvBtTKi6RMu1GW1HZtRmPXgBmjbz19JegCVO9anOj7VkZ+uV+HK6SpdYgHD5I
+	 KT9K7wuNq4h/MvCraRmg6ROlGTvwLjg/7QoYeuyhw/sUob7PXpZYnxNs4Chlg+TDyw
+	 yhV4bgLatvDgqctcp6CjsDkolZCzq7Ei8MOWLuFFe9D9Q+zFVbjfoOTJyoM1nyg387
+	 mhfq7v7nZAwgw==
+Date: Sat, 28 Nov 2026 23:45:58 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Cc: rva333@protonmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Joshua Crofts <crofts@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v3 0/7] iio: light: stk3310: refactoring and new chip
- support
-Message-ID: <20261128234116.1b80809b@jic23-hlaptop>
-In-Reply-To: <20261122-6768-stk3337-v3-0-b0d0a924e843@protonmail.com>
-References: <20261122-6768-stk3337-v3-0-b0d0a924e843@protonmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Gwendal Grignou <gwendal@chromium.org>,
+ Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/6] iio: proximity: sx9324: reject negative
+ hysteresis values
+Message-ID: <20261128234558.280961b6@jic23-hlaptop>
+In-Reply-To: <awQg6X1ay0zyyyaf@ashevche-desk.local>
+References: <20261122074649.239441-1-kapoorarnav43@gmail.com>
+	<20261122074649.239441-4-kapoorarnav43@gmail.com>
+	<awQgWmI3HmyqTcrS@ashevche-desk.local>
+	<awQg6X1ay0zyyyaf@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,22 +69,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 22 Nov 2026 19:15:41 +0200
-Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wrote:
+On Mon, 23 Nov 2026 13:18:01 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> This patch series adds support for stk3337 light sensor, found in the
-> Xiaomi Redmi Note 9 phone. The sensor is compatible with stk3310
-> registers, while having Clear channel, similar to the stk36c61.
+> On Mon, Nov 23, 2026 at 01:15:42PM +0200, Andy Shevchenko wrote:
+> > On Sun, Nov 22, 2026 at 01:16:43PM +0530, Arnav Kapoor wrote:  
 > 
-> It also adds support for stk3331-a sensor in Realme C3 phone.
-> It's stk3337 but in a different package.
+> ...
 > 
-> Additionally, there's patch for vdd-supply property, since sensor can be
-> wired to the shared power supply.
+> > >  static int sx9324_write_hysteresis(struct sx_common_data *data,
+> > >  				   const struct iio_chan_spec *chan, int _val)
+> > >  {
+> > > -	unsigned int hyst, val = _val;
+> > > +	unsigned int hyst, val;
+> > >  	int ret, pthresh;
+> > >  
+> > > +	if (_val < 0)
+> > > +		return -EINVAL;
+> > > +
+> > > +	val = _val;  
+> > 
+> > You can validate assigned value instead as there are no side-effects.
+> > But while I wrote it, I have noticed that there is actually one, we
+> > modify the sign of the value. With that in mind maybe better to have
+> > 
+> > 	/*
+> > 	 * Assume only positive input, negative, after conversion to unsigned
+> > 	 * is unsupported. // or something like this
+> > 	 */
+> > 	val = _val;
+> > 	if (val > INT_MAX)
+> > 		return -EINVAL;  
 > 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-Applied to the testing branch of iio.git (so lined up for next merge window)
+> On the second thought, the original < 0 check might be cleaner... Dunno.
+> Jonathan, what do you think?
+I think the < 0 is indeed cleaner. Hopefully that is what is in v3!
 
-Thanks,
+This series lost under my usual approach of working backwards through
+my inbox whenever I get time to do IIO review!  Sorry for delay.
+> 
 
-Jonathan
