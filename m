@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894856;
-	b=xvD1qmpt/4VevpAFjQFmIFyFFQaK+2wUGFmFrfSNmK+i/KxLSZ0DHTrV7LRUY2O7WbUi
-	 2G+toA5xdzY4YAbPS0n54XAjSwHK7sWqccFsQp8jdRBBRQoA2zJD3OA0/jV4tJqaghJJp
-	 i9lNDCKcj1QDU8l9l8Nudlxg1i5RS3K3Cc6Q7xhzhDyr5b1wRQVdrQbkODmJGoS/CpTj0
-	 A8xVc86Ilwv9tJguAxirzBvLy4y3U0XIL+NIOggY6jlmqtASAOMWHCGZ7iwnogFBMdsJD
-	 KwLNTz2HwqYEFDCVlk5TlcRtown1ZCoq7o/aiEAXH/XMGFohiopur1Aos9q+MFcz+9A==
+	t=1795895292;
+	b=zHKsA0C/HZc7yv0dF9WQVR/omXAL8XWK5cwvNGU6yMx8y/DdNchdQANp5dM4HJbq3vZz
+	 cjLXKvnRjfgglEHCLnppUuYQ1y7zYJb6VtCkXV/jk2SXmKSG2j6RwucV5pBg94LzvFE3W
+	 KCtYIXNVFPknoPc4FCJwI091Q3Rt+phrm9kCZ36ditGNooYLIIHCw8AE3+22imffhEzdP
+	 gHqWelegZtZo/Y+9FwgFIOAVOCyT0UE8mm7eBUJpeFSb3g0uUUx2smDitd4h6WZ54gQyN
+	 nW6Qd3O9UKgEQ5EQjQ6aMclxENu+sQzbdWA/WeftO5iYU5OU/EYtzeLQ7TYfmrxf4Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795895292;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VnqAjgLN9PjiboaSR32bRsaqUsqjUxQQv8ERhVVzOv8=;
-	b=gWvfiP40pbqNjBO9GXnw5std4+KnYfss/Q3Q89AnbZQHJVu1QQ6/TF9BW9OlVIvWzh2T
-	 2BZ43t+t14mp18TqoQkmPymDYUlbf+w229pn6GJXmPrTYC00akr9hVDwjNbAMVURZ4kK+
-	 ISqxjxMdtummukxkOe4Qq9d1tInEvKKlVS2D4BaGEBakkTQyNapfus5BSo1RTM7fj+hoH
-	 pBAVNs+I3tpuWaVZe5npNikrDjeyW0Nw28di4nhScUZDw/ChBUSEDqoGoys7pRBm803Pt
-	 ETcg6qcillezQWmRPRGJxMqMXkyNZwHBAL4bTJnmQqbwJSu0NWo0lqX8+dE4CSxgOzA==
+	bh=g4hkj6sRF2QTN0qLEFQHLsamYECY/W2g59fmDSY+X8U=;
+	b=e5chsg/EEkWaQhonNkVHTKqKmF2you9SR51t1z+f7oKvB1xpcYhmqIdoLHu2/IMqnt1T
+	 vtnDqmbfRAHNQ28kK14YTwQFJZxi4E211r02QtUuuS1Hd1BcqygCW/AVToNDisMxhZ8Ff
+	 oZ3JasLFXVWdSkNziua4lgJ9l1oKiQgC7h3MZPcx1tJQewnEWql/Xlqeaw6M2tSAiM6YK
+	 dd0+JdDxpGDzMdG8pNAjr5oO9L5ejQPqomFIlBbOfAA4U2N9tzc5yQj9XqlEA59+uyYjr
+	 HbOFSBRr7KIccQqtX8nB3hdvjpE6O7zxvLuxeCIffocUTLUwM+1kme6dOxZK6t1QiuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ4tqsfs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nm1ebIH5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34463606A31C;
-	Sat, 28 Nov 2026 19:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF4C606A31C
+	for <linux-iio@vger.kernel.org>; Sat, 28 Nov 2026 19:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ4tqsfs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC62F1F000C1;
-	Sat, 28 Nov 2026 19:40:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nm1ebIH5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACDA31F00897;
+	Sat, 28 Nov 2026 19:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795894855;
-	bh=VnqAjgLN9PjiboaSR32bRsaqUsqjUxQQv8ERhVVzOv8=;
+	s=k20260515; t=1795895292;
+	bh=g4hkj6sRF2QTN0qLEFQHLsamYECY/W2g59fmDSY+X8U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NJ4tqsfsiooZ7OljE70XmSE1bKOHuDMZl2PXu6Y/6ChjohTLj3wD6wCOzE+Ffi7hI
-	 XT6b3TkWtbybckTNbTaFvGUn63fe8jvuhHkGcwgRd6Y/dDrO6D/bcioITfOu8pkWPx
-	 diQugETipWzzJAFe5iMr3YQ8QlU1tBlcEw3TR72bXPgOLJRdZPM4Itly7LNfIoLnk6
-	 knPhn0oKS8ETjYzycGv8rn3+immXsTQ4SEnZj2nvJDnIC2zJlQUwYDVgYSL1b8dn/1
-	 xzE7vSlVMj/KdyvwApLRMvpPiY7zrPsidZ9KoPP07giv8BHvMTR+vQyIHp9ilPHO51
-	 er34dCm4ulu+A==
-Date: Sat, 28 Nov 2026 19:40:48 +0000
+	b=nm1ebIH5S05oKYfWJHcMgqMYybDhb52QeNmFKAsnPSp59agCj7K/Erxxa0uztxYEd
+	 UIOgMjbU/6ViSSeW5xnhFBNfUQOAJ+wzdwbjARNB0ZZgz/01ULBCeV92dkpdnWMTGd
+	 k4FHPovsHpPNS6Hf9AHKqPv/+SAES/+W95AjRcJ82V3d+qpuoaliQrS/BPY2ImFx7+
+	 5rWwaMJjl9NcNwiULxBa9WyjGG3Eki40SLBt6Q+tVHygOvKG1gYg0cME0AzCo0ZDuN
+	 poA0wRNzEDl2/MWqvrR1rpw4y1qtKZvflbtji1cKfeF8ryiirv9hkffNYIfbfApg3v
+	 3kpS473Ux6dNg==
+Date: Sat, 28 Nov 2026 19:48:06 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Shehryar Ahmad <shehryar.amd@gmail.com>, radu.sabau@analog.com,
- Antoniu.Miclaus@analog.com, Dragos.Bogdan@analog.com,
- Michael.Hennerich@analog.com, Robert.Budai@analog.com, andy@kernel.org,
- dlechner@baylibre.com, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH] iio: imu: adis_buffer: fix buffer ordering for IIO core
- demultiplexing
-Message-ID: <20261128194048.06141200@jic23-hlaptop>
-In-Reply-To: <awlONu_ohrpr6cPx@nsa>
-References: <20261124213118.63979-1-shehryar.amd@gmail.com>
-	<awlONu_ohrpr6cPx@nsa>
+To: liu haojie <2669793217@qq.com>
+Cc: kapoorarnav43@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2] iio: buffer: use cached timestamp offset in demux
+Message-ID: <20261128194806.2b855909@jic23-hlaptop>
+In-Reply-To: <tencent_945BB9A3F886BF4E33511C90AD6F89C40809@qq.com>
+References: <20261124163456.76469-1-kapoorarnav43@gmail.com>
+	<tencent_945BB9A3F886BF4E33511C90AD6F89C40809@qq.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,60 +60,59 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026 09:33:14 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+On Wed, 25 Nov 2026 17:16:52 +0800
+liu haojie <2669793217@qq.com> wrote:
 
-> On Wed, Nov 25, 2026 at 02:30:54AM +0500, Shehryar Ahmad wrote:
-> > Fix adis_update_scan_mode() to iterate in scan_index order. The adis
-> > library constructs the SPI transaction in channel array order, while the
-> > IIO core demultiplexes the buffer in scan_index order, causing data to
-> > land in the wrong slots.
-> >=20
-> > Signed-off-by: Shehryar Ahmad <shehryar.amd@gmail.com>
-> > --- =20
->=20
-> You got some tags in the RFC that you ignored...
->=20
-Also needs a fixes tag.  The change to iio_for_each_active_channel is
-safe enough that you can keep the tested-by tags from the RFC I think.
+> When a buffer requests a timestamp, the demux source cursor only
+> accounts for channels copied to that buffer. It can therefore point at
+> trailing active channel data instead of the source timestamp.
+> 
+> The IIO core already computes the timestamp offset for the active scan
+> mask and caches it in scan_timestamp_offset. Use that offset for the demux
+> source location, while keeping the destination offset aligned to the
+> selected buffer layout.
+> 
+> Reproduced on STM32MP157 with the icm20608_iio SPI IIO
+> accelerometer/gyro driver. With only X acceleration and the timestamp
+> selected, the source timestamp belongs at offset 16, while the old demux
+> read from offset 8. An equivalent downstream 5.4.31 fix was tested across
+> 126 channel and timestamp configurations on hardware.
+> 
+> Fixes: 5ada4ea9be16 ("staging:iio: add demux optionally to path from device to buffer")
+> Signed-off-by: liu haojie <2669793217@qq.com>
 
-> - Nuno S=C3=A1
->=20
-> > RFC discussions at [1]. Tested by Radu Sabau, but not carrying tested by
-> > tag, used iio_for_each_active_channel() while RFC patch used
-> > for_each_set_bit().
-> >=20
-> > Link: https://lore.kernel.org/all/20260925110239.59320-1-shehryar.amd@g=
-mail.com/ #[1]
-> > =20
-> > drivers/iio/imu/adis_buffer.c | 8 ++++----
-> >  1 file changed, 4 insertions(+), 4 deletions(-)
-> >=20
-> > diff --git a/drivers/iio/imu/adis_buffer.c b/drivers/iio/imu/adis_buffe=
-r.c
-> > index 501da4eae..17af61c7d 100644
-> > --- a/drivers/iio/imu/adis_buffer.c
-> > +++ b/drivers/iio/imu/adis_buffer.c
-> > @@ -110,10 +110,10 @@ int adis_update_scan_mode(struct iio_dev *indio_d=
-ev,
-> >  		spi_message_add_tail(&adis->xfer[j], &adis->msg);
-> >  	}
-> > =20
-> > -	chan =3D indio_dev->channels;
-> > -	for (i =3D 0; i < indio_dev->num_channels; i++, chan++) {
-> > -		if (!test_bit(chan->scan_index, scan_mask))
-> > -			continue;
-> > +	iio_for_each_active_channel(indio_dev, i) {
-> > +		chan =3D iio_find_channel_from_si(indio_dev, i);
-> > +		if (!chan)
-> > +			return -EINVAL;
-> >  		if (chan->scan_type.storagebits =3D=3D 32)
-> >  			*tx++ =3D cpu_to_be16((chan->address + 2) << 8);
-> >  		*tx++ =3D cpu_to_be16(chan->address << 8);
-> > --=20
-> > 2.56.1
-> >  =20
+Gah. That function has been a fount of bugs for years.
+This indeed looks like yet another one.  These days we would have
+wrapped it in LLM generated tests rather than the clearly inadequate set
+I hit it with at the time.
+
+Applied to the fixes-togreg branch of iio.git.
+Given it's a fairly critical corner, if anyone else has time to looks
+and add to Arnav and my eyes on this one it would be welcome
+
+Thanks,
+
+Jonathan
+
+
+> ---
+>  drivers/iio/industrialio-buffer.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/industrialio-buffer.c b/drivers/iio/industrialio-buffer.c
+> index 42941018..6727f43b 100644
+> --- a/drivers/iio/industrialio-buffer.c
+> +++ b/drivers/iio/industrialio-buffer.c
+> @@ -1115,7 +1115,7 @@ static int iio_buffer_update_demux(struct iio_dev *indio_dev,
+>  
+>  		length = ret;
+>  		out_loc = roundup(out_loc, length);
+> -		in_loc = roundup(in_loc, length);
+> +		in_loc = ACCESS_PRIVATE(indio_dev, scan_timestamp_offset);
+>  		ret = iio_buffer_add_demux(buffer, &p, in_loc, out_loc, length);
+>  		if (ret)
+>  			goto error_clear_mux_table;
 
