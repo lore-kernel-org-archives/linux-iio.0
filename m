@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908884;
-	b=oEm+8mdz68eaTCtksXHG1NXC+eUqcChB4pWxAEzNGcLGILu+BrVLzMz/YM26JcWbqQWK
-	 5muUevTPdK28X/L4YTwjU2GvsZHtRnhecOiqx8QuafAHarlJZPPdujwrbZzAj6yUaPeEw
-	 YMjgWKWpttDKEmGfqtGxwnFmW3fDEwydq3ulESouR+6X+6Q1SFJ7XHqNQ1cbPlpDB6HIC
-	 HwI/kIcjTMQahh0A/5Ikb0sif81MfcyXK/pJumvzSWgBSpejuT6Vj2fmWZJF2Ju3juAqF
-	 3OI+NAAgAiLDFsVmif813B7y/sPMiu8Ns7XVBNPHdD8dPJ9jluFXzFZR3zUxyxrjc/Q==
+	t=1795909016;
+	b=NUS++QBcn7SCdXJGXmjQlMbtGoAXEIeinR1+dji24B7s0eqs2NBb/9yoqnP2Skoi3c85
+	 1OaeGnA6pJVrdxYgv1ONeRol+eT34oZR+ejDIUuFNLKudhJtePvL+S+A/ii95geWYxb/J
+	 Sg2dQN9VKHF6zHA5FRJObGo4iSq8YlAvXj6jBFHA3C0bAFrSPxzPeE4hzea6dHMD3KVbM
+	 9WemXZ4iCEFd4K//fKMIA59LJTdXloQcCse9b6PLVD6H8VOfMezIXbmsVubjz8GWejLXl
+	 +NlrIp0mxVjL2G9WTMtd6cboNSJICXgG0NSOqzyrfMeYzELJssDbB22VJQ3sNsFMc2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795909016;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=n1CojedWwMO8dUV87Sm3sGh5obTX49LizTIRtQk2Ipw=;
-	b=Hlb4PjFyDRwVudVXHZNCXCTeLOYtr2TaF/0aVZAbOBH1fpZdl9K/EknI67PfRV82oiGC
-	 K8kq8L0gHSKnLI9/jkuvh5h9vm2mtUfZjQyNxZURqSHwdSm6MpaxfyyxbeYzm3SXDSrm+
-	 woG7pPUqJ5CEYt+oXXLwKnV8masMDKU2urGwUeOtSzc2rcRm8BZb3XvFRwFjqVmk9BLg5
-	 EK230E0Ubjy/wH+CgtA/hehZvPN7SpHMBRh8R1sUkdoqhgPKPe+eLX0jfx+2su4WHSDUK
-	 p/MbDIzPeB5zTKnWpqAbI7Y7TxVk9bM0NpavDqANU6JH1Kmb8JUeCJmIE/8I2aFy8zg==
+	bh=DUphtIXNSbGkvh9qBJ9qEpdZHvPltXYQFXSAfhhmyJ8=;
+	b=smcDb62Xf4R+KjezPQV2fZ4zg5uXprhjSYtjFkgtJsOd+sWuXi5kM6qXnwh7QDcSxMyM
+	 +lBU1f8t6T518WyvcHiqgS4l3uvJGMSK3blZPhsXDWVdScfcaCE4WWOE2/+QTyir8AwsT
+	 QbODPjFo5oHc8sLpjD+13eqQsZ8YXKoHvxa2ntFRxNmpEXCq8aisJbarT9U5wGKop7sE0
+	 eUkFyUHKsCpLpw3KYicADopq8NTVGxIah3yIqAAydPnL58T876ea1yU+PMDrqBKXpvtZV
+	 z96kvcE+wzpQvtB7Asf1HtnqyA1n+IQ3YfUiJwRYKeRRIf89gihhtZtJTs7GpiG9vDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVf4ucVg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNBlUrJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91523606A31C;
-	Sat, 28 Nov 2026 23:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BFA606A31C;
+	Sat, 28 Nov 2026 23:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVf4ucVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6F91F000C1;
-	Sat, 28 Nov 2026 23:34:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNBlUrJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD0A1F00898;
+	Sat, 28 Nov 2026 23:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795908884;
-	bh=n1CojedWwMO8dUV87Sm3sGh5obTX49LizTIRtQk2Ipw=;
+	s=k20260515; t=1795909015;
+	bh=DUphtIXNSbGkvh9qBJ9qEpdZHvPltXYQFXSAfhhmyJ8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lVf4ucVg2OdX4/fKPjbxWuZeNlhWk/TdszM1EFlYHfLZco9eTSobSSxi68tDZM/mi
-	 QLbc+LImSA9MwCNt5QcyTJSW5KYPDIm1BQUxKk1vSfJS81OWW5eIAedG8HvvRYc1Qz
-	 9RsbEKZ2fLB+a+sUn3xd2YadamSYKJ4ePyNburRd96t9+Y3xj9VErPUs5PKVordgMh
-	 lEeq2xI+ak3DdwhSQQuGVQijipkKskQyzeGUabN5rjukY+4u1PjWQhQ/hG29k/XOqA
-	 8PW8eP9YjmV4+P3gsGxeyvH5tPDMgHqJOTAdKUR42fG9i3mNJMXICkFiSRO20Jwx7X
-	 ATuJXxicrJ4+A==
-Date: Sat, 28 Nov 2026 23:34:36 +0000
+	b=aNBlUrJm0u5j/pwo0y7CzVV0WWVTyrY0PYycl6k1nD7/1hy8rD09dWhmPOSKjq5wV
+	 6f5blgL6qsao1V2cTgeTnwnMS5msgOk1tdUtYnD5L+ABdCjEZaZ8DfzWzb70/IFa4B
+	 ButrFs+/0wFHfFg2nJ5nwPXyqmhCmB91zkgifdiTpkRng+doiBRqdHuTRwrxRYl7nH
+	 CtqPAVWtmkKjFtwYovIvz1OGdVz5Xg5xIlhHN38jGrzwQjxIVMMBj6X4e7Yd0Dhpw8
+	 /Ff25fvAYVGW3ikoMe+YmKjC5mfCtanH6NBdhNZXxfNVv3mo9M3v0gxT0AT+2sBZVc
+	 YHQR5qoZxe2WQ==
+Date: Sat, 28 Nov 2026 23:36:49 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Cc: linux-iio@vger.kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, nicolas.ferre@microchip.com,
- alexandre.belloni@bootlin.com, claudiu.beznea@tuxon.dev,
- giorgitchankvetadze1997@gmail.com, amin.gattout@gmail.com,
- antoniu.miclaus@analog.com, gregkh@linuxfoundation.org, mripard@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 8/8] iio: adc: at91_adc: convert to device-managed
- resources
-Message-ID: <20261128233436.56106280@jic23-hlaptop>
-In-Reply-To: <20261123070101.53868-9-abdelnasserhussein11@gmail.com>
-References: <20261123070101.53868-1-abdelnasserhussein11@gmail.com>
-	<20261123070101.53868-9-abdelnasserhussein11@gmail.com>
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: linux-iio@vger.kernel.org, Andreas Kemnade <andreas@kemnade.info>, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] iio: adc: twl6030-gpadc: use
+ devm_add_action_or_reset() to disable IRQ
+Message-ID: <20261128233649.74d80578@jic23-hlaptop>
+In-Reply-To: <20261123035331.1871875-2-fuwh1120@163.com>
+References: <20261123035331.1871875-1-fuwh1120@163.com>
+	<20261123035331.1871875-2-fuwh1120@163.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,51 +66,78 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 23 Nov 2026 09:01:01 +0200
-Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:
+On Mon, 23 Nov 2026 11:53:29 +0800
+Wanhui Fu <fuwh1120@163.com> wrote:
 
-> Convert the driver to device-managed APIs so that all resources are
-> freed automatically on probe failure and on driver detach:
->   - allocate and register the IIO triggers directly in at91_adc_probe()
->   with devm_iio_trigger_alloc() and devm_iio_trigger_register(),
->   dropping at91_adc_allocate_trigger(), at91_adc_trigger_init() and
->   at91_adc_trigger_remove() along with their manual rollback paths.
->   The st->trig array is no longer needed and is removed as well, since
->   the triggers are now owned by devres
->   - set up the triggered buffer with devm_iio_triggered_buffer_setup()
->   directly in at91_adc_probe(), dropping at91_adc_buffer_init() and
->   at91_adc_buffer_remove()
->   - allocate the touchscreen input device with
->   devm_input_allocate_device(), dropping at91_ts_unregister() and the
->   manual input_free_device() error path in at91_ts_register()
->   - register the IIO device with devm_iio_device_register()
-
-This is too much information given we can just look at the patch.
-Something that calls out the main topic then anything unusual.
-
-Convert the driver to device-managed APIs so that all resources are
-freed automatically on probe failure or driver detach.
-
-Includes dropping redundant error messages and helpers.
-The triggers are now only directly referred to in probe() so drop the
-pointers from struct at91_adc_state.
-
+> Register twl6030_gpadc_disable_irq() via devm_add_action_or_reset()
+> and remove the manual call from twl6030_gpadc_remove().
 > 
-> Redundant allocation error messages ("Failed to allocate TS device!" and
-> "Couldn't setup the triggers.") are dropped, and at91_ts_register() now
-> uses dev_err_probe() to report its remaining error.  Errors from
-> devm_iio_trigger_register() are reported with dev_err_probe() as well.
-> 
-> at91_adc_probe() no longer needs any error unwinding labels and
-> at91_adc_remove() is removed together with the platform driver's
-> .remove callback.
-> 
-> Suggested-by: Jonathan Cameron <jic23@kernel.org>
-> Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
+> Modify twl6030_gpadc_enable_irq() and twl6030_gpadc_disable_irq() to
+> not take a mask argument, since the mask is always the same.
 
-Code looks fine to me but this is the sort of thing where Sashiko
-really comes into its own wrt to catching corner cases humans miss.
+This doesn't state anywhere what is being fixed.
+I want to see details on the cause and impact of the bug.
 
 Jonathan
 
+> 
+> Fixes: 1696f36482e7 ("iio: twl6030-gpadc: TWL6030, TWL6032 GPADC driver")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> ---
+>  drivers/iio/adc/twl6030-gpadc.c | 14 ++++++++++----
+>  1 file changed, 10 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/twl6030-gpadc.c b/drivers/iio/adc/twl6030-gpadc.c
+> index e7fd371b3404..786059cf7513 100644
+> --- a/drivers/iio/adc/twl6030-gpadc.c
+> +++ b/drivers/iio/adc/twl6030-gpadc.c
+> @@ -360,8 +360,9 @@ static inline int twl6030_gpadc_read(u8 reg, u8 *val)
+>  	return twl_i2c_read(TWL6030_MODULE_GPADC, val, reg, 2);
+>  }
+>  
+> -static int twl6030_gpadc_enable_irq(u8 mask)
+> +static int twl6030_gpadc_enable_irq(void)
+>  {
+> +	u8 mask = TWL6030_GPADC_RT_SW1_EOC_MASK;
+>  	int ret;
+>  
+>  	ret = twl6030_interrupt_unmask(mask, REG_INT_MSK_LINE_B);
+> @@ -373,8 +374,10 @@ static int twl6030_gpadc_enable_irq(u8 mask)
+>  	return ret;
+>  }
+>  
+> -static void twl6030_gpadc_disable_irq(u8 mask)
+> +static void twl6030_gpadc_disable_irq(void *data)
+>  {
+> +	u8 mask = TWL6030_GPADC_RT_SW1_EOC_MASK;
+> +
+>  	twl6030_interrupt_mask(mask, REG_INT_MSK_LINE_B);
+>  	twl6030_interrupt_mask(mask, REG_INT_MSK_STS_B);
+>  }
+> @@ -921,12 +924,16 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		return ret;
+>  
+> -	ret = twl6030_gpadc_enable_irq(TWL6030_GPADC_RT_SW1_EOC_MASK);
+> +	ret = twl6030_gpadc_enable_irq();
+>  	if (ret < 0) {
+>  		dev_err(dev, "failed to enable GPADC interrupt\n");
+>  		return ret;
+>  	}
+>  
+> +	ret = devm_add_action_or_reset(dev, twl6030_gpadc_disable_irq, NULL);
+> +	if (ret)
+> +		return ret;
+> +
+>  	ret = twl_i2c_write_u8(TWL6030_MODULE_ID1, TWL6030_GPADCS,
+>  					TWL6030_REG_TOGGLE1);
+>  	if (ret < 0) {
+> @@ -967,7 +974,6 @@ static void twl6030_gpadc_remove(struct platform_device *pdev)
+>  {
+>  	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
+>  
+> -	twl6030_gpadc_disable_irq(TWL6030_GPADC_RT_SW1_EOC_MASK);
+>  	iio_device_unregister(indio_dev);
+>  }
+>  
 
