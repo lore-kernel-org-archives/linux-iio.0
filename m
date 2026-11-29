@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986469;
-	b=ssNhljrZXjbBGcy2ujT/ejFG2hoU/9eK9qlgiTzz0U3UMzmZuH+EvmT6z1Ejj8bb2/hY
-	 q/f/Lay48kngJDvSppbV4GOlxpDybrkj8s1NxMSONrm8rpENEu2MZieLrzcOkfx3c9saf
-	 Z86Y7xb02fCOgmv/VXd6G1Dne7U1BwZZPP9py9QHrpEDe1cBTlztuJ9TomWQFCepATCCz
-	 +oNQ41AiHMZObnRC9VF1/efiUDltHQqKAOwUM1I6ac95z6i6I3EeaUCsRxR2axgpdJ4du
-	 JpZAHoDouB5T7NukN0GUmlicHxHigMHOHSKo09sVZHJUjStdFdnZbqDYI92L9FoMRlw==
+	t=1795986470;
+	b=Jba8btIcAlD8Nx2OkccMLl/ew/4UfO2J7VBH+wnKul8WX8GOs2KECgbOK9qoGY4ZY31T
+	 Jm/F0vSFora+06tx5BdUqHrAie+JTAm9uJN1XpiKK8aZPfoP/2gfGUaNQyCJ4F8JGRrWQ
+	 OzJjcvWMxK7yy+iGsZAVBYmERVaNYqmm1Wq3Rndq0McVyfz8unUOzHdYlhcv5LPT8Hv5S
+	 ZW9CwNHUjXb7tYvZG2bHCfGByAo60qD0OuDaHDfIz9x2cxxeXoftSFWyoiMV2bjF56cSi
+	 yw+7kaznNmAmu3lcwPNZIZrhp0x2a0jivWV14KxUvIQC0EqHgOFrNcdZppTskc3DB3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986470;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fX2UK9Uq5GfYI1MRykwe0hY58pvpH+Yoz3hPwfvlTBI=;
-	b=1nvkW5mFJtqviH9oISRXQNBZCjPwmH5KWxij7GmTEGMNtR1iuxFabUegnLM3NU0fNuhi
-	 xpKKWWSXJELytVBixO+rXraitiyjZJuDMxtGdvHHMBTEcqfmH6TWWLdQUV7ZFf2Fl3I4V
-	 JB+Z0uQYEcqIzMGAQMWy5PxUgSRMmE72v5Q8lzqJlPN2THem8SU+45HYaWyDmN58jpcf3
-	 7YCwt+ZBrWsynewMAuZBaE58jLzI5omhgDN64GDQCi8BrGJLNTKhte1HFIDKjbbnWZ+lu
-	 wQydm8Ji1MAh0T20sQR9wpVuoiTtPUwzKDtbiYCq750cjF/w3Im1NFrJbGcJ5DX/FRQ==
+	bh=9wLCCjJxedLS6hpQoysACG0yzdnMb1EIiVpLoL9TJAA=;
+	b=Cn2bVCdRcAfuOqanf5zdtiGpat6LZu1mDzzYBYZPcHfH08LdpVvF8x68FTfHsb4VQfwh
+	 qeT6ZvabjCqZ19oA5sK9SPpP42smALhn/NVGmlKSMQ26y1tDpNL5/BhrJkkcSuCUgcT6G
+	 4XkyAqa9pz+iIl2t1jNx3BQBP7ayAKr/2N373TeNNdEh6U4S/HpWhw039rai3XlSAv0ir
+	 pLmX0wfr8iuDhbGP9dG5FgBFJ37823aJ/O0ffJ8oTstYjLeySbqSI5BY8bKqgqGx6dQ1x
+	 gulrXN+xmfN1zgFJu3h3+xt/BiQ9lVu6U6ZKQjcTHai6+vrt+j2DB7ejhZ6rO6ToAHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozoMKgVi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRj+9MP9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE185606A332
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EBD606A32C;
+	Sun, 29 Nov 2026 21:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozoMKgVi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC771F000C1;
-	Sun, 29 Nov 2026 21:07:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRj+9MP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A0A1F0092F;
+	Sun, 29 Nov 2026 21:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986469;
-	bh=fX2UK9Uq5GfYI1MRykwe0hY58pvpH+Yoz3hPwfvlTBI=;
+	s=k20260515; t=1795986470;
+	bh=9wLCCjJxedLS6hpQoysACG0yzdnMb1EIiVpLoL9TJAA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ozoMKgViqgeZhTePoSnWp9wTELBCvY7BxCEQDqjj1SrW4vBN0HhpCaQfFItzPF5LZ
-	 1zyzVlqFkJ0YlCqfeql8/c0QKMnlUWJlFhz/FScjP7gqmHHCTjS+WaTdPFLsmpkBSY
-	 clWu4k0Ujvz5bIRMk3uSY8ewmyXocAM57vnVzCoPxsmezDC0TDpRC2+8MZEcMTXZI6
-	 VYtTmOKWBv/60EiGJurRwYC8GI1yF3tIwLcYFfUhI7k1qb3lkx1SMmGpz42fSSaOcs
-	 XxGWAXyskOxIqiPX+x2zZndbvK5syYW8Ma2qNNDnATBb8r8jpBfv8H1CehY9gde8yB
-	 CVQh28HQrRV3w==
+	b=cRj+9MP9ykDstBCCP8s2+CdwNaLpizov5owve73n+H/JfPVUEuH4EpXTQucRgDLXJ
+	 rgkB9ad1lRwkiav19lvOsOduCAq0qR1ezUye5Zlse85JMJYU+kokfDo7+PRFzhHuX/
+	 GXQJVh1X53ND11Svu8iiXou6EqUHRK0s3ygEEjylIPRdrEWyIj5u+C/lh6ZZv+jU+M
+	 T0jaU2ASBSEf2i7uwejIucw7MkjCqLtQHnOZqwPJKxVudStcWmHnU2BTmXE5xkj/nQ
+	 0MNwgQ+ZFRQs7cP9SoMAFYbFtq8Tz5LxbSn+YXSWfvICPPi2lvoBcAJJdPxccebuJj
+	 A/fyIyjkjZxzg==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:30 +0000
-Subject: [PATCH 19/25] iio: accel: mxc4005: claim direct mode for raw reads
+Date: Sun, 29 Nov 2026 21:06:31 +0000
+Subject: [PATCH 20/25] iio: accel: stk8ba50: claim direct mode for raw
+ reads
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-19-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-20-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -81,23 +82,24 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>, 
  Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org, 
  linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1729;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2309;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=IURCAxQYMCybKz/ilMtmT9rUj0PbBxuRtMIClkTrcs0=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPbZ+I4SEhKom/Qc6RElo0mBIn0B/GeXNf5u
- lfxZ70rrxmJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiNT0D/9x00aZ9rDH/KR7cLT86Ky4blnYfBtZYxazhNjI2I5Lp2g
- UCJvg4c0cpHKwlF2SaU+WkQWI7dv96qL9J4peA1wHgq6CRXcAtDmj8GZd5fzaUUaNcA6vPaQem9
- KFCsMojrxuQBZGrKFs56uvCH9mq8AN+ASG35S/NKQZqAB+K1iD/yNNVYh8QhYDzX2MxTXXZlXag
- G49TtzxryrdzUt6njHQrSR2HNsuoHAMiSnaKXGgRGcSnuU2rBJNhaS5YFyLUwql6ra8Rt6D5+80
- k/3SZbyNaICdA39m/ngXPPUl7v8H1IadwvLE7IPWXR+08DXOC5KI+rhStGIzPlXyfy+nhlcN+5h
- GDUhBWXvUcsn/PFprpQ6Dh93QtOKAkKaZ4+USoc3NgU5nL3egmSwrJFQ6B1F0RS4FmYK1Tw6cHc
- kKFKTgUR2fe27yVoODAsvKij8XrH6OZeJqN+FNU9CFpHSzCAIh8isfFd6EPIrantpOvmXNu+UU5
- 3fsy8ggrpojC5IJV24QsttgIbJnTolzmSleIPjLJcNUAH6rKEjUSRPa8VpGhCZlzoD5lbgMpWhk
- xlRbjN5PfeB3UKlLFOfSUYbgOeFX/nz0upjFYw8N0faH2TkNCdENUxm+hxWUx71pm/kSaawo9QK
- EoIlLsGIPWzyNMTtwIaOTuP/1dXHQtDlGyZyWmQ==
+ bh=GTKGMmwUJG2+/eDNZEsaOxMx4gcswkoS4j/MWiu30rA=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPbvYbo5bkgWAOm6V+ndG56y+Ne0tvmqmTEO
+ BWIfXFZ5DuJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiJBbEACpMyrk8tiFTwIkjt7tZQQ5kRRkLawq/LAmCeTX8oV61+K
+ xTdpdmS8XsOO+S3oJ+1zMT6Dt8M5/amdqcrFxNSR5kpEe2+xmBnoxQ4ZPXsh9BwoIpS2fP8duUL
+ Rul8rbVfJbAPmwPrE8CCandOuh/HW1lCNxqDcCZ5EdGQ5Gx4d4hOOhh5qNj/iGCVK97KJgTRLfv
+ FKUJwC93ptHZZVuq+Mn5MEgQM2d+de4ySSkyQfx7JDjuVGctVKMvA8B9SvfF/rO525/jdY3ZAvm
+ uiaTeBDtP8QhFpJSrYyDyEwHhs2ZPg0q3wMxnLq6p0fTNWsEro3IOLZaxiZbT65bYh5YwC2PYKQ
+ G5DqwFYfEr7j+JdzTNhSVSbyKZQjiHa6i1SL5FT88yvHVEAjXG+8QyonJz4f6nLXUZO1RF1T65m
+ 7jDUBfWx7mI1XTdXkuFtuNdJ5VQmAE0l5nRu4I7J4Vjurzjc72cvzhDBYpWNQFN1rbMmVX58DX5
+ M9zXdfSXi+g2SLsQiVdBgUnBM24b7UGnYS4DsIz7naP5Fn2QBp4/SqJ6ECA5JKkCMzN5Gluhcr7
+ iCJBrnTpPCE/UFXvpWo2loaDxFJwABgfovOCBVgzuX3GWcGPfvEK4u8CgLqzMVWWkAk/eeKt166
+ 5dGUHgeeBdMNxRF3VXIDRPjuLhxPnyRL5TjVQAg==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
@@ -108,50 +110,68 @@ buffer is in use, but nothing stops the buffer being enabled straight
 after that check, whilst the read is still in progress.
 
 Use IIO_DEV_ACQUIRE_DIRECT_MODE() instead, which holds the device in
-direct mode until the read is complete.
+direct mode until the read is complete. Use guard() for the mutex at the
+same time, as that avoids having to add explicit releases of direct mode
+alongside the explicit unlocks on each of the exit paths.
 
-Not marked as a fix whilst clearly not behaving as intended it is
-not immediately obvious why direct mode must be held.  The two
-read paths both do bulk register reads but there seems to be no
-stateful activity involved.
-
+Fixes: db6a19b8251f ("iio: accel: Add trigger support for STK8BA50")
+Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- drivers/iio/accel/mxc4005.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Found during preparation of a large LLM assisted rework. Expect to
+see much more general cleanup in that series.
+---
+ drivers/iio/accel/stk8ba50.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/iio/accel/mxc4005.c b/drivers/iio/accel/mxc4005.c
-index 2d4d09377397..995aa62eb397 100644
---- a/drivers/iio/accel/mxc4005.c
-+++ b/drivers/iio/accel/mxc4005.c
-@@ -5,6 +5,7 @@
-  * Copyright (c) 2014, Intel Corporation.
-  */
+diff --git a/drivers/iio/accel/stk8ba50.c b/drivers/iio/accel/stk8ba50.c
+index 2ae9a97524cc..064b7767729a 100644
+--- a/drivers/iio/accel/stk8ba50.c
++++ b/drivers/iio/accel/stk8ba50.c
+@@ -9,6 +9,7 @@
  
+ #include <linux/array_size.h>
+ #include <linux/bitops.h>
 +#include <linux/cleanup.h>
- #include <linux/delay.h>
- #include <linux/module.h>
+ #include <linux/dev_printk.h>
+ #include <linux/errno.h>
  #include <linux/i2c.h>
-@@ -228,8 +229,9 @@ static int mxc4005_read_raw(struct iio_dev *indio_dev,
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		switch (chan->type) {
--		case IIO_ACCEL:
--			if (iio_buffer_enabled(indio_dev))
-+		case IIO_ACCEL: {
-+			IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-+			if (IIO_DEV_ACQUIRE_FAILED(claim))
- 				return -EBUSY;
+@@ -218,26 +219,27 @@ static int stk8ba50_read_raw(struct iio_dev *indio_dev,
+ 	int ret;
  
- 			ret = mxc4005_read_axis(data, chan->address);
-@@ -238,6 +240,7 @@ static int mxc4005_read_raw(struct iio_dev *indio_dev,
- 			*val = sign_extend32(ret >> chan->scan_type.shift,
- 					     chan->scan_type.realbits - 1);
- 			return IIO_VAL_INT;
-+		}
- 		default:
+ 	switch (mask) {
+-	case IIO_CHAN_INFO_RAW:
+-		if (iio_buffer_enabled(indio_dev))
++	case IIO_CHAN_INFO_RAW: {
++		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++		if (IIO_DEV_ACQUIRE_FAILED(claim))
+ 			return -EBUSY;
+-		mutex_lock(&data->lock);
++
++		guard(mutex)(&data->lock);
++
+ 		ret = stk8ba50_set_power(data, STK8BA50_MODE_NORMAL);
+-		if (ret < 0) {
+-			mutex_unlock(&data->lock);
++		if (ret < 0)
+ 			return -EINVAL;
+-		}
++
+ 		ret = stk8ba50_read_accel(data, chan->address);
+ 		if (ret < 0) {
+ 			stk8ba50_set_power(data, STK8BA50_MODE_SUSPEND);
+-			mutex_unlock(&data->lock);
  			return -EINVAL;
  		}
+ 		*val = sign_extend32(ret >> chan->scan_type.shift,
+ 				     chan->scan_type.realbits - 1);
+ 		stk8ba50_set_power(data, STK8BA50_MODE_SUSPEND);
+-		mutex_unlock(&data->lock);
+ 		return IIO_VAL_INT;
++	}
+ 	case IIO_CHAN_INFO_SCALE:
+ 		*val = 0;
+ 		*val2 = stk8ba50_scale_table[data->range].scale_val;
 
 -- 
 2.56.1
