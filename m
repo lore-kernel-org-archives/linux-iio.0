@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980823;
-	b=4P8ByOyZVAwB0AmH6fluTCBT3uh/7IReAkGUg2Kxx+V0zFluwEsC8ZZ39CC+dApqemcN
-	 JSSIQinxVcqzH+ffi/PDmQuCnSqkiyX4rc2vNXMHNh6oE4y2ALUZoLMUrj0ZOFiZQjOmT
-	 DQbZ+PYayIgY1a944p+upQrU9VGYaeldtX6QEizglyWr0BSxR/MvgK3eIcMlVlEv311fS
-	 hc9N1blKjCZN28FSOO+TyPTRneXr59c0WwekjhiPdmhmPyv3nDzsAOrUMUd4D7Rks/piU
-	 7Oipw1Y1J25L3aU6pWA1O5AKQo8sLj792mqgXaMplmmjer20qU0kXUFuzpz/HihWBSA==
+	t=1795980826;
+	b=q0ruXidJvD6h+semlNOkwcEJNy4cSJkyJXEdl3FGF8PzlsNcMhCsRZ1ps9VhUwvPl8YG
+	 0jN9TwAyM0HcbLzgwDnKl68TKFfHvLfCYR6iTil6raAu5Ofprcc6QDrC52UxZjYPoNppr
+	 b925GzvdGL+J+GGfdN0r1OP2IFulZbA5FahvwnjGWzD4MCSFm+/sqkeettSQKE1sToiD7
+	 3aOyhGfRqIdCZTb+j3mHURmWYKu2j3yfCvLiUYwsETBZQl6yLt5HxaLGoMAAIysBAI5pa
+	 Gp5llb0lnzj0K/4buCBmvd0QOL0XaJ0kkFxta8AfGYHTq2HJKr7WeCCSNb2+PjeksRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980823;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6GF2CkmL4qExdNe/f3P/JghK6nSR5bwiUpIvJOdJy7o=;
-	b=EOiX6kMjnzajr66VpLWDCouZcMA618kwWGeQ/MuGgJhhmfKf1tee9uIkTq68vs37e1Hv
-	 SE+oJiqfVKJ7aghLTywXortg3Hmo2/6QWiHYylOAq2bcMuu0Qoxs5yi7v3Q5b9l9lCkvt
-	 hy5O1WYmAvfi9DFzXyLFTXbuJYWxPIuc9YWw9/cxf3y1Iij3ffWUrDOmBG+aMoSb8Af7F
-	 4RoBgOrCgoilGL6OWt424DKlLKivuliWSBXfOskMBddKuRl7HIfAJQREnZTwZC2u/iZqH
-	 6M1DOBimmDOAnoiiuWT/xdTf1W922fFXqOP2MaiJ/eb/31fufVtfJzm873KUaktF77A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980826;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7HmBGLRZNSpGZ2WAgnTuGnOtLmgRfEd7LBNE8TPQEfY=;
+	b=dH1yYeh6yk98IIw2BLnFCzPeKIY7PMPKiYX/JiM8QwvMuwj6ddAgtONYtIOh/JdN0tbx
+	 knyHbrEg2nJXeSSgihqxt23/GCysVrtaPSuO0L+J7Z80vZAX9A+jejlvWm4sFETx5UPKY
+	 xgDP+vVsD+R7YS4zojZjwzFO7NsFdOgBDBVy5AmemYHJvyLiXpyUt5XlIS6pD+NxIx9oT
+	 A5oNmvWOpYySas+JLnW8Vuhx1kTOjeuj4YG9pmqcKmpHlAXPxdLQuo4AAhD6ltlOIlLDn
+	 5w2y6jUCXuTuFnJxS8EGw8EwVli9K6IpKfhmjT/G+J4JF3vZxGPqqMa6i8oLdMj2JNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYFdqqCE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqSMkWjh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD222606A32C;
-	Sun, 29 Nov 2026 19:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D166606A33E;
+	Sun, 29 Nov 2026 19:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYFdqqCE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8E01F00896;
-	Sun, 29 Nov 2026 19:33:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqSMkWjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036811F000C1;
+	Sun, 29 Nov 2026 19:33:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795980823;
-	bh=6GF2CkmL4qExdNe/f3P/JghK6nSR5bwiUpIvJOdJy7o=;
-	h=From:Subject:Date:To:Cc;
-	b=fYFdqqCEuKvSDxsPj2nAfz+DGqcV9zxpLQV4LJyVf0+x4+KceMlX3ZNyetscpOywq
-	 B8DOyyq6Q2K89vqYH2QFeyC1tCzsFF88gSaLw8U2Vfwr1A280rzW0iE4W731Cb+gTX
-	 jQ/FauuQ9BpqD7upFs5ibULggQjH5UC8/0mz+e9+sqZELiHeY0RQ2uxSqj3ocuXrDq
-	 zpBk0lUl068w7sGu5BmXgupJlyxeHgxf+Z4YV5fEMk/rvlaAFBP3lJOGUh1M9n0GJ4
-	 noSnSXNnGf63YANienhIDBB4wJfma/qjlUimGmfbI4UIz/lQrSgSRoF0HJhMqzpzuS
-	 k+/9vK0XCVTGw==
+	s=k20260515; t=1795980826;
+	bh=7HmBGLRZNSpGZ2WAgnTuGnOtLmgRfEd7LBNE8TPQEfY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=VqSMkWjhDPOylMt4OqXguOjExVX4GCll5IiR+sSXm6EYV9mWU4OYjDlm2RTTLyDin
+	 D8BOoJnERM3UO1LeAUOEIm0CX0VOkSsREgFLIoW8SyVI1WnsTM5vGTfS0qMhBsjmjy
+	 qcenbEDIJ3nOnyQ3hNARaWn2s9GhgU0qeuA74xNWo6/GVjIFtSVU0ohJJWlbpVoFvc
+	 rTc+haoOKmstXvBf4w6aOCFfwbC0RJRtsXbeUzqoR5Zg9+SeatohSD1ac3G9tZgve0
+	 K8U9BQBlQiyezqjtlj9ZBXW376JhCGNEux27YBo/o6hThjSK6NWaWszhFdKvy4a184
+	 Msn9q32bvUyyg==
 From: Joshua Crofts <crofts@kernel.org>
-Subject: [PATCH v2 0/2] iio: gyro: header cleanups
-Date: Sun, 29 Nov 2026 20:33:35 +0100
-Message-Id: <20261129-gyro-kernel-header-removal-v2-0-f5e25f2b64c4@kernel.org>
+Date: Sun, 29 Nov 2026 20:33:36 +0100
+Subject: [PATCH v2 1/2] iio: gyro: adis16080: apply iwyu principle
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,11 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTQ6CMBCG4auQWTumLekArryHYcHPCI1IzdQ0E
- sLdrRi3Lt8vk2dWCCyOA5yyFYSjC87PKcwhg25s5oHR9anBKENaG4XDIh5vLDNPOHLTs6Dw3cd
- mwoKLjsuWFFmCBDyEr+6145c69ejC08uy/4r6s/5Y+4+NGhVWVLU5E5V9bs/fu6OXAept2969L
- 464xQAAAA==
-X-Change-ID: 20261120-gyro-kernel-header-removal-7e7ce8b60656
+Message-Id: <20261129-gyro-kernel-header-removal-v2-1-f5e25f2b64c4@kernel.org>
+References: <20261129-gyro-kernel-header-removal-v2-0-f5e25f2b64c4@kernel.org>
+In-Reply-To: <20261129-gyro-kernel-header-removal-v2-0-f5e25f2b64c4@kernel.org>
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Michael Hennerich <Michael.Hennerich@analog.com>, 
  Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
@@ -68,36 +65,53 @@ To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
 Cc: linux@analog.com, linux-iio@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795980820; l=788;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795980820; l=1137;
  i=crofts@kernel.org; s=20261015; h=from:subject:message-id;
- bh=v8ZjlgZLs9hRmh1OKX7TQsOf6TyJVJ6J9I4CHWc+P4k=;
- b=XYs9bAKMwiK8YoK/YeGeOV7m3UID7NQiRWRoZxfTrHmhnnVjk2QzcLyr6vNavka8uokdg3LME
- RW8B7iqevpnB18Rn54EFSaEmsYjEsX+EkzmeMyZ1W+8cvzxT3Lc/2lk
+ bh=VwJ5zOcJUoN5AR6XiBrvwv3APcwTHLQhVsGBhCKHW+4=;
+ b=O8T9zm9dYQQZLdMUAUWp0QUeZRIscMbeo/yE0GkX1k2hWemFic/VaOCCohof3KcagnQ/reb/G
+ B/pwrTbEzpIBR7OstcaU7IckHwXLCKpgwBReCt2e7+y+YOOTJ+LbY7Y
 X-Developer-Key: i=crofts@kernel.org; a=ed25519;
  pk=RTDOoVwgeL4oFdASj9U+cxJuIjXuXk73zkjnGOJKbEo=
 
-Remove any kernel.h occurences in gyro/ and update the headers in
-accordance with IWYU (at least loosely).
+Remove the catch all kernel.h header and add/remove the remaining
+headers in accordance with the IWYU principle.
 
 Signed-off-by: Joshua Crofts <crofts@kernel.org>
 ---
-Changes in v2:
-- Address Sashiko review: a few missing and unused includes.
-- Link to v1: https://lore.kernel.org/r/20261125-gyro-kernel-header-removal-v1-0-969b3e668d35@kernel.org
-
----
-Joshua Crofts (2):
-      iio: gyro: adis16080: apply iwyu principle
-      iio: gyro: adis16136: apply iwyu principle
-
  drivers/iio/gyro/adis16080.c | 13 ++++++++-----
- drivers/iio/gyro/adis16136.c | 12 +++++++++---
- 2 files changed, 17 insertions(+), 8 deletions(-)
----
-base-commit: a6d01d696125566b722cde7293fb1735b7866be1
-change-id: 20261120-gyro-kernel-header-removal-7e7ce8b60656
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Best regards,
+diff --git a/drivers/iio/gyro/adis16080.c b/drivers/iio/gyro/adis16080.c
+index 27e6f28c69d5..cb75a5b6d342 100644
+--- a/drivers/iio/gyro/adis16080.c
++++ b/drivers/iio/gyro/adis16080.c
+@@ -4,17 +4,20 @@
+  *
+  * Copyright 2010 Analog Devices Inc.
+  */
+-#include <linux/delay.h>
++
++#include <linux/array_size.h>
++#include <linux/bitops.h>
+ #include <linux/device.h>
+-#include <linux/kernel.h>
++#include <linux/errno.h>
++#include <linux/math.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+-#include <linux/slab.h>
+ #include <linux/spi/spi.h>
+-#include <linux/sysfs.h>
++#include <linux/types.h>
++
++#include <asm/byteorder.h>
+ 
+ #include <linux/iio/iio.h>
+-#include <linux/iio/sysfs.h>
+ 
+ #define ADIS16080_DIN_GYRO   (0 << 10) /* Gyroscope output */
+ #define ADIS16080_DIN_TEMP   (1 << 10) /* Temperature output */
+
 -- 
-Joshua Crofts
+2.56.0
 
