@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986463;
-	b=E99GPfl9MI0nWgMznIuolmmKMvvHXE8E5G4nW9RIe54hMeFHNyzwp7zot/a5xXC6GBEP
-	 bMPUcVChmqIq85IkB82468ZtqQhudIP0l9RMfCTIrlk+KjDV8nXHzjwg+hNwdiRWhBKZv
-	 JlqyE19k/xYiaW8YJXH46TmvrYlfivaLX/40S4A3ttzuov8XIAb9SBIwZQ9pNZXLnHlhd
-	 aO5/LH5/tyBGqOIOg3NnLqXbye64arla3QhEzQeKOaCDXXtaVbnLd5BwjyoKSiQD4LQSf
-	 y0hOooRVxSuor2a5ZneahTgQH2D/0f+Q+4NpCfCNtETkJj96qrYqVm7xJ+Os63psGiA==
+	t=1795986464;
+	b=ItuS5iHv7lkZ6rZ4G49uuFZljVgH2dckkaI/s9dkFvQgqM5BDpTLVwuF+ZtIaXqbtW+t
+	 vTJ1Wmo+4mvVR/ahZjSYWkMlBh08ZQ5IL9FSPf1D+QcZcojkAMwtR83sw0pnXqdxnP61R
+	 F2DVnmeT2cNuuvvXWifMo0XSRQv8o0AZfeSw5QBodV5nqa7bIXeDaApqQEaION8IkUYrU
+	 FqedEAtQN3SGlMKExgrtzjOkpqVviy2Ze+EhGY6nrAPfAOh+5C0oMiAqrMFUciwLIzD7s
+	 tMKpNevzvFb0PdqqXSD8bjHDg1jHvo6PXBrkdFHRp8YKt2LQLH9VgBzUPiNAh6/TjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986464;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=H2QuznYjxCwjwcPiv08Fms9V9dFOkb9PCKkong++hpw=;
-	b=hyvPz4nQ6QlPvMuKeqkCFGGSSahMx3KHRhkzuzXG3UcAWnz5gPKQLyL/wcId3sHEwGoC
-	 iJkActZ0V9Gw6CzAaCVMFvQrOWz941C4pebP2DpRCL3KSuDzpA9Nkg1kFL/olnZo4WheQ
-	 ZYcLOm+/XlHk6KzrWmfQIAWETk8fy4ichjKD0fL7mKWszM11Jx2EWmFuzLRpt/3jtFGKz
-	 B2ruwZR/a6qLGLygToMtXsiUU/jMowBkMX61MvNPdTsvLoz12VxKWYX+WkZDBYlwGAEVS
-	 O92zb6YsY20jn0odGRSZOpUtQun6YTgWLnpdiSgPlfH0s7wCFxve1YdIJapnM5VrOoQ==
+	bh=tDMtcFnACMcaA8nCCyf4atqQhRw/OLZO7pdZ7pcb+zM=;
+	b=p3S09IQDfsq+1ALIGYpljBvtHMgqLjK9AGA5IFoBBTCPQs8MkcRDIu8EfjIlI7Arm1qO
+	 EkMQPmiRXoZqOoIIdz1auAHqEg++1HEUGWDM1ctYv3hOznof9IRntzjxonFcgYUXQm7XZ
+	 4eBNnlLigKRDx8+r7MAnbtFOBxiMkb+zLJjoKsV9ABePW0w6FF5nm8Rg5ntY7WzLJs5DB
+	 na0G/iW3Gcr8YFUwTNCIyZ1k9sotLETkgLIwLiWUurqIaIQXcq7pMyZXOO5tqa39bRFG/
+	 3Il4AoSP/FQHZ2AiIYVa3yQJYRUrIoEu5dmuDG/tac2VMLqkY/FzUP+iunQnVgrI2Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrD3V6zq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ape8j5kk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD7A606A31C
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA5A606A31C;
+	Sun, 29 Nov 2026 21:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrD3V6zq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6D11F00923;
-	Sun, 29 Nov 2026 21:07:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ape8j5kk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1747F1F00924;
+	Sun, 29 Nov 2026 21:07:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986462;
-	bh=H2QuznYjxCwjwcPiv08Fms9V9dFOkb9PCKkong++hpw=;
+	s=k20260515; t=1795986463;
+	bh=tDMtcFnACMcaA8nCCyf4atqQhRw/OLZO7pdZ7pcb+zM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CrD3V6zqJs3bwR371ODtmBrM8AcqLyJy7lpZkAEL4ZH94GHmnr7T0rdi3W7d41k78
-	 idxZj0lWs+Dg4vUdea3a1gLJVlqTUkdD/VDCsAsE/Tq25NRqMe2Kyd1DDwQlBScP7I
-	 4sghwi0jnjFaFNNOM7zrUoB7Qy6TAXUXaXNo/2oao5TbQfLmsIVMm3/im1v6HUuDHT
-	 3aFcuugg4kiZmA257GFp5p2RtFcQReCk70QnMEoZZXDsyv7nbDTqdez9h1CrFufOcQ
-	 uH4PSTXUtEfb92gSsh+92sEBRvKjjx1Fw30a4b2Xd8IWiDJLXGQjV9URzxvRSuccvP
-	 5WyFEY4zCdbLw==
+	b=ape8j5kkJijIqf5pglcgVoEaIeKeunezxOWuN+GDOrGxKNoujHt/5dXcySo7Jy7vu
+	 aUdTjKgYaQQzDCv9rsigcOzp3jr5/kDM3XUa3HOgO7SD84C2fx3fGL9uSGxEXVoDlD
+	 4ELcrpkrHyw8dj4u36P2+gm6Q0Fvj3MVEfIm5YXCRZ9pEq+Xo65WXhDs02//AK8+eC
+	 EF8j6hYf8b5CGOVEk3Z/hkUl6YqZFrePg2nwDqOdTsmiXCU34915dB6lHaxiqegj1P
+	 YD8ZoB/kAGh39oOyFEZD/5vUkVcLNYHWSZlg9DYJTLXjIM9B7dwyE8nhaavZdEEdw2
+	 HYHdBvqLyafBQ==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:24 +0000
-Subject: [PATCH 13/25] iio: magnetometer: als31300: print the regmap error
- code on read failure
+Date: Sun, 29 Nov 2026 21:06:25 +0000
+Subject: [PATCH 14/25] iio: magnetometer: tlv493d: fix polling for valid
+ data
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-13-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-14-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -82,54 +82,56 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>, 
  Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org, 
  linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1016;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1294;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=x7u0vzTAifPg+JNI8qkojd68AQLrGIZxAgLY4lmLDiI=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPaDb/2ng3xeml9B4XEhv0tVv/mNrjA1oiqc
- lk+rJSJ33eJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiKkwEACk09JCW6VVBQc3LViHUkBZidwwZGgwRmzQVNdFs/kjKi4
- C6325ta+zCXprXMmIrj2ornx2/wb4afp4iNROIsFN9SXFaIIzJlGqlSnuclELmCszweFBzhAyvr
- xVaOxVGs9RMYKUkN0dS5CIErK76Ii96sLBxHp8mR9o0zmGzCDAXTEv2KoQy/oNTC05PtKz9gkTb
- ujfWcp192TJaVIQnmEziM2Z4u4WghvYDsqxLCMANza0IzC9k3247kz98WN9itejJbZ9P2qWbswP
- lQ/WcVvrgPplv2wgsHuRcc5XVQvLbtiJIm9oHt2MviLJGHvQkz1Rkjj80orTSlNpr7qITccGN+2
- MrrGu9R1DGwo5JUbkiOmXPV7K8hrG1dEp2gClsdyBcQknP1Fmn7rS0MuuS7hGMRpePIL2RfL/3s
- JtqU8efkNlYhbGy26M4VSZOy0BpH2QW5jIXTe+WQag05DKuDD7aIcu/TnSnDQPDmKUVNObFQM2K
- 0d7cZlk8tnGbUaVisXkGBnOpyuZM8VO/TcG13EnF26jxGrEHhDRX8zHzQWPwPzwBRlQsc5oTn3t
- fksMWTcfzukZ1Yp8+ICeT8flr7e8FhGcqJPnXOPHI+1eIRaZ03sS0c1+Ct7+vBr/R8WxGT7U/eK
- jmSxxvQZp4aoi6Y3Tv7698INFGrK+NBJ2mXWn+g==
+ bh=RPl3Rd9AVoJ73l/caqYZVjoYln8tUkzWNacgGmnyGbY=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPafz+E+N1+CHxr1IAbm6/sApR185Lc9btVf
+ VeBBW40sB+JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiAe4EACqYH/cdGbN1EsXBc0smobuqEbFjC+FHuquk7NheKilYxB
+ 7I0UDJbzjf2Ik0mEwxuDgAlPAtN6dtceWnSLaNqbT1K1GM7UKtTTJrGLDbTI3xag3Xs50jm4tv4
+ A3qOiRs9OcfpO/48+bgR8ZGph1ARPw3ySwP+DTxvTUCuu7GTfAlmVbE0QWsjXbfbQc5hwW9QL9g
+ +nqt0bWYHIv4H7uFKYst3TGjK6uFNk0i6TJYHbMLKD0cAMneAmokaz7kCNsPRrEMUVjFHd5TS30
+ fHIzaUil0x7SapCSJP3XyZyjeINOTTxECTMxrRaRSKavXudjW2RzErMV3RHXf/9aHsVd3x9ZMw0
+ sR56o0Opw+RFT4Iro68ZOCK92JENVnIOcIMu2OZ+7oVU/zUrESTPGsM9LhuMlHZ6fDCfhviNOzR
+ rRg5nAY22AnFHEIzrtAMoi8lBJpfTjfAkP3wpA4EbnqL68lXikKS220+hGA3gw8D2zhqP2Q8UY9
+ Ma1iI6W1zTi2IrxB92nba/HE5BjWGAPPxWAE64mZ9/ZCADDBo5B9MxONM/xeI1qB3gLhoWoGes7
+ F6xR9WBot08ZwBtNRC9xT1xARvYsMTTs+bSsOf5vboFyLD2mhDcjAr2/Eb6noDMRcicRRstzfxX
+ TpRDIsrrVaddMSwFIdbnC4lwmTop9VS+/9edc/Q==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-The error is stored in err not ret so currently missleading value is
-included in the error message.
+i2c_master_recv() returns the number of bytes read on success, not 0.
+The read_poll_timeout() exit condition tests err for any non zero
+value, so polling stops after the first successful read whether or not
+the TLV493D_TEMP_CHANNEL bit indicates that the data is valid.
 
-Fixes: 3c9b6fd74188 ("iio: magnetometer: add Allegro MicroSystems ALS31300 3-D Linear Hall Effect driver")
+Only stop early on an error from i2c_master_recv().
+
+Fixes: 106511d280c7 ("iio: magnetometer: add support for Infineon TLV493D 3D Magentic sensor")
+Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
 ---
-Not marked for stable given trivial nature of result.
-LLM found during prep of a larger series.
----
- drivers/iio/magnetometer/als31300.c | 2 +-
+ drivers/iio/magnetometer/tlv493d.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/iio/magnetometer/als31300.c b/drivers/iio/magnetometer/als31300.c
-index 2a2677428ed5..038d4d3ab827 100644
---- a/drivers/iio/magnetometer/als31300.c
-+++ b/drivers/iio/magnetometer/als31300.c
-@@ -129,7 +129,7 @@ static int als31300_get_measure(struct als31300_data *data,
- 
- 	/* Bail out on regmap_bulk_read() error */
- 	if (err) {
--		dev_err(data->dev, "read data failed, error %d\n", ret);
-+		dev_err(data->dev, "read data failed, error %d\n", err);
- 		ret = err;
- 		goto out;
- 	}
+diff --git a/drivers/iio/magnetometer/tlv493d.c b/drivers/iio/magnetometer/tlv493d.c
+index 234e3ce63ff7..126b68f6d3f6 100644
+--- a/drivers/iio/magnetometer/tlv493d.c
++++ b/drivers/iio/magnetometer/tlv493d.c
+@@ -210,7 +210,7 @@ static int tlv493d_get_measurements(struct tlv493d_data *data, s16 *x, s16 *y,
+ 	 * Poll 3x the time of the sampling time.
+ 	 */
+ 	ret = read_poll_timeout(i2c_master_recv, err,
+-			err || !FIELD_GET(TLV493D_TEMP_CHANNEL, buff[TLV493D_RD_REG_TEMP]),
++			err < 0 || !FIELD_GET(TLV493D_TEMP_CHANNEL, buff[TLV493D_RD_REG_TEMP]),
+ 			sleep_us, 3 * sleep_us, false, data->client, buff,
+ 			ARRAY_SIZE(buff));
+ 	if (ret) {
 
 -- 
 2.56.1
