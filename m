@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915020;
-	b=ZskZmWYePJRuzu0kNo3U55FGRzLBWNQUs2VWmBnfDgh8pJVruIUZNprK6wv5hXGCjo6T
-	 qOISRbWUQO0DxFTcLABoP7XvDDM0LYEKPRQns+3MywwHu3YdX/B+DEg1SQeFjM2qNsdwB
-	 7wBDHfUFYPKRvH9HFAwQm5rQbzN3mfaYI+lUEiKSvAsgesdDvnm1qMh9EK1CeGmme7l9P
-	 qLjym54/QNQFej3JJB0+S0r55n38zcdn53drrgvGU4YFMnnPKtY5ZWsmNAdUsqB9wSaX0
-	 onFpQg7R/nfEOmxhOVppXcZfXFBNT7KF8vctCm0xByYGgo6rlFFqDWaAIwu8Rm/+ZNA==
+	t=1795915186;
+	b=etc1CaM4DWj/oOqMBARRknjBd+mfMx0fuk68/A5sazkcZEnC4Yzw3eKtcVdXCyYhFoQ0
+	 90PUNTJjKIdzOJqeiuQsxyX+h+gSR/MjxJojG2Lm31o+g8dynirh4sYFpyiokBXhGvBHr
+	 3Gy+LJC6wooGu4m7Z7VMir3eZ75x3BEFsbhVLwUbmPzWO2Rbk2fDcl/2jvGZ2jvEDUoqT
+	 w6sBB6YVjbsi/+8jZaMUTbUWVEDC+X+KLZcc4DGJY6afI+pmUM5lZzW/X6kzhNTE1I9Nr
+	 kmFD7ZUOTBUVeMPHBHEd9oNcoTEKdFjqNlU9M7gx0bCKx7B5s6UJpP3at8tSKGWxrUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915186;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MEeg3pD1fIOO3x2AwfT40ozeNg20w8NWKB4unXfnTwg=;
-	b=z0MnNOsrchhtLwPQAU8ufT9dvH6VFVMiJ+Spo7u5Hl9OJLudRPUgj0+AQOmghgMltM15
-	 ahjUd/8adawKWge4bAYDX+9RDxHXRLz2uW9Z491Slk1XEj+Vy6D7bP1mrSBXWMJBqohQ3
-	 C3LRQCqRtVBAzeSuslFmIt6HYone9PlEMYyG22koL/B1bLI7Eyqcu80WmQTz8M2hsz3bh
-	 Txf8XrDDnOJ1RZoUga16ZYR3jRaSdMZEg533/6kVsRNuqTr46Du6u+MwjN7F4TcnGAfA5
-	 sH1x0Tl9i/KjxhjT/eTyRB7BsakSanL3+JqxI10MG4236XjoMRitolntLtG3PdUUhfw==
+	bh=3U5Ry2zruaPAZKEJ65TbV/Asr/BGA8f+LrxonWvpkxk=;
+	b=qI/3P3qyPj0HFPBmVV+GUPLFI6aM1vua3RTBxeIDKvfvZbm7yL9SCtFsT8srHUoszcO4
+	 F0lK3UTYsTX1QaKnCq9u6is02BLooRudMveUH2lViODDHZNdWurptoJ6IW8BG0IrmjuaV
+	 bPppWjSmg4I1SeSdp7sNEjJEeHmjcWYSgwMZzYUuu0QcQY/eWPlc2RslZ0I9ow8NeP/B+
+	 haFKt5j86HOVyDJGzMz2B6qGXLoD42ExDBjnQbFEKrqywQ+GHzU9Gz2TzQxKoiQvnxe6U
+	 mR/pppes6YbZ8hr2GvYzsuQqhBpZo+2NCT5L2UPOp1pxGsREzj249piTd1lVmgXSTIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOHqccV9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkS99G0h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6150606A31C;
-	Sun, 29 Nov 2026 01:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B586606A31C;
+	Sun, 29 Nov 2026 01:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOHqccV9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88C111F000C1;
-	Sun, 29 Nov 2026 01:16:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkS99G0h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB061F00896;
+	Sun, 29 Nov 2026 01:19:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795915020;
-	bh=MEeg3pD1fIOO3x2AwfT40ozeNg20w8NWKB4unXfnTwg=;
+	s=k20260515; t=1795915186;
+	bh=3U5Ry2zruaPAZKEJ65TbV/Asr/BGA8f+LrxonWvpkxk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=iOHqccV9VRtKQk9eIDR5y0safrUTRVjTjQZwSj1Is0E2EvDoFfhr7u5tSasaVcqOV
-	 /GG7cVYewKEmkw7yq8eAnsTRuhLyGYLHcWLfLjgUoysz/yntgHR8CslZnhHGOk9hXH
-	 FdhK8pDv7//z71WA/mSvLLHyXgDnPkn4sKojxxjmDAWvCiq7RrTcBYfoMYkU98N15z
-	 pPofgV4GrEmOxwp3OqeP33a+uNmolDbjiq+2wopQMYDSmdilT8yjfmvs921eDTnMV6
-	 r8D4jlFB1KNTFAkvk4455vxXmlSax4i+HppUOjJWkel7tDNTdgfdpruv9SWamgxx1t
-	 2pe1icyri/4Fw==
-Date: Sun, 29 Nov 2026 01:16:57 +0000
+	b=JkS99G0h8dTVEW2LWdrwujxhd2+Vd9PjcrbmZw1eCZ95uKwMNThMGQihh2E2m0ren
+	 tACrFsZmgG8LrZHourJyO7eqOfZTm5a1WaGzHd4BFw3EiWBDvmGJmiHUa5hk7sHn2y
+	 Fav0YTF48PuVH8kgddCejXbLdnMEvot43WOLER/2Wme/BXzdb2LEX1N5FDPQ2zJaQT
+	 8LFczHDEfcYAtVC738E+BQloW3WMTt/YUq4P9U9wE25H5CK/SSfhFob6tP6jh7CrrL
+	 O0HsltLVbclGYCxxcZd1Sx5WXFYiRuzb8rGHr61PFYFgkq1I8sjjw3nx/nz5zIjiu1
+	 BLzQUxs7M/xDw==
+Date: Sun, 29 Nov 2026 01:19:42 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <krzk+dt@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
- <Michael.Hennerich@analog.com>, <andy@kernel.org>, <robh@kernel.org>,
- <conor+dt@kernel.org>, <joshua.crofts1@gmail.com>
-Subject: Re: [PATCH v7 2/2] iio: temperature: add support for Analog Devices
- MAX30210
-Message-ID: <20261129011657.7f1a7f9b@jic23-hlaptop>
-In-Reply-To: <20261125025425.1176-3-johnerasmusmari.geronimo@analog.com>
-References: <20261125025425.1176-1-johnerasmusmari.geronimo@analog.com>
-	<20261125025425.1176-3-johnerasmusmari.geronimo@analog.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Gwendal Grignou <gwendal@chromium.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: proximity: sx9360: use an int array for the
+ sampling frequency range
+Message-ID: <20261129011942.0cb4b8a8@jic23-hlaptop>
+In-Reply-To: <20261107204031.4ea3e36b@jic23-hlaptop>
+References: <20261104175608.205872-1-kapoorarnav43@gmail.com>
+	<auuqD75_H4OVHqva@ashevche-desk.local>
+	<20261107204031.4ea3e36b@jic23-hlaptop>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,59 +67,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 25 Nov 2026 10:54:25 +0800
-John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
+On Sat, 7 Nov 2026 20:40:31 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-> Add support for the Analog Devices MAX30210 I2C temperature
-> sensor.
+> On Wed, 4 Nov 2026 23:56:31 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 > 
-> The driver uses regmap for register access and integrates with
-> the IIO framework. It supports:
+> > On Wed, Nov 04, 2026 at 11:26:04PM +0530, Arnav Kapoor wrote:  
+> > > sx9360_samp_freq_interval[] is an array of struct { int val; int val2; }
+> > > that read_avail() hands to the IIO core by casting it to int *. That
+> > > relies on the struct having no padding. Declare it as an array of
+> > > int[2], like other IIO drivers do for their available ranges, so the
+> > > layout is plain and the cast no longer drops const.
+> > > 
+> > > No functional change.    
+> > 
+> > LGTM,
+> > 
+> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> >   
 > 
-> - Direct mode temperature conversion
-> - Configurable sampling frequency
-> - Threshold events
-> - FIFO operation with IIO kfifo buffer support
-> - Optional interrupt-driven data ready signaling
+> Looks fine but will have to wait for the fix that touched this
+> code to make it to upstream for non fixes.
 > 
-> The device provides 16-bit signed temperature data and a
-> 64-sample FIFO.
-> 
-> Datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/max30210.pdf
-> Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-
-Sashiko has a bit of feedback. If it is wrong then just reply here
-to say why.  I didn't try to figure out if it is or not.
-https://sashiko.dev/#/patchset/20261125025425.1176-1-johnerasmusmari.geronimo%40analog.com
-
-The only thing I noted isn't a reason for a new spin, so just
-look at that if the sashiko comments mean we need a v8 (or some
-other feedback comes in).
-
-> diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
-> new file mode 100644
-> index 0000000000000..5f704bf9a8480
-> --- /dev/null
-> +++ b/drivers/iio/temperature/max30210.c
-
-
-
-> +static int max30210_buffer_predisable(struct iio_dev *indio_dev)
-> +{
-> +	struct max30210_state *st = iio_priv(indio_dev);
-> +	int ret, err;
-> +
-> +	/* Stop the FIFO interrupt and wait for a running handler before the buffer goes away. */
-> +	ret = regmap_clear_bits(st->regmap, MAX30210_INT_EN_REG,
-> +				MAX30210_STATUS_A_FULL_MASK);
-> +	synchronize_irq(st->irq);
-> +
-> +	scoped_guard(mutex, &st->lock)
-> +		err = max30210_autoconv_put(st);
-
-If you are rolling again for any reason, perhaps just use a guard() here.
-
-> +
-> +	return ret ?: err;
-> +}
-
+Applied.
