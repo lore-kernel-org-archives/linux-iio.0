@@ -1,112 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961587;
-	b=5tzU125QMlthN52E2zRI0mcJZ7JpzqJSfnjhrgMddrmcGWMj83HrzVhp0KhwdtnDbQ8c
-	 XXkWhWKnYLoUb8to0f6bX0cRbGiJcPSRTlK8TGYPvBmwO/tl8bq08e4agNkeSWk0jyFYb
-	 UH3eTJc3YuYqdOvzsNFudgmp6alGzYZc9ii7hhwI/fFSS0bkClJSKAJx11LUSKIru/cUn
-	 aIlYVISShcvvrowhpXTIGusCoyWIRGEF+/mLbW8D6edPufaEAgk+twBoPyYW2+XqRJNwh
-	 zSnA3pYLDSwg12yHZ0EOdKedfRvTwAs3nR/wGtlHTsAOC2OF2MZ1PuFfUltyi9dA8nQ==
+	t=1795963078;
+	b=mwwh4AIxVfWPZQdjStpzyLjBUuqhIwaGzDjOaQCZ5vTY8Ugvw7tntoeDrC1eWcHQc1hr
+	 B+Zjd+SxMmzHQ6yN3JNl8Xbhihpg9fh7LbWkpkXI/lArVCKfo0w2FGLUd9PpanpYWdpRJ
+	 nfIChf52GDMp67O7LBxXXkAfXOk5RXcJjDpScUkRI8/ghGWzSbhW//BQPTHVXuHvWUz9a
+	 UeIXKaX0TzUCOALLZPdoNYAvXpnv2N9iwLKSCKzN0alN8kCH+2oSuB3ViCzslBX/NxtFQ
+	 OFZb1wGT8bFbHn96tDz4GU2J94w+SOff4X54D0+BiT3SeBgKvtK+WY+MPnDBipP+ryg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961587;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2n0IFYjaUsOEkzsiFH+Fa/Fz0enlOADtZl1SSwmWJmM=;
-	b=jDODY++WOvgoQyJ9ZpWj0KH3pFgx/RLIjKBI2Gn4zCVvAYGMma1PO+T9Y8dT5acI0rFA
-	 J+jClsMav+DJQwe98FzfRjd70s3FkwJfOdwSa2faKLiQdXLd2wSHA7ZcntbMplpJppNcX
-	 t5jUizYEXzotMzwVtF2btMStX595G7+Rhunsu7dysDgqVG6GsP2+YTuyIRwi1txAMqyf6
-	 jmNYaHAr2+G7Sk+CNDMJlajjFc3GXf37MfHsJO7OuDwgwUDqYqVdJ4xwM9wuH3HhLci51
-	 cICyaogyHvZbyhldc/WmE7Lng9xlYBszHw7cy3zeWng52DSyhuXl6CbtoC8BHbfS0tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963078;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=yTx5A0WGM+CjoUwBNYsy71kLoSeZwrX7Qw/UlBDVPkY=;
+	b=dnFKHCNNo9bg4fsgJqUZppLFYZ9/i4ZNcYn3Z/pFfKhoqbuCNhBtzooxRm8ettQ1ARGw
+	 XGDJ3tV5qGu6GA3mVxzWEmQI70sZ4sXZ3pXdnfPf1N9q0MmU2IliGvQp172BfpGWRjerb
+	 5BPCLMipbSo4Xd03tXG2tey/FW+A7fq7ztUH9ZupAjwsnGw9PhiC00HL0957k+PYTXcVk
+	 SCdi1XFrwxzKycaokWigMz6bIm8T/zgSdJEuJuAkSZ8xVDndizEFt4D+mJmCTxz00kGi2
+	 NvxOIyqYOjECzsR59hyd2D4l9GozPth1G6osxmfjZaLxTuxDj9BQStQ4QAywl2mU4JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ky+j6rJM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="flniVJ/i";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYoVs9a+;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80832606A325
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 14:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80832606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113F3606A31C;
+	Sun, 29 Nov 2026 14:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113F3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ky+j6rJM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=flniVJ/i
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALNSx1885081
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 14:13:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2n0IFYjaUsOEkzsiFH+Fa/Fz0enlOADtZl1SSwmWJmM=; b=Ky+j6rJMnv1StyHl
-	0axg6DDGu0mXsBo0ZW1b+h7C+OM6zf0r91SjSJGOm8+7a7lzZq2EX2ChhAYlJwg2
-	iXdkb5Oi6wGa7kAcUc36FqljZpDpCW2lDIAfHgAJN4ylj3nvo0aBRBJlCI6TW+Fr
-	86eDyo1uaiicwcIkFrLV8j5OCngHYGZyC9MGevSZottBRwJxUYR3oNl0UQbKN9cQ
-	AnmenS7RX/zft4jNykzXBZdg38ZnvhHJkpsBLaRFMCxZvEvD4WUmbAIyxp4LqOir
-	IvfeFJ9NXm2wF/1XOAAWh6gNplN/toVBdToQKarXTfr3r3gtNqA8+Hb55K1Q/Q5A
-	G1gOKQ==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r4jawjc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 14:13:06 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b59dfe467eso851151c88.1
-        for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 06:13:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1795961586; x=1796566386; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2n0IFYjaUsOEkzsiFH+Fa/Fz0enlOADtZl1SSwmWJmM=;
-        b=flniVJ/ilR/0KQlKU1iSqQ2wnuBexfypIpocgm8wM91c/rWAtB5SuACcFCX40xBuhl
-         zSVjIANgucWCN4vI0K0GUDnF3eP0C8ZDaqPRHCHnO9vxIHT1LReEqqxb1NVMs/MFhTKI
-         xWPpzYNPAnq7YFvBLKcf92/pqjDEBDKcNwMjcIv7JRI75PNtOLsbjMRkoqog4I7GjkW1
-         hCoYE8xzzG26InjzCiI9TqN3u33DU3RgDzRnpIinEgYFxMfXbQds57Malu1beOdKwFXp
-         WY52A9HFgL18JEO5rByEOr3PUpnsn+F844F4307349/boP5ENnEbiWNjwpWt2DnOwEfP
-         tjzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795961586; x=1796566386;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2n0IFYjaUsOEkzsiFH+Fa/Fz0enlOADtZl1SSwmWJmM=;
-        b=WmGjiBTl7u/f6F0D6rz6jjuAF9hx2yCJOWO9lvs2yPjq7xVwFffMl1tqkTv2iVXbNS
-         gcjJmcZtDpdmSNcJeBMCk81+33R0daytC/jkZOHkznF3da4CmcuQlyvYN7g0przcM7Ab
-         rRRCvzgeyzy274EcaZMrGRsWGQInd6m857etyzBrLb8jR6KT7aZOeLpX/WCWJpRmeOtN
-         sgyOCloV3bkcarmZyAlUMJAyeRc2FK53hQdP/NjzrgTj5tY9Kz3+Ya12A7crQQ55+9ln
-         Y49hhArVJEk/odJqpSw0VMdDczKQBfT4uvnV0GcPgkwr4t/u/1Dj06FFr3fhQdZv07w9
-         b9WQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5vIB1Ohm5D14EWHcioOE1wu+eL8udWQDzxWhwe0h7Lrz94GvlhgVzlz+Iszelo98xx5IrjbB+5ic=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8os6FcsofzI9EPWfENhs/eI60HuyGMXjffX2ENQ45JciE1Lv+T
-	lt3s+DykWsJ9/VScbQF6pJCrxMLIRRCQE18MQ2t2o1L71jjfA/RoHjAuPRVZ/fyQ6hUfhTFZ9+l
-	e2yDfgE9dM7ianE18Ahwo9T5R6O6osY+8DGJDoHJy4tQZ51wGoQogOMuR7s+MwaA=
-X-Gm-Gg: AZFdTZcc3MmLFUZ6J9GbQNYlS7/A5wycFjXX7Dg30aKHTC4B0cRkzUKAdI4XH+7WWYu
-	RsK9V9UsKq5baRpHAYQCBpWDkKAtL7H0itS6vQrXZxhaDARc6Waw/kDF35SLp98y1X1bguDQ5fE
-	dXOVnFaqY+5swR2Cu18iMmuI+YliEfsoys2zs6QmvKnmhufwEE2Z1jz4LPuNJ8SMxP26dDIoYXw
-	Mk1v+XJswFMsSjT/4gRKJhymkosbhY3tVJcqgl5BhThC17QXzzspg82hNFoDEn/XeYwFQvDCh15
-	jnve7VupRYXtCVHiYkFuFVrjIAHb7XjyeJLot6KeXw28VbnLYXfg+8lrO9e/e0SRaPyg3iXnpIG
-	VAB+E+s5eqshUM6gZO4WAhZG7wPdOcV1JJtLGvZRglAlgteOttvJJMjASc4u4f/piojBhoisBUL
-	ofjC1pqTqI
-X-Received: by 2002:a05:701a:ccda:20b0:1b5:9075:232d with SMTP id a92af1059eb24-1b590752372mr10136203c88.29.1795961585644;
-        Sun, 29 Nov 2026 06:13:05 -0800 (PST)
-X-Received: by 2002:a05:701a:ccda:20b0:1b5:9075:232d with SMTP id a92af1059eb24-1b590752372mr10136142c88.29.1795961584919;
-        Sun, 29 Nov 2026 06:13:04 -0800 (PST)
-Received: from [192.168.1.102] ([157.48.135.242])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm64625130c88.4.2026.11.29.06.12.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 06:13:04 -0800 (PST)
-Message-ID: <d0e717d6-d315-4ca9-af1c-1e7f8309b4c7@oss.qualcomm.com>
-Date: Sun, 29 Nov 2026 19:42:54 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DYoVs9a+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795963077; x=1827499077;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=7yvSKQw04kQnhm4KSzL/jdv9Nc1J9+iiud0z165+BCk=;
+  b=DYoVs9a++mD5EfdmpxqicU06ngHV+w1vBTpv8TLiJ9CZYJ2MmosfdBr6
+   XZJm7Jnh+m/3wwR11sUK2bmTqSzoDSGqwlfRLy1HdZ4v3VBxBTsqJn4Kr
+   j+s6il+62qKZM6z0Tuv39+D9xUTUMfnzXmNhEwnjl8m85al3CXloyFNYa
+   95CByV95t2QA9wviRS+Uw98fDvlvDqmR5b7Qr6RrzSdtiwNeNW49kOhc3
+   oa8MnVFzbytk7X/yssvFKolhKgEM2RUErW1rdqdqx7UlEvfuFR/PmBbg4
+   i84fBUADnT+1BtPJLwYA8tD79kecVClIzC2H/Wl+Eq9VMRR99DPM1ZEE5
+   A==;
+X-CSE-ConnectionGUID: 22KW21lsQpiIT1i6FDhgRg==
+X-CSE-MsgGUID: /ZZ+wyRwQvyTx4PC6+vApg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4796966"
+X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
+   d="scan'208";a="4796966"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 06:37:57 -0800
+X-CSE-ConnectionGUID: r2KAxTGWS5+GxZ4Nc4WQ/g==
+X-CSE-MsgGUID: RZ3IhjNoQL6XdgPomFlbXw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
+   d="scan'208";a="14485536"
+Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.96]) ([10.124.221.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 06:37:55 -0800
+Message-ID: <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped
+ msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony
+ 04F2:B872 secondary proximity sensor
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Shan Rizvi <shan@rizvi.nu>, Jonathan Cameron <jic23@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+Date: Sun, 29 Nov 2026 06:37:54 -0800
+In-Reply-To: <179591783777.39.15448655394533903125@rizvi.nu>
+References: <179591783777.39.15448655394533903125@rizvi.nu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -116,177 +84,308 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/7] thermal: qcom: qcom-spmi-adc-tm5-gen3: Add support
- for QCOM PMIC5 Gen4 ADC
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-        =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-pm@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>,
-        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Priyansh Jain <priyansh.jain@oss.qualcomm.com>
-References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
- <20261120-pmic5_gen4_adc-v2-4-94d0e1fd6847@oss.qualcomm.com>
- <20261121210747.0ab59a9f@jic23-hlaptop>
-Content-Language: en-US
-From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-In-Reply-To: <20261121210747.0ab59a9f@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: cqIiBFRJ7hrtwINIT8PZlVRnE8gT-tAB
-X-Proofpoint-GUID: cqIiBFRJ7hrtwINIT8PZlVRnE8gT-tAB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX9dI07CS/s7eQ
- Q4DL/W84KWk4DVriYaTtiRgq5TorBDvygCXvNclw0USlSntgpGYK+IDieFQCZuoghz1NihHXck0
- ae4w6Y7DMrVzrRWdnRPeTzQL+uEvQwWSw4jX9WP7Q//bhOU/AfT2k71Ss/4DHGklMd6mIYaCFZb
- mb5ra7/ioi+XaW9/Qto2V/o4Rsi3IrCsnK85tW0rw+pHh47SJfQ96sUVO7xZ6rAam7lvUwOl1aI
- BYfh9qwRj3BKfIiY+XKIVBBmw8WSW2v+hpTssntNwjU5sSrW29MWqUFQK7Rx+x78XN1i4H5I7CC
- vmEIjrO1QjH1IvVuNKhZEdLxEVPnHXRS7tQgD6FS++t99s2GlqhutTdGCWO3O4seMo3YcYUJa71
- mJ0QyeR1pC2cbqWFDEeftmj+1hImkK1AI5qPKM+IlD5O+WIXXRAEf1XevinW7HX5ou68X1pI0wa
- HU2q7AyQTfMAlr2ECew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfXx1wICVZtMTV7
- OfKOj7mgvvkzB+c6lxbedkCpVlb9iZ2VPhhyTakUUAFRE+TLFXc5mXt7kzw1B8xL33vKfAn53Zy
- +n3gF1OHgqF78N6ZGMaeQdZFDVirl0w=
-X-Authority-Analysis: v=2.4 cv=Mdr5KJ/f c=1 sm=1 tr=0 ts=6b0c32f2 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=nc1psVOndk8T/X+6wm4l9g==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=0zkqlJ-050QcqRmRxHIA:9 a=QEXdDO2ut3YA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290056
 
-Hi Jonathan,
+On Sat, 2026-11-28 at 21:03 -0500, Shan Rizvi wrote:
+> Hi Jonathan, Srinivas, Jiri, Benjamin, and all,
+>=20
+> On an HP OmniBook X Flip Laptop 16-cc0xxx (board HP 8EA2, BIOS Insyde
+> F.07), the integrated USB 2.0 camera (04f2:b872, "SunplusIT Inc HP
+> 5MP
+> Camera", interface 1-1:1.4) binds hid-sensor-hub and exposes two
+> hid_sensor_prox (HID-SENSOR-200011) IIO devices:
+>=20
+> =C2=A0 1. iio:device0 (HID-SENSOR-200011.3.auto)
+> =C2=A0=C2=A0=C2=A0=C2=A0 - Physical 0x20:0x11 inside standard Sensor Appl=
+ication
+> 0x20:0x01
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (REPORT_ID 1).
+> =C2=A0=C2=A0=C2=A0=C2=A0 - in_proximity0_sampling_frequency =3D 10.000000=
+ Hz (100 ms).
+> =C2=A0=C2=A0=C2=A0=C2=A0 - Works normally (live presence, distance, and a=
+ttention
+> readings).
+>=20
+> =C2=A0 2. iio:device2 (HID-SENSOR-200011.6.auto)
+> =C2=A0=C2=A0=C2=A0=C2=A0 - Physical 0x20:0x11 nested inside Vendor-Define=
+d Application
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Collection 0xff00:0x01 (HID-SENSOR-f=
+f000001.5.auto, REPORT_ID
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 17, 19, 18).
+> =C2=A0=C2=A0=C2=A0=C2=A0 - in_{proximity0,proximity1,attention}_sampling_=
+frequency =3D
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0.000100 Hz.
 
-On 11/22/2026 2:37 AM, Jonathan Cameron wrote:
-> On Fri, 20 Nov 2026 14:49:44 +0530
-> Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
-> 
->> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
->> for improved performance, mostly at the hardware level.
->>
->> One significant software change is that ratiometric conversion resolution
->> has been increased from 14 bits to 16 bits. Add a reverse scaling function
->> for Gen4 ADC thermistor channels.
->>
->> In the latest PMIC arbiter version (v8), there can be up to 4 buses
->> under the PMIC arbiter and 32 PMICs under each bus. In order to
->> support communication between ADC on the master PMIC and ADCs on any
->> of the other PMICs, a field of width 2 bits is added for bus index
->> and the bits for SID are extended from 4 to 5 bits, in the SID
->> register. Add support for this.
->>
->> Co-developed-by: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>
->> Signed-off-by: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>
->> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
->> ---
->>  drivers/iio/adc/qcom-vadc-common.c            | 11 +++++++++++
->>  drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c | 19 ++++++++++++++-----
->>  include/linux/iio/adc/qcom-vadc-common.h      |  2 ++
->>  3 files changed, 27 insertions(+), 5 deletions(-)
->>
->> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
->> index 5c4052f6f24f..779c2a66a858 100644
->> --- a/drivers/iio/adc/qcom-vadc-common.c
->> +++ b/drivers/iio/adc/qcom-vadc-common.c
->> @@ -718,6 +718,17 @@ u16 qcom_adc_tm5_gen2_temp_res_scale(int temp)
->>  }
->>  EXPORT_SYMBOL(qcom_adc_tm5_gen2_temp_res_scale);
->>  
->> +u16 qcom_adc_tm5_gen4_temp_res_scale(int temp)
->> +{
->> +	s64 resistance;
->> +
->> +	resistance = qcom_vadc_map_temp_voltage(adcmap7_100k,
->> +						ARRAY_SIZE(adcmap7_100k), temp);
->> +
->> +	return div64_s64(resistance * RATIO_MAX_ADC5_GEN4, resistance + R_PU_100K);
-> 
-> If you were keeping this (See below) I'd have a helper that does the maths
-> called by both the gen2 and gen4 versions. I think it just has that multiplier
-> different.
+A huge value for report interval. One report per 10K seconds.
+Not sure why add this optional field here.
 
-With the changes in struct adc5_data I mentioned in the patch 3 thread,
-we can eliminate this function, reusing the existing qcom_adc_tm5_gen2_temp_res_scale
-with an additional input argument.
 
-> 
->> +}
->> +EXPORT_SYMBOL(qcom_adc_tm5_gen4_temp_res_scale);
->> +
->>  int qcom_adc5_hw_scale(enum vadc_scale_fn_type scaletype,
->>  		    unsigned int prescale_ratio,
->>  		    const struct adc5_data *data,
->> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
->> index 910b241fa94d..aeaf13f4fc66 100644
->> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
->> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
->> @@ -207,15 +207,23 @@ static int adc_tm5_gen3_disable_channel(struct adc_tm5_gen3_channel_props *prop)
->>  			       ADC5_GEN3_CONV_REQ, &val, sizeof(val));
->>  }
->>  
->> +typedef u16 (*temp_res_scale)(int temp);
->> +
->>  static int adc_tm5_gen3_configure(struct adc_tm5_gen3_channel_props *prop,
->>  				  int low_temp, int high_temp)
->>  {
->>  	struct adc_tm5_gen3_chip *adc_tm5 = prop->chip;
->>  	u8 buf[ADC_TM5_GEN3_CONFIG_REGS];
->> +	temp_res_scale tm_scal_fn;
->>  	u8 conv_req;
->>  	u16 adc_code;
->>  	int ret;
->>  
->> +	if (prop->common_props.generation == ADC5_GEN4)
->> +		tm_scal_fn = qcom_adc_tm5_gen4_temp_res_scale;
->> +	else
->> +		tm_scal_fn = qcom_adc_tm5_gen2_temp_res_scale;
-> 
-> A little messy patch ordering wise, but I think those should
-> be function pointers in common_props.data and set in the adc
-> driver (where it currently sets generation).
-> 
-> That will put all the information in one place rather
-> than a mix of data and stuff patched in the code in various
-> other places.
-> 
-> For anyone not reading review of previous patch, I want that
-> generation value to go away.
-> 
-> However, the two callbacks differ (I think) in only one value.
-> Just put that value in the data instead of having two callbacks
-> and add a parameter to the function to pass it in.
+> =C2=A0=C2=A0=C2=A0=C2=A0 - Reading any value channel stalls runtime PM fo=
+r hours and
+> wedges
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 any second concurrent reader in unki=
+llable D-state inside
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 rpm_resume().
+>=20
+> Root cause
+> ----------
+> In drivers/iio/common/hid-sensors/hid-sensor-trigger.c,
+> _hid_sensor_power_state() (lines 106, 146-147 on mainline master)
+> does:
+>=20
+> =C2=A0=C2=A0=C2=A0 poll_value =3D hid_sensor_read_poll_value(st);
+> =C2=A0=C2=A0=C2=A0 ...
+> =C2=A0=C2=A0=C2=A0 if (state && poll_value)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 msleep_interruptible(poll_valu=
+e * 2);
+>=20
 
-With the change in struct adc5_data, we can differentiate Gen3
-and Gen4 based on the new raw code field added, and that same value
-can also be passed as a parameter to qcom_adc_tm5_gen2_temp_res_scale()
-as you mentioned here.
+I think hung task warning when task is uninterruptible state:
+:
+Say Y here to enable the kernel to detect 'hung tasks', which are bugs
+that cause the task to be stuck in uninterruptible 'D' state
+indefinitely."
+"
+
+
+Anyway negative value check will not help, but should be added.
+We can break msleep to 1 second loop to avoid hung task.
+But "cat" will still wait for very long time here.
+
+Try this:
+
+Replace:
+    if (state && poll_value)
+        msleep_interruptible(poll_value * 2);
+
+with
+
+if (state && poll_value > 0) {
+	unsigned long max_sleep_ms =3D 120 * MSEC_PER_SEC;
+	unsigned long sleep_ms;
+
+	if (IS_ENABLED(CONFIG_DETECT_HUNG_TASK) &&
+	    CONFIG_DEFAULT_HUNG_TASK_TIMEOUT > 0)
+		max_sleep_ms =3D CONFIG_DEFAULT_HUNG_TASK_TIMEOUT *
+MSEC_PER_SEC;
+
+	if (poll_value * 2 > max_sleep_ms)
+		return -EIO;
+
+	sleep_ms =3D min_t(u64, (u64)poll_value * 2, max_sleep_ms);
+	msleep_interruptible(sleep_ms);
+}
 
 Thanks,
-Jishnu
+Srinivas
 
-> 
->> +
->>  	ret = adc5_gen3_poll_wait_hs(adc_tm5->dev_data, prop->sdam_index);
->>  	if (ret < 0)
->>  		return ret;
->> @@ -225,8 +233,9 @@ static int adc_tm5_gen3_configure(struct adc_tm5_gen3_channel_props *prop,
->>  	if (ret < 0)
->>  		return ret;
->>  
+
+> There is no upper bound on poll_value * 2 (and checking poll_value
+> rather than poll_value > 0 would also pass a negative error such as
+> -EINVAL as a huge unsigned millisecond count to
+> msleep_interruptible()).
+>=20
+> On iio:device2, REPORT_ID 17 defines 0x20:0x30e (Property: Report
+> Interval, 32-bit, unit=3D0 -> ms, max=3D2147483647) and the device
+> reports
+> sampling_frequency =3D 0.000100 Hz, corresponding to a poll_value in
+> [5,000,001 .. 10,000,000] ms (1.39 to 2.78 hours). When a reader
+> triggers hid_sensor_runtime_resume():
+>=20
+> =C2=A0 - Reader 1 enters hid_sensor_runtime_resume() ->
+> =C2=A0=C2=A0=C2=A0 _hid_sensor_power_state(st, true) while dev->power.run=
+time_status
+> =C2=A0=C2=A0=C2=A0 is RPM_RESUMING, and sleeps in msleep_interruptible(po=
+ll_value *
+> 2)
+> =C2=A0=C2=A0=C2=A0 for 2.78 to 5.56 hours (TASK_INTERRUPTIBLE).
+> =C2=A0 - Any concurrent Reader 2 (e.g., a second sysfs read or sensor
+> =C2=A0=C2=A0=C2=A0 daemon) enters prox_read_raw() -> hid_sensor_power_sta=
+te() ->
+> =C2=A0=C2=A0=C2=A0 __pm_runtime_resume() -> rpm_resume(), sees RPM_RESUMI=
+NG, and
+> =C2=A0=C2=A0=C2=A0 sleeps on &dev->power.wait_queue in TASK_UNINTERRUPTIB=
+LE (D-
+> state)
+> =C2=A0=C2=A0=C2=A0 until Reader 1's multi-hour sleep completes or is sign=
+aled.
+>=20
+> In our observation on Nov 27, a concurrent cat (pid 858946) started
+> around 19:46 EST and hung in unkillable D-state for ~2h 14m
+> (triggering
+> 10 hung-task warnings from 19:49:05 at 122s through 20:07:30 at
+> 1228s)
+> until system s2idle entry at 22:00:43, when the userspace freezer
+> signaled Reader 1 out of msleep_interruptible(), completed
+> rpm_resume(),
+> and unblocked pid 858946 (freezing completed in 0.039s).
+>=20
+> Environment
+> -----------
+> - Machine: HP OmniBook X Flip Laptop 16-cc0xxx (board HP 8EA2 rev
+> 61.26,
+> =C2=A0 SKU D31MPUA#ABA, BIOS Insyde F.07 08/31/2026)
+> - Kernel: Linux 7.2.15-4-omarchy #1 SMP PREEMPT_DYNAMIC x86_64
+> =C2=A0 (untainted; downstream Arch/Omarchy kernel with out-of-tree
+> BORE/ADIOS
+> =C2=A0 schedulers; hid-sensor-trigger/prox/hub behavior matches current
+> =C2=A0 mainline drivers/iio/common/hid-sensors/hid-sensor-trigger.c:146-
+> 147
+> =C2=A0 and I am happy to retest on vanilla mainline/rc or a test patch)
+> - Modules (srcversion):
+> =C2=A0=C2=A0=C2=A0 hid_sensor_trigger:=C2=A0=C2=A0=C2=A0 DC4B969EEA8A8985=
+CCBB823
+> =C2=A0=C2=A0=C2=A0 hid_sensor_iio_common: 7B46F870DC1767B69877366
+> =C2=A0=C2=A0=C2=A0 hid_sensor_prox:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 A=
+2D3710A71BC0FCE010B937
+> =C2=A0=C2=A0=C2=A0 hid_sensor_hub:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 B81ADED19C3243EFB66F46B
+> - USB device 1-1 / interface 1-1:1.4:
+> =C2=A0=C2=A0=C2=A0 idVendor=3D04f2, idProduct=3Db872, bcdDevice=3D10.20
+> =C2=A0=C2=A0=C2=A0 manufacturer=3D"SunplusIT Inc", product=3D"HP 5MP Came=
+ra"
+> =C2=A0=C2=A0=C2=A0 MODALIAS=3Dusb:v04F2pB872d1020dcEFdsc02dp01ic03isc00ip=
+00in04
+>=20
+> HID report descriptor summary (1,846 bytes)
+> -------------------------------------------
+> (Full hex dump attached as 04f2-b872-report-descriptor.hex.)
+>=20
+> =C2=A0 COLLECTION(Application) [0xff1b:0x8000]=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 # HID-SENSOR-
+> ff1b8000.1.auto
+> =C2=A0 COLLECTION(Application) [0x20:0x01]=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # HID-SENSOR-
+> 200001.2.auto
+> =C2=A0=C2=A0=C2=A0 REPORT_ID 1 (0x01)
+> =C2=A0=C2=A0=C2=A0 COLLECTION(Physical) [0x20:0x11]=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # HID-SENSOR-
+> 200011.3.auto (iio:device0, 10.000000 Hz)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x309 (Property: Sensor Conne=
+ction Type)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x31f (Property: Human Presen=
+ce Detection Type)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x316 (Property: Reporting St=
+ate)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x319 (Property: Power State)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Feature 0x20:0x30e (Property: Report Inter=
+val, 32-bit, unit=3D0,
+> max=3D2147483647)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Input=C2=A0=C2=A0 0x20:0x4b1 (Human Presen=
+ce), 0x20:0x4b2 (Human
+> Proximity Range)
+> =C2=A0 COLLECTION(Physical) [0x20:0x41]=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # HID-SENSOR-
+> 200041.4.auto (iio:device1, ALS)
+> =C2=A0 COLLECTION(Application) [0xff00:0x01]=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 # HID-SENSOR-
+> ff000001.5.auto (vendor-defined)
+> =C2=A0=C2=A0=C2=A0 REPORT_ID 17 (0x11)
+> =C2=A0=C2=A0=C2=A0 COLLECTION(Physical) [0x20:0x11]=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # HID-SENSOR-
+> 200011.6.auto (iio:device2, 0.000100 Hz)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x309 (Property: Sensor Conne=
+ction Type)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x319 (Property: Power State)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x31f (Property: Human Presen=
+ce Detection Type)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Logical 0x20:0x316 (Property: Reporting St=
+ate)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Feature 0x20:0x30e (Property: Report Inter=
+val, 32-bit, unit=3D0,
+> max=3D2147483647)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 REPORT_ID 19 (0x13), REPORT_ID 18 (0x12)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Input=C2=A0=C2=A0 0x20:0x4b1 (Human Presen=
+ce), 0x20:0x4b2 (Human
+> Proximity Range)
+> =C2=A0 COLLECTION(Application) [0xff99:0x01]=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 # HID-SENSOR-
+> ff990001.7.auto
+>=20
+> Reproduction
+> ------------
+> 1. Start Reader 1 on iio:device2 (it stalls in msleep_interruptible()
+> =C2=A0=C2=A0 holding RPM_RESUMING):
+> =C2=A0=C2=A0=C2=A0=C2=A0 cat /sys/bus/iio/devices/iio:device2/in_proximit=
+y0_raw &
+> 2. Start Reader 2 concurrently:
+> =C2=A0=C2=A0=C2=A0=C2=A0 cat /sys/bus/iio/devices/iio:device2/in_proximit=
+y0_raw
+> =C2=A0=C2=A0 Reader 2 enters uninterruptible D-state in rpm_resume()
+> (unkillable
+> =C2=A0=C2=A0 by SIGKILL until Reader 1 is killed/signaled or the multi-ho=
+ur
+> sleep
+> =C2=A0=C2=A0 expires).
+>=20
+> Hung-task call trace (Reader 2, pid 858946)
+> -------------------------------------------
+> Nov 27 19:49:05 sophia kernel: INFO: task cat:858946 blocked for more
+> than 122 seconds.
+> Nov 27 19:49:05 sophia kernel:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Not ta=
+inted 7.2.15-4-omarchy #1
+> Nov 27 19:49:05 sophia kernel: "echo 0 >
+> /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+> Nov 27 19:49:05 sophia kernel: task:cat=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 state:D
+> stack:0=C2=A0=C2=A0=C2=A0=C2=A0 pid:858946 tgid:858946 ppid:858816 task_f=
+lags:0x400000
+> flags:0x00080000
+> Nov 27 19:49:05 sophia kernel: Call Trace:
+> Nov 27 19:49:05 sophia kernel:=C2=A0 <TASK>
+> Nov 27 19:49:05 sophia kernel:=C2=A0 __schedule+0x40f/0x1780
+> Nov 27 19:49:05 sophia kernel:=C2=A0 schedule+0x27/0xa0
+> Nov 27 19:49:05 sophia kernel:=C2=A0 rpm_resume+0x1cf/0x860
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ?
+> __pfx_autoremove_wake_function+0x10/0x10
+> Nov 27 19:49:05 sophia kernel:=C2=A0 __pm_runtime_resume+0x52/0x90
+> Nov 27 19:49:05 sophia kernel:=C2=A0 hid_sensor_power_state+0x55/0xe0
+> [hid_sensor_trigger 377a49e4e9428c72b857ea6ddd3ff77490c88f22]
+> Nov 27 19:49:05 sophia kernel:=C2=A0 prox_read_raw+0x159/0x350
+> [hid_sensor_prox 791fda5099b57d4de72068c9268ea72b5ae63472]
+> Nov 27 19:49:05 sophia kernel:=C2=A0 iio_read_channel_info+0x1b3/0x3f0
+> [industrialio df90c867801c29de6d58c14a6d53db307f32a0b7]
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ? __kvmalloc_node_noprof+0x674/0x7d0
+> Nov 27 19:49:05 sophia kernel:=C2=A0 dev_attr_show+0x1f/0x50
+> Nov 27 19:49:05 sophia kernel:=C2=A0 sysfs_kf_seq_show+0xa8/0x110
+> Nov 27 19:49:05 sophia kernel:=C2=A0 seq_read_iter+0x131/0x4c0
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ? security_file_permission+0x55/0x17=
+0
+> Nov 27 19:49:05 sophia kernel:=C2=A0 vfs_read+0x375/0x600
+> Nov 27 19:49:05 sophia kernel:=C2=A0 __x64_sys_read+0x7e/0x110
+> Nov 27 19:49:05 sophia kernel:=C2=A0 do_syscall_64+0xaa/0x630
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ? do_syscall_64+0xaa/0x630
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ? handle_mm_fault+0x1dd/0x2c0
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ? do_syscall_64+0x5f/0x630
+> Nov 27 19:49:05 sophia kernel:=C2=A0 ? exc_page_fault+0x90/0x1c0
+> Nov 27 19:49:05 sophia kernel:=C2=A0
+> entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> Nov 27 19:49:05 sophia kernel: RIP: 0033:0x7f4d25511b0d
+> [registers omitted]
+> Nov 27 19:49:05 sophia kernel:=C2=A0 </TASK>
+>=20
+> Questions / possible fix directions
+> -----------------------------------
+> 1. In drivers/iio/common/hid-sensors/hid-sensor-trigger.c:
+> =C2=A0=C2=A0 Should _hid_sensor_power_state() check poll_value > 0 (avoid=
+ing
+> =C2=A0=C2=A0 huge unsigned sleeps on negative errors) and clamp poll_valu=
+e * 2
+> =C2=A0=C2=A0 to a reasonable upper bound (e.g., min(poll_value * 2, ...))=
+, so a
+> =C2=A0=C2=A0 sensor reporting a multi-hour Report Interval cannot hold
+> =C2=A0=C2=A0 RPM_RESUMING for hours and wedge concurrent readers in D-sta=
+te?
+> 2. In drivers/hid/hid-sensor-hub.c:
+> =C2=A0=C2=A0 Should sensor_hub_probe() skip standard Sensor Physical
+> collections
+> =C2=A0=C2=A0 (0x20:*) nested inside vendor-defined Application Collection=
+s
+> =C2=A0=C2=A0 (0xff00:0x01), or is a device quirk for 04f2:b872 preferred?
+>=20
+> Happy to attach the raw binary descriptor, test a patch on vanilla
+> mainline/rc on this hardware, or submit a patch for (1) if you agree
+> on
+> an appropriate cap.
+>=20
+> Thanks,
+> Shan Rizvi
