@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986462;
-	b=YlQqL/4ESsMTei6TuhQRzeAX5SuBt4gtoVOqX2+cQQk4uVZnG3JaQ/3KC6Z+eNDWvU4r
-	 CcYUdFa5w50NhX3N9udOTS1MGM7mMrLOml/GAiL+18U0Qlq2jqQq/ilsx0GMTb0PqInK0
-	 +9nSNwTtU91bb8jJa5MV4dNYKb4JeBEKOul1kZQSKOmNYDdlohYk4ThBUb8OWg8y+Iwn4
-	 2kkd10pz9MJjOP3A1tXFZtkU/3acEqI6wPC8WYEKUxolk5UvqpQ5407avPU7lWC6w8W+5
-	 hcLUH7dCdh3mZBf/ZomzLWdLw0HJmHK/H3oBy3ddULWiecP6ttAh+RZuuIo+EEoZc/g==
+	t=1795986463;
+	b=E99GPfl9MI0nWgMznIuolmmKMvvHXE8E5G4nW9RIe54hMeFHNyzwp7zot/a5xXC6GBEP
+	 bMPUcVChmqIq85IkB82468ZtqQhudIP0l9RMfCTIrlk+KjDV8nXHzjwg+hNwdiRWhBKZv
+	 JlqyE19k/xYiaW8YJXH46TmvrYlfivaLX/40S4A3ttzuov8XIAb9SBIwZQ9pNZXLnHlhd
+	 aO5/LH5/tyBGqOIOg3NnLqXbye64arla3QhEzQeKOaCDXXtaVbnLd5BwjyoKSiQD4LQSf
+	 y0hOooRVxSuor2a5ZneahTgQH2D/0f+Q+4NpCfCNtETkJj96qrYqVm7xJ+Os63psGiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986463;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JtxR7o6ko6ownS3+pZZeHzTevf/R++X+nQtfl69p8sI=;
-	b=y9wjC6aZFA5oGJYUmaUN81cdT2LMsdj9hH4Zjl0fEeQPPZdHTX4XMd0UsrKZSgoAnUzl
-	 3XJGR1XqX709n4j8gh8GgpHfnj2CNBQZQnS16G/cYVQza2+KzMhmsKT1ysS6krneBPntl
-	 kF+AMqPjUTOCeg5BD/Ohyyt8yGxqZeR1L2PtQOTkl+cNGtgvpq3zAHC06+G3OwmFlC4vW
-	 1QTNXlAkbMzoy6PpIJc8KnNv9yjC2bIWhBHjuMO2rOcWC/4SeNv2z+A8nGOj3Hy4ib8mk
-	 NiacSZqtNdFnyWGeIn/Ju7Na/S61KzkUMYLJjm0r8MxhM8tJS4+C1eY2Ed3TyjwyGHg==
+	bh=H2QuznYjxCwjwcPiv08Fms9V9dFOkb9PCKkong++hpw=;
+	b=hyvPz4nQ6QlPvMuKeqkCFGGSSahMx3KHRhkzuzXG3UcAWnz5gPKQLyL/wcId3sHEwGoC
+	 iJkActZ0V9Gw6CzAaCVMFvQrOWz941C4pebP2DpRCL3KSuDzpA9Nkg1kFL/olnZo4WheQ
+	 ZYcLOm+/XlHk6KzrWmfQIAWETk8fy4ichjKD0fL7mKWszM11Jx2EWmFuzLRpt/3jtFGKz
+	 B2ruwZR/a6qLGLygToMtXsiUU/jMowBkMX61MvNPdTsvLoz12VxKWYX+WkZDBYlwGAEVS
+	 O92zb6YsY20jn0odGRSZOpUtQun6YTgWLnpdiSgPlfH0s7wCFxve1YdIJapnM5VrOoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2ZpkZgW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrD3V6zq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3F3606A31C
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:07:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD7A606A31C
+	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2ZpkZgW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18FE61F00927;
-	Sun, 29 Nov 2026 21:07:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrD3V6zq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6D11F00923;
+	Sun, 29 Nov 2026 21:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986461;
-	bh=JtxR7o6ko6ownS3+pZZeHzTevf/R++X+nQtfl69p8sI=;
+	s=k20260515; t=1795986462;
+	bh=H2QuznYjxCwjwcPiv08Fms9V9dFOkb9PCKkong++hpw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=h2ZpkZgWwAJeYfT/xOlCU3q6oLmEFoq7CKeufCGYpD5d3DTVapQA9ZJvm4h3fNjsY
-	 e/9fWqIIHN1CPIhAAfsaq7bxR5QUzE4LYJa391K+6bManWULnwLrlwNeKFOkX0uDjd
-	 5Wj7ve9scaOKwx+mNxV78WZYFzagXCjT1QJwJsekYSE7V7eWcWm2L82YmsS5dQzZZO
-	 Ro3GCNLhHCgPmaD9BP2MoQ7bal2XMIylH0zyu4EMmlPKNzBNtOF0odPSVVm6YRmAzX
-	 jlTlnP+3sXp7oEs+Q1gkTI07u5SA0+QuyQblvLg2roctuIOyXqy6iXXrx7FWDjYYdz
-	 C6YhO/yMrYQ4Q==
+	b=CrD3V6zqJs3bwR371ODtmBrM8AcqLyJy7lpZkAEL4ZH94GHmnr7T0rdi3W7d41k78
+	 idxZj0lWs+Dg4vUdea3a1gLJVlqTUkdD/VDCsAsE/Tq25NRqMe2Kyd1DDwQlBScP7I
+	 4sghwi0jnjFaFNNOM7zrUoB7Qy6TAXUXaXNo/2oao5TbQfLmsIVMm3/im1v6HUuDHT
+	 3aFcuugg4kiZmA257GFp5p2RtFcQReCk70QnMEoZZXDsyv7nbDTqdez9h1CrFufOcQ
+	 uH4PSTXUtEfb92gSsh+92sEBRvKjjx1Fw30a4b2Xd8IWiDJLXGQjV9URzxvRSuccvP
+	 5WyFEY4zCdbLw==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:23 +0000
-Subject: [PATCH 12/25] iio: light: si1145: return IRQ_NONE if no interrupt
- is flagged
+Date: Sun, 29 Nov 2026 21:06:24 +0000
+Subject: [PATCH 13/25] iio: magnetometer: als31300: print the regmap error
+ code on read failure
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-12-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-13-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -84,68 +84,52 @@ To: Jonathan Cameron <jic23@kernel.org>,
  linux@analog.com
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1851;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1016;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=pC1WRUvYTt9Qt58wfj5+zK3UgG7C7lK5zkEkgAMHKdc=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPai7XmUgutde91GB5lGf5eMgOpzr3Ps6XGM
- gFYjQTCWauJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiIPLEAChWkGK/Va1n58IALX08dHv4Zpw7rhMx+JgXzil/rs+HCu
- 2Q+YHqH9SHfxDWIpr8TCkYnxJZyrBBfkEALBix08W+YL0Nj7Hniydvfq1hQAYvqxm08l2JgW8pY
- FWhjSaAHlaqr2iaUwTVAPQtfr6jPAFFi+d+rLfKSxjoY1iHoqg3Jtw5oIDiKUcUXFKmjHd6pGwM
- BxoDE1jTW0qj5krDPlKPLUhInv0OEjOo4VTp1OdOETH9Vl9b9HsAIBrNPhXhfTuwlycvtPj2gBS
- q8iAXW4tryOiOYd49Mf3YXT720qJhDtyZwym6dX2u1MDJ/jpMOCQKJReSijyhnnf2WM63IxgXkJ
- OynZbPWTroNGtGGb+RfhFXZ+EOFNAa2NsSQ+CGblmO6heKkDngIyK2F7mLZYX32YlVV/Tc0TqpK
- /WQ4dMmyYHGoukuwaJePPxTO4wwAx2/qfRP5ezX90Mpo1AFAQbseZkcubab1GIfPdFdEzSS1o2L
- RJct6Q+Pp85zfXxUX08FPr5sDXUpopHqKYzhexm78dCrZKtHER0WMmYyvHRwCgknnHHx0LJ6tll
- 3I39DVltI/M4AAsAbhYG8jTx370r4Tu3OZuAXGyH54ZBwUDedHGi3xVmChZ9eV808tCakwsL3CJ
- nviVMAzRcqjai/WCaKn8TWyHS/297RDfJcnszYQ==
+ bh=x7u0vzTAifPg+JNI8qkojd68AQLrGIZxAgLY4lmLDiI=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPaDb/2ng3xeml9B4XEhv0tVv/mNrjA1oiqc
+ lk+rJSJ33eJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiKkwEACk09JCW6VVBQc3LViHUkBZidwwZGgwRmzQVNdFs/kjKi4
+ C6325ta+zCXprXMmIrj2ornx2/wb4afp4iNROIsFN9SXFaIIzJlGqlSnuclELmCszweFBzhAyvr
+ xVaOxVGs9RMYKUkN0dS5CIErK76Ii96sLBxHp8mR9o0zmGzCDAXTEv2KoQy/oNTC05PtKz9gkTb
+ ujfWcp192TJaVIQnmEziM2Z4u4WghvYDsqxLCMANza0IzC9k3247kz98WN9itejJbZ9P2qWbswP
+ lQ/WcVvrgPplv2wgsHuRcc5XVQvLbtiJIm9oHt2MviLJGHvQkz1Rkjj80orTSlNpr7qITccGN+2
+ MrrGu9R1DGwo5JUbkiOmXPV7K8hrG1dEp2gClsdyBcQknP1Fmn7rS0MuuS7hGMRpePIL2RfL/3s
+ JtqU8efkNlYhbGy26M4VSZOy0BpH2QW5jIXTe+WQag05DKuDD7aIcu/TnSnDQPDmKUVNObFQM2K
+ 0d7cZlk8tnGbUaVisXkGBnOpyuZM8VO/TcG13EnF26jxGrEHhDRX8zHzQWPwPzwBRlQsc5oTn3t
+ fksMWTcfzukZ1Yp8+ICeT8flr7e8FhGcqJPnXOPHI+1eIRaZ03sS0c1+Ct7+vBr/R8WxGT7U/eK
+ jmSxxvQZp4aoi6Y3Tv7698INFGrK+NBJ2mXWn+g==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-In autonomous mode the trigger handler reads the interrupt status
-register and, if none of the interrupts the driver enables are flagged,
-does nothing further. The interrupt did not come from this device, so
-return IRQ_NONE rather than reporting it as handled, and don't tell the
-trigger that the driver is done with it, as is appropriate for an
-interrupt that was not handled.
+The error is stored in err not ret so currently missleading value is
+included in the error message.
 
-This case can occur due to the use of iio_trigger_generic_data_poll rather
-than the devices own trigger checking the interrupt status flag.
-
-Fixes: ac45e57f1590 ("iio: light: Add driver for Silabs si1132, si1141/2/3 and si1145/6/7 ambient light, uv index and proximity sensors")
+Fixes: 3c9b6fd74188 ("iio: magnetometer: add Allegro MicroSystems ALS31300 3-D Linear Hall Effect driver")
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 ---
-LLM found during large cleanup.
-
-This one is a little odd so I would like people to look closely at it.
-Possibly the better fix is the much more complex change to a
-trigger with a threaded handler that checks the register before
-call iio_trigger_poll_nested().  I'm nervous to do that without hardware
-but will if people thing it is the right approach.
-
-More generally one of the reworks that follows relies on the return
-value to decide whether we are done with the trigger or not - so for
-that I need a higher level of consistency than we have today.
+Not marked for stable given trivial nature of result.
+LLM found during prep of a larger series.
 ---
- drivers/iio/light/si1145.c | 2 +-
+ drivers/iio/magnetometer/als31300.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/iio/light/si1145.c b/drivers/iio/light/si1145.c
-index b160dd5dba86..6c909243f255 100644
---- a/drivers/iio/light/si1145.c
-+++ b/drivers/iio/light/si1145.c
-@@ -460,7 +460,7 @@ static irqreturn_t si1145_trigger_handler(int irq, void *private)
- 		if (ret < 0)
- 			goto done;
- 		if (!(irq_status & SI1145_MASK_ALL_IE))
--			goto done;
-+			return IRQ_NONE;
- 	}
+diff --git a/drivers/iio/magnetometer/als31300.c b/drivers/iio/magnetometer/als31300.c
+index 2a2677428ed5..038d4d3ab827 100644
+--- a/drivers/iio/magnetometer/als31300.c
++++ b/drivers/iio/magnetometer/als31300.c
+@@ -129,7 +129,7 @@ static int als31300_get_measure(struct als31300_data *data,
  
- 	iio_for_each_active_channel(indio_dev, i) {
+ 	/* Bail out on regmap_bulk_read() error */
+ 	if (err) {
+-		dev_err(data->dev, "read data failed, error %d\n", ret);
++		dev_err(data->dev, "read data failed, error %d\n", err);
+ 		ret = err;
+ 		goto out;
+ 	}
 
 -- 
 2.56.1
