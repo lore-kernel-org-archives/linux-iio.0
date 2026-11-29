@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986470;
-	b=Jba8btIcAlD8Nx2OkccMLl/ew/4UfO2J7VBH+wnKul8WX8GOs2KECgbOK9qoGY4ZY31T
-	 Jm/F0vSFora+06tx5BdUqHrAie+JTAm9uJN1XpiKK8aZPfoP/2gfGUaNQyCJ4F8JGRrWQ
-	 OzJjcvWMxK7yy+iGsZAVBYmERVaNYqmm1Wq3Rndq0McVyfz8unUOzHdYlhcv5LPT8Hv5S
-	 ZW9CwNHUjXb7tYvZG2bHCfGByAo60qD0OuDaHDfIz9x2cxxeXoftSFWyoiMV2bjF56cSi
-	 yw+7kaznNmAmu3lcwPNZIZrhp0x2a0jivWV14KxUvIQC0EqHgOFrNcdZppTskc3DB3g==
+	t=1795986466;
+	b=uFnRd/V2DAv39vUPosCuA1Z+g9j6aTp7PdfSXCSCbh78hVAbWKSYw7KlJ9hFtGyTp9u4
+	 H6a/9YEdCJIK9cQ3+na+hrzA8CNFQIjvN6VmoYy7aPSdBf1cnPwBuY4bXfgZZePwNNgJW
+	 49QyMBUMM80a6K+P30WOeLxIYn1kHHhLTTmuo1h5OnYL6CL0gGNaHBOVrcYmd7nMmX34s
+	 XIDOhLYToCtnIOYRr5cKEpNyy893j88fjFlU2s/a7P6p+WPQkc8obJytKMCVaf14qahlA
+	 oXBq2qquz8CEGf/bVLl3tBVPLJ5NzZnGRR881TN7x5o+QFgau6va6ChGHMiYLRzUQbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986466;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9wLCCjJxedLS6hpQoysACG0yzdnMb1EIiVpLoL9TJAA=;
-	b=Cn2bVCdRcAfuOqanf5zdtiGpat6LZu1mDzzYBYZPcHfH08LdpVvF8x68FTfHsb4VQfwh
-	 qeT6ZvabjCqZ19oA5sK9SPpP42smALhn/NVGmlKSMQ26y1tDpNL5/BhrJkkcSuCUgcT6G
-	 4XkyAqa9pz+iIl2t1jNx3BQBP7ayAKr/2N373TeNNdEh6U4S/HpWhw039rai3XlSAv0ir
-	 pLmX0wfr8iuDhbGP9dG5FgBFJ37823aJ/O0ffJ8oTstYjLeySbqSI5BY8bKqgqGx6dQ1x
-	 gulrXN+xmfN1zgFJu3h3+xt/BiQ9lVu6U6ZKQjcTHai6+vrt+j2DB7ejhZ6rO6ToAHw==
+	bh=ZC0v5/fSqfAaRrh9pbNePInlo6VuK0F6RTuZf70h2q0=;
+	b=YAeFTXpB3FIDIowx2q8obXnlBknzP6qcsG+VSEkPpwhZRsZCEd1N9Ya7W45Y2BLTfbrC
+	 sbjAiEsqF2liVbpCcnW6yY1My1ZRYEAFC8Rk7ct3iSV3bZhtu6La3xLeTaCeocgSU/dFx
+	 dEzcXkk2cBLcJ+b3UtToNrA0RxJY7s06iOC5xtSKKAWRQa1H+IYA7yvL5YmQ/9otkjdPF
+	 btrG35A03fedRxTnr3P4NXo1EHvC0i9iFX8vuQLxKOBUH6M7DbqjtdTHneMtaJWF4t5wI
+	 FzTCIUFVYU2lo4E79qdF1J/bLi+9TAtqD40/Gb+LrJawyA+xS0HxGPy87G/tgMgdlow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRj+9MP9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJCtjG1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EBD606A32C;
-	Sun, 29 Nov 2026 21:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BD3606A325
+	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRj+9MP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A0A1F0092F;
-	Sun, 29 Nov 2026 21:07:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJCtjG1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CDF31F00896;
+	Sun, 29 Nov 2026 21:07:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986470;
-	bh=9wLCCjJxedLS6hpQoysACG0yzdnMb1EIiVpLoL9TJAA=;
+	s=k20260515; t=1795986466;
+	bh=ZC0v5/fSqfAaRrh9pbNePInlo6VuK0F6RTuZf70h2q0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=cRj+9MP9ykDstBCCP8s2+CdwNaLpizov5owve73n+H/JfPVUEuH4EpXTQucRgDLXJ
-	 rgkB9ad1lRwkiav19lvOsOduCAq0qR1ezUye5Zlse85JMJYU+kokfDo7+PRFzhHuX/
-	 GXQJVh1X53ND11Svu8iiXou6EqUHRK0s3ygEEjylIPRdrEWyIj5u+C/lh6ZZv+jU+M
-	 T0jaU2ASBSEf2i7uwejIucw7MkjCqLtQHnOZqwPJKxVudStcWmHnU2BTmXE5xkj/nQ
-	 0MNwgQ+ZFRQs7cP9SoMAFYbFtq8Tz5LxbSn+YXSWfvICPPi2lvoBcAJJdPxccebuJj
-	 A/fyIyjkjZxzg==
+	b=HJCtjG1D6GUsn50qA2EAg2kfFy1w2wvjsKBY2VwBKDXskBskCqzzqeZp+YyD0oiFd
+	 ByGWAdAcj3imrUTw7zigZFuFr9Ij7IJENcgp+66HjtEGpacq+PCZOaVTYoxX+sAsYm
+	 3NCdwvu8mPmWR5UwVGjwIpEhLZk+aeU5XCMeY9+6Vaor04wbJme3dpgR4sf+WEOTPp
+	 iEHFSMx7OtlN0TmNf5wowuqVBk5HCer72T7Vcj/X/ZnA2HzWmGzJT/Rat2qe36d1gb
+	 +1f6rkWhYWtd6vvJT/ZsY1JJbsTYfkZyULSgHyye+mYzPCXFQNswhSMgdmMlVYw9v8
+	 fpmeb3hHX4HPA==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:31 +0000
-Subject: [PATCH 20/25] iio: accel: stk8ba50: claim direct mode for raw
- reads
+Date: Sun, 29 Nov 2026 21:06:27 +0000
+Subject: [PATCH 16/25] iio: pressure: rohm-bm1390: only return IRQ_NONE if
+ data ready is not set
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-20-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-16-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -82,96 +82,100 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>, 
  Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org, 
  linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
- stable@vger.kernel.org
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2309;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2753;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=GTKGMmwUJG2+/eDNZEsaOxMx4gcswkoS4j/MWiu30rA=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPbvYbo5bkgWAOm6V+ndG56y+Ne0tvmqmTEO
- BWIfXFZ5DuJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiJBbEACpMyrk8tiFTwIkjt7tZQQ5kRRkLawq/LAmCeTX8oV61+K
- xTdpdmS8XsOO+S3oJ+1zMT6Dt8M5/amdqcrFxNSR5kpEe2+xmBnoxQ4ZPXsh9BwoIpS2fP8duUL
- Rul8rbVfJbAPmwPrE8CCandOuh/HW1lCNxqDcCZ5EdGQ5Gx4d4hOOhh5qNj/iGCVK97KJgTRLfv
- FKUJwC93ptHZZVuq+Mn5MEgQM2d+de4ySSkyQfx7JDjuVGctVKMvA8B9SvfF/rO525/jdY3ZAvm
- uiaTeBDtP8QhFpJSrYyDyEwHhs2ZPg0q3wMxnLq6p0fTNWsEro3IOLZaxiZbT65bYh5YwC2PYKQ
- G5DqwFYfEr7j+JdzTNhSVSbyKZQjiHa6i1SL5FT88yvHVEAjXG+8QyonJz4f6nLXUZO1RF1T65m
- 7jDUBfWx7mI1XTdXkuFtuNdJ5VQmAE0l5nRu4I7J4Vjurzjc72cvzhDBYpWNQFN1rbMmVX58DX5
- M9zXdfSXi+g2SLsQiVdBgUnBM24b7UGnYS4DsIz7naP5Fn2QBp4/SqJ6ECA5JKkCMzN5Gluhcr7
- iCJBrnTpPCE/UFXvpWo2loaDxFJwABgfovOCBVgzuX3GWcGPfvEK4u8CgLqzMVWWkAk/eeKt166
- 5dGUHgeeBdMNxRF3VXIDRPjuLhxPnyRL5TjVQAg==
+ bh=UfDg7rlgV2La0tjcnjh0/ISmXpn9YW0Hqq/UUcNAhgw=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPb0DCrXIUhPHiQ99Odv597aXBi3LrRDYyds
+ FPMRzAWOASJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiD2hD/41Y8JVgmIULqAS6Y+0Vbak747413jgWL4Ehyq2wHc4I5o
+ ss3zPkSwnb6pFDGY5dyx7JlfZ0pZWNZddjeNlMZprlVcNJAtdZGcS4HMQbsQJE9TtMSwLrGvZor
+ vwIESLlecQiYjWZN3tH5lS0JS1iZSqg7J6kxWJB9usjocK9Pznrzo8q9qsWHCRt8uAA3bVxRjMf
+ ziA3g28/625FEM0ce5rA5VXKvyC3Ar6XRdDQRQhtbeX9fWY4rWDMRBLL8Ztr+uW5/cpT/OmQMoj
+ 31TNjlbvLpjmyqbHNoSCy6ZlevgvlZZi4m0qjk7ENhR+SF77m8AOZ3KfXI2NoRYxOzVaQNXW5kN
+ P7eTHcdKOK+Tv47+BA/64RhMqDj7Z0jIlBF1CfH9Ju9PeQjr0Ci5TjvcQLO46mKx2s7GlaTMGkz
+ 6usYnmcKJNSKQocD5IiHXYYqNi2vc53UqEr7Z+ZyDkSdu1i2EVzFzLixFPzUFk6WEW3p/jAmJHu
+ Vt3sgEAB6Va9nlUDlq3ePWb0dAiMpazYT/DjoI5PRn6oWSEu4QyVFUdQ54wIKPZH5fzKKLuGsT3
+ TzQ1tmM7Fd1EERmIS8T04FY9Bx0cSHLPMv8HJzTzQ2qpUiBTVEquxbXfFGijUfsVgC2/O3Z3vAt
+ CkxLcXDWiNQ3Rl9RTXvQ/a+btPTc2aLmqxXn9ow==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-read_raw() checks iio_buffer_enabled() to refuse raw reads whilst the
-buffer is in use, but nothing stops the buffer being enabled straight
-after that check, whilst the read is still in progress.
+bm1390_handle_trigger() returns false both when the status register
+shows that data ready is not set and when reading the status or the
+pressure fails. bm1390_trigger_handler() then always calls
+iio_trigger_notify_done() but returns IRQ_RETVAL() of that result, so a
+read error is reported as IRQ_NONE even though the trigger was handled
+and notified.
 
-Use IIO_DEV_ACQUIRE_DIRECT_MODE() instead, which holds the device in
-direct mode until the read is complete. Use guard() for the mutex at the
-same time, as that avoids having to add explicit releases of direct mode
-alongside the explicit unlocks on each of the exit paths.
+Only return false from bm1390_handle_trigger() when data ready is not
+set, treating read errors as handled, as was already the case for a
+failed temperature read. In bm1390_trigger_handler() return IRQ_NONE
+without notifying the trigger in that case, and otherwise notify it and
+return IRQ_HANDLED.
 
-Fixes: db6a19b8251f ("iio: accel: Add trigger support for STK8BA50")
-Cc: stable@vger.kernel.org
+This is a case where the simple 'fix' may not be the ideal one.
+The alternative would be to move the status check to the trigger
+itself. Thus not trigger if the flag is not set.  That may have knock
+on effects if that read must occur when other triggers are in use.
+
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>
+Fixes: d07bf43d175a ("iio: pressure: rohm-bm1390: harden trigger handler against transient errors")
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-Found during preparation of a large LLM assisted rework. Expect to
-see much more general cleanup in that series.
+LLM found during rework for a more significant series.
+For that I need consistency of return value and whether
+iio_trigger_notify_done() is called.  This corner case fell out of that
+requirement.
 ---
- drivers/iio/accel/stk8ba50.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ drivers/iio/pressure/rohm-bm1390.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/iio/accel/stk8ba50.c b/drivers/iio/accel/stk8ba50.c
-index 2ae9a97524cc..064b7767729a 100644
---- a/drivers/iio/accel/stk8ba50.c
-+++ b/drivers/iio/accel/stk8ba50.c
-@@ -9,6 +9,7 @@
+diff --git a/drivers/iio/pressure/rohm-bm1390.c b/drivers/iio/pressure/rohm-bm1390.c
+index 7a6a16cffb66..6d4764b0b5f2 100644
+--- a/drivers/iio/pressure/rohm-bm1390.c
++++ b/drivers/iio/pressure/rohm-bm1390.c
+@@ -630,7 +630,10 @@ static bool bm1390_handle_trigger(struct iio_dev *idev)
  
- #include <linux/array_size.h>
- #include <linux/bitops.h>
-+#include <linux/cleanup.h>
- #include <linux/dev_printk.h>
- #include <linux/errno.h>
- #include <linux/i2c.h>
-@@ -218,26 +219,27 @@ static int stk8ba50_read_raw(struct iio_dev *indio_dev,
- 	int ret;
+ 	/* DRDY is acked by reading status reg */
+ 	ret = regmap_read(data->regmap, BM1390_REG_STATUS, &status);
+-	if (ret || !status)
++	if (ret)
++		return true;
++
++	if (!status)
+ 		return false;
  
- 	switch (mask) {
--	case IIO_CHAN_INFO_RAW:
--		if (iio_buffer_enabled(indio_dev))
-+	case IIO_CHAN_INFO_RAW: {
-+		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-+		if (IIO_DEV_ACQUIRE_FAILED(claim))
- 			return -EBUSY;
--		mutex_lock(&data->lock);
-+
-+		guard(mutex)(&data->lock);
-+
- 		ret = stk8ba50_set_power(data, STK8BA50_MODE_NORMAL);
--		if (ret < 0) {
--			mutex_unlock(&data->lock);
-+		if (ret < 0)
- 			return -EINVAL;
--		}
-+
- 		ret = stk8ba50_read_accel(data, chan->address);
- 		if (ret < 0) {
- 			stk8ba50_set_power(data, STK8BA50_MODE_SUSPEND);
--			mutex_unlock(&data->lock);
- 			return -EINVAL;
+ 	dev_dbg(data->dev, "DRDY trig status 0x%x\n", status);
+@@ -639,7 +642,7 @@ static bool bm1390_handle_trigger(struct iio_dev *idev)
+ 		ret = bm1390_pressure_read(data, &data->buf.pressure);
+ 		if (ret) {
+ 			dev_warn(data->dev, "sample read failed %d\n", ret);
+-			return false;
++			return true;
  		}
- 		*val = sign_extend32(ret >> chan->scan_type.shift,
- 				     chan->scan_type.realbits - 1);
- 		stk8ba50_set_power(data, STK8BA50_MODE_SUSPEND);
--		mutex_unlock(&data->lock);
- 		return IIO_VAL_INT;
-+	}
- 	case IIO_CHAN_INFO_SCALE:
- 		*val = 0;
- 		*val2 = stk8ba50_scale_table[data->range].scale_val;
+ 	}
+ 
+@@ -662,12 +665,13 @@ static irqreturn_t bm1390_trigger_handler(int irq, void *p)
+ {
+ 	struct iio_poll_func *pf = p;
+ 	struct iio_dev *idev = pf->indio_dev;
+-	bool result;
+ 
+-	result = bm1390_handle_trigger(idev);
++	if (!bm1390_handle_trigger(idev))
++		return IRQ_NONE;
++
+ 	iio_trigger_notify_done(idev->trig);
+ 
+-	return IRQ_RETVAL(result);
++	return IRQ_HANDLED;
+ }
+ 
+ /* Get timestamps and wake the thread if we need to read data */
 
 -- 
 2.56.1
