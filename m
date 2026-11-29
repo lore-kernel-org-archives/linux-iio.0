@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986493;
-	b=BQLZWqFyS1n8V6YT2M+fCuQ0AuGGcIYGmw7MHnFZDPkLuTJwqeCY+Cohw6E8mZKGyZko
-	 zJn2RhQ/wxEU6f2BmIPU1To7RFvqTPVCCI9fXl8kgVjNaRoXC9CGiWnVyPs803bxglPOc
-	 qeCO8K8IJJV61p8xZdsjcnUOQOdhGZBPI/miXl9goUCUCHrLB1MITKQh95DI+PB0pOj0I
-	 NSNYbQNvs9a328kl6LRKI4V8rhCWQs4Xm3+6YhPh1EpjVyHDGXh2kGelKzm2R5rd6/6ZQ
-	 q2JzfJ6zAlOJ3CtGohVx1E00tp+RWGsGZW85lnW1o0P/NQ4inCkFknoJzaoPo63cuUw==
+	t=1795986498;
+	b=pC3M6HYX3Ce2GjrnqxRAnz9KKayfvzaO8r3MuvgrMmttJ5H7Gb21E4OLjSOwN7ojVQ8U
+	 7CoCy7mtISvlEfLLmSb4N4m6B/WkiUMdF1OGxJBJAB8vOO6nFHssqvE2CSUJ2JG/97/9h
+	 fBkeSsK4OUH6ko6BAbgQDHWRRtKAbc444yz9U1EJ1vHNh3KE+hnOOfkVN/cps75vg85oQ
+	 M66ppzmU3GOkV29puQ9v6sRS2uihuijq5JAB/rma9eILtX1+zU0Uo/sLtQlgP44lKrSlH
+	 yRJTJeTAY+hrCb058gqPseo7bYp2AjezRI7npP2OdGi4CiaRwqHy2Ptl7ynrDLtF+4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986498;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9FtMCqAtt6LeBOmcUnjoczh0Z8QWCP3k9d5ZWkZOcNs=;
-	b=xnvaOXfXPFy0FCaDPUHgdInL2HGodu9+QRFSU+V27GVtDh87YWq5j0PVpGlGy3W73Auo
-	 HI2DeC9HmgJBSjUBdCOgh8KtDQVuLbNiuwd7GQsV/BntU2+a67PIJHeHqqaKMBI9I/g9J
-	 ANhzm8qNsFhmqhQQYqpOyHIU2G4IN3w62gReuLEEehkCSuq5JR/AG/jL6T5TEVvihcOQu
-	 fWuDhOCP1ty06IBNm+QqiDNMEtsdbFYycNc7MCbeFXe9I6w3bDlTXmUKIGEP9nvjue0EV
-	 HHV55l7Ug+qWq4ZKsOc3NgbhPWwxueouSxlAeLQYiBVC6SDPU2qtuC/HU/KqsKLS7Hw==
+	bh=z94GiViZ7XdDC6tVqjVJBGxRwyvjKaIk0ab1Ho+ye9o=;
+	b=z/5VSfUzvwahJ7SLNaiSFvmAep5dWpqNdF0RZ2hjBVRCfXFpnMtnLkqWmwYWLDaRCzm8
+	 IOwDJlzI8zz21z2f/v85FZrOzQVAya5dNiu7IhECh5vS4bhyAF6cYJgFRi3mdpOUC1g4d
+	 Ly6EYSwWbMCmeblQ+ghrJijwOpU8wYFAhtIS6meHpJDW9jDUGVgTKEMEvPl/PpgkDevHH
+	 X5ycKEQNqw59TPrEHKmkyPrGPUecYegJn62ojwmcCNZYTtQpE59r7MTtBJw5lzKQZqIM4
+	 4U9b2exEO0NAT9wtdUbQcy6kEuWQpJZgHFNIiVA9h1/MiJQ3jTp4ZggYJ84TvM0mC2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkNmMbbn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2TH8902;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14663606A31C
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:08:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFA2606A31C
+	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 21:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkNmMbbn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365A51F00926;
-	Sun, 29 Nov 2026 21:08:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2TH8902
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B0C1F00919;
+	Sun, 29 Nov 2026 21:08:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986492;
-	bh=9FtMCqAtt6LeBOmcUnjoczh0Z8QWCP3k9d5ZWkZOcNs=;
+	s=k20260515; t=1795986497;
+	bh=z94GiViZ7XdDC6tVqjVJBGxRwyvjKaIk0ab1Ho+ye9o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=WkNmMbbnxK+woRyctkwiSZ35PXhlSp6G1FzumDLeHHMUP9S5wq5lhRkheGxH4SWqL
-	 vYAzK0y5Wx6b2lpi3KRYGYB4g/OAKaWHJEQM5v5QXF2ye4PDkzVwFPWnvkAPnX6tr2
-	 GBI+O3XBm3g1Yda95z/G12ZEOae0dEfRGvJmgl7s1k5tAF222vRo6uU3Z+lrV7xGxH
-	 M5Pkhf7Y8HyQZBa0k1tVjU1AV36LwqWWXKlALTTrJjPKezyXhl77dPDr9AI1yUQK1q
-	 Z/S4sp0TFqs7VGhsoBulhJ8UjASLGqpwulfPZU/0Z7pXyIE6HmKKfKyWaafaUiVH4I
-	 +A6bsqBy92Jag==
+	b=V2TH8902sOtZmH8UPc5wRwd/IqJGYQwQOVTkiZka82/Uv7/eqvGJRYNTWPdxTeGzP
+	 JO+MxNeixvHKSnI1FboyDoxlchpsw95JBgf/0NnYNk2FbUBknLDgNsYQCz714h6yuX
+	 tPlWCNkXP4Uk1r3Qiix7BJa8pgkY/NbgAqEd5KTWMrJ1/F/lO8bqWZmUYWkey5ap56
+	 F6AP+xBYvZDzzvBd3dSFv2M4aY+2AmZm448cdMiW24N1TIgsQNVdpq7Wq2L+YBpNUr
+	 7WzE86+i1CFT1bPhagnv2cuFQ7pjeUMg+ZSbBFONg/fdU86H288bHZ55PZSFcSW/fy
+	 JEH/MX2l9An+g==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:35 +0000
-Subject: [PATCH 24/25] iio: light: veml6046x00: claim direct mode before
- starting a single read
+Date: Sun, 29 Nov 2026 21:06:36 +0000
+Subject: [PATCH 25/25] iio: magnetometer: bmc150_magn: claim direct mode
+ for raw reads
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-24-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-25-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -84,92 +84,58 @@ To: Jonathan Cameron <jic23@kernel.org>,
  linux@analog.com
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2049;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1383;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=w5MFH1yZ16HMmrXt2UevzfQd6Z954ZDW5+SrHk4lPLw=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPc5VoO8ylV7RxI2V9A5STYcflJ+NWgVJixg
- rPeZqRMtSyJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT3BEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiLYBEACwMqExbdByVNXBZOlIBw8BgZHsaONXRL1pT0P7vZccDyC
- US6okSbNHw5YotRuClnUreFENbPR6zhsKTppLiJdnvqBF72BUWSfz8u6KcA9//hGq3+xXZXr9HS
- NJkLg0XSnWzUcYdBnWh3uPvjhiViXBQB3UdmGGFmbGDB6u0O2gVTcPwmCBmMzwWBsarYbzMIxMt
- T8q1oXZS3OKeZXSmVNGNVxTIXjmkKmSRo8cajZjLKOxurHS/hvoT2hiP46DNLmxi7lVpDB5GPSP
- /0rDjw6GXv7Uf+v97Ioxn5Uu69GeZIKB7vjARHnuydIsae/WzRQlSCRfkVcaYcLRmjsyds5laxx
- Ioqj1qPiSPo8cHSUnTY2O3CbyQp1TIK6bHGKVafrldL23s3ts+EfQRY/JLbwWufnqt9rgl69l+g
- ICDyrC4uJHPjagDHKjD2xWUoNZlkEAzVIqC2+SoeMN0imduckzRYvGUjVMuXV1tifKHRC5ekA5M
- mtcO5qFsBD1zMbt0xSxrN7r+jntyShZ1G3WMLqoDimGtLafCeQgc0EJsdCnh0puYuQV5bUOn4e0
- X1WajOuCt4YBGZVfk1a4CfAT3Qu5+O00b05p/Pxlru2xmUjWXX5iUkI+oShchsrlAtYT/Lrvco4
- rc7FHMW74CEc6Esly938Cs7+x4QlmKS6E6bw5ig==
+ bh=tdT5sFkEdokgwc5+MXiko+NCtiHysSF2RzuGO5Ma4sQ=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPcbOJ+6DPmh33mAZ2shM6rz6q54L1ujb8vF
+ DIX7Gp2DRmJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT3BEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiOk6D/9BVSB0ud10NqS6A/QxhUIa5rFyLAVKhCJOvRsGgkuw13h
+ b4dSLlIOWq+ZR6e84CaiBeaorjX/ZDnpSCT9M0FSVP9YBRXvozul8btsCTjL4gLdphfmBv41VyD
+ YsK9yOoYDY2rDLhS1zWZw5tl5GYMjsiMP4Miwjy6JOB4ZxvuEZA0YsbY+4iJ9IZnmehsh6rEVmj
+ ZQVdbcdxhpaAocEY+DpR6M0xrE9UZb+A3jdhs4Fxvm05Lh0BUfK8hzgeQjtw3xn0xhG4+QksOxn
+ oJ3iYKUiQs4F2CjZEVYWVBC8zFuSFTqqN3xPrU8n1HwdfE3zkWXwx15Gy+BDesvUZeovZw56qPM
+ hWQNv6SFxeVq+2PKH4aE3zOkvEjoWWp2OOtDLQLAoARKRSuuGYkKWowp2uK4ufm7gcDRJsoot0R
+ bmDi9cZw+4pkDbloE5GOflQX4jddKoLzH+O7muEfayoe8/aAhiihy3w1oaAuU5rIUboOwADbaEy
+ oQef+pVi2P/wFk9AjGzySU8NlXf4M86K8Wtb9MVaCkp/mdT7spcrUDddCsBL7y6QxCZcBbQNW5M
+ TEdxd8J6g7+ciLBMsjuS7qSZ0lRMcRD7n1CEJ+gf/f9dYz1j0EZtMr8NEJ1StKIsOgqhIon/Y4I
+ e1MWfxXyaMcq4o5PtKlEzs4YDB0wunY7+312xqQ==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-veml6046x00_single_read() only claims direct mode just before reading
-the result, after it has already switched the device into single
-measurement mode and triggered a conversion. A raw read whilst the
-buffer is enabled therefore takes the device out of the continuous mode
-set up by the buffer preenable callback before failing with -EBUSY,
-disrupting the buffered capture.
+read_raw() checks iio_buffer_enabled() to refuse raw reads whilst the
+buffer is in use, but nothing stops the buffer being enabled between
+that check and the read. A raw read can then power down the device via
+runtime PM and race with the trigger handler. Claim direct mode instead,
+so that the buffer cannot be enabled until the read has finished.
 
-Claim direct mode before touching the device.
+No fixes tag here as whilst the code is intended to prevent this
+race, it is not clear if it is necessary rather than simply desirable
+to reduce interference with buffered capture.
 
-Not entirely clear what impacts of this will be as a lot of state is
-changed in this function.
-
-Fixes: 4bfb29e8be73 ("iio: light: add support for veml6046x00 RGBIR color sensor")
-Cc: stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-
-Build tested only.
-Found during LLM assisted preparation of a much larger rework.
-I have no idea what impact of this one is, but it definitely looks wrong!
+Found during an LLM assisted significant rework. Much more cleanup
+will follow as part of that series.
 ---
- drivers/iio/light/veml6046x00.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/iio/magnetometer/bmc150_magn.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/light/veml6046x00.c b/drivers/iio/light/veml6046x00.c
-index b40b70679640..d28b404c1b49 100644
---- a/drivers/iio/light/veml6046x00.c
-+++ b/drivers/iio/light/veml6046x00.c
-@@ -661,9 +661,13 @@ static int veml6046x00_single_read(struct iio_dev *iio,
- 	default:
- 		return -EINVAL;
- 	}
-+
-+	if (!iio_device_claim_direct(iio))
-+		return -EBUSY;
-+
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret)
--		return ret;
-+		goto out_release;
+diff --git a/drivers/iio/magnetometer/bmc150_magn.c b/drivers/iio/magnetometer/bmc150_magn.c
+index 16b5c2451728..aec4b0a6f9ea 100644
+--- a/drivers/iio/magnetometer/bmc150_magn.c
++++ b/drivers/iio/magnetometer/bmc150_magn.c
+@@ -462,7 +462,8 @@ static int bmc150_magn_read_raw(struct iio_dev *indio_dev,
  
- 	ret = veml6046x00_get_it_usec(data, &it_usec);
- 	if (ret < 0) {
-@@ -694,13 +698,7 @@ static int veml6046x00_single_read(struct iio_dev *iio,
- 		goto out;
- 	}
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW: {
+-		if (iio_buffer_enabled(indio_dev))
++		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++		if (IIO_DEV_ACQUIRE_FAILED(claim))
+ 			return -EBUSY;
  
--	if (!iio_device_claim_direct(iio)) {
--		ret = -EBUSY;
--		goto out;
--	}
--
- 	ret = regmap_bulk_read(data->regmap, addr, &reg, sizeof(reg));
--	iio_device_release_direct(iio);
- 	if (ret)
- 		goto out;
- 
-@@ -710,6 +708,8 @@ static int veml6046x00_single_read(struct iio_dev *iio,
- 
- out:
- 	pm_runtime_put_autosuspend(dev);
-+out_release:
-+	iio_device_release_direct(iio);
- 
- 	return ret;
- }
+ 		guard(mutex)(&data->mutex);
 
 -- 
 2.56.1
