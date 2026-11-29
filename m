@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915186;
-	b=etc1CaM4DWj/oOqMBARRknjBd+mfMx0fuk68/A5sazkcZEnC4Yzw3eKtcVdXCyYhFoQ0
-	 90PUNTJjKIdzOJqeiuQsxyX+h+gSR/MjxJojG2Lm31o+g8dynirh4sYFpyiokBXhGvBHr
-	 3Gy+LJC6wooGu4m7Z7VMir3eZ75x3BEFsbhVLwUbmPzWO2Rbk2fDcl/2jvGZ2jvEDUoqT
-	 w6sBB6YVjbsi/+8jZaMUTbUWVEDC+X+KLZcc4DGJY6afI+pmUM5lZzW/X6kzhNTE1I9Nr
-	 kmFD7ZUOTBUVeMPHBHEd9oNcoTEKdFjqNlU9M7gx0bCKx7B5s6UJpP3at8tSKGWxrUw==
+	t=1795915370;
+	b=0b5HhL1MdBp2pbFS2M3ZqjbHToVuOr7DF2kiPbWRMkj/jzicCpsimjUgD+6OaQ8R47DV
+	 LXY3YBpTMXUq1EjA3uIJIcG9DmBLC4gxKuQcHkv3DdHRnMaj4dl7/cZPnpqcaqgvfB/7s
+	 Vk25CVK0USOlLAGEj5ZDFHCQf0cNkKQ5irbHknHvEztReWr6l5bIE6DajOlf6oxqtKIXC
+	 1cSLsQnuOkKLTYKMauqPXVlXHtdHvV80IM7AFn25o99pacWYjtBsMZ7trezUSy7Qb2vCD
+	 2uhkfQKX4ydlGnEeXLPYI/v5yqGRvxPGbJKPFHlgaR6vS6WuN+ISGqAtNkukFZMM8og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915370;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3U5Ry2zruaPAZKEJ65TbV/Asr/BGA8f+LrxonWvpkxk=;
-	b=qI/3P3qyPj0HFPBmVV+GUPLFI6aM1vua3RTBxeIDKvfvZbm7yL9SCtFsT8srHUoszcO4
-	 F0lK3UTYsTX1QaKnCq9u6is02BLooRudMveUH2lViODDHZNdWurptoJ6IW8BG0IrmjuaV
-	 bPppWjSmg4I1SeSdp7sNEjJEeHmjcWYSgwMZzYUuu0QcQY/eWPlc2RslZ0I9ow8NeP/B+
-	 haFKt5j86HOVyDJGzMz2B6qGXLoD42ExDBjnQbFEKrqywQ+GHzU9Gz2TzQxKoiQvnxe6U
-	 mR/pppes6YbZ8hr2GvYzsuQqhBpZo+2NCT5L2UPOp1pxGsREzj249piTd1lVmgXSTIA==
+	bh=AyXglFVKD3vHTYO/7Bkqaq8RsDqaS264ZPTN1YIRDNQ=;
+	b=F3axcKQi4I3urPuqg402yxMxRgRUupv+SHvHWdBxv5wkq1hwoUh9Uuos1u/A91yfHK8R
+	 CxboxL4DxJ1HzsmOTDXlbEqYTtgbUR5wm2aL//TlwrfPuZb+PcwuudplxQ1w7XZ+mVx07
+	 30d0dEiArGM9Qc/tK6osntGw6XWift0P9Kjr5sZnsyHqdYikhrEO9BeeSrQkShdsW9NGc
+	 wFrt0lP7FHqG2PS4OK4LLPkW4NH73wh2fCrcMZwVZ4Ou5NINFdRAwFADNo6pppKCRbPVg
+	 3zx1KCQA+A60J2AxnCvc/TlkIBFbLrjXNDrm+thIh+sLuEsej7YU0TA8mohimm4ODhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkS99G0h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jj+kF34Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B586606A31C;
-	Sun, 29 Nov 2026 01:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5E1606A31C;
+	Sun, 29 Nov 2026 01:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkS99G0h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB061F00896;
-	Sun, 29 Nov 2026 01:19:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jj+kF34Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85671F00896;
+	Sun, 29 Nov 2026 01:22:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795915186;
-	bh=3U5Ry2zruaPAZKEJ65TbV/Asr/BGA8f+LrxonWvpkxk=;
+	s=k20260515; t=1795915370;
+	bh=AyXglFVKD3vHTYO/7Bkqaq8RsDqaS264ZPTN1YIRDNQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JkS99G0h8dTVEW2LWdrwujxhd2+Vd9PjcrbmZw1eCZ95uKwMNThMGQihh2E2m0ren
-	 tACrFsZmgG8LrZHourJyO7eqOfZTm5a1WaGzHd4BFw3EiWBDvmGJmiHUa5hk7sHn2y
-	 Fav0YTF48PuVH8kgddCejXbLdnMEvot43WOLER/2Wme/BXzdb2LEX1N5FDPQ2zJaQT
-	 8LFczHDEfcYAtVC738E+BQloW3WMTt/YUq4P9U9wE25H5CK/SSfhFob6tP6jh7CrrL
-	 O0HsltLVbclGYCxxcZd1Sx5WXFYiRuzb8rGHr61PFYFgkq1I8sjjw3nx/nz5zIjiu1
-	 BLzQUxs7M/xDw==
-Date: Sun, 29 Nov 2026 01:19:42 +0000
+	b=Jj+kF34Y9zJ6t4IYRHfsmZ3MQlZKg/Lat8OKwBf1QXXqArOiWJmNYLErz23yKw5+Y
+	 d+HwinR7n003+lPEUegdcBxp0AnO3mlQTm9eKytySnGV9Q/kVTw03SW9ETqSUIAAlV
+	 APl2+NzAdr6kfAQbu81uGkwiPN/2siufodtwj+FLl74j2+jkCQkaXTs9psy45NR5Wy
+	 +WTNNMPUyBXMjGpZWt4ylbSWL0oN9hl1c66qE9uJuM/1Y433p/fDBDuqLdlAP591Og
+	 /obl055E0M5KtbISepjbL8Wzg1TUKS+xabkgwSYEZBQaNe36t7mZJZp21yE5bcy08Y
+	 9Qv9EIaY2mTqQ==
+Date: Sun, 29 Nov 2026 01:22:45 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Gwendal Grignou <gwendal@chromium.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: proximity: sx9360: use an int array for the
- sampling frequency range
-Message-ID: <20261129011942.0cb4b8a8@jic23-hlaptop>
-In-Reply-To: <20261107204031.4ea3e36b@jic23-hlaptop>
-References: <20261104175608.205872-1-kapoorarnav43@gmail.com>
-	<auuqD75_H4OVHqva@ashevche-desk.local>
-	<20261107204031.4ea3e36b@jic23-hlaptop>
+To: Yu Zhang <yuz08559@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v3] iio: trigger: fix use-after-free in
+ current_trigger_store() on concurrent writers
+Message-ID: <20261129012245.2d7620c7@jic23-hlaptop>
+In-Reply-To: <20261115042343.87716-1-yuz08559@gmail.com>
+References: <20261109095728.59024-1-yuz08559@gmail.com>
+	<20261114235118.4414bd1f@jic23-hlaptop>
+	<20261115042343.87716-1-yuz08559@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,27 +67,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 7 Nov 2026 20:40:31 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On Sun, 15 Nov 2026 14:23:43 +1000
+Yu Zhang <yuz08559@gmail.com> wrote:
 
-> On Wed, 4 Nov 2026 23:56:31 +0200
-> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> On Sat, 14 Nov 2026 23:51:18 +0000, Jonathan Cameron wrote:
+> > Probably goes back a long way but please check and reply to this
+> > thread with a suitable tag.  
 > 
-> > On Wed, Nov 04, 2026 at 11:26:04PM +0530, Arnav Kapoor wrote:  
-> > > sx9360_samp_freq_interval[] is an array of struct { int val; int val2; }
-> > > that read_avail() hands to the IIO core by casting it to int *. That
-> > > relies on the struct having no padding. Declare it as an array of
-> > > int[2], like other IIO drivers do for their available ranges, so the
-> > > layout is plain and the cast no longer drops const.
-> > > 
-> > > No functional change.    
-> > 
-> > LGTM,
-> > 
-> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> >   
+> It goes back to the original trigger code: the mlock drop before
+> reading oldtrig and putting it is already there in
 > 
-> Looks fine but will have to wait for the fix that touched this
-> code to make it to upstream for non fixes.
+> Fixes: 1637db44413e ("Staging: IIO: Trigger support added to core.")
 > 
-Applied.
+> Thanks,
+> Yu
+
+Thanks. Applied to the fixes-togreg branch of iio.git
