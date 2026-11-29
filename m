@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986465;
-	b=Zs4ptaPMaOQF4TLVurbqEy3UJwFf+jXaxjzYQzIubb05nvm41UfLPFgGUzGAXzrh3a9v
-	 0ulH3K47HEzJTkKlsfFTDkeqtQSggd1yOC55n0WSE34+9bRMVKPM2p/00umudajH1DFoX
-	 QCAhQwU8hpFoDdqsYFTUXd+A5mgdGhwEioxwiR7q1ujxQ92GTrgkPA+AhZXCWd5qKx8ki
-	 AiZa5BI3yfhNugyYoHILgeBdMNQdGOoxeU7zcAillPVGpNQ50GfgI1lfrjmdpGQDYVA2i
-	 g8tHnqAhe2mUoGKMpT/BmA7WUdWsuT4ueZf5mf4lBKmwISgGnZXfpSk87LJXT8ZGVUQ==
+	t=1795986467;
+	b=a6ox3cHU9834sLcngEnxwZYOI+6aSUfV4DGiFBNqD1IpoITRHyy0HUkuY+CvTUnZmMV5
+	 a0A20RL2UN4CvLKJb/XSnyu7SCRd26WxdVE20ORwR/lXlm+esCdYYZGRYl6cNKWf1JZYC
+	 rnEjfAK6ANVjvIyZUiCXmhswxeWdjb2jG1UnoR91MXMTmwYV90tpKkxkD7zvPhgVGDiF1
+	 anxQ6f0gZI7QwKjK3D6a707BnMV0vQ+2E7qMoWzDRW6mgHFDeX/MjVGsFdQKFS1Tt4gQr
+	 n1XTz6dto37weGTlHraA1aI8RGe8qwiYYI5YGBqUQEhp7lyT2igqmnn9rF26yZqTLKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986467;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0bWDForKnOq6sYvL6uQswZNTGmaSmeu9iMNUNC4Qyog=;
-	b=EAYc2K1B8l8w/805Z/AYkcSWkQKcm21/5uUMorisSBGXGGxaeohG92nGgbDHZM4KWi9X
-	 7PST9Q3oRtsqXkktlRcwOlf6yxqFaud1Y0f0/TvXYM25NRVDsJK+5ntEe41uO1HGw8IKM
-	 gmylTt8zFZpK21bUyt8cif1boI8F4Sifaqg719LT2ECL62Z8bsfQWpcCtveXafkvRfyCn
-	 m7BGhPLDQB+8urY7FUcmxYhC3XCNsI6Yms7SluI2sjlNzVj1EYfbVWku23j7p6VLCKdw7
-	 rGk05KR5YKHVOwlGjUU/N0anBsgrTv/t7THqmS4wnibBf0Zvkv1gfjquVq3v4u8EpcA==
+	bh=n7qKP8RFRLELVEj9qfCgbePNrqmBE4GaU+MS3fDKAF4=;
+	b=Uw6IyAG+NYCFHikLhheIqSQGbjdjbrMfrYTP8oaN6lfsfil1aKMXgbh6jX1bKrGP15Ax
+	 99HOA4qd8ROA8o1BRt0jOW+RdpadYkcMRupyWHCY4OenlYJ+7DCicwQM8LH7/nDOR9xQ1
+	 EUsCBPZTdYENILPqMbkMuFW7wKuutPWL5tgTEyNjtwcAEBlqDO1nWyZSmjihSKLXnN4vJ
+	 9TFjRb/G6UFd2yIUH/wQon+SwBBt/VohHpH1m3qGDnK1Q0BNk1W5yMnkTh3yDb4x710hJ
+	 ofoddNUkhlnhOJHURXaNNDog8mco6bvyVsPK/UWq/C6vEAiLh5evmcyCAvTEuWaQlPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D09tnnM/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ng7tk802;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AAE606A31C;
-	Sun, 29 Nov 2026 21:07:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 684D0606A31C;
+	Sun, 29 Nov 2026 21:07:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D09tnnM/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FA71F00926;
-	Sun, 29 Nov 2026 21:07:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ng7tk802
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C791F00926;
+	Sun, 29 Nov 2026 21:07:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986464;
-	bh=0bWDForKnOq6sYvL6uQswZNTGmaSmeu9iMNUNC4Qyog=;
+	s=k20260515; t=1795986467;
+	bh=n7qKP8RFRLELVEj9qfCgbePNrqmBE4GaU+MS3fDKAF4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=D09tnnM/wBzKxUvUkhXfcyaamsJFl4SoYITKCnTUbW8OTXNHFbAC6zZPlA118BUPQ
-	 TFZENmTNmRJEB7zTEiepBOhJxT49I1laPe/yotGIKvFluKIKKlofa4za7D4KEVcm9o
-	 uHYvTo1lzsRL77IZ1LCncOFzIVHRVLFvKaU0skk5s0fOYpBjYvsMZt7A38lCf0A2Dm
-	 iUxTe64gn2dQkeDGlpfrnw/i/Izq23tPKCDpgJOvfQvMPzAAn+QcTvJngZUhwwZ0Go
-	 O9DM+u4pxlnBVX7ljMS9o5iGfztK65dXTJOW2GJU8RWkgcW43q9FuUfXSS98kHgveP
-	 AO3b77OZv43mQ==
+	b=ng7tk8021qCzeh8sah20SpcpvbK+YbNxow5TKsb03RiWHf2GRwOPCVGaReAg1XZZt
+	 JwkKFXBTWyFkmwcVhig/qn69dDeqJetId6/ffLIaPfKHl9IST9bxi93Fxry2TsteBd
+	 /881RXN4SVRzZE/OcAOw97QbvFXy3r2YGwqGwAcNljWM498cuQjLbRwUEel/mS1aPC
+	 /z2LMaWe+olYNFjIwRmxRe8CMcjMY6Fvcbg6IPwk/ps6P+2Qrm3PwPinTu80RzjaBc
+	 jykSEohOE4s22Gu1z8K5xLA+MBkElojd/BZ0U2YyOE3eLufpmnElUdbY1b1+gUZBQ5
+	 8SF21SCtYrFcg==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:26 +0000
-Subject: [PATCH 15/25] iio: proximity: isl29501: don't push uninitialized
- data on read failure
+Date: Sun, 29 Nov 2026 21:06:28 +0000
+Subject: [PATCH 17/25] iio: accel: kxcjk-1013: claim direct mode for raw
+ reads
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-15-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-17-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -85,63 +85,95 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1365;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2395;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=CCudasFs+wfQG1HJg1ABMP50s0I+dq5nDSH8PlPoqZU=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPbXVgYXfNb/Xblw73ewSDCwUX3isDqyp/l/
- NtUK9j4pKqJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiHu0D/9wP3+wJtCfLl8xvAvxCthPIVUHZKvfrgLYU4mUOIL3bij
- Fz6rfbqEIlVELgxw63k2b6aR4ad6NEfCRmZKjXzrTZtLtkJ8oAXSp8HDqPk+ikVmy3AL2tqmXmY
- 4jOS7ifux5564x8668i25u21mvJ06mBGxqeEeMsBG1SsqL7AQovkn51I9aDkCbZ97rTJF3gduMo
- UU9ZM1fBQAnmuyDwl12N9YITv7NZZmbe/RINiIimw+AwkcE7NvoyvOGT61GjhS6IflTdS8jLrWD
- 0oXpWLCIXuhNRAYnuJhafop5GCjbfS2qZrwAItxfRZJ3bvtOqPuzbCgVMV31WgBhb6iegN9sudX
- ny7yQz6YtZEqgTqk3sayBvzQ23c8hr4GHZUpb+qSlO3ElJGWOJZR/oWXzzAnwciiAkdmYY31Rd+
- AbkXTToMQiX6GV059XKx0hMCY85C6l9WadJw5jJS8BlqOlR/HnYChaZa1km+clivDOJ+/+s+HoJ
- bGr/Qm/Wx3YrjOKbxIQu8dy84Xxoe4mD/9oNssr/gbCZwphwsN4JEhrgRWO57pWKV4E3DQPQFTx
- 2ik/+xnICN8gftPb+1Jq9kURE7olaDFN4T4tLlxVE2j7QMPAOm7AhswDCrABQ5h6+pF/A1G3yEd
- 0Z2UzoD28N8kPrSsGqtoIZNmrzSCL8iCOjrNkpQ==
+ bh=1hovpy+AtAhKM6LB5ccjGuoY/Q1ZI8jHjRHLEPjGRRU=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPb02mRq9cWtDBgT/6NcowBF4lalLgZYn6uu
+ t04feLpQ82JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiFfCD/0QBAo4gCc1zdHX9pnerM8LI4fG0iOIfny4UIltCkRTJ3k
+ NgSZvVuHUnOK79Jk+oIweATw6B7oMJt6NDFs77O8ou6WsMzbFMDiavWH955i53acRvKa1pD+lUy
+ b/yBfkafAkqdYULPzRsK50UG0hs59SBmIaIc8lKk+YZWi9Ox50yv1dAAdhwZmLvj/X1p/lBOdOC
+ oBRNH5OfgKHbgDnKnomx6WNqPIcMFQFuOVKHIoooFbIHhigbf/BcZ85JtWg3vT18YJxAV3VgAJe
+ xpyc9tdyUnS295BD2xErAR9mFmOBXL68JWMISQAFUzpoFm5yZpDGhWRQQHJLKDbzMnLjcaLK9qv
+ ebBkDeORw0UmzA09MGh4gV8J/hZxyK1OcphsgypaE5xg32FAxGJSqILA1FYcUpFtSF/tXk6SuKR
+ 9aGsLmpW9yC3wO+/wdesp2XmXWlSlHvI5grJTz1hlyoQBa26ozy4t6bnXzjIvXDsdGiTl0XEhHt
+ jOC6VRxp2UaOtFT8qEdsQdnP6y8z1zpM5fLeM5kWqtsk3drBDwc1lpfsC9F0UAlK/KB3eA2U9hx
+ +9aQl3asrFLgGpBH4OUNMInX4dz4m+OpYkjbuZg/iSKXnX1ZVhw6x3GkV/YB9el8G8OE8NEsy+L
+ P5hpKXUMAgoPQCdKsAsRGSMc10KISSTVjJS6l1g==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-The trigger handler ignores the return value of isl29501_register_read().
-If the read fails, value is left uninitialized and part of it is then
-pushed to the buffer, leaking kernel stack contents to userspace.
+read_raw() checks iio_buffer_enabled() to refuse raw reads whilst the
+buffer is in use, but nothing stops the buffer being enabled straight
+after that check, whilst the read is still in progress.
 
-Check the return value and don't push a sample if the read fails.
+Claim direct mode instead, which holds the device in direct mode until
+the read is complete. Note that to avoid potential deadlocks that
+claim must occur before taking the driver local lock.
 
-Fixes: de18e978d0cd ("iio: proximity: isl29501: fix buffered read on big-endian systems")
+Fixes: 1a4fbf6a9286 ("iio: accel: kxcjk1013 3-axis accelerometer driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- drivers/iio/proximity/isl29501.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/proximity/isl29501.c b/drivers/iio/proximity/isl29501.c
-index b337ee530972..69ee3456c60c 100644
---- a/drivers/iio/proximity/isl29501.c
-+++ b/drivers/iio/proximity/isl29501.c
-@@ -942,13 +942,18 @@ static irqreturn_t isl29501_trigger_handler(int irq, void *p)
- 		u16 data;
- 		aligned_s64 ts;
- 	} scan = { };
-+	int ret;
+The drivers doing this probably predate the option to claim the
+mode.
+---
+ drivers/iio/accel/kxcjk-1013.c | 36 +++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/iio/accel/kxcjk-1013.c b/drivers/iio/accel/kxcjk-1013.c
+index bcf6b019b137..40b6d273e766 100644
+--- a/drivers/iio/accel/kxcjk-1013.c
++++ b/drivers/iio/accel/kxcjk-1013.c
+@@ -891,26 +891,28 @@ static int kxcjk1013_read_raw(struct iio_dev *indio_dev,
  
- 	if (test_bit(ISL29501_DISTANCE_SCAN_INDEX, active_mask)) {
--		isl29501_register_read(isl29501, REG_DISTANCE, &value);
-+		ret = isl29501_register_read(isl29501, REG_DISTANCE, &value);
-+		if (ret)
-+			goto out_notify;
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW:
++		if (!iio_device_claim_direct(indio_dev))
++			return -EBUSY;
 +
- 		scan.data = value;
- 	}
+ 		mutex_lock(&data->mutex);
+-		if (iio_buffer_enabled(indio_dev))
+-			ret = -EBUSY;
+-		else {
+-			ret = kxcjk1013_set_power_state(data, true);
+-			if (ret < 0) {
+-				mutex_unlock(&data->mutex);
+-				return ret;
+-			}
+-			ret = kxcjk1013_get_acc_reg(data, chan->scan_index);
+-			if (ret < 0) {
+-				kxcjk1013_set_power_state(data, false);
+-				mutex_unlock(&data->mutex);
+-				return ret;
+-			}
+-			*val = sign_extend32(ret >> chan->scan_type.shift,
+-					     chan->scan_type.realbits - 1);
+-			ret = kxcjk1013_set_power_state(data, false);
++		ret = kxcjk1013_set_power_state(data, true);
++		if (ret < 0) {
++			mutex_unlock(&data->mutex);
++			iio_device_release_direct(indio_dev);
++			return ret;
+ 		}
++		ret = kxcjk1013_get_acc_reg(data, chan->scan_index);
++		if (ret < 0) {
++			kxcjk1013_set_power_state(data, false);
++			mutex_unlock(&data->mutex);
++			iio_device_release_direct(indio_dev);
++			return ret;
++		}
++		*val = sign_extend32(ret >> chan->scan_type.shift,
++				     chan->scan_type.realbits - 1);
++		ret = kxcjk1013_set_power_state(data, false);
+ 		mutex_unlock(&data->mutex);
++		iio_device_release_direct(indio_dev);
  
- 	iio_push_to_buffers_with_ts(indio_dev, &scan, sizeof(scan), pf->timestamp);
-+out_notify:
- 	iio_trigger_notify_done(indio_dev->trig);
- 
- 	return IRQ_HANDLED;
+ 		if (ret < 0)
+ 			return ret;
 
 -- 
 2.56.1
