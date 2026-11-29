@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911184;
-	b=NtSEm9rpZ6fP066RlHfHG0mYAJlLznIxuRehCn1Mh+kglwvG3MukBaTtb59Qdue5Q1pA
-	 N27zyI5HgksnI26m1af7AgYS9uwOeS5pIXmCtvG1QGr361tLLkVItTEQXGF4BHT4JSBL/
-	 QaV5tcLqXLVA+IcDIM2jWe3f7lFKoUsoK3/3dm8gNGz98RIEH0IHqfe2n0Ff5uLXGrJGL
-	 Eo1yMDpheZs7AWVF31d9TloLH6DikhN7g3xBpZQ0S/IFrcFKp1sVYoZqiisEkv/Mc4t32
-	 S4mdvOg6rEb9LvL6rAUYbvwKSL6qDZrJD1l5swGPNO/eN8Sg3icL26Hvhm8kaKPAFhQ==
+	t=1795911457;
+	b=L3fA+ktxw6KL6Mw6hhz5sWQ1WBq6o+UyQWaQlZP4XCKzIdorLYVK3MsDguhaMpQ0Kk0H
+	 IUGkiORfuLbannyOz5xahL/ma1OrWyk6Mtsd1mDssB6gQPetwhwoZcYq4fhMOa/WVNGJ6
+	 WbcrKXIGn7Nq7d1fdAHil79fpJ6NhYrjNGCVHVM2P/sauaKyThc9Yzsofd6I61jdlmkzA
+	 36/P4ehn4BXhZ2DFzwrkfoWyElaSRMVE7Rr7O1/xRtHl2AmDK+cPQMF0EAf1ukzrp6Tkh
+	 JHZuMDyk55tXWwSTzpujdyHdDBkoRoXYYVFsOKgkRd9H66Qv0UQOH1CpO5oytcYmz9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795911457;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=niu2ll9by7Ff7ySZb1daA6d8SCaxRJxLOTBgEG6QcOk=;
-	b=Gm0wMQmB1DrnqwUIFkM6QwoCyY8EEW5tPR/HRgmWmQnLdMUoPqvy9cYv+ABPXVo4FVpR
-	 DoOVs7XTYJl9MQ+s9CrlDScZjpdVWeqyfrTR0aP2Y0SWs4wB8Rx2J5AqR5mWPYPVrYoAv
-	 n853M9g24slXG6iBtwHxq8+9l7vNA8I8PW6meyaVpEpwJwr8KQzM63A4cpsdPXmWPC3U5
-	 uc/zSwLF5Qv7tH3dTqzJ6pqrE3DegW9crdfAlIyVMKJwRYRGajEHQ4Y4dB+3FX9Bxw1J0
-	 wrZjASzQe6jxqIsQPFNuFwpjFwlK4Fc2rzI4lFiGk9fYuQ11qnKbecTJ4HkroDXmZuA==
+	bh=58Q2CXnEehdWWSeVyK0SxqmriMjpk1GXU7lID1D4GZM=;
+	b=CzXpOqfervbu97TbLha7RPi/oE+i0ekOtvy7MRuMU4bGjwZ9prYWxcOQRNsDYEoNSRrJ
+	 33mVSWI5T8kq9SPU3ur4QK1/SSHVyxLHhEKXdcXStN54CryZLro3G2NDCwnWkaPyya6Ln
+	 O8G3ASoXuoKM8rBq58nDWGreVzaHXfiMky61FBU7a8zYE5wwXCglGXtLo6I4wCfzdUYa6
+	 cXI+yhOr+eZ0qNEOU7iG/NpYlWrIB0/2vA7BsZETLq/UDqyHUHqjj/4l62kqbHk/rR1Dq
+	 NQ8rIrClDScvExiO7vmWBvhRp5DtIbwTufhgwg6RlZQkX5D1ssFLXHcTkJlfSaERiOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk7w1Au7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buxbJhlf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74FA606A31C;
-	Sun, 29 Nov 2026 00:13:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEC9606A31C;
+	Sun, 29 Nov 2026 00:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk7w1Au7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285751F000C1;
-	Sun, 29 Nov 2026 00:12:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buxbJhlf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF151F00898;
+	Sun, 29 Nov 2026 00:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795911183;
-	bh=niu2ll9by7Ff7ySZb1daA6d8SCaxRJxLOTBgEG6QcOk=;
+	s=k20260515; t=1795911456;
+	bh=58Q2CXnEehdWWSeVyK0SxqmriMjpk1GXU7lID1D4GZM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Nk7w1Au7ihWjF2EWvaM8pjaEfe3DSMjgLp8SxmwrsJts/+Ul3wpjfUMx132KPzmvb
-	 8upvCx2NehWXBy3vzhzlgXrNP+pInzwDHBVPF2igWTUrQ9jLcg1nDWRlNnvZrk3esf
-	 QurSX82umtXjwefIGPvWduVHh4X6My3Tt7qhyEfNwmCsS4N/MqNSema8NFlfKMcuOA
-	 fiS2SucUZ+q504HAarKPdj7gk2ZCrckAEQlEuB+T61pDep1s2mmBaAhYhfIvjrZ8BW
-	 APoaJaBi8H14Y+6p/EdTfTfbACQdt1T4oxeyhA1D3Y5kJvVNw1I+T/vgUV4rabLyYa
-	 S6Futj234UZ9w==
-Date: Sun, 29 Nov 2026 00:12:55 +0000
+	b=buxbJhlfSI1NqQbPMjkYLbOAQvUV8lSBBNlzGd0h3crWst1WcVGlLuboB3ezIWtN0
+	 j50Jh5GqRxyyI+CQBZ+xD4zr+mIsJCuT9FQ/uVWvqJPgKNuhEM3cTb0FQm1UFPNZNu
+	 UjDFIe9PFKCdXdy40LqVQrNTTZ7lBHgJ/hFFLTB5+L7G+lG0TXL8gQ3f3HZAxE64VU
+	 3JbUMZ2Zbk79zfeOL3AyntOgu+vD058wJABjeUHxDfdVlI2WWamB59ZVvV8nHZXr7a
+	 ZHNjPibgLPPv0FRa/hXEDD7ich0PAdKRjeI3Bxmg9loSuPsm2tEEzS4x2STB7Uvam8
+	 qQUGvzjrA9PvQ==
+Date: Sun, 29 Nov 2026 00:17:28 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Chi-Wen Weng <cwweng.linux@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, krzk+dt@kernel.org, conor+dt@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org, Victor
- Chernyakin <chernyakin.victor.j@outlook.com>,
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- cwweng@nuvoton.com
-Subject: Re: [PATCH v5 2/3] dt-bindings: iio: adc: Add Nuvoton MA35D1 EADC
-Message-ID: <20261129001255.0a56382e@jic23-hlaptop>
-In-Reply-To: <8c25cc7f-5c8f-4bb7-b82f-0f2d1933e334@gmail.com>
+ chernyakin.victor.j@outlook.com, cwweng@nuvoton.com
+Subject: Re: [PATCH v5 3/3] iio: adc: Add Nuvoton MA35D1 EADC driver
+Message-ID: <20261129001728.41b338e1@jic23-hlaptop>
+In-Reply-To: <c88fd429-025a-406d-ad80-ec464db7d1cd@gmail.com>
 References: <20261117082832.1551574-1-cwweng.linux@gmail.com>
-	<20261117082832.1551574-3-cwweng.linux@gmail.com>
-	<sashiko-outbox-218423@kernel.org>
-	<8c25cc7f-5c8f-4bb7-b82f-0f2d1933e334@gmail.com>
+	<20261117082832.1551574-4-cwweng.linux@gmail.com>
+	<20261122030647.70b41b61@jic23-hlaptop>
+	<c88fd429-025a-406d-ad80-ec464db7d1cd@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -69,37 +68,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 25 Nov 2026 09:40:43 +0800
-Chi-Wen Weng <cwweng.linux@gmail.com> wrote:
+>  > > +	if (!iio_buffer_enabled(indio_dev))
+>  > > +		return 0;  
+>  >
+>  > As above, I'm missing why we need to protect the call
+>  > to resume_triggering. The pollfunc can't change between
+>  > suspend and resume so there is either one there or not
+>  > in both cases and the guards inside that call should take care
+>  > of the rest. If I'm missing something we should look to
+>  > fix it in those calls!  
+> 
+> Agreed. The same uninitialized IRQ concern applies to the resume helper.
+> 
+> I also noticed that iio_trigger_attach_poll_func() does not clear 
+> pf->irq on its error paths. If request_threaded_irq() or 
+> set_trigger_state() fails, pf->irq can retain a stale positive IRQ 
+> number after the resources have been released. The normal detach path 
+> explicitly resets it to 0.
 
-> Hi Jonathan, Rob,
 > 
-> Following Jonathan's earlier comment and the Sashiko review about the 
-> internal VBAT channel, I'd like to clarify the intended IIO channel 
-> numbering.
+> The error propagation from iio_trigger_get_irq() was fixed by 
+> dff701806ab6, but these two IRQ state issues remain in v7.4-rc4.
 > 
-> The current driver only supports external channels 0-7. The internal 
-> VBAT input is not supported yet and does not require a DT child node.
+> Would it make sense to initialize pf->irq to 0 in iio_alloc_pollfunc() 
+> and clear it on the attach error paths?
+
+Perfect. I'd written exactly that above before reading down to here.
+
+Thanks,
+
+Jonathan
+
 > 
-> Would it make sense to reserve IIO channel specifier 8 for VBAT in the 
-> binding, while keeping #io-channel-cells = <1>?
+> I agree that fixing this in the IIO core would be preferable to relying 
+> on driver-specific checks. I haven't reproduced an IRQ failure at 
+> runtime; these findings are based on source inspection.
 > 
-> External channel specifiers 0-7 would continue to refer to the 
-> corresponding child node reg values. VBAT would use specifier 8 without 
-> a child node once driver support is added.
-> 
-> The current binding also requires at least one external channel child 
-> node, so a VBAT-only configuration would remain unsupported for now.
-> 
-> Would you prefer to document the reserved VBAT specifier in v6, or leave 
-> the binding unchanged until VBAT support is implemented?
-> 
-I'd document it.  We have had a few cases of confusion around this recently
-so I think calling out that there are additional channels that don't have
-channel nodes but are accessible via of_xlate is useful.  Perhaps
-add it as a description for io-channel-cells?
 > Thanks,
 > Chi-Wen
-> 
 > 
 
