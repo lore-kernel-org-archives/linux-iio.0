@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986403;
-	b=MUtKmPB5NbDaZ1n1+2uMvqLReeroqM0OGzFOx6GTiaNknDvS4pfuj14wfp5DTRjp2yxz
-	 azapJpwQr7+COWS1FXLjMUB3egweMPn60FvfWjhxKl82oz5k6HUkA1xb7zLYL+45+QL2V
-	 7q7BLHHtiedNjUi2gm2mukEozKF9gq1s5Rtazo3WPFBKLIO069iGm0865UBTFMxjK7ua3
-	 OLkecC+BDmo7G8lISd/BHIPTr6k7Ot0Th/Q2/5qlRX5sQP1BU+/XBpqOoTVUp8CyCgwRn
-	 pRJeU9mNvIJcSXrduE6v9O5nHbbO3PTCESacDHCa+PjAQ3z4CF09JQ6VDDqYxxJZKxA==
+	t=1795986407;
+	b=I1d9ilmBvGKGOPjgtA3nETq9gBaBt/DAxW8soru1hQmDOKuBKoQ+cImGxazTScrwh8dd
+	 Phv39SOV9lIIVqEDOhFKBwb3ejC8Yu7mkijdT7RgXuRnFSX55eQO7UMMUxFPlmnkM8Rug
+	 7pVclMxjV+kCOrPEKiEAnpBYt+ed70byUB/quWElSGO6bKVJk7oaTdD+JmL8h3ICRngDw
+	 1jO1THjTluIO71BREQFdSE1pbDq2PT/rFpvM4F4pQBb2ZQ+OAvlagZSG7YTkyux2lF6ho
+	 BjjJBX49zWRmuzO0FEh3wM5sX74+p2nR6ic/VIqQw87FxgLbqO+jVXhCik/ms3RJNCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986403;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cs2mqGjsT/nsKQcmhT0K5UeCh32AUM+6V/GyQEaqHF4=;
-	b=ejL161myErexg1Yn+4jQZY86iuaLYNUMC9kceaArFukix3nKeRmvYC6G0Vcqbt31lVtZ
-	 QkMUni9rFqXaadNRMEdX3oWZXAbnIEZ2jcQIyYW6uLnlAiGDwKK8QhpBemRtsQiVRmltr
-	 vUeuMDrZqOn73GtPLLgEA1HLR+nM/DebhmK/RhMB1Ur4J66QSI7C3hXucZb0UP3qRotP3
-	 hystUoCtEm50lEJFtDe4sm/7rxcwDDgSSwnDiTAIe9ygT2889F/sGTcxIkOaqeN0cW1hJ
-	 noR39hLYZaDTXYgieioKbq4uVK5DF2VRHShnw+Ki2cPtq49PxMhyKHXVax6dIA6YS4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986407;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=AX1NoXSGUhXnLOwUHb31oS91V8rMzeePG4RfsEO5gs4=;
+	b=sgQQV2imTugYua9sq4WfosZr4SZLQRgvp1glYziRmpHzvCgoMKgb0lVhBUrAQ+fAuFUG
+	 qAYJniKGqlInXs4o2lMuw5/lqLtwZfKGDyK7T67u/FMtg/KFDxXjvSW382Tjq3d5wS2SW
+	 w3Qmp7IJXz3HqM74VxgJrw2nZKoPG3HRK0zWuNiZeMZnctTw/l/u5Hrwmjl8n8W6hdN2Q
+	 YTV2GompYh8w/r6gsGBMnkmcavkFnYyvoKhWD39dk7Mz+cp4GlTVp7Sa5Z75s/6Wh4Nmw
+	 ggliqfLDWAwF49D+9ipUL881/uxf+icBTLyMYbma6xsyUs3+gGPjyCsVefDHxvfI6tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oza1tHjS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTq8Sa8X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D67E606A32C;
-	Sun, 29 Nov 2026 21:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA153606A325;
+	Sun, 29 Nov 2026 21:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oza1tHjS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23E01F00897;
-	Sun, 29 Nov 2026 21:06:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTq8Sa8X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339D61F0089B;
+	Sun, 29 Nov 2026 21:06:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986402;
-	bh=cs2mqGjsT/nsKQcmhT0K5UeCh32AUM+6V/GyQEaqHF4=;
-	h=From:Subject:Date:To:Cc;
-	b=Oza1tHjSBEyKTSp+XmKMLbPIuEfi7xOw5U/KX8QqlupJLNuW0pvZvvmNtR+8UTPps
-	 kAoXRS278K18W4Fk89qeY8ysxOVg2OEjcOp5rFA4b+5oh9Qw8GdRDdttoefpgUUYg3
-	 8giknna/INAxUBF99z9IthiDVuV4Jj8FnZTCj35Z7HpU4HIGCm9GqsQBitjk5CpWQ7
-	 LwDHnyFCWfLIOQbTVyCK2BZoTG6kgPsgX+vE0EUfEeTVD767HnjPPqyPp2tMv+7IPi
-	 0ar8pag+2h++w1BFVx5c4ZOO/D9nBt28QAjDlxaL41FBa/CbWAbQYl6BD7K2gbkDiN
-	 cRiKeHbAWByvA==
+	s=k20260515; t=1795986407;
+	bh=AX1NoXSGUhXnLOwUHb31oS91V8rMzeePG4RfsEO5gs4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=KTq8Sa8XzwJkvv77e0EpcPTo6NWUYcIeaC59wBmLsLZ8ovf49ot0KWGx5bby8qLG/
+	 LCEXh2NFGcYWhtkRIc/eJwXiyU5ig6cns3V2Dkl1/USyEA9wuXahjC4P4Qt/rcv94J
+	 pSPQcfs0YJ1lEKim9blcSzXKWwejUXGwxD9LagGtQlx3YAC/qWYifqHRqFCE7sWrq6
+	 JJPEhbS/rem//VJApgKxYkhrK15Gl6FWJ3bhmnxEUDAllVWMoIKPJARi63QCg/cUwe
+	 sXh7fnR+I0zvGCgPR19A+niOD9MotW2CGAgAMpk5YLkvztYwCEytKhiD19++9cyoPt
+	 ExoKdUZtyV78Q==
 From: Jonathan Cameron <jic23@kernel.org>
-Subject: [PATCH 00/25] IIO: Various fixes mostly related to buffered
- capture.
-Date: Sun, 29 Nov 2026 21:06:11 +0000
-Message-Id: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
+Date: Sun, 29 Nov 2026 21:06:12 +0000
+Subject: [PATCH 01/25] iio: adc: ti-ads131e08: fix the size of the scan
+ buffer
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQqDMBCE4avIPhtossXGXkV8iHaqKxhLVktBv
- Htj+/gx/LOTIgmU7sVOCW9RWWKGLQvqxxAHGHlkk7u4ylpXmxmqEgfzlA+U2bFhf4X3t8C26ih
- 3r4TfmLOm/Vu3bkK/nkd0HF82m5J+dQAAAA==
-X-Change-ID: 20261129-messing-fixes3323-384e887a316b
+Message-Id: <20261129-messing-fixes3323-v1-1-f01aa73aa628@oss.qualcomm.com>
+References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
+In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -87,102 +85,89 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4212;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2294;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=yNyzB+FSUD2ubrmtKTnaJGoJkt6AGiwGgmNEpe8c514=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPZsuO15oanjqQPTnBRW9XOSQG+3NADw2RKw
- QwZAcrDewKJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2REcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiBdDD/45WRQjEz6rkxxW5U7LtA2viDbn9B80vBr5W+y9f2enlj0
- LGSptcjfDY6q8unOlzWZPUdSsOybmPae1zL2Y0pTC63YeZ3sMpp6N6qW65X7eihkX5zkPDF61Az
- oT457wU5GKIpCkbr6/cCyQrYR3/cQKGeM0sLmoKEDCs23eydbAV4N+ccUN6es/cIV54xSO5QCYX
- E5/nyURtfHGtIb36I9R+q7F+7HyWlRQvbLGCHoXES5aqEBmZqCvxrLe7O5aVoP36HREjRvDG82l
- rSmF1KIzgGg8ngBKI1AC3FtrOqA8YBwrnkDtzOBleWPbYHnd0a+JpM0RvRTyKTCO3ig8bu/g7wH
- +NfV4NQkdFoo1r+QWdUOf+KnLvumQggD+0rThwZfoIsyNKhvfW+1apo+lJWY7AB7/OdjqLy1htJ
- /YxenlCqsFvgBtj0ejtrxqtL0afViI5v/23KuWDddYY3KX8MulyPlsljhVz9KpdDH/7X+rdT7aE
- 7a5u2/INGSG/3zZem7PRTWFPvs+vf6IdawFDu5aX1oRO6vYmgPBreBRyGv3/PGiAZqWxWkbjwsE
- BReb9r3ess7lZiANk/xdBjcAQDqKju7HtXDni0Mif48i/gVvwmZ2E+3tn4arSjgu85UQTlVQHbi
- b6TgXJsUHstXnoYZZVcVxwQi672kuRwu8InFS1w==
+ bh=Od1W1jgbDS6b4/yzop3xDOaqtHRd6LzKBaIdl/IrHUM=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPZC1xAxkZlLhKCpQ67vg4RnYFb92CSj9vUV
+ Y9Bl4vRxFKJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2REcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiHFoEACdsCPGlW3lLqEIACavxciRceWoEf6i9HigQTaqgczb53N
+ Wa8B0rVl1CIJNhRfyJBc3c5nlIc8mcC6qTpgfnXMm/YwboPwblkUJ8gEycLNS78SdHBha0HaGT6
+ g3XoBJpOxhZNewkPc9F9PmgVSWyEABYvXNUiLte92+RAG+2AwaXHDw8o/G0STPsJAMlN64UpjG2
+ soKs5SGU9U51QNv6jSkH338cRJi6X4XEu5GfLNI0lscTbkShP8sAPEDK67Rul+GiTxzuAYQBZK0
+ 30ofXlqtQW71gK3U81Lcz4dOe43PE3JBtWs3QyRmwq8izBgV2D+5Ju7vK9NqHPB9N1jrnrFljCg
+ fmRC2XpJ3nS9A8o2dRRs2lEGLfNxvaoXt0tpg4X00QKLxWgYK5blhwYDCbNAo9UyDirL5bxwW93
+ L3cILGVXFPQAeKXPYOi1YVQ7lepPWBppRN5pSJLJvy75+tM7UX0Qh+ai+k3A9aDtr0bm3pePlJz
+ oHMtdkzzxf8D2s0w1eJi+UJK6syi8oJc3rfupbyJqh8Oo0YqPxm8eELofiR+haNEl9GZ76EMDDg
+ txis1goDzolvtQ0dVEOjlDsI2yQ2j5inr4Qkp3fNpITQb+Yu7HJ3DHUrd55o5lrGJm4IW1Nn+n8
+ d8PsD+UnBkzwqH887eLPdYgREJ3zvLFTUApXIxw==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
-I havee pulled this lot out as precursors of a major rework I plan to
-post shortly.  That finally proposes a path to get rid of the need to
-call iio_trigger_notify_done() in most cases and allows a lot of
-related code improvements.
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-There are a couple of patches in here that are 'probably not' fixes.
-That is I couldn't establish that bad things happen as opposed to ones
-outside of the intent of the driver author.
+Each channel in the scan is __be32, but the scan buffer is sized for only
+3 bytes per channel. If 7 or more channels + timestamp are enabled then
+the buffer is too small and the check in iio_push_to_buffers_with_ts() will
+reject the scan.
 
-Anyhow, please take a look. All LLM assisted (though I rewrote some
-commit messages for brevity and to add more commentary).
-Build tested only.
+Declare the buffer with IIO_DECLARE_BUFFER_WITH_TS() as an array of
+__be32, one for each possible channel, and drop unused
+ADS131E08_NUM_STORAGE_BYTES.
 
-I may hold off on sending the actual rework for a while given I'm dumping
-this set of fixes on the already overburdened reviewers!
-
-Thanks
-
-Jonathan
-
+Fixes: d935eddd2799 ("iio: adc: Add driver for Texas Instruments ADS131E0x ADC family")
+Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
----
-Jonathan Cameron (25):
-      iio: adc: ti-ads131e08: fix the size of the scan buffer
-      iio: potentiostat: lmp91000: fix NULL deref setting immutable trigger
-      iio: light: vl6180: notify trigger when reading data fails
-      iio: accel: bma220: return error if triggered buffer setup fails
-      iio: adc: ti-adc084s021: don't push stale data if the conversion fails
-      iio: adc: ti-ads124s08: don't push data if reading a channel fails
-      iio: adc: ti-ads8688: don't push an error code as a sample
-      iio: adc: ti-ads8688: take the lock in the trigger handler
-      iio: adc: ti-ads8688: fix the endianness in the channel description
-      iio: accel: sca3300: hold the lock across error handling in register access
-      iio: imu: adis16400: don't push stale data if the SPI transfer fails
-      iio: light: si1145: return IRQ_NONE if no interrupt is flagged
-      iio: magnetometer: als31300: print the regmap error code on read failure
-      iio: magnetometer: tlv493d: fix polling for valid data
-      iio: proximity: isl29501: don't push uninitialized data on read failure
-      iio: pressure: rohm-bm1390: only return IRQ_NONE if data ready is not set
-      iio: accel: kxcjk-1013: claim direct mode for raw reads
-      iio: accel: mma7455: claim direct mode for raw reads
-      iio: accel: mxc4005: claim direct mode for raw reads
-      iio: accel: stk8ba50: claim direct mode for raw reads
-      iio: chemical: scd30: claim direct mode before taking the lock in read_raw()
-      iio: humidity: hdc100x: claim direct mode before taking the lock in read_raw()
-      iio: light: as73211: claim direct mode before taking the lock in write_raw()
-      iio: light: veml6046x00: claim direct mode before starting a single read
-      iio: magnetometer: bmc150_magn: claim direct mode for raw reads
 
- drivers/iio/accel/bma220_core.c        |  2 +-
- drivers/iio/accel/kxcjk-1013.c         | 36 ++++++++++++++++++----------------
- drivers/iio/accel/mma7455_core.c       |  7 +++++--
- drivers/iio/accel/mxc4005.c            |  7 +++++--
- drivers/iio/accel/sca3300.c            | 12 ++++++------
- drivers/iio/accel/stk8ba50.c           | 18 +++++++++--------
- drivers/iio/adc/ti-adc084s021.c        |  5 ++++-
- drivers/iio/adc/ti-ads124s08.c         | 21 ++++++++++++++++----
- drivers/iio/adc/ti-ads131e08.c         | 11 ++++-------
- drivers/iio/adc/ti-ads8688.c           | 13 ++++++++++--
- drivers/iio/chemical/scd30_core.c      | 26 +++++++++++++++---------
- drivers/iio/humidity/hdc100x.c         | 10 +++++++---
- drivers/iio/imu/adis16400.c            |  6 ++++--
- drivers/iio/light/as73211.c            | 13 +++++-------
- drivers/iio/light/si1145.c             |  2 +-
- drivers/iio/light/veml6046x00.c        | 14 ++++++-------
- drivers/iio/light/vl6180.c             |  3 ++-
- drivers/iio/magnetometer/als31300.c    |  2 +-
- drivers/iio/magnetometer/bmc150_magn.c |  3 ++-
- drivers/iio/magnetometer/tlv493d.c     |  2 +-
- drivers/iio/potentiostat/lmp91000.c    | 14 ++++++-------
- drivers/iio/pressure/rohm-bm1390.c     | 14 ++++++++-----
- drivers/iio/proximity/isl29501.c       |  7 ++++++-
- 23 files changed, 151 insertions(+), 97 deletions(-)
 ---
-base-commit: 7083dbb93943f4a468d35bbdb4f1d523a3069f2b
-change-id: 20261129-messing-fixes3323-384e887a316b
+Found by an LLM during some rework that touched this code.
+---
+ drivers/iio/adc/ti-ads131e08.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Best regards,
---  
-Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+diff --git a/drivers/iio/adc/ti-ads131e08.c b/drivers/iio/adc/ti-ads131e08.c
+index 14462a03fcdc..c120b26ae599 100644
+--- a/drivers/iio/adc/ti-ads131e08.c
++++ b/drivers/iio/adc/ti-ads131e08.c
+@@ -69,7 +69,7 @@
+ #define ADS131E08_NUM_DATA_BYTES_MAX	24
+ #define ADS131E08_NUM_DATA_BYTES(dr)	(((dr) >= 32) ? 2 : 3)
+ #define ADS131E08_NUM_DATA_BITS(dr)	(ADS131E08_NUM_DATA_BYTES(dr) * 8)
+-#define ADS131E08_NUM_STORAGE_BYTES	4
++#define ADS131E08_MAX_CHANNELS		8
+ 
+ enum ads131e08_ids {
+ 	ads131e04,
+@@ -100,10 +100,7 @@ struct ads131e08_state {
+ 	unsigned int reset_delay_us;
+ 	unsigned int readback_len;
+ 	struct completion completion;
+-	struct {
+-		u8 data[ADS131E08_NUM_DATA_BYTES_MAX];
+-		aligned_s64 ts;
+-	} tmp_buf;
++	IIO_DECLARE_BUFFER_WITH_TS(__be32, tmp_buf, ADS131E08_MAX_CHANNELS);
+ 
+ 	u8 tx_buf[3] __aligned(IIO_DMA_MINALIGN);
+ 	/*
+@@ -637,7 +634,7 @@ static irqreturn_t ads131e08_trigger_handler(int irq, void *private)
+ 
+ 	iio_for_each_active_channel(indio_dev, chn) {
+ 		src = st->rx_buf + ADS131E08_NUM_STATUS_BYTES + chn * num_bytes;
+-		dest = st->tmp_buf.data + i * ADS131E08_NUM_STORAGE_BYTES;
++		dest = (u8 *)&st->tmp_buf[i];
+ 
+ 		/*
+ 		 * Tweak offset is 0:
+@@ -664,7 +661,7 @@ static irqreturn_t ads131e08_trigger_handler(int irq, void *private)
+ 		i++;
+ 	}
+ 
+-	iio_push_to_buffers_with_ts(indio_dev, &st->tmp_buf, sizeof(st->tmp_buf),
++	iio_push_to_buffers_with_ts(indio_dev, st->tmp_buf, sizeof(st->tmp_buf),
+ 				    iio_get_time_ns(indio_dev));
+ 
+ out:
+
+-- 
+2.56.1
 
