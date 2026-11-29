@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986464;
-	b=ItuS5iHv7lkZ6rZ4G49uuFZljVgH2dckkaI/s9dkFvQgqM5BDpTLVwuF+ZtIaXqbtW+t
-	 vTJ1Wmo+4mvVR/ahZjSYWkMlBh08ZQ5IL9FSPf1D+QcZcojkAMwtR83sw0pnXqdxnP61R
-	 F2DVnmeT2cNuuvvXWifMo0XSRQv8o0AZfeSw5QBodV5nqa7bIXeDaApqQEaION8IkUYrU
-	 FqedEAtQN3SGlMKExgrtzjOkpqVviy2Ze+EhGY6nrAPfAOh+5C0oMiAqrMFUciwLIzD7s
-	 tMKpNevzvFb0PdqqXSD8bjHDg1jHvo6PXBrkdFHRp8YKt2LQLH9VgBzUPiNAh6/TjNg==
+	t=1795986465;
+	b=Zs4ptaPMaOQF4TLVurbqEy3UJwFf+jXaxjzYQzIubb05nvm41UfLPFgGUzGAXzrh3a9v
+	 0ulH3K47HEzJTkKlsfFTDkeqtQSggd1yOC55n0WSE34+9bRMVKPM2p/00umudajH1DFoX
+	 QCAhQwU8hpFoDdqsYFTUXd+A5mgdGhwEioxwiR7q1ujxQ92GTrgkPA+AhZXCWd5qKx8ki
+	 AiZa5BI3yfhNugyYoHILgeBdMNQdGOoxeU7zcAillPVGpNQ50GfgI1lfrjmdpGQDYVA2i
+	 g8tHnqAhe2mUoGKMpT/BmA7WUdWsuT4ueZf5mf4lBKmwISgGnZXfpSk87LJXT8ZGVUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986465;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tDMtcFnACMcaA8nCCyf4atqQhRw/OLZO7pdZ7pcb+zM=;
-	b=p3S09IQDfsq+1ALIGYpljBvtHMgqLjK9AGA5IFoBBTCPQs8MkcRDIu8EfjIlI7Arm1qO
-	 EkMQPmiRXoZqOoIIdz1auAHqEg++1HEUGWDM1ctYv3hOznof9IRntzjxonFcgYUXQm7XZ
-	 4eBNnlLigKRDx8+r7MAnbtFOBxiMkb+zLJjoKsV9ABePW0w6FF5nm8Rg5ntY7WzLJs5DB
-	 na0G/iW3Gcr8YFUwTNCIyZ1k9sotLETkgLIwLiWUurqIaIQXcq7pMyZXOO5tqa39bRFG/
-	 3Il4AoSP/FQHZ2AiIYVa3yQJYRUrIoEu5dmuDG/tac2VMLqkY/FzUP+iunQnVgrI2Qw==
+	bh=0bWDForKnOq6sYvL6uQswZNTGmaSmeu9iMNUNC4Qyog=;
+	b=EAYc2K1B8l8w/805Z/AYkcSWkQKcm21/5uUMorisSBGXGGxaeohG92nGgbDHZM4KWi9X
+	 7PST9Q3oRtsqXkktlRcwOlf6yxqFaud1Y0f0/TvXYM25NRVDsJK+5ntEe41uO1HGw8IKM
+	 gmylTt8zFZpK21bUyt8cif1boI8F4Sifaqg719LT2ECL62Z8bsfQWpcCtveXafkvRfyCn
+	 m7BGhPLDQB+8urY7FUcmxYhC3XCNsI6Yms7SluI2sjlNzVj1EYfbVWku23j7p6VLCKdw7
+	 rGk05KR5YKHVOwlGjUU/N0anBsgrTv/t7THqmS4wnibBf0Zvkv1gfjquVq3v4u8EpcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ape8j5kk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D09tnnM/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA5A606A31C;
-	Sun, 29 Nov 2026 21:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AAE606A31C;
+	Sun, 29 Nov 2026 21:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ape8j5kk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1747F1F00924;
-	Sun, 29 Nov 2026 21:07:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D09tnnM/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FA71F00926;
+	Sun, 29 Nov 2026 21:07:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986463;
-	bh=tDMtcFnACMcaA8nCCyf4atqQhRw/OLZO7pdZ7pcb+zM=;
+	s=k20260515; t=1795986464;
+	bh=0bWDForKnOq6sYvL6uQswZNTGmaSmeu9iMNUNC4Qyog=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ape8j5kkJijIqf5pglcgVoEaIeKeunezxOWuN+GDOrGxKNoujHt/5dXcySo7Jy7vu
-	 aUdTjKgYaQQzDCv9rsigcOzp3jr5/kDM3XUa3HOgO7SD84C2fx3fGL9uSGxEXVoDlD
-	 4ELcrpkrHyw8dj4u36P2+gm6Q0Fvj3MVEfIm5YXCRZ9pEq+Xo65WXhDs02//AK8+eC
-	 EF8j6hYf8b5CGOVEk3Z/hkUl6YqZFrePg2nwDqOdTsmiXCU34915dB6lHaxiqegj1P
-	 YD8ZoB/kAGh39oOyFEZD/5vUkVcLNYHWSZlg9DYJTLXjIM9B7dwyE8nhaavZdEEdw2
-	 HYHdBvqLyafBQ==
+	b=D09tnnM/wBzKxUvUkhXfcyaamsJFl4SoYITKCnTUbW8OTXNHFbAC6zZPlA118BUPQ
+	 TFZENmTNmRJEB7zTEiepBOhJxT49I1laPe/yotGIKvFluKIKKlofa4za7D4KEVcm9o
+	 uHYvTo1lzsRL77IZ1LCncOFzIVHRVLFvKaU0skk5s0fOYpBjYvsMZt7A38lCf0A2Dm
+	 iUxTe64gn2dQkeDGlpfrnw/i/Izq23tPKCDpgJOvfQvMPzAAn+QcTvJngZUhwwZ0Go
+	 O9DM+u4pxlnBVX7ljMS9o5iGfztK65dXTJOW2GJU8RWkgcW43q9FuUfXSS98kHgveP
+	 AO3b77OZv43mQ==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:25 +0000
-Subject: [PATCH 14/25] iio: magnetometer: tlv493d: fix polling for valid
- data
+Date: Sun, 29 Nov 2026 21:06:26 +0000
+Subject: [PATCH 15/25] iio: proximity: isl29501: don't push uninitialized
+ data on read failure
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-14-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-15-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -85,53 +85,63 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1294;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1365;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=RPl3Rd9AVoJ73l/caqYZVjoYln8tUkzWNacgGmnyGbY=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPafz+E+N1+CHxr1IAbm6/sApR185Lc9btVf
- VeBBW40sB+JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiAe4EACqYH/cdGbN1EsXBc0smobuqEbFjC+FHuquk7NheKilYxB
- 7I0UDJbzjf2Ik0mEwxuDgAlPAtN6dtceWnSLaNqbT1K1GM7UKtTTJrGLDbTI3xag3Xs50jm4tv4
- A3qOiRs9OcfpO/48+bgR8ZGph1ARPw3ySwP+DTxvTUCuu7GTfAlmVbE0QWsjXbfbQc5hwW9QL9g
- +nqt0bWYHIv4H7uFKYst3TGjK6uFNk0i6TJYHbMLKD0cAMneAmokaz7kCNsPRrEMUVjFHd5TS30
- fHIzaUil0x7SapCSJP3XyZyjeINOTTxECTMxrRaRSKavXudjW2RzErMV3RHXf/9aHsVd3x9ZMw0
- sR56o0Opw+RFT4Iro68ZOCK92JENVnIOcIMu2OZ+7oVU/zUrESTPGsM9LhuMlHZ6fDCfhviNOzR
- rRg5nAY22AnFHEIzrtAMoi8lBJpfTjfAkP3wpA4EbnqL68lXikKS220+hGA3gw8D2zhqP2Q8UY9
- Ma1iI6W1zTi2IrxB92nba/HE5BjWGAPPxWAE64mZ9/ZCADDBo5B9MxONM/xeI1qB3gLhoWoGes7
- F6xR9WBot08ZwBtNRC9xT1xARvYsMTTs+bSsOf5vboFyLD2mhDcjAr2/Eb6noDMRcicRRstzfxX
- TpRDIsrrVaddMSwFIdbnC4lwmTop9VS+/9edc/Q==
+ bh=CCudasFs+wfQG1HJg1ABMP50s0I+dq5nDSH8PlPoqZU=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPbXVgYXfNb/Xblw73ewSDCwUX3isDqyp/l/
+ NtUK9j4pKqJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2xEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiHu0D/9wP3+wJtCfLl8xvAvxCthPIVUHZKvfrgLYU4mUOIL3bij
+ Fz6rfbqEIlVELgxw63k2b6aR4ad6NEfCRmZKjXzrTZtLtkJ8oAXSp8HDqPk+ikVmy3AL2tqmXmY
+ 4jOS7ifux5564x8668i25u21mvJ06mBGxqeEeMsBG1SsqL7AQovkn51I9aDkCbZ97rTJF3gduMo
+ UU9ZM1fBQAnmuyDwl12N9YITv7NZZmbe/RINiIimw+AwkcE7NvoyvOGT61GjhS6IflTdS8jLrWD
+ 0oXpWLCIXuhNRAYnuJhafop5GCjbfS2qZrwAItxfRZJ3bvtOqPuzbCgVMV31WgBhb6iegN9sudX
+ ny7yQz6YtZEqgTqk3sayBvzQ23c8hr4GHZUpb+qSlO3ElJGWOJZR/oWXzzAnwciiAkdmYY31Rd+
+ AbkXTToMQiX6GV059XKx0hMCY85C6l9WadJw5jJS8BlqOlR/HnYChaZa1km+clivDOJ+/+s+HoJ
+ bGr/Qm/Wx3YrjOKbxIQu8dy84Xxoe4mD/9oNssr/gbCZwphwsN4JEhrgRWO57pWKV4E3DQPQFTx
+ 2ik/+xnICN8gftPb+1Jq9kURE7olaDFN4T4tLlxVE2j7QMPAOm7AhswDCrABQ5h6+pF/A1G3yEd
+ 0Z2UzoD28N8kPrSsGqtoIZNmrzSCL8iCOjrNkpQ==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-i2c_master_recv() returns the number of bytes read on success, not 0.
-The read_poll_timeout() exit condition tests err for any non zero
-value, so polling stops after the first successful read whether or not
-the TLV493D_TEMP_CHANNEL bit indicates that the data is valid.
+The trigger handler ignores the return value of isl29501_register_read().
+If the read fails, value is left uninitialized and part of it is then
+pushed to the buffer, leaking kernel stack contents to userspace.
 
-Only stop early on an error from i2c_master_recv().
+Check the return value and don't push a sample if the read fails.
 
-Fixes: 106511d280c7 ("iio: magnetometer: add support for Infineon TLV493D 3D Magentic sensor")
+Fixes: de18e978d0cd ("iio: proximity: isl29501: fix buffered read on big-endian systems")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- drivers/iio/magnetometer/tlv493d.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/proximity/isl29501.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/magnetometer/tlv493d.c b/drivers/iio/magnetometer/tlv493d.c
-index 234e3ce63ff7..126b68f6d3f6 100644
---- a/drivers/iio/magnetometer/tlv493d.c
-+++ b/drivers/iio/magnetometer/tlv493d.c
-@@ -210,7 +210,7 @@ static int tlv493d_get_measurements(struct tlv493d_data *data, s16 *x, s16 *y,
- 	 * Poll 3x the time of the sampling time.
- 	 */
- 	ret = read_poll_timeout(i2c_master_recv, err,
--			err || !FIELD_GET(TLV493D_TEMP_CHANNEL, buff[TLV493D_RD_REG_TEMP]),
-+			err < 0 || !FIELD_GET(TLV493D_TEMP_CHANNEL, buff[TLV493D_RD_REG_TEMP]),
- 			sleep_us, 3 * sleep_us, false, data->client, buff,
- 			ARRAY_SIZE(buff));
- 	if (ret) {
+diff --git a/drivers/iio/proximity/isl29501.c b/drivers/iio/proximity/isl29501.c
+index b337ee530972..69ee3456c60c 100644
+--- a/drivers/iio/proximity/isl29501.c
++++ b/drivers/iio/proximity/isl29501.c
+@@ -942,13 +942,18 @@ static irqreturn_t isl29501_trigger_handler(int irq, void *p)
+ 		u16 data;
+ 		aligned_s64 ts;
+ 	} scan = { };
++	int ret;
+ 
+ 	if (test_bit(ISL29501_DISTANCE_SCAN_INDEX, active_mask)) {
+-		isl29501_register_read(isl29501, REG_DISTANCE, &value);
++		ret = isl29501_register_read(isl29501, REG_DISTANCE, &value);
++		if (ret)
++			goto out_notify;
++
+ 		scan.data = value;
+ 	}
+ 
+ 	iio_push_to_buffers_with_ts(indio_dev, &scan, sizeof(scan), pf->timestamp);
++out_notify:
+ 	iio_trigger_notify_done(indio_dev->trig);
+ 
+ 	return IRQ_HANDLED;
 
 -- 
 2.56.1
