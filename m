@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795983896;
-	b=hpyO9X/UGD7lagXD5lgk8m+S+KkSpDVln0q/TnvOzhly6YOGkKdAnw+VogEEsTVIVwDq
-	 Nd3pE6H/AVU8u3C3u0rDdoFdUqqvP5BlaT+1qUBIM8UwZEsMbFEuyZZ1ucDPWcTKek4Cn
-	 RD7SlxFvs9MyTor/weQgH4IVlb2t9gxBd8KEOEp3BI/GRcBiMb/QEdHMNzxQrvkuG+S5W
-	 OIaxrIhPPy+KGK6yJEW/fVQXURbensz2GyU3YwhSWhAsPAdFFIkmZk7N9ydZuxWqecjrr
-	 YaupbYwv5DO9JTdkN/hVWEOho5uDIedmn6LB05Q1ROnWrscMMD6d8G1yu4zhXccFHkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983896;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fE20AjajtxHorT9yMakx1Fp5Lz361LclL7lLQZuTWDs=;
-	b=4tUACGKnJ1G2WkdrZ4yfK6lZaiPqRLFc2heWooT6McdKNnN/tgHpc2Oh4l7oMcqY1OUV
-	 sLzMniSpSBUAI555zgR6BDIObSiKFskYIGNjNHBKPKti6xdi8D0Vbw/sFJcGXewv/MNxD
-	 KlBi8rQ26HLobvKdIMa+UsQcax30gus4817sXx/DHDR1hf4wAEfmVk67/any0LMeqgaWm
-	 yLebEVgckHPukO4BpFmg7l5TGjgCSXgBywkqfPc0LO5arWZtOPMfYHxWH3E6ZfKZL2YyV
-	 YyBZwQP9oa22o/1ily5NzAhnG+OyDMJQS8hK3sX/RERjZsRcEgkrfJ0q+QUfB6YzyOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8vS+a47;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795986403;
+	b=MUtKmPB5NbDaZ1n1+2uMvqLReeroqM0OGzFOx6GTiaNknDvS4pfuj14wfp5DTRjp2yxz
+	 azapJpwQr7+COWS1FXLjMUB3egweMPn60FvfWjhxKl82oz5k6HUkA1xb7zLYL+45+QL2V
+	 7q7BLHHtiedNjUi2gm2mukEozKF9gq1s5Rtazo3WPFBKLIO069iGm0865UBTFMxjK7ua3
+	 OLkecC+BDmo7G8lISd/BHIPTr6k7Ot0Th/Q2/5qlRX5sQP1BU+/XBpqOoTVUp8CyCgwRn
+	 pRJeU9mNvIJcSXrduE6v9O5nHbbO3PTCESacDHCa+PjAQ3z4CF09JQ6VDDqYxxJZKxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986403;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cs2mqGjsT/nsKQcmhT0K5UeCh32AUM+6V/GyQEaqHF4=;
+	b=ejL161myErexg1Yn+4jQZY86iuaLYNUMC9kceaArFukix3nKeRmvYC6G0Vcqbt31lVtZ
+	 QkMUni9rFqXaadNRMEdX3oWZXAbnIEZ2jcQIyYW6uLnlAiGDwKK8QhpBemRtsQiVRmltr
+	 vUeuMDrZqOn73GtPLLgEA1HLR+nM/DebhmK/RhMB1Ur4J66QSI7C3hXucZb0UP3qRotP3
+	 hystUoCtEm50lEJFtDe4sm/7rxcwDDgSSwnDiTAIe9ygT2889F/sGTcxIkOaqeN0cW1hJ
+	 noR39hLYZaDTXYgieioKbq4uVK5DF2VRHShnw+Ki2cPtq49PxMhyKHXVax6dIA6YS4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oza1tHjS;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF49606A31C
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 20:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D67E606A32C;
+	Sun, 29 Nov 2026 21:06:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8vS+a47
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795983895;
-	b=uNP1F/Dt5Mx8mCY0hTccIpCZrUc09iIge+q0JKnx+t+tmZi317ysQ1OPN+M53fw+iLXZ
-	 Msksm0n/xc+etMHW5n6OMCQYAqMdpVwCMTCaijgoBRmBhcg+/GBpSFBKWXXvl1KXWUNX1
-	 9WcWDGSWD33xgfJNRROytQzPk3c2LTjJKfvf1rKDF180kVcX4SrsjVs4gvIDUehRBfG43
-	 Pfnas7Ucd+9IdYi7IbJjcidpSFdBDHjJZqqlOIJEXeJdWbOeVakDYtwjy950v6Ee+mqQD
-	 PdJrlLR5pN3KbZJi0JSHM4bC6W/CXdQMVZcCediJrzoRDxTOzb8ckImjupokhjth7uw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795983895;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fE20AjajtxHorT9yMakx1Fp5Lz361LclL7lLQZuTWDs=;
-	b=t5G943gxZnQoeJz6EL9Om+eJTQWkZRTZNZVqj9Usv7ZowR4+H4a32hLzgIkQjnEIKKLx
-	 GMIPh05uvm9lQzLrSYKotMwBYiV9PUnRwm4MFnGpjQu8u2Q5tkKJUiDVAnGgA8q2ggu9K
-	 33vWoAI4jBwdo9/u/jzKv3TH3YfjT0xn4of2fxfiueAVOumKTFeFL/X9C66LjlErxvfV/
-	 mexPTmoqX6lcIQ+9QYdhkUFDAB/LQVo9WnXMBwBNMWshFwff2nYXrbOBKZFYaT9iZ2YF0
-	 3CwQzrX227mQJ0UdFluWDk/0gLUMxRBQSeIMzs6YDBuhNmnohTi+kF0c+v0/hpwM+mQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 990BB1F00896;
-	Sun, 29 Nov 2026 20:24:52 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oza1tHjS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23E01F00897;
+	Sun, 29 Nov 2026 21:06:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795983895;
-	bh=fE20AjajtxHorT9yMakx1Fp5Lz361LclL7lLQZuTWDs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=D8vS+a47JE987tfBsCJxEeqXPbEPiaep/mZVvu0vR8y6uTe2tvBqbW9RY2qXDFsAi
-	 AFy8tnsO8M/BDk1k7684s8IJiaZ7LO5lQ/tEajr5OKx5DQO/CmLfDY48ZuHY3MW9Bw
-	 DW7MX6/1REIax4MU7lafPO3cE3Z89nQHqSJk7NfLYySYoRZTJeTDy+Jr7n1RJyiQj1
-	 Y8ntTAiqdScSb5BfEM4u+w68bJhml9xznJ8cFZY66EBQrFW67JOa0GxcmkS5GBDK65
-	 EENP3V1NdVHltGMgQmI/04i5k0/J9FoN65Ej7NgkzrzDmXGv1S6sT2/Jkp0nfUn9Vn
-	 lQJtg/PFtW/zw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E99E94E595;
-	Sun, 29 Nov 2026 20:24:51 +0000 (UTC)
-From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 22:24:00 +0200
-Subject: [PATCH] iio: imu: bmi160: fix SPI initialization and reset
- sequence
+	s=k20260515; t=1795986402;
+	bh=cs2mqGjsT/nsKQcmhT0K5UeCh32AUM+6V/GyQEaqHF4=;
+	h=From:Subject:Date:To:Cc;
+	b=Oza1tHjSBEyKTSp+XmKMLbPIuEfi7xOw5U/KX8QqlupJLNuW0pvZvvmNtR+8UTPps
+	 kAoXRS278K18W4Fk89qeY8ysxOVg2OEjcOp5rFA4b+5oh9Qw8GdRDdttoefpgUUYg3
+	 8giknna/INAxUBF99z9IthiDVuV4Jj8FnZTCj35Z7HpU4HIGCm9GqsQBitjk5CpWQ7
+	 LwDHnyFCWfLIOQbTVyCK2BZoTG6kgPsgX+vE0EUfEeTVD767HnjPPqyPp2tMv+7IPi
+	 0ar8pag+2h++w1BFVx5c4ZOO/D9nBt28QAjDlxaL41FBa/CbWAbQYl6BD7K2gbkDiN
+	 cRiKeHbAWByvA==
+From: Jonathan Cameron <jic23@kernel.org>
+Subject: [PATCH 00/25] IIO: Various fixes mostly related to buffered
+ capture.
+Date: Sun, 29 Nov 2026 21:06:11 +0000
+Message-Id: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,121 +55,134 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-6768-bmi160-v1-1-0182ea92e91d@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNLXTNzMwvdpNxMQzMD3eSkRNMkA4vUFLMkcyWgjoKi1LTMCrBp0bE
- QfnFpUlZqcgnICKXaWgARI+AzbwAAAA==
-X-Change-ID: 20261129-6768-bmi160-cba5b08ed6b7
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQqDMBCE4avIPhtossXGXkV8iHaqKxhLVktBv
+ Htj+/gx/LOTIgmU7sVOCW9RWWKGLQvqxxAHGHlkk7u4ylpXmxmqEgfzlA+U2bFhf4X3t8C26ih
+ 3r4TfmLOm/Vu3bkK/nkd0HF82m5J+dQAAAA==
+X-Change-ID: 20261129-messing-fixes3323-384e887a316b
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Daniel Baluta <daniel.baluta@intel.com>
-Cc: linux-iio@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795983890; l=3387;
- i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=QtOZR1joZsA4Jma11OctEQSM122U0465nKBNuTZDFzE=;
- b=HJnv23d3plpFEDcYASC8eeECvose5sMsxyGKvdl1yx6x51L+5MkLxcrNeNEXLI/SuEMep0hkJ
- gmfQTx9WaRVDRAJi02ZcGzY0cx+bzuIHJLGRXR0CXnP89svg2d/c0ZQ
-X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
- pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
-X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
- auth_id=777
-X-Original-From: Roman Vivchar <rva333@protonmail.com>
-Reply-To: rva333@protonmail.com
-Content-Transfer-Encoding: 7bit
+ Andy Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>, 
+ Matt Ranostay <mranostay@gmail.com>, 
+ Abhash Jha <abhashkumarjha123@gmail.com>, 
+ Petre Rodan <petre.rodan@subdimension.ro>, 
+ =?utf-8?q?M=C3=A5rten_Lindahl?= <martenli@axis.com>, 
+ Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer <sean@geanix.com>, 
+ Tomas Melin <tomas.melin@vaisala.com>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ Lars-Peter Clausen <lars@metafoo.de>, Leonard Crestez <cdleonard@gmail.com>, 
+ Peter Meerwald-Stadler <pmeerw@pmeerw.net>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dixit Parmar <dixitparmar19@gmail.com>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Stepan Ionichev <sozdayvek@gmail.com>, 
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+ Joachim Eastwood <manabian@gmail.com>, 
+ Tiberiu Breana <tiberiu.a.breana@intel.com>, 
+ Maxwell Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>, 
+ Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>, 
+ Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org, 
+ linux@analog.com
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4212;
+ i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
+ bh=yNyzB+FSUD2ubrmtKTnaJGoJkt6AGiwGgmNEpe8c514=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPZsuO15oanjqQPTnBRW9XOSQG+3NADw2RKw
+ QwZAcrDewKJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2REcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiBdDD/45WRQjEz6rkxxW5U7LtA2viDbn9B80vBr5W+y9f2enlj0
+ LGSptcjfDY6q8unOlzWZPUdSsOybmPae1zL2Y0pTC63YeZ3sMpp6N6qW65X7eihkX5zkPDF61Az
+ oT457wU5GKIpCkbr6/cCyQrYR3/cQKGeM0sLmoKEDCs23eydbAV4N+ccUN6es/cIV54xSO5QCYX
+ E5/nyURtfHGtIb36I9R+q7F+7HyWlRQvbLGCHoXES5aqEBmZqCvxrLe7O5aVoP36HREjRvDG82l
+ rSmF1KIzgGg8ngBKI1AC3FtrOqA8YBwrnkDtzOBleWPbYHnd0a+JpM0RvRTyKTCO3ig8bu/g7wH
+ +NfV4NQkdFoo1r+QWdUOf+KnLvumQggD+0rThwZfoIsyNKhvfW+1apo+lJWY7AB7/OdjqLy1htJ
+ /YxenlCqsFvgBtj0ejtrxqtL0afViI5v/23KuWDddYY3KX8MulyPlsljhVz9KpdDH/7X+rdT7aE
+ 7a5u2/INGSG/3zZem7PRTWFPvs+vf6IdawFDu5aX1oRO6vYmgPBreBRyGv3/PGiAZqWxWkbjwsE
+ BReb9r3ess7lZiANk/xdBjcAQDqKju7HtXDni0Mif48i/gVvwmZ2E+3tn4arSjgu85UQTlVQHbi
+ b6TgXJsUHstXnoYZZVcVxwQi672kuRwu8InFS1w==
+X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
+ fpr=6E2966B387840652912681B154853499C4F41688
 
-From: Roman Vivchar <rva333@protonmail.com>
+I havee pulled this lot out as precursors of a major rework I plan to
+post shortly.  That finally proposes a path to get rid of the need to
+call iio_trigger_notify_done() in most cases and allows a lot of
+related code improvements.
 
-On power-up, the BMI160 requires up to 10 ms for power-on reset to
-complete and defaults to I2C mode in suspend state. According to section
-3.2.1 of the datasheet, switching to SPI mode requires a rising edge on
-CSB, generated by a dummy read of register 0x7F before sending valid SPI
-commands.
+There are a couple of patches in here that are 'probably not' fixes.
+That is I couldn't establish that bad things happen as opposed to ones
+outside of the intent of the driver author.
 
-Currently, bmi160_chip_init() issues BMI160_CMD_SOFTRESET immediately
-after enabling regulators, without waiting for power-on reset or
-switching to SPI mode, and reads the chip ID immediately after the
-post-reset dummy read with no delay. On devices where SPI interface is
-used, this causes the chip ID check to fail with "Chip id not found: 0",
-leaving the accelerometer stuck in suspend mode.
+Anyhow, please take a look. All LLM assisted (though I rewrote some
+commit messages for brevity and to add more commentary).
+Build tested only.
 
-Fix the initialization sequence by waiting 10 ms after enabling
-regulators for power-on reset to complete, performing a dummy read to
-select SPI mode before issuing BMI160_CMD_SOFTRESET, and waiting 450 us
-after each dummy read so the interface is ready for the next SPI
-transaction.
+I may hold off on sending the actual rework for a while given I'm dumping
+this set of fixes on the already overburdened reviewers!
 
-Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi160-ds000.pdf
-Fixes: 77c4ad2d6a9b ("iio: imu: Add initial support for Bosch BMI160")
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Thanks
+
+Jonathan
+
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
-While power-on reset is not really necessary on this board, it might
-be a problem if some other board has non-always-on or non-shared
-regulator.
+Jonathan Cameron (25):
+      iio: adc: ti-ads131e08: fix the size of the scan buffer
+      iio: potentiostat: lmp91000: fix NULL deref setting immutable trigger
+      iio: light: vl6180: notify trigger when reading data fails
+      iio: accel: bma220: return error if triggered buffer setup fails
+      iio: adc: ti-adc084s021: don't push stale data if the conversion fails
+      iio: adc: ti-ads124s08: don't push data if reading a channel fails
+      iio: adc: ti-ads8688: don't push an error code as a sample
+      iio: adc: ti-ads8688: take the lock in the trigger handler
+      iio: adc: ti-ads8688: fix the endianness in the channel description
+      iio: accel: sca3300: hold the lock across error handling in register access
+      iio: imu: adis16400: don't push stale data if the SPI transfer fails
+      iio: light: si1145: return IRQ_NONE if no interrupt is flagged
+      iio: magnetometer: als31300: print the regmap error code on read failure
+      iio: magnetometer: tlv493d: fix polling for valid data
+      iio: proximity: isl29501: don't push uninitialized data on read failure
+      iio: pressure: rohm-bm1390: only return IRQ_NONE if data ready is not set
+      iio: accel: kxcjk-1013: claim direct mode for raw reads
+      iio: accel: mma7455: claim direct mode for raw reads
+      iio: accel: mxc4005: claim direct mode for raw reads
+      iio: accel: stk8ba50: claim direct mode for raw reads
+      iio: chemical: scd30: claim direct mode before taking the lock in read_raw()
+      iio: humidity: hdc100x: claim direct mode before taking the lock in read_raw()
+      iio: light: as73211: claim direct mode before taking the lock in write_raw()
+      iio: light: veml6046x00: claim direct mode before starting a single read
+      iio: magnetometer: bmc150_magn: claim direct mode for raw reads
 
-It was observed that Xiaomi Redmi Note 9 would fail without delays after
-each dummy read, so they're necessary.
+ drivers/iio/accel/bma220_core.c        |  2 +-
+ drivers/iio/accel/kxcjk-1013.c         | 36 ++++++++++++++++++----------------
+ drivers/iio/accel/mma7455_core.c       |  7 +++++--
+ drivers/iio/accel/mxc4005.c            |  7 +++++--
+ drivers/iio/accel/sca3300.c            | 12 ++++++------
+ drivers/iio/accel/stk8ba50.c           | 18 +++++++++--------
+ drivers/iio/adc/ti-adc084s021.c        |  5 ++++-
+ drivers/iio/adc/ti-ads124s08.c         | 21 ++++++++++++++++----
+ drivers/iio/adc/ti-ads131e08.c         | 11 ++++-------
+ drivers/iio/adc/ti-ads8688.c           | 13 ++++++++++--
+ drivers/iio/chemical/scd30_core.c      | 26 +++++++++++++++---------
+ drivers/iio/humidity/hdc100x.c         | 10 +++++++---
+ drivers/iio/imu/adis16400.c            |  6 ++++--
+ drivers/iio/light/as73211.c            | 13 +++++-------
+ drivers/iio/light/si1145.c             |  2 +-
+ drivers/iio/light/veml6046x00.c        | 14 ++++++-------
+ drivers/iio/light/vl6180.c             |  3 ++-
+ drivers/iio/magnetometer/als31300.c    |  2 +-
+ drivers/iio/magnetometer/bmc150_magn.c |  3 ++-
+ drivers/iio/magnetometer/tlv493d.c     |  2 +-
+ drivers/iio/potentiostat/lmp91000.c    | 14 ++++++-------
+ drivers/iio/pressure/rohm-bm1390.c     | 14 ++++++++-----
+ drivers/iio/proximity/isl29501.c       |  7 ++++++-
+ 23 files changed, 151 insertions(+), 97 deletions(-)
 ---
- drivers/iio/imu/bmi160/bmi160_core.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/iio/imu/bmi160/bmi160_core.c b/drivers/iio/imu/bmi160/bmi160_core.c
-index a27efa42e682..f52e94727c86 100644
---- a/drivers/iio/imu/bmi160/bmi160_core.c
-+++ b/drivers/iio/imu/bmi160/bmi160_core.c
-@@ -94,6 +94,7 @@
- 
- #define BMI160_ACCEL_PMU_MIN_USLEEP	3800
- #define BMI160_GYRO_PMU_MIN_USLEEP	80000
-+#define BMI160_POWER_ON_USLEEP		10000
- #define BMI160_SOFTRESET_USLEEP		1000
- 
- #define BMI160_CHANNEL(_type, _axis, _index) {			\
-@@ -718,20 +719,32 @@ static int bmi160_chip_init(struct bmi160_data *data, bool use_spi)
- 		return ret;
- 	}
- 
-+	/* Wait for power-on reset to complete */
-+	fsleep(BMI160_POWER_ON_USLEEP);
-+
-+	/*
-+	 * CS rising edge is needed before starting SPI, so do a dummy read
-+	 * See Section 3.2.1 of the datasheet
-+	 */
-+	if (use_spi) {
-+		ret = regmap_read(data->regmap, BMI160_REG_DUMMY, &val);
-+		if (ret)
-+			goto disable_regulator;
-+		fsleep(BMI160_SUSPENDED_WRITE_USLEEP);
-+	}
-+
- 	ret = regmap_write(data->regmap, BMI160_REG_CMD, BMI160_CMD_SOFTRESET);
- 	if (ret)
- 		goto disable_regulator;
- 
- 	usleep_range(BMI160_SOFTRESET_USLEEP, BMI160_SOFTRESET_USLEEP + 1);
- 
--	/*
--	 * CS rising edge is needed before starting SPI, so do a dummy read
--	 * See Section 3.2.1, page 86 of the datasheet
--	 */
-+	/* Soft reset switches interface back to I2C, perform dummy read again */
- 	if (use_spi) {
- 		ret = regmap_read(data->regmap, BMI160_REG_DUMMY, &val);
- 		if (ret)
- 			goto disable_regulator;
-+		fsleep(BMI160_SUSPENDED_WRITE_USLEEP);
- 	}
- 
- 	ret = regmap_read(data->regmap, BMI160_REG_CHIP_ID, &val);
-
----
-base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
-change-id: 20261129-6768-bmi160-cba5b08ed6b7
+base-commit: 7083dbb93943f4a468d35bbdb4f1d523a3069f2b
+change-id: 20261129-messing-fixes3323-384e887a316b
 
 Best regards,
 --  
-Roman Vivchar <rva333@protonmail.com>
-
+Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
