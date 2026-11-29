@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795968544;
-	b=BkW8elI9zaTBrTY4IWQxr4FOinbQafBkIeCPIPsdYuvJnK1JuhWXeod6m6qYaOms/wfW
-	 8TSGh7PIqGDnzQ14V1+fIWHVP+se0ds7TgAVEmZ7AtmbJalrz5nxnDK2B25wA3Gw0FIDM
-	 +rH0Cy9/os+IznnMuPRyojQkRuXdC1j9OcjvCzEBT/lGi7MGqglWLN5SqfPfzAiikln8j
-	 maTOuG1cthpxvb55qTTqQM/U1DSvgyhTnWHSzLs/kZiJqHaxNN1nKzQGhb0JTi7+56yLW
-	 yfo97xCzoONK6yXKRsNFUik5JM+OJS9Ao7wVqRV4yuVtfhfoHrAfFfpsdQ3ymdqmxWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968544;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795973291;
+	b=co8DrDjwHsFrywDXXzQdqBTnt8o943Mla009DAsVURBPHVmarkFN9zbxDm/CbJ+d3EWH
+	 qLSMIy+brpND1MAYqcAmEW0ZbFC4yRvEUB4HxsDOB9z5MHgR0NEF1YAhTS5snRoSWgK6k
+	 xb3g9HXED0E5ICTFlEWqoMgB3iNlHnqk0rhRft74tKrtCNwc/b0Dr8RlfNHB0DlxDqTCm
+	 5IC+OOfX2V0Nw6EUKb1yUU7IMXfL/bd6dwSEpLqJTPOj2L8OwVr424DdJjMQloqEfEEiT
+	 u+OMOXTCor6cx1IGOwcDy6tGiS00pwlarObjEyRs/OAK8YW571cd3DHv8S4JHy0zNrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
-	b=y8U03a2JugXlb17gSLM/cOCUUWp6OCXq0dN+u89XVdlkQWvHoPia9M6/4CyALb1fCJGy
-	 a+BZmcN4iJPQfIaKBmPnE1x6KCtyxzT2qslfhyvPNj72NE2u+QPAB+ljaRAkkRvXrCrPF
-	 qfwxU8GRswgsqeUuqsnBsy+/47kcdurmdI5LXTaPWvFtzAVmRTERSd5g1njVa29i/LVW8
-	 0KBpawpATYuZ7aD7p2jka8ch4vcv+YsXsjRMZXdDvisoJpSROh1MOs8P46VSV0kydMV35
-	 zbPyp2d8Y+7y5Dn7uj/caVZpefA6cibWwxVfe1fSkLMGpHTVes6LLr680R6T5M8l8ZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjWLwcR3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gbWR7jXNQ4d3GYAQCKGIUrnPg3pxHdoA+z5TD1Bg/GA=;
+	b=pAs0nkeHXlqiHeR4OmadrtIRlQpTuIHXCIk7AaeHyVkAYK/wy76SqLKN7NCsO0OsP+m4
+	 bryMhGZAkRgkbwU7f246/bSUZcZAaXzgqCmgZIdOZEfhWD6qqNjrugJ0eERQnzQ+VJ4Yx
+	 zNoU63RQYmnsk0ewbcA2uL7++OtaJrZ7b/FR/cnHKd1srmp5SD3TeLhDtUh2j4IYNFDsF
+	 Nd9pjyzhW2egsNk7pVWvRiLyPEFK930ivjhU5EPlL9z/1fNO3PvQiwFovpT4w2OUwIDdy
+	 Lt2Wel6TivM1xz5k5+1cYqg7ijuIxaOJI/rZN+rTBjxZfy1es2IZtwahTxDE1hDy/Sw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rizvi.nu;
+	spf=pass smtp.mailfrom=rizvi.nu;
+	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JkmGXBYE;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C74606A32E
-	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 16:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C74606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4F6606A323
+	for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 17:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB4F6606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjWLwcR3
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so14115783eec.1
-        for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 08:09:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795968543; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UG2xhLRjAfqwmyiIPVw/2hGxcVS6IRysD9A1OvFNT7BqSsKdymEWErVXBvYYUro+oK
-         +flhPKwHkOQaldvnwyBE29GPIQArtfJ1lmeYX87tirVVAmLK3A8u7lJKFpyOWuD6ncU6
-         8viXsDy8lvcvXk9rTeed0Vh6VOKMGu1tyZR5dalE+2pXWgwh4yj3Mnws21+/v0fo8W2J
-         Xbt3LnGYIbne8Gc7Jx8LCj09xQ9OlCAuKgaE+/bGRRR+0TPj4Y8zVIszlTl65Rh9YbWK
-         o2q7A1AQzGo7U9SYVUloItbS+6H2Qrm3Z8dOoKiQP6TWK3X+rzaM0ncDGgBdk/NjdIz1
-         RjBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
-        fh=3nLHqFXNRPce7o16jtQ3JexwXCGxXtx/tgtBh0gVBgk=;
-        b=MJQxMiealGQDfuVR4RzcSV46+Uvbh3N326DAGyJqeWldQ+54OTth1Pdkj2nCYxPs5M
-         PvzhrFpcpdh7NfGTgiWyTutB5TGt56x5hlO+M4fmU7eq7H5qLNFrCWXPzDgSP0Jsh8dB
-         g+kKFgsEjzskvdX/YRg7wr5S57o4bikg0ESdPrrZJsSmUxrXFgxkSbNISx7dTdj+lKCx
-         vzatvtfNu5X4pspSwNV5tDSmdR4NS9XRbkjBqzIf+0MoBHvP6z1m7XYt3FRx4+chUjUR
-         mWuTa3AyOLbyai82PjpzCqwVb3cs/qjMlMEJ5MWO56sMdzEyFM0JCT9v7bcMXQ2k8ons
-         woRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JkmGXBYE
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9495d543b91so582746985a.0
+        for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 09:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795968543; x=1796573343; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
-        b=gjWLwcR3ERFp83D83Ka99hxva+c+nqh357oy8nmC9Ysg6QgLHLv32zn+zCnesa7zWl
-         WDJXTKiAvRGwnVQsEqnl5oL3qyQa7bTGyx+3wSZ7JgueURAJ0GGjITjDdToUQcdwFupV
-         gLcKxd9Fk57sZzoF0fU5IiWOq7beAmYbNNPK5sXzOpgcMH/BBthuAHoFWVwCMUzDqQ5+
-         rruAj0/lvbt3f7nktiYJFqyqnn+SOxncaZ4ylqQ+pD/B8xuv/tmcf1nwSEdLuodo4eQq
-         MrBAdc5x+T95rSKBD3+gV915wRHHsGUeRZVhvSRjOg5SntviG6uvk7onQMX8zY8nYvia
-         0jkg==
+        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1795973284; x=1796578084; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gbWR7jXNQ4d3GYAQCKGIUrnPg3pxHdoA+z5TD1Bg/GA=;
+        b=JkmGXBYE16TyD6KOzJ/ycXbePGcEpFGD1k8/fglSPU6pqoS3ETvtQ7wsIFEXwLMDqL
+         /1VbtFl45+nhsjoEIlMjMVbCwX1NAXBQdTF82bamtPuksqTbl4QbGG82ZeFR3u+tXe/J
+         gvaO1rEQIuj/vnK8v4iaB4k/T/nv96FDUEGDkAcDrWVfkqog2hlfC7/HejTSmPGS9SxO
+         BF3h7Jg9QUFLgza3AKLe/M6pQ79noXEqRoj1rsAqsKi9WcIDGgSVU4NcBzFL0AwLMAKV
+         gk0Au7HV1e7WDeuDzpWh+GfJN5chLvFkEQqTP0hMKChCuojzbUO8JAkAVps5o4j0JrN8
+         9hSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795968543; x=1796573343;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1795973284; x=1796578084;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
-        b=wwsyDejyg/ndIGqUV1ydR959t/Wi5zdzClqbVqwTvYe1hFHMEGDfowbRl0zFhnF/Xt
-         u0KkS8m2jMYWYMtQVUR+iKMpRRoA5bSiUGqgVOSlskLVIgCfsI/ES245VNPwq9ucIrJD
-         sz0xm3auoc3CaRdzRNyG4NgJPOjdw7WEFriyCtZcefXksd8pX1joF39cSuEgqRi4wGxI
-         oWhxM6Oqn/xD34ZpOcxE9S8FEM1A4f1RF6P4gp0GDEFkrCDoFhscu/VxWw3gxhekglqY
-         fuBfN66GjtYtG10rCRjTovhNelfMjE+76AiuWH+1v9XQI8BYyeapBq0P3PpxodeX3889
-         laFA==
-X-Forwarded-Encrypted: i=1; AL+hErFOPeKpEoQXLavlzqbjO7yXHCcgwxyHZZjK4OzGEsDAAsyHCNHy3g5rfJNmvvuaTAKy37tIRI6G6D4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TPMwKS0dK20JpOJSYhc6acJDzuhsU1IYsiXpUWGATZVILJzS1
-	682yGjzFsp02mxh16jkTe8bODnAMzZgpwxyN5FB47BcvvchJcasvGVWDrq9bGUbtHmx9BLhVyw+
-	rJWmV+p0pX1guV4MOqpAh2DhYQNhyLco=
-X-Gm-Gg: AZFdTZcnwvFVK21GHFAn0pfqDy0uGfSIkpGUrnqrxoSLmW06AgNnLCFBogO6UEST1vY
-	EpmXKkipYoDgidPF9UVrEvS2gu20piL2Gj+Oe76g13+rvyd7AZTLhPxk6JphZANKLcy0QgjZfvo
-	2xVa+Z+KvaeNjNdLdafjrqN86lDcSrWztGGbBkYT4b3ld7mNx09Vy2nOFKnzat/0N+2/5COy3xN
-	KQ7VFbhgJTneuA73WHNPEuzC5Fh5Qt0R9v7BOZIKi7MNO4tQGg6ASBlRER5XZtCY55pOCaoog+o
-	FdHplx0/Gr9LS3FW8U+P7mK3k6tXVDng8uisL1eoszUoCIuubQnw3+iyUpo0e9X9KITIX7qO7Qf
-	3P+9z8YM0OMAqLh235csAsLIhv9HEckOuuzRQrQGQGL2wDdwd7QF8bZtHo9lBnDWiJeN4wimFlB
-	iU9ZllwQ26WOaTU7zliCVAmPe0vOzhSs1C0r5SyGeixLVvBQFhpKY=
-X-Received: by 2002:a05:7300:ce0f:b0:386:b827:de97 with SMTP id
- 5a478bee46e88-386b827e2ffmr21003796eec.34.1795968543013; Sun, 29 Nov 2026
- 08:09:03 -0800 (PST)
+        bh=gbWR7jXNQ4d3GYAQCKGIUrnPg3pxHdoA+z5TD1Bg/GA=;
+        b=Qs4EWOkAbbPHNBygNCYOhB8VAzwO6loAGwLBslkF6Pdznr1CzrNX8LQu5SyIsuxhUK
+         NMlEX6VSd/GVsHZ3/4IXdDWoyB9kV4x50ieL/DvEPUY71CYW2t17XbBFWXH65efwmBSv
+         xDR0mapWWIee4M8ttxj30IP9lIrDJJOOFxjxIoXvzeUu5ont7FdRAW/ZjgH+RnwvLJ/n
+         E84aWS3gy0AdXl8pHsF1LL0RMuzQmE3c0uQS33fApyLzqZndNOZQ9jyzwOAgDoz+XbHd
+         4K1rz4acTIMMUjP2eLRjmBOZ3i2YZgG+VzZWW96pq4Ys3ZlVxr+DdKq4cTnn9xLS8rMZ
+         jnkQ==
+X-Gm-Message-State: APuU4Z95QSJjlpsxpw57GWs857UcqATWP7xIJszMVEaQr0Pok5KyTEfi
+	vFVlr8UF4tNdc62VidFsrnGlc+KCbFpoekqMXeGj6NCVAuI7BX/2QHYpjVavv1+5oO4=
+X-Gm-Gg: AZFdTZcZOxjZ819IFv43Apn5/VDCpWS8YDY6bKSM91NXbk1t4hqWW4suvwKl3v9fNOd
+	PoefJj+AuqtctLDs39xvBLeuz2dOZxokQU5Xn/0T32URQCRetpQXnTtS8mnXbdgNGy9DWTsIMzl
+	nWjgUm78vz3OAGerzmXkLxKzKJFBOVflpB/+FMgGhHOp/9mg3tu7N7MJkr1+sxcJvpyi3aQPEsf
+	i/CMnE2X8AaBv/UnhyccWoh+a0U7ol7Lgp1kAbEmGQAQIFyD6/Hkt/Oh8zjvoQy4IMl1TnnHVyw
+	oWaVvanAkeB8CGi+Qfw3kXIM5+wHizxH3Evbvpj6yomCfv1j/TIVSjNleiPFDXdkMx7BKthAHwX
+	ZsOHGWxYTPIcNbM0mgvtFKAlvht+tqcmhdk6rzQtrTMoYMKHBEanGwPBRaNEHqjCh7s552RTTCK
+	cZKCfNuhUmi0hImijRkXHJhuqn8xUxAYlYFuwodmhNPn5GrHxqx01BWE7mBvv3WE7DQOetd2I4/
+	5nHvuDaUi11qe4cS3CXoFLXwDs8EWTFOAXegkpK+vd0aH4gtrqcIBEcwCa74qaMpOch0d6STBUt
+	swg0Gi2IpOrO2qBJHkNlcjPTDnrPSLOC4UZQ801YoNv/DoGuZ8Q1JkBS7TQFrw==
+X-Received: by 2002:a05:620a:538c:20b0:949:c271:8a93 with SMTP id af79cd13be357-949c2718c9bmr4145448185a.27.1795973284308;
+        Sun, 29 Nov 2026 09:28:04 -0800 (PST)
+Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40ea12sm2350946185a.35.2026.11.29.09.28.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:28:03 -0800 (PST)
+From: Shan Rizvi <shan@rizvi.nu>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jonathan Cameron <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+In-Reply-To: <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
+References: <179591783777.39.15448655394533903125@rizvi.nu> <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony 04F2:B872 secondary proximity sensor
+Date: Sun, 29 Nov 2026 12:26:44 -0500
+Message-ID: <179597320466.39.13133294134105261462@rizvi.nu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -105,204 +97,92 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123150725.212836-1-clamor95@gmail.com> <20261123150725.212836-4-clamor95@gmail.com>
- <awSNc2piI26LgyAU@ashevche-desk.local> <CAPVz0n2yBtFh-TJ13cH8WXtiyzR3tOrbhACyq8MThi_6+7DOYg@mail.gmail.com>
- <awSaBqLabqZ68ak9@ashevche-desk.local>
-In-Reply-To: <awSaBqLabqZ68ak9@ashevche-desk.local>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sun, 29 Nov 2026 18:08:51 +0200
-X-Gm-Features: Aa3M54qQxLNyiUuYcJAkCNBdXDp23_HAoK0G6LAOhmUfEPNEQ4qx9r6VjUTt1OI
-Message-ID: <CAPVz0n3VPNaVmvxZCdTA_CO=fb6Kng-=F5dSWTjS=H_-755M5A@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] iio: adc: Add support for MAX8907 ADC cell
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-iio@vger.kernel.org, mfd@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-=D0=BF=D0=BD, 23 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 21:5=
-4 Andy Shevchenko <andriy.shevchenko@intel.com> =D0=BF=D0=B8=D1=88=D0=B5:
+On Sun, 2026-11-29 at 06:37 -0800, Srinivas Pandruvada wrote:
+> Try this:
 >
-> On Mon, Nov 23, 2026 at 09:24:30PM +0200, Svyatoslav Ryhel wrote:
-> > =D0=BF=D0=BD, 23 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
-21:01 Andy Shevchenko <andriy.shevchenko@intel.com> =D0=BF=D0=B8=D1=88=D0=
-=B5:
-> > > On Mon, Nov 23, 2026 at 05:07:24PM +0200, Svyatoslav Ryhel wrote:
+> Replace:
+>     if (state && poll_value)
+>         msleep_interruptible(poll_value * 2);
 >
-> ...
+> with
 >
-> > > > +#define MAX8907_CHAN(_type, _idname, _datasheet_name) {           =
-   \
-> > > > +     .type =3D (_type),                                        \
-> > > > +     .address =3D MAX8907_REG_##_idname##_MSB |                \
-> > > > +                MAX8907_REG_##_idname##_MEASURE << 8,        \
-> > > > +     .indexed =3D 1,                                           \
-> > > > +     .channel =3D (_idname),                                   \
-> > > > +     .info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW) |          \
-> > > > +                           BIT(IIO_CHAN_INFO_SCALE),         \
-> > > > +     .scan_index =3D (_idname),                                \
-> > >
-> > > Using () means that you expect an expression as a possible input. In =
-such
-> > > a case the macro is buggy as it will evaluate it twice for _idname. T=
-he
-> > > simple solution is to drop these parentheses and expect that this mac=
-ro
-> > > won't ever be used with the expressions in the parameters.
+> if (state && poll_value > 0) {
+> 	unsigned long max_sleep_ms = 120 * MSEC_PER_SEC;
+> 	unsigned long sleep_ms;
 >
-> > You have a point but current state should not cause issues as well.
+> 	if (IS_ENABLED(CONFIG_DETECT_HUNG_TASK) &&
+> 	    CONFIG_DEFAULT_HUNG_TASK_TIMEOUT > 0)
+> 		max_sleep_ms = CONFIG_DEFAULT_HUNG_TASK_TIMEOUT *
+> MSEC_PER_SEC;
 >
-> I know, but I saw Sashiko's complain somewhere else on a similar situatio=
-n.
-> It might or might not complain, better to be prepared.
+> 	if (poll_value * 2 > max_sleep_ms)
+> 		return -EIO;
 >
-> > > > +     .scan_type =3D {                                          \
-> > > > +             .format =3D IIO_SCAN_FORMAT_UNSIGNED_INT,         \
-> > > > +             .realbits =3D 12,                                 \
-> > > > +             .storagebits =3D 16,                              \
-> > > > +             .endianness =3D IIO_CPU,                          \
-> > > > +     },                                                      \
-> > > > +     .datasheet_name =3D (_datasheet_name),                    \
-> > > > +}
->
-> ...
->
-> > > > +     struct regmap **regmap =3D iio_priv(indio_dev);
-> > >
-> > > Then logically better to go further and have
-> > >
-> > >         struct regmap *map =3D *regmap;
-> >
+> 	sleep_ms = min_t(u64, (u64)poll_value * 2, max_sleep_ms);
+> 	msleep_interruptible(sleep_ms);
+> }
 
-So if you want this, then it is better to restore driver data with
-regmap pointer in it. Would be easier to read without those **, it
-would follow established patterns and if extension is needed, driver
-data is ready.
+Thanks for the quick reply!
 
-> > This is matter of taste, I was inspired by MAX77541 ADC which uses
-> > exactly this approach.
->
-> Not really, however it's very unlikely to happen IRL. When you dereferenc=
-e
-> something the compiler is in its right to do it as many times as you used=
- in
-> the code. Hence theoretically (in this driver) somebody might replace the
-> pointer and two consequent regmap calls will get different regmap.
->
-> ...
->
-> > > > +             ret =3D regmap_bulk_read(*regmap, MAX8907_TO_REG(chan=
-->address), &data, sizeof(data));
-> > >
-> > > This is a bit too long.
-> >
-> > 101 char, yeah 1 char too long, though maybe it is not wort resending
-> > for a single char too long?
->
-> IIO is tending to follow documentation in majority of the drivers and cas=
-es
-> which is 80 limit.
->
+I built and tested this on the HP 8EA2 laptop (with (u64)poll_value * 2
+in the if condition as well, since poll_value is s32 and REPORT_ID 17
+declares max=2147483647, so s32 * 2 could overflow).
 
-So wrap everything 80 chars strictly? Just asking to be sure.
+Good news:
+- The multi-hour stall and rpm_resume() D-state hang on
+  HID-SENSOR-200011.6.auto are gone, and the working 10 Hz proximity
+  sensor (HID-SENSOR-200011.3.auto) and ALS (HID-SENSOR-200041.4.auto)
+  continue to work normally.
 
-> > >                 ret =3D regmap_bulk_read(map, MAX8907_TO_REG(chan->ad=
-dress),
-> > >                                        &data, sizeof(data));
->
-> ...
->
-> > > > +static int max8907_adc_init(struct regmap *regmap)
-> > >
-> > > Why not name it 'map'?
-> >
-> > Because regmap is more explicit and is used consistently across the dri=
-ver.
->
-> And messes with the data type name :-)
->
+However, testing turned up a side effect from returning -EIO inside
+_hid_sensor_power_state():
 
-And use struct regmap *map ?
+Every read of HID-SENSOR-200011.6.auto now triggers a runtime PM
+underflow in dmesg:
 
-> ...
->
-> > >         ret =3D regmap_update_bits(map, MAX8907_REG_TSC_CNFG1, GENMAS=
-K(1, 0), BIT(1));
-> >
-> > which map? bitmap? statemap? or maybe geographical map?
->
-> Read the name of the call. This is really silly question here.
->
-> > > > +     if (ret)
-> > > > +             return ret;
->
-> ...
->
-> > > > +     /* Check for internal reference IRQ */
-> > >
-> > > Please, make style of one-line comments consistent ("all or none" are=
- with or
-> > > without period, same for the first letter =E2=80=94 capital or small)=
-.
-> >
-> > First comment has 2 sentences, that is why it has periods. Second only
-> > one, so it does not need period.  "same for the first letter =E2=80=94 =
-capital
-> > or small" - have you even checked the patch?
->
-> Then make the style equal. Two sentences can be written differently.
->
-> And please, stop being rude. Yes, I read the patch, The second part is
-> unrelated, I am sorry for mentioning it.
->
-> ...
->
-> > > > +     ret =3D regmap_read_poll_timeout(regmap, MAX8907_REG_TSC_STA_=
-INT, value,
-> > > > +                                    !(value & MAX8907_MASK_NREF_OK=
-), 10, 1000);
-> > >
-> > >         ret =3D regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT=
-, value,
-> > >                                        !(value & MAX8907_MASK_NREF_OK=
-),
-> > >                                        10, 1 * USEC_PER_MSEC);
-> > >
-> >
-> > hmm, replace 1000 (4 chars, pretty readable) with USEC_PER_MSEC (12
-> > chars and twice wrapped line and needs tinkering or looking into
-> > units.h), I don't think so.
->
-> Because the point is missed? We have tons of much longer multipliers that=
- kill
-> two birds with one stone:
-> - avoiding possible typos when many 0:s are in them (one can be missed or=
- too many)
-> - hinting reader of the units of the used values without even looking int=
-o the docs
-> - (and reading 1...MSEC is quite natural, without counting 0:s and thinki=
-ng how
->    many of them and what 1000 microseconds, after spending time on the
->    documentation, means in practice)
->
-> Please, use multipliers where it's makes code better to understand for
-> unprepared reader.
->
+  hid_sensor_prox HID-SENSOR-200011.6.auto: Runtime PM usage count underflow!
 
-And may you explicitly say how you want it to look?
+Tracing why:
+1. drivers/iio/light/hid-sensor-prox.c:prox_read_raw() (lines 93, 103)
+   calls hid_sensor_power_state(..., true) without checking the return
+   value, proceeds into sensor_hub_input_attr_get_raw_value() (~5s sync
+   timeout -> returns 0), and then unconditionally calls
+   hid_sensor_power_state(..., false). Because
+   pm_runtime_resume_and_get() already dropped the usage count on -EIO,
+   the paired pm_runtime_put_autosuspend() underflows on every read.
+2. Returning -EIO at line 146 also runs after sensor_hub_device_open(),
+   atomic_inc(&st->data_ready), powering the sensor to D0/ALL_EVENTS,
+   and atomic_inc(&st->user_requested_state) in hid_sensor_power_state()
+   without unwinding them on the error path (affecting callers like
+   buffer_postenable() that do check the return value), and latches
+   dev->power.runtime_error = -EIO.
 
-> ...
->
-> > I would like to hear what Jonathan has to say.
->
-> OK.
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
+Two small additional notes:
+- Capping sleep_ms to CONFIG_DEFAULT_HUNG_TASK_TIMEOUT (120s) could
+  still let a concurrent reader in rpm_resume() trip the 120s hung-task
+  warning if a device reports e.g. poll_value = 60000 ms; capping lower
+  (or returning 0 after a smaller clamped sleep, e.g. a few seconds)
+  would avoid both the hung-task warning and the -EIO unwind/underflow
+  issues above.
+- While unloading the unpatched stock module before this test,
+  modprobe -r hid_sensor_prox also hit the same multi-hour
+  msleep_interruptible() stall via __device_release_driver() ->
+  pm_runtime_get_sync() -> hid_sensor_runtime_resume() once runtime PM
+  had previously been enabled on HID-SENSOR-200011.6.auto (woken by
+  SIGINT).
+
+Would you prefer:
+(a) clamping the sleep in _hid_sensor_power_state() and returning 0
+    (no runtime PM error/underflow, e.g. capping at a few seconds or
+    half of hung_task timeout), or
+(b) keeping the -EIO rejection, checking poll_value before
+    sensor_hub_device_open() (and decrementing user_requested_state on
+    failure), plus checking hid_sensor_power_state() return values in
+    hid-sensor-prox (and other hid-sensor-* callers)?
+
+Happy to test either approach on this hardware and send a patch if you'd
+like.
+
+Thanks,
+Shan Rizvi
