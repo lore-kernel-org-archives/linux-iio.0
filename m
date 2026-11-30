@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039775;
-	b=Jbmouk/WWDy7RNjcj5R3yBkWdH5KSeKrw4KSfPY9V4u0D9EOuvSWt0IbRuCBqXcw1L0a
-	 H6kC2M2/G0biMOcFldw3wEYmbom6FNaoFM3BW2HJrlh1g/HxDCTeehvu7vmVsR1hULYcK
-	 +xGezBN8gK+ErL6QtedmbihfTwWmxB2jp7xw0n+1YfsGa9HxG1jHFu1sfA4gTAOQNNz5d
-	 g+T4jMAWKeUgiIz7ezh49jJ97991avsLMvRue4/I+soIqaHoRkYyXqEidV0j1UBRiY5S7
-	 1gFoCcMZI/DmS5A8w5j4Z2moEFHSlQVGT66u+4vVVcTQLW0bX1u/7espGsdrum9Zp6Q==
+	t=1796041089;
+	b=Bwq5bdmRuq88MGN5FR6B9yC37pbYcMzU53WITiHgCnZttNOTWsun7yWVZGdBYkrs6Zxg
+	 ckKylwyud5EDn8QsIO7V+n/O2++IVDUmGRS11WOyDhe/6DxX/kpXJv2EupAsR7RBSTcKi
+	 3k0iKZJ+ENzbFo/M8TmJf/RM1+U5ZRA1SDby6ESWhcI7C6VVIbIeRyIp/YGVaIvawFaO7
+	 K7JZ0N8hPsHuPWwjLZc4HM5ylSM3EB4qsrsgfjvR/NMTQf58rpb6Vny4rnNJJMvjVfdHS
+	 EF0zuWJgV7adxR6saq6kFA1iIvS+c87io5GS9bZQGcnOc9q/Uo9lyWrnMUFj1g2c6ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041089;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=Hh+e6n4OgOi7MV8xZ54h3oPc3CR+pewWHSmWLSsBgn8=;
-	b=eRwH8DBbmgLSlpLhrRZY4eplArUls6OMPYatSQNUhz0+44XURKhPOAjUeaMx/SmfSRTm
-	 5f8TRG+IV66GQA/dOyijnKhRqkdtNfXfeE90Pvq61L26G+KoWhVXribTsOcV4ZmRKSLbc
-	 eUBD21y74zIle2Me7zCrpVFZhSi5FsMYUt8yM09BB13lOWySWJ+wJ5eBghMBeKzI4i3VE
-	 wuy2rwkdMg/kww603ZkHpACat90G3nK48oUS1VuZcw984t4cpsWo5AvSMmtyv7uRe3W6+
-	 4fICzTFzgOEKiwmmwC02NHpXhsQYAl9rnh4ARWVQiApXvfXtsrtXCrTaj8bVicU/LVQ==
+	bh=s6ol9yAONykN801DIllzC5TCkO2KJoYR7JhHaIv2Jtg=;
+	b=juRs6qPLUeLy3038nHYeKQq1dX48UxVcPfdJ4d9xKQvHB4TBjxZ1bAEszDzFTaw8E/FS
+	 bW5BFPQCGQbevXuY2A2HhDxWGaaFXLcZY7oT2qRafTvUU4Rl+LBro1LRLtZheKb+e4HIu
+	 SJ18Vts3xm77/wLdDwhKVQRwGpjPknMhVkXAEKNi9KW+cq3ZQniOKbgcZeC2cuu26V9iL
+	 ALAgCBgsYnlgvpAk8PGGzPFakoVEoGIjZbqV2rzHZ6wNtCTDFNLuDiBea0ekgbtJ3Utv+
+	 dbGVy5wMYH5fc02j3D+/uPBXhWGyQb2tQh7AChBOzWfU2Bfs835xVw1dUlQA7tbRnGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CW9Lj1vY;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LYfo1YXE;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7883E606A325;
-	Mon, 30 Nov 2026 11:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7883E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C944606A325
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 12:18:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C944606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CW9Lj1vY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LYfo1YXE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796039775; x=1827575775;
+  t=1796041089; x=1827577089;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=Hh+e6n4OgOi7MV8xZ54h3oPc3CR+pewWHSmWLSsBgn8=;
-  b=CW9Lj1vYVMBI0zTHLCysWMTFhKy3RJwE1aZ2iWsje6tHQp/SM0W6be8b
-   HQ7rOgvu+NPKuGiECg6PD5ojuHfCjzNMl43Vj9F6B1zqNv52qSpKdK90X
-   w/FxBCEvCewHEMenEL/ZWD+56bD7Dda/Bd8H/9ondqNtHPqyDGp6ZG5wr
-   zwLLstvYFJZVw2Ki4DSym7Hh/nDzc3t2tD0eDPZXZxsTJKUCk9PS6e7Qp
-   lD5T4BQlRu98KXaUCSxCw2qp3E9153dmQ1S0a2Jj+mWEdJfz7zBFSgoIX
-   G5vJJ+BmrhuM5DbQAnf/8EYCKmanlUhFfbbG7qwAVclCQznVS2Kn6ABay
-   A==;
-X-CSE-ConnectionGUID: 3zyqi4fOQVuils4QI4BmuQ==
-X-CSE-MsgGUID: 7INyK821T0S+xEW2PXUYnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4757208"
+  bh=s6ol9yAONykN801DIllzC5TCkO2KJoYR7JhHaIv2Jtg=;
+  b=LYfo1YXEhaKPIptduqpanPyr+EXFMdP1tgMs0xI7jm8JqxCTDXFDQ5kJ
+   S2Jw0mAGumEOpqciK9v2AiNIX323/P3y1/tLp4BmsJxg8EDPIGxrms9t4
+   UPVsTkL3teONlC6vtFc7ZF46m0Ud6tPjZgg27JNMiyrHIupN5m3LZHwNI
+   7fKb/rwYWFCkJgFriaswEoMMWEhK6EaKZhTwCL6t2j45rCxi8q+2tGlkL
+   GFcbooxUAf9MITzsnAxw9G/00DNN7k4PY5yBeEiw8w3R0OswAOWKwr/yl
+   HrejZUbQbVLgnJ/GaDU5SHc2Xiz67ZPKsw6DTTQdrLw710B6zqX1u300d
+   w==;
+X-CSE-ConnectionGUID: Rk987K10R++ZeM/eCGYxqA==
+X-CSE-MsgGUID: uf5DFqjGT4WI8t4innMm/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4832087"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4757208"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:56:14 -0800
-X-CSE-ConnectionGUID: nwi4rQ9kSSa10a/nEolHog==
-X-CSE-MsgGUID: Yru9UOpURAKK1SA0oNmpXA==
+   d="scan'208";a="4832087"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:18:08 -0800
+X-CSE-ConnectionGUID: bkbRwWehRT2akZDtqF96sg==
+X-CSE-MsgGUID: +VJbMCC0TGSKZ9JkgZJ6xg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13148564"
+   d="scan'208";a="12814681"
 Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:56:09 -0800
-Date: Mon, 30 Nov 2026 13:56:06 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:18:05 -0800
+Date: Mon, 30 Nov 2026 14:18:03 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>,
-	Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-	Priyansh Jain <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
- QCOM PMIC5 Gen4 ADC
-Message-ID: <aw1kVumTPqPCbpT5@ashevche-desk.local>
-References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
- <20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
- <awAdgHggEZtBnyYK@ashevche-desk.local>
- <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, bhelgaas@google.com,
+	giorgitchankvetadze1997@gmail.com, o-takashi@sakamocchi.jp,
+	kees+treewide@kernel.org, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] iio: adc: twl6030-gpadc: use
+ devm_add_action_or_reset() to disable IRQ
+Message-ID: <aw1pe6GY1OhSbOYY@ashevche-desk.local>
+References: <20261130030359.2144888-1-fuwh1120@163.com>
+ <20261130030359.2144888-2-fuwh1120@163.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -100,25 +85,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+In-Reply-To: <20261130030359.2144888-2-fuwh1120@163.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Nov 29, 2026 at 07:42:14PM +0530, Jishnu Prakash wrote:
-> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
-> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:
-
-...
-
-> > Seems like this is existing piece and you moved it up. Please, split that part
-> > to a separate prerequisite patch.
+On Mon, Nov 30, 2026 at 11:03:57AM +0800, Wanhui Fu wrote:
+> twl6030_gpadc_probe() unmasks the GPADC interrupt before completing
+> the remaining hardware setup and IIO device registration. If a later
+> step fails, probe returns without calling twl6030_gpadc_disable_irq(),
+> which could cause unnecessary interrupts and CPU wakeups.
 > 
-> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
-> which came before this point, but that was not really needed, as I could use a
-> forward declaration instead. I'll move it back here and keep a forward declaration
-> for it in the next patch version.
+> Register twl6030_gpadc_disable_irq() with devm_add_action_or_reset()
+> after enabling the interrupt so that it is masked on subsequent
+> probe failures and driver detach, before the managed IRQ is freed.
+> Remove the manual call from twl6030_gpadc_remove().
 
-No, please move, do not add forward declarations where they can be avoided.
+> Drop the mask argument from the enable and disable helpers, since
+> the mask is always TWL6030_GPADC_RT_SW1_EOC_MASK.
+
+Maybe, but since we have no data supplied to devm_add_action_or_reset() I would
+leave it and have only a single point of assignment. With this change it makes
+it slightly harder to maintain. OTOH the mask is integer, it needs to be kept
+somewhere, id est in struct twl6030_gpadc_data.
 
 -- 
 With Best Regards,
