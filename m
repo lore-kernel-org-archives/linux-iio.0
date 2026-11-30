@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027297;
-	b=JVDJxujn3/CzDwkbTH7xBqp9Q+dI2uWmHv2eGITv9SjVP0tIO/yYUCaRHKfLvMbmRcaL
-	 aPjG/7mT0S6Bvei1dMsgbqm8BojG8wZDntx3VyQrx1LmoDNWWLMkPfeJGR0nPIMVtHdfU
-	 6tosA22w28sLKC99W5RlHfnr9dFaLN7E0IS2gVfmn0UcrQh1L/3tetd2u2lJ2cSUvdEse
-	 9w+HDiyxGDHJ93zVC+wPh11Xy8fWxCfRFmff6zGuGeJvUkRb4VM9Oy/w1jmNuWgfkoSgs
-	 PTt5RsRvMckwbOI6aDyM8lNvcmyF573KzMtMBkL0KFrFq0uplt1oZ8owGl/fVgyCrxg==
+	t=1796027921;
+	b=Du4R2W9xMG3dKjeViMXk6ug256I+xcLclSzLhSevHVhco0+ZIVhQtlWdodinCGRvGJXY
+	 75hiOAcpy0qOaM7gYs3JtcoBAE8BEkpu6EuiWp9kLk61WBfhs34KmF7ybz4U+biSD5qLG
+	 2efzKQovScGhnLFbHltC5j2cfJO+nSTe8oiGNZQDcaR2JNWKY7WZJaFvzyXepvz0skPiS
+	 04GOJg2CGliqWfzuHz8T344Ig4VXbxSWTgskU1EJ1kRm8zPYYhj0rFNYvCgZNNlqFYiAz
+	 mJn3FYyVkKg0mhm40PfZeuwAy18Hr2WskVLVfM2weaQ/KsKyyzUJ3rXKErEnW/3FBlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sONLrCgGOUOK/8A9sFWU4RozMOJKLMgfkNJR8DBt/q8=;
-	b=drcszAvsUx/+a2hTyl62/pC0xpXNRag34FWWYrNqi3J7d8YYPT50iY2dtWx08BoaKpS8
-	 WtiAtCPCG/1vOOqcktDEWYg1/hWePHG8VTLiuAtG8SNBpUWE4WaJcizbtUl6LLvAc77Mi
-	 2lJ/yyjJAHQXNNoUne3ijZbEVx8Qua/bT0XwyuIaWqPqYyT/LmOmQCSMlunJezMXM6UBD
-	 hJrj8czVMOrJmwuJlhR2wrqa7DNgRguS0AETagjMJGcQ0N1z/If6PFdDa49bbrjZiot7A
-	 C3WKA6ChD2lTzXKDZQSxSpw3+C8kmb4tAvpYUrmZRu/PIRP8yq9DQ6VmhtbG210N9+Q==
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=E1R95J6VFEJ1mXTXgq50QgJ1VUO0qxy386rui50CEds=;
+	b=fVcBL/p19H2AWiwBw9wFZt/6WpmEss+I2c0q2NsHpO8OJPuEUUeh1iZDBJQ2vxRR0SSz
+	 Hp6miXDkALAtmmIEPPnvGudskWMm7MQ5hxp9cbG32Yh3wJ4Odhux8kURDsRXNPheBMl1m
+	 iWbOaZdkfqDTIqu8z8ZVZHYvRBuxH+fLFh77WE2SqK9kdkiy/+CrgWwC9u6JE5pqryNgU
+	 hBKIDomRpXnJvKGCCS/fCIyCyquTbmNmR6F2gOyDM5TFxB4P068+wLk31bc2ZWLG5HQOC
+	 WVO7OQhqy5M0Pvr/qI9EdN6+ySQ7GLvXyaXr8+N9jEm2r6e2T/og+fAOt6Dn3ZJl1pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUh0qFsY;
-	arc=none smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HGaJwrsC;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9FE606A325
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 08:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9FE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44735606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 08:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44735606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUh0qFsY
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c1a3374400so8218298e87.2
-        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:28:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HGaJwrsC
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so5335339f8f.0
+        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:38:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796027295; x=1796632095; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sONLrCgGOUOK/8A9sFWU4RozMOJKLMgfkNJR8DBt/q8=;
-        b=nUh0qFsYQBoKwjtqOCh50Nv4tJuQwWNWRxNajTQjHuZpGL9qKngqPZqBDX8ubtG6OR
-         CLS+2Ij8kMJrjHqS802dyffXrYG1+H/FDJAdSB14wIvYxmeFap369Hxv5kdcXcRhnUuP
-         WEJmuTpCN8QYNHsgzGf13ltEdx/bND30yoVRjgIA6I0ca7tQBtrGawueTeBX3Dq3Hvxs
-         njJsoy/HwgqGHfPnZyPpwktI1hfhZjga+lhrd/42DjDEThu403HzqJDvQiD6i6//3sH7
-         8UmGWuz38i2123zJCMX30iX2QlsXRj/TKkSWqcW1+xM5rq0IEcqA+7xv6p5naVIOsAnD
-         CV+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027295; x=1796632095;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796027920; x=1796632720; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sONLrCgGOUOK/8A9sFWU4RozMOJKLMgfkNJR8DBt/q8=;
-        b=CeMERUlvRUbcScEEFM53Xt6rEz+w5Gpd3AuAy4zkUS94bce1ajIfErq8p1fPfLiNSp
-         blf01Qf+ppW6r3NsJ2iGd3j0bgXvihuWBPdSe7lVtzZ9FYYWqFoHRQ2G2uHKZ//SQU9N
-         Ofb0NjBhuer0AXUhbaykoqhtf6+9Uniy1qN0Xs5l2tzf+vUiVqZyMwEju0lP9/jv/gbK
-         odnYC6uknNx4+QWpGKxiGQ0LtolxHftAKmSxSoGS/j6F1tuVyawExIpjpPlwZc/Ldl6g
-         kiHp/J33BKCOQ+xjj7z6QsgavKUkJdJyit5AxgW5N3NjNPyZqssqjOiaOPyNrszes3lG
-         qL6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFOjLNzBBhEBvNaUnzq5R4SGa23JxUXm5BFqBZmQTmPYnxBLBNHi1ZP3QyXcyOpa7pDrawi5zXK3LI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/28r73m3Fs54aUWRl0qyt+AZmqQC05DiMds/D4HyNOcFh52SnZ
-	Jt3N9wCP7gYtfW6gdYz4BEv+XfMC9gtvlSfNXAh4b+tJVDQQ/eJWU2mx
-X-Gm-Gg: AZFdTZdXh93JJQYKj7SNHbNXa39uLWd6xX5ZEg825DZ476Oa7X6kxP3phvBJ6Ql/gtX
-	7dce5L/WSuogQ4lcUIy54iU3EMbkivU1e/4JuE5Fx1Z1BBQlNkkJRWdu/MFiq8/ZCVj6PDojdSw
-	Wj5zBQGC57Juf2oimHDq0gyopOF2EGQo0jqgzU1H8HP/76yokX2HKY7fbHFHcv2ur6TN0l29rhm
-	VgmGh3egVTfYkSURKOsF2kpgA2//ttJp8phde5hU4EXz3gjdopngYEWgq8U2wVP38IL3j7N5BoL
-	9F8HZj84noR6XiEHvk+blc27pPvqsfQl/NEvLJ8nAmbabKoKXsFpi2J419Yx2XUem4qYe1KQ4xu
-	FVDsGCITusRCYc293XY/KeilbybcY3Q7NmSw4+WRAzSb5h/hbqxHPJHkLI5pf9nvxOGzHuGnlov
-	pON+nRU9cBRK69ZgrSELPPd052JvQFr+7jULAFeI0dTdTvA6txjdM2eILbxWpj2MaIsrxgUrgX9
-	pKPYKP6/q+X9jZAwd2kOCAEl+Dp7+28JMECbyz8qlkQvLb/4DmsZoox32sMUqWmycwiJ8EZETmV
-	CFYoefvYIzOiL4De4xoh/LGrnfovtIL3lHV0mIWHMLaCrM/2CNuanD1l7IGzuhZUpa7aYwPWJNT
-	N5O+aZi7UDg==
-X-Received: by 2002:a05:6512:b96:b0:5c3:1984:3a33 with SMTP id 2adb3069b0e04-5c341a355d5mr2710899e87.12.1796027294769;
-        Mon, 30 Nov 2026 00:28:14 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae804ee2b0sm82592541fa.11.2026.11.30.00.28.13
+        bh=E1R95J6VFEJ1mXTXgq50QgJ1VUO0qxy386rui50CEds=;
+        b=HGaJwrsCYidGzjl9M626xWG9VUtohWPeYlkxmdlpWsXW5EjoP9C8fLLt3JA74hYFQU
+         hnlE3xMTzKQg4fW5Ep9cYw8rbNwWbGUtvDerZeizWkAZrISFKjX1Vur8motcWhj9+UWg
+         Zn5lVOoZwzJFOrQfU8B/dmZOJ5V8vQKefogFW2naxBRplSe/mOP0w+e4rjCfjWPVIPhP
+         waIepJl+1frMuCMx5QAzWwxCbVZl06oy5sIagm3O5gYschuZADZV6EJKECFBsLCrjg+y
+         gG2gIewXbFsoLbHHYHts/iQWcAzvyKTRdpo6qYkkQEbEpk0lpUe6F3eO8a5wc8+y6Qq4
+         Icjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027920; x=1796632720;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E1R95J6VFEJ1mXTXgq50QgJ1VUO0qxy386rui50CEds=;
+        b=jnoQgoZR07deCku0vNRnpcxN8ksOS78CP0UsR7OBTUGpSKYwbfwCHL/v+7pthtkdC5
+         /HTUbWuoIpwyt+viEt4Fln1LgQAiKJSz3GTTpWAxRFuUTrkr2nvJEoKoKzrFNHtMlPtl
+         o2NKjq+fVq3Y+Pss9aHmWGDdAacym576MtiqgbF/w10Ve/U+N+hXeo42KBEHNNIMgmcL
+         SptmzmmW6tKOzlaviQhn6g9wfyxYe7PiGhaiNVeytgUAwAgTY//Ud9yuy9loizamJBom
+         wFZV6WyLPHanaTNCG1uiC7dqO2ZzMoKtFKSFCA8MyPzL+hFjVHJr/vLomRx6ojW5YMWn
+         LqXA==
+X-Forwarded-Encrypted: i=1; AL+hErHeQjYPhUN1+Jl0Snbtb04lbSClifwWlVo4HulaFfkd8njDP4Tz/ITHOZWEq6BIW8ruhHu60hdqMWs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1gM5pkV5s8IZG+z0IrzUhyD+30+PBxUfh/BSxhLVjRCukNvM7
+	aLKgPNBMAanmrdo48YpoGlsc80eZWtkUT7/+lUkbbB7LSjVDG4ZhTCh+mOj17mkcKms=
+X-Gm-Gg: AZFdTZdl/87ycjtCUm4WYcyBq45XJqG3G3alDS0JfZJWLIqPv2Dw6a7YBsVlOy3oqO9
+	p0xzwsfktbwXSuzqCD+1Fr+K7A9CjgkTDauZawCj4/04TM+76bUCUxs1gYu61iTccQXLRB+LAka
+	M51JkQayIw9rmuAWFAkdmwSIiRBG3WlBf4atGHdQkzgK6MgsjnH3rggGOmjyudMaJo7jpJ6zno0
+	Tjbs1IfUEHVp28/xyvoLtjwjloIGjrcnfPtn2kFP/Y2zY8SoBjnqQj/0+RHdZwFEI3gja7xPfEv
+	G0jw1iDjPVbXJ94lmeCaA4e0L6dlSx4k9v3FhC/ZLVsDl8KruXVEa6wMGtKsALf5A4Udlvm8/MO
+	J6bkmLVfeU/3AQDF1tA099x7ZpwThAtshwqEUp+WKbA8+X7f1yPKGAagR1DDuv9OUXaDNJIyPAt
+	M94dao+3jDiMVTFqN8WGPYcIyMLIK9mYI8fAWx9xbpFPeCXiCWxCWsXawl5m8KWIqac6zrQho0Q
+	YLQIdxAQtBX9+4+Or+kwWCpfo4EsE3WMJ5N7w2BATw+msOthW+5AsyebmcvgYUdlLMsMrox+Qr3
+	qZYk4yXieMoGQnFktn66IO2CqsVXD3HWpkYYJuIYoKwgCX/jinQIOQowl7Psc8SLGZIfQCmyVD0
+	dqzY92Trv
+X-Received: by 2002:a5d:6f13:0:b0:491:3fdd:af42 with SMTP id ffacd0b85a97d-4abb5cc19b5mr58556152f8f.37.1796027919462;
+        Mon, 30 Nov 2026 00:38:39 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:948b:c4c5:28da:e887? ([2a01:e0a:106d:1080:948b:c4c5:28da:e887])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm62930848f8f.10.2026.11.30.00.38.38
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 00:28:14 -0800 (PST)
-Message-ID: <d99a933c-f4dc-41f5-ad1a-35415281e961@gmail.com>
-Date: Mon, 30 Nov 2026 10:28:13 +0200
+        Mon, 30 Nov 2026 00:38:39 -0800 (PST)
+Message-ID: <7b1a9032-3749-4d3f-b795-3fb27207002c@linaro.org>
+Date: Mon, 30 Nov 2026 09:38:37 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,82 +94,96 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iio: dac: rohm-bd79703: Fix full-scale voltages
-To: Jonathan Cameron <jic23@kernel.org>,
- Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <0723d51fa973f0204e1c436c08a784b7b1cca795.1795699121.git.mazziesaccount@gmail.com>
- <20261128035336.0ad3ba76@jic23-hlaptop>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261128035336.0ad3ba76@jic23-hlaptop>
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 13/25] iio: magnetometer: als31300: print the regmap error
+ code on read failure
+To: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>,
+ Matt Ranostay <mranostay@gmail.com>, Abhash Jha
+ <abhashkumarjha123@gmail.com>, Petre Rodan <petre.rodan@subdimension.ro>,
+ =?UTF-8?Q?M=C3=A5rten_Lindahl?= <martenli@axis.com>,
+ Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer <sean@geanix.com>,
+ Tomas Melin <tomas.melin@vaisala.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>,
+ Lars-Peter Clausen <lars@metafoo.de>, Leonard Crestez <cdleonard@gmail.com>,
+ Peter Meerwald-Stadler <pmeerw@pmeerw.net>,
+ Dixit Parmar <dixitparmar19@gmail.com>,
+ Matti Vaittinen <mazziesaccount@gmail.com>,
+ Stepan Ionichev <sozdayvek@gmail.com>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ Joachim Eastwood <manabian@gmail.com>,
+ Tiberiu Breana <tiberiu.a.breana@intel.com>,
+ Maxwell Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>,
+ Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
+ Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
+ linux@analog.com
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
+ <20261129-messing-fixes3323-v1-13-f01aa73aa628@oss.qualcomm.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261129-messing-fixes3323-v1-13-f01aa73aa628@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 28/11/2026 05:53, Jonathan Cameron wrote:
-> On Thu, 26 Nov 2026 15:23:10 +0200
-> Matti Vaittinen <matti.vaittinen@linux.dev> wrote:
+On 11/29/26 22:06, Jonathan Cameron wrote:
+> From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 > 
->> From: Matti Vaittinen <mazziesaccount@gmail.com>
->>
->> The BD79702 and BD79703 have a VFS pin which can be used to supply a
->> full-scale voltage to be output with maximum DAC word. The driver
->> assumes this voltage is the full-scale voltage for all of the DAC
->> channels. This, however, is not true.
->>
->> The VFS-pin voltage is only used for the first half of the channels. Eg.
->> on BD79703, channels AO1 and AO2 use VFS, AO3 and, AO4 use the VCC.
->> Similarly, the BD79703 channels AO1, AO2, and, AO3 use VFS, AO4, AO5, and
->> AO6 use the VCC.
->>
->> Fix the driver to use correct full-scale voltages (VCC instead of VFS) on
->> the last channels of the BD79702 and BD79703. The BD79700 and BD79701
->> logic should not be changed.
->>
->> NOTE: This change is visible to the user-space, it makes the scale a
->> per-channel property so the sysFS file out_voltage_scale gets replaced
->> by per-channel variants out_voltageN_scale
->>
->> Fixes: af6aca656a85 ("iio: dac: Support ROHM BD79703 DAC")
->> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> Enjoy the side discussion. I'm going to take the expedient path and
-> just merge this. Applied to the fixes-togreg branch of iio.git.
+> The error is stored in err not ret so currently missleading value is
+> included in the error message.
+> 
+> Fixes: 3c9b6fd74188 ("iio: magnetometer: add Allegro MicroSystems ALS31300 3-D Linear Hall Effect driver")
+> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+> ---
+> Not marked for stable given trivial nature of result.
+> LLM found during prep of a larger series.
+> ---
+>   drivers/iio/magnetometer/als31300.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/magnetometer/als31300.c b/drivers/iio/magnetometer/als31300.c
+> index 2a2677428ed5..038d4d3ab827 100644
+> --- a/drivers/iio/magnetometer/als31300.c
+> +++ b/drivers/iio/magnetometer/als31300.c
+> @@ -129,7 +129,7 @@ static int als31300_get_measure(struct als31300_data *data,
+>   
+>   	/* Bail out on regmap_bulk_read() error */
+>   	if (err) {
+> -		dev_err(data->dev, "read data failed, error %d\n", ret);
+> +		dev_err(data->dev, "read data failed, error %d\n", err);
+>   		ret = err;
+>   		goto out;
+>   	}
+> 
 
-Thanks for applying the fix!
-> This wins one of those awards for generally odd things to build
-> in hardware.
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-I kind of understand the idea of the HW design. It allows having two 
-different scale outputs from single IC. For example, 0-3V and 0-5V, 
-while having all the DAC steps available for both scales. There may be 
-designs which benefit from this.
-
-But I agree it is odd, and it totally caught me off guard. I only 
-noticed this when started adding support for the series of next 
-generation DAC ICs, bd7971[0-3]. They have the same design. It does not 
-really help that data-sheets do not explicitly say the VCC is used as a 
-full-scale voltage for some of the outputs. I just happened to notice 
-the VFS pin was actually said to be full-scale voltage for AO1, AO2 and 
-AO3 on a device having 6 channels. The full-scale voltage for the rest 
-of the outputs just weren't mentioned at all.
-
-Then, one of the block diagrams did have VCC written to a box for some 
-AOs and VFS for others, but at least I missed this when I wrote drivers 
-for BD7970x. Oh, and I used same voltage for VCC and VFS in my test 
-setups :rolleyes:
-
-Well, I confirmed this from the HQ designers - hopefully the fix does 
-not come too late to some of the users... This had a real chance of 
-frying-up something :|
-
-Yours,
-   -- Matti
-
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+Thanks,
+Neil
