@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038470;
-	b=cRP30wh3GzzqTz7n6xSd/7hYeX+TdMBn6QCbfyMr9aRDFbdOrgI+Ln1OG+ANXRIc8pVf
-	 s2jmUGmCON/N2cCMNWufLcQvDC7kC7l1iALtnOcq+87zZyVh0R1zdDLj+76j8iR3zCjf6
-	 OeqTzehBSZaAc/L/5/nShpLlMJ0ByHj4IM+EfEHooZR2ih/ue1qiHESBuuOuiN3oHFp68
-	 1Oh/7kv3oX1JBHvZsVVtOGxfXToRLuh5zzO27UaAIQ/mKc3Ohps92zJyAoyeraBkN37jv
-	 po0HPs+qtRyjV5Mtbal3M6Kme3VvFltt3VjgZ0QUVQDkKzgn1FCk+ZopnBbjqrMkbgQ==
+	t=1796038762;
+	b=tnw5mji+o/+xheoVVtCMUh2Q6qk2OhcMr1yjx6d3dzD00Y/68xODtkd+syoV9L9kd0d6
+	 TnuQTrY1pxo2rSW2mrri9m2jfUCFlxMNvPBmujpZ8vXiXTyGn4e9gDy72R0I5pDYRuqh6
+	 VFZY9DrrqyIXjWMCZRK9h2kir0wlv612E9OHMnLpH13a8tMLJUb3M/tIH83P7JbXQztOM
+	 FAHLLcqsRlAN0hLkSwhGyGwVZbJXeWwFaJzYgd0ejNPqPfNOPhtamrBS+OBU81thPVfOj
+	 Dk3Cl8jMeFUtC64uRaYcdoeB+MGPWNizZQa4kHBkcFx6ilGlvaIDMPtQ5S5U7LYqw4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038470;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2Q+/vBDJC3WDs7VdfJxfxycOCrgnRCad6eOAS+VsOLw=;
-	b=5GGvsLEDzJHtKrqO45525InJ0aQ0YK/X+Ih0PtJF2HUNU9VkcUpTxZjE+ReHrEHKD5aV
-	 zQY4y3MeBVkQHWxlLdFTYTr/cFp3r8rBLPmRfjizSQzus+j67TRoRGsa3eMazVppYmB9K
-	 Vd4USFeDeFWN3yuMMd0aKiDqEDxmkCKCdn/liWghgXMHsmkUGwQvS9RcNrKGODlv9Jx31
-	 j+VV5Zc2sCxPn69dRWB7xPm6FE6tu5P1M25wEqceYGOUCGFgo3jTGta33WveKWg5yW2Lc
-	 EA/IPqhG2d1Qiylw6/CPEDdBSsY5Q8p7KkQCiRxxMIxKrA5zodrxd42BKagrKerVbmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038762;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=CABivmu3soFV3TsqjYea9rPMlHF79xU1pfiOb9lnQvQ=;
+	b=Wq8ceXdz/WAmDWUKGMWM6NeqviRW052yIcMnQoavAYaLT3YHO+GDARS+2Z+BYpvpZUY1
+	 mdbyVbte4Y+TwJynogYMu0pRHVdYbJAApJYbWn3evISQ9XkxBESB15yv0V+NGUj5m/UH6
+	 9fcjNK02M8l52K6NH8M5JaQaUQv3VwwbU6d71JKaGg0EISe8q0+mIQbi81oHyi7j4fsC7
+	 9Rgek6bpNqhogy7OyBSuXhKzFLocMRcoF8/xw3tWbvM81COzwnuCnt7Vaf55E5z6rK6oM
+	 MFXUpwMQkAGDOvEzD8qgEuIqqs3UKrOAbHy1cef1k5kkjQV1QM3pK+7pPWGVU+atfwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt1nYirk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OPjxnfjy;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FB9606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 11:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A64F606A31C;
+	Mon, 30 Nov 2026 11:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A64F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt1nYirk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4365E1F00897;
-	Mon, 30 Nov 2026 11:34:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796038469;
-	bh=2Q+/vBDJC3WDs7VdfJxfxycOCrgnRCad6eOAS+VsOLw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bt1nYirk5C7lCAXuq/I+Ql1ALs3iUQWD5TQXSswQTB7HZq/nWxQcpWeRmCzoSR4k5
-	 a5HflcIxyF1P9VJZHYji0hpFhnnczcLpk9UK8KQuWJvRVikXrUBMGZIoZj9k86NeE9
-	 71kL1FcSWqnkq2RXre0vSjhpt3HLPnHeg16FQ/Igy7l30WMbvGGg7p2ySXtQBUa7py
-	 Yt4xchltlyz8cuzf3pVQgLVyj6Zhq5G23y/zNoHo9mNvoDnKtwc4fOcSkavyYq+m4T
-	 /3H+wCdItMzFWwC+BpquztLKJHGUYYpW8nm9+JbGcBL+AVwvNt1KXgik9LdPktOPSV
-	 2F1OZNvN9+1mw==
-Message-ID: <3f846bd6-0fa6-48d4-8a58-31b85f25e2c7@kernel.org>
-Date: Mon, 30 Nov 2026 12:34:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OPjxnfjy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796038763; x=1827574763;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CABivmu3soFV3TsqjYea9rPMlHF79xU1pfiOb9lnQvQ=;
+  b=OPjxnfjy/mlWSjX1/SOewxK/MlQLFfyRKUtGjO3JhumxRWkkJt8pJHBy
+   7C/u8lizHazEDiUawsG7vhI41frOd8Tz/OQKHkjJj6keg+zU/e4hoFIz+
+   abZALEGmy2dMiyg5TWE+renJkFpRlJAadq9ZHx3tvliCOhFeCPpuS1now
+   5qp5Tgsi579iXtmISEiUmOyEpfkPpZr8UYQCyAGML+lyzyikV5jnbOKmK
+   CTLlV9dLfcixXnLJ/JeSjJXt8WqtqdIpFYxwPfEwDpw4AVSlMXQvz2dYp
+   JZoZYkf2cjrsJpZPYnMh9H7UipjJ+scjHyPx9TP10PqnoDiFbexh73ZDV
+   A==;
+X-CSE-ConnectionGUID: HlKuGXfjQoqhNVXXPcfdCA==
+X-CSE-MsgGUID: +G063q58RO6/EM/4MyPwxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4797138"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4797138"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:39:13 -0800
+X-CSE-ConnectionGUID: s9vf+PlhQvKX3hfWbTL3aw==
+X-CSE-MsgGUID: J6o2piwRQJe9sw29P/d2LA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12907609"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:39:09 -0800
+Date: Mon, 30 Nov 2026 13:39:06 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Fabio Forni <development@redaril.me>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: afe: iio-rescale: Add platform IDs
+Message-ID: <aw1gWga7AlYesNXa@ashevche-desk.local>
+References: <20261128-iio_rescale_platform_ids-v2-0-4c35f16c4f77@redaril.me>
+ <20261128-iio_rescale_platform_ids-v2-2-4c35f16c4f77@redaril.me>
+ <20261128003010.6b36fa7b@jic23-hlaptop>
+ <bad51b29-1bf5-4603-ab63-bdcacc7ffd06@redaril.me>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,72 +89,50 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v2 00/18] iio: accel: add mount matrix support to 18
- accelerometer drivers
-To: hexin@hexin.host, linux-iio@vger.kernel.org,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- Puranjay Mohan <puranjay@kernel.org>,
- Marcelo Schmitt <marcelo.schmitt@analog.com>,
- Antoniu Miclaus <antoniu.miclaus@analog.com>,
- Ramona Gradinariu <ramona.gradinariu@analog.com>,
- Petre Rodan <petre.rodan@subdimension.ro>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux@analog.com
-References: <20261130-work-v2-0-9eccecc71702@hexin.host>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261130-work-v2-0-9eccecc71702@hexin.host>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bad51b29-1bf5-4603-ab63-bdcacc7ffd06@redaril.me>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 30-Nov-26 7:29, He Xin via B4 Relay wrote:
-> These drivers ignore the "mount-matrix" property that other accelerometer
-> drivers already honour, so userspace gets raw sensor axes on any board
-> whose sensor is not mounted axis-aligned with the display.  A udev/hwdb
-> override does not cover it either: it keys off the sensor modalias and
-> DMI, which do not tell such boards apart.
-> 
-> Each patch is mechanical and independent: store the matrix in the driver's
-> private data, add an IIO_MOUNT_MATRIX() ext_info entry to the accelerometer
-> channels, and read the property once in probe.
-> 
-> One behaviour change: a board whose firmware describes a matrix with the
-> wrong number of entries now fails to probe with -EINVAL instead of being
-> ignored, which is what the drivers that already support the property do.
-> 
-> Not converted here, because the change would not have the same shape:
-> adis16201, adis16209 and sca3000 list their channels as array literals,
-> adxl313_core and fxls8962af-core keep the probe in the bus wrappers, and
-> mma9551/mma9553 differ in both.  hid-sensor-accel-3d, ssp_accel_sensor and
-> cros_ec_accel_legacy take the orientation from the HID/SSP/EC side rather
-> than from a firmware property.
-> 
-> Changes in v2:
->  - move stk8ba50 to patch 1
->  - place the mount matrix before the __aligned(IIO_DMA_MINALIGN) members in
->    adxl345, adxl355, adxl367, adxl380, bma220, bmi088 and sca3300, so the
->    DMA buffers keep their own cacheline
->  - add the missing blank line after the mount matrix read in probe
->  - add the @orientation kernel-doc entry for msa311 and sca3300
->  - shorten the stk8ba50 test note to the behaviour observed on the device
->  - v1 lost its threading because the sending MTA rewrote Message-IDs while
->    leaving References untouched; v2 is posted as a new series
-> 
-> Build tested with allmodconfig: drivers/iio/accel, 71 objects, no warnings;
-> checkpatch.pl is silent in default and in --strict mode.  Only stk8ba50 was
-> tested on hardware; the other 17 are compile tested.
-> 
-> Link: https://lore.kernel.org/linux-iio/5F08289E852625FC+20261127030810.3150676-1-hexin@hexin.host/
-> Signed-off-by: He Xin <hexin@hexin.host>
-> ---
-I haven't checked the placements in the data structs with pahole, but otherwise
-this LGTM.
+On Sat, Nov 28, 2026 at 10:21:25AM +0100, Fabio Forni wrote:
+> On 28/11/26 01:30, Jonathan Cameron wrote:
+> > On Sat, 28 Nov 2026 00:22:10 +0100
+> > Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org> wrote:
 
-For the series,
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+...
+
+> > I don't mind on that bit, but use a few more lines to make it easier
+> > to add additional fields in future and generally make it easier to read.
+> 
+> Will do, but to be honest I always have a hard time syncing with
+> maintainers' own style.
+
+As a maintainer and contributor I fell your pain as  I have the same issue.
+
+> Why isn't clang-format style simply agreed upon and enforced?
+
+Because it doesn't fit all? At least I do not like some of the clang-format
+style decisions.
+
+> Automatic formatting would reduce cognitive effort, and chances to argue :)
+
+Much more for bikeshedding.
+
+> I think Go and the Black formatter for Python did the right job on that matter: one
+> style, no questions.
+
+Propose the change to the documentation, and see what will happen.
+I will be one of the first to against this.
+
+Also note:
+Documentation/dev-tools/clang-format.rst
+Documentation/process/4.Coding.rst:61:Note that you can also use the ``clang-format`` tool to help you with
+Documentation/process/coding-style.rst:721: ...seems like the same Note as above...
+Documentation/process/generated-content.rst:30
 
 -- 
-Kind regards,
-Joshua Crofts
+With Best Regards,
+Andy Shevchenko
+
 
