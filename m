@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029686;
-	b=NTOh2zjcSDC6HA0vZuHaZLCh5foYHJZZBoadg6XyMWnVxNunMv2T4eY0Wf5+2ponctsg
-	 f1KzDNkTZlE9HTcULHgGdIX8U9iu9rjaAzTUZhmi+qeyYQinvBD9s0Fe+pfOVAbdpGxnY
-	 oQYQtzSrNT7vlVIOGfUxw8fv/6nc9PuGBjxZnjFEuSkiFiPyS+zHZxFtbUS+xdn6rjmrb
-	 tn2DsNRzUqYA8SbHyx9oDeoVN/GslWZ3frGpwTkAe19YCIKGvCtgkKfNIUP/NhFyiF4yd
-	 M8SjhMBpRyK4bINvBP/BWUni4HVpEmNtnqVZYbFJARZgjdE0mnQ0O6dUX54i34Xuivg==
+	t=1796029903;
+	b=rCOAtF+R+z8QFCf/sshvtp1iahA5zTDApE/p5773ciZnPhE/mkJstUkKd6nyg+2NlEzF
+	 oqoEzAZp4mL25K42ZyjGjgwF1ztRwvNpia1g1EcmlwhdY9qyrykjg7yNRF4uUqnNWXsyb
+	 b86kgUBmziePoaDGJH7/jDy91LCpOGxgQGjaejcEJOnySViu3uNoelYVRrDgzdd5dNQl9
+	 brd9zqdBdg5cmPeU4tCrsgDNQdrAowfYwUK2iT880ycokLE+UCVTZneVPwk2IPAIkGTPy
+	 F9Dbo4UYVYDcScBUgdAVcdillPPOofX/K8qYPQvgjcuYZHvPq9hy/svIwLLJhtasBLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029903;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lPG+57SqYfJL2yYUB9Nqu4u/dJMzzUeHHvb5+ZQsi+o=;
-	b=y2iFCXwYc3wauxO7B1JBQ1u5j4M0aVLjsJNNogfKWHfk0uzqKRJY35JKhEm7EuFbZ2b/
-	 qeBcPOSNiLUhE2J2rFUp/CwKwqD1UnRgpIBN8ZUE3uIcuWzqfiKw4z7iYPPLSysNF+yXB
-	 zNHgJDsa+koHeX1qayuiNUCMBWe3t/lBdP6Rkqnu9dv6kdwod56APBOOSC9zORcv2/Qj1
-	 Xvfj7gGc2BZdPPiN4imV5/7WBUUnI3oCxwpoDPFT6DuiIApVzmbxdzgz883rOuOBgE6Qg
-	 fbzvl8JUEOYfNukR7LKh9Cj22YGlDMJJg+igzmJUEgauU5DaSqCgK1dIoePoSdXxmLg==
+	bh=dalKK0pCbB0hv30b8OVfBmWoWnqj6z6+SYZBG5oleaQ=;
+	b=FmExAgu7dBJioxANc5n/8Kb/UK9aGLm1BVIpOOaEVMxouW7maDx5a+xzf1bQC61R9RUB
+	 b+KkW5H3rFDROYP+KwNHenAdoIG6SumwHcpJ+A2UDJTI5NAYOgp1TE7aK9gL1xWMw0rnr
+	 VLtwA9S84mC6QRyhiUeawjXJSaV3xWLjhLKROOg/UIzMfSdmFj5Gk8AHS/4EhHJN6qudj
+	 eLc92tE5x2zoD0hthgLGV1vyVdjsJvyXcoKySd/BsNm/Ymil0twZeJRQ39w/7GQay28u1
+	 ZRZOCfqDx3ChOjAm2SUioOUksGSBVfK7pBappd/kgsjNTMAud7Y5jAX68MSC7X27nSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hk5B/Drv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDa8ycQB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD69606A32C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96F5606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 09:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hk5B/Drv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5380E1F00897;
-	Mon, 30 Nov 2026 09:08:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDa8ycQB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415081F0089F;
+	Mon, 30 Nov 2026 09:11:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796029685;
-	bh=lPG+57SqYfJL2yYUB9Nqu4u/dJMzzUeHHvb5+ZQsi+o=;
+	s=k20260515; t=1796029903;
+	bh=dalKK0pCbB0hv30b8OVfBmWoWnqj6z6+SYZBG5oleaQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Hk5B/Drvy8iJbaGFU4146VftyUR5kVZRuuaCMzFn7TftrVlYP7BPIM1FWPQIN+YUo
-	 1KH2wkQqqOSxccSdILKCngSSnF/BvfdwWQfVvgvNYrgwvFZe/enwCIEUacu6qwS0vN
-	 O4/bGR9mNFDJIGq6kGnatHgHwgTK+4AQ+kSZC5bE1ayrXfLVeESQyMCFix/k4Gh0ha
-	 7YGJrYicmjKsu4Dx2iw33TNbNDRUiPqXHMv0hgeBw0ZN5rnzR69gHf7JRgIFbsIh8v
-	 KjqQ0FLcl93/vRWFNBdc9g+Ja/cWo+YRqgvtKjwQEAgO/m8tUIkDGAtV3e2hYwKh+v
-	 YfYvYcywuWgIw==
-Message-ID: <9d01aa59-77e9-415f-8bd8-359537cb1600@kernel.org>
-Date: Mon, 30 Nov 2026 10:08:04 +0100
+	b=CDa8ycQBMMJfaX5KM2KUHe0x7sBumooabhhkYDaVuQkG5Nsb4KzvUkzZ2dH2VwScm
+	 RcBQgwJm44+t23Rxj7yYaO1U87YtFUtB8KNVkQj0/z/LLHsFCBQ8Fxl7RAFj0fTzt7
+	 u02FJg7TDmSHNNvBQkCde08Jf5Ra8VS/zItDeDlOnSqQwiPCj4ADJjGXycH0IkEyrG
+	 YVWSrMc8ecn4IU7XgRJMeIUg2IIyXDy3j3wkjlQrrIvshpVSMihPljzAbnRvLhsX8f
+	 0CRG23INBZTarNLwkn5QT8ld8NSK+i7zIBxSbrR7sewGOYmfomSJJN2nxi4WLqwN86
+	 IzkB+K7zxMYMQ==
+Message-ID: <c0afa76f-0798-44f4-9e90-b757ce88459f@kernel.org>
+Date: Mon, 30 Nov 2026 10:11:42 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,29 +51,43 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH] iio: light: apds9160: Remove duplicate assignment of
- chip->client
-To: =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>,
- Mikael Gonella-Bolduc <m.gonella.bolduc@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v3 2/3] iio: adc: twl6030-gpadc: switch to
+ devm_iio_device_register()
+To: Wanhui Fu <fuwh1120@163.com>, jic23@kernel.org, dlechner@baylibre.com,
+ nuno.sa@analog.com, andy@kernel.org, bhelgaas@google.com,
+ giorgitchankvetadze1997@gmail.com, o-takashi@sakamocchi.jp,
+ kees+treewide@kernel.org, u.kleine-koenig@baylibre.com
 Cc: linux-iio@vger.kernel.org
-References: <20261130-apds9160-cleanup-v1-1-2328fc0e22f7@gmail.com>
+References: <20261130030359.2144888-1-fuwh1120@163.com>
+ <20261130030359.2144888-3-fuwh1120@163.com>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261130-apds9160-cleanup-v1-1-2328fc0e22f7@gmail.com>
+In-Reply-To: <20261130030359.2144888-3-fuwh1120@163.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 30-Nov-26 9:00, Oscar Alejandro Sánchez Lucero wrote:
-> chip->client is already assigned a few lines earlier in apds9160_probe().
-> Drop the redundant assignment.
+On 30-Nov-26 4:03, Wanhui Fu wrote:
+> Convert iio_device_register() to devm_iio_device_register().
+> This allows dropping the now-empty twl6030_gpadc_remove() and
+> the unused platform_set_drvdata() call.
 > 
-> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 > ---
-
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+>  drivers/iio/adc/twl6030-gpadc.c | 11 +----------
+>  1 file changed, 1 insertion(+), 10 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/twl6030-gpadc.c b/drivers/iio/adc/twl6030-gpadc.c
+> index 786059cf7513..591c7b3322c7 100644
+> --- a/drivers/iio/adc/twl6030-gpadc.c
+> +++ b/drivers/iio/adc/twl6030-gpadc.c
+> @@ -904,7 +904,6 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
+>  	gpadc->dev = dev;
+>  	gpadc->pdata = pdata;
+>  
+> -	platform_set_drvdata(pdev, indio_dev);
+>  	mutex_init(&gpadc->lock);
+You should also switch to devm_mutex_init() since you're doing a devm_*
+conversion.
 
 -- 
 Kind regards,
