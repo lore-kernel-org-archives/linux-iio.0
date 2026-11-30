@@ -1,83 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038417;
-	b=UpszDxIvXIdjbjE5iPlD8iyT8ArLkTducogi4gxPxyd2IujYsrZumCYrtC/dIASG5hFT
-	 P8w7AHAdMnRG5zgRsqBURx7SZD8PFKA7cU+wUmx1gM8wL+lIpAVYGSXdUFBLsu4WJR10N
-	 j0EXlWEA/tFXkJ+YetzTSJzczWIJDE113WybSoyfYv+12Fwy+56Oc0CAbQQwrvY+0NLSf
-	 rC8NHLLZSJ8UYFmo9S6bILMupg8DHq+Nfg93gBiJ/PSbnZqAiTPOsqc09i5SMMmR7qkEC
-	 FaAfLQ4/e/0OG1CZUChVkeB31+IaZ5FlzVKFMLKgXMDRKXJrNP1dVJoxjuRHBfe0XIw==
+	t=1796038470;
+	b=cRP30wh3GzzqTz7n6xSd/7hYeX+TdMBn6QCbfyMr9aRDFbdOrgI+Ln1OG+ANXRIc8pVf
+	 s2jmUGmCON/N2cCMNWufLcQvDC7kC7l1iALtnOcq+87zZyVh0R1zdDLj+76j8iR3zCjf6
+	 OeqTzehBSZaAc/L/5/nShpLlMJ0ByHj4IM+EfEHooZR2ih/ue1qiHESBuuOuiN3oHFp68
+	 1Oh/7kv3oX1JBHvZsVVtOGxfXToRLuh5zzO27UaAIQ/mKc3Ohps92zJyAoyeraBkN37jv
+	 po0HPs+qtRyjV5Mtbal3M6Kme3VvFltt3VjgZ0QUVQDkKzgn1FCk+ZopnBbjqrMkbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038417;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
-	b=TwP7XQXkF/2oeJGKy0Rf1sYj6GGIv72iUXkrpCJOKWYieTw3vK29p0w9PJfaarOKbQRN
-	 VN1sJ9qW4tGdqROOaxkJ7vk6yg3G2e4wgMRM0rgsORVFzQyLSFHDotIXxmB735bh2k3Be
-	 nr6GW0pCaIkN/ZJ1A6LB/gBYO6fGzojnAJtcDp/hAsuIXSlam+uxYEPTDN9YmFOqGz7iQ
-	 JJT7ksodeiKZQifdUWd6/cA0MKLbP8HemQ9gvP1mBZ/osfKHYlBDf6JXU9nNy2Dev4tHR
-	 Xxj4INmWJP8UQRr7NmYHioQ2sNfMuDEvXR9vC1/nTFWjlD5u54XNIbd9mZgtYIY67TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038470;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2Q+/vBDJC3WDs7VdfJxfxycOCrgnRCad6eOAS+VsOLw=;
+	b=5GGvsLEDzJHtKrqO45525InJ0aQ0YK/X+Ih0PtJF2HUNU9VkcUpTxZjE+ReHrEHKD5aV
+	 zQY4y3MeBVkQHWxlLdFTYTr/cFp3r8rBLPmRfjizSQzus+j67TRoRGsa3eMazVppYmB9K
+	 Vd4USFeDeFWN3yuMMd0aKiDqEDxmkCKCdn/liWghgXMHsmkUGwQvS9RcNrKGODlv9Jx31
+	 j+VV5Zc2sCxPn69dRWB7xPm6FE6tu5P1M25wEqceYGOUCGFgo3jTGta33WveKWg5yW2Lc
+	 EA/IPqhG2d1Qiylw6/CPEDdBSsY5Q8p7KkQCiRxxMIxKrA5zodrxd42BKagrKerVbmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt1nYirk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9D0606A31C;
-	Mon, 30 Nov 2026 11:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9D0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FB9606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 11:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796038417; x=1827574417;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
-  b=ncqsOm3b/UjsiSAZiJv4Cev/1A6Y5hxaCp1rb/x+upUoaylnHf+BiPU3
-   G/xk77jm3KK1usGXh1McqYbpIJMoe0oN3y7fTtgasmpAIKVYmpm1mwAp1
-   J5tB+WEViK8tf5E9DHzVq39bajjeF57AcOMBLG0dzs3Rmlch/NT87/Abn
-   mJ12jc/3XV9lq4LGTiF6p7+Y6YA4kZAlT+kwCwQHbf8Lyyd3Yn8iknTc/
-   Q/8ycKC1wY6NzzHwwT8tdHFAO3Z5E6wV0QJnrCW2gBUnKh1BgnxKXTaM0
-   mNqmGCZzdLe1sFUgG6kW7lCQGbKDdHwM4T79bT4XvumIfN1bk8XpzmNcu
-   w==;
-X-CSE-ConnectionGUID: PD4ctSS+ReaYsUm8puwa+w==
-X-CSE-MsgGUID: 0v37CVCFRP2hZQDYKopDDA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4960936"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4960936"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:36 -0800
-X-CSE-ConnectionGUID: boyD4rL/TK+HKfgLZtpjfg==
-X-CSE-MsgGUID: mQUk0YrGTwu3w7r4mQSceA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13287534"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:34 -0800
-Date: Mon, 30 Nov 2026 13:33:31 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: development@redaril.me
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
-Message-ID: <aw1fC8hOnCISCeLX@ashevche-desk.local>
-References: <20261128-iio_rescale_platform_ids-v2-0-4c35f16c4f77@redaril.me>
- <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt1nYirk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4365E1F00897;
+	Mon, 30 Nov 2026 11:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796038469;
+	bh=2Q+/vBDJC3WDs7VdfJxfxycOCrgnRCad6eOAS+VsOLw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bt1nYirk5C7lCAXuq/I+Ql1ALs3iUQWD5TQXSswQTB7HZq/nWxQcpWeRmCzoSR4k5
+	 a5HflcIxyF1P9VJZHYji0hpFhnnczcLpk9UK8KQuWJvRVikXrUBMGZIoZj9k86NeE9
+	 71kL1FcSWqnkq2RXre0vSjhpt3HLPnHeg16FQ/Igy7l30WMbvGGg7p2ySXtQBUa7py
+	 Yt4xchltlyz8cuzf3pVQgLVyj6Zhq5G23y/zNoHo9mNvoDnKtwc4fOcSkavyYq+m4T
+	 /3H+wCdItMzFWwC+BpquztLKJHGUYYpW8nm9+JbGcBL+AVwvNt1KXgik9LdPktOPSV
+	 2F1OZNvN9+1mw==
+Message-ID: <3f846bd6-0fa6-48d4-8a58-31b85f25e2c7@kernel.org>
+Date: Mon, 30 Nov 2026 12:34:24 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,65 +51,72 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Subject: Re: [PATCH v2 00/18] iio: accel: add mount matrix support to 18
+ accelerometer drivers
+To: hexin@hexin.host, linux-iio@vger.kernel.org,
+ Michael Hennerich <Michael.Hennerich@analog.com>,
+ Puranjay Mohan <puranjay@kernel.org>,
+ Marcelo Schmitt <marcelo.schmitt@analog.com>,
+ Antoniu Miclaus <antoniu.miclaus@analog.com>,
+ Ramona Gradinariu <ramona.gradinariu@analog.com>,
+ Petre Rodan <petre.rodan@subdimension.ro>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux@analog.com
+References: <20261130-work-v2-0-9eccecc71702@hexin.host>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261130-work-v2-0-9eccecc71702@hexin.host>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 28, 2026 at 12:22:09AM +0100, Fabio Forni via B4 Relay wrote:
+On 30-Nov-26 7:29, He Xin via B4 Relay wrote:
+> These drivers ignore the "mount-matrix" property that other accelerometer
+> drivers already honour, so userspace gets raw sensor axes on any board
+> whose sensor is not mounted axis-aligned with the display.  A udev/hwdb
+> override does not cover it either: it keys off the sensor modalias and
+> DMI, which do not tell such boards apart.
 > 
-> device_get_match_data() retrieves driver data through the device's
-> fwnode. However, software nodes don't implement
-> fwnode->device_get_match_data(), so for a platform device that is
-> dynamically instantiated, device_get_match_data() is of no use.
-> platform_get_device_id() can be used instead, but this doesn't make the
-> driver code abstract enough.
+> Each patch is mechanical and independent: store the matrix in the driver's
+> private data, add an IIO_MOUNT_MATRIX() ext_info entry to the accelerometer
+> channels, and read the property once in probe.
 > 
-> Add the platform_get_match_data() helper, so that driver data can be
-> retrieved from platform_device's fwnode *or* device_id as a fallback.
+> One behaviour change: a board whose firmware describes a matrix with the
+> wrong number of entries now fails to probe with -EINVAL instead of being
+> ignored, which is what the drivers that already support the property do.
+> 
+> Not converted here, because the change would not have the same shape:
+> adis16201, adis16209 and sca3000 list their channels as array literals,
+> adxl313_core and fxls8962af-core keep the probe in the bus wrappers, and
+> mma9551/mma9553 differ in both.  hid-sensor-accel-3d, ssp_accel_sensor and
+> cros_ec_accel_legacy take the orientation from the HID/SSP/EC side rather
+> than from a firmware property.
+> 
+> Changes in v2:
+>  - move stk8ba50 to patch 1
+>  - place the mount matrix before the __aligned(IIO_DMA_MINALIGN) members in
+>    adxl345, adxl355, adxl367, adxl380, bma220, bmi088 and sca3300, so the
+>    DMA buffers keep their own cacheline
+>  - add the missing blank line after the mount matrix read in probe
+>  - add the @orientation kernel-doc entry for msa311 and sca3300
+>  - shorten the stk8ba50 test note to the behaviour observed on the device
+>  - v1 lost its threading because the sending MTA rewrote Message-IDs while
+>    leaving References untouched; v2 is posted as a new series
+> 
+> Build tested with allmodconfig: drivers/iio/accel, 71 objects, no warnings;
+> checkpatch.pl is silent in default and in --strict mode.  Only stk8ba50 was
+> tested on hardware; the other 17 are compile tested.
+> 
+> Link: https://lore.kernel.org/linux-iio/5F08289E852625FC+20261127030810.3150676-1-hexin@hexin.host/
+> Signed-off-by: He Xin <hexin@hexin.host>
+> ---
+I haven't checked the placements in the data structs with pahole, but otherwise
+this LGTM.
 
-> +/**
-> + * platform_get_match_data - get match data from fwnode or device ID
-> + * @pdev: platform device to get data of
-> + *
-> + * Get match data from fwnode if available, otherwise get match data
-> + * from pdev's platform_device_id->driver_data. driver_data is
-> + * cast into a void* pointer.
-> + *
-> + * Return: -ENODATA if no match data is available.
-
-And otherwise?
-
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
-> +{
-> +	const struct platform_device_id *id;
-
-	struct device *dev = &pdev->dev;
-
-> +	const void *ret;
-> +
-> +	ret = device_get_match_data(&pdev->dev);
-
-	ret = device_get_match_data(dev);
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	id = platform_get_device_id(pdev);
-> +	if (id && id->driver_data)
-> +		return (const void *)id->driver_data;
-> +
-> +	return ERR_PTR(dev_err_probe(&pdev->dev, -ENODATA,
-> +				     "no match data available"));
-
-	return ERR_PTR(dev_err_probe(dev, -ENODATA, "no match data available"));
-
-> +}
+For the series,
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Kind regards,
+Joshua Crofts
 
