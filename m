@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007908;
-	b=q9P5JHH+JNV2xKaayigmVVh2PmxmMDUTvSxMU+gaCRGiwHoOIBJM/c6nKE4izDF35841
-	 3QjLuiEpnEShC2ek7PDvVXvtzP81FK5UNWk+exWQSCa6Y+qLrzS3/ZGxD+wZ3an7yu1Ze
-	 g4PYkrcnpNjJzH697Oo2amFkfSKLLrCSRRxHyfoEFD0JFmCXhHO90vPlVnjozCLL2w8xv
-	 wAivgzBXQCXNKQdf+VsTHS3z1OLBq35jWD0WFvj4Dcftwf8K1nrpD7i4yPo1OtbZv4ewM
-	 C4mO8Tywv94BSdPSMD+/LOV1lbZhKKKAQMOfrwxw9DDzXx/qFUOWmmt1TUVgJUheLbA==
+	t=1796007915;
+	b=T6cewebIKAnNp7k8O550DY1XK8ot6ZnSC8HDEgYELHh8S0jspGr/4l0fCU4iJX1LDYCw
+	 T4G30REOLxcSyDiLI3J7c2bX9gUhRPHW2j4sjEtGBHUz9VF3zA+gxEcoQUfCdzvRdLT8I
+	 MbakFKBQGYaBknrwUjQmLLR0ItEZFP+ZB4CppDNGTE0q/tvbzP6JjHwtqlv87AGciD2Md
+	 uXczFuL6rPQG6uPftwwW6gtI7qSzpGSgd7t3069ozCOH0rqBmeIy2+jCGsxDZDTUkaj/9
+	 VRReFmyXPeGujbH4QKRUzXke6lyWJytEMUHT0obV+w63VGVzfCaaQYd0gwyjbL/i6Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007915;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=ZCCdezeAyN0rcDEr4JRHky12zUlsRDIWan/Mi8xo6lg=;
-	b=Ol4ddW53AJNtF5jTls/kviGX4hl56vBbLmDlCw/A1S4KW5QsO8QbAPlF7HXRCSWDULMf
-	 g7/JNYI/SvL/l6yBkuz7U0lv7FEIQ9TeOGpE/ecuXCQiO78lEQJBKP/aVb7HT373peq9M
-	 mEd0nhO9YDsdI7/a1ZXmlmGNB/EPefPeySQEyv/e3aeenKpxtVHLSm541D6/UE/tIPSju
-	 Z3yDgjEqau/KL9Iy1bFsUTRmmdGN+ej1hTAmf7abiBxiqKiwXe2ol3kXwfrsSdRZouMtH
-	 t1w9Uz4zQ4yd89i4QUc2Sjz5o/XhmRBG+s0PBNdmLcDe+P9s9x7Vbs+ON4QXVlbwtkg==
+	bh=JdlCUYdz6ssS/wsuNR8ZuH4WEG4iO02VeWREs29zpVk=;
+	b=JnokbQmazhpmhnyK7c/yc5WTuO1LxJ1eLalaEtR8p/zc1scBhwjPqjWu2Ar6YiOzJsWK
+	 QG6VLIe+tbcXosk+iPBAFKfvdfEJCskkUCXrj9d1ZU2I2QDt9eUlZlQfQ3aI87/pegzQj
+	 ee1OglKy4Id0SH9wM16lhLKzj5DSCoXW6fYZcz30vwJj3aPD/RFkJF9apZA6bT6mxKji2
+	 uGZlK2LfMQiSXK9CxMvuP7oE+EBGw4tCzcWgwwEbGUn5oc5GALpnfsjcKqKOaEgNyypfw
+	 5PVjWOkjdhD98BgvJkgr6/qsdcUIoaPgUU1E0d9jfe9/5gBzqjaV8JjJhAslWt60cJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IoI6+og/";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kPdAAGJT;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2131A606A327
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 03:05:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2131A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1553E606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 03:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1553E606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IoI6+og/
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kPdAAGJT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ZC
-	CdezeAyN0rcDEr4JRHky12zUlsRDIWan/Mi8xo6lg=; b=IoI6+og/ByhB5kHw/t
-	v5t8ZsVktIEFQRuJ6T25CeM64IQ1Br75xtjv1bDX/oNumJ2jkDQlZkx0s0W9thkc
-	/68DPT/eBnzUpOncy00DcrQAfFU55oYlEER4Mn1vOYyFKQZDsPdrH5tAe/IkRnRU
-	GiWGu3i5D6YyE8bHdVDux1BaI=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Jd
+	lCUYdz6ssS/wsuNR8ZuH4WEG4iO02VeWREs29zpVk=; b=kPdAAGJTVFdFfbFkPp
+	ecNlHY5pIj83LV84OcZExOdV2T1Bw3oBtn33z5dQHzuJ81L6ZjR5JFfRPZXAhv9z
+	HbRGZqiJ9CpV5oU2W6whqn8jtVnXunQS8x2D8bCK2EzPImzw2mImh9KIl86YJ9oH
+	ua5t5bOvnf06QtcYypMcdsxh4=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_6+z5wxrHZAJKw--.61027S4;
-	Mon, 30 Nov 2026 11:04:30 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_6+z5wxrHZAJKw--.61027S5;
+	Mon, 30 Nov 2026 11:04:31 +0800 (CST)
 From: Wanhui Fu <fuwh1120@163.com>
 To: jic23@kernel.org,
 	dlechner@baylibre.com,
@@ -55,9 +55,9 @@ To: jic23@kernel.org,
 	u.kleine-koenig@baylibre.com
 Cc: linux-iio@vger.kernel.org,
 	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH v3 2/3] iio: adc: twl6030-gpadc: switch to devm_iio_device_register()
-Date: Mon, 30 Nov 2026 11:03:58 +0800
-Message-Id: <20261130030359.2144888-3-fuwh1120@163.com>
+Subject: [PATCH v3 3/3] iio: adc: twl6030-gpadc: delete redundant dev_err() messages in probe
+Date: Mon, 30 Nov 2026 11:03:59 +0800
+Message-Id: <20261130030359.2144888-4-fuwh1120@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261130030359.2144888-1-fuwh1120@163.com>
 References: <20261130030359.2144888-1-fuwh1120@163.com>
@@ -71,58 +71,61 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_6+z5wxrHZAJKw--.61027S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyDZr4Dur15GF45WrWxWFg_yoW8Ww1UpF
-	yDXasakrWUKa13t3W8X3WDZFyjkFnakw10qrWxWw1S9as5Ar1Yvr1rtF1IyF1rJFWkCF17
-	X3y3Cr4UuF47ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRZNVLUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7h4HpmsM575yMQAA3s
+X-CM-TRANSID:_____wD3_6+z5wxrHZAJKw--.61027S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw13Gw18CF1rXw17GFyxGrg_yoW8GFyUpa
+	9xtF1akrWktw4Skr1DJFnxZF98Gryqk3yIqFW7Gw1Sqay5ZrnxWrn8Jr10vF18GF98J3sx
+	AwsxZFyqkF4UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDnYxUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7R8HpmsM579u-AAA3+
 
-Convert iio_device_register() to devm_iio_device_register().
-This allows dropping the now-empty twl6030_gpadc_remove() and
-the unused platform_set_drvdata() call.
+twl_i2c_write() already logs error messages on I2C transfer
+failures, so remove redundant dev_err() to simplify the probe
+function.
 
 Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 ---
- drivers/iio/adc/twl6030-gpadc.c | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ drivers/iio/adc/twl6030-gpadc.c | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/iio/adc/twl6030-gpadc.c b/drivers/iio/adc/twl6030-gpadc.c
-index 786059cf7513..591c7b3322c7 100644
+index 591c7b3322c7..6e20e5a31211 100644
 --- a/drivers/iio/adc/twl6030-gpadc.c
 +++ b/drivers/iio/adc/twl6030-gpadc.c
-@@ -904,7 +904,6 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
- 	gpadc->dev = dev;
- 	gpadc->pdata = pdata;
+@@ -935,30 +935,22 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
  
--	platform_set_drvdata(pdev, indio_dev);
- 	mutex_init(&gpadc->lock);
- 	init_completion(&gpadc->irq_complete);
+ 	ret = twl_i2c_write_u8(TWL6030_MODULE_ID1, TWL6030_GPADCS,
+ 					TWL6030_REG_TOGGLE1);
+-	if (ret < 0) {
+-		dev_err(dev, "failed to enable GPADC module\n");
++	if (ret < 0)
+ 		return ret;
+-	}
  
-@@ -967,14 +966,7 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
- 	indio_dev->channels = pdata->iio_channels;
- 	indio_dev->num_channels = pdata->nchannels;
+ 	ret = twl_i2c_write_u8(TWL_MODULE_USB, VBUS_MEAS, USB_VBUS_CTRL_SET);
+-	if (ret < 0) {
+-		dev_err(dev, "failed to wire up inputs\n");
++	if (ret < 0)
+ 		return ret;
+-	}
  
--	return iio_device_register(indio_dev);
--}
--
--static void twl6030_gpadc_remove(struct platform_device *pdev)
--{
--	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
--
--	iio_device_unregister(indio_dev);
-+	return devm_iio_device_register(dev, indio_dev);
- }
+ 	ret = twl_i2c_write_u8(TWL_MODULE_USB, ID_MEAS, USB_ID_CTRL_SET);
+-	if (ret < 0) {
+-		dev_err(dev, "failed to wire up inputs\n");
++	if (ret < 0)
+ 		return ret;
+-	}
  
- static int twl6030_gpadc_suspend(struct device *pdev)
-@@ -1006,7 +998,6 @@ static DEFINE_SIMPLE_DEV_PM_OPS(twl6030_gpadc_pm_ops, twl6030_gpadc_suspend,
+ 	ret = twl_i2c_write_u8(TWL6030_MODULE_ID0,
+ 				VBAT_MEAS | BB_MEAS | VAC_MEAS,
+ 				TWL6030_MISC1);
+-	if (ret < 0) {
+-		dev_err(dev, "failed to wire up inputs\n");
++	if (ret < 0)
+ 		return ret;
+-	}
  
- static struct platform_driver twl6030_gpadc_driver = {
- 	.probe		= twl6030_gpadc_probe,
--	.remove		= twl6030_gpadc_remove,
- 	.driver		= {
- 		.name	= DRIVER_NAME,
- 		.pm	= pm_sleep_ptr(&twl6030_gpadc_pm_ops),
+ 	indio_dev->name = DRIVER_NAME;
+ 	indio_dev->info = &twl6030_gpadc_iio_info;
 -- 
 2.25.1
 
