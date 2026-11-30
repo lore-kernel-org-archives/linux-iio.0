@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998432;
-	b=Ipwn9u3wmeYM3QWQi+j/xO9YHto+qC6oUTqPNV/uvbVxOIfQbrO2gvW5JQzH7ktK4thF
-	 DAqKvf4V/Am3YATCQMsuJM6OHggdQEJpVHox2MfILP/9Uo36w6oAKWgM1yGfW8aTwsu24
-	 m1AGfWF0pVd5rOEXIR7KbxOl0RgB4WNrX/wFNa6nDhA3W8kcy4aTSbbe7nSYTZ8w9L4/Q
-	 VuWw1ntMaRxA9dYS02CkVf3JdkKh7OHXfTyvfZ2BzwrCDqu9JnpooN8gA+4kDkWwuKNjz
-	 XNM3heiwBUpRNQDjxTowWyFKKRWsum/bwvuIulmlaPg6m9uHiF6EyFi2ZDsw5tc+t2A==
+	t=1795998877;
+	b=qvEyyWXZDT4G+V2MN7PPCpyAYRVYbKd29fW7ZKEqbPTKhalCAJQtdxY+xP1yobZCeJ5G
+	 W58AE/5j1Re8M8KX+fVqPEQnv7xp1LSV7fUgwGRmwjJJ6Z6G6F7dnEOIanr8EH6OlXIeN
+	 nlqVCtZSr4TN0KfaS+ZSV8kRyZcCI38GUtc7ZBvwGeC5ZtMWjBt8o/FPQH6M7WZ83xdSB
+	 CRCdDYNstdeu90XUIjvfJZeKSCOdurkvaM5meQrUrfoxgQW5PedOObx8ozg/yda2UgAPq
+	 RtElnGB4PuTggGPGEIcDyr5EDd3T/ZvYb+qa8jPCaO3zY3AYV/AErlZgfBysybX+wlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998877;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=498CFJMtHGskmxCSMcO1L/h/zlm5V8XHwY/apKqM7zk=;
-	b=Yxt4akMGsbMAtg/vT8iAVyKy9UykxR7aBCM5aMIIbo4rbuvs8e5xIZlpO9I4esUvwaES
-	 nQNoiH6aW1whIvFKsp4FF5MoE116NePiKGLyAlxdY/4cR41qAS8L3Z85irJ53kapznPo2
-	 XsyklYnewY6okbrStpu471Xgxe5HpWJbvSKGSm0M2pmpMzjY4ypxnYieQjCydDptWb6zp
-	 1i+zqB6SKdtJQLWjrW69qdlSG9lKqDpaRjZplwhocyKzBpdMXuZY3lUb6CusNF1GNFdLB
-	 awlKFdyxvyMyiUH3H2FCJ+vL1NssGbKlrjepENbJWXLVMp7o4GAzTV6MqH4SBSQKT6w==
+	bh=Xkvsi6mMqLcSQVytDxjV1wF2Ez9RycEfn9kTUG7LU8w=;
+	b=EW4DxwwcOhocBXZx8TdtPMVY+ljDXWxTCC8o/04LwW1t3AtPgVfYdJP+zkrdGma+zqK5
+	 vupNEwZpqX4GWaqtKtcQT9v7NiM9XoI60Tb3f6YIRMt0zxZOwqakBa0f4uAzoSgYtlVB4
+	 rCycXeo8QZSdljcjJBGGLGVYfCLpVCPg41kDWcR0DVxmtX46xOYZ5ys8fnlizFsGCCwsy
+	 s2fpK8btfbXQuMA+Ds3NbWIrybaG1Q46VPq34m6TEmI5949B5ED3I2TynHMZY/hHNLZ16
+	 c6q2YdBU1cN08Qhz5Oyfr/WAOY61t08xWHud2JoZ9fNzVW39xIUQQtgESMF7Ki98t6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jrb4rMCX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEpSImzD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DF1606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:27:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A852D606A31C;
+	Mon, 30 Nov 2026 00:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jrb4rMCX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6571F000C1;
-	Mon, 30 Nov 2026 00:27:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEpSImzD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7CF91F000C1;
+	Mon, 30 Nov 2026 00:34:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998432;
-	bh=498CFJMtHGskmxCSMcO1L/h/zlm5V8XHwY/apKqM7zk=;
+	s=k20260515; t=1795998877;
+	bh=Xkvsi6mMqLcSQVytDxjV1wF2Ez9RycEfn9kTUG7LU8w=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Jrb4rMCXizb634qK0h2EPWkZUVs/8kUhOMjCReIyaaUldJ2vzN9t87IRqJVQd38Mi
-	 2ebX5SofqRglbKcbJV0IcsYkICyOpwaYIiftRrNJ3Om37W4ct96bLGzGCzjus7racx
-	 GnhtmtUIHjmhtgZhlehutGwKGl7rCjs2ehK/EpGRu3k8JBeuqQ/mi680hQR95tnBV9
-	 6asauRXB5VjnbF+8JqRYKy4suDCxIriauZczfp5BvaMkDpCvVX6v6pliAa6k4K2SWw
-	 GReP9dYgkMuBHeZXMmGdtvnpeKHEgRbCPkrtn30zRVZD4BZf3+FYGfT/RmpOc5ztsM
-	 jwkuAMPv/zSSw==
-Date: Mon, 30 Nov 2026 00:27:06 +0000
+	b=aEpSImzD206WnK9nIu0/rIt2fqz9F3VNSPhJGbv0cX5v1VTsSDZEA6Xje6EDLk6ON
+	 Wf/Gd9j4JARAgzaLrwue0CjXJkVIbqAiY8HhbsVkJISNOIscRuPxwmFsJuXjNin8Xk
+	 Ms9MryitzN5XHZHt1OHIylYmVrWVO9fuTs5gv5VKINuvq9extxoCTZuprlLhqmNk7j
+	 tpUh3VTWxVlNNekYDfrVaKmBEe1vWK93AwC0eZDcek/3wIPzHtFCoIErmJB9lBnnAW
+	 w9BswqUZ19aFPdOZeDDTxsxFHAXVnrqOn6sznvm1ZMNCGzmjdoQOD7BaiPg5zaOMpd
+	 lCm2cKUzQATYg==
+Date: Mon, 30 Nov 2026 00:34:29 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Tomasz Duszynski <tduszyns@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Arnav Kapoor <kapoorarnav43@gmail.com>,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH v3] iio: chemical: pms7003: Reject frames with invalid
- length
-Message-ID: <20261130002706.5f800271@jic23-hlaptop>
-In-Reply-To: <20261128051050.20829-1-zhiqizhangg@gmail.com>
-References: <20261128051050.20829-1-zhiqizhangg@gmail.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] iio: proximity: aw96103: fix diff sign, missing
+ config, async config lifetime and event values
+Message-ID: <20261130003429.56d9f42f@jic23-hlaptop>
+In-Reply-To: <20261128115144.557411-1-kapoorarnav43@gmail.com>
+References: <20261128115144.557411-1-kapoorarnav43@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,25 +65,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 28 Nov 2026 13:10:50 +0800
-Zhiqi Zhang <zhiqizhangg@gmail.com> wrote:
 
-> The PMS7003 driver accepts any frame data length up to the size of its
-> frame buffer. This lets a device send a frame with a length shorter than
-> the two checksum bytes. When that frame is completed,
-> pms7003_frame_is_okay() subtracts PMS7003_CHECKSUM_LENGTH and reads the
-> checksum from before frame->data.
-> 
-> Reject data lengths shorter than the checksum before storing the expected
-> frame length. Keep other lengths up to the frame buffer size accepted so
-> short command replies and compatible Plantower measurement frames can
-> still complete.
-> 
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
-> Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Applied to the testing branch of iio.git. As such this is lined up
-for the coming merge window.
+> - 4: kept the explicit range check rather than FIELD_FIT() (Jonathan):
+>   on 32-bit, FIELD_FIT() shifts the value in a 32-bit unsigned long, so
+>   high bits fall off and e.g. 16777216 or INT_MIN pass as fitting the
+>   OUTDEB field and are written as 0 (1020 such int values for
+>   GENMASK(9, 8), 16380 for GENMASK(13, 12)); on 64-bit it is exact.
 
-Thanks
+Interesting point. I'd never looked at it closely.
+
+I wonder if their is appetite to fix that?
+Would simply shifting the the mask right instead of the value left when checking
+the fit do the job?  That might end up more expensive if the aim is simply to
+avoid overwriting other fields as the compiler might figure out how to combine
+the guts of FIELD_FIT with other necessary steps.  Perhaps have a play around
+and see if it manages that or not?
+
+What do others think?
+
+Thanks,
 
 Jonathan
+
+
