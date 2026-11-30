@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997623;
-	b=r+2NDg8Nmb3XG9sRzqHAt66lGAH9QzjbuRZYKVz4xVvaR25oJfQhv0ej9XmgWqvybNMF
-	 QE2X/HFa+vRv1dvIJQuTvICRvD58nCa0szg7zhKlTKQND5pEAn1vF9LFol63Z4Rh9Uc0j
-	 zbmDv9D92aunTZognIoYn+DzuPWTRoEpYQw+rXThRVDsw6TBm5yQQNevpsrpa31fbAo7P
-	 0UIzvqWOtm8UOYB3u9RKr64QnxnIhO2DH0geDKzrwH7AKzo+5mxYdVUrfTpouBaikTqZ0
-	 SGscIcTxIdhFixH+xcoY4ndkV9J845IM+ZXI1oTv2N/bj7y6pqQ1j9TFKHMG9882sMg==
+	t=1795997625;
+	b=pht2mKsVQVWhdCfqK/FZoTY6lIC8UXlG4czRLLrTxR7/nnN9lSTjlFbspunKIIvEqxOT
+	 PN2zV5Cb7EdoW9J77p4T02Wtyz/IKnyiepDCdXtUw7wcYzRdyNAngPXNURE9x1eZKLjgl
+	 Q8lHMXcbN5yO3VA7hoZOOA8t95XzFYzGZ8c1EcwXOsuE822ETdmg2CfEBb6WOkOCmXpgv
+	 lY2Qz/fhK9vPQWobc3bRHYVUFgMPgTJ9Moq4Xk+gGoeyqU6Vz48NpkHJxkbZ9k6mutkbc
+	 3IJag7TW3Dfnsh8je0Q8RU7ykuJO7FX/WWlMz0EwntpCY5coqvjxawFxu/itS0CigSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997625;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mwlz5tecWv14Yo5WdqTurQWvqEV85NJ9hnGjOxCZX7g=;
-	b=oT+7ax0MI3pmjYqiNUscVwH93kc0QrlAQzZc/E0OZGbhJzEJf6oYicdh8zlCiqgGF8TJ
-	 uGUYaK8aReSLH0FyqmTJeHyUuuvt3o2VmdtxbVhaMSSOsrZvyV/iim+lva3rWOf0W9qIo
-	 JQy2x6jjUYJBH2Smz07ehLvWv+leb42j9TGGUVEWHxMBiqqqpyl6C5eXw/pZ6J/dRMAS8
-	 ljIoD5kbhTRncy5pFwMEEFXa1YVo6UA7b1EHz9ziidy5p8SzLUkcnVjTlKEZgQV0dl8PF
-	 Lh6tJBOjnW1u370WiIZ04tOzWdChm9sg0mFRzrNzWrLUvGT9VTk1u4j+xoFxV8VJZxw==
+	bh=PkhgQP2XaMRciRoXIdZqoznJLVL99ypEvAvrcdz5G+o=;
+	b=ABFSL8NilIllvEBB/IMxdWgQngsyP4CnWpriQKzp7/ZIjy0uaeZ9Id65LMPf+Dy1NxCh
+	 QcnvxPiHFEFEYlKFgwqOiWIA49ENN2pkRqzG2BQd8xFAUBgHJipbN3aKRcY6AamZv3bo4
+	 L6g/wdv30UTROBAw01s2B+me/2ZD7LYPg3hitX9MeyiqF8Rap+lzY68iaiaKPegU8Pgof
+	 UHb5Y6QoJmXg5p44lwO2l3DHaashWCkhBE5aumLjys4tK691GT9W/WuFtW/dgzXmasc21
+	 sjm7QiNdvdrmYQXllRWlD6qucaf9iksVEKPL5hQkBP3sgWOiVWSTjFtqIrF/pHqDm7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncceCbDV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQwpd3qJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981D6606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEA5606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncceCbDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F92D1F00897;
-	Mon, 30 Nov 2026 00:13:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQwpd3qJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4DCB1F00897;
+	Mon, 30 Nov 2026 00:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997623;
-	bh=mwlz5tecWv14Yo5WdqTurQWvqEV85NJ9hnGjOxCZX7g=;
+	s=k20260515; t=1795997625;
+	bh=PkhgQP2XaMRciRoXIdZqoznJLVL99ypEvAvrcdz5G+o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ncceCbDVccTzP7O3mtq9K5vZHrrOaBLQNUi5PQmhQjFezh4mj3j8l/R5JJ++iMf4b
-	 uepE5/hkVSJ1yocdFuzkNergJVn/d5UjxVqj6SfhLojMrQZVZT8x9u7pK/xIPXvPCH
-	 6BRuvThRU/61jVjvr39zu2zJQI1NagQFlh64tMLMp6t4yvSL8ydh5vNL7qjDj7ICCk
-	 qEZ6W6iaJjZB4aY+LgtuGuH//m0QWsruL9yQDxurnr5LxjEqne1UzFTtubEvTVoYzK
-	 UhDHRP8T+VdQYAGUk00GxhkrwPYrvoY1eP4IuLcRP8Zh4B1ZCiX7ZKfAviBi+uO1rB
-	 kTA1J0tw4ylMQ==
+	b=fQwpd3qJGA61i48Fo94SYrqeQG8PBTPuVSozqHQmVXT9anG5HUBnfUgAa0y4YwRJp
+	 SW8WOQmy+GipZwtcezijwvlzD0ZFh0FYeJKakGxpcbxRP1f5qhn7/FHvAyCPx5xXBN
+	 63oE/wuFn/wUvuibXK28fRQUADddenI01jhQ5KhQRAlE3IrHLGXy3hJl/D3a6eTUWi
+	 hr7J7iD7JONcNVZAsqzeDxIbmdq/KXRXz8dJXAzK07ANZg6LITZzPNFW+cdNDLK5ZF
+	 OtKPd9mSUUwP+dj5hKHdUjPlVXOtZrZWQ0GUNmwQIuh3GdylVKZ2JTrF68KmYw9Ld+
+	 E1I+HLI4v7BdA==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Mon, 30 Nov 2026 00:13:26 +0000
-Subject: [PATCH 01/15] iio: core: add iio_trigger_set_default_immutable()
+Date: Mon, 30 Nov 2026 00:13:27 +0000
+Subject: [PATCH 02/15] iio: adc: dln2-adc: use
+ iio_trigger_set_default_immutable()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-messing-immutable3323-v1-1-f44aa3082603@oss.qualcomm.com>
+Message-Id: <20261130-messing-immutable3323-v1-2-f44aa3082603@oss.qualcomm.com>
 References: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
 In-Reply-To: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
 To: linux-iio@vger.kernel.org, linux@analog.com, 
@@ -70,118 +71,56 @@ To: linux-iio@vger.kernel.org, linux@analog.com,
  Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3804;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1235;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=j5Y3wHDoTHgQf23MduhUqw7CTxuCiNV64z8Voqb/ZXc=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+vYmtxg0zel5SrTZM/BDJlozUUu/F+cRk6Y
- 7GNlIl/G9WJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/rxEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiK15D/4v6r1LZ/57H60kitmioAdwanOZD1uDvmcozy22HwF4pwT
- g50R2R54j9vsCZRuDubREzzwDhUg/8h003I2qdB4U8JtbsU7GNS9GayFDplebeYq6YiJUSf/zhO
- ZFj4JKh6lPFwpjBIgIvtmzj9RaOPrSZ0+LCLlTr7agP7ECmeKeOYMR3lWJ+mwiSb5VOuic86V9H
- st9pgu73V5b92wuveOjYymzcPzIg02YhUR4DDIZU1Y7nsWZRyDcnqVga/UNZ4H4SrbuZxBMdLgB
- 74elVtPiC4dYhpjZK74qv6+O4QovQLYisRD2bXhIU8uezwoTonw3cQwOPFFAd1Tr5haSegORf4X
- yMJjYpdjCjYcv8kWznY8awiPQFiAysGgXu1gYMPDdnlr0h7jfMccnBtw4oITiiL19M0L1b+npmA
- 9NfOyic9WSb4b9edox46LC5YfWF+ASUMCf9fgLJdI3MxxCLdNZ67dCYSfgogkSXZ1iIWzG1gMge
- HjpcKsfM8E/W3V7A9IP/XrgbstqZN2izzh9xhC1288mB9M4PAQUep4c5W6WWxXk6rV6a66iz7QN
- NRZjxYGI5btKNQVIYhs53o7lSoSr68/WEcjZWbL+1P0BfOw9GVmTbVKdEnqpEL6SOaozCC58A9m
- RM95SXmR2ZW5yxVCSopLGVLgZMI7ix98lhh3cPg==
+ bh=Hg+4flceCBNZvREfpbhdopPCHJkDKTqPrOwtwEBl7Gs=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+vhq8hmy0ZDhygBo0qc4e9oXU6OruvKTr7E
+ fyprwV8NFOJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/rxEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiKwJD/4ogiUwX2MENza2kj3QQxtC6pjjFESUOlTKNyf4VkgDgtJ
+ 94f5Us9l4Fb9xuxLsmWFDvOc0gcPF88PjteRcN6vemiQAdrAvgYzU/GctvatX1edYYiu3EUx0Xb
+ Ot0ZlLU3TwOIr9zOdNBfHbgtLcngE1/5+seHbJzIKFC+t7hAFXX+8G0e1rC1ymPAkIq0ixs5owU
+ WsNFDNZldfKECp6b5AGuZmmOpyhX6CWJV75r4KzJ9D3jp25w2LoCwx3WRF/y82BNmJI+U2gBkIs
+ tcYe8X1VELvgQrwChalf5NnFcOkTn8Q0WBSirjuKTOor5FNvf7t688WE38MNE0/Sz+9BLEaAY8a
+ 0rrYEUbwtn8dW/nkENkU6i0WmYaYJYxRbTg9Zdo1fOiUOkRPmJlJzXpqSoEmW3KP4lYNU6OcBoP
+ EvjbpLjy6kv4sAeVk4FH0a+to6l4KwZMOwIj4cBjwqj5QC/6goRYoB9o1EZPpxYMR6WYH8S9hg9
+ iUg9DzXdlvRDqZZL/2jXqRtiliydktBmat11SwenLYX2/znAzrH/NR7WjBK+Xx8qeVN57zbi5bE
+ 5U/VF6qgK4MYAf3uYgeiroZ/uTJEZyEIyoeN42HcgGIeV96/XJeDlS/dT5C/rkwDeVPPQf+dm/B
+ g46039qJCbFX5psX/cGhUNdIBXjIbRkLhevehlg==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 iio_trigger_set_immutable() takes a reference to the trigger immediately.
-When used by a driver to associate an IIO device with a IIO trigger
-registered by the same driver during probe, that has the
-same problem addressed by the introduction of default_trigger [#1]:
-if probe fails before INDIO_BUFFER_TRIGGERED is set, iio_dev_release()
-does not drop the reference and it is leaked.
+As this happens before devm_iio_triggered_buffer_setup() sets
+INDIO_BUFFER_TRIGGERED, a failure in that call or later in probe()
+leaks the reference because the IIO core only drops it for devices with
+triggered modes.
 
-Add iio_trigger_set_default_immutable() which sets
-indio_dev->default_trigger and marks the trigger read only, leaving the
-IIO core to take the reference in iio_device_register(). It must be
-called before the device is registered.
+Use iio_trigger_set_default_immutable() so that the IIO core takes the
+reference during iio_device_register(). Also check the return value,
+which was previously ignored.
 
-iio_trigger_set_immutable() remains for setting the trigger on an IIO
-device that may already be registered, such as one belonging to another
-driver. Document the difference.
-
-Link: https://lore.kernel.org/linux-iio/20261116014823.3132576-2-jic23@kernel.org/ #1
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
 ---
-This whole series is build tested only and whilst it seems to be safe
-enough some runtime testing on real devices would be much appreciated.
-LLM used to prepare this.
----
- drivers/iio/industrialio-trigger.c | 22 ++++++++++++++++++++++
- include/linux/iio/trigger.h        | 17 +++++++++++++++++
- 2 files changed, 39 insertions(+)
+ drivers/iio/adc/dln2-adc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-index ba8fe61b3a37..5cff1bbeae2f 100644
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -128,6 +128,28 @@ int iio_trigger_set_immutable(struct iio_dev *indio_dev, struct iio_trigger *tri
- }
- EXPORT_SYMBOL(iio_trigger_set_immutable);
+diff --git a/drivers/iio/adc/dln2-adc.c b/drivers/iio/adc/dln2-adc.c
+index b01c6f5a73b1..52490aa8ee7f 100644
+--- a/drivers/iio/adc/dln2-adc.c
++++ b/drivers/iio/adc/dln2-adc.c
+@@ -625,7 +625,9 @@ static int dln2_adc_probe(struct platform_device *pdev)
+ 		dev_err(dev, "failed to register trigger: %d\n", ret);
+ 		return ret;
+ 	}
+-	iio_trigger_set_immutable(indio_dev, dln2->trig);
++	ret = iio_trigger_set_default_immutable(indio_dev, dln2->trig);
++	if (ret)
++		return ret;
  
-+int iio_trigger_set_default_immutable(struct iio_dev *indio_dev,
-+				      struct iio_trigger *trig)
-+{
-+	struct iio_dev_opaque *iio_dev_opaque;
-+
-+	if (!indio_dev || !trig)
-+		return -EINVAL;
-+
-+	/* The reference is taken in iio_device_register() */
-+	if (WARN_ON(device_is_registered(&indio_dev->dev)))
-+		return -EBUSY;
-+
-+	iio_dev_opaque = to_iio_dev_opaque(indio_dev);
-+	WARN_ON(iio_dev_opaque->trig_readonly);
-+
-+	indio_dev->default_trigger = trig;
-+	iio_dev_opaque->trig_readonly = true;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL(iio_trigger_set_default_immutable);
-+
- /* Search for trigger by name, assuming iio_trigger_list_lock held */
- static struct iio_trigger *__iio_trigger_find_by_name(const char *name)
- {
-diff --git a/include/linux/iio/trigger.h b/include/linux/iio/trigger.h
-index bce3b1788199..56731365a8f9 100644
---- a/include/linux/iio/trigger.h
-+++ b/include/linux/iio/trigger.h
-@@ -148,9 +148,26 @@ void iio_trigger_unregister(struct iio_trigger *trig_info);
-  * @indio_dev: IIO device structure containing the device
-  * @trig: trigger to assign to device
-  *
-+ * A reference to @trig is taken immediately. This is intended for setting
-+ * the trigger of an IIO device that may already be registered, such as one
-+ * provided by another driver. For a driver's own IIO device prior to
-+ * registration use iio_trigger_set_default_immutable() instead.
-  **/
- int iio_trigger_set_immutable(struct iio_dev *indio_dev, struct iio_trigger *trig);
- 
-+/**
-+ * iio_trigger_set_default_immutable() - set an immutable default trigger
-+ *
-+ * @indio_dev: IIO device structure containing the device
-+ * @trig: trigger to assign to device
-+ *
-+ * As for setting &iio_dev.default_trigger, no reference to @trig is taken
-+ * by this call. The IIO core takes one in iio_device_register(). Must be
-+ * called before iio_device_register().
-+ **/
-+int iio_trigger_set_default_immutable(struct iio_dev *indio_dev,
-+				      struct iio_trigger *trig);
-+
- void iio_trigger_poll(struct iio_trigger *trig);
- void iio_trigger_poll_nested(struct iio_trigger *trig);
- 
+ 	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
+ 					      dln2_adc_trigger_h,
 
 -- 
 2.56.1
