@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022400;
-	b=XhLE6hWjDz7hqi3vQG95w4ZCz7f0G9+GZJ+C0Im0UPuiKUqO/CqCntLgHSfiA3P7p/Cd
-	 ylm7abTtcG2tgq7mEuikv1+/nbxcjzq671kbMHmojQU0QjYsd2WApMLg88n+Zr9FK4l2a
-	 O00d+0NuWwOsXWqB1KUMAVZFyWH58V+SqzNPuiq9UnJBBt659fOU+c23I/H47YEX1FG4s
-	 tUp/lYUUiBimBXdN+knX+X72xpWmvhSWoeZoMYGtj67H+iPTKXD/GZct13FgZc1PeJ6oe
-	 XFF2Z+SZp1kzdbi1F0sQpmPgnb3Lg00oo0HfR/BdA+FC4op0oCGeE1ehfCOjOomuivQ==
+	t=1796024142;
+	b=Hsq4I80cnqIpKL2GBTIGHqL6E6WPTnqo/SEG1X452LjsgRckshOkbgVO9QpuuWcjLqiw
+	 1Xr/iimIOZ/r3ot+vBDjuGBmlDju+IBWJtpob3FhLYHLoqcxXFwxaWETcKXUP8NMhFGBn
+	 6CHQu5Tpun6h6F/dyQRu/bO9DSzW2wagAf/DUxmCat14PXlkh6WbN8qtYLJJPPb1rfVcz
+	 35RM/BM2Atfr+Rtw1dR+y7POxjcBOM0MyCndTaUhBAWxSMftUx6lwRgU1OL8KNHLskFRB
+	 qr2/SSuM02fY/gtzJblkatOkVf7FjZvMFimy8qsESexw/mpEY03x6fEl+6KRGu9B3cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wUM7U4/rZXuWhYza4lJSbwNESwd0D/5EYQWHlueyUM0=;
-	b=byPNlo05W2NJWBhaNdmvwBSszUusZQASur7UsdP7Hex/W8+0aBkd3IlF3Ov/TpBkOFR1
-	 FCeO6dSgF36A8VKicU8S7ZAq2vL6ubacbCXEz2zXqw28cgfD/fUYYw9CEnPHWUvqOqopX
-	 akdWzbJLQr48FZ5nk7M1JzQFvsxJFSWBR1x1LXSY6UO/3fl+bNyOZwTg2Gir/aimv5LFa
-	 /7OEg30ND2JEY2WV2PSo4/BEZPSYeINHLwKcxg0liiELG4ViZKYyBfe6EV1jrsiHptpCF
-	 oQDx8IeMrCCW5dlbk6dsMCjZpm/HfX+Iu3kzePaaHLs3Xi2YwJSfw/uPSG1ZMWdRZ8A==
+	bh=wli60krWi0d1Amwv2xmsHUpoVe5bxXwWV9Hx71zR/RM=;
+	b=H3uUmMtSgVtlzXMSoGaPnbQ6zGfD1RffkMfd8ZbW0jmSUDPZqJrXv1MLcBqgYNVNaw4O
+	 K/2aR5qGaCdr2AyD11+0SdeBzz67GdZEFFyxE9qkgmXbdO9LmShfiU3caPw54iZNonbK4
+	 XpjJahJmd4KuwjiR2NhQcO24TF6PmkKc8EmDFxuCOtXMMU0DcGgD27vOe6fUpBqQrC2mV
+	 tYN9f4vNby6LM6UwRURBb+zwOYXDQ3L8pyLwmvb4JWJIN4bBlCZG9sitrTFkGuJY3/L7z
+	 7ZiOvn/2wXUFY9a7MwSVnoMe+dZ7WZfmovrUitu1zHG7jXmK73C2LO8Nx6Reb+mJLww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=spnYhIfx;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R21awKgO;
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7614A606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 07:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7614A606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FF8606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 07:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54FF8606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=spnYhIfx
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3adf87fc0c6so86615661fa.0
-        for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 23:06:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R21awKgO
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c08539c827so7851805e87.2
+        for <linux-iio@vger.kernel.org>; Sun, 29 Nov 2026 23:35:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796022399; x=1796627199; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796024139; x=1796628939; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wUM7U4/rZXuWhYza4lJSbwNESwd0D/5EYQWHlueyUM0=;
-        b=spnYhIfx++z8Mn9joWJm0677qAemQ3aZnPo0GsHQyKHRXNakma9XlycsROx6/o684y
-         7FSSkdXtuPqy3R1loETrwrZ9sIdic38UwaM1E0lBNt81autMC/WSMh/gexYNAgmk9DS2
-         57Gbzuy+MK2lQlaSrDznDgwkfMysfneWzyKukDheuAS6XBkJY99O6eF7QbVh0GiQphhZ
-         BMVz+UjuGGIb1+zC/jd18tiyNPIYj+/Y6YC1yyl/Bu2umq/VrvTCSHRmIVyp+kqxx+Ij
-         yZWJEJclToUDFOmlLcEXNhu6m+UvnTZOaoMZ1hTJwBKW4IxnXU/Kyx94ZTUfgo0nnjuf
-         lYNg==
+        bh=wli60krWi0d1Amwv2xmsHUpoVe5bxXwWV9Hx71zR/RM=;
+        b=R21awKgOUeC9ZNPSed+OZctrb4uI+oLVUv6gyGHW4LeHX12s/UNSBryePyXCSUo8Eq
+         kshMf8h540i7pOi0KJeejSwH5/N8dlANAA8ak1Y4I7oPIXuZ2DL0MVrRU8DW94HpvpyT
+         t3AJX+Tg/lGZQRrbYNuf0ezcr/ugcqiR9rTNuxrFuZdeCqDqhwEUUAuLVbEdBP9dbKuw
+         KWzCG/EZdUT+ZgLUQsCe/mjHTMD2KUix+RShV7aPOXP39UVQVYJnSw2/mhr6xmKZ6ryx
+         o8/8FAbCf4XaHSvBsW/k2ZF/mIaMyuMQ6hz6ZswkWc4jMF/G0waEkTi8uZ6eEeaXrAuH
+         jDYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022399; x=1796627199;
+        d=1e100.net; s=20260707; t=1796024139; x=1796628939;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wUM7U4/rZXuWhYza4lJSbwNESwd0D/5EYQWHlueyUM0=;
-        b=C7TqLffvHxAy3OYiL9Gh+wNiACxl0tTcwA0k2PaKoDA0ebYugmJ0tJDdId22lsfx0t
-         Y1fZFvL/HVGwDlvdpyayNf4EW5uOyy4hiFblLTgTd+jVMkxb4Y2vuu6L6b8YI3oSb28b
-         LjTqHpr3uojgy7s9mskiOS1aCQlKJnvaKj+4H25Tb29bnocTAyIHcZpylLFWrvlG16rQ
-         XSM6m+ExzFn9xq3qqvTp/9kM04ZwmStkN9YMgDiP/y05BijlU9Vq1LNEWlrawKaUX4FK
-         +lP1+cJpE3dPLUZLfi/HS6L4Mf+P8suYO40HycQ2e6G7xI76nyihZsYYg71LcQtnfEHl
-         JWWw==
-X-Forwarded-Encrypted: i=1; AL+hErFPfItXV1d1GfABJYhmEM6gfoz3C6CSYiXzTp8xjcyJH13GPvnPd7TRZATq/QJFa0OmBMAkcLpSXKk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ip9EeGQg1apj57h57DYDeePMDEyOG7mfyqnkucpHWwpp0Seqm
-	NtinoFo5a+CJZr4ctDNkf6lxJWilzE6iD2gjFehU785b6cwaj7o19ykY
-X-Gm-Gg: AZFdTZfs4o4QAlAb7xkm2YdhX+tG5PdFWfmNEqoF6CE7BgQte0H7XNNAP76ir4XJWZy
-	RyTL5fCCdQI80UNwifaDmvpqdlHPco0HDNxh6oBPkyffrG2kbfTsQ1Mtz82Qx8cozt9jtask549
-	+47ha0i6+TRmqKCr3LKriH9YcUJ0JywJ1W8llbnxmlYeM6i5LTz1GzUO0q5jKW8+8pPW++HBSK1
-	w+cGOrfvWsuH4mLNycpRPkANxUEObTC6txaWBJAOzkPMnhthyshJEPT6I3PF1mstcXvaKba+Hei
-	FtC2HiY8iNzI0/CVOWRQg1Y3gIBVnp6r+6NOoJbt2GA9zpKcibKjVyNctAukUWH7KOENrittE91
-	fwiaEZe/7Yg83vTCxhECK5vWcOIMdVJlv++AGAjirPn0hhTGSJEvWDJNh01ZjMdw1DnNvOZGygG
-	hdxbLLc9DWR0adL+6omLmzgIsRH96IqFTS+RM+zBJTiLPIk0mwz5QNqJi48IWAd6k0jCns9pp6O
-	CEyMg2/YsnbiSwWIPxsAxlXi79OAJzXCWtyZFOMgtytO6L0bkvcRqMBRsuFI/ikpCwgdlejb3pK
-	8npRkQOgdlk0aBjH91DbwiLjhS/uYvSDwo4SZpcbpCBLrlJr6YxfAWW0mKYChf3a5SyXQGVo34O
-	6BE+ximLTwA==
-X-Received: by 2002:a05:651c:54f:b0:3ac:e14b:4233 with SMTP id 38308e7fff4ca-3ae7fa6909dmr114780141fa.26.1796022398374;
-        Sun, 29 Nov 2026 23:06:38 -0800 (PST)
+        bh=wli60krWi0d1Amwv2xmsHUpoVe5bxXwWV9Hx71zR/RM=;
+        b=Yc2M/ERilNv65ZHIwz40iSZAIwMWW7xJ9LL5gVxdNPFkryVTxIS7WyVzINdprhO6+Q
+         GvsvHQqxknbEyP1Q8fBUqs76088ZAWbDkMAhs9PjV+HAYS5YCBGs8Vc1YQ1bQ5u9DJ1q
+         hKqWNL5mZLq6ccL8pgogBP/ZxwOWscHAFLHxVypDUOVluo26OkOYu1y9d5fzxYKnQPWM
+         WGTq3rluwZ6wmcfaWaeUgsqZyRlkxznkO+JHNwEC2U2b1WMxwc+tGj0HTEZkt2wXJNrE
+         F66uy0JGJs3bSRT9IbHyo250aKBOrOSbf0xNbkhMzg5mjc0cYPvgbWiUq60pfTwiG2Fx
+         g4dQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHveMOxdXw7IcXCxG9VIzN24XMcUEe8ayMgX7ZSPsPPccnwk/KaMIjpNjEvIcxkIwAuKFT1Mn4qic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zi6EVXn1MxSuKfkBbAQm81GVOT65AQeEyy4I/N/EN7hVumS9V
+	LHBCTfFODKylHHlSQJm3Q15pXfRoIfjUTOGlsSfTkH+0asgWRFVRNNtE
+X-Gm-Gg: AZFdTZcD1YUN4pp+ndsctLV/vqcVDcGaJlBK3G6l5WoZBwG9nqq5jBvB9FEQniV0JdA
+	6oKhO0MSGxymHf1DQehaWS1qnN6N41aCpQxPYHOrErGWYwiQgP0tIagZcWCODZGjvAY7D2Q5tfO
+	4YJnB+l8DNYhOitmRPAeuhwfwh0O7KovhVIRHNT9FKcjPrnsonP1u8/1FJu3uvqE9VF+Z5YMEpo
+	yghAJsIEDlhr0Bf6NNnAMOSdiewFhArYZsugOkLtMUrdb7QMxrTGsz5hvypnJf90Gt4tv9d9G1A
+	qbUXWyyMuBqKsj+GYs9sVlbWREcB461bZrHZngTKoI5rK8EB+CWpIC3g8jUD4vlz4qSaa7f+yew
+	DoEkdr5WJetE2kSJwNWqQJ9r4dWjTD1jjjhGYDkp76r468bmdLnesbditP+Umj/Vr10A5c7XANC
+	WOKs6ZnXVFcE1kOIc1Rgk3h9BoOCFvaW1DyZPmku55MnXqQHJWkRBul4rw4lH03sMDZb1lR3aPC
+	3wtCevp59tc6ob5Iv1Ga85CZfljgpWG77wk2Hyqp2RlGvljwMXkmiCBFlyrTFbvCtpCoss2FpT5
+	hE4kFLamlxCWAnBOP7us6iNNQMnBo4dk2Z/zE7XJLws54A5bK/LSlj1gw6Q14S6n2m5YW21AqdX
+	umjloarBW5A==
+X-Received: by 2002:a05:6512:238f:b0:5bf:b999:91ad with SMTP id 2adb3069b0e04-5c1bc807481mr9562492e87.20.1796024138889;
+        Sun, 29 Nov 2026 23:35:38 -0800 (PST)
 Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fd5csm81800991fa.17.2026.11.29.23.06.36
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c34b0683aesm1498949e87.75.2026.11.29.23.35.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 23:06:36 -0800 (PST)
-Message-ID: <8648a626-cfdf-4f6e-ada2-a3970934faa5@gmail.com>
-Date: Mon, 30 Nov 2026 09:06:35 +0200
+        Sun, 29 Nov 2026 23:35:38 -0800 (PST)
+Message-ID: <3426b316-060d-44c2-8aeb-ee9243a55d28@gmail.com>
+Date: Mon, 30 Nov 2026 09:35:37 +0200
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,46 +94,208 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iio: dac: rohm-bd79703: Fix full-scale voltages
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Joshua Crofts <crofts@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <0723d51fa973f0204e1c436c08a784b7b1cca795.1795699121.git.mazziesaccount@gmail.com>
- <3ec029d6-d53d-4cd9-8582-a15cfd3eb4d1@kernel.org>
- <036d044a-67ef-4716-aa0a-cdf3108c12e4@gmail.com>
- <awljZLpARRVUFqbI@ashevche-desk.local>
- <9291049f-987e-4402-b32c-12c33c7aaa33@gmail.com>
- <awly0_hYZ07aeRYV@ashevche-desk.local> <awmoX6cXt140LTDk@ashevche-desk.local>
+Subject: Re: [PATCH v3 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
+ light sensor driver
+To: Jonathan Cameron <jic23@kernel.org>,
+ Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Cc: robertijtsma@gmail.com, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261127-iio-tcs3430-v3-0-e191a40a4ae9@gmail.com>
+ <20261127-iio-tcs3430-v3-2-e191a40a4ae9@gmail.com>
+ <20261128014214.1541d7ee@jic23-hlaptop>
 Content-Language: en-US, en-AU, en-GB, en-BW
 From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <awmoX6cXt140LTDk@ashevche-desk.local>
+In-Reply-To: <20261128014214.1541d7ee@jic23-hlaptop>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 27/11/2026 17:57, Andy Shevchenko wrote:
-> On Fri, Nov 27, 2026 at 02:08:51PM +0200, Andy Shevchenko wrote:
->> On Fri, Nov 27, 2026 at 01:46:12PM +0200, Matti Vaittinen wrote:
->>> On 27/11/2026 13:03, Andy Shevchenko wrote:
+On 28/11/2026 03:42, Jonathan Cameron wrote:
+> On Fri, 27 Nov 2026 09:12:50 +0100
+> Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org> wrote:
 > 
-> ...
-> 
->>> No. There is zero reason to use capitals in variable/member names when
->>> intent is clear. It only hurts reading with zero real benefits.
+>> From: Robert Ijtsma <robertijtsma@gmail.com>
 >>
->> It's clear for *you* or somebody else who is not the first day in IIO
->> development, always put yourself into the position of unprepared reader.
->> SI is known for much longer than computer even exist.
+>> Add an IIO driver for the ams OSRAM TCS3430 ambient light and CIE 1931
+>> XYZ tristimulus color sensor (found at I2C address 0x39 on devices such
+>> as the Microsoft Surface Pro X).
+>>
+>> Unlike the older TAOS RGBC drivers (tcs3414, tcs3472) that use the 0x80
+>> COMMAND-bit SMBus protocol and RGBC channels, and unlike the banked
+>> MAZeT/JENCOLOR as73211 driver, the TCS3430 uses ams's direct-addressed
+>> 0x80..0xdd register map and exposes Z, Y, IR1, and X tristimulus channels.
+>>
+>> The driver exposes:
+>> - Illuminance (photopic Y channel) with raw counts and lux scale
+>> - Modified intensity channels for X, Y, Z, and IR1
+>> - Selectable scale and integration time via the IIO GTS helper across
+>>    1x/4x/16x/64x/128x gain and 50.04/100.08/200.16/400.32 ms integration
+>>    time settings
+>> - Regulator management and system sleep suspend/resume support
+>>
+>> Tested on Microsoft Surface Pro X SQ2 (SC8180X).
+>>
+>> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+> Looking good.
 > 
-> Correction: SI as a modern system is known from 1960 (updated in 2019),
-> but the early prototype was published in 1901 and extended in 1921. The
-> whole idea began in 1875 on conference in Paris for the standard metre
-> and kilogram.
+> Only significant remaining question I had is over scaling of the
+> channels other than the illuminance one.
+> 
+> I'm not sure how easy it is to make the gts helper deal with the
+> different scales (it was written much more recently than when I last
+> touched a light sensor and I haven't used it myself yet as a result!)
+> 
+> +CC Matti for input on this.
 
-Thanks for the history lesson :) I didn't know about this. While I 
-consider the age of SI system being 100% irrelevant to the naming vcc_mv 
-Vs vcc_mV - it is still interesting little fact.
+Disclaimer: This is just a very quick reply, and I am not sure I 
+understood the problem correctly. Take my words with a grain of salt :)
+
+Anyways, if different channels have different scaling factors, then one 
+probably can add more than one "struct gts" to support this. I think I 
+did this with the bu27008. This IC got cancelled and I removed the 
+driver for it from the kernel tree almos immediately after it got merged 
+(after all the hard work reviewers put to it). :/
+
+Anyways, git history still has it:
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/iio/light/rohm-bu27008.c?h=v6.12-rc1#n386
+
+Please, let me know if I misunderstood the question :)
+
+(Oh, and I haven't really worked with a light sensor since bu27008 
+either, so I am not too fresh on them either - but I help where I can.)
+
+Yours,
+   -- Matti
+
+> Thanks,
+> 
+> Jonathan
+> 
+>> diff --git a/drivers/iio/light/tcs3430.c b/drivers/iio/light/tcs3430.c
+>> new file mode 100644
+>> index 0000000000000000000000000000000000000000..06e5ecd91f6502a1d8c99de4707e590dac4f5beb
+>> --- /dev/null
+>> +++ b/drivers/iio/light/tcs3430.c
+>> @@ -0,0 +1,521 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * ams OSRAM TCS3430 ambient light and CIE 1931 XYZ sensor driver
+>> + *
+>> + * Copyright (C) 2026 Robert Ijtsma <robertijtsma@gmail.com>
+>> + *
+>> + * Datasheet:
+>> + *   https://look.ams-osram.com/m/43d518b4cd81e3f2/original/TCS3430-DS000539.pdf
+>> + */
+>> +
+>> +#include <linux/array_size.h>
+>> +#include <linux/bitfield.h>
+>> +#include <linux/bits.h>
+>> +#include <linux/cleanup.h>
+>> +#include <linux/device.h>
+> 
+> I didn't check, but do we need device.h itself or can we use
+> more specific headers like dev_printk.h?
+> 
+>> +#include <linux/err.h>
+>> +#include <linux/i2c.h>
+>> +#include <linux/module.h>
+>> +#include <linux/mutex.h>
+>> +#include <linux/pm.h>
+>> +#include <linux/regmap.h>
+>> +#include <linux/regulator/consumer.h>
+>> +#include <linux/types.h>
+>> +
+>> +#include <asm/byteorder.h>
+> 
+>> +
+>> +/*
+>> + * Photopic Y channel typical sensitivity from datasheet optical characteristics:
+>> + * ~0.537 counts/lux at AGAIN = 16x and ATIME = 100 ms (36 cycles), giving:
+>> + *   lux/count = 2980 / (gain * integration_time_ms)
+>> + *
+>> + * At minimum gain (1x) and shortest integration time (50.04 ms, 18 cycles):
+>> + *   max_scale = 2980 / 50.04 = 59.552358113 lux/count
+>> + */
+>> +#define TCS3430_MAX_SCALE_INT		59
+>> +#define TCS3430_MAX_SCALE_NANO		552358113
+> 
+> 
+>> +static int tcs3430_apply_itime(struct tcs3430_data *data, u8 atime)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = regmap_write(data->regmap, TCS3430_REG_ATIME, atime);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	data->atime = atime;
+> 
+> Trivial but slightly preference for a blank line before simple
+> returns of 0 for success like these.  Just makes them stand out a tiny
+> bit more as being the good path.
+> 
+>> +	return 0;
+>> +}
+> 
+>> +
+>> +#define TCS3430_INTENSITY_CHANNEL(_mod, _addr) {			\
+>> +	.type = IIO_INTENSITY,						\
+>> +	.modified = 1,							\
+>> +	.channel2 = (_mod),						\
+>> +	.address = (_addr),						\
+>> +	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
+>> +	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_INT_TIME),		\
+>> +	.info_mask_shared_by_all_available =				\
+>> +		BIT(IIO_CHAN_INFO_INT_TIME),				\
+>> +}
+>> +
+>> +static const struct iio_chan_spec tcs3430_channels[] = {
+>> +	{
+>> +		.type = IIO_LIGHT,
+>> +		.address = TCS3430_REG_CH1DATAL,
+>> +		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+>> +				      BIT(IIO_CHAN_INFO_SCALE),
+>> +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_SCALE),
+> 
+> Scale is a bit of a weird concept for the various intensity channels
+> but I'd still expect that if we change this scale, they would be affected
+> (if it modifies AGAIN rather than the integration time that you are exposing).
+> Hence I'm a little surprised to see it only here.
+> 
+> The actual scaling doesn't matter for intensity channels because they are
+> normally poorly defined though for CIE XYZ we are in a better state than
+> normal so if the gain doubles they should double.  I'd expect the same
+> for the IR channel. Or am I missing something?
+> 
+> Upshot, I think this is either shared_by_all or separate but for
+> each element with appropriate additional scale factors rolled in
+> I played with an LLM and it thinks the values are a bit wrong for the
+> listed 2700K white test relecting perhaps a small channel specific scaling?
+> 
+> I'm not immediately sure how we do that with the gts code.
+
+I think that'd require multiple gts instances with different set of 
+scales. I think it should be doable but can't say how complex it'd look 
+like.
+
+> Perhaps just keeping the one simple scaling control is the right option
+> but I think we do need to expose it for all channels.
+> 
+> 
+> 
+>> +		.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_INT_TIME),
+>> +		.info_mask_shared_by_all_available =
+>> +			BIT(IIO_CHAN_INFO_INT_TIME),
+>> +	},
+>> +	TCS3430_INTENSITY_CHANNEL(IIO_MOD_Z, TCS3430_REG_CH0DATAL),
+>> +	TCS3430_INTENSITY_CHANNEL(IIO_MOD_Y, TCS3430_REG_CH1DATAL),
+>> +	TCS3430_INTENSITY_CHANNEL(IIO_MOD_LIGHT_IR, TCS3430_REG_CH2DATAL),
+>> +	TCS3430_INTENSITY_CHANNEL(IIO_MOD_X, TCS3430_REG_CH3DATAL),
+>> +};
+> 
 
 Yours,
 	-- Matti
