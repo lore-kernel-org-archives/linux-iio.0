@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069804;
-	b=UybZ+Wy3+F27/e46KzjF0jpFzBSzjwmaYYV+qZ5g1GYwfeHySdZJkac5yTkgzQMKbmTI
-	 KgZHXpakfZi4qh8We3D3j7uvJtMhOsAkARD2/J52Vte4qKjUtaRaFg+5LE28yDJNe3JaN
-	 R+xmPKGILwD6nxHwIezN4KS8zO6IP+UsrEAel8hLG3hgKedwV71UNF+aZ/vdC/yXPwnYS
-	 c809ws/CYxArC8ai3ijOC1BtZ+AqKus3QHwqEVpQ9tsADczwkLBZICBcg9cWaxHzWdScb
-	 jg/0O8/JeAB0AAgpeM5WleGep9Tdydxz1JAKEtnnQ4cnUwPbEEyB6MIsKXu6B5+GyJQ==
+	t=1796081009;
+	b=oH/vz60btxgFHspqra+L5xsLP2e33LgscyBh2DbS5wVh20t4CNTHF8bj7mX4SAk6lFVd
+	 ec2A5RdsKbb35YZTHXc0OzvLNaE/LHJ/766pElA4iu57Hm6hHTGJ2VuujJyuHbdAfLJtH
+	 NMnoJcB+NS3v9pZUoKdDqWRUZzaKOwaauy6+ybily2yDztTFOiLOnuxO9iMeBuGnuazO0
+	 97X1dfefrvKtTJI5oTxiD9pWlC4HHu8JF+nfRodcJAFKBm8G/Tf5e+GucL8JH1EpvvS/8
+	 q/retTlb9pR7IMWNYjU4errRDW5prdPRl0NXeJS5wvlsgFmG6MabYgJzwHgnXJ4+qFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069804;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=dOtDCrrAAWbVf2h0Fg3uTz3AouFVd6Gt9ta5M7MGBOw=;
-	b=4tdCmpmmVrlVvadNYSpnwADYcTKDS4k0/S5+jV+pSBGcW96tS2IixFfin/v7jTwfX6cr
-	 C4ECXvWEbXuxOjQFoCOg5JDrCNPSRAIbv2Zka2DqtLHOM76nxHhJt/vDwiAw9sdwo6t/I
-	 2atf6bNwM5JGFIgUQSNjKiegASyM+U1rQw/ylCoZwReQbtxZ6OFYEIbAo/pgKToyzSS27
-	 b6ugDc6qvDA7a+gw6xMY58V5bOss+17lLJ8ink933zHy1z8xZev7x3avQZdALlQjd/FKz
-	 WYN5skAO128gBtWoxRrLAXGrtvxliPQ2eSwQrn7KUbBWhSZS9eNzfysErVmt/ovIn6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796081009;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jWM/ZrEcWjN7FdsjRw46ISUDcsw3ZcRfXh0SOF7WNA0=;
+	b=zVSsLKtDrzayLJJgTKpao3ylTvQZkkxh51D+YwpmWAmnCqy/pbagZqiZ6mlr1jNbflJ+
+	 ObQxqq2Ec4We40tvlqJYqoUJEFgQcfCj68RXHTvC7z0xKuvXjV8aRd1Fd7JgwNhyIwwVk
+	 IsMd9FT2VDyb4I30AqQNVfFYwVk6sDycUf/hwZxLhcaBYtI/4isANIwQiJLCUi8DbcYzZ
+	 Ix+BVzAyN+AG6MERMsgdSPOaHuZWBQ2ilnBstFQe+KA6jI9X/J+WSiEBqaNDgu0Dwi6qC
+	 7hSz05lOkWBQtX6aCnIUHeAnf8VoD7LME03PlnFKj8GIJyLdGVX8s8pl83QHPaW/d6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ipAnpyNm;
-	arc=none smtp.remote-ip=209.85.208.200
-Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com [209.85.208.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpvbPmxj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6255B606A33D
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 20:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6255B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD073606A31A
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 23:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ipAnpyNm
-Received: by mail-lj1-f200.google.com with SMTP id 38308e7fff4ca-3ad09084d85so39622011fa.3
-        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 12:16:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796069802; x=1796674602; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dOtDCrrAAWbVf2h0Fg3uTz3AouFVd6Gt9ta5M7MGBOw=;
-        b=ipAnpyNmeLNRNfq8AAE08Kj0YNgxXOJu3laFqAXNcPVEo8FsuCk4vMoPrLH4Tb8YdF
-         mO8TXcsxnAMiygAyg8o4OrNpsqcEON8+4Py3tfpUXQctJ64fbrw6gQHsj8U9gO8w5WPq
-         8/WQ4ykS3ljgG1vVnXBEQczSNZBnwUd6yJbu+nFXkQeo0UQ4ypqLjH+cF+eC7EY2s1lk
-         memhRd8mPTL3wrYEVP0knsoDzSRjfQhhdfjK6ZgdHx2UJAVTeWBJabXydHzzbqHIt72t
-         XjjxjYEtz+f/FEPjALy7KqYFvgGLVLLLBmJ4L55SNk9dMAI0O93tAfWiwIJI2rGKDhpH
-         h2YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796069802; x=1796674602;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dOtDCrrAAWbVf2h0Fg3uTz3AouFVd6Gt9ta5M7MGBOw=;
-        b=LL7tLbFTAn0Kf1RA6KEip1jO6hiu8U6xxPBCsgKIQZ0SyBgqxqeNttyYQBvPh5S5bd
-         F4AGR3lF9kaFJpQ1e8rgbT8agLHJcvuNZ3cpYTkwX/pGQY8AIXTXLsFCmaMgQm7pVxlZ
-         Gvel8dmlZJJRk/RK8scPGfrE5BwvfF1IFTsTefnxarKex9CMpYdxU1XiZNsJculX4wja
-         BYLGZ03Fah9PeBxpG8+oXGs2Cti5nTqg4jX7X36MkDkh3pfXkObcH7zUlsAeL+SoStVg
-         B7Dp+Sb15IWSQw1eLJnyr20yG/S86eJ1Ip0DBy90Zc1VqlGYKyOKdf/FNB9nda3jMaPr
-         suMw==
-X-Forwarded-Encrypted: i=1; AL+hErEY/27QM1jwBKiF1fiUyZUIRsJgjBJF9GVyj0TTZXXfxhtefbZ8OiXE+DJAx93ZRyg9W6xvMm9g+tA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9m5E23+3KX+bqH52UIOnv6n/6GsoRwujOj0SJlJC3yOPs5bJaM
-	bm/9qqRBLoJZJdPXSfK8DAjNL0aMiZg0y1+imZTyCeDlHNBslG9xoogVWIokIUJ46nNWqkNBU1W
-	YSUwvHrV9Eg==
-X-Received: from ljhz10.prod.google.com ([2002:a2e:964a:0:b0:3ac:e261:f0bb])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3d0b:b0:5c1:5bc8:ddb9
- with SMTP id 2adb3069b0e04-5c1bc8215b4mr9646287e87.33.1796069802269; Mon, 30
- Nov 2026 12:16:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 20:16:35 +0000
-In-Reply-To: <20261130201635.3600292-1-dbalint@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpvbPmxj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A4F1F000C1;
+	Mon, 30 Nov 2026 23:23:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796081009;
+	bh=jWM/ZrEcWjN7FdsjRw46ISUDcsw3ZcRfXh0SOF7WNA0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QpvbPmxjuORCJBEQRIa1+2St6W0Ha708078MvBdPehcOyugf7kFBYTm26up+GZ7+P
+	 q5TUGzCIUtnc375555UXIBUSn26d+Zny0B+1aRjAW8+A7dm6r6N3QHpFekFg3rXmTG
+	 DSSa0fKuUFF7KD+tohiefq5qoNj6jsrTLoPw9vYHsb5DcXjWYnvYZMSSDDDkjNjqT/
+	 acOrQ89ZscDf97tbLIzx1h30orcjyJ1MPRIKDxXhN+fyZC9cs9F5DlgEa4uWRzG+hq
+	 9DNJDdf+tw7owQ4+7yYSA/sErGtkA5Rau7n1FwrjQ3X0Lz0YhwpRs+XQ5pdFFtHUTq
+	 XNEmneuap/gpQ==
+Date: Mon, 30 Nov 2026 23:23:24 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v2 0/3] iio: Unify __packed use and fix a hidden
+ regression
+Message-ID: <20261130232324.2cee7809@jic23-hlaptop>
+In-Reply-To: <20261130170400.3629799-1-andriy.shevchenko@linux.intel.com>
+References: <20261130170400.3629799-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,55 +59,45 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130201635.3600292-1-dbalint@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130201635.3600292-3-dbalint@google.com>
-Subject: [PATCH v3 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-From: Daniel Balint <dbalint@google.com>
-To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
-	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Daniel Balint <dbalint@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-EC_FEATURE_PWRMON.
+On Mon, 30 Nov 2026 18:01:10 +0100
+Andy Shevchenko <andriy.shevchenko@linux.intel.com> wrote:
 
-Signed-off-by: Daniel Balint <dbalint@google.com>
----
- drivers/mfd/cros_ec_dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> While checking the Sparse errors on IIO subsystem
+> (to make it sparse-error-free) I noticed a one issue
+> in ssp_sensors driver which appears to be a regression
+> that is fixed in patch 1. Patches 2 and 3 to unify the
+> style of __packed use over IIO subsystem.
+Applied patch 1 to the fixes-togreg branch of iio.git and
+2-3 to the testing branch of iio.git.
 
-diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 529a23b804f7..9cf85636b7f9 100644
---- a/drivers/mfd/cros_ec_dev.c
-+++ b/drivers/mfd/cros_ec_dev.c
-@@ -115,6 +115,10 @@ static const struct mfd_cell cros_ec_charge_control_cells[] = {
- 	{ .name = "cros-charge-control", },
- };
- 
-+static const struct mfd_cell cros_ec_pwrmon_cells[] = {
-+	{ .name = "cros-ec-pwrmon", },
-+};
-+
- static const struct cros_feature_to_cells cros_subdevices[] = {
- 	{
- 		.id		= EC_FEATURE_CEC,
-@@ -151,6 +155,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
- 		.mfd_cells	= cros_ec_charge_control_cells,
- 		.num_cells	= ARRAY_SIZE(cros_ec_charge_control_cells),
- 	},
-+	{
-+		.id		= EC_FEATURE_PWRMON,
-+		.mfd_cells	= cros_ec_pwrmon_cells,
-+		.num_cells	= ARRAY_SIZE(cros_ec_pwrmon_cells),
-+	},
- };
- 
- static const struct mfd_cell cros_ec_platform_cells[] = {
--- 
-2.56.1.911.g883d8bcb20-goog
+Patches 2 and 3 actually so closely matched patches from
+Adi Nata earlier in the year that b4 picked up tags given for those.
+They didn't merge due to some minor comments and process issues.
+
+I didn't carry the tags for these as the source was not
+a conventional one.
+
+Thanks,
+
+Jonathan
+
+> 
+> In v2:
+> - added patches 2 & 3
+> - rewrote commit message of patch 1 (Jonathan, Sashiko)
+> 
+> Andy Shevchenko (3):
+>   iio: common: ssp_sensors: Use __packed instead of __packed__
+>   iio: chemical: ccs811: Use __packed shortcut for compiler attribute
+>   iio: chemical: sgp30: Use __packed shortcut for compiler attribute
+> 
+>  drivers/iio/chemical/ccs811.c            | 2 +-
+>  drivers/iio/chemical/sgp30.c             | 2 +-
+>  drivers/iio/common/ssp_sensors/ssp_dev.c | 2 +-
+>  3 files changed, 3 insertions(+), 3 deletions(-)
+> 
 
