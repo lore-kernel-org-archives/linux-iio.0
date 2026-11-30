@@ -1,49 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997661;
-	b=sJJdAV6nZFqoxOqA/qYMxjW3T4rgSLElFuQgF1GPdXMMVUj2F6UTfuL3Ledli3JCkh2o
-	 pEW3Nykuuhq+aUpSqxZ3YsdLOcyrBcuJ8FOfyOgQ/Bi1RDDGbH3AbBA6hRJcRZvUeBuNm
-	 H3V/IGsKpVe5mZJuRD72as0I3yfJiCbJKiDkPsgD6GwVQDsRiRekaZXMKNJ6qeVkeQaqz
-	 UUblVZbFBJ+r3hfQB/0FJr4aUl0ExTgFcoDn2tMNFb1dsz4r3Nawr75n+0S2yW/oEHOcD
-	 FiCt0wC7sEtv27ujXc1zy2PfdXT/H/ZEuqN6I+t2jm7Ui50J63lor7aaSNY4YgL0Z4w==
+	t=1795998059;
+	b=P28fxXGx4Cfj58NLhURgTf3mqDf007x9UCcpcIdAhcleEIB5FApurgAvEfTkQGJty+DC
+	 p2e0yLcHl3ZShMzsHG9c8bPm9pTVtP4WiAKEbweG0sWe5RmETuCECBbJd5DnOW8f2MnKR
+	 5QE1Tbqmx0Q0zoUws/deM8QBT3pBGzQPw+xf3mUJcn/JIXPlDRH9WlyN/JeDX4+b6fPf5
+	 Lr2BKtMJgHqaTtC7FZw6SXDgnOzTWahOQbLzDgoE3V28ERIdMReOkDlynhm3yWY7greLs
+	 ajLMzG0x4uQNwzvws9CzDGveZSRkmik27w+X7Ou1i/S72cokWngSEThSwFxdVjS8Lsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997661;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tD6JoOQGhv/4c4I5BbargEzLtCJM00k4nSSoeZo19Hw=;
-	b=rK4W+WMyDkmmp5yJ4YMcEw6znCaZOuYeyOK7yUmXZy3TIGWQET4Dri8QNBaHKgGiu3rM
-	 KF2pNXyzSy4n80aPZLfI9Alex7PpO53ph2xoBiey6NVnTye+1p5iNEwKPm+iFWEnIV6z8
-	 cC80EhrDeMGNqgJWegnQkoNomOdVmd21pIJjdY73Hxm8dJSRrLKd6YIPgHHxstOy8GVds
-	 +oJ0stHpgarnKXww2ZakItNeelAtQV5gm4OeCvD/3Iy1TNyK8lConYzdkGk7sgo2DFPnJ
-	 Qsr6d3NOPi+5K5ARtmzBJYFOeZSDqXdzWlleSi1LHXz9ff+wP/8eWkeaIqaoxh4ji8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998059;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d0qh4xVrWZZzFCBVK8w72B57G7UwTR2nmy7Lw5EGgw8=;
+	b=gBpshJ7dzf5REFG6PHDJnXCVuQHVjxwwxng3j12GEPEGmNbLQlsgOuyaFQcVJWyxSpu0
+	 3A7VIBP8Zp8g6ND+LOT0QiGaCrdj9I1hNhgjmkcjcMby0jyssYiC+IPNkTf6ljautxxBs
+	 e41u5bilB3h2DHaudEXA3ClZTWaOv8a+PytwcWATsuR9n8AjXiL6aJB27SKemxGMOKZcF
+	 IdXcaEYu2JLVItgGoPwAxnD4FepR1qPE42q0TrgcFn3PZHCKJbRIw4pPrAiVHbngvDkFF
+	 oDf3ozlr32dssYovx+mq1sLrT0OwC7eex0atryNN8N7rjs53i2qSMaXZcgq1MOu2uEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwTbXl0F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jvfA1/LM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E1D606A329
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57371606A32D;
+	Mon, 30 Nov 2026 00:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwTbXl0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E691C1F0181E;
-	Mon, 30 Nov 2026 00:14:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvfA1/LM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5CF1F0089B;
+	Mon, 30 Nov 2026 00:20:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997661;
-	bh=tD6JoOQGhv/4c4I5BbargEzLtCJM00k4nSSoeZo19Hw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iwTbXl0FZn6yXt1PPfrr/Rada2zWezXRfjJjSaLuqurTeg7EZqrBTi4k3pfuTsKzZ
-	 FzyzJPw1FKuSMKHzfV1NZx81KVqYIRT1r8sS4vqjrQ0XAFMReMZwofU6MRd5x7kSus
-	 gHHFeRhdDnyeLKjmc0dxjAQ8OS9bS1IbPfZ/QJ3vxFMtgGiiOmkJQvrDdSTgAC1s8U
-	 a31p4K22FUp4Ifl7h/5MyvDpac22FIyKyR3HnjUEm/1TMUiNHeUyBzj7C/3eDDbxwf
-	 31nhwqKrxlgFhPBcRZnRRQBVhHrsvQ6sbanCcWprG+SGd5mP5FN/jw82tQCg/kOG3H
-	 VBiI97zjSCLAg==
+	s=k20260515; t=1795998059;
+	bh=d0qh4xVrWZZzFCBVK8w72B57G7UwTR2nmy7Lw5EGgw8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jvfA1/LMoKWrfvpEygd9FALHF97L7L4jXzv6MSA1IhonwauP+TmAnODAGoqExX3Ms
+	 ecLObGgdI8lf6foqk1cUpigyH4Lt0h0sbRxlZiM9WDodb/xyZPrWf6FGtKg25tZ2r3
+	 x9bdlKpfKwXAdML/QUQihPf61FkH0yK1JOBhE1hn0WbC0ubm6YOKt72ZO+ii2u73oe
+	 sNq5Bp2Toi7V0QMZbCvAwsYKbG649dX5a6IZS9uo2zEQKpCVivnJXt3/iNKZoYDUuK
+	 TydPfKtpOTnIdj6nPVri+yULMStr/MNCitPyrywcRQZ/EPdczvH+wx7e5aW5YMsUXA
+	 pYvlfuFFeuZ/Q==
+Date: Mon, 30 Nov 2026 00:20:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Mon, 30 Nov 2026 00:13:40 +0000
-Subject: [PATCH 15/15] iio: potentiostat: lmp91000: undo immutable trigger
- on unbind
+To: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>, Matt
+ Ranostay <mranostay@gmail.com>, Abhash Jha <abhashkumarjha123@gmail.com>,
+ Petre Rodan <petre.rodan@subdimension.ro>, =?UTF-8?B?TcOlcnRlbg==?= Lindahl
+ <martenli@axis.com>, Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer
+ <sean@geanix.com>, Tomas Melin <tomas.melin@vaisala.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, Lars-Peter Clausen <lars@metafoo.de>,
+ Leonard Crestez <cdleonard@gmail.com>, Peter Meerwald-Stadler
+ <pmeerw@pmeerw.net>, Neil Armstrong <neil.armstrong@linaro.org>, Dixit
+ Parmar <dixitparmar19@gmail.com>, Matti Vaittinen
+ <mazziesaccount@gmail.com>, Stepan Ionichev <sozdayvek@gmail.com>, Srinivas
+ Pandruvada <srinivas.pandruvada@linux.intel.com>, Joachim Eastwood
+ <manabian@gmail.com>, Tiberiu Breana <tiberiu.a.breana@intel.com>, Maxwell
+ Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>, Alison
+ Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
+ Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
+ linux@analog.com
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 00/25] IIO: Various fixes mostly related to buffered
+ capture.
+Message-ID: <20261130002044.6ee52eca@jic23-hlaptop>
+In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
+References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -53,90 +77,39 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-messing-immutable3323-v1-15-f44aa3082603@oss.qualcomm.com>
-References: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
-In-Reply-To: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
-To: linux-iio@vger.kernel.org, linux@analog.com, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Radu Sabau <radu.sabau@analog.com>, Song Qiang <songqiang1304521@gmail.com>, 
- Siratul Islam <siratul.islam@linux.dev>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, 
- Alisa-Dariana Roman <alisa.roman@analog.com>, 
- Ramona Bolboaca <ramona.bolboaca@analog.com>, 
- Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1859;
- i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=hKA6QEP5db5QzMQ+9G6G41P2fSGnK/PCRoArld9Xj94=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+xa1u6Pd9X1It4vGUY/x4+hi4cO76j5qySD
- TxbQhPBmJ2JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/sREcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiMUSEACVXlGffrMGtbdZLKtVqMaf5b+Lmffi9UJg+jHjrlPSI/g
- k+sARQF9oet+oTSWoBZRztqEBRgPt253lym9Zr/DVXet6y8bgXEx8+dxzR3xjSh1+h8X/bppO44
- 6Sx+svtazzLz0nJgG/qXJ3Up+iyfr0XvXCONSeHhxR1zJ9B+W22F22E7359WM+yPnuAvvT1xLrr
- Npo0C35lGAJxqBynOCWFL8wwLbPR44DOiEypMuLhFvLNWHWPOSza2LGqk7RQ3qd2jGT4QL4nkSu
- zb6J1qxzd9WDEIVJO4S18HEGVmYx4FP3ngy1rMWeTaaNjmljVM+S8QY5KhM2HbSDhrerRPoSwP0
- KIx5q2mYmg86eV1yXMS4sMx+zeBXMZLVvDHNY0qxHUFCq47dXWxaQLHqt8+UUeb1r6d1dyfU0I2
- 6x0usRuM1B6GAx7qRmrdfX7PhaZjbaj+2drNDrZghmC0sO/pmq4Sb0C90zptoRKXGVoOFa3y5Fa
- 4kjxpHBBwkcysSvhW3t3ZXB7ltENOgKw6D0MYeo+gmQcBsb0ifF5oLqpsNcbF+3dsVJIYwsnB+7
- 0VQLqn8HG0ovJwKgsZ012hw4GR3riGJSPYHM6yCcPrLZL3jUknSUqdEKFWmrR2SLsXO2eQvaoPl
- Lh8WKf/uEqgC3hqkFWGo4gW/9rubY9K0WKJVRtg==
-X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
- fpr=6E2966B387840652912681B154853499C4F41688
 
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+On Sun, 29 Nov 2026 21:06:11 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-The driver sets its trigger as the immutable trigger of the ADC device
-it uses via a callback buffer, but never undoes that. On unbind, or if
-probe fails after that point, the ADC device is left holding a reference
-to a trigger that has been unregistered, which also pins this module,
-and binding again hits the WARN_ON() for an already immutable trigger
-and leaks the earlier reference.
+> I havee pulled this lot out as precursors of a major rework I plan to
+> post shortly.  That finally proposes a path to get rid of the need to
+> call iio_trigger_notify_done() in most cases and allows a lot of
+> related code improvements.
+> 
+> There are a couple of patches in here that are 'probably not' fixes.
+> That is I couldn't establish that bad things happen as opposed to ones
+> outside of the intent of the driver author.
+> 
+> Anyhow, please take a look. All LLM assisted (though I rewrote some
+> commit messages for brevity and to add more commentary).
+> Build tested only.
+> 
+> I may hold off on sending the actual rework for a while given I'm dumping
+> this set of fixes on the already overburdened reviewers!
 
-Use devm_iio_trigger_set_immutable() so that this is undone on unbind.
+Sashiko is correct about the potential wedging that occurs if we have
+a trigger handler return IRQ_NONE and not call iio_trigger_notify_done().
+I guess for those two drivers I'll have to look at the more substantial
+rework mentioned in their commit messages or just not worry about
+how we report "I got triggered but I shouldn't have done."  
 
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Note that if things go the way I want them to, we'll end up handling
+the iio_trigger_notify_done() in the core by default, with the few drivers
+where that can't be done setting a special flag to say they'll deal with
+it asynchronously.  I'm not posting the full series yet because there
+are 245 more patches that I need to go through carefully first (after
+the other series I just posted).
 
----
-
-LLM assisted. Built only. Probably a long shot (given the fix sent
-out earlier today rather implies the upstream version of this driver
-has not worked for a long time), but I'd really like some testing on
-this one if possible!
----
- drivers/iio/potentiostat/lmp91000.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iio/potentiostat/lmp91000.c b/drivers/iio/potentiostat/lmp91000.c
-index b32608423c58..ea5c8309159c 100644
---- a/drivers/iio/potentiostat/lmp91000.c
-+++ b/drivers/iio/potentiostat/lmp91000.c
-@@ -301,7 +301,7 @@ static int lmp91000_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
- 	struct lmp91000_data *data;
--	struct iio_dev *indio_dev;
-+	struct iio_dev *indio_dev, *adc_dev;
- 	int ret;
- 
- 	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-@@ -362,8 +362,8 @@ static int lmp91000_probe(struct i2c_client *client)
- 
- 	data->adc_chan = iio_channel_cb_get_channels(data->cb_buffer);
- 
--	ret = iio_trigger_set_immutable(iio_channel_cb_get_iio_dev(data->cb_buffer),
--					data->trig);
-+	adc_dev = iio_channel_cb_get_iio_dev(data->cb_buffer);
-+	ret = devm_iio_trigger_set_immutable(dev, adc_dev, data->trig);
- 	if (ret) {
- 		dev_err(dev, "cannot set immutable trigger.\n");
- 		return ret;
-
--- 
-2.56.1
-
+Jonathan
