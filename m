@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041750;
-	b=qJ94kS9e4ITJ1yWh+RiPG199klh6mkrCrvAeB+aTlCRXjUU4bdHf7qQoWlTBxXLEAaFs
-	 cpyMyVxlJBuTGlgipyZiPO0CsDcKGcDcASo2YjNb1CJoCFw5foeGwAA4i2ntY/2AYN5os
-	 JioGXb8U7EfBCS/aCwRuOEwoSbBNwIrDbRoSBelUbqOK+riT1nwFFAE7ohl1LSiRBl0nZ
-	 si6AvJ2fCLB5YS+6S+jHEq1tyqb4a/Jf3OU3VcY5vuozkRI2Ei3L9X23y07gBi2d7BZ3j
-	 iu1+u5GMU94x47xkZbZVfThoR1cytHqIxj6adbPt4ExsQmJQcpMex0N5N5Jh7nnyWpw==
+	t=1796041754;
+	b=Q1hGCBKVZoTS06RGXh4aYsd1fINmpCe9mlp31zuFT6xkUr2XB1YSkiasBT70KSkC04XG
+	 djQEPpDc0OK5Vn//LZFp3NZJnMi73wrMdYiTYl/0Fa9vzAZH+JAKlWLW0btdCqQhu/ReY
+	 Rs57C0jbSUb8ISaV1uD0lx0b92acvQrsFabWtYbruf5Z5FrXP4y9PAEJOU+53E2V/0nW0
+	 3pZujrEcaK3j2/d9W1Bx48bRa0BQKjWJVmKDWAewxTbVqXQQfZwkefMvDG/hLNXkslT5+
+	 cYYKKh9of/lrJu9Vnh0m7qSm4CDqEsaYlnzpZsUeGOY/bNajtO+2cDUghvwiqEQGf8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041754;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bnOUKt2bL9GwmYhJ9Y2ZR0e/uK7WKFPcuVO0lkuZeB0=;
-	b=ZAafbWZlAAQ2oU6gGMRfEgKN3wlkeDkibP/1WS7IA9Yn4SMUWG7Qh6HwgIBFUXkDgEXJ
-	 OKOchXtLTAstcbcA7fU/0heWSUXj0nXFICkFzuevia+PF5XoJaeHOqMi0HYY23STaAcpb
-	 enOQ8ZVp+dTiadNvgSPB4GNKGrT1cE4XfS/xH9dcanxDWy7IcK2i+z7RNz6qq5CrhRiaV
-	 KzOuLeMFRgOekhcHNTcZmBS8U5XjYbwRhOestvEflUtAV3pqSfs4jbfyCLIpqZ5nFMlU9
-	 CWbcNhChFa5w264NY/7z7EdClFacamli8cY9UvdtJLj/BeVBpLx2gjxhT/87yOIZrXg==
+	bh=/GUq1cks7BsNR2iJwEz1zVesxX6b9xNMXMj8JDYNnwg=;
+	b=lfSFQiuR8qbM0bJj9X2Yb/Tu6pL3DLHF+FIn3mBUSIRTbseRQGMFvTKoanmEDP94XyNH
+	 FnniDygSMWd32M3zWe8i48/PlWwqoFo/5Ti99PGDGPKddQDoaSqYDnarNPwTXjBL0msOP
+	 MZMlC3bHbGHvhmnUNsLzgW21JvzW6YQN9a9DlCh1YbuRsG7dy4jB39K6yQhiax6AJTN7Q
+	 /bPmOqHLGsxA6AWy+q0HsbwovaihLoUcsjfshvBGaLdOm2UEaHHY9INO5dR33mqCESXG1
+	 XXxE4pttYnh4tz54xlw4/Fd2xgFNFSH+dorxcp6iegZ2svF/kmRatv2c+azQNijjqAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtSrUBDD;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yucF9W+O;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535EB606A32A
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 12:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535EB606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25BC606A325
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 12:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B25BC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtSrUBDD
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386cf1041cdso9287670eec.0
-        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 04:29:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yucF9W+O
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so3850563c88.1
+        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 04:29:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796041749; x=1796646549; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796041753; x=1796646553; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bnOUKt2bL9GwmYhJ9Y2ZR0e/uK7WKFPcuVO0lkuZeB0=;
-        b=OtSrUBDDSeObYoQHIy9bvmSpUtBBq9FTpjGT9sTE+9T8MOh52pVfEBBlHHMZyH9H8k
-         m2MAAxo9GISx4lUwVKF3E4MmSQZdOKatwmhgYbVP0b5JaDtiGAPNlgZzT05+8Lc1l5iz
-         eJHz73U9YfU7Xl8qdCgnMd8DtuzfvwsD88inJt05eovjWebItRvdtqKWiOuMcoRJOqOI
-         g9JbzZ/kapypKLG/ehjSZO/zfkJzRS0At6ANbol9e3JaMh2kDJ5WA2Th8n5Z8ahJBmr/
-         PlzxD4ym1DoydPivFxy1GqY+VMefCEJleou48H07DDOym1cS27+cnDZYcIWv6TLVBN40
-         gMQg==
+        bh=/GUq1cks7BsNR2iJwEz1zVesxX6b9xNMXMj8JDYNnwg=;
+        b=yucF9W+O5RYvSmwOsrxtzGxeoCX8rHLVXFodugAimhd2sckuspzygIvMWHENNnwBSj
+         I8GYAFkuKCT28avNgI/oQfYm38Lm5E8fcjyCbN7t51LqPn2cla4giBJ1+8nTKLlGhgsP
+         EG2kCvG569IS5VbT08dKOl6dugYdtzZwC+ZC/fbdLvwy6BCFCUV/C3xq8XaS6piaTpgR
+         wFmJmX4uEqGu80bdkRA9HUzezkdWigGz9l+ME6wAak1awXE0v+N101CoKdlcssWF5v2u
+         +xgyCkMeuVxzQvmaft5ybVL87JvanqsyTxZs+BAZ6hktdPGPxVcLxJYOwcLrZUBbU9j8
+         OV5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796041749; x=1796646549;
+        d=1e100.net; s=20260707; t=1796041753; x=1796646553;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bnOUKt2bL9GwmYhJ9Y2ZR0e/uK7WKFPcuVO0lkuZeB0=;
-        b=ctvgA/0F3k7xbE2PtUyDCd+euBtwvqhLIY1eM11C7EqpElg4xy2OPwuVdTroBsw5GQ
-         bHZxYzGmqSmaFljVTwBzvStD7XEj5G8SdzGEkC/qEb6soRPjdiqIB8enWM/HcetoMTZ2
-         9lmcKaJq+Vem2wC+cYfLd8a+bVPvxu4XzOHbij7HrsG+uAWWR2N1U09kuq2Mi57yGBNp
-         /e+78SvJTeujo60t/6pcNsae+AfMC5ApDliQZIb4sNxbp3I2YeYe88gTEAoNgJNqibNX
-         st2/SfgutwS8erFUiIzQL/5NMnuzxqEvKef8BhX7VWlep03VeTPtNMaFFW1asLQVuW8W
-         kqdw==
-X-Forwarded-Encrypted: i=1; AL+hErGdKadiwCNlEc1rGanms3Dnvv1qx9gVwgw+uC+HSPIje9/oSNqu7iWWfLaTt+wiVdWFBIiuljsADaE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8q4xsgN+0kVlYD3WkDz1cvD8aS0bsIzKSiIvML77yvZCvI8EyQ
-	CpeNdeqzlatHCRYw7r9Q5T/VWfgMH7zq3CyPpYGeAaQPRyTkbDeDIAOO
-X-Gm-Gg: AZFdTZeDvCVo8gAnqEPq6vf1LgoJzzLYda5QypuC1RCQjN5MdirYaCCYVX00xERrC8p
-	UaUttqpUXNiK/aFSdiaoBGHrQ1nb08AWPdp4KIZQaXr3mdsW6isEesDjh1fDssjUJkKVjNb5mJu
-	+33HuWACCx2C3uomCVl0jiyNUwVjO5S5A/Av5JdE9w9o0QDsW+0k0poXeQ7o6QDU5n+4S9AawkL
-	fYyhyx8fKUoTJUWhYd7c6crgBVn+WM0mJgs+TjWaS2eeVITV22br9s5HEZkUrQXYyzurDQ/Ru72
-	N7ud0dZnORAUCC2vsvkaUwosuwc+goRDl1qbSHzRxIUZwfd/BoxDr2techu2JaoRyd/SGnJlfuO
-	J0rJNCLGFFBTf9TmShbujpCo2dI2GITUHrGxBf6xgcZMUonTpQP15lCAZrkzNi2RGrYpTqDeJc+
-	J7+Avo6pU4eo4HqcmAMIy6QELX7Y53BO4bo0DHGmICaqQlDXRjC7feAsi1MY5ZsOVrotlOnVV9w
-	Gqp5tiS0kIQRVPYlx1o393VC7Yh4OiRis/dZFMHs3wypYs3AT5gVyMNWXdSGhwvfceWtqPk4TTX
-	7wxpzvmScPzTJ94f/fL9onauLGp9adUJqa9MBnqOLRYn3YR02k79Rg==
-X-Received: by 2002:a05:7300:7c08:b0:384:3123:a0cb with SMTP id 5a478bee46e88-3856ff5b880mr51386315eec.27.1796041749319;
-        Mon, 30 Nov 2026 04:29:09 -0800 (PST)
+        bh=/GUq1cks7BsNR2iJwEz1zVesxX6b9xNMXMj8JDYNnwg=;
+        b=LH+gMPHs8t1m1gLFNLNzhwdACSPysLibpITYqrdeg+tTaE8QT1vca1qEwSDrzR9vcj
+         7+dP+bAJUDriErBzdOwXftWZYZVZ4a0m6/Ru6bFXe8OnV1eKYr11UoZZd67wvqn97C7X
+         7qWOQXO9pDipn57PfS6Oilowx2TEjYX2nt0UMmfSsvvKbrcTf9il8yo42sECvIryUyHX
+         u3XMewxusdwXMUEtJis8+joGaokQ0N1Hb3pcoVqONFPLzan036LmC5ZcsT4C2F8JrwEQ
+         /BBazM14whLFakI3wyItJNCs0GHgZEO1O54xdXsrS/wkKFraYFBx6mWLsFGa35hSDF/r
+         zOOg==
+X-Forwarded-Encrypted: i=1; AL+hErEp97XVxLmeL/XUiM3dDF8pZIzxJR5TJieSlCoIT6RlJhP/Og1qqIDg0atN24zK8If2y1SyptEUWg4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TZJvIwnBWmPzmgYwBb/DSnbyYXo3q9DcvYiVRxN+VQRcIMDrj
+	40HQQvz2vh8U2BgE8FeVVW2Ta0zGTM5jNeO0gzSZ7/MXK0PUKQbyOE2O
+X-Gm-Gg: AZFdTZendAtIAbDeb/IzKCHbDH3ldGrrvxxkaP3iRcSqsAjw671aCkjm/K7gnKEQHF7
+	Ox1q6AISitWsVdOfZeQmT63Bd4i7+SXeDpGQc57fzvBcyaoLd94v2kzCSUJf+O+8RZ1zKilH5gZ
+	7GtEOXc74g7ojqyYHFEALh/qkQ8fJ3u3We3Tp7G5tPENXNg8KBNdDHTANfKdDlTOYKbbkzpqVTf
+	WPbtkPYeN7Q447aJ+b5FbfKC/e6OVbH265U16VJ5mW1HntXQqL53yjl1wyZu/G3g2JSQtLhWxbJ
+	m6n6zZJzMCYsvsuGmUcSLCeDAnQV42IG//L1sjezFpOE0ICQNiPzGNzVc5EpzxjEI3zbmNcvfET
+	WZ71wXrAy1pt8u37Ti33skNvpbPy+yQnmSJYSiwjou+/9y4IROcAiMzapAeV5rFeCwjWtSCNkNq
+	B35yqDOWejewIPNhvAWLJUFlIaF2Bik1zeP9eKWMxgE1gw4Ma4+ozqsM6dcBSjMvYCuqV5TAsNB
+	3OIZ9MrO+unVTUvrk6P/gRg/OgUf3kD+WhCfx04gyS0g7qyzMpWN4RnsPR6fAVXx5XHyUeBVoLM
+	e+6agsI48vvHVGENpEw6Xl/2IQqVGoxeHkmpJuAxGbzYKs7oz8LChg==
+X-Received: by 2002:a05:693c:880b:20b0:386:b025:1e1e with SMTP id 5a478bee46e88-386b02522d2mr24649395eec.16.1796041752757;
+        Mon, 30 Nov 2026 04:29:12 -0800 (PST)
 Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm24259053eec.12.2026.11.30.04.29.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm24259053eec.12.2026.11.30.04.29.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:29:08 -0800 (PST)
+        Mon, 30 Nov 2026 04:29:12 -0800 (PST)
 From: Maoyi Xie <maoyixie.tju@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -89,9 +89,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	Michael Hennerich <Michael.Hennerich@analog.com>,
 	linux@analog.com,
 	Sean Nyekjaer <sean@geanix.com>
-Subject: [PATCH 3/4] iio: accel: fxls8962af: check WAKE_ODR in fxls8962af_read_samp_freq()
-Date: Mon, 30 Nov 2026 20:28:52 +0800
-Message-Id: <20261130122853.2473023-4-maoyixie.tju@gmail.com>
+Subject: [PATCH 4/4] iio: light: rpr0521: check the gain index in rpr0521_get_gain()
+Date: Mon, 30 Nov 2026 20:28:53 +0800
+Message-Id: <20261130122853.2473023-5-maoyixie.tju@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130122853.2473023-1-maoyixie.tju@gmail.com>
 References: <20261130122853.2473023-1-maoyixie.tju@gmail.com>
@@ -106,38 +106,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fxls8962af_read_samp_freq() reads SENS_CONFIG3 from the sensor and uses
-its 4-bit WAKE_ODR field as an index into fxls8962af_samp_freq_table[]
-without a check. The table has 13 rows, so a value of 13 to 15 reads
-past its end. The driver only writes values 0 to 12, so this needs a
-chip or bus that returns a value it should not.
+rpr0521_get_gain() uses the gain field of a channel's control register
+as an index into the channel's gain table without a check. The proximity
+gain field has two bits and rpr0521_pxs_gain[] has three entries, so the
+value 3 reads one entry past the end of the table. The driver itself
+sets only 0 to 2. The register is cached, so this needs a chip or bus
+that returns 3 on the first read after probe.
 
-Check the field against the size of the table and return -ERANGE.
+rpr0521_read_samp_freq() already has such a check. Check the gain index
+here as well and return -ERANGE.
 
 Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
 Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under ASan and UBSan. Not tested on
-hardware.
+Reproduced in a userspace harness under ASan. Not tested on hardware.
 
 I used an LLM to help write the harness and this patch.
 
- drivers/iio/accel/fxls8962af-core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/iio/light/rpr0521.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/iio/accel/fxls8962af-core.c b/drivers/iio/accel/fxls8962af-core.c
-index fd00b1d3e876..cf55e7d45b6a 100644
---- a/drivers/iio/accel/fxls8962af-core.c
-+++ b/drivers/iio/accel/fxls8962af-core.c
-@@ -408,6 +408,8 @@ static int fxls8962af_read_samp_freq(struct fxls8962af_data *data,
+diff --git a/drivers/iio/light/rpr0521.c b/drivers/iio/light/rpr0521.c
+index 7d82efc31f3a..98f6bcb95515 100644
+--- a/drivers/iio/light/rpr0521.c
++++ b/drivers/iio/light/rpr0521.c
+@@ -573,6 +573,9 @@ static int rpr0521_get_gain(struct rpr0521_data *data, int chan,
  		return ret;
  
- 	range_idx = FXLS8962AF_SC3_WAKE_ODR_GET(reg);
-+	if (range_idx >= ARRAY_SIZE(fxls8962af_samp_freq_table))
+ 	idx = (rpr0521_gain[chan].mask & reg) >> rpr0521_gain[chan].shift;
++	if (idx >= rpr0521_gain[chan].size)
 +		return -ERANGE;
++
+ 	*val = rpr0521_gain[chan].gain[idx].scale;
+ 	*val2 = rpr0521_gain[chan].gain[idx].uscale;
  
- 	*val = fxls8962af_samp_freq_table[range_idx][0];
- 	*val2 = fxls8962af_samp_freq_table[range_idx][1];
 -- 
 2.34.1
 
