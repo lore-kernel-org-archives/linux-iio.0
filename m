@@ -1,89 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036607;
-	b=uk8meyTULLwmpQ/T5JJl5IaL5W2tPFbD6biQbP56PyEIomuUYyYZ1Ak9xY3lV/8prEqJ
-	 rl+ToDaDlcgL+Ylmu1S51F88s6Ttc3EDEpJmXvyD4+HfOOVWVGSW/7AWn8XdD5JhFk/3i
-	 Q1vyXEcv9GtwTsfkvSLLo+H4eyicymK2VXs29e77B2FxbA2vgygdcTbOrTU7jf4i1/6nZ
-	 0kEoWzZKwQRZIeLW/2N5xFeW4doFg4DlrOqrNgblAtkpYbbBNcuzxnHOSjGyJLwq0Iccy
-	 fjtayOtzXrW6CXRuJynajril+4CEIHKZ16OPCAay2/OkdOJG0ElcSNEE0i/EV99rZWw==
+	t=1796038417;
+	b=UpszDxIvXIdjbjE5iPlD8iyT8ArLkTducogi4gxPxyd2IujYsrZumCYrtC/dIASG5hFT
+	 P8w7AHAdMnRG5zgRsqBURx7SZD8PFKA7cU+wUmx1gM8wL+lIpAVYGSXdUFBLsu4WJR10N
+	 j0EXlWEA/tFXkJ+YetzTSJzczWIJDE113WybSoyfYv+12Fwy+56Oc0CAbQQwrvY+0NLSf
+	 rC8NHLLZSJ8UYFmo9S6bILMupg8DHq+Nfg93gBiJ/PSbnZqAiTPOsqc09i5SMMmR7qkEC
+	 FaAfLQ4/e/0OG1CZUChVkeB31+IaZ5FlzVKFMLKgXMDRKXJrNP1dVJoxjuRHBfe0XIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036607;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KPEfPGTRqj18FB+mSfhd7ruI9H2yIrq9yJVomym7130=;
-	b=y2PPMO+9JVc/kJszRAVHRpHHdjVbAT9eby29UBjfaw3RsjZq9Fv15KSS6buUUKekeo3V
-	 h1X35YCJlw50tCDYDneAhxrUAsMq+Yz5WRmL0LV8IR+yX8ajZb7sWT8Zbok/FOQom/OUB
-	 kHaf3YtaHP/VIIH6dnpbvWHwdixIC0Zx+xzSw5UmQEMaYcLcEgxeOqE4JVuH/6TNRrhid
-	 KUG0pPUuNzG1p+NRdcVizNvLXhui4aB9Qo3C4w5hMWJBodvfjRMrxnRs7/cWP4JAneX7D
-	 0Db2qoe07L6NpnBOML39QVaFVN3oCm80aUaDIMmxHAHQsXDchUhc3BIreGd//D6SSrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038417;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
+	b=TwP7XQXkF/2oeJGKy0Rf1sYj6GGIv72iUXkrpCJOKWYieTw3vK29p0w9PJfaarOKbQRN
+	 VN1sJ9qW4tGdqROOaxkJ7vk6yg3G2e4wgMRM0rgsORVFzQyLSFHDotIXxmB735bh2k3Be
+	 nr6GW0pCaIkN/ZJ1A6LB/gBYO6fGzojnAJtcDp/hAsuIXSlam+uxYEPTDN9YmFOqGz7iQ
+	 JJT7ksodeiKZQifdUWd6/cA0MKLbP8HemQ9gvP1mBZ/osfKHYlBDf6JXU9nNy2Dev4tHR
+	 Xxj4INmWJP8UQRr7NmYHioQ2sNfMuDEvXR9vC1/nTFWjlD5u54XNIbd9mZgtYIY67TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=se1R5Qbk;
-	arc=none smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 567A8606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 11:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 567A8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9D0606A31C;
+	Mon, 30 Nov 2026 11:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9D0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=se1R5Qbk
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so9880993e87.1
-        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 03:03:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796036605; x=1796641405; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KPEfPGTRqj18FB+mSfhd7ruI9H2yIrq9yJVomym7130=;
-        b=se1R5QbkHSzRPfoI3b6Xcy0ZMu7GZo5gW+t32azM+wwrE4KD+w2vnEFzXFdKPqG+p/
-         FAFkGShxjfPmAMe4qSaIzC8RHAGpU4VyzAHGOn2Ziv/4TbtSOS7sN2Lytsma7yx6fFyq
-         udXYVjw3SvOmY+wBIwrQISh+/yZ5+DpcHEEO1sQo6eL0bUVG1QBKz+sa6EMJAgRU73Pc
-         bVJqCncybCubErrGeVBYtDZj/leUJtmL3f1N/zoqET2hdQRMJFiPZOzfcuvjgOZ1NzCe
-         rQtRH40bHGH7eyfSLavaYzyv+IPsVFLJ1nwkwjAdBgSxmudCEQxm481SGjsUei7hxALS
-         c8rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036605; x=1796641405;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KPEfPGTRqj18FB+mSfhd7ruI9H2yIrq9yJVomym7130=;
-        b=fWUVfWUUMN4VhultVOnImm+DlDYitY0L2hZcU1JLLrnGjQ+ZC6ain45A0QSMLRbizo
-         I0+luGtPzFMv2ihI2A16sWdjona7y+mdwpkDenWudc+Skt39/SiXkyLIsfrKQue1hDEa
-         qcNWV+gYvcwX0QOS1vznCnQIzJ/zQlovHPObHVi/abprn/NQX/jw6a0tu2ROBt30ePYl
-         6r9gJ/SSonCgI07zvTYKEtKMOvPZy7wDpN2RZg1lPvSi5Kq5SAAGz6MWYVnX9EeYi5ES
-         GA4QgsW1AIgQtKSYSdu1cNeLF7aiWMc9pM53hk8mPi9XTNbpznxIPMkbFYrIAIPMDLsv
-         dtPA==
-X-Forwarded-Encrypted: i=1; AL+hErE2Y6TJ9XKZ8QkRndgtvzUNTAWwH7rViSeehwzOx//VVKSrPd5mQMV3D76BEB07Sfn+pV5POqpAUG0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wQU25GKawu4dSjV4sFPUDOtRN/WgknaJn9aYVLjQaAOdhPcEB
-	elAlep+rrrItWibMtTFkqGwoj6Ugjl3F8ej+cw3Mu9BSqEdLRgEw4cI+
-X-Gm-Gg: AZFdTZedhe78rJICV1nFrWBrhVmn/qbfebMaI5A6OD0PGItbq0uOh7KHPTb1lsf2wpd
-	AoY4Q0Si/GpHfeXlOugisAJo+2vJ+ILUhGguMdSDbnlTPU1Ka9c6/hs41kGQANQevRf6O+f7tB2
-	FRyg+9YXNgJGqkEb8eKujaV2DRoE7jZuzEuXJJlfu4X4cn7CZTfeh6yAe0yGjh6Q1X1qTzWEdUk
-	1WY8Vq1t238N64njKE1qQTUEaBxkrmvuvrhU3i4Dj4xOSpZqY/8UlPMVMc7lKt5LWcgAAPLDF7L
-	RAmpHT6eheeZNgBYe2chP9btD5/1K9jnT7hxo3bXWm7LtuW7iRhO+0fTpGU1PUp77DtrLc9POwi
-	7mAZeh6EmZvDa/7pR7CP5RMRWPF63ntENSYjgLtvkA1RndY3UK//E8V0InH2rKVRLUXP9nl8cFF
-	c3Oz3Zco6+scMMfYt8mWcoKhogRlVHkT9hWgZF5rSzeRT6PfXwJncaa3SPMuVRK7DnUe4dv802w
-	YtWuNquTflKsVbDdnUb+FckGjUqJCYgvv4QlJ1DCoMK63LMJcWFe7ZurTb+I5yQl5EjwRlpBYpn
-	16Shge8B0uyzsbqSuRt/MymbqngMW5cS8ug1qZYrfVblve//R4qZfA6EMzdZtcu/fPtmGmttLsT
-	q73LtCi/18Q==
-X-Received: by 2002:a05:6512:3da4:b0:5c1:57ba:f848 with SMTP id 2adb3069b0e04-5c1bc576a77mr10287142e87.0.1796036605146;
-        Mon, 30 Nov 2026 03:03:25 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff86b9sm8075691e87.13.2026.11.30.03.03.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 03:03:24 -0800 (PST)
-Message-ID: <6d2e75b8-2711-4144-911b-82a10751a08e@gmail.com>
-Date: Mon, 30 Nov 2026 13:03:23 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796038417; x=1827574417;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
+  b=ncqsOm3b/UjsiSAZiJv4Cev/1A6Y5hxaCp1rb/x+upUoaylnHf+BiPU3
+   G/xk77jm3KK1usGXh1McqYbpIJMoe0oN3y7fTtgasmpAIKVYmpm1mwAp1
+   J5tB+WEViK8tf5E9DHzVq39bajjeF57AcOMBLG0dzs3Rmlch/NT87/Abn
+   mJ12jc/3XV9lq4LGTiF6p7+Y6YA4kZAlT+kwCwQHbf8Lyyd3Yn8iknTc/
+   Q/8ycKC1wY6NzzHwwT8tdHFAO3Z5E6wV0QJnrCW2gBUnKh1BgnxKXTaM0
+   mNqmGCZzdLe1sFUgG6kW7lCQGbKDdHwM4T79bT4XvumIfN1bk8XpzmNcu
+   w==;
+X-CSE-ConnectionGUID: PD4ctSS+ReaYsUm8puwa+w==
+X-CSE-MsgGUID: 0v37CVCFRP2hZQDYKopDDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4960936"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4960936"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:36 -0800
+X-CSE-ConnectionGUID: boyD4rL/TK+HKfgLZtpjfg==
+X-CSE-MsgGUID: mQUk0YrGTwu3w7r4mQSceA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13287534"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:34 -0800
+Date: Mon, 30 Nov 2026 13:33:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: development@redaril.me
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] drivers: core: platform: Add
+ platform_get_match_data() helper
+Message-ID: <aw1fC8hOnCISCeLX@ashevche-desk.local>
+References: <20261128-iio_rescale_platform_ids-v2-0-4c35f16c4f77@redaril.me>
+ <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -93,161 +87,65 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/25] iio: pressure: rohm-bm1390: only return IRQ_NONE if
- data ready is not set
-To: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>,
- Matt Ranostay <mranostay@gmail.com>, Abhash Jha
- <abhashkumarjha123@gmail.com>, Petre Rodan <petre.rodan@subdimension.ro>,
- =?UTF-8?Q?M=C3=A5rten_Lindahl?= <martenli@axis.com>,
- Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer <sean@geanix.com>,
- Tomas Melin <tomas.melin@vaisala.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- Lars-Peter Clausen <lars@metafoo.de>, Leonard Crestez <cdleonard@gmail.com>,
- Peter Meerwald-Stadler <pmeerw@pmeerw.net>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dixit Parmar <dixitparmar19@gmail.com>, Stepan Ionichev
- <sozdayvek@gmail.com>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- Joachim Eastwood <manabian@gmail.com>,
- Tiberiu Breana <tiberiu.a.breana@intel.com>,
- Maxwell Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>,
- Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
- Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
- linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
- <20261129-messing-fixes3323-v1-16-f01aa73aa628@oss.qualcomm.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261129-messing-fixes3323-v1-16-f01aa73aa628@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 29/11/2026 23:06, Jonathan Cameron wrote:
-> From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+On Sat, Nov 28, 2026 at 12:22:09AM +0100, Fabio Forni via B4 Relay wrote:
 > 
-> bm1390_handle_trigger() returns false both when the status register
-> shows that data ready is not set and when reading the status or the
-> pressure fails. bm1390_trigger_handler() then always calls
-> iio_trigger_notify_done() but returns IRQ_RETVAL() of that result, so a
-> read error is reported as IRQ_NONE even though the trigger was handled
-> and notified.
+> device_get_match_data() retrieves driver data through the device's
+> fwnode. However, software nodes don't implement
+> fwnode->device_get_match_data(), so for a platform device that is
+> dynamically instantiated, device_get_match_data() is of no use.
+> platform_get_device_id() can be used instead, but this doesn't make the
+> driver code abstract enough.
 > 
-> Only return false from bm1390_handle_trigger() when data ready is not
-> set, treating read errors as handled,
+> Add the platform_get_match_data() helper, so that driver data can be
+> retrieved from platform_device's fwnode *or* device_id as a fallback.
 
-I don't like this because, if we have a permanent error on 
-bus/controller preventing the read, then the IRQ is not acked from the 
-sensor. This is specifically why the code returned IRQ_NONE if read failed.
+> +/**
+> + * platform_get_match_data - get match data from fwnode or device ID
+> + * @pdev: platform device to get data of
+> + *
+> + * Get match data from fwnode if available, otherwise get match data
+> + * from pdev's platform_device_id->driver_data. driver_data is
+> + * cast into a void* pointer.
+> + *
+> + * Return: -ENODATA if no match data is available.
 
-With the IRQ_NONE, the "IRQ storm" resulting from un-acked IRQs will 
-trigger the 'safety mechanism' disabling the IRQ from the host side. On 
-single processor systems (which are admittably getting rare), this can 
-be the difference between completely unresponsive, not debuggable 
-device, and a device which hangs for a while, and then spits the 
-"disabling IRQx nobody cared" print which is a strong hint regarding 
-what's going on.
+And otherwise?
 
-> as was already the case for a
-> failed temperature read.
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +{
+> +	const struct platform_device_id *id;
 
-I believe that reading the temperature does not have similar "acking" 
-functionality.
+	struct device *dev = &pdev->dev;
 
-> In bm1390_trigger_handler() return IRQ_NONE
-> without notifying the trigger in that case, and otherwise notify it and
-> return IRQ_HANDLED.
-
-I have a feeling that notifying was needed, so that the IIO handler 
-propagates the next IRQ to the driver's handler - which can then (in 
-case of a failing to ACK again due to a read error), return another 
-IRQ_NONE. This is paramount for the above mentioned "safety IRQ 
-disabling" to take a place.
-
-It is entirely possible I don't see something, the trigger stuff is not 
-simple (to me). :) If so, please bear with me and explain.
-
-
-> This is a case where the simple 'fix' may not be the ideal one.
-> The alternative would be to move the status check to the trigger
-> itself. Thus not trigger if the flag is not set.  That may have knock
-> on effects if that read must occur when other triggers are in use.
-> 
-> Cc: Matti Vaittinen <mazziesaccount@gmail.com>
-> Fixes: d07bf43d175a ("iio: pressure: rohm-bm1390: harden trigger handler against transient errors")
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> ---
-> LLM found during rework for a more significant series.
-> For that I need consistency of return value and whether
-> iio_trigger_notify_done() is called.  This corner case fell out of that
-> requirement.
-> ---
->   drivers/iio/pressure/rohm-bm1390.c | 14 +++++++++-----
->   1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/iio/pressure/rohm-bm1390.c b/drivers/iio/pressure/rohm-bm1390.c
-> index 7a6a16cffb66..6d4764b0b5f2 100644
-> --- a/drivers/iio/pressure/rohm-bm1390.c
-> +++ b/drivers/iio/pressure/rohm-bm1390.c
-> @@ -630,7 +630,10 @@ static bool bm1390_handle_trigger(struct iio_dev *idev)
->   
->   	/* DRDY is acked by reading status reg */
->   	ret = regmap_read(data->regmap, BM1390_REG_STATUS, &status);
-> -	if (ret || !status)
-> +	if (ret)
-> +		return true;
+> +	const void *ret;
 > +
-> +	if (!status)
->   		return false;
->   
->   	dev_dbg(data->dev, "DRDY trig status 0x%x\n", status);
-> @@ -639,7 +642,7 @@ static bool bm1390_handle_trigger(struct iio_dev *idev)
->   		ret = bm1390_pressure_read(data, &data->buf.pressure);
->   		if (ret) {
->   			dev_warn(data->dev, "sample read failed %d\n", ret);
-> -			return false;
-> +			return true;
->   		}
->   	}
->   
-> @@ -662,12 +665,13 @@ static irqreturn_t bm1390_trigger_handler(int irq, void *p)
->   {
->   	struct iio_poll_func *pf = p;
->   	struct iio_dev *idev = pf->indio_dev;
-> -	bool result;
->   
-> -	result = bm1390_handle_trigger(idev);
-> +	if (!bm1390_handle_trigger(idev))
-> +		return IRQ_NONE;
+> +	ret = device_get_match_data(&pdev->dev);
 
-I really like this better than hiding the IRQ_NONE case in IRQ_RETVAL().
+	ret = device_get_match_data(dev);
 
-Anyhow, I think we should still call the iio_trigger_notify_done() or 
-the bm1390_handle_trigger() will not see another IRQ? If this is the 
-case, then we only get this one IRQ_NONE returned, which is not enough 
-for the kernel to disable offending IRQ. So, badly behaving sensor/bus 
-shall hang the system. (Now, I didn't check this from the code, I just 
-think this was exactly the issue that got fixed by the d07bf43d175a).
+> +	if (ret)
+> +		return ret;
+> +
+> +	id = platform_get_device_id(pdev);
+> +	if (id && id->driver_data)
+> +		return (const void *)id->driver_data;
+> +
+> +	return ERR_PTR(dev_err_probe(&pdev->dev, -ENODATA,
+> +				     "no match data available"));
 
->   	iio_trigger_notify_done(idev->trig);
->   
-> -	return IRQ_RETVAL(result);
-> +	return IRQ_HANDLED;
->   }
->   
->   /* Get timestamps and wake the thread if we need to read data */
-> 
+	return ERR_PTR(dev_err_probe(dev, -ENODATA, "no match data available"));
 
-Yours,
-	-- Matti
-
+> +}
 
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+With Best Regards,
+Andy Shevchenko
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+
