@@ -1,72 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998059;
-	b=P28fxXGx4Cfj58NLhURgTf3mqDf007x9UCcpcIdAhcleEIB5FApurgAvEfTkQGJty+DC
-	 p2e0yLcHl3ZShMzsHG9c8bPm9pTVtP4WiAKEbweG0sWe5RmETuCECBbJd5DnOW8f2MnKR
-	 5QE1Tbqmx0Q0zoUws/deM8QBT3pBGzQPw+xf3mUJcn/JIXPlDRH9WlyN/JeDX4+b6fPf5
-	 Lr2BKtMJgHqaTtC7FZw6SXDgnOzTWahOQbLzDgoE3V28ERIdMReOkDlynhm3yWY7greLs
-	 ajLMzG0x4uQNwzvws9CzDGveZSRkmik27w+X7Ou1i/S72cokWngSEThSwFxdVjS8Lsw==
+	t=1795998360;
+	b=HWRNLmy3dG1SLKVWh4TJAHrvIn7kexAHXenvtoPirqbAygTZLuGR+1VMV2Qw5r0evLFU
+	 92IJ9Po+vrsdAf1KSGvje+ks/sQNHpXihBXsWhlTFKp81lsER9MgcgGeqO57pV1pf3mPM
+	 ny9tZDOVKonSxgOTF24aoU9YWvIr12lNYyYh7rHo7tbTfPlHv55t85c8StEFYK7TovV4c
+	 N6f70GZz8Fx1Umng2WVBz6en/ZsVNj6pFxgorjvyva095I4k4/f/mAEyJYPaLhbMtuk1N
+	 8BTaMjXkqy7cYNsLhUtqANt4uLIizqWJFZWjNSkTFQP5M8j8QYJsapJz7mhDTsrbaXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998360;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=d0qh4xVrWZZzFCBVK8w72B57G7UwTR2nmy7Lw5EGgw8=;
-	b=gBpshJ7dzf5REFG6PHDJnXCVuQHVjxwwxng3j12GEPEGmNbLQlsgOuyaFQcVJWyxSpu0
-	 3A7VIBP8Zp8g6ND+LOT0QiGaCrdj9I1hNhgjmkcjcMby0jyssYiC+IPNkTf6ljautxxBs
-	 e41u5bilB3h2DHaudEXA3ClZTWaOv8a+PytwcWATsuR9n8AjXiL6aJB27SKemxGMOKZcF
-	 IdXcaEYu2JLVItgGoPwAxnD4FepR1qPE42q0TrgcFn3PZHCKJbRIw4pPrAiVHbngvDkFF
-	 oDf3ozlr32dssYovx+mq1sLrT0OwC7eex0atryNN8N7rjs53i2qSMaXZcgq1MOu2uEg==
+	bh=PTQfuBnaGI5v52GKJi7jSftBm5qoZcNRdTGXpV9Koxo=;
+	b=Spv887WSJ1BiqAhcuAUAVtTs2nSjD4DD0CINCT+Bw9a49DjRjfRfWwQ0GB1hYj8JF0/z
+	 6HwEEGjF8+wD3T7MIGClnYKy5ivWUWKzUeaAPga3UKU91jyiMaAwz1hK+Un13TynwIliH
+	 BPYGPYm5VKkQIoP74e457MPEF8fxdp/Md6+8XHJoBfDpADy74ZvFbU2WH+HPRRfqEkXOL
+	 h27XMcD4KC41uqduB7sgMxOz//+bmLo+dg3FU1uDBXiDm2/iHmeOt0MQA6Otkt5Wa63ug
+	 MzYEARKbMs+VubuI33ukwWp78csoFLThUBLCOCVL26eL0FfDZZOsOSQiBIUtgnfD1kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jvfA1/LM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvLGnVR1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57371606A32D;
-	Mon, 30 Nov 2026 00:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8715B606A325;
+	Mon, 30 Nov 2026 00:26:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvfA1/LM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5CF1F0089B;
-	Mon, 30 Nov 2026 00:20:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvLGnVR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C1B1F0089B;
+	Mon, 30 Nov 2026 00:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998059;
-	bh=d0qh4xVrWZZzFCBVK8w72B57G7UwTR2nmy7Lw5EGgw8=;
+	s=k20260515; t=1795998360;
+	bh=PTQfuBnaGI5v52GKJi7jSftBm5qoZcNRdTGXpV9Koxo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jvfA1/LMoKWrfvpEygd9FALHF97L7L4jXzv6MSA1IhonwauP+TmAnODAGoqExX3Ms
-	 ecLObGgdI8lf6foqk1cUpigyH4Lt0h0sbRxlZiM9WDodb/xyZPrWf6FGtKg25tZ2r3
-	 x9bdlKpfKwXAdML/QUQihPf61FkH0yK1JOBhE1hn0WbC0ubm6YOKt72ZO+ii2u73oe
-	 sNq5Bp2Toi7V0QMZbCvAwsYKbG649dX5a6IZS9uo2zEQKpCVivnJXt3/iNKZoYDUuK
-	 TydPfKtpOTnIdj6nPVri+yULMStr/MNCitPyrywcRQZ/EPdczvH+wx7e5aW5YMsUXA
-	 pYvlfuFFeuZ/Q==
-Date: Mon, 30 Nov 2026 00:20:44 +0000
+	b=AvLGnVR1xmmd1XpkbLfhrv/ijdSO8aWo9zeQ9yY0yKPwBIwU0OTdbvq1HXm9kbNS2
+	 dwlbzwO72cTeRX4fWb4u2f6S7veQDww0DmzJbiCTPiafVy8buej739IFNFooDMVeUX
+	 m3wuJmfJe+UB2YA2YCDkfr80O2eYYcEBU3uca/dJgLA4448oX9Eup5JQnRtu+gSYoY
+	 3Fz98BJyyhEazeJTQqGWVSUgbkzZ4Ozme3nN67blwAgGuici2O05cbbEqNkL9VY62Z
+	 K3QwxgM58XtWgdsZiO1UEbzueH6GvPDd68SdgAp8wj5yvXObe6nJKscOp2Yq0hddLK
+	 GYTBoPcHqZR5A==
+Date: Mon, 30 Nov 2026 00:25:54 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>, Matt
- Ranostay <mranostay@gmail.com>, Abhash Jha <abhashkumarjha123@gmail.com>,
- Petre Rodan <petre.rodan@subdimension.ro>, =?UTF-8?B?TcOlcnRlbg==?= Lindahl
- <martenli@axis.com>, Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer
- <sean@geanix.com>, Tomas Melin <tomas.melin@vaisala.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, Lars-Peter Clausen <lars@metafoo.de>,
- Leonard Crestez <cdleonard@gmail.com>, Peter Meerwald-Stadler
- <pmeerw@pmeerw.net>, Neil Armstrong <neil.armstrong@linaro.org>, Dixit
- Parmar <dixitparmar19@gmail.com>, Matti Vaittinen
- <mazziesaccount@gmail.com>, Stepan Ionichev <sozdayvek@gmail.com>, Srinivas
- Pandruvada <srinivas.pandruvada@linux.intel.com>, Joachim Eastwood
- <manabian@gmail.com>, Tiberiu Breana <tiberiu.a.breana@intel.com>, Maxwell
- Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>, Alison
- Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
- Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
- linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 00/25] IIO: Various fixes mostly related to buffered
- capture.
-Message-ID: <20261130002044.6ee52eca@jic23-hlaptop>
-In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
-References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Nishant Malpani <nish.malpani25@gmail.com>,
+ linux@analog.com, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] iio: gyro: header cleanups
+Message-ID: <20261130002554.43317792@jic23-hlaptop>
+In-Reply-To: <20261129-gyro-kernel-header-removal-v2-0-f5e25f2b64c4@kernel.org>
+References: <20261129-gyro-kernel-header-removal-v2-0-f5e25f2b64c4@kernel.org>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -80,36 +64,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 29 Nov 2026 21:06:11 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On Sun, 29 Nov 2026 20:33:35 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-> I havee pulled this lot out as precursors of a major rework I plan to
-> post shortly.  That finally proposes a path to get rid of the need to
-> call iio_trigger_notify_done() in most cases and allows a lot of
-> related code improvements.
+> Remove any kernel.h occurences in gyro/ and update the headers in
+> accordance with IWYU (at least loosely).
 > 
-> There are a couple of patches in here that are 'probably not' fixes.
-> That is I couldn't establish that bad things happen as opposed to ones
-> outside of the intent of the driver author.
-> 
-> Anyhow, please take a look. All LLM assisted (though I rewrote some
-> commit messages for brevity and to add more commentary).
-> Build tested only.
-> 
-> I may hold off on sending the actual rework for a while given I'm dumping
-> this set of fixes on the already overburdened reviewers!
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Sashiko failed to apply. I can't be bothered to figure out why.
+This addressed the appropriate bits of what it called out on v1
+so applied to the testing branch of iio.git.
 
-Sashiko is correct about the potential wedging that occurs if we have
-a trigger handler return IRQ_NONE and not call iio_trigger_notify_done().
-I guess for those two drivers I'll have to look at the more substantial
-rework mentioned in their commit messages or just not worry about
-how we report "I got triggered but I shouldn't have done."  
-
-Note that if things go the way I want them to, we'll end up handling
-the iio_trigger_notify_done() in the core by default, with the few drivers
-where that can't be done setting a special flag to say they'll deal with
-it asynchronously.  I'm not posting the full series yet because there
-are 245 more patches that I need to go through carefully first (after
-the other series I just posted).
+Thanks,
 
 Jonathan
+
+> ---
+> Changes in v2:
+> - Address Sashiko review: a few missing and unused includes.
+> - Link to v1: https://lore.kernel.org/r/20261125-gyro-kernel-header-removal-v1-0-969b3e668d35@kernel.org
+> 
+> ---
+> Joshua Crofts (2):
+>       iio: gyro: adis16080: apply iwyu principle
+>       iio: gyro: adis16136: apply iwyu principle
+> 
+>  drivers/iio/gyro/adis16080.c | 13 ++++++++-----
+>  drivers/iio/gyro/adis16136.c | 12 +++++++++---
+>  2 files changed, 17 insertions(+), 8 deletions(-)
+> ---
+> base-commit: a6d01d696125566b722cde7293fb1735b7866be1
+> change-id: 20261120-gyro-kernel-header-removal-7e7ce8b60656
+> 
+> Best regards,
+
