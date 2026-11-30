@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047568;
-	b=mx+rR74RB1zv8crRFVbAGyc8Ek+AJnvm1we0twRRGiKZRNBiW4c45PCdsGfFbg4S4/uh
-	 D2P0XPQm6Hrf2M+oeYzUzjyYLjZ/1ocbyoXUy3GM51U/1FX2/NWFQZZBJ7tyd8HKeE1Lu
-	 CN618CZ43MMQNGTAAYznNzhGZfnBbe4aPp/1Dpw2NyeB6E3/BX1jSH1h1cYB4EsVqca9I
-	 I3YqnEDowAOLVyWN/Tc+jA0bBJZZoh3/D+aOx0OnEOt+y/5xkizFRXAGrjVaJwwRAVr1r
-	 5T4SLH/rllrFc97cdfcnOAnfNTiO/2NSGxImY1LTCaZhXse0Pd7J2KfHO6Jmk6D7duQ==
+	t=1796047618;
+	b=YhWuvC6L2kUZCPwANb2PU5Drl4qynuvipyswuY+TagWHxvnwX/o15Nf68D8SLPoNWCe8
+	 Lib22BP5r59htOJikBI1TF8ZQCLFDwsTWC/6vV8USDAJTkdT4ZrXkCVtn/KWnBMDpUEjZ
+	 q5dYkS4PmMEJ2/5b52Isr8SS1CWw5mWIuUHW5pFbCN6XS2WuvO64xrp/JKkUCL28zmZGP
+	 bzH7dpSXT8mrGhYWfA5qWYB7fsBNJWE/qjJ6DsXlrxDXubyLN1yzJuUTmCJ7TTuM+Bq7T
+	 u/Z8Jd9RgmRQjq5ZoKouW23yEnsArYvKaI1lKTulOrMl+LihIetvRzRgMqyhIQfRn/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047618;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
 	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
 	 In-Reply-To:References;
-	bh=PwwgiZT+t4mBKFEUgrApNWt0BtGjjsSprUTDKAEVQwM=;
-	b=Gz2oBXw8rIjbPblo5hdm1ldwhjaX1M37zOy1Hr+3cf5R5aWz6lHjC63VLFaVVqdb++6W
-	 drrGLbSOyMpZLCbJzcXYWG8Fll+C7zQkExTlkHVzY+UHa1TyRM+x0GXZ0Esu7gpnqflUn
-	 Kj85nh6MdFZf667vdbuudqAXOtlkUiM8Pagl0ZsN0p9zFeWPMdJ+qrJT3x/wU1B4taaAj
-	 bf9eenEkQUdeeDKaD+p2kNqpP6TeBoneu7OMc7LS1X9ZQrqyiRJheDyfOmrNEERqP+nAw
-	 LI7bRQs1txO9wA9AlQ+MW+5eQFzhZ+0V0EJcq4K+brtUm2pNjNGSXAALiJakrvSG+Hw==
+	bh=xv8zZLkvUROsP3eSpBBhzqAuVpGAd7ETP4uBLAL8Y+g=;
+	b=TefONEaNNJe+kmbwQyTA0DcKgiCdzQdKF+08WH/yBNfguWZylIHbQpX0vTLu708vUjpa
+	 8cJWc+hZ1Ec+fX/sNQMtaLhtJX8dA5TRtrZ7q1lY8oaK92wJMrrizVksN0V6W36fPCkqC
+	 KWtqvHvPvCZYXNZdH8KDFnPmYYFqdoXJx+nEHHdsYZNhMvMONfYbO9nm0f/72RbdASiQq
+	 HDVokmo7LQZdCXDMmDoddaGlBvUKSVXwx45kG9FSoeiEAb9fH0fLM1jV5Ji8d7By42DHn
+	 pWpkmtkJLunS6o09TMkubF1GUT+bfxlF3+q2nb9rF6j5o3ghIlbYtiV8tc++Kf1S1TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeRDLEAa;
-	arc=none smtp.remote-ip=91.218.175.165
-Received: from mta0.migadu.com (out-165.mta0.migadu.com [91.218.175.165])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YEp4BLoE;
+	arc=none smtp.remote-ip=95.215.58.35
+Received: from mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9559A606A689
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 14:06:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9559A606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46554606A332
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 14:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46554606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KeRDLEAa
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YEp4BLoE
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PwwgiZT+t4mBKFEUgrApNWt0BtGjjsSprUTDKAEVQwM=;
+DKIM-Signature: a=rsa-sha256; bh=xv8zZLkvUROsP3eSpBBhzqAuVpGAd7ETP4uBLAL8Y+g=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796047564; v=1; x=1796652364;
- b=KeRDLEAaQDIadX7oRwKO2a7BBxcL3BK3yKbvCURPZSurgktPrlAWrvKCSS0NVeqIHcCtFS2d
- u6fk3LUylJ5aH4qQIro+AxS7MFZybVRtx0J9XSGvCQmvVXDQlLBn2XTzIQ8DxhYYbMvEF4spg8D
- tYKWuILoX646TELdcRbCQZ+E=
+ t=1796047615; v=1; x=1796652415;
+ b=YEp4BLoE2FVQSGUE8MqXMdYJDtCXajQH45zpg68wxSxu/1/8cO6N/EEUcmiaN/WfOLijz6Qd
+ b/N/2Y5HRWbmpnU/OjmppBvFgaxQYVtk/6sQFF9LcReja4fNrpEAGdwXt7/bdoPbl2kUqTz2ZVp
+ YTaXiDzFfj/KN18qGniTfWrY=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7e1c6da9fdddca74;
-	Mon, 30 Nov 2026 14:06:04 +0000
-X-Mizu-Trace-ID: 7e1c6da9fdddca74
+Received: by smtp.migadu.com with ESMTPS id 7536e815f7adef02;
+	Mon, 30 Nov 2026 14:06:55 +0000
+X-Mizu-Trace-ID: 7536e815f7adef02
 X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -56,13 +56,13 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 30 Nov 2026 14:06:04 +0000
+Date: Mon, 30 Nov 2026 14:06:53 +0000
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 From: "Siratul Islam" <siratul.islam@linux.dev>
-Message-ID: <e5812c07c658879ac7315c41cb51baf4cafe0907@linux.dev>
+Message-ID: <6f5af4f65c7b590c2da5c13c9d9a1acfec79aebb@linux.dev>
 TLS-Required: No
-Subject: Re: [PATCH 06/15] iio: proximity: vl53l0x-i2c: use
+Subject: Re: [PATCH 07/15] iio: proximity: vl53l1x-i2c: use
  iio_trigger_set_default_immutable()
 To: "Jonathan Cameron" <jic23@kernel.org>, linux-iio@vger.kernel.org,
  linux@analog.com, "David Lechner" <dlechner@baylibre.com>,
@@ -74,9 +74,9 @@ To: "Jonathan Cameron" <jic23@kernel.org>, linux-iio@vger.kernel.org,
  <ramona.bolboaca@analog.com>, "Jean-Baptiste Maneyrol"
  <jean-baptiste.maneyrol@tdk.com>
 Cc: "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>
-In-Reply-To: <20261130-messing-immutable3323-v1-6-f44aa3082603@oss.qualcomm.com>
+In-Reply-To: <20261130-messing-immutable3323-v1-7-f44aa3082603@oss.qualcomm.com>
 References: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
- <20261130-messing-immutable3323-v1-6-f44aa3082603@oss.qualcomm.com>
+ <20261130-messing-immutable3323-v1-7-f44aa3082603@oss.qualcomm.com>
 
 November 30, 2026 at 6:13 AM, "Jonathan Cameron" <jic23@kernel.org> wrote=
 :
@@ -91,32 +91,28 @@ e
 > iio_device_register(), so it is not leaked if probe() fails after the
 > trigger is set up.
 >=20
->=20The driver only accepts its own trigger, driven by its interrupt, and
-> used vl53l0x_validate_trigger() to enforce that. That callback is
-> equivalent to iio_validate_own_trigger(). An immutable trigger
-> gives the same guarantee, so drop the callback. Without an interrupt no
-> triggered buffer is set up, so there is no current_trigger attribute an=
-d
-> the callback was never reached.
+>=20The driver only accepts its own trigger, using iio_validate_own_trigg=
+er()
+> to enforce that. An immutable trigger gives the same guarantee, so drop
+> the callback.
 >=20
 >=20Potential userspace ABI impact. Previously the trigger could be clear=
 ed
 > by writing an empty string, or any name that is not a registered trigge=
 r,
 > to current_trigger. That now fails with -EPERM, as does selecting a
-> different trigger, which previously failed with -EINVAL. Writing the na=
-me
-> of the current trigger still succeeds. As the buffer cannot be enabled
-> without this trigger, clearing it served no useful purpose.
-> It is possible some userspace may rely on the teardown behavior even
-> though that would never have worked with existing immutable triggers.
+> different trigger, which previously failed with -EINVAL. Writing the
+> name of the current trigger still succeeds. It is possible some userspa=
+ce
+> relies on the teardown behaviour though that userspace would be broken
+> for existing immutable triggers.
 >=20
 >=20Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 > ---
 Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
->=20
+>
 ...
 >=20
-> --=20
+>=20--=20
 >=202.56.1
 >
