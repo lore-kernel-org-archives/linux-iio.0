@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027921;
-	b=Du4R2W9xMG3dKjeViMXk6ug256I+xcLclSzLhSevHVhco0+ZIVhQtlWdodinCGRvGJXY
-	 75hiOAcpy0qOaM7gYs3JtcoBAE8BEkpu6EuiWp9kLk61WBfhs34KmF7ybz4U+biSD5qLG
-	 2efzKQovScGhnLFbHltC5j2cfJO+nSTe8oiGNZQDcaR2JNWKY7WZJaFvzyXepvz0skPiS
-	 04GOJg2CGliqWfzuHz8T344Ig4VXbxSWTgskU1EJ1kRm8zPYYhj0rFNYvCgZNNlqFYiAz
-	 mJn3FYyVkKg0mhm40PfZeuwAy18Hr2WskVLVfM2weaQ/KsKyyzUJ3rXKErEnW/3FBlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E1R95J6VFEJ1mXTXgq50QgJ1VUO0qxy386rui50CEds=;
-	b=fVcBL/p19H2AWiwBw9wFZt/6WpmEss+I2c0q2NsHpO8OJPuEUUeh1iZDBJQ2vxRR0SSz
-	 Hp6miXDkALAtmmIEPPnvGudskWMm7MQ5hxp9cbG32Yh3wJ4Odhux8kURDsRXNPheBMl1m
-	 iWbOaZdkfqDTIqu8z8ZVZHYvRBuxH+fLFh77WE2SqK9kdkiy/+CrgWwC9u6JE5pqryNgU
-	 hBKIDomRpXnJvKGCCS/fCIyCyquTbmNmR6F2gOyDM5TFxB4P068+wLk31bc2ZWLG5HQOC
-	 WVO7OQhqy5M0Pvr/qI9EdN6+ySQ7GLvXyaXr8+N9jEm2r6e2T/og+fAOt6Dn3ZJl1pQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HGaJwrsC;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796029360;
+	b=FcvlgA/6/de1LRL6pfyoVXXJoOiCCjTFGOOg42n1nd+EjfrALj7hwSpyTXgGQPAkv37Z
+	 fbYMO5C2T8WiLYPYtgwxPHfZRCwFABklQKjJBEKjG8n81S+My6oZn6M20z8Zf0G+jQcNu
+	 6bHhjffWv2lzFW46H2Zmf8R6OVR/lbxxYmIUcCYxuWcDLHalDTLSWflo1focmkCjEr2u4
+	 dI8gf/IJh4KjCtubXDmwPc1TQqI1OhrmRh9O3G/VX1gxMcDtBvenaa7Qly9LhKL9AWhD0
+	 nWy3BY3XcqoUJ/L3IHDtpf3J9z48EQ2r4OfvhGbVN7l060BDLD6cAosRM0VYsQ0qeOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029360;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:CC:
+	 References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=XB/bNZx4RVa7Cja6z3lt1K2ob2u3jkrRmIX2KaVRNUE=;
+	b=TZq1sJ3fWaHmGsWYniUPk4kwseqBB8iATo9rMrEggeH063nXcYgyn8RKPAz0CWzRy9Z9
+	 zSOSiCNR5Kg2jmXfQ+0y59MrAeBvctlK+7aIrpIad4rRAhDWm2GlwrSZDpBWPrZXgqrrr
+	 YtNHzWCG38xpPCBWtYE55Saihb4EIAMtfu8czJjtYyhmjONdXElsFqE/iH84Kqbvm1ob7
+	 gGkfATNM+T/IrzY0EgC1lc/JR8dKTPtPB8LFYz78VzKeMRhSvrMHuUAz9vbFo0Do8xsKb
+	 Zpxrz5t++4fsPvmo1xty5CQqgFwbtsTp1un7qjkTQ5xN3G9vkR+NuY9h4NxgwsEDgOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=g7FlKnIi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.47
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010047.outbound.protection.outlook.com [52.101.84.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44735606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 08:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44735606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69930606A31C;
+	Mon, 30 Nov 2026 09:02:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69930606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HGaJwrsC
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so5335339f8f.0
-        for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:38:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796027920; x=1796632720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E1R95J6VFEJ1mXTXgq50QgJ1VUO0qxy386rui50CEds=;
-        b=HGaJwrsCYidGzjl9M626xWG9VUtohWPeYlkxmdlpWsXW5EjoP9C8fLLt3JA74hYFQU
-         hnlE3xMTzKQg4fW5Ep9cYw8rbNwWbGUtvDerZeizWkAZrISFKjX1Vur8motcWhj9+UWg
-         Zn5lVOoZwzJFOrQfU8B/dmZOJ5V8vQKefogFW2naxBRplSe/mOP0w+e4rjCfjWPVIPhP
-         waIepJl+1frMuCMx5QAzWwxCbVZl06oy5sIagm3O5gYschuZADZV6EJKECFBsLCrjg+y
-         gG2gIewXbFsoLbHHYHts/iQWcAzvyKTRdpo6qYkkQEbEpk0lpUe6F3eO8a5wc8+y6Qq4
-         Icjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027920; x=1796632720;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E1R95J6VFEJ1mXTXgq50QgJ1VUO0qxy386rui50CEds=;
-        b=jnoQgoZR07deCku0vNRnpcxN8ksOS78CP0UsR7OBTUGpSKYwbfwCHL/v+7pthtkdC5
-         /HTUbWuoIpwyt+viEt4Fln1LgQAiKJSz3GTTpWAxRFuUTrkr2nvJEoKoKzrFNHtMlPtl
-         o2NKjq+fVq3Y+Pss9aHmWGDdAacym576MtiqgbF/w10Ve/U+N+hXeo42KBEHNNIMgmcL
-         SptmzmmW6tKOzlaviQhn6g9wfyxYe7PiGhaiNVeytgUAwAgTY//Ud9yuy9loizamJBom
-         wFZV6WyLPHanaTNCG1uiC7dqO2ZzMoKtFKSFCA8MyPzL+hFjVHJr/vLomRx6ojW5YMWn
-         LqXA==
-X-Forwarded-Encrypted: i=1; AL+hErHeQjYPhUN1+Jl0Snbtb04lbSClifwWlVo4HulaFfkd8njDP4Tz/ITHOZWEq6BIW8ruhHu60hdqMWs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1gM5pkV5s8IZG+z0IrzUhyD+30+PBxUfh/BSxhLVjRCukNvM7
-	aLKgPNBMAanmrdo48YpoGlsc80eZWtkUT7/+lUkbbB7LSjVDG4ZhTCh+mOj17mkcKms=
-X-Gm-Gg: AZFdTZdl/87ycjtCUm4WYcyBq45XJqG3G3alDS0JfZJWLIqPv2Dw6a7YBsVlOy3oqO9
-	p0xzwsfktbwXSuzqCD+1Fr+K7A9CjgkTDauZawCj4/04TM+76bUCUxs1gYu61iTccQXLRB+LAka
-	M51JkQayIw9rmuAWFAkdmwSIiRBG3WlBf4atGHdQkzgK6MgsjnH3rggGOmjyudMaJo7jpJ6zno0
-	Tjbs1IfUEHVp28/xyvoLtjwjloIGjrcnfPtn2kFP/Y2zY8SoBjnqQj/0+RHdZwFEI3gja7xPfEv
-	G0jw1iDjPVbXJ94lmeCaA4e0L6dlSx4k9v3FhC/ZLVsDl8KruXVEa6wMGtKsALf5A4Udlvm8/MO
-	J6bkmLVfeU/3AQDF1tA099x7ZpwThAtshwqEUp+WKbA8+X7f1yPKGAagR1DDuv9OUXaDNJIyPAt
-	M94dao+3jDiMVTFqN8WGPYcIyMLIK9mYI8fAWx9xbpFPeCXiCWxCWsXawl5m8KWIqac6zrQho0Q
-	YLQIdxAQtBX9+4+Or+kwWCpfo4EsE3WMJ5N7w2BATw+msOthW+5AsyebmcvgYUdlLMsMrox+Qr3
-	qZYk4yXieMoGQnFktn66IO2CqsVXD3HWpkYYJuIYoKwgCX/jinQIOQowl7Psc8SLGZIfQCmyVD0
-	dqzY92Trv
-X-Received: by 2002:a5d:6f13:0:b0:491:3fdd:af42 with SMTP id ffacd0b85a97d-4abb5cc19b5mr58556152f8f.37.1796027919462;
-        Mon, 30 Nov 2026 00:38:39 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:948b:c4c5:28da:e887? ([2a01:e0a:106d:1080:948b:c4c5:28da:e887])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm62930848f8f.10.2026.11.30.00.38.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 00:38:39 -0800 (PST)
-Message-ID: <7b1a9032-3749-4d3f-b795-3fb27207002c@linaro.org>
-Date: Mon, 30 Nov 2026 09:38:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=g7FlKnIi
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sHzP/3/wSkYY1MYVvFFRui8+G+/GPpskXQAo/jtaqB/VRezlOnBxeehyeV4acXJkgA9DQR2dP+UvhMqlZsMgMJHgLN/Mw/pNDNbb/nZyFG7bdIYKSfjus0an2gE0ZEgbxcGkqNQRvwufiFGpTzKrrZC0gVmv0FwqPwb+a1XIuFZns/l4ZAJsyVLwfq8UDaXqzvuAk19fmOZNCmdqniQKSLNlEHoUDfhujjYaHioQXBGvoTnbS8XXmEENzDIsyHdi807FBZnf/ZE75ssESXyjESgTNtwX5P6jOzTIXQIXfTREiQICA/CONP8xqhq0AwvctvyyvtFCGJsYDVVSTVGQTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XB/bNZx4RVa7Cja6z3lt1K2ob2u3jkrRmIX2KaVRNUE=;
+ b=EM7Ls1z4rcNxLjATXWlIIUh0hxTWhexr7xPcaSxGdY1/Iu+H8XnueJNxo5XFklbcPJsyMgTQ8/nsBesJ61E4aK2Wu2y2MakVY43hng0pf5DiQ4n5ypR+oJdWBPj/LyLg4wjsndTNmBe4vZFZXi2/VUk53LKYq7IXN7DCeYfpaCj4vXkU2/6ceel5QCwfjXh5bj1w+DNuKn1PlKJwTTajWVNYF5DQ3n6M9f5wkj2LWiMGe5MuIHpLae5IEPUxGgbA1A2WcRArXS1BnulPLO2x4ceuxg8iMCuLuy7MZGtG0yfPw1pb1PdD92mgQWEZgdBiEqvzWFkdlf+d3FslV4UApw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=teslabs.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XB/bNZx4RVa7Cja6z3lt1K2ob2u3jkrRmIX2KaVRNUE=;
+ b=g7FlKnIiS/4jZ8uh7bT/Ra4idPY10bzvpSJeSpCH4DUwIjjOsXm/Z2CSlDsHMGbgTEDMbMSR5+67tnmejBWnUfQMZcvi4Wf1KwEdGul0/ctoYKo2hz8vxtugztousDPaz0S49KiWI0HFiNoZeBgzKHxZ25LrcW+ZAkAmABfKuxk7CvPM7lE4prXS34g3DE5+80Gi19VxWePzrg2y2cDBZ3FoWnx0MBSPNHNL++yFkUb2lVsyFqWmFOJa9aRqgTD/YTnyLxliI5pp/B10gXl94Wlq33vsRnOm+wlY3B8UwvzVHFQyrWc92HZuXWm0TFPVH4t38/AXUUUY//Du8/x+6w==
+Received: from PA7P264CA0070.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:2de::20)
+ by GV2PR10MB7487.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:d4::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 30 Nov
+ 2026 09:02:28 +0000
+Received: from MI3PEPF00008552.eurprd05.prod.outlook.com
+ (2603:10a6:102:2de:cafe::37) by PA7P264CA0070.outlook.office365.com
+ (2603:10a6:102:2de::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 09:02:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MI3PEPF00008552.mail.protection.outlook.com (10.167.240.6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 09:02:27 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 10:02:57 +0100
+Received: from [10.48.86.251] (10.48.86.251) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 10:01:51 +0100
+Message-ID: <b9e5e809-f75b-4973-bdce-843737ffef6f@foss.st.com>
+Date: Mon, 30 Nov 2026 10:01:50 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,96 +105,106 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 13/25] iio: magnetometer: als31300: print the regmap error
- code on read failure
-To: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>,
- Matt Ranostay <mranostay@gmail.com>, Abhash Jha
- <abhashkumarjha123@gmail.com>, Petre Rodan <petre.rodan@subdimension.ro>,
- =?UTF-8?Q?M=C3=A5rten_Lindahl?= <martenli@axis.com>,
- Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer <sean@geanix.com>,
- Tomas Melin <tomas.melin@vaisala.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- Lars-Peter Clausen <lars@metafoo.de>, Leonard Crestez <cdleonard@gmail.com>,
- Peter Meerwald-Stadler <pmeerw@pmeerw.net>,
- Dixit Parmar <dixitparmar19@gmail.com>,
- Matti Vaittinen <mazziesaccount@gmail.com>,
- Stepan Ionichev <sozdayvek@gmail.com>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- Joachim Eastwood <manabian@gmail.com>,
- Tiberiu Breana <tiberiu.a.breana@intel.com>,
- Maxwell Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>,
- Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
- Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
- linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
- <20261129-messing-fixes3323-v1-13-f01aa73aa628@oss.qualcomm.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261129-messing-fixes3323-v1-13-f01aa73aa628@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: st,stm32-adc: add temperature
+ sensor calibration cells
+To: Gerard Marull-Paretas <gerard@teslabs.com>, <jic23@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>
+CC: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
+	<linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>
+References: <20261124202220.23721-1-gerard@teslabs.com>
+ <20261124202220.23721-2-gerard@teslabs.com>
+Content-Language: en-US
+In-Reply-To: <20261124202220.23721-2-gerard@teslabs.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008552:EE_|GV2PR10MB7487:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4715c3a8-99c2-4c96-c18a-08df4ec0a886
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	q0UImAFjRRsh/xtbDLm4D7Hv+WwnN1fPp6k2GUSqglJHMAus9lFl7WB1KGqpJOtfODTmhlJ4MejPs8VnzsVoweeAkoVTt8pPbajQltSndnJ86SFrR0vBucS9DJnaWRJ+p6opn3ZbHfFO37PrKtI9PSFaq25Ye39tZOLhXN8r8We02jzNA8OVe02PjJ9x2M8cJohMEdIcMcBBEA8KA481BVxqGU+qS3Ipj30+VZAz6FOucGllaf+dvDxgKctUd1ovEog8X+xwvfYW76nSMVPYDwhcYktTZoTAtT7+PZL+hTsY1IqYgrWVxorPUKuIs6JYEGVsABU8hkiQuxbcdAYN1FA16cHCwg/FgiIx1o2fx2nosH2EKSfBAOyoGGWGhXQALW4uAT/TykShVCipax5gTbadOTreKGYi28z1XKp76mI7fDAVuLde95oep/MCAVYWPgibX2HIXVhRUNcdxJZ9PUXQBn3MyNnA2ePSnFB4ehBZwC5cc/58RWexweWJtgq2BJM6ExqrDlOC6DFuY47Zmf2+lZEQzprdAqbRomykmxMa9SauHFL86C7zs2Vbpx9as0sL9kBbEtAZ+/4IZrYg0THr/m6yCCBXGMM4QET1bhyn2l2AN1+Nsl/ur9VKKdFX8ME+4bYvnABJ7w3a4DPum8vy24GLUiE1LPihUl19AtX/RYEm5Quuprrx+UG0fLFCjCgBVbYjTlQ/kRCK4sRqPg==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	iXdEiudtAsjJZKoZ0sLPvYWv5f2yP8bKFLb1u/aqHGUdJTtobfH//bVB9EvaLXKZ2K2r6ZZv+NQK+XlJZNBUC3xATxWGjzB3uyXNSV0z7l4MnJUqMCLU4CUmMCJjQX0diyJeCxaw84KPjS+REQF1jVTn4sERZ8LTvOJZvs6gMnpqqM2uhvmXH4YbelcZm8gTu4h4iHntzX590mFFz2OFvmSxAsil7fpRwjE9IsrlZ8QlxJGAqDh0teGBYDgEk7ckJKjy0fRB97m2gMGj3TUFYOVCBZjELQB3bWp3AOpPC9N+UIhaztIZpqOcj+L2ql+FQlhq8ffeJ23w8yRWTqnyqQrOZDgx2n8JTFdlHZj8ak9GOH/gIKR4/Jw6gLCnW6IJjlFyQ3xiXTK2D5exH5rLT0OUC3VdczWB+J/ZHhZeBxy7kFNEof4qf4M9hDnOSs1q
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:02:27.7642
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4715c3a8-99c2-4c96-c18a-08df4ec0a886
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MI3PEPF00008552.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB7487
 
-On 11/29/26 22:06, Jonathan Cameron wrote:
-> From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> The error is stored in err not ret so currently missleading value is
-> included in the error message.
-> 
-> Fixes: 3c9b6fd74188 ("iio: magnetometer: add Allegro MicroSystems ALS31300 3-D Linear Hall Effect driver")
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> ---
-> Not marked for stable given trivial nature of result.
-> LLM found during prep of a larger series.
-> ---
->   drivers/iio/magnetometer/als31300.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iio/magnetometer/als31300.c b/drivers/iio/magnetometer/als31300.c
-> index 2a2677428ed5..038d4d3ab827 100644
-> --- a/drivers/iio/magnetometer/als31300.c
-> +++ b/drivers/iio/magnetometer/als31300.c
-> @@ -129,7 +129,7 @@ static int als31300_get_measure(struct als31300_data *data,
->   
->   	/* Bail out on regmap_bulk_read() error */
->   	if (err) {
-> -		dev_err(data->dev, "read data failed, error %d\n", ret);
-> +		dev_err(data->dev, "read data failed, error %d\n", err);
->   		ret = err;
->   		goto out;
->   	}
-> 
+On 11/24/26 21:22, Gerard Marull-Paretas wrote:
+> The internal temperature sensor of STM32 ADCs is calibrated in the
+> factory at two temperatures, and its calibration data (TS_CAL1 and
+> TS_CAL2) is stored in a read-only area, along with the internal voltage
+> reference calibration (VREFINT_CAL). On STM32H7, the temperature sensor
+> is connected to ADC3.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Hi Gerard,
+
+Nitpicking: could rather mention this is present on stm32h7, stm32mp13 and stm32mp15.
+ADC3 connection on STM32H7 doesn't really matter talking about the calibration cells.
+
+> 
+> Only the vrefint calibration can be passed to an ADC today. Allow the
+> two temperature sensor calibration points to be passed as nvmem cells as
+> well, so the ADC the temperature sensor is connected to can convert its
+> readings.
+> 
+> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+> ---
+
+As suggested by Jonathan on the cover-letter, could add some background information, for DT maintainers.
 
 Thanks,
-Neil
+Best Regards,
+Fabrice
+
+>  .../devicetree/bindings/iio/adc/st,stm32-adc.yaml      | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+> index c4c4575d3fa9..9fe41b89982e 100644
+> --- a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+> +++ b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+> @@ -337,12 +337,22 @@ patternProperties:
+>          deprecated: true
+>  
+>        nvmem-cells:
+> +        minItems: 1
+>          items:
+>            - description: Phandle to the calibration vrefint data provided by otp
+> +          - description:
+> +              Temperature sensor calibration data at the first calibration
+> +              temperature (TS_CAL1)
+> +          - description:
+> +              Temperature sensor calibration data at the second calibration
+> +              temperature (TS_CAL2)
+>  
+>        nvmem-cell-names:
+> +        minItems: 1
+>          items:
+>            - const: vrefint
+> +          - const: ts-cal1
+> +          - const: ts-cal2
+>  
+>      patternProperties:
+>        "^channel@([0-9]|1[0-9])$":
+
