@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997634;
-	b=ZSS4XRTMBeqBR2iI7ZcQrYfSSPOpzDWqHRCbrUkg9QAlF0HvcLJhFPsXpxIM0pEZ4Vf7
-	 cztadpbmFThaKT2bmHP/qNMu0BWcj34S8ZYncYvBVIbl9I6l4QtQaI9CmUpboaIAfKs16
-	 DQ80Zt5r+P5gvVJa4uJCWz1kaDP3j7VV5cMpPZa6KP2Pc9XbTcqidNDCdfHritdYUxaaq
-	 pYXN+xO3AHW6JR7Xq+asgknDhVAWxI4/+eBHcJE8PIWwAkhUDMTp4gDlM11wbWzYX16Pk
-	 +zCb+TYddT+kJDyCfji+NY6f5It0j15imLXChwA+foR9pfr3cUpbpcBS+qZP/67qa8Q==
+	t=1795997637;
+	b=wPsIh1gkNtyya9YRp3SWFy9hu8JkeTg0b4q9EpyJP7EdsEdyw5/OdFC1QVw6P3SZGrck
+	 6f3RyWcesj0gye6EOZvwbYe6MBVfta/XIgr6yraeuU2gRk7t+/kDm1YjccMFJ2UxFyTbk
+	 EeX3Unet4F/1hh7I7m90hiE/0LstlkysyP7O1hKIgdxVMIeWLt/Z8OPL0/Y8YBrdn5bCU
+	 2yGF94jd4PjJxSar2t4TG8hIimVoI0fufEGBuEkkU6hEEkxbw7mkvEkugRlwyJ3HDquSk
+	 3w6LICUXZ3VcAdPJwbCVgJVlFEURKOqhv1++fFOZTSxNZHr1Y5ekjYcC/aeNH62FXmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997637;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XgW1kJJuL619u8zo0WcdwQecGIiqhpkWlkdtScYmzhE=;
-	b=bR8+BzLiu1ZdtcTe7OZiLN7Pahri+xm9KOFaRcqzMI0zC91U4x+3BGe+Z02o92oaBp3/
-	 F0jFZSqm6342KFcx68fyl0t3tVh3/q0g3nEIWginlALy0pMa8iyXMMgHc5o+aElF4Mpx8
-	 21ut7t8ooJ3INh8M3qswPRPGoc6n7y4d2Jx+oRobqWCdBwV8VIErIAeWdmQr3p+iWrJnL
-	 6zerp52ENCCOnT1s+xk+pjuMLoRd9pNsiSE1ggO0T/e/ygLNYeTtJrEPuSOd08o/vYaiu
-	 oIWkzrW8/7oNq1GajjBlb1vvr+8dsc1jOXP+ik433FmA7+jbxrN+AoQpVN+F6Da9pJg==
+	bh=QPcOfc/XIpV73tWtk2Kbh1wUqtDsWdfphHXFNc7eGqU=;
+	b=v0s1vGOSMmiVHXjJj3DEpDfrxsvMNTGpZhLcC/JO/qSMOAjZezf3f5GHgNGhV8hV0vWa
+	 RldTKaEHcA3yUK0PD7F2CR/jXDKhQf9t1ydqWwxiColJZeuCs1dHixVS1elEkLb8+Sfvb
+	 fWTxYiclE0r6CwGCcx9+9F+5Cnzuc3Kl62WeFiAacwv5XYxa/hl5BOnvhttBhW8xdXKJZ
+	 8J/3gLB8tYOal8HCtzTH+MnzPQl4BqO3OQ4L1SSuaX8dVCgvA6xb9TW1V40Jf703Ax8fu
+	 fDUBxvnWj7APkcrOmkqeRm6fvGBr2t1G36P6Hgs9/5X4bV3nKEg3ULkZM0X/AxQJ4iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQlK9mIS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9kbjj9j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4EE7606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 567B9606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LQlK9mIS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B161F000C1;
-	Mon, 30 Nov 2026 00:13:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9kbjj9j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75DE61F0089F;
+	Mon, 30 Nov 2026 00:13:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997634;
-	bh=XgW1kJJuL619u8zo0WcdwQecGIiqhpkWlkdtScYmzhE=;
+	s=k20260515; t=1795997637;
+	bh=QPcOfc/XIpV73tWtk2Kbh1wUqtDsWdfphHXFNc7eGqU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LQlK9mIS/y4M9hKuwdNwfyzCZ9mmD+2aAf4bDnjay4zMpzFGFqokL8HP/2Q0tXoLf
-	 l0sdtWxVOANm8TAmjxbDzsyJzLPLHH9XrecjGaHrj/KJuigQCfa4OtfMSjlDM7OzDy
-	 O/1hqi/pevVN6s/WOdlGPXJVlbMrhVZHrVQA/3CxHwKwWhN5oMdff6g5tqmwR/CoHg
-	 3JrNm6mq+k0Hrr7Faa4MulyBCnQoDw1P/omUV6M+b2S2SvRvsND72rkO685GBLUzoj
-	 wZm+9DS48kdxjKf/2sHrcUEv6PBQ52wpzM7MQwctMUuf9uaLwiZO4u808ewAp4br+7
-	 mPwGlDKf9rvsg==
+	b=R9kbjj9jZbryXBPWurIZ9CMSjuKCoCm+FXyF4G7xK21bgZ4fI6CI8FPFZ7PABsUtq
+	 rqf1NaaLBeYMZtVQ9/koYrnaYgaDG3HOsCqj5tPMrd3s7/CE8Daw6Gnpsa6yBNfuih
+	 Wf3HVuOMAmtZS2HumOYR1KtEmShPfoCdDHJjOUd2S5mqYf3BW/oAAyM37jYwG83KF0
+	 kRVk27qkUKqH4qi8FWFaWwMZ09bSLtfOn76rdOu8gpL2OfnP3KAETQfe9a4ll0O98s
+	 r8gvqAdYoMw65kpaPrfJNhS+SzfcFORKgVby7yDOp+u5mXUAeFGpsyBpFSE+OdTjyp
+	 v2mBRSba8ZO2Q==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Mon, 30 Nov 2026 00:13:30 +0000
-Subject: [PATCH 05/15] iio: adc: ad4691: use
+Date: Mon, 30 Nov 2026 00:13:31 +0000
+Subject: [PATCH 06/15] iio: proximity: vl53l0x-i2c: use
  iio_trigger_set_default_immutable()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -54,8 +54,8 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-messing-immutable3323-v1-5-f44aa3082603@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-messing-immutable3323-v1-6-f44aa3082603@oss.qualcomm.com>
 References: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
 In-Reply-To: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
 To: linux-iio@vger.kernel.org, linux@analog.com, 
@@ -71,21 +71,21 @@ To: linux-iio@vger.kernel.org, linux@analog.com,
  Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4233;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2397;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=5wd3J5LCZfBuCRKbj7QIeavTmKHFbHRcZl6qV6vrOHU=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+wXdH9n8354iSGTYbB+I/kW7Lu1p6MGRZd6
- sdw7yWRz8mJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/sBEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiKe+D/0aLsst41GqNJ5+3lR4ctOSme0wlb0o9PzVrPQPm5JaX3K
- lz6gdCINLs+dmGUnG+kV68jNo1vSIGkDAV22d6+ZrX3x6Mq795YCgEHIok1o5o92+CIqZVjfZiU
- tO3wmQvUTMqjpStOQ309wqomr03dVUSTvVXvtyCKG/7cOFHgyNyK0+/qHpdV3vLhrDViudFjbCW
- 3p1d6Fh9WSYLDCjrEvbLgGqcArL/ZxTo3NDgj2PNXGy6IlyzwRRoqFteQaxnWNHEOvF31U4UNcx
- /XPeTFqKUfkkLcWEU08dCk+cl1VDb0NCgiJWZiEf27y3fR3X7OpE4HwBzwo7aRdGeqlYLXlAoIA
- cjJxPInFOGPW6zwMasJqyGeFFBgfAnBGC9dQJEPga/JahXN7W/GHMs17/W326KHyZVPDKmlYz29
- 0VC3fZQI4gujHLg3w3CAp8t7dYPV71o7Yfc2oCWcYGMpbYobIvQqL4sXDZ3A04OnHOWQ+PmccrS
- SdvtgW03AxLyCgZZq/PzeKNQl7GXjaBxzpF92wxbUXMCWparnNjy0kDxSCmVSR+W2/2GXpZJydI
- HvuVOSUA6uGLytNn9bSFdSouZgugDKKSCMFprI8vy+3zz7jHtWWcP2W1k+DKXeZx8II7dxJaV/3
- Wtl3Mz/NybFvlAsPv4130DagReXPDthztv/k61Q==
+ bh=fMs1JlcXc6DDLSk7ZXIHZu79fQuYa4G542qrPVaVOMI=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+wSwmYGv/Qw+xTH03yqkr9QwW7ZWihJy5Rh
+ U82OU0jxuWJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/sBEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiGeTD/4jjZx9CAVUVODNfu+QRKbdP+J+6pw3rMNtDpD5Fk2gvDU
+ SBPpQ4MBUWtd4O7ExG6FjJSdOYZUK7yWXHjQZGYd4RuAaX6n2HibkmITkqyUm/iJ7YkjjeoOGuA
+ gc4ETqxlFjvWboQ+ZPkObJBrM/H05zO81A2kI2HPG+pODOmA00IiHaX1jlqYjOxDDMujJjHCugF
+ r7jcWIn9VxpT8prNZra+e1SCy2nNSdDdTRICXgwoWvLoPYEGrD1ssO/Gn3JXSfyDCMh/0YjRqU8
+ 7yp6tvsyc35Db/TPMQwLgMzQY6zK378N84X/q5fbq0XwGAqz/WqwfzQ+f6tJqp3ixFw99pXl5Ij
+ SypnukScQyl8dTRRgU3FQfaHKPCPl2HEUvD5uwzckNpgq/Su8xz+kTCkYPtYPAK26DOI+BqeLx1
+ LQM63gBBO7LeFDIcyA26LgSgwxdBH7OU9rYmzcJgJcJHt90AC9Y2IEMgPleTVvkGU1bffXpuH8S
+ cYFmRM3lRZryCkWgoUhhZ8TofRfP1Cw46N/HTz267OShz48+5wHjRcbKPZKIk2qlCV+VGFswGQI
+ ZHfS9zrQsTsJWOvePdNLKyoWsmFQLlDmk5iktmTq76UDxpm72CUqSBdMp39bPKz7A/N5VvPllmg
+ fjKcNtYC/3R0GTcoc1DBJ9XdIBlmWfrr3j1MRjA==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
@@ -96,101 +96,59 @@ to the trigger in probe(). The IIO core now takes the reference during
 iio_device_register(), so it is not leaked if probe() fails after the
 trigger is set up.
 
-In CNV burst mode without SPI offload the driver only works with its own
-trigger, driven by the DATA_READY interrupt, and used a separate
-iio_info with iio_validate_own_trigger() to enforce that. An immutable
-trigger gives the same guarantee.
+The driver only accepts its own trigger, driven by its interrupt, and
+used vl53l0x_validate_trigger() to enforce that. That callback is
+equivalent to iio_validate_own_trigger(). An immutable trigger
+gives the same guarantee, so drop the callback. Without an interrupt no
+triggered buffer is set up, so there is no current_trigger attribute and
+the callback was never reached.
 
-Dropping the trigger_validate() callback makes the two iio_info structures
-identical so drop the duplicate and move the set to where the code
-paths are shared.
-
-Potential userspace ABI impact. Previously in CNV burst mode the trigger
-could be cleared by writing an empty string, or any name that is not a
-registered trigger, to current_trigger. That now fails with -EPERM,
-as does selecting a different trigger, which previously failed with
--EINVAL. Writing the name of the current trigger still succeeds.
-Whilst unlikely it is possible some userspace relies on this tear
-down behavior.
+Potential userspace ABI impact. Previously the trigger could be cleared
+by writing an empty string, or any name that is not a registered trigger,
+to current_trigger. That now fails with -EPERM, as does selecting a
+different trigger, which previously failed with -EINVAL. Writing the name
+of the current trigger still succeeds. As the buffer cannot be enabled
+without this trigger, clearing it served no useful purpose.
+It is possible some userspace may rely on the teardown behavior even
+though that would never have worked with existing immutable triggers.
 
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- drivers/iio/adc/ad4691.c | 34 ++++++++++------------------------
- 1 file changed, 10 insertions(+), 24 deletions(-)
+ drivers/iio/proximity/vl53l0x-i2c.c | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/iio/adc/ad4691.c b/drivers/iio/adc/ad4691.c
-index f63a68a009f8..40aeec52181b 100644
---- a/drivers/iio/adc/ad4691.c
-+++ b/drivers/iio/adc/ad4691.c
-@@ -1613,23 +1613,7 @@ static irqreturn_t ad4691_trigger_handler(int irq, void *p)
- 	return IRQ_HANDLED;
+diff --git a/drivers/iio/proximity/vl53l0x-i2c.c b/drivers/iio/proximity/vl53l0x-i2c.c
+index 6c595e647d75..8019b4134ae4 100644
+--- a/drivers/iio/proximity/vl53l0x-i2c.c
++++ b/drivers/iio/proximity/vl53l0x-i2c.c
+@@ -237,16 +237,8 @@ static int vl53l0x_read_raw(struct iio_dev *indio_dev,
+ 	}
  }
  
--/*
-- * CNV burst mode: only allow our own trigger (driven by DATA_READY IRQ).
-- * Manual mode: external triggers (e.g. iio-trig-hrtimer) must be allowed
-- * because manual mode has no DATA_READY IRQ to fire the internal trigger.
-- * iio_trigger_ops.validate_device = iio_trigger_validate_own_device is
-- * correct in both modes — it prevents other devices from hijacking our
-- * internal trigger; the distinction here is only for iio_info.validate_trigger.
-- */
--static const struct iio_info ad4691_cnv_burst_info = {
--	.read_raw = ad4691_read_raw,
--	.write_raw = ad4691_write_raw,
--	.read_avail = ad4691_read_avail,
--	.debugfs_reg_access = ad4691_reg_access,
--	.validate_trigger = iio_validate_own_trigger,
--};
+-static int vl53l0x_validate_trigger(struct iio_dev *indio_dev, struct iio_trigger *trig)
+-{
+-	struct vl53l0x_data *data = iio_priv(indio_dev);
 -
--static const struct iio_info ad4691_manual_info = {
-+static const struct iio_info ad4691_info = {
- 	.read_raw = ad4691_read_raw,
- 	.write_raw = ad4691_write_raw,
- 	.read_avail = ad4691_read_avail,
-@@ -1841,7 +1825,6 @@ static int ad4691_setup_triggered_buffer(struct iio_dev *indio_dev,
- 	else
- 		indio_dev->channels = st->info->sw_info->channels;
- 	indio_dev->num_channels = st->info->sw_info->num_channels;
--	indio_dev->info = st->manual_mode ? &ad4691_manual_info : &ad4691_cnv_burst_info;
+-	return data->trig == trig ? 0 : -EINVAL;
+-}
+-
+ static const struct iio_info vl53l0x_info = {
+ 	.read_raw = vl53l0x_read_raw,
+-	.validate_trigger = vl53l0x_validate_trigger,
+ };
  
- 	/*
- 	 * Manual mode relies on an external trigger (e.g. iio-trig-hrtimer);
-@@ -1870,7 +1853,14 @@ static int ad4691_setup_triggered_buffer(struct iio_dev *indio_dev,
- 	if (ret)
- 		return dev_err_probe(dev, ret, "IIO trigger register failed\n");
+ static void vl53l0x_power_off(void *_data)
+@@ -374,7 +366,9 @@ static int vl53l0x_probe(struct i2c_client *client)
+ 		if (ret)
+ 			return ret;
  
--	indio_dev->trig = iio_trigger_get(trig);
-+	/*
-+	 * CNV burst mode only works with this trigger, driven by the
-+	 * DATA_READY IRQ, so make it immutable. Manual mode instead relies on
-+	 * an external trigger (e.g. iio-trig-hrtimer).
-+	 */
-+	ret = iio_trigger_set_default_immutable(indio_dev, trig);
-+	if (ret)
-+		return ret;
+-		indio_dev->trig = iio_trigger_get(data->trig);
++		ret = iio_trigger_set_default_immutable(indio_dev, data->trig);
++		if (ret)
++			return ret;
  
- 	/*
- 	 * The GP pin named in interrupt-names asserts at end-of-conversion.
-@@ -1935,11 +1925,6 @@ static int ad4691_setup_offload(struct iio_dev *indio_dev,
- 	else
- 		indio_dev->channels = st->info->offload_info->channels;
- 	indio_dev->num_channels = st->info->offload_info->num_channels;
--	/*
--	 * Offload path uses DMA directly; no IIO trigger is involved, so
--	 * external triggers are not restricted (no validate_trigger).
--	 */
--	indio_dev->info = &ad4691_manual_info;
- 
- 	if (st->manual_mode) {
- 		st->offload_trigger =
-@@ -2038,6 +2023,7 @@ static int ad4691_probe(struct spi_device *spi)
- 		return dev_err_probe(dev, ret, "Failed to get SPI offload\n");
- 
- 	indio_dev->name = st->info->name;
-+	indio_dev->info = &ad4691_info;
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 
- 	if (spi_offload)
+ 		ret = vl53l0x_configure_irq(client, indio_dev);
+ 		if (ret)
 
 -- 
 2.56.1
