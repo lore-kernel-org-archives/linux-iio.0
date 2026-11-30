@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796020222;
-	b=M10FUme3bB0pXJnTuR/aLRjSUrNiHeisQq7dL07SkYNCdo3jLUlaKasGjFU9WVVysN18
-	 +aQxMrL0hmR4f0NDGSC9C/EkBalQ+mSjGYfgqw5RlBxk5tTg0nF+MJ5lyDpEN78jekjN0
-	 wxibHtXlKZcZ5d3SEKJxMTUmh8UprfPKuSbYSQ5jXb9rtGX0a7GP/rbZtii2pmgB2lJxR
-	 8QuiQc4qviVhX2cqmViVQ6+RuwPzXOWM+K+4k/MH4BpS2VfozTDOGVEVFynIWwwjOe75y
-	 Jd1yckr+V2UI6VmKQq0odKpdm0pB3J0ZWZ/yQ0T+XFAP64OctwlpUVX1/zVUh0pqnMw==
+	b=mnJ25bSAoNep85Pr7nADjoL3r3L4mKgOjO9xJkxjpkHXWOuVPIEXFMd5UnoYqDx+797x
+	 BDklZS/zXVkEp630eWUU1X0LygiwdYmHsq6W1/9vmbKeu206/BNhnhjdBg0Aka+MhMvlL
+	 SZvABdQ5nmR08VIX3NZf4IB1FGjNqpTuWsVNKi8mBdh8YsxbWiukwWdyCWSy9GnGYF3f0
+	 MdjdLGtLkpOvOeiURaHeMwSOgn40MtMBYsWOPpSKub2F+Ln7pCeihTM+umiQv/faW77Na
+	 FWA9wb5b3FH39R5Sdx/mbwkB8TW9UAWNDRJ3GxgUcopNVL9XGRr8iBQt3yCt5mD0KfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796020222;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J2/mfSeW3q13qkqjGywdc6iE4W8NA0OSm/xvIGk3UWA=;
-	b=Z1p8FXVCHKw7tqCatbU4gzRuiEbAzP6LqgfYjNEM3BW0gQMj8Bk1lVsyy/m6QQ76FkZv
-	 kpu3h/6rwnmF1qo/q9J5JbxfkPHVVJnuI2doSJQjLXX8CcDCgh14X/on9z1mjpMXN9xDr
-	 omGgxis9ZfFVImHDgASwlRAv2xWyVaUKbmYN7wrymSVeKI1B7ptxtE5hS4xBheIA02Lqp
-	 vh4xgc9daPSHwRGeqgmm7Pnw+vOPYe/bX6zNkkbG2lv3UupELsJEp16SmuFHVfJhZb72a
-	 jwKy9/E0sgxIyWuht6RusU/Rvqm+dBblJ7//4SiqUuH//lGX1slDvVcgbqLiZ9VRLuQ==
+	bh=a5sKD4cGP+iK6LzAiFhTKyDUFcfDIQ+kNL4niW/Q0fE=;
+	b=XzrELkbkU3x0U4NPSvolLSfFuEEka3rC64MgxKpyf6dPiJgt5rjaxehZVvw4oGb+jJOK
+	 JvneMPDL2DQw+/88SI7mcLP3qzWsNyv+AndLMhbRg2TQMc3luNmDoE+5XL7j7ovfqpwz4
+	 Bmll4y57F8WLvRWf9yWkFsPvLaZsI3YuF1a6ZlDs2LNzq2MrT/YF8nHI2ryliyxq0/N84
+	 5UcpKJFqGfra8jlzKQAevlQMPlIbyjR2fULmXBpKUuTELnoVs9HY3h6gLME4iGKJh5U9/
+	 4W55IcWqNafD8RKRot1Tomsu6DIxy00q+mPOtwdHCc3PfpVQfLtIE6Z6tNlogB5Xa8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Au+KCq0L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2V2L57m;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4238606A6AA
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 06:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95808606A69D
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 06:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Au+KCq0L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2V2L57m
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796020221;
-	b=NxIrnJVhKgNdWC7K49zbkd5SmTB3ln700mqygZn9jLYiHVcADhTs/ZPHK2/3KF69aekE
-	 tdF7qzYxopXxZqynO+te7wQd6ebTrv34cOwANliAD16mKpIersgVwAJxsSwx27DWCn8E8
-	 sCSpQOOPYmmeT8Bb98lzqUaqkl8VX7RQXS8u2Yzz4E/68JvsJ9NNNSNDrezB/Uoy6Gcyn
-	 0K9MYQEmKNkD5VFXwxTNpVQfQW870H1MFCEYeJuIs9hyFiBLrOU16TmrHZgcs/PQT7BDG
-	 9RcTTT1MZDbSeaumNAqwyQqLYNwYetGXRKRZ93QgGRiSgiIF+4nyH/SmE/NOKGlbruA==
+	t=1796020222;
+	b=X6vXR/J+zC01LCDyBBaKpzPdj2dojXVGgvIcCNT41dlTX3kgzfEv6wgSQ7vepEj/8VIQ
+	 C4h3P3xcNu0WaKylWuKoqM8mu1JZO6PvTjME1E4ScQ0rvW3bLdDP5oM2MA9lgS/1HXDDc
+	 PrpEa7p3xyYObZ4wjSIrdWeko9s2dNeai/vGSVFg9UI2WVQ7ym/JJKS0ZYa8ZGupulFNQ
+	 wLlXIIvgEx/Ne0bZnrEsUm7yGr1obhSN7EQyA8E7KMlO08XVh4vJDvN9V1DfcFqJcg9B4
+	 z3Nxbf5QpcJpGbfk+P4skad/GlKmlSEhZg1DdfOx8pLY69Zh6fQX6oxJBahZAZXslJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796020221;
+	c=relaxed/relaxed; t=1796020222;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J2/mfSeW3q13qkqjGywdc6iE4W8NA0OSm/xvIGk3UWA=;
-	b=cLSbpva5xBYWE1zxATvVhPcMQJprb/I+gKR9PD4CdP/loajacRadXrxR7jliAxRuWZ2l
-	 4sYmSUzx560hLjuszisJHTixYApj84z4nK2kZdVnIDSj4CQ8Pa2RHFCMwIdP0yvGO6vXl
-	 wEp7P5mesP6yo2xO8xMCEjKb19e7pKYCOT/ykoPaWLD4SCQWa1+m9IwBOlfKidDvnqutc
-	 o0o59CFO7UbwbatxytTNjgN4L1MngU1QBrvqUGfgQs4tZVYGXZ9wH1HCdM87p8CgghGPd
-	 a4fMqSjd6iy99CoBmODO0bajyqHw+SaTNE17/72aO2S1zMsng9W39QIFagDoxbuKh4w==
+	bh=a5sKD4cGP+iK6LzAiFhTKyDUFcfDIQ+kNL4niW/Q0fE=;
+	b=cfRa60q0C/kZP+wyZIc/FTIcuEaAFbBGXt6GjydNo5l+BtUmEYDS5PLDsKd11JcPdTT6
+	 ItEmCUwQRMlakMjtLCM8j+6v7GyWpjSZ0ed6aCigLGuKy2XvkCJMhwSroHHljF7UAXsWA
+	 dU5HNgTE5NHyEUuvJeRCkQkbbHknlvmFNrWkfFhnQ2ThDVcsdDJOILq2cYqTA4s44Psjl
+	 CMuyTE1Q4koBgTBLepOfXnKhAZb1b/34vV8r+Sjg6OUNZ2obd/2RLy8ELveCbq5l2dFUp
+	 sRNRHfJUVLz7MK3xUGTyRd59YheMDXOIwrRtxf3rc7lBY7p+fMybs5AL16F9Ikb9V6A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF19B1F008A0;
-	Mon, 30 Nov 2026 06:30:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 072991F0093B;
+	Mon, 30 Nov 2026 06:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796020221;
-	bh=J2/mfSeW3q13qkqjGywdc6iE4W8NA0OSm/xvIGk3UWA=;
+	s=k20260515; t=1796020222;
+	bh=a5sKD4cGP+iK6LzAiFhTKyDUFcfDIQ+kNL4niW/Q0fE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Au+KCq0Lm3vR54xsajz2HnGJLHYiyFcDNOUGdRejXXGqqqyFayDV9UtrTcS+60y4u
-	 rYu98GHTjgcRAVOJm7c/H5A0QwXN2IPHvkalWKOt7AYbh94c7U1rF6u/VvY5SxSjRp
-	 vh6JCD1h7Sw/mtcxqLe4+bjvIRmU7Zvi/CJu399FfXyJh8W5h+vsJtd9CG8rG118h1
-	 ohZ0cy0b229KIqca2Y7RTvWn3nL7b0o29UcTIk6VNCPDRh3SkQ8y1UpY22UheJ2g7X
-	 +kdjZlVzPXSVdLze8eLh0eFMM5bv7byZdYuKEK0P/8Wga9ichI6uBePtURuVK0XoWo
-	 e/14UUgMc42vQ==
+	b=U2V2L57mprZJ6kneNlyunqjM+3k18v3Co3yMb1tq8YegOZNU//8It1Ia+hVS9sgbG
+	 hxKnX7HV/R8OeEAIB5BikW3rqMhWpzf5L6XcjZFlF8mweqMLe3GVn+bv4HGaFZvUz4
+	 r+VsfKHp2WcgyZ90I4t7X9AU+aIuAuJfDNZGOHETFH51tFkPtkq89wDd79AWs9r1kR
+	 Xey4KAvdD+zwbRyHWlKT31JYCvapkiJBCJ0lHMFrsonDWHwLp+isGdeu1buaL2GyTM
+	 khcr8XOkkqnh5oS76byzsySn/J9ofjY+3Q3Mzm4VUFyzKB4fQPSg0p5J3xZDPOt53K
+	 HHLXjQX7gDrZA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BC504E71A;
-	Mon, 30 Nov 2026 06:29:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 655EA4E72E;
+	Mon, 30 Nov 2026 06:29:57 +0000 (UTC)
 From: He Xin via B4 Relay <devnull+hexin.hexin.host@kernel.org>
-Date: Mon, 30 Nov 2026 14:29:41 +0800
-Subject: [PATCH v2 12/18] iio: accel: dmard09: support mount matrix
+Date: Mon, 30 Nov 2026 14:29:46 +0800
+Subject: [PATCH v2 17/18] iio: accel: sca3300: support mount matrix
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-work-v2-12-9eccecc71702@hexin.host>
+Message-Id: <20261130-work-v2-17-9eccecc71702@hexin.host>
 References: <20261130-work-v2-0-9eccecc71702@hexin.host>
 In-Reply-To: <20261130-work-v2-0-9eccecc71702@hexin.host>
 To: linux-iio@vger.kernel.org, 
@@ -99,11 +99,11 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
  Andy Shevchenko <andy@kernel.org>, linux@analog.com, 
  He Xin <hexin@hexin.host>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796020192; l=1795;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796020192; l=2377;
  i=hexin@hexin.host; s=20261130; h=from:subject:message-id;
- bh=hJIeuJTti2YLRvvGPI6QH8nDocXEVNMzIQOPAU8R4cU=;
- b=MHDrqS2WYFo1npu21uISIIC44jIpPL9O7Imh90N8ktoiDTyYHBbivRQFRMtG/EmG+rkqESxnf
- bcalzARfE14AFzQAuDTptliKLgs1Kp0zZCCubSHt6DaCUbzxfJf9ooD
+ bh=8LRmt4gfdWD/+MXhxzM+lZBOElv/mVNDfNoxCjNKgBg=;
+ b=1rBLvDQ+7a8/JWvaC3g4y2k3HJ8a+nVpv0/BswFyWTe+oYaggaGRguqjB3+vAHcZgVzzQGNJi
+ +XA5A89AIZuBZUEen9itdmGlQ1JNi+dsbuoPL4cx6+7GjeFGcELHeFf
 X-Developer-Key: i=hexin@hexin.host; a=ed25519;
  pk=XShmjlZrsbSLtSY1GT4Ptl+4KQ/QVjE9VGdvbN87rFk=
 X-Endpoint-Received: by B4 Relay for hexin@hexin.host/20261130 with
@@ -124,52 +124,71 @@ IIO_MOUNT_MATRIX(), as several other accelerometer drivers already do.
 
 Signed-off-by: He Xin <hexin@hexin.host>
 ---
- drivers/iio/accel/dmard09.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/iio/accel/sca3300.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/iio/accel/dmard09.c b/drivers/iio/accel/dmard09.c
-index 6f0497ab61..7990072b13 100644
---- a/drivers/iio/accel/dmard09.c
-+++ b/drivers/iio/accel/dmard09.c
-@@ -30,10 +30,26 @@
- 
- struct dmard09_data {
- 	struct i2c_client *client;
-+	struct iio_mount_matrix orientation;
-+};
-+
-+static const struct iio_mount_matrix *
-+dmard09_get_mount_matrix(const struct iio_dev *indio_dev,
-+			 const struct iio_chan_spec *chan)
-+{
-+	struct dmard09_data *data = iio_priv(indio_dev);
-+
-+	return &data->orientation;
-+}
-+
-+static const struct iio_chan_spec_ext_info dmard09_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, dmard09_get_mount_matrix),
-+	{ }
+diff --git a/drivers/iio/accel/sca3300.c b/drivers/iio/accel/sca3300.c
+index 67582cc341..2b4d0df48e 100644
+--- a/drivers/iio/accel/sca3300.c
++++ b/drivers/iio/accel/sca3300.c
+@@ -56,8 +56,18 @@ enum sca3300_scan_indexes {
+ 	SCA3300_SCAN_MAX
  };
  
- #define DMARD09_CHANNEL(_axis, offset) {			\
- 	.type = IIO_ACCEL,					\
-+	.ext_info = dmard09_ext_info,				\
- 	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),		\
- 	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),	\
- 	.modified = 1,						\
-@@ -106,6 +122,11 @@ static int dmard09_probe(struct i2c_client *client)
++static const struct iio_mount_matrix *
++sca3300_get_mount_matrix(const struct iio_dev *indio_dev,
++			 const struct iio_chan_spec *chan);
++
++static const struct iio_chan_spec_ext_info sca3300_ext_info[] = {
++	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, sca3300_get_mount_matrix),
++	{ }
++};
++
+ #define SCA3300_ACCEL_CHANNEL(index, reg, axis) {			\
+ 	.type = IIO_ACCEL,						\
++	.ext_info = sca3300_ext_info,					\
+ 	.address = reg,							\
+ 	.modified = 1,							\
+ 	.channel2 = IIO_MOD_##axis,					\
+@@ -184,15 +194,26 @@ struct sca3300_chip_info {
+  * @chip: Sensor chip specific information
+  * @txbuf: Transmit buffer
+  * @rxbuf: Receive buffer
++ * @orientation: mount matrix describing the sensor mounting orientation
+  */
+ struct sca3300_data {
+ 	struct spi_device *spi;
+ 	struct mutex lock;
+ 	const struct sca3300_chip_info *chip;
++	struct iio_mount_matrix orientation;
+ 	u8 txbuf[4] __aligned(IIO_DMA_MINALIGN);
+ 	u8 rxbuf[4];
+ };
+ 
++static const struct iio_mount_matrix *
++sca3300_get_mount_matrix(const struct iio_dev *indio_dev,
++			 const struct iio_chan_spec *chan)
++{
++	struct sca3300_data *sca_data = iio_priv(indio_dev);
++
++	return &sca_data->orientation;
++}
++
+ static const struct sca3300_chip_info sca3300_chip_tbl[] = {
+ 	{
+ 		.name = "sca3300",
+@@ -619,6 +640,11 @@ static int sca3300_probe(struct spi_device *spi)
  		return -ENOMEM;
  
- 	data = iio_priv(indio_dev);
+ 	sca_data = iio_priv(indio_dev);
 +
-+	ret = iio_read_mount_matrix(&client->dev, &data->orientation);
++	ret = iio_read_mount_matrix(&spi->dev, &sca_data->orientation);
 +	if (ret)
 +		return ret;
 +
- 	data->client = client;
+ 	mutex_init(&sca_data->lock);
+ 	sca_data->spi = spi;
  
- 	ret = i2c_smbus_read_byte_data(data->client, DMARD09_REG_CHIPID);
 
 -- 
 2.53.0
