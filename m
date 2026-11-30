@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796020207;
-	b=mUwD0kOUWrrOEOn3IbE6nSSZqCHZLQfWYD+zsv0W9JDkN5cs0etHSvo2p7U6Am9L2+mb
-	 MoDhP7krG2tcgMBSXB5nbIDpZ2ZWJ0a2y389VCJ3+Iz+6k1IjueRPzn173zX9hy7DlxRq
-	 aYZQqBkdLOvw800yKpzDQg3iWIfqTKS18/MR3mTXPb6GJ7CB2UItL3jDBVfI1PcJ04zV8
-	 ArB3hY9UOleOYDg/asQXfGwWb09k3wV+NJFbENA8hiVmi11/Cc4VipchSXNiWFNBm7W1c
-	 QWc1HqhIPMy1hcfTsIhoCb+nKPygnWKIEmUnRKeX3hUH6h5YzBCvo9Kai9a2IrPI7iw==
+	t=1796020209;
+	b=qefDBEccvPBTOkE4Mv0RrPaqIM/iiW7t8X0r4wNpWffwtlm5VhatHP0g35mJpRZNwVjk
+	 RjwllYF5P2u5/5PNq3rDWPJmNVxdK3VzgY/JxhcsLgM43ZgDkBm9OR9X5Vq2j/ysTm0hr
+	 2LnJnwd7jPJGU9HC0AqWijPRzHYZ1DqUO9Px4U5zBjkUvuwNezYfBwpdNMWLLQlAOrg6z
+	 TMrZA8Q5j3RjFJa1E1mMOMmvZGjQ0stiZA1AHmahNrYA+dRaI8ee4FF5okarh3k4BBRYR
+	 BmDZTtTycFPxzmqRKewyn9GqJNKu4E3q8RM5kGSqC8UlfzgyTpr1hh1EWQ5JbmvQmqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020209;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PkbSoSltQMz038bPSsgnxDlkZZ1rJcfLm5ssO8VHEIw=;
-	b=SWR9FwR/AkRp2Dfrvyc9TtQkbzeR7LWchRVS1Xu2q0X7G14M+sNXxrbqvoSDZqtlVF/x
-	 GYM3y/g2Okb9iHULEud31jvp/nCXp8bOtQFKgYOWyEGGQ+LqscpbHVYckvxCRbbB+9O8a
-	 EoU5PQo2wkOrI68NMPfnBjYETo8NPhLIbhilisBmGLreA0qtpZu8TSqsYBp/uvwnh/CGx
-	 Wux3ugnXXsiAKitfE9PWEeWvFglI2SjA0QVvoNVVozrMU34YGLoUVTkl6idqU8+FIeRfX
-	 ZBOM5ecyhlJsjOdzizL/tPawqCCRPd+vv2oWLLz/E7MEOPT2WrQzduZkn1xrT3It/Yg==
+	bh=EJUA+4DN2YyYmP9apYiXWyMBUu9jJtNPibfJbSUfZPo=;
+	b=X9gNMAORRSWVm/hsTHysYhPQ2PW3pV8+eEG8gEDJSgZMWzQSC0xKDbtMxu8dEaVbai7V
+	 qTFZ/Fclomrj4+L8fX5XrHqD3GPPfGHAOW6IgtqsvUCmyIyTcY+F3owXKGWVINTFnkmkv
+	 MytkNQdcFKmzIPsEsjypl5K2q/Kxct3R4B9iVM7rAfO8GBGFYCyVglXHTZa95m+6pcOCM
+	 zgBbRopQLKSLh0jhecmY1U4jCWcrMaGcDf4Tp1GSwcE91htFaRE8WIa4GZgsQn/wXeVht
+	 U3parmlG14WtIa97U+0gnube/+lT4Wsb19/g5+zRSlSTMq0099qSPsvWPB8mdrWyqXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWfDZvSt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWhzSI3k;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBFC606A33E
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 06:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881B2606A32E
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 06:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWfDZvSt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWhzSI3k
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796020205;
-	b=k4r9toau2ZJGpNz5TYUfUc++6+i4O2DIAQGatFeiCQnUl2MF6009IAEN8XCV9pVvRc6Y
-	 bCTTeAMgs5ATzzPBM1lWObUkKMZWHjy4Qy/XCfR1NnpA+ELwspO49MVKToFuVbcxNaAoB
-	 dFprcILB5qrLNSsGignP+0W0njmNp2EVYOKcADsV+qFc7u4jHdk7aMd79HyyAtbPYZxVI
-	 gPplPLrBr5xw0bsjLm+VFLVfVBN7ntKrlrbL11jfdE1HHRYS8EbkEkByCPtmvVBBkoCuJ
-	 evSk6PtR9wW/PSWn61bRs2OZxaokvicdSZd5ntpr24b+Y9bfoLTibqpH0GBO8D8Hg1A==
+	t=1796020209;
+	b=F6X5UECPvtGstERFabEonGWsEjtBfqG11yUnIjJwXHraCduWVq0F4RTauaEyBiGXKF2f
+	 JQJqznJXsmCm1PuHzp87VYHCy2uyhKADBE2nthw/788fEYvnWN8kqpqNE71AxjfTG9cZS
+	 t6J3+6pXYKePZ8vxXUc5DNjKbYSB5ICuBbM1FrU4ZjgygHStdOF+UWgl4TXcI1jqVWRAU
+	 pctSMmwhBsUmBDSVQT7cHGppnKnCTB6KA9ZeI0FTi83jySwq0lyQpiSuKtYnGIh1IfnV/
+	 eg8SPIcIjs7R6m2XpwMVzeCeWWBcNP6+bhdyrZ6XCkABUWgeRDrHN4Hl5BG9uIk1emQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796020205;
+	c=relaxed/relaxed; t=1796020209;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PkbSoSltQMz038bPSsgnxDlkZZ1rJcfLm5ssO8VHEIw=;
-	b=uyY1pj7zldlX7ZtKG2oSbPGpF0L+2ZfGmpE5JH2l6FAOu9Y8QcRDXQpVQsjX0dDom4Id
-	 1XMUIGrpPsIMzUbJ3J3FJwmyh0s1pBM1hY5W+4EnIwW6LIFg1ISffyDEI+fftHxe79emp
-	 OtoOXVNXaR3aHnypt5aLuGbwE9dcVPnY4qkN9mfd97NrwPpjUs4wNq4WZ/lyjrsYvm/WD
-	 WnI3eAlhh3obsfKzkU6m4ppSP0teH9WxNAsL3Jkjqxob/M5+seF/FkuqZsB9FBdDLKsen
-	 bmj3cVKqQZ/Bb7Q23kd17sXIwbCcsijKt3g7J3E2/DvJqQQtRfaygbs1yP8sGc5oCWQ==
+	bh=EJUA+4DN2YyYmP9apYiXWyMBUu9jJtNPibfJbSUfZPo=;
+	b=zPi+VgJ6sFG6cAhu9a8mTfJbEDhauVTAHr8zq/jHzyKhMoK6dDcIffu9PKBnfH4sO66S
+	 xd/LGmW786hQ/zZb0dJSNG7MVbndEdYlR1beacjfh3fW47W9HyBRucw5dMCvVkbQLM3z9
+	 iXtp/+Y3AUn8iEEFJQCmopVfWm+rSLtR/pHt05WSebUwwKhdpldJnP/Eq77brJw9cpLIi
+	 S3KcJOV8jWj4HXld6jGzoPdJOrLfv0+xc3Fn7R2/cLKM+oRLL/5L2yGtwoKWP5y6XhBsy
+	 2ghuIzqyBXtiBt2LyuTnwr3hNDxFCPnYXBPnjlSZOBcrBZilJ5mbybRMRqwyhv1g1+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8CF091F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id AE4D11F000C1;
 	Mon, 30 Nov 2026 06:29:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796020205;
-	bh=PkbSoSltQMz038bPSsgnxDlkZZ1rJcfLm5ssO8VHEIw=;
+	s=k20260515; t=1796020209;
+	bh=EJUA+4DN2YyYmP9apYiXWyMBUu9jJtNPibfJbSUfZPo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aWfDZvStYWzDI+6zOYt/KeLdiEESREPkqrKRpGs7KZsT2GUP1/3xFYxu7k8pINCMU
-	 pQFTM0x5FRNFSfZK8vZBry4LmhhlDQV0VsuRV4PTAARGaq+KDNl8YZ3hUW4UshaYFJ
-	 mZlKbUxcoCe4BRttfT3JVVdRBXEnVI/NVCqQJQMwrnzOKwuUCzAxSsuxUl+I2u0U9I
-	 RIVSJRGtSId5cg4Dcl+jnCKR/YgrBbDYVLDD3P/mvuwIIIvGmqEFbLTC2URwfKLtfC
-	 +EVhLrFGTACrkte+0zQ4M4HKcygdPTkfk1Rrmx2S+f34AMVutpQUn8jQSaKjhD4AN2
-	 b68Oy5Cgcx+vA==
+	b=jWhzSI3kbb3NNVVo1uwI4pFCvhj9FtkFdHgJtBAGdGHGNRGbVm4dJYuiKXW1P/lg6
+	 44mJVH/FLKpYUzgh9Vf6pJoxKw5OT3i9vtgo67pC5h68nkjC1lOLgk1Gw4E6WB3wkp
+	 mIo2vneiU/P8m5Ytvhw2nUo9LQOx0kjccuDx6VQfhgsphySHPaDhXmz3+KHC583cB/
+	 eQnzMBWHb8nUR+659Zd59uRxHCYViRPd47Znnl+RvKBtlzNs52tabA9RuqWHwrM85R
+	 iXedmtDCzrtRB5Aq8qvOkzkIb7N357JcOd8XRmmx+XM/7BLL37POFIYYQcp5XP+PHl
+	 6+tZkHfN3Kh/A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 143DB4E6F2;
+	by lkml.kernel.org (Postfix) with ESMTP id 370FF4E6F6;
 	Mon, 30 Nov 2026 06:29:55 +0000 (UTC)
 From: He Xin via B4 Relay <devnull+hexin.hexin.host@kernel.org>
-Date: Mon, 30 Nov 2026 14:29:31 +0800
-Subject: [PATCH v2 02/18] iio: accel: adxl345_core: support mount matrix
+Date: Mon, 30 Nov 2026 14:29:32 +0800
+Subject: [PATCH v2 03/18] iio: accel: adxl355_core: support mount matrix
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-work-v2-2-9eccecc71702@hexin.host>
+Message-Id: <20261130-work-v2-3-9eccecc71702@hexin.host>
 References: <20261130-work-v2-0-9eccecc71702@hexin.host>
 In-Reply-To: <20261130-work-v2-0-9eccecc71702@hexin.host>
 To: linux-iio@vger.kernel.org, 
@@ -99,11 +99,11 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
  Andy Shevchenko <andy@kernel.org>, linux@analog.com, 
  He Xin <hexin@hexin.host>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796020192; l=1983;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796020192; l=2007;
  i=hexin@hexin.host; s=20261130; h=from:subject:message-id;
- bh=vcTY1vlFzuv2SoiK0vM4PDoEL2iTZjUx/nyTNgT40dc=;
- b=OfFW9s4CRbjvx1sXZ2JZqOJ5J9NXNYPzzPrCkvAFz0QSeykQncI6KAVS4MN6H+R0miKrgGE4Z
- eHvQjh6Kw7oB2DlOOvg4si2wGPlpJSD3/KGPS/0acOD0mGCBo+6shyZ
+ bh=8TaDVBfbNRSE/rKMN1tFiJicac5kHWB86Vxvp4Jrd/U=;
+ b=X9/VjkRiIJI/9TlC6wPY5FZ4H7O0xbPRhGOpnZzdmxTtOW/JlUO3tDmnri/RxRdVG/lr9sIud
+ GDIdjmObJlrBVA9aIhpsaM0p5xUIz4fAMNHZTnAlDjZHsRe5GxjjEFr
 X-Developer-Key: i=hexin@hexin.host; a=ed25519;
  pk=XShmjlZrsbSLtSY1GT4Ptl+4KQ/QVjE9VGdvbN87rFk=
 X-Endpoint-Received: by B4 Relay for hexin@hexin.host/20261130 with
@@ -124,57 +124,57 @@ IIO_MOUNT_MATRIX(), as several other accelerometer drivers already do.
 
 Signed-off-by: He Xin <hexin@hexin.host>
 ---
- drivers/iio/accel/adxl345_core.c | 21 +++++++++++++++++++++
+ drivers/iio/accel/adxl355_core.c | 21 +++++++++++++++++++++
  1 file changed, 21 insertions(+)
 
-diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
-index 6c9080d88c..44816b48f6 100644
---- a/drivers/iio/accel/adxl345_core.c
-+++ b/drivers/iio/accel/adxl345_core.c
-@@ -203,6 +203,7 @@ struct adxl345_state {
- 	u32 tap_latent_us;
- 	u32 tap_window_us;
- 
+diff --git a/drivers/iio/accel/adxl355_core.c b/drivers/iio/accel/adxl355_core.c
+index 080c9f6f9a..1e66238222 100644
+--- a/drivers/iio/accel/adxl355_core.c
++++ b/drivers/iio/accel/adxl355_core.c
+@@ -228,6 +228,7 @@ struct adxl355_data {
+ 	int calibbias[3];
+ 	int adxl355_hpf_3db_table[7][2];
+ 	struct iio_trigger *dready_trig;
 +	struct iio_mount_matrix orientation;
- 	__le16 fifo_buf[ADXL345_DIRS * ADXL345_FIFO_SIZE + 1] __aligned(IIO_DMA_MINALIGN);
- };
- 
-@@ -248,8 +249,23 @@ static const struct iio_event_spec adxl345_events[] = {
- 	},
- };
+ 	union {
+ 		u8 transf_buf[3];
+ 		struct {
+@@ -707,8 +708,23 @@ static irqreturn_t adxl355_trigger_handler(int irq, void *p)
+ 	return IRQ_HANDLED;
+ }
  
 +static const struct iio_mount_matrix *
-+adxl345_core_get_mount_matrix(const struct iio_dev *indio_dev,
++adxl355_core_get_mount_matrix(const struct iio_dev *indio_dev,
 +			      const struct iio_chan_spec *chan)
 +{
-+	struct adxl345_state *st = iio_priv(indio_dev);
++	struct adxl355_data *data = iio_priv(indio_dev);
 +
-+	return &st->orientation;
++	return &data->orientation;
 +}
 +
-+static const struct iio_chan_spec_ext_info adxl345_core_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, adxl345_core_get_mount_matrix),
++static const struct iio_chan_spec_ext_info adxl355_core_ext_info[] = {
++	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, adxl355_core_get_mount_matrix),
 +	{ }
 +};
 +
- #define ADXL345_CHANNEL(index, reg, axis) {					\
+ #define ADXL355_ACCEL_CHANNEL(index, reg, axis) {			\
  	.type = IIO_ACCEL,						\
-+	.ext_info = adxl345_core_ext_info,				\
++	.ext_info = adxl355_core_ext_info,				\
+ 	.address = reg,							\
  	.modified = 1,							\
  	.channel2 = IIO_MOD_##axis,					\
- 	.address = (reg),						\
-@@ -1902,6 +1918,11 @@ int adxl345_core_probe(struct device *dev, struct regmap *regmap,
+@@ -792,6 +808,11 @@ int adxl355_core_probe(struct device *dev, struct regmap *regmap,
  		return -ENOMEM;
  
- 	st = iio_priv(indio_dev);
+ 	data = iio_priv(indio_dev);
 +
-+	ret = iio_read_mount_matrix(dev, &st->orientation);
++	ret = iio_read_mount_matrix(dev, &data->orientation);
 +	if (ret)
 +		return ret;
 +
- 	st->regmap = regmap;
- 	st->info = device_get_match_data(dev);
- 	if (!st->info)
+ 	data->regmap = regmap;
+ 	data->dev = dev;
+ 	data->op_mode = ADXL355_STANDBY;
 
 -- 
 2.53.0
