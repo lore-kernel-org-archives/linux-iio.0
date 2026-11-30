@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997643;
-	b=yDtOdxg+DJWLcO7fHFGEXEnv+hG/1RmK0YT5POfKpdXyu/gxy7f1gPUFUAH/QNpZHVSq
-	 JNcH5Ntsbo8G79nZoB6QH0ObbgZyy9D1h6iHsGCnAHFjWL+v5Xl8pRPz09nq8Rh9LD1vH
-	 suxpVJvysJmm2WDpXdnNBRIwOi9jkJb0SZEvIkEh3RpuDZDjEFbnpWsnONNmcRgCIZB1X
-	 tWE6SFK4IJdNk9hT/Rt8X/rTPwZjJPYp8r+aPKpuPCgoyBlxjTQ0EcM59TAzcGn6JtBkg
-	 maoI3Bx68MaQ96oVBtsQJ+jJcFzoRjNT692SjsyBLMwIaM+RTHRRef1VTpJVJGodO1Q==
+	t=1795997645;
+	b=T6/kW4HKykeUJZhLBWLw/AjLlNSVdgQ/970cpCa+ML8Cdt8ooAIMRoRDfy0US3gEmnOU
+	 rK6eQvEo8xsJ/uSdw4ZrPP+1mIEG9JCXebYFwgEhCj+uzWoFbpHx4GFAoCeg1j9nbQWud
+	 oRzRWijNimiu99P+KzNOeatyfi2VnxazOWZme0bz+RU8oaJ1PTGjqSNYe0U3KpT2AgVb1
+	 wcpv2f02pfq3MMaqYCrGEfZ3No2Ka93ajnJf4+Zoko3JCH1LxUia6fDHFY5B9TJW9Rbl8
+	 5zuEMTqdnedNE4O9hxstH7QIDqahWfS/tesd77sTkVXKpCayTfNzWLMIJboPfVXmClA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997645;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JIZexoPp/rJcWLMZ5osiac5913T+D61Hq/7xrtICMvc=;
-	b=LGrWvJB2ShMNIAklxe1IQIUvqCw6zorIwVv/MEcZwka5Uwrezj5MxKUuR8sdv7jxfqEf
-	 y7dJsoFMJeJN12c13CypGD1zsIdn6CwmQCyVEQ0kH7bF21JiizBge/Xrznp6ldMxv+R3N
-	 aGFLMJe+XJ7vUoyRrjbK5Chu7u+kQ/nLP0/YjWGYwMJ2vJAWGKp9Ue1BaoJ5wkS6ws/jF
-	 kYkBzzDJDj86ra93IDDLuNsJ93oJJXIeKg6qoLf/ojkplnxmzo8xLFjZ+TzzwALbIIM0E
-	 fjRnG7CIaMiqi8jZUI2Z0jtenwCupE0fAYHsA5JuosOhoFAZkiNTBQjkBXWLRaOxKNw==
+	bh=j0W9/3gqfqEaL02SaAP70clFMP5eXJEHzU5npyUlTKM=;
+	b=3CSk7GTd5049eQmn/tv+QWYxUdiFZjIbskxvw14VC/6qQixAaI7v6p0wqp8AXk86Y5Zq
+	 e0eeCglTSBxZm/HYvxAfZdtbZwooF4W9ng8dQX0M7dJOFZMkMouQDNmjr3cNKNrzs6m4A
+	 CCNclxabpPvxQda4AbnNQ6ff2QqCUkBW97+GBIw9bkCmq1T9AEWF7ehJPpmuiKujeaJMO
+	 Y/oK66FHGa4HUwr3vs5WrSleMv2TGGpTaYMbP5rcOY0icBwvoYxVAqmVKgwlUV2yLraTD
+	 GNwZjkFeoRN4qIvFS81mJMTrPbNnc5G7I61Pg6PrLm3RWpzWQBUrWUcxgO2nJINBj1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur3mU3MB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE1JERzz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E77606A31C
-	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8866606A31C
+	for <linux-iio@vger.kernel.org>; Mon, 30 Nov 2026 00:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur3mU3MB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F4B1F0089F;
-	Mon, 30 Nov 2026 00:14:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE1JERzz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3374C1F0092A;
+	Mon, 30 Nov 2026 00:14:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997642;
-	bh=JIZexoPp/rJcWLMZ5osiac5913T+D61Hq/7xrtICMvc=;
+	s=k20260515; t=1795997645;
+	bh=j0W9/3gqfqEaL02SaAP70clFMP5eXJEHzU5npyUlTKM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ur3mU3MBvbGf5Aa4ol0h9EJtTmXsoybBhN9xrQyybKU7N2eOHkNrlZRVeCSk3E0IP
-	 zK89BDeIbPRsr6KZpRa828iizqSKQR2ayU2UwV6H7fXJsdGo2HIbSlorSsKiM7bn43
-	 BwX385ZelnOlq5h5PxW6KOxPsPHW04rA4M6+QshLH5dX+vnXlmMuEe2v0H4Uk4TzvH
-	 cwZbzx/bofJNXGuERkY3rmZox2FwB9m+xjVENJDpsVyOFaWU8IOhJ9JRCWuLI/7v9k
-	 fK/OcPym72f65BswIlWhLgWsNARNcZKMc/pNzjpqdTz/2DFlpOI9Z4b2pkQjex3WNQ
-	 eZu3shcKxEJAA==
+	b=hE1JERzzt6PhfPTp43iTyQSJyAEddRoEdiZwiiG3l7uwXCf02G1UEcc9ZC0Z7qni3
+	 Tstblr/6twjxqPTysw7lrq+zqMBKtNtUmk4m1YzdjlTiij4obC70Jebya1hOtQw+VQ
+	 yHkBikm3v7yjJFLwZbJYvPq0Z41P5hBfl3D/CO8qVSa9Of/6gOLylAX+9ZhHW4nBoo
+	 vE7wHEwThN2Kj3AB1DCemxQgv8I6ylWn/eWEXhsj2lwqhSUuJSVD4GjQM/wzlOrXfp
+	 pcwxLfcrXLAA3wXypTOiAYa+2pVvVqAciDbGY4nFE+5zD5Ire7FuOuaDKuMgLiO58l
+	 2PkdDYZzZuvmQ==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Mon, 30 Nov 2026 00:13:34 +0000
-Subject: [PATCH 09/15] iio: humidity: hts221: use
- iio_trigger_set_default_immutable()
+Date: Mon, 30 Nov 2026 00:13:35 +0000
+Subject: [PATCH 10/15] iio: adc: ad_sigma_delta: use an immutable default
+ trigger
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-messing-immutable3323-v1-9-f44aa3082603@oss.qualcomm.com>
+Message-Id: <20261130-messing-immutable3323-v1-10-f44aa3082603@oss.qualcomm.com>
 References: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
 In-Reply-To: <20261130-messing-immutable3323-v1-0-f44aa3082603@oss.qualcomm.com>
 To: linux-iio@vger.kernel.org, linux@analog.com, 
@@ -71,96 +71,77 @@ To: linux-iio@vger.kernel.org, linux@analog.com,
  Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2828;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2308;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=JO8CXErr3XNuPcpdqfuzqVod1s6gwhvrOqgfuhkV3pw=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+wp6Nm8T8pIJ7p5CtHH6LRBkSLkAiBQe3dQ
- Z1AWahgcjyJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/sBEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiH2pD/4ww2BcxSEYuEcYN837+KLCh752tIvealDjWmtGa1n07ub
- tf+ceAmod7/30lDcfRqFPhaqo+4OP+Qfg+hKcEqN2UDcfsoGXtT8OpJEoWigrUzQF+WQA/L/Uy4
- C9bG2HLa55CvOcwBpnMxbifOcdb+bIxEhc6eOUnqMrD5o50CXqAjO5ARp0lWQ2m1sPT6r+k7p82
- LyfksjLDXdhg0LQN1g9uKY9ZbF1QYr3UP/7qqRrsylojxhIuubSLeQEpPaNZrEqmuiKdmlqDobR
- KDKg3o+DcLD0IsblrLysUVu1GqcLqIom6nW+2dpUwhYGXr1NAGFyaf8M7xitjZX1fUj3hypyv3d
- EpP5+hiZ1ibp2MRAb34Vutt4viOtZFBEsG43xAldA/ub/T9KO5hjShAB84awJiOyfDCWNUIS1+5
- rXqJ6juHjv8nQUbNYXPLH6eHZyNK30jkNxCoOw+s/0qwlyPP23PcAV/nebw3/KeR0sxhcFPPKXi
- 2umWp3qhPvrpYRC58sucIWs232K3xyLtDCeRHvmf7SKO7+hqEXXU6SOFELhf5zspvxVScJJUQiU
- TcyEm/5qZzPzxBSCd98E6GQgNO5QbotZC9i29MRLTRteBgEARIQenH+Wko+BEsXwY6RY/FwFVyn
- /jldRS6i0yyjXeSetwAgOBOe1dm+nZzGUQmVvZQ==
+ bh=oq6+beWR+rq80sJ5HWhpxkfP6GWQnuconbwB28mLhZ0=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDL+wsRGKC9+mhxUuq8qkkoccLbYBW99EIWePI
+ 45eh+wJU4uJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawy/sBEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiCi3D/sFTGC49aS9aqJ/tHR4zZPMWKOOzhesOHCeP+7+3N7g/Wd
+ Nd1wg0R8Laj9tDcc36b7oQ5gYY+XvKygRyHvf6m6wXHbKk7d/sQof81a8iRLv5KioG2apL6pthN
+ 9LDDQ39GtvrEp3gAPz5lAKiHMSl7uJQ2l9pfFU8zh/GYuOkbv4MP63bylqvTPiGrFSOPJnjZw52
+ CD7Mopq+dcHX30a5QPBy6FFRmlw06MdG4BRjpXMmny0SdZ/dwtDGfmckFDyhtpQCQWtxhokbgbL
+ SrpkCh0hQHrHR/F2v3657wusIIUPoD6rxw6TKGle3e4FG/yYQudKM4dRxXP11TUEOOjK9YC7vIx
+ BbGRzXhKe35dAh2UwMmf0xKr2lKNpJz8eMp1uXhw+dzFdflmC27xAjkYxlyY3TJY45t63YCHUGB
+ V4+HlPS6JhZ6pBZAaTdKlrZQ2lm/TqpGhm1LAN4LU13Duyf8162btWMS6P1k4rfSLI+wvTS692a
+ 4Kplx7CUkOmdS6y5GiguH5MlrE6IsTVHxmso2SPxBtOFNDlvQ4o0vRfZ61bN1T1iIY21ALmMXOy
+ zulxTwbiPq6ZoIW9Zj/vPc59bekv/vRcuGZkS2qWmL886GOy5aZocEUSSPlwAl6gPV3d4nR056Q
+ yeq45XK9iTaK9A6SG1Sk3uD858C8nUr8WQNIIxQ==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 Use iio_trigger_set_default_immutable() rather than taking a reference
-to the trigger in probe(). The IIO core now takes the reference during
-iio_device_register(), so it is not leaked if probe() fails after the
-trigger is set up.
+to the trigger in devm_ad_sd_probe_trigger(). The IIO core now takes the
+reference during iio_device_register(), so it is not leaked if probe()
+fails after the trigger is set up.
 
-Previously the reference was taken even if devm_iio_trigger_register()
-failed, hitting the WARN_ONCE() in iio_trigger_get() for an unregistered
-trigger. Return the error before setting the default trigger instead.
+All users of devm_ad_sd_setup_buffer_and_trigger() register the device
+with devm_iio_device_register() and none of them, nor the library
+itself, access indio_dev->trig before that point. The data ready
+interrupt handler polls sigma_delta->trig directly.
 
-The driver only accepts its own data ready trigger and used
-hts221_validate_trigger() to enforce that. That callback is equivalent
-to iio_validate_own_trigger(). An immutable trigger gives the same
-guarantee.
+All users other than ad7780 restrict the trigger to the device's own via
+ad_sd_validate_trigger(). The library relies on that trigger: the data
+ready interrupt it requests polls sigma_delta->trig and the buffer
+enable and disable paths manage that interrupt. Making the trigger
+immutable has the IIO core enforce this for all users.
+ad_sd_validate_trigger() is removed in a following patch.
+
+This changes the behaviour of ad7780, which previously allowed any
+trigger to be bound. Given the above, using any other trigger was
+unlikely to work as expected.
 
 Potential userspace ABI impact. Previously the trigger could be cleared
 by writing an empty string, or any name that is not a registered trigger,
 to current_trigger. That now fails with -EPERM, as does selecting a
-different trigger, which previously failed with -EINVAL. Writing the name
-of the current trigger still succeeds. Userspace software may exist that
-is dependent on the tear down behavior however that userspace would not
-have worked with the existing immutable triggers so needs fixing anyway.
+different trigger, which previously failed with -EINVAL. Writing the
+name of the current trigger still succeeds. It is possible some userspace
+code relies on this tear down behaviour though note that code won't
+work with existing immutable triggers.
 
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 ---
- drivers/iio/humidity/hts221_buffer.c | 6 +++---
- drivers/iio/humidity/hts221_core.c   | 9 ---------
- 2 files changed, 3 insertions(+), 12 deletions(-)
+ drivers/iio/adc/ad_sigma_delta.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/humidity/hts221_buffer.c b/drivers/iio/humidity/hts221_buffer.c
-index ee81d5e73ab5..5e6f9c9eb08d 100644
---- a/drivers/iio/humidity/hts221_buffer.c
-+++ b/drivers/iio/humidity/hts221_buffer.c
-@@ -134,10 +134,10 @@ int hts221_allocate_trigger(struct iio_dev *iio_dev)
- 	hw->trig->ops = &hts221_trigger_ops;
+diff --git a/drivers/iio/adc/ad_sigma_delta.c b/drivers/iio/adc/ad_sigma_delta.c
+index 8e96e88c9de6..6a5af8ffa281 100644
+--- a/drivers/iio/adc/ad_sigma_delta.c
++++ b/drivers/iio/adc/ad_sigma_delta.c
+@@ -796,8 +796,10 @@ static int devm_ad_sd_probe_trigger(struct device *dev, struct iio_dev *indio_de
+ 		if (ret)
+ 			return ret;
  
- 	err = devm_iio_trigger_register(hw->dev, hw->trig);
-+	if (err)
-+		return err;
+-		/* select default trigger */
+-		indio_dev->trig = iio_trigger_get(sigma_delta->trig);
++		ret = iio_trigger_set_default_immutable(indio_dev,
++							sigma_delta->trig);
++		if (ret)
++			return ret;
+ 	}
  
--	iio_dev->trig = iio_trigger_get(hw->trig);
--
--	return err;
-+	return iio_trigger_set_default_immutable(iio_dev, hw->trig);
- }
- 
- static int hts221_buffer_preenable(struct iio_dev *iio_dev)
-diff --git a/drivers/iio/humidity/hts221_core.c b/drivers/iio/humidity/hts221_core.c
-index 47a10884d812..2b5e71aa7b2e 100644
---- a/drivers/iio/humidity/hts221_core.c
-+++ b/drivers/iio/humidity/hts221_core.c
-@@ -522,19 +522,10 @@ static int hts221_write_raw(struct iio_dev *iio_dev,
- 	return ret;
- }
- 
--static int hts221_validate_trigger(struct iio_dev *iio_dev,
--				   struct iio_trigger *trig)
--{
--	struct hts221_hw *hw = iio_priv(iio_dev);
--
--	return hw->trig == trig ? 0 : -EINVAL;
--}
--
- static const struct iio_info hts221_info = {
- 	.read_raw = hts221_read_raw,
- 	.write_raw = hts221_write_raw,
- 	.read_avail = hts221_read_avail,
--	.validate_trigger = hts221_validate_trigger,
- };
- 
- static const unsigned long hts221_scan_masks[] = {0x3, 0x0};
+ 	return 0;
 
 -- 
 2.56.1
