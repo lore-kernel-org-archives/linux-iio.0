@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098192;
-	b=BE9syIwNb0FEeIV/nVJG84LxXgj2bXp07uO0cXID6W8dfFYhGzXskhOC8QYQCN/XkC2Z
-	 /VEOuXbXGEqNSBqwekmPG3DQkRr1DExzaObGyo4QlXsU4qBAbfnMaeojXE61H3891ItPa
-	 dO+1UMbJMVeON++3M797s3qLZU2PO/rPre4/L/C83zf4BbfmoG+UJw2dOI4pNyRuEP6ct
-	 g+Xej9Sz9cCw737HUiBrfVKKiqrYGDnZDLy/GbIKtvVFTUkyfs6tlEuyGBYJ1EuGUX9PC
-	 pWjRKOpmHXE8P/pCJKQOC2pL4SYF8hvjZaMqefqeDx53MVHK9/RmBlMAscjLK50uqnA==
+	t=1796102856;
+	b=K5ZRhz+1OGnyR63gJJm+HmFbR7L0bxaLEr0kR9PUBvmkPHnA8cLbaikak+jeqOd9MBj2
+	 KF5vkVr7HukGYbo4LxuG7urDsiHZ5yYHkYUFOzU061vYppB18czNyqDVxkwI3c0MeKEd6
+	 37ZAKRSiZefXUUukC1KzdC2VS71eJ2GPNXe3jeXJpdHS5plMSriqwnE95WPufMq5hk4vy
+	 /81sOU6OGlVcAQGAlpEGW9JxjK4gyz68cr6e+CONYftLMbP61IbzK8ZvcpdvH+sJ60mqt
+	 jGmUq/xHkbCGC2ssQa2l2jIwPVffXHJjUruQkmwhltB3kkrt1tPTZFym3/WPnrjWkgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098192;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=urbpPoDcpM8HeoSDhaxrQ1z0aH4uvEpbgxsE5mZ5Xbk=;
-	b=QWM+yeGLHMcLDA2VIA2HzTOQlp9EMkXwdqs5ouLAIZKUr5muearTWe9H3UH/OqoYqIF1
-	 1dDA9rvpLHbUkR4XeZJb6Llll/oXhnybY9fb3ABEwdFEiMrZg0/o5HReN3U1MaLPM7Bcb
-	 iP/kS3qzC3V3MvDSC17gYQ127rI+HKaCT4PF3QZAahdPzEOOIQgfSnsHqF8kDbMiWLcOZ
-	 suD2oJrZzXjzrfNMJQb/CdRmAQt4iRs1nK4WT0NterSRrxnluEAkHTkC0R6QV1STMyk6+
-	 EqrNm8RF+O+OXbbmj35eBR9CaFC4ddME+WOqrfyaouHzF3a0XUfET0t9Y2bjkcDEZlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102856;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=V7P1JU5pqRwt5ocQsxuiyCvtCuBxeygC03T1tOAFJpI=;
+	b=C9UA4ZS9ff4MSj5axx6RVIxC0O3WjesWxqzIqmp41wcoOO5zKYIBPARTtq7CaMcUPqOV
+	 UGTa4HHGzJ8wsxJelmCdJamjJqbP2ydo2XPCz/H9K07yddcW+Ax++D07FOi8qFIL/1PLY
+	 NlHq97bxu/y3MgxT/TBpfW8qJIofX5zsNieCYKtq1BfanWoqIwt17ev8swbhJ7XflQ3Qg
+	 a2bNim5eWl9edf9QyU21h2AEwj3B4vyi4C1NSumJDMhZsrSbaKdXDvKf/GnUp/QjByERl
+	 /p0cfqJxfxPxby79lS22fBQG7uxPtm3wT3xLHqmL4S32xhpcox2HTls4DjgBdkzx9Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aGDUJGjo;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b70Lbrwx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EBC606A31A
-	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 04:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EBC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D86606A31A;
+	Tue,  1 Dec 2026 05:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aGDUJGjo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ur
-	bpPoDcpM8HeoSDhaxrQ1z0aH4uvEpbgxsE5mZ5Xbk=; b=aGDUJGjobfT5lMFjJu
-	51fOOllGx9VTKzlAXb/ZFy2PGmG5FscoZLEq+xqqq2WEI4CgikJ4hkDNzmQgH5zI
-	kKo+VJchViCR/gSY1EthsDtfKber0mlgfnJdrnuqhmbq8z+GQpBuJFDGEbA5H5r4
-	J4sRWiF1pGp/fLzIyMq8h222w=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3n6xaSA5rCxLjJA--.61570S4;
-	Tue, 01 Dec 2026 12:09:03 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: jic23@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	kees+treewide@kernel.org,
-	o-takashi@sakamocchi.jp,
-	bhelgaas@google.com,
-	u.kleine-koenig@baylibre.com,
-	giorgitchankvetadze1997@gmail.com,
-	crofts@kernel.org
-Cc: linux-iio@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH v4 2/3] iio: adc: twl6030-gpadc: switch to devm_iio_device_register()
-Date: Tue,  1 Dec 2026 12:08:20 +0800
-Message-Id: <20261201040821.3003891-3-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201040821.3003891-1-fuwh1120@163.com>
-References: <20261201040821.3003891-1-fuwh1120@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b70Lbrwx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10611F00898;
+	Tue,  1 Dec 2026 05:27:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796102855;
+	bh=V7P1JU5pqRwt5ocQsxuiyCvtCuBxeygC03T1tOAFJpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=b70LbrwxbVLCvABksHaDajLwRVtahcOJzyrV3ny72ipLN+aRuGrgE8ayBqY2ZZ5AF
+	 SYpYcBGIiWle/ZunkkTKHeXDdZJ9chTHfEvS6QZ/42taDsvm3YGN0ucZfuQ3wEb3uo
+	 7EZzP9EgFKE9hhm9k6N4/uwyUZkCox/ITLM7CMD8dI5Fxxl4h8DXmSCFlDzhcSJVtm
+	 5w9y5YLznuZjH8ZDELKS7iIolO+8gjkDK69B6WB3nJORWI20J6qSHwVAOqf9jrwRGQ
+	 m9c58ik1fPklHFX2AK57w7yZ21FjyGqdciuaJ6EVysf6rQdmxfNWAfkrWrVYtXvWqY
+	 VgQuwfY1puoZw==
+Date: Tue, 1 Dec 2026 06:27:32 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Gerard Marull-Paretas <gerard@teslabs.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.li@nxp.com>, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/4] dt-bindings: iio: magnetometer: Add MEMSIC
+ MMC5603 and MMC5633
+Message-ID: <20261201-hummingbird-of-pragmatic-exercise-7c6fb0@quoll>
+References: <20261124094632.8879-1-gerard@teslabs.com>
+ <20261124094632.8879-2-gerard@teslabs.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -71,70 +61,28 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3n6xaSA5rCxLjJA--.61570S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyDZr4kGw1kZw4rZF17trb_yoW8ZF4DpF
-	Z8Xa9IkrWUKFsIg3WUXF1DZF1jkFnakw40v3yxWa4S9a4UAr1YvF1rtF1IyF4rtFWUCr17
-	X3yfCF45uF47Zr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRZvtiUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7R+HJ2sOSF9UawAA3f
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124094632.8879-2-gerard@teslabs.com>
 
-Convert iio_device_register() to devm_iio_device_register().
-This allows dropping the now-empty twl6030_gpadc_remove() and
-the unused platform_set_drvdata() call.
+On Tue, Nov 24, 2026 at 10:46:29AM +0100, Gerard Marull-Paretas wrote:
+> The MMC5603NJ and MMC5633NJL are listed in trivial-devices.yaml, which
+> allows no properties besides the register address and interrupts.
+> Boards need to describe how the sensor is oriented, and the supply it
+> runs from, which is often switched on wearables.
+> 
+> Give them a binding of their own, covering both the I2C and I3C
+> connections of the MMC5633NJL.
+> 
+> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+> ---
+>  .../iio/magnetometer/memsic,mmc5633.yaml      | 61 +++++++++++++++++++
+>  .../devicetree/bindings/trivial-devices.yaml  |  4 --
+>  2 files changed, 61 insertions(+), 4 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/iio/magnetometer/memsic,mmc5633.yaml
 
-Use devm_mutex_init() to manage the mutex lifetime as well,
-and handle initialization errors.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
----
-Changes in v4:
-- Use devm_mutex_init() and check its return value. Thanks, Joshua!
-
- drivers/iio/adc/twl6030-gpadc.c | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/iio/adc/twl6030-gpadc.c b/drivers/iio/adc/twl6030-gpadc.c
-index 2477386adefc..a4b62a77edab 100644
---- a/drivers/iio/adc/twl6030-gpadc.c
-+++ b/drivers/iio/adc/twl6030-gpadc.c
-@@ -906,8 +906,10 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
- 	gpadc->pdata = pdata;
- 	gpadc->irq_mask = TWL6030_GPADC_RT_SW1_EOC_MASK;
- 
--	platform_set_drvdata(pdev, indio_dev);
--	mutex_init(&gpadc->lock);
-+	ret = devm_mutex_init(dev, &gpadc->lock);
-+	if (ret)
-+		return ret;
-+
- 	init_completion(&gpadc->irq_complete);
- 
- 	ret = pdata->calibrate(gpadc);
-@@ -970,14 +972,7 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
- 	indio_dev->channels = pdata->iio_channels;
- 	indio_dev->num_channels = pdata->nchannels;
- 
--	return iio_device_register(indio_dev);
--}
--
--static void twl6030_gpadc_remove(struct platform_device *pdev)
--{
--	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
--
--	iio_device_unregister(indio_dev);
-+	return devm_iio_device_register(dev, indio_dev);
- }
- 
- static int twl6030_gpadc_suspend(struct device *pdev)
-@@ -1009,7 +1004,6 @@ static DEFINE_SIMPLE_DEV_PM_OPS(twl6030_gpadc_pm_ops, twl6030_gpadc_suspend,
- 
- static struct platform_driver twl6030_gpadc_driver = {
- 	.probe		= twl6030_gpadc_probe,
--	.remove		= twl6030_gpadc_remove,
- 	.driver		= {
- 		.name	= DRIVER_NAME,
- 		.pm	= pm_sleep_ptr(&twl6030_gpadc_pm_ops),
--- 
-2.25.1
+Best regards,
+Krzysztof
 
