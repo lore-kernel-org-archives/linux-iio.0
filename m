@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146867;
-	b=L3PwaI0k/irJM20eLp8b3T4ZkHKLZasxcNfV/tM0wUtFESaoOiDldTjR7Cs5LhQY7HVV
-	 q/xrS8CxXBhied+TWS+PlLkLUQ2Ep8/PaLmkksuklQPSzquycyDtetHj7eHQIChIJQwmm
-	 qHtpod29tFcVB4TXzU+KE2AHg9ltnr6wmptxtYJBLAWl5l9a4TgiM5LPM4dBQUW3Ulng1
-	 JfWEbcORxUCpT8ntKV0vBWAd23U7HI3wUSGAKwkiOOk6IPwzKCCChPbIZMndrs+T1100+
-	 3J4vXawRFlGA3/iNmfJuM+kP6OjB9AyKUcIW62SbNj3o7pIzv2IK+w1BhmNFDNpzRXg==
+	t=1796146893;
+	b=jT6Yeaci/fQ2ks+cIfBxBxnve3GV+fJPpBRH5rlTJ65lCxl2wMUh3S+ZswUcysxPC1aU
+	 n4Br8Txs3wAvfwTjPnMkK8TwMk1E5c6jv0afupE4OeZKxfkyZIOcPe5jCrvFpozl/ArF3
+	 2oST6u4zdOWm8Lylh66kST4n/AvyiBVrF7CcWbFe75XJ6D4BedQZ3Ww6lcJFzPS9JveD+
+	 1kesP3OkaGdDQuTqaaO1DvY/azBEKEFg4ddgcl9M93BGJspMaEqTy4hL1rih4NFZu0b8J
+	 HmzBjtVoIAld6azgBm4g7p/xzza1nK10Z05iGxgZhbqA1Veo30GIKvXr1sZxC3m5eGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146893;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
 	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 MIME-Version:OpenPGP;
-	bh=WptSph7+Kfi0tr9CtN6nxh627RTgrZdyAcDbeS7YcDs=;
-	b=mEph+I+OZkitnxffxWsI4O7ogZfwgiGzknGQiwHYJefvytGS/W/xP+vxPUaIfFOn9N3Y
-	 CzEvalRfj6asKNAT7A7yODjbvZDlRu81AEO82SpgGHMdwy1cH5UEzPm1/+c40Que3uXnd
-	 HZsXPLSwbMrozeUGXQH30F9dHaGLNfI+z5s1MHF768mDozVG/PFW4R6E4BacFXD6shB94
-	 1SC6ecX7iBEENZ8DThvMq7z4CyS5xVb1V5QXts5Y2DYt/RxxF/BVnvVmBuYqGiXNfkUA+
-	 j//AONV3kFF0BRjF//2kbswkIOFMUnrVydBzZWEULYstNBpsN6M/6QNk3QHM0exN2YA==
+	bh=Zih3pc8t/XugWBDLgkYXlR8i5uT08nCiMAhGY8iS8+I=;
+	b=fhylgHf5zh0x7ey2gkUxRSj/vV4M68D5YAyYYcA/3NifwQwe/g+PZbe5OApAAh6J5vet
+	 Oxy4lfAIabiETF7I7kG/nOH59HkMI3SM4D8ATYNW9/288NFZDvp3cfzhjJn+C7qrfKrTO
+	 ScSJBetbzylvxULDQpu18NcXbJbt40jpdPHycqWGdVlQdEWBQgxQId83QX++vVc7vWIil
+	 u+MXBjUS1hEAlIYa5LHLiEFiJDGWhdq9nP/gjZrvlNIBGvMV4Nag5GqyI7rzGFrzGXPwc
+	 vJ8M7WQwOHxXkBvmpg9WWOoXsoxqngvnW+wBQAzEqmX6yKBMWWJ1RR+QtuDOkmuO6FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eKC1qJbD;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TNIvmIzS;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAA6606A68F
-	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 17:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FAA6606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E09F2606A32C
+	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 17:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E09F2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eKC1qJbD
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TNIvmIzS
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 3BABF240027
-	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 18:40:59 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 0B96A240108
+	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 18:41:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796146859;
-	bh=WptSph7+Kfi0tr9CtN6nxh627RTgrZdyAcDbeS7YcDs=;
+	s=1984.8680eb; t=1796146891;
+	bh=Zih3pc8t/XugWBDLgkYXlR8i5uT08nCiMAhGY8iS8+I=;
 	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
 	 MIME-Version:OpenPGP:From;
-	b=eKC1qJbDut2S5H/AoYNM8EHaLpGbm+nLc8jbRCOBbM+wK4ccETbQJKxbMUO0g3CMb
-	 Ux83cjTDXflF3MQsA/cMW4emaAOtdXQRmSY6pZXq1j53qR8ONxoJRiPI92A5H4xEH4
-	 7+Ghtr7bq6mR14EZxJ5CUqZ/PtAqdzqH7uq28w2f7y5ZiCuyV10a4lcH8vsPFDx7Lo
-	 DxyRvlhBP8784zZ7XAOYC7QkUjEUOpDpfnmHFNhK5yutuymi6KhSw5YPx+mQBf648g
-	 JjQUhIjxKBrNktnrL2pwDxbBj5Az0pdoK39IZPwthxq+StrkldwDH/pxHdiDS/ZdJm
-	 BbqKGv8eFE10Q==
+	b=TNIvmIzS5k+JXlv+f9Kml1sk93EXvbTqN5qfi+fCojbSN8G64dQc/+6P5guAOnHZI
+	 tCcKsa3OExdqwNNyUqFirbJTDYwYg2hnMxl4IcdM3Imzb8DHj247R9gx06PK/7Y1iV
+	 Ea4YJgWIg9UN2snvRMk4Iv+7SeTW2hojdwc5tRQz9HQs5EYqIFzZIuQyDvgEfV+usu
+	 AYLz34g9b2odHd9PLwlxNH3ONik+mlkZu8zUOv0f9n1HxvDyxuWrSN7RVGF44TKLQK
+	 8yNFdNFgKi0UyEp0qeU24Vn0b2aKF/q25uQhwvJWnzJm1HVtOY0X54Mfw0reU/P6xD
+	 7iM0/hVLLTg5Q==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jf7Th5d1sz6v4W;
-	Tue,  1 Dec 2026 18:40:56 +0100 (CET)
-Message-ID: <11115845d6cf228b1d9cc5ae629ea3a27dfe0550.camel@posteo.de>
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+	by submission (posteo.de) with ESMTPSA id 4jf7VH5TMpz9rxD;
+	Tue,  1 Dec 2026 18:41:27 +0100 (CET)
+Message-ID: <1e83eaf5024e0da010cb9f7d118303f4c848740b.camel@posteo.de>
+Subject: Re: [RFC PATCH v8 2/4] i2c: rust: implement SMBus access via
+ IoBackend
 From: Markus Probst <markus.probst@posteo.de>
 To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron
 	 <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Igor Korotin
@@ -64,10 +65,10 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=
  linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org, 
 	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
 	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 17:40:58 +0000
-In-Reply-To: <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+Date: Tue, 01 Dec 2026 17:41:30 +0000
+In-Reply-To: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
 References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
-	 <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+	 <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
  keydata=mQINBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93
  qReNLkOWguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVA
@@ -113,7 +114,7 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
  dQNGrZ91M9nlIBKw8Y7c7xZ4098qX2b8JX/CxD+gC1r4C8vuA3GkhFLx+KlkON7LyiJPkrePp6Qky
  jfGillcaQOqFZ3WwVqyzG1BUfTow==
 Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-u8T5H15PbDNXOJNzl1RC"
+	protocol="application/pgp-signature"; boundary="=-LFzGMxqsNpbYQl5YFmIm"
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -126,204 +127,362 @@ MIME-Version: 1.0
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
 
---=-u8T5H15PbDNXOJNzl1RC
+--=-LFzGMxqsNpbYQl5YFmIm
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Tue, 2026-12-01 at 23:55 +0700, Muchamad Coirul Anwar wrote:
-> Add a fallible I/O capability for backends whose accesses may fail
-> independently of address validation.
+> Implement fallible SMBus byte and word access for bound I2C clients
+> using the generic I/O backend infrastructure.
 >=20
-> Route try_read, try_write, try_write_reg, and try_update through the
-> fallible capability. Provide a blanket implementation for infallible
-> IoCapable backends so existing users retain their current behavior.
+> I2C transactions may fail due to NACK, arbitration loss, or timeout, so
+> use FallibleIoCapable rather than the infallible IoCapable interface.
+> Propagate errors returned by the I2C core to callers.
 >=20
-> This allows transport-backed implementations such as I2C to expose only
-> fallible access while keeping infallible operations unavailable.
+> Provide smbus_io() for byte-addressed register access and standalone
+> word helpers for layouts not represented by the Region-based view.
+> Also provide smbus_read_word_swapped() for devices that transmit the
+> high byte of a multi-byte value first.
 >=20
-> Link: https://lore.kernel.org/all/DJVQ852J7SOH.26YBIJTQ9B66G@kernel.org/
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Restrict these operations to I2cClient<Bound>, ensuring that bus I/O is
+> only available while the client remains bound, and implement Sync for
+> I2cClient<Bound> since its exposed SMBus operations serialize through the
+> I2C core bus lock.
+>=20
+> Suggested-by: Shuai Liu <847807867@qq.com>
+> Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B=
+70907@qq.com/
+> Suggested-by: Markus Probst <markus.probst@posteo.de>
+> Link: https://lore.kernel.org/all/947615fd284c416891ac6de5d16cdd00ec5267a=
+b.camel@posteo.de/
 > Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 > ---
->  rust/kernel/io.rs | 62 ++++++++++++++++++++++++++++++++++-------------
->  1 file changed, 45 insertions(+), 17 deletions(-)
+> Igor reviewed this patch in v7, but since I added `Sync` on
+> `I2cClient<device::Bound>` and updated some docs afterward, I did not
+> carry his `Reviewed-by:` tag forward. Another review would be
+> appreciated.
 >=20
-> diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
-> index a877df11a03e..b93a540c28da 100644
-> --- a/rust/kernel/io.rs
-> +++ b/rust/kernel/io.rs
-> @@ -356,6 +356,31 @@ pub trait IoCapable<T>: IoBackend {
->      fn io_write<'a>(view: Self::View<'a, T>, value: T);
->  }
+>  rust/kernel/i2c.rs | 243 ++++++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 242 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
+> index b4ff25c830fc..25a8fa2f6329 100644
+> --- a/rust/kernel/i2c.rs
+> +++ b/rust/kernel/i2c.rs
+> @@ -13,8 +13,15 @@
+>      devres::Devres,
+>      driver,
+>      error::*,
+> +    io::{
+> +        FallibleIoCapable,
+> +        IoBackend,
+> +        IoBase,
+> +        Region, //
+> +    },
+>      of,
+>      prelude::*,
+> +    ptr::KnownSize,
+>      sync::aref::{
+>          ARef,
+>          AlwaysRefCounted, //
+> @@ -520,9 +527,15 @@ fn as_ref(&self) -> &device::Device<Ctx> {
+>  unsafe impl Send for I2cClient {}
 > =20
-> +/// I/O backend capability for operations that may fail independently of=
- address validation.
+>  // SAFETY: `I2cClient` can be shared among threads because all methods o=
+f `I2cClient`
+> -// (i.e. `I2cClient<Normal>) are thread safe.
+> +// (i.e. `I2cClient<Normal>`) are thread safe.
+>  unsafe impl Sync for I2cClient {}
+> =20
+> +// SAFETY: `I2cClient<Bound>` exposes only thread-safe `&self` operation=
+s:
+> +// SMBus transfers serialize via the I2C core bus lock and read only imm=
+utable
+> +// client fields (`adapter`, `addr`, `flags`), and dereferencing to
+> +// `I2cClient<Normal>` or `AsRef<Device<Bound>>` inherits their `Sync` i=
+mpls.
+> +unsafe impl Sync for I2cClient<device::Bound> {}
+> +
+>  /// The registration of an i2c client device.
+>  ///
+>  /// This type represents the registration of a [`struct i2c_client`]. Wh=
+en an instance of this
+> @@ -573,3 +586,231 @@ unsafe impl Send for Registration {}
+>  // SAFETY: `Registration` offers no interior mutability (no mutation thr=
+ough &self
+>  // and no mutable access is exposed)
+>  unsafe impl Sync for Registration {}
+> +
+> +/// I/O backend for SMBus register access via I2C.
 > +///
-> +/// Infallible backends implementing [`IoCapable`] also support fallible=
- operations. Backends
-> +/// implementing only this trait cannot use the infallible [`Io`] access=
-ors.
-> +pub trait FallibleIoCapable<T>: IoBackend {
-> +    /// Read from `view`, returning a transport error if the operation f=
-ails.
-> +    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T>;
+> +/// This backend implements only [`FallibleIoCapable`] and not
+> +/// [`crate::io::IoCapable`], because I2C/SMBus transactions can fail
+> +/// regardless of address validity. The infallible [`crate::io::Io::read=
+`],
+> +/// [`crate::io::Io::write`], and [`crate::io::Io::update`] methods are
+> +/// therefore unavailable for this backend.
+> +pub struct I2cBackend;
 > +
-> +    /// Write `value` to `view`, returning a transport error if the oper=
-ation fails.
-> +    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result;
+> +/// An SMBus view associated with a bound I2C client.
+> +///
+> +/// The pointer encodes a command offset and is never dereferenced as
+> +/// memory. Its type and, for dynamically sized targets, metadata descri=
+be
+> +/// the extent of the view.
+> +///
+> +/// # Invariants
+> +///
+> +/// The view is derived from the client's SMBus command region.
+> +/// Projections preserve the bounds of the source view.
+> +/// `client` remains valid and bound for the lifetime of the view.
+> +pub struct I2cView<'a, T: ?Sized> {
+> +    client: &'a I2cClient<device::Bound>,
+> +    ptr: *mut T,
 > +}
 > +
-> +impl<B: IoCapable<T>, T> FallibleIoCapable<T> for B {
-> +    #[inline(always)]
-> +    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T> {
-> +        Ok(Self::io_read(view))
-> +    }
+> +impl<T: ?Sized> Copy for I2cView<'_, T> {}
 > +
-> +    #[inline(always)]
-> +    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result {
-> +        Self::io_write(view, value);
-> +        Ok(())
+> +impl<T: ?Sized> Clone for I2cView<'_, T> {
+> +    #[inline]
+> +    fn clone(&self) -> Self {
+> +        *self
 > +    }
 > +}
 > +
->  /// Trait indicating that an I/O backend supports memory copy operations=
-.
->  pub trait IoCopyable: IoBackend {
->      /// Copy contents of `view` to `buffer`.
-> @@ -759,7 +784,7 @@ fn copy_to_slice(self, data: &mut [u8])
->      fn try_read8(self, offset: usize) -> Result<u8>
->      where
->          usize: IoLoc<Self::Target, u8>,
-> -        Self::Backend: IoCapable<u8>,
-> +        Self::Backend: FallibleIoCapable<u8>,
->      {
->          self.try_read(offset)
->      }
-> @@ -769,7 +794,7 @@ fn try_read8(self, offset: usize) -> Result<u8>
->      fn try_read16(self, offset: usize) -> Result<u16>
->      where
->          usize: IoLoc<Self::Target, u16>,
-> -        Self::Backend: IoCapable<u16>,
-> +        Self::Backend: FallibleIoCapable<u16>,
->      {
->          self.try_read(offset)
->      }
-> @@ -779,7 +804,7 @@ fn try_read16(self, offset: usize) -> Result<u16>
->      fn try_read32(self, offset: usize) -> Result<u32>
->      where
->          usize: IoLoc<Self::Target, u32>,
-> -        Self::Backend: IoCapable<u32>,
-> +        Self::Backend: FallibleIoCapable<u32>,
->      {
->          self.try_read(offset)
->      }
-> @@ -789,7 +814,7 @@ fn try_read32(self, offset: usize) -> Result<u32>
->      fn try_read64(self, offset: usize) -> Result<u64>
->      where
->          usize: IoLoc<Self::Target, u64>,
-> -        Self::Backend: IoCapable<u64>,
-> +        Self::Backend: FallibleIoCapable<u64>,
->      {
->          self.try_read(offset)
->      }
-> @@ -799,7 +824,7 @@ fn try_read64(self, offset: usize) -> Result<u64>
->      fn try_write8(self, value: u8, offset: usize) -> Result
->      where
->          usize: IoLoc<Self::Target, u8>,
-> -        Self::Backend: IoCapable<u8>,
-> +        Self::Backend: FallibleIoCapable<u8>,
->      {
->          self.try_write(offset, value)
->      }
-> @@ -809,7 +834,7 @@ fn try_write8(self, value: u8, offset: usize) -> Resu=
-lt
->      fn try_write16(self, value: u16, offset: usize) -> Result
->      where
->          usize: IoLoc<Self::Target, u16>,
-> -        Self::Backend: IoCapable<u16>,
-> +        Self::Backend: FallibleIoCapable<u16>,
->      {
->          self.try_write(offset, value)
->      }
-> @@ -819,7 +844,7 @@ fn try_write16(self, value: u16, offset: usize) -> Re=
-sult
->      fn try_write32(self, value: u32, offset: usize) -> Result
->      where
->          usize: IoLoc<Self::Target, u32>,
-> -        Self::Backend: IoCapable<u32>,
-> +        Self::Backend: FallibleIoCapable<u32>,
->      {
->          self.try_write(offset, value)
->      }
-> @@ -829,7 +854,7 @@ fn try_write32(self, value: u32, offset: usize) -> Re=
-sult
->      fn try_write64(self, value: u64, offset: usize) -> Result
->      where
->          usize: IoLoc<Self::Target, u64>,
-> -        Self::Backend: IoCapable<u64>,
-> +        Self::Backend: FallibleIoCapable<u64>,
->      {
->          self.try_write(offset, value)
->      }
-> @@ -958,9 +983,12 @@ fn try_read<T, L>(self, location: L) -> Result<T>
->      where
->          T: AsReprMut,
->          L: IoLoc<Self::Target, T>,
-> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
-> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
->      {
-> -        Ok(io_read!(self, try: location))
-> +        let view =3D io_project!(self, try: location);
-> +        Ok(T::from_repr(Self::Backend::io_try_read(io_view_as_repr(
-> +            view,
-> +        ))?))
->      }
-> =20
->      /// Generic fallible write with runtime bounds check.
-> @@ -991,10 +1019,10 @@ fn try_write<T, L>(self, location: L, value: T) ->=
- Result
->      where
->          T: AsRepr,
->          L: IoLoc<Self::Target, T>,
-> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
-> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
->      {
-> -        io_write!(self, try: location, value);
-> -        Ok(())
-> +        let view =3D io_project!(self, try: location);
-> +        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(=
-value))
->      }
-> =20
->      /// Generic fallible write of a fully-located register value.
-> @@ -1037,7 +1065,7 @@ fn try_write_reg<T, L, V>(self, value: V) -> Result
->          T: AsRepr,
->          L: IoLoc<Self::Target, T>,
->          V: LocatedRegister<Self::Target, Location =3D L, Value =3D T>,
-> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
-> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
->      {
->          let (location, value) =3D value.into_io_op();
-> =20
-> @@ -1071,12 +1099,12 @@ fn try_update<T, L, F>(self, location: L, f: F) -=
-> Result
->      where
->          T: AsReprMut,
->          L: IoLoc<Self::Target, T>,
-> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
-> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
->          F: FnOnce(T) -> T,
->      {
->          let view =3D io_project!(self, try: location);
-> -        view.write_val(f(view.read_val()));
-> -        Ok(())
-> +        let value =3D T::from_repr(Self::Backend::io_try_read(io_view_as=
-_repr(view))?);
-> +        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(=
-f(value)))
->      }
-> =20
->      /// Generic infallible read with compile-time bounds check.
+> +impl IoBackend for I2cBackend {
+> +    type View<'a, T: ?Sized + KnownSize> =3D I2cView<'a, T>;
+> +
+> +    #[inline]
+> +    fn as_ptr<'a, T: ?Sized + KnownSize>(view: Self::View<'a, T>) -> *mu=
+t T {
+> +        view.ptr
+> +    }
+> +
+> +    #[inline]
+> +    unsafe fn project_view<'a, T: ?Sized + KnownSize, U: ?Sized + KnownS=
+ize>(
+> +        view: Self::View<'a, T>,
+> +        ptr: *mut U,
+> +    ) -> Self::View<'a, U> {
+> +        // INVARIANT: Per safety requirement.
+> +        I2cView {
+> +            client: view.client,
+> +            ptr,
+> +        }
+> +    }
+> +}
+> +
+> +impl FallibleIoCapable<u8> for I2cBackend {
+> +    #[inline]
+> +    fn io_try_read<'a>(view: I2cView<'a, u8>) -> Result<u8> {
+> +        // By `I2cView`'s invariant, `addr() + 1 <=3D 256`, so `addr()` =
+is at most
+> +        // 255 and the `as u8` cast is lossless.
+> +        let reg =3D Self::as_ptr(view).addr() as u8;
+> +        view.client.smbus_read_byte(reg)
+> +    }
+> +
+> +    #[inline]
+> +    fn io_try_write<'a>(view: I2cView<'a, u8>, value: u8) -> Result {
+> +        // By `I2cView`'s invariant, `addr() + 1 <=3D 256`, so `addr()` =
+is at most
+> +        // 255 and the `as u8` cast is lossless.
+> +        let reg =3D Self::as_ptr(view).addr() as u8;
+> +        view.client.smbus_write_byte(reg, value)
+> +    }
+> +}
+> +
+> +/// The `Region<256>` view is byte-addressed. Consequently, its generic
+> +/// 16-bit operations reject odd command bytes and command byte `0xFF`.
+> +/// Devices whose command bytes each select an independent 16-bit regist=
+er
+> +/// should use [`I2cClient::smbus_read_word`] or
+> +/// [`I2cClient::smbus_read_word_swapped`] directly.
+> +impl FallibleIoCapable<u16> for I2cBackend {
+> +    #[inline]
+> +    fn io_try_read<'a>(view: I2cView<'a, u16>) -> Result<u16> {
+> +        // By `I2cView`'s invariant, `addr() + 2 <=3D 256`, so `addr()` =
+is at most
+> +        // 254 and the `as u8` cast is lossless.
+> +        let reg =3D Self::as_ptr(view).addr() as u8;
+> +        view.client.smbus_read_word(reg)
+> +    }
+> +
+> +    #[inline]
+> +    fn io_try_write<'a>(view: I2cView<'a, u16>, value: u16) -> Result {
+> +        // By `I2cView`'s invariant, `addr() + 2 <=3D 256`, so `addr()` =
+is at most
+> +        // 254 and the `as u8` cast is lossless.
+> +        let reg =3D Self::as_ptr(view).addr() as u8;
+> +        view.client.smbus_write_word(reg, value)
+> +    }
+> +}
+> +
+> +impl<'a, T: ?Sized + KnownSize> IoBase<'a> for I2cView<'a, T> {
+> +    type Backend =3D I2cBackend;
+> +    type Target =3D T;
+> +
+> +    #[inline]
+> +    fn as_view(self) -> I2cView<'a, T> {
+> +        self
+> +    }
+> +}
+> +
+> +// SAFETY: The bound client borrow remains valid when the view is moved
+> +// between threads. The view exposes only SMBus transactions, which use
+> +// the I2C core's bus locking, and pointer projections that never
+> +// dereference the encoded address as memory. `T: Sync` preserves the
+> +// shared-view restriction.
+> +unsafe impl<T: ?Sized + Sync> Send for I2cView<'_, T> {}
+> +
+> +// SAFETY: Sharing a view permits concurrent SMBus transactions, which
+> +// use the I2C core's bus locking. The bound client remains valid for
+> +// the view's lifetime, and the encoded pointer is never dereferenced
+> +// as memory. `T: Sync` preserves the shared-view restriction.
+> +unsafe impl<T: ?Sized + Sync> Sync for I2cView<'_, T> {}
+> +
+> +impl I2cClient<device::Bound> {
+> +    /// Returns an I/O handle for SMBus register access on this I2C clie=
+nt.
+> +    ///
+> +    /// The returned handle provides fallible read and write methods for=
+ the
+> +    /// SMBus command byte range (`0x00..=3D0xFF`). A command byte is a =
+data byte which
+> +    /// often selects a register on the device. The 7-bit device address=
+ is handled
+> +    /// separately by the I2C core.
+> +    ///
+> +    /// [`crate::io::Io::try_read16`] and
+> +    /// [`crate::io::Io::try_write16`] on the returned handle reject
+> +    /// odd offsets because the [`Region`]-based bounds check requires
+> +    /// `offset % 2 =3D=3D 0`. This model does not cover every SMBus reg=
+ister layout,
+> +    /// including layouts where auto-increment or auto-decrement results=
+ in command
+> +    /// bytes that appear unaligned. Use [`Self::smbus_read_word`] or
+> +    /// [`Self::smbus_read_word_swapped`] for word access at an odd comm=
+and byte.
+> +    #[inline]
+> +    pub fn smbus_io(&self) -> I2cView<'_, Region<256>> {
+> +        // INVARIANT: The view borrows this bound client and covers the =
+256-byte
+> +        // SMBus command region.
+> +        //
+> +        // The provenance-free pointer encodes a command offset rather t=
+han a
+> +        // memory address. Its initial address is zero, and the region m=
+etadata
+> +        // supplies the length used for bounds checks. Projections selec=
+t command
+> +        // offsets; SMBus accessors extract those offsets without derefe=
+rencing
+> +        // the pointer.
+> +        I2cView {
+> +            client: self,
+> +            ptr: Region::<256>::ptr_from_raw_parts_mut(core::ptr::withou=
+t_provenance_mut(0), 256),
+> +        }
+> +    }
+> +
+> +    #[inline]
+> +    fn smbus_read_byte(&self, reg: u8) -> Result<u8> {
+> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
+nt`
+> +        // pointer as guaranteed by the type invariant of `I2cClient`.
+> +        // `i2c_smbus_read_byte_data` accepts any u8 command byte.
+> +        let ret =3D unsafe { bindings::i2c_smbus_read_byte_data(self.as_=
+raw(), reg) };
+> +        to_result(ret)?;
+> +        Ok(ret as u8)
+> +    }
+> +
+> +    #[inline]
+> +    fn smbus_write_byte(&self, reg: u8, value: u8) -> Result {
+> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
+nt`
+> +        // pointer as guaranteed by the type invariant of `I2cClient`.
+> +        // `i2c_smbus_write_byte_data` accepts any u8 command byte and v=
+alue.
+> +        let ret =3D unsafe { bindings::i2c_smbus_write_byte_data(self.as=
+_raw(), reg, value) };
+> +        to_result(ret)
+> +    }
+> +
+> +    /// Reads the 16-bit SMBus word value returned for a command.
+> +    ///
+> +    /// Wraps `i2c_smbus_read_word_data`. The `reg` parameter is the SMB=
+us
+> +    /// command byte (`0x00..=3D0xFF`), a data byte which often selects =
+a register on
+> +    /// the device. SMBus transmits the low byte first.
+> +    ///
+> +    /// Use [`Self::smbus_read_word_swapped`] for devices that transmit =
+the
+> +    /// high byte of a multi-byte value first.
+> +    ///
+> +    /// Returns `Err` if the bus transaction fails, for example because =
+of a
+> +    /// NACK, arbitration loss, or timeout.
+> +    #[inline]
+> +    pub fn smbus_read_word(&self, reg: u8) -> Result<u16> {
+> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
+nt`
+> +        // pointer as guaranteed by the type invariant of `I2cClient`.
+> +        // `i2c_smbus_read_word_data` is safe to call with any valid cli=
+ent
+> +        // pointer and any u8 command byte.
+> +        let ret =3D unsafe { bindings::i2c_smbus_read_word_data(self.as_=
+raw(), reg) };
+> +        to_result(ret)?;
+> +        Ok(ret as u16)
+> +    }
+> +
+> +    #[inline]
+> +    fn smbus_write_word(&self, reg: u8, value: u16) -> Result {
+> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
+nt`
+> +        // pointer as guaranteed by the type invariant of `I2cClient`.
+> +        // `i2c_smbus_write_word_data` accepts any u8 command byte and u=
+16 value.
+> +        let ret =3D unsafe { bindings::i2c_smbus_write_word_data(self.as=
+_raw(), reg, value) };
+> +        to_result(ret)
+> +    }
+> +
+> +    /// Reads a 16-bit word from an SMBus command and swaps its two byte=
+s.
+> +    ///
+> +    /// Wraps `i2c_smbus_read_word_data` and applies [`u16::swap_bytes`]=
+ to the
+> +    /// result. The `reg` parameter is the SMBus command byte (`0x00..=
+=3D0xFF`), a data
+> +    /// byte which often selects a register on the device.
+> +    ///
+> +    /// SMBus transmits the low byte first. This method swaps the return=
+ed bytes
+> +    /// for devices that transmit the high byte of a multi-byte value fi=
+rst.
+> +    ///
+> +    /// Returns `Err` if the bus transaction fails, for example because =
+of a
+> +    /// NACK, arbitration loss, or timeout.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```no_run
+> +    /// use kernel::{device::Bound, i2c::I2cClient, prelude::*};
+> +    ///
+> +    /// # fn test(client: &I2cClient<Bound>) -> Result<u16> {
+> +    /// // Read a word from a device that transmits its high byte first.
+> +    /// client.smbus_read_word_swapped(0x0c)
+> +    /// # }
+> +    /// ```
+> +    #[inline]
+> +    pub fn smbus_read_word_swapped(&self, reg: u8) -> Result<u16> {
+> +        self.smbus_read_word(reg).map(u16::swap_bytes)
+> +    }
+> +}
 
 Tested-by: Markus Probst <markus.probst@posteo.de>
 
@@ -331,26 +490,26 @@ Thanks
 - Markus Probst
 
 
---=-u8T5H15PbDNXOJNzl1RC
+--=-LFzGMxqsNpbYQl5YFmIm
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
 
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsPBqMbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSzFAP/j/VGMB2AV5WQwN8+Fez
-hurFynCS4y5flwZyqmHUeWZ6qD19YOEOWMTsksuwofTq/5SmttDkqYS+9S0SYV1O
-Dawq02U5LL22UjYw6/VRDqvV9TC3b9NSvlEOEGzZIszFzNdxze6HCFvOVzQZPLuj
-MPk76xw+XLq+HxtId5EcknpygEswh+XLLJP2Q9yUNOhorl5DSOMb30/yWcucmUO9
-LgTyAkDSjnsu6rFOHCRNZk2/xwJXIJDOYw+U8yvq4xIr7fLVlNFf9aYDhnBEBjeL
-K5j+V9d2bB1yUrdoLVYrc3W6EOezLVPWEUEMVx6iB7JqlNBbjOiDmYccIhGe56M3
-HIYupnuhl2JvbUfaj9kwpcdjKy/50N2Ig9dd3lqHyrP8ghGPGsKaBwki86jS9nDf
-e1okNyIk82GY+nJ0uWZ9iAWHFVnTvUxKb0OBtJ89E/YGeYzylfGX+hqnWWcGYeHA
-KQGch9IbEo4dZadBjfofN6mOToc6whyNXrfk9kRqsvnm3VmFLzNW+OAfVOldyqrw
-NzZDo3IfP3LEIca+u1B7uBqU4tVgXM0EP6Rx7p6PYmhNY7xlm4AKkYRqEuOaWwnB
-j+nZfWzVFXaJxRLpw+JLMdoRIRRBrdB53NP3Wyedd+bFx7zwqLMUdpBH7d67jFfI
-r42cdcC1MYtu3Q/yapGrEYy6
-=Jxla
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsPBscbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSdi4P/1gGSTmkWeO5tVYmMaw8
+Snt8kTXEu/dCFQ/mtUi86t+lxqRcnozSZon+XU+OvdwpS907T5+BZ8YiydSYlCgb
+OQ8mtvd/kRPkDeXNFMhbaDkv8wH9SSL/uM10Dub3Kkf1KfXkg/M6ikoTv85VsooM
+TIQyOhd05M/sUZ0n9VxZgTR4zwAO7FWZK9iEKqGC9cbKIOMnVRW07h0sHPVnmw/Q
+gTPpNQeUp0r1/AyQiYTzjMKxSvYZ7d87WTWDaJ7Lz5r34K7D7oZudA6YnwZmy1+G
++SRw9Dvof9c0DJd38QYtWIJFDDEKHESAjcZ8C2RZU0cH+yVlKgi1sYYxxJwRM6DB
+mWgcIBIvjZwMgaEW0HyL6zp5fcTpC2mmi6c4qpla2I1uP1rtraNp/fjwxAf90qoj
+U2sCuJMdVFScbNoZWrDKN2tDfoc5ZScL7MRQ9v5OJ/d7+MPXh8ZUaQS0XMPRSRIc
+sVophCBnF/u7gy10QqTzLQmDNviWLAEqHz0gpJiy/9DfZc2BZkBSNh1FJtm03uY+
+Av/aomMtoDhPqK7b3vIcBS3lfws3MxvfjsYthDmFvShNW/FL5UGMFDCX+C5eDDdb
+1KevTVZ0QOPa7H5lQ11LbkHFVWRQ92+1ra48kEnN5PHmNsTRqeroW1P4HD7mnmZD
+vGpqmKwcUE2dAKe3ld1VnKIO
+=KAr/
 -----END PGP SIGNATURE-----
 
---=-u8T5H15PbDNXOJNzl1RC--
+--=-LFzGMxqsNpbYQl5YFmIm--
