@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139817;
-	b=36T8qpJOE9BT+Ue/+xbtLFjvYuLtpf1tSwzCpexFsgEIGos8TzLhdygfFySGlCl08TEz
-	 O5aFu2HdzSuM9P5oF5mPFuErkUUXOUMA/d5us76fVfoKsqCjwDPHuEZ+0LQcvGZNwup5B
-	 RPRsqyGTWHl1T/GEnb5wK6FujC3X/N2shTSckH9z6sT1y01tbFxj7sepKUpurJxE4a3lm
-	 62JHW0QUBjnk8bf+GSQKh14Qas/K5il9F9IQiYE2XDQLky0W0itZI+x7RBI4zRzwuS9tr
-	 u1RYKvhPr/atJU0NLrsPzVcyf1XCSlZ8iva0SoVAG//vrQy8ZVKoM/LlBaZnZtZmSXw==
+	t=1796140192;
+	b=38oyER0CgVUasDwhw+yvtUcEwguSV+IQYIHZhtpZgT5XxNfOB21jxBi8CVRt1VmT/UyS
+	 6Bt6qj5tOuoczoQRxs4PmtyHEympF1m1MNcNV2UFXOcSR0rv3mr1x6KJVBA2jhGV+d4nH
+	 dsNHU5MNHqjPZUvrWfKr6lh5qrBFacFt6EZlPbL62gD55Bw2FmXKDKMugdgrdE60URFX0
+	 0+RLoFchUxC8F2iIhdzklwLulWcars9QYl+rXiv6Zw7GpwqvSH7bj4OWqJY7GZMq6/0vY
+	 UQ/9qoMh8Oq36hrFwFM0n34QWDVq/oUVYwmLWY4aDxrmylzFHg5N2mHxgvBLqTITwoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=1IEbUVRjDsAWTDmJyZvplXc0qppPNfcj6o8EnYyeeU4=;
-	b=l10kpvHNoQ82nxgcfSMk7s3pKFigDbsgNORXE2eNkYhAbLJat9oGcw+CEm7E1S48EGL1
-	 897TcOeGtQP8q3GDUsww8+ugBJsAqUAD/tilFvDb/U0dnqJwp2PNos8ciEP9tUjFsx/G6
-	 gU5259fGHH7oW17MqvfXiNJCWIMca58iEHLYd+TfP64PrZaGdynVOVsxKr4J1iQ2JAzEB
-	 ybHsNJ92qik0UzdYMvjAXz7Aeg47XXOfj5uKaPKt6/aUVrSs+58UqLY4M5gJLPWIAaJ0h
-	 v70jae2UtUFUE1LBiTsGzCtjsCBiZ7F39ueGB79+XmaSSTBmRwnrp5nHytG+eRQp+4A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=y5FU9oF6DrQU3ZcjCD1DpHY5GMURPSIZ4zsBM1NONh0=;
+	b=eZC5QP4+g105szNnlI5X3DIcvDnWa78mPxHfafpsDh9SsNKl4FP5+SLeWiAuP9vAJ8gm
+	 m2/FzT80khdyBj3XNHvTqkNpF+Mht+JIUzBySnz1NnH6kPb/4q1x+KTfdhc/95gCT9roU
+	 sDvnQqxxaxsMQEsVnnSQBVz9V93tIUiTb162kwseaT517Gcrcgakp2ekEfGkSV0kmYSYB
+	 RE0FvR/isgAGpqxA/nLs33ngNAEokJmbOdywgcxTMpwIWxipIbwpoMr6pH+dK/kpXIlkM
+	 Sgy8L47Pi1IGUek8ggQ1ueTDF03MVa9V18TwLBXNTC5+XlAfY6vsfKpdGi5yIFG6jPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=0dkcy8EE;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyGRDh0O;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB00606A329
-	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 15:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB00606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6EF606A320
+	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 15:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E6EF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=0dkcy8EE
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso7755865a12.2
-        for <linux-iio@vger.kernel.org>; Tue, 01 Dec 2026 07:43:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyGRDh0O
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so3045903a12.1
+        for <linux-iio@vger.kernel.org>; Tue, 01 Dec 2026 07:49:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796139814; x=1796744614; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1IEbUVRjDsAWTDmJyZvplXc0qppPNfcj6o8EnYyeeU4=;
-        b=0dkcy8EEM2U6jvhR282b61oLghO0DQEE9xFf0ADMvuU1D+Jh8F5aGmlNWD/xy4cgw5
-         39XCy3FDBSZmUqLPObqg/aNUww5EB/8dYrGVUuMZDOYzyAy1HUbjb98m0h95bF3dzn4L
-         ZH6UB/bfQPsjD7wuGE/9fkqkkEWmBxe0bR6jbpHX7UREul7h//s0i1kKzecYZAi9P32U
-         dgwVMOwuFGF2Pb3zqxw0Bh/CLyMKQ2ASr1a4rmvssSagmstEifI4fIO6Qrfye9396CHf
-         J7G2bNoLGTnQTVEAXtUsMR09jXu4U7lytkaAt2XbTS7KRLO92bw9MrkwduUYu05t/y4X
-         VebA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139814; x=1796744614;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796140191; x=1796744991; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1IEbUVRjDsAWTDmJyZvplXc0qppPNfcj6o8EnYyeeU4=;
-        b=Idnf74jeNACnd5kAJidollFEqr9+/2J57hSwjM6Ap7swvV7F/37s8eiavl808ujQoE
-         slw+BVzshcRxT1ZNUqrdsDOY3uuKOtHX7GvItHkXpguhvJX7AJMsZQWcgwJe4XxQQCc+
-         83r8kU5KvBnf2tSkW6Ay1BluUq4SJxRZ0eaxhcaUlychL9J8qgQ51vGBtQRGurrZO3Wc
-         kqtfOcJA0/DmFLhMcgLJTksVfHrI35jD3433tNzVJmSx2NYgd6fV8iTb8jIC7q+A5b4B
-         9mSO/xx3Q2d/T90WhP1ugUO/1u4ZwZqcroGD2X4znyD593AwOUA9XTiiiCgYFJWN+i3d
-         katg==
-X-Forwarded-Encrypted: i=1; AL+hErH7T+gg4tUIdbgfqXODTKswGP2u/RR3z8P7sEklVMBkD6obNwMMDUAfta8q92NPK5IbLfRCVKlizak=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8u0tNEK2TOuAwser5pAYyX/IowLnADW7ZbTvvts0KgdnT6eH8V
-	gCxQURJ4xk8YIyI2/c8v9SCtyTDXu0sQNBbsBWo8uywCqJcBR3vkxTzthKPd1Vjk8sc=
-X-Gm-Gg: AZFdTZfkHoaIghQCoMTlGvhXzo/sdkPWMoCjWdSwqEx6ndg/52DCOBbiggBJ9B+diyr
-	WtKxok2KSj0+gLDAKskotTAccJsmu4NUQOBP33jpnrCBlv9zIef5no3G0bmIEz1Pgjbo7VPbTS2
-	vD+60vsx0qy+cG9hQsP3ziJhMt+VT9S29B6DcwP2T1OdHcMm6wCZFuHOc9uN74/u9i7Kcja3CRD
-	VmWRQvr6L9FfuuIvmn9+1ja8hg6im3D7gP8fP3B/kMjGW9u/F8HLSzI6Blhr9XMFzSnqXNAXLe6
-	ws3qPsjND3B96hFhgEWlaZr5vG2hPGEzskYwM94VW3y3uBJ6BVCV4rlmn6YpUNJPsid2KXpYCem
-	057uKntC4YNNdLp1TfyBX5KS0zkMdoS5KUvUTD2dj4E4fVVDdTHXUabFm6yz4cXVVeEO+aPeAT3
-	KHRIUZ3HZ1tYtM+NeKbKhUVcOyIMe+K4rCjb2MfJ6F2pZ7bnKCyteywviiU60c2fCD7eVvv3FjH
-	AQsBfQgitBAJvpml++Q5FVh5EaBhY4RCHwcclo1TYJ36KJH6SRaQKz4Qwj97B8H1Rrqjxz0XXvX
-	Z7wUv96hwjhQu2s/udAUqmss0Op7Nwu4L4TzVVdGtuoB3FqExIG0z71t0mi/k5Q2sNjolrfqhA=
-	=
-X-Received: by 2002:a05:6402:210d:b0:6ac:c1fc:8a98 with SMTP id 4fb4d7f45d1cf-6ba37ec77e3mr29249632a12.42.1796139814218;
-        Tue, 01 Dec 2026 07:43:34 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb11ff543fsm8174694a12.2.2026.12.01.07.43.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 07:43:33 -0800 (PST)
+        bh=y5FU9oF6DrQU3ZcjCD1DpHY5GMURPSIZ4zsBM1NONh0=;
+        b=jyGRDh0OpECx3Eq1thxoG8UakTd2OkBUCgNPvImi1UF1RVuv9qTeamcpzMR6Y0D0YE
+         wdcHsZGwv1H6WkHPxTJ1dHc1sEhOBowIxNqmQsbU8Uo0XrUJ2Wt7evFdrDkgnILHZTzP
+         0XhnrK4kaogC12oUK8bqqvGNRe3TprmuUdPfAVud9qJBXuBiCOW/XbFCovR0yniNMZS/
+         n7Q2nYiteMUEs3cPCTKvcmO3fWAxNqc4Dp8QunqarZTFZPFkY+daqvgWvWAQEXsNgGs0
+         Y8rUBuqhZCDbpmz2Mij2Ad7NLqQgtBXoXr5Nq2Ht9w7h7fn06adj4A2hvne6pB+t25J/
+         i1Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796140191; x=1796744991;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y5FU9oF6DrQU3ZcjCD1DpHY5GMURPSIZ4zsBM1NONh0=;
+        b=T/vHDLBi4NjMWwGMIKgl9Lox+mDxgrDSYuaA592E9jusSBW4Ysj75RQe/Mtb3fYhbw
+         fyhzrbQ7BywY8CK+swTtIem4OMFiZDjCEmnON14AidJ5VLpOOsfAupD6Lm6tGqBlrx5v
+         aRL64bnFZdZ9xt5KuyJqmomPZGARVMFNblB2blP/1NOpRnNymvBnwWeCo5lOlELMybQO
+         dMyqBCsdiRuSPUYRgxrg/CzRu3Rsf9RmzkbY2I8Qc/jLEQD4gjLtrd7u0Ty37ma9jSBw
+         h/bWKmIC3N5sL30C0uwgMZJFY2QgHcwRjy51PKIoaLhzlqRDr6rWIhfTcmy53R9pQ+Vi
+         GvjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSMPuGMZKm5vLXCa94QLhQ7ykZbN1RMa9fLL7xQSlIWEdXVaNKs07KXAsCe4feoNTkrzFo9ap+fps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+U28IPWDEoR8wt1H5+Dy8rPowa/qkp259Z7PZ3oIHGtP5oyKb8
+	mbYPk7Y/JanqBXaZlFv4QekLSAwMRNAhrRtDMifz1fbGy6SnazuSuV75
+X-Gm-Gg: AZFdTZfjAC8oWnUFX6n2aQngVYhRg+ohfyVCuN1u+VVLZvjRCzTTbw+KKzv9QSgrkhx
+	U4xD4P8T52ir0OptjTdspqfy7Kxh4/laOCBgvAg0tbBfyR0emZFDTrqz8dDeaW37hH+fPJ6T6Dk
+	FE5Or7fD8ir/BOPyUED59D0//9NoyBc8+u3cYzmF+A/UNpVlA1lv3jY4me/3jHTf22+HTgAflCT
+	lWzICykn4s7IEvtFxjwx6EbuRQFYOKpUUCFbGvlMI1H+tcNRg63TdPvEG0z4xLXAMfI7HEpFOZg
+	Cgm925q8gRTIqpQdFeY3WpuKr7At3Wh8lULqG62+BVd0votv1O/6wqCz/7lps/fD+W1+qiS9J1v
+	uA5Xv0IhD/8n6mYzsXz6M71gjn0DYwfj3iCO3PpgY4VaotWxpTb4BPG597m/5JAZmB3rL1fPdC1
+	sISx10j8yOBmkGlgrdjTJiZOFfHolHb/WNugmwgO+Jf9402f3koayTgoBLsDVNq/sy4xC3QEoPY
+	5GUIPMzYWOHkPMRc5EvKGF8YYvef6yDh+7EHLi+L2/XHdyr4eV6Fg2rD8hFzdxu2W+vSoObM9FD
+	hO3QMC0syzq6RDSmM498N/+pAh/KXbvx9sOo5s3LLMxcyqJK3g5t0c1BWJGz2UYTj8rxefEnjcA
+	MBn57cyAJfvG+WS9+2UGPhl28AldS
+X-Received: by 2002:a05:6a21:4eb2:b0:3e1:a402:680c with SMTP id adf61e73a8af0-400ad778159mr30927299637.21.1796140191123;
+        Tue, 01 Dec 2026 07:49:51 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d002a77sm19814444a12.16.2026.12.01.07.49.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:49:50 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Changyul Lee <lcy8047@gmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: iio: trigger: hrtimer: use-after-free when the trigger is removed while a buffer uses it
+Date: Tue,  1 Dec 2026 23:49:46 +0800
+Message-ID: <20261201154946.904264-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,70 +99,75 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 16:43:33 +0100
-Message-Id: <DN9IFB18B5ST.PTF44W4P0SNA@fairphone.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "David Lechner"
- <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- "Andy Shevchenko" <andy@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz Luba"
- <lukasz.luba@arm.com>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Laxman Dewangan" <ldewangan@nvidia.com>,
- "Bjorn Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Hans de Goede" <hansg@kernel.org>, "Jens Reidel"
- <adrian@mainlining.org>, "Casey Connolly" <casey.connolly@linaro.org>, "Val
- Packett" <val@packett.cool>, "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
- #io-channel-cells
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Luca Weiss" <luca.weiss@fairphone.com>, "Rob Herring" <robh@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
- <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
- <20261118164229.GA2892053-robh@kernel.org>
- <DMZ2LUM6AWXG.4IUB01OTC2NF@fairphone.com>
-In-Reply-To: <DMZ2LUM6AWXG.4IUB01OTC2NF@fairphone.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Rob,
+Hi,
 
-On Thu Nov 19, 2026 at 10:13 AM CET, Luca Weiss wrote:
-> On Wed Nov 18, 2026 at 5:42 PM CET, Rob Herring wrote:
->> On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
->>> Document the property to allow using this sensor with io-channels.
->>>=20
->>> This means that the output of generic-adc-thermal can be used as an
->>> input into a different node.
->>>=20
->>> As a specific example, generic-adc-thermal takes in an ADC io-channel i=
-n
->>> Volt, outputs temperature in degC, which can then be consumed by a fuel
->>> gauge driver to provide the battery temperature readings to user space.
->>
->> But this is already a thermal-sensor provider, why wouldn't the fuel=20
->> gauge use that provider?=20
->
-> thermal-sensors =3D <&my_generic_adc_thermal>; could work, yes, but IIO i=
-s
-> way more flexible and can support the required use case very well.
->
-> From what I can see no device binding (or Linux) uses thermal-sensors
-> apart from thermal zones, so actually doing this for another device
-> feels like re-inventing the wheel when IIO already exists.
->
-> Please also see the cover letter from the RFC[0] under "1. Do not
-> implement IIO device in generic-adc-thermal"
->
-> [0] https://lore.kernel.org/linux-arm-msm/20251010-bat-temp-adc-v1-0-d51e=
-c895dac6@fairphone.com/
+Removing an hrtimer trigger through configfs while a device's buffer
+is using it leaves the device pointing at the trigger, and the
+trigger's iio_hrtimer_info is freed under it. This is with
+8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on configfs
+release") from fixes-togreg applied, which fixes the plain mkdir/rmdir
+case. Without that commit, the buffer disable step below gives the
+same hrtimer_active() reports.
 
+Reproducer (QEMU arm64, KASAN, iio_simple_dummy with buffer support):
 
-Do you have any more feedback for this?
+  cd /sys/kernel/config/iio
+  mkdir devices/dummy/d0 triggers/hrtimer/t0
+  D=/sys/bus/iio/devices/iio:device0
+  echo 1000 > /sys/bus/iio/devices/trigger0/sampling_frequency
+  for f in $D/scan_elements/*_en; do echo 1 > $f; done
+  echo t0 > $D/trigger/current_trigger
+  echo 1 > $D/buffer/enable
+  rmdir triggers/hrtimer/t0          # succeeds
+  cat $D/trigger/current_trigger     # still "t0"
+  echo 0 > $D/buffer/enable          # 5 KASAN reports, hrtimer_active()
+  echo 1 > $D/buffer/enable          # 22 more, from the timer interrupt
 
-Regards
-Luca
+After the re-enable, the freed hrtimer is started again and the timer
+interrupt walks it:
+
+  BUG: KASAN: slab-use-after-free in timerqueue_linked_add+0x2d4/0x344
+  Read of size 8 at addr ffff0000117036b0 by task swapper/0/0
+   timerqueue_linked_add+0x2d4/0x344
+   enqueue_hrtimer+0x1bc/0x480
+   __hrtimer_run_queues+0x5fc/0x8e4
+   hrtimer_interrupt+0x320/0xb20
+   arch_timer_handler_virt+0x48/0x6c
+   ...
+  Allocated by task 102:
+   iio_trig_hrtimer_probe+0x4c/0x25c
+   iio_sw_trigger_create+0x100/0x200
+   trigger_make_group+0x38/0x80
+   configfs_mkdir+0x3a0/0xc60
+   ...
+  Freed by task 118:
+   kfree+0x1e0/0x590
+   iio_hrtimer_release+0x14/0x20
+   config_item_cleanup+0xf4/0x174
+   config_item_put+0x84/0xa8
+   ...
+
+As far as I can tell, iio_trig_hrtimer_remove() unregisters and puts
+the iio_trigger, but the consumer still holds its reference through
+indio_dev->trig, so the trigger outlives the removal while its
+iio_hrtimer_info does not. Disabling the buffer then calls
+iio_trig_hrtimer_set_state() on freed memory, and enabling it again
+re-arms the freed hrtimer.
+
+I am not sure what the right fix is: refusing the rmdir while the
+trigger is in use (drop_item can't fail, so this would need something
+like configfs_depend_item() when the trigger is attached), or keeping
+iio_hrtimer_info alive until the iio_trigger itself is released. I
+have not checked the loop trigger in the same way yet. I am happy to
+test patches.
+
+This was found with a configfs/sysfs fuzzing script; the analysis was
+done with the help of an AI coding assistant (Claude), and I ran the
+reproducer above.
+
+Thanks,
+Lin Tzu Yang
