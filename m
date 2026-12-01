@@ -1,99 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796144991;
-	b=tP0jce2apCYPu2lqg14B4LyRaoWfEJjw70780UPihrha3WZ6YzgRTP8ciRgimO2j5kn4
-	 yRJLVgmllUXUy3PEQuUd19BueTd5TDJGMlJM+rbgFZ0qIOREzxw+8gvGI2raon6zA5KpS
-	 r4ux/oToKNncjxoQ71aPSpRZwnXwJ6OdEvUo7L7vf0ct6bP1fMW0RcR4+XQ+KTXkCmCyK
-	 qqhmavyjiTXAOS8LB02tiwcslBaA6PJm+knJiHR2kdSgGp3VZxkNvxQrild/8x1jd2cuz
-	 ZyoY2qlXUdn6WRlD7ybw+nPEmUDnBPyp0svFxtfJL0xwiEb5C0qkrmmp6cwBN7oINvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144991;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-	b=UGgLSfoe6i0RdQZeez0SYoPdVaNYtlRRNqYOGHOLLQszZbN5O6W7gCRwrOaBz7M2ZtRN
-	 +Rz+lUzyc2Ke0rqVPpPqgeIFgLw2vIG7Y8i6ZELpF3RM03jwZPM8JHmwJSeRvbFiFYXtt
-	 W8FoGn1HnFAd3DxljYtCC89tzHJYKMgmAIcZIkk8qGG9vwVa8EWbfQGu56fC1TqPR6m+X
-	 rVCeFMXdSNGUnhbXWsKU3b8XGh/aSkyG+Mjt3kKbw6A/JmFwl+SKxqLoS6qjWEG+/dHiX
-	 XIq4XQ/KEw5/PmF1zX2JnBrkZ71MeAqKRHT6PjbxaKUMRwqXaiy6a5StxbiikCH4gSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2NoJ2bl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796145705;
+	b=yObQxBNJZ6xlxab+WDZqL63GZcn0Nr9NXW3+0yEF+xsRed1PQhEQ8gdt6grkzf683plg
+	 LhVe6Sfgp/Ythcwb+bn6h+2pl0g3C32VENBbl9HKRIGP7lbX3Oei834QP8bCrQtObodz8
+	 lo3WP1OhfCKvKCQA83C14dM5NBDR4UUbjIyyDyIupJBVpeGxxqrSHy3pwP35F5Op/dDNd
+	 f/r3yb/rzPkPxn8KAo9I4yOwTL6sLTSN8Sr1DLtBs/4SvLxeMOKyCEEAhsELnGdaVEt1P
+	 oiqSUtRdYqMNxgKPlA+34YtvlYOt/C0eB3wP/pTIuUrI6THYd+v0Sm/043iK5LSljuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145705;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=o51z6zTlwJ++JbX5evmcwWMxYM6gljfCYaUetRVsZMQ=;
+	b=Z3NJZWkcGmCCm3IhMOetwmTsLcEDrmTy2PNLk19LXO9fDLicO90V7fX61Hy4bj3nkWib
+	 WfTSy+xzHPTPLMFP6Qr8IrxBY9uoVl3vTMk+YgcGn5FagT0l0RPDhIXPewgKORlDqRWvu
+	 1LgSxzAVDUZ1tpId5kpfo0mSB6mvug4uqBPMiGqNQNizpcqulEEBbzgA9Knr6a7tf55v7
+	 MJBBkFHody8W1o+CEhaB3+/mm93uDmwLnHbj7nA9meWRbRKHlBnJL9XnMul7Cga9+DU6v
+	 h4yXnaOItXryzjfk7HkGJPdzWsvxh4gXWMhh0fcORqzWgWyKQnX/4DzluquVAJIHHYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=eastwillow.dev;
+	spf=pass smtp.mailfrom=eastwillow.dev;
+	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=U+jT16f1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cpvpYnWL;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9712606A32C
-	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 17:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9712606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16158606A329
+	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 17:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16158606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2NoJ2bl
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c335ff461aso2695146e87.0
-        for <linux-iio@vger.kernel.org>; Tue, 01 Dec 2026 09:09:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796144989; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mi6EWTb2gMhK0xNx0s9cBLFq4eYo95AwxBYLQAZVQm/8KLGB2HT/F4FKu0QLdKnKJS
-         577pAqPg1sH+OzolcQjJZeB12zex6wrkgc13CTfDVisPmZnIWC4EDj7ugbL2Ks7jM+Cb
-         RCkKel0lQh2mhQ5I5enTMbSHFM5uaBSay7pQTngVyhxdP1/tPKofupUz+EA0i3TO0A08
-         e+QvdhTIHMdFANanHE9HuXLlq10DNd8+ZAEnnW+7bwGl74lYHYgCWKxWVuUO/uNQQ0hO
-         n7AWs281H0YWKTvj0eAnHLMPbcMKPGbs/B0V4g3sJlkeu0i4Ll5fBdStsgB8zcHGvCuY
-         +zYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-        fh=C9Ufr80O7mbS+dmThi6JVoTt6H+EvwVD5ttxnzunhaM=;
-        b=sZHbtAkmZY2ttABVFRnS9EA0+oLr+nB+pXwgiSmJqRhS5J2n7d1tB9gw3VbUqqtt9Y
-         PNmA7KdLZfdqlbNzAXVkxcmBXmyjWIpnzJDdRxCh5d5Wha4KBBTRLPHSP8jU9H+hDWHc
-         UiekISQUTqB+9OXokGOettB0BLflZSfJsOJZzClD90LUgdamOzop4FRNBxFqH/dxKE+N
-         PbUjO8tWRQ8TRM620lDNlmA368F6jq7qylgmM1NJcSnXniGQcESTtQwrtRj6v8XsytMJ
-         6elkz+xxKKblOHWgv1fihAp3Yf48RGCIqN7l7ahnQuyVAUJeOTn5CTIiLZEcqRO3MoP2
-         UuwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144989; x=1796749789; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-        b=V2NoJ2blKFCgnidm1NAmp1qI9vC9ohy+sy8SzCov3aZ0eq44NpOnuclimRUEo/krnU
-         oeGrkGIjHc9MRPPwEIsMdCfit/WTaTk8ryuO6Jquwn5scdYK14uWyt4SUecs8yU2NY2e
-         yx3PV7fsPr9fyIPcL12XkvwQ07abNA9ppP+/xPli/eWQTShSEGmFewkbFyt7cMIGogtT
-         Pc917o2piUoyqPtg5gc0BGPcNQ5xaRk7KVRVkjICHGffkMtmcnbW+p3K404Smqnj6XYM
-         9MjW5AOE797f8mDusP99bZRkdGhNCiUS6JWHb7s+5i2GP35A3e8yAI19GUui/EXvT8xN
-         ixJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144989; x=1796749789;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-        b=WmCYJ8jccXMhnKp6jAc07y+TIN5XI+N+AyEGk45YjVVsrJ6tXL+IfGbFUExVwuhGil
-         xh/ggevrDx5hCPbE1wSn0Jc8LGmTSMauABz/MfTk+d2ltbbNLg+KqlB4iwf1PIaCUuB/
-         PjWORbbE1JznF1vjXe7nrt4jKAo1n1qSulFhNCjBoCnjoTlxss9xPoYIBB9bh3HJb0dX
-         d85dZj//1dlvHHyUGAyB28X9GqbuCgPLuKnrwmjDRDzqMYhnOK3aLxPhFLPMX2HPJ+Hr
-         Hc5yfloSQukd3+8qv5A/7xOHQPt60ZyBW7aagjfhGJC/ypGvSZpbR2HnvoN39cz7RdSS
-         bd7Q==
-X-Forwarded-Encrypted: i=1; AL+hErHFKk9Xz7IsJ0AVO9u4pdO+XcJKnB/eOEYKBvaiAYOtpb2H2x0aql1PwQ/AaAEQsqIy8UdHXRVUgcw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ssGFNjyRuugdafAiZrecUT4vBYvYMa7pm+2tk5Tvvapa6LOvk
-	EedKW+YiZQwzZDrebvxi/TxBoSLxKaxpM7MgQFjOMkW455SrgNmEpGwJhjNSG5kE/2u6GmOxbas
-	LJant0VQtMzzB6MspvpMWRf6CMm43/e4=
-X-Gm-Gg: AZFdTZcDnQa2RoThW2lyZUyIRPJ2r/2BMm5tJsDPlopMmAIsQCzaVnBa/sxnkFdeuKu
-	sAbOIkQd/oGjwYuRJQBBrE23wuRjCyc2YdDnNuhA0HZQ/1UExSfZnaK1KGBxsG2TWXqUO2K8jvJ
-	Wk9MoXWaKegb3DASwCD6IEyFfVBzRtihjTztJxizjK+s9O1J+y/XH6A/ae2G7H9nvuQaXXS2VXG
-	0O0On4Pq5WfKVRw2YjBS5T4g7hz05oH46IR3F7AxksAAdkj9jsi7IBVI4EgzbwtgW46RNz0Y5dm
-	Om9R6hs0/UaAA6Y1iwRPlsBBUW3CeoJ/J1YdU8Co+7XyUWniM4im9yn210k7trHJV7mLFqcmGpM
-	pLfP0Yyiu13/3jxBriCv1uVtXwy+RD93FZ8qJ
-X-Received: by 2002:a05:6512:3054:b0:5c3:4bd9:3910 with SMTP id
- 2adb3069b0e04-5c34bd939c7mr3191831e87.44.1796144988778; Tue, 01 Dec 2026
- 09:09:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=U+jT16f1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cpvpYnWL
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.stl.internal (Postfix) with ESMTP id 26DC513034F4
+	for <linux-iio@vger.kernel.org>; Tue,  1 Dec 2026 12:21:43 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 12:21:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796145701; x=1796149301; bh=o51z6zTlwJ
+	++JbX5evmcwWMxYM6gljfCYaUetRVsZMQ=; b=U+jT16f10XBx+VXRM8a63D5V5k
+	uYpCDquHeXoQUAaleYqcEFG4K2TNRL4wzLkXwY6crOw6MH0lrbUjiiA5dYmvQLL/
+	77XXU64cOspvacmwQ26fM8lCtLW4QdCWAR38SbEKKg1BjBI4N+RH8cqCzaat2SKI
+	vdmj6P+Cm8iY7PpDaszw6PH40MmRFY14Y1WycINcQ4m3VKUE4244Bh5vrEvR/CkX
+	ML3K3VQjMnHNC48mMQm7jJXa14A+sVuR1gMtskCRjMIglQZ0kAdxVk8io6FgwfMc
+	iL5KCjwaz2PeOedn0/RURrvJ9Mc0SyIXcwmbsn19wk5w/N6X2RhnPTFQ1nYg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796145701; x=1796149301; bh=o51z6zTlwJ++JbX5evmcwWMxYM6gljfCYaU
+	etRVsZMQ=; b=cpvpYnWLyY8E2p95ajQASZXLMi4qUQkDJRvUOkoQXXaWAwD8qnF
+	QE/8nbwBQOXV6NMvjnn4nQ31vyRpEPLW31KmR0KHvq7zZ7eWKmNbAV5Tod+00pHH
+	G17ATinEQbtMq036yCOx/VHKiPzeJwN14ppoiSmMESYY3pmDnCKF8r3zZ8yR4rjU
+	TPMDSXRlDuu12NEBqLQn5YUvzh2S9/aUArQ9LvcN66cO1pC1YjnxYTEqszBsZEeB
+	jI+c8IWTgsxP8YlJmSNbISZ0diZu0o6th4O9tZ0WdYgUgD2ZNT/hVKgUvR5Sl/Ur
+	ZIClJDXu21bXpFQGWXZ+yCTHIiOa0RdIC8Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796145701; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LWlpb0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:dfOvmH7aybseNt+FdJp3MrH1cT8YnkIG9kyG9Amv5na/0Cn
+	8tOfO+bIFYyW3GH6U8saUfVT4q9oREDyhqxKnk2aJCBccSI4pfWHKywn12jI5B8L
+	UAe1N8jlYq+GdIJljjpXERU3mnn07dAx1Dzum2DalmMeiqSy+oyXf4aP4STu4PGZ
+	LRPU8S4POkV4azXx5Czqd0CKYgTpB+W7yWb2XZBkdL8bEJAanrlQy2XJfgFpAdgR
+	FvWYNnKQci/Ji2NvqIGcoveQBm9rt55HcBgZfLtKDQeLgCuMU8KTUTCppsXy+lh+
+	iyHb5chQQTzpWsVOt3t+DYPaDu+kaaBzl1aN+ZQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:NzjOG1SBph2WqIOD7hoKu8V6SYTQilAW14Kuh6NvdFg=:lDwVrjAFSiHhLEJHUbmqcAqNB57Y25YGMRGGO/QttTc=;
+X-ME-Sender: <xms:JAIPayXcBaVZm8yZ0E_jRJ_IUG2KZOnzkjrGl4NJKtY1eLQW48-ikw>
+    <xme:JAIPa7RFDp13HaHs37CdYRw2fO-fZMUj3NnK_p7ZOqV40QB7vgreZakYImo-X1d_E
+    vYDTJZIdiYBiIMweoFlDxphwlPVhg1j9rDN-W0lD9kvnPYWGG7CMvQT>
+X-ME-Received: <xmr:JAIPa6RIkYU4pBPYc5iZL18ga2Y2aC01db0O5KxExfVN2tsAx0spC65qcaCwixYQ-5XAFzhKAmZ8nI-R5QfWeYRuiWi-bxUpJbQZid4>
+X-ME-Proxy-Cause: dmFkZTGrrgczi7Da6PR/Nvch2X0kngM5yObBd+vvOqOdc/ZNJW295FrUr2myPnXZsutdz7
+    DE+aW9ubcCszQz3BRGbwAkW/WbyuyxAYmYyahJDE3oVH/BVESq8d08YErvsAdoLXRTpCjN
+    Gv5JZPqcF4h0Nx8+rCnzkeFjgUuLC+hQQItTeTzsrR4T5nOr9QBrHe2fcdmgC1aIMIfu5Q
+    9/o6i+aca0cT7hPkXRM6wORTFsimc9wxIHTxvcgD8yF8O+biNdiNZSqnEMKKBQzQNkDND4
+    uY4IsXz/qt1cokNuPjEiWV8L8dw1pdGOvTBT6cKRl4cfZ8TvvTtwx3PlSWDakanwg1WeW8
+    0pfeI7Bxf1DWkVgObJ/TC3RTKgRckekO06m5PEyLoLA/Xj5OolSvlCvc2+/DEIvsO/M/a6
+    kpkjF/pPTSidJ0moyaxkX3omdnOAgfwRvIv53EfhhJvOyXKmkmgKZB9KsU69blPTmYsnEc
+    6yoe9CCjGkJ+I8gRku0DwJqlhcBBcdPOmSXTuj6QbUSttlLKvQd9cy+D42FApz0YCesMaF
+    eAVay5dnozXTVd+YUCXHgskotCr0yCu9E+fJexpyIN07mNOnQqUcwA22DigEHRJbfj4WM1
+    RWEl5HMBEvoWqzNM1i8hytBi38piLnxFQolHaAFKzjZ1YcJiI0AdvEK9TeFQ
+X-ME-Proxy: <xmx:JAIPazc5FTN8WYUIrp-0RuiE4EQWJrTWOR6YOONY70sqGkcnbZkFdA>
+    <xmx:JAIPawcUnAlCLz3VYie9G2sCfIZWbjBcxmtz6juVyPS2aD4-tJFzgg>
+    <xmx:JAIPa3YYZwrgbkiuUG-MCZs_wgd4u7ekFevvRrn_kVy34hynfVVOXg>
+    <xmx:JAIPa072EQ69WMm4m76P8R8qyU9_sfP5Exydn1_lKe_aKq_qNjU0Qg>
+    <xmx:JQIPa-eBozQWAyf-YDSKhsbkJKh6RznwfXdhOxihzuAb5H_Ly61hgnKY>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 12:21:35 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Yu-Ti Kuo <yuti@eastwillow.dev>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Chuang Zhu <git@chuang.cz>,
+	=?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: adc: ina2xx: Fix capture thread delay math
+Date: Wed,  2 Dec 2026 01:20:36 +0800
+Message-ID: <20261201172037.107305-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -103,48 +131,79 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com> <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
-In-Reply-To: <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Date: Wed, 2 Dec 2026 00:09:36 +0700
-X-Gm-Features: Aa3M54ou8Jekbr048mk-L1KbZkRTYM1R8WaIZBEMfwKN1Wzl1ieFrKImazr32ek
-Message-ID: <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Mark Brown <broonie@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:
->
-> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:
-> >  create mode 100644 drivers/iio/position/as5600.rs
-> >  create mode 100644 rust/kernel/iio.rs
->
-> How about adding entries to MAINTAINERS for the driver and for the abstraction?
-> Would be good for you to get Cc'd on Rust related stuff for IIO.
+In ina2xx_capture_thread(), 1000 * sampling_us can evaluate to a
+negative 32-bit signed int in two cases.
 
-Hi Joshua,
+First, on INA219 with allow_async_readout disabled and both
+integration times set to 84 us, SAMPLING_PERIOD() returns 168 us,
+so subtracting 200 yields -32.
 
-That sounds interesting, and I am available to maintain the Rust IIO
-abstractions and the AS5600 driver, though I am not sure where to add
-them in MAINTAINERS.
+Second, on INA226/INA236 with both channels at 1100 us and 1024x
+averaging, SAMPLING_PERIOD() is (1100 + 1100) * 1024 = 2,252,800 us
+(> 2,147,483 us), so 1000 * sampling_us overflows 32-bit signed int.
 
-What do the other IIO maintainers think? Maybe they could give some
-guidance on whether these entries should go under the existing IIO entry
-or a separate [RUST] section, and whether I should list myself as M: or
-R:.
+A negative int sign-extends to u64 in timespec64_add_ns(). That spins
+in __iter_div_u64_rem() and advances next far into the future, so
+usleep_range() blocks the capture thread and hangs kthread_stop() when
+disabling the buffer.
 
-I've also Cc'd you on v8.
+Halve sampling_us when it is 200 us or less (168 -> 84 us) instead of
+subtracting 200 or skipping the sleep loop. That keeps existing > 200 us
+configurations unchanged while ensuring usleep_range() runs on every
+cycle, avoiding a non-yielding busy loop on non-sleeping adapters such
+as i2c-gpio (notably on CONFIG_PREEMPT_NONE -stable kernels). Multiply
+as (u64)sampling_us * NSEC_PER_USEC to prevent 32-bit overflow.
 
-Thanks,
-Coirul
+Fixes: 8ea2a6386951 ("iio: adc: ina2xx: Use a monotonic clock for delay calculation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+---
+Tested on Orange Pi 5 Plus (RK3588), 0 dmesg warnings:
+- TI INA219AID at 0x40 (84+84 us):
+  - i2c-gpio (~100 kHz, allow_async_readout=0): 567 voluntary context
+    switches/s via usleep_range(), stop 1.31 ms (vs 0/s without sleep)
+  - i2c-rk3x (400 kHz): ~2040 scans/s (sync), ~2975 scans/s (async),
+    stop 0.50 ms
+- Emulated INA226 via i2c-stub (1100+1100 us, 1024x = 2,252,800 us):
+  - Before: kthread spun, blocked in usleep_range(); kthread_stop() hung
+  - After: continuous capture + 3x stop cycles returned in 1.86-3.29 s
 
-> Kind regards,
-> Joshua Crofts
->
+ drivers/iio/adc/ina2xx-adc.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
+index c412f5ed46a1..8ecfa2ab4ad7 100644
+--- a/drivers/iio/adc/ina2xx-adc.c
++++ b/drivers/iio/adc/ina2xx-adc.c
+@@ -806,8 +806,12 @@ static int ina2xx_capture_thread(void *data)
+ 	 * Poll a bit faster than the chip internal Fs, in case
+ 	 * we wish to sync with the conversion ready flag.
+ 	 */
+-	if (!chip->allow_async_readout)
+-		sampling_us -= 200;
++	if (!chip->allow_async_readout) {
++		if (sampling_us > 200)
++			sampling_us -= 200;
++		else
++			sampling_us /= 2;
++	}
+ 
+ 	ktime_get_ts64(&next);
+ 
+@@ -840,7 +844,8 @@ static int ina2xx_capture_thread(void *data)
+ 		 * multiple times, i.e. samples are dropped.
+ 		 */
+ 		do {
+-			timespec64_add_ns(&next, 1000 * sampling_us);
++			timespec64_add_ns(&next,
++					  (u64)sampling_us * NSEC_PER_USEC);
+ 			delta = timespec64_sub(next, now);
+ 			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
+ 		} while (delay_us <= 0);
+
+base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
+-- 
+2.53.0
+
