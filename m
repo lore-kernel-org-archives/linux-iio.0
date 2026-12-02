@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242880;
-	b=Ex/iF7aFLNlCkyLMBWiBHULCkR7ZANLTCUjRqiB9kN3vASqFxdiro+EyciEPUUZTBDh+
-	 UHjSaiR+w952Hg16dRybKra1UlS+ki3Godh/EC4+OoadZ+mmZcz3a61HmH4WAtN6pBGyb
-	 sim2WGWL9W9DRs7LkNTEB8V1VFItWXLvMkHA3QZUF3QpRmO0HciE1QwEuZX3tc7K9f7xt
-	 3ghQ6mvE7d9Ayk7Ag6UXg2/XWw1RpgiZ3FZUAaEpvPeosaMcYD6K7UASqD++duPzmZkVn
-	 ZzmfIJkP3a3kciB0iJte1//mzYbxqCtD6NBJaKMDBiFSpmARspiowLV8jtQJ4DIVaNA==
+	t=1796242882;
+	b=A6QnZiaCZdqNoyNpywlhNRnanG95fUtJjR5/y4PIJh7s9s/pVvde6BuZuZQ5Z7ltmlzr
+	 Uu4Sj5xgpEj9G+gYsBkQEbzrV+6Q4fGhG8h79cBTBTTW03+yrkfAKhG9emdGUm07unK+k
+	 kJQL95Z4YRJppOc14hxwVzHtDP8WxK7BMHdmew38EOLEYFssoKQJnldP+G91GcooE56vn
+	 zFbiV2kGHjpZga2pc2iKi+cXUqkl9TNNJ6qRTd68Yw5COIabg+dXpW+llsAh4eF//siKB
+	 1BmjQIOl5qO2kYrw7tmYoQEz+cxo/4QwYfi6oYN1tQDYjy0yT5EJR0qcxso2vfoMn7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242882;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fCb0iR/fGvJzehLoskiknZvHXT9CqkMoH1Gqvdf6fDE=;
-	b=Z8g5WlYBaJ/h9LdltX8aKZtudobFECqUVZrSCdnR4OTnxtrIBNemKZ5GF0YK6L9rJhL5
-	 boMZyERnyqoxUaUKokJEKym7lmoXjY0Jhu9wFYEoG+y+Edte8ySywYpZPdnFNwGNGUmEF
-	 y0vIEQrt99OldzvDIxbzjcXNacU9+eFTIZA8slznfLDf6PJb26xiU1sJfJBoFS3M+wM8f
-	 EZ+M7AiATKYzBFsQ2XcM7OO1NN8s2uqWXlDGtnR4S0KENyX/XypONKeO45XYlLgBUDCzR
-	 K39wJQ9haORLrSNSnTyZ7+XELHlpP78JeG3uI+Xpy0UspUYNBegJ3vzbdLfGKbZ+Pnw==
+	bh=oW3arUE31FmDvbzo2HMCCavgd5Emp92lYR4HS0k+U58=;
+	b=1FGEoEVZB4MScCyy4tUuKidlgYkiyAxILYXDr5XzDJX2TQOxs7mGxZYSyEXMKuufu06e
+	 +LSVmCe/d8/NK6kQjEDojT4f1LJxdY1bEN2Pl3z6j99rzLaAEbmdF9qKbKFfXqMOeNLpG
+	 in9yo1af0Mgqq8nbhxGAe7CXosf59uLrDf8+zKwWD8hn9+kY39xIbmHaw+9iAo4DuOc/3
+	 YhHI4JRGD0L0jOEvQD/0tiexqKuYYLkT/jsGVx+c2WR81ONq2b/PDhnN+BycIwqt8qG8p
+	 2ixE63sNyxQHsYKdLFxlh0x+MNkN2dwp0Dh/U8AhFBD4n9wv1581sJIpQB+utJz3I0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFG2MVhQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLa50VWR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CD8606A330;
-	Wed,  2 Dec 2026 20:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46579606A33F;
+	Wed,  2 Dec 2026 20:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFG2MVhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98911F00896;
-	Wed,  2 Dec 2026 20:21:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLa50VWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA471F00927;
+	Wed,  2 Dec 2026 20:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242880;
-	bh=fCb0iR/fGvJzehLoskiknZvHXT9CqkMoH1Gqvdf6fDE=;
+	s=k20260515; t=1796242882;
+	bh=oW3arUE31FmDvbzo2HMCCavgd5Emp92lYR4HS0k+U58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFG2MVhQhouv8XYVq9+Qyg7vRUAIcMCfR3pWOCmzce0FmgEXGIKgLhGy2dc53cD52
-	 xmQh58QU6pmzpSQljNYbzDdZwmv1qVIgcXkcFkjGaLiJJS0IhlfvOUjhY7s07eb25+
-	 H2Z48FExNXkYkwEvoXozoJPWiftmNQC7hmwXwUPmFiuYPgqzQ2kvfZRcTW6r3K+I1S
-	 efNQU+/JeMFCc+1chLot1GLUYbfQfHdvSg2QhEVhXSBaUI96a26bVSROmHz2OFtBAi
-	 k1Qa6XQBVG1SwiPgkl2ghpFZl1VWr/6u4pJtK16ygAkWwvaZ23k0WNK1r6GkFelEQX
-	 dmCv+hkhTdu0g==
+	b=RLa50VWRTD2/7WRkShWmea6SF2I1hL9fPE4Cl/gelYTF34+l1fqCVSat851fo5RdU
+	 mXFXM3hZJs1f7iaM7YosqwkZTeiaAFFXaXdq6OxWJZ2YbiApnsmNKb+Hpu9SSSvSEf
+	 4sR5vIagKd7nChOpbookFFTnBSqN/qIWoEhJ/+tvEE99b9xjXSIg+eiSmYRg0tjVYF
+	 IiiBCrz6ZuHRNpx3/g5AoBAt8PnWe1Ik4vLRy99TvR8vgjHI6wxg5yNwHtXXdRlxUv
+	 MrK2dzQTxdrm7CKWNJ3AIWEGxtrYMH7SWmB+oP1PVK7EXuKSCPEfKvNM34Enmoa9b4
+	 EiL9u2kWWMdgA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -47,13 +47,12 @@ Cc: linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	David Lechner <dlechner@baylibre.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
 	Jonathan Cameron <jic23@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-iio@vger.kernel.org
-Subject: [PATCH v3 2/3] iio: adc: qcom-spmi-adc5-gen3: Reject empty reg property in probe
-Date: Wed,  2 Dec 2026 20:21:11 +0000
-Message-ID: <d9bad47b19f3a0401f3a9c460b385321b711686a.1796242847.git.lee@kernel.org>
+	linux-iio@vger.kernel.org,
+	Mathieu Othacehe <othacehe@gnu.org>
+Subject: [PATCH v3 3/3] iio: proximity: isl29501: Fix division by zero and overflow in isl29501_set_freq()
+Date: Wed,  2 Dec 2026 20:21:12 +0000
+Message-ID: <d152e7b47f288cb36136dfb3bbb715807a8da137.1796242847.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242847.git.lee@kernel.org>
 References: <cover.1796242847.git.lee@kernel.org>
@@ -69,51 +68,77 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a firmware node supplies an empty reg property,
-device_property_count_u32() returns 0, which passes the negative error
-check in adc5_gen3_probe() and leaves num_sdams set to 0.  Subsequent
-zero-length allocations return ZERO_SIZE_PTR, which is then dereferenced
-when requesting the VADC SDAM interrupt, and num_sdams * 8 - 1 wraps in
-unsigned comparisons when counting TM channels.
+isl29501_set_freq() computes freq = val * 1000000 + val2 % 1000000 in a
+signed 32-bit int and passes it directly to do_div() without checking
+for zero or negative inputs.  Writing 0 to the sampling_frequency
+attribute triggers a division by zero in the kernel, while valid
+frequencies above 2147 Hz up to the sensor's 2222 Hz limit overflow
+signed int.
 
-Return -ENOENT when device_property_count_u32() reports zero elements.
+Validate val and val2 up front so that the requested frequency lies
+within (0, 2222] Hz with val2 in [0, MICROHZ_PER_HZ), compute freq as
+an unsigned int using MICROHZ_PER_HZ, and return -ERANGE otherwise.
 
-Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
-Closes: https://sashiko.dev/#/bug/linux-d8ad5868-82f5-4c97-bc67-84ceebb10a1a
+Fixes: 1c28799257bc ("iio: light: isl29501: Add support for the ISL29501 ToF sensor.")
+Closes: https://sashiko.dev/#/bug/linux-e4bc1c30-bbf1-458a-99f9-a36e949af67c
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - No changes
+ - Fold the zero and upper-bound frequency checks into the initial
+   validation guard, rejecting val2 >= MICROHZ_PER_HZ, zero frequency,
+   and values above 2222 Hz (val == 2222 && val2 > 0) before computing
+   freq without modulo (Andy)
+ - Use MICROHZ_PER_HZ rather than HZ_PER_MHZ for unit accuracy
 
 v1 => v2:
- - Return -ENOENT instead of -EINVAL when reg is empty (Andy)
+ - Order local variables in reverse Christmas tree style (Andy)
+ - Group val range checks together (Andy)
+ - Use units.h multiplier macros (Andy)
 
 Cc: "Nuno Sá" <nuno.sa@analog.com>
 Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
 Cc: David Lechner <dlechner@baylibre.com>
-Cc: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 Cc: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
 Cc: linux-iio@vger.kernel.org
+Cc: Mathieu Othacehe <othacehe@gnu.org>
 
- drivers/iio/adc/qcom-spmi-adc5-gen3.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/iio/proximity/isl29501.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-index a9d3f93af6ac..4c1235de3fe1 100644
---- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-+++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-@@ -735,6 +735,8 @@ static int adc5_gen3_probe(struct platform_device *pdev)
- 	ret = device_property_count_u32(dev, "reg");
- 	if (ret < 0)
- 		return ret;
-+	if (!ret)
-+		return -ENOENT;
+diff --git a/drivers/iio/proximity/isl29501.c b/drivers/iio/proximity/isl29501.c
+index a98a9975323c..a61d70db28c4 100644
+--- a/drivers/iio/proximity/isl29501.c
++++ b/drivers/iio/proximity/isl29501.c
+@@ -18,6 +18,7 @@
+ #include <linux/iio/trigger_consumer.h>
+ #include <linux/iio/buffer.h>
+ #include <linux/iio/triggered_buffer.h>
++#include <linux/units.h>
  
- 	adc->dev_data.num_sdams = ret;
+ /* Control, setting and status registers */
+ #define ISL29501_DEVICE_ID			0x00
+@@ -863,12 +864,16 @@ static int isl29501_set_calibbias(struct isl29501_private *isl29501,
+ static int isl29501_set_freq(struct isl29501_private *isl29501,
+ 			     int val, int val2)
+ {
+-	int freq;
+ 	unsigned long long sample_time;
++	unsigned int freq;
++
++	if (val < 0 || val > 2222 || val2 < 0 || val2 >= MICROHZ_PER_HZ ||
++	    (val == 0 && val2 == 0) || (val == 2222 && val2 > 0))
++		return -ERANGE;
  
+ 	/* sample_freq = 1 / (0.000450 * (sample_time + 1) * 10^-6) */
+-	freq = val * 1000000 + val2 % 1000000;
+-	sample_time = 2222ULL * 1000000ULL;
++	freq = val * MICROHZ_PER_HZ + val2;
++	sample_time = 2222ULL * MICROHZ_PER_HZ;
+ 	do_div(sample_time, freq);
+ 
+ 	sample_time -= 1;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
