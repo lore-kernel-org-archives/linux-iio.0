@@ -1,61 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166897;
-	b=CXSi2po0iy1ZKr7O42FmTXWASDOtci7VI30Rer78+nY1qYHP2eF/nP6dRotXrnpPMH5B
-	 dGE9nA1E7iBVRQQ8bpN+69P45kRCT5jJXri964EmSSynXe0GBKjEwOWVa6cimicj802V2
-	 OHrINGZbkqzBI7MpGQ6wsZGbV9g8T2lKR24GdiGadVI9VT0oWzHeeih8z04m+NAOWwVGP
-	 NQbPTYBulSYns1KYKUc6Yx0GTlVjo5dTw4RvG5zjg+2ZZ0v0s5d9Yjix+ovTIrBVxVeJw
-	 wrLy7tyDo0KtHxrJw4i2o9BCYinhbhYmS8rkHqK9y6Y8e8Vd0O5SwhQQeqyUWBaM7Zg==
+	t=1796177945;
+	b=dIkyC+fUsaDaS6NFOVu2kvhz+4kGNdPhAuD0lbogOKaNA/Ev9mKZ1QeA6Uybnp48q96e
+	 yFZ0rtRVLpmZvqxHPsH6zdIKKISEuEDA6KAWp9WQezdsQmfVNXZ2IX/dO9XiNfqbfg350
+	 IERPjU42UOIbGsecJetgYx6O8IIqJ64ClCj7wMZcZCmb2hOKT6eFJtRxiUMEWALsVOszR
+	 PJnIGCRPOMU2rCJGZt5bEjlS3lS2n958viGii0iIW8dTQ8PNubLfRYHNweRCR+1LT58pi
+	 8mvgv0JNXcBtUaA8ZiHRktrFecIN9gyhAMVCAc9LZpDWDCLQVSlvGcV5tcBWjPA5SsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166897;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MMyHKBXz5rWM8wHOByShqOoIL/827ZOxBfkUh0eq1ow=;
-	b=BKSaOjpe51EoCRCF7A/F3DuGjg8DHd3Ri/TMrrseo9arDHc9P4xPmMk07rGloqmjkBkc
-	 o6S+cYt5xJwzC92W1EgooHDi9cFX101tqwNQZ6KlmQA58HyPTwxfhDVk1RrL6CF7ylcMB
-	 f94NV/rF0EW7ZiPx/1LC2xfDzcabt4ZZpc9HZFIgq7mXrVPYZdR3LZmZnZF99xFuj/Ktr
-	 CCgLu7hduH9hN8+lQLX03D86uI06LDIG7kPOF31LOqQLXuzCAudTlfeJIFwUS4BnyUaKB
-	 1myUKty99BaAOqIQuA/lZrtx6Wn3iLUh6F6gEoSrIyXS7oUTzjSrf0+WTeZMcrdcBhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177945;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=/hHinjHjYnV5fbrimbXKKn/RyHJFdGrFE2wunvH28XE=;
+	b=k16XNPzDi3QYaG9qSeh1i4JZzSXqW3ZUAdbyBCWkJRMI6xNN4ESNSRGaWWX1wZzcfAsy
+	 1/L1oCOAAtEGGn0vZeZVgsHVSAgXQq8QALcfrceWlOcuasZMboFdStwjPcEj+CwGu8+Y3
+	 DusRCc+6i6pDaJNB9p94tv2WlHl9l8pvIKS9FjaNBSGcUFN1aH5r0uQ/dybSIuhGlqJKr
+	 wsUnEmrJR4AO+5BOWrZh9oNH1tpeU8P5GoNPQ6mMvG7ShRGNVgUvkX7gUUN6Bk1lYFdtl
+	 IwmChMEfqGp1uee/8U23qFhQTQK9uh/ttisC7JRJgZik0r48s9kf4r+0Gtvi6BlZbUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElBrqVTR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=hexin.host;
+	spf=pass smtp.mailfrom=hexin.host;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30553606A31A;
-	Tue,  1 Dec 2026 23:14:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElBrqVTR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3081F00893;
-	Tue,  1 Dec 2026 23:14:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166897;
-	bh=MMyHKBXz5rWM8wHOByShqOoIL/827ZOxBfkUh0eq1ow=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ElBrqVTRFapO26T1brqcQCL1YLtAR9CANkMrnUjk40d7ENdi53xZnjhUH9BvINU0+
-	 GHm/BV2hiRiPzYB5m5+6KFU+ljqk0WvKe6nAmQ8fGBYmQ1RNyW8RuZZZvW2FvPWAcC
-	 xs8979Q91DN7FU15d0AWU/VJt6sAIqrFOOFkKp6iXQZIE0z60ziN3rGFdxdGhg3QRM
-	 k1ToBQi3mL3sGl1aC526jsI99j0lSjXu0FkvxtnfnBuN86W156MlxxcL0bqbT56Zga
-	 QTetRxgXzaqZVd+ReQ7v2gQbag8kDjYYvToIsi3wjSTTGX8rpPpQrSL2Vf7GdK9+qM
-	 AP+rRDWJmfbvg==
-Date: Tue, 1 Dec 2026 17:14:50 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Viral Patel <viral8854@gmail.com>
-Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>, linux-iio@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>,
-	devicetree@vger.kernel.org, Dixit Parmar <dixitparmar19@gmail.com>,
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: iio: magnetometer:
- infineon,tlv493d-a1b6: add TLE493D-W2B6
-Message-ID: <179616689030.523721.13562427863727053095.robh@kernel.org>
-References: <20261121-tle493d-v2-0-92d7e57cec89@gmail.com>
- <20261121-tle493d-v2-1-92d7e57cec89@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91894606A31A
+	for <linux-iio@vger.kernel.org>; Wed,  2 Dec 2026 02:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91894606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hexin.host
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hexin.host
+X-QQ-mid: zesmtpip2t1796177900t29091b13
+X-QQ-Originating-IP: 9Pivg4PXlBrmdIytbFVmUbg37vtVEDicPghWIAbbPpE=
+Received: from [IPV6:2408:8207:8430:4de1:2130: ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:18:18 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 12313381796886366345
+Message-ID: <35F56CA12BAE4882+86c13382-cd60-4140-bf10-3f27521b1b49@hexin.host>
+Date: Wed, 2 Dec 2026 10:18:17 +0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,28 +50,74 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261121-tle493d-v2-1-92d7e57cec89@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/18] iio: accel: stk8ba50: support mount matrix
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: linux-iio@vger.kernel.org,
+ Michael Hennerich <Michael.Hennerich@analog.com>,
+ Puranjay Mohan <puranjay@kernel.org>,
+ Marcelo Schmitt <marcelo.schmitt@analog.com>,
+ Antoniu Miclaus <antoniu.miclaus@analog.com>,
+ Ramona Gradinariu <ramona.gradinariu@analog.com>,
+ Petre Rodan <petre.rodan@subdimension.ro>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux@analog.com
+References: <20261130-work-v2-0-9eccecc71702@hexin.host>
+ <20261130-work-v2-1-9eccecc71702@hexin.host>
+ <aw6gV2xI2vXbKYcX@ashevche-desk.local>
+Content-Language: en-US
+From: =?UTF-8?B?5L2V6ZGr?= <hexin@hexin.host>
+In-Reply-To: <aw6gV2xI2vXbKYcX@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:hexin.host:qybglogicsvrgz:qybglogicsvrgz5b-1
+X-QQ-XMAILINFO: MaW89v4ocMisWb/Q8yLseNZO2Sb0cViuZxLVDaHTJCFKbUUobFT05CCQ
+	Ywi7VSWXt0eOxhA99Aln/WfyuY8ih15leICY7SoaFOZ1tW9nMba/LBvkZ/jgFEf8Dsu11t0
+	2bXbNlH+r0vqxh2xUVt4xHQg+voRvKgGxJZsOEb6GLh6SM938QTl6IPB476rpwcpvtey//k
+	Pxe+S33P+0VMQ3Xj0yn0yam4DoXDamfxVryE8Uuj8GtklAPZVhYUrd2FszvN2+pE46ggjHx
+	MvVlQVroLxZJRfokKgTbW0aIcx+mgzX3OtlZvvD4tKWLv2Wa0mAwJBgzNZiLuqbiH/kP0G9
+	gjUMRHblUcSYGBK9xPv4dsSO7o53UiCoEXGXRUk/UCZ0bWwytzr9sWetqzaCFRRkc4Y8nVf
+	UMnAzLf1xmQwDi7zzQXBZTkr/N3nq0OIIiQBn0Zdk3t0uQKr5oMWNdEneo43S8wOR0Hzp+m
+	MR/nasZYql3nvOzFz15KvQUCoa6WMacCycFkTwS9K/LIezya5/UC2VSjrK1q7AYetIMK15r
+	Ff+trleRek1KRy6HqLQrREGYBQUyb5h1i6qP6PAlDuuLlVitk+hCW81HpWY23YCpmBMQ+aC
+	WcFN+tc4f3mtNDQ6eNvCWBArd2uQtZiTFg6tF3KMPJvFj2W9bJw9PoysJ8b36OyqMom2YSk
+	HvxL3lLDvZ5SC7aHFkJJVf6Q/kj/rZgiYvKchLM0QkmgCgB9AKOXkdlapHT13tayx6PTEm8
+	bL6FErHaoL8TAn0V3bFo5jSuSiF+KL9HRml6laxy7pKUVfeoLC5zFUY+ufU6ztMF1yIywjM
+	pnfMdL7O8ofSoE0lyg5Ow8NxrUA8gCC9f4VG2ExZtYWo9XW/QT1Q6AC/7tSFhAyxT8PbhJI
+	zTTw4L/7qDk94ohyCHqo2dD4mkaW+UMhE0PPQ/F4uts+WUx/MYLWSOtLTyFk4H+KR3SfSra
+	ycW8=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
+ > Why is this used on ACPI platform to begin with?!
+ > ACPI has its own established method(s) (okay, de facto), which we use 
+across
+ > the drivers. It's called ROTM IIRC.
 
-On Sat, 21 Nov 2026 11:25:10 +0530, Viral Patel wrote:
-> Add the Infineon TLE493D-W2B6, a 3D Hall effect magnetic sensor with
-> 12-bit resolution per axis and an integrated temperature sensor,
-> accessed over I2C. It is a second-generation sibling of the
-> TLV493D-A1B6 with a different register interface, so it gets its own
-> compatible, but it has the same supply range and the same /INT output
-> sharing the SCL pin, so it fits the existing binding.
-> 
-> The A0 to A3 variants of the part only differ in their default I2C
-> address, so a single compatible covers all of them.
-> 
-> Signed-off-by: Viral Patel <viral8854@gmail.com>
-> ---
->  .../bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml   | 14 ++++++++++++--
->  MAINTAINERS                                                |  6 ++++++
->  2 files changed, 18 insertions(+), 2 deletions(-)
-> 
+You are right, and the next revision reads it.  The probe becomes
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+     if (!iio_read_acpi_mount_matrix(dev, &priv->orientation, "ROTM")) {
+         ret = iio_read_mount_matrix(dev, &priv->orientation);
+         if (ret)
+             return ret;
+     }
+
+which is the same shape as kxcjk-1013, bmc150-accel, mxc4005, bmi323 and
+st_lsm6dsx.
+
+The property fallback stays because the firmware on the board this was 
+tested
+on describes the orientation in _DSD "mount-matrix" rather than 
+implementing a
+ROTM method, and the ACPI tables there are part of the board firmware, not a
+locally applied SSDT.  Once that firmware gains a ROTM method the 
+drivers pick
+it up without another change, and a board that provides neither still 
+gets the
+identity matrix.
+
+Thanks,
+He Xin
 
