@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195207;
-	b=fPjY2MprbY957YDSM+VvjRsPgUAClQYVLDS/V+L6rSw7x5/f7ff+3Q6k29WJbfe016Fi
-	 px+QF+TYV4q7ffnvqurNasqYvTLUOocjUJmGPiKnW3vf7LnFWGnuzgWbE48wxee9f2UgX
-	 4/OYP3bkxLuENHbU0bw41qrHFNx74iwxNNxkzqnWWvYDdbO3W5FDG96KFsz+Pqf5HE26q
-	 fMNAQrUKpmBKp8yCCG0pJcHjdBmM3v3jnch0qHe8ifsAO2hV1dRcS/vk7sAitOqTXjtRP
-	 l2HaK87aeko2qjC4Fq1tZCPHrPFZP2Ob6mJHrUKTQ1yss5HvNQEfVLop2bjzgXYruXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195207;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=lip9PRWmdFEw6kYFGY2JPQHYIOrK1sktSgIoUi+rydM=;
-	b=BtdZKAN5f3zTRMgoQHvxenI4s78hWVYaZuRPUaVSgEtLUX6tvODsUmH0TJ18AdjjiRyO
-	 UqMN0kUyRxOasf55lhO3M14YtHFD1LC68pwXjEm7FCojJqnKptf1yU8VTEfTbkTgFjAbi
-	 h65eIYKsxqICYa5Or9O1VZleUTJAkV2CnD74ZsE7eX3bEKawu3qnXUKY5A1F2azR8nblu
-	 VP+7Wze1zwHxDia8xlkRarI4pvp50ER2MMY8Z1V2U6tz9tXlb2e/y4AjcbAqoQiTYrziJ
-	 4eHBZgnRPVPoROh4DsS6MFsEN22pdRWz+vxDiRKeI2d10Oskuqrj4hg2m7J9XSFZ60w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="OT1g/mti";
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796203471;
+	b=ZKq6MdtBjh3/FbMZFbruglIlL+yGTdHsml0MIASNB7EEehnpFHkbPetfmQj/t5pHa9dF
+	 eAUFWbwDWc3ida2Wx4QCG830Ycj6BoSGCHy1Ud5BFcasF4NEujGb1lUJCYrWbf7EdUUcJ
+	 K3cwjDyuaH2YPe/B/w8Ht+pMvwBWoMkI1DWl6FPUADvfD+EvuDv2Qyn+MBp/Rm/u9MseZ
+	 I3pMiaBZW8+GHq1fTKIoCmwcbHy3joAJSXxjZNEDV836MCGKI81z89oP1g2tawrJ4uF8M
+	 iZ4D+m1L5UJsCbvm8sR6ZTpT7QlSgLTQcnvGWbqe3YkIAKfCFEX7MMECOtBd1bQCMWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203471;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d3axu3pb0zxN7FQ1UBt0iKsKszhNWiCFStT40Ohi7SA=;
+	b=LP4DE8TxKyDzyw4QPxEjxQ2Ci+RIZTjGL7dA8nFyt2OFh23u2U94jq7GRXsY9x1Z7U5v
+	 3c+a6ADLTO8Vy2CMIkJ2FvJaWHC9mHVEYQNdjkpRwSyv2NCddYf5JBCkRNTlIjcaP7SKu
+	 G5UYq1HwrILMGmBAl6dbJk76noOSkzYdxfJN8xNVNJVlRq9wkmHrudv5o3viE7EWQBvzo
+	 G6lYu8aYi52KAxbWPyBlB9L4C85bd7dYYmmmsYwzfVz9OA0aItpc1WGIwfYnY/4xSt0x+
+	 FvQWVx0EFKX0bidBOFsNk9R9/l9jX0LgXwTdfB9052MgYOXXVppU5C4aw9AqncXGZGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWdco3Dp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BE8606A31A;
+	Wed,  2 Dec 2026 09:24:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWdco3Dp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796203471;
+	b=ExPJi9bOVpQ/ZuCtVwMvgGm8oKakDVpTQAA6M9qnaPl2WlaaZ+bQzJTxjoRSsPHe11PX
+	 s/zBkANfLK5mwjO6WpimHHvB4FpnpIRNEZ3kzEsWiU5Fk0PTYURodyeNAcG91EfdXPnAa
+	 QdmURbcQk3slahKOr9WsfrkwjTeZj6TLfpk2sFWMTtaK0gACni3w7DjyAgcBB/krBTu5q
+	 cATqzz8QvEw4qj8kvF+nB9svwiU9XaM00FCzp04bZYaxaFuQX/9oNGJd9zFafUTiQTENh
+	 Ucan/RgMSZzhf5aR8IsAMuRAQMDfqWUKb1vqHQA+mwtYPpqSLZVSF2Aotx84JOMj1hw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796203471;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d3axu3pb0zxN7FQ1UBt0iKsKszhNWiCFStT40Ohi7SA=;
+	b=oQpRUrzO9xTkbDt57g1pKyX3V73j4Y4rDnBj2/4H1nj2f7Cw2QOnctVo9NdQKUrm9wOa
+	 Xp8Wbt2lwEqN6CPHg4D4h7l0rlmyfcqRsHDF2RQ9a/Lcs5Nr1g9QxbtrVBzwgkwQk6MiE
+	 s528u7AEgmNCl2O/2NhnV1qO/pF6mqhCIAa6Qun+BwH1bioKg8gzOUDBvu6mExUQ/mJLx
+	 CtLWMLam9IkQeUbwb8uhcto9IbQiomytKJeeRvTftfnjbovmf0teXn/nFQFfOQldZHt2+
+	 cR81KENzUffLAPfKvD237n1zvWvn3cIg6zJ/lxjFvYmsNfh+k6ONPNZzH/D3nRF1aRA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F44E606A31A;
-	Wed,  2 Dec 2026 07:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F44E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=OT1g/mti
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796195207; x=1827731207;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Syxf4mNhYQYubKYFR+3L2HfsRWeiYJVL9kJel1s4SNQ=;
-  b=OT1g/mtiwGgjJrV5Ca0F+uuefgJshcg/NHVV5J1XAAULYGzrqI5s9j52
-   17ZLLSOHWG+H4ejKbyexqiS0At+d80nAZV/SXmcMcOpjz/S1D8Nr+fXb5
-   FuXmzJB7mqdx+ZrD6Y2JnysX0xtbRigQqisTnDip31vSoA9XnPS2aWyxC
-   sKpzH4ejhV40fEq5T/cpOOs3aWUXkMm0bJKkDIfMaZb/w+VLK9a5ssdS9
-   AsotFZgIsSzXlHMO4DEglpc2QTnapdy68ZwYQ7Vuvsb/TFyZXnWT7i3Q0
-   A2Wqz+SGJoFMMCffixfL/01sOtF6ZRVW7A0HVCbe98BjqedSqEvRwlBan
-   w==;
-X-CSE-ConnectionGUID: RgEums/FQJqZpMwup2r9+Q==
-X-CSE-MsgGUID: MEhE+AD0TwCf/p42igymIw==
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="67550481"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:06:46 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:06:45 -0700
-Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:06:40 -0700
-From: Varshini Rajendran <varshini.rajendran@microchip.com>
-To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
-	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
-CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
-	<dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Nicolas
- Ferre" <nicolas.ferre@microchip.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
-Subject: [PATCH v7 18/18] ARM: dts: microchip: sama7d65: add thermal zones node
-Date: Wed, 2 Dec 2026 12:34:56 +0530
-Message-ID: <20261202070458.87970-19-varshini.rajendran@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
-References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B7F591F00893;
+	Wed,  2 Dec 2026 09:24:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203471;
+	bh=d3axu3pb0zxN7FQ1UBt0iKsKszhNWiCFStT40Ohi7SA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bWdco3DpfpYJvReCLg6zd+0b6bVgvJjUZFxR1FXpIC7vAHDz6pqk/ffMKkmnG9RM4
+	 K5be44F6odUoKn+GgwHwGwpb4P64gqoNNyvIzmP1csAJTsuLV0QYttJF5qU2gIoBDU
+	 /9oaorsxkzKuZaItpsgI1BN8iOrh+QEiNCKDfxLpO6ykW1OZLgbjTkHwqaYlwFfVng
+	 TMQ/oDUIAVuwoL7E7Gh80zod9bUXiPHI7QSFPaiwFJw2ltln0TrLqrF53aGXeEX/Eb
+	 hBrPnS14S6bUDslaRJem3nMndf1BKtLfMxKvgPTc6mDpbUnbG4/pxkU9cr4e0UObYC
+	 JoJB3+sJT7BwA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 470FD4F350;
+	Wed,  2 Dec 2026 09:24:30 +0000 (UTC)
+From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD_via_B4_Relay?= <devnull+cleverline1mc.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 10:24:29 +0100
+Subject: [PATCH] iio: adc: mcp3422: Add the compatibles from the binding
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,85 +82,105 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMzjD2sC/yXMQQqDMBBA0avIrBtIxiilVyldJOPUTqkaMiqCe
+ HfTdvkW/++gnIUVbtUOmVdRmcYCd6mAXmHs2UhXDGixdQ6vZqBUe0RD05DCLPHDamxrve9cbGI
+ gKGXK/JTtd70//tYlvpnm7wqO4wR40QPTdwAAAA==
+X-Change-ID: 20261128-mcp3422-compatibles-06044d1b5bac
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Akinobu Mita <akinobu.mita@gmail.com>, Wolfram Sang <wsa@kernel.org>, 
+ Javier Martinez Canillas <javierm@redhat.com>
+Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203469; l=2803;
+ i=cleverline1mc@gmail.com; s=20261121; h=from:subject:message-id;
+ bh=W3b4FODw0ZfRiIO0Yu/8fIZttQgSrEV6SOw0bHoa+AI=;
+ b=iy3NamTncT+qsZ3ix5iLvr7jyE3CkfbEYQewx4WuHSSF+BaPeE+9VY8HJqH4FkEl78YnZ+W/C
+ 7+rdppnU07+C9damIvgGGzRuPT8AH2+ufgb6fpiPdKur4/8QfeYyDKB
+X-Developer-Key: i=cleverline1mc@gmail.com; a=ed25519;
+ pk=2UEUVmQyfsiFZkNS7dkgFg0rUmhbcMIytM6NYhxFt/Y=
+X-Endpoint-Received: by B4 Relay for cleverline1mc@gmail.com/20261121 with
+ auth_id=1594
+X-Original-From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
+Reply-To: cleverline1mc@gmail.com
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-Add thermal zones node for SAMA7D65 with trip points for passive
-cooling and critical shutdown.
+From: Kryštof Černý <cleverline1mc@gmail.com>
 
-Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+The MCP342x binding, first iio/adc/mcp3422.txt and now
+trivial-devices.yaml, documents the compatibles "microchip,mcp3421" to
+"microchip,mcp3428", but the OF match table only has the undocumented
+"mcp3422". A device described as the binding says still binds, because
+the I2C core falls back to the I2C ID table, but its module is not
+loaded automatically: since commit af503716ac14 ("i2c: core: report OF
+style module alias for devices registered via OF"), the uevent of such
+a device carries only the OF modalias, and none of the module aliases
+match it.
+
+Add the documented compatibles. Keep "mcp3422" so that device trees
+using it keep loading the module.
+
+Tested on a Raspberry Pi 4 B board with an MCP3422 described as
+"microchip,mcp3422". Without this patch (on v6.12), the device's uevent
+carries MODALIAS=of:Nmcp3422T(null)Cmicrochip,mcp3422, modprobe finds no
+module for it and the module is not loaded; loading it by hand probes
+the device. With this patch, the module is loaded at boot and the ADC
+reads.
+
+Fixes: af503716ac14 ("i2c: core: report OF style module alias for devices registered via OF")
+Cc: stable@vger.kernel.org
 ---
- arch/arm/boot/dts/microchip/sama7d65.dtsi | 42 +++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+I added Cc: stable because module autoloading for the documented
+compatibles has been broken since v4.17.
+Please drop it if you don't think it qualifies.
 
-diff --git a/arch/arm/boot/dts/microchip/sama7d65.dtsi b/arch/arm/boot/dts/microchip/sama7d65.dtsi
-index 59eb66ca6f15..43773d04b867 100644
---- a/arch/arm/boot/dts/microchip/sama7d65.dtsi
-+++ b/arch/arm/boot/dts/microchip/sama7d65.dtsi
-@@ -15,6 +15,7 @@
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/mfd/at91-usart.h>
-+#include <dt-bindings/thermal/thermal.h>
+Regarding the old compatible, I was not sure if it should be kept or
+removed, I kept it to keep compatibility with old dtb, as it can be
+removed easily any time in future.
+
+An AI assistant (Claude) helped write the commit message, following the
+commit-message, find-fixes and stable-tag skills from Sasha Levin's
+agents branch (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git
+agents, d8d07dd58c62).
+
+Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+---
+ drivers/iio/adc/mcp3422.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/iio/adc/mcp3422.c b/drivers/iio/adc/mcp3422.c
+index 36ba00edf3017..c24119bb41529 100644
+--- a/drivers/iio/adc/mcp3422.c
++++ b/drivers/iio/adc/mcp3422.c
+@@ -395,6 +395,14 @@ static const struct i2c_device_id mcp3422_id[] = {
+ MODULE_DEVICE_TABLE(i2c, mcp3422_id);
  
- / {
- 	model = "Microchip SAMA7D65 family SoC";
-@@ -37,6 +38,7 @@ cpu0: cpu@0 {
- 			i-cache-size = <0x8000>;	// L1, 32 KB
- 			next-level-cache = <&L2>;
- 			operating-points-v2 = <&cpu_opp_table>;
-+			#cooling-cells = <2>; /* min followed by max */
- 
- 			L2: l2-cache {
- 				compatible = "cache";
-@@ -125,6 +127,46 @@ thermal_sensor: thermal-sensor {
- 		io-channel-names = "sensor-channel";
- 	};
- 
-+	thermal-zones {
-+		cpu_thermal: cpu-thermal {
-+			polling-delay-passive = <1000>;
-+			polling-delay = <5000>;
-+			thermal-sensors = <&thermal_sensor>;
-+
-+			trips {
-+				cpu_normal: cpu-alert0 {
-+					temperature = <90000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				cpu_hot: cpu-alert1 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				cpu_critical: cpu-critical {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&cpu_normal>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+
-+				map1 {
-+					trip = <&cpu_hot>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+	};
-+
- 	soc {
- 		compatible = "simple-bus";
- 		ranges;
--- 
-2.43.0
+ static const struct of_device_id mcp3422_of_match[] = {
++	{ .compatible = "microchip,mcp3421" },
++	{ .compatible = "microchip,mcp3422" },
++	{ .compatible = "microchip,mcp3423" },
++	{ .compatible = "microchip,mcp3424" },
++	{ .compatible = "microchip,mcp3425" },
++	{ .compatible = "microchip,mcp3426" },
++	{ .compatible = "microchip,mcp3427" },
++	{ .compatible = "microchip,mcp3428" },
+ 	{ .compatible = "mcp3422" },
+ 	{ }
+ };
+
+---
+base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+change-id: 20261128-mcp3422-compatibles-06044d1b5bac
+
+Best regards,
+--  
+Kryštof Černý <cleverline1mc@gmail.com>
+
 
