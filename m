@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218741;
-	b=kIgadyipW4hDDpchku0mkGJpSMFbW/d/q7DQ/yCmbpjJNL0YfReJ2qDbV5MO+IG4dJJY
-	 mrQjCN5A5H89H3wAKYalkOiigl0fExPgg6/xCSvNZExxpzwwIA+6g/G/PJ0d+9OVQIBQE
-	 Ps7HeRGlwhud4tNwplqq0H6ppYQGdTv1FaIc+VxTTonsqigjItwqBSp+QaEyaqZeyGeXx
-	 2tGzwD6SRNkLNC8FIPDSWYKFjXraf5+9aqRcu1g0nXf8ugpz5JF4XPftvGStFH64UMV6n
-	 CqJ01E2OMGTjNWh2gd61xjl5Cj4hV2Mn1e9/shFFOZb5QHj2i5cESMO8qzhyOVrJsvA==
+	t=1796218758;
+	b=TXnI8BwKwqrnkT3SmVf6zEnoUtKQRtzD6BBc2AiV/uYZ3OTUFoCnlWa4hrC+0m1vBOY2
+	 pv/N/4DpaGahCoRegvzTnv/vsqNfPLqpAiLkpCfpw3TSQMOb8Hj8GZ4k3MIHbeq38iOoW
+	 ejeO9EjofZmdOTldy6J9gJrnqCmegzPi1KUCIarm0CNSwsUkE+WbI/KsEKnInWxtnhLLk
+	 TUQ7ebSkTd8C2cvvajz6hy2fsbMY1C9eQjoygSgWBIuHm0YAlW/pviapCLee+/WQrY1CB
+	 fMUJiplorxtc6JBRbYB+TkaQc4VOMqq/bshoCmGZNJTtblYg7CyQj+Qor/JlwMkem1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218758;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=vzeew23gWpP4scNLKg3Hu26S3WHrDBEhynqXZAodOqA=;
-	b=yGZR23xolypd4HaYGpffuZRlleiP87mJK29oMY+zi+0vLcNRl9zX23T3kJhK5ri4+8q/
-	 Dxwj6VMVGcYavJcRoHE9AjYVzkGhuDVNg4kuhYVkMGzRZdnVRnY9NhQ1p+us0qFZK5uOG
-	 n7RcJ4oef+HinleMJBcx5y8/nhwr5hpwTcXWuuTvbRVV5y7CC69/RfaBFz2vqxoRsoRDu
-	 yuj+96Vl4dMq5PAhWSLMRNj0yFzHvBbIXySPiLOgN9PmdKeaJlxoO0zV0t/0WRUoJRii9
-	 cOh2cY/GpRhMiWjcn+T1FDkyZHG8fY43UebzKOaw0p3iAgFjuQsmKK6RpG6xbEpy/KQ==
+	bh=+k1dgWRfc+oPYuQOHMuPuhcpKSzpeheSfD4Khc4lF1E=;
+	b=khxEct8UfITv2zPYj3IEetVvjtxMUgyQQ3TNoPBE/BfnKv53/RTrCM+QOd2JRKlJFj6W
+	 241ZlFrzKwrnEVMPDTmlcVYlByQfIyTZ3rgHinAjT2M+Lzw//BWhAnQjI/CxpALrlg2Gb
+	 Bzt59A+YnOO/KAsMU8EnbcfwFzcolzZHZ33F38P6bm4izqNYUFnjECFdrWCUciAAFBGm8
+	 60ageM//nWS4wBdWpdwaVDZlEVCX9jsHk1ETtKg1RzbIiNvFhVEi0xgSrUZCy95k7Euxy
+	 TYIOCAxt0jYY0X4t/J9sy6j6Kd6F0e9ym9VmcJTTAUrfLMey6g9loPPr1KQfjLLy4bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SUzYIElz;
-	arc=none smtp.remote-ip=91.218.175.112
-Received: from mta0.migadu.com (out-112.mta0.migadu.com [91.218.175.112])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rn778BEU;
+	arc=none smtp.remote-ip=95.215.58.26
+Received: from mta1.migadu.com (unknown [95.215.58.26])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFFD606A33A
-	for <linux-iio@vger.kernel.org>; Wed,  2 Dec 2026 13:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FFFD606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D18606A327
+	for <linux-iio@vger.kernel.org>; Wed,  2 Dec 2026 13:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D18606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SUzYIElz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rn778BEU
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UmeqaZo6lfXJ/EEOW5DSy/5e3XPzlogdk3neuHMTWUg=;
+DKIM-Signature: a=rsa-sha256; bh=JVoUp6oOasWg2pt9DmhiHwY7vALxRGHd7MmdSJC9itA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796218738; v=1; x=1796823538;
- b=SUzYIElzpsTolPybPtUwbof7ap99MeHNaJrNGZQbE1sQHH9xuUDXM+X3SmasWgYsVXn4SXEz
- PQJSQ8EYnPkMPzhf7uo028iXN4EO476P8g5REigURpOhYo96C42VgWNBUjvZiFzB1tAwQvKlkha
- mZ7/fkkN4iuTSpRyh7kbl4Nk=
+ t=1796218753; v=1; x=1796823553;
+ b=Rn778BEU/A24f1QpsS/hAJS2Mc4BrQZbyg9k41ToR460v4NrfdALUzSZu5WJLp1EaruGfkON
+ +bHxLJdeELjKbpfn7RKE/4PouYemCla05TYOVbBjdLyHwXF5kuUDmE/PHWEw3eHdE/uIStfB9mT
+ evN5Qs33eXMyMInsTM8Jcz5o=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 9e66cf86e1a14c8b;
-	Wed, 02 Dec 2026 13:38:58 +0000
-X-Mizu-Trace-ID: 9e66cf86e1a14c8b
+Received: by mta11.migadu.com with ESMTPS id 24c89923c28be4ed;
+	Wed, 02 Dec 2026 13:39:13 +0000
+X-Mizu-Trace-ID: 24c89923c28be4ed
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 15:38:53 +0200
+Date: Wed, 2 Dec 2026 15:39:08 +0200
 From: Matti Vaittinen <matti.vaittinen@linux.dev>
 To: Matti Vaittinen <mazziesaccount@gmail.com>,
 	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
@@ -61,8 +61,8 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	Matti Vaittinen <mazziesaccount@gmail.com>,
 	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-Message-ID: <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+Subject: [PATCH 3/4] iio: dac: rohm-bd79703: Avoid copying chip-data
+Message-ID: <e6f29d1688fb1c567fa0d05533698095ecd8df2b.1796049052.git.mazziesaccount@gmail.com>
 Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
 References: <cover.1796049052.git.mazziesaccount@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
@@ -75,134 +75,110 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PofR3NGkfqj6DgMg"
+	protocol="application/pgp-signature"; boundary="vjIIelvmorxr6daO"
 Content-Disposition: inline
 In-Reply-To: <cover.1796049052.git.mazziesaccount@gmail.com>
 
---PofR3NGkfqj6DgMg
+--vjIIelvmorxr6daO
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 =46rom: Matti Vaittinen <mazziesaccount@gmail.com>
 
-The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
-difference is the amount of bits in the DAC word, BD7970x having 8-bit
-DAC and BD7971x having 10-bit DAC.
+The bd79703 driver data has been divided into a static, chip specific
+data, and to an instance specific data, which can be modified at run-time.
 
-Support BD7971x by adding compatibles:
- - rohm,bd79710
- - rohm,bd79711
- - rohm,bd79712
- - rohm,bd79713
+At the moment, only the instance-specific data is usable after probe,
+and only chip-type dependent constant 'num_vfs_chan', is copied to
+instance-specific struct.
+
+Upcoming support for bd7971x family of chips will introduce a need to
+use a few more chip-specific static values at runtime. Copying them to
+dynamic private data struct would get wasteful.
+
+Save some bytes and minimize data copying by storing a pointer to the
+constant, chip-type specific data, instead of copying all the values into
+the instance specific data.
 
 Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
 ---
- .../bindings/iio/dac/rohm,bd79703.yaml        | 34 +++++++++++++------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ drivers/iio/dac/rohm-bd79703.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/=
-Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-index 1ec44e62f50b..4a37c7c39789 100644
---- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-+++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-@@ -5,18 +5,24 @@
- $id: http://devicetree.org/schemas/iio/dac/rohm,bd79703.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
+index 1d58bc1544a1..b6508e1e1c4f 100644
+--- a/drivers/iio/dac/rohm-bd79703.c
++++ b/drivers/iio/dac/rohm-bd79703.c
+@@ -38,14 +38,6 @@ static const struct regmap_config bd79703_regmap_config =
+=3D {
+ 	.cache_type =3D REGCACHE_MAPLE,
+ };
 =20
--title: ROHM BD79700, BD79701, BD79702 and BD79703 DACs
-+title: ROHM BD7970x, and BD7971x DACs
+-/* Dynamic driver private data */
+-struct bd79703_data {
+-	struct regmap *regmap;
+-	int vcc_mv;
+-	int vfs_mv;
+-	unsigned int num_vfs_chan;
+-};
+-
+ /* Static, IC type specific data for different variants */
+ struct bd7970x_chip_data {
+ 	const char *name;
+@@ -58,6 +50,14 @@ struct bd7970x_chip_data {
+ 	unsigned int num_vfs_chan;
+ };
 =20
- maintainers:
-   - Matti Vaittinen <mazziesaccount@gmail.com>
++/* Dynamic driver private data */
++struct bd79703_data {
++	struct regmap *regmap;
++	const struct bd7970x_chip_data *cd;
++	int vcc_mv;
++	int vfs_mv;
++};
++
+ static int bd79703_read_raw(struct iio_dev *idev,
+ 			    struct iio_chan_spec const *chan, int *val,
+ 			    int *val2, long mask)
+@@ -67,7 +67,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
+ 	if (mask !=3D IIO_CHAN_INFO_SCALE)
+ 		return -EINVAL;
 =20
- description: |
--  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
--  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
--  Datasheets for BD79702 and BD79703 can be found from
--  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/=
-dac/bd79702fv-lb_bd79703fv-lb-e.pdf
--  and for the BD79700 and the BD79701 from
--  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/=
-dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
-+  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
-+  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797=
-x3
-+  has 6 channels.
-+  Datasheets:
-+   - BD79702 and BD79703
-+     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_convert=
-er/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
-+   - BD79700 and BD79701
-+     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_convert=
-er/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
-+   - BD79710 and BD79711
-+     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_convert=
-er/dac/bd7971xfvm-lb-e.pdf
-+   - BD79712 and BD79713
-+     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_convert=
-er/dac/bd7971xfv-lb-e.pdf
+-	if (data->num_vfs_chan > chan->channel)
++	if (data->cd->num_vfs_chan > chan->channel)
+ 		*val =3D data->vfs_mv;
+ 	else
+ 		*val =3D data->vcc_mv;
+@@ -224,9 +224,10 @@ static int bd79703_probe(struct spi_device *spi)
+ 			return dev_err_probe(dev, ret, "Failed to get Vfs\n");
 =20
- properties:
-   compatible:
-@@ -25,6 +31,10 @@ properties:
-       - rohm,bd79701
-       - rohm,bd79702
-       - rohm,bd79703
-+      - rohm,bd79710
-+      - rohm,bd79711
-+      - rohm,bd79712
-+      - rohm,bd79713
+ 		data->vfs_mv =3D ret / 1000;
+-		data->num_vfs_chan =3D cd->num_vfs_chan;
+ 	}
 =20
-   reg:
-     maxItems: 1
-@@ -35,14 +45,14 @@ properties:
-   vfs-supply:
-     description:
-       The regulator to use as a full scale voltage for outputs AO1 and AO2
--      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The voltage
--      should be between 2.7V .. VCC. Not present on BD79700 and BD79701.
-+      on BD797x2, and for AO1, AO2, and AO3 on the BD797x3. The voltage
-+      should be between 2.7V .. VCC. Not present on BD797x0 and BD797x1.
-=20
-   vcc-supply:
-     description:
-       The regulator supplying the operating voltage. Should be between
--      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD79700 and
--      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on BD7970=
-3.
-+      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD797x0 and
-+      BD797x1, for AO3 and AO4 on BD797x2, and AO4, AO5, and AO6 on BD797x=
-3.
-=20
- required:
-   - compatible
-@@ -57,6 +67,8 @@ if:
-         enum:
-           - rohm,bd79702
-           - rohm,bd79703
-+          - rohm,bd79712
-+          - rohm,bd79713
- then:
-   required:
-     - vfs-supply
++	data->cd =3D cd;
++
+ 	idev->channels =3D cd->channels;
+ 	idev->num_channels =3D cd->num_channels;
+ 	idev->modes =3D INDIO_DIRECT_MODE;
 --=20
 2.56.1
 
 
---PofR3NGkfqj6DgMg
+--vjIIelvmorxr6daO
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsQH20ACgkQeFA3/03a
-ocVhEQf+O3qDq3a7xVYWOBhD/Z7kpWBG72A15Eo44NZW2UZjBZ6UtSWvaAB1nP3F
-+T05ZuDiv6QgJQJYGERbfFiZJcwCyMPuORxhAUmAiYsKmVIZJjgpK8KE8NwuoTjf
-Y15P65BBF9Ie/CfLTj8rtSiOFNgYPHGAKwCnb55MS1Z5hGmy3KYpm/DxcFeSS/Gr
-5RzisAVh+PImavlsRRGM7pP489+4rHirGFKJGqmjcmFqOC1J3Pr/pFSd7l2O0upF
-wRZd34MCT9nO9PvHl3gmMJCMRxYz78kNHjbgLD8SWWFlB+JTC6RZoYlS88ux6y0u
-u26Bb+a24d0dh+ZOHLI6KGenNl5AIg==
-=6lwg
+iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsQH3wACgkQeFA3/03a
+ocVtLggAujG+KxLJ92ZFBzAMKGifMKV2jcnER/BBuaLG5YEap3ETGGpa3QZ+phyc
+CBDBQapCkAkVV9EaPgHi0/VX2sXgV9qiCBQk+16GCQSeYWubG/rwSvKUFxrmGt3N
+hjODPWBniYvv1P/uDmTb5tfkVgUV3Gh1BKFeSM+vdqSNb72R05KwowTjTOHM6Qyx
+7PWoSWujuBunLQ1uzFdnpXTFpXXEJO7Tz/+wohedNMJIy6Meyoo/1tiiJghvAgWY
+cTSk+jFHaljZJbrm1MFa0E9QtY1mChtNdx0qiVP56qK4RQ/KYXim42Big4T3+SFP
+xr3k800e72/nbWlJf76DgfzdSlpeMQ==
+=M2in
 -----END PGP SIGNATURE-----
 
---PofR3NGkfqj6DgMg--
+--vjIIelvmorxr6daO--
