@@ -1,128 +1,184 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211040;
-	b=PEuPfbDQJwd2ilEFIhdlEygu9+8X0oK8grkTxmXPV/l4k+A+B47zW4Nb2Ld634tQhO/U
-	 F6U8+DRWa6PLDQ8b1Xz5YsVBdyAdDVYdIa2Xu6QF0S6eYBcyDdLmDuRBlSnOpUV+1xa60
-	 G1cJFBwmUJjEg9kGRkr0nGU0RtPGlhwaZcYrtlbZMQox8hKMiKJEh33XonCJhkSQZEB6z
-	 ewtesQ4PNlyuIB96Lb2iR90knndgEbn7DLSNkQhNqO+PUL6Eyeff5oCZ3hEoaabnVS58E
-	 tJ1w4cW2dm+BPQAYZWBQGwajabvsegK4OMb/B9yyT4CqW765BWTTOB5eTwNB1WN6aWg==
+	t=1796211840;
+	b=yBwxmeFKVYE1MpsghCqAgDSEa7cesn4SDUuk/4TeJ/Ye1O8LYh4qOI4JhbbgolKHlrH8
+	 XIUpXU1Zo9iWUI6r7U/pntm1eU6gqwHSMn8iP9r5hTu8Yx2snl+mIIEn4t5RuDFOPnXUu
+	 VWB8MeWsvGngqtbdY3JflHKNBh1uEkXGeam7QzAw7H79x+tAvTNptUquyd48GRPLukXgS
+	 IXF+xma3EjYHyD7JOtmUZb4HA+nbes6mnJwXwunf3+BqKMfhunUO2chc+eJLSbRLQCp3r
+	 wqR4xtSBirSPvOH1MvLP1mSDgJawOJPdLabzLQauCySpLARfKMh103Snsu7L3TX0WHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211840;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ld-processed:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YFrs74VeYOs+1lYMia1VKr6fnnYPcvlOyU7GPlvo1N0=;
-	b=VcCVOIwfyTA2aTA7rYd+gcatQIa8mdPOUDvp2VwctDhHJs4JpkvTaX+bler7gXUCRhG7
-	 /tKoMZCgBRTvygDQVZbgYjZLaDpOULAOp6n5ZNI6zWY+3baV/wLFrlxZLOOmlQr/0Nt43
-	 DiXm/M/tCouhUCmHFt3d6Av+1eGXQtxaJTvm6TFPJZx87QjHMz3eNWPJeZYJfZUdZf0Tg
-	 YYtKNQVJwREWo0p0o3Sxnc4oG3cTi7N0nY3AzI3Pw81SL7FHSZcXsRayk/dyj2a9hRbkq
-	 fhnHV+e+FmEtKwbzimIZC4GbM1XL7WB8d6VwoX7pLBKll+iPdKf4G5ExE2VJX0PnP7A==
+	bh=OTzi1Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=;
+	b=CpePxn+qZkE6Dyee6HjSgHc5lGw70p9lvUZjb3umjcmt/iL+tRLKIT77Hk6/5SUcxfLG
+	 cYc5G2LDqzu3gqdN1Uo6F6GkWQ8VnPxA7Ns5lXJYqh5te89bNbgk4ZSgDctMWdMLnzUlB
+	 oV+FymByXfBdi4xt1uJxsYdTAt0MwV78tfQIx81Mj/NVUjNHQP4UKOTqno+J0PY0LAYbu
+	 6tSCWLNBn2QsuXUZdYc4PN6lS+OSzyglROVrMu3pPV1lc+OZf4NQW9J0pkWE1GacPGG5I
+	 zTlDfz86hWp6VsUyg9DUjrGlTa+AlglGJ60IliUf4A4djthnZlgPPR6XG/mOBRaeQIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=t9rayHuO;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=lgk59Eyq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=WPGXfCMe;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=vc7SeTWK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
+Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27BD606A31A;
-	Wed,  2 Dec 2026 11:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27BD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA0E606A31A;
+	Wed,  2 Dec 2026 11:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA0E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=t9rayHuO;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=lgk59Eyq
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27lbFO2646423;
-	Wed, 2 Dec 2026 06:30:23 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=WPGXfCMe;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=vc7SeTWK
+Received: from pps.filterd (m0375854.ppops.net [127.0.0.1])
+	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27lV4u3551190;
+	Wed, 2 Dec 2026 06:43:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=YFrs74VeYOs+1lYMia1VKr6fnnYPcvlOyU7GPlvo1N0=; b=t9rayHu
-	OA+M0z90VX57/5CXuY7uRnzPyjQPDA7Jo/uSzcKpi46NHwaFC2zN0zZCk+AHGA7a
-	lDw3BwMkK2g8u1hvG3BSqZwV/DweAeWZaPprbFEvg58jHqyyFQRDqwt39HmSqOKd
-	Q1Cog4dcV1P8TBgP32tUxQ4/cbz7ddd5ky+E2rN7GXlTGU7anm0vbfKcwm/VcOc6
-	Tzix1xON334loiLc0ooHjxDfdGw8tTMIURbXkifhKeqgR03S3xAAWMCWp8+gBIHp
-	iO14FBeMVKAYu52J/FUy9mAstg4gQqQtsUkCwgzfOpZ8FzflDnZGn9LCNC6SY2YV
-	VxYS0Ym0m7IL0WA==
+	DKIM; bh=OTzi1Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=; b=WPGXfCM
+	e+Y3w/CW/Q5HJgw6E2jp9S7afigElQpXQMK/AkM1tlSEIVGX781AneNFv5RH8gg1
+	t8U+cY+BLIuMogxfIR1Nivm9rHK2VlNLoUCSmYbNIfh6qHd8rUBMP0Sbbzs6QWkz
+	kVz+8KYpjImHC48e0/B2DRqZaFirrIe4eP6NFK+kIUM3JVMEp4bfQG39kAUcyMI9
+	IgXw6aiBcWoM4gDTxOnbjB6NpDxyb5GJi7C1WxBi5F31ARNU1MZScxyR5wmGVtD3
+	zBWedjD42eM0AVq+dkH0XyYcgeS4bf31pVhyTWm6HUeDRBgO0Sn6NNC6ajsyMTlf
+	dkcNyVsVIbQH2Xw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=YFrs7
-	4VeYOs+1lYMia1VKr6fnnYPcvlOyU7GPlvo1N0=; b=lgk59EyqP3aVl9oQMXbaO
-	09j8gGeXDmQ0v1uxWA/BROuGrJKr8i0Tw38Ow4RyuYtsvNxAmhpWaGTHp88Gi97k
-	sT0ri61Arn0LBt7oB3JdF8cdOrQ00Jdrs1IXtDJXGIMrVmjbCrkqg7ygsYTry8PM
-	47BFUgm8Xbc3YK20+IJB4+9r6xG6Dcu41VH2EEPRHoXDcZLV4Osb1HDz06keNWNC
-	rLHE06VGEm6cvhnFkQb+vTd0h3u/BbhPWf+pac8qT96ZXZ7xGEeptyg2AT6mKTKT
-	0ja+pl2IUg+mezs15ICy7bSAOUqfidcR8TyKziLXwnC/fNSy71Xh4+iGCOh6AuOF
-	A==
-Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010025.outbound.protection.outlook.com [52.101.56.25])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4j9mga9bhh-2
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=OTzi1
+	Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=; b=vc7SeTWKi/Anj4GPq1C6q
+	3pq6whCWTV0bpZZx6fsh+GtgLEsn/V1UOHTvuVwlU/BtMfsKu+Himk3y+y4dsdOd
+	dKTU6IWkxNkWLR6ow18dWnAYOSPfSZj8GddJyIcOf5R7ZEE7QxbPwd14kh84mK8e
+	SAlIcFUBKyPVA2vVA6SlgfelRCm4L6GJJUIYP5ZxRW9Q51g/X+VA3pP+FO468cE/
+	Gjadg2ZMuSTbDwHNaoXuuOYaH8xstfuj5QgvgQNbbwRIUoBfw28UKEzF65i8anLu
+	OhfmEHLIIn3mqXfzoSCXLpuShMnXG7Xv82AiQSTwhnr63IxD1SL1GuGIIzRkHFC2
+	w==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010003.outbound.protection.outlook.com [52.101.56.3])
+	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4j9y6rdj74-2
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 06:30:22 -0500 (EST)
+	Wed, 02 Dec 2026 06:43:37 -0500 (EST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pH4Qosy6tvCD133EXYv9FsY5WV1QDE0HL6Js7+/qyjP8rqJXC1cjWyV3TDosKXRG47n5/Vq3RnRN6nnb8c4sGTOmuxAu9tgYlxUssG9nuZnBIR0Ijp8WnO7baVPDvyTNUxjaV55/VsKoVlPxWlf9bGUe5F6zOWaU2PptSyvwbTCeWZU4eROqTYaIbzeQCyWFKSFLkF/9cB4BIjv+1T/iDZhlKQsTuNS4AVEhgZmJI74aSlK3Kgqv07njaPxKXk7J8qazbgAGlYzfRCEBod0XzttIbpfOI9wjztk0y4nlGQw9OaeNU3TE4R+Y2oQh6j3/sDA1JF35LquNArQdkr4Rzg==
+ b=AsIMcJIOXzbJUuX83v2+zLMc5sDArExG4C74mKM+473gr+vBhpLA04MKAQiA2ffMKN11p9h8rMj56U37dVqWY8DGvERwzvNi9drhUod3jox+6Bxc04RyaPMnX6VJY7K62YwUZYU6b4TJCwZmgVBhr2mjtt/fQfUAPiDzuu3n6AH0HciCsKx0A5lz46MWL+myjPbFRxqBW9la4RcsSS02yI+y2gdufgDgPZ7tobUEM/0Rupl61ICXZqF68778tzHna3NHO4OBRgTSSrcYSnxKyZ2fzjhnEBjPqnQQEMaaaOwu3+4cYL2ncALmT+pZih737QGtvOWI/xpaMBn32N+NKQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YFrs74VeYOs+1lYMia1VKr6fnnYPcvlOyU7GPlvo1N0=;
- b=T2veRszBOoXRAdeL8OvjN/J6OFKuR97vHqBI09y0lKiFxTm6TX6LALKJx0vO0izsUoOABukk3jA4bUARAJZ7FfGviI80PuALbbaR/WWQKWz6UEMtxUwmWLEHVDPyAQBbfx2ajR7K1w5o/s7/KXqyltaNsVOTo+yuIH5lmY3DM9GdGEOMLXGyn+b/dVjO+GT1uvLdF8T+1dlEyU4X2Tc1OjOvfAfRR1qzItKcN0Y7KM1P/rOYXsbx+DJZm20JMwz5RCVAcOZb6ZVkAKWXKoIglJ0Kob7kU3ws5LgLO3FtzyYwZ7kPAsi1c6k21mNlJ9w8UTvatV13LVKGelfgok1OBw==
+ bh=OTzi1Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=;
+ b=jv075XG2LfHU6EPcxmdk5SWuoiLRXFEkro/rjO+5+DLFXHPzfYA1hMk0dpF5ZzxxwhZGoePBvlauWYqNglsYHYEp9xCREN+U65co3xHIIfb7fCeb9knmGAlrMDSEBHJtxrMyPm0krovfmt7NFvMGZiixhnK2ykvtLmgokRRdkKEu5DnEFvEXknBwUhv7ro+P06coiVKxCGXBdi71d2mYmcoBq0G51ynFl3EtR5UH1ehY8vVTMfLWUmTkGfmq7+7SygLitnq8+/AU0zc8+Qo3ODqQ0XMl0l1oSmRj/tip6oozavucQ4cCKJ7t9eOFqjh5FbgmtuAyAMH6t/BGYFWyIA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
  dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
- by SJ2PR03MB7404.namprd03.prod.outlook.com (2603:10b6:a03:559::15) with
+Received: from LV9PR03MB8414.namprd03.prod.outlook.com (2603:10b6:408:367::23)
+ by SA0PR03MB5466.namprd03.prod.outlook.com (2603:10b6:806:c0::10) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 11:30:18 +0000
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 11:30:18 +0000
-Date: Wed, 2 Dec 2026 11:29:57 +0000
-From: Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
+ 2026 11:43:34 +0000
+Received: from LV9PR03MB8414.namprd03.prod.outlook.com
+ ([fe80::d661:7c16:d052:cc81]) by LV9PR03MB8414.namprd03.prod.outlook.com
+ ([fe80::d661:7c16:d052:cc81%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 11:43:33 +0000
+From: "Sabau, Radu bogdan" <radu.sabau@analog.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+        Radu Sabau via B4 Relay
+	<devnull+radu.sabau.analog.com@kernel.org>
+CC: "Sa, Nuno" <Nuno.Sa@analog.com>,
+        "Hennerich, Michael"
+	<Michael.Hennerich@analog.com>,
         David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        linux@analog.com
-Subject: Re: [PATCH 12/16] dt-bindings: iio: frequency: Add AD9523-1
-Message-ID: <aw_wbiQ2qDMBuqHx@nsa>
-References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
- <20261130-iio-ad9523-fw-v1-12-9aee15b7a7a2@analog.com>
- <20261130-vindicate-sitter-469f8822d728@spud>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130-vindicate-sitter-469f8822d728@spud>
-X-ClientProxiedBy: MA3P292CA0035.ESPP292.PROD.OUTLOOK.COM
- (2603:10a6:250:46::14) To SJ0PR03MB5469.namprd03.prod.outlook.com
- (2603:10b6:a03:28a::17)
+        Andy
+ Shevchenko <andy@kernel.org>,
+        Ramona Gradinariu
+	<ramona.bolboaca13@gmail.com>,
+        "linux-iio@vger.kernel.org"
+	<linux-iio@vger.kernel.org>,
+        linux <linux@analog.com>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH 2/7] iio: imu: adis: Add a kfifo buffer setup helper for
+ FIFO devices
+Thread-Topic: [PATCH 2/7] iio: imu: adis: Add a kfifo buffer setup helper for
+ FIFO devices
+Thread-Index: AQHde04nvmE5V/P0c0yVDjci1gTNfLdEDXOAgAWfOiA=
+Date: Wed, 2 Dec 2026 11:43:33 +0000
+Message-ID:
+ <LV9PR03MB8414067870F2A8AB704FFD21F74C2@LV9PR03MB8414.namprd03.prod.outlook.com>
+References: <20261123-adis-fifo-v1-0-f6ad9e493e19@analog.com>
+	<20261123-adis-fifo-v1-2-f6ad9e493e19@analog.com>
+ <20261128214715.1791222b@jic23-hlaptop>
+In-Reply-To: <20261128214715.1791222b@jic23-hlaptop>
+Accept-Language: en-US
+Content-Language: en-GB
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=analog.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LV9PR03MB8414:EE_|SA0PR03MB5466:EE_
+x-ms-office365-filtering-correlation-id: bd0e63ac-851a-478f-5eaa-08df50697ecf
+x-ld-processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|56012099006|10067099003|5023799004|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|11063799006|18002099003|22082099003|4143699003|6133799003;
+x-microsoft-antispam-message-info:
+ 91oEQTqzE1YSRjFoxH/4ACIAht+z/j928P3v5NcgbhHdbqxvduOQfQP3t7PpzPt7V2hmDya3g5ZVmVnJlr2+xhFalXrmo2TA+P2N9Q4Mt/s3gMKi36wBwEyFzQ4xrsN8kdhyWT4gPNg2+JlforIdPxSnNmWKp3AYgqxa+PLV2vBYScIGbN3btuLW8J5P7/sdLSYgC1gi44USZk/bRCTQwztxRW55fV9IZvsJTdM16Jii4a2inlWgfclTsiBY6r20eZKp3iCSe9jUz5wZPfboR15ro9jUXb9FbzDCfa5fdFpGku3D27GEbgv92udJJqBaF9L7AONtMUnZUKTDnrjPYBrLhDftQwmkSVq5R57bxAdAN/kY22K49Shj7JDdiJbrZ8hFoBx19hnM23bS7HXORLugfAcwISegPPRCrI+geISQAt13/YBXpoDRrUCFkAuR0KPkE1MPCjNYk6duHeAR63lPSc7ISLmt0ofx/AxF+Dpt7djvOnbUjlPp0CDpYjzO2oHDUYLPOU/fPAR79DLQJJ4p9373JFWiqrUH0JmWAIaI/1MJbVcpSFoi8EUQqcFGvT3ywUzho7wjveZHGeBDicGAnzMh5fypgoHKCXjUWoLYEfHZwe0hQmRRW8gxT5ThEMZfps3zeF8i4QbRRL1HcYp4t62pOHp+MymqxlA8Z1gE/mtbIwovuMN0UkP+8UliX3P4szXDR8wOhnxRtOazrx4spDF6PV4kiGW9XgJe0gA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV9PR03MB8414.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(56012099006)(10067099003)(5023799004)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?eMCBiZNWOppkxqMp0J6u+u6LTQxEX3/mE5CVG5ZqwRFaKykK7MLZHLw2SXEU?=
+ =?us-ascii?Q?jY5aTMe2OcbZFtiPWrz561nw8U+R1H2cmFInwof5Z3UsKqdzCIPrIiFAZVbh?=
+ =?us-ascii?Q?STa+99HNsxM5On82DTUxRKHBRcnSu3sFynLGgyReIPTud7625SM52KeuNnEa?=
+ =?us-ascii?Q?YflZdEmHz+sxSF/sTb92Z3wTMMx83AyxEsV0WXXfbWtykWDRqMcCI9nHHfGt?=
+ =?us-ascii?Q?F2GqCDUN4R0+mVAhaA//PRnkdMCZwc3+yV7ddAOfWe31p4PjPPe9XLg9JBiR?=
+ =?us-ascii?Q?/7i0kQ5Jzy5X+XfLP38hVMcK4498abEUkLM5BtuZ1gI0FpDFk5xesu2UQgDS?=
+ =?us-ascii?Q?Wuz7zk+mmOxHkx4C10JLj2/HuSe3gsCOScWXfysX8ULgRypSG2Vncuovb7hs?=
+ =?us-ascii?Q?xs8koCo+MuecJN4ouJfxmAWVEnT7y279O0l+BAEwgaXbnatVQhpSZBslQBGo?=
+ =?us-ascii?Q?948QEuNLQRZkSoTnC6YM39uCM90N+4h0+aQ0CNmybBGbeMkqsLdoD6nQOtt4?=
+ =?us-ascii?Q?Io8/x2PvIkc2/3XO3x06TXTGdtkcYxyMMPbwkbuFLrwXkRnuGfHJ2bxOAE/V?=
+ =?us-ascii?Q?CrUy5995yAfmoBDM9VAxxIr0my5glmxTwnBaMzSh2laxBiczpjg01bdPDbvx?=
+ =?us-ascii?Q?SO8N/IB02VrqTmkAEDYdVWZvsv8q60x1QhF+nG7eQzPkKVBl0U4idbihGdbY?=
+ =?us-ascii?Q?Q1x+zcEOK8IgjphXSZgqRv53AAiOwrKxxHfT5OgTj2dyezQh6cdleCeKLD+v?=
+ =?us-ascii?Q?pZe4+xef7in3NJnh6HHf/g9FTznfb3iXvWebpN8xqeP9EIvXGucoZXrkKLBY?=
+ =?us-ascii?Q?Pki/Jol0V01n6HOcJvnBSg4onQQVg0iAKyAAj5Q5wel3XrMLyKyyejMhNSXa?=
+ =?us-ascii?Q?juCkldCcpAEp0+pp8vm3RRFjER1YVERs4Sf4dqtSJwSRPmFxUXXgIGDLFLk3?=
+ =?us-ascii?Q?si5x5nau3FAPOrQB37ZgmqQ6WxIRU0iIWHMe2fJFqwBduh4WjWRuNFzZ7Pl7?=
+ =?us-ascii?Q?b8tjt9wdxRi3B83WzhvaCbfHHapZrT9FMVgdjHuMRy/Nnd0brmWyS5YUKGRK?=
+ =?us-ascii?Q?zJbiwuOAePSKIZuTWsHIj6/hBJkN+bDukjHMmksrRC1W0lqoAEQ6UuqzV5qw?=
+ =?us-ascii?Q?xqUhZbc2dgaQV553VyfqKAnl1mp5pH/K5I5zRQFZX2vxVajFq34KaL9YVB5d?=
+ =?us-ascii?Q?Q3h4Fj1tD3Qxj/rUDfTYJt6BOiOVAAQ8Nm5AsWgr7vEJb+u1hnkufx3aGkwa?=
+ =?us-ascii?Q?+8hfgVwmg8qfrJCrPSyxOhVYRw00p5nftVro4cZyJ6Mt3UFqoBAjwXH6DLIg?=
+ =?us-ascii?Q?yqDL+zHcWI5yfgeqZe5Sn5MaAKVP3Wh8fRAFH/7XFdp1sQhkdqGbjAj70M/c?=
+ =?us-ascii?Q?3dhL81T9Vqq+2gMGnsEYgOFZmUu9oEchHPzd9KUQ90k3sbLuolEB4YUVLi9o?=
+ =?us-ascii?Q?84n9XL+EAxmnttuce9xcRrI6APLSPxaLas9wf8CRvNCSBSszPqgYCk0VtHtK?=
+ =?us-ascii?Q?4QJVtTkVl4DkTJbvBl0/R1YNH7Kn/jVsV4H2V3SbwG8rEQSysrSnIrLiaH14?=
+ =?us-ascii?Q?FQZI1m70Dxi6pc04Ab6anlvo8XDFzvfHyP4MuKK6ReaENISGOYCvL3UDG0yW?=
+ =?us-ascii?Q?7EFMw90dOEAcbjg20YWVN2B/5XJHWWLORsMkTACIsNNa3YwcONGxfzcb6cMm?=
+ =?us-ascii?Q?USkDF0jqkdS3/08zDb+ym/s//PPMNfNk2sXVRYEzzX5NgYWL?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -132,474 +188,123 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|SJ2PR03MB7404:EE_
-X-MS-Office365-Filtering-Correlation-Id: 573abc32-84d2-4f4b-a1f9-08df5067a4ab
-X-LD-Processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|5023799004|4143699003|18002099003|6133799003|261009223027099003|3023799007|22082099003|260925021911599003|260925022911599003|10067099003|56012099006|260925021311599003|261022075727099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261021135927099003;
-X-Microsoft-Antispam-Message-Info:
- IiP4ByQRsZW7K4sHEY67/n8wChzDhzPaarQl1ps64d8Rjjj8D5S+j/8J37WrhTSEH6OaC0GAloyA/pqGAoLVtCIFPcJ9C1SqW0v3ixtEc+MvewfrNKYOKsWMUIiHvbNjtfX8MmhrudKlN+7A5sAHym/oHUeY9GwArvAEekoW3ZZ68xPBJjRCxAArEAPQk2GhXdn1DWhyPH2mjbZoJch0RlRv/VtyOKKW6xfXodubYL2norELZeyiK1vONuWfvexzpT7txPT/dP6nO3WZvbDas+rbv9n6XSNwAB8UeaPpcJapFpPbhPXW4oKdoyOjLgI3r4Ouu57EjItG7t35gOW9rqfDwmocVaUQZyRw7ArXF4E+kGIM8uSv5WJPKQ7f534LHzbCvcelYbcAyj3dz1NSKE3EQhEzcQM8eX7VcjbTzhav+3rrLKdnqYFbINplvIhK0yUr9y4jGbE4LE2RroGLqSBxsUnWGYMJJppqvC1cp+PiQ6jmTt0+CCMTEQ7MaovJsT04qtmPAyChM3V/368QzlKbIc9ARwtqSB4TNOIdJsWHK14Hn8te1K99YmxBoZyiqXz7d97Vo3pgX4LJ2a82zjXXzegdzffhgBJ9rNgDqLc=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(5023799004)(4143699003)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(260925021911599003)(260925022911599003)(10067099003)(56012099006)(260925021311599003)(261022075727099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261021135927099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?MmVsVVpERFlxS0g0Wm5ZTUNuRDBLMk50NWIyWEJQVm1RT0lLd0hwTjBlcGpX?=
- =?utf-8?B?N1hLVGhxQ251QWJ0aVFNMk9FNWhmQ1lsdWVzaVk5dEF2UG9XWU5QQlhaRCs3?=
- =?utf-8?B?MVh2d0VZTmFHSzZVRDQ4cnFtak5WVXBxRDVaeWJhRzlPc28zTTd2NzdHYlRk?=
- =?utf-8?B?ekJJTTM5dUNYWVdsNVdXOUlKWWdRR09nNmQzWm00M2poeXkxcEhheTN1RWY1?=
- =?utf-8?B?NWpiRzRnT1lodXNBZ2E5MHhyUkx5YVowOG9adDBZM1g5aDFQVlZ1Rk5veE11?=
- =?utf-8?B?WjVSKzVWelQ5anJoL2xHeklCdGhOaldENWJzb0w2REFwN1FHQUF5L25uSSt2?=
- =?utf-8?B?K3pEUUhKYzJ6bmFteTJGWDRBa2M2aHR4OHpucHhLeHR3UlBiZ0VpbUVmZC80?=
- =?utf-8?B?SXpEUDRST3o4QzFEcVJVMUdXbWE5UlNyaVFkbHI5STVSMk1SMURsNXk2Q0Fu?=
- =?utf-8?B?eCttWVdBSVZKeUwrcWt2aXZ4MCtYSjU4RXdrWDVYU3FDRmthdS81bDV0MFBX?=
- =?utf-8?B?MERFSHYwYzIzakNkbG1WWkZxMVFhRStwV3ExY0xoNld4TDlRMGUrWFhVbUla?=
- =?utf-8?B?aXhlQ1ZnbUZ4VnFwYk50VnkydUlqUWVsZWN1bDhBUFFCZmN3MkxiWUVKdWZE?=
- =?utf-8?B?d2dTTHlSQ2hja0tJT1NLUldoVGtBdWd3M29GdW5zdlVnczIxMTEzNWdadkRS?=
- =?utf-8?B?VnduZEhFTko4ZURrVTJGVFZKVTlFWnpYcGZYQ0dnbmc2Zis3a0lub2g3RHdv?=
- =?utf-8?B?K3BIQzg1VmduTzNpRU9yVnRxYlZxa3hzVnZpWllEZ1A4d2hwY2YxVVlaNG9s?=
- =?utf-8?B?Wk50SlcxbFREQTVEcEZMYXhibThqcVRQaFNhZVBJc3d5VzVVRzVGSjNPLzJo?=
- =?utf-8?B?RUExMTZzS216L1A5cVZTUElZTEdEaG9MSk9TODAxZTgwaXF5SEdwSzFpL3U4?=
- =?utf-8?B?S3d0OTUvWUttbXhEblJyZmNoSlBleFJFZEp2d2JseitmcHArU2NlZ1hycXJM?=
- =?utf-8?B?T2RLTGgzV0tGUHdrSGFZeG1vQWZPUEZsbFlXcHZyWnZqZy8xdmp4Um1HNUxi?=
- =?utf-8?B?L0dnS1hXOW9DS0Qxb0oxbE0rLzNob3JoR29iZ04rU0dGUUFYRnVqdUYxcGxQ?=
- =?utf-8?B?VTV6MGVXOXV3TUZGbmZORlhuRjg2YlJ0N1BLSWJhWWxjVnp2YnlhMU83ZlZr?=
- =?utf-8?B?K3RZZ1hoTGtXSzhFUW5HMm5xS2I2THluVDJvbVJTdDFLS2t2dnQ5bm9FV1Mx?=
- =?utf-8?B?UDRMV3YwVUpKWHV2SDZCYVU3bGZZRSszSXU3OEMxcHowZUpTVURUMXBFTnhu?=
- =?utf-8?B?RDlrbGh3S083MzUwVEF3WGJUVTNtR2xZMktOTzVBaVkvRXl0VE9qSktuL2dM?=
- =?utf-8?B?ZHFBYS83MGw0MWo2ci9QVVBDWVFTWm5PMlloMWpINnNOdmdHUHd3VjY3Nk1L?=
- =?utf-8?B?L3IzbWIvWE5hYzBrMWNaM1hLdGpud2ZUejYvcis5TTRGWWJ5dVRnUHE2K1VK?=
- =?utf-8?B?ZVl2WnBBNk9QeStnb29hR2FBQXJDOG5oK0ZaWmRVTkJieHJLN2RxREhadEdF?=
- =?utf-8?B?VzhVekNYR0Y1MFRqL3NlRUtQOFFMYVpCdm1JYjAyeDJLb0s4enExd01TV0dj?=
- =?utf-8?B?ai84a0pZcERzQ2dIcDJEVFNUN0JZam51WWhwNWxKb2hBUUM0Z1hKcGFBQlJn?=
- =?utf-8?B?bDIwTTNBMGVoSGlmazlTcGdzZXlxZ1UrLzZUYzFKUUM4MmxPTzdFNHBmeGtG?=
- =?utf-8?B?U3NqaTFFQ3A2bHM0Q3lNLzV6N3JpMzh0MUxzcDJxMlY4OWlQUXZxUTNjVjZT?=
- =?utf-8?B?V1JzRjlUTnFaYVRWcmhVRDNXUGFaQllvakZZOFNncjRMVXFDRHlFcENVWEdJ?=
- =?utf-8?B?N3hjcS9SdzNWZzNJYzJvWUhObDdzYWUveUZuaEp6OUJzWk1EbmhTdTlxVHQ1?=
- =?utf-8?B?L08zSUdIbmxMSnBWek5xTXlnZ0ZxeUpzZzk0T2ZUUlM0YTZkU3ZFT29qajd1?=
- =?utf-8?B?Tzh4emRIY1g1MTZvNEZJUGpMcTNCWXIyVzFmVkNlWkl4UFVuVnN1Q0dLNWhO?=
- =?utf-8?B?MVdDRW1QL0hCUlZpd1FjTlJjaHVZdWhYck0xTWUxcktXSXlQOXJvbVU4NGRp?=
- =?utf-8?B?NTlvckE1cmxkOEF3NjRvRkR0UlhuTytVdWY5SEJzRTdCcXphclNTM3F5OHRM?=
- =?utf-8?B?eUU3UWJqY1N6aVZHNEhEQ3V6UVZSUTdYMXY2VU05NS96VlJqRkt2a0w4ODB3?=
- =?utf-8?B?WEwzTkl4ekFOT05oOTNrMDI2UERFeFdrdHoxMis3WjZ3Y1kzOUNTcGtucFZj?=
- =?utf-8?B?WkNMSTdPZ1NyV01iKzBvZERBS3Y1UjVLcFJFMHdoUVoxVjdXZFlwZz09?=
 X-Exchange-RoutingPolicyChecked:
-	RnCsKXKx1av1NfJpd0hIOGZyOpKQNvkh4TptU734omkolHrBGgLDIRvWp63McwZjeAYmeavRfeCL4XodvATaclex0mWSwklm1qxLXmkP5I+tSIKkYy3ab5mfvwbYOUTma3ABe7vSRtcnbM7HSqcrrEXS0cZXzZ86Cuws5habbaxkLs2Xwg3y6PLxt3QOn7X+YqfGfI/bgy0sMxTPaZjAPZgccUG44YAzSTDiY/2X8c6ICZ9UjmH2YAcdcDfctWeanguZCRRoqBRFgYCg/deDDcnxga7YVqM1BwLxmd0tlsTJCli0FrG99UxTG2CiApWnMGXZ3KoASqfb5/XkNlvSHA==
+	kaNQPSRcimHtaLCfeHwJ1CWBR/4cVdtp19ooMbxS7DwTN6ushOVHWiXUDkBsHCg5TLbNJrRi2x5J8C7gsdcqDMVTH+5LFq/vQXVtHN7awNOcPWn97kCh1ddEX3WGQByN+tm2XUA2AghfoLJGJxu/DnuurJQMx6iTMBZFBwcBXf8QDvqUScfA+RmUuEjzZ1hOX3smjBtSjssPqtUTiNaywRcDLX+r3tb6zmyXSB8Lz7NRgRASw/XxDWfifV/UHGcH47lkAgUcE998HR5o0EdGPRaXLEMg2Dvy7f2yhPs3uBONb6HkuxHFhFOqeHbiBVIqjuCEQxCkDJO4tTMoHUPz/g==
 X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 573abc32-84d2-4f4b-a1f9-08df5067a4ab
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:30:18.7183
+X-MS-Exchange-CrossTenant-AuthSource: LV9PR03MB8414.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bd0e63ac-851a-478f-5eaa-08df50697ecf
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 11:43:33.9082
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: beK/SdHNHt4zhTTb64nWMm6bXvd9icyfBj+0b2RsgkOSa11MrMdaZHpyUQEsMksdfoVLhfvqyAIkpSsZd6s0cw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR03MB7404
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NSBTYWx0ZWRfXyZXBdW7nbENv
- EQW9CjMdwrg2fEODEbQShd+gBKX2uuPLhBOx3G4F2gGeK7wX7Ipxa+syhBkaZULLOpbOqDFCJm2
- KTcVZC8Bdv34uJ9bZheqsmiRgjZzJnKxRVGMk+pJwWfK6TXxUeGH4S0hiFExDZqi5PbC5/DtOQE
- onjo9THeoIr1xnBLBYRpd/LKdp42bj1i+xHYWyjR/tX51NtSk7WiK20jFPbepNCcVuEGIWFif1G
- L9O0o96notszuS0dycu3+lfuZ2tdt3bZKEyqQZBgIfsIvD9Vfo0hct6DlWOcbTWpXDccNE4wjDF
- YQXVw0+BqoYjWdRTB64XCD2uiIB+rRdXArdlLumQCsi7XmyLmQN0jJqs7J1zxm2LV1bYeq7RItw
- GQhZwhAQZt9H7P2aN5d1tKugHdXTHGs8g2xLtOtrAwb2LP5aMhPuV6Sa5RteuHxzU3r2cZAaPKv
- ck+OcS6WfKaTGDy8EEw==
-X-Proofpoint-GUID: o9I9HhOioi0Jm8AMBigx270Z86TVag9r
-X-Proofpoint-ORIG-GUID: o9I9HhOioi0Jm8AMBigx270Z86TVag9r
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NSBTYWx0ZWRfX7ppaRJXNUAgH
- YwRdEAuS8td3ezDW+7OnSyDtko1pLrQo550biZrJdTMJCko6afBVX7jQ4rqHkqZVCNdRgmtQjQf
- P+YGU0Y2PReCAgCi0g4YCg7dGfoCgsZkc0V+TnbvSUW61boFAXoQ
-X-Authority-Analysis: v=2.4 cv=Yoya1IYX c=1 sm=1 tr=0 ts=6b10014e cx=c_pps
- a=I+0PaAUBL5uRonxG4DgGUw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22
- a=gEfo2CItAAAA:8 a=gAnH3GRIAAAA:8 a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8
- a=Uzvgic1rLapMucp3XrcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=sptkURWiP4Gy88Gu7hUp:22 a=d3PnA9EDa4IxuAV0gXij:22
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ndFnQfcU50+DMAPbWbY7bGvz+bdOWo4DzNZ0nTzz5qVasUQtawOyCIjUIdGzuLTzP7kvxZMXtTxPzjADMCutLQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR03MB5466
+X-Proofpoint-GUID: xAT9yNba9ZwLmVokSeGj0700dqxcbp95
+X-Proofpoint-ORIG-GUID: xAT9yNba9ZwLmVokSeGj0700dqxcbp95
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfXwHXUEWFf46mX
+ PNr7UhblfIYqnggLfhqlUwC2ghh+8OPp5ZPvfQC/Yk7ccU7T49XsE1Zhu3oh267pS1RnsIjViLg
+ 7KZf8sj19X2RHP4tYLEG8ahwnLQdhsTb5jAMt+D3Va56O9BkmnkM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfX8YGrUH0kAj4A
+ M7fdHHufdQ3Jh5l2vEsjmuaPdrsrA6b2etfBLUOPSlfNKa+N3e8rCvXOaGMlyRjaMV6iCNMHFQC
+ vA6S+Z1mCs9925wAq4W6GAIMZtLzFCgv1fVhxHchINEXyEZpCw22FlFxDC/OXDtZ3Z9TtbNU0e4
+ UebivPoywYl29wr7vrFc+gKa4pAZb1tx6zUnxc+mOJP4Rc6LN+5tasYr9vRfL8tIUhmrFTmMh41
+ IDusCstRofzqCcpqZ1cUWqog1V3vCDsIuBUBIp3dum+efkVyV7SeDCpA5vM+WEUb6NvyiwZgruk
+ 8wvgZ5V3AjGi2jJj+SvpzfpdLNHfrrWdqJxnM3v7z62SWp8rllJY41Q1HjL4Y0a57mFapYAPrDK
+ toCWfw55okYl69DJRjnrNwcOlEzD9Nou6sDN6wLIMCnxKjroyKafnq2PTbK51VArd/TwexplXSt
+ Af7PUUhBy/XJhYspnLA==
+X-Authority-Analysis: v=2.4 cv=Yc0odARf c=1 sm=1 tr=0 ts=6b100469 cx=c_pps
+ a=miQpwXaPIJxEFudIojRT/A==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=iZSIUCweCk2Oy3QsdGPA:22 a=VwQbUJbxAAAA:8 a=gnt0KLt2rPOk5cRicBoA:9
+ a=CjuIK1q_8ugA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 malwarescore=0 bulkscore=0 spamscore=0
- clxscore=1015 impostorscore=0 lowpriorityscore=0 priorityscore=1501
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020045
+ clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 malwarescore=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020046
 
-On Mon, Nov 30, 2026 at 06:50:55PM +0000, Conor Dooley wrote:
-> On Mon, Nov 30, 2026 at 05:37:10PM +0000, Nuno Sá wrote:
-> > Document the Analog Devices AD9523-1 jitter cleaner and clock generator.
-> > 
-> > Only single loop operation is described for now, with PLL1 bypassed and
-> > the VCXO on OSC_IN directly feeding PLL2. This is how the known boards
-> > use it. REFA/REFB and the PLL1 properties can be added later without
-> > breaking anything, as a missing reference clock keeps meaning that PLL1
-> > is bypassed.
-> > 
-> > The PLL2 frequency plan is described by the M1 (and optionally M2)
-> > output frequency, which also sets the VCO frequency. Like for other
-> > PLLs, the reference divider and doubler can be given as they affect the
-> > PFD frequency, and with it the loop filter design. The charge pump
-> > current and the loop filter components are given in physical units.
-> > 
-> > Signed-off-by: Nuno Sá <nuno.sa@analog.com>
-> > ---
-> >  .../bindings/iio/frequency/adi,ad9523-1.yaml       | 289 +++++++++++++++++++++
-> >  MAINTAINERS                                        |   1 +
-> >  2 files changed, 290 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml b/Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml
-> > new file mode 100644
-> > index 000000000000..e0f328866859
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml
-> > @@ -0,0 +1,289 @@
-> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/iio/frequency/adi,ad9523-1.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: Analog Devices AD9523-1 low jitter clock generator
-> > +
-> > +maintainers:
-> > +  - Michael Hennerich <michael.hennerich@analog.com>
-> > +  - Nuno Sá <nuno.sa@analog.com>
-> > +
-> > +description:
-> > +  Jitter cleaner and clock generator with 14 differential (or up to 29 LVCMOS)
-> > +  outputs. It has two cascaded PLLs. PLL1 cleans up a reference on REFA/REFB
-> > +  using an external VCXO on OSC_IN, and PLL2 multiplies the OSC_IN clock up to
-> > +  the VCO frequency. The VCO output goes through the M1 and M2 dividers to the
-> > +  output channels, each with its own divider.
-> > +
-> > +  Only single loop operation is described for now, with PLL1 bypassed and the
-> > +  VCXO on OSC_IN directly feeding PLL2.
-> > +
-> > +  https://www.analog.com/media/en/technical-documentation/data-sheets/AD9523-1.pdf
-> > +
-> > +properties:
-> > +  compatible:
-> > +    const: adi,ad9523-1
-> > +
-> > +  reg:
-> > +    maxItems: 1
-> > +
-> > +  spi-max-frequency:
-> > +    maximum: 25000000
-> > +
-> > +  "#address-cells":
-> > +    const: 1
-> > +
-> > +  "#size-cells":
-> > +    const: 0
-> > +
-> > +  clocks:
-> > +    items:
-> > +      - description: VCXO connected to OSC_IN.
-> > +
-> > +  clock-names:
-> > +    items:
-> > +      - const: oscin
-> > +
-> > +  "#clock-cells":
-> > +    const: 1
-> > +
-> > +  clock-output-names:
-> > +    minItems: 1
-> > +    maxItems: 14
-> > +
-> > +  vdd3-pll-supply:
-> > +    description: 3.3 V supply for PLL1 and PLL2 (VDD3_PLL).
-> > +
-> > +  vdd3-vco-supply:
-> > +    description: 3.3 V supply for the VCO and VCO divider M1 (VDD3_VCO).
-> > +
-> > +  vdd3-ref-supply:
-> > +    description:
-> > +      3.3 V supply for the output drivers reference and VCO divider M2
-> > +      (VDD3_REF).
-> > +
-> > +  vdd3-out-supply:
-> > +    description: 3.3 V supply for the output drivers (VDD3_OUT[x:y]).
-> > +
-> > +  vdd18-out-supply:
-> > +    description: 1.8 V supply for the output dividers (VDD1.8_OUT[x:y]).
-> > +
-> > +  powerdown-gpios:
-> > +    description: GPIO connected to the active low PD pin.
-> > +    maxItems: 1
-> > +
-> > +  reset-gpios:
-> > +    description: GPIO connected to the active low RESET pin.
-> > +    maxItems: 1
-> > +
-> > +  sync-gpios:
-> > +    description: GPIO connected to the active low SYNC pin.
-> > +    maxItems: 1
-> > +
-> > +  adi,oscin-mode:
-> > +    description:
-> > +      How the OSC_IN receiver is used. In single-ended mode, either the
-> > +      positive (OSC_IN) or the negative (OSC_IN complement) pin is used.
-> > +    enum: [single-ended-positive, single-ended-negative, differential]
-> > +    default: single-ended-positive
-> > +
-> > +  adi,pll2-charge-pump-current-nanoamp:
-> > +    description:
-> > +      PLL2 charge pump current, in steps of 3.5 uA. This value depends on the
-> > +      PLL2 loop filter design.
-> > +    minimum: 3500
-> > +    maximum: 892500
-> > +
-> 
-> > +  adi,pll2-m1-frequency-hz:
-> > +    description:
-> > +      Output frequency of the VCO divider M1, which feeds all output channels.
-> > +      M1 divides the VCO frequency (2940 MHz to 3100 MHz) by 3, 4 or 5, so the
-> > +      valid ranges are 588 MHz to 620 MHz, 735 MHz to 775 MHz and 980 MHz to
-> > +      1033.33 MHz. It sets the frequencies the outputs can provide and,
-> > +      together with the PFD frequency, the PLL2 feedback divider the loop
-> > +      filter is designed for.
-> > +    minimum: 588000000
-> > +    maximum: 1033333333
-> > +
-> > +  adi,pll2-m2-frequency-hz:
-> > +    description:
-> > +      Output frequency of the VCO divider M2, which can feed output channels 4
-> > +      to 9. The VCO frequency divided by this value must be 3, 4 or 5. If not
-> > +      present, the M2 divider is powered down.
-> > +    minimum: 588000000
-> > +    maximum: 1033333333
-> 
-> I note that these properties are exceptional in that they don't have a
-> comment noting that they depend on hardware characteristics of the
-> board.
-> Why are these not computable?
+> -----Original Message-----
+> From: Jonathan Cameron <jic23@kernel.org>
+> Sent: Saturday, November 28, 2026 11:47 PM
 
-So the above is a bit like (a bit more complex though:
+...
 
-https://elixir.bootlin.com/linux/v7.4-rc2/source/Documentation/devicetree/bindings/clock/fsl,plldig.yaml#L30
+> > Add devm_adis_setup_kfifo_buffer() for such devices. It sets up a kfifo
+> > buffer and requests the FIFO interrupt as a oneshot threaded IRQ runnin=
+g a
+> > handler supplied by the driver, which reads the FIFO and pushes the
+> > samples. The interrupt is requested disabled, and the driver enables an=
+d
+> > disables it with enable_irq() and disable_irq() from its buffer setup
+> > functions. This is done without the adis lock, which the handler takes.
+>=20
+> Why is it masked host side rather than than device side?  The rules aroun=
+d
+> host side masking are vague and inconsistent for instance on whether
+> interrupts
+> that come whilst it is disabled are dropped or queued up. As a result
+> device side masking is much preferred.
+>=20
 
-M1 and M2 are the VCO output dividers, and the M1 frequency is what fixes
-the VCO frequency. Changing the VCO requires recalibrating it, and both
-the VCO and the M dividers are shared by all outputs, so they can only be
-set at startup. Every output is then M1 (or M2) divided by an integer, so
-these properties define which output frequencies the board can provide,
-depending on whatever is consuming these clocks. Depending on M, that's
-one of three frequency ranges.
+The pin cannot be masked in the device on these parts.
+The interrupts are level triggered, so nothing is lost or queued while
+masked on the host. I will explain it in the commit message in v2.
+More in my reply to patch 6.
 
-Basically, the internal dividers are fixed and not exposed, so the
-frequency plan has to come from somewhere else. On SoCs it often comes
-from u-boot (and linux just dumps in the clk_summary), which is not the case
-here.
+>=20
+> >
+> > The trigger/current_trigger attribute is user visible on the existing F=
+IFO
+> > devices, so add devm_adis_register_fifo_trigger() for them to keep it. =
+It
+> > registers a trigger with the usual name and sets
+> INDIO_HARDWARE_TRIGGERED
 
-I know we could model pll2-m1 and pll2-m2 (and maybe the VCO) as clocks,
-but I'm not sure that would make things simpler: we would need
-assigned-clock-rates to fix these dividers at startup, and there's still
-the IIO case, where the device is not a clock provider.
+...
 
-Anyways, I agree these properties are a bit on the limit of what makes
-sense for DT, but I believe there's still a case (and precedent, which
-does not make it right of course) for them.
+> > +{
+> > +	int ret;
+> > +
+> > +	ret =3D devm_iio_kfifo_buffer_setup_ext(&adis->spi->dev, indio_dev,
+> ops,
+> > +					      buffer_attrs);
+>=20
+> Does it work without the irq?
 
-- Nuno Sá
+No.  Without an interrupt nothing would fill the buffer.
+In v2 the helper will fail without an interrupt, and the adis16475 will onl=
+y
+call it when there is one, so devices without one keep working as now,
+just without a buffer.
 
-> 
-> Cheers,
-> Conor.
-> 
+>=20
+> > +	if (ret)
+> > +		return ret;
 > > +
-> > +  adi,pll2-reference-div-factor:
-> > +    description:
-> > +      PLL2 reference divider (R2). Together with the reference doubler, it
-> > +      sets the PLL2 PFD frequency, which must not exceed 259 MHz. The VCO
-> > +      frequency must be an integer multiple N of the PFD frequency, where the
-> > +      feedback divider supports N = 12, 16 to 17, 20 to 22, 24 to 26 and 28 to
-> > +      255. As it affects the PFD frequency, this value depends on the PLL2
-> > +      loop filter design.
-> > +    $ref: /schemas/types.yaml#/definitions/uint32
-> > +    minimum: 1
-> > +    maximum: 31
-> > +    default: 1
-> > +
-> > +  adi,pll2-reference-doubler-enable:
-> > +    description:
-> > +      Enable the frequency doubler at the PLL2 input. As it affects the PFD
-> > +      frequency, this value depends on the PLL2 loop filter design.
-> > +    type: boolean
-> > +
-> > +  adi,pll2-loop-filter-rzero-ohms:
-> > +    description:
-> > +      Internal PLL2 loop filter zero resistor (RZERO). The PLL2 loop filter is
-> > +      made of these internal components and an external capacitor on the
-> > +      board, and together with the charge pump current they set the loop
-> > +      bandwidth and phase margin. So their values come from the loop filter
-> > +      design of the board. 0 bypasses the internal resistor, which requires an
-> > +      external series zero resistor.
-> > +    enum: [0, 1850, 2000, 2100, 2250, 2500, 2750, 3000, 3250]
-> > +    default: 3250
-> > +
-> > +  adi,pll2-loop-filter-rpole2-ohms:
-> > +    description:
-> > +      Internal PLL2 loop filter pole 2 resistor (RPOLE2). Like the other loop
-> > +      filter components, its value depends on the loop filter design.
-> > +    enum: [225, 300, 450, 900]
-> > +    default: 900
-> > +
-> > +  adi,pll2-loop-filter-cpole1-picofarads:
-> > +    description:
-> > +      Internal PLL2 loop filter pole 1 capacitor (CPOLE1). Like the other loop
-> > +      filter components, its value depends on the loop filter design.
-> > +    enum: [0, 8, 16, 24, 32, 40, 48]
-> > +    default: 0
-> > +
-> > +patternProperties:
-> > +  "^channel@([0-9]|1[0-3])$":
-> > +    type: object
-> > +    description: Output channel.
-> > +
-> > +    properties:
-> > +      reg:
-> > +        description: Output channel number.
-> > +        maximum: 13
-> > +
-> > +      label: true
-> > +
-> > +      adi,driver-mode:
-> > +        description:
-> > +          Output driver mode. The CMOS modes are named cmos-<pos>-<neg>, where
-> > +          each pin is either true or complement phase relative to the divider
-> > +          output, or high-Z.
-> > +        enum:
-> > +          - lvpecl-8ma
-> > +          - lvds-3.5ma
-> > +          - lvds-7ma
-> > +          - hstl0-16ma
-> > +          - hstl1-8ma
-> > +          - cmos-true-true
-> > +          - cmos-true-complement
-> > +          - cmos-true-hiz
-> > +          - cmos-hiz-true
-> > +          - cmos-hiz-hiz
-> > +          - cmos-complement-complement
-> > +          - cmos-complement-true
-> > +          - cmos-complement-hiz
-> > +          - cmos-hiz-complement
-> > +
-> > +      adi,divider-output-invert-enable:
-> > +        description: Invert the polarity of the channel output.
-> > +        type: boolean
-> > +
-> > +      always-on:
-> > +        description: Keep the output running even if no consumer uses it.
-> > +        type: boolean
-> > +
-> > +    required:
-> > +      - reg
-> > +      - adi,driver-mode
-> > +
-> > +    additionalProperties: false
-> > +
-> > +dependencies:
-> > +  clock-output-names: [ "#clock-cells" ]
-> > +
-> > +required:
-> > +  - compatible
-> > +  - reg
-> > +  - clocks
-> > +  - clock-names
-> > +  - vdd3-pll-supply
-> > +  - vdd3-vco-supply
-> > +  - vdd3-ref-supply
-> > +  - vdd3-out-supply
-> > +  - vdd18-out-supply
-> > +  - adi,pll2-charge-pump-current-nanoamp
-> > +  - adi,pll2-m1-frequency-hz
-> > +
-> > +allOf:
-> > +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-> > +  - if:
-> > +      not:
-> > +        required:
-> > +          - "#clock-cells"
-> > +    then:
-> > +      patternProperties:
-> > +        "^channel@([0-9]|1[0-3])$":
-> > +          properties:
-> > +            always-on: false
-> > +
-> > +unevaluatedProperties: false
-> > +
-> > +examples:
-> > +  - |
-> > +    #include <dt-bindings/gpio/gpio.h>
-> > +
-> > +    spi {
-> > +        #address-cells = <1>;
-> > +        #size-cells = <0>;
-> > +
-> > +        clock-controller@0 {
-> > +            compatible = "adi,ad9523-1";
-> > +            reg = <0>;
-> > +            spi-max-frequency = <10000000>;
-> > +            #address-cells = <1>;
-> > +            #size-cells = <0>;
-> > +            #clock-cells = <1>;
-> > +
-> > +            clocks = <&vcxo>;
-> > +            clock-names = "oscin";
-> > +
-> > +            vdd3-pll-supply = <&vdd3>;
-> > +            vdd3-vco-supply = <&vdd3>;
-> > +            vdd3-ref-supply = <&vdd3>;
-> > +            vdd3-out-supply = <&vdd3>;
-> > +            vdd18-out-supply = <&vdd18>;
-> > +
-> > +            powerdown-gpios = <&gpio 93 GPIO_ACTIVE_LOW>;
-> > +            reset-gpios = <&gpio 91 GPIO_ACTIVE_LOW>;
-> > +            sync-gpios = <&gpio 92 GPIO_ACTIVE_LOW>;
-> > +
-> > +            adi,oscin-mode = "differential";
-> > +            adi,pll2-charge-pump-current-nanoamp = <413000>;
-> > +            adi,pll2-m1-frequency-hz = <1000000000>;
-> > +            adi,pll2-loop-filter-rzero-ohms = <1850>;
-> > +            adi,pll2-loop-filter-rpole2-ohms = <900>;
-> > +            adi,pll2-loop-filter-cpole1-picofarads = <16>;
-> > +
-> > +            channel@1 {
-> > +                reg = <1>;
-> > +                label = "dac-clk";
-> > +                adi,driver-mode = "lvds-7ma";
-> > +            };
-> > +
-> > +            channel@5 {
-> > +                reg = <5>;
-> > +                label = "fpga-clk";
-> > +                adi,driver-mode = "lvds-7ma";
-> > +                always-on;
-> > +            };
-> > +        };
-> > +    };
-> > +...
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index d747e10ef125..3edb552c50ea 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -1765,6 +1765,7 @@ L:	linux@analog.com
-> >  L:	linux-iio@vger.kernel.org
-> >  S:	Supported
-> >  W:	https://ez.analog.com/linux-software-drivers
-> > +F:	Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml
-> >  F:	drivers/iio/frequency/ad9523.c
-> >  
-> >  ANALOG DEVICES INC AD9739a DRIVER
-> > 
-> > -- 
-> > 2.56.0
-> > 
 
+...
+
+> > + * Registers an IIO trigger named after the device. It is never used t=
+o push
+> > + * samples, as the data goes to a kfifo buffer. It only keeps the
+> > + * trigger/current_trigger interface of devices that always had it, so=
+ writing
+> > + * it is accepted but has no effect. New drivers do not need it.
+>=20
+> We want to keep the current_trigger interface for existing parts but
+> not add it for new ones.  There can't be a regression on devices we haven=
+'t
+> supported yet.  So I think we either need to push the setting of
+> INDIO_HARDWARE_TRIGGERED to the caller or have multiple helpers for
+> the different cases.
+
+Agreed, I will move the trigger registration into the adis16475 driver,
+and only for the six FIFO variants that already had it, through a flag in
+their chip info.
 
