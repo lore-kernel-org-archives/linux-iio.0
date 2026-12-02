@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796231184;
-	b=wCKAillknbULoaOPj/5UcbmiwXsVdWPKnkX9eis04AO8KMS/9X8fTbDatq6Pujva3NkB
-	 EwPNnYOK9s1WXKl+9sZEB+AmRbH8XqFKSx5OYuxVOw2sZgheDLPKxaiJJtOhBK8ZDDryp
-	 R9a7KKc3awNH6HPqZYl83BmZnHD4lp9Cji4F+ptaBIwOMQTZ6725c4WPNUxN0kTWdgD+w
-	 LMkVNiF0Y1HWE67IRPK0dZ+wpsLZcL73aJxC3ygGRc8NT8C2DcwnyM+RMFptAygL4Kyz4
-	 ZJZpNbTprxyLrULYr8/tTc3oR530AC0G9tnMTIi0WUYLcsRTVQKd10GujMFMepSkIAg==
+	t=1796231185;
+	b=K5s+zC010LbFK/czp5q+/bIVPdTAOiRL3LiKO8hTwXBSn17GWeAxPnevgCajdJqWxzYm
+	 D15b96HpuX8SK03k/3txgjS0HsXik70CzQ44Uh1xg3EHhwUKNFobOfxTdu9QA36TdXFDY
+	 ZtPofr+LH/e+Fs3nKs1PuF2r7W6QjN0ryEpt4QQc1AczSfDyYYkEM7G4IEr5/W5v1csYl
+	 ec07yYDKya+0pYTT5GaOfkVHvj/O4CYS2lTfHzxEdxKQAT53z3epB0Oal54uvN7K+OxXM
+	 khojmJOSf/AZY9gzfcP0AgW09SZo7YqKWu1yu6T6xCVGGihtFHP1O28Ge+UI7fIWntw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231185;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:Received:From:Date:Subject:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
@@ -25,68 +25,68 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=b+j3405X+fu6yGuZ7L2uic57onNffwhjYL2REavuVk4=;
-	b=U1XL+B51AB2bMMn0k8OghgcoUSJQwzneHmKk6sHtaeq585QFlNdVu3XUJG5EV463hmBL
-	 7acXxdGcWJyaZVx1PldEHVkWBBJJXBcbkRNOA4fKpmqfJ/5/pKDC1kpbn/Iav6B6zSfLs
-	 0hRib5qy0x/cV7YfiVeN7bVQ7gRdHNYgy1b0spCOlMGmKCCI5kE1HbDFEbZfcduhmeFkv
-	 ZSqWpKLKgUosV+IXKn6zUIoeSd2K1feMrAa+grM3L32VGxXQBs3Io7LL7wUGGVJfBX5q/
-	 EvcP5NgatMB3N2xc9l9ssOw8g8hlE+2R3KJlCR6+nApY9nDG1PWX17n5Wk1KkrZF78A==
+	bh=c1ssHkzR7nDWnPhrGpuIbVJ+y+2l4P3OJ67yQXGKZoo=;
+	b=eCtaOb8OMPeB+2jS677P9BpklM0P7bMgHvVXregq2txwE1mf+g7QEst3C6tAA7skkQwJ
+	 BcKJvSdp9pGAR94zyuB1FJx2H67vYY8F3gxisbjNlbgtQznPjzxofGkENPrRwupGMNS/Z
+	 sDUuDwEL4tJw/jQJopeDuGkuJosfh3MgpOrfgw8U+5z6rIAwdJdvcbv1dyKzivab9znYW
+	 t4lfDfHwi9EmVWzgZzvHBJ0KGYAncj0dqMrg/UagTXAtcAEZkdROrD5CyEgOaOZ79ocvt
+	 h/MGdA5EE+a2+e1Un9ZrJe63zqQzOqz0UEKHimkmKflY3+6kUnGsH8c6esJzEDasKyA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=rwi82KKa;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=tLS3EVT4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=XjyHPmRD;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=zhSn4vM9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4062D606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9399A606A32E;
 	Wed,  2 Dec 2026 17:06:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4062D606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9399A606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=rwi82KKa;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=tLS3EVT4
-Received: from pps.filterd (m0516786.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2GxEOm1405051;
-	Wed, 2 Dec 2026 12:06:10 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=XjyHPmRD;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=zhSn4vM9
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2GxguX1554540;
+	Wed, 2 Dec 2026 12:06:03 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=b+j3405X+fu6yGuZ7L2uic57onNffwhjYL2REavuVk4=; b=rwi82KK
-	a5Y/eqx8jEdUvPQQCB18wfocXFX7aHk/iRMMqJAyt26nDngK1Wv8DNJsBj4/tBCm
-	puoJ/5qnFs3vcT4uulqkcCbnbRZLZiMHSkc7NQTBianXOUdHEfZyHdQqFvAelpMa
-	4uYbp0x9RO2s/cRD6DGQCKrpEV8/fudLg/kcTbKMy5QPDfudz5BdzKunv1ynfm0q
-	JPNv8HQ8/Tm4cuzeDRCcf1LeHoTs6mrIZHRgFcyauZAKYsnC3jrfGYYGhIaGewoS
-	/tgYCsRHj7D/OWn+btAiGMLkJGZ0SG8Do3m8DsKqYnBE2gfGphlQA5FLKsCKNHep
-	OhzYkcvcFeO6xlg==
+	DKIM; bh=c1ssHkzR7nDWnPhrGpuIbVJ+y+2l4P3OJ67yQXGKZoo=; b=XjyHPmR
+	Drn4E2LI4DOrxdOYuxSJ4PMCef0jxgdbpS5Gr0ZkJZkQWu4EHjE/EExWPt57bfI1
+	mHXixvvSs/lWu2i4rrYq0o23WKkvOZp5vtKNYlQoI5WWfbmfuqooVkFXSjRVuijA
+	PW0Nxj6jQNG+iROtt59mx5+moAFq3X5o0/bO3JDZj4FR/2swqzv8gWm2/+WJQGN+
+	2MOlgnMgGcoGgLJeezG6Hryg6X2iNUP8U2RxLYWfs+NIrdSBrUeKLfmKcnGUk30+
+	jK1SimQ/+akNeeYwnHHaz+vzyJKvF3lQzHieskVJoPlQ1zBhav8Br2MwB1jHg1os
+	jVHV+Q4B/y2rj1Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=b+j34
-	05X+fu6yGuZ7L2uic57onNffwhjYL2REavuVk4=; b=tLS3EVT4Nufs/cEHBrovI
-	0KrKxT6iLuGiikhLtypyfyrqWG5mU5pE63LTfDqnlM6zJzypyz+oCzXnRw+OKX5Z
-	oM7mTMoeHlnHnJ8qPoOMLVzRJZ2w7RVmHxUdQxXJrBGlasC5PxY4wFrLDbYWYjg7
-	xqusaxuea730DVbyuewznUCYebFTXqaacrDfudFf+XqlflKjOKdZoF4RvzTBBfnY
-	DKboqLBTM4cSTisq3za5v+3pFJwoUuvBbeLzgm6O2Qjl8gOlcyEbXkh9UCP3NMas
-	w3B/ah9RX4JRX9YPu7vS5CBfZUwEqtXwtHYwo3To+tfoBRnHNKWTHSlKNllXO5ZI
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=c1ssH
+	kzR7nDWnPhrGpuIbVJ+y+2l4P3OJ67yQXGKZoo=; b=zhSn4vM9M/tjGVvhjru72
+	GsvRcHv8XfD91ndMuQH8LTzvuaYbjcto5AlusUQMcti/WcIX1QQejU6C5yCPbZnS
+	3eq62GfFTc/v5i1R/9v9LsYNq4npe3HNV+9/kXdLw4NwMMnGvoz8i3xj8KHm0o2P
+	JzPPgl86gIojWfS8BWEu33VMPzq/GTTY0Au27CTi7AC0jpXDMsnt2EaJyg9vhLEe
+	wo1fyXO+YUaNjFzHL0sNEONAamhaeiOe96Rxqbgl2/p9cwxRp0DLhHLovbS4Gx/K
+	+qtiXj012WNpcPzApvaXBNIZ0akRaPEIjMiuydAhHU5YtcacVJtLDg1hEOv8clXJ
 	g==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010030.outbound.protection.outlook.com [52.101.46.30])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4j9xm7f9cm-2
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010038.outbound.protection.outlook.com [52.101.193.38])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jac7a3c6r-2
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:06:10 -0500 (EST)
+	Wed, 02 Dec 2026 12:06:02 -0500 (EST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vZQYp64d++PAyCW20LGXgI1wGbD/k07TuXLRSunccruuz/ucWcbwvUknBpdO6lsKrS9Zoo0w/YmfCy8g2jhxLWVzqxyUPFSUzB3MN2y2z9SENBvT+sjxwdmX3UdD1YIriG1JMURm0ia2t0pqEByt7t1WAHaz29mU5rMotPV70plp3qAewqBdNjTivo26X+XkyDakSU+OPxe+d7zke33hlFTx8ojLMgk5BwwRqUyAc5yGXZXdEBonHtk2PJ5Kt5Eh15mktimF+/2Zd8BK/NMoHYGaoZHSiy9WZDXL4kZYNlzNomBrvtMWSW+X7cv+piutAgWgrgzidewvV/ZuzUK2Tw==
+ b=to0AagaPw1GrteacOi+b0UcBXvO4qLszfmwqFYNrI8c89JeAOuatsSvA8QB8FgHYD09BPjzLwAB9OfRD6CH92FCodabt1aZkc43akn1ytun2a7hKeaJKCOsj4n8latOaUyNJeSTfBVusp14rz6BIY+8HrvS8b7TII0UDuU4SG5Ye5+v1eJ2EbY1VcK/Ug/EatkAFLIbXHnrYgRxZjgEh+dEjuUcR8wvYs7CPAkOGtrivNm4u48lLu9n/1kj1RilzuXNj0yTwl/zMgAHxzZK8Rjimh0xIVCzl4v0DQ925r9+AEjbF1ovMpu2lma5zfAwcPgqhoVoK9qoqS2R83cplYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=b+j3405X+fu6yGuZ7L2uic57onNffwhjYL2REavuVk4=;
- b=MlFo6kCn0S9Yhi0HFyNmfKfshkH+xq4JC52QELSTz5IQuTHMZ0HEGxsgcjpj6aFkvnKykEwHbYny765xpiREvwabWZp/AUmdOwWcWR26eipPEnDK2LYEYSifRO6qaYEMhLKGUSnS0YEnBrXZvOF6cA8/yFKi+J7j3wPJ3avWWibHhgmAannV+Yfn3qpUjiuqzq7jgsqUrIqNJekEvc2KyIgBaZ28qJeE5HC96IXYP/lfZCA1nBawrWzTZwc6YxhB6PEttyMQWQknkxr1x9NxAvucnyfy9eWCjkp139Olo0o82Br0bJPP1uzRlKseo0jUyhZi2HnJABIcBq/eXF+Yig==
+ bh=c1ssHkzR7nDWnPhrGpuIbVJ+y+2l4P3OJ67yQXGKZoo=;
+ b=e1p9sl04yg7scR308JhB9/cOstVMUgViuDF8WL8JWIkD0A7v/BaH3ulN2qLm+ZVnv1hExj4441HiUXyv0Y3DHhPu3UrOi2pj56QUeNws6srcW+5JiEST1G7ifr2AEBpw7Doccn0Rxm+3tVDUzrBRNuCcDAGk0Zyu9JyoETAhcs/NFkRG0Wix2qxGR3N6fIj6ljODzcboYO/WTlOAzqpShIF7IS2o6istfZZHgNJeiGnrKCFzQmaLhyGlipqkmQbqjogwjf69OvcHBZhYAFzILjuQP3W9LXl2fX1rY3CxJJ+b1iV7kao/1QXOTU40ZfOiGxBd1ub+aTu3Ig3RSZ3Iig==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
  dkim=pass header.d=analog.com; arc=none
@@ -96,18 +96,17 @@ Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
  by MWHPR03MB989340.namprd03.prod.outlook.com (2603:10b6:303:29b::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 17:06:06 +0000
+ 2026 17:05:59 +0000
 Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
  ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
  ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 17:06:05 +0000
+ 17:05:59 +0000
 From: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>
-Date: Wed, 02 Dec 2026 17:05:37 +0000
-Subject: [PATCH v2 05/11] dt-bindings: iio: adc: add AD7793 and similar
- ADCs
+Date: Wed, 02 Dec 2026 17:05:36 +0000
+Subject: [PATCH v2 04/11] iio: adc: ad7791: drop platform data support
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-iio-adi-legacy-platdata-v2-5-0fd64abe73f4@analog.com>
+Message-Id: <20261202-iio-adi-legacy-platdata-v2-4-0fd64abe73f4@analog.com>
 References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
 In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
 To: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -118,17 +117,18 @@ Cc: linux@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
         Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Jonathan Cameron <jic23@kernel.org>
+        Jonathan Cameron <jic23@kernel.org>,
+        Andy Shevchenko <andriy.shevchenko@intel.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796231138; l=8845;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796231138; l=3419;
  i=nuno.sa@analog.com; s=20231116; h=from:subject:message-id;
- bh=DOytd7EJp7awwl5vZWWwwnPvROgmqFDd2kOyp3YelVI=;
- b=dRXaiwIvxdPRLciyD7imQevHIc9uwM6NHzyV8BfDLYzGB+OfsQZJYEeHFUJcMhc8ClaCVLRNx
- 57UGnwDEz/nDBrz/r9aZ5CcGAtEcpkyoIjdpUXdj4pjy94r2WNQOEW2
+ bh=FdhGG4UvGQoxg51YqFtp31IjW1lWusaycWRlGila6Mk=;
+ b=RhR3j43zNd9jsFrLL2N/RDti12d7ljlRlV+vBX1S+wlYw6JmCRuvNmy8I1hneQbwzu65ecxa8
+ l+DUkkmnGIwABj6hZGCdlE8aeGJDKwM/ZM4WtFngJN4i5nxGbFEr5Nu
 X-Developer-Key: i=nuno.sa@analog.com; a=ed25519;
  pk=3NQwYA013OUYZsmDFBf8rmyyr5iQlxV/9H4/Df83o1E=
-X-ClientProxiedBy: ZR1PEPF000077B2.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:918::428) To SJ0PR03MB5469.namprd03.prod.outlook.com
+X-ClientProxiedBy: MR1P264CA0192.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:57::8) To SJ0PR03MB5469.namprd03.prod.outlook.com
  (2603:10b6:a03:28a::17)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -141,375 +141,202 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|MWHPR03MB989340:EE_
-X-MS-Office365-Filtering-Correlation-Id: cc2b2e7f-9063-48ba-836b-08df50968ce4
+X-MS-Office365-Filtering-Correlation-Id: 865beb3e-6ef5-48e4-1b58-08df509689c2
 X-LD-Processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021135927099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261009223027099003|5023799004|11063799006|6133799003|13003099007|3023799007;
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
- e+2/y52zqVjHtaJVnhtDhH7yQEhs4WgG9H5M76oQNFdfL6tf8+jZbRGYzDiTs4V0Ee1IkPjkDhvCR9fa4gTjVQGirzVfK31/44IncVU0R1Sv78FTQUiD1d9HYay/Q9A7wPqo8RDSuaKbqhJkI5GuK4fC6+bKa7BUcccMu9LfKrDr6PzrsupfvxjdncnV2QtdaCo3jkNrFHW0c/mO3jxyyYgjMUEGL9I2rq/YXxBpI8Udy8kb36woZY8wH9OyIsut7vzhFa/Ej4dGqLmcu6vBkudo1sy554/C+I33hMuD/TyLEum9owWxFHX4w6pi/5vSkNgpaUqsyRJ70YLqkckzj81RRFe/1aiaKgWiAVbG9douYe0j57/vc0tpQfvGoIwjCnlQDo7Ums5dWGRizonlmrH1WtLTqS0qcOi6TqH/QP2qT7MzwT1wfJ1Y8i/tsE2LasuDqfRHKwq9gL6pwkwA4G9ooM+wR9P3dVbWpc/2cHXkStMj35Th3JXjlaSK0gI/xC0pnrG2VU2d/KeZqDrWlwUgkg9neOa244mpsya5D97LV6Bcl0kXLnn1dLEOy8kSxp9nfU8QTBVFzv2t2XtXnkWJ8kuQU42dQpnjmv9CyL8=
+ A1c4MAPTgD3XH2kE4HXHH+tbW7CsUgfZ91jiVwesP8CEdv/YS38sqyzN/YvRb0XYe2BaFViyO24aJXlgX858tEv+dsYECxDKY3Fr2MOEAdKFDSjOuijsf956wQ4pIQdOMRjjwZJciYYkhckS9CZDmQevfvPQai3s79F+6+ak3AKx8wmbMl3eciEIfjEoiz1LMsqnFG1veLBtXRIdk4+3Tghg1kzbsfxbW6dtiZhx+PVWrNkkMRY8wbAatVgOq45PZe0FaXLgFmtd1TG1sDs0/Qo56rPwH2OCGkNrW9RipBs7kY9USvZDFx6zUgU4+XDaf5PDN1MDlMfTb3Wd2JUGeE4Ed5xYMJq67r7/XlTX3us41Cuv3gSEmy5gSBsc2K28x6irpq38swobPAW1ka6AMjqt8Wh81vscPvoytdvnaGeQuXVTypameJfe445VEVaZG6LGXLEsP+ucYgiuAbeEPbD+sTm/CBI2UZYxnMBoHq4CUuIctZeVTdQPtEbj7qAxiQ8RFnvcxRZXmG8ryTlKx6Ko8SfOYeH+2iSebx6hSsze3cCry6uihks2JENlRXNn9zq8xUhLBIAGhW5jT5RI+zqFRfQ86yMKQ3v0Stv8Spz6k5f3ydOFhx1SJ1/BwZXdLUavxAXco4wBTbb8r4+Pi3oj3Ib+IvWkGdNBspC35fM=
 X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021135927099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?THdVU2lKcjNTQnVEME9JRVJJZlRlK3p0eW0yR0dpUzltUmZCRnYyaW5DdGhn?=
- =?utf-8?B?UGhCeTVZZE5hOUhSK3I5MFArRFUzV2ppaVRHSXppQzNxVmpSd1lKS0xlTE10?=
- =?utf-8?B?Ny9SSzFHTXY1NTdkV0FmZTduWTZTSDV0b0ZoM1FCa1N5RnpGVFBtd2V3QWhJ?=
- =?utf-8?B?QklId2hQMHNIVkNCZFo4NWhMeDd5TTBFb2VpaldQWVh1N3FXSVlPSGVpSyto?=
- =?utf-8?B?TkhiZEtGR0I5bHNNZXlWT3ZlaXVvUlhxV2dKb1BYQUNSZzZBWVFlZ1BuVDRq?=
- =?utf-8?B?dG5Gc2M0WDVUdU9zZnh6em1BenAvcTZ1RWM5blF6ZktORkl5TU5BUDQ4L1Nx?=
- =?utf-8?B?d2tVRFJMZ1VZMENMOEdCY01Mdk9NbWZyYVR4ZVp2a2FrNFRrWlUyQlFhdlBC?=
- =?utf-8?B?enVNSWhoTEVlZE9FczJ2dmF0clFwaWdzUVVkbjUrcURNcC9WaFJqSkxKeWth?=
- =?utf-8?B?ZWZnSnVWY1l5cTRUNnFOVkNXL05sKy9ac2NFT2xRcHRrSElndFRrdytwd1VU?=
- =?utf-8?B?cmJ3NE8zQVdLa2QvYWxpeFEwU0pTaFk4OGNoNEhqOG1ZN3ExRXRIUm1semNI?=
- =?utf-8?B?N1FQeGhMcmJSNHlPV1RTSHhYRmJSdWd4OVVOV1hJcjBDeFN0VU1ELzcra1Y5?=
- =?utf-8?B?blNkUnZoSkNUSThPRXpLblpENGZGQkZ6NzN6bTFSN0JkaGxZaFlST0pTQWti?=
- =?utf-8?B?NWhRTVhCWGpBdVU4TENWWFFQYTM2cDBFVVl0YjVXZlVwK2pBMFVDY2Y3QkFl?=
- =?utf-8?B?a1VYb0YyOVNKNVRDbDJsOG81ZjlKTzZKbU4xS003NWVRcXhEcm1FNU42Z0ZU?=
- =?utf-8?B?ZTVFWWlrd1dtQTlCYVJwMVBkL3BacDhyQ0lVbE1KSWFXYzMwMXA0Rld6K042?=
- =?utf-8?B?VElJRGprWU16enBxd1dNRGhKVjVOTnpTUllZTHBxRWo3UGdKaVQ2QVZ2OXc4?=
- =?utf-8?B?bGs5ZWF0c21mYkhIbDV2SnptUXF6UkQrdzhscnNMQVZYVU14MWxCREVJS2Nz?=
- =?utf-8?B?NWlFOTFKbS9Ia3lxdS9CMmxTVGNESzBHOENqK0tmc1h1aVFaalRvd2Z2WkJW?=
- =?utf-8?B?Q3BzbXQ3OHZDcnM1QTV0M3AzVkgwRWQxdXViL3BQVm42UWFZUXk1TjQxdW53?=
- =?utf-8?B?Q29JMkdVZGx3SU1lMkZZNUxIKytqQllhVEhoektLcjArbVo4QVBZL0JkZFBG?=
- =?utf-8?B?R1lQTXQvTHhnUzhKZ3VqN1dvNGc1RFFMais2OFZNVUdySnR3Nkp1Unc0aDZF?=
- =?utf-8?B?YStrcjhpN0owQStOR1A0cnh5OFJhSHM4aHZSbVdDYW1KRXlPQSttSForL2NN?=
- =?utf-8?B?UGhUeXpqQm5TVzk3WmhlRjlWSWkyTy85K29sRGg1aDdMSnRvU3JQQXBRZVZ6?=
- =?utf-8?B?UkFmcHRsQmp1SGFrQ0FaWm9Ed2g0dnVVdGo3S2k4RzBveVMyRm8xcDhuRXRG?=
- =?utf-8?B?OHE0TXZwK3FlZWFXeHNJZzk3N1R2SnpBZzkweFhseWlCQlBDZkR0OThrNkpo?=
- =?utf-8?B?dFRhVnhyZkJmMXpkMThRa3JKSThvMjJIRkE1dVY0U1FzS1ZiMGNpNjVTbDFo?=
- =?utf-8?B?cVJlN1lkaVBsdkVXT2p4VmdJaWVCZ21pbDhaRDhobHdSS01JL1lsSWZJMDRu?=
- =?utf-8?B?cGg5V1kxRGhSRGlyWmlScGprYjJSeGtYeFVMZWxHekJXSTd3eENBWjRoN1Iz?=
- =?utf-8?B?dEtvdXpLdzVDMTl3bXBoQ1RCWkdFUUlNTThwckZrY1FOQkp2cjlPcUNWYkoz?=
- =?utf-8?B?K0lHYVl4Wld6endXL21ORWI2dUgwQ2xKT3NLcWpSNWk2RVNDSVBxQjBwOUJo?=
- =?utf-8?B?aTVHM0ZwVi9CY0RBNWdjdzhlSGRHRHpJRHU0bG4ydmd6bmovZkg0enNkeTJO?=
- =?utf-8?B?NzNkRVVqWElEYlg0NTNRK3cxTzFUU0pmR1ExYVVoaitiNXJRMndRRkFlZVBW?=
- =?utf-8?B?d2h2Ni9ZNnFlU3JHSzZpRG5RSUd0ZEFsVUhsY25kbDd5YVZiQ2dUTjZYNDcr?=
- =?utf-8?B?Y1QrOWUrUHJ1T0hsaVA5TzhsbEt5L21hMVRKSFpkdURrV1EvQk9QWXc2ZkFm?=
- =?utf-8?B?ZzdROHlaNEFuWTFkMCs3SFNDb0FGWU1vRjI1VU5YbHN4OVRyZWd5V21JOXpm?=
- =?utf-8?B?QzJ3Z1BiQ1RVZE5FWENvUmNpdmc5a0NnNWxwbVVheUJoTS9pWDhQTGRsNzJ4?=
- =?utf-8?B?NFJNWnk4MGx6emsvUGFjOHlLN0ZSY2V6dHZjdzJ5dm0xQ21VS0RtSkdXU3ps?=
- =?utf-8?B?ZzNNWlVIa0JpMXltUUUzbWRKSHFETmkvcFlQbXJUNW1URDd3NFRYSmw1akt2?=
- =?utf-8?B?ZWhWNzV5OTNXVUcxUThaR3JLYVNWakl4ZlFwVWJVSkNMTkpqeWRHUT09?=
+ =?utf-8?B?WXp1bFArdkNCdEZGeTdVNlVVbkFNQmxkT3B0UUJ4dElUTUgwd2pJLytPSnRx?=
+ =?utf-8?B?ZTIwbkdIWFdRRWkxTnNwSStWSWRpd0JKS1piQ2VGNkFhU1RDdjFCbmdDaiti?=
+ =?utf-8?B?NEtLa00yNHBjTkloMjlqQnVBeFBpR0k5dWNNaTd1Y3F1dzlUL2phMHNpM3hW?=
+ =?utf-8?B?Z1lCZ2djZmprNXcvNTBsd2dPSEc5cmpDUERjb1o2czNYWThLRmZPcCtxSU5x?=
+ =?utf-8?B?MlFBQXdmclNvQnBGNFJrT3ZGdUcwQ29xOXZocjRaTFJab2pmenFGYVpFZGw1?=
+ =?utf-8?B?KzZicnRQRjdkSDkzUVlETFJsZ2hJQ09ST0lWTnRPUU9WRFVnQUVyTHlYZW1m?=
+ =?utf-8?B?cUg4RS9BZE95MWVpVzYxeWk4WlpPbE83dFBLcjk0SWh0RmJZcWxyVU9ORkQr?=
+ =?utf-8?B?MVFnR01SRnpPSUVYZEloMFN4djM5aHRVVXA4OVhLb09OSFdNTG9hK3Y3NHZV?=
+ =?utf-8?B?ZlpZdUtBS1JibjZuaE1NM0xJRTJtYzNkQm1XS1FWeW11d0Q3N1hUY0ZpZDht?=
+ =?utf-8?B?YnBhbkJnd25nZ2dPUzV0ODloM1VpTWlxUUJ4TVoxeG1oU09iVGF0RktNN0h4?=
+ =?utf-8?B?M2FXWDNOMEZscFZCeENhQ3VTdnNwV2N4dzhqSE90TDRkVzN5T0NDMHkyZTBO?=
+ =?utf-8?B?aDdaeG5JWGgyQ0Npakd5aE5ra3BiWW9ycnBwdGFjNkdhK1ZQZXFrNUhsVDNC?=
+ =?utf-8?B?OXZDWWU2THpGZGFQN2dGZnZLNnFwUEI3ZDNVOFJ2SmowVGNMMEpXUnpmQ3px?=
+ =?utf-8?B?Yy9sUWRkenRnQmNTYmd5NFNjVk1Ma3g4U1VyTVJWZ2VhQ1lXY0F6aGJ6TTl4?=
+ =?utf-8?B?OXZhNzB5NTRzZVMwemF3eXg0KzEwN0FiZ0x4aEhxM1RkbXVlYkZjaURkbFhK?=
+ =?utf-8?B?NlY4dDZNb1R6cXR2NWZudGV0RUNpY2FjMDNEeGlHU2tXN3hweXhnT20vZGoz?=
+ =?utf-8?B?OVU2ejdlZ1VkSmo0aS9SS3RzazIwR09hT2p2RThqQTIyRnJzS21JeFJFRVBT?=
+ =?utf-8?B?OTRCL2RIeXlldEVQR2NSMnNHQjJNclFIS0d0dG1jM3UrMHNpYjBBbGpWb3No?=
+ =?utf-8?B?WGVHSnpDMWo1amswK2hoSFBXL0JMamtkSFkrUGpXQ2JGY2NEK1d1eXdjL2Zv?=
+ =?utf-8?B?cjloTnlFZWJsTmYxRDJ5VEtGalV5VzIzeVZ2Y29qYUo0S0Vud3VlQktHTURM?=
+ =?utf-8?B?cDlUdEVLUy82QzZ6WWtwd29MVnplS2FvRGJKWTFSNnplUk9VNlhhdDl6RmtQ?=
+ =?utf-8?B?c25iN0FEdDdTaFpYeWw3Y0hjQ2ZaQUlVcFI4MjkxK1FwaHZPZ1FOUEFPbjRM?=
+ =?utf-8?B?YTF0WjZNSkNONXNXYkRqQzNoRnAzaFV5eFdLMVViQjQybzhPUVVJZ1ZJbnly?=
+ =?utf-8?B?OS9OWTA4TTIzbEtJQTVPcXpPb0lQb3RvS1FGNlRxZFNlSmVLY1JZTHJtam4v?=
+ =?utf-8?B?VFpwNUlmeERCWSsvQ29iL0xKdlVuZ1lncW9TQnpsOURDQUZmQ1BpZk1uNklY?=
+ =?utf-8?B?SWFROEFuTkwzZ0dlN2owMFpoWmV3eGw2TFAvN29BNG1LMXJBSFJaaU5OanMr?=
+ =?utf-8?B?c2Zpd015K3c3N013STlFVjRrbmlTcllNbkVQYmQ2b2tGNUVhdmN5Y2VKZUxy?=
+ =?utf-8?B?OUtMcWR4WVpQMXUvekZqK1Y1T2VaK3M2aFFhNHZXaXVDSStrZ2k3Tm5FQm5N?=
+ =?utf-8?B?TWhUV2VGT0NaZkZ0YmdxRjBoaVZvNjFJSzM0WnlheE8rUENsUnlEUlF6M2c1?=
+ =?utf-8?B?V3NPT2ZVRkZCVWZ1Qzk0Rk1XWFNiRWpnUzhuV2Q0R0VMRlorV2FPN3JmQXBW?=
+ =?utf-8?B?WUtmNEFkc3dzbWVFRi9SVkJWNXVBY3hvQnBwZ29vQ2tjTXRHdXZrTDlubXdt?=
+ =?utf-8?B?bDhneXYxblJLTDBYV1VZaTg2UWtkZzEwcGJ0eVRKdVZHVEZKc1F1YlN4MlNi?=
+ =?utf-8?B?TEdnem1JRjhzcTdoeHhZWWRGem0vV0p3VDhSV2RoWnNDSk5FdnlYRGZZQi9V?=
+ =?utf-8?B?QzBVT3VjZ0tmUXRFMFhhcFI1alZVL0RBR2Z5bS8rUDN3Qm53QTEvZmRwQ3NI?=
+ =?utf-8?B?aDJtbjhhQUFKMVRsdHFHVERNQWppR3NvUVBSYUh5Y0kyNUhEYjNURmg1ZEU0?=
+ =?utf-8?B?VDQ2eFRaYUhEVEdITVc4R3VXeXJCb3dndCtCaEtWdjlPb2Y5L0Z6c1oycGc1?=
+ =?utf-8?B?Y3drZHdlOGp2WmdZSXI5YXV6amNNMkJNYTN0bllMQ0R4WGVuY3dFbTRpM3V2?=
+ =?utf-8?B?SDJOYkt1dEpQQllSWDdRdlJBNTB2eXVCZFpjTk1UNG41dlNqazZFZ1V3S2RG?=
+ =?utf-8?B?enhrZ3gveHFLU1NhYkZVV0pzVUVUS2pOcjVObVdQQThYODBKR29TUT09?=
 X-Exchange-RoutingPolicyChecked:
-	kgx9IRHOC9bJobJM+mM1MsDb0zeJDwbCwYF5QKZ7ZJUvzNP5KZ7YNf/VTzt1d9aW9dwTKEH7UosDxUc48WKpKbSycF+6f/cCcKuqoKHr3cbZplea8Ih9Q8b/RtAL4kF7zKTtwQ8NmJlSOiM1K2gowMhvZgllTuuV4g6v9+ZZOppEv7WS1tzjxtJ1BJmqs8wLGL5nyzqRpTkf9YG8j2ide/ItoQBw2I3oDrcqxndg6Yexn1A7cODevBkGxUNkDdVeVrC/sefgPMOPIYeb5jh3fqUNCECh3uDkO96nM7U/KPhKFOLYvCxCQuWFtDyGq7fUXQwCsJOWu0nBkGATjC2UzA==
+	kHPd720Rz2hs+5gmFW1AYmIjHyOqBiw/7JQ/wn8IrchUEgu4HSm1TK9SZI1DLKrci45rycwoZDusceWMyWFUq5D4HF7fwWqv9kwgErJXxIOcZzmTLmyoTqGSELAJuVS4NZjPTZYhuAfusoHLvbThXShMlxUnfD7RazU9NEJVoyI7+kPCTK/5e+9wzP0pOAnZTCz0z0z8Jd9RQynHMlMAVPmZeviksC/h9xutVSAmncfKoz7Wnwz5ZWLn49OmQNK85uSBXz5fDw/MbksxtGmzE9m3ywdL/JM85iOzj1cJxMwjDqbZ6VcMf8bc29L8kUhJeg7IOoEu8RBCGwjWhF80qw==
 X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc2b2e7f-9063-48ba-836b-08df50968ce4
+X-MS-Exchange-CrossTenant-Network-Message-Id: 865beb3e-6ef5-48e4-1b58-08df509689c2
 X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:06:05.1470
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:05:59.7940
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HKUrTFsKzwgpZ39JDmLqL2Ey1n897TeBKfunBG33CqKcURmaa7VYWGe/IN0/loWXQ7B34h7xBet5lz7K3C9jJg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: ynj2SEV5F2OWZr4vox3WVjhaF1ZUaaaZ4LNkxL2jNXCFA9gU3paERlKolp3azvJWE8+5Uc2cExXiFJjtkHoG1Q==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MWHPR03MB989340
-X-Proofpoint-GUID: _F4tPOHJDHD92PqI7Ilk4pUzukgJyFwK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2OCBTYWx0ZWRfX08mK3OEchOQF
- naEatY1AqPH+O9r+P9HwPtlNJo1piL2f7O9IW7moYx5/QWWFwEfXblZy4Ld3Ppe3PUdBeLkm0iB
- 0jKXbMzOcZZ3cfqVFNL4/uP5O5NHit8etR6oNwgzDRWpr+oGndzs
-X-Authority-Analysis: v=2.4 cv=FqiQbGrq c=1 sm=1 tr=0 ts=6b105002 cx=c_pps
- a=7sXfYZKWL/+VDStniiEWIQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-Authority-Analysis: v=2.4 cv=EvJHPicA c=1 sm=1 tr=0 ts=6b104ffa cx=c_pps
+ a=GIpzcxtwJeIxOlYMAF68DA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=ZQxX5BWu6Z8IJBb2zLX7:22
- a=gEfo2CItAAAA:8 a=gAnH3GRIAAAA:8 a=VwQbUJbxAAAA:8 a=iRHHsuLH0UZ76JoTv14A:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2OCBTYWx0ZWRfXxwBpwcTlKaok
- 0K8sPTBKwUMyYBFbA74gQzc/FlmkP/72vNd1VVsIUOwFQs7JSe6S8tY5435Cp8w16VtCVJmOeb4
- Fxxrosze+FykQSr465cK4WNTyihapx0LFAa/CkiWQV8lv6l6sx3A+dEu1E1eXFWIewKMQCei4Dw
- i4eKFuZZXRPiYQm8j3QDWzgnrgckwvqHJHA30DJ2Op7+pi/Je0FdMC/eU266rP5wHU12iOgC61T
- QgbF7vEEm18MSWpbERggY+YHOIJ7nk1jgxrL0AaUTANhXd4JxSGmdamKB8vp2GCUJcaQJD9qcVA
- 6E4rprAx1IRNOarhqM6aSKLw5cmAp60OzREDLQiM/y2ZcugsINWUpkgU5q0CXp+2hVpD2pERFVy
- oJkb/rvfoP+b9S77e1mb99mCssBlBCBqp8TQYsU8sKzdtqipibWNh0Mb+F9ALi+xKbkdLTxP1VE
- ijhBzYrf8qNEZdgtg/w==
-X-Proofpoint-ORIG-GUID: _F4tPOHJDHD92PqI7Ilk4pUzukgJyFwK
+ a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22
+ a=QyXUC8HyAAAA:8 a=gAnH3GRIAAAA:8 a=e644-nuCMJy5pIWW9kEA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2OCBTYWx0ZWRfX4KiaQ9yAhB3r
+ dK5q8FBGdSGrFN49Gmeb72jT/sORAnpH1Y/4pxa3pKs9LJd+HAKu/gJHVL9h9uhYd9kr+mYVMJB
+ /+U/0aMG/s/mqX10xsuF9foPKV4+6HyPOAD8W9dM9c5qIWLWVq4yhmNzD5dJWELkjRtFn4XL04H
+ OFEsrM2jt9FX98bC5/Rsu1tQapA9vOSCbYbt5+eZz/1SlxJyI8SkDqcuiaWXqMfwSOKt3s178db
+ 0GomX27QTgsm0aB0cTLPNfMsaorZ7Pn3SrzdG6UsTu5Kp1YQVIDosxqzMgcO3/m/9ohwRzD1oPi
+ LyaxlO6gQnsN35tWkAvoUkxi5DEGkQYO2IpYjwCodVbk5o1mPYQnyd/oZV/r3VFxOPnuZymNwPV
+ rlUBKUT4Z5iR2QF5RTFf9fMGHHtP6zw+dy9bMZeJVATVQ2pw4hmS6hxzhXKQMz6bUcGRfqNX/HN
+ 7WiHlfwFTAoQhIseMjQ==
+X-Proofpoint-ORIG-GUID: vhoOcNaRkk34opA_4ESI5caJDVi7DSvm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2OCBTYWx0ZWRfX7rbAl4vAZzbt
+ /TyttZvEvoIKzW+YCsfd/6TtlY/5lhT94S6+F5ciUfQIm4RXHwpmhvfFZuTVYEag3cRqLeqNHa5
+ OAUXXB13/1xqsbMpQd3ub/cz/z273HRDoPF97lmKZlNDyM3N0S3+
+X-Proofpoint-GUID: vhoOcNaRkk34opA_4ESI5caJDVi7DSvm
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_04,2026-12-02_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 impostorscore=0 suspectscore=0 adultscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020068
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020068
 
-Add a binding for the AD7785, AD7792, AD7793, AD7794, AD7795, AD7796,
-AD7797, AD7798 and AD7799 low power sigma-delta ADCs. The driver has
-supported these parts for a long time, but only through platform data.
+There are no in-tree users of struct ad7791_platform_data. Without it,
+the driver already keeps the power-on reset configuration: buffered
+mode (on parts that have a buffer), bipolar mode and no burnout
+current.
 
-The ADC reference is described by which supplies are present: REFIN
-(REFIN1 on the AD7794/AD7795), then REFIN2, and otherwise the internal
-1.17 V reference. In the same way, an external clock on the CLK pin is
-used if one is given, and the internal 64 kHz clock otherwise.
+Drop the platform data header together with the code applying it.
+As a result, ad7791_setup() can no longer fail, so make it return void.
 
-The remaining properties describe how the analog front end is wired:
-whether the source impedance is low enough for the inputs to be used
-unbuffered, unipolar or bipolar coding, the bias voltage generator and
-the excitation current sources.
-
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Acked-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Nuno Sá <nuno.sa@analog.com>
 ---
- .../devicetree/bindings/iio/adc/adi,ad7793.yaml    | 228 +++++++++++++++++++++
- MAINTAINERS                                        |  10 +
- 2 files changed, 238 insertions(+)
+ drivers/iio/adc/ad7791.c             | 26 ++------------------------
+ include/linux/platform_data/ad7791.h | 18 ------------------
+ 2 files changed, 2 insertions(+), 42 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad7793.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad7793.yaml
-new file mode 100644
-index 000000000000..c5388e95030d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/adc/adi,ad7793.yaml
-@@ -0,0 +1,228 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/adc/adi,ad7793.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Analog Devices AD7793 and similar sigma-delta ADCs
-+
-+maintainers:
-+  - Michael Hennerich <michael.hennerich@analog.com>
-+  - Nuno Sá <nuno.sa@analog.com>
-+
-+description:
-+  Low power, low noise sigma-delta ADCs with an SPI interface.
-+
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/AD7785.pdf
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/AD7792_7793.pdf
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/AD7794_7795.pdf
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/AD7796_7797.pdf
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/AD7798_7799.pdf
-+
-+properties:
-+  compatible:
-+    enum:
-+      - adi,ad7785
-+      - adi,ad7792
-+      - adi,ad7793
-+      - adi,ad7794
-+      - adi,ad7795
-+      - adi,ad7796
-+      - adi,ad7797
-+      - adi,ad7798
-+      - adi,ad7799
-+
-+  reg:
-+    maxItems: 1
-+
-+  spi-cpol: true
-+
-+  spi-cpha: true
-+
-+  clocks:
-+    description:
-+      External clock connected to the CLK pin. Either 64 kHz, or 128 kHz in
-+      which case it gets divided by 2 internally. If not present, the internal
-+      64 kHz clock is used.
-+    maxItems: 1
-+
-+  interrupts:
-+    description: Interrupt connected to the DOUT/RDY pin.
-+    maxItems: 1
-+
-+  rdy-gpios:
-+    description:
-+      GPIO reading the DOUT/RDY line. DOUT/RDY also toggles during SPI
-+      transfers, which usually triggers spurious interrupts. Reading this GPIO
-+      allows to tell those apart from real conversion done events.
-+    maxItems: 1
-+
-+  avdd-supply: true
-+
-+  dvdd-supply: true
-+
-+  refin-supply:
-+    description:
-+      External reference applied between REFIN(+) and REFIN(-), or between
-+      REFIN1(+) and REFIN1(-) on the AD7794 and AD7795. If present, it is used
-+      as the ADC reference. If neither refin-supply nor refin2-supply are
-+      present, the internal 1.17 V reference is used.
-+
-+  refin2-supply:
-+    description:
-+      External reference applied between REFIN2(+) and REFIN2(-). Used as the
-+      ADC reference if refin-supply is not present.
-+
-+  bipolar:
-+    $ref: /schemas/iio/adc/adc.yaml#/properties/bipolar
-+
-+  adi,low-source-impedance:
-+    description:
-+      The source impedance in front of the analog inputs is low enough for
-+      them to be operated in unbuffered mode. Unbuffered mode reduces the power
-+      consumption and allows the inputs to go from 30 mV below GND to 30 mV
-+      above AVDD, while buffered mode needs 100 mV of headroom to the supply
-+      rails but tolerates higher source impedances.
-+    type: boolean
-+
-+  adi,vbias-pin:
-+    description:
-+      Negative analog input (AINx(-)) to bias to AVDD / 2 with the bias voltage
-+      generator.
-+    $ref: /schemas/types.yaml#/definitions/string
-+    enum: [ain1, ain2, ain3]
-+
-+  adi,vbias-boost-enable:
-+    description:
-+      Increase the current of the bias voltage generator, reducing its power-up
-+      time.
-+    type: boolean
-+
-+  adi,excitation-current-microamp:
-+    description:
-+      Enables the excitation current sources IEXC1 and IEXC2. Both are always
-+      enabled together and set to this same value. Where each one is connected
-+      is given by adi,excitation-pins.
-+    enum: [10, 210, 1000]
-+
-+  adi,excitation-pins:
-+    description:
-+      Output pins the excitation current sources IEXC1 and IEXC2 are routed
-+      to, in that order. The default routes IEXC1 to IOUT1 and IEXC2 to IOUT2.
-+      Both sources can be routed to the same pin, which then outputs twice the
-+      configured current. This is not allowed when
-+      adi,excitation-current-microamp is 1000.
-+    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
-+    minItems: 2
-+    maxItems: 2
-+    items:
-+      enum: [iout1, iout2]
-+    default: [iout1, iout2]
-+
-+dependencies:
-+  adi,vbias-boost-enable: [ 'adi,vbias-pin' ]
-+  adi,excitation-pins: [ 'adi,excitation-current-microamp' ]
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - avdd-supply
-+  - dvdd-supply
-+
-+allOf:
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-+  - if:
-+      properties:
-+        adi,excitation-current-microamp:
-+          const: 1000
-+      required:
-+        - adi,excitation-current-microamp
-+    then:
-+      properties:
-+        adi,excitation-pins:
-+          oneOf:
-+            - items:
-+                - const: iout1
-+                - const: iout2
-+            - items:
-+                - const: iout2
-+                - const: iout1
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - adi,ad7785
-+              - adi,ad7792
-+              - adi,ad7793
-+    then:
-+      properties:
-+        refin2-supply: false
-+        adi,vbias-pin:
-+          enum: [ain1, ain2]
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - adi,ad7796
-+              - adi,ad7797
-+              - adi,ad7798
-+              - adi,ad7799
-+    then:
-+      properties:
-+        refin2-supply: false
-+        adi,vbias-pin: false
-+        adi,vbias-boost-enable: false
-+        adi,excitation-current-microamp: false
-+        adi,excitation-pins: false
-+      required:
-+        - refin-supply
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - adi,ad7796
-+              - adi,ad7797
-+    then:
-+      properties:
-+        adi,low-source-impedance: false
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - adi,ad7798
-+              - adi,ad7799
-+    then:
-+      properties:
-+        clocks: false
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        adc@0 {
-+            compatible = "adi,ad7793";
-+            reg = <0>;
-+            spi-max-frequency = <5000000>;
-+            spi-cpol;
-+            spi-cpha;
-+            interrupts = <25 IRQ_TYPE_EDGE_FALLING>;
-+            interrupt-parent = <&gpio>;
-+            avdd-supply = <&avdd>;
-+            dvdd-supply = <&dvdd>;
-+            refin-supply = <&vref>;
-+            adi,vbias-pin = "ain2";
-+            adi,excitation-current-microamp = <210>;
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b37bf911c2b7..ccacded39c66 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1730,6 +1730,16 @@ W:	https://ez.analog.com/linux-software-drivers
- F:	Documentation/devicetree/bindings/iio/adc/adi,ad7780.yaml
- F:	drivers/iio/adc/ad7780.c
+diff --git a/drivers/iio/adc/ad7791.c b/drivers/iio/adc/ad7791.c
+index 10aa40ca35e7..a939b0a0c29f 100644
+--- a/drivers/iio/adc/ad7791.c
++++ b/drivers/iio/adc/ad7791.c
+@@ -26,8 +26,6 @@
+ #include <linux/iio/triggered_buffer.h>
+ #include <linux/iio/adc/ad_sigma_delta.h>
  
-+ANALOG DEVICES INC AD7793 DRIVER
-+M:	Michael Hennerich <Michael.Hennerich@analog.com>
-+M:	Nuno Sá <nuno.sa@analog.com>
-+L:	linux-iio@vger.kernel.org
-+S:	Supported
-+W:	https://ez.analog.com/linux-software-drivers
-+F:	Documentation/devicetree/bindings/iio/adc/adi,ad7793.yaml
-+F:	drivers/iio/adc/ad7793.c
-+F:	include/linux/platform_data/ad7793.h
-+
- ANALOG DEVICES INC AD8366 DRIVER
- M:	Michael Hennerich <Michael.Hennerich@analog.com>
- M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+-#include <linux/platform_data/ad7791.h>
+-
+ #define AD7791_REG_COMM			0x0 /* For writes */
+ #define AD7791_REG_STATUS		0x0 /* For reads */
+ #define AD7791_REG_MODE			0x1
+@@ -376,28 +374,11 @@ static const struct iio_info ad7791_no_filter_info = {
+ 	.validate_trigger = ad_sd_validate_trigger,
+ };
+ 
+-static int ad7791_setup(struct ad7791_state *st,
+-			const struct ad7791_platform_data *pdata)
++static void ad7791_setup(struct ad7791_state *st)
+ {
+ 	/* Set to poweron-reset default values */
+ 	st->mode = AD7791_MODE_BUFFER;
+ 	st->filter = AD7791_FILTER_RATE_16_6;
+-
+-	if (!pdata)
+-		return 0;
+-
+-	if ((st->info->flags & AD7791_FLAG_HAS_BUFFER) && !pdata->buffered)
+-		st->mode &= ~AD7791_MODE_BUFFER;
+-
+-	if ((st->info->flags & AD7791_FLAG_HAS_BURNOUT) &&
+-		pdata->burnout_current)
+-		st->mode |= AD7791_MODE_BURNOUT;
+-
+-	if ((st->info->flags & AD7791_FLAG_HAS_UNIPOLAR) && pdata->unipolar)
+-		st->mode |= AD7791_MODE_UNIPOLAR;
+-
+-	return ad_sd_write_reg(&st->sd, AD7791_REG_MODE, sizeof(st->mode),
+-		st->mode);
+ }
+ 
+ static void ad7791_reg_disable(void *reg)
+@@ -408,7 +389,6 @@ static void ad7791_reg_disable(void *reg)
+ static int ad7791_probe(struct spi_device *spi)
+ {
+ 	struct device *dev = &spi->dev;
+-	const struct ad7791_platform_data *pdata = dev_get_platdata(dev);
+ 	struct iio_dev *indio_dev;
+ 	struct ad7791_state *st;
+ 	int ret;
+@@ -452,9 +432,7 @@ static int ad7791_probe(struct spi_device *spi)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = ad7791_setup(st, pdata);
+-	if (ret)
+-		return ret;
++	ad7791_setup(st);
+ 
+ 	return devm_iio_device_register(dev, indio_dev);
+ }
+diff --git a/include/linux/platform_data/ad7791.h b/include/linux/platform_data/ad7791.h
+deleted file mode 100644
+index cc7533049b5b..000000000000
+--- a/include/linux/platform_data/ad7791.h
++++ /dev/null
+@@ -1,18 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef __LINUX_PLATFORM_DATA_AD7791__
+-#define __LINUX_PLATFORM_DATA_AD7791__
+-
+-/**
+- * struct ad7791_platform_data - AD7791 device platform data
+- * @buffered: If set to true configure the device for buffered input mode.
+- * @burnout_current: If set to true the 100mA burnout current is enabled.
+- * @unipolar: If set to true sample in unipolar mode, if set to false sample in
+- *		bipolar mode.
+- */
+-struct ad7791_platform_data {
+-	bool buffered;
+-	bool burnout_current;
+-	bool unipolar;
+-};
+-
+-#endif
 
 -- 
 2.56.0
