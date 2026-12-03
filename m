@@ -1,98 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288209;
-	b=r9XX5DrycNwUo7NCKbVKNYp88H6UcHhcoVRpoUYaaAhkaDtSs9mavlrtHjEyixIe8F+p
-	 Yb0wjKoBcsbFL9SoWdkuWie5zZIhKgLd4yABJUfXQWE5YyhgR3tfWyuGIa+zfpzvEognW
-	 ab+kTtoRLNI5iIvx3P8TPdhYoEw9LbiEFBnicGzB52jqO2UV+Oqv4Cwn1nGxXuOpm+Z5p
-	 wicX5MsgwHbET7LH3ddRK4s/5uAuWfoIe8yORDoeaDNVB/idh7Tjui/oNvjXkTk+ySNRM
-	 T0SUfzv9JSCHhPFzY09WAwPSHMEuJhqIG8aKxfh2OHXI6oBu/0bxov9Za/yhIXj8oFA==
+	t=1796288618;
+	b=3o/+YyluwEfcA8vgTMOKV15/uq2hB7Bm8KmSrt3L4wWRYXrv9P9I3P+KjgPMbVNmDCLh
+	 5ku5DWVXUinmg/eaSQPyPPJjGN3nXFuZIsHlkEii4nwYDTaQF4pnGIDB7dZfbg10OaLbF
+	 tFzFoGv+tHBauTsugDekYk8BRN8BotBaSVd2/UYk9oXVUh6Cq0ephWKPUB63eaXty3GSb
+	 6ODrrZ0vGwQNNYwCXbrIcBeSCdxIIh19aYg7gLZ3CSXir9FyZSyi0GnOb7hnt9ArQCd9S
+	 tFKvmDAUKPnGCKHSLqwB8qsE7wCr6RcGQ+HZ57yOEfICYioJpoRcI3zgXvIsOK/+W1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288618;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
-	b=KVkH6gHoLUjTsidTbSYWF9SSJQnso/U7pggmcYGSz+iIq+lfZMe4Bb7ii0F2Sb1I9Uul
-	 GYUEp4AfXaGVjAd3VHrJd+km4Itka0eC6vYLw2LXphf1WU47BLz+3YpTEdj/EiJ9Ef9vk
-	 YCNnzzFit0oQ3sj0RqxorxT3m4pEMjeBghyuDdR7ZAXjefX8V8QkaD/ndITx9g9tP9JBC
-	 jSpppHyUxKQA+fvDep4Q4CgRoZTaoz0GFYISXQaITnK1izQ5ksiDA+Z8IbYvo9Oos7jDJ
-	 NKILNPqYBjRXcc6rqqAtc3x6qtdlG4nm6ZyDSRCy2ayePtskE1C/WeTgN/UgLMdKbqA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ktT5f/hgH0VaW+Zp78Ol9TTy9wm4d7vq2h0nbxUBLqY=;
+	b=Pc/+TQ9Zn2f9t09pi25EHZ07GExWPrs0TCFejFP+RpA2yB7tX1mk+SdACiaDMZdsAPDf
+	 xG947GHm4klGrgLPHHgL3oRGz37yY/Ekzatm0ABM9aYuuxwoNvhjzOtseJNQsGKADyp0b
+	 ELugwLhisEBHHHvVfXuJmyBp6gV3zVF5SDm5TA9vr0OuelFnU9/HI38vmBh0NiwDz1RXg
+	 e1o9ZUkpDChjj1SdwtrrXyhoz1HnNRLRoEENQQHVcGDiIP1oAWk7KV4kv9Y+87GCTfxaF
+	 RGHcapM4O+itgSPX9ry/VHgvS+rG58EcTRBdssEHFIP/EV+kDH+5ZxrhocDliXfaPgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=egEqH26N;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq5SYriX;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B700606A32C
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 08:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B700606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D92606A32C
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 09:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D92606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=egEqH26N
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so92214325e9.0
-        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 00:56:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq5SYriX
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3acd239776cso123566721fa.0
+        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 01:03:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796288206; x=1796893006; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
-        b=egEqH26NSsb2DW/m8H4quhtn3r4/l7l3m1cGyfJ3bCdk1Lq1HSYRm80rPaJkfRwXm9
-         VPkDHR0wtM/rfR3BRBu3W48rdgD8vasPkj7KyFvHSACIIjjD7W169QpgBKdtb+quoNLl
-         GFVnpJq2mn073utXeYYl8JSef+DroZBBQMEklQRWHIaGkOfObx6qJkHhqYObcajCv5Kk
-         pl5xsxq4+eORh6DLOfbUROIJJXPJaF2uDR781ADcHgBAzkCEzEi8fTbRgaNkEND8rvQu
-         a71aW+KX/TWI/4dXR167XcZQrYmkrhY07UW6BZGa57ZiIEiHL7qX7XxQxCWuewzFucoM
-         wrZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796288206; x=1796893006;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796288616; x=1796893416; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
-        b=Pe4+tGuDKMHZQg49n25Hf7K5EjB3GZ+JMwxdnExqCpY0VV9q9glry91wYjb0wdbaDT
-         4plBUFB+6UK3Z4w1qm18H3tHKEMoAz8h5Jg6F/BIbdjq85W00EtFce8MZXos7G6jxu7i
-         BWCOgf0G64C8Xqhhbsb2rKDlgLU+OzY03LxaDwKVXkuOwqJFjZ6g34iMpEs5ncG6gMf7
-         qgj7HprYvfMA4whqY5QNeaelnl8wMABfd/RKKuJt9sdyz5l8DmF/YklnJvjSxs65IP8U
-         Ad+akbZPmoiVwX7HNoeIBca0qg3ns8oaobsRlqqdfrQlqHJHOrr6hd3lo6dkhGuKZgBp
-         JuVQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3oQQyBmoEE9oSoFLfTAzrnU3eaW0hzLFlWDfRJkqApzS/zynWHA5PRBoQfwAFHWoMivlry6pT4+E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/kunQA7lLELbBI2kr6ZUJQ+QT5AO1OVu0Jg8wLBfvk2EQpObBy
-	rHujc4iIaLBgee3a47OYq16Gb5RcgSgOx+eTwIvZJ4J6GIiIWLDGy5D13EKS2A+G8sQ=
-X-Gm-Gg: AZFdTZfaSqTbsHHn2SOZhW3vefy9yJJ++brI6LLszF34dXwA5kx2E7RVof+rpbIOqBm
-	OvLmiugrExDVzZQUukgjKl//BbnkMqsGAMeYVzqK4fxiUUbvepqBwis8C12tSVZZt952evl8/bo
-	ZvRYTAXPkqAhIiDIiKyMxmZiXv2A9PUbfAlh6W2Yo0I9+pQxn3wAGXLa6TbuqHK6X5NjNw5mz13
-	OyteVxObU1FtRso3yoVhntfNB8PCdt6eBFvvlnPXVrW6jT8sks0uGqE7Akzsh/cNpYOM8qqaGi5
-	ueUtvmvWG0PKpEVASd/wk7XOI9Qo4ON3b79Xd3JAx8Xz8kZgNg3QYwsteLom2nMp7r26xRbdiGZ
-	a83OXs7YxU5vVhPG0MFGQ2jl1TMIbhbIAJck3UDtnpyzqIQ2ZYEyqC+gLLlYrsipvGLmIbBlDOI
-	+/VCBiuJbR+EACq20yrKir4MFkNZNo/pREvPrgKMCwHKw+b4pmQSHgwi7sWRrVG7/u2K5E2IoMb
-	QRnOUGCiCXOFwlEz9wC3SS4E8vo5rRPKUbqUKHsmZqMDCbrV07Uh/0zFZji9aGMyHzjapktOmez
-	KVDay+iuSIIVOys6SkWzv70SQJrXcfQlekrs8LlB1ceASunxXA1LhLuixrsxxuNnszMqtL2eaPH
-	bZaia0/hSXZNRrA==
-X-Received: by 2002:a05:600c:6749:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bb8880f283mr839601195e9.19.1796288206456;
-        Thu, 03 Dec 2026 00:56:46 -0800 (PST)
-Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00792dasm59280595e9.5.2026.12.03.00.56.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:56:45 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:56:44 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org, 
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org, 
-	joshua.crofts1@gmail.com, maxwell@maxwelld.cc, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com, 
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <axEt2HAgqaBG5SC-@monoceros>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
- <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
+        bh=ktT5f/hgH0VaW+Zp78Ol9TTy9wm4d7vq2h0nbxUBLqY=;
+        b=eq5SYriXdIYV72FRF95IWMdTfH5tBStiZIlvJ1omghuEhnuGgXfKPzBmdO4QtLdsFH
+         QWVayqxNkp7s+1BfYxY+YgxpscljX0JEMleu1T21XV32MYWbwHFvS9b+KehkWoOVd2AE
+         VDx90/qQHodSHCCY5VJ5wXQUC+erk+cvlXDRY6d4eOXu06MsCGCCOC+CCSTjClU5A3sJ
+         0ZJ15sOkzoDT/29L0j9NQYnARfYmszPaEts0+6gIw2IvOM4UM5Js9vX3ClCtrDuRV+in
+         yb33pox7ARI3JPDYsf/B+x4B0HB81p7FxIYdpPZk1osp2dQCZ56jMwWcRg4xY+SCUmCW
+         W2mQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796288616; x=1796893416;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ktT5f/hgH0VaW+Zp78Ol9TTy9wm4d7vq2h0nbxUBLqY=;
+        b=nAjwFrUVTjvgihjOSQQRtpmM4dGL5+f13ugTtznsQJLX2FhzvmvsRbXqdG06qbo9wB
+         L1LP5LSM0M+3YN85aMWB2r2LgGECbu4mmQCJ3wz2weiMaCcqS05oXMgDn6KM3fhH4hOy
+         IOTYAdShwJTfVE3tYN/7tf1oMJtTD7k1Ee1DpDik3qE3556M+PxY8sOrhQYLGciuIgmK
+         k8u52HmYOfV7Kf1IRZysSCrLrXGe16PbwNWRaDHroOilAIfiV66itpSuPNwtLnScciQi
+         A/zJ2EpiZp4S9GUA7BgkadKv+dk2Damy4Kl1zEa/5ayECM5cuXR1xEXBzRtI41Q5PvmW
+         U2mQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKEMmotm/uyFB/rzMDhUJfGwDdvZ16luForQnQYqk8HJ/+f5KiwU4YRT4f3Oc22hsMAKrkmn3BXg0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ddy+gAsbjKGO749NYkmTL4r87FMEpJWs4ZHHyRhXMPg8Y3wJ/
+	nilTsDBxfpEjH1pg6aYIyb7nCdoP2cf+cYI6aYKEUHZuZ15fk5ePLXI1XMOR5Ur9
+X-Gm-Gg: AZFdTZcbKBSOGVfZqIhBXE2Irx29N7hlxlZurWnA50I9Q2UKELXvRdFmejB9Sj37luI
+	3Zsq64xDIcm3D8ZEaITud48zEx6GW2mzvcQAKqeDtFMQMCIVkjJVGThEkDh0l7qPEqO3CeFRJPR
+	koejSiYkKKpudkbjORGSb3OiVSzMowuUfE5BVEf91cqW+qpvsN7Dh7uJrcz7U1qTHxPfLb9Pi5f
+	0tsnVMH7PxhkAQ3ml05RFwCniKSXiP0VJjtv26H22xChqEBu2XhrLr/RN69LcCxf9PFxQ2m+3vg
+	UcAveBZIbkTSZMelT7gCXDfZ2hyANBZtRl4n13NAyIldcu4Sl7WbTUpFVOz5Bv0/bbYHAJlhloP
+	y0D8/sO3WKZuS7A8ZwnvOlBmpRR+2ewq6TXTH+KPbP7k8d/jyJXK22a7Rqa/Cb8CgBgzUl1ifLC
+	9rA1yZjdfiCl0jvw5F7JzjbNUp1bHkmKsDzGcvcz7Zhau3OgRqjSLigyDQzH1q94uPpg2jLouod
+	lc0S3Fow9b4fas6B3s2KFcWRDooDcFmAXFiAplceJbMSHE0uUoiaysOByfN0gc1ntpThVIlGVvn
+	rudYydUWDsZu3i5usn8xENvRUvvzHPBMKU8qMBwJWnacPR2RFyckTb4FXhYLdmXSfyyWiNu5IPD
+	vfviBiF9b
+X-Received: by 2002:a05:651c:c01a:10b0:3af:9c29:9a3c with SMTP id 38308e7fff4ca-3af9c299b57mr58246681fa.22.1796288616008;
+        Thu, 03 Dec 2026 01:03:36 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fdeasm112074101fa.15.2026.12.03.01.03.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:03:35 -0800 (PST)
+Message-ID: <cb43839e-a8ef-469d-803a-921054d49dcf@gmail.com>
+Date: Thu, 3 Dec 2026 11:03:32 +0200
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,161 +93,81 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pvekt5agzvkr43nj"
-Content-Disposition: inline
-In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+To: Conor Dooley <conor.dooley@microchip.com>
+Cc: Conor Dooley <conor@kernel.org>,
+ Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+ <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+ <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 03/12/2026 10:35, Conor Dooley wrote:
+> On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
+>> On 02/12/2026 20:05, Conor Dooley wrote:
+>>> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+>>>> From: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>
+>>>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
+>>>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
+>>>> DAC and BD7971x having 10-bit DAC.
+>>>
+>>>   From the driver there's more differences than this, and that's what
+>>> justifies the devices not being comatible with one another.
+>>
+>> Thanks for the review (once again) Conor!
+>>
+>> I think the compatibility breaking changes are actually resulting from the
+>> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
+>> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command was
+>> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
+>> word we have on BD7971x family, required SPI protocol to be changed.
+>> Furthermore, the size of the DAC-word needs any ways to be visible to the
+>> users so they can use the full range. Hence, the DAC-word change from 8-bit
+>> to 10-bit really broke the compatibility.
+>>
+>> But yes, from the driver side the changes look following: The SPI command
+>> was moved to the first 4 bits of the transfer, DAC word was increased to
+>> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
+>> now required to be zero.
+>>
+>> I can mention above to clarify things if you feel it is important, but this
+>> really was required (well, DAC word shifting and zeroing the last 2 bits was
+>> not) because the DAC size changed. Hence, from hardware description point of
+>> view, the DAC change was the big thing.
+> 
+> I believe you that the lack of fallbacks is a requirement, don't worry
+> about that. I think we've crossed wires though - the 8/10-bit thing is
+> already explained and it wasn't that I was looking for a note on. It's
+> the lack of compatibility between all of the new devices that you're
+> adding in this patch I was talking about.
+> I presume the answer is going to be channel count/capability related.
 
---pvekt5agzvkr43nj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-MIME-Version: 1.0
+Ah, thanks for the explanation! Yes, I got it now. The amount of 
+channels changed similarly for the already supported bd7970[0-3], so I 
+somehow didn't see the need to explain it. I will add this information 
+when re-spinning, will wait a while for the driver-side comments.
 
-Hello,
+Yours,
+	-- Matti
 
-On Wed, Dec 02, 2026 at 12:25:22PM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
->=20
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
->=20
-> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-> ---
->  MAINTAINERS                   |   7 +
->  drivers/iio/chemical/Kconfig  |  10 +
->  drivers/iio/chemical/Makefile |   3 +
->  drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
->  4 files changed, 409 insertions(+)
->  create mode 100644 drivers/iio/chemical/acd10.c
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index e8f06145fb54..a5d70cd11dda 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3743,6 +3743,13 @@ S:	Supported
->  W:	http://www.akm.com/
->  F:	drivers/iio/magnetometer/ak8974.c
-> =20
-> +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-> +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-> +L:	linux-iio@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-> +F:	drivers/iio/chemical/acd10.c
-> +
->  AOSONG AGS02MA TVOC SENSOR DRIVER
->  M:	Anshul Dalal <anshulusr@gmail.com>
->  L:	linux-iio@vger.kernel.org
-> diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-> index b22afa1f6d59..2bbf49135997 100644
-> --- a/drivers/iio/chemical/Kconfig
-> +++ b/drivers/iio/chemical/Kconfig
-> @@ -5,6 +5,16 @@
-> =20
->  menu "Chemical Sensors"
-> =20
-> +config ACD10
-> +	tristate "Aosong ACD10 CO2 gas sensor"
-> +	depends on SERIAL_DEV_BUS
-> +	help
-> +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-> +	  sensor driver.
-> +
-> +	  To compile this ACD10 driver as a loadable kernel module,
-> +	  choose M here: the module will be called acd10
-> +
->  config AOSONG_AGS02MA
->  	tristate "Aosong AGS02MA TVOC sensor driver"
->  	depends on I2C
-> diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-> index 2287a00a6b75..2187f596728c 100644
-> --- a/drivers/iio/chemical/Makefile
-> +++ b/drivers/iio/chemical/Makefile
-> @@ -3,7 +3,10 @@
->  # Makefile for IIO chemical sensors
->  #
-> =20
-> +CONTEXT_ANALYSIS_acd10.o :=3D y
-> +
->  # When adding new entries keep the list in alphabetical order
-> +obj-$(CONFIG_ACD10)	+=3D acd10.o
->  obj-$(CONFIG_AOSONG_AGS02MA)	+=3D ags02ma.o
->  obj-$(CONFIG_ATLAS_PH_SENSOR)	+=3D atlas-sensor.o
->  obj-$(CONFIG_ATLAS_EZO_SENSOR)	+=3D atlas-ezo-sensor.o
-> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> new file mode 100644
-> index 000000000000..a77dde636ea7
-> --- /dev/null
-> +++ b/drivers/iio/chemical/acd10.c
-> @@ -0,0 +1,389 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * ACD10 CO2 gas sensor driver
-> + *
-> + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-> + *
-> + * Datasheet:
-> + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-> + *
-> + * TODO additional features:
-> + *	1) single-point calibration feature.
-> + *	2) Sensor preheat wait feature.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
-> +#include <linux/iio/types.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/mod_devicetable.h>
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
-In his review of v1
-(https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/)
-Jonathan wrote about <linux/mod_devicetable.h>:
-
-	Not needed any more unless something is wrong in the serdev
-	header. These are now assumed to always come from the bus header.
-
-With "These" refering to *_device_id=20
-I confirm that <linux/serdev.h> indeed provides of_device_id (which is
-the only one used in your driver). As I'm working on removing that
-header, please drop it.
-
-> +static const struct of_device_id acd10_of_match_table[] =3D {
-> +	{ .compatible =3D "aosong,acd10", },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, acd10_of_match_table);
-
-Please also drop the , just before the closing }.
-
-Best regards
-Uwe
-
---pvekt5agzvkr43nj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRLskACgkQj4D7WH0S
-/k65nAgArgO5JF/L/facEGp2ca3ovI/q2lyzvE5TrcbHH2snWz/wveijmy+sN/oN
-0WahR3+Vog1zVESOlkgm8EoqQcPc69exXrQ561V6YwJFo8WJ4moZVSHbyi6fhoS9
-oOtRtadMgCUajhaftKwRJsGh4E1xAVNGECP2QBSQRj4A0FijsDFRLHOCKew9fSDe
-4CctUiqMoAVhaQLvuSOLNT50n07F2rB5FSP/oqQ5Urtx3do8ok7eVsMjhXhi+xEr
-VubcYAyWSpQp9Q/46CaTNEMTyly7E8k5VIjacPz6YguFJrn8j5nkSXL8bqqBZHuO
-WeelYCsWVAwdpFpnwSxwDAiioXiFqw==
-=a+gZ
------END PGP SIGNATURE-----
-
---pvekt5agzvkr43nj--
+~~ When things go utterly wrong vim users can always type :help! ~~
