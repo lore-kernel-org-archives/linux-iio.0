@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796271638;
-	b=eA4zNXgwmjdgmpCIKe4YGheyuVV8YiaY5YKIZQprW5SVNgazABTjFRQ4xJJ1h/9VaglP
-	 FquFmkFJj16AYh6KE36UyG9IA5NLwbE88hH4tFVWAk5iH3cuBs8jTJrUjbZDBMrfo7uQF
-	 WNbDAfgyBqZ18JJbh5iPiIlwpxc652/UysxaCyjGLqqR0cyVtzEpJg3IqcJx23Wr0mrYl
-	 Anp0E6epvHSXzxpxExKMr9JpwNF50PjYxGMi+70xJUbdht0z79UrFE1CHbmVCzTY9oVC2
-	 oAztlAT7aPEiJm85Dr3Cjn+AJ6XAhQnpJq6iNXk0DYDFdbNfFXIW/3FDX+uvXYQvEyQ==
+	t=1796280903;
+	b=sfhbbBHH/2ioJxfxaTIyk2o8ojAlWgtPhN4vPSLHksCFs6jPVGk3HMxsTcTCx3Cl9xAt
+	 hn8QA3DEwJ/oIzrcDKOUJbogMlGK4kZhtoEJYYuQ0hfbfXyUaiqi8PaJ5QcgP9K7a+1da
+	 rYqMm5e6p5t//YwShJdunT+9FmLnpXIN1x4CHBOKSyo2mrPYSsHRuoXuwzcKVOE3mnPRc
+	 MxhM9D3mSyp9GsXP06vTXsgmLNI64Tc1oMV7IHCoyRqE4OhWCXgCes+KVCYadffKC6FyZ
+	 rnaY83NR8cXYV3mXU82maB+gUR/M0PVzTToTgQdgCQVrzyil2Wfur5DoxeoX/pd8ilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796271638;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=Rxs1ke/kxOx3eOycZbNC8SQIfXcbhKRmAV3lF+fASp8=;
-	b=VOg1TMVkXvzgPe2anuQ2fQoTVdluuOWnx5zBQrDMbW9n8RSx4cJT/Qwt81gGBppDPtDL
-	 vkoUqOy5UQgVlc1dYbOzcdVQAcZXZK8TD1vkaskkjscjYNqnjkSBxTDgTbE5nFbSBSKiK
-	 EhFZNEF+NOce4kWbhvjzheuEqEodIzE/nFbPEcfQzAVH1S8lYvUJgMHfLqjMv49T65Xx6
-	 pTHdZ65rDqhBfUCI+8zvl5cmTesr+a/Iouq1eU16fxHr1WEr1fTCPJKPdYnxAr1rqKSno
-	 hwoXsmV4MzloUy0X90smx8t8jNI0GAqbbXc97k63NNfPeR/DweUr5z6PcKe4CfIDliA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280903;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
+	b=PXPAnSDqMvD9y2zf0pxk050JDnNzx7t+sgHXL8KBBrQrE97dccL4NdY9fOZDNnKwBim9
+	 oCDKpu2S+Atst7JMPLchMe04rhUEb0znE6+UVfykecBGufrTGFUBRH2MY5dwMBfn66mON
+	 QLmvQxKV/CLHHqSKnKmQ3ZmTjfKPTr7BrD9V34UGZ9iTf1nwkoaKywpgHwLlRitBsbc4g
+	 mTDMw3LcKOHwilooeELOhKEDAM5QxTPymXRaNNNz6zPuYjQnxIzVoMcKQIsI+dtJri1lI
+	 AIkzuiSLOi0aSEpxSzxIMjK4JNVWFL0Sh51xQlHOei6nLTstvVoeg9gtKWHO4H/RQMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=upvhvFqP;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=J1gMWdkO;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B/yZv3x6";
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F787606A322
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 04:20:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F787606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC8D606A32D
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 06:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABC8D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=upvhvFqP;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=J1gMWdkO
-DKIM-Signature: a=rsa-sha256; b=upvhvFqPCt0paxSJIzBnc+5szzB2qCaRwXwdn+xMk/HPy8aa4heJ1yDl/wJTS3PJAxGSBgqfBUXDwBr5JqsULvPQKVKDfqQwdc+DWj4UNB/IH/MDA6y4Zq4uCyXLjDHgxXoncchPYoh+DOLduuAPn+pE04zq0pSA5UHkKIlmWdLcmZcKSq1FmHV8CH4avry79dlO3ghTljsk6JKuetbwRm20MgE8V4e+HzByvhkafryw7PLVlqdZFPyvblnXfmgF3uU2qltt0Xf1cqqxXUanFc75OB/KEm53SEd2Jnvk75AvQFDTT73zXcTPQjxvla7y4o8ZCBbknoM2nDTLI/DAfg==; s=purelymail3; d=jakkapong.dev; v=1; bh=18EPRPODDuwYjEUnWz/VbrFkfZo0Av5bkORWvOY2Gi0=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=J1gMWdkO7cXYF6MKzBUhjsB788Cd0tOXdmKoJAYX9a/Vl37voRNy9wHBQ7eW9rKfx4drXDqlvIJMjgm+VuCKg7jArOCx97iyVKVzudIqFzHis4ILm+/4VFErh+07bo0o22C3o0Ypzl0iFN3sE1Aki3H91X5uEUf7aM1RlFfLKpjASriEC2i1J2Vo+TN3ToOZNN2EokQtIzQTU1LNTHl6seUlJOP3e42yr2Ywu32z9ScG8x/OQONrttiyC+GYERZ0g7hGerqs/ieuJVukQSRGtq4jHtnHILog/kqrd1YmhqwxGarA/x30IdeEsI2KakM7asiDnQxdcIlj9EQKXTTjAw==; s=purelymail3; d=purelymail.com; v=1; bh=18EPRPODDuwYjEUnWz/VbrFkfZo0Av5bkORWvOY2Gi0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: linux-iio@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1360571816;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 03 Dec 2026 04:20:35 +0000 (UTC)
-From: Jakkapong Saksrisuwan <me@jakkapong.dev>
-To: linux-iio@vger.kernel.org
-Cc: jic23@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	gizero@gmail.com,
-	me@jakkapong.dev
-Subject: [PATCH] iio: adc: mcp320x: Fix scale of the MCP3301
-Date: Thu,  3 Dec 2026 11:19:11 +0700
-Message-ID: <20261203041911.99384-1-me@jakkapong.dev>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/yZv3x6
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso3534371e87.3
+        for <linux-iio@vger.kernel.org>; Wed, 02 Dec 2026 22:55:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796280901; x=1796885701; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
+        b=B/yZv3x6txkwv+qVcp15ObTy8SppoG6RpTXs1lqZkR7qm7P+XivPRvd+Jt+B4f961d
+         4ViwhBzGB28BsWCJSiabyI6MR27GKrN7JHWtbDcHIefj6mD2xiBDVTwrf1/NPprhQb9p
+         Vy5p0PWt21+GicHPGFYVGP3SBoirAdIb4XuLyr/jVzrCuJ4RNu5E2V2SDAICRvteWBXk
+         Ee48kAO0yW29MlP4efsilA7wFNhyFUTpIBHwHBrQsfk6o+5bxiX4M//pZuzlFub9TTrr
+         l5gYAxBWCA+gPO8+wstyUu1WF1Xr86qpVT+kUZsdLvV+dS59UFg0jOl0uK/2cmBH34Lz
+         51Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796280901; x=1796885701;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
+        b=QPVQkZJVLI8hwpuj3aQXuSLgMkpPVRwaICfHHy9O31Qj9YX8JHkIvDZoZ/j28NvYhu
+         TXmpdbm7b+5N+HuubYrOqutnxf7H+oM01L3IAyEHKpuvVyRtJU2kKS1RtR30hMscEh5+
+         ERSx49FcXbKW/8t4LCQ9KMOMPGu95svE3A/Kqq4pCFRBeMBVeGrrWJZWXE5cjFtzFI8I
+         qH+1VOhkBKd/eccGrdySt46u08O9Cg/acBpqWR3IvTszLW6Vr04CLarsli5GAxST7F+m
+         qZFLqGzTZfnwM/Sgr6phvu4KWTzeKeY9HIb3Kxfeez/q7/Gy9aXGWuWFTxJLf/raFZoM
+         KkKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFcB1pZJR7xlTcQfvRkyuOL4GyKZGqxhX8Ze4/nk0Vy280rotiK6oGiolLH24bHX+i2RAxkkx7dI5U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+m/IMOLIFXVnLXq2yk54ShUmbnNuqiVy3tTh97cF8+zLlogB5X
+	UvdXVCpisdb/KFQmBI3glDKaogHNW69ZNWIsxnlnK4OsHZb18sjlg4Il
+X-Gm-Gg: AZFdTZcY+gDt2IUfBWe0drkVJ8TeMeeXIeFlYndk1cfumS8d90glhKg3+aMm+YNK+Sb
+	0aF20UzJpXYdklul8icTBFu0pbHUQIIkjKX9DLgc7+AiNNfTYh15z1XY4X9Se25x7/E9G45vLnn
+	hBXEN9NbPsFn9S9x1/PAGiLW0P83wktJY/ydpwQ8kjLIqXeclQ7leA3mZs9aI7PJWszAoyJfl1G
+	uwBy8KHuXIG27PcnZHsvenHJZ9K2WNNcMEzIdIrA5/HiunlqlCYTcdQ6jUUvkXUFPjJBEuC5Hu2
+	UjgGrbxDn+1D3wfTXijSeLHdmaJu2sQfq8Ljd+b8oBK7XklfX60UQHqNaW6LjcL2ahSZ2CnS7l+
+	a9Jg2MZvSzTq9bPU4mSHr8rr5Zr3cWEZhSue3LqCSIHHFeAtocIRVMXgRhu7ynuFrJWS2kgEPvN
+	+hQ5oujyv+SBLS6jk3SPJyh1kbPFJRFJSLTVdgvOqfBGWnitX1TAR6YRPFY072s/s7cD1x8EbgE
+	SItuVyT2cUEAsJgVdF8pS2iMMWrDMM8n/oyaVcDIm2Gg2MF0dHj+YQ5W5FPzgABuI9w6YoaR61e
+	BcPjGcpnKsEAS/jZTRY3vq/QDko3x4AcFj9VvawXtNXz09gyWAn0JSavD34pJpa0MlnzRklmIXf
+	7Os4dEmOz
+X-Received: by 2002:a05:6512:114d:b0:5bf:d653:ff30 with SMTP id 2adb3069b0e04-5c1bc6f6ca8mr13957104e87.7.1796280900636;
+        Wed, 02 Dec 2026 22:55:00 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c335ff46f4sm5135912e87.19.2026.12.02.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 22:54:58 -0800 (PST)
+Message-ID: <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+Date: Thu, 3 Dec 2026 08:54:56 +0200
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,62 +93,163 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+To: Conor Dooley <conor@kernel.org>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261202-stingy-hungry-8fe162c0d9d4@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-mcp320x_read_raw() reports the scale as Vref / 2^resolution: it returns
-Vref in mV and chip_info->resolution as an IIO_VAL_FRACTIONAL_LOG2 pair,
-and the IIO core shifts right by the resolution.
+On 02/12/2026 20:05, Conor Dooley wrote:
+> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+>> From: Matti Vaittinen <mazziesaccount@gmail.com>
+>>
+>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
+>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
+>> DAC and BD7971x having 10-bit DAC.
+> 
+>  From the driver there's more differences than this, and that's what
+> justifies the devices not being comatible with one another.
 
-The sign bit of the MCP3301 should not be counted toward resolution, so
-set it to 12.
+Thanks for the review (once again) Conor!
 
-Fixes: f686a36b4b79 ("iio: adc: mcp320x: Add support for mcp3301")
-Link: http://ww1.microchip.com/downloads/en/DeviceDoc/21700E.pdf
-Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
----
+I think the compatibility breaking changes are actually resulting from 
+the DAC-word size change. The bd7970x (previous, 8-bit DAC IC family) 
+SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command 
+was placed in the 4 bits directly after the 8 DAC bits. Hence, the 
+10-bit DAC word we have on BD7971x family, required SPI protocol to be 
+changed. Furthermore, the size of the DAC-word needs any ways to be 
+visible to the users so they can use the full range. Hence, the DAC-word 
+change from 8-bit to 10-bit really broke the compatibility.
 
-Notes:
-    This is based on the datasheet (DS21700E) and the driver only. I do not
-    have an MCP3301, so it is untested on hardware. Could someone with one
-    measure a known input against in_voltage_raw * in_voltage_scale?
-   =20
-    The scale reported to userspace for the MCP3301 doubles with this patch=
-.
-    I think that is right because the old value contradicts the datasheet
-    (Section 5.3: 610 uV per LSB at 2.5 V, the driver gave 305 uV).
-    I searched lore for mcp3301 and found no earlier discussion of the scal=
-e,
-    and the commit that added the part does not say why 13 was chosen.
-   =20
-    I did not add Cc: stable; please add it if you think it is warranted.
-   =20
-    AI assistance: I used an AI assistant (Claude) to help read the
-    datasheet and the driver and to draft this message. I checked the quote=
-d
-    datasheet lines and the code paths myself. Build-tested (W=3D1, C=3D1);
-    not tested on hardware.
+But yes, from the driver side the changes look following: The SPI 
+command was moved to the first 4 bits of the transfer, DAC word was 
+increased to 10-bits and it was also moved 2 bits left, while remaining 
+last 2 bits are now required to be zero.
 
- drivers/iio/adc/mcp320x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I can mention above to clarify things if you feel it is important, but 
+this really was required (well, DAC word shifting and zeroing the last 2 
+bits was not) because the DAC size changed. Hence, from hardware 
+description point of view, the DAC change was the big thing.
 
-diff --git a/drivers/iio/adc/mcp320x.c b/drivers/iio/adc/mcp320x.c
-index 18cb957e7095..b2d0a4a501ad 100644
---- a/drivers/iio/adc/mcp320x.c
-+++ b/drivers/iio/adc/mcp320x.c
-@@ -341,7 +341,7 @@ static const struct mcp320x_chip_info mcp320x_chip_info=
-s[] =3D {
- =09[mcp3301] =3D {
- =09=09.channels =3D mcp3201_channels,
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
--=09=09.resolution =3D 13
-+=09=09.resolution =3D 12
- =09},
- =09[mcp3550_50] =3D {
- =09=09.channels =3D mcp3201_channels,
+> Please note
+> that here.
+> With an explanation,
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> 
+> pw-bot: changes-requested
+> 
+> Thanks,
+> Conor.
+>>
+>> Support BD7971x by adding compatibles:
+>>   - rohm,bd79710
+>>   - rohm,bd79711
+>>   - rohm,bd79712
+>>   - rohm,bd79713
+>>
+>> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>> ---
+>>   .../bindings/iio/dac/rohm,bd79703.yaml        | 34 +++++++++++++------
+>>   1 file changed, 23 insertions(+), 11 deletions(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> index 1ec44e62f50b..4a37c7c39789 100644
+>> --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> @@ -5,18 +5,24 @@
+>>   $id: http://devicetree.org/schemas/iio/dac/rohm,bd79703.yaml#
+>>   $schema: http://devicetree.org/meta-schemas/core.yaml#
+>>   
+>> -title: ROHM BD79700, BD79701, BD79702 and BD79703 DACs
+>> +title: ROHM BD7970x, and BD7971x DACs
+>>   
+>>   maintainers:
+>>     - Matti Vaittinen <mazziesaccount@gmail.com>
+>>   
+>>   description: |
+>> -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
+>> -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
+>> -  Datasheets for BD79702 and BD79703 can be found from
+>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+>> -  and for the BD79700 and the BD79701 from
+>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+>> +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
+>> +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797x3
+>> +  has 6 channels.
+>> +  Datasheets:
+>> +   - BD79702 and BD79703
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+>> +   - BD79700 and BD79701
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+>> +   - BD79710 and BD79711
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd7971xfvm-lb-e.pdf
+>> +   - BD79712 and BD79713
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd7971xfv-lb-e.pdf
+>>   
+>>   properties:
+>>     compatible:
+>> @@ -25,6 +31,10 @@ properties:
+>>         - rohm,bd79701
+>>         - rohm,bd79702
+>>         - rohm,bd79703
+>> +      - rohm,bd79710
+>> +      - rohm,bd79711
+>> +      - rohm,bd79712
+>> +      - rohm,bd79713
+>>   
+>>     reg:
+>>       maxItems: 1
+>> @@ -35,14 +45,14 @@ properties:
+>>     vfs-supply:
+>>       description:
+>>         The regulator to use as a full scale voltage for outputs AO1 and AO2
+>> -      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The voltage
+>> -      should be between 2.7V .. VCC. Not present on BD79700 and BD79701.
+>> +      on BD797x2, and for AO1, AO2, and AO3 on the BD797x3. The voltage
+>> +      should be between 2.7V .. VCC. Not present on BD797x0 and BD797x1.
+>>   
+>>     vcc-supply:
+>>       description:
+>>         The regulator supplying the operating voltage. Should be between
+>> -      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD79700 and
+>> -      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on BD79703.
+>> +      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD797x0 and
+>> +      BD797x1, for AO3 and AO4 on BD797x2, and AO4, AO5, and AO6 on BD797x3.
+>>   
+>>   required:
+>>     - compatible
+>> @@ -57,6 +67,8 @@ if:
+>>           enum:
+>>             - rohm,bd79702
+>>             - rohm,bd79703
+>> +          - rohm,bd79712
+>> +          - rohm,bd79713
+>>   then:
+>>     required:
+>>       - vfs-supply
+>> -- 
+>> 2.56.1
+>>
+> 
 
-base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
---=20
-2.47.3
 
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
