@@ -1,74 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301530;
-	b=nxVfhN3zzdf8ua3Ne914ClExBSDtrIsyIBznogF4e6AeYoka2Yb5XA7ov4mcZRf9LrsQ
-	 9Npx8j3740diEwnn1pr93WKQ8MxrWswVZJB/2NK24bDoqXAh6l+hLUH4THW87mHCpqTFP
-	 3DqfUjlhm+NvBkiNqcWxLN1fnHByQw2xHe347oOgY+nlC75Sqd/FbHONHkEJxCAwEN7z9
-	 lmhzz2TVza/avPfABy2dXAFBsmr/InIPRbuvG42KfNA4q9iajmAevekKYBe1KEgEbZizW
-	 nOFB0JSQHbQ44TOwUpyDHW36iyp2BaefYEXhKJdIGCuKnmsxEi2N0JChrg3rIO1esmg==
+	t=1796301847;
+	b=yGqwRZV8CXQsxZzBp4PNEnG5MuocS0wcXwJexu+vCClNCgqhERZg2bzEFKj9q/54gKOA
+	 IW0+kLyzfMBtVQaTI2SNp7NUXzLx8Ixdxojdp22k7OmvdBi1IddLbZ6AWFFg/PeGijemE
+	 1z7zECoQszUBorzZgfXED/yEKbsxpWD+P5BGOacFprotoNugBTfQBrjvz9lS7T1iAJgEc
+	 N4KeSDpaB81xmY7ofrkm2E3s/Fq07qVLC5JUCurhrwzTk1YgPIlPxbgCoMY2yk0qe4VeF
+	 mHLJWHQYK+uMYG+5fYcw0N3INbC2oFTmy4byE7nLfdZUz4F8W5DWxrB3nsaSzq2R1Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301530;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=gett3FceeyBR10+RxKY0tdRsRthS1U85ZKj7emW51Tg=;
-	b=zgUOp7SgU79V1uCs50hjKH5G5deqWbkGHCGwsB4Y2D0XCeZb8060xpTYyg4PkFczJh4e
-	 EPCps9v83+eOQZiXAVbFgmIvsopeRcvDzr2bUWYdqSv9sGnLT+sf8PiBadX63A9CsACD1
-	 ifl3WvXkD2APpkSzOZpGDLk2XGXYdan++dK3jmnNsHHQx0JHZNzpstN0MeIwSjYCDUdZh
-	 /9QWJBJlhhDYfzEtFkNJqugctd1xd7VUKurIaj4fmzsSdgWvKu5SPdZEX6xsSEZ0BqZoy
-	 R6XRjztYJ6/uYbrkkB11gIv7c7piDRReSYZ0l2v4S/ApNBafjFslckrp/2+wRDy0qCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301847;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=a81LaPM/SJkpF+8Z56nu7eD0acvjnK3GZVvn9hx0g4c=;
+	b=5bUwJjY1DUIF8VIupPyyHvpLDq1p3aZXIcyqwSSE9Ns46FcIbRNKdYvTNsflZH/RZrih
+	 NPtyPN0IpMtQOXzGYYnf74oUN3zq49ztMIdCNEnbWh2xCPFsXXKfiZjZhewr157ofUOcJ
+	 wpYbeYfDqO6ZJNWE4fn8E+bdvKxwDjbCDXeIE7BkRiBmAVqfKDxScX6Z0fj3ZsKnPsL+5
+	 IWizuXTJoq05don3rVsMuCw1Na9b8s5abf3VcfrTBGBb8Kr3j8jbKnj6euRZRLtjwJ/ym
+	 IrlBLyHlIS0F94yr5YhjUX0C9vt5XgzGI7QPWk1R29934Res3xgnS7mVNwZVzzHBq5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8spYdg8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EEBLPBc2;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CCC606A322;
-	Thu,  3 Dec 2026 12:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED70606A322;
+	Thu,  3 Dec 2026 12:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED70606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8spYdg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E5E1F00893;
-	Thu,  3 Dec 2026 12:38:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301529;
-	bh=gett3FceeyBR10+RxKY0tdRsRthS1U85ZKj7emW51Tg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J8spYdg8bqkuNYCQVdwagpiaDMoV3CAO0xoFEiy1u0dHugenO7kyTz4plXbAiN2Ng
-	 uVfoG/cCwWaX6AslkmWKzbl+UY1+LpI1iCSX5K4g86MjLRSWDBTGk15eX+gLjHjdIN
-	 3bSlGm1YSuv5FMe8frNzv+JINY7GCJPL/DatIibedXzpT/FabPKyU50Tcz3ql8ZTES
-	 EM9ImMZnVAFAScPpFZXrhmdbEj+fmB7kYQbJHd72snodhw/qEDQX96Pl6Kqkud/GmI
-	 lO4jbYs9j1j4Ku4+jtAfpZBvaocdVXrpz4QtNCikBkoDyTrG48PrpXOsAuIPkIqNDN
-	 dZJfN5k7eybRQ==
-Date: Thu, 3 Dec 2026 12:38:42 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
-	Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EEBLPBc2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796301846; x=1827837846;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=a81LaPM/SJkpF+8Z56nu7eD0acvjnK3GZVvn9hx0g4c=;
+  b=EEBLPBc2LBbcfdhYUvEbkwubuBp22KOmWwD1kHZ7fPTeDP9Nrj6CzM4R
+   KYsqft+Xi+sJAjdlY7maq0EhC7HWVtLPZKvSU+7Hsr8jKybpywgMbKUsC
+   OOAylHSvaZV+asXbTrRBxDVJqhkmLi1TDZjUFOrhTxzCiA0VZEUdivuuj
+   elBFwenmwg5A3oeS5iU3IhCuHfdrf6QZkKXKEAlZFt8Hu2CuQe0JUdQVb
+   JOBZA0Lsh/jHGbRa/J7TAMXfdb+JPeY1lj08kdGu+AOllogVfppTJzwJV
+   JK6gwQvztORQ9XiEeIgD+e5u9CRFNBvLwzz4VGS80H6OIQn3574xK+k0n
+   w==;
+X-CSE-ConnectionGUID: Cb5puVBUSmuOvKnkdTbMrg==
+X-CSE-MsgGUID: fCGjJixuTc2gcDFL+EbyIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5263011"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5263011"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:18:38 -0800
+X-CSE-ConnectionGUID: cMtZ7bKwTzOJUhT1Y4uAng==
+X-CSE-MsgGUID: UWO+7poGTKmYf+E83lIbWA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13872978"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:18:34 -0800
+Date: Thu, 3 Dec 2026 14:18:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
 	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-Message-ID: <fb7396f3-f539-4365-932c-e1e06a95b00f@sirena.org.uk>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
- <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local>
- <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	linux@analog.com
+Subject: Re: [PATCH 05/16] iio: frequency: ad9523: factor out the channel
+ divider calculation
+Message-ID: <axFeGB7_NwktMpeG@ashevche-desk.local>
+References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+ <20261130-iio-ad9523-fw-v1-5-9aee15b7a7a2@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,40 +87,26 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Q0j/B/zcBf3iQCcd"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <axFf0BwAZAcU1mai@ashevche-desk.local>
-X-Cookie: Great minds run in great circles.
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-iio-ad9523-fw-v1-5-9aee15b7a7a2@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+
+On Mon, Nov 30, 2026 at 05:37:03PM +0000, Nuno Sá wrote:
+> The channel divider for a given frequency is computed both when
+> setting the frequency and, to get the resulting output frequency, when
+> selecting the clock source. Add a small helper for it, so that both
+> stay in sync.
+> 
+> No functional change.
+
+Why not making it part of the fix? I mean two patches to be backported, yes,
+but it will make the logic much more cleaner from day 1.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---Q0j/B/zcBf3iQCcd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-On Thu, Dec 03, 2026 at 02:25:52PM +0200, Andy Shevchenko wrote:
-
-> Doesn't matter. Link tag is often added by `b4` in order to find the mail in
-> the archives. That kind of Link is unreferred (as it refers to the message
-> itself) and I understand all of those as this one. Which becomes especially
-> confusing when there are more than a single odd Link tag...
-
-Note that the "here's a message" links should be using patch.msgid.link
-to help make it clearer what they are.
-
---Q0j/B/zcBf3iQCcd
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRYtIACgkQJNaLcl1U
-h9B/+wf+Klr5MgVBY8sPigwvLmiIZGj+GrPIs+kXYtWLrxmPBHzX8VnWWhubiNUS
-7kAg8Q49eRp+V282G1vxFvO5r4TKgH+zPUB9ut2GxJmhD/ovcOFwMIk/xD9FG9Rt
-vN7j7tkWFXdeCGNk8RZrxqmaJ6ZOnUtITyxWHQ6X/8OpZtOdwUaer/eqoNW51i6c
-8/x1OVoYSch5aPOgzFGSgOJbA0GYbEL098JvTXW0dOG3dYKwStJHXY/QaUjNA6le
-XfpWAoiYX372EUPcD+YD9vs0wgsBViB0Fzbs5f7EngYIeVHl5udKw0/u4zvriEcT
-Ov3Rsx2yxX59neeVJ0kMNbfni1HtPw==
-=3xCg
------END PGP SIGNATURE-----
-
---Q0j/B/zcBf3iQCcd--
