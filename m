@@ -1,89 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311236;
-	b=iDZLZuQSvQ8pFJAgqr0uc/EbsN764IwwkGntt4Qxdr28gkuL3JrMndv7vUlwSMaC/X4V
-	 1AOOb/Djyufc3fAmKEOVN8abh7J9tIXGeAt8rIaUB+n1IwND1zMGxZy/CkRx4Fuua4mU6
-	 BuyleoOmIvLgj7RK0d22XIe5tWLehs1W0nyiURT/R7XPQqiRfd6fZ2PQWmtIrGnJb1bZz
-	 8LOxbMa0kgL8YnDwQ1HJefP/1mT+7Scs84/oNyJDbH+Wtre+IAZIvjFes+3ii/roepnIA
-	 zS20KFBHi+jz26R7omhqgkpVufZp1cBjNRS/KAqG6vz4aryvE6r+IZR9M6GTsvZh/tw==
+	t=1796311231;
+	b=vI3HBX8kqBwLptUvo4anAwC+uO8K4jPxXue5+A+NAdW3vnnULBiaz5Zc0ROTnI6PqFpG
+	 sX7KOZwTv3ehco9m/WfBIkVOf/B9KNFg9Ci3sFeB8I3U4o/PVJ/TMO4J7uqhWDIDe/1h5
+	 MiFRbLOrJEoNnOWra03mPoI/ZYaBKXf1EFBLpgaVB5GgFgrvuZqBd+te/9W86rV1xEdWb
+	 llaKvOP/fDtKJorzj6tYMqmMGKJ5lYxpHmqnD87eg8AD6iCYJeV5yj01+3jh6Wn3fstvn
+	 HZoINBfTwlMiLYf0brZKZ+SzScLEPaGbyKaEButKaCfBaqKFYi4TDpKwWs5AVDhoD3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311231;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ADIRuleOP-NewSCL:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=L2cQ9pUKgRqcspP0gHwN+jzZLbqIw6LlAu98L+awuLw=;
-	b=Cu/WNqCJ9xkfegram/r6x7zMifg0owmp1HVILzcU0iBT3h+Sb9JjcqNCm9VyDqviKf28
-	 J+KbK8fkBJDJ9ZGIFSVaGMW/l64D0ziJ7p8QU/5p/OgDkycw5I2HpHL68KyymKXKqPsnG
-	 L2vedI7eeyagcM0okTvccMYnD5VZ1QDx0CXwRaoVauDPiCAo34XsF6jAFGbHlIf6TBtIC
-	 r5sBxufpJFCMj0kI7cW9l4sRJQe/kSe+FXivTxwbqfYLQQti5DMPlTc3WX8FQfpu4Xij4
-	 KeM76ZLx0s8wM40gOhbwJbGX7Zj8myWtty4qWR1lG74A0PxwaKRv7RVIW878WaUcjMA==
+	 X-ADIRuleOP-NewSCL:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=A3RpSrlm0zuWNUcGhcnt3RQYmPMRXsKJm+6gnZLVmtg=;
+	b=kUl7v8zpqx3J1sUw0/yZc+0SIZyeCaRfVOGv8jMS3ad47MtrSYhT8SZ3jAXqh8XSKp4S
+	 hZZDI1yFcbMO+5oSJiGHaLAWtPQ3hZ0RMXkR6ij6YQtLHF61NqmV84VrGcBHGzVdmqtbi
+	 K/u3U4epIYjJ8ZXEUfITRWAmki+Smjg0xBAJCc2tW3MYs/Lg29pujr6vnoyTxL0iP3QTh
+	 IkEK5AhSTIkgjeMYWmfUeiOQZauU87WQkX3e/PE6PckqJ8uH+GybeWlq2HfV/r/gG1sAz
+	 6shf7Bz+9a8H8tzficJXi/XxTwnknmrp1MIfkYmZdL1zt2zbo1MxWBau2spwhvDy4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=IJ+axlPY;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Y6+ZbS0C;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=qwcfjLyG;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=tm9HLaCP;
 	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C333E606A6B9;
-	Thu,  3 Dec 2026 15:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C333E606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0A7606A68B;
+	Thu,  3 Dec 2026 15:20:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0A7606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=IJ+axlPY;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Y6+ZbS0C
-Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtPN3010760;
-	Thu, 3 Dec 2026 10:20:13 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=qwcfjLyG;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=tm9HLaCP
+Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
+	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Etr9e1469592;
+	Thu, 3 Dec 2026 10:20:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=L2cQ9pUKgRqcspP0gHwN+jzZLbqIw6LlAu98L+awuLw=; b=IJ+axlP
-	Ym3d4V/WpRWkDpp/tswWUdh4yuS0mB2e+FpzT8vbeq6UUZ9Yv5ZxQaFWI+5iyvG+
-	ji77Hw4oqVZ+DFvUyd2iVp/gCMvH+goPqn3iOIk2r7HxKdYlO+AYDNQUyUtHfQTp
-	Yamb5pmoEF9ceMhHk16oTMlJnBUFNbd/54eCHEj0UJl3Mt+9hkI7sbfT5gdYvAUW
-	D5dm8OkO+l0Ti7k2vZtyGWAOx5xD0rHAa3K0y9STiWchWyP0i0jYXTfm8WlGtf2C
-	Zu3gBVQ8TH8oNDOvUwarIFhrTTr2vxAYMo9KNQWmfXeq0vWm9n/I4cbKTFYFJoRP
-	KCAZpXwfuUpHUdg==
+	DKIM; bh=A3RpSrlm0zuWNUcGhcnt3RQYmPMRXsKJm+6gnZLVmtg=; b=qwcfjLy
+	Gceo5QBItxmN2I/FQipsUFJNOStEP/4oykCuM4q3gXQHJkaN49uGs7TBQAijYipa
+	t5UD9o564Fzs7PAYykMnV3R3xtanksbr7mtYLLqG6kOykJtMaNKBTvMeYkvBIwPy
+	c6nW7ZFwE1NsxXzGJXneVfnz+dWgZcOIZcoaPgOcMM+VUxeY9DHL1bbTRdVlSeAZ
+	bz7XErxYtHqC+N5M2kfkJGyQJoESQv+ArarrPLWMalUAIKHXzOMsxjYFoxDwn727
+	V3r2uVqAPCcl4o1cAJvZcMxbgME6E8evlGWug5qSt4uwv9TA9SEAOCu3oVQOCTsS
+	nIdEqpiu7Aqq3AA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=L2cQ9
-	pUKgRqcspP0gHwN+jzZLbqIw6LlAu98L+awuLw=; b=Y6+ZbS0CTE5X2QHHeJ36F
-	yLhGDwplXxjnLCPBQZb9TgDAGVVxPsQ5uiUtfjfNOCLXNg6bApdVHrWxKJ4s7VdL
-	XIRW8xv2nt+3eSEOzlTmxTb781g2Zi5kUiAyRLVeR6owrrQw2Hf7rLeuTXMevLkQ
-	qXmGrBMfbrthyDZhITc3tndZBpK3ChNzYii3o9QxTP39aIJPjoIA58lzPqowNWJr
-	sPzwwCMx+B6YtEj+DAQSQwS6qE8Zo7/ILNJR05a4jMJR3lzBoWehbCRSoizkRC0A
-	2uerAKOEfhQ/HwJoJWcyhHz2KAeQnPALwZWdl/area4EAOn8qArW/A/xaeOPENlc
-	Q==
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=A3RpS
+	rlm0zuWNUcGhcnt3RQYmPMRXsKJm+6gnZLVmtg=; b=tm9HLaCPEEKNeT3hStSMW
+	PsqR1rsP0IDVveRKdYONwHj7qEwVhtEH6Qt3MpFRuXZpV6kPdXYwL7zFlUEmPqLN
+	Txkd5GY1CHWG2Z1c/5bw7mkkbjvCRSJFPdVLOS9ft07Ei+Zz5aRocScs3P2yjdVp
+	mn6M38pYJfy88bp1KqEWueqywmaJjfZpO/TkYYrPGN8YEtWe59Z15fbooS0QL7Bb
+	himgfTwbaFXZWcyfDyKElQM20yG4/b011PmoQ1FZca6YPb5X611370yBvT7GTbWr
+	zEZXzUCeEpUovo9/pwNmFsLUM/DDCx1c3tSnw0WW3L3OyN3ibF4iN5Gx8vFYC208
+	A==
 Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jac7a9867-1
+	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4j9ypxwcw8-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:20:13 -0500 (EST)
+	Thu, 03 Dec 2026 10:20:14 -0500 (EST)
 Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKCu6057964
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKDHs057967
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 10:20:12 -0500
+	Thu, 3 Dec 2026 10:20:13 -0500
 Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 10:20:12 -0500
+ 2026 10:20:13 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
  (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 10:20:12 -0500
+ Transport; Thu, 3 Dec 2026 10:20:13 -0500
 Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOm030373;
-	Thu, 3 Dec 2026 10:20:05 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOn030373;
+	Thu, 3 Dec 2026 10:20:07 -0500
 From: Janani Sunil <janani.sunil@analog.com>
-Date: Thu, 3 Dec 2026 16:19:43 +0100
-Subject: [PATCH 03/18] dt-bindings: iio: adc: ad4170-4: Allow running from
- the internal oscillator only
+Date: Thu, 3 Dec 2026 16:19:44 +0100
+Subject: [PATCH 04/18] dt-bindings: iio: adc: ad4170-4: Fix the voltage
+ bias description
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,8 +95,8 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-ad419x-release-v1-3-18578ab50524@analog.com>
+Content-Transfer-Encoding: 8bit
+Message-ID: <20261203-ad419x-release-v1-4-18578ab50524@analog.com>
 References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
@@ -116,84 +117,65 @@ CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
         Janani Sunil <janani.sunil@analog.com>,
         Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=1664;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=1188;
  i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=YAgAx6LPt/qL4j6FCpfirviaUPDeiQqSQH3AJhSY4gs=;
- b=sDyCgxdW4SjG8ExGb2GrsEesiKAg6NOehA+jIm0xBSnYap/SCsyKHzQO8uziqONto48dPw6pz
- OaEoRXUCV1iBVIHvdrXoHmr3OmDvrBnsJ4vhqkAVh/HcJatsNooRhPp
+ bh=NvYItDGSCeC0kFhnwQdixYlzSmb6KM7oMq+/8o1cseU=;
+ b=rZGBGrj5sLbpOuiDfeRCeXLfIVoKzCM29DiCUSD14TCqi9Ex2ZzB2lqQn0NeeihUjsYAZaW90
+ RlEAk8gxhcsD9KvTW4+zTktOLqAoZPtPhWBkoPvRofAgTGIcYCjmGVj
 X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
  pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Authority-Analysis: v=2.4 cv=EvJHPicA c=1 sm=1 tr=0 ts=6b1188ad cx=c_pps
+X-Proofpoint-ORIG-GUID: IgRUGsTeMwvrHlmpCUN7gBFjXWu3sZ-8
+X-Authority-Analysis: v=2.4 cv=ZfKIpcVA c=1 sm=1 tr=0 ts=6b1188af cx=c_pps
  a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8
- a=tP_uV4iHDK584_8jcbgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX52VE3BU85HFt
- oDo8/qjK8I5ePEBVrFbEhIpXMkqZYgrxs3LDn4VyQ5D78HGd7OfI4s9o9tbv/+aQJ7IdjfW2ct/
- wS0eAb1Y/fe7OMWTQzRX/k7JLMZTCLqhrcj8uCUrI/zXFhf0ip44oXLkvPxzKt+3dJzrxIFoxF7
- xxh+wj1Gttr4lr3nh6AQQ+sbKMdCyaxkHwzwN+4hFSd+hMRV0DBOCruSyw8yIvjfubXIppxsmtT
- c+HvC4xjUEB5XFb4p0ToxV4yZjBIbF4znK2pB8xUt8ocpdqx+ErR2w4WT36wYNIGjy0M30m7+/V
- Gjg2NmhPwLgTlgZkspwjTuhTH/BceuRJeve0YHVs+xF/9NNxScyd7vVyZ4EHGG3EeTrgRk47888
- sBc55xvAo0pwmV8IccGdF1MSkpbotqHbJ2sKkkYWkhw/EKQsG5lpgtuVF003xH/ZV2aCY7V14o3
- 6BMqWbKWSKRd90z19dw==
-X-Proofpoint-ORIG-GUID: umeeyD2Ucuir-Yz9eFT3tg7lpR9bhbwo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX7660r6/e7m14
- VKSf/z+oD99BdQcO8O2lN48EN4LUdGapauezyK3QkYvWPdrVBippumsW33ZhCv38VbhWS7EfGyA
- NSjU0eBmFHMT+78/AG4QnpMbbE/CTBth8WIKLgaswOYCiHUQA5YD
-X-Proofpoint-GUID: umeeyD2Ucuir-Yz9eFT3tg7lpR9bhbwo
+ a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
+ a=XTAyyOPQRlgiWtAL5icA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX/ZM8f/TSgPtj
+ 2PS8dHhaz913ywUXzmtr0A4wLazlGEN6ZCpZ6uKEDd96yYuTuETuaBgiZytcLcSkRCAuEns8BWo
+ Ier1j/vWPYxg9mja87HvJRBeywqLjWa48noLIQ9SAnE2EM2MkAqG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX27T7/3EpGbaQ
+ iJ4pwrw/txPpjnZnJ5mDVl/kbYV/2YJPD8pyxB2rRfb+7c131FzfmGTtStFVbq8wR5ZYN29b/tU
+ ePfQYxGaw88AY0QIYKGDum8nLfx35EbXX71NwJ8RwVjwTmuTzfAF0MxLX/5SS/jvYOYhxLrIFUQ
+ VPcQ/AAcwyiVziB4za/hOPOPu3rBxff17wGkRQAIqMP3qDrOKt8ocRPsnKn34hnWuDtsIKJUqBt
+ 4GzgOR/GQpGsMjYJOfaPT9yOPndjY82DohnFuRjMqKOVYn9jY/b39MEdmX/mZp+Q3h1WOowJxV1
+ lblQp0BrZx5zy6gzbzx6HR0qwgjPmtoHC/zNpV4pKkm6d0324jn3NlOFq+HV+M3F/oaHW1n2De3
+ gKluRx9EWmvAGVucDkwLLNnQ+YmIxwGck2UMRlLXSprbpVw+pDC/EKgiechdNin5W9gHbZIo5Mq
+ t66PdDYP9W1fl9nUmog==
+X-Proofpoint-GUID: IgRUGsTeMwvrHlmpCUN7gBFjXWu3sZ-8
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 adultscore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 clxscore=1015
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030061
+ bulkscore=0 lowpriorityscore=0 spamscore=0 malwarescore=0 impostorscore=0
+ clxscore=1011 adultscore=0 phishscore=0 priorityscore=1501 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030061
 
-The binding requires exactly one of clocks and #clock-cells, so a node
-that neither takes an external clock nor provides the internal clock
-output is rejected, although the driver supports running from the
-internal oscillator without exposing it.
-
-Keep the two properties mutually exclusive, since the external clock
-input and the internal clock output share the same pin, but allow both
-to be absent.
+The bias voltage generator biases the selected inputs to the midpoint
+of the analog supplies, (AVDD + AVSS) / 2, as stated in the datasheets.
+The adi,vbias-pins description gives (AVDD - AVSS) / 2, which is only
+the same voltage when AVSS is at ground and differs with split supplies.
 
 Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
 Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml        | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-index 90ca4e39c216..cf4064b4def9 100644
+index cf4064b4def9..4d2d69c5bb9a 100644
 --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
 +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-@@ -231,14 +231,14 @@ allOf:
-       required:
-         - interrupt-names
+@@ -125,7 +125,7 @@ properties:
+     const: 0
  
--  # If an external clock is set, the internal clock cannot go out and vice versa
--  - oneOf:
--      - required: [clocks]
--        properties:
--          '#clock-cells': false
--      - required: ['#clock-cells']
--        properties:
--          clocks: false
-+  # An external clock input and the internal clock output share the same
-+  # pin, so they cannot be used at the same time. Neither is needed when
-+  # running from the internal oscillator.
-+  - if:
-+      required: [clocks]
-+    then:
-+      properties:
-+        '#clock-cells': false
- 
- required:
-   - compatible
+   adi,vbias-pins:
+-    description: Analog inputs to apply a voltage bias of (AVDD − AVSS) / 2 to.
++    description: Analog inputs to apply a voltage bias of (AVDD + AVSS) / 2 to.
+     $ref: /schemas/types.yaml#/definitions/uint32-array
+     minItems: 1
+     maxItems: 9
 
 -- 
 2.43.0
