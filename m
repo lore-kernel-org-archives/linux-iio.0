@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318479;
-	b=LkT9L9ZIHpYgaCJLArJNp9RNklo2CDxuSAiTjJrWfUp+1RzsigPy2+sRLh1AT/Ssw+EQ
-	 IrbXO8GgBPfa9uplXaCVb8zCnIKjnIwGXtbirOZK5PlBe0/txaWmib1+GQf5brSk0Hwi9
-	 IvZ+nl8pz/Q+mP5140RyUr78OaS7ColKgMWc/s2xGkiLYKuBbIGxys7VWzq7urRRl7c/x
-	 MdBeNcWEg7CyliJSIkfxzHnmhYwmPXIQE0Pgm2LNTYH3sem0KVpIdxPkAn70H88Nl0qFf
-	 YH8be3mQBdGiln3MWsp6yKfh5aCStMo6FLK639BfljZ09szZ8fO/1mobZBmfWpyiCsQ==
+	t=1796318590;
+	b=s0vooQnxG+ChwwavmIKv1hRF3NYQfsz6pbc4/FyywxERESinhelVmEsmelT8kLpjkkZs
+	 FE7zgGsle85yEcXANckyTF18ecFQ44ENMGFnHE5bvtm9a7dDfclFlipRG36nSw7hf+Hfa
+	 C8qRYURR/mbuS/NMvYAAc3TaP1XmjXLH2y0iwZAXCimMgOF6g3xoiDOY6rAos7yUlTWad
+	 j49D09oPaqW2B6GpCojRYI2VIBq4MFYTbpiUXX8BBeOvv2gUQH06eRjelJ/HjjMZQzz2i
+	 8cxTrHLcXS/YhcsBEmgfhNZnIHCVrg2YtjnfkzZ0JwPnk92D5mpV4ci/uLqTwTQWwKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318590;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=GYluJ1CEDEFzap17sogpQQN4UCc8OZqZ1JViynJ1jag=;
-	b=j6dlgNdlb2lovRynR7vnM31obUfDeM0zxCRHJcBrCQq7Sb7N4Kk+aW2eN/U2S+OheiFM
-	 TL/fARsKwW+CvOpDCnyZRe0t9JT3/4oc63UfuOqkClFqGSZOkhRdOyGHSFRutmyypu65W
-	 1+VykPigMvIgBLYJ/p6CI8CHnAT8EuRD9hH4YRyOHqPHHI3EVQfniMWuUdkrHGouDN31U
-	 wpPa7s7ggLssHzuQH+dfytjo7PzRz7IwgDOPiVbYUQOCP4srCs2ULJzXOM4me1fKWEDBF
-	 Sk8ha6+e40LCt9/ATBWdTAkbq22BsJFlM2SW1c6ZQpG1d8PKPbvtafGYMM4lHyc2KTA==
+	bh=1WieR9qyoxsB2t3hVPoJJfbrnBjAR/taKWTlA7zucX8=;
+	b=SwttaGeu47hkzOFnn7OVAMRmDi+EOLt1RVJEjOF/M0ulQeLn2s4Jhjz2TQ4zRYKhxGsV
+	 nIFN2JgQtvIFqkYh1mR3u8JBbmuqWksnO5/Y4aI5nya4EBWKkAMopdZExLlQSD3psayM/
+	 jePjQCOFfTHJIL80TFTq1SaOySRdQmKT+vyBa6mcVO510/+MOpaiAE2XkXGVgvlWLTEgo
+	 s0Jnsk4WWnvPzJlsAtyieNgs9EVLrEF+j5+fsDG0OCetUHMEcgFiyXttpRATFxaHOBSIc
+	 kGt/091kA7YiB/JuidjddrxMMmds/Nl5PGCduhO2RzXmVt12/Hh7PDM9YbatQOGUJzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHgQDNiH;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NjDtRWCk;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345B6606A685;
-	Thu,  3 Dec 2026 17:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345B6606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3560D606A322;
+	Thu,  3 Dec 2026 17:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3560D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHgQDNiH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NjDtRWCk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796318479; x=1827854479;
+  t=1796318591; x=1827854591;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=7Vf7FDpjAEZDcIAO6AIYaI6GBOUqJSIxagrf3x2O9vc=;
-  b=CHgQDNiH508nkSgbpB9cHY0VrD1wIpmYwDHy/AvjgXgTDjBM9ZB8Ywo+
-   B9HlJ/nlZcxbajlbaZ52OXY+cx9kmqK6sSKXpo4oRltLAPg75nZlGenrS
-   8rpRa0I1HjdGw6+XfK0BVxsaQDUlD124uRudnbQVI7fipVwQ+V+ZC1r+Q
-   hXFJa3KKZ1CPnO+9Da3HKNVo4xuS18zCasYEdlAxGYLfDmU3o0dt8NCWv
-   OeDWh/iE60ZDWg3J0xNhHed2w/V+jnyc7S2b/UTeRGrK1YvScsepH8SmC
-   VjNEPK7UfpIAhvaN3KFBXEH1NwDNeyyN+ob9As+f72Mb4pgRC7ZZ6YC/l
+  bh=1WieR9qyoxsB2t3hVPoJJfbrnBjAR/taKWTlA7zucX8=;
+  b=NjDtRWCkJkWtGJnpgQZgUVHkysFY77ovqSfAgzCoDqB9tkt/QrRnqIji
+   3eyszpizmQdEsTKaiI7J5yDCRFvxt7RWDVr143x2vfNuU61mTYGG6HYrZ
+   Rj4u4HlUC2gMBv3AwqRKNgQB2X7uY2qdG1VIUvfWHP92PqYNhEN3vBCpP
+   6NKzDsG1/1JtgM+MsJNZ3mfp0ZhHs1OUom+mR4UcM67agF3lim3Zxm33P
+   3x+RAClSS0+fF48pbaQuU2b1ddIL09I08TtB/OkskJ8dTFJ2/bVBo3PSi
+   HU6RHYWxgWEvwiolFqZ0ad2MqMJET95Ke2s9A+Pb/2gTpwEu4aayQJWqU
    w==;
-X-CSE-ConnectionGUID: dUAxqEq7RZiQdSbgVn7TyA==
-X-CSE-MsgGUID: VtwLBEqmSvaI7mFlXhH6nQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5220"
+X-CSE-ConnectionGUID: LIjdS28KSPSswf3qa9ySTQ==
+X-CSE-MsgGUID: M1qk5I5STzC+ioR/Z6N1hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5143439"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5220"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:21:18 -0800
-X-CSE-ConnectionGUID: rmEDlKH2T9GXbWqcTkHqHQ==
-X-CSE-MsgGUID: iwer2uzaSJuUMp5uvA9x9w==
+   d="scan'208";a="5143439"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:23:10 -0800
+X-CSE-ConnectionGUID: 6slZlTWmR72yWIFxdA36vw==
+X-CSE-MsgGUID: FcHPqXAtTQiszJpqkFvlug==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13866887"
+   d="scan'208";a="14106786"
 Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:21:14 -0800
-Date: Thu, 3 Dec 2026 19:21:12 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:23:06 -0800
+Date: Thu, 3 Dec 2026 19:23:03 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Janani Sunil <janani.sunil@analog.com>
 Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
@@ -77,10 +77,11 @@ Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
 	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux@analog.com, devicetree@vger.kernel.org,
 	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 16/18] iio: adc: ad4170-4: Drop ad4170_iout_pin_tbl
-Message-ID: <axGlCCTe6ZPLPIy-@ashevche-desk.local>
+Subject: Re: [PATCH 18/18] iio: adc: ad4170-4: Add support for AD4171-8,
+ AD4190-8 and AD4195-8
+Message-ID: <axGld7QxIa3LKWow@ashevche-desk.local>
 References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-16-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-18-18578ab50524@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -92,43 +93,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-ad419x-release-v1-16-18578ab50524@analog.com>
+In-Reply-To: <20261203-ad419x-release-v1-18-18578ab50524@analog.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 03, 2026 at 04:19:56PM +0100, Janani Sunil wrote:
-> The valid CURRENT_SOURCEn I_OUT_PIN values are the analog input pins and
-> GPIO0 to GPIO3, which are two contiguous ranges. Check them directly
-> instead of looking the pin up in a table listing every value, and check
-> the pin availability in the same branch that identifies the pin type.
+On Thu, Dec 03, 2026 at 04:19:58PM +0100, Janani Sunil wrote:
+> The AD4171-8, AD4190-8, and AD4195-8 are eight differential input members
+> of the AD4170 family. They expose analog inputs AIN0 to AIN15 plus a
+> dedicated AINCOM pin. The AD4190-8 and AD4195-8 have no integrated DAC and
+> share the AD4190-4 sinc5 FS range and clock divider, while the AD4171-8
+> keeps the AD4170-4 feature set, so its maximum output data rate is
+> 500 kSPS.
 > 
-> This prepares for devices with a different number of analog input pins,
-> for which a fixed table of valid pins would no longer fit.
+> Move the remaining per-device difference, the analog pin count, into
+> chip_info so input validation adapts at runtime. That also lifts the
+> adi,vbias-pins count limit to the nine analog input pins the four input
+> devices actually have.
 > 
-> No functional change intended.
+> AINCOM (input number 16) can be the positive or negative input of a
+> channel on these parts. Accept it during channel input validation, and
+> track its use separately from pins_fn[], which only tracks the regular
+> analog input pins, so that AINCOM follows the same rules as those pins
+> when shared between channel inputs and excitation current outputs.
+> 
+> CURRENT_SOURCEn I_OUT_PIN accepts the same set of inputs, so excitation
+> pin validation follows the analog pin count as well and accepts AINCOM
+> where it exists.
 
 ...
 
-> +	} else if (in_range(pin, AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(0),
-> +			    AD4170_NUM_GPIO_PINS)) {
+>  	help
+> -	  Say yes here to build support for Analog Devices AD4170-4 SPI analog
+> -	  to digital converters (ADC).
+> +	  Say yes here to build support for Analog Devices AD4170-4, AD4171-8,
+> +	  AD4190-4, AD4190-8, AD4195-4, and AD4195-8 SPI analog to digital
+> +	  converters (ADC).
 
-While works in this case in_range() doesn't make code read better.
-I think traditional two-way comparison is preferred.
+No. I'm tired to repeat how it should be done in scalable way. Read mailing
+list archives and act accordingly.
 
 ...
 
->  		unsigned int gpio = pin - AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(0);
->  
->  		if (st->gpio_fn[gpio] != AD4170_GPIO_UNASSIGNED)
+>  static int ad4170_validate_channel_input(struct ad4170_state *st, int pin, bool com)
+>  {
+> +	if (st->chip->has_aincom && pin == AD4170_CHAN_MAP_AINCOM) {
+> +		if (st->aincom_fn & AD4170_PIN_CURRENT_OUT)
+> +			return dev_err_probe(&st->spi->dev, -EINVAL,
 
->  		st->gpio_fn[gpio] |= AD4170_GPIO_AC_EXCITATION;
+Add a temporary variable at the same time (and in previous patch(es) as well)
+
+	struct device *dev = &st->spi->dev;
+
+> +					     "AINCOM already used with fn %u.\n",
+> +					     st->aincom_fn);
+> +
+> +		st->aincom_fn |= AD4170_PIN_ANALOG_IN;
 > +		return 0;
->  	}
->  
-> -	return 0;
-> +	return dev_err_probe(dev, -EINVAL, "Invalid excitation pin: %u\n", pin);
-
-Can you rearrange the code to return an error from inside the branch?
+> +	}
 
 -- 
 With Best Regards,
