@@ -1,46 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309256;
-	b=pQKnG1eAduF6esdOl6oolHh0xIxa3Sqy+r+VLgP7kjXCDdr5OnmkE+BZ+fxGMDdl+z3F
-	 KIg3m/Zv2l0V70M5urLh0XxIsWgjPZ/82moXdRBeJbdL9J6aElcAj15qcChJ+AzaUp/dF
-	 X6wsLpE/kZroVNFYQWrzNvcxfIiONKhLAoZQupLcdSfQul0Pltf32R6PCxiDh8GJjhlRc
-	 lz85z8R8qjIq5fhT+3lf5E6hH5v9S7t2N7H0TYVPPJoPT6kpqKsjsqerTq+/J48/JBeUV
-	 PxZZaSvLNqwb4+D/LwuYw6uj0mgIjArlEEw7S1RVynEpgXHntxd5v7RnKTke7fi+Bjg==
+	t=1796309413;
+	b=m8BjvIerEWYXCWl9xBHE0hd/JXQLqmGeoQppiMoMnqaV5msCnhCOiKsz3wOl9UkFmIKY
+	 dohGddKNZLjenDRyp1uHIcyvVyR8eNYmwxjflpONiskTQ2tc4rGIebgpsOQzWSnnbjadQ
+	 CEPDxDWAIVkgMdJPqo+aLmrYbgxHO4P/CyvxeVvR+RpqHtsxmjIzeMF9WMLUj8ZW93U1f
+	 kcYDgoV+CWj9U40EbOQ7oar1n3L5570vk62m7609WLJa4CNbMJcu7LLWsFktWtOk1a+1j
+	 frsYdTRGM1OxylKsS4Cv/w0CEoXaGdpWen8vGybb0dnR92YdCp47mPvERP99vOYu8IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309256;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=6aK5dGg6tMJMGDX2/QAJB22ZZVZ9RKvfiDVHvnnfzus=;
-	b=gxYsfNY8Z4fyQwWFmBDeBNBst3oDXnqWbYIKxuTcK8qODubIGmSm2tkyv4TV7FW7jK2e
-	 aMCfoP+P03gMGq0zQuTl3bhzv+dFo3K9+pjy0dNcEy+PTphQ5QidQzYnk/PzXhA0g9f4v
-	 EZRWH4cHCyLAG+F5UCnChvWdGD/pxFm8T9oHFb84Ww1ienwhz33bCdV1xGjGlqyo+ZRDo
-	 NP3zEzLwXUR1L1rI14aw1dREQ66ru2dDNgLvvVttIG4bzQmbY4NuOpUOJeoZ97coqOzEB
-	 dvrbTDh1rdMKePkexTv1aHy2Lf9Hlfl8umJ4/212oXRUPeRfnVRv+ArcgeSYi+2V0Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309413;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TPGQoT0QDAFo4AU6aJ7kUVUQSJmRxDjr/eJJWrGD+Qc=;
+	b=YYpy9i+Bzwrq/2Qo80dVxDNptiLCMgwjse0Xssx6laUb4KKec/nXp54CL0OBEBcDGeAq
+	 Ieaodu/tdiaFkyMH6T+XrL0szKT8gLkLZIW7qBi2rjS5vwtDrCC7tmOugGNpniulB+k9Z
+	 bY36yoWpJhIq8Ryf6Ha5xPLJg3sY4XMeLi2J1MV8N3PNP22w4iFuPu7SH4XNeoOnymuPH
+	 LKyS3zNynLiZt70SDAf06o4C7dsh/jkM573khmAwU/uX5G+wA3ig5QSkW7lW8YhHL6dIq
+	 Y2Ph7PYGde2FtiQiPu1fcg+7k3uo4pKFAGyAzugdyPHZlqlKuKS3Gp6q3PW6h5uxR6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hexin.host;
-	spf=pass smtp.mailfrom=hexin.host;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gu4yfNcT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690FD606A32C
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 14:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690FD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hexin.host
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hexin.host
-X-QQ-mid: zesmtpip4t1796309209te701a57f
-X-QQ-Originating-IP: 7rzkJTuLpJuepPhR6Yao5jp7/9OKHwQsvrAxkpsfvYo=
-Received: from [IPV6:240e:305:89c7:ec18:8489:a ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 03 Dec 2026 22:46:47 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 17018615331734738254
-Message-ID: <05762C6E94144930+3fe25162-a8b4-4336-9d6b-478f3430caa4@hexin.host>
-Date: Thu, 3 Dec 2026 22:46:47 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60AB6606A68D
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 14:50:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gu4yfNcT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265D91F0089B;
+	Thu,  3 Dec 2026 14:50:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309412;
+	bh=TPGQoT0QDAFo4AU6aJ7kUVUQSJmRxDjr/eJJWrGD+Qc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gu4yfNcT2rTzUsuiD8Aq13WQX6MNfV7AqofdH5674tJ6rjG4C3BuwXVEnnRNVZYMI
+	 Jm3a2F1Z8y2U5EKp771MIyngZYwfI3z02lITbtQdN4GbdF+ZGqs5JAoC2KW9lPPQ7A
+	 BM+k8x1RMjGt3712suqNQf4B2MAwrJZCB89OuJh4Iqm1sh9GW4JvdTUH2KT0UfoffJ
+	 Ljoi+6yzlIrttuSVU3w8GgAU1baxlsdTy/LBCW2gqmlV9KRQ60hbNpKWwD1bEOXNo3
+	 +ute7IBNOLtQ5SsDXvvBm1z9fDkELeRxT24DBW/rhMUOp8pQHbbFFkcts0eAdSK+Yu
+	 S54nWlqX8myfA==
+Message-ID: <be715ccf-fa87-4124-a6b7-0e44cc2c6464@kernel.org>
+Date: Thu, 3 Dec 2026 15:50:08 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -50,58 +51,44 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/18] iio: accel: add mount matrix support to 18
- accelerometer drivers
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: linux-iio@vger.kernel.org,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- Puranjay Mohan <puranjay@kernel.org>,
- Marcelo Schmitt <marcelo.schmitt@analog.com>,
- Antoniu Miclaus <antoniu.miclaus@analog.com>,
- Ramona Gradinariu <ramona.gradinariu@analog.com>,
- Petre Rodan <petre.rodan@subdimension.ro>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux@analog.com
-References: <20261130-work-v2-0-9eccecc71702@hexin.host>
- <aw6hFoXfVr_Up1ab@ashevche-desk.local>
- <6F2085CE7673A4FC+586dfd8f-33be-481d-933f-7400b20fb9d2@hexin.host>
- <axFARwOfqH7fq864@ashevche-desk.local>
+Subject: Re: [PATCH] iio: accel: kxcjk-1013: Add support for KX022-1020
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>, jic23@kernel.org
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ rayyan@ansari.sh, linux-iio@vger.kernel.org
+References: <20261202070029.94349-1-me@jakkapong.dev>
 Content-Language: en-US
-From: He Xin <hexin@hexin.host>
-In-Reply-To: <axFARwOfqH7fq864@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261202070029.94349-1-me@jakkapong.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:hexin.host:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: NAeO0+xU6W76UHGoOU2IfCeGg59citL6lWQgLuMnZeD2PPmX1UxBJtPR
-	siCqtDaymLzAbr+xuuKNVv2KcGhmLZKXdzo0cJQ0YSXoOE7JGjvgJVXCBqHHDfPi0+j8g4O
-	4TAlG/b+FRfjfOnQP6V5qMVoJgPWxo75b1R6NP7sbyGbozzVpsyRXJaoHSHZugOubRilUuK
-	CVgh+k4TAc4WMRYDyFk8OR7duy0Kht9/W0/AX5vcDyh4Ack/hdFVAbSGX0/C36eDP51uX/N
-	lVtjv0I8FXDnRoIRhTOGENQzjZsXsyLJ4BUg6ik+qT0NKDuk6Z8ZzCEmEOYlbSL2UOiCDDN
-	l4PBcOzlSkpO0mejLzvATv3YgfnTPRl/6cRXSv9+Wp2KZ9E7aYvtVcJO22ZHFt9J1b+1L2b
-	M/LEg2oFEhOjD3ulsz7I7Aiy0Ni3DLQ4NSEk9NojrtMh7jRMnUC0Bh4OibaSLNGIcikdyQT
-	1e8ulArGjLPg5VxrLlt+UXNHLr0nOoDcSth3Pxt6tuBqcP7vr/6sqnQmCZ1o6TVQKdgJhzh
-	LbVaKjuBtvyqBpLGa7MJTNnF55gVK7bUkBa7xQZIhYdWSg9CBSoJofbIu7HQUQJNCJjcshl
-	xGl7O1CWlVjV6CGCljX+Eze+2wOxggAwnysl2RDSaXqbpTQaUzocMReo5uv4DEjNXHkAh5f
-	Sq9smP655cRKQUvQxMybKSakey/pCxODuYgsAjqklBpnYsz8kKzG15eKKA8/2DOhrMx3MLE
-	21sCeyMty4yRjHb7bo/x8USkuGq+wiIvy6vvJXNmS8YsE0nB+ltXo/eDU1k0Yic6fPyO38Q
-	Vh5FbNZC3SKtz8haDa6pZ4p0B6rKhB2S97QrOMuJhSWMIuI3dGJwhWm6Fmw5pSH/fNnbi2o
-	We4SaeLGkMGX2Btxp8xvBBDEEo+2MAc0UH8TPuSdxwHjY/HBAetpWqTp66yH1wRll18nqvD
-	IVFXPyb7BFQCxxmhuqNFv4G69/k9D/TnalNvUK3m9hPDhpYXRk0fMPtwe2JUlPJ+/KDzYce
-	1rl9bcSA==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
 
+On 02-Dec-26 8:00, Jakkapong Saksrisuwan wrote:
+> The KX022-1020 is documented in the binding and is used by the Microsoft
+> msm8226 devices (qcom-msm8226-microsoft-common.dtsi), but the driver has
+> no entry for it, so the accelerometer is never probed on those boards.
+> 
+> Support was added once before in
+> commit d5cbe1502043 ("iio: accel: kxcjk-1013: Add support for KX022-1020")
+> and reverted in
+> commit b01b559682f3 ("iio: accel: kxcjk-1013: Revert "Add support for KX022-1020"")
+> because adding the chip to enum kx_chipset broke the ODR start-up times
+> of the KX023-1025. The driver now describes each chip with a
+> struct kx_chipset_info, so that problem no longer exists.
+> 
+> The Rev 12.0 datasheets of the KX022-1020 and the KX023-1025 have the
+> same register map, the same CNTL1, ODCNTL (ODR encoding), INC4, WUFC,
+> INT_REL and CNTL3 descriptions, and the same start-up time table. They
+> differ in WHO_AM_I (0x14 vs 0x15), which the driver does not check.
+> So let the KX022-1020 use kx0231025_info, which keeps the INT1 routing
+> in kxcjk1013_chip_init() working.
+> 
+> Link: https://fscdn.rohm.com/kionix/en/datasheet/KX022-1020%20Specifications%20Rev%2012.0.pdf
+> Link: https://fscdn.rohm.com/kionix/en/datasheet/KX023-1025%20Specifications%20Rev%2012.0.pdf
+I'd make these Datasheet tags, but perhaps this could be amended whilst applying.
 
-> The question implied was that: Is that firmware already in the wild?
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-
-Yes, a lot of equipment had already been shipped before I took over.
-
-
-Thanks,
-He Xin
-
+-- 
+Kind regards,
+Joshua Crofts
 
