@@ -1,84 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319946;
-	b=dJ9N+uGX6xM5DPVkeGy9qm7Xx+fRL6sJYrlRY9kUXwNtkIZ/sDxNJ68FlBHuBK4LfKrN
-	 jolObhNMqFOf0LBebwh00lQNcvKCZakfAsCzm9GA+YVfE9Ol0ZZOkHxZSDecT7bgbEJ9f
-	 uErP8Jl46fT3vx6AJAz0mgte3xkxNUF2QPMKKo7mGMEMLstQQx7le8k+aDPLqRJ20QiqQ
-	 +E1hVr0jOsLq2KSqMHcFAkBgMNXnjH+PvcuJ6+RDZp1IXi/+No8p6hEkc8fRcKxTiXrw0
-	 8ezh/cj/DrMy/7AoFGh+v9AveJBRjRskESbrR5l2V25lNyOBXmSqxncU6dnouyFbjyw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319946;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Mo8psRzUZ/w6R+1AzE3OaHRLOW5J0NEajDRE/iR9DBE=;
-	b=SifIyPxzPX2HQtLDGtqdtANm/lFmMuqoLw8DMSbh7cRtieyX19vZst+F21XPu7v/mWy5
-	 f/h+TISONZuJ4f1Nvr4KJCb4zzu/TjtnoADOtTuT9xwM4wzwIRpr+F53/Q6gsoabGA4Qf
-	 6hzulCo0vZSJUayl/Sz5hIKFZPVbCt6qNZWcaEyoUUeVxiZc9l2j50mGsE/jynnSQggTh
-	 JEGiD7ABRHaiHH0fSmHhsKXsxrzQmOJl4k+Hq4Mqwb98rGbRiqW+AufpQkqQlCxfqp+Vd
-	 uIYPPu2jkD7+xvqVjZEcjJRZsCIrZa63Bpn65xjXTA37kukOn5/gvFHyHJQN+DL591Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXHv1GZl;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796319996;
+	b=GmGc1ORxzjaU5Q3S/2v9zlwkBIoghgDFVObBmDLJKsapMOZG1g1pr6OtkVI6Oo1xIKCr
+	 JPOmZYWNZFDWAojef8Bbh9E0xLibFRbOwyQomPbmNru2cDV+J6H8VUSUQ0rNKlCOiRXhu
+	 Hrye5ky3Yvtd74KgD7nTJDTWG308UkPVHGbAuVUPHepdSpBbkBimJgeC5Th+DuBzh9hsW
+	 3estMTPK6yNtBUR/WYyGmWbkZtBGsCQVLOUe3MFOVcBF3gV1hBAsIpNrAvBZVevV+aBwk
+	 f7cnaGPZ1TGKFzEuMznGqHpHZrgyoSxu5KyaRCP8nopwfg9UiJkm0EMsQIFQ6ULU1Aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=t8mPpK8UlEag1CFbuDjQY75gSm/DRtDdItkIDdPlqVE=;
+	b=ml6Df7+33QK7FfuNLj+Vsa9FlApZmkbspvc8vtc7m25XHNvMms2kVVDADPd6TqfnL70U
+	 juWhjVO6kcrok6xXOnnvKRXU+dMn46DwzQJHF/w6zuR8SDpGS2qQ693kJrsibkRQcZoJK
+	 r9lJCmpROqfojqyC1woDWPNLN77VtUgVhbqbJEuPs8knUCoT2iUs6jxR40Drino23AWuN
+	 irmWRa+U2njXtb+5qK8FuIAkKHooX6aBS08o27DeJng2I8imlZVb9JXw322ltRHgzgmZ9
+	 81DNZzM4bIcwqxOhaSr3O7e9veCZW+DFs7h96OoHDiGsx+NFwUW1sWtXY4kWVFTDJ1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptERVe0F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36786606A32F
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 17:45:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36786606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2294606A68D
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 17:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2294606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXHv1GZl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptERVe0F
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so29970a12.3
+        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 09:46:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796319994; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pf+CPYPeMGB8zgwoXHjZeRCJJ7WowXjQJrSI/zp6XxgRO5MEI8WUSkRPonQ5BEiFmb
+         qEhoShANXheh7hC+9Yx1eN6hzP+r6KHtTLnMjia3aqO4PmO5ArXFlJ90+s7VvhMUUoyy
+         hWpQAI6YbYRg+xNd8CeNcrvy+5FqsVMYAXaCN0ebOhurvIhMfi4H44KLFrjXqv0u8TG4
+         aNBcBGfzKgSGw6Si32MLJKVztkCFPdB9XX77v/ctxVOqnmFFzPdr2qbRyoiGQN0w5qdk
+         QofjKpsfZ23v+3NZWawikm/BPmGlQHCyJc39C3MdOzq+8RI1z2aRGHzeDuMOlh7Q4Yn7
+         oF0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=t8mPpK8UlEag1CFbuDjQY75gSm/DRtDdItkIDdPlqVE=;
+        fh=YXFfHXRwVMaGUdorjdV7OhJ+q3G6pe6skd5EGf7WwwQ=;
+        b=lgq1quoO5xb3G6iDlKegQy5nlc21cbbiMz7+4pbKwjuoK7eKugh5yun2u7hwOYqEQ2
+         i4rGw85xaPT6vgig0PBwSTeOSz0c9e3JHcIXLmQmEj3K7VwEPQJFTp2vN7W+O1BFCyLv
+         B3g74loUCI0818Lshb96s0sIgDn+VDfdNuYEJZqQv3uFy5uPF4zFWXJ3MMxjo8nkS4Vm
+         JsQEToCJAZstOXJ+PJyAvWOHFx6In2ti3WPVVeW+qANayAUHEfwze+qYJkYKLiEoSXnb
+         nU1zqhUib4lOVDSUy34uOlqAIZZjlBzc34prBOQBL7wS+QDI3n5jjDxK7lEvcODiNT1W
+         vh0A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796319947; x=1827855947;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Mo8psRzUZ/w6R+1AzE3OaHRLOW5J0NEajDRE/iR9DBE=;
-  b=OXHv1GZl7w/gDEBELVReo/jxHTCCCbr630dWnb1hF/kz18Ab/HFd8f3T
-   WUzW1wwZM3ZaolUxUqzOIMwJ2RHRdLLVvgV6DJMjEliedrWF8mkyu8NsI
-   2XI76kGcAIcUKHbmyG007HsNHgwYbtnX/USrpPcROURD+yr/tAeZB5h8x
-   KzeJuWNtxca44I7BhXE5mLc/Z1XBqxrdGnY4a3htX1A/6x4iM7lp2TpIX
-   KwgIrsbu8vuQ2dL4JJUN4CD6w/khu80OSqpQOufpSp7Sk+gDPEhgEW6+E
-   aOCafrDLfJdxLQOQhEOZ24eD094P8bgZZ2cYAjnu+sXNapwoQpUd9rQiT
-   Q==;
-X-CSE-ConnectionGUID: Y7c4MmPNQGOTxHpyaoiuNQ==
-X-CSE-MsgGUID: onUg1OlgQUOFGNj7QHyT0A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5227442"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5227442"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:45:46 -0800
-X-CSE-ConnectionGUID: 3YvVyAbnSda1GPYii5O8eQ==
-X-CSE-MsgGUID: 7KIEGmVfT8Gb/Eu3R5+R3w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14038668"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:45:42 -0800
-Date: Thu, 3 Dec 2026 19:45:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Rupesh Majhi <zoone.rupert@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Eddie James <eajames@linux.ibm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Lucas Stankus <lucas.p.stankus@gmail.com>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Petre Rodan <petre.rodan@subdimension.ro>, linux@analog.com,
-	linux-iio@vger.kernel.org, crofts@kernel.org
-Subject: Re: [PATCH v2 0/6] iio: debugfs register access through regmap in
- the core
-Message-ID: <axGqxCpmiIKhan_d@ashevche-desk.local>
-References: <20261128184025.87548-1-zoone.rupert@gmail.com>
+        d=gmail.com; s=20260707; t=1796319994; x=1796924794; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t8mPpK8UlEag1CFbuDjQY75gSm/DRtDdItkIDdPlqVE=;
+        b=ptERVe0F12YqJ1l15NBlhUQqTzo29FLXz4lN5Cws7s0znzBnePK2CoaUpws3EZ6Urq
+         G6ON6awoYHhnGiruq9BsAeZrPYDezlSj6MIuxIeDAaq5ErCpOwzosdXR3oyMtGtpu9XX
+         6WXaMUpjra2XNcTcL4j8DApwedkIH/Im+QOYXmg1NZexY2N/St160IyijqlFfXHbFjd+
+         Lf038fnCk+kVO0u9ygEUdHwysJ+h1VyPRxgCIz20blEAH3q2a9XvBmUKPTaQAKf9b08b
+         ppEUMmHd/6F3xAFAbxKpt/W3aPxhcCJw7WNjDLB/mdd6oEsh9CyrooTCJ41ZxXM5ceLX
+         jbKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796319994; x=1796924794;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t8mPpK8UlEag1CFbuDjQY75gSm/DRtDdItkIDdPlqVE=;
+        b=qgg8QzmrZTAYxJd9IaZXHVf1FC3kmptsVXIGmkQaBREQXJedoYGpRqsSgyWdycARiM
+         lj/p6ErDsJcU0E00c6jXDI5bxa+ghxBGLNYV5gvM2My8wrvuHYNprYXrm5lDILSImo00
+         e2SHVrgaiconl/Ym7+3dKRgMI5UYKpl6IhxezEtr6qWe9nccWyRgqP/91Zqno3+HXcEl
+         OOzIK9dvdCgnsQ/5wlrNACW46lAkmeBj7knsi40aCrmIon46BVjWrjwxKPnWZMdiylcV
+         fhxuUyYbwXvt+QHdaNInYP6jt/RKFQibu1hsNszew9ZXndvvPKj8nS9SkW1+Sw7xT8w4
+         tZiQ==
+X-Gm-Message-State: APuU4Z+t5ttYH1zr6eg3ur/kp41V4362XvflGWk0gXlKrTMytfb/Msi8
+	trxU3w0uxfD5VPrVKR6bvbUbyCuEp80zFJV/Zn9pGBH5csyGD2EpZeRbQU19sg81GYjv4YZlJRS
+	KzJ4QCdQwbkaBFrChEckvCZLNK4rdET8pfMwi9A==
+X-Gm-Gg: AZFdTZdbY3oX9M1/wYHnixz+vu6htunJHJ0fYIz3hKJrQXE2w+2V0x3/telaVucFbUQ
+	l8qyKg7ibOnv+KQ9u8bjbRqYvcabPcp2pwf/SuZg8uxlXKwLZPPkH3O5OUCWZ6ASvmHDWzz5Alu
+	HdWVZp6OxYWRKYs/9qK2EUMcwQ8K71ZmDvwMWmTz5FE5vf/ci3Mx5nLIicOAuby7vGJgPm4KHx/
+	18Ew02+aM8mFNeOS+/ChMPjKVXnKU68U/vjCIo+AjZKRf7c6eHwoBG0TnNlvsfqFuum/7YW3xLy
+	zf7j9M0Gi44rdlwxcywsfgMzq8a2QPlC9o2u5+z1Ru9KtXbIaOzN4MpEeojbqDLC4vsXa8zF77h
+	DVdTrj0diHT6thxaWLkPh4cXkOjOSJnxEbk0UpQjaL3lBG7Sf7AiZvkvAfPncdjYu7PQWRH0aEW
+	terWUbi7k9JoA4QPX7JV6iRp9j+Q==
+X-Received: by 2002:aa7:c1d9:0:b0:6b5:8c80:d12d with SMTP id
+ 4fb4d7f45d1cf-6ba37e87eefmr24128173a12.37.1796319993975; Thu, 03 Dec 2026
+ 09:46:33 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,41 +103,40 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128184025.87548-1-zoone.rupert@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261129195658.198953-1-mohammedrah1289@gmail.com>
+In-Reply-To: <20261129195658.198953-1-mohammedrah1289@gmail.com>
+From: Mohammed Rayan <mohammedrah1289@gmail.com>
+Date: Thu, 3 Dec 2026 23:16:20 +0530
+X-Gm-Features: Aa3M54ozpOymp9DI4_duwUYNseXiQdF9Qgf2OJIax8tjrNl4-YtvL7YdN7xMJDE
+Message-ID: <CAECerH0bCh8Td+c6+O9oOv-pO_KEgPq8eccdD6t1ZxeH92qNeQ@mail.gmail.com>
+Subject: Re: [RFC PATCH] iio: imu: st_lsm6dsx: Add ISM330DHCX 4000 dps gyro scale
+To: linux-iio@vger.kernel.org
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Nov 28, 2026 at 08:40:19PM +0200, Rupesh Majhi wrote:
-> More than 25 IIO drivers have a debugfs_reg_access callback that is
-> only a regmap_read() or regmap_write() on the regmap of the parent
-> device. Patch 1 adds a core helper for that, patches 2 to 5 use it in
-> four drivers and patch 6 adds register access to dps310 with it. The
-> other drivers can follow in batches. Callbacks that take a lock or
-> claim direct mode around the access are left alone.
-> 
-> Patch 6 is tested on a DPS310 on a BeagleBone Black. I don't have the
-> other parts, so adxl313, adxl372, bma220 and ina226 were run on
-> i2c-stub under QEMU: direct_reg_access gives the same results before
-> and after.
-> 
-> Based on iio testing, which has Andy's split of the debugfs code [1].
-> 
-> v2:
-> - 1: the helper moves to industrialio-debugfs.c and is NULL without
->   CONFIG_DEBUG_FS (Andy)
-> - Reviewed-by from Nuno on all, Tested-by from Petre on 4
-> 
-> v1: https://lore.kernel.org/linux-iio/20261124065016.185124-1-zoone.rupert@gmail.com/
-> [1] https://lore.kernel.org/linux-iio/20261127113635.1691512-1-andriy.shevchenko@linux.intel.com/
+On Mon, Nov 30, 2026, Mohammed Rayan wrote:
+> Is checking the OIS state when selecting 4000 dps sufficient for
+> this driver, or should the range be restricted further on boards
+> where a separate auxiliary SPI controller can enable OIS later?
 
-You can add my
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-to the patches 2-6.
+I ran another test on a Raspberry Pi 5 with a SmartElex ISM330DHCX
+on I2C bus 1 at 0x6b, using the RFC backport on Ubuntu's
+6.8.0-1056-raspi kernel. I used a test-only debugfs hook to set and
+read back the OIS control bits. The scale writes went through the
+normal IIO sysfs interface.
 
--- 
-With Best Regards,
-Andy Shevchenko
+With CTRL7_G=0x05 and CTRL1_OIS=0x00, selecting 4000 dps returned
+-EBUSY in all three attempts. Each I2C trace showed a read of
+CTRL7_G and no write to CTRL2_G. The previous 2000 dps scale was
+preserved. With CTRL7_G=0x04, the same request succeeded in all
+three attempts and set FS_4000.
 
+This verifies the driver's primary-interface guard against real
+register values. Auxiliary SPI was disconnected, so OIS data output,
+auxiliary-mode rejection, and later enablement by an independent
+controller remain untested on hardware.
 
+Thanks,
+Rayan
