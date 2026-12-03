@@ -1,98 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315643;
-	b=2EkX+OGc0cltus4GGWWqY8yVfL8pGw1CTCqpsnAkr3vClpcZnxAGVp6+oZ1xIUodgZBV
-	 FEbhjDu1sMSepg7qLRe/vX1dqm7G7q6ZMtLRUyIsJdR4858t1yIQVJbM2V7RR3yuOdOdo
-	 3g9myLLyEIK7DPycJUA1cufeuUkOU5aKfYiKs7TkzlQqgYTg5eVF+rNikCB36EGftVQkF
-	 NvQyDCmmzypOSICG0eSPdvk/R+Ytnitqx3Ox2A1FKWAinUNBoO4QymnRXbkiQ8r8RdDwO
-	 Zg6RR1nDW1kKkZGKkLmGhuKFDcYhrTDOAC8lk18RHtMamdziaFDYRvOffQ0In/QzQ/w==
+	t=1796315768;
+	b=Mbd0JYAXPGKKgN8cV/ZMcw2tnn3KI1d+9r7VUWxuYi1ll8pHoYvfkbrNxlXstAuKudi4
+	 vJc/UB+xn6VhaGf9qF06KM+FXlESth0xcpnsr7QWCybfs5yDHFjmH6PfocxBem/ma9FSn
+	 VEvo+3SDz53dz359aVIS5Ne5yGjIg7VvySm8Wc+xNHT82novGG2wm16BF2XqZCBs+be3j
+	 oZkTUfhjfIoTOMS66VZdVWhBBALk1p9omybOSQnMGA5yw4hc24QNZ6hUbYkelFdG8SMfx
+	 8yuABFvCSEPauRxajVZ+z2o+ocN0MI+ZU1Hs2B32s4mZrRhzsLWt4Pcci4SiceEuORw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
-	b=yg4aFnbl8I+19LoIJSWXKlIOeSrxsQpWVq67cMvCeQGG8jRgPJQ+XoIXY5+AY2L82AX9
-	 BbOOS/kbuU4h4seLBURdOV1sVN3YZBPN1lPxQDxztMIKAGyH3F0MdS01VMFkzWWlq6QW7
-	 KzP3bwV5lmkLOryOPt4B9gZSgwsXcGcoFgzSp+qeEX1pWlcw21Z9VI8B4DY76Y7MLn4q8
-	 N0qhO6Js/+uzDGgTUq3C7QLkYZ1JtCALd/bVw/Y1VQnJN0hIeenuQtfb05xFDkaL2wfjF
-	 OC8+o5jFcwzqQCWIpCIBkKltVHdYATVPIfgv2XMbkUs2jeccVzE9JpzthG9hDam9xtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315768;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w1yEQ6c0xKxLFHx9WeUFhfwW+ceyRBSR7FYkVLuulfM=;
+	b=ElurSzwB4B+YM49IB4Qo/riV5nsSSXzYckMk2i5bdNFVAmP4ZyXvtm8tPMeaDoIzy8c/
+	 OZrG7TW7BMyuHGh7mJ/5u2PAl/Sz+RUsqmzuiHtNJmOqJs1pmDAzhDnVVDCqBCNwEP+vM
+	 AkU9mzq76ZpjUMSaXMVVeAPEYhHx+aKFr85S2LzeP9j9ODv8zwPeVAs5YQY/xTtvEEtgK
+	 Vs2hAEqzqv666TDl0hPK7tjKFxLZ1/9szqTXCr8q2oZRd8oGGK/yNlNmRbV0cMmP0KBGE
+	 6ckMImy5aNRuRhadeGS9DGV90MKdukdm12yNGjgs9MoNR4qiiyP6mlZ3rujgm9ZZj1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIysczoe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11438606A322;
-	Thu,  3 Dec 2026 16:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11438606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CF606A322;
+	Thu,  3 Dec 2026 16:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796315643; x=1827851643;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
-  b=V8Lxugrc3Fy00XEty3Z2wBQ+kh+Boqg62Nf1ssomAsdYlWjY4xhG9i6O
-   D8myASnZlPyTBU4hXSBVkwfAV+cWxMuEnhkP3qNchPJeiPs4e5XYELl3F
-   lbwIO299L2z9D6mPqubLu2GXRTA2OLfby+9cYhLTOAApuV1ugaIiio27T
-   Wcue+HY7NQdoNzo4VC6bVJ6u/zPOtTHqRUOkFRGLmi38DPqTo9vzdy3dV
-   FvkgVbBlULGi15A+6kQXPDdoOusDSbaLn4A+54rT/IWmqu4qmqNUXytg0
-   uVpuQUwn4mVehHzsn/7KWoDNUVoQuH1QDEhgtG2KoWrVHbTx4p5WclLQe
-   g==;
-X-CSE-ConnectionGUID: ll4mL911TP6X7XaOgqSi5w==
-X-CSE-MsgGUID: bdXxMha4TieS6ddgkQKwzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5278311"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5278311"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:34:02 -0800
-X-CSE-ConnectionGUID: mestQWR5TfSaJoq6hhRG4Q==
-X-CSE-MsgGUID: +g/MD6klRuKuoYzgSTPxRQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="15600865"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:33:57 -0800
-Date: Thu, 3 Dec 2026 18:33:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIysczoe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555CB1F00898;
+	Thu,  3 Dec 2026 16:36:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796315768;
+	bh=w1yEQ6c0xKxLFHx9WeUFhfwW+ceyRBSR7FYkVLuulfM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aIysczoebIuoAHbj/Tr2B32wjpUeOezepbXfVTTfFtazfLYb6kgJFDuqAyews8biv
+	 6ZqtlL355a+zamSXduXKEhtXgiQRKZCe8ma+4OpcRJS1FYNtFuC4mYi4t6vzptHvp7
+	 bClexOsuqpi4nIoMjG9yq9Grpd7kzm9RRD1hj8XcrUmdM4Sl3nbVyi1XqGtGwUw6S3
+	 W5wB8ntZ4jpiqtf2zwRSUno+DWuOwQaT6s3ZV3iVli0JD01EE/dRkfxxcgJVuqOd8d
+	 lfCH1dMH46voBkkGy6jzYaHnjYtWu4c/Ywq6fugdCPc9hkrBRjOJ0/s5EUJxcQdzmR
+	 6RA1yryzDoXgA==
+Date: Thu, 3 Dec 2026 16:36:03 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>,
 	Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-Message-ID: <axGZ8ql5zlmFyzKO@ashevche-desk.local>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
- <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local>
- <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
- <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
- <axF5yvztR_VnOXmO@ashevche-desk.local>
- <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+Message-ID: <20261203-nephew-sliceable-d4971671b194@spud>
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+ <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+ <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+ <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,147 +69,114 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5kjOmb/FjSOvks5c"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
 
-On Thu, Dec 03, 2026 at 04:11:25PM +0100, Miguel Ojeda wrote:
-> On Thu, Dec 3, 2026 at 3:16 PM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> >
-> > Please! We really need to clarify more to avoid such time-consuming
-> > discussions.
-> 
-> Sounds good, will do.
-> 
-> > Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
-> > (and even if there are 2+ of those pairs, but yes, order helps to connect).
-> >
-> > Link is broader tag. And when unreferred it's really hard to see. Even in the
-> > above citation the Link is only allowed when the issue is fixed *partially*
-> > which means to me that the commit message should probably mention that
-> > explicitly and use _referred_ Link tag.
-> 
-> Hmm... I am not sure I follow or if we are disagreeing or not here.
-> 
-> If the issue is closed, then one uses Closes. If it is partially
-> closed, then one uses Link. Either way, it follows the Reported-by and
-> thus it is clear it is about the report. It is unrelated to other Link
-> tags used by the commit message (which yes, would ideally be
-> "referred" from the text, and ideally not placed right below that kind
-> of tag).
+--5kjOmb/FjSOvks5c
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Yes, that's how it is documented now. But this is exactly the problem
-that if there are 2+ Link tags and they for some reason follow each other.
-Consider this example
+On Thu, Dec 03, 2026 at 02:10:12PM +0200, Matti Vaittinen wrote:
+> On 03/12/2026 10:35, Conor Dooley wrote:
+> > On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
+> > > On 02/12/2026 20:05, Conor Dooley wrote:
+> > > > On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+> > > > > From: Matti Vaittinen <mazziesaccount@gmail.com>
+> > > > >=20
+> > > > > The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Ma=
+in
+> > > > > difference is the amount of bits in the DAC word, BD7970x having =
+8-bit
+> > > > > DAC and BD7971x having 10-bit DAC.
+> > > >=20
+> > > >   From the driver there's more differences than this, and that's wh=
+at
+> > > > justifies the devices not being comatible with one another.
+> > >=20
+> > > Thanks for the review (once again) Conor!
+> > >=20
+> > > I think the compatibility breaking changes are actually resulting fro=
+m the
+> > > DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
+> > > SPI-protocol had only 8 bits reserved for the DAC-word. The SPI comma=
+nd was
+> > > placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit=
+ DAC
+> > > word we have on BD7971x family, required SPI protocol to be changed.
+> > > Furthermore, the size of the DAC-word needs any ways to be visible to=
+ the
+> > > users so they can use the full range. Hence, the DAC-word change from=
+ 8-bit
+> > > to 10-bit really broke the compatibility.
+> > >=20
+> > > But yes, from the driver side the changes look following: The SPI com=
+mand
+> > > was moved to the first 4 bits of the transfer, DAC word was increased=
+ to
+> > > 10-bits and it was also moved 2 bits left, while remaining last 2 bit=
+s are
+> > > now required to be zero.
+> > >=20
+> > > I can mention above to clarify things if you feel it is important, bu=
+t this
+> > > really was required (well, DAC word shifting and zeroing the last 2 b=
+its was
+> > > not) because the DAC size changed. Hence, from hardware description p=
+oint of
+> > > view, the DAC change was the big thing.
+> >=20
+> > I believe you that the lack of fallbacks is a requirement, don't worry
+> > about that. I think we've crossed wires though - the 8/10-bit thing is
+> > already explained and it wasn't that I was looking for a note on. It's
+> > the lack of compatibility between all of the new devices that you're
+> > adding in this patch I was talking about.
+> > I presume the answer is going to be channel count/capability related.
+>=20
+> Hmm.. After re-reading the patch, the patch itself has this information:
+>=20
+> ...
+>=20
+> > > > >    description: |
+> > > > > -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 cha=
+nnels,
+> > > > > -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 chann=
+els.
+> > > > > -  Datasheets for BD79702 and BD79703 can be found from
+> > > > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_=
+converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+> > > > > -  and for the BD79700 and the BD79701 from
+> > > > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_=
+converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+> > > > > +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit=
+ DACs. The
+> > > > > +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels=
+ and BD797x3
+> > > > > +  has 6 channels.
+> You would like this to be explicitly stated said in the commit message to=
+o?
 
-  Reported-by: First Last
-  Link: blablabla
-  Link: foofoofoo
+Yes, I would like it spelt out. Often channel differences don't produce
+incompatibility because it's taken care of by channel@### subnodes. In
+this patch, the diff doesn't cover the whole binding so I can't tell by
+looking at this that this is the incompatibility.
 
-Which one for which? follows doesn't mean immediately follows. I think
-the partial fix has to be a referred Link.
+Notes about the sources of incompatibility is one of my person crusades,
+because checking that wastes a lot of time on trivial patches, that
+could otherwise be entirely reviewed from my mailer without checking the
+other patches in the series mid-reply.
 
-> If it is not obvious why the commit only partially closes it, then
-> sure, one can add a comment in the commit message. I am not
-> disagreeing with that (on in general with adding clarifications where
-> needed).
+--5kjOmb/FjSOvks5c
+Content-Type: application/pgp-signature; name=signature.asc
 
-Again, it's not clear even with a single link. Because in my mind, like
-we just noticed in the discussion, even message-id like Link tag at a
-brief view is odd. I need more energy to understand why that Link tag is
-in the message.
+-----BEGIN PGP SIGNATURE-----
 
-> Similarly, Suggested-by can be followed by a Link (the docs don't say
-> that, but that is my suggestion, so that we can consider those also
-> "referred").
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxGaagAKCRB4tDGHoIJi
+0ornAP9wzN6bJ//7tzsQaes5r0YMq956AdgRbF2t7q2/0E7hTwD+MjJz7g8Z8deF
+FBcOZqlYpwZ8s4m1ncRPEb2Dr4AMSAU=
+=KQUU
+-----END PGP SIGNATURE-----
 
-I think it's not required, but if it has some useful information *in addition
-to* the commit message of the patch, the referred Link can be added.
-Consider this example:
-
- message 1:
- (From: First Last) I suggest you to use temporary variable.
-
- patch:
- Use temporary variable for blablabla.
- Suggested-by: First Last
-
-In this case any Link tag is redundant in regard to the Suggested-by as it
-*does not* add anything to the commit message.
-
-> And then there are the msgid ones which are also "referred" since they
-> have a different domain for that purpose.
-
-These are the only Link tags that I consider referred by themselves.
-
-> And then there are other Links, for which, yeah, I agree one should
-> add a reference when useful (though not mandatory today, from my
-> reading of the docs).
-
-Yes, that's what I want to.
-
-> At the end of the day, this is about trying to confer information
-> without repeating ourselves too much...
-> 
-> > No, the point is to have the same (or close enough) idea to be implemented.
-> > If the suggestion was a doctored record, how can we rely on it? It has to
-> > be acknowledged. Or at least it should need an acknowledgement.
-> 
-> I don't follow what you are trying to say. The tag doesn't require
-> permission, and thus nobody should hold you accountable for someone
-> else's mistake.
-> 
-> Nobody "relies" on this tag for anything, or at least I am not
-> understanding what you meant by "rely on it". What do you think people
-> rely on it for?
-
-Imagine if the "suggested" idea was bad at the end, but there were no such
-(confirmed or acknowledged) suggestion, this will affect *my* reputation in
-case somebody put *my* name to that tag. This is an important nuance I think.
-
-> > Yes, if anybody uses *my* name for something, I really wanna check that.
-> > There were several cases when I explicitly mentioned that Suggested-by
-> > with my name was a mistake. And that's why it needs the acknowledgement.
-> >
-> > We need to clarify this in the documentation as well.
-> 
-> That would be a change to the current policy (from my reading of the
-> docs, at least, i.e. not just a clarification), which may be fine (and
-> I understand it can be frustrating if someone makes a mistake with
-> your name), but there is a cost to require permission in all cases
-> too, i.e. it is a balance.
-
-Yes, and currently it assumes that Suggested-by person should confirm
-the suggestion. Currently it works "by trust" which might be abused or
-mistaken. In lieu of the tons of emails nowadays it's really hard to
-follow all of them and filter Suggested-by (yes, there are tools that
-may help with filtering, but still needs an additional work). My point
-is that for the maintainer the unconfirmed Suggested-by should be not
-recognized as a such.
-
-> In any case, when someone adds such a tag, there is a chance to
-> correct the mistake, since one should be Cc'd, plus the maintainer
-> should also check the tags make sense when applying. But mistakes can
-> still happen, of course.
-
-Right.
-
-> Recommending a Link to follow the Suggested-by may reduce the number
-> of mistakes too, which is why I was bringing it up.
-
-I'm not objecting that, but having it just to repeat what's already written in
-the commit message is not valuable in my opinion.
-
-P.S. I'm truly don't know where you get so much time and energy for this
-discussion. Let go with documentation update rather than continue spending
-precious time on this.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+--5kjOmb/FjSOvks5c--
