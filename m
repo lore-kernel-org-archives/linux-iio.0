@@ -1,103 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796305193;
-	b=AlPUcfg/UA9sBdKU8lhRGN8MOMAcUN854pfwzH2L7jzDabGPJ06gnK/Vr8ihIXdzLsDM
-	 rpgCzH5oV2uKG2Kg21Tz7m+HDLl9TfWnpaS2OKH+U6zdXqX/uv3iZkAKcqxfJVtrxN0QH
-	 RgV844ji/h/EyYO2BpGZ6djgoFlJpI00W1R9XdQVtbLy/sVTvAcudGpEvYcimqSDTwu6W
-	 bLHGcq3CYUPNc29jMjBs+ci7ufKd5qbojQXq9sNhPunm0FsVGDx+LjEe8mRhJE70lnA6V
-	 CJ3ngzsSLhi85yjQZbBupDSqrVJt7iCfKsi6rlky0twk/GV4Im/AESvCB8UN4EduxWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305193;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
-	b=LWuPAQTyqxAUrcdNainE6YEbg6UX3zdlDXkOQaDy5smdVYmZYipFJSYJlNf/IHYmAiUO
-	 SJZysZWJsM88ktHnN0greLjuzolX4nOxWS95mVjwuGX7aYyBkVwD2VamsMhhy8bKetOt0
-	 RqaG6EDiHReClu8S5sKSx8mhdhKJZYx8k/ZxrK0qrkW56Cv00RdNck0mundAMEQMULMIw
-	 8sfJi3l4lj2vwPuATOGh1MAio/bQh6UQalC1HtTyXX6jw4iotJK9uPmjVXFcmH0GvOGKo
-	 G5lx08avEw6iurqGgjMMGWvafAdK3STzLZvvN4XihtSud6zNGcVrPVzKG+QRyuxg8oA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=rkYBeBvU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.46
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012046.outbound.protection.outlook.com [52.101.66.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796307410;
+	b=cfT5ni+h5V9NH90Y8S/0lzHCGXywvwkW58cUHqHy+TW2TIH3BYkUYBRknQmP6WkhEyLH
+	 sOR+ZXLgcMrWWrhaODStLAGXUbChlMjRoOQVzTWyKh0sRkFMWql07FFYTWakjYF9WYxFS
+	 vuDuDNP9V/q2l39UHFg8a+1GfstHl6NDkJO+FjeKNl8h2YeiF5o32o2Q/SYo7zof+knnp
+	 WaF6jV+zK3sf6SSo1cfem/dc+rjN6zOZp0FzEzEwNQuarSFtGbEauYcJ+/x3hZFQZ1/lb
+	 UjCMOI7dtsZnZ7Emz9sX1hqZxrogv5eB3dk8BzeFdJAsNyhTvwuqbZJPntv6iERAmuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307410;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
+	b=S6MToB9iZErkmajtmvEoHAgm/pASpKXr70CSW6MEC3am14t2/7hThcTRr3u4jCTE5cQE
+	 0Rxt4/Zc4vtadApBFn87gKYVtkOuiXMMGUrk9uOjDS50X56PB7fz0DZJcXQroKkLrOp0K
+	 aC0TOhiHODtgonwmMkiPPAS6O7f6dcimkgIF0R1lE2zZEG9AgGGzOJGXBvAHZjvzjxqgO
+	 pu9S5o+m1oOGfpQoA5iFrCk+3CyET7HJ5cv1CWlQUvE9kGe+Jcd7JoycibH3tDYunV8Sd
+	 D9KcQR9JJXMq/Rv5DIfLGQWxZBQ7UmIPPmQRGf+xe5sDFgnOQPdyy7wrxDsw7FY4WTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107FF606A322;
-	Thu,  3 Dec 2026 13:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107FF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4964606A32C;
+	Thu,  3 Dec 2026 14:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4964606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=rkYBeBvU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gWSn6MrW1PlDcxnTyLI0xzwH4G79q9A7mftu8QFv1U/35kp9V02iIgeLOhCRGHzJ5HmXcklIzicR8ofaBU7zC3nWIeCEKjmH5tkI/sk2z99rd4ojj9nswHKhB+ZefjNFiqENAUGYCX3VBRerdIBMatFJLX3FV/cUVIIRvqsHIE2X8tqRneSZVs/7MjoC4GI5wVQQmyiihmws8xngdHWE+mHxxJ8sz6Tm6KkiO320XOB3r/okLgzjBOVf7fSM8IUZDKsppwhMDshKEQkcCw8/LfwK+mnHAwPkQ438PpO4QZ/itqaoUYxR6AANUs5nZ9rH53WENDTuDuNuqbeQ90kLQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
- b=lh/+Sgqod3bzMIdUsMpa6U8PvTW2IQri8rlfbEMtcss3SqK8HzAX0HLR/RzqOSmgbe6e7yVx73Y2vJ6hYOjskicoVHizMLY0S8UYr7lKy5gak8Q+/0nVHHzXMrCjBZYHcuDqBztQXRt8NQydGdHFtWho6g9DK+8hkw3dWiXYCdOwKFBj5/QUMWunphNjTscWHuHQhRs7PMHvbG6WQ5/HVREgIEs4al+R8EG9EesfYiBPM7J65cbwCNhQR9G6SqI/KaiIF+3lPfHaO+3QhKWtv+CyRFZZOD5xaShcguUThqstq6Cf+JWiX25Ecu79gAAIczk9BlAigKGeMAyq44DpEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=dimonoff.com smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
- b=rkYBeBvUCzGUeblLd+tjLVoZob9j1ViPCPMt55hdvTuSL58llJt43haPGMsimzGHcwh1dInmvAjhDGVtYeDSNEcPk4tNoPkKovZmlr7YCe3pNPQc6mTmhCMbhaUPw1+k1Km8svnxz02bff6B2cxvauQoZNvz2F7F0yFOAhBMMxE=
-Received: from AS4P190CA0019.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:5d0::18)
- by PRAPR02MB7955.eurprd02.prod.outlook.com (2603:10a6:102:294::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Thu, 3 Dec
- 2026 13:39:49 +0000
-Received: from DB3PEPF0000885F.eurprd02.prod.outlook.com
- (2603:10a6:20b:5d0:cafe::10) by AS4P190CA0019.outlook.office365.com
- (2603:10a6:20b:5d0::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 13:39:49 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DB3PEPF0000885F.mail.protection.outlook.com (10.167.242.10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 13:39:49 +0000
-Received: from pc50632-2232.se.axis.com (10.4.0.13) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 14:39:44 +0100
-From: Rickard Andersson <rickard.andersson@axis.com>
-To: <hvilleneuve@dimonoff.com>, <jic23@kernel.org>, <dlechner@baylibre.com>,
-	<nuno.sa@analog.com>, <andy@kernel.org>, <linux-iio@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-CC: <rickard.andersson@axis.com>, <kernel@axis.com>
-Subject: [PATCH 3/3] iio: adc: ti-ads7924: Use fsleep for reset pulse
-Date: Thu, 3 Dec 2026 14:39:22 +0100
-Message-ID: <20261203133922.4047959-3-rickard.andersson@axis.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203133922.4047959-1-rickard.andersson@axis.com>
-References: <20261203133922.4047959-1-rickard.andersson@axis.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796307410; x=1827843410;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
+  b=eY+ka1p147qkyTmaSHXScxiaMy0M5BU8SDzbY2HCZk++GrwWLOJ0tAuc
+   RV2fFvkmOS9EUpg2jSzrGZHuwK7goPIIGaTghDcMxoWpPG31OIYgUwogd
+   SeBI2co0ymiVBx03ZC6HOHhUEo8oMeF9dUyT/IdZ5Fv5PSxKBaxNkdGHi
+   q1ZUh4bSF6ZbimEYeBdl0AbZRjBLXDF9RI/XoBXlCTIwuTqtbcD2KHM9m
+   8Tk5xsPWnL5misETkx124ixZr8WK/Z7MMlmEwHSikTWOLf9zKKFdIdXsC
+   7lAyrIHH7WTnJUvmTdCZuAXo9s1zZ2dmorFx8EbaFKPT756XGZG3A7x9U
+   Q==;
+X-CSE-ConnectionGUID: aQWEjfO0SeOJeFY+bgCKeg==
+X-CSE-MsgGUID: CjMA/bXsS+SRfFTljuR8Yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242056"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5242056"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:49 -0800
+X-CSE-ConnectionGUID: TkN24xZyTtClSCSUZ8/H4g==
+X-CSE-MsgGUID: Zzd4vIwcRDOEaucCx7l+AA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13890381"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:44 -0800
+Date: Thu, 3 Dec 2026 16:16:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Message-ID: <axF5yvztR_VnOXmO@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+ <axFJKXaMzzkLcdXv@ashevche-desk.local>
+ <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
+ <axFUz_LkQH-VHc8N@ashevche-desk.local>
+ <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
+ <axFf0BwAZAcU1mai@ashevche-desk.local>
+ <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -107,64 +100,102 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: se-mail11w.axis.com (10.20.40.11) To se-mail10w.axis.com
- (10.20.40.10)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF0000885F:EE_|PRAPR02MB7955:EE_
-X-MS-Office365-Filtering-Correlation-Id: f10e349e-22eb-493e-7f15-08df5142e6f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|10067099003|261022105027099003|11063799006|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261026140227099003|261022075727099003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	y51eaByN1izoJqP90MTXdjq/KHOquBhROotPLnvGK4AaQgVkpkcXZgdsh1aLT5kemCR4blsXmoD2F+JnEhAY78lIqDetDnE6P3ZYOyfv7H1QVxw9UioHRPdVXk8MYzd6l4caG3c4TQx+2s3J3KfvfvN5+s2luJZio5H1tZMgVVKAHhz5aF1+skd4yorRJ2yQB87Zg/k4p0ydGTGiCKgaqSZatx2nWUBXigAkaeKxtCP46Q0IDN2MoicWBJUbZ2Z7NptvJyuoGHQCz1HYGFgGaZ/IJgWBUFEon9z2Dj9fDVSx9CsVETjSEOKhNCBnxay6EzP4g6ARSo8sJ+LOBIQbY0FKxNkGGP80MGWRSdlRdw2XttZlUB6KOe/WWQDxTuG4tl3xQE8cr0jg2a3hDTaMRgZfefdZDLZYoVlwBXmA6MkorsNjJ9QMiOWuKt7Ht01dQrViUnzP+SwLA0oxmmx7p0eK8scczTDm/VZBa9bM32sRJvFJ+2AURNjp44OWJg6CFQkoiaa+Zg+4qaTt2A8yLY+Of156NbLWss8xvM8pKkgTH7IeO9F7EWboF3yDcJboZK1x3ATiQetuR0Oq5KgDM3jdvOf/E6TnYZQzu+2QbdW7BPvPnlK/DBjaqgjazLN64Wdww06I/PcKBOMSLxoLRWQPXkFDp50iMtP/SSeVQd5pik3RWturUhm0EEpckIbeRcg+gSw5iBkKSAlaoE4MfA==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(10067099003)(261022105027099003)(11063799006)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022075727099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	GvE38OlZAf6slNnWj+Z7LyMteRK65WxW+k9PTCyodcqKb40+L2X9HeQlDkW+GCXeL//1qqAb4xXSVFjD/dXeMbqC0dGx/ITwgEqKVZ5UA99Iori1xqy3fD5vIUo7p66h1hcrNqOk48HDgGq5CwtnvEUT80sn8z7Ug/qlN19i1vQWp+ICyxkzARf5WA8v576RHNBPfrINntYTUzdnD+Uw3Np7PXiw47ixceqKJbldV77DFM0eCRsZTNX3eHIwvUWWMylNClf0CgY/HJTbnO61+CZqsWZfa+zIYu5JJ4cy9NemR7u2D2Xss2KMrTB95JZUx37HTqdomPWZ9PxXBjNT5EZlA+uobUEF9oLqeH1rwPlJGXeBBO4B98/lGbcbVvMwXh6OvBEt+QMPmMgAGv4DTa/PP+JF38O90+MoVBoSwGhmXIPDI5Wz5133on4Dx7hM
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:39:49.3807
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f10e349e-22eb-493e-7f15-08df5142e6f3
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB3PEPF0000885F.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PRAPR02MB7955
+In-Reply-To: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Rickard x Andersson <rickard.andersson@axis.com>
+On Thu, Dec 03, 2026 at 02:01:19PM +0100, Miguel Ojeda wrote:
+> On Thu, Dec 3, 2026 at 1:26 PM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > I don't. To me odd Link tags give no such a connection you have.
+> > As an independent reader I can't see it at all.
+> 
+> The connection between Reported-by and Closes/Link is documented -- in
+> fact, it is a "should", not just a suggestion:
+> 
+>   The tag should be
+>   followed by a Closes: tag pointing to the report, unless the report is not
+>   available on the web. The Link: tag can be used instead of Closes:
+> if the patch
+>   fixes a part of the issue(s) being reported.
+> 
+> The Suggested-by one isn't documented -- we could add that explicitly
+> to clarify; I am happy to send a patch for that one.
 
-The reset pulse in ads7924_reset is generated with mdelay, which
-busy-waits. ads7924_reset is only called from probe,
-which runs in process context, so sleeping is allowed.
+Please! We really need to clarify more to avoid such time-consuming
+discussions.
 
-Replace mdelay with fsleep to make whole reset function
-being able to sleep.
+> Please note that the "followed" implies the order of tags is
+> important, which is why I was saying they should be swapped in the
+> case of this patch so that they are not "unreferred" anymore, as you
+> say.
 
-Signed-off-by: Rickard x Andersson <rickard.andersson@axis.com>
----
- drivers/iio/adc/ti-ads7924.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
+(and even if there are 2+ of those pairs, but yes, order helps to connect).
 
-diff --git a/drivers/iio/adc/ti-ads7924.c b/drivers/iio/adc/ti-ads7924.c
-index 82700cb4e932..8d23b15a384c 100644
---- a/drivers/iio/adc/ti-ads7924.c
-+++ b/drivers/iio/adc/ti-ads7924.c
-@@ -325,7 +325,7 @@ static int ads7924_reset(struct iio_dev *indio_dev)
- 	if (data->reset_gpio) {
- 		gpiod_set_value_cansleep(data->reset_gpio, 1); /* Assert. */
- 		/* Educated guess: assert time not specified in datasheet... */
--		mdelay(100);
-+		fsleep(100 * USEC_PER_MSEC);
- 		gpiod_set_value_cansleep(data->reset_gpio, 0); /* Deassert. */
- 		/*
- 		 * Startup time after reset is not specified in the datasheet.
+Link is broader tag. And when unreferred it's really hard to see. Even in the
+above citation the Link is only allowed when the issue is fixed *partially*
+which means to me that the commit message should probably mention that
+explicitly and use _referred_ Link tag.
+
+> > Doesn't matter. Link tag is often added by `b4` in order to find the mail in
+> > the archives. That kind of Link is unreferred (as it refers to the message
+> > itself) and I understand all of those as this one. Which becomes especially
+> > confusing when there are more than a single odd Link tag...
+> 
+> As Mark says, those links that Linus was complaining about should use
+> msgid (that was the agreement that was reached), which already
+> disambiguates.
+
+Right, but even though the (unreferred) Link is too broad to make connections
+with anything.
+
+> > Strange. If you, for example, create a patch based on my mail and add my
+> > Suggestion it's kinda common sense that I may or may not Ack this, right?
+> > So, unacknowledged Suggested-by:s are meaningless.
+> 
+> No, the point of the tag is to give credit to the suggester, not to
+> make the suggester a gatekeeper of that change or to force them to
+> review (if that is what you mean). And nobody should blame a suggester
+> if someone implemented it wrongly or if they misunderstood the idea...
+
+No, the point is to have the same (or close enough) idea to be implemented.
+If the suggestion was a doctored record, how can we rely on it? It has to
+be acknowledged. Or at least it should need an acknowledgement.
+
+> That is why "unacknowledged Suggested-by:s" are useful (and common) --
+> it is to give credit so that people will send more ideas:
+> 
+>   A Suggested-by: tag indicates that the patch idea is suggested by the person
+>   named and ensures credit to the person for the idea: if we diligently credit
+>   our idea reporters, they will, hopefully, be inspired to help us again in the
+>   future. Note, this is one of only three tags you might be able to use without
+>   explicit permission of the person named (see 'Tagging people requires
+>   permission' below for details).
+
+Yes, if anybody uses *my* name for something, I really wanna check that.
+There were several cases when I explicitly mentioned that Suggested-by
+with my name was a mistake. And that's why it needs the acknowledgement.
+
+We need to clarify this in the documentation as well.
+
+> For instance, I give plenty of suggestions in the list, and I don't
+> expect people (maintainers or authors) to wait on me to use them -- at
+> all.
+> 
+> There are plenty of commits in the log with such tags...
+> 
+> I hope that clarifies.
+
+Not really, documentation is vague about the protocol (what tags require what
+kind of response and so on).
+
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
