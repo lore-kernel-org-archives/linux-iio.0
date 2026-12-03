@@ -1,89 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299817;
-	b=OFP86tUyn2GI1M06tGOsrLAhykDQlHKbZ3IAINO4u503zXjVZZFjiWQ+PYNRc6fSGDql
-	 jcGv6AvM0709qfLvmSGwC0o7x044l01cZ7AyouYe9K8DdvhYivUrG6bgZ5h1lSYmIIWKA
-	 unId+vZISzbWJq+cxUbqix99O0XZLT+JfXRVCTzMlXIf2Q58Edk7ZiBiTMNFDRBjQuUVl
-	 GZksShk06/yNxQO+JxSEhoDCMTfc3sQTMzGZ/VZOF3YAVGn77naze5RPqI3K/P+vglpN5
-	 4cKflyRUzoR0bKsKNgW/Lm6QZEigarWrIUTSYTuo10CgRj1HpuYTdEu+AFBFpqskwVw==
+	t=1796300208;
+	b=IM7fXe+BmXEfRC29NLRoBLPlWVkVeUy3cD3arFKc6s74UA0kLQGy9mLr/x/OEyd5dp99
+	 hvSttzRUCcnRi8zPaodN1i2Z55Z8BicCANOsQ0oWn+O9O17+uSQvuc7a8SaByZnNRRmfZ
+	 ejsRTV7Umsjx0j/5GPdeKId4ttxFC5AwyjNlh1CAerB9Ne4xPpQeoZ++mjGFULpft5hIE
+	 HLmlKpIndeDDNx3AXq9k5VUdVHObM0hEXMKl0Wtw62QmCLGNf1HGy2ebx4MYb4mFJNmKZ
+	 YKjUpoF9buSVY5xyrROmVyoGEAHyPctfsu1O+iSkV3VnmH1foae3PhW02Pa3itEj1qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r4g2Jp4uh87t6JCXDkkZPVfzBtjqUxuIhaAdjQSAL4U=;
-	b=IfAlqtTxxzE5HVqYsLSVvfJIMAkDBJZcyBTd400kbuaYkAnfO/GHQH+e1JveLEb5fk2e
-	 +fCEHo+yW3C9HomTRPChC2LMh409h//VK+PZMfp9x949qrLF2iVQN5qPueruf9jIwi2tn
-	 w4gIqaflN8coufBeQx3D2V9cCBxXjXNy+o1Zhf5/QyAtgQ6ZrhK9wtLhxug2kj1ZoWAFZ
-	 VdNKct+ufjmM+R1O0vs5dxKmzabE3CXbeph9ykqtcsn1WqMO8nucEgqdKmit0doX2wZjW
-	 xxR5Q62J5yX0PBQcDeerBiYO05GyuNkx2Qp+7kyepKf4SQ3ZiZy4vLM6v5nfFvjdaVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300208;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=cRwhmmEiS5uy9kcraoeUCcWicIx/rQNZJgUfgKr6YSA=;
+	b=PwbJhlN1Ppvrqg48ErxtXadXHrxtSusUCUCP+2/WNflWCC5eynpun4tCwx78bm1wRdO+
+	 4U3iXqp6prTUhLa+a+L1UtPkNt07GUba0gHBjdIqQ+QAp0MaDxnFS2rdpiDp4aDNQTNNg
+	 0pvi8ihBe7ZcOfNAzDszJO4bVVFihQBwAuQ7bAA3YRfUgBtNi9jO4Plht8ADN59kXfunI
+	 xu+BUxOuJKjS2YQGTdgNJm+xrMDvZn/tJKUB0QanNu7Fb3YCJXjDInl/Oer4JXZQJdj9d
+	 Ba59Jr9HNMAgbgHL7w2GbI8pUeH8YLrDsr+VYHm7g8TXaWZTJoILTmx7SGMUML3lk5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIFPBhLM;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U+9LWGkQ;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266A6606BCF4
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 12:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 266A6606BCF4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9801D606A689;
+	Thu,  3 Dec 2026 12:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9801D606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIFPBhLM
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3acd239776cso125106051fa.0
-        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 04:10:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U+9LWGkQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299814; x=1796904614; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r4g2Jp4uh87t6JCXDkkZPVfzBtjqUxuIhaAdjQSAL4U=;
-        b=fIFPBhLMspbyX9k2O7Y5CiOS8zJe7xVE6tkPZIWBWas7BakAMANXEnamLMtkAM8S97
-         ypBvUFmf48M88o0FpUiJaap1VOYM0VBQweYhkIMkSh+iKrCP+Vaxg2NQrZK4oAAhgU3Q
-         Rzlfb72tn69yXJrUJbngpF/RoMSJFpgckYLOKVFSkfqeDTpgXquqrvjH/DG0/5/CIVcn
-         Gwy3Erbpa5yOJrPBE5aBcHcgZJGoVbRkWQ6HsjC2PqpxEkmKiR9gh0pPBE9/CTOsjBCQ
-         T/huZjnm6e/Fpz59EWDJ9hcf5J+PI6c9X/swlqFmSl3ksaDu7AQqWtXYZZyW6LfGj1Aj
-         NVqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299814; x=1796904614;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r4g2Jp4uh87t6JCXDkkZPVfzBtjqUxuIhaAdjQSAL4U=;
-        b=fMlAMGr9EVsz/p2jEkP3X38pzVgjcBn35YbRyMXfykNTwwd6jIOV/MvY7oTRrE/b66
-         looVrVeJ/KPdgU8uPieQZfO1g2JdSlLBOozMg7ZwIPwB+BLW5lQnIqGISw/2Vna/2Qw/
-         KWwUg2RgxiW5cDj4S1EAcWThDio9YW1vq0u05i0ThaS4WkSQu8IjjS9UKTtYfGufcppu
-         OTe8KW4+o3/dIiwjxuw4oxF+0o8eESeOuGIoke9tSmKGdbRRVP9fu+2Ic3c2x7xScrNu
-         bRbUmWlV3T+aF5rTfh4VNXUo9qi0+yqi8/h+xb2fr+jhk424B+Q9fHrTlvjpBMA7KCgo
-         Zf7w==
-X-Forwarded-Encrypted: i=1; AL+hErGdYGDSuRP4cXhoN4n5qXDB/e8PeU7P6LUDdo/9vn/YbyA+RzW2OMAkbv6TKUE6pEHmwKlz0ZI8xgk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9q8RbwI4Gg6nET8JPNJs397OdTyVr7a6JttdWPtPVVS8oWSdtN
-	JSsXFrudoEmnUecbN2ZanxI7eznF3WDYBqT99v6RZTm4CAvuS/LBCmmu
-X-Gm-Gg: AZFdTZeAydfAJJZ87hwahqBj9VOpG79R9YL7r/cAVmZGojQSHVEWfY2gcBwaFi6EK7r
-	PiNDB95QGWyP8hDezWKwZv/VICG2lqA5sKO1Ow1xNjeWPOLdRseeU1gkaNJhgDIyUspJ2BOA0A6
-	gwQJMKk9TBOYBdv+bWv+FIIx3UP2GdllI3Ig0j5Z173olJedcJ8tsbqwK6KF9roplpgrsu4HQAf
-	extyyDnCjJfshJ/+F3+nhxugiQ6P3IfSKGEnkQL6p968u2M2h0G/m6l6u7+eIBfwVjAB3QZwXMH
-	mh0lfcgZh4kCmXuLtAB6qJCCqtn5xos1fHmZWLuhU8PpS2l+9iJHY5fpqL6PR5LqvBH/XEE9eRU
-	EPJ1sXT2S9Yve6kbieUbfqbUVkUzv3XQxhwEbNAAuVFEf8kz+nRrz0I8uyt/So1gErfnYEuRoVH
-	dPL23J9kFYr/CLOUc56c/nTfKTOqGLJdIO6U0wHHGWUsyXqC8CI90B28quomo70wfc4eqbld2mq
-	gvDLxRfYoCb69JYHXZcIuyICn5b9y1Kb/7N9HfViHP0DomN06Rtk4m6aqVh9DinXLHRWUfKxKK/
-	RGQP7Sz8/NabJTk3cdCSPa6vzvbMMmAbERdXJoIMBbGP56SQ2RwqlyGtDTJCWtbhZ/Io0LPbp8n
-	irLwXY2G7VA==
-X-Received: by 2002:a05:651c:1541:b0:3af:f7a4:d2c with SMTP id 38308e7fff4ca-3aff7a40df4mr2775931fa.8.1796299814274;
-        Thu, 03 Dec 2026 04:10:14 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8052992esm105687321fa.24.2026.12.03.04.10.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:10:13 -0800 (PST)
-Message-ID: <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
-Date: Thu, 3 Dec 2026 14:10:12 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796300208; x=1827836208;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=cRwhmmEiS5uy9kcraoeUCcWicIx/rQNZJgUfgKr6YSA=;
+  b=U+9LWGkQdLeKkwiDdOKPlwrtP0VM2PzrPV1HCs9TZbbn9FeVttAKl9wl
+   dZOKCcELxyDb6xiqIFCAC9JKtNa20Mq/IUNWKPYTHZ7i9NO7ZGebHsu+/
+   5jchqJpy2iR0RH5jjSGTt4n3T5pDFtW4wV3FRAJMhs70QC9dmOpxR0fCZ
+   soFWid6osGVs9ih/mkxCF8EifTze7nTFDnTimvT0mxztYhondV1TFpXdu
+   dLcj71NCF/ewi7BsI1dTYJZ0EnlKKX/PdsmBbgbT9+k6m7NIBkAJn7oyL
+   7pW/GmHCXiXKtm7q3UWkzWum+DQKnpRqpEAeWYY95HYvtb+NRIvUR/bas
+   g==;
+X-CSE-ConnectionGUID: 5LytJDHFTg6LHgU1krefTQ==
+X-CSE-MsgGUID: DsV1x8PXSNWFNCfmHrwgSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5336952"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5336952"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:16:48 -0800
+X-CSE-ConnectionGUID: kYr/TT21R4uas+4ZktdXnA==
+X-CSE-MsgGUID: rwha28GaTdS9fJO4Wh1ALg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13620295"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:16:44 -0800
+Date: Thu, 3 Dec 2026 14:16:41 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	linux@analog.com
+Subject: Re: [PATCH 03/16] iio: frequency: ad9523: fix the M2 divider
+ selection
+Message-ID: <axFdqUHLsMNY6IAo@ashevche-desk.local>
+References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+ <20261130-iio-ad9523-fw-v1-3-9aee15b7a7a2@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -93,92 +87,40 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-To: Conor Dooley <conor.dooley@microchip.com>
-Cc: Conor Dooley <conor@kernel.org>,
- Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
- <20261202-stingy-hungry-8fe162c0d9d4@spud>
- <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
- <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-iio-ad9523-fw-v1-3-9aee15b7a7a2@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 03/12/2026 10:35, Conor Dooley wrote:
-> On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
->> On 02/12/2026 20:05, Conor Dooley wrote:
->>> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
->>>> From: Matti Vaittinen <mazziesaccount@gmail.com>
->>>>
->>>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
->>>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
->>>> DAC and BD7971x having 10-bit DAC.
->>>
->>>   From the driver there's more differences than this, and that's what
->>> justifies the devices not being comatible with one another.
->>
->> Thanks for the review (once again) Conor!
->>
->> I think the compatibility breaking changes are actually resulting from the
->> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
->> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command was
->> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
->> word we have on BD7971x family, required SPI protocol to be changed.
->> Furthermore, the size of the DAC-word needs any ways to be visible to the
->> users so they can use the full range. Hence, the DAC-word change from 8-bit
->> to 10-bit really broke the compatibility.
->>
->> But yes, from the driver side the changes look following: The SPI command
->> was moved to the first 4 bits of the transfer, DAC word was increased to
->> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
->> now required to be zero.
->>
->> I can mention above to clarify things if you feel it is important, but this
->> really was required (well, DAC word shifting and zeroing the last 2 bits was
->> not) because the DAC size changed. Hence, from hardware description point of
->> view, the DAC change was the big thing.
+On Mon, Nov 30, 2026 at 05:37:01PM +0000, Nuno Sá wrote:
+> For channels 4 to 9, the M2 divider is used if it looks closer to the
+> requested frequency than M1. However, the comparison is done on the
+> largest multiple of the requested frequency below each source, which
+> does not tell how close the resulting output is. For example, with a
+> 3000 MHz VCO, M1 = 3 and M2 = 4, asking for 500 MHz selects M2 and gives
+> 750 MHz, while asking for 375 MHz selects M1 and gives 500 MHz.
 > 
-> I believe you that the lack of fallbacks is a requirement, don't worry
-> about that. I think we've crossed wires though - the 8/10-bit thing is
-> already explained and it wasn't that I was looking for a note on. It's
-> the lack of compatibility between all of the new devices that you're
-> adding in this patch I was talking about.
-> I presume the answer is going to be channel count/capability related.
-
-Hmm.. After re-reading the patch, the patch itself has this information:
+> Compare the output frequencies each source actually gives instead, and
+> only use M2 if it gets closer to the requested frequency.
 
 ...
 
->>>>    description: |
->>>> -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
->>>> -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
->>>> -  Datasheets for BD79702 and BD79703 can be found from
->>>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
->>>> -  and for the BD79700 and the BD79701 from
->>>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
->>>> +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
->>>> +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797x3
->>>> +  has 6 channels.
-You would like this to be explicitly stated said in the commit message too?
+> +static unsigned long ad9523_chan_freq(struct ad9523_state *st, unsigned int src,
+> +				      unsigned long freq)
+> +{
+> +	return st->vco_out_freq[src] /
+> +	       clamp(st->vco_out_freq[src] / freq, 1, 1024);
 
-Yours,
-	-- Matti
+Better to have a temporary variable for clamped value.
+
+Also are 1 and 1024 because of the width of bit field? Maybe BIT(0), BIT(10)?
+
+> +}
 
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+With Best Regards,
+Andy Shevchenko
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+
