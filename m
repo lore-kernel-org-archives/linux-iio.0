@@ -1,89 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311258;
-	b=xautnlNfm6Yp8YuY6sriZtsQGBMzmb/2vBeCLGJml27hlf7Rm3fWl7aFQIYFe0EYb+Zv
-	 n3yyeAYyczGQcQuKUv3THqeVgfiEH4VkqKJsMkf8xmc3w0EIRodK9F5eQ1wIc0MkkTps5
-	 PIKf0Q39DqsZOg6PT/U08ETjMFsGHwjRCcmqA8GuTrkb4fUwCgxPH83AvxD8oJnRnmG5B
-	 bCeV3n2R3Y/aVSQKjtiZJid47vnUsUjVtBcLhZRR08oxoBB7tR4ici334+A5D5cnEMpuO
-	 B+LaeWXm4QOoxHIckWhOVM9TlHMLz0perYJaJhWbC7pyGT/3c2tuSehCtSQSIIgS91A==
+	t=1796311259;
+	b=eWI13x2uo3Q3wK3CBd2JvIFGhcN88kuN3VZtznWU0cSgkfNx9WRuwNyVT22WVdlz0uz+
+	 QYyY/gAPPHErENTwcWEMcFAOEF23LITpTADUcnz3hw6oXUhKFwZ2aBcn/zub49eSDxIRQ
+	 Ru850TYN1rh25jPI0r6yzlBvRVm/ge+w2y96JEbOmQLPpGLLBWiDgM98aH8k5zyo4g25a
+	 KPM2WoN/iXERMOMc/k8T8TyoWGkfbIh3DLpo8RHJ18Ck2vxK73MMSUgnxiaVKiaIRwFyQ
+	 zU89+RBxlsoHBkiMAqnyS1najjLc73YRmF/laUHkHO/9+cylpwnAIZ6VPM0SrqnsxQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311259;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
+	 Received:Received:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3XxsbcT4yAlNbySn3H9guwm73Sd++iy5YTRSKFdEMEc=;
-	b=HZ1lYZjZLKNuDrqctP6Po1owcclD8ZwllthgM37gS1BybRirBOFS3yVve+Ku/ZsDCNUh
-	 V6vjxQWYzr2Aj52Hf2oDjKn6VhzLHe9sD1zcBh0aff9fX10QivJ1Q3bYzeWLp10h9xV5H
-	 5HH/Z+ZJYHOSsDd9vFSY5sLfCcaIxez9U3TMzGWtnXAledaY+g12MBgLvIM7Bvd/jpidY
-	 0yL+WY4i4n9DrBB73w03ldRL6MJAw/OozjgiyG98O2UqRTrNYpSlNItp6dnPTQmHJ34hn
-	 pDeUhCSzYTEfO/jEIC5chfsTs7iX/m0C0R9NvHMaf+v6A6fVTl5i6SC0dDrhgghY/nQ==
+	bh=/lxUuJ7gVGMpTVcgyDVZozVqLB+0xGUMGa2Ymbb25Os=;
+	b=dIQItCVV9YajpOqXP42JjPo941HkSyVYk4hsHbOSRhlfXJYRVezIQFJ+wEGnh6O1Q+XQ
+	 SxtgKNYsoX8JT786jIvEH7XB1o+H25a/tMV7wgI7EubgZ9EEOp0Fz6yYNiCxSQhr0oLVU
+	 TRStKqqCZDM+R78PZ2e+0ohVjj9T6zHU0rOW6m1T3K3yevJJBcgpeodo/kovYTKg9itiV
+	 zPt/KiQtlZkFPT2/DpCQOPNvB4ze8SdnLdF/RdQ3OnYknyi4FEIwY2SkyRdz6l1/HyYt9
+	 9Dt+TKYiP+1IDeapLmCm1nE64CcPDOVmt/3aseeRZzye9IMOuGtekjEHfDTaB7k+f9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=iJLShBVC;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=msgxH2LD;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b="Gzp/5MZD";
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b="o/ioFiUY";
 	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A9D606A681;
-	Thu,  3 Dec 2026 15:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A9D606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836C5606A683;
+	Thu,  3 Dec 2026 15:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836C5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=iJLShBVC;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=msgxH2LD
-Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Etkbt137560;
-	Thu, 3 Dec 2026 10:20:39 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=Gzp/5MZD;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=o/ioFiUY
+Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
+	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtqKU1469582;
+	Thu, 3 Dec 2026 10:20:42 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=3XxsbcT4yAlNbySn3H9guwm73Sd++iy5YTRSKFdEMEc=; b=iJLShBV
-	CDnCuKSd0CCGkLtqdYl75FYDUrz4QVjYlAC5SKnCPszqAaSb3xeDy+rjP/5SqMnQ
-	weeFAMCOAp3RH6i3Llg0FPiaeUq9kaU/87JCvvTmq0DUd1UG3biPsi9PXdv6f8Rm
-	COcJrNGzCFVXkbzhoBEYVpF0zjf894Akx4/uxPJjLBmWwAF4q9OWz+0D/0rIa4eN
-	GgTxbJxaeVoKMaXJ5IRCmaIBzQbpbgUEXDTAp2ZCxXkrulvMdv7HLHjLjLQGEUtI
-	Vj7/GyBsOcoIVSgetrk1igPyDhblJZcKGNA+C5VqDedPP58mcKnKcWNzIukryJwd
-	mcRtYktAJLXEEWA==
+	DKIM; bh=/lxUuJ7gVGMpTVcgyDVZozVqLB+0xGUMGa2Ymbb25Os=; b=Gzp/5MZ
+	DjzsxFd45Or2BU2qycu30acOFWp2QtC9bEJX+g1oNdnZn/RTTSBNICv0Jw5yX6yG
+	IXroiN6+1fjA8Er3XFjArvwOhlFUoM1AuyjjXKscr5st3jg88C2PJOZgzZ6geq9A
+	F1bgRryf3YRZA4YoW/GBaEQbQzbqqGuCo1EOi4RvcR6nq0Fz4/CIdI321s8ePwUe
+	F/wTPP3lxj2s7+RjTZq6JVYjDJtz3HkylIhAC9hHbbYQ7h4Rd6ItmeGNktX4y1pY
+	c4ZaJG2ZUFe8yhHxpuFo5xGh4R7qGlXMyJz6jUbggDHqdQNa3bXbrf47mqkf6sR5
+	8wZeE4U+b7NPYcg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=3Xxsb
-	cT4yAlNbySn3H9guwm73Sd++iy5YTRSKFdEMEc=; b=msgxH2LDlp4cW2sCYXpvc
-	TpT/cjIPX31gfXEXkmpfJWjEODyHaKy9+yR0qcVkWyj4UlXd0wRGU66JnSVw9qt2
-	d6VQNR3kqbOMNySoUyr0ZaqcDKC2dFn2lt3tUzSGHg1XBWpy9bwEDFP72g4cjP+F
-	GW9AHk2a4vwwKJbPiR1EkWp19GLPbtkxfqHm6gYYgGnQbxZqYtpE/tYv350yecE4
-	1NsgKhNkxP1wgfffDhN6Bome9FRcgBcZg4iFTeHxDWxUBq+Ol2bmz4eXksDaDFRr
-	U1Fx5sqSji+n0CAmVI6wrgAlYVbzV+Fo2x5VVGw123udP3WIjMl6FZOPnDrmIAQ+
-	w==
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=/lxUu
+	J7gVGMpTVcgyDVZozVqLB+0xGUMGa2Ymbb25Os=; b=o/ioFiUYUTrY6PHGsRa0l
+	s5X7szH1PCOhrea8tjDLR74pvh/P7z+cgz+P4ntK/1+ZZAEI91la2d6ukHUENQmp
+	kYtr21ReJupXOR6EASrtldJKt3rhiV5Q5n0fidX2SPnZCIXSHH6AbWds5pwx0n93
+	U5g77lgRhz4LMl/ARrBvQDSscotiQMrPEa3cz3eVTkluqikRuBAAl9LkgEWchC0A
+	X68dyyTSB5SxXFm5X8V1/fDTr83VZTheswsVkXEgXPLYspup+Bom8l5eiy1/TBAK
+	W82z8MsGwqCsMZmbz8wScdprvJVbWDQRywSTflCmjR4UbFO+cfL11MLmRTwST4Gg
+	g==
 Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jadyk0s06-1
+	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4j9ypxwd0k-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:20:39 -0500 (EST)
+	Thu, 03 Dec 2026 10:20:42 -0500 (EST)
 Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKcep058069
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKeVK058072
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 10:20:38 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 10:20:38 -0500
+	Thu, 3 Dec 2026 10:20:40 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 10:20:40 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 10:20:40 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 10:20:36 -0500
+ Transport; Thu, 3 Dec 2026 10:20:40 -0500
 Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrP1030373;
-	Thu, 3 Dec 2026 10:20:32 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrP2030373;
+	Thu, 3 Dec 2026 10:20:34 -0500
 From: Janani Sunil <janani.sunil@analog.com>
-Date: Thu, 3 Dec 2026 16:19:56 +0100
-Subject: [PATCH 16/18] iio: adc: ad4170-4: Drop ad4170_iout_pin_tbl
+Date: Thu, 3 Dec 2026 16:19:57 +0100
+Subject: [PATCH 17/18] dt-bindings: iio: adc: ad4170-4: Add AD4171-8,
+ AD4190-8 and AD4195-8
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,7 +100,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-ad419x-release-v1-16-18578ab50524@analog.com>
+Message-ID: <20261203-ad419x-release-v1-17-18578ab50524@analog.com>
 References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
 To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
@@ -105,138 +110,339 @@ To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
         Jonathan Cameron <jic23@kernel.org>,
         David Lechner <dlechner@baylibre.com>,
         Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof
- Kozlowski <krzk+dt@kernel.org>,
+        "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>,
-        Ana-Maria
- Cusco <ana-maria.cusco@analog.com>
+        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
 CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <linux@analog.com>,
         <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
         Janani Sunil <janani.sunil@analog.com>,
         Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=3227;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=11043;
  i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=Ry0xplLeBNt2L/QgywhJCZVL+4dapiQauqVoDT8uqlo=;
- b=gM8mRFKhsMvzOSEd3vi5vZt0koQPrWK5vAnQOdBoTJVQu1sG+phmDPnT1pGx+34uM3bD6qwq8
- ivaDCUta/KHApTRyfUPAdSVZ+pfBklNElBjCwgYR4mT63tRIjJPc2cX
+ bh=JMA1G7B8+nqGo5NFSv0g3+T0strAxPrxDK8LAxC1TyE=;
+ b=9nlcf3f9+krVTTRQoklx+VeH9MBsz4FeiNRT76uNZWoOPuDFa4sMYsSDjoFSY+GmKFocbZoh5
+ oRJQZs4PEeHDuHx799JaNygFiYBL0JUPRe+pVVPHUSTNXN79XIs7GiX
 X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
  pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfXydaDSxGPaslG
- FHMnC2iZzef4FmIDQQNJxJuKeznq9BhCZxBwRBGoCseQL2d749GRaPS3yX9d22jT84OaH/ntpW8
- U63Om686HGYQtVDicdRdCcib0lmYn4WZ34Xnsft2K0TuWEP7jQzz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX3Zd8/cCNEcHA
- Is3tUFVtEk+ezhOuIG7Y8rcjyWtTom7HSGwnUXW35Cxssj5Li6xf68foomxCBN4vfKlF+bT2YHS
- sAnzoIzW6q81oKhIgJvD1y20u9ai1REyFlDa+ck+Nb94QfXudGnLZfU4getAfm4CXLke0ba3kU4
- wirATSbCPl8C+YWOe2iSm4Y3VbT+cqbUA5rmlY2zuujhjr5i3Ny/bE/3XabSA5Ac5K82X2Wb7rS
- szGMjQ+HmkIz9Gq1UBGlrmxy3LtABRFtvrSLRvAcXsTfR4vK8jAEQC4OLAgHI1NLQxzlAc5wtT1
- KrgOqlLbdabGvhZM33+uw7OwylJyMMk4SMI9O2fO5Yo8Lzon+NPNfe+V9Bxtn2cKeBPIGLHE3TR
- kXHCT7rEmnZd8opHPNMumVGuXKoYUrwoGmDCZPdCriohdkNebPnuJSRpUK9iUWWwlmVyjX6S0RS
- s1xbWfxXWqLNgN5UPkg==
-X-Proofpoint-GUID: 66-hyDF8XekOWksFR86LM-k78flTz8Jq
-X-Proofpoint-ORIG-GUID: 66-hyDF8XekOWksFR86LM-k78flTz8Jq
-X-Authority-Analysis: v=2.4 cv=P9WvFSAu c=1 sm=1 tr=0 ts=6b1188c7 cx=c_pps
+X-Proofpoint-ORIG-GUID: jXQeihKfYZrzKmHcC5od6kpRtYL_K0pi
+X-Authority-Analysis: v=2.4 cv=ZfKIpcVA c=1 sm=1 tr=0 ts=6b1188ca cx=c_pps
  a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8
- a=n_rYziN4xFNKJIfHsjgA:9 a=QEXdDO2ut3YA:10 a=t30qsMHlJzOsgWiHt2r7:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
+ a=U1bvYKb64N9roiacZoAA:9 a=fT2Etp4C7CFdH41t:21 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX08Qb3/hUkW3e
+ KECeXpTgO9+XM1I/FII4hoqIXlVuODqMXE6rAdPZIow+xxy8Zxu1XW2AAthuxheiCAc16ktTfQn
+ 3TpVfQT80UmCom1JgeczbyNnAxzWXbFYWZ3WJREsV1yhAYGMlT7A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX80IsAL0Gfyfm
+ QniY/9Y+dN2e4k+mC/l1xtQNnvRSEDSHn0dgt9l2Z1smAmAQ9sa2eKaLPaMRCiOkWbUjFS+O44e
+ SdE5KuJPoWjk86vrCgZAlXrocJhiZZvyzPw7md1IgNH2rdRlG4pK+3SzPSSttsfd82XkoPUflwe
+ FhUAoxbb10nZv7HmvO0iLizn4k/vAHtK3G6VmHFTcw+8HyH6PVc9DNPBdeE54ybkS00RAIurK/F
+ iwW4Ni9yhSOrpXGtBip7yqdxF8tUxcoMOx+Aif+11iqYFGF0lyA3248xRR7F8OvqYVKHVYvbLA9
+ EGKejj6WomPqLBuY7/ebNqt5AWtp+b3vO7TAMTNiby8YXFtuUoYyS8YTnFiZCVZNlXB34ImHYm9
+ DZs9ZCpUmkdLdsNFOBR+zgw33/DZl5oya18jCOkl+IB5uJ+S40mRJNyvCXoTwtt4bkyObBmV5MN
+ wij+U8SL/OBvl+Ok7pQ==
+X-Proofpoint-GUID: jXQeihKfYZrzKmHcC5od6kpRtYL_K0pi
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
- clxscore=1015 adultscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ bulkscore=0 lowpriorityscore=0 spamscore=0 malwarescore=0 impostorscore=0
+ clxscore=1015 adultscore=0 phishscore=0 priorityscore=1501 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030061
 
-The valid CURRENT_SOURCEn I_OUT_PIN values are the analog input pins and
-GPIO0 to GPIO3, which are two contiguous ranges. Check them directly
-instead of looking the pin up in a table listing every value, and check
-the pin availability in the same branch that identifies the pin type.
+The AD4171-8, AD4190-8, and AD4195-8 double the analog front end of the
+four differential input devices. They have 16 analog input pins, AIN0 to
+AIN15, plus a dedicated AINCOM pin, which CHANNEL_MAPn AINP_N/AINM_N
+decodes as codes 01001 to 01111 and 10000. Those codes are reserved on
+the four input devices, and V_BIAS and CURRENT_SOURCEn I_OUT_PIN follow
+the same pattern.
 
-This prepares for devices with a different number of analog input pins,
-for which a fixed table of valid pins would no longer fit.
+The common diff-channels, single-channel and common-mode-channel
+constraints list the valid inputs of the four differential input
+devices, leaving out AIN9 to AIN15 and AINCOM, and the excitation pin
+constraints likewise leave out AIN9 to AIN15. Relax them to the full mux
+input and I_OUT_PIN ranges and move the four input restrictions into a
+conditional on those compatibles.
 
-No functional change intended.
+The AD4190-8 and AD4195-8 share the AD4190-4 feature set, while the
+AD4171-8 keeps that of the AD4170-4: an integrated DAC routed to mux
+input 20, XTAL1 and XTAL2 pins, and four excitation current sources.
+
+The new devices have sixteen analog inputs and an AINCOM pin instead of
+nine analog inputs, which requires distinct chip configuration in the
+driver, precluding a fallback to the four differential input devices.
+The AD4195-8 only differs from the AD4190-8 in its guaranteed
+specifications, but it gets its own compatible to match the AD4195-4,
+which has no fallback to the AD4190-4 either.
 
 Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- drivers/iio/adc/ad4170-4.c | 36 ++++++------------------------------
- 1 file changed, 6 insertions(+), 30 deletions(-)
+ .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 124 ++++++++++++++++-----
+ 1 file changed, 97 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index 7062ef306f58..6c3b3b3a387a 100644
---- a/drivers/iio/adc/ad4170-4.c
-+++ b/drivers/iio/adc/ad4170-4.c
-@@ -340,22 +340,6 @@ static const unsigned int ad4190_sinc5_filt_fs_tbl[] = {
- 	4, 8, 12, 16, 20, 40, 48, 80, 100, 256,
- };
+diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+index 4d2d69c5bb9a..d6ffe2a544fc 100644
+--- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+@@ -13,8 +13,11 @@ description: |
+   Analog Devices AD4170-4 series of Sigma-delta Analog to Digital Converters.
+   Specifications can be found at:
+     https://www.analog.com/media/en/technical-documentation/data-sheets/ad4170-4.pdf
++    https://www.analog.com/media/en/technical-documentation/data-sheets/ad4171-8.pdf
+     https://www.analog.com/media/en/technical-documentation/data-sheets/ad4190-4.pdf
+     https://www.analog.com/media/en/technical-documentation/data-sheets/ad4195-4.pdf
++    https://www.analog.com/media/en/technical-documentation/data-sheets/ad4190-8.pdf
++    https://www.analog.com/media/en/technical-documentation/data-sheets/ad4195-8.pdf
  
--static const unsigned int ad4170_iout_pin_tbl[] = {
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(0),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(1),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(2),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(3),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(4),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(5),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(6),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(7),
--	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(8),
--	AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(0),
--	AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(1),
--	AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(2),
--	AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(3),
--};
--
- static const unsigned int ad4170_iout_current_ua_tbl[] = {
- 	0, 10, 50, 100, 250, 500, 1000, 1500,
- };
-@@ -1829,19 +1813,8 @@ static int ad4170_gpio_init(struct iio_dev *indio_dev)
- static int ad4170_validate_excitation_pin(struct ad4170_state *st, u32 pin)
- {
- 	struct device *dev = &st->spi->dev;
--	unsigned int i;
--
--	/* Check the pin number is valid */
--	for (i = 0; i < ARRAY_SIZE(ad4170_iout_pin_tbl); i++)
--		if (ad4170_iout_pin_tbl[i] == pin)
--			break;
--
--	if (i == ARRAY_SIZE(ad4170_iout_pin_tbl))
--		return dev_err_probe(dev, -EINVAL,
--				     "Invalid excitation pin: %u\n",
--				     pin);
+ $ref: /schemas/spi/spi-peripheral-props.yaml#
  
--	/* Check the pin is available */
-+	/* Check the pin number is valid and the pin is available */
- 	if (pin <= AD4170_MAX_ANALOG_PINS) {
- 		if (st->pins_fn[pin] != AD4170_PIN_UNASSIGNED)
- 			return dev_err_probe(dev, -EINVAL,
-@@ -1849,7 +1822,9 @@ static int ad4170_validate_excitation_pin(struct ad4170_state *st, u32 pin)
- 					     pin, st->pins_fn[pin]);
+@@ -39,8 +42,11 @@ properties:
+   compatible:
+     enum:
+       - adi,ad4170-4
++      - adi,ad4171-8
+       - adi,ad4190-4
++      - adi,ad4190-8
+       - adi,ad4195-4
++      - adi,ad4195-8
  
- 		st->pins_fn[pin] |= AD4170_PIN_CURRENT_OUT;
--	} else {
-+		return 0;
-+	} else if (in_range(pin, AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(0),
-+			    AD4170_NUM_GPIO_PINS)) {
- 		unsigned int gpio = pin - AD4170_CURRENT_SRC_I_OUT_PIN_GPIO(0);
+   avss-supply:
+     description:
+@@ -128,20 +134,23 @@ properties:
+     description: Analog inputs to apply a voltage bias of (AVDD + AVSS) / 2 to.
+     $ref: /schemas/types.yaml#/definitions/uint32-array
+     minItems: 1
+-    maxItems: 9
++    maxItems: 16
+     items:
+       minimum: 0
+-      maximum: 8
++      maximum: 15
  
- 		if (st->gpio_fn[gpio] != AD4170_GPIO_UNASSIGNED)
-@@ -1858,9 +1833,10 @@ static int ad4170_validate_excitation_pin(struct ad4170_state *st, u32 pin)
- 					     gpio, st->gpio_fn[gpio]);
+ allOf:
+-  # Only AD4170-4 has an integrated DAC. On the other devices, the DAC output is
+-  # not routed to the multiplexer either, making mux input number 20 reserved.
++  # Only AD4170-4 and AD4171-8 have an integrated DAC. On the other devices, the
++  # DAC output is not routed to the multiplexer either, making mux input number
++  # 20 reserved.
+   - if:
+       properties:
+         compatible:
+           not:
+             contains:
+-              const: adi,ad4170-4
++              enum:
++                - adi,ad4170-4
++                - adi,ad4171-8
+     then:
+       properties:
+         ldac-gpios: false
+@@ -162,26 +171,31 @@ allOf:
+                 - maximum: 19
+                 - minimum: 21
  
- 		st->gpio_fn[gpio] |= AD4170_GPIO_AC_EXCITATION;
-+		return 0;
- 	}
+-  # Only AD4170-4 can be clocked by an external crystal. The other devices
+-  # have no XTAL1 and XTAL2 pins.
++  # Only AD4170-4 and AD4171-8 can be clocked by an external crystal. The other
++  # devices have no XTAL1 and XTAL2 pins.
+   - if:
+       properties:
+         compatible:
+           not:
+             contains:
+-              const: adi,ad4170-4
++              enum:
++                - adi,ad4170-4
++                - adi,ad4171-8
+     then:
+       properties:
+         clock-names:
+           const: ext-clk
  
--	return 0;
-+	return dev_err_probe(dev, -EINVAL, "Invalid excitation pin: %u\n", pin);
- }
+-  # AD4170-4 has four excitation current sources. The other devices have two.
++  # AD4170-4 and AD4171-8 have four excitation current sources. The other
++  # devices have two.
+   - if:
+       properties:
+         compatible:
+           not:
+             contains:
+-              const: adi,ad4170-4
++              enum:
++                - adi,ad4170-4
++                - adi,ad4171-8
+     then:
+       patternProperties:
+         "^channel@[0-9a-f]$":
+@@ -191,15 +205,18 @@ allOf:
+             adi,excitation-current-2-microamp: false
+             adi,excitation-current-3-microamp: false
  
- static int ad4170_validate_excitation_pins(struct ad4170_state *st,
+-  # Only AD4170-4 can AC excite a bridge with its GPIO outputs. On the other
+-  # devices, an AC excited bridge needs chopped excitation currents on IOUT0
+-  # and IOUT1, which must be nonzero. The driver also requires them to be equal.
++  # Only AD4170-4 and AD4171-8 can AC excite a bridge with their GPIO outputs.
++  # On the other devices, an AC excited bridge needs chopped excitation currents
++  # on IOUT0 and IOUT1, which must be nonzero. The driver also requires them to
++  # be equal.
+   - if:
+       properties:
+         compatible:
+           not:
+             contains:
+-              const: adi,ad4170-4
++              enum:
++                - adi,ad4170-4
++                - adi,ad4171-8
+     then:
+       patternProperties:
+         "^channel@[0-9a-f]$":
+@@ -223,6 +240,52 @@ allOf:
+               adi,excitation-current-1-microamp:
+                 minimum: 1
+ 
++  # Devices with four differential inputs have analog input pins AIN0 to AIN8
++  # only. They have neither AIN9 to AIN15 nor an AINCOM pin.
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - adi,ad4170-4
++              - adi,ad4190-4
++              - adi,ad4195-4
++    then:
++      properties:
++        adi,vbias-pins:
++          maxItems: 9
++          items:
++            maximum: 8
++      patternProperties:
++        "^channel@[0-9a-f]$":
++          properties:
++            diff-channels:
++              items:
++                enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23,
++                       24, 25, 26, 27, 28, 29]
++            single-channel:
++              enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24,
++                     25, 26, 27, 28, 29]
++            common-mode-channel:
++              enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24,
++                     25, 26, 27, 28, 29]
++            adi,excitation-pin-0:
++              anyOf:
++                - maximum: 8
++                - minimum: 17
++            adi,excitation-pin-1:
++              anyOf:
++                - maximum: 8
++                - minimum: 17
++            adi,excitation-pin-2:
++              anyOf:
++                - maximum: 8
++                - minimum: 17
++            adi,excitation-pin-3:
++              anyOf:
++                - maximum: 8
++                - minimum: 17
++
+   # Require to specify the interrupt pin when using interrupts
+   - if:
+       required:
+@@ -270,12 +333,15 @@ patternProperties:
+           voltage channel. The first value is the positive input and the second
+           value is the negative input of the channel.
+ 
+-          Besides the analog input pins AIN0 to AIN8, there are special inputs
+-          that can be selected with the following values:
++          The analog input pins are AIN0 to AIN8 on AD4170-4, AD4190-4, and
++          AD4195-4, selected with values 0 to 8. AD4171-8, AD4190-8, and
++          AD4195-8 have AIN0 to AIN15 plus an AINCOM pin, selected with values
++          0 to 15 and 16, respectively. Besides the analog input pins, there
++          are special inputs that can be selected with the following values:
+           17: Internal temperature sensor
+           18: (AVDD-AVSS)/5
+           19: (IOVDD-DGND)/5
+-          20: DAC output (AD4170-4 only)
++          20: DAC output (devices with an integrated DAC only)
+           21: ALDO
+           22: DLDO
+           23: AVSS
+@@ -288,22 +354,22 @@ patternProperties:
+           For the internal temperature sensor, use the input number for both
+           inputs (i.e. diff-channels = <17 17>).
+         items:
+-          enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+-                 26, 27, 28, 29]
++          minimum: 0
++          maximum: 29
+ 
+       single-channel:
+         description:
+           Positive input of a pseudo-differential channel. Uses the same input
+           numbers as diff-channels.
+-        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+-               26, 27, 28, 29]
++        minimum: 0
++        maximum: 29
+ 
+       common-mode-channel:
+         description:
+           Negative input of a pseudo-differential channel. Uses the same input
+           numbers as diff-channels.
+-        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+-               26, 27, 28, 29]
++        minimum: 0
++        maximum: 29
+ 
+       adi,reference-select:
+         description: |
+@@ -345,7 +411,8 @@ patternProperties:
+           Analog input to apply excitation current to while the channel
+           is active.
+         $ref: /schemas/types.yaml#/definitions/uint32
+-        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
++        minimum: 0
++        maximum: 20
+         default: 0
+ 
+       adi,excitation-pin-1:
+@@ -353,7 +420,8 @@ patternProperties:
+           Analog input to apply excitation current to while the channel
+           is active.
+         $ref: /schemas/types.yaml#/definitions/uint32
+-        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
++        minimum: 0
++        maximum: 20
+         default: 0
+ 
+       adi,excitation-pin-2:
+@@ -361,7 +429,8 @@ patternProperties:
+           Analog input to apply excitation current to while the channel
+           is active.
+         $ref: /schemas/types.yaml#/definitions/uint32
+-        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
++        minimum: 0
++        maximum: 20
+         default: 0
+ 
+       adi,excitation-pin-3:
+@@ -369,7 +438,8 @@ patternProperties:
+           Analog input to apply excitation current to while the channel
+           is active.
+         $ref: /schemas/types.yaml#/definitions/uint32
+-        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
++        minimum: 0
++        maximum: 20
+         default: 0
+ 
+       adi,excitation-current-0-microamp:
 
 -- 
 2.43.0
