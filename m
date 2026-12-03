@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319511;
-	b=viJJTtsR11vrODfX/vMnnpT7I54HvsJRQ8RFjH2FH0A2R/5liKkAXU8ohx6THrw2AXYw
-	 6tXv9Lws0ORxbXuvE96SZmHcRHztdNOZ3iE6ImxIRgMpT/bNZdbt/g8VP7eRYUP+hPC/M
-	 FgZTpn14rICxbaP/W7ZLB9oJ5ojlwQDtdocPZl2P6f5ysItpR5fjMHUDbWpJenjh1TU6I
-	 Nl6AkFSCv6k9m1NPxmRCpoDsOizwb7CDeynRoCsLbngYzdGSaSPsZSVyjCMHkNDaioZcl
-	 JLjwQaDpUsCh7b1RC+CfYanNchCh+05GQvPJPNVzYaAT9Ln4azaS0e6iaKdlb3/B4mw==
+	t=1796319946;
+	b=dJ9N+uGX6xM5DPVkeGy9qm7Xx+fRL6sJYrlRY9kUXwNtkIZ/sDxNJ68FlBHuBK4LfKrN
+	 jolObhNMqFOf0LBebwh00lQNcvKCZakfAsCzm9GA+YVfE9Ol0ZZOkHxZSDecT7bgbEJ9f
+	 uErP8Jl46fT3vx6AJAz0mgte3xkxNUF2QPMKKo7mGMEMLstQQx7le8k+aDPLqRJ20QiqQ
+	 +E1hVr0jOsLq2KSqMHcFAkBgMNXnjH+PvcuJ6+RDZp1IXi/+No8p6hEkc8fRcKxTiXrw0
+	 8ezh/cj/DrMy/7AoFGh+v9AveJBRjRskESbrR5l2V25lNyOBXmSqxncU6dnouyFbjyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319946;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=kdvUbNWUw7wA+jGGlfsZgnqy1Oawz9upT5fHGegQnNI=;
-	b=cQSMhaRkDNLrO6k7vu4IORm19Fj8FHqVa69MY1iXPKSJyLFkHNZCfO0slpjjjzRgCsU4
-	 uCdzd6X0YsG45MZ+UFTwt0rAkeEH6v5Ri81rzJkFQOkz7Cb5ZnXh85gINKLjH28rxx6E0
-	 tXg7iEuhrAqrJ/H3aNclLswBmT35xrcLacacccj9snQm0hdMaiZ3gW7tsRXU1tvpa4eV6
-	 jP45xYOKtJasikYsfK+7tJHhsWsRvEy2V+4DrDL1f51UJG2WVgvWltdNAl1lW4eSOp47o
-	 vb33jsJT4zpqvAnfkSHSReUH7X7BgSYydMf+J/kb7Nj/mjqdU0G1Iji2W9Iia0Z06nw==
+	bh=Mo8psRzUZ/w6R+1AzE3OaHRLOW5J0NEajDRE/iR9DBE=;
+	b=SifIyPxzPX2HQtLDGtqdtANm/lFmMuqoLw8DMSbh7cRtieyX19vZst+F21XPu7v/mWy5
+	 f/h+TISONZuJ4f1Nvr4KJCb4zzu/TjtnoADOtTuT9xwM4wzwIRpr+F53/Q6gsoabGA4Qf
+	 6hzulCo0vZSJUayl/Sz5hIKFZPVbCt6qNZWcaEyoUUeVxiZc9l2j50mGsE/jynnSQggTh
+	 JEGiD7ABRHaiHH0fSmHhsKXsxrzQmOJl4k+Hq4Mqwb98rGbRiqW+AufpQkqQlCxfqp+Vd
+	 uIYPPu2jkD7+xvqVjZEcjJRZsCIrZa63Bpn65xjXTA37kukOn5/gvFHyHJQN+DL591Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I1ByQK22;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXHv1GZl;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA91606A322
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 17:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA91606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36786606A32F
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 17:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36786606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I1ByQK22
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OXHv1GZl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796319510; x=1827855510;
+  t=1796319947; x=1827855947;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=kdvUbNWUw7wA+jGGlfsZgnqy1Oawz9upT5fHGegQnNI=;
-  b=I1ByQK227raEa5S8UHg32mLk0gJqQ+ySzQcEwwrTll4iym36YQnqeIV5
-   vmnfT/uFMBUzk0pW32rWT1pWoxRCdFPSxXwTSwoYswiMlVpZrUoK3KRVc
-   Skhv4x4hBuEY8olbjozP3pm1DGWUM7xiBf+KOsCJTrSvyRvM3ndtWHhxz
-   MkhKgVhs0yZn+3VbW8U65mrb6Kkg4VA9hjgzRfMB54OzUIJtSOc5gUMBq
-   PgIpBSCJA4kWkd8oIoeeGcB3y9wL5kQpZEZ1G9VN7s1c0OJ5Z3iAM979x
-   Oim4KUrQuw/1N0XDIPlOIqkE7fwYAHisiOhXxUmdQsWqb4lk1tXMhtuHq
-   A==;
-X-CSE-ConnectionGUID: mODtgsNyQ2yxJ6aCKGyPXg==
-X-CSE-MsgGUID: nsWWEAFHRSO/WBxdPUGhQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5336386"
+  bh=Mo8psRzUZ/w6R+1AzE3OaHRLOW5J0NEajDRE/iR9DBE=;
+  b=OXHv1GZl7w/gDEBELVReo/jxHTCCCbr630dWnb1hF/kz18Ab/HFd8f3T
+   WUzW1wwZM3ZaolUxUqzOIMwJ2RHRdLLVvgV6DJMjEliedrWF8mkyu8NsI
+   2XI76kGcAIcUKHbmyG007HsNHgwYbtnX/USrpPcROURD+yr/tAeZB5h8x
+   KzeJuWNtxca44I7BhXE5mLc/Z1XBqxrdGnY4a3htX1A/6x4iM7lp2TpIX
+   KwgIrsbu8vuQ2dL4JJUN4CD6w/khu80OSqpQOufpSp7Sk+gDPEhgEW6+E
+   aOCafrDLfJdxLQOQhEOZ24eD094P8bgZZ2cYAjnu+sXNapwoQpUd9rQiT
+   Q==;
+X-CSE-ConnectionGUID: Y7c4MmPNQGOTxHpyaoiuNQ==
+X-CSE-MsgGUID: onUg1OlgQUOFGNj7QHyT0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5227442"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5336386"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:38:29 -0800
-X-CSE-ConnectionGUID: D+mQ9QU5SSukn3/DJHTdVA==
-X-CSE-MsgGUID: MqszMkPWQCyiiizqOTpMzA==
+   d="scan'208";a="5227442"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:45:46 -0800
+X-CSE-ConnectionGUID: 3YvVyAbnSda1GPYii5O8eQ==
+X-CSE-MsgGUID: 7KIEGmVfT8Gb/Eu3R5+R3w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5348143"
+   d="scan'208";a="14038668"
 Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:38:27 -0800
-Date: Thu, 3 Dec 2026 19:38:24 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:45:42 -0800
+Date: Thu, 3 Dec 2026 19:45:40 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, kees+treewide@kernel.org, o-takashi@sakamocchi.jp,
-	bhelgaas@google.com, u.kleine-koenig@baylibre.com,
-	giorgitchankvetadze1997@gmail.com, crofts@kernel.org,
-	linux-iio@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] iio: adc: twl6030-gpadc: use
- devm_add_action_or_reset() to disable IRQ
-Message-ID: <axGpEB9ozH4TJ0Ts@ashevche-desk.local>
-References: <20261201040821.3003891-1-fuwh1120@163.com>
- <20261201040821.3003891-2-fuwh1120@163.com>
+To: Rupesh Majhi <zoone.rupert@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Eddie James <eajames@linux.ibm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Lucas Stankus <lucas.p.stankus@gmail.com>,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Petre Rodan <petre.rodan@subdimension.ro>, linux@analog.com,
+	linux-iio@vger.kernel.org, crofts@kernel.org
+Subject: Re: [PATCH v2 0/6] iio: debugfs register access through regmap in
+ the core
+Message-ID: <axGqxCpmiIKhan_d@ashevche-desk.local>
+References: <20261128184025.87548-1-zoone.rupert@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,59 +90,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201040821.3003891-2-fuwh1120@163.com>
+In-Reply-To: <20261128184025.87548-1-zoone.rupert@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 01, 2026 at 12:08:19PM +0800, Wanhui Fu wrote:
-> twl6030_gpadc_probe() unmasks the GPADC interrupt before completing
-> the remaining hardware setup and IIO device registration. If a later
-> step fails, probe returns without calling twl6030_gpadc_disable_irq(),
-> which could cause unnecessary interrupts and CPU wakeups.
+On Sat, Nov 28, 2026 at 08:40:19PM +0200, Rupesh Majhi wrote:
+> More than 25 IIO drivers have a debugfs_reg_access callback that is
+> only a regmap_read() or regmap_write() on the regmap of the parent
+> device. Patch 1 adds a core helper for that, patches 2 to 5 use it in
+> four drivers and patch 6 adds register access to dps310 with it. The
+> other drivers can follow in batches. Callbacks that take a lock or
+> claim direct mode around the access are left alone.
 > 
-> Register twl6030_gpadc_disable_irq() with devm_add_action_or_reset()
-> after enabling the interrupt so that it is masked on subsequent probe
-> failures and driver detach, before the managed IRQ is freed. Remove
-> the manual call from twl6030_gpadc_remove().
+> Patch 6 is tested on a DPS310 on a BeagleBone Black. I don't have the
+> other parts, so adxl313, adxl372, bma220 and ina226 were run on
+> i2c-stub under QEMU: direct_reg_access gives the same results before
+> and after.
 > 
-> Store the interrupt mask in struct twl6030_gpadc_data and pass its
-> address to the cleanup action. Use the same stored value when enabling
-> the interrupt so that the mask only needs to be assigned in one place.
+> Based on iio testing, which has Andy's split of the debugfs code [1].
+> 
+> v2:
+> - 1: the helper moves to industrialio-debugfs.c and is NULL without
+>   CONFIG_DEBUG_FS (Andy)
+> - Reviewed-by from Nuno on all, Tested-by from Petre on 4
+> 
+> v1: https://lore.kernel.org/linux-iio/20261124065016.185124-1-zoone.rupert@gmail.com/
+> [1] https://lore.kernel.org/linux-iio/20261127113635.1691512-1-andriy.shevchenko@linux.intel.com/
 
-...
-
->  	struct mutex	lock;
->  	struct completion	irq_complete;
->  	struct twl6030_chnl_calib	*twl6030_cal_tbl;
-> +	u8 irq_mask;
->  	const struct twl6030_gpadc_platform_data *pdata;
-
-Have you checked with `pahole`? Is this the optimal layout?
-
-...
-
-> -static void twl6030_gpadc_disable_irq(u8 mask)
-> +static void twl6030_gpadc_disable_irq(void *data)
->  {
-> -	twl6030_interrupt_mask(mask, REG_INT_MSK_LINE_B);
-> -	twl6030_interrupt_mask(mask, REG_INT_MSK_STS_B);
-> +	const u8 *mask = data;
-
-Please, supply the pointer to the struct twl6030_gpadc_data.
-Then supply here the mask field.
-
-	struct ..._data *gpadc = data;
-
-
-> +	twl6030_interrupt_mask(*mask, REG_INT_MSK_LINE_B);
-> +	twl6030_interrupt_mask(*mask, REG_INT_MSK_STS_B);
-
-	twl6030_interrupt_mask(gpadc->mask, REG_INT_MSK_LINE_B);
-	twl6030_interrupt_mask(gpadc->mask, REG_INT_MSK_STS_B);
-
->  }
-
-Other than that LGTM.
+You can add my
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+to the patches 2-6.
 
 -- 
 With Best Regards,
