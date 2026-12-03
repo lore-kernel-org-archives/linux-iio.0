@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312326;
-	b=lTDP8Phpny5+aI76bKCPCHrjI+1UHUljro6NN79wPdP1F1dqdKLgFQpCm+w+6XqHJKVM
-	 3p+MFIg/fuado7kuYheuC4WHpptJ/tXCjxU3bCStKJqibue7YmmB+8f/PuXclVD/b7+4Q
-	 QMpcDYnSLQNZ0iZeMrz1kbW8JsQzJ/GhPJ1yE6h28yQDnR58cn0RMJksLumKVU082lh7K
-	 wRwS0VEsnVSEJpr89Xp9542GdTEfck6bpEpgIpBTLFTUMB4IA+KoAelJ154lrUXjG9yaJ
-	 hP+vXlIMUGEZmWZtg1yeR5sYPl3DonDuie+DSFPgx9fGTZlnejum0Nt7scBUlbAlxqA==
+	t=1796315643;
+	b=2EkX+OGc0cltus4GGWWqY8yVfL8pGw1CTCqpsnAkr3vClpcZnxAGVp6+oZ1xIUodgZBV
+	 FEbhjDu1sMSepg7qLRe/vX1dqm7G7q6ZMtLRUyIsJdR4858t1yIQVJbM2V7RR3yuOdOdo
+	 3g9myLLyEIK7DPycJUA1cufeuUkOU5aKfYiKs7TkzlQqgYTg5eVF+rNikCB36EGftVQkF
+	 NvQyDCmmzypOSICG0eSPdvk/R+Ytnitqx3Ox2A1FKWAinUNBoO4QymnRXbkiQ8r8RdDwO
+	 Zg6RR1nDW1kKkZGKkLmGhuKFDcYhrTDOAC8lk18RHtMamdziaFDYRvOffQ0In/QzQ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gYdKiFqD/GrDupflTijUvvS9n4l4jV9Eq/EjlfL/al4=;
-	b=Q3RJ+V71GMyDHJJB6uBCBtWzp4KeAeLOmkGtAxXv/qYHxnRT0D4YXfVVbd2I7R71/T52
-	 +ynWEmt2NNFE3M8zzm74v8bEKUAOqR0ZLtEzqlr7lDo+vO5+DxbSXpxPszVVgGlzxihj8
-	 PxHLQIloDQw6B4Hiol/Q1YFEcTvxGmRh9LPIYgkct+HoIYehRysgs4cn0h5SqwWVF20Gj
-	 rUBZguwrewT1wZJbeSzzzhFIfiFncQSEp8yat+14VuP6BXDDize70IcaAnANxqL95CwU8
-	 Z8yI9dgcai1pqiqPZOzcv6dN45F8ibOoO0/0wjFaMB9K6M/t0q6VR5+TyZ4X3WPGhvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
+	b=yg4aFnbl8I+19LoIJSWXKlIOeSrxsQpWVq67cMvCeQGG8jRgPJQ+XoIXY5+AY2L82AX9
+	 BbOOS/kbuU4h4seLBURdOV1sVN3YZBPN1lPxQDxztMIKAGyH3F0MdS01VMFkzWWlq6QW7
+	 KzP3bwV5lmkLOryOPt4B9gZSgwsXcGcoFgzSp+qeEX1pWlcw21Z9VI8B4DY76Y7MLn4q8
+	 N0qhO6Js/+uzDGgTUq3C7QLkYZ1JtCALd/bVw/Y1VQnJN0hIeenuQtfb05xFDkaL2wfjF
+	 OC8+o5jFcwzqQCWIpCIBkKltVHdYATVPIfgv2XMbkUs2jeccVzE9JpzthG9hDam9xtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rizvi.nu;
-	spf=pass smtp.mailfrom=rizvi.nu;
-	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CcPa0myy;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D174606A32F
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 15:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D174606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11438606A322;
+	Thu,  3 Dec 2026 16:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11438606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CcPa0myy
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92106d5371dso13105746d6.1
-        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 07:38:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1796312324; x=1796917124; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gYdKiFqD/GrDupflTijUvvS9n4l4jV9Eq/EjlfL/al4=;
-        b=CcPa0myyP3E07LYijEXHni0BBWwIWLvZivJ8pcwTTV1nrxc/u6tBYAm3DhrMQWzkLA
-         xjSocNxZ5cVEKLFnkdDFL8cr3virqVzjDXVMUQH0WNVi2ahv65t1EweJSKs5Km3vQ8kH
-         X1wq/OG76Q4brbc4ujW8w7RLqAal/lvQUNQfDRnuUJIFjIhAdNvHrMsnHi9p/LHqrbND
-         1eZ2Y8PAixKsFsxEGK8xsABCpSqvez/IsG6+v2EnNeOFyqEMH4T2W64gJqxONhtdjuKS
-         2xL7I0hTip3E+kRbZSX4IK/7T2IFU8CUOF6npzlRi9BYzD0B5dS/bbGmq1az7DcRdBZ1
-         8QCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312324; x=1796917124;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gYdKiFqD/GrDupflTijUvvS9n4l4jV9Eq/EjlfL/al4=;
-        b=jSquqRgNyxKmTz6/OpiSsUA+SCLfrm4UPEbn1yy9YoN1ykTPA6Exm0BlPts7Ws36CP
-         tu6jIzW1An5ySuhxwoV+TKAZnJnklv0REI260Z5hyQPBIud/bG3/jzXRa58qO4sG+wq2
-         u7/RrReTcE9jmqYVs9iFWaRULvtZtbWwtH828+nY4MgOxXqcYYttMJXoqj0Z1gzwPyGF
-         uOz5AYKSB+etbnmoXE5fbZ7+BPB2aRvGe7JFTaJVbUqUnVxoegJMhUrQOZGd6ai5mHMN
-         WL/Lq0HLNrSqb4zlvvjws6BH4vprQK9T/PKNa/SJbl0x7cnCYBZihQrmedbkkoid54CL
-         oofg==
-X-Forwarded-Encrypted: i=1; AL+hErE8ShVlPgaLvE4yn+HO3y6zK7hWUwis5zgjktR6ig9i/o0Ch9CyBnLMvNtZnayqv+oOtH2kC/HcuEk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9H4RwUKlFkJ1hoy37fsUIHDHPvrOHVs8SpdBiSup2ywA6Q48vI
-	JpYv4gjQXUGndYmTlx0Lih9LyVEigI6lrqOzz9/1Iy+vdO8Cd8plgbUqRiZhjsMn3vE=
-X-Gm-Gg: AZFdTZfx3q2v7czZZdWXQSUciPKkaxGL6g5Fi2V/PYg1UnDZ5nVwUrpo4vpSzlaxhIc
-	Q4sw7xhXhzGsl0exAWmykGGjpNoWy0tNXl32tvc/A94Pz18dWbTwgi8Ti2CrNEKvBDJHglXUtGp
-	ertDgRRRdVIt2KKtxmQmv2i1cA259pUTIfpkrW97xlscoBPZnkmmAtVGQ0STxdCQ3O1+9YgczR2
-	ZwQ/Ta+JhoKkCV+WeP08Zu+rHJ0JUJAcLTJ1j9FN63QR6RhlRBsk5cXYhA3zLRfxQM7zOOhm7Ji
-	QeNi+cKI09p+FAsq+qOIecFFzuP/3iPfT7cmQOslc3QkbpXpWC+miRRuktaubiS6YjarsBJ/4QQ
-	bysOYVcus8BGZlJbcB3/1nhS+U052wqZGFgNWtJ59fv2wmqifGkapIwimgWEQiMwXvYod3WbzHi
-	FsDYO0x8Z3NCJVqxtDA0DgZC/h+OIXqLjbmPPczpkiZnYs/fvZmRhKoH/S60Upe5op2AvPnC6aN
-	Av6ef1ZwV0GoNEIfillZXRWCNkgvooAbYz8KPkWhGKoIDP8nvip0Ivjo7BTy6iURr27eTNqsDyo
-	X00xkLPQ0CG4aogmKzuWcFZADJIKInMrXX/t8M/BvSfeq8TZuyTVya/WtbobvQ==
-X-Received: by 2002:ad4:594b:0:b0:921:2465:f232 with SMTP id 6a1803df08f44-921d4e167f4mr36307106d6.17.1796312323650;
-        Thu, 03 Dec 2026 07:38:43 -0800 (PST)
-Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349eae11sm381343946d6.25.2026.12.03.07.38.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:38:43 -0800 (PST)
-From: Shan Rizvi <shan@rizvi.nu>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796315643; x=1827851643;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
+  b=V8Lxugrc3Fy00XEty3Z2wBQ+kh+Boqg62Nf1ssomAsdYlWjY4xhG9i6O
+   D8myASnZlPyTBU4hXSBVkwfAV+cWxMuEnhkP3qNchPJeiPs4e5XYELl3F
+   lbwIO299L2z9D6mPqubLu2GXRTA2OLfby+9cYhLTOAApuV1ugaIiio27T
+   Wcue+HY7NQdoNzo4VC6bVJ6u/zPOtTHqRUOkFRGLmi38DPqTo9vzdy3dV
+   FvkgVbBlULGi15A+6kQXPDdoOusDSbaLn4A+54rT/IWmqu4qmqNUXytg0
+   uVpuQUwn4mVehHzsn/7KWoDNUVoQuH1QDEhgtG2KoWrVHbTx4p5WclLQe
+   g==;
+X-CSE-ConnectionGUID: ll4mL911TP6X7XaOgqSi5w==
+X-CSE-MsgGUID: bdXxMha4TieS6ddgkQKwzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5278311"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5278311"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:34:02 -0800
+X-CSE-ConnectionGUID: mestQWR5TfSaJoq6hhRG4Q==
+X-CSE-MsgGUID: +g/MD6klRuKuoYzgSTPxRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="15600865"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:33:57 -0800
+Date: Thu, 3 Dec 2026 18:33:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
 	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chia-Lin Kao <acelan.kao@canonical.com>,
-	Shan Rizvi <shan@rizvi.nu>,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: sensor-hub: Fix report 17 interval size on Chicony 04f2:b872
-Date: Thu,  3 Dec 2026 10:38:42 -0500
-Message-ID: <20261203153842.565409-1-shan@rizvi.nu>
-X-Mailer: git-send-email 2.56.0
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Message-ID: <axGZ8ql5zlmFyzKO@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+ <axFJKXaMzzkLcdXv@ashevche-desk.local>
+ <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
+ <axFUz_LkQH-VHc8N@ashevche-desk.local>
+ <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
+ <axFf0BwAZAcU1mai@ashevche-desk.local>
+ <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+ <axF5yvztR_VnOXmO@ashevche-desk.local>
+ <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,120 +102,147 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On the Chicony HP 5MP Camera sensor hub (04f2:b872, bcdDevice 0x1020,
-HP OmniBook X Flip 16 8EA2, BIOS F.07), probing the secondary proximity
-sensor (feature report 17) via iio_info or iio-sensor-proxy stalls
-runtime PM resume for hours.
+On Thu, Dec 03, 2026 at 04:11:25PM +0100, Miguel Ojeda wrote:
+> On Thu, Dec 3, 2026 at 3:16 PM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > Please! We really need to clarify more to avoid such time-consuming
+> > discussions.
+> 
+> Sounds good, will do.
+> 
+> > Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
+> > (and even if there are 2+ of those pairs, but yes, order helps to connect).
+> >
+> > Link is broader tag. And when unreferred it's really hard to see. Even in the
+> > above citation the Link is only allowed when the issue is fixed *partially*
+> > which means to me that the commit message should probably mention that
+> > explicitly and use _referred_ Link tag.
+> 
+> Hmm... I am not sure I follow or if we are disagreeing or not here.
+> 
+> If the issue is closed, then one uses Closes. If it is partially
+> closed, then one uses Link. Either way, it follows the Reported-by and
+> thus it is clear it is about the report. It is unrelated to other Link
+> tags used by the commit message (which yes, would ideally be
+> "referred" from the text, and ideally not placed right below that kind
+> of tag).
 
-All byte offsets below include the leading report ID at byte 0. Report
-17 declares Report Interval (usage 0x030e) and Minimum Report Interval
-(usage 0x0304) as 32-bit fields for a 122-byte report. On the wire,
-GET_REPORT returns 120 bytes: a 16-bit Report Interval at bytes 6..7
-followed immediately by the 32-bit Minimum Report Interval (100 ms) at
-bytes 8..11 and the remaining fields, shifting every subsequent field
-left by two bytes (including Friendly Name and Persistent Unique ID):
+Yes, that's how it is documented now. But this is exactly the problem
+that if there are 2+ Link tags and they for some reason follow each other.
+Consider this example
 
-  parsed at declared offsets (bytes 26..57): "P AI SENSOR"
-  actual wire layout         (bytes 24..55): "HP AI SENSOR"
+  Reported-by: First Last
+  Link: blablabla
+  Link: foofoofoo
 
-Because hid-sensor-hub parses Report Interval as 32 bits, the default
-wire bytes (d0 07 64 00) decode as 6,555,600 ms instead of 2000 ms,
-causing in_proximity0_sampling_frequency to read 0.000100 and stalling
-hid-sensor-trigger's runtime PM resume in
-msleep_interruptible(poll_value * 2) for ~3.64 hours. On the write path,
-hid-sensor-hub likewise constructs a 122-byte SET_REPORT with every
-field after Report Interval shifted right by two bytes. Because this
-device exposes working ALS (report 10) and primary proximity (report 1)
-sensors, adding 04f2:b872 to hid_ignore_list would regress working
-sensors.
+Which one for which? follows doesn't mean immediately follows. I think
+the partial fix has to be a referred Link.
 
-Fix report 17's Report Size (32 -> 16) and Logical Maximum
-(0x7fffffff -> 0x0000ffff) in-place in sensor_hub_report_fixup(),
-matching the 1846-byte descriptor and the 18-byte item sequence at
-offset 1553.
+> If it is not obvious why the commit only partially closes it, then
+> sure, one can add a comment in the commit message. I am not
+> disagreeing with that (on in general with adding clarifications where
+> needed).
 
-Tested on kernel 7.2.15 with stock hid-sensor-trigger:
-in_proximity0_sampling_frequency reads 0.500000 and round-trips across
-10, 1, and 0.5 Hz; raw HIDIOCGFEATURE dumps confirm SET_REPORT updates
-bytes 6..7 without altering trailing fields; warm reads of
-in_proximity0_raw return a live value (~212 ms) without stalling
-runtime PM resume. After runtime autosuspend, a raw read can still hit
-the pre-existing 5 s completion timeout in
-sensor_hub_input_attr_get_raw_value() (returning 0), which is a
-separate issue not addressed by this patch. Primary proximity and ALS
-continue working.
+Again, it's not clear even with a single link. Because in my mind, like
+we just noticed in the discussion, even message-id like Link tag at a
+brief view is odd. I need more energy to understand why that Link tag is
+in the message.
 
-Link: https://lore.kernel.org/r/179591783777.39.15448655394533903125@rizvi.nu
-Cc: stable@vger.kernel.org
-Signed-off-by: Shan Rizvi <shan@rizvi.nu>
----
-Notes:
-- Based on hid.git for-next; runtime-tested on 7.2.15 against stock
-  hid-sensor-trigger.
-- In the linked thread, Srinivas noted he plans to send a generic
-  hid-sensor-trigger poll-interval clamp. Even with trigger-side
-  clamping, report 17 still needs this descriptor fixup so GET_REPORT
-  and SET_REPORT field offsets align.
-- Kept in-kernel in sensor_hub_report_fixup() rather than HID-BPF
-  because probing this sensor can stall runtime PM resume for hours on
-  systems without udev-hid-bpf installed.
- drivers/hid/hid-ids.h        |  1 +
- drivers/hid/hid-sensor-hub.c | 28 ++++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
+> Similarly, Suggested-by can be followed by a Link (the docs don't say
+> that, but that is my suggestion, so that we can consider those also
+> "referred").
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index f841667..a6d84a7 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -349,6 +349,7 @@
- #define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA	0xb824
- #define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA2	0xb82c
- #define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA3	0xb882
-+#define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA4	0xb872
- 
- #define USB_VENDOR_ID_CHUNGHWAT		0x2247
- #define USB_DEVICE_ID_CHUNGHWAT_MULTITOUCH	0x0001
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 2a7f247..8fdee5a 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -674,6 +674,34 @@ static const __u8 *sensor_hub_report_fixup(struct hid_device *hdev, __u8 *rdesc,
- 		rdesc[917] = rdesc[938] = rdesc[959] = 0xff;
- 	}
- 
-+	/*
-+	 * Chicony HP 5MP Camera (04f2:b872) declares report 17's Report
-+	 * Interval (usage 0x030e) as 32-bit, but firmware sends and expects
-+	 * 16 bits (119-byte feature payload instead of 121). Fix Report Size
-+	 * and Logical Maximum so report 17 matches the wire layout.
-+	 */
-+	if (hdev->vendor == USB_VENDOR_ID_CHICONY &&
-+	    hdev->product == USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA4 &&
-+	    *rsize == 1846) {
-+		static const __u8 report17_interval[] = {
-+			0x0a, 0x0e, 0x03,             /* Usage (Report Interval) */
-+			0x15, 0x00,                   /* Logical Minimum (0) */
-+			0x27, 0xff, 0xff, 0xff, 0x7f, /* Logical Maximum (0x7fffffff) */
-+			0x75, 0x20,                   /* Report Size (32) */
-+			0x95, 0x01,                   /* Report Count (1) */
-+			0x55, 0x00,                   /* Unit Exponent (0) */
-+			0xb1, 0x02,                   /* Feature (Data,Var,Abs) */
-+		};
-+
-+		if (!memcmp(&rdesc[1553], report17_interval,
-+			    sizeof(report17_interval))) {
-+			hid_info(hdev, "fixing up Chicony HP 5MP Camera report 17 interval size\n");
-+			rdesc[1561] = 0x00;
-+			rdesc[1562] = 0x00;
-+			rdesc[1564] = 0x10;
-+		}
-+	}
-+
- 	return rdesc;
- }
- 
-base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+I think it's not required, but if it has some useful information *in addition
+to* the commit message of the patch, the referred Link can be added.
+Consider this example:
+
+ message 1:
+ (From: First Last) I suggest you to use temporary variable.
+
+ patch:
+ Use temporary variable for blablabla.
+ Suggested-by: First Last
+
+In this case any Link tag is redundant in regard to the Suggested-by as it
+*does not* add anything to the commit message.
+
+> And then there are the msgid ones which are also "referred" since they
+> have a different domain for that purpose.
+
+These are the only Link tags that I consider referred by themselves.
+
+> And then there are other Links, for which, yeah, I agree one should
+> add a reference when useful (though not mandatory today, from my
+> reading of the docs).
+
+Yes, that's what I want to.
+
+> At the end of the day, this is about trying to confer information
+> without repeating ourselves too much...
+> 
+> > No, the point is to have the same (or close enough) idea to be implemented.
+> > If the suggestion was a doctored record, how can we rely on it? It has to
+> > be acknowledged. Or at least it should need an acknowledgement.
+> 
+> I don't follow what you are trying to say. The tag doesn't require
+> permission, and thus nobody should hold you accountable for someone
+> else's mistake.
+> 
+> Nobody "relies" on this tag for anything, or at least I am not
+> understanding what you meant by "rely on it". What do you think people
+> rely on it for?
+
+Imagine if the "suggested" idea was bad at the end, but there were no such
+(confirmed or acknowledged) suggestion, this will affect *my* reputation in
+case somebody put *my* name to that tag. This is an important nuance I think.
+
+> > Yes, if anybody uses *my* name for something, I really wanna check that.
+> > There were several cases when I explicitly mentioned that Suggested-by
+> > with my name was a mistake. And that's why it needs the acknowledgement.
+> >
+> > We need to clarify this in the documentation as well.
+> 
+> That would be a change to the current policy (from my reading of the
+> docs, at least, i.e. not just a clarification), which may be fine (and
+> I understand it can be frustrating if someone makes a mistake with
+> your name), but there is a cost to require permission in all cases
+> too, i.e. it is a balance.
+
+Yes, and currently it assumes that Suggested-by person should confirm
+the suggestion. Currently it works "by trust" which might be abused or
+mistaken. In lieu of the tons of emails nowadays it's really hard to
+follow all of them and filter Suggested-by (yes, there are tools that
+may help with filtering, but still needs an additional work). My point
+is that for the maintainer the unconfirmed Suggested-by should be not
+recognized as a such.
+
+> In any case, when someone adds such a tag, there is a chance to
+> correct the mistake, since one should be Cc'd, plus the maintainer
+> should also check the tags make sense when applying. But mistakes can
+> still happen, of course.
+
+Right.
+
+> Recommending a Link to follow the Suggested-by may reduce the number
+> of mistakes too, which is why I was bringing it up.
+
+I'm not objecting that, but having it just to repeat what's already written in
+the commit message is not valuable in my opinion.
+
+P.S. I'm truly don't know where you get so much time and energy for this
+discussion. Let go with documentation update rather than continue spending
+precious time on this.
+
 -- 
-2.56.0
+With Best Regards,
+Andy Shevchenko
+
+
