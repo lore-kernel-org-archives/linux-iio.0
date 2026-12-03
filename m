@@ -1,85 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286919;
-	b=qV5zNszcAJ95KR4BwOit0DY4HyJuDOVWixHZWj7yxXTkhW3C9TUaV7ldj5GRMIsUYBjV
-	 xbh8J/2zojAao+B/urTKu/CWoUb98tuk1K8nyzBjWcVEYOBFv3fxFtLv0p986nzuMRa26
-	 ZEhtCW5Ni3+yjSGntknJH+0iERYpoEXQqBJoOHwwPEhMPXy9DLW5R7QwtAE5rToVYhmQL
-	 pM4ImrgSWfEPgLoXdNzao94em5vczFAt6F3PLDToFttPa3nO83XFbb9c6gF5zs/oG5AiZ
-	 kww7TImyxHEmN60CJQ4kBDqP9AcCudnB+p90bVbsxlPKYiwM8+beeLVAujp9Hn6Vxmw==
+	t=1796288209;
+	b=r9XX5DrycNwUo7NCKbVKNYp88H6UcHhcoVRpoUYaaAhkaDtSs9mavlrtHjEyixIe8F+p
+	 Yb0wjKoBcsbFL9SoWdkuWie5zZIhKgLd4yABJUfXQWE5YyhgR3tfWyuGIa+zfpzvEognW
+	 ab+kTtoRLNI5iIvx3P8TPdhYoEw9LbiEFBnicGzB52jqO2UV+Oqv4Cwn1nGxXuOpm+Z5p
+	 wicX5MsgwHbET7LH3ddRK4s/5uAuWfoIe8yORDoeaDNVB/idh7Tjui/oNvjXkTk+ySNRM
+	 T0SUfzv9JSCHhPFzY09WAwPSHMEuJhqIG8aKxfh2OHXI6oBu/0bxov9Za/yhIXj8oFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286919;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288209;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SJlQzwR9HxfJ3iQEKNIVVLhmBODiPg4+zn1i+Fgr+gk=;
-	b=5bwCEXWvbC3UhtZwvlfAjrb978Rm4dco1CEkggJSDLOYBUm2PYUNyRl6oHmmgTz+S7dV
-	 TujdZ2asyL54TOG5JbeaY+7c/NsXw9K5RWqU/ZnS6K11YuFaL0KIzNo6yzkKOMLZID2W5
-	 YnbtAcqylR48SZEde/bSV5viuVltcggcfzy3KbY3p0B0fHABjJasuEElXEuD+I5lppXGz
-	 aTxgH6uyRJL8xSMlvg8QwDWmmEe1HvEpkVj8i9vWpjVRgQTEsnRj8nyacFMgfByGgJ8Wv
-	 tIHigdDSzpBRq97NbF+wOT7QjDUrK9MKzn9Dqyw4yVrjPJ+IYxDN2dvPto0uCFwYMYw==
+	bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
+	b=KVkH6gHoLUjTsidTbSYWF9SSJQnso/U7pggmcYGSz+iIq+lfZMe4Bb7ii0F2Sb1I9Uul
+	 GYUEp4AfXaGVjAd3VHrJd+km4Itka0eC6vYLw2LXphf1WU47BLz+3YpTEdj/EiJ9Ef9vk
+	 YCNnzzFit0oQ3sj0RqxorxT3m4pEMjeBghyuDdR7ZAXjefX8V8QkaD/ndITx9g9tP9JBC
+	 jSpppHyUxKQA+fvDep4Q4CgRoZTaoz0GFYISXQaITnK1izQ5ksiDA+Z8IbYvo9Oos7jDJ
+	 NKILNPqYBjRXcc6rqqAtc3x6qtdlG4nm6ZyDSRCy2ayePtskE1C/WeTgN/UgLMdKbqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Jy7eE+8V;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=egEqH26N;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF6F606A32F;
-	Thu,  3 Dec 2026 08:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AF6F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B700606A32C
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 08:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B700606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Jy7eE+8V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796286918; x=1827822918;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=l5JeKaNtUnWaQMDjzHzAXXzuMDHPP4OpXVNNScMBJZ0=;
-  b=Jy7eE+8VOLBdsdxx7dYZxYR9PzdIuAW/zhYQDe9lpwPuQW2+L/UThfFc
-   0Rb9fbHfi5cP0/m9uIpz2avQPCEzRCmPAkpTKY7DO9J2OV1v0izjY5Iik
-   PkTQI9adYgEwKJdCzZwCOvRHafBzbvl2gOVAkxWawvVSjjYPERPU/Ewij
-   /x5nP+juxkG5SPofIuETs4i4d3XDP8tntUzqwX2essSgJSPjzY2AMEo31
-   dwPBHD7Ip+m0x1GO2SXzWLi1iXzWpE/WxcF8q+sMDMVID0Yp9o1aYwvvt
-   O2avVROt+OD1bz4kvRhKxKhWFo4GtC04wjNyX/hRvKISzy2+D1LQnVd7i
-   Q==;
-X-CSE-ConnectionGUID: dHwpTSCtT4ibNuq7OzEC0w==
-X-CSE-MsgGUID: vviMlTeuQzy4R1ph0dJQew==
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="asc'?scan'208";a="78288305"
-X-Amp-Result: UNKNOWN
-X-Amp-Original-Verdict: FILE UNKNOWN
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:35:17 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 01:35:16 -0700
-Received: from wendy (10.10.85.11) by chn-vm-ex04.mchp-main.com (10.10.85.152)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 3 Dec 2026 01:35:14 -0700
-Date: Thu, 3 Dec 2026 08:35:07 +0000
-From: Conor Dooley <conor.dooley@microchip.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-CC: Conor Dooley <conor@kernel.org>, Matti Vaittinen
-	<matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
-	<matti.vaittinen@linux.dev>, Jonathan Cameron <jic23@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?iso-8859-1?Q?S=E1?=
-	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, <linux-iio@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-Message-ID: <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
- <20261202-stingy-hungry-8fe162c0d9d4@spud>
- <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=egEqH26N
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so92214325e9.0
+        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 00:56:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796288206; x=1796893006; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
+        b=egEqH26NSsb2DW/m8H4quhtn3r4/l7l3m1cGyfJ3bCdk1Lq1HSYRm80rPaJkfRwXm9
+         VPkDHR0wtM/rfR3BRBu3W48rdgD8vasPkj7KyFvHSACIIjjD7W169QpgBKdtb+quoNLl
+         GFVnpJq2mn073utXeYYl8JSef+DroZBBQMEklQRWHIaGkOfObx6qJkHhqYObcajCv5Kk
+         pl5xsxq4+eORh6DLOfbUROIJJXPJaF2uDR781ADcHgBAzkCEzEi8fTbRgaNkEND8rvQu
+         a71aW+KX/TWI/4dXR167XcZQrYmkrhY07UW6BZGa57ZiIEiHL7qX7XxQxCWuewzFucoM
+         wrZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796288206; x=1796893006;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
+        b=Pe4+tGuDKMHZQg49n25Hf7K5EjB3GZ+JMwxdnExqCpY0VV9q9glry91wYjb0wdbaDT
+         4plBUFB+6UK3Z4w1qm18H3tHKEMoAz8h5Jg6F/BIbdjq85W00EtFce8MZXos7G6jxu7i
+         BWCOgf0G64C8Xqhhbsb2rKDlgLU+OzY03LxaDwKVXkuOwqJFjZ6g34iMpEs5ncG6gMf7
+         qgj7HprYvfMA4whqY5QNeaelnl8wMABfd/RKKuJt9sdyz5l8DmF/YklnJvjSxs65IP8U
+         Ad+akbZPmoiVwX7HNoeIBca0qg3ns8oaobsRlqqdfrQlqHJHOrr6hd3lo6dkhGuKZgBp
+         JuVQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3oQQyBmoEE9oSoFLfTAzrnU3eaW0hzLFlWDfRJkqApzS/zynWHA5PRBoQfwAFHWoMivlry6pT4+E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kunQA7lLELbBI2kr6ZUJQ+QT5AO1OVu0Jg8wLBfvk2EQpObBy
+	rHujc4iIaLBgee3a47OYq16Gb5RcgSgOx+eTwIvZJ4J6GIiIWLDGy5D13EKS2A+G8sQ=
+X-Gm-Gg: AZFdTZfaSqTbsHHn2SOZhW3vefy9yJJ++brI6LLszF34dXwA5kx2E7RVof+rpbIOqBm
+	OvLmiugrExDVzZQUukgjKl//BbnkMqsGAMeYVzqK4fxiUUbvepqBwis8C12tSVZZt952evl8/bo
+	ZvRYTAXPkqAhIiDIiKyMxmZiXv2A9PUbfAlh6W2Yo0I9+pQxn3wAGXLa6TbuqHK6X5NjNw5mz13
+	OyteVxObU1FtRso3yoVhntfNB8PCdt6eBFvvlnPXVrW6jT8sks0uGqE7Akzsh/cNpYOM8qqaGi5
+	ueUtvmvWG0PKpEVASd/wk7XOI9Qo4ON3b79Xd3JAx8Xz8kZgNg3QYwsteLom2nMp7r26xRbdiGZ
+	a83OXs7YxU5vVhPG0MFGQ2jl1TMIbhbIAJck3UDtnpyzqIQ2ZYEyqC+gLLlYrsipvGLmIbBlDOI
+	+/VCBiuJbR+EACq20yrKir4MFkNZNo/pREvPrgKMCwHKw+b4pmQSHgwi7sWRrVG7/u2K5E2IoMb
+	QRnOUGCiCXOFwlEz9wC3SS4E8vo5rRPKUbqUKHsmZqMDCbrV07Uh/0zFZji9aGMyHzjapktOmez
+	KVDay+iuSIIVOys6SkWzv70SQJrXcfQlekrs8LlB1ceASunxXA1LhLuixrsxxuNnszMqtL2eaPH
+	bZaia0/hSXZNRrA==
+X-Received: by 2002:a05:600c:6749:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bb8880f283mr839601195e9.19.1796288206456;
+        Thu, 03 Dec 2026 00:56:46 -0800 (PST)
+Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00792dasm59280595e9.5.2026.12.03.00.56.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:56:45 -0800 (PST)
+Date: Thu, 3 Dec 2026 09:56:44 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org, 
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org, 
+	joshua.crofts1@gmail.com, maxwell@maxwelld.cc, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com, 
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <axEt2HAgqaBG5SC-@monoceros>
+References: <cover.1796211342.git.akhilesh.patil@linux.dev>
+ <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -89,197 +102,161 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="KLIXH4oRjYzeT4ws"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="pvekt5agzvkr43nj"
 Content-Disposition: inline
-In-Reply-To: <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
 
---KLIXH4oRjYzeT4ws
-Content-Type: text/plain; charset=us-ascii
+
+--pvekt5agzvkr43nj
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+MIME-Version: 1.0
 
-On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
-> On 02/12/2026 20:05, Conor Dooley wrote:
-> > On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
-> > > From: Matti Vaittinen <mazziesaccount@gmail.com>
-> > >=20
-> > > The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
-> > > difference is the amount of bits in the DAC word, BD7970x having 8-bit
-> > > DAC and BD7971x having 10-bit DAC.
-> >=20
-> >  From the driver there's more differences than this, and that's what
-> > justifies the devices not being comatible with one another.
->=20
-> Thanks for the review (once again) Conor!
->=20
-> I think the compatibility breaking changes are actually resulting from the
-> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
-> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command w=
-as
-> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
-> word we have on BD7971x family, required SPI protocol to be changed.
-> Furthermore, the size of the DAC-word needs any ways to be visible to the
-> users so they can use the full range. Hence, the DAC-word change from 8-b=
-it
-> to 10-bit really broke the compatibility.
->=20
-> But yes, from the driver side the changes look following: The SPI command
-> was moved to the first 4 bits of the transfer, DAC word was increased to
-> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
-> now required to be zero.
->=20
-> I can mention above to clarify things if you feel it is important, but th=
-is
-> really was required (well, DAC word shifting and zeroing the last 2 bits =
-was
-> not) because the DAC size changed. Hence, from hardware description point=
- of
-> view, the DAC change was the big thing.
+Hello,
 
-I believe you that the lack of fallbacks is a requirement, don't worry
-about that. I think we've crossed wires though - the 8/10-bit thing is
-already explained and it wasn't that I was looking for a note on. It's
-the lack of compatibility between all of the new devices that you're
-adding in this patch I was talking about.
-I presume the answer is going to be channel count/capability related.
+On Wed, Dec 02, 2026 at 12:25:22PM +0000, Akhilesh Patil wrote:
+> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> Use serdev interface to communicate with sensor over UART.
+> Implement read co2, get software revision, get instrument number
+> commands.
+>=20
+> Tested on TI am62x sk board on UART5 with 1200 baud rate.
+>=20
+> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+> ---
+>  MAINTAINERS                   |   7 +
+>  drivers/iio/chemical/Kconfig  |  10 +
+>  drivers/iio/chemical/Makefile |   3 +
+>  drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
+>  4 files changed, 409 insertions(+)
+>  create mode 100644 drivers/iio/chemical/acd10.c
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e8f06145fb54..a5d70cd11dda 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3743,6 +3743,13 @@ S:	Supported
+>  W:	http://www.akm.com/
+>  F:	drivers/iio/magnetometer/ak8974.c
+> =20
+> +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+> +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> +L:	linux-iio@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> +F:	drivers/iio/chemical/acd10.c
+> +
+>  AOSONG AGS02MA TVOC SENSOR DRIVER
+>  M:	Anshul Dalal <anshulusr@gmail.com>
+>  L:	linux-iio@vger.kernel.org
+> diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
+> index b22afa1f6d59..2bbf49135997 100644
+> --- a/drivers/iio/chemical/Kconfig
+> +++ b/drivers/iio/chemical/Kconfig
+> @@ -5,6 +5,16 @@
+> =20
+>  menu "Chemical Sensors"
+> =20
+> +config ACD10
+> +	tristate "Aosong ACD10 CO2 gas sensor"
+> +	depends on SERIAL_DEV_BUS
+> +	help
+> +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
+> +	  sensor driver.
+> +
+> +	  To compile this ACD10 driver as a loadable kernel module,
+> +	  choose M here: the module will be called acd10
+> +
+>  config AOSONG_AGS02MA
+>  	tristate "Aosong AGS02MA TVOC sensor driver"
+>  	depends on I2C
+> diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
+> index 2287a00a6b75..2187f596728c 100644
+> --- a/drivers/iio/chemical/Makefile
+> +++ b/drivers/iio/chemical/Makefile
+> @@ -3,7 +3,10 @@
+>  # Makefile for IIO chemical sensors
+>  #
+> =20
+> +CONTEXT_ANALYSIS_acd10.o :=3D y
+> +
+>  # When adding new entries keep the list in alphabetical order
+> +obj-$(CONFIG_ACD10)	+=3D acd10.o
+>  obj-$(CONFIG_AOSONG_AGS02MA)	+=3D ags02ma.o
+>  obj-$(CONFIG_ATLAS_PH_SENSOR)	+=3D atlas-sensor.o
+>  obj-$(CONFIG_ATLAS_EZO_SENSOR)	+=3D atlas-ezo-sensor.o
+> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+> new file mode 100644
+> index 000000000000..a77dde636ea7
+> --- /dev/null
+> +++ b/drivers/iio/chemical/acd10.c
+> @@ -0,0 +1,389 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * ACD10 CO2 gas sensor driver
+> + *
+> + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
+> + *
+> + * Datasheet:
+> + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
+> + *
+> + * TODO additional features:
+> + *	1) single-point calibration feature.
+> + *	2) Sensor preheat wait feature.
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/completion.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/errno.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/iio/sysfs.h>
+> +#include <linux/iio/types.h>
+> +#include <linux/jiffies.h>
+> +#include <linux/mod_devicetable.h>
 
-Cheers,
-Conor.
+In his review of v1
+(https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/)
+Jonathan wrote about <linux/mod_devicetable.h>:
 
->=20
-> > Please note
-> > that here.
-> > With an explanation,
-> > Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> >=20
-> > pw-bot: changes-requested
-> >=20
-> > Thanks,
-> > Conor.
-> > >=20
-> > > Support BD7971x by adding compatibles:
-> > >   - rohm,bd79710
-> > >   - rohm,bd79711
-> > >   - rohm,bd79712
-> > >   - rohm,bd79713
-> > >=20
-> > > Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> > > ---
-> > >   .../bindings/iio/dac/rohm,bd79703.yaml        | 34 +++++++++++++---=
----
-> > >   1 file changed, 23 insertions(+), 11 deletions(-)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.y=
-aml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> > > index 1ec44e62f50b..4a37c7c39789 100644
-> > > --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> > > +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> > > @@ -5,18 +5,24 @@
-> > >   $id: http://devicetree.org/schemas/iio/dac/rohm,bd79703.yaml#
-> > >   $schema: http://devicetree.org/meta-schemas/core.yaml#
-> > > -title: ROHM BD79700, BD79701, BD79702 and BD79703 DACs
-> > > +title: ROHM BD7970x, and BD7971x DACs
-> > >   maintainers:
-> > >     - Matti Vaittinen <mazziesaccount@gmail.com>
-> > >   description: |
-> > > -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channel=
-s,
-> > > -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
-> > > -  Datasheets for BD79702 and BD79703 can be found from
-> > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_conv=
-erter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
-> > > -  and for the BD79700 and the BD79701 from
-> > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_conv=
-erter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
-> > > +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DAC=
-s. The
-> > > +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and=
- BD797x3
-> > > +  has 6 channels.
-> > > +  Datasheets:
-> > > +   - BD79702 and BD79703
-> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
-onverter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
-> > > +   - BD79700 and BD79701
-> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
-onverter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
-> > > +   - BD79710 and BD79711
-> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
-onverter/dac/bd7971xfvm-lb-e.pdf
-> > > +   - BD79712 and BD79713
-> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
-onverter/dac/bd7971xfv-lb-e.pdf
-> > >   properties:
-> > >     compatible:
-> > > @@ -25,6 +31,10 @@ properties:
-> > >         - rohm,bd79701
-> > >         - rohm,bd79702
-> > >         - rohm,bd79703
-> > > +      - rohm,bd79710
-> > > +      - rohm,bd79711
-> > > +      - rohm,bd79712
-> > > +      - rohm,bd79713
-> > >     reg:
-> > >       maxItems: 1
-> > > @@ -35,14 +45,14 @@ properties:
-> > >     vfs-supply:
-> > >       description:
-> > >         The regulator to use as a full scale voltage for outputs AO1 =
-and AO2
-> > > -      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The volt=
-age
-> > > -      should be between 2.7V .. VCC. Not present on BD79700 and BD79=
-701.
-> > > +      on BD797x2, and for AO1, AO2, and AO3 on the BD797x3. The volt=
-age
-> > > +      should be between 2.7V .. VCC. Not present on BD797x0 and BD79=
-7x1.
-> > >     vcc-supply:
-> > >       description:
-> > >         The regulator supplying the operating voltage. Should be betw=
-een
-> > > -      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD7970=
-0 and
-> > > -      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on =
-BD79703.
-> > > +      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD797x=
-0 and
-> > > +      BD797x1, for AO3 and AO4 on BD797x2, and AO4, AO5, and AO6 on =
-BD797x3.
-> > >   required:
-> > >     - compatible
-> > > @@ -57,6 +67,8 @@ if:
-> > >           enum:
-> > >             - rohm,bd79702
-> > >             - rohm,bd79703
-> > > +          - rohm,bd79712
-> > > +          - rohm,bd79713
-> > >   then:
-> > >     required:
-> > >       - vfs-supply
-> > > --=20
-> > > 2.56.1
-> > >=20
-> >=20
->=20
->=20
-> --=20
-> Matti Vaittinen
-> Linux kernel developer at ROHM Semiconductor
-> Oulu Finland
->=20
-> ~~ When things go utterly wrong vim users can always type :help! ~~
+	Not needed any more unless something is wrong in the serdev
+	header. These are now assumed to always come from the bus header.
 
---KLIXH4oRjYzeT4ws
+With "These" refering to *_device_id=20
+I confirm that <linux/serdev.h> indeed provides of_device_id (which is
+the only one used in your driver). As I'm working on removing that
+header, please drop it.
+
+> +static const struct of_device_id acd10_of_match_table[] =3D {
+> +	{ .compatible =3D "aosong,acd10", },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, acd10_of_match_table);
+
+Please also drop the , just before the closing }.
+
+Best regards
+Uwe
+
+--pvekt5agzvkr43nj
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxEpqwAKCRB4tDGHoIJi
-0seqAQCOQKwJumU2DZT6vMaIbEMS4Il9jXTLL42iQsgeOVPKwgEA9mKeDm99RTHL
-W2rxdTrSUfiW44gEn63PJva6OCgnLgo=
-=RngT
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRLskACgkQj4D7WH0S
+/k65nAgArgO5JF/L/facEGp2ca3ovI/q2lyzvE5TrcbHH2snWz/wveijmy+sN/oN
+0WahR3+Vog1zVESOlkgm8EoqQcPc69exXrQ561V6YwJFo8WJ4moZVSHbyi6fhoS9
+oOtRtadMgCUajhaftKwRJsGh4E1xAVNGECP2QBSQRj4A0FijsDFRLHOCKew9fSDe
+4CctUiqMoAVhaQLvuSOLNT50n07F2rB5FSP/oqQ5Urtx3do8ok7eVsMjhXhi+xEr
+VubcYAyWSpQp9Q/46CaTNEMTyly7E8k5VIjacPz6YguFJrn8j5nkSXL8bqqBZHuO
+WeelYCsWVAwdpFpnwSxwDAiioXiFqw==
+=a+gZ
 -----END PGP SIGNATURE-----
 
---KLIXH4oRjYzeT4ws--
+--pvekt5agzvkr43nj--
