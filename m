@@ -1,82 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317833;
-	b=Zbj/nDYXArz+3huyekG8Xm9Vd2yJj8h0gY0Tyd4y5yvdfTsZ9lsQ1SvJCBkGqd/00iys
-	 dlTitU/sT40M5ZdH9VBJdbrj87gye0goy01nNyLtVAGeogevxVk4xZKUUwJRc0bQQ+Ef4
-	 WnziV02tFEY9dBNbLCAtwqTmABUzenCFjgSbSomxd7/PMQxZ9ocpc0zo35u6YHhDNSVKC
-	 RsLidw/fzn7ue0ut6HxqSdH3yLRF1uCFwZn9Rl1qZqdVW88smc/OM3TIKBGZH8dF3RC3s
-	 5I8yewTyD/j///6dgJVOWW+AtYVp7WNf9SGTrTRHGoPQD6Rr6oL38G7kf3DMa/81Xjg==
+	t=1796317922;
+	b=YNddLrACn2m86JkSq0YGQtsWLwi+3r2Knr66b7HHezPFnmu7zg0ehCaM1pi31gNxFZ8W
+	 hUxEipb/MQ+KOFSB6EaioQdx6Uq6KwipqdSGXUd8B4vP7Os68uKUU/jmTSB+rWv7qxYup
+	 702zRKzniOsWhBf7Prare3PHurJ9yWhR2/UbHUTRJIe3DnlkqC4GDlGWVAYDzlYBJeARN
+	 l4k3PsyeR4tV/6NNKqR2J52ziTbP7IGg16M6pNUfsemvb2BAU8hjKckDEFI0EypXCYREz
+	 8Wf1KEXnhj78/w/MK25KTqDwvReupI/WUdc4U5gJKspN+n91pILQag/KDoP6Alk6hew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317922;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=1ybTgb31tIAqMaYhIGvaDKEdnsCAw6qWjKKnHEMluMk=;
-	b=iHqdr/i6d5dWtTnJxPxjE9nBmnmQvDHYqxTgJrB5vND8p/eVlG0cSTzHRCPsglU5ZNMn
-	 N6pqy46negFZjtSU4EXqnBPOBYm0ZW8OInIiHtIPypk4v904amNxdRkwVpb8lW3EybAFV
-	 U0Snq+hICQwndjBF8WifKIUUVp3rxWkxTo4cSElWJGu2ZnygKygfG9C2cuE6LeEJvjhzg
-	 MJ6JmqKIUZpcciyWe2EI4qe08Lq7Kk0pcexIpsVb1cpQwGG+JRCN9oFY+UFnvurJwaMy2
-	 HrDqFNL/HRLwGtvoxxx3HA4tBA8GWOS2h/SR+uH1Z8iOsrxRbbLDtHEaK2dVfxF0M6A==
+	bh=DgJUMgKgncRylWUkrVxqwJDgUJv8liG5he9Y2e5S3wY=;
+	b=zMe7PAkf9Zmm40G4fPWeeO+HL2ArmWWvC4VOQQTyvN+TXw2SYr+h8kJ74/9vy6nORdUq
+	 8tg7EoN2onho0IMPBLr/HCpiPJInHNFPHGuCDnN4M0ipPZGWoOwhjkrPTweZfw1ZE4hab
+	 e3DNflmVCCmQi/ttx6cb88BCysOOWTD400NdHegH2H8ome+qc3W1jnKKGWLRBmPJRN/hc
+	 NtK5umhbg/7VdPI2+JUWDc8Yb8/3YwQVcHhIB2rcYh3KQmB0jY5kGPkhzJIQZwoKFQRhX
+	 MYJMfep77v3OBFwFC6eDbNz6YAaENjTzfYCo9gZIlxQZu/bYyuank6FdreebMSVk49A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l22yf9Ml;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FBVUI6AP;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B50606A322;
-	Thu,  3 Dec 2026 17:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B50606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0C5606A339;
+	Thu,  3 Dec 2026 17:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0C5606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l22yf9Ml
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FBVUI6AP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796317832; x=1827853832;
+  t=1796317922; x=1827853922;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=1ybTgb31tIAqMaYhIGvaDKEdnsCAw6qWjKKnHEMluMk=;
-  b=l22yf9MlQrsmiLCo4hpBpyMfsL55MkfYbEmwOJCXVH7S7xoLXchSB9Kf
-   x4nGrlQPi+kX3jmxVatfn58374asAywJohmLnUURKsZMRqmPBJTnIJtBa
-   xh1GQj/NsBZGuYfc7ffyi8TKBDnYgvaNUl+vpxiYhxksebAwzsBLTg1LD
-   l2IkAfBrzieURebT0alI4gY86t1hJhrITyEFTPBYpV6XF2t7RsdzuHgCs
-   xdeL6Q25HEOvS2a8gm1n9clkp8whe05v2h4YaaaCmZGzxCOByHKvuXxyl
-   YW2SPgY/XWOwfmN6xTQ0nwgXhemSB0IbvbNppwqy1oYNVUrUj3cWuhh68
-   Q==;
-X-CSE-ConnectionGUID: Q/Ge8BZ2TRmeSQNJ9hPDgg==
-X-CSE-MsgGUID: 33yqF3gLQHWrcHiPx7tIHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5260344"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5260344"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:10:32 -0800
-X-CSE-ConnectionGUID: tWXmJLuSRw6BRcn0AFL7rg==
-X-CSE-MsgGUID: 9r8vlys9TJSLldomGAohpA==
+  bh=DgJUMgKgncRylWUkrVxqwJDgUJv8liG5he9Y2e5S3wY=;
+  b=FBVUI6AP+yxbktWmBrn9CxHE4Qx87ZvkkG2LkSdhbSiKq8hrx7wLPJtg
+   9iqIwr0QnOgtCoQFAnAo/EbVYa2MPULWymgDlNFLo9QJe98WUodCnG03j
+   TmismqMwsffcyMfr8erAQytVdXh0ohLZ8DqSlV6B+OygfFqLh6hdy4nKg
+   EMmDTfmy5zOPNqIvoxNmwtnpO/AyamfF8lbDxCW/89Ro4KSwYDUdliOjq
+   gNreKaBOhcmvdE/qiq+8ddYKDpkXp0lD7MqgxeCei+b3vZVX0c4jL+14s
+   +5jsD3ojNO4w63dnNeuSxeB7xoecs/ri7/2Agt+ZBtAVLcqoDWqJOkuxU
+   g==;
+X-CSE-ConnectionGUID: d9EZrjPxQ/eps9RSMmBumw==
+X-CSE-MsgGUID: RrYmw6nqQa6waQnx1WcaBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5167839"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5167839"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:12:02 -0800
+X-CSE-ConnectionGUID: 1OWng5RhRuWvxt0EDljcWg==
+X-CSE-MsgGUID: YS+aMt40QHK1fh/yP2MdJg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13720721"
+   d="scan'208";a="13933571"
 Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:10:28 -0800
-Date: Thu, 3 Dec 2026 19:10:26 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:11:57 -0800
+Date: Thu, 3 Dec 2026 19:11:55 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/4] iio: dac: rohm-bd79703: Avoid copying chip-data
-Message-ID: <axGigi8EJnpqV17D@ashevche-desk.local>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <e6f29d1688fb1c567fa0d05533698095ecd8df2b.1796049052.git.mazziesaccount@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 06/18] iio: adc: ad4170-4: Fix voltage bias programming
+Message-ID: <axGi22eXuI1Trf7d@ashevche-desk.local>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-6-18578ab50524@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,29 +92,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e6f29d1688fb1c567fa0d05533698095ecd8df2b.1796049052.git.mazziesaccount@gmail.com>
+In-Reply-To: <20261203-ad419x-release-v1-6-18578ab50524@analog.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 02, 2026 at 03:39:08PM +0200, Matti Vaittinen wrote:
+On Thu, Dec 03, 2026 at 04:19:46PM +0100, Janani Sunil wrote:
+> The adi,vbias-pins are recorded in pins_fn[] when parsing the firmware,
+> but V_BIAS is only written while setting up a thermocouple with
+> excitation properties. The bias is therefore never applied for other
+> channels, each thermocouple write replaces the whole register so a
+> later channel clears the bias of an earlier one, and a write failure is
+> logged and then discarded.
 > 
-> The bd79703 driver data has been divided into a static, chip specific
-> data, and to an instance specific data, which can be modified at run-time.
-> 
-> At the moment, only the instance-specific data is usable after probe,
-> and only chip-type dependent constant 'num_vfs_chan', is copied to
-> instance-specific struct.
-> 
-> Upcoming support for bd7971x family of chips will introduce a need to
-> use a few more chip-specific static values at runtime. Copying them to
-> dynamic private data struct would get wasteful.
-> 
-> Save some bytes and minimize data copying by storing a pointer to the
-> constant, chip-type specific data, instead of copying all the values into
-> the instance specific data.
+> Program V_BIAS once with all the listed pins after parsing them, and
+> fail probe if the write fails.
 
-Despite our discussion about SI unit suffices, this looks good.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+...
+
+> -	unsigned int num_exc_pins, reg_val;
+> +	unsigned int num_exc_pins;
+>  	struct device *dev = &st->spi->dev;
+>  	u32 pins[2], exc_pins[4], exc_curs[4];
+>  	bool ac_excited;
+
+Preserve reversed xmas tree order.
+
+...
+
+>  	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
+>  	struct ad4170_state *st = iio_priv(indio_dev);
+>  	struct device *dev = &st->spi->dev;
+> -	unsigned int num_vbias_pins;
+> +	unsigned int num_vbias_pins, vbias_mask = 0;
+>  	int reg_data, ret;
+>  	u32 int_pin_sel;
+>  	unsigned int i;
+
+Ditto.
 
 -- 
 With Best Regards,
