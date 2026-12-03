@@ -1,65 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315768;
-	b=Mbd0JYAXPGKKgN8cV/ZMcw2tnn3KI1d+9r7VUWxuYi1ll8pHoYvfkbrNxlXstAuKudi4
-	 vJc/UB+xn6VhaGf9qF06KM+FXlESth0xcpnsr7QWCybfs5yDHFjmH6PfocxBem/ma9FSn
-	 VEvo+3SDz53dz359aVIS5Ne5yGjIg7VvySm8Wc+xNHT82novGG2wm16BF2XqZCBs+be3j
-	 oZkTUfhjfIoTOMS66VZdVWhBBALk1p9omybOSQnMGA5yw4hc24QNZ6hUbYkelFdG8SMfx
-	 8yuABFvCSEPauRxajVZ+z2o+ocN0MI+ZU1Hs2B32s4mZrRhzsLWt4Pcci4SiceEuORw==
+	t=1796315922;
+	b=vR2sexR+5gk/WlUThWqfFTdxhtXIZg+1tbmx5lRU7203FJgwJs60rTVLxXbufcFass7D
+	 6H6AsGRvJNEasLGcj0MPYjOhekqyNyK8ahDhG9kqPa7EAw5g55qnpwDL63YM1iMvrR2WV
+	 mc4QUl73G2Jezr5Z3iKxp28kI1EU/I2d8MnOoc2u3IskrKk6sBS21+Pky30WKQ6Byhi8/
+	 s0ajsUxFmxN1Prq+WyYSDHZCTBw8fNnKXXoQVR4QsfkHWDOxAd9N4POKZaJONWUVB/9s4
+	 P11rT2OdRTyl25/lP6tjE4lJG0gUrD1UWQAL2DFM+GWNYNpfxC9cNN3osqeJX/+3oFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315768;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w1yEQ6c0xKxLFHx9WeUFhfwW+ceyRBSR7FYkVLuulfM=;
-	b=ElurSzwB4B+YM49IB4Qo/riV5nsSSXzYckMk2i5bdNFVAmP4ZyXvtm8tPMeaDoIzy8c/
-	 OZrG7TW7BMyuHGh7mJ/5u2PAl/Sz+RUsqmzuiHtNJmOqJs1pmDAzhDnVVDCqBCNwEP+vM
-	 AkU9mzq76ZpjUMSaXMVVeAPEYhHx+aKFr85S2LzeP9j9ODv8zwPeVAs5YQY/xTtvEEtgK
-	 Vs2hAEqzqv666TDl0hPK7tjKFxLZ1/9szqTXCr8q2oZRd8oGGK/yNlNmRbV0cMmP0KBGE
-	 6ckMImy5aNRuRhadeGS9DGV90MKdukdm12yNGjgs9MoNR4qiiyP6mlZ3rujgm9ZZj1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315922;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=Z+icxkq3k+x/TQQ4RscSKW0gqaz+iQJjBjOE0b5UlrU=;
+	b=m5vw+PPURGWHuutnjcg813F+HivQFK76NRp4H153do2bf4wvpWJ+9xFQ3ozyJiMsXN4H
+	 hhaDTZEli41o8T+9317fL4L8KMnFeutFGSeASX/pfAhD4T9LFsioesyLMJZ5R2hPgP6HC
+	 MV3zefBNY+d5kuAzLUHP0QpT+SmpqoVLRlYrnlbD7oI9EIQyvV1YFzW4UPxVFISm3vGt6
+	 rBmFVVjepzxvctLqdCMgn9qViusyxLkNedz7/nm5v+URGrIgPhA4Xbgp14tCoZ+8JKS3L
+	 ojbkuW/p26W9QdtDtK3ryQVhYVq+7SUXKuzyNq329sSdom806TpG+qPSAZPt0M1BImw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIysczoe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b8JUxWgX;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CF606A322;
-	Thu,  3 Dec 2026 16:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFB6606A322;
+	Thu,  3 Dec 2026 16:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCFB6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIysczoe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555CB1F00898;
-	Thu,  3 Dec 2026 16:36:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796315768;
-	bh=w1yEQ6c0xKxLFHx9WeUFhfwW+ceyRBSR7FYkVLuulfM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aIysczoebIuoAHbj/Tr2B32wjpUeOezepbXfVTTfFtazfLYb6kgJFDuqAyews8biv
-	 6ZqtlL355a+zamSXduXKEhtXgiQRKZCe8ma+4OpcRJS1FYNtFuC4mYi4t6vzptHvp7
-	 bClexOsuqpi4nIoMjG9yq9Grpd7kzm9RRD1hj8XcrUmdM4Sl3nbVyi1XqGtGwUw6S3
-	 W5wB8ntZ4jpiqtf2zwRSUno+DWuOwQaT6s3ZV3iVli0JD01EE/dRkfxxcgJVuqOd8d
-	 lfCH1dMH46voBkkGy6jzYaHnjYtWu4c/Ywq6fugdCPc9hkrBRjOJ0/s5EUJxcQdzmR
-	 6RA1yryzDoXgA==
-Date: Thu, 3 Dec 2026 16:36:03 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Conor Dooley <conor.dooley@microchip.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b8JUxWgX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796315922; x=1827851922;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Z+icxkq3k+x/TQQ4RscSKW0gqaz+iQJjBjOE0b5UlrU=;
+  b=b8JUxWgXevLpPmOzaIYHOFkg+le7Ao+tpYTo0AjY8yJWNQFZKw0upPTL
+   PPgh1gnkNIlIrxu6K057dvrx2NsfiOfDo7vgsnkr6naa2BlFBbiphU+Mw
+   L8sGO5giabST+Hp41PcVtSJCFsjvSC32U5a03ri5kdu4Uljl40IOB5LMR
+   dKiSeGpzqLIVX4mePTSUAwykHL71cIwo62O0tLkDaeQKO1k6/HaROjo0m
+   /KsFSeRA4bfki+xrGX2KNxDjhhUY6PLAwHzlDoRVv9hEZia9oOGZfFkci
+   pBNoWPcMBx0TlZ7cbGorAPgegnbiGZRJkC3eWvJRM5ta0qHkIxTLoCP5G
+   Q==;
+X-CSE-ConnectionGUID: 6KGeKYDdQ3+axtLyjYoDNg==
+X-CSE-MsgGUID: F7WTALT6QxSbWzmoblOc3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5199301"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5199301"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:37:40 -0800
+X-CSE-ConnectionGUID: QHInxb8UTkyS/5QXR2eMSQ==
+X-CSE-MsgGUID: ymk5Ra6DQtmcaSJHVqE7Vw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13926009"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:37:37 -0800
+Date: Thu, 3 Dec 2026 18:37:34 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-Message-ID: <20261203-nephew-sliceable-d4971671b194@spud>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
- <20261202-stingy-hungry-8fe162c0d9d4@spud>
- <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
- <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
- <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 06/11] iio: adc: ad7793: use
+ spi_get_device_match_data()
+Message-ID: <axGazhTj9v0QZTgo@ashevche-desk.local>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-6-0fd64abe73f4@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -69,114 +87,42 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5kjOmb/FjSOvks5c"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-6-0fd64abe73f4@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
---5kjOmb/FjSOvks5c
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Wed, Dec 02, 2026 at 05:05:38PM +0000, Nuno Sá wrote:
+> The chip info is looked up by indexing the chip info table with the
+> driver data of the matched SPI device id, assuming spi_get_device_id()
+> always finds a match. That is not guaranteed, e.g. when the device is
+> bound through driver_override.
+> 
+> Store the part name in struct ad7793_chip_info, point the SPI device id
+> table entries to the chip info and get it with
+> spi_get_device_match_data(). This also prepares for the upcoming
+> firmware support, as the same chip info can then be provided by an OF
+> match table.
 
-On Thu, Dec 03, 2026 at 02:10:12PM +0200, Matti Vaittinen wrote:
-> On 03/12/2026 10:35, Conor Dooley wrote:
-> > On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
-> > > On 02/12/2026 20:05, Conor Dooley wrote:
-> > > > On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
-> > > > > From: Matti Vaittinen <mazziesaccount@gmail.com>
-> > > > >=20
-> > > > > The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Ma=
-in
-> > > > > difference is the amount of bits in the DAC word, BD7970x having =
-8-bit
-> > > > > DAC and BD7971x having 10-bit DAC.
-> > > >=20
-> > > >   From the driver there's more differences than this, and that's wh=
-at
-> > > > justifies the devices not being comatible with one another.
-> > >=20
-> > > Thanks for the review (once again) Conor!
-> > >=20
-> > > I think the compatibility breaking changes are actually resulting fro=
-m the
-> > > DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
-> > > SPI-protocol had only 8 bits reserved for the DAC-word. The SPI comma=
-nd was
-> > > placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit=
- DAC
-> > > word we have on BD7971x family, required SPI protocol to be changed.
-> > > Furthermore, the size of the DAC-word needs any ways to be visible to=
- the
-> > > users so they can use the full range. Hence, the DAC-word change from=
- 8-bit
-> > > to 10-bit really broke the compatibility.
-> > >=20
-> > > But yes, from the driver side the changes look following: The SPI com=
-mand
-> > > was moved to the first 4 bits of the transfer, DAC word was increased=
- to
-> > > 10-bits and it was also moved 2 bits left, while remaining last 2 bit=
-s are
-> > > now required to be zero.
-> > >=20
-> > > I can mention above to clarify things if you feel it is important, bu=
-t this
-> > > really was required (well, DAC word shifting and zeroing the last 2 b=
-its was
-> > > not) because the DAC size changed. Hence, from hardware description p=
-oint of
-> > > view, the DAC change was the big thing.
-> >=20
-> > I believe you that the lack of fallbacks is a requirement, don't worry
-> > about that. I think we've crossed wires though - the 8/10-bit thing is
-> > already explained and it wasn't that I was looking for a note on. It's
-> > the lack of compatibility between all of the new devices that you're
-> > adding in this patch I was talking about.
-> > I presume the answer is going to be channel count/capability related.
->=20
-> Hmm.. After re-reading the patch, the patch itself has this information:
->=20
-> ...
->=20
-> > > > >    description: |
-> > > > > -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 cha=
-nnels,
-> > > > > -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 chann=
-els.
-> > > > > -  Datasheets for BD79702 and BD79703 can be found from
-> > > > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_=
-converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
-> > > > > -  and for the BD79700 and the BD79701 from
-> > > > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_=
-converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
-> > > > > +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit=
- DACs. The
-> > > > > +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels=
- and BD797x3
-> > > > > +  has 6 channels.
-> You would like this to be explicitly stated said in the commit message to=
-o?
+...
 
-Yes, I would like it spelt out. Often channel differences don't produce
-incompatibility because it's taken care of by channel@### subnodes. In
-this patch, the diff doesn't cover the whole binding so I can't tell by
-looking at this that this is the incompatibility.
+> -	st->chip_info =
+> -		&ad7793_chip_info_tbl[spi_get_device_id(spi)->driver_data];
+> +	st->chip_info = spi_get_device_match_data(spi);
+> +	if (!st->chip_info)
+> +		return -ENODEV;
 
-Notes about the sources of incompatibility is one of my person crusades,
-because checking that wastes a lot of time on trivial patches, that
-could otherwise be entirely reviewed from my mailer without checking the
-other patches in the series mid-reply.
+-ENODATA
 
---5kjOmb/FjSOvks5c
-Content-Type: application/pgp-signature; name=signature.asc
+...
 
------BEGIN PGP SIGNATURE-----
+With the above being addressed,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxGaagAKCRB4tDGHoIJi
-0ornAP9wzN6bJ//7tzsQaes5r0YMq956AdgRbF2t7q2/0E7hTwD+MjJz7g8Z8deF
-FBcOZqlYpwZ8s4m1ncRPEb2Dr4AMSAU=
-=KQUU
------END PGP SIGNATURE-----
+-- 
+With Best Regards,
+Andy Shevchenko
 
---5kjOmb/FjSOvks5c--
+
