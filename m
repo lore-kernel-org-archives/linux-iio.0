@@ -1,96 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307410;
-	b=cfT5ni+h5V9NH90Y8S/0lzHCGXywvwkW58cUHqHy+TW2TIH3BYkUYBRknQmP6WkhEyLH
-	 sOR+ZXLgcMrWWrhaODStLAGXUbChlMjRoOQVzTWyKh0sRkFMWql07FFYTWakjYF9WYxFS
-	 vuDuDNP9V/q2l39UHFg8a+1GfstHl6NDkJO+FjeKNl8h2YeiF5o32o2Q/SYo7zof+knnp
-	 WaF6jV+zK3sf6SSo1cfem/dc+rjN6zOZp0FzEzEwNQuarSFtGbEauYcJ+/x3hZFQZ1/lb
-	 UjCMOI7dtsZnZ7Emz9sX1hqZxrogv5eB3dk8BzeFdJAsNyhTvwuqbZJPntv6iERAmuA==
+	t=1796307655;
+	b=wZXsCnu1iAIrgMH5zoOrYeKPALC0gXmAaLP27SYfG8ltszfDGvnhcksRUp3xUpM2zsYY
+	 gQy2bozXcUnxqGSAWPvkjzuklxovylj8DlzGNo5gAlsJFwAsEvIXuCNDZk+nZUkzMwCGi
+	 rTApEu6Cjpz/eqPbmmG3P/Mux8bLupbw6vzToZbTiLCl/OTml0Rffzpe4tuyqzVwB15Ll
+	 E2adzeu7HvL1o17UyoQ7agupL74i7gxmC+GwyhWypKG2AatznPAiatUmY/Mwj8NbLtOEJ
+	 ru7bAx/JaHiomijdu4Re322k0rLOJDAMWZeMvqUF+Rg2Cc4E9y5M0bjpKekS2ZPappg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307655;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
-	b=S6MToB9iZErkmajtmvEoHAgm/pASpKXr70CSW6MEC3am14t2/7hThcTRr3u4jCTE5cQE
-	 0Rxt4/Zc4vtadApBFn87gKYVtkOuiXMMGUrk9uOjDS50X56PB7fz0DZJcXQroKkLrOp0K
-	 aC0TOhiHODtgonwmMkiPPAS6O7f6dcimkgIF0R1lE2zZEG9AgGGzOJGXBvAHZjvzjxqgO
-	 pu9S5o+m1oOGfpQoA5iFrCk+3CyET7HJ5cv1CWlQUvE9kGe+Jcd7JoycibH3tDYunV8Sd
-	 D9KcQR9JJXMq/Rv5DIfLGQWxZBQ7UmIPPmQRGf+xe5sDFgnOQPdyy7wrxDsw7FY4WTg==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=twsWqzON3/VoSt0zwfKajebvMRurjwpNqF4CqzxpHrM=;
+	b=SvExSKCnAhLw+ug2xTMjGLQEStGpN8rf+UtdaN+j03dLgxmthAUxBtJZ0xbCk+1AxN5n
+	 vohnEHjwVna75o8+oJB4MgTBhrMRTpB49mryxV1XrH1u9hxRPgF4dhABHH30hufm6T+Fk
+	 31qEZORveoDEs6Q/GQXKbRr4qD105WBmnYDLdX6tjjddX+VK5WoN9En7UsKMvwxBjrQo8
+	 Rs6apRg56N6TQ6WhqNjK1uYb/F7IngcuRBoG6EmA/P18fogtWwOOdXMH0ExVZSvTERsDi
+	 UkzxkmN7nEll7fnxZXg5abbylHGDaGLtQpj6h77aHWCHXgX0nyD5J7LTBYmTeJM3mKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KQr2DMOn;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4964606A32C;
-	Thu,  3 Dec 2026 14:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4964606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4773C606A322;
+	Thu,  3 Dec 2026 14:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4773C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KQr2DMOn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796307410; x=1827843410;
+  t=1796307655; x=1827843655;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
-  b=eY+ka1p147qkyTmaSHXScxiaMy0M5BU8SDzbY2HCZk++GrwWLOJ0tAuc
-   RV2fFvkmOS9EUpg2jSzrGZHuwK7goPIIGaTghDcMxoWpPG31OIYgUwogd
-   SeBI2co0ymiVBx03ZC6HOHhUEo8oMeF9dUyT/IdZ5Fv5PSxKBaxNkdGHi
-   q1ZUh4bSF6ZbimEYeBdl0AbZRjBLXDF9RI/XoBXlCTIwuTqtbcD2KHM9m
-   8Tk5xsPWnL5misETkx124ixZr8WK/Z7MMlmEwHSikTWOLf9zKKFdIdXsC
-   7lAyrIHH7WTnJUvmTdCZuAXo9s1zZ2dmorFx8EbaFKPT756XGZG3A7x9U
-   Q==;
-X-CSE-ConnectionGUID: aQWEjfO0SeOJeFY+bgCKeg==
-X-CSE-MsgGUID: CjMA/bXsS+SRfFTljuR8Yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242056"
+   mime-version:in-reply-to;
+  bh=twsWqzON3/VoSt0zwfKajebvMRurjwpNqF4CqzxpHrM=;
+  b=KQr2DMOnTmR9TdsYoCbNW58lQkz+PZUGbdtCPs9q54r+87txistGY2Yi
+   ZJvogJj3og+QG7lrkgusdjCjCvq/+ZcdmKU50TTM47Ry/FDeLKBuLP3Po
+   SHEIzJ3lyHWbUX9KsS2TJIvGEdM/tmOLGVxu/8tehZAwFXoYbFN+mMY0A
+   CMNdz6znFRX9TkGUm6Hi71QxYuemiJa8x6+/BaR6jpIxb0uiW4jZHJgiW
+   3Rq4tGqWMlSbAFXoODwjXyIzPVcxlW/8NVrlGZDUS6e5/UHqLne5aqrCA
+   T0sLrXiWok7VRgfADJWubhcq+0TKVmyHP4No1hCHokId0wU8VnaUnzW52
+   w==;
+X-CSE-ConnectionGUID: 8iyGmwGsSripUYv1izZGog==
+X-CSE-MsgGUID: jZItWBl3S5WieI7uTL3Rjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5280303"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5242056"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:49 -0800
-X-CSE-ConnectionGUID: TkN24xZyTtClSCSUZ8/H4g==
-X-CSE-MsgGUID: Zzd4vIwcRDOEaucCx7l+AA==
+   d="scan'208";a="5280303"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:20:55 -0800
+X-CSE-ConnectionGUID: Zv/JS1BDSq+sRZNKFMRIog==
+X-CSE-MsgGUID: JhES8BG6S82ToADs9+lZnw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13890381"
+   d="scan'208";a="14209620"
 Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:44 -0800
-Date: Thu, 3 Dec 2026 16:16:42 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:20:53 -0800
+Date: Thu, 3 Dec 2026 16:20:50 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-Message-ID: <axF5yvztR_VnOXmO@ashevche-desk.local>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
- <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local>
- <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
- <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+To: Rickard Andersson <rickard.andersson@axis.com>
+Cc: hvilleneuve@dimonoff.com, jic23@kernel.org, dlechner@baylibre.com,
+	nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel@axis.com
+Subject: Re: [PATCH 1/3] iio: adc: ti-ads7924: Allow sleepable GPIO for reset
+Message-ID: <axF6wpwFbyRazQzf@ashevche-desk.local>
+References: <20261203133922.4047959-1-rickard.andersson@axis.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -100,99 +79,23 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+In-Reply-To: <20261203133922.4047959-1-rickard.andersson@axis.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 03, 2026 at 02:01:19PM +0100, Miguel Ojeda wrote:
-> On Thu, Dec 3, 2026 at 1:26 PM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> >
-> > I don't. To me odd Link tags give no such a connection you have.
-> > As an independent reader I can't see it at all.
+On Thu, Dec 03, 2026 at 02:39:20PM +0100, Rickard Andersson wrote:
 > 
-> The connection between Reported-by and Closes/Link is documented -- in
-> fact, it is a "should", not just a suggestion:
+> The reset GPIO may be provided by a controller that can sleep, such
+> as an I2C GPIO expander. On some systems this triggers a
+> WARN_ON(can_sleep) stacktrace in gpiolib.
 > 
->   The tag should be
->   followed by a Closes: tag pointing to the report, unless the report is not
->   available on the web. The Link: tag can be used instead of Closes:
-> if the patch
->   fixes a part of the issue(s) being reported.
-> 
-> The Suggested-by one isn't documented -- we could add that explicitly
-> to clarify; I am happy to send a patch for that one.
+> Use gpiod_set_value_cansleep instead. ads7924_reset is only called
+> from probe function, so sleeping is allowed.
 
-Please! We really need to clarify more to avoid such time-consuming
-discussions.
-
-> Please note that the "followed" implies the order of tags is
-> important, which is why I was saying they should be swapped in the
-> case of this patch so that they are not "unreferred" anymore, as you
-> say.
-
-Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
-(and even if there are 2+ of those pairs, but yes, order helps to connect).
-
-Link is broader tag. And when unreferred it's really hard to see. Even in the
-above citation the Link is only allowed when the issue is fixed *partially*
-which means to me that the commit message should probably mention that
-explicitly and use _referred_ Link tag.
-
-> > Doesn't matter. Link tag is often added by `b4` in order to find the mail in
-> > the archives. That kind of Link is unreferred (as it refers to the message
-> > itself) and I understand all of those as this one. Which becomes especially
-> > confusing when there are more than a single odd Link tag...
-> 
-> As Mark says, those links that Linus was complaining about should use
-> msgid (that was the agreement that was reached), which already
-> disambiguates.
-
-Right, but even though the (unreferred) Link is too broad to make connections
-with anything.
-
-> > Strange. If you, for example, create a patch based on my mail and add my
-> > Suggestion it's kinda common sense that I may or may not Ack this, right?
-> > So, unacknowledged Suggested-by:s are meaningless.
-> 
-> No, the point of the tag is to give credit to the suggester, not to
-> make the suggester a gatekeeper of that change or to force them to
-> review (if that is what you mean). And nobody should blame a suggester
-> if someone implemented it wrongly or if they misunderstood the idea...
-
-No, the point is to have the same (or close enough) idea to be implemented.
-If the suggestion was a doctored record, how can we rely on it? It has to
-be acknowledged. Or at least it should need an acknowledgement.
-
-> That is why "unacknowledged Suggested-by:s" are useful (and common) --
-> it is to give credit so that people will send more ideas:
-> 
->   A Suggested-by: tag indicates that the patch idea is suggested by the person
->   named and ensures credit to the person for the idea: if we diligently credit
->   our idea reporters, they will, hopefully, be inspired to help us again in the
->   future. Note, this is one of only three tags you might be able to use without
->   explicit permission of the person named (see 'Tagging people requires
->   permission' below for details).
-
-Yes, if anybody uses *my* name for something, I really wanna check that.
-There were several cases when I explicitly mentioned that Suggested-by
-with my name was a mistake. And that's why it needs the acknowledgement.
-
-We need to clarify this in the documentation as well.
-
-> For instance, I give plenty of suggestions in the list, and I don't
-> expect people (maintainers or authors) to wait on me to use them -- at
-> all.
-> 
-> There are plenty of commits in the log with such tags...
-> 
-> I hope that clarifies.
-
-Not really, documentation is vague about the protocol (what tags require what
-kind of response and so on).
+Can we switch to use reset-gpio driver and hence reset APIs here?
+It would be a better fix in my opinion.
 
 -- 
 With Best Regards,
