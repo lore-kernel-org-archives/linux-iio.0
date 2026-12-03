@@ -1,87 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285482;
-	b=Re3q2pzN/p3uPBe9XKQ2P23kNVulaoO9soOOjI96SPxUm0cJAgd5hMPbs+89CYryMNj3
-	 TZmnzcqjOPWkhlS0TFuCfMcA4BLAYo3094HyjWjC2RtFebt3XkXpS21fHEvM7gZDOhmVO
-	 iM62qW7x16rqqwwPPlaqebUkic577drhv8bBR8tXgJOTPZQ59NW3Sjm5vWOFBSaCl+Us8
-	 oJQaJ01DzDkctun06FrD3mr3mZWiNbOaApSqtXmybawsGdor5e905FVUCyi3vV39H5YKz
-	 dT+GbLpM+srXj2AW9l/AtF7WqIkkOnTqGXxICGPOL4I0aDCDBkLHULNAl82lLxiI1hw==
+	t=1796286919;
+	b=qV5zNszcAJ95KR4BwOit0DY4HyJuDOVWixHZWj7yxXTkhW3C9TUaV7ldj5GRMIsUYBjV
+	 xbh8J/2zojAao+B/urTKu/CWoUb98tuk1K8nyzBjWcVEYOBFv3fxFtLv0p986nzuMRa26
+	 ZEhtCW5Ni3+yjSGntknJH+0iERYpoEXQqBJoOHwwPEhMPXy9DLW5R7QwtAE5rToVYhmQL
+	 pM4ImrgSWfEPgLoXdNzao94em5vczFAt6F3PLDToFttPa3nO83XFbb9c6gF5zs/oG5AiZ
+	 kww7TImyxHEmN60CJQ4kBDqP9AcCudnB+p90bVbsxlPKYiwM8+beeLVAujp9Hn6Vxmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9sSTgykk5SHC3opGPKLY2nHGOUaKod6dd6x+PExezXs=;
-	b=b8OEuSZ23zYGCdKy/d7kdGmII5yZisra12HS1pvxMEffVzGWA6Gq6d/Opai5s1vHlUXP
-	 a+tPzMywgRLRGyDQpQqBajczazjnsdgAemqxugBfNlwWFdo30f/s/yLiuHXmGGf0G7bi3
-	 0rmM2CDP0N9yCds8qWNJj/SVr5y+me1X1EHhGrTiYu5GwmNAsHGBRCyxc9vcvvxIu97iM
-	 OQHu6nfUFoD1r+Q8W5S21dijgqyU6kTl1f0hjL0nS3izA+izFUfXJ47O07RzxJqW7/V1M
-	 CHmWDJ3MFbge80XaQKsXWf584ww5Uvnj7pYiDVB/OEksE8/lqYFiPpaOG51/SCwOkTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286919;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=SJlQzwR9HxfJ3iQEKNIVVLhmBODiPg4+zn1i+Fgr+gk=;
+	b=5bwCEXWvbC3UhtZwvlfAjrb978Rm4dco1CEkggJSDLOYBUm2PYUNyRl6oHmmgTz+S7dV
+	 TujdZ2asyL54TOG5JbeaY+7c/NsXw9K5RWqU/ZnS6K11YuFaL0KIzNo6yzkKOMLZID2W5
+	 YnbtAcqylR48SZEde/bSV5viuVltcggcfzy3KbY3p0B0fHABjJasuEElXEuD+I5lppXGz
+	 aTxgH6uyRJL8xSMlvg8QwDWmmEe1HvEpkVj8i9vWpjVRgQTEsnRj8nyacFMgfByGgJ8Wv
+	 tIHigdDSzpBRq97NbF+wOT7QjDUrK9MKzn9Dqyw4yVrjPJ+IYxDN2dvPto0uCFwYMYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSlM7isS;
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Jy7eE+8V;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25722606A322
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 08:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25722606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF6F606A32F;
+	Thu,  3 Dec 2026 08:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AF6F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OSlM7isS
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae0a5c1715so6414811fa.1
-        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 00:11:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796285480; x=1796890280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9sSTgykk5SHC3opGPKLY2nHGOUaKod6dd6x+PExezXs=;
-        b=OSlM7isS3c+2YuHtCan+W+COoNcFwEqcB7H1Nk/VKrfjHQOqSxPZVlPcKuJGXNGt56
-         zkogMFm0rGzUple7toCEuVOIqwpcPysZ7YN5qROpjQRzeauao8v/Q23Tgzi6Yl9xihG1
-         YjKrkSlmdn02Jg8b/O0CkgRm1CeBNwpi+eVsyuV1bZ1PltyfBz2vnSOH5QIj6wdYNabI
-         Wq2gisAwGuGNx8TT9QTdMqLjTTt+OL2Ht/hPZtTbscFs7F6EY4+uWZL8L3LnM/FWEB7A
-         Q+qWGHCAoOS/Rq1FIs4TL+aGfU16yi5PXoLC07MPF1HqfQ4AwXRnTPaho25zLaXw3IwR
-         e+TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796285480; x=1796890280;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9sSTgykk5SHC3opGPKLY2nHGOUaKod6dd6x+PExezXs=;
-        b=zgIlON7jvNCCffddeGbFTk/iRbNZFamafu16jsWqq9pNpVaXlDPaYKcVr1w7M8h+aG
-         v+Bq3QjWzhVEfaev34T1kf8rOu33LCwX64ABctLQEK0wgAPFx9Ldg6LOh21LgRIB+11U
-         F6UVDBFUIenIev52084FLF8Hph1szk4xA0+WZnvpiYPz4XLE369pXy2mGApHL8K4zgtJ
-         9fVUTd4j8iKBBk6L/4P+MhEinS1xw6YeSZNelfJlJhVsszTSqU6TAOGn5Mxfepcz9aFP
-         hJJiPhZjl0tpSM+IckvDuHrJXQvAVE5OceD88hee429q8eJY4ZZpl2yjrsYlYZrTULAB
-         eSHw==
-X-Forwarded-Encrypted: i=1; AL+hErFd21bCJipVy+I8gYXWtJYevXSGzWsukuHw4K7Zj3V4o37Fucybm5gMpDUxf3+2POalAF4mDmL/iNs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7SHVhUyGumhIOwY+VLRHLJr2cz9jEHW030FQIPRjwX61//O8l
-	mnKeTS3TbGifqWgArd8ZRSIRVImApb68HTiO1qWj1Q7+wvr+bUGPNG/w
-X-Gm-Gg: AZFdTZd7pAsBBZXnaAdg/aSXOyjldC3visftC0HYmmzFhg+WcqzyxkuMZAk0ZqRBA9L
-	IhmReIUNaqcC5na4UPSCDu29S366Y3B+1tgnPx/pDgyEC6ja055U32FEff/vJzqIv7BcHdW5C7s
-	jeP2bHUIQlByhA65Qwq2sQBT47onr4x65MDerTXtcTUHe/7QEw03m04Ks39TdRgAiwlIQwRqFSs
-	CHZwEb8sgAoME64nHUHyqoIQPZSXHj00lGYmrLu0o8y0Wd13yw9HTeXMZcD8UQ9ktY/+wnL+/81
-	FM5fKCHqar9YLDwisgLeS8g0Nr7N4sf6LGiOfh1HZ7MuCTCkVA6Dwvku3Szg95N3Et1pwxfgudy
-	0lwH1jicFzVF2beb91QxMujiXbBI8A1IjetJrM7AO0KFQaXqXYzRwn7aeO2Y4TwJIixy+tpFAb9
-	zoVpj77fbfT21RWamTBtbrWT7VoQwMiXBVPCTAfCzNvtPBhUMhylLzOygY4uPO43DuPIi14BSXY
-	/SLwlsL1/VH96LXo2DnF2QFg7xOHT77LBxn60X42SnYTyChuBHUQHXiGCUfb/jsBA530I0YC63t
-	MUJxNfKYYZNzX4ksgARioeVy8bWx/PaUt5NSxdB1dSNTpWcbZiwFGTXRPcWg+A23tZFxEDvBDuX
-	deBDAAQMC
-X-Received: by 2002:a05:6512:6c5:b0:5c1:56f6:2e78 with SMTP id 2adb3069b0e04-5c37994bfc8mr236964e87.24.1796285480137;
-        Thu, 03 Dec 2026 00:11:20 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0776edsm10737139e87.73.2026.12.03.00.11.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 00:11:19 -0800 (PST)
-Message-ID: <506f1cd1-94ed-4751-b558-40b206bdbe51@gmail.com>
-Date: Thu, 3 Dec 2026 10:11:18 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Jy7eE+8V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796286918; x=1827822918;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=l5JeKaNtUnWaQMDjzHzAXXzuMDHPP4OpXVNNScMBJZ0=;
+  b=Jy7eE+8VOLBdsdxx7dYZxYR9PzdIuAW/zhYQDe9lpwPuQW2+L/UThfFc
+   0Rb9fbHfi5cP0/m9uIpz2avQPCEzRCmPAkpTKY7DO9J2OV1v0izjY5Iik
+   PkTQI9adYgEwKJdCzZwCOvRHafBzbvl2gOVAkxWawvVSjjYPERPU/Ewij
+   /x5nP+juxkG5SPofIuETs4i4d3XDP8tntUzqwX2essSgJSPjzY2AMEo31
+   dwPBHD7Ip+m0x1GO2SXzWLi1iXzWpE/WxcF8q+sMDMVID0Yp9o1aYwvvt
+   O2avVROt+OD1bz4kvRhKxKhWFo4GtC04wjNyX/hRvKISzy2+D1LQnVd7i
+   Q==;
+X-CSE-ConnectionGUID: dHwpTSCtT4ibNuq7OzEC0w==
+X-CSE-MsgGUID: vviMlTeuQzy4R1ph0dJQew==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="asc'?scan'208";a="78288305"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:35:17 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 01:35:16 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex04.mchp-main.com (10.10.85.152)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 01:35:14 -0700
+Date: Thu, 3 Dec 2026 08:35:07 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+CC: Conor Dooley <conor@kernel.org>, Matti Vaittinen
+	<matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
+	<matti.vaittinen@linux.dev>, Jonathan Cameron <jic23@kernel.org>, David
+ Lechner <dlechner@baylibre.com>, Nuno =?iso-8859-1?Q?S=E1?=
+	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, <linux-iio@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+Message-ID: <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+ <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -91,194 +89,197 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/25] iio: pressure: rohm-bm1390: only return IRQ_NONE if
- data ready is not set
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Tomislav Denis <tomislav.denis@avl.com>, Matt Ranostay
- <mranostay@gmail.com>, Abhash Jha <abhashkumarjha123@gmail.com>,
- Petre Rodan <petre.rodan@subdimension.ro>, =?UTF-8?Q?M=C3=A5rten_Lindahl?=
- <martenli@axis.com>, Dan Murphy <dmurphy@ti.com>,
- Sean Nyekjaer <sean@geanix.com>, Tomas Melin <tomas.melin@vaisala.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- Lars-Peter Clausen <lars@metafoo.de>, Leonard Crestez <cdleonard@gmail.com>,
- Peter Meerwald-Stadler <pmeerw@pmeerw.net>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dixit Parmar <dixitparmar19@gmail.com>, Stepan Ionichev
- <sozdayvek@gmail.com>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- Joachim Eastwood <manabian@gmail.com>,
- Tiberiu Breana <tiberiu.a.breana@intel.com>,
- Maxwell Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>,
- Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
- Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
- linux@analog.com, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
- <20261129-messing-fixes3323-v1-16-f01aa73aa628@oss.qualcomm.com>
- <6d2e75b8-2711-4144-911b-82a10751a08e@gmail.com>
- <20261130234510.35cb704c@jic23-hlaptop>
- <c10586c1-bf70-42e3-91cf-151e862834d8@gmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-In-Reply-To: <c10586c1-bf70-42e3-91cf-151e862834d8@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="KLIXH4oRjYzeT4ws"
+Content-Disposition: inline
+In-Reply-To: <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
 
-On 02/12/2026 18:01, Matti Vaittinen wrote:
-> On 01/12/2026 01:45, Jonathan Cameron wrote:
->> On Mon, 30 Nov 2026 13:03:23 +0200
->> Matti Vaittinen <mazziesaccount@gmail.com> wrote:
->>
->>> On 29/11/2026 23:06, Jonathan Cameron wrote:
->>>> From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
->>>>
->>>> bm1390_handle_trigger() returns false both when the status register
->>>> shows that data ready is not set and when reading the status or the
->>>> pressure fails. bm1390_trigger_handler() then always calls
->>>> iio_trigger_notify_done() but returns IRQ_RETVAL() of that result, so a
->>>> read error is reported as IRQ_NONE even though the trigger was handled
->>>> and notified.
->>>>
->>>> Only return false from bm1390_handle_trigger() when data ready is not
->>>> set, treating read errors as handled,
->>>
->>> I don't like this because, if we have a permanent error on
->>> bus/controller preventing the read, then the IRQ is not acked from the
->>> sensor. This is specifically why the code returned IRQ_NONE if read 
->>> failed.
->>>
->>> With the IRQ_NONE, the "IRQ storm" resulting from un-acked IRQs will
->>> trigger the 'safety mechanism' disabling the IRQ from the host side. On
->>> single processor systems (which are admittably getting rare), this can
->>> be the difference between completely unresponsive, not debuggable
->>> device, and a device which hangs for a while, and then spits the
->>> "disabling IRQx nobody cared" print which is a strong hint regarding
->>> what's going on.
->>
->> I fully agree with the argument for a general interrupt, but these
->> aren't real interrupts  - those are on the trigger side of the
->> trigger /pollfunc divide.
-> 
-> Ah, right! I only now see this! (Dangnabbit, after I already wrote all 
-> the other replies in this post - need to go edit them)
-I should have been doing something else, but this bugs me. Yeah, bugs :)
+--KLIXH4oRjYzeT4ws
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-So, I spent this morning pondering and drafted this:
+On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
+> On 02/12/2026 20:05, Conor Dooley wrote:
+> > On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+> > > From: Matti Vaittinen <mazziesaccount@gmail.com>
+> > >=20
+> > > The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
+> > > difference is the amount of bits in the DAC word, BD7970x having 8-bit
+> > > DAC and BD7971x having 10-bit DAC.
+> >=20
+> >  From the driver there's more differences than this, and that's what
+> > justifies the devices not being comatible with one another.
+>=20
+> Thanks for the review (once again) Conor!
+>=20
+> I think the compatibility breaking changes are actually resulting from the
+> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
+> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command w=
+as
+> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
+> word we have on BD7971x family, required SPI protocol to be changed.
+> Furthermore, the size of the DAC-word needs any ways to be visible to the
+> users so they can use the full range. Hence, the DAC-word change from 8-b=
+it
+> to 10-bit really broke the compatibility.
+>=20
+> But yes, from the driver side the changes look following: The SPI command
+> was moved to the first 4 bits of the transfer, DAC word was increased to
+> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
+> now required to be zero.
+>=20
+> I can mention above to clarify things if you feel it is important, but th=
+is
+> really was required (well, DAC word shifting and zeroing the last 2 bits =
+was
+> not) because the DAC size changed. Hence, from hardware description point=
+ of
+> view, the DAC change was the big thing.
 
-diff --git a/drivers/iio/pressure/rohm-bm1390.c 
-b/drivers/iio/pressure/rohm-bm1390.c
-index 7a6a16cffb66..470395b7b07f 100644
---- a/drivers/iio/pressure/rohm-bm1390.c
-+++ b/drivers/iio/pressure/rohm-bm1390.c
-@@ -56,6 +56,7 @@
-  #define BM1390_REG_FIFO_LVL            0x18
-  #define BM1390_MASK_FIFO_LVL           GENMASK(2, 0)
-  #define BM1390_REG_STATUS              0x19
-+#define BM1390_MASK_STATUS_DRDY                BIT(0)
-  #define BM1390_REG_PRESSURE_BASE       0x1a
-  #define BM1390_REG_TEMP_HI             0x1d
-  #define BM1390_REG_TEMP_LO             0x1e
-@@ -628,18 +629,26 @@ static bool bm1390_handle_trigger(struct iio_dev 
-*idev)
-         struct bm1390_data *data = iio_priv(idev);
-         int ret, status;
+I believe you that the lack of fallbacks is a requirement, don't worry
+about that. I think we've crossed wires though - the 8/10-bit thing is
+already explained and it wasn't that I was looking for a note on. It's
+the lack of compatibility between all of the new devices that you're
+adding in this patch I was talking about.
+I presume the answer is going to be channel count/capability related.
 
--       /* DRDY is acked by reading status reg */
--       ret = regmap_read(data->regmap, BM1390_REG_STATUS, &status);
--       if (ret || !status)
--               return false;
-+       if (!iio_validate_own_trigger(idev, idev->trig)) {
-+       /*
-+        * DRDY is acked by reading status reg. If we use out own 
-trigger, then
-+        * this is done at the device-IRQ and we can just skip it.
-+        */
-+               ret = regmap_read(data->regmap, BM1390_REG_STATUS, &status);
-+               if (ret)
-+                       return true;
+Cheers,
+Conor.
 
--       dev_dbg(data->dev, "DRDY trig status 0x%x\n", status);
-+               if (!(status & BM1390_MASK_STATUS_DRDY))
-+                       return false;
-+
-+               dev_dbg(data->dev, "DRDY trig status 0x%x\n", status);
-+       }
+>=20
+> > Please note
+> > that here.
+> > With an explanation,
+> > Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> >=20
+> > pw-bot: changes-requested
+> >=20
+> > Thanks,
+> > Conor.
+> > >=20
+> > > Support BD7971x by adding compatibles:
+> > >   - rohm,bd79710
+> > >   - rohm,bd79711
+> > >   - rohm,bd79712
+> > >   - rohm,bd79713
+> > >=20
+> > > Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+> > > ---
+> > >   .../bindings/iio/dac/rohm,bd79703.yaml        | 34 +++++++++++++---=
+---
+> > >   1 file changed, 23 insertions(+), 11 deletions(-)
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.y=
+aml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+> > > index 1ec44e62f50b..4a37c7c39789 100644
+> > > --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+> > > +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+> > > @@ -5,18 +5,24 @@
+> > >   $id: http://devicetree.org/schemas/iio/dac/rohm,bd79703.yaml#
+> > >   $schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > -title: ROHM BD79700, BD79701, BD79702 and BD79703 DACs
+> > > +title: ROHM BD7970x, and BD7971x DACs
+> > >   maintainers:
+> > >     - Matti Vaittinen <mazziesaccount@gmail.com>
+> > >   description: |
+> > > -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channel=
+s,
+> > > -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
+> > > -  Datasheets for BD79702 and BD79703 can be found from
+> > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_conv=
+erter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+> > > -  and for the BD79700 and the BD79701 from
+> > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_conv=
+erter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+> > > +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DAC=
+s. The
+> > > +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and=
+ BD797x3
+> > > +  has 6 channels.
+> > > +  Datasheets:
+> > > +   - BD79702 and BD79703
+> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
+onverter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+> > > +   - BD79700 and BD79701
+> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
+onverter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+> > > +   - BD79710 and BD79711
+> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
+onverter/dac/bd7971xfvm-lb-e.pdf
+> > > +   - BD79712 and BD79713
+> > > +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_c=
+onverter/dac/bd7971xfv-lb-e.pdf
+> > >   properties:
+> > >     compatible:
+> > > @@ -25,6 +31,10 @@ properties:
+> > >         - rohm,bd79701
+> > >         - rohm,bd79702
+> > >         - rohm,bd79703
+> > > +      - rohm,bd79710
+> > > +      - rohm,bd79711
+> > > +      - rohm,bd79712
+> > > +      - rohm,bd79713
+> > >     reg:
+> > >       maxItems: 1
+> > > @@ -35,14 +45,14 @@ properties:
+> > >     vfs-supply:
+> > >       description:
+> > >         The regulator to use as a full scale voltage for outputs AO1 =
+and AO2
+> > > -      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The volt=
+age
+> > > -      should be between 2.7V .. VCC. Not present on BD79700 and BD79=
+701.
+> > > +      on BD797x2, and for AO1, AO2, and AO3 on the BD797x3. The volt=
+age
+> > > +      should be between 2.7V .. VCC. Not present on BD797x0 and BD79=
+7x1.
+> > >     vcc-supply:
+> > >       description:
+> > >         The regulator supplying the operating voltage. Should be betw=
+een
+> > > -      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD7970=
+0 and
+> > > -      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on =
+BD79703.
+> > > +      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD797x=
+0 and
+> > > +      BD797x1, for AO3 and AO4 on BD797x2, and AO4, AO5, and AO6 on =
+BD797x3.
+> > >   required:
+> > >     - compatible
+> > > @@ -57,6 +67,8 @@ if:
+> > >           enum:
+> > >             - rohm,bd79702
+> > >             - rohm,bd79703
+> > > +          - rohm,bd79712
+> > > +          - rohm,bd79713
+> > >   then:
+> > >     required:
+> > >       - vfs-supply
+> > > --=20
+> > > 2.56.1
+> > >=20
+> >=20
+>=20
+>=20
+> --=20
+> Matti Vaittinen
+> Linux kernel developer at ROHM Semiconductor
+> Oulu Finland
+>=20
+> ~~ When things go utterly wrong vim users can always type :help! ~~
 
-         if (test_bit(BM1390_CHAN_PRESSURE, idev->active_scan_mask)) {
-                 ret = bm1390_pressure_read(data, &data->buf.pressure);
-                 if (ret) {
-                         dev_warn(data->dev, "sample read failed %d\n", 
-ret);
--                       return false;
-+                       return true;
-                 }
-         }
+--KLIXH4oRjYzeT4ws
+Content-Type: application/pgp-signature; name="signature.asc"
 
-@@ -662,12 +671,13 @@ static irqreturn_t bm1390_trigger_handler(int irq, 
-void *p)
-  {
-         struct iio_poll_func *pf = p;
-         struct iio_dev *idev = pf->indio_dev;
--       bool result;
+-----BEGIN PGP SIGNATURE-----
 
--       result = bm1390_handle_trigger(idev);
-+       if (!bm1390_handle_trigger(idev))
-+               return IRQ_NONE;
-+
-         iio_trigger_notify_done(idev->trig);
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxEpqwAKCRB4tDGHoIJi
+0seqAQCOQKwJumU2DZT6vMaIbEMS4Il9jXTLL42iQsgeOVPKwgEA9mKeDm99RTHL
+W2rxdTrSUfiW44gEn63PJva6OCgnLgo=
+=RngT
+-----END PGP SIGNATURE-----
 
--       return IRQ_RETVAL(result);
-+       return IRQ_HANDLED;
-  }
-
-  /* Get timestamps and wake the thread if we need to read data */
-@@ -692,6 +702,16 @@ static irqreturn_t bm1390_irq_thread_handler(int 
-irq, void *private)
-         guard(mutex)(&data->mutex);
-
-         if (data->trigger_enabled) {
-+               int ret, status;
-+
-+               /*
-+                * ACK the IRQ and ensure we have data available. Return
-+                * IRQ_NONE to prevent IRQ storm if this fails.
-+                */
-+               ret = regmap_read(data->regmap, BM1390_REG_STATUS, &status);
-+               if (ret || !(status & BM1390_MASK_STATUS_DRDY))
-+                       return IRQ_NONE;
-+
-                 iio_trigger_poll_nested(data->trig);
-                 return IRQ_HANDLED;
-         }
-
-I will run the automated test set on this change. But as I mentioned, it 
-doesn't cover much, and definitely not cases like using other triggers 
-or causing an IRQ storm by failing bus access. Hence, I'd appreciate 
-someone taking a good look at this.
-
-I'd especially love if, someone who knows how/when/by what the 
-iio_dev->trigger and pollfunc->indio_dev gets populated, could verify my 
-idea of checking if the bm1390_handle_trigger() was launched by our own 
-trigger works. I am trying to use the iio_validate_own_trigger() for that.
-
-In a nutshell, the grand idea is to read the status in device IRQ 
-handler, if DRDY (our trigger) is used. If this is the case, then we 
-should omit this check in the bm1390_handle_trigger() - because the 
-status register has been cleared by the read done already in IRQ 
-handler. On the other hand, if our own trigger had not been used, then 
-we should read the status in bm1390_handle_trigger(), so we know if we 
-have valid data.
-
-Does this look like a reasonable approach?
-
-Yours,
-	-- Matti
-
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+--KLIXH4oRjYzeT4ws--
