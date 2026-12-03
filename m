@@ -1,91 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796317776;
-	b=Y+BcuMw3VLtXvqmRu+9sXrEgWv1bO5ex5Oc5WMGJHyunjFZki4CrxFayQEDyTKtQhVj4
-	 Wk4HOnjEwOjc7t25AzYcPYDYpYxBvnyn/n2Gmf5eExgn2ECCLA94qDA2yT9ofILNJxe9y
-	 0Y3taXYOZovMEysE/F/H2HUDxnGPxFUnWMehNOOJRXgDTsqR3Ys8W0hsaskmiYBFSquN9
-	 8JFqpqUX+AY/Y4oMBHuhfhALPX5o1/y1aiGyuZYj3toktmC8ykGCBtHrzb8P3UFe4xthk
-	 J5JCWD68RH4eDUWX7/KEvoxKycxkdX4G4eGBsHcQkDfjPy/n0pcdtqraqphcir8PD+w==
+	b=GnuoN7GLny2JAgZdw1HZLPuo13oELuI0C05FWxiVHA3RlqigLIDXEmlq1xMTT3EEoUFr
+	 rjzaN0V7P9Ocvsdh7tyndwhin/Jv32Ie+TG6nX/0M0gxMxL+5mGE4I+IrdgMwLZpOUSYz
+	 5cn2P+IjwQdh908LgFGM3A7LOlLFt546I88Ful1wlA7qVqGpWeMfqb97YBXafAYmH65in
+	 NUlbyDgBj7F70WtbXgRtX694CaL3OBay8AS94tPcUbx2ie/HV+kDB2Sn/xg0tRUxH9rQ4
+	 q+e5ugyNxAgytQUAQ15iH/aG9q4A6GbNZFqiK08kKwTdgq5lJa2pth/Rz9EHZszrZ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796317776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=m51NEkO3Lc0ITZtx15T3sNhWr1uhduSeGEc2PSUsFzs=;
-	b=b30i2xjEJgpALNB/C7/8IfWlbbHaOJNWVO01fDHQzM5diFh/FpaleMoLBmvzcdzikz6W
-	 D0Vegy3fTjEvfHv78PqbH19gyzCPXxnE8GwP03KIazVE4d3ZhUtUqWuyNdQf5s+eqKXeB
-	 YhZmDzhdW6PSLi9SDzATe+Z7r9xZLVuMi2rAMG1xm9Dd8RJI5vs7/VsDPbhZhyJaq3DqR
-	 OcKEFEcF52TqVOOpFwOk3s+UyCD8LWELKNsr2WidDn64entoV4Ruy2GhwOfzXZ8kH1kEX
-	 +a56i3nNntvy4dP4V2VdD8hQ02Sv1Gdsswlj29Fsez5NEodaH9e1M1ug6XGKiUlcpRw==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=g43RoCf2BSr8axXJh9LMLCO8LoPehu01uZSvhpnH5Fk=;
+	b=fYPE2xr3qJbydB7SIz4MHQjqdtPXSv64lNOvnnmSfZxpm6Wz4/Yda2SWVrmjEtfxYntr
+	 GqpDfawk2HAB5asNmNBAjPvDQ3AzBpDIszAHqhuUjZjTWrASGwREQ5mUIx9hbYrNnb0DE
+	 v+bOOVwkDOAE/hNe3CUpm6uwxRzdjX40mFT1R3pu1JCZNWkL6HvPT1cPlgGEqqw+YNqJS
+	 wJAqk9e+2YLsItEXxMpqXVsQctmiufSPbGu/ARP/yuSE836vgzz7oIXNTWyWEKZEIqedz
+	 K6zD8rkvFqClXv5oQRVsHqk6js8enwy/JMMpfKzRUmqZLpzYMYXKnjdbtRAxLQQXfoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x4CaJYzB;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l9ccPjAT;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3FA606A32C
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 17:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A3FA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC70606A322;
+	Thu,  3 Dec 2026 17:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC70606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x4CaJYzB
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385c497bf94so589783eec.1
-        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 09:09:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l9ccPjAT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796317775; x=1796922575; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m51NEkO3Lc0ITZtx15T3sNhWr1uhduSeGEc2PSUsFzs=;
-        b=x4CaJYzB0oPID5xoJtMKrGkZVnVo7nSN5kQP9ofg5KGSiD8Avrgpd7mfCCmx0557V2
-         1JyzvfHYCAb6nvAxo+pgn7QuJvmDuB7zZbA92CJhvB1d6hLEonYZ1wl4INU4I3dv0N2T
-         XTW9aqbRdq9PbXUwSvlzc7L8sGvpbOztPcHFkzEm+yEBdWeYv1+9fvjklXJ+vjQ/eWGl
-         IFNc8UcOCev4FIrp90P/hWFt+JONJ+tMBuPDLsGv1GiD80RZVp11ovAv6Fn5a9doKrzY
-         pIio+nhQ+0vc57RGuMGxK5TYhjxh/I3JZ2SxU3goshTwz5Z4ttAjK0x1rJ2OAANestK7
-         l/fA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317775; x=1796922575;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m51NEkO3Lc0ITZtx15T3sNhWr1uhduSeGEc2PSUsFzs=;
-        b=BTaJhl0jPs8KTU1jIwwj19gsb9BP6KWMuc3N4HLiDQivlXaXtuCgAMqZhr1EIYB+uJ
-         UOAFQjR+QIF/NcdwuHapaYbkr91JnFZv+uDXXLRnXE4zKnvkiGCJdL1ZnxS6pSH7XfQ7
-         1Bfkm9kYEME+L3ame+Krdy1eqOdnTgevwv+sfQy3ZxMM1eizYcnvnBEbX2n1utApR1W7
-         vCkadqu+iXw0CW5wtEgPev81AgnqV6GaBGIeJqNexkSS/q7+zGI8hRtFAvNkV7venOTB
-         nAEvKl08qytsdHFLvOR/bkZguOiOZpjs+BC6Hd1iFuPHS3B7sZcBBeBhKa1P82+rqmDu
-         7tGg==
-X-Gm-Message-State: APuU4Z91b6ZKgwInh3viF2YoB+ZcL7pfbj0bUnEnQqqVFtcsF/w0U77A
-	y1YUGT/2GhMrgSn1qJlo08wuqYlja832agVumzmMfKZS3NU10RvIDscg
-X-Gm-Gg: AZFdTZeccfq2U/PdinIjIezggpmP+NvYOi3PG4zVKUdEHT2x1Jtc6e0aKTYyOvEh8Uc
-	I9tbt/lFgmHxcr0gMZQBuY0Oy8qdC/Sk24o82P1vckJvvL5uetmytTUpV94ljaSSABoCS1/RawL
-	AL8MlAzJ9beIbcZ3yvKKqABiEpJ7PYrlOq/LQMXtJ/Q/yLcT5qgToJ3cugxpA8uZpNelhSbOGmV
-	BHO3NpsrWYICDnPYowBUFBUoPT6tAW3PGBIkf3wKvK/a/oaIXxlAA/ToA+AtNv0+c5nqzXfiOsp
-	uRAnQCydf4q9JJXOGnZ5iX5hN+X1bvrwvdSX2bYJDkG48TVowh6a2DcV83t3v9gSTtN/FQVdTzI
-	/R6JGnoo0E2kLErMCQED9ie7TpmPeIyduXx//7PNjOqSRpQW/JNgiLw0IdYe1ZWX/D2UKfF0Ciy
-	lEs7eTKWvR7g6rTRIH9HumAHML59RgUxaPgQgE+12JgYAUIEqxsGRn6plBrAy37eXacAXIEJ4J9
-	chfQs2oS9sn0vg6OhQfgzNQK2YkrigrzBMZ3roTtlldqO0fYPYwu13N7yuGgq/VbfPyVShQhf6Q
-	dTP0C22CfohrfDZpVdBRXmyOjGUf0xF8pqyxke9R
-X-Received: by 2002:a05:7301:1506:b0:386:a554:1074 with SMTP id 5a478bee46e88-386a554157emr39216513eec.25.1796317775134;
-        Thu, 03 Dec 2026 09:09:35 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3874af8e2b5sm3564145eec.7.2026.12.03.09.09.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:09:34 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796317776; x=1827853776;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=g43RoCf2BSr8axXJh9LMLCO8LoPehu01uZSvhpnH5Fk=;
+  b=l9ccPjATf/XLxn4O1TeMAGSi2v3WXe6oAZZ2jbmObm9AOTVo1UfSA9NZ
+   a2bW1rATLxnUjvu5DbzrHuBxqP4QHZl4GAfK8QX0Q1mP9bGajvIbJ8mHG
+   wx9PYlPCKSfg7GGc/IIE7tthYD4AiKaftLf5wvajaRNXZcqSayotxHN32
+   PHtpw1/1aDoued2Nm8KhmZeOuIQkcEhlNj2m+3twgizFM3bJGrhhDxjIl
+   UXinTz1movCy5NQK7T1pJsmvDygebLnzbPvalru6OmwcVXJiJrysIkTML
+   T02n9BwYdDeBBGSeR+Rj6eptbyXrHO0VIEreT2xhhkBK823za5J1SokUZ
+   w==;
+X-CSE-ConnectionGUID: LIdjg/YmSPWD/G1ClaKTOg==
+X-CSE-MsgGUID: daJLEmmgTvGQE3+eS9s9ig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5167563"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5167563"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:09:36 -0800
+X-CSE-ConnectionGUID: KsZROkHcSgiRB0BJJjfLng==
+X-CSE-MsgGUID: t2WEYqeHS72t+PogGIKbyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13895065"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:09:33 -0800
+Date: Thu, 3 Dec 2026 19:09:29 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH v2] iio: light: tsl4531: Use device-managed cleanup in probe
-Date: Thu,  3 Dec 2026 17:09:00 +0000
-Message-ID: <20261203170900.161939-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
+Message-ID: <axGiSc4pD_tm0lv-@ashevche-desk.local>
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,115 +86,50 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The sensor is switched to normal mode during probe, but if a later step
-fails (writing the config register or registering the IIO device), probe
-returns an error and the sensor is left powered on, because remove() is
-not called for a failed probe.
+On Wed, Dec 02, 2026 at 03:39:21PM +0200, Matti Vaittinen wrote:
 
-Register a devm action that powers down the sensor right after it is
-enabled, and use devm_iio_device_register(). This also lets the driver
-drop its remove() callback and the now unused i2c_set_clientdata() call,
-while keeping the same teardown order: unregister first, then power down.
+> The BD7971x are logically similar to BD7970x. Main difference is the
+> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+> BD7971x use 10-bit DAC word.
+> 
+> The SPI data format differs. The BD7971x requires two least significant
+> bits to be zeroes, and carries the DAC word in following 10 bits. The
+> channel number is in highest 4 bits.
+> 
+> Add support for the BD7971x family of DACs.
 
-Compile-tested only; no hardware available.
+Subject went wrong (w/o required prefix).
 
-Fixes: aab9ba7eb263 ("iio: Add tsl4531 ambient light sensor driver")
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
----
+...
 
-Notes:
-    v2:
-    - Use a local struct device *dev in probe() (Andy)
-    - Link to v1: https://lore.kernel.org/linux-iio/20261201162217.111071-1-vineet789thakran@gmail.com/
+> +/* The BD7971X uses 16-bit data transfers. Four high bits define the channel
+> + * and following 10 bits define the DAC word. Two last bits must be zero.
+> + *
+> + * Let's try having the 4 channel-bits as an address and following bits as data
+> + */
 
- drivers/iio/light/tsl4531.c | 36 +++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+/*
+ * The multi-line comment style should follow this
+ * example. It's even inconsistent to the one used
+ * in the driver.
+ */
 
-diff --git a/drivers/iio/light/tsl4531.c b/drivers/iio/light/tsl4531.c
-index 2f91ed8a9876..d0d178c9469c 100644
---- a/drivers/iio/light/tsl4531.c
-+++ b/drivers/iio/light/tsl4531.c
-@@ -160,24 +160,35 @@ static int tsl4531_check_id(struct i2c_client *client)
- 	}
- }
- 
-+static int tsl4531_powerdown(struct i2c_client *client)
-+{
-+	return i2c_smbus_write_byte_data(client, TSL4531_CONTROL,
-+		TSL4531_MODE_POWERDOWN);
-+}
-+
-+static void tsl4531_powerdown_action(void *client)
-+{
-+	tsl4531_powerdown(client);
-+}
-+
- static int tsl4531_probe(struct i2c_client *client)
- {
-+	struct device *dev = &client->dev;
- 	struct tsl4531_data *data;
- 	struct iio_dev *indio_dev;
- 	int ret;
- 
--	indio_dev = devm_iio_device_alloc(&client->dev, sizeof(*data));
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
- 	if (!indio_dev)
- 		return -ENOMEM;
- 
- 	data = iio_priv(indio_dev);
--	i2c_set_clientdata(client, indio_dev);
- 	data->client = client;
- 	mutex_init(&data->lock);
- 
- 	ret = tsl4531_check_id(client);
- 	if (ret) {
--		dev_err(&client->dev, "no TSL4531 sensor\n");
-+		dev_err(dev, "no TSL4531 sensor\n");
- 		return ret;
- 	}
- 
-@@ -186,6 +197,10 @@ static int tsl4531_probe(struct i2c_client *client)
- 	if (ret < 0)
- 		return ret;
- 
-+	ret = devm_add_action_or_reset(dev, tsl4531_powerdown_action, client);
-+	if (ret)
-+		return ret;
-+
- 	ret = i2c_smbus_write_byte_data(data->client, TSL4531_CONFIG,
- 		TSL4531_TCNTRL_400MS);
- 	if (ret < 0)
-@@ -197,19 +212,7 @@ static int tsl4531_probe(struct i2c_client *client)
- 	indio_dev->name = TSL4531_DRV_NAME;
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 
--	return iio_device_register(indio_dev);
--}
--
--static int tsl4531_powerdown(struct i2c_client *client)
--{
--	return i2c_smbus_write_byte_data(client, TSL4531_CONTROL,
--		TSL4531_MODE_POWERDOWN);
--}
--
--static void tsl4531_remove(struct i2c_client *client)
--{
--	iio_device_unregister(i2c_get_clientdata(client));
--	tsl4531_powerdown(client);
-+	return devm_iio_device_register(dev, indio_dev);
- }
- 
- static int tsl4531_suspend(struct device *dev)
-@@ -238,7 +241,6 @@ static struct i2c_driver tsl4531_driver = {
- 		.pm	= pm_sleep_ptr(&tsl4531_pm_ops),
- 	},
- 	.probe = tsl4531_probe,
--	.remove = tsl4531_remove,
- 	.id_table = tsl4531_id,
- };
- 
+...
+
+>  	struct bd79703_data *data = iio_priv(idev);
+> +	unsigned int tmp = val;
+
+This signed->unsigned trick begs for a comment. It's quite easy to miss and
+someone might introduce some issues due to that.
+
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
