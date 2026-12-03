@@ -1,76 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316095;
-	b=yG3h63Q37m+91V12pP9FqHFTSoer50JBQgc0EdtkXmjwt+znCA0Z4VanR7oXdIJW30rC
-	 DZ8HGnfo/bdH9GgxwTTMBN2yQxN2LaB9KBA2WWNixLz0wB7Hb3OwQjPpEis2WFnuXYve5
-	 RiROEq705W3sCj8AP8+b7yBw7uUAElJv/ylSnqBgK2jVyYz3CP/0avhh5dhBBH7YG0ox4
-	 Pj3vDpRcwxZIHHD86v13X4ROwaJMJNtU9kImY8o0bHsWAyZDYQHuWGrI9BCweLbjxBk7F
-	 MXkKcUXBW7iK8zDa2bp3IB5pKEDtdD6iiTL66o2rd6b4XJHajkUJjRw136CtYaYEXVA==
+	t=1796316738;
+	b=ug2ZT5SKJTQBb9PIaInDKHr78rs4dv38XzLUPcBL+uljgl0nmqoQYcoTLwpK0woa4q6I
+	 0SZrthBqy/kC2mSNt1JPKTAuiftLTnvHUt3/DzOX+ebwI0FJEQiyvdG8LW0gsWNupzwM5
+	 DHx5ZF0FBhsciuCl8/oblYdhubRYQNlMxetWSWnaOwtHwFYkrR2lAf2i8ZGe+sNZUgcSz
+	 /HseRS/6McqeVDs5uTkx4icfGoGzfzBo0MM5DzW89EZED27aarHbjd25LLUnkD66MnPIx
+	 DE3sa4xUWYlfyFwouflJ5vDeDTXOzyv8hdDgWvk5F/86b5VIvtM7V8CRqX847th/kBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316095;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=MlZE6tBtKriE1y1s5IYaaORNfO7sg9RS7teK0l8fYUY=;
-	b=IeCdgrFJ32+tY5vuue0/iBkuaBuhxVcc7IA54JbP2IxUKNU+bmMGkbj4wTfdFOOQFd/q
-	 XQDtFwWA//0DDfM+Pkzyf5Q5gNL/SDlM35c9R4lVCM5urDyf7kW1FMd1YcYp+sFpVX/jw
-	 BYEgla42Nt2DXetN8wKbvdZeAhU8lMD4d8yLmw8YIhnAPxAtE3WPY+7fXTXKktwexhdqn
-	 Nwg9hCsWOW2K6exaFLxbaUnn9pWuxfxn2pRZfwLHE0buCNvI9OI4Z9XzSPxmDPlbPe8vk
-	 hK8xdLMNVzzbcQACVpYTBXa6swwI19s78Hvn/zpMdlNRES6OBI3phTTNpQuYelflp9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316738;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
+	b=Oa1W724VVO7PVGXyvmS4F2y96oX0dT3m9yMQOB/rOIUUf8i3uqnG2Q6PyBlnyDBg+SR3
+	 Fbf3/zXTvPZwxFbOOL7MOXcxUU57UNwHfPw9t7HlqsbOzTRVVke0GpKGwkxfO69v4PFoi
+	 R8ZOq75yVb/v8X27j9HiJar9Ca9FQnEJc7Fd6NtotafI6oPRiyuZX1IsdMNMLLwuiYOAt
+	 SOJZCmOZU7w+bFftzHLqF2MlGSa4Jz5YecNJgoYTCCnAN3R0sFXsSxYJLTLRSst4e1g5K
+	 gX03IRlzJoiFHc0ghs3ESVxxWJpuIUXLcrZPQZ+HEUGW7WQzQxZNa2iVvgt0730qsvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I+1mpLZu;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=teslabs.com;
+	spf=fail smtp.mailfrom=teslabs.com;
+	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGPff+hC;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A72D606A322
-	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 16:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A72D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3762A606A32C
+	for <linux-iio@vger.kernel.org>; Thu,  3 Dec 2026 16:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3762A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I+1mpLZu
+	dkim=pass (2048-bit key, unprotected) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGPff+hC
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491971ac844so55359f8f.2
+        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 08:52:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796316094; x=1827852094;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=MlZE6tBtKriE1y1s5IYaaORNfO7sg9RS7teK0l8fYUY=;
-  b=I+1mpLZunU35hug/FM69U+u6eMKd7QFO2g4DNoLGgtWzSyQJ2kCdpFk+
-   WRuOd616WruLnCwbQ6nDOJ7ol34jYebgI/cOD+qptBSSnrK9uerSqsN6L
-   BTPhajCTGDeCytQLxFsBCM30yiwDv7JyaxTSaYOp7wdwSu0aLfw5LxNT5
-   p0Q8fVTrMWqDdnkfDEI7dzJ4bzuh69IXFT9NH/woO1oNBPBDiG+2rfh0f
-   u810tfhbdpUcJM+kuT2DHIsDwbDOaPslTAsKbtCaum/xT0HdP73GNs1k7
-   4WwFkoBs7b+JrFGuE2Ef5kfw1+Yfbvd157+SzLJIACNBE6g1COLsBvjyJ
-   Q==;
-X-CSE-ConnectionGUID: 6JlTQkFES4+BYUb2nInf5w==
-X-CSE-MsgGUID: tRKXE88SQrqgKGTjnGbxAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5290343"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5290343"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:41:03 -0800
-X-CSE-ConnectionGUID: KbiKccQGQTmLB9KshAh9xQ==
-X-CSE-MsgGUID: OVnFijRMTPG2/YSTcQvwbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="14127953"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:41:01 -0800
-Date: Thu, 3 Dec 2026 18:40:58 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: light: tsl4531: Use device-managed cleanup in probe
-Message-ID: <axGbmlFX08NTL2oD@ashevche-desk.local>
-References: <20261201162217.111071-1-vineet789thakran@gmail.com>
+        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1796316736; x=1796921536; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
+        b=KGPff+hCSsQbUHHcHVsm7qLUQ6MkSEevPFrXsJ1tKAkt5erEb5le+/Btxp7bLCeGOU
+         av9iWmjrtekSHevQ5mbuvc1xl9Hw4VriGrj8X3P943dqMyWtz9ajOrTjGwSDyQib6hW1
+         13/1EWcWpTDmD1J9MB+mLE7K5yrrnPn+Ue1tRRss9+N7pLXXpoTEkStFRLozy90RYZDE
+         3I8Tfvu7D+YElZblJLoFm32nPpnMolYcUcOrfqlFFoPm7Rx5anF6uy0QaVuu1fhZg7IX
+         D4N3kc0mq+C6Oa9wQemz/F1TXYT7c67vgVmILsKm3v2oE/GSI9bzmubfzTAS6O6KwNQh
+         1Utg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316736; x=1796921536;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
+        b=nHbHmNk/8U5UKQl+kntWgns/vREKEHJb3cQEF722U2rRA8N7moOoItl9bkpDRIiYVq
+         d0JChlGvhD4HdFiGqJx1485XL+cQYdaL8ATGqwFoBaXrfvFkjVWv5Gw1/r9QHc7cD1Fk
+         DWSCR9pB/Pcg0LUO5iI30B1WYo/HjVaXlA6Bt1sjs4SA621RUIQMp6dJYBBcSqydQU3U
+         KCzUMkq8FnQcLt3q4ol4kIT/hr7QPfAYtjtGhadD/4DJ8xA+i6sWL2GUS26s3iED+ilO
+         5ui+o8jJ5tmxi36hUZ9rNRy+Ec3zT//yo7u3QriWw6UlxHWCd3TapTXfudMZCErMOwHM
+         Pdpg==
+X-Forwarded-Encrypted: i=1; AL+hErEt5JmDdfeamIxwq+dnXfJy2Ec+1Pf9ara5z7r5oDYQWB5k+GtSwPTrIsHEFqtKbsZegS9iinxOFj8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mE55ONT7Yf+ZdwpiX7lZUqcrxGcloPHtAVg+WqA+hnJs548xS
+	7lFIwDg26XNHFxdf0YKxIHGTdol5GTS8NK8u+3hL2HMt51+/LUNo5u+K0P81vVJy4bA=
+X-Gm-Gg: AZFdTZctM/79KwCzJBdyASKU8fYf2GAUQPn/yYT37jH2IkVXLeNJHa/VyWj8ZrcpYfM
+	0WksHuP6kyFbe5YiiF5gGAzJJXHJo1DrpXg/09jji/KBAIUeJ3yP2xf46Yqq31RDBZhlMIjrofQ
+	5AefXyEKtOA2Qrq5pPh3s5dvfT06e2E1cd5OA2OqhCwbVOpgtEOSYn4cSdB4k8wG5TRrHB9tTEM
+	8DNcf1BsWpb36vPPbV2U8PXw/GTBkXmWvBe28neMPjeL1XiNhmHT8D5kWo3EmyuHNPQ1gcOfq7m
+	QMEDciV/T8USnD+3Fgn/+LZOSBdCBTuK9QiLG81WWC10iliQm3e1G8WhU/0pP0IolSMT/MJWPn3
+	hLgdEVo3z3miw4092VXSVjZwVWfY+7oafNFMZsu61kdMCDNm285Nrh72wg+3Z5AnXW4qKivvyAx
+	Qgs+TiVheJV3wTYfDwKonN0yZPjFN/XOMU74/dKHCDvFPPFPvgnrhrA4W+qJevTFjtrdx3KlU+o
+	HrizabmNsLIRDpgb1/vVvq4tsBZZoGOK9CCbWCGONhqeK4Jy2Ms+hk2Fw4zjm0LRA9gyN1d657L
+	c9HcEqginkIHbUvVHVXYwiMvJKt/wQV3u/3HAgf5VgYUnPZXqoylx1QczZKnZaWmQ0YjABU6IAY
+	3zKCkKZDMHb4=
+X-Received: by 2002:adf:e006:0:10b0:4a6:8012:19a with SMTP id ffacd0b85a97d-4abb18cb896mr59923913f8f.22.1796316736592;
+        Thu, 03 Dec 2026 08:52:16 -0800 (PST)
+Received: from localhost.localdomain ([139.47.121.129])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm156826f8f.46.2026.12.03.08.52.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 08:52:16 -0800 (PST)
+From: Gerard Marull-Paretas <gerard@teslabs.com>
+To: jic23@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: fabrice.gasnier@foss.st.com,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature sensor calibration cells
+Date: Thu,  3 Dec 2026 17:52:14 +0100
+Message-ID: <20261203165214.54424-1-gerard@teslabs.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -80,51 +106,65 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201162217.111071-1-vineet789thakran@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 04:22:17PM +0000, Vineet Thakran wrote:
-> The sensor is switched to normal mode during probe, but if a later step
-> fails (writing the config register or registering the IIO device), probe
-> returns an error and the sensor is left powered on, because remove() is
-> not called for a failed probe.
-> 
-> Register a devm action that powers down the sensor right after it is
-> enabled, and use devm_iio_device_register(). This also lets the driver
-> drop its remove() callback and the now unused i2c_set_clientdata() call,
-> while keeping the same teardown order: unregister first, then power down.
-> 
-> Compile-tested only; no hardware available.
+The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
+ADCs is calibrated in the factory at two temperatures, and its
+calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
+along with the internal voltage reference calibration (VREFINT_CAL).
 
-...
+Only the vrefint calibration can be passed to an ADC today. Allow the
+two temperature sensor calibration points to be passed as nvmem cells as
+well, so the ADC the temperature sensor is connected to can convert its
+readings.
 
-> +	ret = devm_add_action_or_reset(&client->dev, tsl4531_powerdown_action,
-> +				       client);
+No Linux driver reads these cells yet: on the STM32MP1, the dedicated
+digital temperature sensor is used for thermal protection instead, and
+the STM32H7 device trees are deprecated. The binding is also used to
+describe these SoCs outside Linux, though: PebbleOS describes the
+STM32H747 with it and reads the temperature sensor through the ADC
+using these cells.
 
-With
+Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+---
+Changes in v2:
+- Drop the stm32h743.dtsi patch, the STM32H7 device trees being deprecated
+- Name the SoCs with the calibration rather than the ADC3 connection
+- Add background on the users of the cells
+- Link to v1: https://lore.kernel.org/r/20261124202220.23721-1-gerard@teslabs.com
 
-	struct device *dev = &client->dev;
+ .../devicetree/bindings/iio/adc/st,stm32-adc.yaml      | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-at the top of the function this becomes
+diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+index c4c4575d3fa9..9fe41b89982e 100644
+--- a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+@@ -337,12 +337,22 @@ patternProperties:
+         deprecated: true
+ 
+       nvmem-cells:
++        minItems: 1
+         items:
+           - description: Phandle to the calibration vrefint data provided by otp
++          - description:
++              Temperature sensor calibration data at the first calibration
++              temperature (TS_CAL1)
++          - description:
++              Temperature sensor calibration data at the second calibration
++              temperature (TS_CAL2)
+ 
+       nvmem-cell-names:
++        minItems: 1
+         items:
+           - const: vrefint
++          - const: ts-cal1
++          - const: ts-cal2
+ 
+     patternProperties:
+       "^channel@([0-9]|1[0-9])$":
 
-	ret = devm_add_action_or_reset(dev, tsl4531_powerdown_action, client);
-
-> +	if (ret)
-> +		return ret;
-
-...
-
-> +	return devm_iio_device_register(&client->dev, indio_dev);
-
-And this respectively
-
-	return devm_iio_device_register(dev, indio_dev);
-
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.45.2
 
