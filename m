@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295860;
-	b=ZQ5PjpdVh6oidLAk0lukXRVteWSaATcdYkqDOR6c0mvPaQcwnsaTHQ3oan7mCm5pMinW
-	 3J/eWHkTexINh2GQkkx3qg6/ESI23mstyWzx4IGtkzGhZeB+A6SnoQPxgFwUXejp2qWRw
-	 P4Fa87rclbSqXSupYG8ENOJg4maaIR9TdK+KPXyAUfwVFnhQ7TrTCU8UInTN7oNbtEfMB
-	 x8ci64Na7dcI+Ri+G05t9B3iNJhXXIIF8x4fmwGdLe44zPfDRngCY5O7u5iRzcWPsC8OI
-	 EfY5A8BgaoSdKoLaOFsVg+eM5BsnNvQnh7zAIQOja4LC9JDGQiLv7lTw8s4BxEZ9vgw==
+	t=1796296600;
+	b=EMpEG1OCk8Gfk7jzuoA9h1V4N/pi76YtR61fAMCqNVXD33Tnum1DGDmPhYZnGNqyJ/ec
+	 8fK4tFtQ/LwiDrfjeeRUsr1Y2BdXexggn0x0JEhPO2z4mBIHiC8blL/dl0cuKr8FggA5H
+	 L63A7Yhe/KDegV6BejXUhCO7pmy6tcP76/3rRkivwnFapJj/w0ku6QSXrnZP32lEtybkk
+	 3NnSUDM0E6o1w/2LscujmeG8211nNQdZ2EiMewBbT8SV1o0pCz9W4RnVOjBFBWYOt3kPy
+	 FrWveRHtpwqH29ebe5ahQG6S9HdmwNU0cZdwr4knOajWAmnsxkui8Sxq+0AyClwo0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296600;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=iE0t+31N2H/xmfS/CZ9lR7kJsah8WT2UxPRdTTPWHEE=;
-	b=4AE8x9bNiva0AoftJlOHPW+fUOZDjWWD+MEm2KKPTkP6BOfm0Re5kp/tXU21usdLAOOP
-	 Ebm4KI77vw+bfEvIxXqXLTtD6QdFLQsJpu07Bc1BcyLW4HTyhSm9wkzpPiCT80N9oDoD1
-	 R7FmnUyU3InFhnv514T1sg5MTs15j/qC/Qd+1JEBWEpR36zvLHoBHRyWr49gbmXUdtbno
-	 RGm57NlK/QZEzsDKigld3t+0GbXUSj2zxQ3oohWxq8lxLjW7kEW9qJ2l6OcHjS1z9AHQj
-	 NBqX/5ow+41LjvFws3mS+c45KDBrxRz6bVaA0F8gIRxkh0XyUnza+cjjlpBh5/bnUcg==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=ZMaGz83YiDX0AHfTVWnu50LvC1ExYDpG7Qu4q6kL3Yg=;
+	b=NeQTHOwJPLUSK79ieppvHqSI6y3uhReN7Lb3lBuVKXo2nJlot0XORFCHLXITZyU/VAA1
+	 ZBUOhrWOWrycsszqiZVqCyzVAHIrXsaUxmp5VjJ27Nh+jt2/W3qVemqMeWPRo9TvqEfR0
+	 7HTf3VhjLWc2tslJ5e4rxopGq0F1OIXJudxhIYXpkCMAppy64vOTKg4DHCqiJkJAHd6K0
+	 2W4yaQBkfgFkrGnhTGYDNQl/FCzbp3KHPLigukOSf1aObp8e7ra/3aHHMFgr+WdtjkZM1
+	 B0yJOh0idUT108XG8JGb9jMMi3hGKVDnXE4N7Lc3zc4xHoRgy9Pa8MPrpYtMgElGClg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxbpg2jc;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XdNHLYb7;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51429606A322;
-	Thu,  3 Dec 2026 11:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51429606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DA7606A684;
+	Thu,  3 Dec 2026 11:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93DA7606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxbpg2jc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XdNHLYb7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796295860; x=1827831860;
+  t=1796296599; x=1827832599;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iE0t+31N2H/xmfS/CZ9lR7kJsah8WT2UxPRdTTPWHEE=;
-  b=fxbpg2jcDmc5EjvGSpHgMGZEShPAwlScpOja5TAE28CrYHqBAB/ATtFJ
-   jcK5einRSD1g2JbI1RxqYxVx+GOrn06eZvrbaHHVFhZPu9R+bAe70yu0+
-   9CW+MEZLndtktCahQ+ocAh6hTugJklWpbIcIbvmm/rLBGX2YngzWXWjfH
-   svb80tX+3acfjpK46ZogD/c4ejSHJ9IYaXkTx06BGJwDLA9JuohI3PV1R
-   eFAMtQNDCIKbgOBCeSflJEsVFRl98Z77wwJmICaen9Z883QE8dp+TWGfw
-   vy+YNZdADci7K+lA0dNSY5oKXH45Z5cy6WfSdJRJWoVFXEn9gk1Sk/4q2
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=ZMaGz83YiDX0AHfTVWnu50LvC1ExYDpG7Qu4q6kL3Yg=;
+  b=XdNHLYb7NSepCf7UfAEAe+X9xAga9En03gx1DBj5dalSY3iXb58p9LbQ
+   lju/HQcSs04KRLhvBf1Nz2V8egFXZ6rTboRFBVPsm2evnVL1nSt0jMZkx
+   w9UqOSr+m1ra5DNBMdzOkJ4KZF5XdLP+UvdbpwN8LCUFq80kIHrIbJyrE
+   78JZZ8FUzPo/MPBN/qMOf8oiuSt3QYRZ44cq6DD9HQZj/OJyA4Msv1U2B
+   rQ9XIR3qacTO03RcWOTle3ja6S5yd/yxWcXQbtqAsi82m7oSfG7YhuR7A
+   7iZUimS8F6WGYevspgZDdZ75rzbmMaZpRGKfGixD93HxYHOqcrjhPsbnf
    Q==;
-X-CSE-ConnectionGUID: DBnngKy9QfeOEXAc0ltblQ==
-X-CSE-MsgGUID: taH2Ia/HRm+/hx96n95uMg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5189224"
+X-CSE-ConnectionGUID: Xx2FcxG8THGVjWWzFsF2mQ==
+X-CSE-MsgGUID: 2KU7DWMuTTiqjdjYwbdeEg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5225680"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5189224"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:04:19 -0800
-X-CSE-ConnectionGUID: 78B1o5q8RbOfszobla5+bA==
-X-CSE-MsgGUID: 0Iy2ZvPjTyiEWIDMiPuOGQ==
+   d="scan'208";a="5225680"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:16:39 -0800
+X-CSE-ConnectionGUID: 3mkz2xipRdyIu0YYr1IFiQ==
+X-CSE-MsgGUID: VTZ0mxTATRuP+yjqVjoovg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15756672"
+   d="scan'208";a="14338226"
 Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:04:18 -0800
-Date: Thu, 3 Dec 2026 13:04:15 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:16:33 -0800
+Date: Thu, 3 Dec 2026 13:16:30 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: arina.kharlamova@mbzuai.ac.ae
+To: cleverline1mc@gmail.com
 Cc: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Rui Miguel Silva <rui.silva@linaro.org>, linux-iio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iio: gyro: fxas21002c: Get the regulators from the
- sensor device
-Message-ID: <axFMr_Re5D01glOk@ashevche-desk.local>
-References: <20261201-s2p-lpr-iio-v1-1-dd9309a0c65d@mbzuai.ac.ae>
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Akinobu Mita <akinobu.mita@gmail.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: mcp3422: Add the compatibles from the binding
+Message-ID: <axFPjuxepOzYsWPp@ashevche-desk.local>
+References: <20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,26 +88,59 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261201-s2p-lpr-iio-v1-1-dd9309a0c65d@mbzuai.ac.ae>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 01, 2026 at 11:27:02PM +0400, Arina Kharlamova via B4 Relay wrote:
-> 
-> fxas21002c_regulators_get() passes dev->parent to
-> devm_regulator_get(). dev is the I2C client or SPI device, so its
-> parent is the bus adapter or controller. The vdd-supply and
-> vddio-supply properties of the sensor node are never used, and the
-> regulator references are added to the bus device. They are not
-> dropped when the sensor driver is unbound or its probe fails, so each
-> probe adds two more.
-> 
-> Pass the sensor device.
+On Wed, Dec 02, 2026 at 10:24:29AM +0100, Kryštof Černý via B4 Relay wrote:
 
-Sounds legit as this is not part of MFD.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> The MCP342x binding, first iio/adc/mcp3422.txt and now
+> trivial-devices.yaml, documents the compatibles "microchip,mcp3421" to
+> "microchip,mcp3428", but the OF match table only has the undocumented
+> "mcp3422". A device described as the binding says still binds, because
+> the I2C core falls back to the I2C ID table, but its module is not
+> loaded automatically: since commit af503716ac14 ("i2c: core: report OF
+> style module alias for devices registered via OF"), the uevent of such
+> a device carries only the OF modalias, and none of the module aliases
+> match it.
+> 
+> Add the documented compatibles. Keep "mcp3422" so that device trees
+> using it keep loading the module.
+> 
+> Tested on a Raspberry Pi 4 B board with an MCP3422 described as
+> "microchip,mcp3422". Without this patch (on v6.12), the device's uevent
+> carries MODALIAS=of:Nmcp3422T(null)Cmicrochip,mcp3422, modprobe finds no
+> module for it and the module is not loaded; loading it by hand probes
+> the device. With this patch, the module is loaded at boot and the ADC
+> reads.
+> 
+> Fixes: af503716ac14 ("i2c: core: report OF style module alias for devices registered via OF")
+> Cc: stable@vger.kernel.org
+
+We may not accept patches without SoB.
+
+> ---
+> I added Cc: stable because module autoloading for the documented
+> compatibles has been broken since v4.17.
+> Please drop it if you don't think it qualifies.
+> 
+> Regarding the old compatible, I was not sure if it should be kept or
+> removed, I kept it to keep compatibility with old dtb, as it can be
+> removed easily any time in future.
+> 
+> An AI assistant (Claude) helped write the commit message, following the
+> commit-message, find-fixes and stable-tag skills from Sasha Levin's
+> agents branch (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git
+> agents, d8d07dd58c62).
+
+> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+
+Yeah, yeah, you missed the correct location. Try again.
+
+> ---
 
 -- 
 With Best Regards,
