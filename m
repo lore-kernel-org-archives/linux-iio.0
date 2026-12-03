@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796305193;
-	b=PzYCYHBWNnqLhAIr7bSl6oNUQisQWuMWzudHcEUBgTscCHVUR6RZcfMR3nZoxzqCy8Zg
-	 CFk8AGvBymSHnEUkEdBE56xliCIDVIxhz+Ll1iwlTuoDHikG1/kerirFA8U3Xn/29vDPt
-	 FOxJnncrv3Zdgvsy1PtTK7P9BPRCTvK8TBxo45Q397gGdOsDwnkBObXouUeeTU9T+So4A
-	 4FXyTGDSVwvW9ytR6pRaoBQq08dQPLfxSQkrLk4oLgJrX0yHjwOT7TfyZSXEeOaMQgfLs
-	 fKNFc6+eQzYAnhpYTB9GM4VnHCYNu/RqyJObXSaPc8pj10Sf1W9yxOYrapUiTlVotaQ==
+	b=AlPUcfg/UA9sBdKU8lhRGN8MOMAcUN854pfwzH2L7jzDabGPJ06gnK/Vr8ihIXdzLsDM
+	 rpgCzH5oV2uKG2Kg21Tz7m+HDLl9TfWnpaS2OKH+U6zdXqX/uv3iZkAKcqxfJVtrxN0QH
+	 RgV844ji/h/EyYO2BpGZ6djgoFlJpI00W1R9XdQVtbLy/sVTvAcudGpEvYcimqSDTwu6W
+	 bLHGcq3CYUPNc29jMjBs+ci7ufKd5qbojQXq9sNhPunm0FsVGDx+LjEe8mRhJE70lnA6V
+	 CJ3ngzsSLhi85yjQZbBupDSqrVJt7iCfKsi6rlky0twk/GV4Im/AESvCB8UN4EduxWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796305193;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dBh9akvnzumiDVNTUbYKto7xsiO/odm1jYd1sno2GYg=;
-	b=J9wZM3F28gMhwUSeFRo0p2HNxN4KPMEHWT/vekdYIriw5WWyjAFYUf6nAHVJvP0xO4H+
-	 pYxUupEwKG2i2jP7uDJGZZfiP5FMm7SK9HjvBCcF2jt4MveUp/hzJq6qlKEBgOeK8nky7
-	 JSNzkS1fGlgs+es8POcgj5T9ZB4MY9/jNP3gavcQ3lpmWK9k1Ju++ZOkVNljAgj0DRahW
-	 AMCuNKU4Gb1a4nM+4XOzwIa3B3AD962lDWnGL46z70LGxTRj276pccuD0qQND9DnWrM1M
-	 gq79gk6jeolksffoOKISLPJJXJG0N2Fr6DdX/2U94dqekknnkwRuIVjkGB4ejT4SIKA==
+	bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
+	b=LWuPAQTyqxAUrcdNainE6YEbg6UX3zdlDXkOQaDy5smdVYmZYipFJSYJlNf/IHYmAiUO
+	 SJZysZWJsM88ktHnN0greLjuzolX4nOxWS95mVjwuGX7aYyBkVwD2VamsMhhy8bKetOt0
+	 RqaG6EDiHReClu8S5sKSx8mhdhKJZYx8k/ZxrK0qrkW56Cv00RdNck0mundAMEQMULMIw
+	 8sfJi3l4lj2vwPuATOGh1MAio/bQh6UQalC1HtTyXX6jw4iotJK9uPmjVXFcmH0GvOGKo
+	 G5lx08avEw6iurqGgjMMGWvafAdK3STzLZvvN4XihtSud6zNGcVrPVzKG+QRyuxg8oA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axis.com;
 	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b="S/dFVoVX";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.45
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013045.outbound.protection.outlook.com [40.107.162.45])
+	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=rkYBeBvU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.46
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012046.outbound.protection.outlook.com [52.101.66.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4399606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107FF606A322;
 	Thu,  3 Dec 2026 13:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4399606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107FF606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=S/dFVoVX
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=rkYBeBvU
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jBWLlfVukyrZTvtsU+fmgLQ2ZNHDVxsY1rlspx9cMyYeE2rtH+PhUblosyWwgwxv+xCcec5ocQZFKc0WG3F3zpM385lnW0Pydf9VOBE5Lo9O+u0CTLbd9WmPgKX2dZQDMp26tSoQOjzIgnuXpkdRdVzhXJm6YdLNlFbnq/2Uagnm6YtIciPpEYduI8AivxwZ9sAQVqFwidKn5VvXMoEa9CWpdIknLzvp9Jf2kwp6v9AVQHXYZph76XZAmFbkYw8vxHCeHMAzD1lWqhooXFzk37aA8DnVBVdnInvoa2ciq6LL6Dy2E+mu7xcufglaGjAtYfNC3qFkEzp7Txgu2kV6Ug==
+ b=gWSn6MrW1PlDcxnTyLI0xzwH4G79q9A7mftu8QFv1U/35kp9V02iIgeLOhCRGHzJ5HmXcklIzicR8ofaBU7zC3nWIeCEKjmH5tkI/sk2z99rd4ojj9nswHKhB+ZefjNFiqENAUGYCX3VBRerdIBMatFJLX3FV/cUVIIRvqsHIE2X8tqRneSZVs/7MjoC4GI5wVQQmyiihmws8xngdHWE+mHxxJ8sz6Tm6KkiO320XOB3r/okLgzjBOVf7fSM8IUZDKsppwhMDshKEQkcCw8/LfwK+mnHAwPkQ438PpO4QZ/itqaoUYxR6AANUs5nZ9rH53WENDTuDuNuqbeQ90kLQQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dBh9akvnzumiDVNTUbYKto7xsiO/odm1jYd1sno2GYg=;
- b=fyMAouBSuUOy8WgLd9koxzv+VDG16e+ytSpPa8hk5gRRkse5Ch6ApHYpUSHsejkz+hRdf8N5ezs+03qGYGdHAR40KDeNMlHrxuFlj0MY39YpXuH5RjN1eyKTvbbd5RhlCpm/JK+G31EMFd7Z+RasbzFBjuAfx8O9X/4ZO0lqi9vJ34PBjvdm0lQvVBeXzBWa5V5jfkEr0T1SHjeIP4ItWgU2384uin9JD2ouJtgW1s/NTW4Ex/VRfdZ5j8JP0bk2bumJ3dEeUuICyRrmVpoq88LXdkQt3lwCLf69tn1QV+wRkXVBxIBoBlLw7s3YrDsZEPbMFSodC6nVBT3coxvutw==
+ bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
+ b=lh/+Sgqod3bzMIdUsMpa6U8PvTW2IQri8rlfbEMtcss3SqK8HzAX0HLR/RzqOSmgbe6e7yVx73Y2vJ6hYOjskicoVHizMLY0S8UYr7lKy5gak8Q+/0nVHHzXMrCjBZYHcuDqBztQXRt8NQydGdHFtWho6g9DK+8hkw3dWiXYCdOwKFBj5/QUMWunphNjTscWHuHQhRs7PMHvbG6WQ5/HVREgIEs4al+R8EG9EesfYiBPM7J65cbwCNhQR9G6SqI/KaiIF+3lPfHaO+3QhKWtv+CyRFZZOD5xaShcguUThqstq6Cf+JWiX25Ecu79gAAIczk9BlAigKGeMAyq44DpEQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  195.60.68.100) smtp.rcpttodomain=dimonoff.com smtp.mailfrom=axis.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dBh9akvnzumiDVNTUbYKto7xsiO/odm1jYd1sno2GYg=;
- b=S/dFVoVXsQEh0a9kfbucdBoH1gip2Kg9fDW2TPynAWQCAxMmUVeykTJU7cGEdF8VGX58iPxQtTBRRc8e9KcotQMMfOe93LfNzj+oKuTChlSomqyiEymbI1FVSpfaZjCBasCYUZfR/SfnwX2CRvwkFeX/sXEBfnJ3b2GNapThT48=
+ bh=MOGDNtrOA2noIfgAWa+dYufgIK2Xx0unlu1c1KvBJgY=;
+ b=rkYBeBvUCzGUeblLd+tjLVoZob9j1ViPCPMt55hdvTuSL58llJt43haPGMsimzGHcwh1dInmvAjhDGVtYeDSNEcPk4tNoPkKovZmlr7YCe3pNPQc6mTmhCMbhaUPw1+k1Km8svnxz02bff6B2cxvauQoZNvz2F7F0yFOAhBMMxE=
 Received: from AS4P190CA0019.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:5d0::18)
- by AS1PR02MB7920.eurprd02.prod.outlook.com (2603:10a6:20b:4a2::9) with
+ by PRAPR02MB7955.eurprd02.prod.outlook.com (2603:10a6:102:294::6) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.9; Thu, 3 Dec 2026
- 13:39:48 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Thu, 3 Dec
+ 2026 13:39:49 +0000
 Received: from DB3PEPF0000885F.eurprd02.prod.outlook.com
- (2603:10a6:20b:5d0:cafe::8f) by AS4P190CA0019.outlook.office365.com
+ (2603:10a6:20b:5d0:cafe::10) by AS4P190CA0019.outlook.office365.com
  (2603:10a6:20b:5d0::18) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 13:39:48 +0000
+ Dec 2026 13:39:49 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=axis.com;
@@ -82,7 +82,7 @@ Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
 Received: from mail.axis.com (195.60.68.100) by
  DB3PEPF0000885F.mail.protection.outlook.com (10.167.242.10) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 13:39:48 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 13:39:49 +0000
 Received: from pc50632-2232.se.axis.com (10.4.0.13) by se-mail10w.axis.com
  (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
@@ -92,9 +92,9 @@ To: <hvilleneuve@dimonoff.com>, <jic23@kernel.org>, <dlechner@baylibre.com>,
 	<nuno.sa@analog.com>, <andy@kernel.org>, <linux-iio@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>
 CC: <rickard.andersson@axis.com>, <kernel@axis.com>
-Subject: [PATCH 2/3] iio: adc: ti-ads7924: Wait after hardware reset
-Date: Thu, 3 Dec 2026 14:39:21 +0100
-Message-ID: <20261203133922.4047959-2-rickard.andersson@axis.com>
+Subject: [PATCH 3/3] iio: adc: ti-ads7924: Use fsleep for reset pulse
+Date: Thu, 3 Dec 2026 14:39:22 +0100
+Message-ID: <20261203133922.4047959-3-rickard.andersson@axis.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203133922.4047959-1-rickard.andersson@axis.com>
 References: <20261203133922.4047959-1-rickard.andersson@axis.com>
@@ -113,66 +113,58 @@ X-ClientProxiedBy: se-mail11w.axis.com (10.20.40.11) To se-mail10w.axis.com
  (10.20.40.10)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF0000885F:EE_|AS1PR02MB7920:EE_
-X-MS-Office365-Filtering-Correlation-Id: 49b5f59b-6792-49a1-e5c1-08df5142e667
+X-MS-TrafficTypeDiagnostic: DB3PEPF0000885F:EE_|PRAPR02MB7955:EE_
+X-MS-Office365-Filtering-Correlation-Id: f10e349e-22eb-493e-7f15-08df5142e6f3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|11063799006|261009223027099003|22082099003|18002099003|18092099006|3023799007|10067099003|56012099006|261022105027099003|261026121527099003|261021121427099003|261028144727099003|261021123027099003|261026140227099003|261102123227099003|261022075727099003;
+	BCL:0;ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|10067099003|261022105027099003|11063799006|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261026140227099003|261022075727099003|56012099006|18002099003|22082099003;
 X-Microsoft-Antispam-Message-Info:
-	DGcVh2AUdspZyvjkNgVp4T7nBWMPQhNar6BKtuyKMCxEgyt6YQi+R7IQ653HLDW2s8wCP2YpbsPhwo0UWsjUnAWOzTsQihTp2VV8Az3VtoZ0S9ZFkJLHMUKFNIFh/6xGrNBlUkP+JWlZ2IgmqZ6Ev9HPzSH1T8TJj/28Da9yvUKZhoZqTjw7dt2P2KAfR9lbFYoC33kluz6ghxvGvkzE2pZ9EXdBMH+wmktjhKXMhCpvmUqE2S55mYLMIZgRcl1glolLEUZbdWHGTBaLvZojKwbilQH8m6LUMxLPVUeHc1iMRopxZQYOb6sh+7J5B9sN+ZN/s4QuH+GkrbllZMaRyOq+u1X8tfp5RJw1JTUfKXH1//YQyJI8HD8sKdg2D8Rs3ryMgC7eyDSkeI/8WMg+oR4gyC/gNI2RxSQePPSMHSS/5ts1t4IiKD7ZmNb7Aaq1R/odeperP+gZUKpzPgSutzmf3/2eKf1szMEFH1S7y8wfTD6WF+OwhMnfgVKIk1e1UiUJznsToAZ6mEbFDW/MPzNFU/zT6oYyVUKGS+slwbG3gXXRgWEbERa94d+IxnXLusfv0c8zqpDQJLbp2fTfs0/gXaB1gvf43ixRDEnjS93Gk2PCyHbxZLOXWDRZQWo52NrTvUxBNGwAWNP5L1V8ytK7RNpnsq4qM2batbq2FsAeIf0wtJqoUzBsF0c/nv0y5pHcbek0mTJkIRyRZBlXbA==
+	y51eaByN1izoJqP90MTXdjq/KHOquBhROotPLnvGK4AaQgVkpkcXZgdsh1aLT5kemCR4blsXmoD2F+JnEhAY78lIqDetDnE6P3ZYOyfv7H1QVxw9UioHRPdVXk8MYzd6l4caG3c4TQx+2s3J3KfvfvN5+s2luJZio5H1tZMgVVKAHhz5aF1+skd4yorRJ2yQB87Zg/k4p0ydGTGiCKgaqSZatx2nWUBXigAkaeKxtCP46Q0IDN2MoicWBJUbZ2Z7NptvJyuoGHQCz1HYGFgGaZ/IJgWBUFEon9z2Dj9fDVSx9CsVETjSEOKhNCBnxay6EzP4g6ARSo8sJ+LOBIQbY0FKxNkGGP80MGWRSdlRdw2XttZlUB6KOe/WWQDxTuG4tl3xQE8cr0jg2a3hDTaMRgZfefdZDLZYoVlwBXmA6MkorsNjJ9QMiOWuKt7Ht01dQrViUnzP+SwLA0oxmmx7p0eK8scczTDm/VZBa9bM32sRJvFJ+2AURNjp44OWJg6CFQkoiaa+Zg+4qaTt2A8yLY+Of156NbLWss8xvM8pKkgTH7IeO9F7EWboF3yDcJboZK1x3ATiQetuR0Oq5KgDM3jdvOf/E6TnYZQzu+2QbdW7BPvPnlK/DBjaqgjazLN64Wdww06I/PcKBOMSLxoLRWQPXkFDp50iMtP/SSeVQd5pik3RWturUhm0EEpckIbeRcg+gSw5iBkKSAlaoE4MfA==
 X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(22082099003)(18002099003)(18092099006)(3023799007)(10067099003)(56012099006)(261022105027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261021123027099003)(261026140227099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
+	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(10067099003)(261022105027099003)(11063799006)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022075727099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	z76LlUHJTCjlaRgNMI65In7kClIqag8Cz5tey29TpFiUkPkHvvY5BEn9zTwVxjrtf41cMyc5ppkj3pBjgTL/67ajyNYr141RpM96iXRHr8B8df6I/Gbcpg2LHPr8ueX7UDE/BWRdPjF8vjN7Hdley9smd6sNSdlJJiVeLB52y1PtxQ/POwYIYaKtLpl/GLrrSm/fv5LGWQGJriVNFlCTNP1W8aUtbI7bwNcC2bdI57XPuVIsCToGUoW1sya2oJS7znR5HpEOJa37phZn2jxZw6fZJcXf+Ea2kYhPMI5ITO1jU3aWiTqakLoBDNKNmr/gTMeoyDaQ5c4Rz4WpRovjn0nMH3uuU6oEILxoILGHlBaDmo3DR80MNc12aN6vmSA/PauR/6NX1RRXh/ny/RATE9RlAQbu/2D+hcfVGwZQEXGtaTthGBUWSU8HXXanO1nD
+	GvE38OlZAf6slNnWj+Z7LyMteRK65WxW+k9PTCyodcqKb40+L2X9HeQlDkW+GCXeL//1qqAb4xXSVFjD/dXeMbqC0dGx/ITwgEqKVZ5UA99Iori1xqy3fD5vIUo7p66h1hcrNqOk48HDgGq5CwtnvEUT80sn8z7Ug/qlN19i1vQWp+ICyxkzARf5WA8v576RHNBPfrINntYTUzdnD+Uw3Np7PXiw47ixceqKJbldV77DFM0eCRsZTNX3eHIwvUWWMylNClf0CgY/HJTbnO61+CZqsWZfa+zIYu5JJ4cy9NemR7u2D2Xss2KMrTB95JZUx37HTqdomPWZ9PxXBjNT5EZlA+uobUEF9oLqeH1rwPlJGXeBBO4B98/lGbcbVvMwXh6OvBEt+QMPmMgAGv4DTa/PP+JF38O90+MoVBoSwGhmXIPDI5Wz5133on4Dx7hM
 X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:39:48.4660
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:39:49.3807
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 49b5f59b-6792-49a1-e5c1-08df5142e667
+X-MS-Exchange-CrossTenant-Network-Message-Id: f10e349e-22eb-493e-7f15-08df5142e6f3
 X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	DB3PEPF0000885F.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR02MB7920
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PRAPR02MB7955
 
 From: Rickard x Andersson <rickard.andersson@axis.com>
 
-After the reset GPIO is deasserted, the driver immediately writes
-MODECNTRL. On a board where the reset line is on an I2C GPIO
-expander (TCA6424), this first write fails:
+The reset pulse in ads7924_reset is generated with mdelay, which
+busy-waits. ads7924_reset is only called from probe,
+which runs in process context, so sleeping is allowed.
 
-  ads7924 2-0049: failed to set awake mode (-EIO)
-  ads7924 2-0049: error -EIO: failed to set conversion mode
+Replace mdelay with fsleep to make whole reset function
+being able to sleep.
 
-The device responds normally on the bus some time later. The
-datasheet does not specify a startup time after reset, so wait
-10 ms before the first register access.
-
-Fixes: 4d82b2f98a25 ("iio: adc: ti-ads7924: add Texas Instruments ADS7924 driver")
 Signed-off-by: Rickard x Andersson <rickard.andersson@axis.com>
 ---
- drivers/iio/adc/ti-ads7924.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/iio/adc/ti-ads7924.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/iio/adc/ti-ads7924.c b/drivers/iio/adc/ti-ads7924.c
-index b357f131018c..82700cb4e932 100644
+index 82700cb4e932..8d23b15a384c 100644
 --- a/drivers/iio/adc/ti-ads7924.c
 +++ b/drivers/iio/adc/ti-ads7924.c
-@@ -327,6 +327,11 @@ static int ads7924_reset(struct iio_dev *indio_dev)
+@@ -325,7 +325,7 @@ static int ads7924_reset(struct iio_dev *indio_dev)
+ 	if (data->reset_gpio) {
+ 		gpiod_set_value_cansleep(data->reset_gpio, 1); /* Assert. */
  		/* Educated guess: assert time not specified in datasheet... */
- 		mdelay(100);
+-		mdelay(100);
++		fsleep(100 * USEC_PER_MSEC);
  		gpiod_set_value_cansleep(data->reset_gpio, 0); /* Deassert. */
-+		/*
-+		 * Startup time after reset is not specified in the datasheet.
-+		 * Need to wait before the first register access on some systems.
-+		 */
-+		fsleep(10 * USEC_PER_MSEC);
- 		return 0;
- 	}
- 
+ 		/*
+ 		 * Startup time after reset is not specified in the datasheet.
 -- 
 2.43.0
 
