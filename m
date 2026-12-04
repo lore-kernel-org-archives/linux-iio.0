@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376326;
-	b=StJKeTAS322gbNHOd0gopy30mjQVtbApYcl0deg9knN3EhncG/dr7cOdxukT9VwBVMmT
-	 2nnVJNVguqI6Gzd008MTfxkYOEER6QolMaIeXUo/vykOvfT1TbV3m1tKG5y13xKE2lTK0
-	 M23sd/1oWsZcCDXO1Y3QlO0OwMNMS2DKnHeGVpW6GWTEJyzYTA+eykcDwbIbGTwcZGQbe
-	 GRYp13dZAznzTMTKgLKRB4DNFQvPY1NxQC/LMekVjqaufsaxkzDrWUdga7uM36VAKMeAk
-	 jS44Q+lRgy0y8ZSLe9U9NhW1IiFp/3MiMA0Ic+CM02MWRg8sEaS+/W6ScY0EgVZmCaw==
+	t=1796376333;
+	b=YBskJp9630SSdFBNrWKHxxLJJRx0HyUAj/o5PwhwEVhQ0VAFsTSsRFHEfMm/SW9+NngE
+	 NOZ/rk/fg9fJyyvUlER5IGYd53eZ31k0b5puClwVZopcqORNWVFgxFNhV5NUJ/LCxas1z
+	 mZPhNL92Q0n2pr27csSk7GJYsRURY6OIq9zL5pyGkbwyQCyY33Vrq38XtocemQkjB3eKz
+	 gx0Usj+zkcxvpzcvTZsQUtpMHiA4fEVjT4MN0+Fb5vYM1AuxRJenKeCCOZp4tM+ELdI2n
+	 sco8j0alHX1WzjktM+y1G8KN9kvcjCFRERxR9RgvOr4DXfrUkwEJsJVpxsSYyn/mT5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376333;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pdob32CVUeJV2wZBsQbISlocDo7JXQRSW8U4lyqun3I=;
-	b=B/faYc02Z3KE+7dVHbWyWZWK4DGWr5uhoKcPnmJhQLNplov2jlxZ+UEd3ojQl/tPMp/Z
-	 EJ1WSGfLIvfe5DJqG4ezjlC1WFsjCcNdQ8URTtQJowCNy+rOVLw65wexIUJDw3Fwy4Eoo
-	 vT/XNo0+x7HcMe/QXt7Q0PmNMVDBYyqjHnTuH9lGPIeKWRwlMQ4rv5Paz+bsdJiZjsh9E
-	 P/kQ8p+aAzGGdly0iN+WoY6lPghZ1p8G6fTP7lKVybXAXY5qv44RJMgFiAiwN0KY8SuLr
-	 rHWAYVF6fB4vmPe3OAM/CDDe0D2YTaa0VUfokKpzzNwn5l4gY5sTJNFwqHpffQ7tL+A==
+	bh=puybzI36FJmY+0qNtQpgjRt6bKk3ITcXQ6MSmV9lrHU=;
+	b=b7NiLdUkIDH/JiYn5qFim6+mzrN5HBEAle3oRX7OlP3FpDqW1K5gi1OBieHUmWAygJkY
+	 foJ1G2e/Ty5FQxlrRPSGrouefXDhY8QcASNNblw7lGIZdbpsJ8VT8YoKtEsokqqd8PCDL
+	 /vO/Dzktj0X9/i3rZreo2xDt1GP9pk6x8hulUdWSlPXA37878e4RQGp1DKWO84E7bePPr
+	 94fIrj+mtDI3H+EzfA57zdOmsOxVv8wGijHCEZnpBNlOVCKjSNHDou/CwgKr/xXSd+ZL9
+	 g/SBCB7SDygQVNhQceqog9rJeEcGNYjFi1yslBCsVsNONyhuZWrI7Tp5w0ZoFfiI1hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLYV60mV;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9jPIyo3;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052E8606A336
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 09:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 052E8606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3387606A322
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 09:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3387606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLYV60mV
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c336eab8so2378030eec.0
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 01:25:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9jPIyo3
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c71feeeaso882945eec.0
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 01:25:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376325; x=1796981125; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796376332; x=1796981132; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pdob32CVUeJV2wZBsQbISlocDo7JXQRSW8U4lyqun3I=;
-        b=nLYV60mVeqTL2gIbaZhzKMfhAsl0fcCKRDTDuZapNgwB2hT8Y8FOYNnniQsqweftZ/
-         JTWL1IRP5JShGMl5wCdPGl6KoD8uEjiAHaqIjCpMNStmCza6o7R5b1/3bzteb5s/SpRh
-         vi2H1Ctl0qDjbNc40WBIuBC9X2glKZHfyT/VNDKPONHBwgz4qsVYGbpFGe0dz9OjidLW
-         nLrZlJxhDySOUgYV+b90FOxHBmWrGXf1k6teTQ5ERLYjtc6/uKBVTf6PI89dZsdphVn3
-         sw6GmtJkqqmvqTbcciYzMNPnnAKMelW6gb4rKYvxAuxqO4DvnZqCCXaZAoFvQ7XAsNvD
-         J4Sg==
+        bh=puybzI36FJmY+0qNtQpgjRt6bKk3ITcXQ6MSmV9lrHU=;
+        b=v9jPIyo3ryGINUR05uEgcnWQrp8VVpVqrHKhjqW6bg3L3H3lrnPFaQd2QtL6T2gR1d
+         pFqWW/1YJbqiX0+eXjr9yznRPDiQ3k0V4dwffhCVJUzl4mtba1Ej1b8d40RPWuYQ3rQ1
+         VpXEo299QUPcU5SDrtRgFQeOOeDxqRinY7Qbr8jv5rS3CX4VZ0glZpzUsr1pTvQBPLTB
+         TOTokJZJIdZxAi/IPINf0b5Q15c/WBgP/5jKvMJBqp4gMAllzZiNYyL2lmcFHAVuy0Gx
+         +mJSFMjwK73eTJhvoSi5Ne02uj3Z2r0J7LozlX9+ZC9k+bAFXzF4dQlZjkBds3YqxuGQ
+         jIsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376325; x=1796981125;
+        d=1e100.net; s=20260707; t=1796376332; x=1796981132;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pdob32CVUeJV2wZBsQbISlocDo7JXQRSW8U4lyqun3I=;
-        b=k3we7bY5YV1vArQ2TJUnnHuh0qnaEfZwXKDKa/0KmN6fP1MxIF7OuB598ku/6qOwjK
-         263VFjrRz8tn6OPPb6ytneG2UZG0f+wM94EeWL2A6s3B5ozDuhu1qYo4ylJ/y8CjTu2y
-         ObWOBVrnY5TPCqXnsWQ8OYsEDLvTuUlTGTfw7tVIfE9oKsFzuPtScqY444gfpzbYpkSg
-         Z3eyMOKgEduOrgvqTY8iPiOAt28b7kpN9A2uLwwcAuqu53hEtCqGWTlY5vG1mK9r0iCl
-         Up/PT7vqbhg5oSpR5AdUWfzBQkDJhFp9Z9+M9ct3UBBE8lB2LivEf1Hy29Z+q/Pks/9q
-         B/5g==
-X-Forwarded-Encrypted: i=1; AL+hErF4N4Kkx4spvWsyewlET8RnERRGEnH+JtKRBxmwhGCPpBOrQ+UAvsU2ST53aZKDA9FiU8Yn/h5x31s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nFT+On4sGtZ1YXV56Y84L1zoVt9DnqZRALJKKb430yEKpGBTM
-	NdMIExC0fadX22c11DvTAuata//SNjwh8RqUpIvjzp2d6Vj6dBusVZuZhmnU43NDs4Fa8A==
-X-Gm-Gg: AZFdTZeNbeKI76efRppOimjoe97tFNdd8AP8EA5Y99N1DbpMn77gKwrjA4a7VHy+Y/+
-	r8rWQwzmn6XgM0+Z/oT8Q5NSBBvpzwc1ZHhnNHs9+LtTFlljnO2GmZMZvl+/3YKhk21Lq252hCR
-	Nnsb91HHDkT5LjqCuuLYLXQvr/9KgyluOLY9+qNHAnAmEg9RiRsYlWXmE+NcDifp32ePhoX6aMX
-	q2bV4xD0CbhqyLmE4PKVp3onpDuCHjZYoRyCC/NtSiApv4HP9rKaXl1ONz9kq12aBizIYG479mm
-	fvAnw3mAimA8s2rwJWv+99pBbZDvP8GMFQ4IROykbP0w8hXLxbpksFLaW9/7VPEwQC/Nzhplq/u
-	JCMRSO4pk4LlhsEzsxPADhQPDf3PTOMz8B9nIBjBiP/oFxixoM44M/3vYGcitmaxBMStztfp9PO
-	Ub3Q61fXpRry9yTWGsSG9S29HErayQRk7e9xMq+vYFycm0aqZFtJhwI1v/3Hkuq9N8vTWpbazMs
-	ZH14ARN7fFiPP0pkpBDyFTC+Xhh3LYDKExXwYgekBvQWk3oZU0TZq68U4QoznjZ2Es9yk+SZW/O
-	Rb+sWbYCAiZNDvHvx2wox2RtLvKUhqXn+YSmB2ZifIYeCfk+WluLS3gbagMdkEvn4qKgl+Nivcp
-	hlaINJevTLtPcezoe9UjCB4Kc29uzuMHSTTJb50lrr2XYixGRBeEEf7WBH/nlnYfjK24PVPMKUN
-	kEsjZns/WQ8kE33+gZAPWUABw2LG2iTOaUjfD/yuumLHs6FffJ3uChO/Q1M2qb2hE=
-X-Received: by 2002:a05:7301:b05:b0:36a:79cd:12df with SMTP id 5a478bee46e88-387520f03fcmr1362504eec.9.1796376324914;
-        Fri, 04 Dec 2026 01:25:24 -0800 (PST)
+        bh=puybzI36FJmY+0qNtQpgjRt6bKk3ITcXQ6MSmV9lrHU=;
+        b=vWYBisne/omvvS/kxjm4J1iXBQnWvpkhwAqHsV6eHEmDkmgPSNxyJWa70js04yUd4Y
+         AJ3t08QQxC14zIi66HWCGwvRPdZMyUtPQedk27cIX00aZ22QhwZNm+qEIzonZd9KrjkE
+         xjYi/LWQNe9gCBdZKzw2ihc61lgyAzTwqMW51PX/WFstroS2qP9ZeN/cyNrIFeMQDqea
+         mE55vzmBEGjhSS7ffy3oQsRNE8p+IDM1Eh/EvIBB+izWB0Iw7D0VDA/5TnUhky46mgBL
+         BYVMCRQRnHx4gBr3a0tO8RasT1WrVwGnoPCuXoUh/wNu5NAYG2B5tBEaNe1FDlelKZDq
+         pAdg==
+X-Forwarded-Encrypted: i=1; AL+hErEoniF0nPFqfmkisUSikRgcLI4ivxsRH8s+9QLxVCLiQngu/zyKs+sZGL/Mfxa2BD+nfwzrDCv2buQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+brf5p2pnJNmj+Y07uHqqJ6YbMzZIs+CpRirxh2ejG/qwdro/x
+	BKW4cOef3dbbA4jP1IKtKujoyLDoGMKpPMNc/9TDG8pkkTba1v4ahQgR
+X-Gm-Gg: AZFdTZe1wHYB7nkLrvJPnvZfbL3ariBu4EyXM+81cpU330fRteNfElxYfW1q7JhRf5R
+	Kx4pyZ8XQ7DDNcfB9QMYaqcP0cvK8PJgIhYjIvT4sMtPqLoUweaDrhip55vI2Biv76fXzQc0a6v
+	X/fW1SFNNsCVt3Ha8oZV7uvZLzYuOwQmwYJFXmJ28KVKM1kmPVsB5xjYZsV2MDX4H4cMNbhfZ0H
+	vk2zME5PT4Bd95AAs/BARpbpOSlCj47nwcwAsqilF2xSd8UMH2dtKZLPKX3C0gYLK9tUAvrZKf0
+	3Np/BTBj2pa8oGIpohiVlMDkLMgjQLJum9LrjB/cwRygJesBwHfvQiWLIwmZL0Les68hCQzAVJN
+	ZKcWSN6OcSp7wfGld0LHQ01oQrjEaAfpes3fepQErmF6Z+j4DNgB9c/fM4i7pSAAOdjsjFBGsDu
+	ddjQvwzRiEXeZRjTzWe40T3IkpP0csXCTjwUSej1rz5TmEievRetC4NsB34h/dJQRXHIB0y7Szr
+	CoBJCSOhYNQp+KSwbhs4px8qvGnT+EwOWgjvwhwnaOtCyUeUY97OK1PYuk5mPwNTyrBPuO00Z2l
+	jMaxFKVhA+8GMgfUFAzK38aKmed+O9x+PYvqGcU8YEOgecV1aINLGSxOZnAhyEdVCFWVTY9vbkS
+	xCUpv3tzVYQJDcNWZdh2bHHtjdECEDcA3pfSdqQxsMPZ69fyHeV2k4lAdh8mxiAZ6sBJRbN41oj
+	j/D/8Y9jRGqFpfi4NlMFIsEOovm1cVhc9Ejjgzd0t0KA==
+X-Received: by 2002:a05:693c:831a:b0:383:b90a:3535 with SMTP id 5a478bee46e88-387521b3227mr1473724eec.24.1796376331865;
+        Fri, 04 Dec 2026 01:25:31 -0800 (PST)
 Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm6172872eec.28.2026.12.04.01.25.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm5874028eec.13.2026.12.04.01.25.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:25:24 -0800 (PST)
+        Fri, 04 Dec 2026 01:25:31 -0800 (PST)
 From: Arnav Kapoor <kapoorarnav43@gmail.com>
 To: Jochen Henneberg <jh@henneberg-systemdesign.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
+Cc: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
 	Maoyi Xie <maoyixie.tju@gmail.com>,
+	Andrea Merello <andrea.merello@iit.it>,
 	linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: imu: bno555: Fix reset pin operation
-Date: Fri,  4 Dec 2026 14:55:18 +0530
-Message-ID: <20261204092518.690646-1-kapoorarnav43@gmail.com>
+Subject: Re: [PATCH v2] iio: imu: bno055: Fix reset pin operation
+Date: Fri,  4 Dec 2026 14:55:25 +0530
+Message-ID: <20261204092525.690676-1-kapoorarnav43@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <87y0a5s9jz.fsf@henneberg-systemdesign.com>
-References: <20261203104944.17606-1-jh@henneberg-systemdesign.com> <axF8DAZgofjAIUnJ@ashevche-desk.local> <87y0a5s9jz.fsf@henneberg-systemdesign.com>
+In-Reply-To: <20261204084844.141321-1-jh@henneberg-systemdesign.com>
+References: <20261204084844.141321-1-jh@henneberg-systemdesign.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -106,39 +107,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:02:24AM +0100, Jochen Henneberg wrote:
-> Just pushed v2 with the reset controller but after thinking about this
-> again it raised a question. The Kconfig does not enable
-> RESET_CONTROLLER, however, the fallback function if the reset subsystem
-> is not enabled returns ENOTSUPP which in case of this driver would cause
-> a probe error. Is this intended even though the reset is optional? Or
-> would it be better to select RESET_CONTROLLER from Kconfig?
+On Fri, Dec 04, 2026 at 09:48:43AM +0100, Jochen Henneberg wrote:
+> The reset input is low-active and this is how the dt bindings example
+> configures it. However, the driver code treats it as high-active
+> because the gpio functions set the logical state not the physical
+> state.
+>
+> Instead of using the gpio the driver now probes for a reset
+> controller.
 
-I don't think the probe error can happen. With RESET_CONTROLLER=n,
-the stubs in include/linux/reset.h only return -ENOTSUPP for the
-non-optional getters. For the _optional_ ones they return NULL:
+Thanks for the respin. The logic looks right to me now: reset-gpio
+requests the line asserted, probe deasserts it after 5-10 ms, and
+bno055_system_reset() asserts then deasserts. It applies to
+iio/testing, and checkpatch --strict and a W=1 build are clean.
 
-	return optional ? NULL : ERR_PTR(-ENOTSUPP);
+Some comments:
 
-So devm_reset_control_get_optional_exclusive() gives NULL, and the
-driver falls back to the register reset as before. I built v2 with
-RESET_CONTROLLER=n and it is fine. ad8366 did the same conversion
-recently (ee4f8c56e46a, "iio: amplifiers: ad8366: replace reset-gpio
-with reset controller") without touching Kconfig.
+- The DT still describes the line as reset-gpios, so it now only works
+  when CONFIG_RESET_GPIO is enabled (see my reply to your question on
+  v1). Please say that in the commit message. It would also help to
+  say why the driver switches to the reset API (Andy's request) rather
+  than only flipping the values.
 
-> But then, in
-> case RESET_GPIO is not selected it will silently fail to setup the reset
-> controller because that does not cause an error (GPIO lookup does simply
-> not happen).
+- Fixes: and stable. The reset-gpio driver only exists since v6.9
+  (cee544a40e44), but the bno055 driver is in v6.1. If this goes to
+  6.1 or 6.6 stable as is, the reset is silently lost there. One option
+  is a 2-patch series: your v1 polarity fix with the Fixes: tag first,
+  then the conversion to the reset API without it. Jonathan may prefer
+  something else, though.
 
-Right, __fwnode_reset_control_get() only looks at reset-gpios when
-CONFIG_RESET_GPIO is enabled, and otherwise returns NULL for an
-optional reset. If you want to cover that, "imply RESET_GPIO" in the
-BOSCH_BNO055 Kconfig entry would enable it by default without forcing
-it (drivers/net/dsa/lantiq/Kconfig does this). I'll leave it to Andy
-and Jonathan whether they want that.
+> +#include <linux/reset.h>
+>  #include <linux/module.h>
 
-I have a few more comments on v2 itself, which I'll send there.
+Please keep the includes sorted: this goes after linux/regmap.h.
+
+> +	else if (!priv->reset)
+> +		dev_info(dev, "No reset controller, fallback to reset register\n");
+> +	else
+> +		dev_info(dev, "Using reset controller\n");
+
+I'd drop these two messages (or make them dev_dbg()). The driver
+already warns when there is no usable reset method at all, and
+otherwise a successful probe shouldn't need to print anything.
 
 Thanks,
 Arnav
