@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402704;
-	b=jm5r6LQuxjTQ0r8iqMbfHGnonU6pvgjFQGucdPiHSSPRv5JKoq6bQlE+bhkSETIV+/2w
-	 fOQbZdEat7r6Bo8COz5S03rI3DG1/kY7ymS++/dhaNYSpxGbwbNcwxzKhz3lnhacMMome
-	 DMVf3Nv1BICst2IFToMe24MUS0MVnGCQDRdP7VCb+UcemHx88XTBuCgEqUVlA/gFbGn59
-	 NLvrtZdMntS98lpae5q6sLnAvgO11mukRmZDbQ7sQ8pJuuQ1k6Tr3Ws5C9p0jUNNerfN9
-	 Dn9laM3ZF6BTw5qjRtApbxZgBW8hyx2Y3J2BNsmdsmri5fx/n+BatBwm3HLMghTGdzg==
+	t=1796402755;
+	b=ZgAIPOzHEblaX3i78xVWkxmNo/y3P7DfOWLtfAR12R+GrmxizCZbvFe717vHQ/owPXsQ
+	 R3rStZ4bB6AAZTdlh0xMEwyv4BGl3/OKyO9KZp48bdkkJp2A4hCNWc4BhbE+HCHLz+QeN
+	 AiQ1Z2OPmNEDQ0GmE1U28TU3GLMqDQlInHRkqYPFm9Ex8UtNptpJVRkqWq2B5r3hgo4TL
+	 z9RJ49K9krleParliNKPTAyhT5w7txyYd9E/C1c0vcD6193dfEzOG3Oahi/XzZUP42pIm
+	 A9ccXW4ruoem/7g4oD9Q0OAsUzs1Pb9hnY9t0TI1DM8km1ZJkExM90fCDbNY8Gk6pgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402704;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=hDZVJKMx6jDOI6OPSaYeclphJBAhf5xYWwJQA1ThD9E=;
-	b=tZdraBx1b7+Oa25OFRTnuEHYI2m6zlhoo3/JbUBzE+2Z9f6jBuq4AJOBzhajpfgXUYzX
-	 zQZ4anRHbsswcXzmyDbcpU2YxXa8e3GUzCyjXnkz6Wj1e5aF7uYqjzYxShIH3TO4/D0HH
-	 r85pt2Ysbvt/wHM9pRLvg/O3wDAIWhhhA3dRqwsiOMsV3wNCOK84qC9g0QI+2b2trao/x
-	 RAsXheKvQKFqsJjeqI5wpQ3BXp2l+9ag2LBkIViZ7JoEQZBNyo9cZFDXXt47fs/y+Wjew
-	 /jkLe0fmwBmzUoh45xHnBHD5KYbPLF2TNR9jDBEdlpwMfCHrRgg+heQSUp6Y1k6g2dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402755;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	b=tgqCZKaABsARqo7ZmmJcvgmg0egEZ7MClaWamljlxrbVG/6aO39i2UAKZNJOPTTTd3T7
+	 SR4OqXqYqnxX6jgb+MSRnfFfeqxpU5Dw/jcH4/q8/OlaIufnuorpmaxkjtJ8MIC3JgCXb
+	 28JxFCo1Z+VgB55h3QiM35P3a717N3fQEAvNcPAiuSV2v/tZFM5i8Hi6DChZIYzMHMk5E
+	 6gVfpgCPnqr1LSY3eoV7EfQyGoxTuMOYudg9CHtWY0YaBhiFPiWMnR7FtY6EWCXKJUL0X
+	 mbsUwnbOic8sQTtL/fRHvSPzRELF8Y6rS9uHLfP8HW1RJ7qmVb5M9OAmPaufNFAiWTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H2R+Uyrb;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D83606A32D;
-	Fri,  4 Dec 2026 16:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D83606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D84606A322;
+	Fri,  4 Dec 2026 16:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H2R+Uyrb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796402703; x=1827938703;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hDZVJKMx6jDOI6OPSaYeclphJBAhf5xYWwJQA1ThD9E=;
-  b=H2R+UyrbLACEatOUfjnWjcuEjjMmBUyni8cUW6cWUESX98hpCKiVJi9M
-   fHPrAKni7PDnC2nZWXLNe9UGJbcQdWdqMhYaWEg5l6s5SPtcOsrUPywaT
-   uhV7ZQ6mhID9Sk+SmphLZBtEPH8xAnk1uuCJ92haHJ+jK2cUboRmHELJv
-   f6Up2fJLrcUz9GHKhOk9+StVpo/JgWHHTqq+iOavIo+NTEwyOf436O0Z3
-   OxRHxclIvV+jWDJcuq7086Ku7KKfoeXKW3jFwPgDEQ9eg62dHxlFJ0bfQ
-   72E331V+OLnJdMOX7uARsFOtGKlvPZEULOGt5aHPve+jF+IiQR6rUDxiU
-   w==;
-X-CSE-ConnectionGUID: FGoZneG5TouORdGLheUndA==
-X-CSE-MsgGUID: KKgq+BQ5SxGKmEfGETWj7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5274676"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5274676"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:44:57 -0800
-X-CSE-ConnectionGUID: 4uMvTo+uR6WSqbcUyorHPQ==
-X-CSE-MsgGUID: YixBHmOOQdGcrlelTPnayw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15878534"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:44:55 -0800
-Date: Fri, 4 Dec 2026 18:44:53 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	Kevin Tsai <ktsai@capellamicro.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 3/3] iio: light: cm3232: reject invalid calibscale values
-Message-ID: <axLuBS0P8HsCfm82@ashevche-desk.local>
-References: <20261203165254.135545-1-vineet789thakran@gmail.com>
- <20261203165254.135545-4-vineet789thakran@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFBD1F000C2;
+	Fri,  4 Dec 2026 16:45:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796402754;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j5TyWDZWYLHELwIkHBCNBa4YYkd1SHW1mkA+ipGzs5votg/5OJO8kLKfaOj2vY0Ln
+	 3PCcqfNpm9vMhvdAjFJWcwn/YA7jeW/HlKFU8tGM11z4JDe99IihcOYg3daN96huAP
+	 EizPazCGI5dOHI5RjdKSq40VO9s+CWinw4FJCupHsNA7G5ifMxYWjya0hHu9IWBU3u
+	 IWPGXSc2NYf2JJ76hOXIcpv+iO+a3qFZLjLhS1SmZCiHKaDqvfo+gJxp52cHTAH9j3
+	 jF1+E8V3U5jtLtVX3paAPBQr3d5gdSOoFXWtelQpJ29o28zcJ2NxpgIV3qzEmHloij
+	 lSlAWSHaTs4zA==
+Message-ID: <a5825a4c-8a5a-46f8-b3be-1f59b35b416d@kernel.org>
+Date: Fri, 4 Dec 2026 17:45:41 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,47 +51,73 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203165254.135545-4-vineet789thakran@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Language: en-US
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 04:52:54PM +0000, Vineet Thakran wrote:
-> cm3232_write_raw() stores any value written to in_illuminance_calibscale
-> and ignores the fractional part. A value of zero makes every lux reading
-> zero. A negative value is converted to a large u64 when cm3232_get_lux()
-> multiplies by it, so every non-zero reading is clamped to 0xffff. A
-> fractional value such as 1.5 is silently truncated.
+
+
+On 04.12.26 14:12, Atharva Tiwari wrote:
+> Split the Apple SMC driver into a common core and a backend
+> that handles the actual communication. The existing RTKit
+> code moves to its own backend, and nothing changes for
+> Apple Silicon.
 > 
-> Accept only positive integers and return -EINVAL for anything else. No
-> upper bound is needed: the largest product in cm3232_get_lux(), with the
-> shortest integration time, a full-scale ALS count and INT_MAX as
-> calibscale, still fits in a u64.
-
-...
-
->  	switch (mask) {
->  	case IIO_CHAN_INFO_CALIBSCALE:
-
-> +		if (val <= 0 || val2)
-
-It's better to use clear comparisons
-
-		if (val < 0 || val == 0 || val2 > 0)
-
-(I'm in doubts of splitting <= 0, but let compiler to optimize that anyway).
-
-> +			return -EINVAL;
->  		chip->calibscale = val;
->  		return 0;
->  	case IIO_CHAN_INFO_INT_TIME:
-> -- 
-> 2.43.0
+> This lets the same SMC drivers run on other kinds of
+> hardware, starting with Intel Macs, as a replacement for
+> applesmc.
 > 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
 
--- 
-With Best Regards,
-Andy Shevchenko
+Why is this is a single patch? That makes review very hard and I'm 
+pretty sure there's no need for "treewide: " here. You probably want at 
+least few mfd patches that prepare the split, then one that moves the 
+rtkit stuff to soc/apple and then probably another patch to add the ACPI 
+specific stuff that's in this commit. And the gpio changes here probably 
+should be separate as well.
 
+
+Sven
 
