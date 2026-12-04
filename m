@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396221;
-	b=Xu+592fSjqaekcvGucYJg0aAsade5tz/zDBzewQG7BsaHMaCtPgHlMCB9m+89RWvGEq9
-	 7rUZjoeoVSmXIRBZnpTmFgMJCescE4bctX9VMD3p3QQyF8tZNDkSycKzCE/Q6WunIJ3fj
-	 SfD4i5WblYpOJQ7+f4EG5d6X0hM47HDpYykjCNeaOc9+cy4MhV3vIbAelAcl1173hL18G
-	 8rVLjouiBJ1CB36AP3RRP6xbU7UXiJS5gyzb2lUaHcRzXFOHqI2om2hoKoVV3zZ7vpnyn
-	 IOi14BElDUds0OV/gb3Kj1KNdH2OszcxUrIvM9wSkoRFmWPLF/+NOjzqo8Nem1ZRSug==
+	t=1796396232;
+	b=pnWMBxk4bH0hJLIGKNehMj3TyvdEs6VtvQkgALSZOZLG+h+IUJpUFSGumfLpJiQSwnBx
+	 Wd43+WYvJZ62l6MflS5qZj5ebsP0YRHgYH9JN9lIdNPOTzFg8FJFSNDB+TCqD+oueMFvE
+	 PMKKv0Et+5aDp6V6igmiJVwZMYK0NwKtnqWJb1QbMBiqnMet3M41LSUOLr9ap+Uz4ZrYS
+	 NApO/xcO8XeQqp5USFa/e00R/aB2AKq6WE3Y3eo7A/qUSzuhQClshQAy2SCZiDyOn4Fim
+	 aERZ7P+FBH2SLoy2x0iYPgMn+QTdq8GQIdR6E/D0QScP1r6Bv4CxfEiF2ESzUYuy/xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396221;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=38lfFDSP/uPD4UwXOrwRDG5hmempSKUsIAnAJo5qS78=;
-	b=Cbx1ciII7odKQcTyWDETPYxnoCk9nyqD/sW70gZ0VB8VjXcGQvalMrgpssACjbevhnqY
-	 kZlbom1IR3DD9oWyYX2GEzj8PikZuEvVssxBCwnmVc3t/KiaRlV+H56ijWyJ9Qv9N9ija
-	 Rv4yPcR6i64+fQW02nBiAx0YPY5ZVFLRcN+IlgVwsSOr+yAIh4v122Lvz+6ObX7Gilt0V
-	 KzMKbmKnX+bjIj8zhtfXczGFELtJy4+UB6/2ADNjD8V9PKbvJrL7Hr15G4+WgHSK4eS/R
-	 06SCN6viQytY3mrG0116GKAsvwtEoU8ptUEK4vABrubc/DBCKXcAQUkCE4trPtGUTGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396232;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
+	b=RvyRq2wtj+84fTx/dxRPV1uMR2XPHDYmoTfftfSN0cMoCXJH57Mk/FZlX+ElPxaBK8Hy
+	 3xyTkSOZYAKvGlRqiRh6vFDUi0gH4KY7uHtEy/PPErSk2+yc3kPenYPKN3Kpal38XcRKR
+	 LAoNOr8pDyce7IjPL09RSrGOHcK9h2/4/Eynlc89UEsDgyaBI6iwvbRyp9fwhD+RqcGMM
+	 /9v14kwv/bCiW0+fIw/Hi5UCy68BBUbA9UXMYH3t7MVluTP1ct2J0s3DYGaz11l0yLuNN
+	 Ver7yvBa3lnHgqSqoTi+wKfdtjKHLwUOR5NwVJwf8JTMrh9pMe05W0/HNGzcGYEbQ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=mks2hnR0;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=F2Ugef6b;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
+	arc=none smtp.remote-ip=95.215.58.210
+Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627C2606A695
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 627C2606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD396606A6A1
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD396606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=mks2hnR0;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=F2Ugef6b
-DKIM-Signature: a=rsa-sha256; b=mks2hnR0OWk9HouTkYKM926bOJwT32rk/s35TcpHdcNqeY2ntiC+3xo8RhoOpOIIMJxVlDz5Tp9LcK6J2zVEcwZo7ngIy0j7pkYOd+m327JnUIsrI5A+ZF8RX9UAV9nCc5Et534STPk+WCOIk1JcGCGTxpmzgQiUgn8FyYDsT/AtiMiM/OgB4DCz/IXGaJ89u/mFL6BWhbO+M79v1GS2ztXu1nZdaHQcENO0XbtuyUlb4lqdcpsQHNh0IQGS1BjpRDQWWMVEx1HzgiO/83ycwFr6NjAa0Npe/Zj/9eT7Hk/pTsihY9nBvr6qknM/HqjOMIE/vXn0T+gEMFrBUasOwQ==; s=purelymail1; d=jakkapong.dev; v=1; bh=FPXoTIL1iXmX78szacp5Rx2SU91R2fQ2CfAdl0SV7Wk=; h=Received:Date:Message-Id:To:Subject:From;
-DKIM-Signature: a=rsa-sha256; b=F2Ugef6bxSiv8P8IpTP2OyZS2yqiRL/PiccmGpqpCZkUAWuGneRKBOaurKkBhBPz4T6hnmbZ14F1PSaLUu7CiVALDDCvPNiKJPPlUgpVm4EOLCK+IbWtTxsLXmp8sAdtaIQqlLaQHICI3OV9Zim76hbaDmTKDEB/dDTC6Czir1EAbURTnoXIc3YprAlBNDFW4Ln8vKZUDZCwR2TGoJR7s6kjHEzxHDnGoVuY4CBN1DwDWZXkHvNEnmJG+XhGIMmHllptddRoxikHppuuXa1kfKkzzAGCgZu0sB78ckaiFji2GJQEbkhFq/8voKD5sd637Glmy1aRElpNKVpkre3A+A==; s=purelymail1; d=purelymail.com; v=1; bh=FPXoTIL1iXmX78szacp5Rx2SU91R2fQ2CfAdl0SV7Wk=; h=Feedback-ID:Received:Date:Message-Id:To:Subject:From;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: linux-iio@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1470861764;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 04 Dec 2026 14:56:55 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796396224; v=1; x=1797001024;
+ b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
+ BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
+ MznQDLtvD4Ph8c+Fl80Yq9pA=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
+	Fri, 04 Dec 2026 14:57:04 +0000
+X-Mizu-Trace-ID: fb8099c699a7548d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
+Date: Fri, 4 Dec 2026 20:26:48 +0530
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -52,39 +57,85 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+To: Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
+ <axLJYvPr8XmszLZg@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 21:56:50 +0700
-Message-Id: <DNC1B6AP8N1C.OKPXJ5E72BWV@jakkapong.dev>
-To: "Andy Shevchenko" <andriy.shevchenko@intel.com>, "Jakkapong Saksrisuwan"
- <me@jakkapong.dev>
-Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>, <andy@kernel.org>,
- <dlechner@baylibre.com>, <nuno.sa@analog.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] iio: adc: mcp320x: Add support for MCP3302 and
- MCP3304
-From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
-X-Mailer: aerc 0.22.0
-References: <20261204110214.40106-1-me@jakkapong.dev>
- <20261204110214.40106-2-me@jakkapong.dev>
- <axKwUeYAWOxVldNc@ashevche-desk.local>
-In-Reply-To: <axKwUeYAWOxVldNc@ashevche-desk.local>
+Content-Transfer-Encoding: 7bit
 
-On Fri Dec 4, 2026 at 7:21 PM +07, Andy Shevchenko wrote:
-> Did I miss the cover letter?
-> Always when there are 2+ patches in a series, provide a cover letter.
 
-Adding in V2
 
->> +	  MCP3208, MCP3301, MCP3302, MCP3304, MCP3550, MCP3551 and MCP3553
->> +	  analog to digital converters.
->
-> No. Study the mailing list archive for linux-iio@ to see how we recommend=
- to
-> make this kind of list flexible and scalable.
+On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+>> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
+>> and the ACPI battery and adapter drivers, since macsmc-power
+>> now provides them. This avoids duplicate devices.
+> 
+> ...
+> 
+>> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+>> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+>> +		return -ENODEV;
+> 
+> 
+> This is a hack. And it's even indented wrongly.
 
-Will change to one part per line in V2
+Do you have a better idea to avoid using duplicate devices?
+> 
+> ...
+> 
+>> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
+>>  					acpi_battery_add(sbs, id);
+>>  		}
+>>  	}
+>> -
+>>  	if (!sbs->manager_present)
+>>  		acpi_battery_add(sbs, 0);
+> 
+> What the heck is this?
+> 
+> ...
+> 
+> Please, read what you is about to send,
+> 
 
-Best regards,
-Jakkapong
