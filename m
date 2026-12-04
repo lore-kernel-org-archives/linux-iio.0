@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401378;
-	b=ojb6ikuLTJXy39bBPb6aF6nLPYZ5uk7/3pZX/VkrwNbb5dE2AUzq1cJN3kw5Z5cEZD3U
-	 NxNwGBFUGhcqt6uwbMxA236lkwz2PAaVe57bvjzKCEzlBqFfzzzrsUDMZcTfvH0qzufZX
-	 6mWUQ/KfOhEgb6KSKGP3TJnrQnV7Oz9TuAuiXxGFhk8llY3EwCOyQwCvE6B72yaQQPh/m
-	 jfHp1/3FSJxH0Omy7gr1XIVnyYxJC1nAPjIHSRnwaabLrPTva10NGDziS2kfUQKntZjmA
-	 6eRoJGyEbGCnznQJLTTKF4MKoQEyshcDff4SXX/vpy4693ifyinUJpt3j9fa3owVxNQ==
+	t=1796401384;
+	b=S5ZzqxUzK2It+ODDLrNEFRh3vf+6P0aEPGCrnsUftusW0Vac3FHySV5hO6PYNgUYh+9H
+	 wthDh1PxzcHkM9h6IdU2lHRETypEphVHu+qEw59BY8Iq+YpPw+KvIMnHv8T/kPR9O0ZrD
+	 PUZAGCyvhxUk5oj9fXRWtoaXsm2b2oGiALFWKSLF+I2DmSB1/G7diY8xe/b2S1jgye3a0
+	 917gBomu5RM/HBOIbLC5rgHIYRhS/R6anfqI/Xj7JDeIfuTVANYfGzthDIifWrQVd44W2
+	 2uphlRhY0iaMhinLaYFPM0Ng68VLOMoA1FUWiYv3W74jyg0W+8PbVsS/Yu4e5/YGMNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401384;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MTSmontHoMEDf+rFCxiuooSmXMOM+no8XU4QhkTCPMc=;
-	b=TOTBui4RSMSqBwK23/wqsHQz10mjk0Et5QyuVdQogULAoDZwAFlRxOpOZhKABmJTVmf4
-	 UiKYteZVLjlOSjLKk+AimwyzBM2ua5NDPCDg1In2NqaZjl8f1Y5t127PeSsanY+URqp0a
-	 dG8EpE7UGODmPbrmZsssXcUrb//umK92T5xahbswU9Ycv9BIZoPhX9cu/l8zapedI14vN
-	 e3sfhiG2VQ7ALGBq4aMBFSknOzXtxJMQAggmvBBbIY6Kya8gvnMOhD9txzWpfNOlBzgus
-	 PT9xNExmwL7GIB05rn3XgU15ZT2/NPT07Q7pSy6B89UQRmHTaZmpHe/ti9ckRr3Ip3A==
+	bh=PB4osKMjsTLkJ9hRpvjyGI4Abzwg0lewvL8aKBJi/wM=;
+	b=W0ogqk6EzvD9eQbKYxDB3d9WIr25D7OGV9rkXGGDo5fgJ7n9p47/Ww0zlGo/FbwkWwR5
+	 9XXR+LWrS4qcOBg54sHMX9LyB0j8hqBXyZZmChRee8uSN12+QRMAYWpBa95AJVmwBzM2m
+	 bOcEMS16nF1x/g7zwsoAnWSRmpzgJhVUqpQpjGSRi3BR3WIytTHkQTE+vN11tB8SuKpKu
+	 +H77kSJhHXl8Fu1kuWPIszJEw5FpNjEgrrzJ9c0xs6o6UP1NuLZACIviqHuFnx3UOw36l
+	 w0gdYTVZpIPSwMVGaGg7hmRtIUr0KxrbT0wbTxrpe5lnGq0/t8hbTqhQ4Bthrd+FGMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgjIwjcK;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0hcxGY+I;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC3C606A32C
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC3C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D031606A32D
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D031606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VgjIwjcK
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d60183f9so1289140c88.1
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 08:22:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0hcxGY+I
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1949790c88.1
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 08:23:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401377; x=1797006177; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796401383; x=1797006183; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MTSmontHoMEDf+rFCxiuooSmXMOM+no8XU4QhkTCPMc=;
-        b=VgjIwjcKJc+tNXfh9lFgPm06di/96+V4RjXvQKQWX35J/o1YevN3PlX5nLrZU1yDqx
-         HUuGKvgcGieCcksgSeD3Eprl7cdkXI5mcYjMeOXW8hnKLR60VRvrrLhmoBCWq7sOP+Nt
-         XfdggKExsl4DTSThY2Q03QyNfTz1tIb8e0Hl54W6tCdXyx1D5IvwqTJ1+22PIvcHuIk6
-         70P2FlRltZcVF3AVd0Z8KQfWLxSfQ7OCMag/EeMfqjsXUy2yzAi1pTzrJu66Xr+1a3w+
-         pRHeoIolVz7RGs2PVW31zM91zAHHI79xRriWyGFcDACZFUvX5UGSDUpPf2LzmyujaOzq
-         wI/w==
+        bh=PB4osKMjsTLkJ9hRpvjyGI4Abzwg0lewvL8aKBJi/wM=;
+        b=0hcxGY+I8V5vOclunRAL2j67TBiideCrV1ky8fNyRJPAZXlWx+ia7yUsjcIGlYiimq
+         JvCwXi/p92KbqEsrjd+6Nb0lA9jRuQsJQbhy8HNcsE1+GQwGYgGuu4Faaiye7NLCNEPr
+         gG7dnoey6YNCdzMa9fT4XA7IiXLc1slbpAXXpbFlXpnQfAYJEOv5+wHHwDKOUXUtivfw
+         +JG++mlVDyZKsd1uj6WurkcliINtHeD93mAoN37vVlUiA3roOlTiNf0qYtn4S2928FSz
+         uPVD/aSPcYYwrujFTi8RL0O8OMMesvrGRnbbA3hn9ER7MUYUeACvkhSAulv8HLIxzsIJ
+         7Ecw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401377; x=1797006177;
+        d=1e100.net; s=20260707; t=1796401383; x=1797006183;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MTSmontHoMEDf+rFCxiuooSmXMOM+no8XU4QhkTCPMc=;
-        b=RuNuBtEUXpqn44by77NnMEA1sjkuFNPehweBXZZsIUfMDYsjyIg+xNQjG7V68nNg+3
-         K+zrHp1VrPNgRUkUpCuXayJLErRUeksFxrcQ2GLlJNltN1W0qdzyG0ANWuE8Une7Slez
-         TZfLijPhd00N28LqlIkDLJZwGnlBfjt9e8uZvS3zvvlFkDU1pnMof4mG8jiwit5M2DMk
-         GKcueXUm1wJiif4tH5SbJps+4h6RxmjHs5Pf3MJarl/IkJ0liqbOxTIQZviwF7lgYZ8V
-         Aua6fg233V/EGR7O6JMc3OL27d4qUQy2kSIS6GPF1T4k2mSkCpw5zMZnuEW5fOuRZzJI
-         SQKw==
-X-Forwarded-Encrypted: i=1; AL+hErGTuSiLRPYfkiYRo/TZSy23idcj6m7+1oNMtY0ihKW9IPTegtjUHw9UY5MBf/WXv6Qfbg6Qs9X8kLA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGF4XufK2ufEphxYJbdHHsBl4w3X19TtyMfmnEpQFs/9qY6mU7Z
-	tmlPtVcQov3YJNHuQmdzoNxljp3LiHfeZ+GC3ssfQxeOQ/rx21L71P5N
-X-Gm-Gg: AZFdTZfAX0Qny6E3VQAet1AsQVv7XGBuhGwZpG7CB1YTiLj1tImUa73daBCG2DIsbKa
-	eFcu6KtrBMmjp3C0VglZCPQruZ91zxHuvBOYkBZbE9ZuXUW09cNAazwcxIBGj404Avdw96n43pq
-	MLsFN+bIpdmpuS62tYvxbDRTRyGttbeCopm7/+D3uWrPY/d6XjUupqkfkgYlEItCdtqoExuxCW2
-	RbM/X4WCMxAOizrW13Gpt9M8rQCjH7E2hcWxBfpYts84lPHMX/Yc3WniUZM1Cr9kxVFGnO5+56p
-	y3NNgP6UcP6gi7E5I6xENf/Sn1Xpn1UCETcCNjRxglIASq7bsdR297kqYkbpXu0Bd0YmRt+Us+7
-	s/i/L8Ax4LfiH/gENISg+CIiMoSVgCqQAxxAzzuoKd2fGSkTT/xgLdZ6sGVd3Y/jeJarkjBY/db
-	fjmpXAFukemuRJoIKJWlLUxOqVRsFKLKb3kAbYYIOrjt8JiFYQxnmVj3XgSXXpNTdp/xw5/1giL
-	TZLH3omKBPkqhmOdj8TiBJ5+w5/OQumgIhFbXK2VWypVuj+QmmpdetqJ3kpll5Vl2f6KQKhwHHy
-	ZHFUU0USgZoDjze6V+uNNNjMblDEbB46egGG1PIP/FFcbAJ8lT9pp/6fEzRagGWB68koOkPRwuv
-	6Jtk8y9qqBUnViMTkqdwC410GhQvcZsTkA6id1hafTWAgT/2JPb4c2ekWkNeMexcYFJUxsfQxO9
-	IawHjb64UNdD4nbASIlA5LEuUPIIfMqTqaBVnEkXDITA==
-X-Received: by 2002:a05:693c:41c5:20b0:387:5159:e7c6 with SMTP id 5a478bee46e88-38751e5604emr2143175eec.0.1796401377193;
-        Fri, 04 Dec 2026 08:22:57 -0800 (PST)
+        bh=PB4osKMjsTLkJ9hRpvjyGI4Abzwg0lewvL8aKBJi/wM=;
+        b=sn0+g6IcGQ0FyIzB0exusaHlTPjfxO+UqF5eE9PryhqKnZv7sapuzwgf4J4UEhsfDK
+         miCOIbU10HWqPpgsIhUBpGx2re+kASniXKqAwUZHrqpeQIsEHg+UkzshOlNXkOC5rYRY
+         qH4sIeUH3kka3d6D23lT3kY6rM59stIoNpsnAz14lRQo9CitIi+wEBo4aAAzwGkMCcqr
+         UvQdkjr0AG7Wee77tcHyfL4t87BlSIdl6NnW8ku39YgDlFqEN4DTau9lz6fw14o7OJXw
+         S5n1gnwHcDiJ9Z8+xfnW5ZFDs+/OjLsDZ6gMy2dGkhB+V8Mvf15z+gZJVE30bHsxU3sS
+         crTg==
+X-Forwarded-Encrypted: i=1; AL+hErFJOnkiBDY4m593rogTYpaBrVqqjZah0+J3+aQRqeT0VMZXcB/CCYZGNSKBHpgXWsZEQjfZo9UiU48=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBEtJf7nshLfFvSENieFFgnrVSUgTNNXLWbJYp8PeJb0fhHbmS
+	XMHuMftocizBARrCUPqKKfnHcCMSCdeS/eMJov/maMmb2HC09XDlw/wu
+X-Gm-Gg: AZFdTZeNmpckjT/OyLfvozg1ifUkYo+MZ2feJjdfK2/Key3MRJRTEJMIbkrYb4qgT1W
+	Qt9IZggID5KTXryo0tFQlT+jXLV16yo9gpXbClMYzJhJ31ms0KsKyFrKA1/vmRvEd64q3lvQ2nB
+	dizne2jbkkZi5/aCkrhf4CXu0Er6eloUU7TZBXGnwRgZtkm4Eqftf971K5lx/G5hWIdnZFOkMAw
+	4VdsUUsl8pnewvboEMN4yp5J9G2S8DCanSHg9f/dudiV5pFZqHmCeal5HXWnhUOVXxbI6RELw2C
+	2zcA1GUVzcN+IkO3UvyS6Flmm7+mOWUKtyTp3XjBLIEd8iiGyAuY8bmnUa4/AuyigE7svThxJ6S
+	b65Ee1rAVmsC7/Kq2N9jN2QrnesAJ6MdGsXPQ6QEWxxsQeM29Lxs5GEf3m17m8rYUkiRZ3j5fxG
+	L3b9Vxe2xBeNF7iCWis3IR75fIxtMlyOcI9VbVos0tpQ1CVbHdhncdsbbRfFhIY1IlQZC3/bsS/
+	U6G0q5FyVlDrz98HnHGnHKoLxWZGxnIIgfgCBpAVmNfrbLbyH1fBc+dylw9r3NNR0nZVmBfXwz5
+	rX9u4OLRHWfmksqjtOAbvC9KeUuftdRXizvEwCgyzRsGXo1sEBpuLVqCQ4ci8+PCUCdnuWdF/Hu
+	Fl8Xvo2ia55ymFZzbsNcR0NAkPcIQsZsHDrHcMoQqvsk9Py/VTLE8ZibFl2pClpMWKjuP6FXSE8
+	2pZB9B44lrqS3sOtCwPqyXuq4lW0WUA0+R5AS4VRUdSA==
+X-Received: by 2002:a05:7300:83:b0:387:50d8:f9aa with SMTP id 5a478bee46e88-387521d80e3mr2353654eec.37.1796401382525;
+        Fri, 04 Dec 2026 08:23:02 -0800 (PST)
 Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm11834807eec.11.2026.12.04.08.22.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm11834807eec.11.2026.12.04.08.22.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:22:56 -0800 (PST)
+        Fri, 04 Dec 2026 08:23:02 -0800 (PST)
 From: Arnav Kapoor <kapoorarnav43@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -91,9 +91,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v4 5/6] iio: proximity: sx9360: fix proximity threshold writes
-Date: Fri,  4 Dec 2026 21:52:18 +0530
-Message-ID: <20261204162221.923093-6-kapoorarnav43@gmail.com>
+Subject: [PATCH v4 6/6] iio: proximity: sx9360: reject negative hysteresis values
+Date: Fri,  4 Dec 2026 21:52:19 +0530
+Message-ID: <20261204162221.923093-7-kapoorarnav43@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204162221.923093-1-kapoorarnav43@gmail.com>
 References: <20261204162221.923093-1-kapoorarnav43@gmail.com>
@@ -108,55 +108,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sx9360_read_thresh() reports a PROX_THRESH register value r as r for
-r <= 1 and as r * r / 2 otherwise, and the division rounds down for
-odd r. sx9360_write_thresh() inverts that with int_sqrt(2 * val), which
-is one register value too low when 2 * val == r * r - 1, so writing
-back the threshold read from an odd register value lowers it by one:
-setting the threshold to the value it already has changes it, for 127
-of the 256 register values (3, 5, 7, ...).
+sx9360_write_hysteresis() copies the value into an unsigned int before
+comparing it with the threshold, so a negative value becomes a large
+one, passes the "val >= pthresh >> 2" check and sets the largest
+hysteresis instead of being rejected. The comparison is done in
+unsigned int, so this happens on both 32-bit and 64-bit architectures.
 
-Use int_sqrt(2 * val + 1), which gives the largest register value whose
-threshold does not exceed val: for r > 1, in integer arithmetic,
-r * r / 2 <= val is the same as r * r <= 2 * val + 1. The result only
-differs from int_sqrt(2 * val) on those edges. Checked for every val
-from 0 to 65535.
-
-Also reject negative values. They are converted to unsigned int, and
-2 * val wraps at 32 bits on both 32-bit and 64-bit architectures, so
-e.g. INT_MIN is written as 0 and values just above INT_MIN as small
-thresholds instead of being rejected.
+Return -EINVAL for negative values, before converting them.
 
 Fixes: 1cdb4c47f7f5 ("iio:proximity:sx9360: Add sx9360 support")
 Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 ---
- drivers/iio/proximity/sx9360.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/iio/proximity/sx9360.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/proximity/sx9360.c b/drivers/iio/proximity/sx9360.c
-index 1fe34b52896a..9c2dfe5fec0f 100644
+index 9c2dfe5fec0f..63a8dc7f8f51 100644
 --- a/drivers/iio/proximity/sx9360.c
 +++ b/drivers/iio/proximity/sx9360.c
-@@ -522,10 +522,16 @@ static int sx9360_read_event_val(struct iio_dev *indio_dev,
+@@ -542,9 +542,14 @@ static int sx9360_write_thresh(struct sx_common_data *data, int _val)
  
- static int sx9360_write_thresh(struct sx_common_data *data, int _val)
+ static int sx9360_write_hysteresis(struct sx_common_data *data, int _val)
  {
--	unsigned int val = _val;
-+	unsigned int val;
-+
+-	unsigned int hyst, val = _val;
++	unsigned int hyst, val;
+ 	int ret, pthresh;
+ 
 +	if (_val < 0)
 +		return -EINVAL;
 +
 +	val = _val;
- 
--	if (val >= 1)
--		val = int_sqrt(2 * val);
-+	/* Inverse of read_thresh(), so that writing back a read value is a no-op */
-+	if (val > 1)
-+		val = int_sqrt(2 * val + 1);
- 
- 	if (val > 0xff)
- 		return -EINVAL;
++
+ 	ret = sx9360_read_thresh(data, &pthresh);
+ 	if (ret < 0)
+ 		return ret;
 -- 
 2.53.0
 
