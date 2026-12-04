@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401947;
-	b=Y4EZeN6X0mkFWfq5zqWZwSznu7H4aCRxz8V8E6xgEwCC7O7eQXaVFnxEenWFHmJ5Hk5E
-	 zQguAs+PBnPX+CIbjPpfOW95skUKIvCFu3wp7cnvLNhTQau7byeoAVJ+mLu/WMIlI09cw
-	 igFaDkCRV3faYJkatejCRVhLFm+3oCE075xrTl0+G3TlfIWk2U7pLBhzxjTXFLT5o5O+V
-	 QnmfVd0TEIJXakRtik2JFDpJK+Bs0xdoPSI/aWFeT70VmfBq3JrctzVACsyzcSixnuowf
-	 yQDEotxLLdloGakOtE/wONKuxx4P8Rv6Jr2YoDmiXPfsj56X3iIrvaBmJmU935Yyexw==
+	t=1796402094;
+	b=QHAHoyxOXLLF53HViOIDm4FIdfI/Wv9/ltIcr9678DrFTPKmDu/7cMXKBaVnvWAzAFVF
+	 zUPJounyRz5GSPNghhfx9xTAm190qo/iJ8H8ezkUXFeDQ3r7mph1gpCBlSsTYkLvnTpn1
+	 6pRzcbPWASnpB9wSO6aq7S9sq09dDarhi1OosyXA3/5yosz49gujk12k7h8pGniRpuxcd
+	 fSdBj4adcS0bCXeEKek7Qi9JL7vuryeLCVJdZ8F3vcvB3GGgcd7FAJ5VP06mu+l16Tr9M
+	 aUBOICQenhHXoq7BuqwVIN4qmxbGcBfqqM9vkIKx2M8LvgSyLv/TTHn++YAFGtjS3Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dEjOZ+PQoal45OjlxvKMlMOLwXDUpEXjpIKwDu5WzB8=;
-	b=wkLm6nVM8tNGHpXG+P3DLHsQBeTUBMMuzjNDroSgPeXfcszA1OT/RpzzqdXakf+hmTgp
-	 19579qMWFEOl+7oUSin0SpPFtW7kP1TWI5xf/9DEr5QEqqU0TCAx1UMQSthJ7uSgjvLkv
-	 p9mVIklbF3k1AJp6VuRK2KuxMbREiXSQFIQppDi/zOPqCekZNXerI/m0oMdAjHPLLTRNe
-	 hlqtlcqRdgVl2bu/6oUeFZ67NBm9El7zeLxqMBB8uleNTdsS0w0TI8hOQv8Ajq3mpOCnQ
-	 FHDWMriKmTBsWbnoCYXlPbEMNcErC9nyjPY0SKdY55sH+MZvFi2uLD9PnBxxOgc/DwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402094;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=xrZvF9zAZiRaPdwdr15QmCjcrXZI7xGwN3zx4eZ6eBg=;
+	b=4luB5PdFFWvYcLYI9ugl4cpa8kAcnEq527N/6tbXmwXxHry7m930AttBlH66AGrpWfE0
+	 LlPkeMpt3IGMJKBMbBfAkLfEAt22CWTZoTqKUKsxGq9H5s5FxUIzXPcg9denQPBLGRdNO
+	 k970BkmcGlpzedwZCm6ggsxvv0KS29Uuti5bb9VICgD8rWOwOPlf3yK2S8fdOYialVv/C
+	 fsRBzZZDr27h8TPmRgW+3ezX9MmuyNcHRugRuzCVdfmf8Vp7mHsD2y9cvM5TmoqGVX/3B
+	 988Jg9RBXcBYBVQBJ+kYlS9g2XIhTLqiylzVEPJRRHgZd56LWk5CgKwMhHIkTGtiNvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Na/RiRTy";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJrStxiw;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4041F606A330
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:32:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4041F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4425E606A322
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:34:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4425E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Na/RiRTy
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1970676c88.1
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 08:32:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJrStxiw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401946; x=1797006746; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dEjOZ+PQoal45OjlxvKMlMOLwXDUpEXjpIKwDu5WzB8=;
-        b=Na/RiRTyQNZqUBxkKK7MTQXMwlzlj9Y0EoUTs/nLvqXgXgqxe4phAL6oH3TheZrQUg
-         qsDOwouTFYPsUiXIpWmHeLPgqPZ3mBBbYN7bljdQZaE8AtYU+a91ywsWG6Kw+5eHL1K0
-         99+/RzxVp38TE9FSMi8lTS6zilT1wRJziWtS8xdKn0lAESoa8Yp1419iMuu6j/QMYDDq
-         Hgvcv7AASncB74Bd8qeqp4SAPpTVgljeqiLxD471RDSP9aziGz+3kJgvVNilskwcOxmC
-         3qOkERy/yltKbskacmNYRASCzpbsKFj2ubAOrFgxSfwpHtMfkJQrBLJyv2tr5lx49oci
-         x+hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401946; x=1797006746;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dEjOZ+PQoal45OjlxvKMlMOLwXDUpEXjpIKwDu5WzB8=;
-        b=DnKZ74ckfb3HaP8t5ppArfZGIv5n6ZPmqx9hz4L6bVLY+h1oHvSNC6v4wSjoUtVzsX
-         3mePadlbI3PNyIknxHKM2HhQPxYqaYefFoYNkr9sn8DqkO75cjokFBc+dnCAi0oUn2DB
-         i57XJtdRQS5e5kyqqtKvF2DDGYscOukfY7Ajh19AUD6t/eQaXg1ILOkOlVZQugDxTrLX
-         8o231tuTxcYONusnOYxRreKaFzw5hvJ8guxnEUO/MGPvP9SNPoIXVWrpRCSSMgCwE9Iw
-         BusHGfozeazuVM1xtoS3cS/jKp9XdmL1GvaXTA552ocvnlPyLPpTER3wrzP+HETHzp3c
-         nkXg==
-X-Forwarded-Encrypted: i=1; AL+hErE+0gbj6Y1EPNiqTc4T9fS9WsuXEGBe+Lv0Zv0dU/lb3EihCr51UBQz70DEJ2YCD4OCrBKzPikt8DY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQoOmI1vNblrpsrFJp++JAm7cGpteuWknHm7+RHeIMMUqwQX01
-	vHX/6zJEKkDYKSDZ9zeTmieoAcgTqyhgwWYMUQs8DuuLHVpkwji+6hw4
-X-Gm-Gg: AZFdTZe83bBTytHunvJuC6vpH1XlrVb6vCcVz89OzmJEpJ5s+IV/s8bvW3f6U7bvs09
-	zO5ifs/fSpxRExqGjMaXklSCU3DT2o7GoG5XZez86SDYDCtPsE56pbfxrfS0u9ht9aIAJuvL6W2
-	R/2gbVXApABqoNBdA+5pCMrBiGu7JjR2mylFF1R00zFrqWS/pHWWigyltKfi3K78KW/XVoAXM8i
-	/QbkvThe1j16fY0sqFwXKjq02KKHKUg3KiJiQwF5GpvPL8dR+jb8l4hlNshuQJq4s+GsGcToDlq
-	nJIVBGzBjn4xK3EoC8e4hA4ieyD6+myf92uVmzEpy/LcxK/QWFRY+UnVBXgUAHTyLUheN9T68VO
-	qz/gKV+o8OYLJAbafGQb/rmYJrqHahvPYVaiMFQ74XvdQPL7gbJA8ZlEFIj+mMSS4ObOGh6iAxP
-	gmdAf8uJOjfV1LICNUTf1fut7cow3DX6xnvyFQw5kHkGW+N7RwHqOX5XdsOm2IKPi8Cs+Ip1dVE
-	uR2pLbYiALQafSkIpeATsbdPTV/h/SoZddOmEvmi3NXYLn4kOywK1h+fCEQExYgpjCAdaocbGRz
-	8SNcZCyb06YKZSWbH0aQWrq0vzU7wJOmqlyMU8w1zjyurd94Or6xZs+ukHjsK4bohsBo90okyQv
-	ASx+vXC69Aq7W7X6f7TXrHtlYuISlWIhyAVgY60T1AxTKvh+ROofc2iC98B9nkCj20l1hbvRTQ+
-	J0OC0IVdSXJ9P+260elrjJpKCcHvMNR3vgHIb/YwTfuQ==
-X-Received: by 2002:a05:693c:830d:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-3875212957fmr2357662eec.13.1796401946191;
-        Fri, 04 Dec 2026 08:32:26 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm10070507eec.19.2026.12.04.08.32.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:32:25 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796402093; x=1827938093;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=xrZvF9zAZiRaPdwdr15QmCjcrXZI7xGwN3zx4eZ6eBg=;
+  b=lJrStxiw64Xd9H7Qvdwe7+ZmW6ij14k+up7ttGiJnTcZ+BISWPbkZBRF
+   Wejpm/fj4syUD8ctSBLAiscdzuYYUB86H4r4xbhKagmFiwAHVLnx9XXez
+   jSLpl7jBeftu1d8Zf/2nCAfbYPpj3PNR1joTA/atcKFXwvj55YY9EFyFM
+   LMKFYpE0mrdhiwxZhnoSPQg1Rc5IwbftZmnbYlybF0WI/g9iI0P9TMSPf
+   V8lNATskgy0pYZV/fUOlL3wAuPSiNcttBrcbqEjfhgZLOncM/KxkqOat4
+   olDU4SW2Oy8KKZtgqosSSQ6aM87QwfeWId0UpKzA+fTcTQ0ja2Fqcj21V
+   A==;
+X-CSE-ConnectionGUID: Tz0J2ka7R8GRa6GMAW3sPA==
+X-CSE-MsgGUID: JkC2QTyQRua+l7BFv3iWjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5491970"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5491970"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:34:52 -0800
+X-CSE-ConnectionGUID: C3Ykl80tRm2hmoEtlB4q5Q==
+X-CSE-MsgGUID: QkBey5HZRY2TRrf/yHquyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13984531"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:34:51 -0800
+Date: Fri, 4 Dec 2026 18:34:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jochen Henneberg <jh@henneberg-systemdesign.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Gwendal Grignou <gwendal@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH 3/3] iio: proximity: sx9360: reject fractional event values
-Date: Fri,  4 Dec 2026 22:01:58 +0530
-Message-ID: <20261204163201.924347-4-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204163201.924347-1-kapoorarnav43@gmail.com>
-References: <20261204163201.924347-1-kapoorarnav43@gmail.com>
+	Maoyi Xie <maoyixie.tju@gmail.com>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: imu: bno555: Fix reset pin operation
+Message-ID: <axLrqHzmqD8OeQ16@ashevche-desk.local>
+References: <20261203104944.17606-1-jh@henneberg-systemdesign.com>
+ <axF8DAZgofjAIUnJ@ashevche-desk.local>
+ <87y0a5s9jz.fsf@henneberg-systemdesign.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -106,37 +83,48 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87y0a5s9jz.fsf@henneberg-systemdesign.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-sx9360_write_event_val() ignores val2. The threshold, period and hysteresis
-are all integers and are read back as IIO_VAL_INT, but the core parses
-writes as IIO_VAL_INT_PLUS_MICRO, so a write like 1.5 is silently stored
-as 1 and -0.999999 is taken as 0.
+On Fri, Dec 04, 2026 at 10:02:24AM +0100, Jochen Henneberg wrote:
+> Andy Shevchenko <andriy.shevchenko@intel.com> writes:
+> 
+> > On Thu, Dec 03, 2026 at 11:49:43AM +0100, Jochen Henneberg wrote:
+> >> The reset input is low-active and this is how the dt bindinds example
+> >> configures it. However, the driver code treats it as high-active
+> >> because the gpio functions set the logical state not the physical
+> >> state.
+> >
+> > Please, just convert this to use reset-gpio driver and reset APIs.
+> > It will be better and might allow shared signals in the future
+> > (if ever required).
+> 
+> Just pushed v2 with the reset controller but after thinking about this
+> again it raised a question. The Kconfig does not enable
+> RESET_CONTROLLER, however, the fallback function if the reset subsystem
+> is not enabled returns ENOTSUPP which in case of this driver would cause
+> a probe error. Is this intended even though the reset is optional? Or
+> would it be better to select RESET_CONTROLLER from Kconfig? But then, in
+> case RESET_GPIO is not selected it will silently fail to setup the reset
+> controller because that does not cause an error (GPIO lookup does simply
+> not happen). This could also be confusing if everything looks good from
+> the device tree and no errors but no reset available.
 
-Return -EINVAL when val2 is not zero.
+All of these are good questions. TBH, I don't know the answer. It may or
+may not be a good use. We probably need a common voice (as IIO subsystem)
+on such a conversion. Sorry if I missed the one we already have (if any).
+Jonathan, others?
 
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
-Fixes: 1cdb4c47f7f5 ("iio:proximity:sx9360: Add sx9360 support")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
----
- drivers/iio/proximity/sx9360.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> I'm a bit confused here. Sorry that I have send the patch update before
+> asking the question but that came to my mind right after sending.
 
-diff --git a/drivers/iio/proximity/sx9360.c b/drivers/iio/proximity/sx9360.c
-index b50bdc293934..1fcf270ce5cf 100644
---- a/drivers/iio/proximity/sx9360.c
-+++ b/drivers/iio/proximity/sx9360.c
-@@ -599,6 +599,10 @@ static int sx9360_write_event_val(struct iio_dev *indio_dev,
- 	if (chan->type != IIO_PROXIMITY)
- 		return -EINVAL;
- 
-+	/* All event values are integers */
-+	if (val2)
-+		return -EINVAL;
-+
- 	switch (info) {
- 	case IIO_EV_INFO_VALUE:
- 		return sx9360_write_thresh(data, val);
+No problem, it's good that you asked!
+
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
