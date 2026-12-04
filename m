@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402755;
-	b=ZgAIPOzHEblaX3i78xVWkxmNo/y3P7DfOWLtfAR12R+GrmxizCZbvFe717vHQ/owPXsQ
-	 R3rStZ4bB6AAZTdlh0xMEwyv4BGl3/OKyO9KZp48bdkkJp2A4hCNWc4BhbE+HCHLz+QeN
-	 AiQ1Z2OPmNEDQ0GmE1U28TU3GLMqDQlInHRkqYPFm9Ex8UtNptpJVRkqWq2B5r3hgo4TL
-	 z9RJ49K9krleParliNKPTAyhT5w7txyYd9E/C1c0vcD6193dfEzOG3Oahi/XzZUP42pIm
-	 A9ccXW4ruoem/7g4oD9Q0OAsUzs1Pb9hnY9t0TI1DM8km1ZJkExM90fCDbNY8Gk6pgw==
+	t=1796402844;
+	b=EPj/gpQN2to7Z6vktAkDDv2ftLkAl7uKRnZZ8+hUYnGkt/7XdI+u/QK/SdRNeZgg0Y1f
+	 U+pky9fu7lTDJ5X5mA4bglDoaNZRrmN7yezWlyj9mY6lK2Tse0o5KmaMINpcH+TOBPNqJ
+	 wWdD4uJFqwmjMTKXZGqZA12C0Ggv0KH/HAJTq3Ykk51Tdh59Ln4pRAnzxxPSNw5GHkVuA
+	 zyPZ65QVa1pQtiV731VeklB8rGXDoUH6mQhdUbJ3IvjTrjP9Q5bk8n0f19DOTlr+NDYmC
+	 nzcSPt/ASP2DlINXl6usi+fO9GkuBUHyrQxpny5By8y3xDAcMwyzKqUci6e5lH8nZaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402755;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
-	b=tgqCZKaABsARqo7ZmmJcvgmg0egEZ7MClaWamljlxrbVG/6aO39i2UAKZNJOPTTTd3T7
-	 SR4OqXqYqnxX6jgb+MSRnfFfeqxpU5Dw/jcH4/q8/OlaIufnuorpmaxkjtJ8MIC3JgCXb
-	 28JxFCo1Z+VgB55h3QiM35P3a717N3fQEAvNcPAiuSV2v/tZFM5i8Hi6DChZIYzMHMk5E
-	 6gVfpgCPnqr1LSY3eoV7EfQyGoxTuMOYudg9CHtWY0YaBhiFPiWMnR7FtY6EWCXKJUL0X
-	 mbsUwnbOic8sQTtL/fRHvSPzRELF8Y6rS9uHLfP8HW1RJ7qmVb5M9OAmPaufNFAiWTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4v/9GR/GSWGz+C5DZvx6+AxF6GBDAjoZefT1T4/jeek=;
+	b=RW/KtESd6snm9u3NNRV+E0W5HxfT1+okcSDPLcjq77SPxt4+/bH3KelUXM7gBMN+MGVu
+	 eS0tr4viFzUGVRS6+OeAjjfG+7t4j+RpiaZcRjUqeqD/Fm+yUsUC/Rwp7atbmnoRu0Yb1
+	 yjbSwAfEXsgtI9oCH5wYFXZyestYKYqwSUNBb6QYv1ZTHoQLw6+fzH0jVLVYWMV0+aQGx
+	 JnRHhRrnfRsojgrWaWLJptMM5dsSGLri+LOSO6H9DMhtw71sfjayRIeHMgNP6HQEBX4GA
+	 iyrl8b3Lj5BYoXT8iP2S3GMR4iKgo+9KbubRPa/xHxG8dbJ8HPT0x8xSf1nl79dlhUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lw0esd1Q;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D84606A322;
-	Fri,  4 Dec 2026 16:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB8B606A32C
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB8B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFBD1F000C2;
-	Fri,  4 Dec 2026 16:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402754;
-	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j5TyWDZWYLHELwIkHBCNBa4YYkd1SHW1mkA+ipGzs5votg/5OJO8kLKfaOj2vY0Ln
-	 3PCcqfNpm9vMhvdAjFJWcwn/YA7jeW/HlKFU8tGM11z4JDe99IihcOYg3daN96huAP
-	 EizPazCGI5dOHI5RjdKSq40VO9s+CWinw4FJCupHsNA7G5ifMxYWjya0hHu9IWBU3u
-	 IWPGXSc2NYf2JJ76hOXIcpv+iO+a3qFZLjLhS1SmZCiHKaDqvfo+gJxp52cHTAH9j3
-	 jF1+E8V3U5jtLtVX3paAPBQr3d5gdSOoFXWtelQpJ29o28zcJ2NxpgIV3qzEmHloij
-	 lSlAWSHaTs4zA==
-Message-ID: <a5825a4c-8a5a-46f8-b3be-1f59b35b416d@kernel.org>
-Date: Fri, 4 Dec 2026 17:45:41 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lw0esd1Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796402844; x=1827938844;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4v/9GR/GSWGz+C5DZvx6+AxF6GBDAjoZefT1T4/jeek=;
+  b=Lw0esd1QsXCjoulrcLXGP7y6AqjzsAjvbTJzKiOIahMhzBXBfqSwUfkW
+   kY0dXjkb7VAfE3nOGOoqwhJOabBWqJYt2RQB9lebtjjNKelbF2AeAdQq0
+   OcFswXpVpqwi81DMUiY/IE4Nmp/Xa4vkYlWil1vIMtf4YRK6Ss/M5YZd9
+   6PRzlEdbHgATYU+xD0c5AZP5RMcieiTpYAl4wOEA7rJli/L9f+mce9STZ
+   ZUlQnUm/jbv8o3bjYo/7yZsN4YTyqMXbdON1U6kbj8JJ1vQEscJYwgHVY
+   Xjn5XUxjs/ebVgnyyf3FwLepvhoPCBhMxytatWWoCle98ZNrM5UZqLSQf
+   A==;
+X-CSE-ConnectionGUID: LBTSXZOKSI6XGyxZbZa3ow==
+X-CSE-MsgGUID: IMOOqKJITTW2qKmPMpsPOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5275417"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5275417"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:47:24 -0800
+X-CSE-ConnectionGUID: FlNCjggYRs6Jziehao458A==
+X-CSE-MsgGUID: lyKdYw2gSuKnerKCNvN7Ag==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13986769"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:47:22 -0800
+Date: Fri, 4 Dec 2026 18:47:20 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v2] iio: light: tsl4531: Use device-managed cleanup in
+ probe
+Message-ID: <axLumCdEqqDgZarw@ashevche-desk.local>
+References: <20261203170900.161939-1-vineet789thakran@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,73 +81,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203170900.161939-1-vineet789thakran@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-
-
-On 04.12.26 14:12, Atharva Tiwari wrote:
-> Split the Apple SMC driver into a common core and a backend
-> that handles the actual communication. The existing RTKit
-> code moves to its own backend, and nothing changes for
-> Apple Silicon.
+On Thu, Dec 03, 2026 at 05:09:00PM +0000, Vineet Thakran wrote:
+> The sensor is switched to normal mode during probe, but if a later step
+> fails (writing the config register or registering the IIO device), probe
+> returns an error and the sensor is left powered on, because remove() is
+> not called for a failed probe.
 > 
-> This lets the same SMC drivers run on other kinds of
-> hardware, starting with Intel Macs, as a replacement for
-> applesmc.
-> 
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> Register a devm action that powers down the sensor right after it is
+> enabled, and use devm_iio_device_register(). This also lets the driver
+> drop its remove() callback and the now unused i2c_set_clientdata() call,
+> while keeping the same teardown order: unregister first, then power down.
+
+> Compile-tested only; no hardware available.
+
+Move this to the comment block after '---' line below.
+
+> Fixes: aab9ba7eb263 ("iio: Add tsl4531 ambient light sensor driver")
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 > ---
 
-Why is this is a single patch? That makes review very hard and I'm 
-pretty sure there's no need for "treewide: " here. You probably want at 
-least few mfd patches that prepare the split, then one that moves the 
-rtkit stuff to soc/apple and then probably another patch to add the ACPI 
-specific stuff that's in this commit. And the gpio changes here probably 
-should be separate as well.
+...
 
+> -	indio_dev = devm_iio_device_alloc(&client->dev, sizeof(*data));
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
 
-Sven
+Yes, but not in this patch. Don't touch the lines that has no connection to the
+main patch goal.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
