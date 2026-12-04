@@ -1,99 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411365;
-	b=ziOnu5YSspZU8by8tl0ybQiif3/y+ly/lER7Kl+R+xQhgWEkYgDkPwvs5LUr5LGssAR0
-	 tbaOT3SGZQYJNWNdotOND3PC778Tqnvuv06N/1ZUF/s06NtndtYoriMJ803tNzhyX0tUM
-	 zCUay82s/MNNHSvJT9db6AV9aeWDQwd7COVSpz5HH4+AmPRaEAxUaXhuQPPJagN4+2tf7
-	 Mz1xtdt1OD114Zuq0ETNyu2PhZFP+Ora7szKXWdPIoAc3XsK5zNwVUZPdW/Gnef5FheMF
-	 S6HfRjjx9YsOxSj3apRaTZfvPVCTkFnBJ69N6THq+IJrSxOTjQ+zxUI/lPXby8PbNsQ==
+	t=1796414283;
+	b=xLVQtf2ANKwOLxZdPdPuQhwy61hsCz66gVTOiA4Igy3TFA98kLrVWsLC3JHgg7Unw5T9
+	 4cPRVIhSSbHRYD1ZYzCsUlxSQQCKYEegWU5kF5ddHj2e7T2u1+X6sTXi5pg+IA+GLleBo
+	 x7/3pngEWkX8MU+Hk1QBrX6r/PPzHg8hD1ZXlPyPF0DOqQGZHfgMK8owYS74DbRMFpA22
+	 M+o6YwA/8eVeap1afsFcIcy7/cL+GMhXkgMD75KtoEpGZom5PpeFDRdtdDDOxyoY68eYb
+	 1lp60Mzp+LJlkOxcdLXct4esuRM4aLPHQ5FfNqC9PTYjgJDRBU09y2YfUDpy0ONWqXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414283;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7EgKNu9aXOXmDWMBAscMRWO8XKf7x7m55Wm+ahonF4A=;
-	b=rSvz3XKSXIxHUKtMKHW5ZxLsxOIsGtl2j/m3ZzAYyxDxYx9A69NHAnlJNF8Fd9dFJaeO
-	 qdxcQu3M1nMOnm2cFSPdUOIfExIWHMvxV9KNhxRJ2XMnXEGSUybxSVaHokICza854j2JF
-	 CQXqwfp2K8x0VUFRMhdyb5d5NaKoZu5z60psybGet+cME5ECGeno3IMSsNU8fo6WO4Bg/
-	 f9b4G6ap1LLkdsWuCcwpPgzO2L78XrSKQGamQ8OO0/26UQuN20wh6jJMkpMq1fgoai2Ib
-	 q7rH145BbT6H37KigHrmQZmvlH2f3ng1onbnkUaaoMgRh0+Ltr//+TMIDSUCxeBQ+qw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+	b=IYixlumYkRQNBqHdh6bI9R21gqwj+gMyTHUhl6nPhKMY+XmlcLAL6ve9g9GQtZtvxzuv
+	 DNTH09wUIqIdNjXAMmi5BTzHQZCCZyNbdFIKT31i0puR6ejJuzrt/jJWeh559D5zHG1hI
+	 jxDbQuWZiQPCZl5eBWFGQzq8z3eTDj5nWSSLxsWM6V+i+txRV86Af148weqVnB9eAWKnw
+	 s1nMLGlg+Vqau2YN6B01SDjDPb1um0BR0EAQdXzdcgF7JclciDUyjAvHOJGv/XiZ6QvbW
+	 byg2s0AWMrmREHHr8+H97esxbjndfLXmIBVLyEVv7JQCHj3IVmv2AcQhkwnGhb/vVVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFAG+xMr;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62571606A32F
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 19:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62571606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5A6606A334
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 19:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5A6606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFAG+xMr
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so753867b3a.3
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 11:09:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so1927572eec.1
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 11:58:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796411364; x=1797016164; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7EgKNu9aXOXmDWMBAscMRWO8XKf7x7m55Wm+ahonF4A=;
-        b=OFAG+xMr+vTs8Yei/ZEMTJ8XzNf6m+Ibou5jpRrOngt8mERGN73fvrfr6vjA9Taoxn
-         /UDtGza4YnkpBiCxcVrDu3kquJ+rMhOm0TvgPW/NYM4IhAcyzqUfIL3v5OqJCoBWBo4A
-         Nnm4TndJ4x6Z28W8I1ijKRWGqQBrxQi74h6lbfbFAEC4VzoRDbsqUGpxgOyNruGLjacj
-         yD9NiA82wxCLakjX8exG9kihVUQ0e62QLlVBtfO+n1FaAsM098s6K/BXoKufALiChtAS
-         A6iZ+r0HheYF5g8DAZ+Cnqpn/SIyU6GjQEJ9Q8pagyZ3HZEXPA2i9nuApG4EmyRYCvwg
-         fHpA==
+        d=gmail.com; s=20260707; t=1796414282; x=1797019082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=li5XPisHZojKZ3n1NL+I3d3DnIcxNcnl4VkUm6ZZ2d14LAgLpbo4/pyIFh1zy1e68B
+         Pbvs7V7be+bHr1JXfvsnsgc3e441gS0zOIfGDcsevoyn98VyYJ2woNw81fWSUwM8vtRC
+         rHjg1a57T9bwaOM4GH1lV9Dt+NXMoIbPb4MD2zhUBbd7z24MLON7di8ruPMKpX/j4nMj
+         NfNfoDx7BZdviMQSFWNbb6kjD0NCHpKigPDQvKXfO/GUi1aizJGDLVwmMkvQtOatyk+J
+         OARnTTTpKWnjiCpvUA4YAbKUeBV2caXA81XV8zNJqzwA3bJRFcBxmVfoKybDq5l77MpO
+         +R9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411364; x=1797016164;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7EgKNu9aXOXmDWMBAscMRWO8XKf7x7m55Wm+ahonF4A=;
-        b=2Bx3zvHhzC3sKaRcxxKhe+ISRZ4b0qsF/Xs+n9Cq09ehoejHE2Wzeq6bCV8ULVymYU
-         nwxZFi3XJj0SAuy81shrDREq7wAWdUefRC0GuVppNy/2XPcuil7xYPyW58YjtGK4ENbu
-         ab0YoZTtHa1FGimV/qWkGDqDKSSb2xDuJwFR+RfrH3tCUbIq1njx+d+EsoQtnBw27fVE
-         unz3iiWNTtxXWHgqDgEZ7Px4JvHEAqjRSy8n8eZ7jT7wxr06X1hKDETYPZQEVCUlHoWO
-         oh9EBJ2BoA/2qMjaz4w+mcYjm8Fmrq9Jm6qfYHsL5I00lreyGNYfjRzdFILX4SRT0jab
-         bUkA==
-X-Forwarded-Encrypted: i=1; AL+hErEIz/fu41sANbbo1C3uQfshfnpOs3X8ZIPFLlEbG8xs17epXn0qY0FKil3492Adk18v/qG/8yV+eY8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUniKlci1Gv9sYAfEp+swLx7Yc4qTkMChrDnV+3WHPykCeIdG4
-	Kh64Np2UAm0Y+MFR697uy+CkUdBUDY9eqTALjMt6heAWvY6fae/8hi40
-X-Gm-Gg: AZFdTZc6yP/79HzXmWnQuJT5T0nA3/PhzH733ppy5SMkfJIWbTTiZc+3w2bO6CaFMNh
-	AQbaizqiYsyWregLHEqwXdMHn9srj0sYDoBy5PvkfaMVa8kSTIoWIYfPAvnApDj+i1lwNnus7tc
-	MRpsBJQRfbFti079jTF80kCRE4vY7X+a73ya8TWrgQo/fGm8e9rnPkbWRxka0QYxAcSTobo7S3k
-	LNqr3KxInIlIdtZ1kL0kXWwICyFDWgUjL+/saCO6gJcGAT35pjbfyWjwP8h6hhqGQH+ej/iZaD9
-	3RVEynRtwe7tnxkm5Gw2M/RjN7riE7WEVO0rF0dD43nUtpUG+HvWw9E64hALdjoNgBAsxIcTdps
-	oDxMFPDg0/qWc/gZ20bZdkF2wOIVQSss0y9lreRJbpdxexO9vuBtAEva09kzwkMrjuCxyupEysH
-	UbD8KdLS9JqAFNR4jbqhJ7TG9LMy8CxSuM0jWy+sgKsGwaPYPrb8bwq5d+EgjpazmJuYnsXVFEg
-	qNDDenrpISm16PGeqePEYBtDe27fIJQMBFGWYVs6bZauQOI1nijOJxmLKPm9HN5dZV1lW2d1FPn
-	wxKvpbqO0m3wFOR1KrycYTkcx/YwROr0GomVM0ac4dBP+/26PMjFAg==
-X-Received: by 2002:a17:90a:e704:b0:3b4:f92:ade8 with SMTP id 98e67ed59e1d1-3b5e05493fdmr2657962a91.7.1796411364460;
-        Fri, 04 Dec 2026 11:09:24 -0800 (PST)
-Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm10567759a91.2.2026.12.04.11.09.21
+        d=1e100.net; s=20260707; t=1796414282; x=1797019082;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=w+1GqMcLEimOhu7eLV2WnC9dAZuA1dWQovesZIzlLMGNSyEvqvXW4asOJsXng5f51A
+         530Y+TrewRX3bzf8MbZkr8M/T5k2YGUXa2CILJ2siX/79jUGLOn38nOHxmvTdmPmM+6Q
+         BiAgrlXglsyLxb6BYVDCKXHtvLdhnBfDlfP1A5PPUmBEckEo7TFhZ9nVuwktwomCqc+1
+         l5ozD/5VtXTqx5ffxt4O/c6jBpgkaUdiNheOjqoL2zFhTZHebs3iEXPRdiVi8y3Z1gqx
+         rFe4MjYUe3hF1IkdTbwm9TdcyB25i51Mqsh0a6pxJdmqLqO2g8ADEQ83JSnHIDG0o4Wl
+         diDA==
+X-Forwarded-Encrypted: i=1; AL+hErEKBnHf0tSyb/shCTRHZMrzk5OwcmtCJPKKjOhwriEZ3cxYkYoYAxRnKQC3SWd2H0GHWkyK/O2DLxg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtjlrx4gV98cOwSKCTYwbUluq3beG854gru8f8EX+RIDQjhWpR
+	jX15xhW1W16cPGCAmQRxl5SbHShlINBIqf7oHylkIs+W/dfAiD2fqY8=
+X-Gm-Gg: AZFdTZcTjwHOaJGaJ/y1KN6dHeTZYBwx7ImkLVUspgOG9RTf0sCWL5mpgdKNsqxh+J6
+	585cs71PiPSuRi6k0KYSX5bN86Uuxw/6NESNLyNNqP8aeNWQxWFkozdQCRgUKpMZZTTQVfdtgSQ
+	VJfrAiau5osu1CVXKnzMnZNOZzW0VDJUZgZu4FtB6/kDEk+GuyR3hAA/Uc2xhCXsmYrNmzlECA/
+	eAJS8qFiQwqkoe8zHhfruAnxiFOcqa3l3vVfguJ3HVD24NwjhhqsUQDD4UfGPrEl8DRQFwS8jpw
+	eiRvtQJsXvl/P9j/OCZ0ocYOon7IHERqQKWoKlocp/UkwgPTV1/TMyowmdKoU9DX374E1/8Lb+4
+	2eFmFZWp9i6JiQVgnpFPSKqLsGY7W+sshl+hXOWvbxuIwbLQdE6tbwE4qYwa5nujuZ/Idg+Se9S
+	qefbGTmsQdJTTlYzueDRtPX9O/pcPCs0rU+tzxLB7hiW7Ew9V5GismBVQWrR8wbIweeuBsGrAwU
+	Gkm4g6rRaXnwKpF+H1xIfxC9EdFMomOnbtamd+xwT6Yj8h31kcFTY06vsa2pr/ioWtIpqzziHbi
+	XE6d+RWS9r3dGm+3db/SW+JaDvBHUs9mvOPttYuh9hH6vRoJYR9i/qMFonktzA==
+X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr2915977eec.18.1796414281730;
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm11690207eec.2.2026.12.04.11.57.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:09:24 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: andriy.shevchenko@intel.com
+Cc: aditya.garg@linux.dev,
+	alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jic23@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
 	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: trigger: loop: fix use-after-free on configfs removal
-Date: Sat,  5 Dec 2026 03:09:18 +0800
-Message-ID: <20261204190918.1355662-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axLvTO2L7V8OmA7V@ashevche-desk.local>
-References: <20261203193202.550807-1-0xbeac@gmail.com> <axLvTO2L7V8OmA7V@ashevche-desk.local>
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Date: Fri,  4 Dec 2026 14:57:44 -0500
+Message-ID: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
+References: <axLL5X8wA-DULZgY@ashevche-desk.local>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -103,73 +151,34 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 06:50:20PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 03:32:02AM +0800, Yuansheng Yang wrote:
-...
-> > Gemini was used to assist with code path verification, QEMU KASAN
-> > reproduction, and drafting the initial patch; the final code and this
-> > changelog were reviewed and edited by me.
->
-> This should be moved to the comment block.
+> > +	bool has_interrupt;
+> 
+> Why? Isn't non-positive value means no interrupt?
+> 
+> > +	bool interrupt_enabled;
+> 
+> Why? Isn't IRQ core provides something for this?
 
-Sure, will move this below the '---' line in v3.
+Sorry if i was not clear, but basically
 
-> >  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
-> >  {
-> > -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
-> > +	struct iio_loop_info *loop_trig;
-> > +	struct task_struct *task;
-> > +
-> > +	guard(mutex)(&iio_loop_lock);
->
-> > +	loop_trig = iio_trigger_get_drvdata(trig);
->
-> Leave this line as it was before...
->
-> > +	if (!loop_trig)
-> > +		return state ? -ENODEV : 0;
->
-> ...and just add two conditionals to each of the existing if (state) branches
-> below.
+has_interrupt means that there is a interrupt line present in ACPI and
+the driver should write to NTOK key.
 
-Folding the NULL checks into the two if (state) branches makes sense and
-I'll do that in v3.
+interrupt_enabled means that interrupts are enabled (NTOK written successfully)
+and interrupts can be used for reading and writing, thats why when a interrupt
+is missed, the driver sets interrupt_enabled to 0:
 
-However, iio_trigger_get_drvdata(trig) needs to stay after
-guard(mutex)(&iio_loop_lock). There is no outer lock shared between
-enable_store() -> iio_loop_trigger_set_state() and configfs rmdir ->
-iio_trig_loop_remove(). If iio_trigger_get_drvdata(trig) is called
-before acquiring iio_loop_lock:
++	if (smc->interrupt_enabled) {
++		if (wait_for_completion_timeout(&smc->cmd_done,
++					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
++			return 0;
++
++		smc->interrupt_enabled = 0;
++		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
++	}
 
-1. Thread A (set_trigger_state) reads a non-NULL loop_trig before taking
-   iio_loop_lock.
-2. Thread B (rmdir) takes iio_loop_lock in iio_trig_loop_remove(), stops
-   any running kthread, clears drvdata to NULL, drops iio_loop_lock, and
-   config_item_put() frees loop_trig via iio_loop_release().
-3. Thread A acquires iio_loop_lock with its cached non-NULL loop_trig
-   now dangling, bypasses the NULL check, and dereferences freed
-   loop_trig->task.
+interrupt_enabled is not used anywhere else except in the resume code.
 
-So in v3 it would look like:
-
-	guard(mutex)(&iio_loop_lock);
-
-	loop_trig = iio_trigger_get_drvdata(trig);
-	if (state) {
-		if (!loop_trig)
-			return -ENODEV;
-		if (loop_trig->task)
-			return -EBUSY;
-		...
-	} else if (loop_trig && loop_trig->task) {
-		kthread_stop(loop_trig->task);
-		loop_trig->task = NULL;
-	}
-
-Does that look good to you before I send v3?
-
-Thanks,
-Yuansheng
+I will remove the has_interrupt variable, because you said non-positive irq means no interrupt.
