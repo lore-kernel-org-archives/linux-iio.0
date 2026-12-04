@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395990;
-	b=J6DOHFTrYx9tvG3Vw9siYvhbkR67I/Dmf8eM1ZRJv4yc0Sg+pNRE7pKqL3f1CA84G2BH
-	 Gc2+Hu0HH2P6uhBbj5yeXNy61N+s8/9Hlj1+KFfro8SrtWPpV6Rml3J+PfIz0Tvn6ROpc
-	 oDSlFpyp2GJppjAQRug3vGSHNFpWE8y/wpWAZY4/qNtrSFt8qFWTfM8shQw04I6pqvOJK
-	 OfgFnnoQ3XyHhD5Jk6s+uPGp9gk1xHmd2WWQRsrJphB8gjgK1YAcq2feTsGRAE39QUbnE
-	 ibtM/iZEFE9WHRlV38rvuXNTY1qdaChz0OsX3YIAsN2V5J5wDrrB1FZoRFp2/Z8lcsg==
+	t=1796396221;
+	b=Xu+592fSjqaekcvGucYJg0aAsade5tz/zDBzewQG7BsaHMaCtPgHlMCB9m+89RWvGEq9
+	 7rUZjoeoVSmXIRBZnpTmFgMJCescE4bctX9VMD3p3QQyF8tZNDkSycKzCE/Q6WunIJ3fj
+	 SfD4i5WblYpOJQ7+f4EG5d6X0hM47HDpYykjCNeaOc9+cy4MhV3vIbAelAcl1173hL18G
+	 8rVLjouiBJ1CB36AP3RRP6xbU7UXiJS5gyzb2lUaHcRzXFOHqI2om2hoKoVV3zZ7vpnyn
+	 IOi14BElDUds0OV/gb3Kj1KNdH2OszcxUrIvM9wSkoRFmWPLF/+NOjzqo8Nem1ZRSug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395990;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kH/dbWCrakeqVX06xJBhPg5IpeQUUYoGGzxay+EdEcM=;
-	b=F9hNNcdCAqJZtTwH/XDqx82Ssp17r0OHy6hCvgx8nNP2jB2mwSlS/g5CDvwa6djA8+Pd
-	 iO1L95MI4DjCqVn9MS/dHc8Qt9TybniV7GkfM4+1KtoFLq40Uv2VUfmvC6uVawL9Dd+Fq
-	 3fUhYh8WrG8UykE6oNFPWRGjfUq3H1G7TwOlclLvWm2E+qPierRJcMtt1q1tSRV3T0tq7
-	 08Uvd6kH6FAPow7UDeQAA4MVAX0QgxiqXkG9tZIQFxL/vdqbZ1S/vJt/loWPmTdJQ25SS
-	 LiqYC6JBFtCaimRVGjlGCIup/XGTHG4rEF+4LRNZNTFb81ZRXp2nTlAgHbYaUGf/Usw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396221;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
+	 In-Reply-To;
+	bh=38lfFDSP/uPD4UwXOrwRDG5hmempSKUsIAnAJo5qS78=;
+	b=Cbx1ciII7odKQcTyWDETPYxnoCk9nyqD/sW70gZ0VB8VjXcGQvalMrgpssACjbevhnqY
+	 kZlbom1IR3DD9oWyYX2GEzj8PikZuEvVssxBCwnmVc3t/KiaRlV+H56ijWyJ9Qv9N9ija
+	 Rv4yPcR6i64+fQW02nBiAx0YPY5ZVFLRcN+IlgVwsSOr+yAIh4v122Lvz+6ObX7Gilt0V
+	 KzMKbmKnX+bjIj8zhtfXczGFELtJy4+UB6/2ADNjD8V9PKbvJrL7Hr15G4+WgHSK4eS/R
+	 06SCN6viQytY3mrG0116GKAsvwtEoU8ptUEK4vABrubc/DBCKXcAQUkCE4trPtGUTGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BeFn1AlQ;
-	arc=none smtp.remote-ip=91.218.175.243
-Received: from mta0.migadu.com (out-243.mta0.migadu.com [91.218.175.243])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=mks2hnR0;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=F2Ugef6b;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7915606A33B
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7915606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627C2606A695
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 627C2606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BeFn1AlQ
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MIG8YcjHCLQBuk6VgecKKkBaIQEm9/HcxTp6w6RNq5g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796395987; v=1; x=1797000787;
- b=BeFn1AlQHvqahOnkHccpLBjnLVvoSEqGjYMkNL5Mt+/pbDyCO7K3R5H/xvlR6D0JH2DOlNrH
- xePhJTGdCjjSnOH7gJcmZHomXf0L8cgLQBMHLTkxCObZUL4lJxJrha9wgxX3WFvW/Gh8hVlU7YP
- jBZ/SrHkJU4ki19PuEvUJFp4=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 369927dc8ea3368c;
-	Fri, 04 Dec 2026 14:53:07 +0000
-X-Mizu-Trace-ID: 369927dc8ea3368c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
-Date: Fri, 4 Dec 2026 20:22:52 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=mks2hnR0;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=F2Ugef6b
+DKIM-Signature: a=rsa-sha256; b=mks2hnR0OWk9HouTkYKM926bOJwT32rk/s35TcpHdcNqeY2ntiC+3xo8RhoOpOIIMJxVlDz5Tp9LcK6J2zVEcwZo7ngIy0j7pkYOd+m327JnUIsrI5A+ZF8RX9UAV9nCc5Et534STPk+WCOIk1JcGCGTxpmzgQiUgn8FyYDsT/AtiMiM/OgB4DCz/IXGaJ89u/mFL6BWhbO+M79v1GS2ztXu1nZdaHQcENO0XbtuyUlb4lqdcpsQHNh0IQGS1BjpRDQWWMVEx1HzgiO/83ycwFr6NjAa0Npe/Zj/9eT7Hk/pTsihY9nBvr6qknM/HqjOMIE/vXn0T+gEMFrBUasOwQ==; s=purelymail1; d=jakkapong.dev; v=1; bh=FPXoTIL1iXmX78szacp5Rx2SU91R2fQ2CfAdl0SV7Wk=; h=Received:Date:Message-Id:To:Subject:From;
+DKIM-Signature: a=rsa-sha256; b=F2Ugef6bxSiv8P8IpTP2OyZS2yqiRL/PiccmGpqpCZkUAWuGneRKBOaurKkBhBPz4T6hnmbZ14F1PSaLUu7CiVALDDCvPNiKJPPlUgpVm4EOLCK+IbWtTxsLXmp8sAdtaIQqlLaQHICI3OV9Zim76hbaDmTKDEB/dDTC6Czir1EAbURTnoXIc3YprAlBNDFW4Ln8vKZUDZCwR2TGoJR7s6kjHEzxHDnGoVuY4CBN1DwDWZXkHvNEnmJG+XhGIMmHllptddRoxikHppuuXa1kfKkzzAGCgZu0sB78ckaiFji2GJQEbkhFq/8voKD5sd637Glmy1aRElpNKVpkre3A+A==; s=purelymail1; d=purelymail.com; v=1; bh=FPXoTIL1iXmX78szacp5Rx2SU91R2fQ2CfAdl0SV7Wk=; h=Feedback-ID:Received:Date:Message-Id:To:Subject:From;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: linux-iio@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1470861764;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Fri, 04 Dec 2026 14:56:55 +0000 (UTC)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -57,212 +52,39 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org,
- Linus Torvalds <torvalds@linux-foundation.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
- <axLL5X8wA-DULZgY@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 04 Dec 2026 21:56:50 +0700
+Message-Id: <DNC1B6AP8N1C.OKPXJ5E72BWV@jakkapong.dev>
+To: "Andy Shevchenko" <andriy.shevchenko@intel.com>, "Jakkapong Saksrisuwan"
+ <me@jakkapong.dev>
+Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>, <andy@kernel.org>,
+ <dlechner@baylibre.com>, <nuno.sa@analog.com>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/2] iio: adc: mcp320x: Add support for MCP3302 and
+ MCP3304
+From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+X-Mailer: aerc 0.22.0
+References: <20261204110214.40106-1-me@jakkapong.dev>
+ <20261204110214.40106-2-me@jakkapong.dev>
+ <axKwUeYAWOxVldNc@ashevche-desk.local>
+In-Reply-To: <axKwUeYAWOxVldNc@ashevche-desk.local>
 
+On Fri Dec 4, 2026 at 7:21 PM +07, Andy Shevchenko wrote:
+> Did I miss the cover letter?
+> Always when there are 2+ patches in a series, provide a cover letter.
 
+Adding in V2
 
-On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
->> Add a backend that talks to the SMC on Intel Macs over ACPI.
->> It supports the old I/O port interface, and also MMIO and
->> interrupt-driven completion, which applesmc doesn't have.
->> If an interrupt is missed it falls back to polling.
->>
->> This is the base that lets the macsmc drivers replace
->> applesmc.
-> 
-> ...
-> 
->> +#include <linux/acpi.h>
->> +#include <linux/bits.h>
-> 
->> +#include <linux/byteorder/generic.h>
-> 
-> Wrong, the asm/byteorder.h has to be used.
-> 
->> +#include <linux/cleanup.h>
->> +#include <linux/compiler.h>
->> +#include <linux/completion.h>
->> +#include <linux/device.h>
->> +#include <linux/devm-helpers.h>
->> +#include <linux/interrupt.h>
->> +#include <linux/io.h>
-> 
->> +#include <linux/ioport.h>
-> 
->> +#include <linux/iopoll.h>
-> 
-> With this, io.h is not required.
-> 
->> +#include <linux/kfifo.h>
->> +#include <linux/mfd/macsmc.h>
->> +#include <linux/module.h>
->> +#include <linux/mutex.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/pm.h>
->> +#include <linux/reboot.h>
->> +#include <linux/spinlock.h>
->> +#include <linux/time.h>
->> +#include <linux/types.h>
->> +#include <linux/unaligned.h>
->> +#include <linux/workqueue.h>
-> 
-> ...
-> 
->> +#define SMC_TIMEOUT_MS			1000
-> 
-> Why not (1 * MSEC_PER_SEC) here ?
-> 
-> ...
-> 
->> +struct apple_smc_acpi {
->> +	struct device *dev;
->> +
->> +	u8 __iomem *iomem_base;
->> +	u32 iomem_base_addr, iomem_base_size;
->> +	bool is_mmio;
->> +
->> +	u16 port_base;
->> +	bool has_port;
->> +
->> +	int irq;
-> 
->> +	bool has_interrupt;
-> 
-> Why? Isn't non-positive value means no interrupt?
-> 
->> +	bool interrupt_enabled;
-> 
-> Why? Isn't IRQ core provides something for this?
-> 
->> +	struct completion cmd_done;
->> +
->> +	struct blocking_notifier_head event_handlers;
->> +	struct work_struct shutdown_work;
->> +	struct work_struct notifier_work;
->> +
->> +	DECLARE_KFIFO(event_fifo, u8, 64);
->> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
->> +	spinlock_t event_lock;
->> +};
->> +
->> +
-> 
-> Why double blank line?
-> 
->> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
->> +{
->> +	u8 status;
->> +	int ret;
->> +
->> +	if (smc->interrupt_enabled) {
->> +		reinit_completion(&smc->cmd_done);
->> +		if (wait_for_completion_timeout(&smc->cmd_done,
->> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
->> +			return 0;
->> +
->> +		smc->interrupt_enabled = 0;
->> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
->> +	}
->> +
->> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
->> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
->> +				false, smc->port_base + SMC_IO_CMD_PORT);
->> +	if (ret)
->> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
->> +
->> +	return ret;
->> +}
-> 
-> ...
-> 
->> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
->> +{
->> +	int i;
->> +
->> +	for (i = 3; i >= 0; i--) {
->> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
->> +			return -EIO;
->> +	}
-> 
-> Missing blank line.
-> 
->> +	return 0;
-> 
-> This should use proper __be32 type instead.
-> 
->> +}
->> +
->> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
->> +{
->> +	int ret;
-> 
->> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
->> +	if (!ret)
-> 
-> Huh?! This is way non-standard. Don't do that.
-> This is a semantic mistake.
-> 
->> +		return ret;
->> +
->> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
->> +}
-> 
-> ...
-> 
->> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
->> +	{"APP0001", 0},
->> +	{}
->> +};
-> 
-> Where have you been last half a year?
+>> +	  MCP3208, MCP3301, MCP3302, MCP3304, MCP3550, MCP3551 and MCP3553
+>> +	  analog to digital converters.
+>
+> No. Study the mailing list archive for linux-iio@ to see how we recommend=
+ to
+> make this kind of list flexible and scalable.
 
-He is a new kernel dev. Not your fault for assuming he is a seasoned one. Can the maintainers be friendly and point out code errors rather than the RTFM thing for LKML as well? Or atleast point out some examples rather than just ranting.
+Will change to one part per line in V2
+
+Best regards,
+Jakkapong
