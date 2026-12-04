@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410293;
-	b=CqTDjbwcGHrTXM58AIQVz9JVURpmxpUXGNXUtTXO7WbpejCan0RclNBYIT+hejOMLhVI
-	 aJxaxJ0Nxvtma6MiRb0u8Ilo86Bz2vbVNIw4nkRiUCPkhWu+D7d2EfUaPzxFtiN95G57V
-	 VxwLUYXmkjYV6qAPXgZefYxSufEHlWflMxHomDqNMYtXdh02YrYisKXMAEEJ+/YYGQxRC
-	 AM7nKF1OjwFm1Vj/ACCZWSungxNdCibOKBDRYYm/Z2Dyimynor1kPAJ3+9aAF3vM+sE6c
-	 PC4c9c2kb8eiVdZBWCo7DhPyIl2TNiZ2q3sGiDKfgt0yZLzcDp0qptAvNTNIbVr2xRw==
+	t=1796411365;
+	b=ziOnu5YSspZU8by8tl0ybQiif3/y+ly/lER7Kl+R+xQhgWEkYgDkPwvs5LUr5LGssAR0
+	 tbaOT3SGZQYJNWNdotOND3PC778Tqnvuv06N/1ZUF/s06NtndtYoriMJ803tNzhyX0tUM
+	 zCUay82s/MNNHSvJT9db6AV9aeWDQwd7COVSpz5HH4+AmPRaEAxUaXhuQPPJagN4+2tf7
+	 Mz1xtdt1OD114Zuq0ETNyu2PhZFP+Ora7szKXWdPIoAc3XsK5zNwVUZPdW/Gnef5FheMF
+	 S6HfRjjx9YsOxSj3apRaTZfvPVCTkFnBJ69N6THq+IJrSxOTjQ+zxUI/lPXby8PbNsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410293;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=ZpkQE7X+WlHP1v+Cy4pbRLMVM2zfl7i9fkUTLWA4AELpqVKyhu7xNDYWD8qXy0A1TI2P
-	 UHVSQt/ZqLUqkZ9JCnnV+u7XKoc68+BH9NfllSCkBWEs2HS/OwbC5VxjtTTsOyoK/H7+a
-	 X2KQM0LX8D91Pk17XKilJst2Oc7FwPnyyXKBLZdC73nX1O/upoiwJUrDvyJXJT7T0An6b
-	 YEd7mpWgzkJr1YgAhnt9GQyNb8IoMzbMx9OeVb4jTnNjULgBoxPStFxdHxehpH31hu6W+
-	 tVEBgqHy5B+vcJDiwwPao/5QXDFI7Tdew7l+UvZ+Dx2WO6ifm232CTW1uU4qqPGHGXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7EgKNu9aXOXmDWMBAscMRWO8XKf7x7m55Wm+ahonF4A=;
+	b=rSvz3XKSXIxHUKtMKHW5ZxLsxOIsGtl2j/m3ZzAYyxDxYx9A69NHAnlJNF8Fd9dFJaeO
+	 qdxcQu3M1nMOnm2cFSPdUOIfExIWHMvxV9KNhxRJ2XMnXEGSUybxSVaHokICza854j2JF
+	 CQXqwfp2K8x0VUFRMhdyb5d5NaKoZu5z60psybGet+cME5ECGeno3IMSsNU8fo6WO4Bg/
+	 f9b4G6ap1LLkdsWuCcwpPgzO2L78XrSKQGamQ8OO0/26UQuN20wh6jJMkpMq1fgoai2Ib
+	 q7rH145BbT6H37KigHrmQZmvlH2f3ng1onbnkUaaoMgRh0+Ltr//+TMIDSUCxeBQ+qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=91.218.175.144
-Received: from mta0.migadu.com (out-144.mta0.migadu.com [91.218.175.144])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFAG+xMr;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85AB9606A33B
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 18:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85AB9606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62571606A32F
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 19:09:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62571606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFAG+xMr
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so753867b3a.3
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 11:09:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796411364; x=1797016164; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7EgKNu9aXOXmDWMBAscMRWO8XKf7x7m55Wm+ahonF4A=;
+        b=OFAG+xMr+vTs8Yei/ZEMTJ8XzNf6m+Ibou5jpRrOngt8mERGN73fvrfr6vjA9Taoxn
+         /UDtGza4YnkpBiCxcVrDu3kquJ+rMhOm0TvgPW/NYM4IhAcyzqUfIL3v5OqJCoBWBo4A
+         Nnm4TndJ4x6Z28W8I1ijKRWGqQBrxQi74h6lbfbFAEC4VzoRDbsqUGpxgOyNruGLjacj
+         yD9NiA82wxCLakjX8exG9kihVUQ0e62QLlVBtfO+n1FaAsM098s6K/BXoKufALiChtAS
+         A6iZ+r0HheYF5g8DAZ+Cnqpn/SIyU6GjQEJ9Q8pagyZ3HZEXPA2i9nuApG4EmyRYCvwg
+         fHpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796411364; x=1797016164;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7EgKNu9aXOXmDWMBAscMRWO8XKf7x7m55Wm+ahonF4A=;
+        b=2Bx3zvHhzC3sKaRcxxKhe+ISRZ4b0qsF/Xs+n9Cq09ehoejHE2Wzeq6bCV8ULVymYU
+         nwxZFi3XJj0SAuy81shrDREq7wAWdUefRC0GuVppNy/2XPcuil7xYPyW58YjtGK4ENbu
+         ab0YoZTtHa1FGimV/qWkGDqDKSSb2xDuJwFR+RfrH3tCUbIq1njx+d+EsoQtnBw27fVE
+         unz3iiWNTtxXWHgqDgEZ7Px4JvHEAqjRSy8n8eZ7jT7wxr06X1hKDETYPZQEVCUlHoWO
+         oh9EBJ2BoA/2qMjaz4w+mcYjm8Fmrq9Jm6qfYHsL5I00lreyGNYfjRzdFILX4SRT0jab
+         bUkA==
+X-Forwarded-Encrypted: i=1; AL+hErEIz/fu41sANbbo1C3uQfshfnpOs3X8ZIPFLlEbG8xs17epXn0qY0FKil3492Adk18v/qG/8yV+eY8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUniKlci1Gv9sYAfEp+swLx7Yc4qTkMChrDnV+3WHPykCeIdG4
+	Kh64Np2UAm0Y+MFR697uy+CkUdBUDY9eqTALjMt6heAWvY6fae/8hi40
+X-Gm-Gg: AZFdTZc6yP/79HzXmWnQuJT5T0nA3/PhzH733ppy5SMkfJIWbTTiZc+3w2bO6CaFMNh
+	AQbaizqiYsyWregLHEqwXdMHn9srj0sYDoBy5PvkfaMVa8kSTIoWIYfPAvnApDj+i1lwNnus7tc
+	MRpsBJQRfbFti079jTF80kCRE4vY7X+a73ya8TWrgQo/fGm8e9rnPkbWRxka0QYxAcSTobo7S3k
+	LNqr3KxInIlIdtZ1kL0kXWwICyFDWgUjL+/saCO6gJcGAT35pjbfyWjwP8h6hhqGQH+ej/iZaD9
+	3RVEynRtwe7tnxkm5Gw2M/RjN7riE7WEVO0rF0dD43nUtpUG+HvWw9E64hALdjoNgBAsxIcTdps
+	oDxMFPDg0/qWc/gZ20bZdkF2wOIVQSss0y9lreRJbpdxexO9vuBtAEva09kzwkMrjuCxyupEysH
+	UbD8KdLS9JqAFNR4jbqhJ7TG9LMy8CxSuM0jWy+sgKsGwaPYPrb8bwq5d+EgjpazmJuYnsXVFEg
+	qNDDenrpISm16PGeqePEYBtDe27fIJQMBFGWYVs6bZauQOI1nijOJxmLKPm9HN5dZV1lW2d1FPn
+	wxKvpbqO0m3wFOR1KrycYTkcx/YwROr0GomVM0ac4dBP+/26PMjFAg==
+X-Received: by 2002:a17:90a:e704:b0:3b4:f92:ade8 with SMTP id 98e67ed59e1d1-3b5e05493fdmr2657962a91.7.1796411364460;
+        Fri, 04 Dec 2026 11:09:24 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm10567759a91.2.2026.12.04.11.09.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:09:24 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Sat,  5 Dec 2026 03:09:18 +0800
+Message-ID: <20261204190918.1355662-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axLvTO2L7V8OmA7V@ashevche-desk.local>
+References: <20261203193202.550807-1-0xbeac@gmail.com> <axLvTO2L7V8OmA7V@ashevche-desk.local>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -58,85 +102,74 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On Fri, Dec 04, 2026 at 06:50:20PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 03:32:02AM +0800, Yuansheng Yang wrote:
+...
+> > Gemini was used to assist with code path verification, QEMU KASAN
+> > reproduction, and drafting the initial patch; the final code and this
+> > changelog were reviewed and edited by me.
+>
+> This should be moved to the comment block.
 
+Sure, will move this below the '---' line in v3.
 
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
-d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
+> >  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+> >  {
+> > -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
+> > +	struct iio_loop_info *loop_trig;
+> > +	struct task_struct *task;
+> > +
+> > +	guard(mutex)(&iio_loop_lock);
+>
+> > +	loop_trig = iio_trigger_get_drvdata(trig);
+>
+> Leave this line as it was before...
+>
+> > +	if (!loop_trig)
+> > +		return state ? -ENODEV : 0;
+>
+> ...and just add two conditionals to each of the existing if (state) branches
+> below.
 
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
+Folding the NULL checks into the two if (state) branches makes sense and
+I'll do that in v3.
 
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
+However, iio_trigger_get_drvdata(trig) needs to stay after
+guard(mutex)(&iio_loop_lock). There is no outer lock shared between
+enable_store() -> iio_loop_trigger_set_state() and configfs rmdir ->
+iio_trig_loop_remove(). If iio_trigger_get_drvdata(trig) is called
+before acquiring iio_loop_lock:
 
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
+1. Thread A (set_trigger_state) reads a non-NULL loop_trig before taking
+   iio_loop_lock.
+2. Thread B (rmdir) takes iio_loop_lock in iio_trig_loop_remove(), stops
+   any running kthread, clears drvdata to NULL, drops iio_loop_lock, and
+   config_item_put() frees loop_trig via iio_loop_release().
+3. Thread A acquires iio_loop_lock with its cached non-NULL loop_trig
+   now dangling, bypasses the NULL check, and dereferences freed
+   loop_trig->task.
+
+So in v3 it would look like:
+
+	guard(mutex)(&iio_loop_lock);
+
+	loop_trig = iio_trigger_get_drvdata(trig);
+	if (state) {
+		if (!loop_trig)
+			return -ENODEV;
+		if (loop_trig->task)
+			return -EBUSY;
+		...
+	} else if (loop_trig && loop_trig->task) {
+		kthread_stop(loop_trig->task);
+		loop_trig->task = NULL;
+	}
+
+Does that look good to you before I send v3?
+
+Thanks,
+Yuansheng
