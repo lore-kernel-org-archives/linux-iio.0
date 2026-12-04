@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425577;
-	b=mJztVlLQuMeCiSlRqV16Y/cEXeAPRutg30OQWTh+zqDpU4d2SAJ6f9MWiJmlvMyHsF3n
-	 Gvo2mvRjzjXQbtfNRXbsseq/xFG7rRIWf5ldgraD46GzJCd+wsz/di7edJ7PfTERDn4ql
-	 GZt7f4Ecad4l2Gpb/G0GKirc2nLzk7EpULzjgPiWDAEAh+Q5UC6UorBkqkqO8Bfj5e2CR
-	 oyeim80LWbBCUwVs4sQxPYvWLethHwiT1HJ2k8cSFE9/3MWJ9VOiH5KnvoCO/JLYILPhm
-	 AVLdYMd9jEJxMrZN+9bHtCnVEu7VFKJJy3gsykGiYMUK8R4VVNtKmiceqIff5M6g5tA==
+	t=1796425770;
+	b=5RH8sT8JPtxVn3q1Firhwpy8GodYX/wl/iihyNy5MTsyWDojJuYL5m2mb9MPtCCq00za
+	 yscCdfJjwqIaUQtF5aPH5NPP7ZWX2qH5qD+aZIE6UhJlJW1ikCHWE3gWZgPEEFgZ+fEjS
+	 UxgUtXmaCpQMB6ZOpyg9z3/yhVX2/iKtxOWzC2TJn6VzfV/e5MUATHb23vDTEZdihhxXw
+	 DOkVA72qT6u/W4sPaHKhR1njLnfbAffrdQrv/6JQxJar0ulhpkoqDKUvZWfwZMBizUUfT
+	 WS72AgTAVBMtKBNs6EEkDpkKnRT7k5xK5UpHSBkef5xezFT5Ua3OW2W2UfXvMFN7zIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425770;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tOsJLOKtXWr1H4ILDmyRKuzdg0crkV4kmh6hwwz1YzQ=;
-	b=DCRJTCt/bUgjTWw3bErubAGZcHT12/EINrf0MfFG9iQzP9PZzQsSOcgLvjTMQ3kgaGKe
-	 VN+ShO42TFCxexWZpC+9QgA3Pidq7mz+vg1rRQUQbHRqYrq3r37V8LTi/X1FQkrU72YQi
-	 CmNfTFrttl/aBvx3j8lI9M8/DylU/WeGss79QNTXBrxW2Jzn5+QIG2PsRKTD3UO/nQE4J
-	 PX4Gdb9T8naDgKE96O9YBiHSrGi7QXbB9J1xxVPOdbNw+Fz7e+gi032aPcQDv/Oa434dw
-	 ZDF2+6ntmsRh6JfW4s2ASlEwYklb9UP3ZQ9/IzDFiO1mx0kFdJDKOaXDFxfml9m+ShQ==
+	bh=57oKGvo6uC0I+sfImosfBSTKF8+MozgwRX9AeD2rvYE=;
+	b=R1WpYgMFn4O+zC9scWC/idiDsf/tB+WzOCRa06NprfJU0CqTJJJcyUGl58cXaZmL4/ji
+	 d4LBxvjCjiHda2IScZc0CrcCntitDZhh+nQGaHqToYXxybjKNZSOsFEeih3CMmG8p4vjH
+	 zDQUkU0M/zHviUDyqtopqz4tD+/Kvg70dEKtrdH2cfZh6Y2u4u172RzaH9A5M/1qWFwmV
+	 abYjQbMd70lZ+cruGhUR0jJbulMLpKWu2Om+37kNN8bWJP8TZPlR+hFNRl3L2hKQC5l2J
+	 CEJHRSSh3wWco0M+6BlsbUm+cbVlL05Ml98/fuuF0ndr6o+NYnoXSclKnH6E6TDD8Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqUGh7fS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dx4stFPr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8082F606A322;
-	Fri,  4 Dec 2026 23:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B496606A322;
+	Fri,  4 Dec 2026 23:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqUGh7fS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697431F0093B;
-	Fri,  4 Dec 2026 23:06:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dx4stFPr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7319B1F00936;
+	Fri,  4 Dec 2026 23:09:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796425577;
-	bh=tOsJLOKtXWr1H4ILDmyRKuzdg0crkV4kmh6hwwz1YzQ=;
+	s=k20260515; t=1796425770;
+	bh=57oKGvo6uC0I+sfImosfBSTKF8+MozgwRX9AeD2rvYE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KqUGh7fSSF+lo/zZLoaHXQZ9JSfCgUbtNY907Iie1zJphyy4FLMagnJ4tVYiQfKVp
-	 8pPT3/AooW6XooOngfnj8sRRC9fzAJJr/5Wo2Y3KcEfb2Tcm5R9cqhjeMEdz3JxjOj
-	 VQ1mMJy1T8FucmvJicdV616dPctN+8zHAm21yD2OhWJpMcRZpQAjt3m7uoSLAU/BdO
-	 yE0OgTtoAAL9EAX8EtdnepagEh5pdHUfzEkZkoUVgC4TEX+JyEDIO+dq7dzXQr1NNg
-	 mqS6/8ffXYIqIWU04hOf/hVhzqsQjrwX7CszjDlxnAO193hcbTqziQahJFj7nmtqQ3
-	 r8D2Vz1jNA/Vg==
-Date: Fri, 4 Dec 2026 23:06:12 +0000
+	b=dx4stFPr1krkZ5NaGz4/X444lTXx47O7ZEutz1LioYMJu/lJCE9flauwRqPTilQf0
+	 I7R6IJhZH4IRXw9YiVh98dWKYfysVOo6S/3dD9tIBRRdlYuR8icFj6PkZEhsqj0BiS
+	 AGQ8k+5ry9A4kJW4Qt0hVZIvmgkDPVES1b2nNdCQL3/Eolneh3oqB1L5JsVGA8qhrz
+	 znSG6PX+sLNUHpMJ7ba8HhT0P0+zOcnk9vKddc+bsI8ObY4Oa7mTVuRzsz/FGwJP7q
+	 9zjbGNCD6k51AL+4SbmnfxZjNiH4KwFzcVwIS2rmeewdbfbWdVUpV1mFPK0HyrUu6R
+	 9F+0ZQH1dcDiw==
+Date: Fri, 4 Dec 2026 23:09:25 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <krzk+dt@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
- <Michael.Hennerich@analog.com>, <andy@kernel.org>, <robh@kernel.org>,
- <conor+dt@kernel.org>, <joshua.crofts1@gmail.com>
-Subject: Re: [PATCH v7 2/2] iio: temperature: add support for Analog Devices
- MAX30210
-Message-ID: <20261204230612.3c6314f1@jic23-hlaptop>
-In-Reply-To: <20261204040757.1505-1-johnerasmusmari.geronimo@analog.com>
-References: <20261129011657.7f1a7f9b@jic23-hlaptop>
-	<20261204040757.1505-1-johnerasmusmari.geronimo@analog.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, Andrea Merello
+ <andrea.merello@iit.it>, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: imu: bno055: restore the order of the gyroscope
+ range codes
+Message-ID: <20261204230925.2e506f89@jic23-hlaptop>
+In-Reply-To: <20261128193322.7a32cd60@jic23-hlaptop>
+References: <20261125082840.1340359-1-maoyixie.tju@gmail.com>
+	<awbovcR_uXgM35WE@ashevche-desk.local>
+	<20261128193322.7a32cd60@jic23-hlaptop>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,55 +67,39 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 4 Dec 2026 12:07:57 +0800
-John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
+On Sat, 28 Nov 2026 19:33:22 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-> On Sun, 29 Nov 2026 01:16:57 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
+> On Wed, 25 Nov 2026 15:55:09 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 > 
-> > Sashiko has a bit of feedback. If it is wrong then just reply here
-> > to say why.  I didn't try to figure out if it is or not.
-> > https://sashiko.dev/#/patchset/20261125025425.1176-1-johnerasmusmari.geronimo%40analog.com  
+> > On Wed, Nov 25, 2026 at 04:28:40PM +0800, Maoyi Xie wrote:  
+> > > Commit 399b883ec828 ("iio: imu: bno055: fix OOB access of hw_xlate
+> > > array") also reversed the hw_xlate table of the gyroscope scale.
+> > > bno055_gyr_scale_vals[] runs from 125 to 2000 dps, which the chip
+> > > encodes as 4 to 0 (datasheet, Table 3-9 "Gyroscope configurations").
+> > > 
+> > > With fusion off, in_anglvel_scale now reports and selects the ranges in
+> > > reverse order. Restore the order.    
+> >   
+> > > Fixes: 399b883ec828 ("iio: imu: bno055: fix OOB access of hw_xlate array")    
+> > 
+> > I agree with the fix, it's unclear in the culprit commit why the order was
+> > reversed.
+> > 
+> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> >   
 > 
-> Hi Jonathan,
-> 
-> Thanks for the review. Sashiko is right, I could reproduce it on the
-> hardware: STATUS latches a flag whether or not its source is enabled in
-> INT_EN, and a stale A_FULL even survives the FIFO flush.
-> 
-> It is a bit milder than the report says. Unmasking a source does not
-> raise an interrupt by itself, the stale flag is serviced together with
-> the next real interrupt. So the worst cases are one spurious threshold
-> event right after arming an event, or one FIFO read of a full
-> watermark from a nearly empty FIFO, which logs "Invalid data" and skips
-> the invalid samples. Nothing is corrupted or lost.
-> 
-> The fix is ready and tested on the board: read STATUS under the lock
-> before a source is enabled, so stale flags are dropped and a pending
-> flag of an enabled source is still pushed. It is a small functional
-> change, so I would not respin the series only for it. If you are happy
-> to apply v7 I will send it as a follow-up patch, and if anything else
-> needs a respin it goes into v8.
-Ok.  Send that follow up.
-
-Applied this series to the testing branch of iio.git.
+> I'm letting this sit a while longer in the hope David sees it and
+> maybe can provide some background on the original fix. 
+I've applied it but for the next merge window rather than the fast route.
+That should leave some more time for any surprising feedback
 
 Thanks,
 
 Jonathan
 
 > 
-> > The only thing I noted isn't a reason for a new spin, so just
-> > look at that if the sashiko comments mean we need v8 (or some
-> > other feedback comes in).
-> >  
-> > > +	scoped_guard(mutex, &st->lock)
-> > > +		err = max30210_autoconv_put(st);  
-> >
-> > If you are rolling again for any reason, perhaps just use a guard() here.  
+> Jonathan
 > 
-> Will do, together with the above.
-> 
-> Thanks,
-> John Erasmus
 
