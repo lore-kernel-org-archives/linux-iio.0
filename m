@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407876;
-	b=42BE6SQvrMcjiPyXbqJ98GGBCCT/34IsIH1xl1NKw0BGYAdeNdqcT2sz1Y++DNsvGaX2
-	 4qSTbYSAyg0BHSUTlA0rQoQL5GsNIn6j8/+9pH9dsuCv/1vvblfsnWeJH3zyuqoLMshDi
-	 IdNoHbQfEldtG97tfGxv0s557HAJ4p4QLecAVty2o9CtKwKanzon5xfv1CKAc5ivP4tj1
-	 tLQOyit7LlNV0TLgfyDPOzUQCBaA1l+ln0lSksEt4ygAw7+bdoO9XEizSOqgjqHwOKu35
-	 6DTRkxHuiZj8ZYODr4+RGNvwpq8tn1UNLTIukENO2HJ+L8XdMQyQUVYdqkoKHi+kCwA==
+	t=1796407877;
+	b=05E66Qh08kXxyRoJbOyqtO8mvJowpcg1T+jPVh++K6gFqGxHyj5IcKsEgPvUzlYst9Mg
+	 /kE6b1FoIki23bUyI32783uwae0OkKe4D/P8fHlsNRAE5MxxQgT5L6QZyw8TRaROj0hcX
+	 ZzPC/cCtJlAz+R8IyZ20DG61uRLRIzqHtI/3+xKbpEzDkqPdFZSJy6Luptr7ldp9qTFmL
+	 I1Ae56f+dwce0U9gQtIaCpU1//LkyjRJtrmdOqAwZDd6qhr3h87V6ZZNYQcSK1IAiN2to
+	 enGUz17stB9Xt/kIP+3QSOgdVuTsJZqMFeroGtZ7tjcR6sOFE1PcBsUgkOH5PmttQtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k7Kyrmw0AgyiRaq1FzqQ4JPpdmfgpvc1hClpoWEMDZI=;
-	b=VxfaFlc+olpc2MQbUqnxLvUktURVY7bhlAiChGcuD1wBqGsxTODSQwmmPfqJY4EybsXH
-	 LH607HjG9o76xRVFfrYwb/dceDB+oyfsbYMd26GkDS9n3RZbW+BQUqv8olysvAJUJK5fp
-	 uqFMTCZ+FH5fLO+Tz0APj3QG8TJwqJAgja4Kq/KkfioQr05yjbjme6RcFcxBy2b9BJ2SM
-	 TUg5Sp63REXZ9V95HWTfvdk9klnnyvZAIXlo3e6qgEM6z+nxjg1zFlWDOy15I97w0sl68
-	 nEf44QKt8+WjUsD71ryjlhNUpynLSHOzazT+pcaRmhrc+dnJhLLX3ea1vNIhD6yo/eA==
+	bh=JJVI4i0dNSiCtJZg+xWa51aqKC0AkBko9RbQqw87yAk=;
+	b=Rn0xfGThXQU3EI3gKMG8D36KAmkuxNovjL5zzk1M3aV7phojmTFJIw8F+dHTOqsnmDbC
+	 t5mC2Q76408LhLwuHG+7U8/1yXZ/yoj9pxc1x4HuDaT1TjX3AY6x5nTLohVrG2nTa4fBX
+	 w1dqyC8HMAqXiqnAJM/28WBkwmThKP1fH4qzfY/FZkzomOQgRKegv7e1A5zXOHHqfCI/L
+	 BCPTkQ1O0ikiAGBuULaAbi1OBIibhkMeqJ5036KmPHjreFITe7SC5f6LOxvzzGtMv/daF
+	 aU4xw8155ZTO7SnqpLW0aYyNNhgQhhcco+V4AJX1N0eSb4R5/j8SPM3gPcFOLSwKIcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RIJdatwN;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ST0RR45P;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AB1606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40FD606A68B
 	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 18:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27AB1606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40FD606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RIJdatwN
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c365b3a5f2so743531e87.0
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 10:11:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ST0RR45P
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so1108398e87.1
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 10:11:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796407874; x=1797012674; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796407875; x=1797012675; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=k7Kyrmw0AgyiRaq1FzqQ4JPpdmfgpvc1hClpoWEMDZI=;
-        b=RIJdatwNm7KUz2BNMA/DhGXy3x3cTYSGBoPLh08hKJTFMGPi9h5KeKKGEzRnruUKYx
-         JOKnhFTxQjiFQYtT1OZC+Ry00lJfPS7ajvp+6cABWaWQG9X7hiuyBO7coNQ7Yplv+bMC
-         yWKslsAF0EJ44ewIIUO4/Y8Un+hPqUAOYZyLgl7UXX16MByg3sDylUfLe5gmDsZl/BVz
-         qsaJxM6sXD8FPFXRhfpbJl0AtTpS8nKHPOZCnoSjdXMB98144sar8v0TGiP3zViU+eP0
-         kMRHzXa0aqk/J7EkIpX7DHnh8UaLV4/OuzAcnHZefrN+Echyn2yCLf1HsVmuHKmqChy4
-         kJmw==
+        bh=JJVI4i0dNSiCtJZg+xWa51aqKC0AkBko9RbQqw87yAk=;
+        b=ST0RR45PbqEThVJN1zt3vFx3KJSy/CvfmTbVB25qvRkOXA/oP4V5krxvzoXpJiYooL
+         J4zNuJPUbYQIVD931ZCPmy4OADy6+lpSaUQfCTEDW1w6GhjZuGN2jphB7M/v9h5LHmec
+         enMPJN0k2C/vG4yFI7CTOaeT32nSxzx+F1uSJhQMDSUfi/AS+bKuotqZJmcpTWde+Y9L
+         dTH2CtMWgOXKRyz/mknLpqq0quKGllQdjxxvsk4fBLI0CACazRzhlbiumXzP4mmHPx3V
+         uPHtj9Yz2b1xscx0i49GwAuzyKwOMKVZRRw+3kiQghsLaUhVGAqkBIwx9PXz/26rLi2X
+         THWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407874; x=1797012674;
+        d=1e100.net; s=20260707; t=1796407875; x=1797012675;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=k7Kyrmw0AgyiRaq1FzqQ4JPpdmfgpvc1hClpoWEMDZI=;
-        b=AJ25TH/7Jyruo8H4BRuFmYJ3fXWwYRrtpXVA0sLdwKzlIGEkbhFJmD9yVrBSFJoZ/m
-         dwuBFwi8TF+o6lfk7ZNIDlgs9H0lRcgqVlW+5rQN7pV3Ju5LKILTOZM7rXWpaY+wbJHt
-         NGWuJAbM/+faI88BS+6EdGbFYW7D+tcbBTdP8grx1A3lc+XYNZH0ZDoIZetvfGNoCRkh
-         zecL3myladSxYuJxJ2ELKtSOypinjnXimBMOyYQxag9B7x+NG5FPF2lTaTAhtHmG+zSs
-         yzN7Pfgmq+I96gKSdsjKL0nWs/QQBnCdBGuemc8rOZQBVSUu0yl8tfDZ7ESnFIeM9RGM
-         1SEw==
-X-Forwarded-Encrypted: i=1; AL+hErHG7Pm5maG8/r/V6cRSAjxcqZne+rBPCA0svzRhNR2U5NmrqNwof+i5ptaYhTQl+ayZf3Tgc+/SK8w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9m3FCSl4yrh+YTYxiOnYUzHznvyPlBDxFHP+fmxAubzpARfGr8
-	/RivQ03qSRlySkkpRuk/O5iRMOXgK/Y3wQmRYiMrTAJdGuZ6C3klcxDb
-X-Gm-Gg: AZFdTZd0Tixh73G4rmn0Bocw555m0vVJYY0vMFSHkzymReBs49lEf98IvYLoYAiNZfx
-	2xpdjhHhR11NjuJJpO6yD+ti44eCMKT0dBH+lsV/Y7GYdmRX1v2fyfSBp6JVYn8qukjPBrf3KGl
-	kgLwS72YPKQ3iPB4woDlxn+XvVtTVAw8hTJhJGKHyFGaEnwrJPQDODDsmqxPWdA0nLymbSKx4z6
-	kzowC6cDNSY+cSKkJV4Z7xhWOPPlDWZCs6Dmnr3r3LOM4jOJlaC5EG+Ijv6hMaW9ijGPZKY2zua
-	qCre8IzJwChJXSvAbDRiwQvtU69KppUUbGxeKLSLVbi24XuA0PU4yajAvdbdAnTuHLzlHsdrv6G
-	zq7F/8JCRW3FNQAqWXeqY7kfKj97DXRAFjZW/sZ8vdTIEhiwCekpoiaLQQfEhoXrXr0Fc/eteyx
-	ZE4YjfHlARD2vaGymjcTcLTlplPibCxfbQ+du42wchutdnVwRjEax+qU9rBbKiIhsUXoAY4F9iz
-	vgs7Gi6u2oIi17Yo+jaFGicBng4/cweQPZlj8FKapnkR6KPJPHSmUt5X8eF+8ilFkCREU/aUNyc
-	0FfWZxJYMwOM3v42JMsclEtUAflBxPK1kooqH27cVOk+kIOhSiGtcjxFkLn1nFfoMD/dLdjSRiJ
-	lwUqouKFdxIOnqejvhw==
-X-Received: by 2002:a05:6512:b9a:b0:5c3:3776:a345 with SMTP id 2adb3069b0e04-5c3861cd7eamr764720e87.61.1796407874263;
-        Fri, 04 Dec 2026 10:11:14 -0800 (PST)
+        bh=JJVI4i0dNSiCtJZg+xWa51aqKC0AkBko9RbQqw87yAk=;
+        b=sdQmmzBZEqWXqK1XEaa5Apa+zIotvg/MPJjOglkIg4Yrf5jmVRHSGcIe2gmPaMsOx5
+         vwAqZsyAcavJSxzvLaFRirh+5iAo6w057YniMZtpXTvZKJny3Ydu8ASfPKv4teOaG+Uc
+         WgotqGWSQLj5TOpYUKGcom5M1ajgopr4oyq1r+xXdttudG0kKqdfKP/duyjCdPDkTj38
+         gqYZyH9e0NNPRCxpwi0TwzdgS0Kib4dyMgiFTB1SsegkIje4qqIFVVA7vpVK4AIruV8F
+         r7kD82SBUrnyTIqKDBF0f+3fmvIZbfXKTgPwnq0iz0zJ+rGN4c1FdTm6ZWdRF0cgueSV
+         k2lA==
+X-Forwarded-Encrypted: i=1; AL+hErGcZxQX04wmZathmo232KGoyinNT0WAoGkKBEh5XSw4YgQEe+5MmQYwCOH9OhZzDdWVjIwbBcMRx1w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WHukgxJOSrCag8GwvoB7cR0LDglkxSX2TsNoZu8JkoKILASQv
+	fpdfz7muGo4amoo+aSSESxrnh7hfm6PtQA11zRmiXNetxdmWj/Kk6hfc
+X-Gm-Gg: AZFdTZdvLRqwLx16r4GzvqviAqRCHnMryKtNEtmnnTKLO5NbF8cDOXp8eRwBMkm1Clm
+	gv4OeqQfrdBqkTqt74AcclF9ONEEG5rn/1mGCKTPzIKsBwYkbYOiSL2MgUunWljHEdIvT40Iapv
+	tK6dDWqvYcOF6ouSXEPDK3i+esagcGujCLVEjHEKbIDbFsBfdi5cD55FQxKAZ+7/7j0qvYlStsx
+	33azRMQxe8k68xd83fBUo2qUXH69S8KZG2SWSdK9o7sw5KPYFN0x2ILMTod2DzZIhSWDydL2M57
+	zsNAPs6lS0mxItcbUUIH5f7ExlHUxtSMLC5Gb5+q+oWkuU91/3rr4LScrqXniJSSPP3dGym97jL
+	v4fKgaQ3RZiA9QCdEFtRj9gDGnnMSFedSrlJiBDYiXZcb4Acw9Tjrn8YL0TmrAurxTLq8U7v/t8
+	TT95WNIulSNoCqKbgXiMOBSRlWw9nB3xUTDq4F7Q7ndUnGyC/Ms34Ml14GRLcyhwv6nZR34xlkX
+	SB4YtrImiiH5LDgoMF3BA4PB9dl1K9lWd+a+9hpXgQRdGJ7RvzoztqL19j3E04pOrVpoBs9Nsfx
+	3DoYI03hu3UQr6z794Qi5ScMqNBkbe1BDJ+qA/DS+FuCjl4O5gvqNOjIS9ZQbCGcASR9FUybhr/
+	kOj7LnJ6HDk1naKc05y1SFxnhAo7ZnKObOtjJIWrA
+X-Received: by 2002:a05:6512:2308:b0:5bf:dc0f:4d72 with SMTP id 2adb3069b0e04-5c38616e503mr775008e87.16.1796407875038;
+        Fri, 04 Dec 2026 10:11:15 -0800 (PST)
 Received: from yantra.. (91-159-24-23.elisa-laajakaista.fi. [91.159.24.23])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa37a3sm790311e87.67.2026.12.04.10.11.13
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa37a3sm790311e87.67.2026.12.04.10.11.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:11:13 -0800 (PST)
+        Fri, 04 Dec 2026 10:11:14 -0800 (PST)
 From: Rupesh Majhi <zoone.rupert@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>,
 	Antoniu Miclaus <antoniu.miclaus@analog.com>,
@@ -95,9 +95,9 @@ Cc: linux@analog.com,
 	linux-iio@vger.kernel.org,
 	Rupesh Majhi <zoone.rupert@gmail.com>,
 	Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: [PATCH v3 5/6] iio: adc: ina2xx-adc: use iio_access_debugfs_regmap_reg()
-Date: Fri,  4 Dec 2026 20:11:04 +0200
-Message-ID: <20261204181105.150419-6-zoone.rupert@gmail.com>
+Subject: [PATCH v3 6/6] iio: pressure: dps310: add debugfs register access
+Date: Fri,  4 Dec 2026 20:11:05 +0200
+Message-ID: <20261204181105.150419-7-zoone.rupert@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204181105.150419-1-zoone.rupert@gmail.com>
 References: <20261204181105.150419-1-zoone.rupert@gmail.com>
@@ -113,55 +113,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The debugfs callback only reads or writes the regmap of the parent
-device, which is what the core helper does.
+Expose the registers through direct_reg_access with the core regmap
+helper, so the configuration and status registers can be looked at
+through the driver's regmap instead of around it on the bus.
+
+The access is not serialised with the driver beyond the regmap lock.
+Reading INT_STS or a result register clears what the driver waits for,
+as it would on the bus.
 
 Reviewed-by: Nuno Sá <nuno.sa@analog.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Rupesh Majhi <zoone.rupert@gmail.com>
 ---
- drivers/iio/adc/ina2xx-adc.c | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ drivers/iio/pressure/dps310.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
-index c412f5ed46a1..abaa85da9acc 100644
---- a/drivers/iio/adc/ina2xx-adc.c
-+++ b/drivers/iio/adc/ina2xx-adc.c
-@@ -895,17 +895,6 @@ static const struct iio_buffer_setup_ops ina2xx_setup_ops = {
- 	.predisable = &ina2xx_buffer_disable,
- };
- 
--static int ina2xx_debug_reg(struct iio_dev *indio_dev,
--			    unsigned reg, unsigned writeval, unsigned *readval)
--{
--	struct ina2xx_chip_info *chip = iio_priv(indio_dev);
--
--	if (!readval)
--		return regmap_write(chip->regmap, reg, writeval);
--
--	return regmap_read(chip->regmap, reg, readval);
--}
--
- /* Possible integration times for vshunt and vbus */
- static IIO_CONST_ATTR_NAMED(ina219_integration_time_available,
- 			    integration_time_available,
-@@ -950,14 +939,14 @@ static const struct iio_info ina219_info = {
- 	.read_raw = ina2xx_read_raw,
- 	.read_avail = ina2xx_read_avail,
- 	.write_raw = ina2xx_write_raw,
--	.debugfs_reg_access = ina2xx_debug_reg,
+diff --git a/drivers/iio/pressure/dps310.c b/drivers/iio/pressure/dps310.c
+index 74d4111b5e29..ae132c188c9c 100644
+--- a/drivers/iio/pressure/dps310.c
++++ b/drivers/iio/pressure/dps310.c
+@@ -1557,6 +1557,7 @@ static const struct iio_info dps310_info = {
+ 	.write_raw = dps310_write_raw,
+ 	.hwfifo_set_watermark = dps310_hwfifo_set_watermark,
+ 	.hwfifo_flush_to_buffer = dps310_hwfifo_flush,
 +	.debugfs_reg_access = iio_access_debugfs_regmap_reg,
  };
  
- static const struct iio_info ina226_info = {
- 	.attrs = &ina226_attribute_group,
- 	.read_raw = ina2xx_read_raw,
- 	.write_raw = ina2xx_write_raw,
--	.debugfs_reg_access = ina2xx_debug_reg,
-+	.debugfs_reg_access = iio_access_debugfs_regmap_reg,
- };
- 
- /* Initialize the configuration and calibration registers. */
+ static int dps310_probe(struct i2c_client *client)
 -- 
 2.43.0
 
