@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796382842;
-	b=acn8GabFEH5QRSh4ZrPly6vZyqVpNhJivdilYOipLn+gS19V0SlQXgQQVL7aQSJgRhpA
-	 NpNam2GHIBl0LPgZ4l/Zaw/RFCkeKEia1iyCGiD+F7QUEFR0FpeA6wq+avLy/aB8LZfcu
-	 8GXCi1xRfbB3ANx1fyHCEk0WRVguCVs12Bsxoc9m3qRitRlUhHpYDYbIP+4yU+AxWrgme
-	 PJUehSBj1AONkyp6e3NMxCAtol0KsLBqj+yOaGmh9Rq7nx66vE6zagJaPMUaBu7hzAh7x
-	 GgUFHJbolOw/gx9giKqBBCPYqmiWMpf1sURt5pBxmSoNH8CIcKk66vJTDXKLRCI2FcA==
+	t=1796382844;
+	b=L9G2w68KstXYJ3UNXDAaEvwV50QVXPLdCaj22KNZ0I9JFUeM6WvkzFfwjbymc1Pf0O3g
+	 R1qhThaVDksQTZ3PR+x6NBrbVM3pBWMKHE35h+sk/Erz0fR9IY0Jdy4Szd2dneNRQsZBu
+	 BwZnUHiff9qLirakA/aA5Un6xYy12xTR9sYQJj6bcUe/XyzWCo9jMJemONSU0Dp2rygj0
+	 gmyr/Sq/gHHBJiAAq4HU2S1N4/bSTYt/Au6zh9qe/kxTInmxWhjN94x/7RI/vMpEeuQRh
+	 HdAphlg2tOmf9objmhmUaFEL6teuWtSq19zCu2ldS0jsrCt5QZ58sF0+cNjwwiUzvkw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382842;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RCCScdHHlD9zucqEvHpHxukXB7bLSMy5+Ihj8bzbR74=;
-	b=GHvA/bRBxR4EVGdHYRWWZG8DEMG8E8anQIXpw5qkfI6VKg/LvD0Vsf/jHO/9YdnKaWGD
-	 RFGm2GjTp5XSrBNJBwKmFvFRqz9KL4KMrwN6Q7LBzfxn2VtyS+UG1uyOoyE7Ad6quOWuu
-	 rd/5pHw0BPA3XgKvJ9ZXR3OO8dJhmhj9xb/y+5UeTPkx63bo0j0BAE4BptyXljqhP+HoX
-	 YGV4Fc+S23uTkgQ1bv8LtcKiE65KCpK+WRQkFuaXX/HiA1IabONsLU7vXXYWjC204q3RE
-	 lMis48OYzrO1akn1Gka3KEkI4R5e5grGocqVczXAMFdfhKXzoN2R+R0u6Xuk/BYh4ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382844;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/zcplS9k7ONouws0S5qPbnSGmXPpsuNTEsYZlzN2uIg=;
+	b=SEMy6JTs3jqC9uw16lktBtGH6l+KEnQXFgITgmL4xEhA2cPEKGQMTsoOYXgERfQDF9cs
+	 SBqI9MPaxpHcJ/j2fsrlemIIgOjxqobSTh4hXD3anojZgpyNtd0YhA0YsK618jQMI5tM3
+	 iCxJY+njtJRKvireOCVDMA0GFarcfzYlgJ7ODveAzdN967IZZ3jbWcXcKRd5wW7M66YaL
+	 xhcK6TPmwjmk3I/sTbQlp4Z5lbamDw89d9h8Q7sTBIekfqY1KumpLGYdeT/Olw8w98+B0
+	 WFL2cnGFb1ob6OV2eiYs/Q0NNkNMYd5cHeFQsGBN8Oq2IkJ1e3kaWnMH9Ec0IItv/Pg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GW/2oZVp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXCYgxau;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38B7606A322
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 11:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F1F606A332
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 11:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GW/2oZVp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXCYgxau
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796382842;
-	b=NQkQJWFwVeFdZJd1MO0B1CXWKyIAcG4i/wfas4reN7xKA9uHpOWrBgvFmqMzq2cBhFhK
-	 ywDcyDxhZP5jMnbmDpLJyX5OpzHIQKTQWWeHhitocFvwOhs5NIICvRNs+pXGrIPYiPJHT
-	 SxLW1iGDshQ4pS889Q1D81papVb4IUY8iH4mvv8lLdqPuAVo7hAuAVgnLONtz1v4sdMUh
-	 8Uqmie29FzkMdj64WBexHP0QI9jzrp2R6S9OlTUos+w5kBNgOUhDwkji9lBXNeGf6dDoM
-	 mhn6P2+w2wS9rk4foxavHtcC9FaKRuomMn7HgZmqrCvOpXK6wxXG9Fl/pOPGPLQKKMw==
+	t=1796382844;
+	b=Dz4cJTNo0YU9ySbZyyLMhWs5vcD/6wFpxdUbfG46e/n9xYwHYX16Exp38JvsaekxhG3s
+	 p43D1d+dVKwnOikuCFhXwE4EBH2AP11zbz4T3URcB+Azc5jwt8Rq27OJ80t3VvJ7g4f9U
+	 +r/zfPfpBVI3UM9p5SWXRKH45/CRk9K7R/9hsoUVrIkOZ32olNmo2X84hn5EKkahjXekp
+	 THq6wkik94/uzltiZg9iwpy8jpmYVMV9KQkJmx6ZdN9fQHUyQB2bCcOfDCp01wcOtOmMR
+	 qB64AaPUE7PE2V/jxlC/e1xQwFzUGcJe9c58CcnYXqiYvO9sQnBQAKCnHgBUYIpI8EA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796382842;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RCCScdHHlD9zucqEvHpHxukXB7bLSMy5+Ihj8bzbR74=;
-	b=Mg3asgv5V297Sci5uiKPWCKnOduR9FJAV/erCDO/OMp8Zyby805ztACVeluGnozpaLXK
-	 dknb8ZcEnlPE8R73+TZxzFZrOZd9RmKyGsRS1f6KnKF3pC3SRyrJSGewmleiKqOQxa321
-	 i29kz2VC8J0Ke7sLJt77RxMSUJFp9+gxGaTVhdH34jXSZuB7gAeUu0pstfcZiIiPs+cb8
-	 rnp7c4TWqZ2u9uFAXdqmR70FoD6eGfMBqsRptkk+kgQod86CBERVDWWaxHOvWqSfquuqF
-	 oOsqAdfiYOzBjvU/epwsl3GZs6vcf36Kih6pjAbC1XLTFySgZgvQRD5z8i/lPpjQIDQ==
+	c=relaxed/relaxed; t=1796382844;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/zcplS9k7ONouws0S5qPbnSGmXPpsuNTEsYZlzN2uIg=;
+	b=U+eWUuLkCZq+0u934WZm85cEPoIux0Lzntk/A7J1gKnAkvFBdqaGuotXRs3sf/sjPoeo
+	 BMMXeXSNM9qgPcz/N8WsQfMEwIxPPe5rW7pNxjhLqcxSfS8npTIAB/4Jx/Kux52axptIP
+	 8u6C6Dvv0qdqa/Yv/nm8EUJAYzVTWyS4/wIQabXOBWP4nZNP71+yroXnxWnFkeluBC0xP
+	 wKGRThRAraJckfZn/2ucGlda+X578pQMsD1tN4n/z2DLNgrBshH8GlsuCyGthnmclWnXt
+	 /TGb6Rxqyl7Jo2bFhiQOV7lyhMNIhIzkBrwmTT1N2uAhAjD5qAQ48qK+H08iNGX4Kfw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D203D1F00931;
+	by smtp.kernel.org (Postfix) with ESMTPS id A778D1F00897;
 	Fri,  4 Dec 2026 11:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382842;
-	bh=RCCScdHHlD9zucqEvHpHxukXB7bLSMy5+Ihj8bzbR74=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GW/2oZVpBKHiqUJerDGfTcCVu4LtlyBSRrPJI9DcbZ0Yi7p02vHEM4IWUD7mBoypb
-	 1RXukqQG/fDJVH2NmSWAExn8laI6f6O3QLJt57kgRJ8jNak5tm5Z7DZ+0YYWuhHCnX
-	 qo2+yMAkwrfo+gOb/bW3mVTBGOp618a//cma/EKUX1NxG1CFCatRIa3S4ea30hHLF1
-	 uLEbwNjPOgnq/l4x+hKLIPpU3Vo/1pZXO+PllKIZkFFBI/H4pa6IraTS8Vfe/mcSF6
-	 tZQ5TrNhx2kNkDYgLgVIqjbnXFWdK/mqL5gpywUJdPRsl3Zj4LkqCZRwvW2woz0Bap
-	 lNOTZ9paMuUOw==
+	s=k20260515; t=1796382843;
+	bh=/zcplS9k7ONouws0S5qPbnSGmXPpsuNTEsYZlzN2uIg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kXCYgxau3JtoVREJkbRaET0B34I4IX2VRh/Zq6+PJO+TjfMV1PCu/Oeo3Zb7Mvv31
+	 JhJcxAx1Pa+ybOvnQR2MZWtux+PeGTokTo9bYCgqMP+io+O6axt8WDFNi9cMAi7+ve
+	 cYMEGwoJK+TmD4DSQ3tbFz+wnkl19fw5rtc1aVp2mdXj9t5J23lZuVtnrn9gmEF+bH
+	 wYnloHKab3Td3swRabYM+roApsh4q33kxULmJYWXt6yIUQ+rTBP87oxonS2x7cPAKA
+	 8p2LnDGJIdSEWkM7GeJgt4qihtHWbY/AX7IatdhSt6Tzh5W2rlKfH2XgwszVEQ6zTa
+	 3b9VWJVBG0O5g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 62B1A4DA57;
+	by lkml.kernel.org (Postfix) with ESMTP id 0BFCD4DA53;
 	Fri,  4 Dec 2026 11:13:47 +0000 (UTC)
 From: He Xin via B4 Relay <devnull+hexin.hexin.host@kernel.org>
-Date: Fri, 04 Dec 2026 19:12:53 +0800
-Subject: [PATCH v3 02/18] iio: accel: adxl345_core: support mount matrix
+Subject: [PATCH v3 00/18] iio: accel: add mount matrix support to 18
+ accelerometer drivers
+Date: Fri, 04 Dec 2026 19:12:51 +0800
+Message-Id: <20261204-work-v3-0-c7b74b9bc63f@hexin.host>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,9 +85,11 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-work-v3-2-c7b74b9bc63f@hexin.host>
-References: <20261204-work-v3-0-c7b74b9bc63f@hexin.host>
-In-Reply-To: <20261204-work-v3-0-c7b74b9bc63f@hexin.host>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12MQQrCMBBFr1Jm7UiSSkpdeQ/poqajGYREJiVWS
+ u7etEvhb97n8VZIJEwJrs0KQpkTx1ChPTXg/BhehDxVBqOM1bpV+I3yxvGhpt6Ss/pCUNWP0JO
+ XI3MfKntOc5TfUc1mf/8C2aDCnpyr63SnzM3TwuHsY5phKKVslS7PEZkAAAA=
+X-Change-ID: 20261130-work-ab0d96ec614e
 To: linux-iio@vger.kernel.org, 
  Michael Hennerich <Michael.Hennerich@analog.com>, 
  Puranjay Mohan <puranjay@kernel.org>, 
@@ -99,86 +103,123 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
  Andy Shevchenko <andy@kernel.org>, linux@analog.com, 
  He Xin <hexin@hexin.host>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796382823; l=2062;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796382823; l=5693;
  i=hexin@hexin.host; s=20261130; h=from:subject:message-id;
- bh=wNgmSRJmaGgh+OM0UrzBUqMHBgJmpJOBZobPFxe4FPg=;
- b=8JGkRMEDfBKK1PbyzhtyAOz1SN9oa1nsjYnNz44cn2uQMCJ671bBBETQ1U+rxe3tfB0+3geYV
- eQ5AE6JZyiQADYnZCoDKGrZd3V8ilN2eCtck4HSY5/SZaTVUXMcpnfa
+ bh=wH7vVBTE5mc2majr8tudZS/EgV9kSj4BAMUCni4gVxA=;
+ b=AlXi1w2ZwPYlrysDmfljnCXsOLWwxnXqYxPiqyXG96A/2KXdUcd+YxCZ5UBa+M5aK0ReZZ9Uh
+ A9fgWYWy6JDA2dJEYYFZNOSUaR7o54EZyf2rq0KIKJXVipZLT2vpAMZ
 X-Developer-Key: i=hexin@hexin.host; a=ed25519;
  pk=XShmjlZrsbSLtSY1GT4Ptl+4KQ/QVjE9VGdvbN87rFk=
 X-Endpoint-Received: by B4 Relay for hexin@hexin.host/20261130 with
  auth_id=1691
 X-Original-From: He Xin <hexin@hexin.host>
 Reply-To: hexin@hexin.host
-Content-Transfer-Encoding: 7bit
 
-From: He Xin <hexin@hexin.host>
+These drivers ignore the mount matrix described by the firmware, so userspace
+gets raw sensor axes on any board whose sensor is not mounted axis-aligned
+with the display.  A udev/hwdb override does not cover it either: it keys off
+the sensor modalias and DMI, which do not tell such boards apart.
 
-The driver ignores the mount matrix described by the firmware (ACPI
-_DSD "mount-matrix" or the devicetree property), so the orientation
-reported to userspace is wrong whenever the sensor is not mounted
-axis-aligned with the display.
+Each patch follows the pattern of the drivers that already support this: try
+the ACPI ROTM method first, fall back to the "mount-matrix" property
+(devicetree, or _DSD on ACPI platforms), and keep the result in the driver's
+private data so it can be exposed through IIO_MOUNT_MATRIX().  The patches
+remain independent of each other.
 
-Read the mount matrix at probe time and expose it through
-IIO_MOUNT_MATRIX(), as several other accelerometer drivers already do.
+The ACPI tables on the platform this was tested on are part of the board
+firmware rather than a local SSDT overlay, and that firmware provides
+"mount-matrix" through _DSD today.  Adding the ROTM method to it later does
+not require touching these drivers again.
 
+Andy suggested on the mxc6255 patch that the matrix belongs in the IIO core
+rather than in every driver.  I kept the per-driver shape because that is what
+kxcjk-1013, bmc150-accel, mxc4005, bmi323 and st_lsm6dsx already do; moving
+parsing and storage into the core, together with those five, is a separate
+change and I can send it as a follow-up.
+
+One behaviour change: a board whose firmware describes the property with the
+wrong number of entries now fails to probe with -EINVAL instead of being
+ignored, which is what the drivers that already support the property do.  A
+board that provides neither ROTM nor the property keeps the identity matrix.
+
+Not converted here, because the change would not have the same shape:
+adis16201, adis16209 and sca3000 list their channels as array literals,
+adxl313_core and fxls8962af-core keep the probe in the bus wrappers, and
+mma9551/mma9553 differ in both.  hid-sensor-accel-3d, ssp_accel_sensor and
+cros_ec_accel_legacy take the orientation from the HID/SSP/EC side rather
+than from a firmware property.
+
+Changes in v3:
+ - read the matrix through iio_read_acpi_mount_matrix("ROTM") first and fall
+   back to the "mount-matrix" property, as kxcjk-1013, bmc150-accel,
+   mxc4005, bmi323 and st_lsm6dsx already do
+ - drop the Reviewed-by carried in v2: the probe path changed, so the series
+   needs another look
+
+Changes in v2:
+ - move stk8ba50 to patch 1
+ - place the mount matrix before the __aligned(IIO_DMA_MINALIGN) members in
+   adxl345, adxl355, adxl367, adxl380, bma220, bmi088 and sca3300, so the
+   DMA buffers keep their own cacheline
+ - add the missing blank line after the mount matrix read in probe
+ - add the @orientation kernel-doc entry for msa311 and sca3300
+ - shorten the stk8ba50 test note to the behaviour observed on the device
+ - v1 lost its threading because the sending MTA rewrote Message-IDs while
+   leaving References untouched; v2 is posted as a new series
+
+Build tested with allmodconfig: drivers/iio/accel, 71 objects, no warnings;
+checkpatch.pl is silent in default and in --strict mode.  Only stk8ba50 was
+tested on hardware; the other 17 are compile tested.
+
+Link: https://lore.kernel.org/linux-iio/5F08289E852625FC+20261127030810.3150676-1-hexin@hexin.host/
+Link: https://lore.kernel.org/r/20261130-work-v2-0-9eccecc71702@hexin.host
 Signed-off-by: He Xin <hexin@hexin.host>
 ---
- drivers/iio/accel/adxl345_core.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+He Xin (18):
+      iio: accel: stk8ba50: support mount matrix
+      iio: accel: adxl345_core: support mount matrix
+      iio: accel: adxl355_core: support mount matrix
+      iio: accel: adxl367: support mount matrix
+      iio: accel: adxl372: support mount matrix
+      iio: accel: adxl380: support mount matrix
+      iio: accel: bma220_core: support mount matrix
+      iio: accel: bmi088-accel-core: support mount matrix
+      iio: accel: da280: support mount matrix
+      iio: accel: da311: support mount matrix
+      iio: accel: dmard06: support mount matrix
+      iio: accel: dmard09: support mount matrix
+      iio: accel: dmard10: support mount matrix
+      iio: accel: mma7455_core: support mount matrix
+      iio: accel: msa311: support mount matrix
+      iio: accel: mxc6255: support mount matrix
+      iio: accel: sca3300: support mount matrix
+      iio: accel: stk8312: support mount matrix
 
-diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
-index 6c9080d88c..98885c3e94 100644
---- a/drivers/iio/accel/adxl345_core.c
-+++ b/drivers/iio/accel/adxl345_core.c
-@@ -203,6 +203,7 @@ struct adxl345_state {
- 	u32 tap_latent_us;
- 	u32 tap_window_us;
- 
-+	struct iio_mount_matrix orientation;
- 	__le16 fifo_buf[ADXL345_DIRS * ADXL345_FIFO_SIZE + 1] __aligned(IIO_DMA_MINALIGN);
- };
- 
-@@ -248,8 +249,23 @@ static const struct iio_event_spec adxl345_events[] = {
- 	},
- };
- 
-+static const struct iio_mount_matrix *
-+adxl345_core_get_mount_matrix(const struct iio_dev *indio_dev,
-+			      const struct iio_chan_spec *chan)
-+{
-+	struct adxl345_state *st = iio_priv(indio_dev);
-+
-+	return &st->orientation;
-+}
-+
-+static const struct iio_chan_spec_ext_info adxl345_core_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, adxl345_core_get_mount_matrix),
-+	{ }
-+};
-+
- #define ADXL345_CHANNEL(index, reg, axis) {					\
- 	.type = IIO_ACCEL,						\
-+	.ext_info = adxl345_core_ext_info,				\
- 	.modified = 1,							\
- 	.channel2 = IIO_MOD_##axis,					\
- 	.address = (reg),						\
-@@ -1902,6 +1918,13 @@ int adxl345_core_probe(struct device *dev, struct regmap *regmap,
- 		return -ENOMEM;
- 
- 	st = iio_priv(indio_dev);
-+
-+	if (!iio_read_acpi_mount_matrix(dev, &st->orientation, "ROTM")) {
-+		ret = iio_read_mount_matrix(dev, &st->orientation);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	st->regmap = regmap;
- 	st->info = device_get_match_data(dev);
- 	if (!st->info)
+ drivers/iio/accel/adxl345_core.c      | 23 +++++++++++++++++++++++
+ drivers/iio/accel/adxl355_core.c      | 23 +++++++++++++++++++++++
+ drivers/iio/accel/adxl367.c           | 23 +++++++++++++++++++++++
+ drivers/iio/accel/adxl372.c           | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/adxl380.c           | 22 ++++++++++++++++++++++
+ drivers/iio/accel/bma220_core.c       | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/bmi088-accel-core.c | 23 +++++++++++++++++++++++
+ drivers/iio/accel/da280.c             | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/da311.c             | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/dmard06.c           | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/dmard09.c           | 23 +++++++++++++++++++++++
+ drivers/iio/accel/dmard10.c           | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/mma7455_core.c      | 23 +++++++++++++++++++++++
+ drivers/iio/accel/msa311.c            | 24 ++++++++++++++++++++++++
+ drivers/iio/accel/mxc6255.c           | 23 +++++++++++++++++++++++
+ drivers/iio/accel/sca3300.c           | 28 ++++++++++++++++++++++++++++
+ drivers/iio/accel/stk8312.c           | 27 +++++++++++++++++++++++++++
+ drivers/iio/accel/stk8ba50.c          | 23 +++++++++++++++++++++++
+ 18 files changed, 447 insertions(+)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261130-work-ab0d96ec614e
 
+Best regards,
 -- 
-2.53.0
+He Xin <hexin@hexin.host>
 
 
