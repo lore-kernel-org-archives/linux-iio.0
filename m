@@ -1,80 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377762;
-	b=cAiAhGz3MJnkKnCzcoORDagtHYhoZaT6+ZKr+Epltkw2Tojqf3dOtNGRHtHp3hiNvuXy
-	 C09eXthZd4OdbG8LRdv2IwlwNQ136/AuGDdjFD7MFR1nNqiT8TxRb5ApGwzJLKvH739XA
-	 cfYBCSwzVCuhXRfF6TNzQwB+VEWIX9QDeIScO4japAiQPU6qUjWZwfTza4v+ZvL9Yr2ON
-	 +k1HQjh3cC8fg/5WTCtDdsd/Qf9bXHmiwilB/T1IsB2C+f0Uy3LKbmzuNZ2EIkOlb+Fe8
-	 npb57rSdQ+ufyQoW786hnCEFD8XG5Vb+iBFpUWJhU9ximx/Ym3A7jE8Yb5+sVUJ12bw==
+	t=1796378489;
+	b=ZgeCpd/+VmldB5GKNQs+JVOOr+hmLZNxxyxf/HLWTq48QfkxGwaL7rYBZtKmpdYOPDhq
+	 I2LJURozcu1+OKzBfXzg7FA6u4F4xSlHjS1L4nCX70+IG9+eDoHPT6BC1oU/JkYkHUdZ6
+	 HVLKLzDBHjh0XczAmzZ5BwUpVCiWoZeIz2nCSv8elWwE5bKB71ZAufhM75ekioypKeIue
+	 Ru87/kdmyrf+RwNjVnjnqAnrJMI/Z1uj0p0gSf3DNNdWp/C93uwRzZswj/Fpzxdswviss
+	 d9Mfic/T4U0tWQ5KYbnA5MiosFk5DFUdKPrfRQlhVp0KjXqgthckty5IXhQ4Vnl4weg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377762;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=sLbsdzIYupXqBerViyh3W2ZM12QwVuAGnuUvqzWFa/0=;
-	b=GVE8TtaA0xbQpfPE5sm3Q8l2dwdwFyauW5wGp18ADHrXOmCporbZfPonq2pzObrXcTbe
-	 SmeIqQcdpqqnwoW3WLKA+94WRpFRgKRyW21SP7Xr0PoJfXUDr87+JPf1extUso6/Hawgh
-	 wI2DWbxSFjOYbJ16Si122N7EYthPxulOw51HCXXHdfDXu4s9Z0j4I+ZHLVigA/yPs9Ehy
-	 1qhZwBL5Ad/jolKzrAwv56ZK0PwLHYPXcsOxSnQGSs90peUQ6073RwDfvtlUZsRObogBl
-	 ZSSK1HThXgVF/0AU5Es4YcbcLJUK8zap5PntUPtHnoRLIdrRqmoOKsG7O6RaSyOSORQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378489;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
+	b=3IkITdFhYVgeqqDhIycs4gqNAV/P58EKIdrn6XSykzVzpV1Yp17eUVSQAYHbia+ADOIA
+	 0KHfJNO9xzE05CCbHLN2veiQLgunP7Ks7qPwuI+y3mj3MYocIuiBo0ouA8ZDYhUsETgPl
+	 5l3CiC71pZoipEe8eWtb9nLwSWJXYUntkD8kzYVY0iAMzmKlO2SmCknnJAd06+1r80CEC
+	 MBWY1TgwKU4EHL+YXGpz6mRa2GCJKnG695+5pcb7NBjNd36cEWHcyOZx9LfCg6tWU8a0v
+	 IjrhpEGQbCj4Q7pY1uh1pSu3eqbv123BU+nf3nmSZC42R/F/I/XFN5kww9tfSAgNvQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IyH6gERG;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UtP3px/M";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19480606A32C;
-	Fri,  4 Dec 2026 09:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19480606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE8B606A322;
+	Fri,  4 Dec 2026 10:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IyH6gERG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796377763; x=1827913763;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=sLbsdzIYupXqBerViyh3W2ZM12QwVuAGnuUvqzWFa/0=;
-  b=IyH6gERGRjrzW0B5sJYdfK4DtC9KUFZBn5W7UrFYNHIBfJzgXq11EwEF
-   cIF+vnFome4qf5Sri8Qng+aV+2/AIEKSq9tttbLJmywvFxq7v6+UT1VGY
-   /V9c20gYnHf2OHBd6Nap1T8wU/65WFqtqrT3HYAqKGpyD1nl1dUSytTpL
-   cxIa+rv16xknu9/pLoCzEeU6eNdaKPBj75XX7KojWJGpEq6fCsZQH/IvH
-   1i3PFRb7Vf12lArmvtB3nv3QAO2chjacqd37Qo8id+15xhHeggHUaHodb
-   /QRFs/T1Km7cdHsFFqfygXGozCJ0mPlb0INRUklr15gDhAuJLD/V3Hvmh
-   A==;
-X-CSE-ConnectionGUID: 9/qleb7pRxK5zpQDkOH64Q==
-X-CSE-MsgGUID: PCOFlI0/TIKAbdc4NszrvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5255970"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5255970"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:49:22 -0800
-X-CSE-ConnectionGUID: hcr5jN3vTKSSeNmQycSgSA==
-X-CSE-MsgGUID: bt0u9LeMTOuLPAgRIZhTZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14200878"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:49:19 -0800
-Date: Fri, 4 Dec 2026 11:49:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
-Message-ID: <axKMnSvgykw7nF9s@ashevche-desk.local>
-References: <20261204085504.184447-1-nanami@yosoro.hk>
- <tencent_9200994207A2F601959504D19340EC540707@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtP3px/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D02E1F000C2;
+	Fri,  4 Dec 2026 10:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796378488;
+	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UtP3px/MzW3j1W9ZzV7Y/VS3ACCgtdCO+NLQfq93ta6OoPmCtT3Xq+pT12mEj13rc
+	 dJNQL3YFIFgII3FGGBLvjfJTqFAohx29SsejnqDs/s1b1keIQN9LuQW4JUuFvKNQaT
+	 zASonUobC8hrjbHxbZ5oMAy5pcFs0KqOJu4ZAO3sPkJI522dM3UQla0FAYvTLPstja
+	 Ax0suoBfzhdGDJL8rL4n+Mnr+GKrD4VUIPHbyP/MLutFTsb5zB2RbwXpl812gkwi7E
+	 VksXz3VASr9i36LD31RyCqRNSrx2F7r7NNwX3FFYifznEKzFAxduiFUw5VwUhDssqL
+	 5rv96EmhEe3rQ==
+Message-ID: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+Date: Fri, 4 Dec 2026 11:01:21 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,24 +51,74 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_9200994207A2F601959504D19340EC540707@qq.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Mark Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+ linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+ <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
+ <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 04:55:04PM +0800, NanamiKite wrote:
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads, along
-> with scale, 6DOF ODR configuration, and mount-matrix.
+On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
+> On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:
+>>
+>> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:
+>> >  create mode 100644 drivers/iio/position/as5600.rs
+>> >  create mode 100644 rust/kernel/iio.rs
+>>
+>> How about adding entries to MAINTAINERS for the driver and for the abstraction?
+>> Would be good for you to get Cc'd on Rust related stuff for IIO.
+> 
+> Hi Joshua,
+> 
+> That sounds interesting, and I am available to maintain the Rust IIO
+> abstractions and the AS5600 driver, though I am not sure where to add
+> them in MAINTAINERS.
+> 
+> What do the other IIO maintainers think? Maybe they could give some
+> guidance on whether these entries should go under the existing IIO entry
+> or a separate [RUST] section, and whether I should list myself as M: or
+> R:.
 
-There are some mistakes people do for the last half a year for IIO drivers.
-Check the mailing list archives and act accordingly.
+For the bindings and Rust drivers I'd do something like (only a suggestion):
 
-In general code looks okay as for the first version.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 02015eaec312..9f4f09dff554 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12983,6 +12983,12 @@ S:     Maintained
+ F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
+ F:     drivers/iio/multiplexer/iio-mux.c
+
++IIO RUST SUPPORT
++M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
++S:     Maintained
++F:     drivers/iio/*/*.rs
++F:     rust/kernel/iio.rs
++
+ IIO SCMI BASED DRIVER
+ M:     Jyoti Bhayana <jbhayana@google.com>
+ L:     linux-iio@vger.kernel.org
+@@ -13007,6 +13013,7 @@ F:      drivers/iio/
+ F:     drivers/staging/iio/
+ F:     include/dt-bindings/iio/
+ F:     include/linux/iio/
++F:     rust/kernel/iio.rs
+ F:     tools/iio/
+
+Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Kind regards,
+Joshua Crofts
