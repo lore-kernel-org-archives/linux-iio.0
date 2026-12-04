@@ -1,72 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420595;
-	b=artgcdkvgdUlJ7nuG4M/SYuazqh0Ap6FffpIWjHf94dv5q5/p1l/39nFT/yAv5vJkLiY
-	 CPVn3M4LTlVh0RSbyhDYDkxVdk+Sr8XcULNfoc8btWEWgshPWR6kJVip5TEXemELcOIJ5
-	 jy/V3cbCHRFSsw2+KsO0fROoaNrQdJcEjyWfkWgIb41VLLIU/aQgaSH3vgxxyFJkD+60i
-	 HvyLpvdY6AFKMdUdh7R3YrhXtEaAA6BPz1fpURiBO1G1ONUGJ9ntV/7paq4CkMAjVhrjP
-	 aFOna65/P0cp4JieG3h/G9Hb8X4Up9d+QoD/IcTiGWUasic2ZAKvaTVIgoonmh+RWNw==
+	t=1796422090;
+	b=fskiZvaPgIQvAfZQBPgVIUGT3dJcfPLvcJxJBfH1Xpof79DK+vR8YbVK1VlrQPmxW/6A
+	 VkJoos828KlYY5v+I8pVrh9RvZt0N24gcNiEAb+SR0HNrIIQlhcK1VwyHR22b5LfxiiLi
+	 3kKAu0AzN8jq+253eOWmnmyAzT4QGy3Y98MXg9S8RoNWar78QWMxSMz3PUh9IOxrLeO2V
+	 Wha3yHeO0WDPfRK4h/B741UyISOtEZ/AD05kCMvaojv+rHADBXTnTeQe9MvB+n1YfTUPO
+	 720JJUt9x7ifsJoNL3M7JM5GyjLBSZTRv1O41YrkiwSJ9vyHVK1PIFdC+IkBJfwHv3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420595;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
-	b=uW4l8TFg7hgwDYlAEIhzqG0ncGaE19emOoo1lz7vB9KBLSZCr9yMIN9MVJTQlgkV+F/5
-	 XJ7SEIPzSUnytzROOf/s60Cvw8rd8FvHv0u0ye8KGtyEYod9nzbBb8smuw50WO/mVDcFL
-	 td53hf5INcYQnjRNkoZC8OPFYS0/zAqh1bi0XIHqVZjccTqZnsLOckr2LPZkHbwGfGIkr
-	 jHbPQuftrw4wiNtsRYQzHF+yAH92kPg4rWyO4Ar7WEG84PV1zQWXV25r39fTQjoY0TXNp
-	 G3O3DO48KPwc1+rIbIMnQPAIwwNiS0CAV9Zm2AJr6ciNRh+aavTq/5d9qx1xar5Gzkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422090;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=K6LT+GkbW9clJvNByXZIVWt7fgfp3KNQTHHLR0lz2hE=;
+	b=T5Qno2ivHZXOJZtZ+KUiP+HJbjLNcsUaTaMfzHvwzOlJTUl70JdNdznyX+z2/YtAURSV
+	 ON0Thg025mBLNrvX6o/2Sjn0EvFTnHQ/1yoXnbSOIqVeFtA/Um36/lHDQZA/SxdlAELkc
+	 O+zfYsc1t+vKEVoqgwiacmm4GyGIWk1MU2sbYHsA78y+qU6vZF002x1DDr/ymhTd85LzZ
+	 CErUfN3FhKYHR35J5rTxbX/Vytm6EtOOFltU6QPrbrZu0oQOTFy1bgOAdZlDVq7KXjZ6r
+	 5PuG1Jk42F+S1HMkocQM8tZJjYuNWY6Cq6KI/8gBVadYw9uJfXypAJ5PW7sONyFsXiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGr3MqK8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3FA606A322;
-	Fri,  4 Dec 2026 21:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72AA3606A32C;
+	Fri,  4 Dec 2026 22:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9571F0093B;
-	Fri,  4 Dec 2026 21:43:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGr3MqK8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552281F00936;
+	Fri,  4 Dec 2026 22:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420595;
-	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OLSeTWDUq3mOLWpWOGzbs5/qNGdzXEsRQKQ8A4pzjmOQAEqeDkRptp42AV0H4MJEU
-	 CjN+oF/VYO1+4XmvNVGs6KFsZocLT+vrVbmaNXcD6UXEnAeLqKv36y0396UBukGhNl
-	 9p/AMp9MpFP9nEAt/KAd9hCHQukjnhM/mS1lgm4kF5fiALmWK+dJziKhe53vycYMC3
-	 zxA63KVHGtJJYQz4Mxinu0RKPje068yWQdSPTOX4RwblNBRDf4LRabRQreu6A3UXhv
-	 7/fhSaJMnSHeknv5LbB/LkbDvnAj59touZHlu5K4IBtVaUSdAB/KNuy8CW8T3bSrD+
-	 jee9DBVyIP0ig==
-Date: Fri, 4 Dec 2026 15:43:13 -0600
-From: Rob Herring <robh@kernel.org>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Jens Reidel <adrian@mainlining.org>,
-	Casey Connolly <casey.connolly@linaro.org>,
-	Val Packett <val@packett.cool>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
- #io-channel-cells
-Message-ID: <20261204214313.GA1323955-robh@kernel.org>
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
- <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
+	s=k20260515; t=1796422090;
+	bh=K6LT+GkbW9clJvNByXZIVWt7fgfp3KNQTHHLR0lz2hE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QGr3MqK8Z6/IhSg74HeG5CumYjLOW92PtyxN4bQHADZgJCEVCxBC3ArojqVUTlx1+
+	 mvanmUSvebR6pqqr+Ng7MXIPlQeg8B6h7VbTDew5QlulTu1fMVlhK/eafvv6608ly+
+	 UDc498Yv4yVKb7fcwwDDmkrLIdFm/npF7sK0ZP+SgsjbuwuSLJKmMRrKP+oMJ0j5MX
+	 qj0dNCqGF2+L37tt4SPUDlCSChUKvftoiFNU0GVUpVe6gzWi+NLbwTwXSRNpa8n3g2
+	 ueN5yCKAyi4kRati7AS7fFW/896hb2GgI4pl/JS15jgQfLlb8rAxD9hAo/GiLaEtFX
+	 GpfPtBLKDmWjw==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	linux-iio@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] counter: rz-mtu3-cnt: Abort probe if clock enable fails
+Date: Fri,  4 Dec 2026 17:08:01 -0500
+Message-ID: <20261204220803.691569-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179598033975.2.6271980880185966626.pattern-ext-107.15@gmail.com>
+References: <179598033975.2.6271980880185966626.pattern-ext-107.15@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -76,23 +61,56 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2112; i=wbg@kernel.org; h=from:subject; bh=iyR1xUQhh0dzcWZJcIur46yzsmSHpYOCoPD7FAtTRus=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnClusdZXUNG4/W2z6z89K5GnC+yCVoopPZytm8nX+/t c67Fru9o5SFQYyLQVZMkaXX/OzdB5dUNX68mL8NZg4rE8gQBi5OAZgImwLDP/NH67SyWf+cUv5w dfHV7uvaDwPYdaP2Ccj91y856Piw0pThr2S1q2b5qwd3157feMqrb2FwduXF+Plym87z7vBh22d ewAgA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
-> Document the property to allow using this sensor with io-channels.
+On Sun, Nov 29, 2026 at 07:25:33PM +0000, Jiawen Liu wrote:
+> When the RZ/G2L MTU3 module clock has no active enable reference,
+> clk_prepare_enable() can reach the CPG gate callback and return
+> -ETIMEDOUT if the gate fails to report enabled.
 > 
-> This means that the output of generic-adc-thermal can be used as an
-> input into a different node.
+> rz_mtu3_cnt_probe() ignores the error, marks the device runtime-active,
+> and registers the Counter. Later Counter operations can access registers
+> while the clock may still be off. Probe error handling or runtime suspend
+> can also release a clock reference the probe never acquired.
 > 
-> As a specific example, generic-adc-thermal takes in an ADC io-channel in
-> Volt, outputs temperature in degC, which can then be consumed by a fuel
-> gauge driver to provide the battery temperature readings to user space.
+> Return the error through dev_err_probe() before setting up runtime PM or
+> registering the Counter. clk_prepare_enable() rolls back the prepare
+> reference on enable failure, so only errors after a successful enable
+> need the existing clock cleanup.
 > 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> Verification included source review,
+> an arm64 RZ/G2L driver object build, git diff --check, and checkpatch.
+> Runtime and hardware reproduction were not performed.
+> 
+> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  Documentation/devicetree/bindings/thermal/generic-adc-thermal.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
+>  drivers/counter/rz-mtu3-cnt.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
+> index 7bfb6979193ce..c8050ccb7ae98 100644
+> --- a/drivers/counter/rz-mtu3-cnt.c
+> +++ b/drivers/counter/rz-mtu3-cnt.c
+> @@ -861,7 +861,10 @@ static int rz_mtu3_cnt_probe(struct platform_device *pdev)
+> 
+>  	mutex_init(&priv->lock);
+>  	platform_set_drvdata(pdev, priv->clk);
+> -	clk_prepare_enable(priv->clk);
+> +	ret = clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Clock enable failed\n");
+> +
+>  	pm_runtime_set_active(&pdev->dev);
+>  	pm_runtime_enable(&pdev->dev);
+>  	ret = devm_add_action_or_reset(&pdev->dev, rz_mtu3_cnt_pm_disable, dev);
+> --
+> 2.34.1
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+FYI, this section of code is being refactored in another patch. [^1]
+
+William Breathitt Gray
+
+[^1]: https://lore.kernel.org/all/20261201220257.647022-3-cosmin-gabriel.tanislav.xa@renesas.com/
