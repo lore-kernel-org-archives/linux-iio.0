@@ -1,103 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394786;
-	b=iCMbGVtzz8+KimwwF6IRZuaXTmyWHBza4AGq8bWPhtF4yIyDjsqHjw5pEVwFdfI33z2t
-	 bHiWTBUQPQ44XJtJfAVqorYQ8pRN+Eqo0Ss5oQMLDKi9haS2xeuORk/djAC6Xc/vR2DPf
-	 v2/hRzksGbCWIij6MPJ73V6VSoQQQZwfJvuPNMugW3u7HpTPx4GascY10RI5exnBrUwMv
-	 kMzwFXNth49MwR/3EN1rqjFuT9D078ch6ddymaXYamYS4UuHM/UVKENl8TLrBKGlAH9h1
-	 iE3Ohk/gsljHUdcgFlCG81Vdm9D0qmE5mMh3FS8KnPf6p892otqRC+XTicrfnl4WZPA==
+	t=1796395757;
+	b=xY75YWX3goY0Vg8wd/SJM530AgMknbymKsXIzUKHD4vWpqQvJGaweVEf5D80bXYVBU3q
+	 Bppcn+4ArMu6lvAmw6dbLc0uzzQhrkmMMFnt4hoZL2Bta3fOL7Grxt14ismHtHpth4nB8
+	 pzBRg+L6CrlO7guasbD9AdhksqCKfU6FKGPkwPoyHpVVc5o09o+gFQFIRBUrFso7Pqwf/
+	 lstFi0LBXtxlrbHCExUREloRog/uYYDoRqrtnx9pk436zuUH03xfcLIktTFXq3G3QYWiu
+	 RdLu5Bx4zVues6fTftuBCe41VkB2xm7cX6z8DAxLlcJocsy//Fueho3t4EfE3GnlbNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394786;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QO5BhAyLqCb0hYwS9qMtCDAdtmfmi/RgGKo3vII6cak=;
-	b=WfaOzCUmhT7iwHNt3nvTNVI/Oc0X/YGm0GZNIaiEUhjTwgsLQoavjr/G85xvIagNXihw
-	 WI2b4kQylR7a1MlkVK/2xPqM9KTrs7XAb4pfqRmgIdjSSGAHbm77DUf64qvd76s4cUyal
-	 i1Y7vznfWMwxMXSqB3zNU8h7qU/3kGGb2eZ2NGQ89atP3U8I2NCrArGYP8kbH2jRngFPV
-	 mXQodx+jNPbF/aiqAj50pKX7BycK9OMFhrcwBlmEMFk416S2essdSppo2KAPevv2EaK4/
-	 cZTpEpnnwYw1oMwhTceNxlJ/lKLW3Sj5ipxH/qyNbTGHpqAP1vKnBWbTHcSfedDnFiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395757;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BH9PiBPSneIDGhI17JIreRLBeJhSclyLeDLml8cGOIs=;
+	b=qxuSJHjfXGRIxMaCiN2+mrFHJnnTHWkxAGyQHQFDDCuh8ScfKMXfP4LwKl2VPjvAdVGo
+	 uQRkku6uIWDtMdqkFalqFq97h/mdWxb8ovZ4YhlROiK7Y7YLofQ7mAnNuZ0o/aJfbVAk5
+	 pBjI5Bqv+6M2cJFsaDqzSPhWw/3iPWt4EtmODB4bdUl56TwjGnin1d+65+eWCg69T3LNA
+	 tQSs6U/ePDdWY+kWOApdscoKMW+PrW+Uxkma1EBd0mB3RO9LPTjq4l0B6Aa73L6teTbla
+	 0sXW58V3muDh/bcmTII02YBgSb228nCcF6uE8vL9HMqxB2IUGLWoMfQ4sBi/XsJPM7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TexeZam7;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XG1jt+nJ;
+	arc=none smtp.remote-ip=95.215.58.23
+Received: from mta1.migadu.com (out-23.mta1.migadu.com [95.215.58.23])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A363D606A32C
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A363D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A20606A339
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:49:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A20606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TexeZam7
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso686661f8f.0
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 06:33:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394784; x=1796999584; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QO5BhAyLqCb0hYwS9qMtCDAdtmfmi/RgGKo3vII6cak=;
-        b=TexeZam7VGsiywYRBNpPyTU2LgcmSlwuPhMZbiMMp4dyJXcgsxPYTTBjZJaSX4rjPF
-         J4r63ge18NbkL8311mM+lykzjv/M+KpLHDEsk2ICjwbRxiVlkt7Oms9AbShP6jBpHzFR
-         kAPhDRnlCX0Ybqfo6yvWVZdNq84pLze6KvCOhc0X2F41hU2Y+pYgtnMtRmq6T85tLCto
-         Fw34gnFxoaiQE5WPNqr0svrFi7GCsl5FiABaKuqqQQ7L5ljWSpWe+SXYG00uVZS+5TMv
-         +23EdkRMBwHIngMF1Sml6l0fR2VJ2lH68WJYbPG+NYHVPp2cll52oRI3vr96fl2xwYMw
-         mpgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394784; x=1796999584;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QO5BhAyLqCb0hYwS9qMtCDAdtmfmi/RgGKo3vII6cak=;
-        b=whzltnXzmu6Vmb+6tjZwLM16i+umteI6t/VXyqVrnRkTPWFj3UFTfGmQjKsTG5aWAj
-         gb/RsIJXfX5jUqxuL91WsA5oUPNeuSbjoNlzMTJuNs5aUnkq0r5M+rJ8hIgqlbuerJ1r
-         QsgTmijju+YSDo0WckfQnOrtrKC2qz4+FoKlkQ/8qwmCn5jz0vzA+fj0vM23HCsfwhfn
-         eBMqRFoUpvNASAm8DEZ+FA12LNWVnL4bWzkePeWUkFkr4dUDatLWejFtSfD+iSr5U7Zx
-         Vy4GSNsYT4fABZ3VAPeW/negx1/PldxhC9+TDc/KZTvXMrNrfb9iRhTiSzARsVmkpfBP
-         l0+A==
-X-Forwarded-Encrypted: i=1; AL+hErGFbOWepap2M1MJWCY6K5d9wr5Aiyy0+YQsUcw+RF/zUALTvf07amzcVwDkb2YZAHvvVPfZV32QP+s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfXytVj+VrzRVfv5CaYWrW2XZ+lcjl01hh+j0cgMH8XpBaCiD6
-	irhkkxifB9x8HVcT3Xfr/sJ207+A3glpHmjhaUqyMx4fNtJWsYelXFvK
-X-Gm-Gg: AZFdTZfEd64TAhExXt5LTxkUvnGi6dQ3GnIK2ybfV47WDSVv8rEvh10vsqxPXLswKGV
-	0SWt2vhCd+tsE90WSmG3x5NLL0iQxVMhOohmOkPHH1VJc0G/ireQeZeB3/dQLJ4I3MNDDVRMcc5
-	2X9h6D6iTDGKNHIITPmfw2jZDglB2VDe0Mnm49c3nLyqAnQ7OMhRfe9plmK3J96LSGPTl5c7gG7
-	HIs777XHvtfefJG6b9XDBIrgnKWNbxvkwdhfvPfCbWIiPqBOJ6XpMIwx+ILCY9fa+CzAemXeiQu
-	4JBXXw4OsISxZNtnALlYDbdorjVVQf1HWJP7+1CS6EM5TDB6b3YZONVjgTZ3NooU/O8gy0OInbl
-	I9Fc/ncSlDCitpuZA4q+zilsX6OFeJzM2RxVffTPSlD+9V5m4YSR8E8FhGGdJOnE0/iHFeNfoRS
-	uYA0lPNn3KjEFS15nTr5jBWwrmJa+cGMAMDsKkXnBBhnu2l3XbI8VRXwW7Nvekb+C+rPoP3aUYr
-	V9RscOiDufuydnmnfHXnA49Jaz2ZMfLVt55Dbxon9UA69RM+8e/pjMj7FYwZkGb7YknJDLmlx2q
-	C2CHLoLKXZ686lkfyqth016motOId48vKOI5VhPez8qbHDE9QG1UTLofpl9zVWP2fkKugyjsoPO
-	fdBRcimMNQg==
-X-Received: by 2002:a05:6000:2612:b0:4ab:c3f8:9f65 with SMTP id ffacd0b85a97d-4d1e86121d4mr4616202f8f.26.1796394783847;
-        Fri, 04 Dec 2026 06:33:03 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm5972068f8f.41.2026.12.04.06.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:33:03 -0800 (PST)
-Date: Fri, 4 Dec 2026 14:33:02 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Claudiu Beznea
- <claudiu.beznea@tuxon.dev>, Maxime Ripard <mripard@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
- linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v6 7/8] iio: adc: at91_adc: use HZ_PER_KHZ instead of
- raw 1000
-Message-ID: <20261204143302.3aa7b7ed@pumpkin>
-In-Reply-To: <20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-	<20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XG1jt+nJ
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FURXE7uMfn105AxWi2fNbZa/6hli5r23lurWmRvOHvI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796395754; v=1; x=1797000554;
+ b=XG1jt+nJd/vJ9TlA4TIobmRGheHby6xr97ZrJKOht5quIx0DNT5Naixjp5A8H0RguznQLmeP
+ u2khBuTQ/Q3mfIUVHq9fopun2355KMTaR1VPGLjXG6Zo4W7rKchSXmlqmqVX+4j95Iz49r847Xw
+ dI+Tjme45pBecmXFVrmcNlvU=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a6070a5bd4e6f196;
+	Fri, 04 Dec 2026 14:49:14 +0000
+X-Mizu-Trace-ID: a6070a5bd4e6f196
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
+Date: Fri, 4 Dec 2026 20:18:54 +0530
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -107,51 +58,135 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+To: Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+ <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 19:30:11 +0200
-Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:
 
-> Convert adc_clk to kHz with HZ_PER_KHZ instead of the open-coded
-> divisor in at91_adc_probe().
+
+On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
+>> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+>> work correctly on T2 Macs, so the clock from the SMC is
+>> used instead.
+>>
+>> On these machines the time offset is kept in the SMC instead
+>> of NVMEM, and the clock rate is read from the SMC too.
 > 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-> ---
->  drivers/iio/adc/at91_adc.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> ...
 > 
-> diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
-> index ca998dc91af4..ed3431b17ad8 100644
-> --- a/drivers/iio/adc/at91_adc.c
-> +++ b/drivers/iio/adc/at91_adc.c
-> @@ -20,6 +20,7 @@
->  #include <linux/property.h>
->  #include <linux/sched.h>
->  #include <linux/slab.h>
-> +#include <linux/units.h>
->  #include <linux/wait.h>
->  
->  #include <linux/iio/iio.h>
-> @@ -1113,7 +1114,7 @@ static int at91_adc_probe(struct platform_device *pdev)
->  	 */
->  	mstrclk = clk_get_rate(st->clk);
->  	adc_clk = clk_get_rate(st->adc_clk);
-> -	adc_clk_khz = adc_clk / 1000;
-> +	adc_clk_khz = adc_clk / HZ_PER_KHZ;
-
-That doesn't seem to be the correct name for the division.
-HZ_PER_KHZ is (named) for converting between Hz and kHz,
-but you are converting between MHz and kHz so it is worse than
-the literal 1000.
-
-It is also entirely pointless churn.
-
-David
-
->  
->  	dev_dbg(dev, "Master clock is set as: %d Hz, adc_clk should set as: %d Hz\n",
->  		mstrclk, adc_clk);
+>> +static bool force_clkm;
+>> +module_param(force_clkm, bool, 0644);
+>> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
 > 
+> No, why?!
+> 
+> ...
+> 
+>>  struct macsmc_rtc {
+>>  	struct device *dev;
+>>  	struct apple_smc *smc;
+>>  	struct rtc_device *rtc_dev;
+>>  	struct nvmem_cell *rtc_offset;
+>> +	uint8_t shift;
+> 
+> No, use kernel types.
+> 
+>> +	bool async_rtc;
+>>  };
+> 
+> ...
+> 
+>> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+>> +{
+>> +	u64 request = 0xffffffffffffULL;
+>> +	u64 response = 0;
+>> +	int i, j, ret;
+>> +
+>> +	for (i = 0; i < 4; i++) {
+>> +		for (j = 0; j < 40; j++) {
+>> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+>> +			if (ret == RTC_BYTES)
+>> +				break;
+>> +		}
+>> +		if (ret != RTC_BYTES)
+>> +			continue;
+>> +
+>> +		msleep(20);
+>> +
+>> +		for (j = 0; j < 20; j++) {
+>> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+>> +			if (ret == RTC_BYTES) {
+>> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+>> +					return -EAGAIN;
+>> +
+>> +				if (response != 0xffffffffffffULL) {
+>> +					*ctr = response;
+>> +					return RTC_BYTES;
+>> +				}
+>> +			}
+>> +			fsleep(1000);
+>> +		}
+>> +	}
+>> +
+>> +	return -EIO;
+>> +}
+> 
+> Really, folks, read the last a year code or so to understand why the above is
+> no go (style-wise). It's your homework, you can find all of the typical issues
+> in the mailing list archives.
+> 
+> ...
+> 
+>> +MODULE_ALIAS("platform:macsmc-rtc");
+> 
+> Are you sure it's a best approach?
+> 
+> ...
+> 
+> Overall impression that you copied'n'pasted AI slop without much effort made on
+> editing and understanding. Also looks like each patch requires a logical split
+> to a mini-series.
+> 
+
+The whole code is being developed before AI was compatible enough to generate all this. Thanks for the AI insight. The logical split is good enough IMO. Pretty much same as what Asahi Linux did. I would be nicer if you could elaborate the split by a few examples rather than just making a statement.
 
