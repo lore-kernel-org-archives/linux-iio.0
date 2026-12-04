@@ -1,84 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387527;
-	b=rtzmIwaWEbKDrz5E0hy2wfG8YBXZz8yACc20OJJm61Qsg4eQ8/pMCGRalUE6yFPdt8DP
-	 DzLmHGMYhCQhWouBlRBbYyPVni3cLhD1pE2YylbDOE7nIg98y/7EC6qgX73SPI5WD8jL6
-	 dFcLR8JgM8qG7oTOkeHlHx1ZB2dfkcEHG3fPFhw3khw/TNajKeciyv+ipRNM4G1zjG1Ch
-	 1J0WS1pqlpx5QdWRivJVMNxWXxzSt/CmtyLdfzrf5ZjbvHW6Y2N+u7+QNnCmZB15FlJHS
-	 DzOo4QZpp+MrgKALtaVkh6ar6HkPCbK8k4qR23GBGwXqLWtp4/aaRaFwD8NLtMFH0ug==
+	t=1796387928;
+	b=G3ASy4QUmFNTkXIQIU1c5uNtk7ntybnxrKZ9OxpKL5SZSkcsOivnRW+JuMiQz2ixPjXw
+	 InBeZmZSsM3f1qUkS1Fwj9HdoQU2XP4SERhPfOa3cGknn93Fk6Xl413XSsbXy1MMCga3R
+	 16prO+AapD9q/uvk9oj1MocGHaOJ9FhjHIAyitoIvqxbF105otxpSbH8vnduR45h8ZZFz
+	 8Zah5g/KTt9BTOd03bL7qvZN3qeqNl2EYQYSxM8Lez+AHC5TmSzF533U8ooIoiYAyadIs
+	 sXn7N6eLxwiWM+6gojA4xVf9+g67aQ3eBAhypt4U0Noq0YKI98ZYjCLqTWCMZQpb4qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387928;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=q/3J0aqqwOUYn/HqyM0EB8eBxlUBrehsrGZP8K19Wsk=;
-	b=AALJuaLLaJhRzBeM5h+ZHntoyVeksQyeZUJmX1QhHB1S1YlWSDOvBogi6guc8YnLXu9G
-	 YSx3S/uPgmHA9olSLgIgwWVc3TnOkMtUIRFqt+lFBRSgjdU0yA+QWpxIcViKt3Ok+Zwyg
-	 72EMD/hPSA4FbWCwLOSG9/hxuYy/ZPL7N7iebdnx/GuDUmHJICwUKSXGy38pvvIzKMXfY
-	 +App2Rjz/vCwATZ2xdnfUxsJViiy4Wkkbd9yQ+4Mcc89Xy5O0YeYNkh1LJ6a1iKjgt3j0
-	 PGeBcpLoDYvoVWaILF1OCTgyhPQJivjssSxU6V2nkg5dFxd0jnkzt1+YO7553iLFcLw==
+	bh=hOfR4Faexaox9MiWrSOqyJGW59YZXYAkx+eYzrnL+og=;
+	b=G0aOQ6jMg564XKDSpPbotvHoT0msdXNCwfDfFTJ6zZr0dIP147fIYRjjlPhPrigyJ111
+	 gLr10wj174wD3m3ZES1JllaTZRl+m9gHa/XgiEaDNA7Pk7cAToRlzYkUC/4nRDEo+8JcY
+	 RX7vEg4SdfqD/RDTPzsAuM1b+t81C08QsrlT408zq/gyyZNyqiVsYqp880IjmUgRzN/ng
+	 V8mrZLhRxAsv4bH/g3QW87DzVSH/g2PTr32ph2sbKMD+ld1y7BzrsHQgcSsfoH12Kl46S
+	 HUrqweK6RKBLQE0AHeomLTEH5NmWAHpveEL7BGk0yHXtFMemfxFnEdMOVtat+n/Ge0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aXf8yuNT;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4GEkjTz;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE95606A322
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 12:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE95606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4AC606A322;
+	Fri,  4 Dec 2026 12:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4AC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aXf8yuNT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4GEkjTz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387528; x=1827923528;
+  t=1796387927; x=1827923927;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=q/3J0aqqwOUYn/HqyM0EB8eBxlUBrehsrGZP8K19Wsk=;
-  b=aXf8yuNTBR4veLQpPy/F1DAfoTO0llVlEv47MnbKxUuP+hj3UiZvQZzV
-   np33/qlDDu1T6C6AGVUF6JdTonazjEioGDQhnCmndmnnjwEQXROldph4i
-   J1W/zXQMLtDD3ebuVPQbzyHV2YBMftVRzvAN/Glhe2A5VF0yahtVJvXgg
-   iVv9SzniSc0bDAHjKFjdYCO/JsJ2KOxU+jwQrz6B+yPXve0CWDDijLSs/
-   y0ap0PfoNfUnOLPB9mY4F+cBM4pZfarQFsBt4guzzufHvUCJEIdJb5X8y
-   xqe2DtKv6jcdbnCJr28bcRRmX40P8QDUGhJkx3IJE7j+6M/UJf8fAdueo
-   A==;
-X-CSE-ConnectionGUID: I38dZmtoQ2yokVItOOnPIw==
-X-CSE-MsgGUID: 8/7WXRDHQ5er/Cb8ELLklQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5224105"
+  bh=hOfR4Faexaox9MiWrSOqyJGW59YZXYAkx+eYzrnL+og=;
+  b=R4GEkjTzAZsjLgtko1YY05K7kcdzUcOWXtpe2eL7F3qpcyvP8YBee6Y2
+   oxPsV15+xNO+eppUjTAQpeakSXpf18M4CbUpumiow61KxoUh38r6uc45v
+   4goxDbOuLQe8HOSkFO/TIe/lZyeATxvaIbKdLCwOoJOErmOZHTDWddqRO
+   1t8mZh9euMgyKL+kMTDI8HN94LFjr77pmIvuAuaxphziKpeXwfSh+MLTj
+   wkMvj/gbTSJQKBin4uhGIqNkZhTdtCOohvKOq/Z2ksdJFC+HhHrc4V7kE
+   MylblNedB76+aTHNcQy3cRD3RHRa4Wb5itXuyF7pd2xZzxolEPRuf+yCm
+   w==;
+X-CSE-ConnectionGUID: RX9h06xmTk6DLLTpOCHfMQ==
+X-CSE-MsgGUID: BEWuKr3RS16LWd7KubUOnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5271010"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5224105"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:19:52 -0800
-X-CSE-ConnectionGUID: 8GO+OxIMSe+nJ8melMZaYg==
-X-CSE-MsgGUID: rLrXyVUCQaqpqNZmE5r4jQ==
+   d="scan'208";a="5271010"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:42 -0800
+X-CSE-ConnectionGUID: bcKEbnMzQiqQp+NM43imTQ==
+X-CSE-MsgGUID: Jtu6f8LsQvabRbJpqgeeBQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14454857"
+   d="scan'208";a="15717106"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:19:49 -0800
-Date: Fri, 4 Dec 2026 14:19:45 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:39 -0800
+Date: Fri, 4 Dec 2026 14:21:37 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: hexin@hexin.host
-Cc: linux-iio@vger.kernel.org,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	Ramona Gradinariu <ramona.gradinariu@analog.com>,
-	Petre Rodan <petre.rodan@subdimension.ro>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux@analog.com
-Subject: Re: [PATCH v3 00/18] iio: accel: add mount matrix support to 18
- accelerometer drivers
-Message-ID: <axKv4V6ZqtY7135X@ashevche-desk.local>
-References: <20261204-work-v3-0-c7b74b9bc63f@hexin.host>
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>
+Cc: linux-iio@vger.kernel.org, jic23@kernel.org, andy@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: mcp320x: Add support for MCP3302 and
+ MCP3304
+Message-ID: <axKwUeYAWOxVldNc@ashevche-desk.local>
+References: <20261204110214.40106-1-me@jakkapong.dev>
+ <20261204110214.40106-2-me@jakkapong.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -90,49 +83,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-work-v3-0-c7b74b9bc63f@hexin.host>
+In-Reply-To: <20261204110214.40106-2-me@jakkapong.dev>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 07:12:51PM +0800, He Xin via B4 Relay wrote:
-> These drivers ignore the mount matrix described by the firmware, so userspace
-> gets raw sensor axes on any board whose sensor is not mounted axis-aligned
-> with the display.  A udev/hwdb override does not cover it either: it keys off
-> the sensor modalias and DMI, which do not tell such boards apart.
-> 
-> Each patch follows the pattern of the drivers that already support this: try
-> the ACPI ROTM method first, fall back to the "mount-matrix" property
-> (devicetree, or _DSD on ACPI platforms), and keep the result in the driver's
-> private data so it can be exposed through IIO_MOUNT_MATRIX().  The patches
-> remain independent of each other.
-> 
-> The ACPI tables on the platform this was tested on are part of the board
-> firmware rather than a local SSDT overlay, and that firmware provides
-> "mount-matrix" through _DSD today.  Adding the ROTM method to it later does
-> not require touching these drivers again.
-> 
-> Andy suggested on the mxc6255 patch that the matrix belongs in the IIO core
-> rather than in every driver.  I kept the per-driver shape because that is what
-> kxcjk-1013, bmc150-accel, mxc4005, bmi323 and st_lsm6dsx already do; moving
-> parsing and storage into the core, together with those five, is a separate
-> change and I can send it as a follow-up.
-> 
-> One behaviour change: a board whose firmware describes the property with the
-> wrong number of entries now fails to probe with -EINVAL instead of being
-> ignored, which is what the drivers that already support the property do.  A
-> board that provides neither ROTM nor the property keeps the identity matrix.
-> 
-> Not converted here, because the change would not have the same shape:
-> adis16201, adis16209 and sca3000 list their channels as array literals,
-> adxl313_core and fxls8962af-core keep the probe in the bus wrappers, and
-> mma9551/mma9553 differ in both.  hid-sensor-accel-3d, ssp_accel_sensor and
-> cros_ec_accel_legacy take the orientation from the HID/SSP/EC side rather
-> than from a firmware property.
+On Fri, Dec 04, 2026 at 06:02:14PM +0700, Jakkapong Saksrisuwan wrote:
+> The MCP3302 and MCP3304 are 13-bit output ADCs with pseudo-differential
+> inputs. They share the command frame and channel layout of the MCP3204
+> and MCP3208. The sign bit is not counted toward resolution, which is
+> set to 12.
 
-The v2 was not settled yet. Please, read v2 replies in act accordingly.
+Did I miss the cover letter?
+Always when there are 2+ patches in a series, provide a cover letter.
 
-With such a series you need to wait at least 24h from the last reply on the
-previous version and at least 1w from the previous round.
+...
+
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -1210,8 +1210,8 @@ config MCP320X
+>  	help
+>  	  Say yes here to build support for Microchip Technology's
+>  	  MCP3001, MCP3002, MCP3004, MCP3008, MCP3201, MCP3202, MCP3204,
+> -	  MCP3208, MCP3301, MCP3550, MCP3551 and MCP3553 analog to digital
+> -	  converters.
+> +	  MCP3208, MCP3301, MCP3302, MCP3304, MCP3550, MCP3551 and MCP3553
+> +	  analog to digital converters.
+
+No. Study the mailing list archive for linux-iio@ to see how we recommend to
+make this kind of list flexible and scalable.
+
+>  	  This driver can also be built as a module. If so, the module will be
+>  	  called mcp320x.
 
 -- 
 With Best Regards,
