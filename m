@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406171;
-	b=2Qal6Z5xFVSvUoCSZMLsC07PytSuOGhPDp58+X8RmPxdveYFUS6E9FJfqKnnV9H9pkLO
-	 LeIim6CzjzPXj4qI/f1YEpPDT63M9ML+BPvXLk3eOwM3NQcH7ssuRRwMbT6oqWD98Qnbn
-	 CiMnS8OIrnWPbIHouCQwfi5Xh/XzMdqkD1A2Nq8/XpLdjzdq1fbO7w3LYUvtXaOSR9fAf
-	 UgDd3JiyO8/MiNHCkZHFxc28iZ0eVSWwJytguXABINLOII9KZ5x7tuxw/j/NsXnScB7eZ
-	 kQ/3mrLfdl6HnhE++wwQS4dl2Gxzh0ocgJ0GY/clsmN7ntai+IGoT7J0Dyi5pH1u9eg==
+	t=1796406254;
+	b=DySp1fF1SEoUYmyHKokjRah2RJACaJ29aU9TT0aKimevggKdnVx4/VWc1t51paUUhRX6
+	 Q/NgYgdQEg+KmAMYlG5vPpq97KiHXh/JXMgyCvAsQFitwgTaprF5vqlTZADFLMbgP4YTh
+	 HCfDAxXOgmo9zA+udRbhUJOhUgcRBqFZW0QJllIL22C//oJ8OuAHhRVie/qErnqIqhk4N
+	 EQ/fV/zY55VGMnLR/0jkNmjnN77bq5u86935/oUlIMoZzoI8CSQdYZvaTh55bcuSg7fix
+	 q1n9vKzWjyeIED3/XjoQkoP5p4pr6uhxycKqRduEgKFjiwOg7memdQ/C9iuwXTXNT8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406254;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZJuaz/iZjYfNXkGaFIsqZZ4222TAJisw9bPOIq+jNeQ=;
-	b=By8x2PwTfUOjki/0lJiXbgKXkjd5gpcg7NrJyndZ4xhRb35DuiwZx5jgXLOmtOYZ8Hlr
-	 shNfku+dWenbGnBvoR4jNddxuPwwXmQ/oO69W3K2q9LApaFESSRfvXCa/XFtinMOS+Wme
-	 +sEphU+ahilzzOAE/SaguvyioVWXK2N7OWvRA5Dj5q1q8NxAxBqcqfrl5VpeJCG3KtWtc
-	 os6FXAVPSoBy85f1pG18r2jqeibJBXOk6SDcyj43YLFfXVOSle5NIyQ79BGaeuNvwEpmJ
-	 giAW4beivw48hhe/yBhlobFvtqHE78VvJ78uFC5DOYKszz8kIWvnAOkj7b5UrhOivGA==
+	bh=592ssr8kXn4WGL/pq6QPjZ/nB6tCktHhtCVbF9JVJzM=;
+	b=v5QZU5VScd3p2qJ5CwnOEH2tfV8Acev9OgOh8d3h0ZQKl/zfYYDMQWj8IL81+vNwdtlG
+	 PfVJyxj4pGo/qqz1SKkPtGKtuoirLXAjYLJbrJi75cCB6e0Rp/gDueGoY9E0Mg0o5m6qb
+	 IWYP4KGTIuoY+PfFB9QrrJcO3MVN3GLDyVJ69llJ/m386sQg4eMlXgGMwFniAAtsl1cQJ
+	 i6f68LYXAfoZnoYKTz7aQWY+IrGJeO02bA90m7YFaaawUhgznMQhXuR7rAhoEs+2dEWCg
+	 u87AJXF1uPfqjwvn0PMP8yivLlZKYnkfi0XnnPdosSWmgti6CufhalkJsW4NUXffpfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhYo3vmY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/ist5nC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935A3606A322;
-	Fri,  4 Dec 2026 17:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC328606A32C;
+	Fri,  4 Dec 2026 17:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhYo3vmY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A271F00936;
-	Fri,  4 Dec 2026 17:42:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/ist5nC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4001F00936;
+	Fri,  4 Dec 2026 17:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406171;
-	bh=ZJuaz/iZjYfNXkGaFIsqZZ4222TAJisw9bPOIq+jNeQ=;
+	s=k20260515; t=1796406254;
+	bh=592ssr8kXn4WGL/pq6QPjZ/nB6tCktHhtCVbF9JVJzM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZhYo3vmY+YTJrZ8HciS28fFpmqdz6NgbALWfqDv+0mCyCYjkKPcaNStr2jbUkFhh2
-	 xvhJT3sriPYeOOJ4+P4+yAZl+TmThTnJf5YWD1S5/WoKOpblzXFcnHhd3PrOaSJ/Es
-	 xLIfpjOEI91lXO87J//ho6kAy/w3/aDaUnutmfOY3P6SIEN2mV4qvDURUEsHnVdL70
-	 9KvtOf2K5FOfQ2JqaP4kvyso0Wr5CRsyUp0kXM5ErPkuHLTRbbNM7Lyypxz+TQ2aRn
-	 iqdzmoBFOiQNFLhbbj2sWokLIh4K79MsF1Ae34BqUy8pdsgEtRamz+5pfNHflMiTRu
-	 vkn4WhgbzDWYQ==
-Date: Fri, 4 Dec 2026 17:42:46 +0000
+	b=n/ist5nCLCMIemMYJHcxKixQw+kFBiFqg7zTu1lbtyCjEPMIRYVvvI9dL75vGbDKs
+	 0fCrc0CQ5eRL8ulSi2u7+utNl6QLdrmK7EipUrGt6G7J3+k8BCqiO8BGgnzxi3FOLP
+	 aZTuH0MtqjaVpfAoT9OwjiBUCBsDqrlAXWLahXt3BS47eaOoenweKgL0cmxav39lOI
+	 bnKz9Lzk4S7xe3QJO3P1OEwff+PdtTXBjIVd95XOuJ4A7/HIPFP5CYJ3e9dZdjQJ2R
+	 p/zPjc7DwnA/ITUM+W+bTwU17e9fL6IvzDkxDYUrJkwR4MnVgd+eozKL2nhCsFO0X9
+	 IF+ATWFaBN42w==
+Date: Fri, 4 Dec 2026 17:44:09 +0000
 From: Conor Dooley <conor@kernel.org>
 To: Janani Sunil <janani.sunil@analog.com>
 Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
@@ -55,11 +55,11 @@ Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
 	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux@analog.com, devicetree@vger.kernel.org,
 	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 04/18] dt-bindings: iio: adc: ad4170-4: Fix the voltage
- bias description
-Message-ID: <20261204-swimmer-envoy-2d169d761d0a@spud>
+Subject: Re: [PATCH 02/18] dt-bindings: iio: adc: ad4170-4: Restrict channel
+ inputs to valid codes
+Message-ID: <20261204-unlucky-semicolon-28968a3f3301@spud>
 References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-4-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-2-18578ab50524@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -70,26 +70,138 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="GfkU5DxpzG21fdPw"
+	protocol="application/pgp-signature"; boundary="SssUGQzOHGeU5/s5"
 Content-Disposition: inline
-In-Reply-To: <20261203-ad419x-release-v1-4-18578ab50524@analog.com>
+In-Reply-To: <20261203-ad419x-release-v1-2-18578ab50524@analog.com>
 
---GfkU5DxpzG21fdPw
+--SssUGQzOHGeU5/s5
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Thu, Dec 03, 2026 at 04:19:42PM +0100, Janani Sunil wrote:
+> single-channel and common-mode-channel select the CHANNEL_MAPn AINP_N
+> and AINM_N inputs just like diff-channels does, but they are not
+> constrained at all, so any number passes validation. Likewise, the
+> adi,excitation-pin properties accept codes 9 to 16, which
+> CURRENT_SOURCEn I_OUT_PIN marks reserved.
+>=20
+> Apply the diff-channels constraints to single-channel and
+> common-mode-channel: AIN0 to AIN8 and the special inputs 17 to 29, with
+> no DAC output on devices without an integrated DAC. Restrict the
+> excitation pins to AIN0 to AIN8 and GPIO0 to GPIO3.
+>=20
+> Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 
---GfkU5DxpzG21fdPw
+Doesn't this just get mostly undone later in the series?
+
+> ---
+>  .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 34 ++++++++++++++++=
++-----
+>  1 file changed, 26 insertions(+), 8 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml =
+b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+> index ef5ca2ed8210..90ca4e39c216 100644
+> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+> @@ -153,6 +153,14 @@ allOf:
+>                  anyOf:
+>                    - maximum: 19
+>                    - minimum: 21
+> +            single-channel:
+> +              anyOf:
+> +                - maximum: 19
+> +                - minimum: 21
+> +            common-mode-channel:
+> +              anyOf:
+> +                - maximum: 19
+> +                - minimum: 21
+> =20
+>    # Only AD4170-4 can be clocked by an external crystal. The other devic=
+es
+>    # have no XTAL1 and XTAL2 pins.
+> @@ -283,6 +291,20 @@ patternProperties:
+>            enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, =
+24, 25,
+>                   26, 27, 28, 29]
+> =20
+> +      single-channel:
+> +        description:
+> +          Positive input of a pseudo-differential channel. Uses the same=
+ input
+> +          numbers as diff-channels.
+> +        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24=
+, 25,
+> +               26, 27, 28, 29]
+> +
+> +      common-mode-channel:
+> +        description:
+> +          Negative input of a pseudo-differential channel. Uses the same=
+ input
+> +          numbers as diff-channels.
+> +        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20, 21, 22, 23, 24=
+, 25,
+> +               26, 27, 28, 29]
+> +
+>        adi,reference-select:
+>          description: |
+>            Select the reference source to use when converting on the
+> @@ -323,8 +345,7 @@ patternProperties:
+>            Analog input to apply excitation current to while the channel
+>            is active.
+>          $ref: /schemas/types.yaml#/definitions/uint32
+> -        minimum: 0
+> -        maximum: 20
+> +        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
+>          default: 0
+> =20
+>        adi,excitation-pin-1:
+> @@ -332,8 +353,7 @@ patternProperties:
+>            Analog input to apply excitation current to while the channel
+>            is active.
+>          $ref: /schemas/types.yaml#/definitions/uint32
+> -        minimum: 0
+> -        maximum: 20
+> +        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
+>          default: 0
+> =20
+>        adi,excitation-pin-2:
+> @@ -341,8 +361,7 @@ patternProperties:
+>            Analog input to apply excitation current to while the channel
+>            is active.
+>          $ref: /schemas/types.yaml#/definitions/uint32
+> -        minimum: 0
+> -        maximum: 20
+> +        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
+>          default: 0
+> =20
+>        adi,excitation-pin-3:
+> @@ -350,8 +369,7 @@ patternProperties:
+>            Analog input to apply excitation current to while the channel
+>            is active.
+>          $ref: /schemas/types.yaml#/definitions/uint32
+> -        minimum: 0
+> -        maximum: 20
+> +        enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 19, 20]
+>          default: 0
+> =20
+>        adi,excitation-current-0-microamp:
+>=20
+> --=20
+> 2.43.0
+>=20
+
+--SssUGQzOHGeU5/s5
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxL7lgAKCRB4tDGHoIJi
-0lnVAP0abj2L78WEgp9oUDt/W2NP0OoImukFWCJjy84s3umKPQEA9xfGKNP+e9FS
-6bcqG7dfzckMunVAlK3F6LB0/LgTvwQ=
-=734I
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxL76QAKCRB4tDGHoIJi
+0qtfAQCggCZYTUNN6b/6RVqo72oCpW7kfkYPJqRTxFXNHv1cPwEAqhueIESNelOu
+3MoB/rZacYyZ4bc0kQ4VTfvMnGM0YQY=
+=LUrQ
 -----END PGP SIGNATURE-----
 
---GfkU5DxpzG21fdPw--
+--SssUGQzOHGeU5/s5--
