@@ -1,69 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414456;
-	b=NiTSd2oYbEwL0LXP7OJkX119/ilV1u3crTlBYMkyJqplEnG8CKg6CYsf1WVcfSnPV9LS
-	 JF+kimekf3JhlwpTZvgqEnKVEOICHxKXFqkVVY34DJnYtqjbXT3Ie62BXnP+5ux+tZUxr
-	 6FpoHXNB0mSCuIgkgL9+en6tKYfQLsDFIvv1I97oNaZ3pbSGhNBD+R0ZAoU2gdSWaZPDi
-	 7872QlGcT/Lu3ebxvI+0mBzLU+7ieY54RL/vrWvfE6k8fzJvVX5ighiWIto88C+pmWRgk
-	 rQB6PjrppDb+ou6GzbqjxMYc6qneely8R6LtuewmdW4V+EdT1tXkYgp5e+xcKXk1s/w==
+	t=1796414567;
+	b=tUeIsrHiOdYTqu9/GpWBzsvywe08gNNUkt5x5ruzPbnTyT70h0QF4ufCUOSmCzJlh/hu
+	 1n4RYDHzoBYLDZ/mYcdBc+T61KUZ9q/12hloIkDTkBd+WY3ad817jeiSm2TYPrhNrDxk5
+	 whu8adsEx+EdlyevxLXehXvKtbcdhzloC6vtUB2C9eWU/L/X4kRyj0vTDiOvaIMmrzR8F
+	 p3ndOgcrEBLdXgxo30ZQTtIYV4bdjIHJg/6FjzeT/TAIVN/GniAIW0UyOh1kaAkQ3bLHF
+	 NAwXJA9nXMHhSQdIu2X9BXaJnoTWTKTCPoCC0On50rg7ScuhwE5LCKpVXUX3rS/uG8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414456;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QHG8iUzQ4YYfNMwfClEehOQTRWS1ui7b2bekw/qRHns=;
-	b=tFLfAxLLR9BeX0dvRJ11zfCNF8VZcLcvfrxPQK2KxicOWwYARrebRbXjIgNfkWozWM8p
-	 ZEcy+5MpH1+i074Uhe6DuvwHOXh4rkH1cZWaqYZTF7e6J8+HHLkQFminvL2/84cyzlA97
-	 +manx0boXsm7sqRLtFJovVsF4ql2l4AotZ0qJ6tJ4JRePb1qcArwg6bPWiL4Vx1cntSGq
-	 DD6xLwIQ7Bp7MwZu09AX8SvfJcFQUZIX9pT448XqhncM0dcbcC65hbdAmFw91Tu5t1pPV
-	 y3E8kR+kn68dEgvGuSaCDzfqL01Vb1Ks73WY4T0yPnkcr6LC1ujdMkC6gy+pOF/4JvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414567;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
+	b=X4D1gREbyOTPxTWlJsDLvS34BqTqWlgDa3tyvvMG7196S/ea51+dBWiRdstkFRPHyhqn
+	 HyNg8d0l0ZT388Wk8lSoTBEUCpy0BxI0yvsJy5v/75DkWNacDZgTQRq4IX4WCcxO9NUXu
+	 uTcQOI4ZRJ5AA8MjCbpBbv9KJ2kwYKbNzSjenOoOq19k6gZPYFAI664yi/J0yuoPHsBkS
+	 fswSqntUbp0PEf4t+gHmX0CuY8mZgumoZgqUC9+PNaVGnQeR8svUoiTdFv+ZREyR4qJth
+	 0ayMeV9M1faF/TNk/fPUhZ1zwjj3tgmYDAk1RD4Iexv0Gq5aW3QnLXgQXFYuceIb7cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdcrppD0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FA9606A322;
-	Fri,  4 Dec 2026 20:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FE8606A32F;
+	Fri,  4 Dec 2026 20:02:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FE8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdcrppD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66BEC1F00936;
-	Fri,  4 Dec 2026 20:00:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414456;
-	bh=QHG8iUzQ4YYfNMwfClEehOQTRWS1ui7b2bekw/qRHns=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DdcrppD0wHTA2twZs5O1++qb2UrbUwmRO4eZBjM9081wkD1m2hFYCN+LBp6z/mcT4
-	 +s10/cB4Kirk3UOzAvowRgZaLhJvD2RxsQyNDrZDmfNgjRrB196MdpUKrBbNKA/3Vf
-	 T0DWA5+re0tspysPBphsPjnyd7tgKdmbaLnCEEEvN+HRKAUG3BFr/okxgD1n82yX1N
-	 fV7OTwsb38bjju+4t0qMKyir5sByposyL1BTGNvjibTuZUwL5qVL0G9D2ID2XeaIfu
-	 7ECVK5EJSPAJ+OicWaU+BOuU0tHX+kBSnuMaI5bUF7JKuXYR6kiSyYL5A0HJZvcUYW
-	 WDVrGRKo3KgRQ==
-Date: Fri, 4 Dec 2026 20:00:47 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: <Varshini.Rajendran@microchip.com>
-Cc: <ehristev@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
- <andy@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
- <conor+dt@kernel.org>, <Nicolas.Ferre@microchip.com>,
- <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
- <srini@kernel.org>, <marcelo.schmitt@analog.com>, <radu.sabau@analog.com>,
- <joshua.crofts1@gmail.com>, <jorge.marques@analog.com>,
- <Jonathan.Santos@analog.com>, <jishnu.prakash@oss.qualcomm.com>,
- <antoniu.miclaus@analog.com>, <duje@dujemihanovic.xyz>,
- <mazziesaccount@gmail.com>, <linux-iio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v6 07/17] iio: adc: at91-sama5d2_adc: adapt the driver
- for sama7d65
-Message-ID: <20261204200047.3d021cff@jic23-hlaptop>
-In-Reply-To: <ba5925c3-4f08-4acb-bc1b-8e79bd74ad7a@microchip.com>
-References: <20260806074024.531259-1-varshini.rajendran@microchip.com>
-	<20260806074024.531259-8-varshini.rajendran@microchip.com>
-	<20260815212113.65e60919@jic23-huawei>
-	<20260907031716.0e5ceb9a@jic23-huawei>
-	<ba5925c3-4f08-4acb-bc1b-8e79bd74ad7a@microchip.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796414567; x=1827950567;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
+  b=kT3cG612KjkcQl33RreEtyWeoprvFiDlQEw9h8kAjFQcri0nS/cIDECK
+   uBLdh3D0n0Km8rjf/0B7OBCTK3j3XH3E8XgqaPogZowdp7sZhhDRmAydc
+   ZFffqAkNlEYTz4r7CbLvNxqF2GYf5xXuwPdu+GBwFEAhw3m/jBKrg+f0k
+   3Cy81BwGyznosX4sjYZgXfWc824Ru+ySbQe6oPWlFqNAKMgOks4b84ZSw
+   xBtOda5f1qBFb/6Bvk7zBg+UYjEzG/LKPRU2zFHwqlOh+1FT2vq7m3zpT
+   hhpV739g7Jjf928bJjgNSy5PUHa+YAgp2BkEaFtwxy47qfGM8O/jItUmm
+   A==;
+X-CSE-ConnectionGUID: z8AzJk3fShSaK+BWOYmi9g==
+X-CSE-MsgGUID: PG8pbbwlShKqsrd4kEclig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5508069"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5508069"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:46 -0800
+X-CSE-ConnectionGUID: liAWw92+T/SyfqRX6AktVw==
+X-CSE-MsgGUID: JecBMolYT4Sdn/59K0ii9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="13941038"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:35 -0800
+Date: Fri, 4 Dec 2026 22:02:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Message-ID: <axMcWBgx--Hh6GZm@ashevche-desk.local>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+ <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -73,180 +118,56 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, 2 Dec 2026 06:29:10 +0000
-<Varshini.Rajendran@microchip.com> wrote:
-
-> Hi Jonathan,
+On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
 > 
-> On 9/7/26 7:47 AM, Jonathan Cameron wrote:
-> > EXTERNAL EMAIL: Do not click links or open attachments unless you know the content is safe
+> 
+> > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 > > 
-> > On Sat, 15 Aug 2026 21:21:13 +0100
-> > Jonathan Cameron <jic23@kernel.org> wrote:
-> >   
-> >> On Thu, 6 Aug 2026 13:10:14 +0530
-> >> Varshini Rajendran <varshini.rajendran@microchip.com> wrote:
-> >>  
-> >>> Add support for sama7d65 ADC. The differences are highlighted with the
-> >>> compatible. The calibration data layout is the main difference.
-> >>>
-> >>> Update Kconfig help text to mention SAMA7 SoC family support.
-> >>>
-> >>> Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>  
-> >>
-> >> The Sashiko feedback on this one is interesting.
-> >>
-> >> https://sashiko.dev/#/patchset/20260806074024.531259-1-varshini.rajendran%40microchip.com
-> >>
-> >> The timestamp in the chan_spec array isn't the last one - the
-> >> timestamp comes after it which is going to break in various
-> >> unhelpful ways - as iio_push_to_buffers_with_timestamp() requires
-> >> the timestamp to be the last scan index.
-> >>
-> >> in at91_adc_trigger_handler_nodma() there is a comment saying
-> >> that it can only be used with voltage channels. That's fine but
-> >> if they aren't useful, why are the scan_index values not -1
-> >> which is how we hide those interfaces for channels for which
-> >> buffered capture is not supported.
-> >>
-> >> Given you have the hardware set up, can you check if the
-> >> scan_elements/*_en is there for the temp channel and
-> >> that for cases where it is enabled, we get an error in the
-> >> buffer preenable callback?
-> >>
-> >> So I think it's a false positive but fair enough given the
-> >> current user interfaces seems likely to be rather odd.
-> >>
-> >> Please sanity check all this.  
-> > This is still open.  I'm going to mark the series as expecting
-> > a new version in patchwork as it's been sitting a while without
-> > activity and loose track of status after a week or two!
+> > ﻿On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+> >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
 > > 
-> > Jonathan  
+> > ...
+> > 
+> >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> >>>> +        return -ENODEV;
+> >>> 
+> >>> This is a hack. And it's even indented wrongly.
+> >> 
+> >> Do you have a better idea to avoid using duplicate devices?
+> > 
+> > The commit message is poorly written to advice anything.
+> > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
+> > Can MAC case be enumerated differently? When the SMS driver is not compiled
+> > this one is still in use, why is it not a problem? So, there are many unaswered
+> > questions...
 > 
-> Apologies for the delay in response.
+> On Macs you can get battery and adapter stats using both ACPI and SMC. The
+> SMC reported values are more reliable so we developed a driver for that. But
+> if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
+> other from SMC. So we need to disable it from ACPI.
 > 
-> I did the sanity testing you asked for and below are the findings.
-> 
->   - scan_elements & in_temp_en entries are present. in_temp_index = 31,
->     in_timestamp_index = 24.
->   - temp only: enabling the buffer fails with -EINVAL, but from the IIO
->     core, not from the driver. The temp channel has no scan_type
->     (storagebits = 0), so the scan is 0 bytes and the kfifo rejects it.
+> One way is to simply check is the device is a Mac and disable ACPI
+> permanently. Other way is check if SMC is compiled or not. If not, fall back
+> to ACPI so that we don't loose battery.
 
->   - temp + voltage1: also -EINVAL, for the same reason (the 0-byte
->     element makes the whole scan size 0).
->   - temp + timestamp: accepted, but every sample contains only the
->     timestamp. The trigger handler walks active_scan_mask up to
->     num_channels (26), so scan index 31 is never even looked at.
-> 
-> So I agree it is a false positive: the temperature channel can never
-> deliver data in a buffer, so the timestamp is never misplaced. The 
-> interface is odd though, since in_temp_en is offered at all. If you 
-> would like it hidden (scan_index = -1), I can send that as a separate 
-> cleanup patch. It needs the DT lookup to change too, because the thermal 
-> sensor refers to the channel as <&adc 31> and at91_adc_fwnode_xlate() 
-> matches on scan_index. It is the same on sama7g5.
+Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
+Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
 
-I would like the scan_index = -1. As to the use of scan_index in xlate:
-Can we special case that one channel in the of_xlate() with suitable
-descriptive comment so we remember why this is being done?
+> I understand the issue with commit messages. The author's native language
+> isn't English so he is unable to communicate properly and thus is using AI to
+> write the messages. I'll try and help him here.
 
-Jonathan
+-- 
+With Best Regards,
+Andy Shevchenko
 
-
-
-> 
-> >>
-> >> One other thing inline.
-> >>
-> >> Jonathan
-> >>
-> >>  
-> >>> ---
-> >>>   drivers/iio/adc/Kconfig            |  2 +-
-> >>>   drivers/iio/adc/at91-sama5d2_adc.c | 30 ++++++++++++++++++++++++++++++
-> >>>   2 files changed, 31 insertions(+), 1 deletion(-)
-> >>>
-> >>> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> >>> index 3755a81c1efd..85b443853a08 100644
-> >>> --- a/drivers/iio/adc/Kconfig
-> >>> +++ b/drivers/iio/adc/Kconfig
-> >>> @@ -647,7 +647,7 @@ config AT91_SAMA5D2_ADC
-> >>>      select IIO_TRIGGERED_BUFFER
-> >>>      help
-> >>>        Say yes here to build support for Atmel SAMA5D2 ADC which is
-> >>> -     available on SAMA5D2 SoC family.
-> >>> +     available on SAMA5D2 and SAMA7 SoC families.
-> >>>
-> >>>        To compile this driver as a module, choose M here: the module will be
-> >>>        called at91-sama5d2_adc.
-> >>> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
-> >>> index 3e9feb824a66..c1e5139a058c 100644
-> >>> --- a/drivers/iio/adc/at91-sama5d2_adc.c
-> >>> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
-> >>> @@ -528,6 +528,15 @@ static const struct at91_adc_temp_calib_layout sama7g5_temp_calib = {
-> >>>      .p1_scale = { .numerator = 1000, .denominator = 1 },
-> >>>   };
-> >>>
-> >>> +static const struct at91_adc_temp_calib_layout sama7d65_temp_calib = {
-> >>> +   .tag_idx = 1,
-> >>> +   .p1_idx = 3,
-> >>> +   .p4_idx = 2,
-> >>> +   .p6_idx = 5,
-> >>> +   .min_len = 11,
-> >>> +   .p1_scale = { .numerator = 1, .denominator = 1000 },
-> >>> +};
-> >>> +
-> >>>   /* Temperature sensor calibration - Vtemp voltage sensitivity to temperature. */
-> >>>   #define AT91_ADC_TS_VTEMP_DT               (2080U)
-> >>>
-> >>> @@ -766,6 +775,24 @@ static const struct at91_adc_platform sama7g5_platform = {
-> >>>      .temp_calib_layout = &sama7g5_temp_calib,
-> >>>   };
-> >>>
-> >>> +static const struct at91_adc_platform sama7d65_platform = {
-> >>> +   .layout = &sama7g5_layout,
-> >>> +   .adc_channels = &at91_sama7g5_adc_channels,
-> >>> +   .nr_channels = AT91_SAMA7G5_SINGLE_CHAN_CNT +
-> >>> +                  AT91_SAMA7G5_DIFF_CHAN_CNT +
-> >>> +                  AT91_SAMA7G5_TEMP_CHAN_CNT,
-> >>> +   .max_channels = ARRAY_SIZE(at91_sama7g5_adc_channels),
-> >>> +   .max_index = AT91_SAMA7G5_MAX_CHAN_IDX,
-> >>> +   .hw_trig_cnt = AT91_SAMA7G5_HW_TRIG_CNT,
-> >>> +   .osr_mask = GENMASK(18, 16),
-> >>> +   .oversampling_avail = { 1, 4, 16, 64, 256 },
-> >>> +   .oversampling_avail_no = 5,
-> >>> +   .chan_realbits = 16,
-> >>> +   .temp_sensor = true,
-> >>> +   .temp_chan = AT91_SAMA7G5_ADC_TEMP_CHANNEL,  
-> >> Is this ever used?  
-> 
-> No this is not used anywhere. v7 will have this dropped.
-> 
-> >>  
-> >>> +   .temp_calib_layout = &sama7d65_temp_calib,
-> >>> +};
-> >>> +
-> >>>   static int at91_adc_chan_xlate(struct iio_dev *indio_dev, int chan)
-> >>>   {
-> >>>      int i;
-> >>> @@ -2632,6 +2659,9 @@ static const struct of_device_id at91_adc_dt_match[] = {
-> >>>      }, {
-> >>>              .compatible = "microchip,sama7g5-adc",
-> >>>              .data = &sama7g5_platform,
-> >>> +   }, {
-> >>> +           .compatible = "microchip,sama7d65-adc",
-> >>> +           .data = &sama7d65_platform,
-> >>>      }, {
-> >>>              /* sentinel */
-> >>>      }  
-> >>
-> >>  
-> >   
-> 
-> 
 
