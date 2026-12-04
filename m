@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396232;
-	b=pnWMBxk4bH0hJLIGKNehMj3TyvdEs6VtvQkgALSZOZLG+h+IUJpUFSGumfLpJiQSwnBx
-	 Wd43+WYvJZ62l6MflS5qZj5ebsP0YRHgYH9JN9lIdNPOTzFg8FJFSNDB+TCqD+oueMFvE
-	 PMKKv0Et+5aDp6V6igmiJVwZMYK0NwKtnqWJb1QbMBiqnMet3M41LSUOLr9ap+Uz4ZrYS
-	 NApO/xcO8XeQqp5USFa/e00R/aB2AKq6WE3Y3eo7A/qUSzuhQClshQAy2SCZiDyOn4Fim
-	 aERZ7P+FBH2SLoy2x0iYPgMn+QTdq8GQIdR6E/D0QScP1r6Bv4CxfEiF2ESzUYuy/xA==
+	t=1796396396;
+	b=Bxxy6e4URuzWfF+SjOrniwtNE8f2mon3ssoVXRYioTGNOwzJIFvung1QuqioCfoZjFN8
+	 jmibuE567D8Pkd1iwPEtftIz9ooGkvYZQqMkqggO1ik3afVxZPXRwbawdfMEYQNOxm4YC
+	 +ASrWj+tAOTQeEPLbiveSEWC6pbDZtjrGZSr7peQrWYK5FDnjQ9lMSIlr4gIwjBeqyHfD
+	 NZ/on0tLtU9Ts/tX9bmEy4zePadhh9L2puwcPxvs8YQf10n+7KOXISOg9HyfCrvKLFbHJ
+	 afzWwj5+ysGKzdP6j+mQ97gnBZmcGqtKR5tRSE/LxVHnoZpeHipzo25+jB4R1zyJy2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396232;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
-	b=RvyRq2wtj+84fTx/dxRPV1uMR2XPHDYmoTfftfSN0cMoCXJH57Mk/FZlX+ElPxaBK8Hy
-	 3xyTkSOZYAKvGlRqiRh6vFDUi0gH4KY7uHtEy/PPErSk2+yc3kPenYPKN3Kpal38XcRKR
-	 LAoNOr8pDyce7IjPL09RSrGOHcK9h2/4/Eynlc89UEsDgyaBI6iwvbRyp9fwhD+RqcGMM
-	 /9v14kwv/bCiW0+fIw/Hi5UCy68BBUbA9UXMYH3t7MVluTP1ct2J0s3DYGaz11l0yLuNN
-	 Ver7yvBa3lnHgqSqoTi+wKfdtjKHLwUOR5NwVJwf8JTMrh9pMe05W0/HNGzcGYEbQ1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396396;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=QncOZjq491+dMuRW65+AanUd5+Gl/nHB/6/rHDM4kLU=;
+	b=oH5DRiitTRsDsWhN1loqlIp6x+FRfkyytlGhpicNskbfTH9KflYzQGyREq7cqjDpUoSK
+	 eI+RGu8rVZm109H7GgCzr64kIsaMmaBlOxIDDrA/qZC3K/5pmb4jxTOtXLINUHL2vve96
+	 7ophFsDfHGo10ERfS8BLa0bogZsamSzSwvq+WRVhmdzAifZPt7Kht2+Bim8/c09BM9g3C
+	 vKZ0y2XPQt4rwm7r1fJWgcLMBSV1tz4UzCl4qo1MHqIzmtwfKNokIeQEuUlPPyFejnS+I
+	 97r3wwcBmi32qz/28RUHhJuY4Oe1ckYWoZZ5JulyTSDTtWv2dVUKr1lFfT/pp84Tj/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
-	arc=none smtp.remote-ip=95.215.58.210
-Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N90W0HFk;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD396606A6A1
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD396606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57211606A681;
+	Fri,  4 Dec 2026 14:59:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57211606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796396224; v=1; x=1797001024;
- b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
- BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
- MznQDLtvD4Ph8c+Fl80Yq9pA=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
-	Fri, 04 Dec 2026 14:57:04 +0000
-X-Mizu-Trace-ID: fb8099c699a7548d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
-Date: Fri, 4 Dec 2026 20:26:48 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N90W0HFk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796396394; x=1827932394;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QncOZjq491+dMuRW65+AanUd5+Gl/nHB/6/rHDM4kLU=;
+  b=N90W0HFk8HmkhCEHR5tEds3nzOrBb2CGayBDFMf2DRxAVELy2DUvi+/0
+   +7ltEo4DsTXi53sZl/mexZZwuDyg5mn3kXHE9YNtwoSXXXHm9IJq7TPn2
+   50sQjnzoEDrK5QjX2Ip8yj9cl9iiWXhuruP5nPMuZi7QL/s9GYo79No8e
+   j0LAZoMrN5Fm/BXMUsu1VWHBcfhqCXR9ySwrNBLOH37hSngDBZsIqdTnc
+   tQmBYFCuozlZUGWqWrX+z6Mn2ACUlZbHUG7WbBwmgs8TfGa/8J7vQ6Cgu
+   mHSNk3tkwPSvR+1tTpqf+Vr0kfFQDfB7oRnLNbvS20ugtZPSfhNT1kDvU
+   w==;
+X-CSE-ConnectionGUID: Wc1fN7ZGSCyJvGGWRL7pZQ==
+X-CSE-MsgGUID: kqxzDXA8RoaGirZcE/uv+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5358851"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5358851"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:59:53 -0800
+X-CSE-ConnectionGUID: uHHEMtZmT6K9jpbF921WRA==
+X-CSE-MsgGUID: R0T2LDboQoelmnt4uKwE4Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14573293"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:59:50 -0800
+Date: Fri, 4 Dec 2026 16:59:47 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Jakkapong Saksrisuwan <me@jakkapong.dev>, linux-iio@vger.kernel.org,
+	jic23@kernel.org, andy@kernel.org, dlechner@baylibre.com,
+	nuno.sa@analog.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: mcp320x: Add support for MCP3302 and
+ MCP3304
+Message-ID: <axLVYxweUhqLsjrb@ashevche-desk.local>
+References: <20261204110214.40106-1-me@jakkapong.dev>
+ <20261204110214.40106-2-me@jakkapong.dev>
+ <axKwUeYAWOxVldNc@ashevche-desk.local>
+ <20dcb6ea-c444-498e-afe7-29f35bfafde4@kernel.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -58,84 +84,33 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
- <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20dcb6ea-c444-498e-afe7-29f35bfafde4@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
+On Fri, Dec 04, 2026 at 02:26:32PM +0100, Joshua Crofts wrote:
+> On 04-Dec-26 13:21, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 06:02:14PM +0700, Jakkapong Saksrisuwan wrote:
+> >> The MCP3302 and MCP3304 are 13-bit output ADCs with pseudo-differential
+> >> inputs. They share the command frame and channel layout of the MCP3204
+> >> and MCP3208. The sign bit is not counted toward resolution, which is
+> >> set to 12.
+> > 
+> > Did I miss the cover letter?
+> > Always when there are 2+ patches in a series, provide a cover letter.
+> 
+> Side note, I once suggested this to a person and a certain senior maintainer
+> pushed back, saying I was overcomplicating things :)
 
+He-he. I have a script [1] that creates cover letter by default for 2+ patches.
+`b4` IIRC also does the same.
 
-On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
->> and the ACPI battery and adapter drivers, since macsmc-power
->> now provides them. This avoids duplicate devices.
-> 
-> ...
-> 
->> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->> +		return -ENODEV;
-> 
-> 
-> This is a hack. And it's even indented wrongly.
+[1]: https://github.com/andy-shev/home-bin-tools/blob/master/ge2maintainer.sh
 
-Do you have a better idea to avoid using duplicate devices?
-> 
-> ...
-> 
->> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
->>  					acpi_battery_add(sbs, id);
->>  		}
->>  	}
->> -
->>  	if (!sbs->manager_present)
->>  		acpi_battery_add(sbs, 0);
-> 
-> What the heck is this?
-> 
-> ...
-> 
-> Please, read what you is about to send,
-> 
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
