@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381993;
-	b=YR+blu+QJLsFEurGaGqxf3jbkNPAuS+mo0+cN68xmvGW3cnTpRpbiXfnOcWdyrT4Jq8l
-	 EcA5cdVCO+3kAwCsejbs43quXrT5UvDrDLK3eAB4cvNsqZA7CfJJEDp9pBEL1oRRpeWv5
-	 s3Xy5jKGkHbwQcznO4H/jMlKz4dQWJWz9BBptxdWy/PvPu/hkGxWiHhTYrTq7tQCkJQem
-	 4CQOAhySHCMwECck1Ke68BCTB8Op/hePZxvp0aDbhHSGThfSV5z3mVhDR1LHRoZW964aM
-	 AB7PyGTkZaTJjQN+8znQPC6e8vNtcuhUF1AztmCKulC2rJBCnvRdfAmt6oDCw8i8fVQ==
+	t=1796382026;
+	b=Bg9vpEFDwzGsL4qJWrxWQdJ4rPjHZKBCGyYqhG/vh4ObuO+5v1qVYQYUyy6167s+4xDF
+	 hBmTUYPAqzY4uytVP+jgBySVOEoeC+GMvKF5cSbBlsht9JxGkZpDcJEormrtFI610hQPL
+	 X7oxRgjoKm8Zmz9Zoyzgg/4O/jMRG8NzzA58y7iu4VO1QxMPi5d1cv2hAReR1U0qSb5ho
+	 UBfaTM0wifkL1qrwmxZXw7MuNJYyAK9FZDcgr95ko5i3Zq2j8+/s22OyvxDkc1uUXsDvl
+	 I/E4aFvahFzTXgCQJ450B/JRfc6DWxKEHd2d9taNmHZyD/RlSKVHZ3AWpFqSJd6Pbbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382026;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=KLV/rYdNBjxyIB5AVqyWOo7lUDCMMa9Q/bRyud3W7No=;
-	b=rv1OhdVVp+ETWKjA2N8eHJj4NbJcPhSmOzaQ3OeCmp/RTrkTKT81ZJVampc3HCrzEawJ
-	 aN9hkot6MKiIiiuPL2yFKu7NW2ihyRY2qdLNo8EQ+96MxARb4cZEjyCc+M++ddu0pU/xW
-	 2G7qMUElDvS+XCVIpYLn/joBYK33eRGlmFHcO8k1SxXMJKYF9RY8gWcQdATHRqAD5BBtZ
-	 yIzBxxunMaFpa42Pjo8yLbJzjdm84tcpDJ+V2NgtCzs9hn0enDUcPhmBtFngLymdmZVF6
-	 6I3SY4slClCgRUVhajkAizgOnuNC6v0aRmuRMrnqKEeuvZ5Lf0+8EH69UjwzqSHPalA==
+	bh=405WPr/Ei7SyAkSjMwS7xjcl439hxREjwyHqGTXgRPQ=;
+	b=vqqbyUOtbo1Q1R7nDEUyZS4Gk/L0UUzV9wN5smTkInIJBl8jBMFyMwssFUO+hkqdNJwb
+	 VmqPIAsKSDSIAio9mtYeCy/r+S209b3Hu7gtnNWfkmPblBPcP/LOeKGq8ZFfC3imqzo+0
+	 eTsJt/V0dILr7K+FRKd/OpjTjJQppMb7IAkcGuIQ3DVWdjF+4KDRgvJx5VzMiA6mNC8Jq
+	 +wwapKV10hE/7bjTVJav4OE2klrpBQv0MaWmFb42L05X09aacOSt1wmHMd4z1+M9BIBPC
+	 V3XvZ4+Z2gbr1D5ATT8bcjUyq+U5gpesoCDJlhfLadCe9+jNEnIbfN9/29DY86SHMbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=yosoro.hk;
 	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UHxO1c8W;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w8aqTqLF;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5C5606A32C;
-	Fri,  4 Dec 2026 10:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5C5606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67963606A322;
+	Fri,  4 Dec 2026 11:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67963606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UHxO1c8W
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w8aqTqLF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796381986; bh=KLV/rYdNBjxyIB5AVqyWOo7lUDCMMa9Q/bRyud3W7No=;
+	t=1796382020; bh=405WPr/Ei7SyAkSjMwS7xjcl439hxREjwyHqGTXgRPQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UHxO1c8WJDn716Wo+vtoEuYLdq2C+Mlvv+M/3+FHE0zJ3sryVir2N8gwJimWjoTWU
-	 SCrnMNHquXpKj/Q6tnizaZyZIQIKTSDvO0xDYsTy6ah5ygXcRKcZ3ZP5tSDiBlTkSw
-	 Ki9ayu+MNSHpMetjWTDFsj8NCkLo2j8WlaGh+Zpg=
-Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id EEC0ACE3; Fri, 04 Dec 2026 18:59:44 +0800
-X-QQ-mid: xmsmtpt1796381984txrdvi3vc
-Message-ID: <tencent_9E503F1509C0A130896877C0632545742305@qq.com>
-X-QQ-XMAILINFO: OR5rDBBXAGpMOzj1R1fQf8BW667M08REjfJdMbhyS/QIg+jbV9TgURvGBLtOIp
-	 fOVdxplHQe7iT4eUwrJ1S3MC9tDBatceSSsQqERkmQ8vFHQTNsR9We4l9WVIoBi9bsaCYWW/K1tz
-	 +DjBpa9nvkHAriG7Ux/IfjGt7cv35V2ZGir2q7xZU2iAsefwHwdwVm5W8DFOkoFQakrUPnudFcVQ
-	 CvCoLhOgGnZ6FvywJCQRXlyvGQmU9vR+l1WLYA6Z8yxpnyiheFoLcn5YLv/DEZof6kYfdWveeRpy
-	 JCd8v+QNnJVM1f7X0pPPIurNCyUq6SfQRnzyk8Cs51V7Mb39w4FS0Log792PLcAA2iAGn+layyrL
-	 Z3gjbxQF105mKiv0qx6ZU0B81lCfTvUSFz9v8+fowlq87286eNbwAktCf5+7B5CKSl/czxfD+Ck5
-	 KzsDiWx+KeJgPhiFdLiwzLyxcih1ZFssOxJ0zh4Z936Df39S2W5qoLYZKKpSFm93BMS2IrNvgROb
-	 JRmSgLmp2CP82EEnI+deuPnhsFF1xtNSUCNSY4sDQSZCjXOcJFtbjbK7NmHFl12Dzju7/gRQmVRC
-	 2Vfz3bSh4THvzMx1oc+nHOYre4i24zVKVARTNIdMdhi6ngVyyNiilmrdBw+MG/sHX0Ragd7woe4R
-	 Xvob69sszM3zPfwWx8meH7Ik3Z23WlIMRotISSBcpdaoOqfmpci/RiDcdGiAdlIfJkAGGBeuS0dM
-	 EBpyXFbjryJVvYm3VscazW1yNftvEKg/z/yIyVuCfQ0hoMPCvqBxdB6+BPDGNimIQ7GYcNn91xDy
-	 0cwujmCTnVYoU7k0r13CnIRF1jz6JzcCvhRbG1UhTjXvrZYgpLk+/ujXd37Hxh3Xm24wzPshpxEp
-	 7X43oQCShBbNJfP8CY6JG5vT0KikNPZwQYoxZhJcyWC5ZunGefAiXRNo+OcybtgsZ5klrK0eEcfv
-	 4Drx4faJpUeHoZH5yGlwM52ioXWf6UfTFVWCzD0nYN8Z/0l0qWf+4C+91ABcmwLRua6yIvIExjla
-	 wgmz200j/+V420S6OXDMZ5zsuWJt7NKx6mf9daf1GsL1heuPEotsaXxFMjN3pUjd8fPOFx9ZI1u7
-	 Ad9re/3cFPJY9MDAWPhYZWJEv7QL214YipkY1p
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+	b=w8aqTqLFdn5LjdGQ3C+2y7PK1GBi7evzyqXB2vWJ+zCucYo/S4mhbwysaUonT2ZCP
+	 cPYLVNDYzLP7lz/2CgeE0NgpmIY5sHOW0Wy0SbmgUykf2lgKfatvhhhnJkqgHQmCcP
+	 Tz0ltWpaiK2vNGVluOIcgvGCfUQjbyMPCIKyvhQg=
+Received: from [192.168.123.32] ([122.191.232.216])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 11994A6; Fri, 04 Dec 2026 19:00:17 +0800
+X-QQ-mid: xmsmtpt1796382017tulc044yx
+Message-ID: <tencent_03014C0B5D885E066656E844EB021352E109@qq.com>
+X-QQ-XMAILINFO: MFkgsonL4eTuZ8ND/VHZGgjWH+PEnIJWkSrxLhuBlEzueQt9UdVasCMoDxPd4o
+	 q7eMO7O/XKb+a+lY1/QXRIFIDPOE9bLheW+QSRU2P17leecGwGeHUjbSIvsfFnEZEWmKUE38YJIz
+	 1g5I1ZZjihYKMEsCuiiYViZU49PWN2rf48Om57aGmRr6RwhJWkdhP8ttpAosJfSLz6015eMVU46U
+	 9TySY88SAm4+6eTxyis9U5YGxIFMZHoNQY65JtPaldv0ltOGXVqMX4J6xrRPZ6IW0ZXtjFeLdDE1
+	 MxXcU7iBVv2pJXfr15jJNOPfZCBsTLOeY5hGiPQqkiuwM7+/o4jWZ2krOPYkzLEGVIsuAy1Pv23U
+	 f4ZHuf4PWJWYnlgQ0Tbw2BBgUELCulJOBQVI9WvHLe2wZnpTJREp5e8d0PyKwa6Md8pf1p1IX6h4
+	 DrtS1yQNNt4kn05zPRHPct8ZcjkNZxaiKAc7BEnQTlvEj4eDa/wqxstccmEb3s2+PPlYV4pBb9lz
+	 kYkJBFKz3MctGZ5S5XIL5UVlcL/f3MicZl1yVy9PdSJeCqfc/rm4AvVAa4oSanW1coSk9OklQeAt
+	 AoXZKDDfsuRi0L30lCgKyF03iFBMDvaFq938Q0v6l+dEsS2knSJxKoEECbmXSOJ4fucwS7fDtaUa
+	 kqu6Kt4Eh6s2bh5KQw8tsk1d+iFk30e3MiB2fG0eYxgeUmAQB6FyfFPQEPLC4+ZZrxNAJQ3W22mL
+	 /BfYsN1p4U8ImSvtpsEO/Ii9YDNlBbvxfT430BS3/nwM+rEda3uUSP5LCa5N2oBhjwgZ4vkGqWQj
+	 atDo+CAgFTJ1UgV2FD38RFQ8Hm57EZDxGebapXVJps3eVp91CP8KMgDnlOT5aj9o8CTMYED5efoy
+	 qvH9XouBZr24Jw7k0plRcr0yyVmZRr1xQsaqfeS/CwI744NWcP6csiUdkouT0rJHIU8R8OG+JPqK
+	 MqcMOA6nvYFv6xxMXgs0AuEaN5bU/rJW9ruLGgnHLRvKtmnnKnDWyPQ7l2K/otpfJK93mLhgIqEl
+	 unyRsAKvVm/C7Ey0hPdXfD5D6asQNQqcQMWFuiGA+q+difJWqEy15q0mzwiRBVBjrsUVaW6qV3K/
+	 XSdPJ7
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: NanamiKite <nanami@yosoro.hk>
 To: Andy Shevchenko <andriy.shevchenko@intel.com>
 Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -69,14 +69,15 @@ Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
  Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
  Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1 0/2] iio: imu: Add support for QST QMI8658C
-Date: Fri, 04 Dec 2026 18:59:09 +0800
-X-OQ-MSGID: <179638194945.238221.9770820558514952176@yosoro.hk>
-In-Reply-To: <axKMTowm7Jz04XbA@ashevche-desk.local>
-References: <tencent_B56B88B0062C57D844D703DB526F00460A09@qq.com>
- <axKMTowm7Jz04XbA@ashevche-desk.local>
+Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
+Date: Fri, 04 Dec 2026 19:00:03 +0800
+X-OQ-MSGID: <179638200374.238669.15414140914697195947@yosoro.hk>
+In-Reply-To: <axKMnSvgykw7nF9s@ashevche-desk.local>
+References: <20261204085504.184447-1-nanami@yosoro.hk>
+ <tencent_9200994207A2F601959504D19340EC540707@qq.com>
+ <axKMnSvgykw7nF9s@ashevche-desk.local>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -89,33 +90,29 @@ MIME-Version: 1.0
 
 Hi Andy,
 
-On Fri, 04 Dec 2026 11:47:58 +0200, Andy Shevchenko wrote:
-> First of all, please setup the email and patch sending on your side.
-> The three patches were sent as three different emails! No, we want
-> a single email thread (for example, --thread to `git format-patch` makes
-> this happen).
+On Fri, 04 Dec 2026 11:49:17 +0200, Andy Shevchenko wrote:
+> There are some mistakes people do for the last half a year for IIO drivers.
+> Check the mailing list archives and act accordingly.
+>
+> In general code looks okay as for the first version.
 
-Sorry about the broken threading. I did pass --thread, but smtp.qq.com
-silently rewrites outgoing Message-ID headers, breaking the In-Reply-To
-links between patches. I'll switch to b4's web relay before sending v2.
+Thanks for taking a look! I went through recent linux-iio reviews and
+newly merged drivers (such as qmc5883l and qmc6308) and spotted several
+things to clean up for v2:
 
-> Why a brand new driver? You should research existing ones and if there are =
-some
-> close enough explain, why they are not suitable to host this HW.
+- Headers / IWYU: switch <linux/byteorder/generic.h> to <asm/byteorder.h>,
+  add explicit <linux/errno.h> and <linux/time.h>, and replace
+  <linux/device.h> with <linux/dev_printk.h> and <linux/device/devres.h>.
+- Drop the redundant struct device *dev from struct qmi8658_data and use
+  regmap_get_device() instead.
+- Keep dev_err_probe() and devm_add_action_or_reset() in qmi8658_probe()
+  rather than mixing them into qmi8658_chip_init().
+- Use fsleep() and add the datasheet t0 (150 ms) POR delay after
+  devm_regulator_bulk_get_enable().
+- Use named initializer { .name = "qmi8658c" } in qmi8658_id[] and clean up
+  blank-line spacing around guard(mutex).
 
-I checked the existing drivers under drivers/iio/imu/ (Bosch bmi*/smi*/bno055,
-InvenSense inv_icm*/inv_mpu6050, ST st_lsm*, ADI adis*, NXP fxos8700,
-Kionix kmx61) as well as the existing QST magnetometer drivers (qmc5883l,
-qmc6308). The QMI8658C uses the QST/FIS2108 register layout (WHO_AM_I at
-0x00 =3D 0x05, CTRL1..CTRL9 at 0x02..0x0a, contiguous output data at
-0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-tables), which doesn't match any existing driver in the tree.
-
-As for the use case, the QMI8658C is common on low-cost embedded and
-wearable hardware, and I'm also using it externally for orientation
-sensing on my 2-in-1 tablet keyboard cover.
-
-I'll include this rationale in the cover letter and commit message for v2.
+I'll wait a few days for any further feedback on RFC v1 before sending v2.
 
 Thanks,
 NanamiKite
