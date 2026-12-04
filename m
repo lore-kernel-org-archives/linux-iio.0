@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404603;
-	b=SJe8rUhGG0+ysSYRkBpXLm+9tKsjw2jZRcj7Y89WLzY/NpO4+cbUBgNqFy/Fz6S4eVNG
-	 8tx6izSkWhWdM3qcReaCpB6IhSco7UcRf2+ccUfc7jwir+C4lTzoYNTe+o801BZTK0QJv
-	 5eLtPbD9aHkJ88SIOyzjrL5369JoNRsRXcSfHyvdHxOMhJsg522P2PIIvAP7vcZryDpBt
-	 CRdWze03LeqDMFuwZxygdduZp5uU+/JrAFhP3TFM6RHKmYv1+Pe5XlvjB8mtKnjkcvoIB
-	 WmshaBJgb8gPKdDEjBAmVKbl0xrd7T2Fxn2u5rFZ1MslW5aG0A883bWw2B0BDHk1JDA==
+	t=1796404609;
+	b=MCWlM7tBwMrdb3NixJnYEFsDy93HLX7DMeKNvuOucNkNH25wzHwplJSywWrje6dmfvPT
+	 hMuoghxbcN8K66OModOgo8InuAU/h7ncHkoZuGGdO3eKySVYavBYfP8lB+L0sOVWzJHpD
+	 D3jqH21QRqOqeew/E2rR8O/fI1aoKq0CVyaFLspaU2zFnzk+mcyv04miRCkc0oSycpJ8s
+	 ofvSGYZf2IO4cqVSfOlZXDXpG8QrWEiwkomE7aDax1Ff2+/Y5yOsuijW7Bc+UtEEoK1Hq
+	 vdGl4QGD6vQrigqCcKuuAZchQ9CWnPZ+f/jHlDo1mQ2mR5Gimg28jwq0HbAEjrCmP4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404609;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=o8L+G+fz4UVCTCnGhZmA3Wv4tB8vWTIaXld5mFlYkaQ=;
-	b=B1jZXUHGkgfYdehU/bCJR7CIe4L7Jv8Zl/hWelwmGvMbPk1uc4H544kPvNaRVc9VMly/
-	 Uu+pDzvbNHY0EoJQ2vM20qEE3kV3SANe6gqrOCOBdFoSjQkNWr4Z3nAOt9yJWyJgjGK2O
-	 jzy6gA9llhKLCd1i8kWLEL92JH/0qoaMdUaVEXeQL9E5PyQ5n/SNuJL0dMJv8m6EZTVYj
-	 UcIIF3a1AHfkzm+nVBWT/kersjy2mlnw7DxS6ZOU/S6/6rjFZH0yONCFQyIa9q3lhQOWl
-	 r0VsnZUKxaZgbrRE3jGiHu+qv10yxFOU2bEuSLNL+GP10FbvIntWelToGdBd9/25NOQ==
+	bh=uHeH1PtFR0eOG1bIDNRPTL7IQuWkZWxgJqJXnl0f7P0=;
+	b=ffe7B14DFafhEEUTTk4KBS8YEVx5JloeqGN86+0UpzA6ZKkY9rNgZ1wynOCytXxsS37K
+	 2rGmMrggsJNqtApeUsIQf74gqcuehX/zJOA3o0DNVOK97GIuC36bBwlk7R89eB9BJ9C/4
+	 +KKsce+Jz7KyeEjguriyo0OW4GLTOtj3y+jpo8xKCqAatJQlJZBidgvpS3H/Lf86mo0ra
+	 U0JpyA1mD23jpqF5mDZPGEB8pxuhsWJCi9nRcvvhegX+gDzH4HQMaV381aXDukMtbi6HK
+	 ZsXBNapwzHPZdCWIY+2ZMgOFI0nG9jsH1ZzXBejD3y5GpbbGpRRXZSz6F+lAVtWGjig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KJ6H9a22;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="aqF/XArT";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85717606A322
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 17:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85717606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704B8606A32F
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 17:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 704B8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KJ6H9a22
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aqF/XArT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=o8
-	L+G+fz4UVCTCnGhZmA3Wv4tB8vWTIaXld5mFlYkaQ=; b=KJ6H9a22sPHkirGhZ+
-	t3zm3Nq78lFq7IfrFZruAPov2h0veAPoan2CFSSGe1g/+JgB4VIejxuGd+Xl+aKg
-	Ce/WqIscU0aq/83PkHBUSMPmoqX1nlxR9sWTyhgnZ//sChwUWd0W3qgoegwprktB
-	8JwS/CGe1iO/NYqZbU9xLZpUE=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=uH
+	eH1PtFR0eOG1bIDNRPTL7IQuWkZWxgJqJXnl0f7P0=; b=aqF/XArTGDenSVuxb1
+	aybbtODGwWkSRV9/M4VGdAzAEcaHpKTZES/wjFL5ptJFAgM6TbC2cDlfLzaxsct7
+	3qYO9kJkoYmOHOgUzJRvSeERrxHomOGmFoeNWEOVSG+VzTcvNMqqUesAq0xaAN05
+	pmdBLU0gHJRiFj7enxqVIeqAU=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H1U+9RJrxwiLMA--.31009S5;
-	Sat, 05 Dec 2026 01:15:46 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H1U+9RJrxwiLMA--.31009S3;
+	Sat, 05 Dec 2026 01:15:44 +0800 (CST)
 From: Wanhui Fu <fuwh1120@163.com>
 To: jic23@kernel.org,
 	dlechner@baylibre.com,
@@ -57,9 +57,9 @@ To: jic23@kernel.org,
 	oleksandr.kozaruk@ti.com
 Cc: linux-iio@vger.kernel.org,
 	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH v5 3/3] iio: adc: twl6030-gpadc: delete redundant dev_err() messages in probe
-Date: Sat,  5 Dec 2026 01:15:39 +0800
-Message-Id: <20261204171539.2120579-4-fuwh1120@163.com>
+Subject: [PATCH v5 1/3] iio: adc: twl6030-gpadc: use devm_add_action_or_reset() to disable IRQ
+Date: Sat,  5 Dec 2026 01:15:37 +0800
+Message-Id: <20261204171539.2120579-2-fuwh1120@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204171539.2120579-1-fuwh1120@163.com>
 References: <20261204171539.2120579-1-fuwh1120@163.com>
@@ -73,63 +73,114 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H1U+9RJrxwiLMA--.31009S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF1DAr13KFWfur4fGF1UAwb_yoW8Xr48pa
-	9xtF1akryktr4SkFnrJFnxZF98GryDK3yIqFW7G34Sqay5ZrnxWwn8Jr10vF18GF98Aw13
-	ArsxZFyDKF4UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDb1OUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7gLsjGsS9ULQQwAA3R
+X-CM-TRANSID:_____wD3H1U+9RJrxwiLMA--.31009S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr1fXFy7Wr4fCF43Wry3Arb_yoW5KFWUpF
+	WUG3WqkrWUta1agF1xJ3WDAFyFkrnIkry0y34xKw1Sga4Fyr15W3WUtFyIyF45GrW5Gry7
+	X3ySyF18Way7AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRahF3UUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7gDsjGsS9UDQHgAA3M
 
-twl_i2c_write() already logs error messages on I2C transfer failures,
-so remove redundant dev_err() to simplify the probe function.
+twl6030_gpadc_probe() unmasks the GPADC interrupt before completing
+the remaining hardware setup and IIO device registration. If a later
+step fails, probe returns without calling twl6030_gpadc_disable_irq(),
+which could cause unnecessary interrupts and CPU wakeups.
 
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Register twl6030_gpadc_disable_irq() with devm_add_action_or_reset()
+after enabling the interrupt so that it is masked on subsequent probe
+failures and driver detach, before the managed IRQ is freed. Remove
+the manual call from twl6030_gpadc_remove().
+
+Store the interrupt mask in struct twl6030_gpadc_data and pass the
+private data to the cleanup action. Use the stored mask when enabling
+and disabling the interrupt.
+
+Fixes: 1696f36482e7 ("iio: twl6030-gpadc: TWL6030, TWL6032 GPADC driver")
 ---
-Changes in v4:
-- Wrap the commit message to around 75 columns.
+Found by code inspection.
 
- drivers/iio/adc/twl6030-gpadc.c | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+Changes in v5:
+- Pass the GPADC private data to the interrupt cleanup action.
+- Place irq_mask after pdata to avoid a hole between members.
+
+Changes in v4:
+- Store the interrupt mask in the private data. Thanks, Andy!
+
+Changes in v3:
+- Add details to the commit message. Thanks, Jonathan!
+
+ drivers/iio/adc/twl6030-gpadc.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/iio/adc/twl6030-gpadc.c b/drivers/iio/adc/twl6030-gpadc.c
-index 4dcce641c53d..59f064c4b845 100644
+index e7fd371b3404..d35d22ae1a35 100644
 --- a/drivers/iio/adc/twl6030-gpadc.c
 +++ b/drivers/iio/adc/twl6030-gpadc.c
-@@ -940,30 +940,22 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
+@@ -129,6 +129,7 @@ struct twl6030_gpadc_platform_data {
+  * @twl6030_cal_tbl:	pointer to calibration data for each
+  *			channel with gain error and offset
+  * @pdata:		pointer to device specific data
++ * @irq_mask:		GPADC interrupt mask
+  */
+ struct twl6030_gpadc_data {
+ 	struct device	*dev;
+@@ -136,6 +137,7 @@ struct twl6030_gpadc_data {
+ 	struct completion	irq_complete;
+ 	struct twl6030_chnl_calib	*twl6030_cal_tbl;
+ 	const struct twl6030_gpadc_platform_data *pdata;
++	u8	irq_mask;
+ };
  
+ /*
+@@ -373,10 +375,12 @@ static int twl6030_gpadc_enable_irq(u8 mask)
+ 	return ret;
+ }
+ 
+-static void twl6030_gpadc_disable_irq(u8 mask)
++static void twl6030_gpadc_disable_irq(void *data)
+ {
+-	twl6030_interrupt_mask(mask, REG_INT_MSK_LINE_B);
+-	twl6030_interrupt_mask(mask, REG_INT_MSK_STS_B);
++	struct twl6030_gpadc_data *gpadc = data;
++
++	twl6030_interrupt_mask(gpadc->irq_mask, REG_INT_MSK_LINE_B);
++	twl6030_interrupt_mask(gpadc->irq_mask, REG_INT_MSK_STS_B);
+ }
+ 
+ static irqreturn_t twl6030_gpadc_irq_handler(int irq, void *indio_dev)
+@@ -900,6 +904,7 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
+ 
+ 	gpadc->dev = dev;
+ 	gpadc->pdata = pdata;
++	gpadc->irq_mask = TWL6030_GPADC_RT_SW1_EOC_MASK;
+ 
+ 	platform_set_drvdata(pdev, indio_dev);
+ 	mutex_init(&gpadc->lock);
+@@ -921,12 +926,16 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = twl6030_gpadc_enable_irq(TWL6030_GPADC_RT_SW1_EOC_MASK);
++	ret = twl6030_gpadc_enable_irq(gpadc->irq_mask);
+ 	if (ret < 0) {
+ 		dev_err(dev, "failed to enable GPADC interrupt\n");
+ 		return ret;
+ 	}
+ 
++	ret = devm_add_action_or_reset(dev, twl6030_gpadc_disable_irq, gpadc);
++	if (ret)
++		return ret;
++
  	ret = twl_i2c_write_u8(TWL6030_MODULE_ID1, TWL6030_GPADCS,
  					TWL6030_REG_TOGGLE1);
--	if (ret < 0) {
--		dev_err(dev, "failed to enable GPADC module\n");
-+	if (ret < 0)
- 		return ret;
--	}
+ 	if (ret < 0) {
+@@ -967,7 +976,6 @@ static void twl6030_gpadc_remove(struct platform_device *pdev)
+ {
+ 	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
  
- 	ret = twl_i2c_write_u8(TWL_MODULE_USB, VBUS_MEAS, USB_VBUS_CTRL_SET);
--	if (ret < 0) {
--		dev_err(dev, "failed to wire up inputs\n");
-+	if (ret < 0)
- 		return ret;
--	}
+-	twl6030_gpadc_disable_irq(TWL6030_GPADC_RT_SW1_EOC_MASK);
+ 	iio_device_unregister(indio_dev);
+ }
  
- 	ret = twl_i2c_write_u8(TWL_MODULE_USB, ID_MEAS, USB_ID_CTRL_SET);
--	if (ret < 0) {
--		dev_err(dev, "failed to wire up inputs\n");
-+	if (ret < 0)
- 		return ret;
--	}
- 
- 	ret = twl_i2c_write_u8(TWL6030_MODULE_ID0,
- 				VBAT_MEAS | BB_MEAS | VAC_MEAS,
- 				TWL6030_MISC1);
--	if (ret < 0) {
--		dev_err(dev, "failed to wire up inputs\n");
-+	if (ret < 0)
- 		return ret;
--	}
- 
- 	indio_dev->name = DRIVER_NAME;
- 	indio_dev->info = &twl6030_gpadc_iio_info;
 -- 
 2.25.1
 
