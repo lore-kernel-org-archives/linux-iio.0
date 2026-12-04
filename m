@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357422;
-	b=ugimVuC6F6rTMuxu8t/OUOimLkB+4qSTheGihOQOmH/eDDWm9YOZnSkPoV/Eq9uM5Stk
-	 l2HEgITl35qPW/rPwC6JUH8iW6pImzD3wxWmzf0rrFjk6sMHicP/AfGqhsdtBnEtfu7KK
-	 ynu5TDHFOTYJ31QWLkXLvgPB4VRTnuyKQQ515utLk9vh3rTyX8y5guaWMjgdXANgRnetn
-	 KIAOZc5I4zu1C9sICRjjDAHjlXR1r7WoPxrAQBLc7+QnukokmebCRL7trlT7R0p2B0k6w
-	 3tNOYfAT8gpDMvjddd4KmtdRR4jZymbji5mM2KQbzIUk99J89d32iLn0g5xCpcfCYXQ==
+	t=1796363547;
+	b=eq/Cf7l6AmQaixn3J4xQ8sQjmJG9tp64rZ8aJ84c4aVyegCaMqUHo2+Ae00WQpWmmfre
+	 HjoTC6Js9wbdLXDmo+fZRJPCmuBYFMq7VIB3xmJazNZAHlunYwbNCnyOdDfMdQOAMdQc7
+	 fi3X6rMdEHwLf9H+NoEaCDtCN6IZWIX7nUxMOUMQdM8LrT3THfXOq9BpNJJ3nz23/yt4v
+	 /KsI/Iba8ZDNmnDk4K/pC0s7PzfTWdpJ+WkIBU2nWnAsQxwqa+/GDkOStp7bTmQtDznUG
+	 i5CPbNDgpUuzs0RUK+wKT1e3ZXq5mcVELw2zwm/omR1bV893l85m143ze1YfUpjzvZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357422;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=MH9Y7z6DS8T6fSQ0BjGP8iI2PRNcuae3F0yyGwU2lNI=;
-	b=hF1bW8wxlgM6qzHhP3rThnJYijUYM5+KRIo+NS9MDCQhwDByd4rv7tSUAc2keU25vUuV
-	 vm9WYZixwef22xq5ygvEdIE5VcQUzYHH1MQeGhSWhuMFgkMvHb97JAAb0QLMqHjVEFukp
-	 WLwKDNaUzASaMojVe1FPFD2gpGPLFRII+pQTsyzDbcax3KYPcnjNBbBDmyAxQn0D92tAN
-	 DMbX+lpNG4AJWkBxIdYGg9ZfoTi8Lfip+4VTnugVyOrNSsBD9eiotDd/Vo46nrvINT1nP
-	 jC3wjpeDjA1J16ImqrVlSt5dVLNWjP0LgfFX9HEoXC3nrmJV/5lvyWBYlZyltCpO0qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3NY+mUktI2CFMFV+M1VPOT4Pb3KyGcxUxP8Hj79Om+8=;
+	b=x2PtlTPc8Z4XsdkhuGu//AlFfJvZrJowHxTGH1gJWTXIKjB1eWBsDa/+mSCcgqMPzphA
+	 R3+oZqRzfKm59WAiGFVeUwxka+xIwan7fhYzE49rv0LxHExAAYLNbWXCLxzeMb4WHy5so
+	 JgkrRzNOoR7wBArlp+jd2rGB+ZqApW5O7QgTY/dolDaZNGikAWVyl1bSVPzeFddKl+ck7
+	 DcMN1SduuW7Irf7Ztk/BNhSz5By+JzXUdNcl93/puwPHl6NnVXs1EP3ixh2W0Btg/tYjD
+	 Lo3nWyjORSAEzzqqbA25wOh4ydTUx0KvqGmtTsN85AdE8uyG28QbtQMD/iRLQgISH/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ti1pqNDK;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=t3pMw5Wt;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4KjIg9l;
+	arc=none smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0823606A32F;
-	Fri,  4 Dec 2026 04:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0823606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AF3606A32D
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 05:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18AF3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ti1pqNDK;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=t3pMw5Wt
-Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40itNq1192257;
-	Thu, 3 Dec 2026 23:10:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=MH9Y7z6DS8T6fSQ0BjGP8iI2PRNcuae3F0yyGwU2lNI=; b=ti1pqND
-	KFZsO2scz5cTIH7z1Wq1JQIL07gzDS7oDopEuAg32VlUxGlVqmoUNmYlCjwPjF10
-	rNQ49Jai5ZeMCp5cXv7i/uZENHPMH6LeQW8qAcjdXdRAxZrswDBrdfxY+CFym7YZ
-	jw88rzuxgQ6VBQJr7b/Oy5DtR+9ZAIki5HoKo6bap+WAxyxq/3ONXG0EA3eaVYEg
-	XkpRbYojamUDKgzeDyG8Ao0/I90Y9RKELLlfrlCUSKV1tabCxATsIoJrt25atArg
-	DvtYJUffF7CkQe/yYwnxLGlYkqSARYUaSnFsVDoyhlttHp/tpIOGVOTdyticRT/T
-	QuUMfm+qrthtv1Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=MH9Y7
-	z6DS8T6fSQ0BjGP8iI2PRNcuae3F0yyGwU2lNI=; b=t3pMw5WtNkBAIRvzNDtjQ
-	3k26814ImReIFbTf8SH1ilirpr5LRpZ6ZIZ+CJcAVXYpFK12eCqV+AL7TpW48IrI
-	XjKacmgeb5RFgeyhsOJGuV1C2Hp2SREFtODq9zWsaZnxdPOBoD98oISEF4IZ4+Uj
-	2KVOe/ZD+gZD2EQuIwvxU/IUICWqnqyg27Wo7TUuZMEYRzR8vesZKp0WL93+JXpT
-	XYBIOcgPIFe4HZom2IYCFH7cEpJDoIn0CeqgsIRjELOgxL+VD75A776IsUImOgyc
-	F7mU1bUgjbXLdNKBsAqGkRZjx35bnsh7yY5mFDe+2B6aJ9HW98IrbokgvnFEiaO4
-	w==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jbg3kskvg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 23:10:15 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B44AEM0044933
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 23:10:14 -0500
-Received: from ASHBCASHYB5.ad.analog.com (10.64.17.133) by
- ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 23:08:18 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
- ASHBCASHYB5.ad.analog.com (10.64.17.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 23:08:18 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 23:08:18 -0500
-Received: from JGERONI2-L01.ad.analog.com ([10.66.6.191])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B4485C4023394;
-	Thu, 3 Dec 2026 23:08:08 -0500
-From: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-To: <jic23@kernel.org>
-CC: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
-        <krzk+dt@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
-        <Michael.Hennerich@analog.com>, <andy@kernel.org>, <robh@kernel.org>,
-        <conor+dt@kernel.org>, <joshua.crofts1@gmail.com>
-Subject: Re: [PATCH v7 2/2] iio: temperature: add support for Analog Devices MAX30210
-Date: Fri, 4 Dec 2026 12:07:57 +0800
-Message-ID: <20261204040757.1505-1-johnerasmusmari.geronimo@analog.com>
-X-Mailer: git-send-email 2.44.0.windows.1
-In-Reply-To: <20261129011657.7f1a7f9b@jic23-hlaptop>
-References: <20261129011657.7f1a7f9b@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4KjIg9l
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c14f3dab0cso313429e87.1
+        for <linux-iio@vger.kernel.org>; Thu, 03 Dec 2026 21:52:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796363545; x=1796968345; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3NY+mUktI2CFMFV+M1VPOT4Pb3KyGcxUxP8Hj79Om+8=;
+        b=n4KjIg9l9bEbE0TJFcDoVvq4IYyVvyOBjw+GpD/REzYuBf37kpVl/7sXj/YSj+09p8
+         PjTT7RZvkiItNI/Unfj0hkpVfAOudw3TbvoOdrK+jQ7B/jHVXKVwkEI+/XqGkpzJScw6
+         cBRa7V1/bD6mTbeUy2sgnNJgZXLNKAnMAg4s2hD9B4Mveeq/2VKDRNPfL6yykjxaGQ4a
+         2bSG05C4e76JYkL0nkmvO6GhdnmXnjNPwvMCszV+eEHoCuz3Xys7VuZD1Uh5v7VvfHuF
+         v3LTnoigQPhJFyz3LFFI5wFGUL5azTNlzrZAZlY40BtX/+VgNqDYX4EVvJjM04qqeq2K
+         OWfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796363545; x=1796968345;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3NY+mUktI2CFMFV+M1VPOT4Pb3KyGcxUxP8Hj79Om+8=;
+        b=GEOi/cm/xXe8nuUvsMWrxFAxdNBboVKuAgNGMwzRtDukHqFmzAl/R2yRL0wHqPNnI/
+         LZ3HWoE828MmJD41zkQ2fT5JzwjAdZIgsztrAdqQZITz3oPHKEG6OPnz8d0NpNrPaklD
+         3ANNKLX6w7t/HglL1XcjJGiZ/39leT9JoN2SbV4ku6Sovy4pFWl3o38uFGyfJ/RZF5vm
+         hK1RsHX1Vlsx9eqfbhIGmJi3Fych+No/AfyDFkUOKdYgnLf/+nz2AcP4Y3FGQmlnI/jK
+         iyhoPW995d0RkUKJiPC772v3TAAav1rcGnHFkh6pTTbrJvdKaTHWAJxVBu67023CsYi2
+         U3hw==
+X-Forwarded-Encrypted: i=1; AL+hErHh+tpIYMEqWSCG59R5VwG8lQPImXn35q4elybrAUaCOy2olWgfxVJ/Vy+zyj7UqEmXLlT4OGuSw7Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xgiYZIje2A9XcaaQXBIxNTNwT0FR/oE0naFECCxXYEFhgMXRl
+	ZkHo2OCf6URk0TLuAcTerUGpbmMQsHCIi6TQ6T96lshfGcN96T2tR1yx
+X-Gm-Gg: AZFdTZenm5NCgEZNgzEMi2AHFS6NMmYIjNtcrq9pkkT/ytorNDgMpOe8YCKctUGFnVL
+	r/GmXr/gYlB6JVWfEJRQRig8VfxNtQd0uAYSMq6O3CqlQxdV4EjwiAd3wpBZh06dcv/36TwNrY3
+	km7G7OAyhXcorP3pTf9aiWbi5EcNbdD304gSHGNJBgK/kWgNmq0sHC45eq/pfI8AsBDYcPeJnYK
+	poDO/2LgeXslWzK/xBJxa7sTA4GfzLfmTKCcuoDOqVJyiWBMqNOHbkazhPaYgO6IlwY0Tt70xzD
+	uzvk/IihFMNt9L1KkFMc0qjoUy4xaLkj+Ff2gmh5T7AVpf8Z9ke7WlvtwHtHJDAMlJF74MEsvyu
+	TsmTrU4Dnt18MjOcp5jnD6q4Yd7z799MrfVPiPS5R6zdV1h6onnFonpWs+b2nb/A8GO9M7oddO0
+	fFdC+aFe2kfXberHkxlE6zti/ab9Ws3GNwqx4M2jeH08EsFHxXCbzVaeIDHn/C8moO/O1+Cl7dJ
+	BXFyBpj/fPCtW+nf5ochIIzAyD2Tcfx0gos3daUw34Z/WeDW157IofbE0R91NPKQ1kyHIQJ7qcq
+	FGBE1oDMRi/cU+t76oVgsZbJDUGXZZO6QoLR8WcJSlkZdgXnq1ZEEFdyRuMjcfiXnLi9UDMQFts
+	ktMVJag1t
+X-Received: by 2002:a05:6512:a86:b0:5c3:5bd9:4b8a with SMTP id 2adb3069b0e04-5c3861a9f2amr187830e87.39.1796363545088;
+        Thu, 03 Dec 2026 21:52:25 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00378ebc6sm4119511fa.14.2026.12.03.21.52.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 21:52:23 -0800 (PST)
+Message-ID: <25fbd4d2-1629-4eee-b398-5122bb3ac08a@gmail.com>
+Date: Fri, 4 Dec 2026 07:52:21 +0200
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -105,73 +93,111 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: Sbhe_PVWuDPUZFg1gaWVZqdC-rjyyGct
-X-Authority-Analysis: v=2.4 cv=bpzZl0ai c=1 sm=1 tr=0 ts=6b123d27 cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=uXIjobp8t2wMuQ0fPvqm:22 a=c92rfblmAAAA:8 a=gAnH3GRIAAAA:8 a=VwQbUJbxAAAA:8
- a=4QwvyLuxlwPsNoNGc_gA:9 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: Sbhe_PVWuDPUZFg1gaWVZqdC-rjyyGct
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfX9GkRiQJc5ne2
- IYho2Tx/hVYYgm2OMgtv41dGrrKLU2Rd6Dl4coN6sETR3QGF0JrPXpQn3Qo8efx/+0CrY3kDLQ3
- 5CaFiPAQpNxWeqB0wesoFcbcB6DG057d2eM9frZ2IaH+cRLfu6QVGnTbyZftaSud0wSQRPeA01J
- lF9EOWdecaMMOOpIf8jeJhPJjhhOfjyvpASsQv5jClD/983lxGzBX/hfm7b6hzLio5lPDLhkErV
- mEeiUpJ+xRPnUVOzSw86n99xavF22Fu3pzwmm1Mqo4L0oM0xtbv6DOt6aKPvDDkq42jyO5UerlV
- GPTtVktw4WKr3NT/i2X3jp0dnz9JsKDaxDbCaWRs9kQ8pOw/+DAtZ/iRaqDW5KYqMcbk/PZ7y5F
- ptfwQCULmKpfS50tsWs+uHGN5a8QPPVmbElaL/ORkRnaiR4TStbXy/5nE/7GGJ8y8Jtk0G6QZJS
- YHS0klFboRvRCpO/Y5g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfXwLNlILsxTCz/
- XwPgHa2AvkuNqR/jf0/1K2mcCDbAwQYuwCtoqZyzF/Mfk+JstZMfYlvCVE3zcELclG/uKuyxSB3
- +7BNoQoRImSoRxjEBQsuPDLuiXzrE/4Nv0S5V0u7y7fe5yj/72Ck
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0
- impostorscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040016
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+To: Conor Dooley <conor@kernel.org>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+ Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+ <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+ <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+ <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
+ <20261203-nephew-sliceable-d4971671b194@spud>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261203-nephew-sliceable-d4971671b194@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 29 Nov 2026 01:16:57 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On 03/12/2026 18:36, Conor Dooley wrote:
+> On Thu, Dec 03, 2026 at 02:10:12PM +0200, Matti Vaittinen wrote:
+>> On 03/12/2026 10:35, Conor Dooley wrote:
+>>> On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
+>>>> On 02/12/2026 20:05, Conor Dooley wrote:
+>>>>> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+>>>>>> From: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>>>
+>>>>>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
+>>>>>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
+>>>>>> DAC and BD7971x having 10-bit DAC.
+>>>>>
+>>>>>    From the driver there's more differences than this, and that's what
+>>>>> justifies the devices not being comatible with one another.
+>>>>
+>>>> Thanks for the review (once again) Conor!
+>>>>
+>>>> I think the compatibility breaking changes are actually resulting from the
+>>>> DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
+>>>> SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command was
+>>>> placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit DAC
+>>>> word we have on BD7971x family, required SPI protocol to be changed.
+>>>> Furthermore, the size of the DAC-word needs any ways to be visible to the
+>>>> users so they can use the full range. Hence, the DAC-word change from 8-bit
+>>>> to 10-bit really broke the compatibility.
+>>>>
+>>>> But yes, from the driver side the changes look following: The SPI command
+>>>> was moved to the first 4 bits of the transfer, DAC word was increased to
+>>>> 10-bits and it was also moved 2 bits left, while remaining last 2 bits are
+>>>> now required to be zero.
+>>>>
+>>>> I can mention above to clarify things if you feel it is important, but this
+>>>> really was required (well, DAC word shifting and zeroing the last 2 bits was
+>>>> not) because the DAC size changed. Hence, from hardware description point of
+>>>> view, the DAC change was the big thing.
+>>>
+>>> I believe you that the lack of fallbacks is a requirement, don't worry
+>>> about that. I think we've crossed wires though - the 8/10-bit thing is
+>>> already explained and it wasn't that I was looking for a note on. It's
+>>> the lack of compatibility between all of the new devices that you're
+>>> adding in this patch I was talking about.
+>>> I presume the answer is going to be channel count/capability related.
+>>
+>> Hmm.. After re-reading the patch, the patch itself has this information:
+>>
+>> ...
+>>
+>>>>>>     description: |
+>>>>>> -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
+>>>>>> -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
+>>>>>> -  Datasheets for BD79702 and BD79703 can be found from
+>>>>>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+>>>>>> -  and for the BD79700 and the BD79701 from
+>>>>>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+>>>>>> +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
+>>>>>> +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797x3
+>>>>>> +  has 6 channels.
+>> You would like this to be explicitly stated said in the commit message too?
+> 
+> Yes, I would like it spelt out. Often channel differences don't produce
+> incompatibility because it's taken care of by channel@### subnodes. In
+> this patch, the diff doesn't cover the whole binding so I can't tell by
+> looking at this that this is the incompatibility.
 
-> Sashiko has a bit of feedback. If it is wrong then just reply here
-> to say why.  I didn't try to figure out if it is or not.
-> https://sashiko.dev/#/patchset/20261125025425.1176-1-johnerasmusmari.geronimo%40analog.com
+Ok.
 
-Hi Jonathan,
+> Notes about the sources of incompatibility is one of my person crusades,
+> because checking that wastes a lot of time on trivial patches, that
+> could otherwise be entirely reviewed from my mailer without checking the
+> other patches in the series mid-reply.
 
-Thanks for the review. Sashiko is right, I could reproduce it on the
-hardware: STATUS latches a flag whether or not its source is enabled in
-INT_EN, and a stale A_FULL even survives the FIFO flush.
+Thanks for explaining the background! I never thought this from this 
+point of view :) I see the importance now!
 
-It is a bit milder than the report says. Unmasking a source does not
-raise an interrupt by itself, the stale flag is serviced together with
-the next real interrupt. So the worst cases are one spurious threshold
-event right after arming an event, or one FIFO read of a full
-watermark from a nearly empty FIFO, which logs "Invalid data" and skips
-the invalid samples. Nothing is corrupted or lost.
+Yours,
+	-- Matti
 
-The fix is ready and tested on the board: read STATUS under the lock
-before a source is enabled, so stale flags are dropped and a pending
-flag of an enabled source is still pushed. It is a small functional
-change, so I would not respin the series only for it. If you are happy
-to apply v7 I will send it as a follow-up patch, and if anything else
-needs a respin it goes into v8.
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
-> The only thing I noted isn't a reason for a new spin, so just
-> look at that if the sashiko comments mean we need v8 (or some
-> other feedback comes in).
->
-> > +	scoped_guard(mutex, &st->lock)
-> > +		err = max30210_autoconv_put(st);
->
-> If you are rolling again for any reason, perhaps just use a guard() here.
-
-Will do, together with the above.
-
-Thanks,
-John Erasmus
+~~ When things go utterly wrong vim users can always type :help! ~~
