@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401714;
-	b=nK0778nNWXbtHaK5vxFcOMP4ytxuE7jUzOufJX5Lcp4yhUGnd5VPYxP0a+A0CHWCUe/j
-	 rhJmTtH8DVez2DMcRSUZYLC+IbXsACqFVaEQzkW4P61zbask5ApHwNly37icObDa5aP5x
-	 iCTxa1JjNQ3fxxZAw2Aa0sU71AhXaWMgFtS6Eh+dP6dPL4M3osYyY9VI+1RGWaI3T7AB3
-	 cKMmczuD+7Ls4C0i9vUTf7kV8DmlAQYKkwJ3SeYQNcRpPCN7Y97uCbhszsFHzuiGksmOe
-	 mkGM0RmSE5K4ML+YFX9hSJpKefW1BHDsT6y1SJzIyzmDeX/Gf6Hh9hCwD8q0nD0zOTQ==
+	t=1796401720;
+	b=BqbnKT7K6J9jWhYlyyuXKznL+cFfS2ltngalLCdbzI7MrnM8CUmr1OXsBEtXWx5TYL8u
+	 z/XjcGSnsrkzKdGLEDFkPM6hi/KiXMrrb1vIyB2RZZQ2dxQkhBm4+7n/UDdFZDWI+rKQ2
+	 t0Ex5RDIiQql4UHC/7EhTHFlBUh1e/SAlbxtkcKJftXxm9yc8xVVEBNxEh4jThQ4cgu0r
+	 i+CjAJmN6xJpBkzBCru2AovEp24WCyCevCrvVq+om7vERcxYz/Pd1GvoBUZBvhYGxibr4
+	 61avJYPqEEPsI4tdWKw74PahWEBr4x5wsjoEkcdUzsG2d+Z7eYM44SnoFykZ4ABDTWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401720;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Up0BjY3tuOCx7btM8Io08fYSfHpqQMxd73o//OmfIs=;
-	b=chcl+43fSSdSS3HRU8CrMETeDVGGRQIGRA5QGFY0hzGJoK1VU7ktuW9nauphnPeqzUsm
-	 Z6XmzI0j2z0W1JA4xjhBIp1wUxPbVwbl0owufYaJUU7+hy6NxtoUvrW26VCdaNd76q8fn
-	 34SuZ4WXko9Vkq18grnvFRLmwAIwrvjK819Ct2/DnzCJsrUTQsWpe8vBnJcxwA5aHiLvx
-	 vS/+R1jRlXvvLVh+pm6ytbNQE9PkQ92v7EiPaPS8fgkJ2zIpfP0ppUP5nltccqJGEoKbz
-	 rUVJwfGfHacRfntpnt8kfxAVzfy2cGJLDdtKiebjutsWfQit2WmWUvqgURDnklLb7mA==
+	bh=aL/DeVyNTKMw0c3iy5WyIV2d6JenqKjhWbymn+bFfHI=;
+	b=O+LSzLBjBkAbMbkT+FFA0ov8YflVnQTebm4iwknHSoEYg/bPJbG/Cnzz/RRM+96c1D/2
+	 3QqkYAX12/K5eVRAkTD4bUly744wue57eW6VaKP5Ua/ULFQ9taYwcpM/sMtc+EFru3IOS
+	 zoxPizNIda5FsakqaboD2FnGidxGskHzacSzHIy84kaqg+BI82QUv/Gf7EKL8aVi6Pk3U
+	 udf4QDGBgGpw0JfT9xL09dKunzbYI4KZRBiUfoYMK2zTr3dqJW3UnFCGHaZtF+1HYT4jU
+	 VT1V498IqBXu6VfiqiPlYLDt1ykPKI6bY+xRWR39a+rX0OWws2L2C3eJrIKGkV5xwiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=refOUZ+3;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L/JWd/BX";
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B5B606A33A
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B5B606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC94E606A68E
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 16:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC94E606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=refOUZ+3
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386ab9ab619so1823606eec.1
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 08:28:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L/JWd/BX
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so74444eec.0
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 08:28:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401714; x=1797006514; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796401719; x=1797006519; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9Up0BjY3tuOCx7btM8Io08fYSfHpqQMxd73o//OmfIs=;
-        b=refOUZ+3ERSw54j6zhCQbiyBB7gNjB3pE/aeUyU33yFXdoVepLV0xZZxq8INSv9ENP
-         uGdXK+/KteoYrvXnJjMKy7DZNPRRRN3AhSMDTfg2QaUCMgSdLtKvX4t1abpax5OeSbwt
-         l8bSqZCjGc/bjWoGS/QV/eH0v/pf3dEN1EMq6K0epR+sCQq4t3kev5ALdSXxrysy/eWe
-         Bocoha1ZyoJoEiJSCszVF/9QNiYYrHK6pEWek4oz6ioSVyEtLsTrqGexvkQwbL9+k/hn
-         /OTBL5FLbG/CKmjdsNVzC0qWLjDPXHz1qbZXKL19jq3xUkG8I9ZHEeoRad9/msKAPbGU
-         aw2Q==
+        bh=aL/DeVyNTKMw0c3iy5WyIV2d6JenqKjhWbymn+bFfHI=;
+        b=L/JWd/BX+9HBeJxrMboEQFlI0XeiaaJBw/yRZM7cAZinQg365eM79iQC1yP4+HbX/+
+         38Nc0E427VW7jfLwH3ru6Z+7Nj5315pnTCdGqeOafzIbHPiAM1HAJmAWG4Kb3vvrrAmZ
+         fRXA+zUJv/UMBPSEQRg3loIkFx9507VsofXAkxRkq2KyyyFyLWB9YwYpcSEKCPAOF1vm
+         izfAYWWzYAdec9Y2FZzEZ44HzMUqOQ1rq2bCzUADPj5fX95YiRMgiwfcykvK4OXEU6ba
+         gmDkamRb5Ifto6YjF5u5MXfUOzHLV0+JaVu2mngcCpPh4hDxJZskBa0JN4/N8MSL9urC
+         UXsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401714; x=1797006514;
+        d=1e100.net; s=20260707; t=1796401719; x=1797006519;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Up0BjY3tuOCx7btM8Io08fYSfHpqQMxd73o//OmfIs=;
-        b=xl5Cu+hhqOgeDQr4ti4kM0fXXYf0+lYg55F2zOPPnFknZrv5FlxWeJKqJwarRVlMUY
-         kaubR1pskhd0q4e2ri+34ic/sWK/S1tOHfIa6UlVn3+sVHQUusXe3iTvKrt5/fKb5EDv
-         vzOsMwzu/nYypRTaJXMpecEqZq4/9NcvEFOL3uOvFlBscvTgsQc+qcZNewvk97JUDR2H
-         f0CBqe5id9ariIr0Jqk/OD88PX3zzwEzCqWh4yX5k+Ft+X636uAQm3iLB+7fSkJpXCb0
-         eHsPoJ7oAkbIUtGhphiwJSY7/+tFOOj4/U6gZonbCvpXZeVhD4f4yAkz/kf5ZnHWeQwp
-         31Nw==
-X-Forwarded-Encrypted: i=1; AL+hErFBladiBwZJgyu1qTAyH7n5JvzhojygY7KFsIEVBu6cFjzWJrr5Fmr/nigFdPNxfKf4evya9f6FeQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFO8iq2XFqP5V/nkj1M070Zu02acnpx1eNj09aNleosXVdsC28P
-	OpHBPya7mzTVx2UmBSeiDJnka48OvLSmeTedMt1czCXXGq30KTx6vIRJ
-X-Gm-Gg: AZFdTZf6DvKv4ScngJmSw91qFZyq4OvXQks6b9VVD0DgTppW9RLL3dRc6VoVuD/QvtZ
-	t6AbUJpI5r8yggwzn36farjFNAGnUqo8m5p6IN3M8zgIEuNYqutXqqZeaNO1Hto5MJs+Dy9U4iV
-	+5S0m/ZTmwLhYN19MHVgtg7TZLO4uB3OB8Z76fRSAJEqMDrQzLtvzO6enYaN3P4mlTaoNDHbS8y
-	+qGOEvsG7ru0VesengFgK/nMw3mAxdujZbT6EJ6+qHH0M+PXWPjSUNjB3ooPoiRCaNCPwan1g6J
-	31BWNxndJ4EzGYg2y1fihSuUHArLwguDs/sBdiLcNComCX2xFXCJ5oMiBjpXLwjSAJOdyu3U/ad
-	dK4OmN/Vz+WrQq7aEnzKyvYi+rFlfftjgk3ptmEePhkNZi9MKEI+AqfVdOg1N9YdtPzSWV9zIYk
-	unLUDmasahHqduD6jIKbuwJ+Muisg8xJ5fagsz8a47v+57UbXESizLiKinXwjNZZK27xozpLoNH
-	MEmGMSnpxF/bwBhUA0QBJ1+eds22g5VtBjcMIE9hA9JHeLx8awpPtLFg2AyK1Znnylv+mniMU9R
-	QXawTsS7v24Z0qFXokXseO0fhnrVSUms4CZRZqeQtJFUiURpkOIgJxgg6JHT5HzQi72zV1cemzD
-	ancwlhzih7DAguLx1JW3xEH+JgHu2JHfKSxWb3KMdXKCts8+LEgynuxGBNER2HsX121yhVz1RwY
-	t2Qmfpld0sngvcNiMR5L0b+dLyGSpj6O4A4DBFc1c5uQ==
-X-Received: by 2002:a05:7300:b214:b0:380:f32e:d257 with SMTP id 5a478bee46e88-387520b0e11mr3012914eec.13.1796401713478;
-        Fri, 04 Dec 2026 08:28:33 -0800 (PST)
+        bh=aL/DeVyNTKMw0c3iy5WyIV2d6JenqKjhWbymn+bFfHI=;
+        b=fcftgGIz5gS3lIDbUyXIykgNq9R9tjNgouTni0ajMMcFOG0uMONlVElVkJao3Ol8HW
+         uJ2uD1baDPhhkcSGqr/B8rDReYwPHizPdX5Qo4lobIH/Brz+Q8nYBqhuI82tCtsgaDEI
+         N4Qv9UMUPjNZIVN/e7QlN6ltYm8d+cJ23wT+eqwV8bitQLVTo3fKA8VTyQDHr+91j6vg
+         yhzJvXMD6gj6lH4gTWvqPNeWAPQmx0hhDaAWpGLho0fSqLLyWI3KY7K2MLv4kWRlsA8M
+         vJjQzEDJQYMqQxPi/0vXJ8wKo4ekI1hlq61sk6O45GiFszYQg4JGGlzztcvVjiX+m2Tg
+         7Bsg==
+X-Forwarded-Encrypted: i=1; AL+hErGAhZt2L3hZWyQGJ7mfRGLZ7oWhK5pCzfddia30up3FvZhJjUsqgeGcw0lJI1B1WkD/5FZAhrolfsk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIPjFrdRGjDNHq7QyyNAUioaOnDQijkq+wXLDpqJoWwqx+pcvh
+	ire8UN9KGpg/b/RCtOQYhldstvFeRso5pvHY8jQ2Wm+UJXsXJdBc54Eb
+X-Gm-Gg: AZFdTZd4c8lRwwB9Z/7RHWsswIT30D5zjEvOTA+ZoapfAFqlRFxTJnJbfC+kruHscZq
+	qjzh8hRaHBsH8VRVFsNrPpt3x0twBKejpAGKGBlwHSiMdM05qPA2+wRza0PLkVVFn7Hrda/7Cw/
+	UgC/woTVpdmUmpcob1qZQLhCCTatRLR38zXkcr5mZg+W6YzqClt/eZWYMst0Z9hsYfaHauVC9pL
+	w9kCKLskoU5LjSidYsk6ZWMo5WKD/jH7vOJ3170m/8GM6aUfmEhD3mvDVsARqz4XnpFLXxktyu6
+	Jk60RUGrwZqPn1kC0A+GbjzXrOJEvVFD9lABxCO5ehDD69LDJTkT6GN1BwDbJFHwVwBT1zDV7ox
+	NkaGMtmsfifutEqQmCk4OO4scsbE/8cOicQ4uyDt57+9EOIje/VqWjQZYw+vbGHTkwOztMhmDQc
+	d+KVioDfF9VErj1Df4m7b9V9T2HCksnjzN1yqoA0QCt4ljfBROnyYOfDi0Hr25Wrh3j+9xdCaHx
+	QPZjY5ZHK/Qde1CVOO5A+K92POHDedP1Oy0Xp4N6gCHOemtHgTP0CvN1WKEd3PsHl+fIPsGnC8n
+	CVI+Ps4arPuFMmJprkuRRerbgiYfugZZz8U4gsX5T1CJt1zQuFDxnQ0fMHm9AOXQATBNLvgrkRV
+	mNKQ2gijt8CJn9bSiLidBjC6QBJnybMMX99eTZjIJ+Vb8vH0vE+1QhR9gxF+vW/AyBT+TvWOqCt
+	pvk83t0EcprYzLj8wxHPuRWf0IxFAo1AIO1GhXHEx+eQ==
+X-Received: by 2002:a05:7301:4603:b0:386:b3aa:77f0 with SMTP id 5a478bee46e88-38752130035mr2328033eec.18.1796401718669;
+        Fri, 04 Dec 2026 08:28:38 -0800 (PST)
 Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9815193eec.8.2026.12.04.08.28.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9815193eec.8.2026.12.04.08.28.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:28:33 -0800 (PST)
+        Fri, 04 Dec 2026 08:28:38 -0800 (PST)
 From: Arnav Kapoor <kapoorarnav43@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -90,9 +90,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v3 3/6] iio: proximity: hx9023s: re-enable interrupts on resume for events
-Date: Fri,  4 Dec 2026 21:58:00 +0530
-Message-ID: <20261204162808.923774-4-kapoorarnav43@gmail.com>
+Subject: [PATCH v3 4/6] iio: proximity: hx9023s: reject out-of-range threshold values
+Date: Fri,  4 Dec 2026 21:58:01 +0530
+Message-ID: <20261204162808.923774-5-kapoorarnav43@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204162808.923774-1-kapoorarnav43@gmail.com>
 References: <20261204162808.923774-1-kapoorarnav43@gmail.com>
@@ -107,35 +107,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The chip interrupts are enabled at probe (INTERRUPT_CFG = 0xff in the
-register defaults) and stay enabled while only threshold events are in
-use. hx9023s_suspend() disables them, but hx9023s_resume() re-enables
-them only if the data-ready trigger is enabled. With events enabled and
-no buffer running, the interrupts therefore stay off after the first
-suspend/resume cycle and no proximity event is reported any more, until
-a buffer is started.
+The proximity thresholds are 10-bit register fields in units of 32.
+hx9023s_set_thres_near() and hx9023s_set_thres_far() mask val / 32 with
+GENMASK(9, 0) instead of checking it, so a value out of range is
+silently written as a different threshold: 32768 becomes 0, the most
+sensitive threshold, and -32 becomes 1023 * 32 = 32736, the least
+sensitive one.
 
-Re-enable the interrupts on resume if any event is enabled as well.
+Return -EINVAL for negative values and values above 32767, the largest
+value that still maps to the field. val >= BIT(15) catches both, as
+BIT() is an unsigned long. The low 5 bits are still dropped, since the
+field is in units of 32; add a comment saying so.
 
 Fixes: 60df548277b7 ("iio: proximity: Add driver support for TYHX's HX9023S capacitive proximity sensor")
 Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 ---
- drivers/iio/proximity/hx9023s.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/proximity/hx9023s.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
-index 75873a09e5fe..ad1944bf6f6d 100644
+index ad1944bf6f6d..b534d3c9f10b 100644
 --- a/drivers/iio/proximity/hx9023s.c
 +++ b/drivers/iio/proximity/hx9023s.c
-@@ -1198,7 +1198,7 @@ static int hx9023s_resume(struct device *dev)
- 	struct hx9023s_data *data = iio_priv(dev_get_drvdata(dev));
+@@ -442,10 +442,16 @@ static int hx9023s_get_thres_far(struct hx9023s_data *data, u8 ch, int *val)
  
- 	guard(mutex)(&data->mutex);
--	if (data->trigger_enabled)
-+	if (data->trigger_enabled || data->chan_event)
- 		hx9023s_interrupt_enable(data);
+ static int hx9023s_set_thres_near(struct hx9023s_data *data, u8 ch, int val)
+ {
+-	__le16 val_le16 = cpu_to_le16((val / 32) & GENMASK(9, 0));
+ 	unsigned int reg;
++	__le16 val_le16;
  
- 	return 0;
+-	data->ch_data[ch].thres.near = ((val / 32) & GENMASK(9, 0)) * 32;
++	if (val >= BIT(15))
++		return -EINVAL;
++
++	val_le16 = cpu_to_le16(val / 32);
++
++	/* The field is in units of 32, so the low 5 bits are dropped */
++	data->ch_data[ch].thres.near = val & ~GENMASK(4, 0);
+ 	reg = (ch == 4) ? HX9023S_PROX_HIGH_DIFF_CFG_CH4_0 :
+ 		HX9023S_PROX_HIGH_DIFF_CFG_CH0_0 + (ch * 2);
+ 
+@@ -454,10 +460,16 @@ static int hx9023s_set_thres_near(struct hx9023s_data *data, u8 ch, int val)
+ 
+ static int hx9023s_set_thres_far(struct hx9023s_data *data, u8 ch, int val)
+ {
+-	__le16 val_le16 = cpu_to_le16((val / 32) & GENMASK(9, 0));
+ 	unsigned int reg;
++	__le16 val_le16;
++
++	if (val >= BIT(15))
++		return -EINVAL;
++
++	val_le16 = cpu_to_le16(val / 32);
+ 
+-	data->ch_data[ch].thres.far = ((val / 32) & GENMASK(9, 0)) * 32;
++	/* The field is in units of 32, so the low 5 bits are dropped */
++	data->ch_data[ch].thres.far = val & ~GENMASK(4, 0);
+ 	reg = (ch == 4) ? HX9023S_PROX_LOW_DIFF_CFG_CH4_0 :
+ 		HX9023S_PROX_LOW_DIFF_CFG_CH0_0 + (ch * 2);
+ 
 -- 
 2.53.0
 
