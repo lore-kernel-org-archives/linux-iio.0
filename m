@@ -1,106 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407877;
-	b=05E66Qh08kXxyRoJbOyqtO8mvJowpcg1T+jPVh++K6gFqGxHyj5IcKsEgPvUzlYst9Mg
-	 /kE6b1FoIki23bUyI32783uwae0OkKe4D/P8fHlsNRAE5MxxQgT5L6QZyw8TRaROj0hcX
-	 ZzPC/cCtJlAz+R8IyZ20DG61uRLRIzqHtI/3+xKbpEzDkqPdFZSJy6Luptr7ldp9qTFmL
-	 I1Ae56f+dwce0U9gQtIaCpU1//LkyjRJtrmdOqAwZDd6qhr3h87V6ZZNYQcSK1IAiN2to
-	 enGUz17stB9Xt/kIP+3QSOgdVuTsJZqMFeroGtZ7tjcR6sOFE1PcBsUgkOH5PmttQtw==
+	t=1796409281;
+	b=UvNwQpZK9Y1yOLLtr40GAincjLt2kbKA3hJGl4LDAwtgYczOXzCAcDPjDGv1Ngbo0hbq
+	 iKEQxyYjlj5wMis8n+lBS35K0qvxZYdMFcj/YfTA3mIf/wIluU66LTJyrdWPP6BVOvC4p
+	 zSxOpCPPRHdKfimgT9F7MIlVo3hFL/XC3ckSgPXOOeF5ntQ0+NYsqIuELxZajhb92gK2n
+	 z9ryGMf5ypwhUWr7hsJa37Ng/dI29VsBI0CyfDd77qG3+G+Fuz3W55VeFqmiry/XySavj
+	 6rlsulJ5pSzpgBMoUnoeTZ0uKI3WyJ4OQ/cUbsQ459MlPSmLjzPmN1sVfPaxSUIjXTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JJVI4i0dNSiCtJZg+xWa51aqKC0AkBko9RbQqw87yAk=;
-	b=Rn0xfGThXQU3EI3gKMG8D36KAmkuxNovjL5zzk1M3aV7phojmTFJIw8F+dHTOqsnmDbC
-	 t5mC2Q76408LhLwuHG+7U8/1yXZ/yoj9pxc1x4HuDaT1TjX3AY6x5nTLohVrG2nTa4fBX
-	 w1dqyC8HMAqXiqnAJM/28WBkwmThKP1fH4qzfY/FZkzomOQgRKegv7e1A5zXOHHqfCI/L
-	 BCPTkQ1O0ikiAGBuULaAbi1OBIibhkMeqJ5036KmPHjreFITe7SC5f6LOxvzzGtMv/daF
-	 aU4xw8155ZTO7SnqpLW0aYyNNhgQhhcco+V4AJX1N0eSb4R5/j8SPM3gPcFOLSwKIcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409281;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
+	b=KsrTUd5QIZcquZIIR/H0ar9P2rnSUKPfJe3xsO4f8s7q3Q/R+34i2++FZ2Qp3olcxn3O
+	 1hJOxPm7isizW8Eyxiz1s7crwOQxhcP6DMbN5zAoTrgOyAyJyCo7sk1Ruf39Z8H1UVtAU
+	 DbQHEK14euu5ibwAjZVl+mME/lVyZlpDalLaDjOnE1tpVdV3s3oFHa/+SQnwH4kEx/t7R
+	 4C28DKed3q2H1oGceASvAzu+n1eMJl6HyhMzw1AzSa/AiQHV01wfFQzBArZWz/DWsM8cU
+	 VpLu9+PWNPfnRhj70RdriqC4DcHj/YBFzj6RjG/7dgXd4tCnDtsCfldoJRoNJIQXoKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ST0RR45P;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
+	arc=none smtp.remote-ip=91.218.175.190
+Received: from mta0.migadu.com (out-190.mta0.migadu.com [91.218.175.190])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40FD606A68B
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 18:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40FD606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353FE606A33C
+	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 18:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353FE606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ST0RR45P
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so1108398e87.1
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 10:11:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796407875; x=1797012675; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JJVI4i0dNSiCtJZg+xWa51aqKC0AkBko9RbQqw87yAk=;
-        b=ST0RR45PbqEThVJN1zt3vFx3KJSy/CvfmTbVB25qvRkOXA/oP4V5krxvzoXpJiYooL
-         J4zNuJPUbYQIVD931ZCPmy4OADy6+lpSaUQfCTEDW1w6GhjZuGN2jphB7M/v9h5LHmec
-         enMPJN0k2C/vG4yFI7CTOaeT32nSxzx+F1uSJhQMDSUfi/AS+bKuotqZJmcpTWde+Y9L
-         dTH2CtMWgOXKRyz/mknLpqq0quKGllQdjxxvsk4fBLI0CACazRzhlbiumXzP4mmHPx3V
-         uPHtj9Yz2b1xscx0i49GwAuzyKwOMKVZRRw+3kiQghsLaUhVGAqkBIwx9PXz/26rLi2X
-         THWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407875; x=1797012675;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JJVI4i0dNSiCtJZg+xWa51aqKC0AkBko9RbQqw87yAk=;
-        b=sdQmmzBZEqWXqK1XEaa5Apa+zIotvg/MPJjOglkIg4Yrf5jmVRHSGcIe2gmPaMsOx5
-         vwAqZsyAcavJSxzvLaFRirh+5iAo6w057YniMZtpXTvZKJny3Ydu8ASfPKv4teOaG+Uc
-         WgotqGWSQLj5TOpYUKGcom5M1ajgopr4oyq1r+xXdttudG0kKqdfKP/duyjCdPDkTj38
-         gqYZyH9e0NNPRCxpwi0TwzdgS0Kib4dyMgiFTB1SsegkIje4qqIFVVA7vpVK4AIruV8F
-         r7kD82SBUrnyTIqKDBF0f+3fmvIZbfXKTgPwnq0iz0zJ+rGN4c1FdTm6ZWdRF0cgueSV
-         k2lA==
-X-Forwarded-Encrypted: i=1; AL+hErGcZxQX04wmZathmo232KGoyinNT0WAoGkKBEh5XSw4YgQEe+5MmQYwCOH9OhZzDdWVjIwbBcMRx1w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WHukgxJOSrCag8GwvoB7cR0LDglkxSX2TsNoZu8JkoKILASQv
-	fpdfz7muGo4amoo+aSSESxrnh7hfm6PtQA11zRmiXNetxdmWj/Kk6hfc
-X-Gm-Gg: AZFdTZdvLRqwLx16r4GzvqviAqRCHnMryKtNEtmnnTKLO5NbF8cDOXp8eRwBMkm1Clm
-	gv4OeqQfrdBqkTqt74AcclF9ONEEG5rn/1mGCKTPzIKsBwYkbYOiSL2MgUunWljHEdIvT40Iapv
-	tK6dDWqvYcOF6ouSXEPDK3i+esagcGujCLVEjHEKbIDbFsBfdi5cD55FQxKAZ+7/7j0qvYlStsx
-	33azRMQxe8k68xd83fBUo2qUXH69S8KZG2SWSdK9o7sw5KPYFN0x2ILMTod2DzZIhSWDydL2M57
-	zsNAPs6lS0mxItcbUUIH5f7ExlHUxtSMLC5Gb5+q+oWkuU91/3rr4LScrqXniJSSPP3dGym97jL
-	v4fKgaQ3RZiA9QCdEFtRj9gDGnnMSFedSrlJiBDYiXZcb4Acw9Tjrn8YL0TmrAurxTLq8U7v/t8
-	TT95WNIulSNoCqKbgXiMOBSRlWw9nB3xUTDq4F7Q7ndUnGyC/Ms34Ml14GRLcyhwv6nZR34xlkX
-	SB4YtrImiiH5LDgoMF3BA4PB9dl1K9lWd+a+9hpXgQRdGJ7RvzoztqL19j3E04pOrVpoBs9Nsfx
-	3DoYI03hu3UQr6z794Qi5ScMqNBkbe1BDJ+qA/DS+FuCjl4O5gvqNOjIS9ZQbCGcASR9FUybhr/
-	kOj7LnJ6HDk1naKc05y1SFxnhAo7ZnKObOtjJIWrA
-X-Received: by 2002:a05:6512:2308:b0:5bf:dc0f:4d72 with SMTP id 2adb3069b0e04-5c38616e503mr775008e87.16.1796407875038;
-        Fri, 04 Dec 2026 10:11:15 -0800 (PST)
-Received: from yantra.. (91-159-24-23.elisa-laajakaista.fi. [91.159.24.23])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa37a3sm790311e87.67.2026.12.04.10.11.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:11:14 -0800 (PST)
-From: Rupesh Majhi <zoone.rupert@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Eddie James <eajames@linux.ibm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Lucas Stankus <lucas.p.stankus@gmail.com>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Petre Rodan <petre.rodan@subdimension.ro>
-Cc: linux@analog.com,
-	linux-iio@vger.kernel.org,
-	Rupesh Majhi <zoone.rupert@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: [PATCH v3 6/6] iio: pressure: dps310: add debugfs register access
-Date: Fri,  4 Dec 2026 20:11:05 +0200
-Message-ID: <20261204181105.150419-7-zoone.rupert@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204181105.150419-1-zoone.rupert@gmail.com>
-References: <20261204181105.150419-1-zoone.rupert@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409279; v=1; x=1797014079;
+ b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
+ qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
+ /dyF6F1OpHZvx0imJRSgla6Q=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
+	Fri, 04 Dec 2026 18:34:38 +0000
+X-Mizu-Trace-ID: c73395f64fd49c80
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
+Date: Sat, 5 Dec 2026 00:04:21 +0530
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -110,36 +58,95 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+ <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Expose the registers through direct_reg_access with the core regmap
-helper, so the configuration and status registers can be looked at
-through the driver's regmap instead of around it on the bus.
 
-The access is not serialised with the driver beyond the regmap lock.
-Reading INT_STS or a result register clears what the driver waits for,
-as it would on the bus.
 
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Rupesh Majhi <zoone.rupert@gmail.com>
----
- drivers/iio/pressure/dps310.c | 1 +
- 1 file changed, 1 insertion(+)
+On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+>> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> 
+> ...
+> 
+>>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+>>>> +	{"APP0001", 0},
+>>>> +	{}
+>>>> +};
+>>>
+>>> Where have you been last half a year?
+>>
+>> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
+> 
+> Oh, sorry for that. Do you have any internal mailing list to discuss patches
+> before sending, or is it just this mailing list for the fully open discussion?
 
-diff --git a/drivers/iio/pressure/dps310.c b/drivers/iio/pressure/dps310.c
-index 74d4111b5e29..ae132c188c9c 100644
---- a/drivers/iio/pressure/dps310.c
-+++ b/drivers/iio/pressure/dps310.c
-@@ -1557,6 +1557,7 @@ static const struct iio_info dps310_info = {
- 	.write_raw = dps310_write_raw,
- 	.hwfifo_set_watermark = dps310_hwfifo_set_watermark,
- 	.hwfifo_flush_to_buffer = dps310_hwfifo_flush,
-+	.debugfs_reg_access = iio_access_debugfs_regmap_reg,
- };
- 
- static int dps310_probe(struct i2c_client *client)
--- 
-2.43.0
+There has been an internal discussion. Infact an RFC was also sent for this series.
+> 
+>> Can the maintainers be friendly and point out code errors rather than the
+>> RTFM thing for LKML as well? Or atleast point out some examples rather than
+>> just ranting.
+> 
+> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+> As well as common style. I highly recommend to check with Git history
+> for each of the subsystem and check the last contributions. AI actually
+> may be helpful with collecting and summarising such an info.
+> 
+> The above should be
+> 
+> static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> 	{ .id = "APP0001" },
+> 	{ }
+> };
 
+Thank you very much for this. I appreciate it.
+> 
+> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+> especially when people do not read anything.
+
+I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
