@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377166;
-	b=x0t8b0lorNEeAfRcw/zmfqCqFuZdyaQh+jyn7Sd1xeb7GUHTdbBKbeVD6dQCJSsG/8dE
-	 pBifrQ22cul7dg/uPL9GrazTV02eg2D4ID5tvKTLCKphrFnZ5x7/Fkgr8xuZVNBZJW6vd
-	 VFJx1wvR6+OtbKJN0q5VI9VJPwdCxAE3/pmxRZuSNSmmB0FFOattcJBE1d+3dCJMMS6nL
-	 +qLfz66gWFM0v3kO+XlkOViuI0843L4qbEYfrctF6sTDBCITTgQTfAKlY6ODJqMBOnVkA
-	 didWyxi+9ZObeyL1raOKg9SvTzhwuC0baoWOHFhHpSrm1Sfi8UnT1vRKl7EezQKpzZw==
+	t=1796377251;
+	b=WR5DV4DoIXdYG4Vwmlbtr7QrdcoALabPToLAy0S7Vdj4ygoMlnnpDBYlGYiOnQIE1ytk
+	 N2o3EU+TO9w5qLz4YyOORujv0JqQc2MFZlre0uwkE28EHvO/f8g22Sg9puslACLP6A6CB
+	 in5qvZDcTY40sXR6T8hK4rQow5KvYFUpnxRytj7A69W1mGsbn0lghCwODsmcCIAh3D+GW
+	 /zbOMI892KTdhPH9vLXXT23E30PbIMME7oTKXZQ7wrYrM2Jbqgo0xgC91hx43WesUV8gd
+	 yOQgpHvx625pnbHKkONp1MYZE9TcK601rKSsiHa8TygjG4Q7hjylSK8zDeXL4RRAIqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377251;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=4xr/VAF8J/mSL/ae1xVauCVJtbo6299AgYGgA83OCoE=;
-	b=3mow8tLt+sPIhnCj3TFGHR65RaotUY6NUC4YaCwnsVLOxKrGbdVF4GJDs0OkcI9x5pRW
-	 /O5TP0k2rZwUpW9zYM8qNh32Ke+SgmUTJMf/P84cK8Mdjw6knG6AUBtsKoqSO9OEZyp0+
-	 mppS0GXXkceLiEviC0jZlTLLURU3YwRTlG2CEXWF5DxWoeP2SyZvmpOFU7TqlXzOeLIPe
-	 NmvI6cpQsVY+cPiugqCfGaAWvIYQMqiyZU62VDZRhra5aqoyVVMhS+UZIWvLHu95Iwo55
-	 6i5sQtj+1QATQxUf/Sduz7vat3cMTy+kw4FZdSaEH/rcg8q27qOP0IzUNQNJ4Hk05dA==
+	bh=Id/aVoj5luts2jYOmByfLcxP+UU354PfhNzwaRigAWQ=;
+	b=HfxuEbPkeHK0G8R5jzx2IL8/rZSSesWZD2loLIhRPIQWH4AF0/9tPod62wUL5ciC8eAN
+	 CfTyPldjxaIoc9QnVld6XdEPnq0Z3cK5AqrU7K1WdSdfhp7J4Fg6HqrKuL+rbOKuLDMIl
+	 TsH1ba5EkHGCJXUTJ3Qx+DrXoxVHg4lnEqPJ/XU9l/ryTce576tIAptTkEuK7k/x/5zCV
+	 siiF1007XlsKItVkwy0/wC3cfCTqjFhH1wRvHxHMxR4P8OXUG7nwEEVuHnbW6tVjurKbo
+	 WGQmo+v92cCvPBJlTTJogfrbNQUJ/vQ62FWw3jJfAfxKPc8KZ3ZpkhlGIwkf8TZRqpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OtvcyOkh;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oHQqK2zr;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF484606A322;
-	Fri,  4 Dec 2026 09:39:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF484606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54D8606A322;
+	Fri,  4 Dec 2026 09:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E54D8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OtvcyOkh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oHQqK2zr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796377166; x=1827913166;
+  t=1796377251; x=1827913251;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=4xr/VAF8J/mSL/ae1xVauCVJtbo6299AgYGgA83OCoE=;
-  b=OtvcyOkhzabOfQoJR9pAE95Z61XX+YznEvOl/1OAWOYu417/sERqBVWD
-   B67JR9G4VbPX3kdtb28T/8ySVdxnnIxg6i7uDui4znoqQFsQ2zP5nNb9/
-   dWjrINTu5Bw3llr23HjZDylQj8VwqWKPkD32htD2hJhw1kiliN1GL2GdL
-   7i9MF81hBgOEtz2rlO62pmoUc3kOZaZlzz33DCSNX1Rj77U1/ByaxN+GP
-   3zcNZ18vEe7kuy4LJ4/mkBcdZxuWFsf7yIqyiOR/CkFa+Alwmvv/SDqcF
-   kS7f3kiF8hvjnBI/pR3EkaxI7Qn87JtqFCeYsiFamCPG6o2zkKhnF73lL
-   Q==;
-X-CSE-ConnectionGUID: FC1DT1yPT12pGxNFUuMObQ==
-X-CSE-MsgGUID: ySRoTSi6TnWrhJWWm5uVWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5291259"
+  bh=Id/aVoj5luts2jYOmByfLcxP+UU354PfhNzwaRigAWQ=;
+  b=oHQqK2zrROKibZcLT8qNXeLOetSI0aXfZOS1tkSb5oTxBy+fm2HkkYbA
+   CifZZqNG+XxXJJVwPbQf6o49Aj2wvZkfLBOMqkNSJRADm0T7lOTWKT42l
+   ifVi0V3mL2DbZtSV05BdN3cEkwPB/g/0mprxWh4eWY3HLAN1hRRz7aWZK
+   PPlV8dBwAa3cjEX79PrB9XPigpgZMhdynFSgsx4RrxnW0dHnPnQ5+8Os7
+   RzA/d6RdqCoHsbLPXpqwmJChV4vXg0FZx/6qqwYuTzbyN6yLs2XWJZsfZ
+   hObgQ9aLu4zUIGMvUSNqf+HdJStNKukbw3X5ktOVKdN7eASiIoB9kcXq8
+   A==;
+X-CSE-ConnectionGUID: ij7KsE+DSqCjrGfrAPj9cg==
+X-CSE-MsgGUID: XFeQdg5gRjyvb/Qqf+uP2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5255197"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5291259"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:39:25 -0800
-X-CSE-ConnectionGUID: rSeY27dmQUCXFg1y4FMXHw==
-X-CSE-MsgGUID: qdOcP5aWSLOcSPPa2EGqCg==
+   d="scan'208";a="5255197"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:40:51 -0800
+X-CSE-ConnectionGUID: 13S+56EySC2Dn7889+muMQ==
+X-CSE-MsgGUID: xscg+6DhST2Ob9dSI4ZLdA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14527396"
+   d="scan'208";a="13868942"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:39:22 -0800
-Date: Fri, 4 Dec 2026 11:39:20 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:40:47 -0800
+Date: Fri, 4 Dec 2026 11:40:44 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
-	Jonathan Cameron <jic23@kernel.org>,
+To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
-Message-ID: <axKKSJISMUufIzFA@ashevche-desk.local>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
- <axGiSc4pD_tm0lv-@ashevche-desk.local>
- <5a147154-c37e-4438-86b6-2e4639781f4e@gmail.com>
+	Andy Shevchenko <andy@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Maxime Ripard <mripard@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v6 6/8] iio: adc: at91_adc: pass struct device to
+ at91_ts_register()
+Message-ID: <axKKnJa5F5ngvBSB@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+ <20261203-at91-adc-v6-v6-6-bfa754299f54@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -90,28 +92,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5a147154-c37e-4438-86b6-2e4639781f4e@gmail.com>
+In-Reply-To: <20261203-at91-adc-v6-v6-6-bfa754299f54@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 07:58:30AM +0200, Matti Vaittinen wrote:
-> On 03/12/2026 19:09, Andy Shevchenko wrote:
-> > On Wed, Dec 02, 2026 at 03:39:21PM +0200, Matti Vaittinen wrote:
+On Thu, Dec 03, 2026 at 07:30:10PM +0200, Abdelnasser Hussein wrote:
+> at91_ts_register() only needs the parent struct device.  Pass it
+> directly from at91_adc_probe() and drop the platform_device round-trip.
 
-...
-
-> > > +	unsigned int tmp = val;
-> > 
-> > This signed->unsigned trick begs for a comment. It's quite easy to miss and
-> > someone might introduce some issues due to that.
-> 
-> I was a bit unsure whether to do this or not. With the data-sizes these DACs
-> use, this assignment shouldn't really be needed. Still, leaving shifting to
-> be done with signed int felt a bit error prone, in case things change. If
-> you agree the assignment to unsigned makes sense, then I suppose adding a
-> comment is good idea.
-
-Yes, I agree.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
 -- 
 With Best Regards,
