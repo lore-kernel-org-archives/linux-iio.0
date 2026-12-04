@@ -1,65 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404614;
-	b=Z3dGJj6AxvHv0g2hnrtpKAqQsj+BYflu07gzY6HxNT6KWsHV1GcPZOStP2De5WgXKjpg
-	 DV08GGACD6Tfu8TBCTh8bJWeJ1vAeYbHQQh1UMKFjLlaBpgFHh/HzRKgNHP7807FLVONI
-	 PHK2gUtq9uigl/V0ZBxDbjdxf+EOHgaw+c9lZUKQPstW83wkIDQ8PrHgfsXO52s3YNVWM
-	 SpvTsPJukB6jWk4q7zhHvLTiE28A+odqKXI3Bwjs5OVBqpU13Uf9D8kQ8DgR3kHL2z5CO
-	 /E5SxzURg6OzVAx6hp4RxyAKU14NTohFRGyFG7jKSTqNtrz48f/o+s0Dh8+E7AR3mBw==
+	t=1796404725;
+	b=kUil6IPjQeqSCIan8M/AcT8Z7W7LNX2eYYBrRN64D1y7xUjpMaYZ+0U79/Ec/bwwg6Ht
+	 ohyG0ptEzzCEq+QZTe379VjJ+ABk4t1nvI9LUeRtLTnvkXLi1Bx0w/nPXEtxfIzWsIkM5
+	 AwE2jCi9lVz/BkhAApibsUwg3S8HHH5hM4OTYUgxTFQCsFkDdes++WyLo5ursMtq785zM
+	 2SyIOx3NCiB3fH5S1yz2tK1QZ61fvqNF7yeAfUkWT3h75kfnBh12vFa5lh4lvHcZ3hZS6
+	 /QwzCrryBTttu3oRka+HSWQlFV9M35IQ9TbAFpWl8VmekcUk9gxMKyd1gfOvZPjqEAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404614;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=AAT51JDcTWomO20+cj/yBbIHtsvIsssECqJvgzHcoCk=;
-	b=CLofSK1fieVTm2fQYaY9R5n4ez4p+ejxAz78m3UBX9mf9Rwx//JKccFPcQILw1rtDPeD
-	 2BdVd6NdYL+Tn+VzNd+Y4FjfnWxmKVCHM/9gVXiYPaWS4uJX31SMjw5lg7Qd6nNGHb5Eu
-	 qutzap8JVqlOpaZNkoZGEJLjSCQqsHkaml3ZbzzIzBlp+Q0AUQWzlvYpLUGikBeNG3xIY
-	 m/8fS1vQMJ+PJ+1nbhk7KdV+TElPCsVKCkHFpmb0szsgo7b8YD0rtVTKYDMnZe0GZjbeH
-	 Ql8mz7nubUiGIdXXOOE4K6Q79aEIdgfTUUnqRJfR2mngjVBbwlf0My5Pn7XXN24TuEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404725;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=nUd/6BQ0MhicYhA2AwgFFt9OmmLoRH8BZX/p5yX+C2g=;
+	b=t071zKqWqpvU1RAQhgQnaI2A+C7l4hFD1wFW/ixcKZxs0QYiYGCly0s5TY/3VLlyp7Zt
+	 KnvyXvTS59uD/plV9uOANERHFz4+5DLNVXm73hnmR0q+rCMpzjHihs4FniaZAFFWoMwSC
+	 5oiyLdVTAm3hqZjhaeoBjVs+A2R7FYYzewn26uqahMwF6RO1XnfRDk1DTrtMhrcc7Ecj/
+	 46C9q7fD+FIRWRb41kt2+QVGECLREgfLzOewBRnxbvMYzgu2zahDBswIlzlPze4CLog2Q
+	 /h1v6fNw76Q8tJ/hAwIsDLIDDpFeWB5grsijeRUc3B9Pwn1MEcpvZrgejsF25LpMpEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=luhfbbiz;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VLvCtyZF;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BFB606A32D
-	for <linux-iio@vger.kernel.org>; Fri,  4 Dec 2026 17:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5BFB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C225B606A32C;
+	Fri,  4 Dec 2026 17:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C225B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=luhfbbiz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AA
-	T51JDcTWomO20+cj/yBbIHtsvIsssECqJvgzHcoCk=; b=luhfbbiziosLhhKknC
-	jw0s55yaybm/vtPm6SreZelhJxkp6ixd+Bek5guaF/TX52eIl95jsnDtlSAn1+bW
-	kE+uoTJVxPyLuI9BB4IwYOtTc7I3n8niO20oKT9bg7IO/umDe32YcX0gVx06M5O8
-	ny74vYCn8JSpn4cY5/qIWE55E=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H1U+9RJrxwiLMA--.31009S2;
-	Sat, 05 Dec 2026 01:15:44 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: jic23@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	giorgitchankvetadze1997@gmail.com,
-	dakr@kernel.org,
-	u.kleine-koenig@baylibre.com,
-	kees+treewide@kernel.org,
-	gg@slimlogic.co.uk,
-	balajitk@ti.com,
-	oleksandr.kozaruk@ti.com
-Cc: linux-iio@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH v5 0/3] iio: adc: twl6030-gpadc: convert probe/remove cleanup to devm
-Date: Sat,  5 Dec 2026 01:15:36 +0800
-Message-Id: <20261204171539.2120579-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VLvCtyZF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796404725; x=1827940725;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=nUd/6BQ0MhicYhA2AwgFFt9OmmLoRH8BZX/p5yX+C2g=;
+  b=VLvCtyZFfNKoWoEj4DkscVaChOJSSnNmyCgmKATyR5MC+Uqyuz4/g02g
+   zvkJQ9m2w2E1x4sFOAqXVV/2R+frcqvIZn0o4JBKaZk3AvQhXaZuJE4CM
+   OMz4M9qzZHbnKNOcn0dF01/3vjRzKdwUm9rSMEcSUnYiJ70OewRLS4t6q
+   1und190veLQ7Lp4jCDx2rpmg4mQ5+Gp68C3V1QcQF1WI5q7msnJS8TGhS
+   VV7oBlOfYWANa0kOLOrRAb2P06dEOnA6FAVla6gTK6pqsxr+PAU+tV2ww
+   RFioFpNChSgZk1scCc66RasCSjzyC501EqWANPFW5BqfVNdXIOA+A8D3e
+   A==;
+X-CSE-ConnectionGUID: FFIhCh13QWCtOAhkT3jxFw==
+X-CSE-MsgGUID: jLAl47JIS6q7hKxfRdEmWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5278595"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5278595"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:18:44 -0800
+X-CSE-ConnectionGUID: I4K7vG0bTDizDupzS6ws2Q==
+X-CSE-MsgGUID: F0DlMDyZRx6LjIwBr0l9ZQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13926341"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:18:32 -0800
+Date: Fri, 4 Dec 2026 19:18:30 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <axL15pfWO45umSOC@ashevche-desk.local>
+References: <axLzJ855jcuues_Q@ashevche-desk.local>
+ <1D792D87-F2C1-4A9C-A12B-5461A7B39660@linux.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -69,59 +115,34 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H1U+9RJrxwiLMA--.31009S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7trWfJry8AFy7CF48CF1kAFb_yoW8AF1UpF
-	Z3G3Zxuw4Dtr4aga13AF47Aa4Fqrn5CFWjqr47Ww1Sq3W7Cry0qFy8KFW2kasxWa4fC3sr
-	WF4rZ3WruFWDCaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U1OJOUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QDsjGsS9UDE9QAA3w
+In-Reply-To: <1D792D87-F2C1-4A9C-A12B-5461A7B39660@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-This series uses devm to manage interrupt masking and IIO device
-registration in the TWL6030 GPADC driver. It also removes redundant
-I2C error messages from probe.
+On Fri, Dec 04, 2026 at 10:40:34PM +0530, Aditya Garg wrote:
+> > On 4 Dec 2026, at 10:37 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > On Fri, Dec 04, 2026 at 08:18:54PM +0530, Aditya Garg wrote:
+> >>> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
+> >>> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
 
-Patch 1 registers the interrupt masking action with devm.
-Patch 2 uses devm for IIO device registration and mutex initialization.
-Patch 3 removes redundant probe error messages.
+...
 
-Compile-tested passed.
+> >> Pretty much same as what Asahi Linux did.
+> > 
+> > Is Asahi Linux now the Golden Standard for the Linux kernel patches?
+> 
+> What I am quoting are patches that are upstreamed into the kernel. I believe
+> they had similar vigorous review like these. Nevertheless, Sven has pointed
+> out the errors here.
 
-Changes in v5:
-- Pass the GPADC private data to the interrupt cleanup action and read
-  the IRQ mask from it. Thanks, Andy!
-- Move irq_mask after pdata to keep the original member offsets and
-  place the three bytes of padding at the end. On ARM32, pahole reports
-  48 bytes with mutex debugging disabled and 52 bytes with it enabled,
-  matching the v4 size in both builds.
+I understand, but sometimes bad code appears in the kernel because of "business
+needs", I saw so many times that even authored by Intel.
 
-Changes in v4:
-- Store the IRQ mask in struct twl6030_gpadc_data. Thanks, Andy!
-- Use devm_mutex_init() and check its return value. Thanks, Joshua!
-- Wrap the commit messages to 75 characters.
-
-Changes in v3:
-- Add details to Patch 1's commit message.
-- No code changes. Patches 2 and 3 are unchanged.
-
-Changes in v2:
-- Use devm_add_action_or_reset() instead of a goto error path.
-  Thanks, Jonathan!
-- Convert to devm_iio_device_register() and drop remove().
-  Thanks, Jonathan!
-- Drop redundant dev_err() messages after twl_i2c_write_u8().
-  Thanks, Andreas!
-
-Wanhui Fu (3):
-  iio: adc: twl6030-gpadc: use devm_add_action_or_reset() to disable IRQ
-  iio: adc: twl6030-gpadc: switch to devm_iio_device_register()
-  iio: adc: twl6030-gpadc: delete redundant dev_err() messages in probe
-
- drivers/iio/adc/twl6030-gpadc.c | 50 +++++++++++++++------------------
- 1 file changed, 22 insertions(+), 28 deletions(-)
-
-
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
 -- 
-2.25.1
+With Best Regards,
+Andy Shevchenko
+
 
