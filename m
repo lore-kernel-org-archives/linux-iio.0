@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403417;
-	b=ppfG5LV6wVMzbxjdvE6qGxpJaElGyAd0x1561R7Cfwdnyqc7c55C+28yT9wwmiF0SEMw
-	 0vkOrm/E1thU8hg7dZDMHVTxoYwpH3hVCJMTGawlT5a/4djoH37z3Kemt7vYisNle8NN8
-	 0cajkQSPfreBRevnQMBTNtPnaYvfLoj/sHNRCk2fPCNHYZSPWQrC7ey+jR+bYjdsyQKFk
-	 uuPsRu/Ca34754hbbGeFVLDN9leOhNvr+7VCJrPJ+SD2raPJ7SMfyB5ftWwzv1V48W1zG
-	 pb65AsDhDb2NwbR6O8UBv7ij6Mr+REyCq1ypk+Oz4qyM7w/4G0xQ3a2FRFoDBH1a+Cg==
+	t=1796403428;
+	b=ZId+fgij2ziJlStZ1DmPF3oqjCpv/HF2MDOY/kyMNI7Zd4THuXDszI4NrzYFbAyeD0Wn
+	 dgzvfGfAkfHeMwX9EAOtzqM9ig2JroYO1wYEBaq7pVf02McFBEuLApKasS7cVeuZ4dNg+
+	 CHA2n5YR673Y+vAPspIon5GQHgzrZKnRlKWfCA4bTsx0TFaPBBSdRjzO7Hhwds+L5/nhT
+	 YPW12oFRdI8FcvcaXoqhO8mkKUEB9w89MnVDymia82vAGgGomttQ32rgxpdNbnDWTM/ti
+	 r+HsEVWqGlkIvDSY2Q6lw3q7qTonpvJofktEnB99E7sWJJf/Y0WBstXwjensvspPSWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403417;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wbaXxj3Tw1C/9cKEspwV+IRB1iLILYAj/Ph8XkZXocY=;
-	b=gP4+AnxregR0Nx4yUgZLq8r6U4gpujT/A+eT95F6H95iZSyeRr7WAfH6kU2BMk0hgG4O
-	 q+wuYlq6h/TJ33cNa/fF5EBfX8f49hCLaKk+f+pcseqSh5qW1MEbUq3zbS2PHo6YPvDAL
-	 Ih4sxRAbaJVNq9GdUVf0xxVjV98iqNkud1ZqwBfFA+bRGW6ytvLhOGgtxQAFu/dwZfrgH
-	 zvcwzCM8JCYDLygCzTKyX4OtPbPkZjg9tHuqra9kRwzif4WuKIDJZ84peeFjxK8U/SA/1
-	 ZHGMN9Z7nEOjTyWT1JrXIoaJPOwHGvKfsgP5qTkR7WISGWPBsaluuf7CO9BvM0E7TQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403428;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=WkfrRfKEKN+Ape6SEDTQRjGQ22b9YjSuUERpNW8R7i4=;
+	b=C5pUkHYT9T6A2J8qlLZIUVG6QeCzhvmcFcglM6gszZGBc6KzC2GofnBrna22a6cPQKjR
+	 gwCK3G+Fh8ajZk2d3KLOF3iXxmY2ezqNBFFpBKi/MZh+JhFr7DJs0zgxLahDNlgonhRTw
+	 Nu6pcxiouQao2uMgfRN+QUSWbN4iLMYOpansWj0Jb0q4kI42jLffDgdYiearHNpLw22j6
+	 8aVMEMpmlzJzMfYrVa5LwI4EqnDQXtnzVWK8nrxOqwFD2VkNBkgCEVkznkWzv35AGSIIC
+	 RKEKuCydS84WsPHgpMkRNzdTb62BGBhy4ayXiWiHIBrzu6Mnk8z9+WqgGSQhWG8YfQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBy5Nrq8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYQl4p3e;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EE6606A322;
-	Fri,  4 Dec 2026 16:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD703606A322;
+	Fri,  4 Dec 2026 16:57:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD703606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBy5Nrq8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23951F00897;
-	Fri,  4 Dec 2026 16:56:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403416;
-	bh=wbaXxj3Tw1C/9cKEspwV+IRB1iLILYAj/Ph8XkZXocY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CBy5Nrq8diCdafb4iJePwajKHzayMd2UeXWVlxVv8O8FYv0X9rQkbULQ1GXIQr/g0
-	 cyvABYO4Na/bBOO+gZKuT+y826SucgrZp/DvN5NMAJCSj4j1/qQyminWvylBPskdep
-	 z7JrHu9502glTl46Z8OiBt5sOS9Q00WuuPlFlZYcKCgm5HfC4MjuUnTToloQZmGMnh
-	 AeeRFMfbRFOJSZyqj3xibiEmvPvhMQ4THLMt9xgLQf8I/fDrZDkJoa8F2exnzZexkR
-	 8zxFmI4A+AWokabkqdi4vgEnq5PEZU3fPdKoBmgSgRPnnQ/EROsKlWNfbs4aB40d8I
-	 ZHwDQ7XYGz9/w==
-Date: Fri, 4 Dec 2026 16:56:52 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, jic23@kernel.org, andy@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: microchip,mcp3201: add
- MCP3302 and MCP3304
-Message-ID: <20261204-freeload-dish-f924feabc1d1@spud>
-References: <20261204110214.40106-1-me@jakkapong.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYQl4p3e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796403428; x=1827939428;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=WkfrRfKEKN+Ape6SEDTQRjGQ22b9YjSuUERpNW8R7i4=;
+  b=eYQl4p3eI6iiH2TJkpHZ1i4AXaCD3bBerQ/3TzjvcndPkIkdY5NTZSik
+   SI9vEJeOOzc30/RJBvus9DOEGgkmo+BFQImbRiSPWla+bnfEm7dVdu3Dv
+   C5OPwRl4+2IZ6WkDUP5ojXpI7ZSrxhUdruV/PAbTq+NjfGHvjaxdngKwb
+   jTZ5BNx5SjKFisMG4Ocuu/yhKOvzqkCCFe2Q+idcEShKc8szfYRpSNKSx
+   PYMhDV/QMIahxvUH2MLaFzn6obHvXe7sTQJY6isq92tSUR8mC2A3JYPNz
+   IBWR9WDMhGcwDKenITWMzzAFGrHepKy36A0vlFRK94PJfeOhlM71nTJuj
+   Q==;
+X-CSE-ConnectionGUID: eARSM3sMQPa+txfglQ6zrA==
+X-CSE-MsgGUID: 8tYm01KvTmCpxttaIbFZZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5276241"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5276241"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:57:07 -0800
+X-CSE-ConnectionGUID: AIU/8pHOQA+dw/BB3C7XdQ==
+X-CSE-MsgGUID: MJ6RYjRCRt2jjXPHDKmmqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14327008"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:57:04 -0800
+Date: Fri, 4 Dec 2026 18:57:02 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] iio: adc: ab8500-gpadc: depend on IIO=y
+Message-ID: <axLw3u_KwnNDAtE-@ashevche-desk.local>
+References: <179634959304.74470.2476674549192687766@163.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -58,77 +82,38 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="edSIItJ0H2vKERIt"
-Content-Disposition: inline
-In-Reply-To: <20261204110214.40106-1-me@jakkapong.dev>
-
---edSIItJ0H2vKERIt
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179634959304.74470.2476674549192687766@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 06:02:13PM +0700, Jakkapong Saksrisuwan wrote:
-> The MCP3302 and MCP3304 are 13-bit output (12 data bits plus sign)
-> pseudo-differential ADCs sharing the channel configuration of the
-> MCP3204 and MCP3208. Add their compatibles to the family binding.
+On Fri, Dec 04, 2026 at 09:59:53AM +0800, Pengpeng Hou wrote:
+> AB8500_GPADC selects a built-in platform driver, but can be enabled when
+> IIO=m. In that configuration the parent directory is entered for modules
+> and the selected ADC object is not built in.
+> 
+> Require a built-in IIO core, keeping the AB8500 and regulator
+> dependencies intact.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
 
-Please provide an explanation for why fallback compatibles cannot be
-used.
+...
 
-pw-bot: changes-requested
+>  config AB8500_GPADC
+>  	bool "ST-Ericsson AB8500 GPADC driver"
+> -	depends on AB8500_CORE && REGULATOR_AB8500
+> +	depends on IIO=y && AB8500_CORE && REGULATOR_AB8500
+>  	default y
 
-Thanks,
-Conor.
+Why not
 
->=20
-> Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
-> ---
->=20
-> Notes:
->     The MCP3302 and MCP3304 share the binding file's existing channel
->     configuration (DS21697F Tables 6-1/6-2), so only the compatible list
->     changes.
->    =20
->     AI assistance: I used an AI assistant (Qwen) to extract text from
->     the datasheet, cross-check the channel tables against the MCP3204/08
->     datasheet (DS21298E), and draft this note and the commit message. I
->     checked the two compatible strings against the datasheet part numbers
->     and the driver's mcp320x_dt_ids[] table myself.
->=20
->  .../devicetree/bindings/iio/adc/microchip,mcp3201.yaml          | 2 ++
->  1 file changed, 2 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.=
-yaml b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-> index 18108f0f3731..7bc53ab0481d 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-> @@ -24,6 +24,8 @@ properties:
->        - microchip,mcp3204
->        - microchip,mcp3208
->        - microchip,mcp3301
-> +      - microchip,mcp3302
-> +      - microchip,mcp3304
->        - microchip,mcp3550-50
->        - microchip,mcp3550-60
->        - microchip,mcp3551
->=20
-> base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
-> --=20
-> 2.47.3
->=20
+	default y if IIO=y
 
---edSIItJ0H2vKERIt
-Content-Type: application/pgp-signature; name=signature.asc
+?
 
------BEGIN PGP SIGNATURE-----
+-- 
+With Best Regards,
+Andy Shevchenko
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxLw1AAKCRB4tDGHoIJi
-0kXOAP4xhDRNdAar6OgO/0hH325oBkKIbDwMvaWBVsYOInHeagD/acQjXcHUgDz3
-W9FA6AbKop+hx8rssARYTVhkTAQhsAY=
-=7jN5
------END PGP SIGNATURE-----
 
---edSIItJ0H2vKERIt--
