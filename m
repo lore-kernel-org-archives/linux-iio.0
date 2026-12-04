@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403428;
-	b=ZId+fgij2ziJlStZ1DmPF3oqjCpv/HF2MDOY/kyMNI7Zd4THuXDszI4NrzYFbAyeD0Wn
-	 dgzvfGfAkfHeMwX9EAOtzqM9ig2JroYO1wYEBaq7pVf02McFBEuLApKasS7cVeuZ4dNg+
-	 CHA2n5YR673Y+vAPspIon5GQHgzrZKnRlKWfCA4bTsx0TFaPBBSdRjzO7Hhwds+L5/nhT
-	 YPW12oFRdI8FcvcaXoqhO8mkKUEB9w89MnVDymia82vAGgGomttQ32rgxpdNbnDWTM/ti
-	 r+HsEVWqGlkIvDSY2Q6lw3q7qTonpvJofktEnB99E7sWJJf/Y0WBstXwjensvspPSWw==
+	t=1796403531;
+	b=QaWqOT4xSKyf6gZqGuxLMAGtCE4Acwl1ugG0yjp9aXiOX88TfL4aj3VZrVOD4JicWilq
+	 rruYB1F/lR1dJ+uqd2/5SMOjuLt5V3yB6T4AeM92FeD5HGH7Fks3/K5lGimmr0VHLfJWT
+	 hlAeEtxfTXWKyxLLeqYtG9hPosG+H9F/tEMaX87UcJSjGB4BLBaCObdixfPuQPBGJe22N
+	 /FZv7IGCMdUOrerQ0Bs0e/UXhP1peYR0GPcpJznIYsNhzrC0AlzFnTFE8EjiQyKNn11pe
+	 FHgFgyXExfX078rlNOS+O0CMJTweXAm5gfL8bPNJAv/CvtOB+SreXsCHnhJHeETXMpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403531;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=WkfrRfKEKN+Ape6SEDTQRjGQ22b9YjSuUERpNW8R7i4=;
-	b=C5pUkHYT9T6A2J8qlLZIUVG6QeCzhvmcFcglM6gszZGBc6KzC2GofnBrna22a6cPQKjR
-	 gwCK3G+Fh8ajZk2d3KLOF3iXxmY2ezqNBFFpBKi/MZh+JhFr7DJs0zgxLahDNlgonhRTw
-	 Nu6pcxiouQao2uMgfRN+QUSWbN4iLMYOpansWj0Jb0q4kI42jLffDgdYiearHNpLw22j6
-	 8aVMEMpmlzJzMfYrVa5LwI4EqnDQXtnzVWK8nrxOqwFD2VkNBkgCEVkznkWzv35AGSIIC
-	 RKEKuCydS84WsPHgpMkRNzdTb62BGBhy4ayXiWiHIBrzu6Mnk8z9+WqgGSQhWG8YfQw==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=8H1YsIIELWnchStxUKRWnzUf52adxxB8KJPxLtba61I=;
+	b=FFDAepOGdV0WSW8JmBIk+Bnfj3HYQ0dh/ITKoYu4K94eyNwa+s6WPcHP+Wi28Qin3o7p
+	 pg9muVty4cOkIn2oN2Fdel86u9HfIxXq3VbyI+NOyK4y3v39o9gP71NHdCn9WGWyA0LlW
+	 Mmr5WxXUwxtMZEsUztWGIrGtmU0AtK/DMUnKTExguWU7SNLFB6it1UYFHqBYe+MKCZJlx
+	 K6vpVCnCzrRPZO9AwHtdZSr24jc200MMm3sIxFzU8jat52hMn7AmXGLDjspKe+Esp2h2x
+	 C4owHX85Maz9Vzvx7YRg9f8qWtSl4I4jYdFHmIa9K4rN52HdOzkRu3LVuXonOHvX8AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYQl4p3e;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=npokpg3G;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD703606A322;
-	Fri,  4 Dec 2026 16:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD703606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F23B606A322;
+	Fri,  4 Dec 2026 16:58:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F23B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYQl4p3e
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=npokpg3G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796403428; x=1827939428;
+  t=1796403531; x=1827939531;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=WkfrRfKEKN+Ape6SEDTQRjGQ22b9YjSuUERpNW8R7i4=;
-  b=eYQl4p3eI6iiH2TJkpHZ1i4AXaCD3bBerQ/3TzjvcndPkIkdY5NTZSik
-   SI9vEJeOOzc30/RJBvus9DOEGgkmo+BFQImbRiSPWla+bnfEm7dVdu3Dv
-   C5OPwRl4+2IZ6WkDUP5ojXpI7ZSrxhUdruV/PAbTq+NjfGHvjaxdngKwb
-   jTZ5BNx5SjKFisMG4Ocuu/yhKOvzqkCCFe2Q+idcEShKc8szfYRpSNKSx
-   PYMhDV/QMIahxvUH2MLaFzn6obHvXe7sTQJY6isq92tSUR8mC2A3JYPNz
-   IBWR9WDMhGcwDKenITWMzzAFGrHepKy36A0vlFRK94PJfeOhlM71nTJuj
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=8H1YsIIELWnchStxUKRWnzUf52adxxB8KJPxLtba61I=;
+  b=npokpg3GDwdUVAhch6pXpoA2poz+BnM9F8MYtPCksAIXzJRs/7b5JuJg
+   9ohFUn/1cYtKbThwVD8HklGHc1Tmz9E+3swK/q6O0kEZITrlrdNaEB3o0
+   bTzG4bWBU+M6z+19zEFHmp2nQ8hh/5RgqNE1yMYxCABvc1EDhYBV0eH9W
+   vQTH9s344juqEs+INtElZLhidEx2gCmCxm5sjDUTCsbtQ0/8408uo3eGo
+   f1uUqKKOAuX1Qhjmjw4O3eu+hnDFZZytLONjApf/ro1KQBKSBisp1vkM8
+   5dVpYRvdXSCtTJ0cWcXMvDn1QBxosPe7tPFKqw5C7xvW8pEDnPoHwUaEf
    Q==;
-X-CSE-ConnectionGUID: eARSM3sMQPa+txfglQ6zrA==
-X-CSE-MsgGUID: 8tYm01KvTmCpxttaIbFZZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5276241"
+X-CSE-ConnectionGUID: LBfVu7llRhSb5K8TkpCwag==
+X-CSE-MsgGUID: TYdEPEXkSjaEr4WaHuCc/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5408972"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5276241"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:57:07 -0800
-X-CSE-ConnectionGUID: AIU/8pHOQA+dw/BB3C7XdQ==
-X-CSE-MsgGUID: MJ6RYjRCRt2jjXPHDKmmqQ==
+   d="scan'208";a="5408972"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:58:51 -0800
+X-CSE-ConnectionGUID: 9VK/wZL2Ryu/arUs3eCqQw==
+X-CSE-MsgGUID: k6U3gslOTc+mWEoN58JelQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14327008"
+   d="scan'208";a="14698917"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:57:04 -0800
-Date: Fri, 4 Dec 2026 18:57:02 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:58:49 -0800
+Date: Fri, 4 Dec 2026 18:58:46 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] iio: adc: ab8500-gpadc: depend on IIO=y
-Message-ID: <axLw3u_KwnNDAtE-@ashevche-desk.local>
-References: <179634959304.74470.2476674549192687766@163.com>
+To: Eric Westphal <bonanzaeric@gmail.com>
+Cc: linux-iio@vger.kernel.org, "jic23@kernel.org" <jic23@kernel.org>,
+	nuno.sa@analog.com, "dlechner@baylibre.com" <dlechner@baylibre.com>,
+	andy@kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iio: pressure: bmp280: fix bmp580 buffer channel order
+Message-ID: <axLxRsabPIPK5XJG@ashevche-desk.local>
+References: <CAJP9nBe5HnVDvU0Uqb2=sonJLk=4JzY1r97nOQo+iaAcjT9m-Q@mail.gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,35 +81,42 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <179634959304.74470.2476674549192687766@163.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJP9nBe5HnVDvU0Uqb2=sonJLk=4JzY1r97nOQo+iaAcjT9m-Q@mail.gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 09:59:53AM +0800, Pengpeng Hou wrote:
-> AB8500_GPADC selects a built-in platform driver, but can be enabled when
-> IIO=m. In that configuration the parent directory is entered for modules
-> and the selected ADC object is not built in.
-> 
-> Require a built-in IIO core, keeping the AB8500 and regulator
-> dependencies intact.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
+On Thu, Dec 03, 2026 at 09:45:17PM -0600, Eric Westphal wrote:
+> MIME-Version: 1.0
+> Content-Type: text/plain; charset=UTF-8
+> Content-Transfer-Encoding: 8bit
+> bmp580_channels[] declares pressure at scan_index 0 and temperature at
+> scan_index 1, matching enum bmp280_scan. The original triggered-buffer
+> support filled data->sensor_data[] in that order: pressure at offset 0,
+> then temperature.
+> Commit 872c8014e05e replaced the array with a stack-local scan struct,
+> but declared the fields as temperature then pressure. The memcpy
+> targets stayed correct, so the pushed buffer has the samples swapped
+> relative to scan_index. Userspace therefore sees temperature counts in
+> the pressure slot and vice versa.
+> On a BMP581 this was observed as buffered values of about 26,800 Pa and
+> 98 °C while the sysfs in_*_input attributes correctly reported about
+> 100,601 Pa and 26.2 °C.
+> Reorder the struct fields to match the scan_index mapping, as the
+> bmp280, bme280, bmp380, and bmp180 trigger handlers already do.
+> Fixes: 872c8014e05e ("iio: pressure: bmp280: drop sensor_data array")
+> Cc: stable@vger.kernel.org
+> # Replace the placeholder Signed-off-by before sending (do not use
+> # Eric Westphal unless he is the submitter and agrees to the DCO):
+> Signed-off-by: [Your Name] <your.email@example.com>
 
-...
+NAK. This is a complete mess. Take your time to understand the process, tools,
+and format of how properly send patches to the Linux kernel project.
 
->  config AB8500_GPADC
->  	bool "ST-Ericsson AB8500 GPADC driver"
-> -	depends on AB8500_CORE && REGULATOR_AB8500
-> +	depends on IIO=y && AB8500_CORE && REGULATOR_AB8500
->  	default y
-
-Why not
-
-	default y if IIO=y
-
-?
+The main issue, that you haven't even read what you had sent. This is
+unacceptable.
 
 -- 
 With Best Regards,
