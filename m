@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432801;
-	b=HkKPWPDP25sOKM2BptzbgTnPl9uJIl29GPXI1VyuxH1/CE4duvMoRTVrKz2b9+zNf3XT
-	 2eB9o2yHYWa1H/c4gumgjOs8l3O4ipqIQJ6diosjPfEQInFLK9vhMm0SV7mvdJoANysFh
-	 Jgsz3b/3AE2Isvgq74kTH8ehlEl1sgA+r+2ExWEYYErUxfVWBFtyhOalhjCEDC+S3hDA3
-	 2u/Uy7+lTk1w5/7Z8WmTpm+OJpID0BDm42h7lH/i1KLhWBARbWC8bFOAQpAILkesLvoyi
-	 N40+lwdt1bn2bjw4BsOloMCAJdrcRUhqlBX0RA51kqzRtH8ZPXioIm32BOfHv/47JIw==
+	t=1796433039;
+	b=Ai/x3OvU9JKPi9yZ4GW+eQiZmYBEEf2np43jPsxhbbxNUdOuAa8DRMc3/JlatCBVFslw
+	 kuOp70qqzP8xSct+LExX8LmzxlJdb525ic0ZoVP0RiKCS7zQFU9xsMVQ9xWmkxKaiBtFO
+	 d6jJF12ySZmqlQrd5CPN1FpqYGrQlnaEI3Y3p9XHQhqrC5370YaaqvZMmBRyUA+OLhyt6
+	 75EXOVwr4MGEMD9PTogS7UHSCHMdhJvWWt2oLryU6rI1O56mHaoOOmkSYI8UNfxg+um0E
+	 swBAzloi5DGNHRe7UMgdLSodRXepDczduXfdAmEitDfrPjqF4+le3h6GHUEbx+Yi7MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432801;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5G382FlJamtM2WP3MmjkIlzsP/SweZf2So/mws67CPg=;
-	b=EUCgh5MlEpda+/NtGLTt9XYfEaDo0ILkv/45T+fc61E/YHNjFPvallTgtepkCNdHLU1B
-	 IqUQEDw25zUg2YFk0/kMJgUfzfSEF2SzZO5iCP5hPGIp7y3tqHB7jfx5UUTMbtjZPsEEz
-	 wO2BEr5ozXlFyhrFW783ZLmMPbw8wzzcun2Q9oe5Yo3RVAKqYYDdYPAiwPGhFAXIm9xkH
-	 aJpL5rUJ7QwGvjweCOT7jWQS9UCQWb7Gnt/cIqQQYQkLa6ARTylxjbg6pT8krajdzUvYm
-	 wY6S/WQv4gGFG/ESaC58ttwueUMnZ7bZ1MrEU1uKnIMu1o+StiId/HI7FD90NDUmkrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433039;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8Czwot0YHExg1N7s2tZ1PbCWYSMZCM/YRYZMUkCO0lQ=;
+	b=V88hb90PA5oKQNuZtSAsH8jGSv6ymRU7B6eaBzl94oH+s406YpuGL5eqtgEOcW16v672
+	 CABKlWrkxs0CC9LsrlDCu6Tp5+u665NETJ7gCylFPOVbCMyjf93M4qsdKDLHIKDjdHDf2
+	 O7P7NaeXhs0T67CfdZsB0VF4Uc42r+Ue2v8+YmFIvMt1tn5jbBLsKWTVj05s55SD7qiEw
+	 UOeEBYPCzC2/dGv9CaVoPhX27ftnlS+3Ta1bcBjGotKz6drQrgwH7iWadT4RA0c39+zvI
+	 8bwgqnaOFqlOTZnVbtHpwIwpfh4FG6sPin5qQbD3jCQ7KWDQLJ8TxGkNMTa7KAnkERQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="hl/OKlIV";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmujWyyT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80378606A322;
-	Sat,  5 Dec 2026 01:06:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80378606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409D8606A682;
+	Sat,  5 Dec 2026 01:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hl/OKlIV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5G
-	382FlJamtM2WP3MmjkIlzsP/SweZf2So/mws67CPg=; b=hl/OKlIV7uow7x/fSG
-	r2M42zcJbckCLweWUA6Iz4C+H7TIjZjyLnroshfdC/A3OiqAY138ph2JWxXAApNj
-	y/LNRIyDbewFo3WMwVhy6nQNwL+lrZNCk6et4r9Tpww+IlRa1sjkIR16mUiHK3Qq
-	QDyFFah5UvkJKQxVsECr08yS0=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDHzJVzYxNryUa5Lg--.59898S2;
-	Sat, 05 Dec 2026 09:05:57 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] iio: adc: ad7779: reject sampling frequencies below 1 kHz
-Date: Sat,  5 Dec 2026 09:05:55 +0800
-Message-ID: <20261205010555.77-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmujWyyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AF421F00A06;
+	Sat,  5 Dec 2026 01:10:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796433039;
+	bh=8Czwot0YHExg1N7s2tZ1PbCWYSMZCM/YRYZMUkCO0lQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZmujWyyTlZHX0RQVs5vEr3VtzXDb4SC8SAuLQgTqQpyHFJrmdd+EsNccQPb0PThmd
+	 lgKdeaN2O2IpjX6OhPH4PC74HuYYxpzQS4M7C3BdiHp3fOV2QMvRIQmdAk2AzUfv9F
+	 K7ZrbeOht0vkVSxaMvwfCGOz0wmI52gDJY5gxV+aCtOCmiyiU10We7gO6NBzv+ebUV
+	 bnXINbbzlW2gR+wJAFOEAiPaPmwnOj4e8vLZmSMnQpo+XoXzr5hauP019HNNIwaXc2
+	 ULLgUjWOU7ijqtnuFbBc1BCSH0FjQoFKtJ4K7EMyQuqyZdDeUIuEBA8+2qTBoHKjFw
+	 lRtgS98aGuN8w==
+Date: Sat, 5 Dec 2026 01:10:31 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ti-ads112c14: select triggered buffer support
+Message-ID: <20261205011031.08d41dd1@jic23-hlaptop>
+In-Reply-To: <20261130123754.73282-1-hppiscas@163.com>
+References: <20261130123754.73282-1-hppiscas@163.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,51 +59,55 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHzJVzYxNryUa5Lg--.59898S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfCFy5Zw4fuw17XF1DWrg_yoW8Gw1fpr
-	Z09anrGrykAFs0k3Z5Jw4v9FyruanFkry2gFy8KayUAw45uFn0yr4UWr1fGr13JrZ7Krs3
-	tr9xGrW5Wryv9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRhF4ZUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hWV02sTY3UrzAAA30
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only upper
-bounds are validated; there is no lower bound.  Writing a
-sampling_frequency between 0 and 999 to the IIO sysfs attribute therefore
-makes freq_khz 0 and the following division raises a divide error in the
-kernel:
+On Mon, 30 Nov 2026 20:37:54 +0800
+Pengpeng Hou <hppiscas@163.com> wrote:
 
-  dec  = div / freq_khz;
-  frac = div % freq_khz;
+> The ADS112C14 buffered-read path uses the IIO triggered-buffer
+> helpers. Continuous mode also registers and polls an IIO trigger.
+> TI_ADS112C14 does not select either buffer support or the
+> triggered-buffer provider, so configurations without another IIO
+> driver enabling them cannot build the driver.
+> 
+> Select IIO_BUFFER and IIO_TRIGGERED_BUFFER. The latter also selects
+> the trigger and kfifo support used by these paths.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: 31640de34d5a ("iio: adc: ti-ads112c14: add support for buffered read")
+> Fixes: 3e274d73aada ("iio: adc: ti-ads112c14: add continuous mode support")
+A bit of fuzz on this one due to passing with some new support.
 
-iio_write_channel_info() passes the parsed integer straight to
-write_raw(), so an unprivileged writer of the attribute can trigger this.
-The hardware cannot sample below 1 kHz anyway, so reject anything smaller
-than HZ_PER_KHZ up front.
+I'm not rushing these in so applied to the testing branch of iio.git
+ready for the next merge window.
 
-Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/iio/adc/ad7779.c | 4 ++++
- 1 file changed, 4 insertions(+)
+thanks,
 
-diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
-index 79fb38d..537c281 100644
---- a/drivers/iio/adc/ad7779.c
-+++ b/drivers/iio/adc/ad7779.c
-@@ -278,6 +278,10 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
- 	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
- 		return -EINVAL;
- 
-+	/* freq_khz is a divisor below; it is zero for sampling_freq < 1 kHz */
-+	if (sampling_freq < HZ_PER_KHZ)
-+		return -EINVAL;
-+
- 	div = AD7779_HIGHPOWER_DIV;
- 
- 	freq_khz = sampling_freq / HZ_PER_KHZ;
--- 
-2.53.0
+Jonathan
+
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
+> AI assistance: gpt 5 (patch preparation and review).
+> 
+>  drivers/iio/adc/Kconfig | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+> index a802d8e..29db3da 100644
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -1881,6 +1881,8 @@ config TI_ADS112C14
+>  	depends on I2C
+>  	select CRC8
+>  	select REGMAP
+> +	select IIO_BUFFER
+> +	select IIO_TRIGGERED_BUFFER
+>  	help
+>  	  If you say yes here you get support for Texas Instruments ADS112C14,
+>  	  ADS122C14 ADC chips.
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> 
 
