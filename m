@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431824;
-	b=sufU0zzzs8UlWRQR0Vb87ItEySBiF8fPVlNV5vOkmImbn3lhk7Fe0jKiagHsl7jjPpn3
-	 Pk/3m5ABtScD+4bbIYAjEYg16F+mD5YpUvoQ45rkRtNQzBeaiXIxEL7yqZfG6Todg+lnW
-	 mYMk1QXRfjdKcg+2obXYyzfG7E/XsG+pzs8ciKi0U52++nmpvcFFFVkxgJ6GYpkjtGhfX
-	 3b8V82btTw1LAnbi1uuwRxy446f9fDzQLLQnPvMHHVZa7KObcF8mHovJkEAjR+augvKM+
-	 nkZHWn3HdYfxVFlaVxdmqrX6UBpOr5ZGS2Dqi0sMNzx2uAxIsNekR3BhVnTOugcas8A==
+	t=1796432384;
+	b=GuuzONDF4IM5q+HGlsyBY/L+4G801BSOCotF0RVysQ01qnI9wqsGs8QduHpwCUpNiR2S
+	 Y4oOtnmhRSE5cvRMKoP0iA2CO8zeoM42iU9rKwqKqvyKq04y883FNVkwX2n5DuArCs7Hc
+	 v2uJAeeCdqJgrzGAqp8dKgzVsUVD3HFBe7TpM3r+m2LkTt1q3yVHIXcRmoZPUhn7qtl6c
+	 QU/I/PBKirplJS5rvbMmJvc47mKQsIboeo7nSZ3gFnnC2abq2VhiEtcXEIHcwBlaC5wfU
+	 7TxU/YXlT6SB2zu40n0FwV+PeZdmbk4zIqXB7KnS/JHOx6aOEjPU7FR/2mtGN1XcGYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432384;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tpuRNEkne26rdeZPWxM/0YqELg/GK1JUciTgfComNhg=;
-	b=AvA9Utv7kstd16TfxJQ0Zu/WksSOUeqKa/cHhMYE0USnIbiwV44GPgtg9pAG4SAmj80R
-	 k5RgBVNZAzZMORM/hgDVZgADM/4D87CEPKc+89pIZLWSR2hFfyZk67AUbJRZ48DIwENOo
-	 S8qOrOUDseUOeyEIFJZ/riFZ6lH92m5fpVJm8BO1pMt+TjRy9fQolfGLaVnqpRg3f/B8K
-	 GAJzKQu612xnT/tYOvXq0IQNzXUtaKuVww0HsiC2dT/hbnUCuFll0TkxyTT1ZcMGZNuYF
-	 /bgGjxDl+RC5rAntpdSVcPZbPCn9vQJc2JIIsNoZrt9iC+itIN/DoariKqKALMOEeoA==
+	bh=llTC82nlsY7136wMDBUaL1RW8dv/+t7eYEsiiFw+wy8=;
+	b=jdUIpOA0wr4L4ysUHgRg0chnnWdKx8lfCPDfTqVWwxIITJ9Z+GiYkwPlDkwURV4L3mE1
+	 enT2tQEYw/XZGrKK3KyahJyKru9dVJMDz88fmIAZYQ6RTloMMOHTn9u7ax8ghMvq62/0x
+	 8gjUJUj0G5gLjyqTcLzrxQcPOb8MuKu3uPTIfCQ2fWVcnF5PHboEcX8tY4UFv1XEOW2e7
+	 5HXgzRLm5ScwuYpy4d1xX/CJFgrLWz/DFXhH4pqoyucIL4+NPqaL61TaWoKL/yxM1TKAv
+	 i7LbgcmgjG15aLqN/gTd9FDTNqA5T8pBWcAC3q1JWYd/qAlrV3Q18KRxPQJUXjIo5DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmX8dIUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDew0pyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A18606A322
-	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 00:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E943606A322
+	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 00:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmX8dIUU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED901F0092B;
-	Sat,  5 Dec 2026 00:50:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDew0pyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD85C1F00936;
+	Sat,  5 Dec 2026 00:59:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796431824;
-	bh=tpuRNEkne26rdeZPWxM/0YqELg/GK1JUciTgfComNhg=;
+	s=k20260515; t=1796432384;
+	bh=llTC82nlsY7136wMDBUaL1RW8dv/+t7eYEsiiFw+wy8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VmX8dIUU6e3T08K/vtEA/g6XSiSB9NtjjQuISWHrCxA99KuCTJXydlZZX7E/MBpEp
-	 JLdfdEfGc5Ml+Y+OuACsrzPGtvmnho5v77z901z6CxusfcCiJOjc+XE0q9DIm2mAU6
-	 8ZN4h/khptNeWAbpVELkGdvoW1LUigdaTWHmjd6lVjtnkBfREWa3QJKzelV/FgY2hZ
-	 X0r0WliplL4CtcWYtOFRPt9iTjc7V4/f8cls3vZ/qR7ev8Z7NSiLjKRG9SvKqtEJ+2
-	 1Fe/RX22MJ0HliGi719udkPPehQe6NTe5HOMcnpegNGtD1nxsPWWgTrTD1xY5sVjCk
-	 jNKJsjgddEeFQ==
-Date: Sat, 5 Dec 2026 00:50:19 +0000
+	b=RDew0pyGlSQ2O8/xYR48huPkR4tb2+DgKdd0QxjKE6fL8tBdb6o/8/IK/zO5BviGH
+	 FtK7hZUNj2aothF75pFIvqNEFim0FsjBz6AGKR0PYz2KRQsoJ2DcVv9zp+S4xN/ggN
+	 lAayWOgq0jdwmK5yQT3OW7pwelpdg0AIo8LmJmc1ZELpcuop05ZPlFnBpjZtznJf+8
+	 PVdOXAqipnQvWNmG6y2vDDelPSjrWMyjHZNql3y2/j1rNtZz0ca7cXM88b4ICjFO8P
+	 LcMSxi1vuPC0Jvnx6qr5EqNIDr+LYMLo9gD0p+LkwfDMXvPVnqrv+WlIgi2i8MTWOq
+	 GNvOGYC6x2SKA==
+Date: Sat, 5 Dec 2026 00:59:38 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: He Xin <hexin@hexin.host>, linux-iio@vger.kernel.org, Michael Hennerich
- <Michael.Hennerich@analog.com>, Puranjay Mohan <puranjay@kernel.org>,
- Marcelo Schmitt <marcelo.schmitt@analog.com>, Antoniu Miclaus
- <antoniu.miclaus@analog.com>, Ramona Gradinariu
- <ramona.gradinariu@analog.com>, Petre Rodan <petre.rodan@subdimension.ro>,
- David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux@analog.com
-Subject: Re: [PATCH v2 00/18] iio: accel: add mount matrix support to 18
- accelerometer drivers
-Message-ID: <20261205005019.1a2f8b05@jic23-hlaptop>
-In-Reply-To: <axKva2BMMGLJwnHv@ashevche-desk.local>
-References: <20261130-work-v2-0-9eccecc71702@hexin.host>
-	<aw6hFoXfVr_Up1ab@ashevche-desk.local>
-	<6F2085CE7673A4FC+586dfd8f-33be-481d-933f-7400b20fb9d2@hexin.host>
-	<axFARwOfqH7fq864@ashevche-desk.local>
-	<05762C6E94144930+3fe25162-a8b4-4336-9d6b-478f3430caa4@hexin.host>
-	<axKva2BMMGLJwnHv@ashevche-desk.local>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, Ramona Gradinariu
+ <ramona.gradinariu@analog.com>, Antoniu Miclaus
+ <antoniu.miclaus@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, linux@analog.com, Sean Nyekjaer
+ <sean@geanix.com>
+Subject: Re: [PATCH 0/4] iio: check more register fields used as table
+ indices
+Message-ID: <20261205005938.73cceb05@jic23-hlaptop>
+In-Reply-To: <axFEH-scthwv_qJN@ashevche-desk.local>
+References: <20261130122853.2473023-1-maoyixie.tju@gmail.com>
+	<axFEH-scthwv_qJN@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -73,29 +69,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 4 Dec 2026 14:17:47 +0200
+On Thu, 3 Dec 2026 12:27:43 +0200
 Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> On Thu, Dec 03, 2026 at 10:46:47PM +0800, He Xin wrote:
-> >   
-> > > The question implied was that: Is that firmware already in the wild?  
+> On Mon, Nov 30, 2026 at 08:28:49PM +0800, Maoyi Xie wrote:
+> > As mentioned in the cover letter of the first series [1], a few other
+> > IIO drivers have the same pattern. This series adds the same kind of
+> > check to three of them.
 > > 
-> > Yes, a lot of equipment had already been shipped before I took over.  
+> > Patch 2 only changes the return type of two fxls8962af helpers to int.
+> > Patch 3 then adds the check to one of them.
+> > 
+> > [1] https://lore.kernel.org/linux-iio/20261123135554.2983499-1-maoyixie.tju@gmail.com/  
 > 
-> You should have mentioned that in the cover letter.
-> It's unclear what sensors are shipped with that property in _DSD.
-> Please, provide a list in the cover letter as well (ideally with the reference
-> to the actual HW on the market).
+> TBH, it requires precious time to check if the cases have underfilled arrays and checks
+> are not fully a dead code, so
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> on the assumption that it theoretically might be used.
+> 
+For the record and perhaps because sashiko might pick up on it
+eventually - these are hardening not fixes because there is no
+expectation that the hardware will return reserved values for these
+fields.
 
-Given that is out there and that it might take a while to settle on
-a core solution, would you mind breaking out that one patch
-on its own. Let's get that upstream with a nice clear description
-of why it is unusual.  Then we are under less time pressure to deal
-with the more general case!
+Applied to the testing branch of iio.git.
 
-Thanks
+Thanks,
 
 Jonathan
 
-> 
 
