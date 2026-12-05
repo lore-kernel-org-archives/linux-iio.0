@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455680;
-	b=AupMK6PuB5/lR9B2Aui2LTVc8ioyw7qBa3RBIxPKRo6XOaDCu9w1eVq/tvF4bqs4ITVM
-	 afWzQw1NC4n42axC8QwQ+9E1KZ+Drlub3LTgYprz+lVaO+dUH3qfdIaQyxo9SOA6rUhxm
-	 gk4LG938p9EPR3lL15FBbwnrWFVFsoH9pN2/fm9JdiyWAWhWP7lEEwVGGgMS28LYnygcs
-	 d3SM/W1QmfO5O+g42Z8LBfA9VrwlLOvVqmnyNdUWl+YwvNTpDS4W6byXjjDoj4IXlDFPm
-	 syB3wsN9SDBBh9kvUzLwfrmaM0qzRGdfg1H4I9c8vS2RbUdeg3I8LyTyrBJLlxTeC2Q==
+	t=1796455685;
+	b=LGOXAoTTNtjsQrWqAPr28ntm+jM0floMofBwKUOVHucvXg4kWxAjJjyDSgiKUZ9cfK2s
+	 nc9YvBDMM/W0Z0SVsC+ooq4eszein27+H1MLL6RwNOVEgkuoAfcDk0uVsLS6jOiPzWea9
+	 wPXV/fCc6vwK+vxVvUX81AfBY2o8ZaqdT393UcE0xN6YOKxMSw+BYGNuoKv8+Cfl/nBuB
+	 SiHtQYFhpvTX+prAWv8d9JhEaEMWltI5yPGknmk7rBCb5x8OTss5uHxq/P+LR/StA21G+
+	 9g5S7JXqrvjF53ki38X39EpAlpnIXiPJ64wb6S6R28QrFu5aCBK5wtpxRw7l+ar5xNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455685;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lipkxiypaKYqy+3YNnjUrpGCn+w1+2ny7Jr0mXzsUBQ=;
-	b=QfqPevHmatIWwIlEWhZBY7GxDOV9eDcuT3Pe17b+gu5hvnESjf3wlAtRFXuOBGdSheQT
-	 sClZlszA8fKV7sBsKJktV4lVac/jKFZs7jC/8eYEE9fCpDdvWzEbc/2rGKx7qpDbH2lyR
-	 DvuW+NJ2CUT80h0g1dXwMAgzaWsRFJIXO+S9ZZRyM+X24SEy8LTg5NpeNv/+OSJ0h24qm
-	 i3CAviomcMx3ueZN89R2dMSZzcK7FlD+A8SmWN91Q2yn0wv4LgviVVB8gHLUa++/ySKY8
-	 DN5ra04Uo/vma8dTX/z5XK2WhlKyKvx7gkdcuIzx8mUVMJbFScUHGYteh977wfJRZfw==
+	bh=zWQ3aL/0J0vHnj3gokVpDK13PcFLkY6i6bVeZaglveM=;
+	b=lfJkDWAoJnVXeK3ALm+cPcQLKnFZxl11bcTULcET2SFH7cPZ/5Edi0+6p55pxt85ccwu
+	 fewiESoqvaJjk7GqKVjTXNohht3b/rZ7pPmB0DHDFUEgb1TXFxoatXlvi3pQaVamKth/C
+	 7q7sO79iSs4SbKOjB/PgU7/+UpdYDaCyM71xH3/b6Z7zZZYH1Qb+TBQraEwYiZcydqfpg
+	 oS6Z+uSs+eTGS2Tpv08HmZA0UwDWlKuwlGqz4w1HB4Ph6m/3HV4Iu8N6EktLoXH2eBhPg
+	 vK3akEH+Kwy8h64q3a18ICZfO4aMf+X7sBhjyjPuliOaCw4xAFhvEN8nqow+9K6HUww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fa311Hv5;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HknKoDJ9;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3136E606A32F
-	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 07:28:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3136E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6E6606A322
+	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 07:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C6E6606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fa311Hv5
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386c71feeeaso2170676eec.0
-        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 23:28:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HknKoDJ9
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38699cf08dfso2309209eec.1
+        for <linux-iio@vger.kernel.org>; Fri, 04 Dec 2026 23:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455679; x=1797060479; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796455684; x=1797060484; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lipkxiypaKYqy+3YNnjUrpGCn+w1+2ny7Jr0mXzsUBQ=;
-        b=fa311Hv5b/mYwAI4hOfKOgBwoDv4cgoXI33eqJsXij78hdx6O5uWUPyZ3/OmDYEVVY
-         FNNkYmOzMuezkeiT3EYVOLcOCk4X9VvzmBd4StvYsiNM6BUBBT7lLajCtQCTufccmz76
-         OspiQT9PuJklb2vPrMW89oNmjAPRmvzuljCHKqqPL8gSg+EmsN1M/aHJHpqwprML98gi
-         rMW8ow+obEZ1ua1s7bP41kHIeZeRajyU+2Y5ywIZ5zrhLlhamrVc4lCVuKAguPapqYY1
-         ArB7Pp+EivVVKAmkFwWSHNt0RVWqbl8gVjMJtKIeJaPEcezqQRDiRFx3ymw7P6y7EOKa
-         MexA==
+        bh=zWQ3aL/0J0vHnj3gokVpDK13PcFLkY6i6bVeZaglveM=;
+        b=HknKoDJ9YYY5z7ZLLuRV1Tjnn0emtCqKM+NXjKNC3EwfGz4LBIf3KeMOM4T9o0Ltn3
+         U34pQCXxMT/Fwpg7+NEFREFdIdReRp4ZJookRD6Zo7pdsCZC+kHBD0qxu8GppW55t4vC
+         De/mjjkpn4GjIv4cWiRtBifsu55jNt/sshwGrAXfjubb8IHMrLp1TvoeQJLa+SM/02As
+         2vh0bTuAmm2vDT5N/4xuA6RuQf/k7dRXLfb2YT6x5lceuCxvNj5SFGdAM7fhrP1vZJS+
+         zTkG5qdJqR8gZMpnYf7GjziWeTJnjMPmy9hcgMMW5pFKfy8/KI95thzTiY+mK52PgDZK
+         MuHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455679; x=1797060479;
+        d=1e100.net; s=20260707; t=1796455684; x=1797060484;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lipkxiypaKYqy+3YNnjUrpGCn+w1+2ny7Jr0mXzsUBQ=;
-        b=KAYs8NP2IDt8LDAb4186EVQibWDDaMVT7fjZj12sCwlloltXzBbLgYsO7lHLIkl/jG
-         cjsp5Cvg/5oULWh4mE6d5vkBwF+R1xYwHu36OUP4xxc4bvZb+fLjwaCTjJvbKpM38Xml
-         ap+wzptRXf7UBxUn3qxL8ffJEndsYtqKc4B2ftz8m+RNzXmkcs4JVvH5/Kc9XZvVp1Tr
-         ku/oFc3EPRqYIpp3umcVXo4X5KUmYP3Y7egJMp4XW4v6wvjPWfKsKmKBPOaK+vHaS7Ml
-         2rH3tcE0LcvDkY9kxMX2N2A8jH920zwll+nxG/VD9Tq9Tgxl8BJkKTNVBWai4K7g9ttc
-         Rrsg==
-X-Forwarded-Encrypted: i=1; AL+hErH5TyA0JJi7wzz81+zraEzWCf8awErBNrBupCTuavksmyXSjXBDQq0RJ2ny0a2sXQJbYH6YWwT6iUQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxHjmOLp7kkyRkALSwh35uSstBJXLNRc6ooxi2KpxViXmVO9x/
-	g832dMwFl65M2vxiPoydLSNOM1P8IhQGUkgKxdudVDu1w5YNbxEvNHZy
-X-Gm-Gg: AZFdTZf9wkxxSJ/a6udZ1bYAV2YOz7Uk06SB66gcnZmyj+0HM+3rYLCB0Ll8+ysgaTU
-	ojxvkz5LSRj1Kvq7iRtIGnYV5r5I5VGDJOX4ARQJFS4pi5hM57bKqDljh8zvJdWUCH7aK/baAvk
-	0onu4AxS1Z3soFOQ/Eik34k45Ra0e1DKK1gmJ9nOLFpuSW8HJXH6486bAKCJ2yIzYcg11haElnt
-	TOsri6nR31TU9UG6CplBVo74OLPJAehg/Tlm1behnuWeRsGZ2ERE2o5B4VswCxCkWKD7A7GEHcH
-	vv9W9/h18dR8C7S3hiOXtpFrXUHdUSj18VUMmBUtcEd/9JTzpQOrCzz8JggreH1OEUkA1FNTUSt
-	HsAPSsN7rXY90nCX39p07kGEMJWVlEsyOuJWthbvAT1ZNSVR2BTEBmJwEPitCfvzRMD+PyXnG25
-	v1YSdcgXHLHrT7mRJSlJffhtHfAiSdwg/jilAe3ck2vIWQIsuQ0K73c6BhwIe1fSyoaKIVNTVHQ
-	ZvgC6+wsI32znr4FyM3Kmyx0KqE7YwZrQOieYbM+gfdMcY2JXTqgzk63gY7uiJgE66tydhMQ7Pc
-	c62Yv8FEAlfMeuHFa/QRrNvdAy1eiecxC/VyZZc9pPSvfrFrXaDGcYeJVNLldcDqDGUuWVM=
-X-Received: by 2002:a05:693c:2113:b0:386:a193:9afa with SMTP id 5a478bee46e88-387521540f3mr4099077eec.11.1796455679321;
-        Fri, 04 Dec 2026 23:27:59 -0800 (PST)
+        bh=zWQ3aL/0J0vHnj3gokVpDK13PcFLkY6i6bVeZaglveM=;
+        b=n5gWesaMhHkbCooJBy17fbpqsGvY7Og2K+MydkbQXNM3DZjEtS5cZEAiJ3wj/2xuU2
+         fQhSCPgV2PmPma6b4qCZFfkFupaU8qZfxHVqrzdRBMm2olJhqSC23UeiUULJm1R3ZOE2
+         7Zx1qTICgy+4oFQfr4kWQOPH9K5VVJovnVlIeqIslALVVys5ZxNY+m6AKCyeOjS27o84
+         4xJnsCmmRQrtSxi7Pf/Jr8kGEetA+ViKVMRzYC7LogmVIuVAws7ydhuNafM8ZLwdSIUC
+         9chAUztM9MeTJvnlCKT3/E2fzBLPqpKLyeNIxt9vgKGiIFuHeIuq5eCkDCYfO2yT//Mr
+         wgtg==
+X-Forwarded-Encrypted: i=1; AL+hErHEPWK9AaApZkGTY4D52IeSehxr3KaB8G/LNyEkmKJiTbp1hXm59lQfT+JMJM+Dek5kRcNGDNpGeSE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KXqUCSMiwoTUONb10k2sh9Oox8KUGFmuamY4TDO/tGwlw5ML6
+	sY3FOWU53l5S4Jr1M/deFpvA8Vrfj45nC/WT+3pWaFy/w+i84WZqTGkb
+X-Gm-Gg: AZFdTZeCqyp9BC5SQxoMWLsji8VoBncrLfaMh5Pdtaco/v/N8u50XR1aIeexlXNubIU
+	bRSVj8eqa0DUDXQ7P5JA0yIrLirqK9xINfT13wII9s1E32XfG9g3xAa825w16UJmlZn2bMzGLcV
+	MuA9YUDjIb1oyoO9Hnqq7mwrmaAI+YKztMltz020rDdn+KvI9KSjBTLee5HJJH26Lygcblb2xyb
+	F9FUOj6Tkt/aimYPjP6wfMwSzNQ8FebGIEu6RRohlNH+WKQ//XyNvzUaMnBXxT9L384kGhDZHYl
+	VvALVnqVpJh3/tO7ecGnscvYhMkciNynKs4CbJHZeqhoBBIi90wemqUP+4VvJFH5OOYom5gVFxV
+	7VTOJ2EKalWdfHcJ6SkQnZVC3Jc5IupT+ZnRlJ6sMfLOCpaAvIE4Spw63CgTjcpowEvLBDVu/mp
+	MRC3Zy6s5zVyJjJRsKU1Ebmvan2pP9v+q60D6z2kJrx3C+mtXZ24hAdW/fj9R1jM9EzmFUz+YU3
+	JgkNSAwKFgurY/tLkELRPviRoVRkvf3J7mnrebnTEwm0/OY6VEKcTuJTGZ/r0kVjvfOUfqvthsy
+	9T2PWMSlB1Y0NoL9i4bGwnS2C+IoDuBqmgeMqALMyJTJDx5vv8w1QE0ca7tzr6WAIKaSwhE=
+X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr5610692eec.22.1796455684381;
+        Fri, 04 Dec 2026 23:28:04 -0800 (PST)
 Received: from localhost ([2401:4900:1c2b:64e2:d6f4:d375:17b2:cd0e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm17698956eec.0.2026.12.04.23.27.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm17698956eec.0.2026.12.04.23.27.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 23:27:58 -0800 (PST)
+        Fri, 04 Dec 2026 23:28:04 -0800 (PST)
 From: Punnay Sharma <punnaysharma805@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
@@ -90,9 +90,9 @@ Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
 	linux@analog.com,
 	Marcelo Schmitt <marcelo.schmitt1@gmail.com>,
 	Punnay Sharma <punnaysharma805@gmail.com>
-Subject: [PATCH v2 3/7] staging: iio: impedance-analyzer: ad5933: fix settling cycles readback
-Date: Sat,  5 Dec 2026 12:57:23 +0530
-Message-ID: <20261205072727.72026-4-punnaysharma805@gmail.com>
+Subject: [PATCH v2 4/7] staging: iio: impedance-analyzer: ad5933: group cached settings in a struct
+Date: Sat,  5 Dec 2026 12:57:24 +0530
+Message-ID: <20261205072727.72026-5-punnaysharma805@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205072727.72026-1-punnaysharma805@gmail.com>
 References: <20261205072727.72026-1-punnaysharma805@gmail.com>
@@ -107,76 +107,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Writing 1023 to out_altvoltage0_settling_cycles reads back 1023, but
-the chip uses 1020. The cycle count in the register is 9 bits, so the
-driver programs 255 with the x4 multiplier. Odd values from 513 to
-1021 read back 1 too high. Values from 1023 to 2044 that are not a
-multiple of 4 read back up to 3 too high.
+ad5933_store() changes ctrl_hb, settling_cycles and freq_points before
+it writes the new value to the chip. To undo that when the write
+fails, the next patch has to save all three and put them back.
 
-ad5933_store() saves the value in st->settling_cycles before it
-divides it by 2 or 4 for the register. ad5933_show() then returns the
-saved value, not the count the chip uses. The ABI says the attribute
-is the number of cycles before the ADC starts a conversion.
+Move them into a new struct ad5933_settings, so that is one struct
+copy. No functional change.
 
-The 511 and 1022 limits follow from the register layout in Table 13 of
-the datasheet. The count is 9 bits, so it holds up to 511, and 1022
-(511 * 2) is the most the x2 multiplier gives before the driver
-switches to x4.
-
-Save the value rounded down to a multiple of 2 or 4, which is the
-count the chip uses.
-
-Fixes: f94aa354d676 ("iio: impedance-analyzer: New driver for AD5933/4 Impedance Converter, Network Analyzer")
+Suggested-by: Andy Shevchenko <andy@kernel.org>
 Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 ---
 
 Notes:
-    v2: say in the message where 511 and 1022 come from. The code is
-    unchanged. The casts and the plain numbers are handled in patches 6 and
-    7, after the fixes.
+    New in v2. Patch 5 needs it.
     
-    Tested in a virtme-ng VM with i2c-stub. I have no AD5933 hardware, so
-    this checks the register value with i2cget but not the real settling
-    time.
+    The members move inside struct ad5933_state, so the object code
+    changes. To check that nothing else does, I put the old members in the
+    new order by hand and compared objdump -dr of ad5933.o. It is the same
+    with gcc and clang on x86_64, and with gcc on i386.
     
-    Before: 1023 reads back 1023, but 0x8A/0x8B hold 0x06FF, which is
-    255 x 4 = 1020. A write of 513 reads back 513, but the chip uses 512.
-    
-    After: 1023 reads back 1020, and 513 reads back 512. 1022 and 2044 read
-    back the same as before.
-    
-    I also wrote every value from 0 to 65535. Before, 1021 of them read
-    back a count that does not match 0x8A/0x8B. After, all of them match.
-    The values in 0x8A/0x8B are the same before and after.
+    In a virtme-ng VM with i2c-stub, I wrote every value from 0 to 65535 to
+    settling_cycles and freq_points. The readback and the registers are
+    the same before and after.
 
- drivers/staging/iio/impedance-analyzer/ad5933.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../staging/iio/impedance-analyzer/ad5933.c   | 44 ++++++++++---------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
-index f675b52eecc4..f92dbcaaf034 100644
+index f92dbcaaf034..6c6b087e3e26 100644
 --- a/drivers/staging/iio/impedance-analyzer/ad5933.c
 +++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
-@@ -414,13 +414,17 @@ static ssize_t ad5933_store(struct device *dev,
- 		break;
+@@ -84,18 +84,22 @@
+ #define AD5933_POLL_TIME_ms		10
+ #define AD5933_INIT_EXCITATION_TIME_ms	100
+ 
++struct ad5933_settings {
++	unsigned char			ctrl_hb;
++	unsigned short			settling_cycles;
++	unsigned short			freq_points;
++};
++
+ struct ad5933_state {
+ 	struct i2c_client		*client;
+ 	struct clk			*mclk;
+ 	struct delayed_work		work;
+ 	struct mutex			lock; /* Protect sensor state */
+ 	unsigned long			mclk_hz;
+-	unsigned char			ctrl_hb;
++	struct ad5933_settings		settings;
+ 	unsigned char			ctrl_lb;
+ 	unsigned int			range_avail[4];
+ 	unsigned short			vref_mv;
+-	unsigned short			settling_cycles;
+-	unsigned short			freq_points;
+ 	unsigned int			freq_start;
+ 	unsigned int			freq_inc;
+ 	unsigned int			state;
+@@ -155,7 +159,7 @@ static int ad5933_i2c_read(struct i2c_client *client, u8 reg, u8 len, u8 *data)
+ 
+ static int ad5933_cmd(struct ad5933_state *st, unsigned char cmd)
+ {
+-	unsigned char dat = st->ctrl_hb | cmd;
++	unsigned char dat = st->settings.ctrl_hb | cmd;
+ 
+ 	return ad5933_i2c_write(st->client,
+ 			AD5933_REG_CONTROL_HB, 1, &dat);
+@@ -235,8 +239,8 @@ static int ad5933_setup(struct ad5933_state *st)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	st->settling_cycles = 10;
+-	dat = cpu_to_be16(st->settling_cycles);
++	st->settings.settling_cycles = 10;
++	dat = cpu_to_be16(st->settings.settling_cycles);
+ 
+ 	ret = ad5933_i2c_write(st->client,
+ 			       AD5933_REG_SETTLING_CYCLES,
+@@ -244,8 +248,8 @@ static int ad5933_setup(struct ad5933_state *st)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	st->freq_points = 100;
+-	dat = cpu_to_be16(st->freq_points);
++	st->settings.freq_points = 100;
++	dat = cpu_to_be16(st->settings.freq_points);
+ 
+ 	return ad5933_i2c_write(st->client, AD5933_REG_INC_NUM, 2, (u8 *)&dat);
+ }
+@@ -348,21 +352,21 @@ static ssize_t ad5933_show(struct device *dev,
+ 
+ 	switch ((u32)this_attr->address) {
+ 	case AD5933_OUT_RANGE:
+-		val = (st->ctrl_hb >> 1) & 0x03;
++		val = (st->settings.ctrl_hb >> 1) & 0x03;
+ 		return sysfs_emit(buf, "%u\n", st->range_avail[val]);
+ 	case AD5933_OUT_RANGE_AVAIL:
+ 		return sysfs_emit(buf, "%u %u %u %u\n",
+ 				  st->range_avail[0], st->range_avail[3],
+ 				  st->range_avail[2], st->range_avail[1]);
  	case AD5933_OUT_SETTLING_CYCLES:
- 		val = clamp(val, (u16)0, (u16)0x7FC);
--		st->settling_cycles = val;
+-		return sysfs_emit(buf, "%d\n", st->settling_cycles);
++		return sysfs_emit(buf, "%d\n", st->settings.settling_cycles);
+ 	case AD5933_IN_PGA_GAIN:
+-		val = st->ctrl_hb & AD5933_CTRL_PGA_GAIN_1;
++		val = st->settings.ctrl_hb & AD5933_CTRL_PGA_GAIN_1;
+ 		return sysfs_emit(buf, "%s\n", val ? "1" : "0.2");
+ 	case AD5933_IN_PGA_GAIN_AVAIL:
+ 		return sysfs_emit(buf, "1 0.2\n");
+ 	case AD5933_FREQ_POINTS:
+-		return sysfs_emit(buf, "%d\n", st->freq_points);
++		return sysfs_emit(buf, "%d\n", st->settings.freq_points);
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -395,17 +399,17 @@ static ssize_t ad5933_store(struct device *dev,
+ 		ret = -EINVAL;
+ 		for (i = 0; i < 4; i++)
+ 			if (val == st->range_avail[i]) {
+-				st->ctrl_hb &= ~AD5933_CTRL_RANGE(0x3);
+-				st->ctrl_hb |= AD5933_CTRL_RANGE(i);
++				st->settings.ctrl_hb &= ~AD5933_CTRL_RANGE(0x3);
++				st->settings.ctrl_hb |= AD5933_CTRL_RANGE(i);
+ 				ret = ad5933_cmd(st, 0);
+ 				break;
+ 			}
+ 		break;
+ 	case AD5933_IN_PGA_GAIN:
+ 		if (sysfs_streq(buf, "1")) {
+-			st->ctrl_hb |= AD5933_CTRL_PGA_GAIN_1;
++			st->settings.ctrl_hb |= AD5933_CTRL_PGA_GAIN_1;
+ 		} else if (sysfs_streq(buf, "0.2")) {
+-			st->ctrl_hb &= ~AD5933_CTRL_PGA_GAIN_1;
++			st->settings.ctrl_hb &= ~AD5933_CTRL_PGA_GAIN_1;
+ 		} else {
+ 			ret = -EINVAL;
+ 			break;
+@@ -417,13 +421,13 @@ static ssize_t ad5933_store(struct device *dev,
  
  		/* 2x, 4x handling, see datasheet */
--		if (val > 1022)
-+		if (val > 1022) {
-+			st->settling_cycles = round_down(val, 4);
+ 		if (val > 1022) {
+-			st->settling_cycles = round_down(val, 4);
++			st->settings.settling_cycles = round_down(val, 4);
  			val = (val >> 2) | (3 << 9);
--		else if (val > 511)
-+		} else if (val > 511) {
-+			st->settling_cycles = round_down(val, 2);
+ 		} else if (val > 511) {
+-			st->settling_cycles = round_down(val, 2);
++			st->settings.settling_cycles = round_down(val, 2);
  			val = (val >> 1) | BIT(9);
-+		} else {
-+			st->settling_cycles = val;
-+		}
+ 		} else {
+-			st->settling_cycles = val;
++			st->settings.settling_cycles = val;
+ 		}
  
  		dat = cpu_to_be16(val);
- 		ret = ad5933_i2c_write(st->client,
+@@ -433,7 +437,7 @@ static ssize_t ad5933_store(struct device *dev,
+ 		break;
+ 	case AD5933_FREQ_POINTS:
+ 		val = clamp(val, (u16)0, (u16)511);
+-		st->freq_points = val;
++		st->settings.freq_points = val;
+ 
+ 		dat = cpu_to_be16(val);
+ 		ret = ad5933_i2c_write(st->client, AD5933_REG_INC_NUM, 2,
 -- 
 2.56.1
 
