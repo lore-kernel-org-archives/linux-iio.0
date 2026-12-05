@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481448;
-	b=ky3qtT9PyP+thumKdbjEuGOis7kzGRSCWNbZ7TGdJFmTfQE5lZq7roE4vqDmgd31Mptc
-	 Kc/49RumvFrSarBNBKnLhqtST++f4GuRQYEDUeQe2MSlNoLsA6DBW1AtttvRN2m98QpjU
-	 NjLNs0b+n11ojFM94JJWKObgSvKsXzNAuEL8MhxoUqX3PEFMCua+rtOmG+0q1RU8IO5HN
-	 54pysjYvhbFtyDFdEqZVjPUzzEm9v54OrKxIybYv3somxn1YQgJA5XP93nUy4E8IprXUH
-	 6+EBXniWNmds7PmIIAMRWVpXeZ7sWO0rF39EqG/bY5YGGTrbljHDJkp21yawbT8el0w==
+	t=1796484766;
+	b=RWK5OIqrwMWwzbweHZBRh0Rsjg6Ysc2u0tY0tq3t1Fs4UTOGSrBWfM8ksZ/nyKJbB1ws
+	 1z8w0CrDSgXUGci5bqfjEIE+qNe3AOSjf4lT4wVdJftDZ1BXayzyGJ8i0MZTC4/7NrCJt
+	 v/5QVoBIu3UxAyltFqydlYU7q95/O3tPDO68UxrX/mI2Xr+ApG5ohPnO2a4bRzdJdQnrB
+	 GX4HibDr2Qp4cRxpls3W1ze5LFuvkw5UUUtd7/q18L4EHtepRXcV75y9L7Vds1fovKtco
+	 vZmEOQwwx6cBUhnrp6YxvDYjQ9roVFkwqpxqesBq1yTTrDCqfoHn1sgeqK4tXtuP8cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484766;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=g8JRpMxGGgFQsIizEuUm20R2dzi+cMtLBWR6BUzahm0=;
-	b=29/5ny+0+nvasYsa2eIp1KY5oEsrg0+7K3pZRHuKtcX+EmuoBa1g3nsW2X8zRpr5EEZi
-	 cghXQGiItvhW9BNScar0UXs239YdycPwCZBc38vXZrBvxlqymDw3d8SRi6H5GdLJniVAQ
-	 fmQm35skcNtHdLOBkJATWrxIqSFXnMGgg6/amH8jDY7V3kdPIynuhwV8WrCVei5Ou6TDW
-	 dwjmwV7vkNL87zmp8HPX+0WD43aNQgB53s56jhJXZKYtxgl6l6Y01R1b0zFgv8uNtJsk2
-	 z8OkihDHgJZAkehxyNKO+vwhfk8LsqMCXZ2pn/6ybGKdh/y6xjOgg9wj4LXl6fO5Muw==
+	bh=J0QCvGJ0jn1oG9v+ra5h0hRJjCvK1KWp8hKtAkk4FjY=;
+	b=kc+8ajOoHghSvRZzle0wXEtdo+Yy3DNi2noLsIHbgavBkSj36beMou43JKN7sX5JGILa
+	 JTQ40a/XU4tgYy4TELSaSxyP5ANglXX9A4aI2mgRNz8CjPe3xPj5c75OGFQiMZC/B+ns4
+	 YRZKZwISCYrTl1BogQEJjpioVlT1xhfUpN6ePhCf+2uFP5UtZp43oD4tn6K44fcbIrXL0
+	 LXinQMNC6CXi7QihZiUFXITKNqHL855TPS1ko1HUbZtkocJb7O+uEcitqVUHAP6tXC8iY
+	 7KB0WVHOWQXR4s29dnqpT8AgTiPAy2jogV2IIeLhKOmmbrnuJLdlU4b0XxkIAc8mUUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdaSfXKN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzoxo1DU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5DF606A322;
-	Sat,  5 Dec 2026 14:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFC9606A322;
+	Sat,  5 Dec 2026 15:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdaSfXKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBC961F00936;
-	Sat,  5 Dec 2026 14:37:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzoxo1DU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB311F00936;
+	Sat,  5 Dec 2026 15:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481448;
-	bh=g8JRpMxGGgFQsIizEuUm20R2dzi+cMtLBWR6BUzahm0=;
+	s=k20260515; t=1796484766;
+	bh=J0QCvGJ0jn1oG9v+ra5h0hRJjCvK1KWp8hKtAkk4FjY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XdaSfXKNi7+eTazpSzGBhAaGsnSnQyLkDjhKp9xkiJacCDaZmexLSlwsw0KUxZ/tJ
-	 lOU8luak5IRUA6d4JYYl3OaIIAlXHrKV0W3Gik1jpxYZSuwKf6NS128UorTACUhdNu
-	 3a/xhr9rD5J2mHbT7dtg0dhz4BNJrjH7tGF1VdL8ekbP3/+L0sdCpAcfh43j1nlc3s
-	 IUmyaOrtmuyZ/WyWyJREJQypkEK+TYi7k45lc7j01SNVRt47cdGIkCDraP4m2yNMni
-	 L5Tj1WIph12k7D5p1TXhnHum9C9okjlCnKQECDQImAiolNfHB/T8xncS55zXi3TbVm
-	 1/iX3xCg3Wxkg==
-Message-ID: <893d8141-69ec-4225-9a0e-50180f379138@kernel.org>
-Date: Sat, 5 Dec 2026 15:37:07 +0100
+	b=hzoxo1DU4yyrEmr8EEnaolsTFqvqa1RAPCw8jt/nqKMUx+kJjhCHEaS7UK4IcQJNU
+	 f071roszuS/251/TYbviPbDOyfIqp0j7+PsFt1Fs11guzZdYYlBMiIoUP6JsMUZ60n
+	 aQec0Dpj6gm6lWqJLKEctIOaV9VecZ2F9m+AXPh+wkAwPdAyDSV9yg5zlx2EQSNQIT
+	 W9fzTKQYGIpM0b5KtJyztPTGwoxQGkVAm55DGIqKZPbCzUR5zdWFPGydvJIan0BpzU
+	 8zl0tl9h9fSiiM0k3qRQY0yMhLGzVx31ByvN4LC3pIv2sjyzR2d24/StjTyk8g5BEL
+	 mpoeC2zJ8K+hA==
+Message-ID: <4ba2e87b-87f1-4cbb-9bd1-daded02c579c@kernel.org>
+Date: Sat, 5 Dec 2026 16:32:39 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -52,17 +52,16 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dt-bindings: iio: proximity: add Imagis ISG5320A
-To: =?UTF-8?Q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
- Joshua Crofts <crofts@kernel.org>
-References: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
- <20261205-isg5320a-v4-1-a9bb8573c064@gmail.com>
+Subject: Re: [RFC PATCH v1 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+To: NanamiKite <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261204085504.184447-1-nanami@yosoro.hk>
+ <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,18 +107,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261205-isg5320a-v4-1-a9bb8573c064@gmail.com>
+In-Reply-To: <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 05/12/2026 04:35, Adil Hüsrev Tepe wrote:
-> Add a binding for the Imagis ISG5320A capacitive SAR/grip proximity
-> sensor (I2C), as fitted on the Samsung Galaxy XCover5.
-> 
-> Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+On 04/12/2026 09:55, NanamiKite wrote:
+> +  interrupts:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  interrupt-names:
+> +    minItems: 1
+> +    maxItems: 2
+> +    items:
+> +      enum:
+> +        - INT1
+> +        - INT2
 
+lowercase int1 and int2
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I assume these are really optional?
+
 
 Best regards,
 Krzysztof
