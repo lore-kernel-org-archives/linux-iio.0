@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512186;
-	b=lAWabrdcj2NTlGGAWkj1mI/N3cMyODWiiGTaJDu3y9VpLRkChFwDeBR1IY8BKVTYR8P2
-	 dvUnYAjhFXkdJ5650ay1rv1r2sEcyvUO/j/h9PoFHf11JTtqUlA1JjeHI5oZjByHnIXhj
-	 2U8pHRCqIGxLz1gvM7+/b/WegRcfoMDhLETuH8ItHg0tG7EJx4UxvKaqrrHZ1o5oP0oAJ
-	 t6LUoSIMbQ3wS1XRkOkslEYksNkaqleWvpplM2J0l6VjRibTOVm/KN3JAkmH68qKti0O9
-	 zMChNdaGOj87BLDn+D4ArusTAZmBkI0GGZAl+HbOWvnjw5oSR7wne3WQTAgbxL/RS9Q==
+	t=1796512233;
+	b=kFKh/jghYe7kfkxNP//IkcXtN9kiJgYjQjoyHn2AOH9XiWWX5nQVkuGq10y0thkJlnFT
+	 XQkIzNOE8mqvOlMv90G4hZTXAcd70FIPSsghZPsIRkHWPvfCER1cCJfICiIMba2iaT+NR
+	 WTDcrcFamn73V/c1/3ZWy4out4jBjiomca9wrRg3bKwAbxHU92xJDh2zOUGVC4/JjUYfI
+	 VUjYFB0Vc6ZEJc/lNTD1iZSazn6N2wqyfvwWybXy6S5r5UiEtn9p5nW7m6LBka9JEOlFY
+	 KQXiTSDxeKTPHZ0iZaoj/IqJ0fr3zoxOeR9Op0VMhjQCHeNVfpJBGrNYnjpy/oJ4Tdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512233;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ek50676KUj2iP3ikChQreAq2iLAJMcUo9b8Ja1sgL2c=;
-	b=cg+fAp3iWG3KjzokJt6UZIw5YuKL6PG6XNq7glo8710vwkjZYg66621ERmvSVJu2qlXH
-	 H1c25jcmCprLPws+2QmG32v2XHZE1+/tpwNj6zUTf6uh4dWIAEonjcRi22OT+xDNzigZV
-	 rysqq/VFPWuN6ruhlZoR4MuVKwo/hmNyQ+htoAj8jcgOxaFngRwKlCf6PblaF0p0hRMjA
-	 IIEiT70Li4seMvmUKQciV2f8DSnWlN7ZeTMBOjq0L8XotHSSHjgZv8VqQfphrx0dR2lI/
-	 bkqYFcgUVigprNT4kk9TPZRqoQaAJW02Ft/kPhYEYO5TGE7K90xCNP1s6lseIJGgfpw==
+	bh=9j2FMTlpbOVzTddKrvllkahd0WZPamBaDYG9iId7Eog=;
+	b=NpfnhxJSn6Tk0/yEA7edwAS2tqdf63Q56QRWsMVJGSiQVVWu5wBJVGA7fnPvAxIVcd/d
+	 r0GjIUsJ0eMIjIwjjtT7TfmO2r5egSB5vsOa7xRgAeZ5qmf38pB7etd7cxg9s9Vc3Z6Ur
+	 cPunUeJb9HISyZZlT70jeFLeUjr2XZ8BFGqWZbcUoXp8DeC48vkyz1w4xGuOb8CZs7w5N
+	 TqImz6D/meEobNC2qykQ+aI6uEIp41Ms2M71AxweYI4SywJzzZaf+NYvNOSeywnnEfRmF
+	 VX/znyGdgvhoS7GOM+pSO1bBC2inexdTViqhlxSv/B9rJw0wExIqylzSJD865RDifjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ1GGo7o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Zlv1Il;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49725606A31F;
-	Sat,  5 Dec 2026 23:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C92B606A31F;
+	Sat,  5 Dec 2026 23:10:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQ1GGo7o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03271F0092B;
-	Sat,  5 Dec 2026 23:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Zlv1Il
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968E71F00A10;
+	Sat,  5 Dec 2026 23:10:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796512186;
-	bh=ek50676KUj2iP3ikChQreAq2iLAJMcUo9b8Ja1sgL2c=;
+	s=k20260515; t=1796512232;
+	bh=9j2FMTlpbOVzTddKrvllkahd0WZPamBaDYG9iId7Eog=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jQ1GGo7oN9ES4dtg4/e7cLaGXOXNPbt+pO51wAmL8tFRbvyKW0zIXOVB8HM0/Zedl
-	 U//qWjZe5rnFiVLmGc/i983B2fyGbMqmp/kUcE4G3NL4GUtgme4cgyfjyhQwtzJbzS
-	 S9iHGSwKkwv6LMgLYQUreP+sikVG4ry/A7JUNJkUJY27SpsPUn8tyDuPHf8e7ZdIeg
-	 x5xHitx1r+p6/DsK8Vl78JUwTwxnJkhIDdXub1/LrQBkB+B3LLJvw0TNo9zpOTbvZd
-	 Dhr9LHNsbh9i1KE0de65EJ0Fo0Eges8XToUJRQbTNrZq2e436upeZKkR0ofGZBacV7
-	 c+1lrJX8uJQDw==
-Date: Sat, 5 Dec 2026 23:09:38 +0000
+	b=T7Zlv1IlwQTHZ9LSpZ8dyqpcPUNoTV+VAv3rLNnaeN5tnnjwYSyiU6R9lDnHdJw6T
+	 ztpMZu9+FWJ5p014YObhkuA2LO5/vLxaztVZI6SQi8nOH3FK1vZa2ISaTQTz+iSD0R
+	 LkKBbXGWxk4pEOfHUFs/ZsqELIx1dyFUlLJZ3kUJx2p8lobr16X9HorJLsSwOWDSlt
+	 XjMAMFyFnvOqvrIswqsQkxJGfSYRGcG6+BFrMKSTdc6V+zhXmbq6mO4SjDQp1HzeiW
+	 3F04l5HQmWFcZsgue72W45fogGStjQuiJqTlahXu/uzg9tU3qmmeE7mHGeshubfGER
+	 RkbFGzEL0NZog==
+Date: Sat, 5 Dec 2026 23:10:24 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
 Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -49,12 +49,12 @@ Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
  Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
  Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
  Bergmann <arnd@arndb.de>, linux@analog.com
-Subject: Re: [PATCH 13/16] iio: frequency: ad9523: add firmware support and
- drop platform data
-Message-ID: <20261205230938.36e20f35@jic23-hlaptop>
-In-Reply-To: <20261130-iio-ad9523-fw-v1-13-9aee15b7a7a2@analog.com>
+Subject: Re: [PATCH 14/16] iio: frequency: ad9523: sync the dividers at the
+ end of probe
+Message-ID: <20261205231024.2b25d2e3@jic23-hlaptop>
+In-Reply-To: <20261130-iio-ad9523-fw-v1-14-9aee15b7a7a2@analog.com>
 References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
-	<20261130-iio-ad9523-fw-v1-13-9aee15b7a7a2@analog.com>
+	<20261130-iio-ad9523-fw-v1-14-9aee15b7a7a2@analog.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,113 +68,40 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 17:37:11 +0000
+On Mon, 30 Nov 2026 17:37:12 +0000
 Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-> The driver refuses to probe without platform data, and there are no
-> in-tree users of it. That means the driver can not be used at all on a
-> modern system.
+> The datasheet recommends initiating a distribution sync after the VCO
+> calibration, so that the outputs get the deterministic phase
+> relationship given by the programmed divider phases. The driver never
+> does this on its own, leaving it up to userspace through the
+> sync_dividers attribute.
 >=20
-> Get the configuration from firmware properties instead, following the
-> new binding, and drop the platform data support:
->=20
-> - The OSC_IN (VCXO) frequency comes from the oscin clock.
-> - The PLL2 dividers are computed from the M1 (and optional M2) output
->   frequency. The VCO frequency follows from the M1 frequency, and the
->   feedback divider from the VCO frequency and the PFD frequency, given
->   by the reference divider and doubler.
-> - The charge pump current and the loop filter components are given in
->   physical units.
-> - Each output channel has a child node with its driver mode, polarity
->   and label.
->=20
-> While at it, get the supplies as named in the datasheet instead of the
-> single vcc supply. The option to override the IIO device name is gone,
-> the standard label property can be used instead.
+> Sync the dividers once everything is set up during probe.
 >=20
 > Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-Hi Nuno,
-
-Just one small thing inline.
-
-Thanks,
-
-Jonathan
-
+Sashiko has some views on this one.
+https://sashiko.dev/#/patchset/20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2%40a=
+nalog.com
 > ---
->  drivers/iio/frequency/ad9523.c | 341 +++++++++++++++++++++++++++++++++++=
-+++---
->  1 file changed, 321 insertions(+), 20 deletions(-)
+>  drivers/iio/frequency/ad9523.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 >=20
 > diff --git a/drivers/iio/frequency/ad9523.c b/drivers/iio/frequency/ad952=
 3.c
-> index dbf29797130b..f0caaae4d39a 100644
+> index f0caaae4d39a..216b1a92ce1a 100644
 > --- a/drivers/iio/frequency/ad9523.c
 > +++ b/drivers/iio/frequency/ad9523.c
-
-> +
-> +static int ad9523_parse_loop_filter(struct device *dev,
-> +				    struct ad9523_config *cfg)
-> +{
-> +	u32 rzero =3D 3250, rpole2 =3D 900, cpole1 =3D 0;
-> +	int ret;
-> +
-> +	device_property_read_u32(dev, "adi,pll2-loop-filter-rzero-ohms", &rzero=
-);
-> +	device_property_read_u32(dev, "adi,pll2-loop-filter-rpole2-ohms", &rpol=
-e2);
-> +	device_property_read_u32(dev, "adi,pll2-loop-filter-cpole1-picofarads",
-> +				 &cpole1);
-Even though it is a fair bit more code, we have pretty much standardized
-today on
-	propname =3D "adi,pll2-loop-filter-rzero-ohms";
-	if (device_property_present(dev, propname)) {
-		ret =3D device_property_read_u32(dev, propname, &rzero);
-		if (ret)
-			return ret;
-	} else {
-		rzero =3D 3250;
-	}
-etc
-
-you could group them with the handling of each one rather than
-get all properties, then process the property values for all of them.
-Not sure if it would end up easier to follow or not.
-
-> +
-> +	/* 0 ohms means the internal zero resistor is bypassed */
-> +	if (!rzero) {
-> +		cfg->rzero_bypass_en =3D true;
-> +	} else {
-> +		ret =3D ad9523_lookup_loop_filter(dev, "PLL2 loop filter rzero",
-> +						ad9523_rzero_ohms,
-> +						ARRAY_SIZE(ad9523_rzero_ohms),
-> +						rzero);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		cfg->rzero =3D ret;
-> +	}
-> +
-> +	ret =3D ad9523_lookup_loop_filter(dev, "PLL2 loop filter rpole2",
-> +					ad9523_rpole2_ohms,
-> +					ARRAY_SIZE(ad9523_rpole2_ohms), rpole2);
+> @@ -1409,6 +1409,10 @@ static int ad9523_probe(struct spi_device *spi)
+>  	if (ret < 0)
+>  		return ret;
+> =20
+> +	ret =3D ad9523_sync(indio_dev);
 > +	if (ret < 0)
 > +		return ret;
 > +
-> +	cfg->rpole2 =3D ret;
-> +
-> +	ret =3D ad9523_lookup_loop_filter(dev, "PLL2 loop filter cpole1",
-> +					ad9523_cpole1_pf,
-> +					ARRAY_SIZE(ad9523_cpole1_pf), cpole1);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	cfg->cpole1 =3D ret;
-> +
-> +	return 0;
-> +}
-
-
-
+>  	return devm_iio_device_register(dev, indio_dev);
+>  }
+> =20
+>=20
 
