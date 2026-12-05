@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432739;
-	b=mfStiOlO2NFtd7GpyHqQXrNUkPUK6OZa3biioFK0QS8aN6ULZBBennZeO0PAn/gPVkKC
-	 bcGuaQKbD6fmXMQGZxxNukMJKwyYh0pJuN7puzoK/B7dM4Lia4/xfBUe5x0FbdhFV+fcP
-	 zfjRxngCf352+ToStoWto36vpgvTXhW7arqeEfg5YlY70UrhIn3U31yPWnw8y51jOa+rI
-	 JG1ZBFe4iOBk/I7aZ4elXmsawKPOVswjXGOoGlTUqGisHnjg4wFxUEdJ54ofPB3UvFljo
-	 VLh0+IZPyx3S7zZl7SXu0llYGaRsFlaAE4/8kOZZ/KQ1qerUr3MNrwaFfbKyu8MGPQw==
+	t=1796432801;
+	b=HkKPWPDP25sOKM2BptzbgTnPl9uJIl29GPXI1VyuxH1/CE4duvMoRTVrKz2b9+zNf3XT
+	 2eB9o2yHYWa1H/c4gumgjOs8l3O4ipqIQJ6diosjPfEQInFLK9vhMm0SV7mvdJoANysFh
+	 Jgsz3b/3AE2Isvgq74kTH8ehlEl1sgA+r+2ExWEYYErUxfVWBFtyhOalhjCEDC+S3hDA3
+	 2u/Uy7+lTk1w5/7Z8WmTpm+OJpID0BDm42h7lH/i1KLhWBARbWC8bFOAQpAILkesLvoyi
+	 N40+lwdt1bn2bjw4BsOloMCAJdrcRUhqlBX0RA51kqzRtH8ZPXioIm32BOfHv/47JIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432739;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wI6AbDnIl1cY6OeEk530FyeUraBaCuRR4erKWKQdRqY=;
-	b=PUviDb2DVHkPY2qbNKxuI3CkbFHyC6sJx+mLtFuaIV/ZPil11I6+kIXRZhjoFQQ4ZOlE
-	 XR1HyVASigwlXYOSNMmlnHxcOzNAns5kjNu4XoEOkLB3Y0Z1IFNhIpHkvONUb50focfKw
-	 /VAdAko2qEpHZ8B+8ZfyKtOQNrcwJJ9os+5/t4wgKSPqjfWM0yZBxzwJ7zE89FrMYkjgV
-	 oEXzFOi9GLTJz6dHbdvkNSz7qFXUE+3lkhin1qQN8ERl9rW1BIaHWemqro1Jvnt6ncSxj
-	 zLc3cr9GSvJpNUw5EOYPFm12OoOaPKpE5bsJkPl4yjQZl7Ixtk1I4LLdMgE5RUyuHHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432801;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=5G382FlJamtM2WP3MmjkIlzsP/SweZf2So/mws67CPg=;
+	b=EUCgh5MlEpda+/NtGLTt9XYfEaDo0ILkv/45T+fc61E/YHNjFPvallTgtepkCNdHLU1B
+	 IqUQEDw25zUg2YFk0/kMJgUfzfSEF2SzZO5iCP5hPGIp7y3tqHB7jfx5UUTMbtjZPsEEz
+	 wO2BEr5ozXlFyhrFW783ZLmMPbw8wzzcun2Q9oe5Yo3RVAKqYYDdYPAiwPGhFAXIm9xkH
+	 aJpL5rUJ7QwGvjweCOT7jWQS9UCQWb7Gnt/cIqQQYQkLa6ARTylxjbg6pT8krajdzUvYm
+	 wY6S/WQv4gGFG/ESaC58ttwueUMnZ7bZ1MrEU1uKnIMu1o+StiId/HI7FD90NDUmkrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ml4XvDXJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="hl/OKlIV";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561A0606A322;
-	Sat,  5 Dec 2026 01:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80378606A322;
+	Sat,  5 Dec 2026 01:06:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80378606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ml4XvDXJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95DE1F0092B;
-	Sat,  5 Dec 2026 01:05:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796432739;
-	bh=wI6AbDnIl1cY6OeEk530FyeUraBaCuRR4erKWKQdRqY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ml4XvDXJP3uyqEGI+JIYkLz6wyduaFp0joapFs9J3kuFnfdPLcr3Xk4LHcbrDE8sd
-	 u/LBhPusaHi+IL6P/Bzs9uSHRiLh5yYPjmc5tRoeABiQyNKIBfE1bj2wQXEByzNX5I
-	 4usccFSxOUeBb1XbQOEei73NBS1wmD8Ml49yisoZJyDPPa7APlZ8zZjHMax/7tpAh9
-	 z2JF2jDf+JKt0AdyG8BdKGpgcvbqYOyJkk8cWOMgylXHoQDTUAeQGfhy3YyStt3AO4
-	 e2lKD1WjwoGXLduBAy09TgYGtp97a30Ihu9PMgE9QCwnVOyhBej9f6LrGKqrYU51jz
-	 1iuayK7t2zdoA==
-Date: Sat, 5 Dec 2026 01:05:32 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
-Cc: <linux-iio@vger.kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Michal Simek <michal.simek@amd.com>, Sai Krishna Potthuri
- <sai.krishna.potthuri@amd.com>, Prasanna Kumar T S M
- <ptsm@linux.microsoft.com>, <linux-kernel@vger.kernel.org>, <git@amd.com>,
- <amitrkcian2002@gmail.com>
-Subject: Re: [PATCH v2 0/3] iio: adc: versal-sysmon: Fix interrupt teardown
- and hysteresis, update maintainers
-Message-ID: <20261205010519.3ebe3627@jic23-hlaptop>
-In-Reply-To: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
-References: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hl/OKlIV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5G
+	382FlJamtM2WP3MmjkIlzsP/SweZf2So/mws67CPg=; b=hl/OKlIV7uow7x/fSG
+	r2M42zcJbckCLweWUA6Iz4C+H7TIjZjyLnroshfdC/A3OiqAY138ph2JWxXAApNj
+	y/LNRIyDbewFo3WMwVhy6nQNwL+lrZNCk6et4r9Tpww+IlRa1sjkIR16mUiHK3Qq
+	QDyFFah5UvkJKQxVsECr08yS0=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDHzJVzYxNryUa5Lg--.59898S2;
+	Sat, 05 Dec 2026 09:05:57 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] iio: adc: ad7779: reject sampling frequencies below 1 kHz
+Date: Sat,  5 Dec 2026 09:05:55 +0800
+Message-ID: <20261205010555.77-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,55 +65,51 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHzJVzYxNryUa5Lg--.59898S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfCFy5Zw4fuw17XF1DWrg_yoW8Gw1fpr
+	Z09anrGrykAFs0k3Z5Jw4v9FyruanFkry2gFy8KayUAw45uFn0yr4UWr1fGr13JrZ7Krs3
+	tr9xGrW5Wryv9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRhF4ZUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hWV02sTY3UrzAAA30
 
-On Mon, 30 Nov 2026 15:49:34 +0530
-Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com> wrote:
+ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
+HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only upper
+bounds are validated; there is no lower bound.  Writing a
+sampling_frequency between 0 and 999 to the IIO sysfs attribute therefore
+makes freq_khz 0 and the following division raises a divide error in the
+kernel:
 
-> This patch series:
-> - Fixes a race between the interrupt teardown and the interrupt handler
-> - Validates the temperature hysteresis written by userspace and read
->   from hardware at probe
-> - Updates the Versal SysMon maintainers: removes Salih Erim, who is no
->   longer with AMD, and adds myself
+  dec  = div / freq_khz;
+  frac = div % freq_khz;
 
-The fixes branch of iio is more or less closed given where we are the
-cycle and approaching holiday season.
+iio_write_channel_info() passes the parsed integer straight to
+write_raw(), so an unprivileged writer of the attribute can trigger this.
+The hardware cannot sample below 1 kHz anyway, so reject anything smaller
+than HZ_PER_KHZ up front.
 
-As such I've queued this on testing branch of iio.git for the next
-merge windows + marked for stable so it gets backported after that.
+Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/iio/adc/ad7779.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Thanks
-
-Jonathan
-
-> 
-> Changes in v2:
-> - 1/3: Mask all interrupts and clear masked_temp under irq_lock before
->   cancelling the worker, instead of using disable_irq() (Jonathan)
-> - 2/3: Explain where the probe-time thresholds come from (Andy)
-> - 3/3: Collect Acked-by from Michal and Sai
-> - Drop "disable interrupts on shutdown": no concrete failure without it,
->   as the next kernel's probe masks all interrupts before requesting the
->   IRQ (Jonathan)
-> - Drop "add over-temperature alarm events" while the userspace interface
->   is still under discussion on the v1 thread
-> - Drop "arm64: versal-net: Add SysMon and thermal zone", sent separately
->   to go through Michal's tree
-> 
-> v1: https://lore.kernel.org/all/20261102122112.1723130-1-amit.kumar-mahapatra@amd.com/
-> 
-> Amit Kumar Mahapatra (3):
->   iio: adc: versal-sysmon: fix race in interrupt teardown
->   iio: adc: versal-sysmon: validate temperature hysteresis
->   MAINTAINERS: update Versal SysMon maintainers
-> 
->  MAINTAINERS                          |  2 +-
->  drivers/iio/adc/versal-sysmon-core.c | 19 +++++++++++--------
->  drivers/iio/adc/versal-sysmon.h      |  4 ++++
->  3 files changed, 16 insertions(+), 9 deletions(-)
-> 
-> 
-> base-commit: 92c9d64c0cf749c8369403a32630562f0e855a6c
+diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
+index 79fb38d..537c281 100644
+--- a/drivers/iio/adc/ad7779.c
++++ b/drivers/iio/adc/ad7779.c
+@@ -278,6 +278,10 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
+ 	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
+ 		return -EINVAL;
+ 
++	/* freq_khz is a divisor below; it is zero for sampling_freq < 1 kHz */
++	if (sampling_freq < HZ_PER_KHZ)
++		return -EINVAL;
++
+ 	div = AD7779_HIGHPOWER_DIV;
+ 
+ 	freq_khz = sampling_freq / HZ_PER_KHZ;
+-- 
+2.53.0
 
