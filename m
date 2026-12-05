@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796486342;
-	b=QenxdfTu4QYvlTDRJk5AC8iVPY0WUJc2Wk1k0MJcDfoTTXrZMDR4yIzN9QSdEo5oh9V8
-	 3ZAkMsxBAcDyQCh0R2KD6l0ylfsy/OY+8DSLkeP1i1FAeKDdDYWIpGaoDCXrE9aEH15kG
-	 RbKO5zZG/aWIXqUQwIpnVL6VKEqr+2KXH8Xv5JhO7xqkSq50QYS6Z+L6M22OaREpXmNz4
-	 akSUGHqmxuAhs5bx36BvP8QWSJ1R1urnxsvnWE5IPZoeUqCsFBqPZICtuxeDtFoNYVt1o
-	 IMcA19CsYLqjV0VlXcTrKckO2Pw+/B6k2kgmFWniKfLLeyYBBWZ+Xg0I94snmfoJk3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796486342;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=7eiq8hgJpQgShiicvJNGopAP8fnWf29xYGrj02v0idM=;
-	b=P7UT4lXdbu7meIgFRIj2QxhhCsLFBzLuPLjxy7rwF9QmucO1LMmJJ4dh7NuWGFjZkKao
-	 GHB4eF+NTP33h+8xUUYBqpED1VGRMxpKBVYx1sTXU+v6pk/M6QJrV/hQeazcHzTdsevEa
-	 r8XoFKmSPvVZ/uHyScjGWmw5xTVbG2kAa51LxhBCqMpoXZlL1b055HG2pTlOO9DYX0kxT
-	 baPK56aOh2HXFbNu0uVOw3aIshv0n9SksSAc/nA7318iBtvPuAptyeZbWGwHhKvH4rDl0
-	 WKM7Y2S6ZERxi3pnWBSXdvCmh8Ib28s3QoMnY8wW9vWfB+oeYiTpEo+TD9Aq4F60CBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=N2WpPiSr;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796490221;
+	b=CmSIQUoHkLwAGuVwvD23DgnalVTNi+zhm11RswcXtIYAvGK8prqfIOOyOlqCCyXLisDF
+	 L53RKdqq5PopuUgQREi5JtpSijGea1JYS1K9cLtobjn6ksH4PZxqoXGKLyppGAT3qrIqd
+	 ESLHzW1alkZt5/1au7k1d4l/OhvT17Pvn2ZAa6IS0mwmbabxu+nT5GS7jQpXvqk5sK6qO
+	 peE5OC+IWBzI/Baw60iEIUi6oaIkobWMQYp1j/PtwyMNOv5A2yGhU4hybYqYp9FcK/xHn
+	 z7fs5V0FV/Q4BWQhM6DVXqi43hy/brMMOa0Gwj/tyV09u6AyUPLnKqoPy3VrdxMxVCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490221;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8qkhXISEqGeCuJMXe4wnlWrL6cioZhEEBpQnNEYjr8o=;
+	b=RAJaACfkzdp6ZxprCxJ5veyp/+KascEdtBvJi52tFY/T/NDeLU6P/KnwezA/FFlv2E+g
+	 9bbKo2ueohwtO68IkdTD5ai6tH+5viaj8C5mXRn/XuVz0tGjwfN7uqDsSMlJMQU7ebxN3
+	 iFxVvnQ1mpH4u2+r4MnOI2AAMVfdaF/dPVywLQKhmSLZJjquf4V94aQD8whD5SLEnNS5e
+	 pPbwH1iYiDJxEbtdptAD3hkXAXoX1Eo1C/P4UJNhfo1Yar3YY9s8e3HjIuXjSfrJU75Lp
+	 oNXPdZzgupk1NeCjl3h2Timb5xh38Wkefv7S8SGraq2HUjaF/S6aOEI1IJPtrFsqKaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlZRHV1T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97643606A322;
-	Sat,  5 Dec 2026 15:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97643606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D992606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 17:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=N2WpPiSr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796486331; bh=7eiq8hgJpQgShiicvJNGopAP8fnWf29xYGrj02v0idM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N2WpPiSr0Dg9OtAQJRoB6q/AN0jI6pxNMxUWszxtQQnT8EIw8wAbTjYwcv2m3Vdpp
-	 /u2jTZORCLEJ9EuckvVfZRYwiCAQ1uOdIieJbA3PXje4GmDjBwZptM+0pw91hvrwvs
-	 mlDHQ6p7eFD3CMv1vAyEXnrZ3/3PVBVOPxZrbDVM=
-Received: from [192.168.123.32] ([122.191.232.216])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id EB0A2669; Sat, 05 Dec 2026 23:58:48 +0800
-X-QQ-mid: xmsmtpt1796486328to5bo0daa
-Message-ID: <tencent_A0D4280080C241A2C281A1152D5190C0AC07@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoedy7TXjfGMo4ru/PaorTMxM/BIcgUe6Bp3BXu/OJw9oCKc3Rxfp
-	 Wa7IJtbXpd/s0/9xUC4wanjI1S6BtIZSvUbnltHe0v67GxhZRX4tvsUtQV3OzWemeXibWf152qKA
-	 3Ev8dEY/uNT3Xiwne9KweHcxtDh68jkSly/q7viCOIELoqEk2adgInfgfDBFYe2rx2TxQsA87KM5
-	 ptiC2Ehp28wp0rV4QiAizBdTqJJ2miKz+1/g7cUHjbN0aNAhMPTyCNifoUAA/ClcHdPva5PY8jhy
-	 reKQlfI1PHIjo6PWaO5F+BwbRRJmZ4WZ9NE9M0nw6BRBHdtcUjDicA2FxLky3nbMtv+HGQf1DATW
-	 o1hvyw4vsUzQ84FUQHW+MVpc0f3znmBuZ0mWbqBwv2Cg5t6XUKkvher3bt3dm9sTYtuGkOVzW+DR
-	 OwvcxXlU34do5X/r2OJEHUuDlyMyEIT4m6DUTd0i1egl0qWx1z0t8iKrxXceRei5V+wv27urdivo
-	 1GHcRTI0HTQpEuJ5ezKrhrsP0OGomao0revokk2nePU2DbKIt5TIWk6C7wnHgnK1DbJxTANGbBSn
-	 dzq+C87BuamWEopOfq1xuV+BPxj6voZPIjVDn5lOfD/jVUydJVItLA/ClrgefCnZOiJMCRsXe1Pt
-	 e+fIOwRkL2OzZhL/VCQr8a2z4L88uKvXdaE2mh0hwTASTD5ryv4p7GzQRgyp4qpG8Ny39+hnC4nQ
-	 LvoLFAL7RrrhKJBaXyC6v2lGq+qYzQ0Cd5nEWxBU+K4Q4vGIgMjzQEuSTzeV7D0I18UaJMmxFIj5
-	 ck/OGB6ujorH+hKs+JLJy6/Ht5hEA0syUyXZuv9zqxLMBlJfD9KBT0F7uKu/MY/lu0Onu+r4cbAk
-	 0rAc4O8nbiE3oc2CmuPGsqy1w+Nt3WyANxPds95B00i31/9EiVpJ23nJHqEo4Ingeraa0s4jISmi
-	 50ePj1vc4BFGAWdFF2I6PblmcqvPjIxgNMVc3qw/w0NYWXaFjk1dgrwTUC1xGLVTau7r7SnSbssD
-	 TsuJYtoDFPaQl1lsAo3HlAnReq1x7IRdrsu1enUIVYQFIA5H7e
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: NanamiKite <nanami@yosoro.hk>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-Date: Sat, 05 Dec 2026 23:57:59 +0800
-X-OQ-MSGID: <179648627933.547697.5623920453565024882@yosoro.hk>
-In-Reply-To: <4ba2e87b-87f1-4cbb-9bd1-daded02c579c@kernel.org>
-References: <20261204085504.184447-1-nanami@yosoro.hk>
- <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
- <4ba2e87b-87f1-4cbb-9bd1-daded02c579c@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlZRHV1T
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796490220;
+	b=XZ0KzI1dsST/lhBWLOnU4ySVN/TZxYi2S16kowqWXBu6OL36J35qlGsBYdeRClYbvSYe
+	 m6PKRMDnTKfwkJUMUkosxoPmG+9tIlrHwPMO0Y+j2FrIEqDc4FjmW+VXhKvtYwRlzHiZU
+	 kfPpp635bNcbYTDPO0EsKwG7OqusEF+nNcxpbDyYh59MbUCFBrEhWI2EALKEOysnBkU/o
+	 S4Udu3aY6BV3oKctd4k1HkEP6ZU3rbBG08dQRcOIplzVgvxYCkVwBrag6lsDBXP6VFJ+z
+	 u14hRGdKFblXr1PgjwMpZht0Xq7dPgtxZiZ5EKj0eHcwW00II818SxwML0ZUt+U3M+A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796490220;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8qkhXISEqGeCuJMXe4wnlWrL6cioZhEEBpQnNEYjr8o=;
+	b=NiiwF0geWyz14xBB30N6QuihuUTCbDAAI7q5QMyyXzHnNFSQp3j8jE5dfvV6lmGJR2cc
+	 WdOwwNOhXBdQ88qJtIZZOOEjNtPB/7iYD3lR66reKQqjq2hFX2cFPIefHV8L7xQ5Uf0rw
+	 POLKnh2tyR04q43zhrUKxfdfcDTf7VpysC1IhJ2HsOOk4Lp0XtIG4ZMeQILw2Qkz6kKnG
+	 2bBqZTi844mvnxoXvH5S+MZhJHf1vPDug8bWicsvmhkG2FlsC9TeEU1akHyXaLPsTGOyV
+	 rwckoBCcfbzmdNMOIu+xDn12KgI2ZLzqpFVR8D1ulWWU+vToThEkJWjCLoZy1QhII/w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 540FA1F0092B;
+	Sat,  5 Dec 2026 17:03:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796490220;
+	bh=8qkhXISEqGeCuJMXe4wnlWrL6cioZhEEBpQnNEYjr8o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SlZRHV1T1lrmjU6eUMpu+KfM2+o64fZHRd1se/EtC1N/kz/xMtd6EynFDHeXAgz3o
+	 JkQA+8+Cdke265oJdYezNSIRK+XOKur1BnTnsrMIERzrD/hrVcZDUn8e8V0afHx4jk
+	 8FhlwAC8kGJ32OSDkpsSK5JaM80KZN3Aoe2ANoanUgqtdQyZsaBH088v8zZB97YKkw
+	 uqiZKTF5J5CI94UW3ATD1+LcQXUDmwTNYx87TMmH9uuAiWqtSw2FID8emtdIMih3Vw
+	 1bPYoW5pZwjbWKaE1635n01VUH/bBGhSO6Z7GzfakcBE3eHG7q5kXTRtBkDIogHgAH
+	 YecXM2rltXYlA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 96AEF503BF;
+	Sat,  5 Dec 2026 17:03:39 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 01:03:39 +0800
+Subject: [PATCH] iio: accel: adxl345: prevent FIFO buffer overflow in
+ adxl345_fifo_transfer()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -86,33 +83,98 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-adxl345-fifo-entries-v1-1-eb78a5a685d2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOpDFGsC/22MQQrCMBBFr1Jm7UAzsQG9irhIphM7IqkkVQqld
+ zfRrcv3+e9tUCSrFDh3G2R5a9E5VTCHDnjy6SaoY2Wgnpyh3qEf14c9Dhg1zihpaTayOB6siZZ
+ OBFV9Zom6frOX64/LK9yFl9Zqj+CLYMg+8dSmv9X2gX3/AAhLJyykAAAA
+X-Change-ID: 20261206-adxl345-fifo-entries-ce6c531f3292
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Lothar Rubusch <l.rubusch@gmail.com>, linux-iio@vger.kernel.org, 
+ David Lechner <dlechner@baylibre.com>, linux@analog.com, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796490218; l=2354;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=5PGDXG8KfIwuebTr4Yw4hFqmMxYvF4DfyqlpoKDWaH0=;
+ b=uahu4jE4DLgajDXFCmAE8gxxKTtDevkakL7BbhVjVAJig1zQ0xPPFPNNruuIcfpUbT30o9MOu
+ N8h2/5JD8cxC5yrPWnKFzSjIEx2385kbTfkiDxLkxn0g5bslCVcaXX1
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Krzysztof,
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-On Sat, 05 Dec 2026 16:32:39 +0100, Krzysztof Kozlowski wrote:
-> > +  interrupts:
-> > +    minItems: 1
-> > +    maxItems: 2
-> > +
-> > +  interrupt-names:
-> > +    minItems: 1
-> > +    maxItems: 2
-> > +    items:
-> > +      enum:
-> > +        - INT1
-> > +        - INT2
->
-> lowercase int1 and int2
+adxl345_get_samples() returns the 6-bit entries field of FIFO_STATUS.
+adxl345_fifo_transfer() then reads that many samples of three axes into
+fifo_buf. The data sheet says that up to 33 entries are available, 32 in
+the FIFO and one at the output filter. Because of missing parentheses,
+fifo_buf has 97 elements instead of 99. Reading 33 samples writes four
+bytes past it. A count above 33 needs a chip or bus that returns a value
+it should not.
 
-Will change to lowercase int1/int2 (and update the example) in v2.
+Size fifo_buf for 33 samples and return -EIO for a larger count, as was
+done for adxl313 [1].
 
-> I assume these are really optional?
+[1] https://lore.kernel.org/all/20261123075122.373060-3-lee@kernel.org/
 
-Yes, both INT1 and INT2 are optional: sensor data, status registers, and
-even CTRL9 command handshaking (via STATUSINT.bit7 when CTRL8.bit7 is set)
-can all be polled over I2C without wiring either interrupt line, and many
-breakout boards leave them unconnected.
+Fixes: cf04212d1fe7 ("iio: accel: adxl345: add FIFO with watermark events")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under ASan. Not tested on hardware.
 
-Thanks,
-NanamiKite
+The entries field may only count the 32 entries stored in the FIFO. If
+so, this is hardening only.
+
+I used an LLM to help write the harness and this patch.
+---
+ drivers/iio/accel/adxl345_core.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
+index bbefe3aa5ed4..dccb1b3745cd 100644
+--- a/drivers/iio/accel/adxl345_core.c
++++ b/drivers/iio/accel/adxl345_core.c
+@@ -203,7 +203,7 @@ struct adxl345_state {
+ 	u32 tap_latent_us;
+ 	u32 tap_window_us;
+ 
+-	__le16 fifo_buf[ADXL345_DIRS * ADXL345_FIFO_SIZE + 1] __aligned(IIO_DMA_MINALIGN);
++	__le16 fifo_buf[ADXL345_DIRS * (ADXL345_FIFO_SIZE + 1)] __aligned(IIO_DMA_MINALIGN);
+ };
+ 
+ static const struct iio_event_spec adxl345_events[] = {
+@@ -1599,7 +1599,12 @@ static int adxl345_get_samples(struct adxl345_state *st)
+ 	if (ret)
+ 		return ret;
+ 
+-	return FIELD_GET(ADXL345_REG_FIFO_STATUS_MSK, regval);
++	/* 32 FIFO entries plus 1 entry at the output filter */
++	ret = FIELD_GET(ADXL345_REG_FIFO_STATUS_MSK, regval);
++	if (ret > ADXL345_FIFO_SIZE + 1)
++		return -EIO;
++
++	return ret;
+ }
+ 
+ /**
+
+---
+base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+change-id: 20261206-adxl345-fifo-entries-ce6c531f3292
+
+Best regards,
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
+
 
