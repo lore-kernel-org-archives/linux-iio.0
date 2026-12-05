@@ -1,82 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468898;
-	b=N/Rqv7PD+bNWr9wvaX2UR2hTU6o63aJPd5x/ngE4ewUakc3AQT/xEE8GKx0AGqtzra9Y
-	 qGvGP+PXAY4qSzU70tK14cuoTB5MRAOgRPI+DTifqCo6BR7+l86M5luytAGp6jqxCf5dd
-	 pz03DRl2emMUIKUh9kJdx4L970lBb/USTnvtYvcJN20p8xzT/GO+kvtI1vFRWMn4IeYuT
-	 FKCCvXFHzUwRAdZyk0iBPm90+6E3qm/HBAJhv3QpMzS86fEeLU/XMtoLh1RbiMjH+4uhm
-	 sMRcgpIQ6zeyMcE1Z3Jsf9ElodCZOpeXJtkfRYfePJMvNn3U8W1Cj168QbheXh+WmWw==
+	t=1796471585;
+	b=XIE31G97eutjcZd61U3x2YesiebNI+OgLgqEd4RcKyQhCW9rwbs/4ofaee4ydjZbgJz2
+	 R6qM6x29vvetjqPuTI5MKrkc7abbv3sdxf5K2uZMcCky1vminbGcLq7pEEX1Jfb3EsDaE
+	 BExWTGSThYudgy6KaP672MaEr1ZRqnXQ+N8eina08dzaoGik4iyM6sRNnwutQBmVH2C64
+	 DsYNgZnwqENWVy53A9mqj1GsTEsqcy4kzwbTPTf6iBonaxJ+u1IJ5DhrX/DAstTo0tBp8
+	 AARLaSdxfR33+MVqFcSRfZAOFmoEhGN/0ubEys6072K60XTFI3M2L63tcVH//+cvWeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468898;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=m6y5vWHo8emPzb4g6lRSPPkHY66yp7qhgDjv5DSE0Zs=;
-	b=5QuOhSfGvqbqeViwDLBKzJOkaIKyE7VVLx7NAkVO9PrCpXk0yz+xGAJNl02dai/lcvFH
-	 /QinWOL0Z7l42NmQ/lUGCbXSaKf7K29x7g1SPtu/94JtC3TAA8mlZXUi+z9ibIe07GG1T
-	 Tyd82VQsZQAmLyX7auVt09GkpDaeZDMpvRnRqPDL8mTyZ28rRhyArigEUYg2TraWWXHp5
-	 rjh3OxhJ6jPhXKyh/xLfVxPRnZHjFfvRJ+P0rAOeJNnarWSrLiBNg4qDfeSIG79d5kOzS
-	 VvXIHLxT4InwKQStLISvChvgAUObHvlao6UJNRJjLuE0wylzOztciaqfsMkrVi/E0aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+	b=BYqU5pHk4XnSiVQBn8e6TeR97oPovY76V6nbPURDJ7VLk/QQlunL6j4342zUp9SqGMvD
+	 EMsicGll6Lv0RfuIaCur8ZGTOln2i/pd61a+2dclmGoy3lxBcxNEi5D8+pBiJx+4Cax85
+	 s4s9x96z4Q/r4BNjd2QQZ9bHgwan2uUw/iKVJL6jGlXemDahhVOsnxQzEkP+D7XRoV6W7
+	 +tPpV2aWnMiZrbziOUjgZuZnuwoYnJZ8bhsWWR3Jje2M6ovf0uJfXHN33y+MPvZA3axnd
+	 pRPnc3PTdr16aAXLvHcrGksga8GDk2oCJQ5gR+TMHHnsoDVrXrM33SmMSYFfH/HV9mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+ELMFQr;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6mCwdwG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE5D606A322;
-	Sat,  5 Dec 2026 11:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE5D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50E7606A333
+	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 11:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50E7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+ELMFQr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6mCwdwG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1514886f8f.3
+        for <linux-iio@vger.kernel.org>; Sat, 05 Dec 2026 03:53:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796468897; x=1828004897;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=m6y5vWHo8emPzb4g6lRSPPkHY66yp7qhgDjv5DSE0Zs=;
-  b=K+ELMFQrP8OQ1iNznsxZ7TSL+Qbs+F+Op6OXaqTLFWcHf/T0eLYYhNSY
-   pS5IdfR7kLylqXXZtD+JBn2B0E7m5PbmrLJMFICYvTcphPP+TgGBdS7lo
-   RQZWH8uWDducVrnFWZiHlzRaqDGUh3Xu/EU5WO6nwAuseQmL1vIogzJ7Z
-   Zk0gsBVNVi9pHuLhckP8KJP6k2tKqJSfXJxEsQaDOTiC7uUdzgKjqH54G
-   zxI6p9K0leHgnur9SMATgNOLHZWr+IbcSEzhouToenfzbyuiubyiXNhXN
-   qU8zqzBHHmCWu5+LfgTL1MIByB/MH3z/s6I7N0UNZzXDvD/v6kc7C6MRh
-   g==;
-X-CSE-ConnectionGUID: RVQo4QH2Q2awZQa31GYXaw==
-X-CSE-MsgGUID: xcch+n7GQxqGIhrwZc2kNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5364163"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5364163"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:08:17 -0800
-X-CSE-ConnectionGUID: 1xqgojPdQlWaKdhpQDkO2w==
-X-CSE-MsgGUID: h9htpRtBTw2mXqDoCCZTjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14488701"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:08:14 -0800
-Date: Sat, 5 Dec 2026 13:08:11 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Adil =?iso-8859-1?Q?H=FCsrev?= Tepe <tadilhusrev@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung
- Galaxy XCover5)
-Message-ID: <axPwm2b85mMpF6CD@ashevche-desk.local>
-References: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
+        d=gmail.com; s=20260707; t=1796471583; x=1797076383; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+        b=c6mCwdwGfGjF6rRErtX+ha65a5r47+N6xbK4y2bFZ3g3REjbvReIv6gOREMSSGGL3M
+         mfBq3z7c+XKXKCmbSG5ycY5pGsh30yWEBUFEbe2Z3Pj5fK308qQWLRsMMvXwvjZAf8Gm
+         iDTzhNzoQnSRZ7y1uR4ebTg4V/mMXDvhRpS5xg8ra/zSHeM8VP/KJX4V4aqiJeYw5r3M
+         /NOHOnXDWuplDSdShswx/nHLQJVo0N65nDu5cZG4zNfpIKeibSQqHXS0IKPOK5BQWCCX
+         ApneKfFZHZeDm2jPMBXx4GzNhI5fhOy6iYxYWRaH5i+n2eTUBzGsqDzOhNEWoL4L/8LD
+         wESQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796471583; x=1797076383;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+        b=kiSn4EzFhr3BuphBf1nVeKAk8gf4uPqV/9P2QgdjeByouZkmgM67tEUXJcKpwBHHyW
+         q8kSPuPV1W5A+WNNjfvK8mLQnEvV44b+yyuzaEp2vWrsJUUs0jd3EjRMnDnI57vvumoo
+         Ul0mjsN/4kiDHbFb3oCDbTQL0a+D8iSOMYqa/fRlk+oH7WqsY/8XSK1LBN0cloNojtdC
+         3O5BCNWi6/HMJR1VcE58LJxC0jCnbOfzfCjgqR6v5sbz6oBTDo2saZNheoVy5RJ/2SaF
+         AGvoq9rv4k0AvH0gvQ4BqR7iWP4hBRunTMWLMtl1/U4Zq9nIquvxU/fRX6wj111jt/BT
+         cz8g==
+X-Forwarded-Encrypted: i=1; AL+hErHya+O4N1uI8S29wt6++08PNZAWQclGF8VHrpLIvfYYsTF2T4Vehh+r4qUb1pfGUZwFUaqBzY10BoU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrMKzwfAo5e/tzChIi0QWx98eAqS6rLwbstugT1VZ/rSe/90Du
+	PwhU0PY/gyddc84Sd62X/2G8CypIVZk3GqPtguR1iBfhTM+7qKFMNa7g
+X-Gm-Gg: AZFdTZe+p7xp2K8ODOPTIu2CjQNmspq5VXoKUoZhILHvFb5CV0+sy8OT8h2ER3ktHCw
+	bRN8a/s/jvc1y9twrh4xJrMcL4+bpd4UAWuIC5DjwpVnz3dYBBKFM6Tl12eMJRt9/8nbDAKn6r+
+	KnHMeAtlRahOf1cZCESSVi9n7roZBNxkcxI7Uplhd2lI27Zsn1eXw6odbR6xTqUSIP6iNWS+/vy
+	YIfqtPpAg+N5Brt2Db2IWLXWDUGwA0OZEiCotJ3jRTSDhFp71/uWabKo0R6fQl7ohXK76tZzdAL
+	cyPHjvsJqnay0xB2cXkWCM+MWAevXDNnBGqgLPE3gGuchArJatN5fe+cD9FNpo0UWplweSeJ4ea
+	duGuY2nZYxl9CqpB8DbicxO34OLuXKLCfkuifVUHzMU3e6ZgsL+CH2fTW/04RTxH81Q5GWbhgJ7
+	sBfRtEXJ+SRodoyFs+0FgqMAMdV/kwR6kNxzW8xUxbSDqwcbmOrMQdssV4eWpOyNwkd6PUWh2MJ
+	fQt37FSewbtguEJiy7zlLNGLFSl/R4Sl3CrUeQ7/k2eHlb0gJKgEvnoA6mhpomVa8EM/EOhvE6g
+	XKYaVATT4YzybXDxmAuUX1rlb4GHFBRwtMAj8CR01dOsuXoLvLBrFPNPhmX6qkxz
+X-Received: by 2002:a05:6000:25c3:b0:48e:7508:bc20 with SMTP id ffacd0b85a97d-4d1e291c3b1mr10926262f8f.2.1796471583113;
+        Sat, 05 Dec 2026 03:53:03 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm10496566f8f.28.2026.12.05.03.53.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:53:02 -0800 (PST)
+Date: Sat, 5 Dec 2026 11:53:01 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>, Jonathan Cameron
+ <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni
+ <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Maxime Ripard <mripard@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
+ linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v6 7/8] iio: adc: at91_adc: use HZ_PER_KHZ instead of
+ raw 1000
+Message-ID: <20261205115301.02c2a170@pumpkin>
+In-Reply-To: <axLTiX7d6VUKpopD@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+	<20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
+	<20261204143302.3aa7b7ed@pumpkin>
+	<axLTiX7d6VUKpopD@ashevche-desk.local>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -86,52 +109,33 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 06:35:39AM +0300, Adil Hüsrev Tepe wrote:
-> This series adds an IIO driver and its DT binding for the Imagis
-> ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
-> Samsung Galaxy XCover5 (SM-G525F, Exynos850).
+On Fri, 4 Dec 2026 16:51:53 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+
+> On Fri, Dec 04, 2026 at 02:33:02PM +0000, David Laight wrote:
+> > On Thu, 03 Dec 2026 19:30:11 +0200
+> > Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:  
 > 
-> Andy asked on v1 why this is a brand new driver: mainline has no driver
-> for this chip or its register map. The two Imagis drivers in the tree,
-> drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
-> and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
-> devices, and the SAR drivers in drivers/iio/proximity are for chips
-> from other vendors (Semtech, Awinic, TYHX).
-
-Right, but sometimes different vendors doesn't mean completely different IPs.
-Have you checked for similarities? (I think it's implied by "mainline has no
-driver for this chip or its register map".)
-
-> v4 reworks the driver along the v3 reviews from Jonathan Cameron and
-> Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
-> addressed, and fixes the two Sashiko AI findings on v3:
+> ...
 > 
-> - Reads much less like a vendor driver: the per-line vendor references,
->   the init-table read-back check, the CHIPID read and the dev_info()
->   noise are gone, constant write sequences use regmap_multi_reg_write(),
->   and the 16-bit registers use get_unaligned_be16().
-> - The init table was checked against the values read back after a soft
->   reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
->   The other 27 are next to a register that the table changes and stay,
->   because the register layout is not documented.
-> - The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
->   v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
->   instead of the _optional variant and always applies the power-on
->   delay.
-> - Power management is simpler: no disable_irq(), no wakeup support for
->   now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
->   no shutdown(), and the chip is put back to sleep if probe fails after
->   starting it.
+> > >	adc_clk = clk_get_rate(st->adc_clk);
+> > > -	adc_clk_khz = adc_clk / 1000;
+> > > +	adc_clk_khz = adc_clk / HZ_PER_KHZ;  
+> > 
+> > That doesn't seem to be the correct name for the division.
+> > HZ_PER_KHZ is (named) for converting between Hz and kHz,
+> > but you are converting between MHz and kHz so it is worse than
+> > the literal 1000.  
+> 
+> Can you elaborate? adc_clk is in Hz, and dividing by 1000 (HZ_PER_KHZ)
+> we convert the Hz to kHz.
+> 
 
--- 
-With Best Regards,
-Andy Shevchenko
+My brain hurts :-(
+I do just prefer the constants...
 
+David
 
