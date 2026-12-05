@@ -1,98 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464807;
-	b=BI1OEz9ruasxP43Mwm+E1B1Be+X5YScM6VjsWV9NJgbgc3Hju//SLNYR9pmTrXq2r/rp
-	 kElLTJr9uf2J7DbF/lTtoeIZWIWvrPN8XdkG12WrjOBLpBl7gytE/EgALeszHmR+xp3zG
-	 7WC42Xg2EgIbVgjTIpdgsHa9waVv/rx21Hg6MkLsjZacNrDpNzCcue0k4fYxemC2yPZFm
-	 6vTF5nYPZjejksrYgX0xXA0d396v1v1Pr7OOeQI2ATwUA2crAcyz2Dp3sSl4pzVt2wl+6
-	 6Ek6Lr1F+kAvI6vcm4oHujHmSifkyhmfWLj82bG2vrf6dmoCWQtdvjROQeu/HeCL4iA==
+	t=1796464937;
+	b=cI9RgR9IRnNevQ4A1UpexgizdxZadRH4uAosZOM0wquclw5Gunk4Ed111k9i+jtaojh3
+	 Og83AmK/a2pqdsLb8ljCCGpTXqCuXv3KnEcmcXruYi4e7o2oPXxi5sj+lqVEk4jOQjisi
+	 ile4q2wWceYhvRnP4YsBLMmiS1o4mdH0G2H5xpunDXfr13vKap8gxgDR0TcYurDftqV7C
+	 7ZMv3yP3EXYxHQUudm3B6WRJDuZ+Kb3XObnCekkH5ZZ9E5qtx+o4AVi09h1+m2kYs6neU
+	 4KtcceCNS4pjY+Rzu0ENLjNZX3Dsa4/inUz3qwkrGyIZUwgDt2YJ3/uMul/1QBiIiEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464937;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3eTpA7z0KgTNd95Da/o4CN/bEFaCEEHkMafjdm133JU=;
-	b=fP9Mr9DRONGqKUubEgeaW1IolG1yR6KARBJpAsJ5EC+nB1ORSgqP3Ry8bYqiukHo2oD1
-	 H8wqexiHyL89UzdahbnvwV5dNzBWiu4sAJy0R92EJSxOs34WZV2lR7ECaJ34MuxX5zCVk
-	 13PObh/wmlWsc7OmUDIGXe9P49nqLhxifIySydhnwIyROUSnqb3HLPTYuikSTPlADt2t7
-	 fy0ievk+o5WoI9NSUgXs3h2OdLGpOylwTNnXC6fgRHU+w4cPo/9Sm48uE1EfvUqvlVPgY
-	 bj9T347sssNcHb6flxbGp1goDx9Z2DI0bIY0A0jmK1y9YtooiUsGbIhfJ5u3ifE6fGw==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hswCjAs5YDZSIWwWZe1KFbLcAC89bk7f0g5QE+DaZ90=;
+	b=NQkaSSvy+WQJVyvca3n0XZN9VO+KTbDVBTKGBo1f0cFt8QoRlrvAaSM1ODdUlMEfhLqv
+	 WGvl8n9m5hjrS6aFGQz4rci3J9VM2LNShxnmXGZ8TaMdlwQiKv6zQ4GVP0C29iPN/r+tl
+	 636z1Z2iXZPEoYZ3hApl6q5p7ruEzPu36dly9zMWJNRw6oKrUj5poVWr4mn0rXaoRXeCA
+	 gwGfSpb+EdMV0RB6QT+Y0bYysqCvHclhwHBP2cQHOeAXvYeQtaIJqv/PrNP6M4uv1KK7l
+	 RPp2NqNN362bOOUkKmobQawf7C6xDmppqq/bJfs4AN1YYgIWdXKUYDirdI9b8e16zBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S2R+NDOn;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPkPX+ql;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41847606A334
-	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 10:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41847606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A6B606A322
+	for <linux-iio@vger.kernel.org>; Sat,  5 Dec 2026 10:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A6B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S2R+NDOn
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2036369c88.1
-        for <linux-iio@vger.kernel.org>; Sat, 05 Dec 2026 02:00:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPkPX+ql
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so2323045c88.0
+        for <linux-iio@vger.kernel.org>; Sat, 05 Dec 2026 02:02:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796464806; x=1797069606; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3eTpA7z0KgTNd95Da/o4CN/bEFaCEEHkMafjdm133JU=;
-        b=S2R+NDOnZ+CIumakzXlNk5a4ijpRHoax+y4cHyC1DhE6Tg5e5NcyVuIjRK83XEOd1S
-         fNYWSEUT0CvgtPjoyH0a31Krlp4jf3sT0C/KABbEyITo35U8fFKSGP7p+mBCdiMRcE+P
-         beJMfsfscywFU0DVlpYXhdPfH9IiFvykoSZJsc2gMBFvGAa/dgJmpV3G5I6gxiF/5fMJ
-         6GAxK7dQS83BxFPCyscGUXK5Y+GkK5HeeOX17XtlrwMtqs7pMoFRP08jise/KIumG/QP
-         AtA/8KhJt8AJQLiVxA9vA9QZr9FNU4OfaRu00G10G9OoGVbE5o77XTJQxW9NK5AVg7gS
-         L3Xg==
+        d=gmail.com; s=20260707; t=1796464936; x=1797069736; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hswCjAs5YDZSIWwWZe1KFbLcAC89bk7f0g5QE+DaZ90=;
+        b=sPkPX+qlgNUNv9Ia4xZA/Ssn4J7iHlBeIvxkzFe1c7FKUcGwVmaSbhY8wY2/9lKDtC
+         /BOXD9EINLc48nwGNjbMnv3nvjLEYe7RrBIVTXYbyvco+LhEqnV+6i4jy1eiyjpn9S66
+         +NIeknxmi4gxJ73e3JcKyAQrykQfnrJQ3kIHAWO35MLV/IJsUcet2Y1wpgOr0HwZ8W1+
+         IrJJixwRKaIebFP32+5dXnGOanSmCRvSrF8z4GYvCKuBXwEbkpNM8icXJ5M+JNeZHblV
+         Ewco6JzhB5bxy4EP6/MLaSdTdPX9IxWwE/5VgMVIhj6z19bCarxhvYk9Iwo0GVx73un5
+         OhQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796464806; x=1797069606;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3eTpA7z0KgTNd95Da/o4CN/bEFaCEEHkMafjdm133JU=;
-        b=2BCOnEaUT6rMQmBIXWtYWjUNg8Hk5FO5q6yq7AIuZbweH8Wxt8DaLGF8sadJ9/NXEu
-         VfC2PJvOZ8C8MxHi0LuN7INsbywfOwj/g/G6ljL/o25nNmsZY0mZ4zGTVS0mz2maNR8B
-         I9DwMKm0tKtr8GVaeF1y2/ZYSaUBeIF/sH4pS6J2kzruTZHKop4pS8nQYTzN38t+P/nA
-         dGUYYQ9JKu/MObR1aCzPDWEn2ufeV0E2BD5LQVjuDZ/NCZE1jpS4jM5VdeMQbcGsbev4
-         MqOV/gZKr1VeHalR7UnSh1Q4n+Xmq1sxzMTBXep8Cu47+PWHeRFtx0OiZh9gpNvGDrFR
-         IlAw==
-X-Gm-Message-State: APuU4Z9MAOKqBn1l/gQAwcNJpWmsIrfT5g6RcuEtwaycbbGOm+Ysw27n
-	ezWJexqFBah0lfK42gg/B40CpOgPaCAcMz0+WSyXS7R+LxtGtpCwFfUh190aXdmu
-X-Gm-Gg: AZFdTZdXK0SSToIeM/0cR3THwAiBoIuKc/lkSz5z/p2zSEacegdl3gXKxV5irub9vWU
-	YrRTm2m+bDHCikiO7cVA1rW6DHZo/ndb1hKeSnTaWVp7VOBkiXN4Tbantj2Z/9JJZs529g5WSJM
-	SCSQKyFc84uhxvEF2nZQXzZYKm0HhMuowTozyo4CMvhwDorusWtVX24Nfp2K9tINI9XCmk4Bdaz
-	/XI3Ou8pWXZC6fGCwMs1v2/lwudhWPbT5SoL2M1bpYnVk7/slpgEGVEQ1c6tbL0QOrCgJuAw9Ar
-	UmcobqEj2LdCNUgZ6ahUj5ijWLQ4DDGT2i4XdrFxEHZPxj4tOeDeB6fCVZVD94HJhgkcgBE4Gl4
-	mwTT3wWdUNWTOUijdFms/N4aDQ3P+VvY3HO4O5y00xs5Rj8AHGmlxPFewNTodt+bZwZTKQhXu+4
-	Pc5aFO/KVBYT0IIUNxEN+zjI2GJjCEpRQJXZab0NYNh3O3Qkm2RkhiBGzxeA1ejxTC0kvhRj8Co
-	J82vJho6RIrCFSwlwgwkmLebdMFmfVxenK+StPBYURiJ9MyDCYfa3ngVxQd+n+RLJ1Jerm/3lIM
-	XjwI/xIYHOLT4qgx9msgo196lu6IhrJ37nKJEkea
-X-Received: by 2002:a05:7023:a4b:10b0:1b5:c8be:5dd8 with SMTP id a92af1059eb24-1b5d7248525mr4248416c88.38.1796464806128;
-        Sat, 05 Dec 2026 02:00:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796464936; x=1797069736;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hswCjAs5YDZSIWwWZe1KFbLcAC89bk7f0g5QE+DaZ90=;
+        b=kmO/vQ4RkIrQO6uVaNou38dqljeoCyXSR62yCUOmY3z8hE+POTUFnUhBDbY/s9HTKT
+         Gnpfusm41g9ZDLnN1nTAzaIIYDgDC7h4CoiCxGmbyuBOIH1p93+BNPqhq6mkw9+mWx5v
+         mQpdbVyHHcAZ9cRncu6p5gM0q1zkw0azLNTh0q7WcvsOp03Jfuj2j4oePyn/kl7WOqse
+         tNLVDgK2Y3bzxH46Z5HKE8OPHZC2L+K+dStdqIrMI99ao22hUfymukxvMx5ttnoeSYuH
+         t3h2gj88Wpm/CVLRsMNZFfn44jDkioNx7RR4jefh6kFRdQkBkGJ5GZgeoDKx4WXhSZHe
+         CoEQ==
+X-Gm-Message-State: AB4q+uHnvEt+wMhEPMv8/9I9AoyD50MLRcBWsHHEJhwJP4nDwVffF7+z
+	wZEsmsj7E4D5BdmlYGJnBxmE+Q6/c1Lor+nH6ZjcN3ZSWhe3UZ/GsdLa
+X-Gm-Gg: AZFdTZd91gmO35ZsJeJRsexdT/1nYdB7eZiv196Kwjk658S+ib0t4ZBj7HEH1Rb1kvL
+	59GKq156QlIJ57UhhE/C7fs2jrmQQiboowAxy0NU+O63K6fG5Sn4VFaSbcrhJqSM1azEHINC7Vw
+	ORdoeztWmo1amC2lETKkYBCPItoMHWK6A3cJ+NsHWbxwfHrxWLQ4aZ1BMcSSqfB66fbp5Cpl/1B
+	8+hKi7gsYyTcFvr819WB/KfzclJzdd0/Y76TAYdUET3rAikPDc+TFYRsi96cdd1uV0ET0pUoA8Q
+	GXYhcCBxbVKcvl0Ju2jqbmcGZM7wgnGOCwBaVh8GAeCYQg5/qamSS6+V63/KB9yMjM+Ru+/egOe
+	XdjhF4dU5JvxNP93bwu6ieX53K67JhTFRHFXVNw7RU0JQSJzQ6SeUS+0Ge7LKfjQhfg7T+YzdWw
+	UQK/ppMqmCuVHrOTv9ZHXRpRscvcBJicCvwuhNBrJqu/1m62HKfUKg1D1sgsCmLnqNRcfcfUpXL
+	d1JQVs+P45p+SkZe97rdU9wxINSTncoS4iK5vhrEyntPXBqVDmWDW2YK0bE0V25AlaQwQOoDXGl
+	ktVkkFVYJpx8djMNbTZJ39mHQwzTmkrB9UxiUZ87
+X-Received: by 2002:a05:7301:d811:b0:386:9d31:2d18 with SMTP id 5a478bee46e88-38751e4df27mr4223488eec.0.1796464935774;
+        Sat, 05 Dec 2026 02:02:15 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm16860064eec.15.2026.12.05.01.59.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm16179884eec.29.2026.12.05.02.02.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 02:00:05 -0800 (PST)
+        Sat, 05 Dec 2026 02:02:15 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: linux-iio@vger.kernel.org,
-	Kevin Tsai <ktsai@capellamicro.com>,
 	David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Vineet Thakran <vineet789thakran@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] iio: light: cm3232: reject invalid calibscale values
-Date: Sat,  5 Dec 2026 09:59:09 +0000
-Message-ID: <20261205095909.47225-4-vineet789thakran@gmail.com>
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH v3] iio: light: tsl4531: Use device-managed cleanup in probe
+Date: Sat,  5 Dec 2026 10:01:46 +0000
+Message-ID: <20261205100146.51608-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205095909.47225-1-vineet789thakran@gmail.com>
-References: <20261205095909.47225-1-vineet789thakran@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,37 +98,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cm3232_write_raw() stores any value written to in_illuminance_calibscale
-and ignores the fractional part. A value of zero makes every lux reading
-zero. A negative value is converted to a large u64 when cm3232_get_lux()
-multiplies by it, so every non-zero reading is clamped to 0xffff. A
-fractional value such as 1.5 is silently truncated.
+The sensor is switched to normal mode during probe, but if a later step
+fails (writing the config register or registering the IIO device), probe
+returns an error and the sensor is left powered on, because remove() is
+not called for a failed probe.
 
-Accept only positive integers and return -ERANGE for anything else. No
-upper bound is needed: the largest product in cm3232_get_lux(), with the
-shortest integration time, a full-scale ALS count and INT_MAX as
-calibscale, still fits in a u64.
+Register a devm action that powers down the sensor right after it is
+enabled, and use devm_iio_device_register(). This also lets the driver
+drop its remove() callback and the now unused i2c_set_clientdata() call,
+while keeping the same teardown order: unregister first, then power down.
 
-Fixes: b84894c7f088 ("iio: Added Capella cm3232 ambient light sensor driver.")
-Cc: stable@vger.kernel.org
+Fixes: aab9ba7eb263 ("iio: Add tsl4531 ambient light sensor driver")
+Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- drivers/iio/light/cm3232.c | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/iio/light/cm3232.c b/drivers/iio/light/cm3232.c
-index 6f0ec4ce6207..0b07c9522131 100644
---- a/drivers/iio/light/cm3232.c
-+++ b/drivers/iio/light/cm3232.c
-@@ -270,6 +270,8 @@ static int cm3232_write_raw(struct iio_dev *indio_dev,
+Notes:
+    Compile-tested only; no hardware available.
+    
+    v3:
+    - Use the local struct device *dev only in the lines added by this
+      patch; leave the existing &client->dev uses untouched (Andy)
+    - Move the compile-tested note below the --- line (Andy)
+    - Add Arnav's Reviewed-by from v1
+    - Link to v2: https://lore.kernel.org/linux-iio/20261203170900.161939-1-vineet789thakran@gmail.com/
+    
+    v2:
+    - Use a local struct device *dev in probe() (Andy)
+    - Link to v1: https://lore.kernel.org/linux-iio/20261201162217.111071-1-vineet789thakran@gmail.com/
+
+ drivers/iio/light/tsl4531.c | 32 +++++++++++++++++---------------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/iio/light/tsl4531.c b/drivers/iio/light/tsl4531.c
+index 2f91ed8a9876..c7de208e3e54 100644
+--- a/drivers/iio/light/tsl4531.c
++++ b/drivers/iio/light/tsl4531.c
+@@ -160,8 +160,20 @@ static int tsl4531_check_id(struct i2c_client *client)
+ 	}
+ }
  
- 	switch (mask) {
- 	case IIO_CHAN_INFO_CALIBSCALE:
-+		if (val < 0 || val == 0 || val2 > 0)
-+			return -ERANGE;
- 		chip->calibscale = val;
- 		return 0;
- 	case IIO_CHAN_INFO_INT_TIME:
++static int tsl4531_powerdown(struct i2c_client *client)
++{
++	return i2c_smbus_write_byte_data(client, TSL4531_CONTROL,
++		TSL4531_MODE_POWERDOWN);
++}
++
++static void tsl4531_powerdown_action(void *client)
++{
++	tsl4531_powerdown(client);
++}
++
+ static int tsl4531_probe(struct i2c_client *client)
+ {
++	struct device *dev = &client->dev;
+ 	struct tsl4531_data *data;
+ 	struct iio_dev *indio_dev;
+ 	int ret;
+@@ -171,7 +183,6 @@ static int tsl4531_probe(struct i2c_client *client)
+ 		return -ENOMEM;
+ 
+ 	data = iio_priv(indio_dev);
+-	i2c_set_clientdata(client, indio_dev);
+ 	data->client = client;
+ 	mutex_init(&data->lock);
+ 
+@@ -186,6 +197,10 @@ static int tsl4531_probe(struct i2c_client *client)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	ret = devm_add_action_or_reset(dev, tsl4531_powerdown_action, client);
++	if (ret)
++		return ret;
++
+ 	ret = i2c_smbus_write_byte_data(data->client, TSL4531_CONFIG,
+ 		TSL4531_TCNTRL_400MS);
+ 	if (ret < 0)
+@@ -197,19 +212,7 @@ static int tsl4531_probe(struct i2c_client *client)
+ 	indio_dev->name = TSL4531_DRV_NAME;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 
+-	return iio_device_register(indio_dev);
+-}
+-
+-static int tsl4531_powerdown(struct i2c_client *client)
+-{
+-	return i2c_smbus_write_byte_data(client, TSL4531_CONTROL,
+-		TSL4531_MODE_POWERDOWN);
+-}
+-
+-static void tsl4531_remove(struct i2c_client *client)
+-{
+-	iio_device_unregister(i2c_get_clientdata(client));
+-	tsl4531_powerdown(client);
++	return devm_iio_device_register(dev, indio_dev);
+ }
+ 
+ static int tsl4531_suspend(struct device *dev)
+@@ -238,7 +241,6 @@ static struct i2c_driver tsl4531_driver = {
+ 		.pm	= pm_sleep_ptr(&tsl4531_pm_ops),
+ 	},
+ 	.probe = tsl4531_probe,
+-	.remove = tsl4531_remove,
+ 	.id_table = tsl4531_id,
+ };
+ 
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 -- 
 2.43.0
 
