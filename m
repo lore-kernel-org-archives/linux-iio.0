@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586977;
-	b=2xv+c0tIDeZKAlL3DHIXTJwrd0jQo0wtHi5s5ft53RQvD/6WvL8tOK7BFmcL2qSukoTs
-	 vHIiDAhC58ckVKriSmsxzTz+bwLctjwD7pSMDD33cFtZNx1IlqHHkRAY5u+vAJPF8FLvN
-	 k57EGsWn6oGwHxvWdlaqk9e5/GQFsylja/Rt5SQeaupw9yJtzcaBYuuWxK2d15dU9/PRE
-	 AzonwK2rSFBoLrDCo7lOXyrA0qy19bE+1G20ZUJ3nNPfOR2h+9JbsraCyEx751eAOo6p/
-	 nuvFnuuh7qwVfzrYCBL0XkIn3sX8+f7z2hlUFAQ6Wyu9CJRazNJEBTi6QgGcR/Wmw8Q==
+	t=1796587069;
+	b=Bn5pGmwcixNGEDQxrXXdRT8Iy8bf46wL/cxQknCD1cd9qQ1N0lP3zWZay7Y+kHihZnpC
+	 OMvQ5h7AA9eD5u3vSpzw7eTo/MPi9CnkfG4FRQISBIq+0UnpqWqs6ZeIKiqBhYzxp32Gs
+	 z45EuWP9j4N94S8wIE/XGA62buOC2RGxpQgaY+bH7L0Ec4WvGuTJlS5q+XIktkIkJj381
+	 qrvrAajwvCfKxAKilaET1GWMm37pvPjSzcB9z5BjbuF9eI25K5ifWwtGw38kRlXncdn53
+	 hLTVcJU8klApOaRXOveuSsyo5Q6s6GLx+cNupeOb0HcBDQOsYUDLfcCLy9GMOyAw6Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796587069;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MPjPxgFbgloEqdFalFSyJYqWnJSU1iM+3qnCdjrZ0RY=;
-	b=TcRmTdEzA02iR92N4U1e7zjEWvGZOU0eTsvg1TeG7joyUR4MPSQo0Zq9qMIzmBNrxPSk
-	 oWwlqSJuOSdBVMAbPbvG29P/FMehTgDhUU0UBCuU6HZYRpF1RPaHQsixEOwL4/3pn4LOB
-	 Vq/5fbi1IonjnEFDLlSA2KpBXl66JTARyt+rfFI2NSLxqNuAU5KLsRjt1VgV+1hib6HSx
-	 9imATnzuzEm6JvtrXtJkKj5K01Q4zqPqjZYhxMunXrSk9BLaDlkYhvteDau+Hhol79WnF
-	 SX3hRc+24EbAjXMrY6zIbYJu/HmjoFxx9zIF5qRAhBgxUsD6NzP54bI+d4igw7AnLkA==
+	bh=vzwX5NoHh3aTHveKEEotrmkLtqBfMCiHZSXtl4w04W0=;
+	b=OHQir+RSIoRIFdMuRKSifw8sEH93edquCKrFSgWnXOKEH9X0zBUeLYuIkcYj1ipVLOk2
+	 9sUmy6zec6MpsRb2g7JgiWhlKELy3CEDEwHPqzpPnIGrdsykyL0ofbMNzOkVVPwFm3L4Z
+	 Jl67fxpBljOvdqiU/I5QzWIUPKS8XOJiSAfIwe0A99cHellPowCrPxwnEUIgWyt/THSSB
+	 Sn92Srx33HnDLSQTsnu7Q3wGEcjkAQj58nhEicVuEapLOdI/wgAWC+39MI/Ahc4kOoEI9
+	 ohSH981KVA/KCjvVXi0Tql8z9yC5KcbTa6nCUy6ek48LzrQriVQ7PDTgzXb2TReYBRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YNXq/vqO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gC38aZ+/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A221606A31F;
-	Sun,  6 Dec 2026 19:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041C8606A31F;
+	Sun,  6 Dec 2026 19:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNXq/vqO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07AE81F0092B;
-	Sun,  6 Dec 2026 19:56:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gC38aZ+/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC6F1F0093B;
+	Sun,  6 Dec 2026 19:57:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586977;
-	bh=MPjPxgFbgloEqdFalFSyJYqWnJSU1iM+3qnCdjrZ0RY=;
+	s=k20260515; t=1796587068;
+	bh=vzwX5NoHh3aTHveKEEotrmkLtqBfMCiHZSXtl4w04W0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YNXq/vqOiwKHW7ZtyuD3HYT0KjRHDepBvZMNl3ArZikdMcccPvB9fly31+Su/xUUR
-	 Q+pvRwrbGTz9YxCSvL8JbESSd/Nc73lHdjMOhOFdQXiKfHo2Y6cpLHWC7vJfQfqWa1
-	 9sgsJ834m8FwrXUa6ccZ0MtRoRtiQzjaRkgzXfawgOq69q07vwNXMqDp6Hm2c4iGVb
-	 mNbkCM/yBlub+JCEnPmi2m1rl7ktxZbTYyo1AP5pgla+vsEOLmmr1tx5fU8McGb2Xf
-	 0ZV79tTbqe5hQ84/q1VOaIsfzTWWqZGDhbtXSFV/5Q6yjGb2avCqUslfIW2P3bkldi
-	 4psH26Yt+PH6g==
-Date: Sun, 6 Dec 2026 19:56:09 +0000
+	b=gC38aZ+/oMcVYyJ0kEgZWBxGMGVm9c+QUtMdPkVAsScVVTzyLjZu3B0jg92+4Hdg0
+	 LBSaQxbk45IqqSKubC7oL1a0UWVvzh2tNyJyyLhYTKASKtG/i9xnB/Xg07bMFNxmRP
+	 Pn9LErmqvS5z1Rfsem7NGrUJz9U99L/HFRoEbOoevNsPvCyubfXS0NcSiZzdyykW5g
+	 +J9H9gmsYHjHALDLSKyuVuTODrmeK+zUi8TN/33AV1R/19EfYufvVMMOqjprBmK+Te
+	 OaLAr1ye7CHACWfq7RSnyA24deiOTRpTOUJYoWKgZ8m7XdXMVKu4O6EHrDZUsL6Rok
+	 HMLrVHbxJGClg==
+Date: Sun, 6 Dec 2026 19:57:40 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Janani Sunil <janani.sunil@analog.com>
 Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -52,12 +52,11 @@ Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
  <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
  <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
  <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 05/18] iio: adc: ad4170-4: Fix out-of-bounds accesses to
- pins_fn[]
-Message-ID: <20261206195609.125562a3@jic23-hlaptop>
-In-Reply-To: <20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+Subject: Re: [PATCH 06/18] iio: adc: ad4170-4: Fix voltage bias programming
+Message-ID: <20261206195740.15b82b79@jic23-hlaptop>
+In-Reply-To: <20261203-ad419x-release-v1-6-18578ab50524@analog.com>
 References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
-	<20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+	<20261203-ad419x-release-v1-6-18578ab50524@analog.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,72 +70,77 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 3 Dec 2026 16:19:45 +0100
+On Thu, 3 Dec 2026 16:19:46 +0100
 Janani Sunil <janani.sunil@analog.com> wrote:
 
-> pins_fn[] has one entry per analog input pin, but it is indexed with
-> unchecked devicetree values. Special inputs such as AVSS and REFOUT are
-> encoded as 17 to 29, so the VBIAS tests in ad4170_get_ain_voltage_uv()
-> and ad4170_parse_external_sensor() read past the end of the array
-> whenever a channel uses one.
+> The adi,vbias-pins are recorded in pins_fn[] when parsing the firmware,
+> but V_BIAS is only written while setting up a thermocouple with
+> excitation properties. The bias is therefore never applied for other
+> channels, each thermocouple write replaces the whole register so a
 
-I'm  a little unclear on this.  Are those special values things that are
-allowed by the dt-binding?  If this is protecting against values
-we never expect to see then make that clear. It may affect decisions on 
-whether people backport this or not. It is also a bit borderline for those
-cases whether we consider it a fix or hardening against bad firmware.
+Does the bias make sense for non thermocouple channels?
+That information would provide the 'why' to support this patch.
 
-
-Thanks,
-
-Jonathan
-
+> later channel clears the bias of an earlier one, and a write failure is
+> logged and then discarded.
 > 
-> Bound the two VBIAS tests and reject out-of-range adi,vbias-pins.
+> Program V_BIAS once with all the listed pins after parsing them, and
+> fail probe if the write fails.
 > 
 > Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
 > Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 > ---
->  drivers/iio/adc/ad4170-4.c | 14 +++++++++++---
->  1 file changed, 11 insertions(+), 3 deletions(-)
+>  drivers/iio/adc/ad4170-4.c | 18 +++++++-----------
+>  1 file changed, 7 insertions(+), 11 deletions(-)
 > 
 > diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-> index a04ab03f3938..9bad480e69d7 100644
+> index 9bad480e69d7..f353b630834e 100644
 > --- a/drivers/iio/adc/ad4170-4.c
 > +++ b/drivers/iio/adc/ad4170-4.c
-> @@ -984,7 +984,8 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
->  	 * So, we do AVDD - AVSS to compute the DC voltage generated by the bias
->  	 * voltage generator.
->  	 */
-> -	if (st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
-> +	if (ain_n < AD4170_NUM_ANALOG_PINS &&
-> +	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
->  		int v_diff = st->vrefs_uv[AD4170_AVDD_SUP] - st->vrefs_uv[AD4170_AVSS_SUP];
->  		*ain_voltage = v_diff / 2;
->  		return 0;
-> @@ -2144,7 +2145,8 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
+> @@ -2114,7 +2114,7 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
+>  					struct iio_chan_spec *chan,
+>  					unsigned int s_type)
+>  {
+> -	unsigned int num_exc_pins, reg_val;
+> +	unsigned int num_exc_pins;
+>  	struct device *dev = &st->spi->dev;
+>  	u32 pins[2], exc_pins[4], exc_curs[4];
+>  	bool ac_excited;
+> @@ -2144,15 +2144,6 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
+>  
 >  	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
 >  
->  	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
-> -		if (st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
-> +		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
-> +		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
->  			reg_val = BIT(chan->channel2);
->  			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
->  			if (ret)
-> @@ -2568,8 +2570,14 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
->  			return dev_err_probe(dev, ret,
->  					     "Failed to read vbias pins\n");
+> -	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
+> -		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
+> -		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
+> -			reg_val = BIT(chan->channel2);
+> -			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
+> -			if (ret)
+> -				dev_err_probe(dev, ret, "Failed to set vbias\n");
+> -		}
+> -	}
+>  	if (s_type == AD4170_WEIGH_SCALE_SENSOR)
+>  		ret = ad4170_setup_bridge(st, child, setup, exc_pins, exc_curs,
+>  					  num_exc_pins, ac_excited);
+> @@ -2521,7 +2512,7 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+>  	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
+>  	struct ad4170_state *st = iio_priv(indio_dev);
+>  	struct device *dev = &st->spi->dev;
+> -	unsigned int num_vbias_pins;
+> +	unsigned int num_vbias_pins, vbias_mask = 0;
+>  	int reg_data, ret;
+>  	u32 int_pin_sel;
+>  	unsigned int i;
+> @@ -2577,7 +2568,12 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+>  						     vbias_pins[i]);
 >  
-> -		for (i = 0; i < num_vbias_pins; i++)
-> +		for (i = 0; i < num_vbias_pins; i++) {
-> +			if (vbias_pins[i] >= AD4170_NUM_ANALOG_PINS)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "Invalid vbias pin %u\n",
-> +						     vbias_pins[i]);
-> +
 >  			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
-> +		}
+> +			vbias_mask |= BIT(vbias_pins[i]);
+>  		}
+> +
+> +		ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, vbias_mask);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "Failed to set vbias\n");
 >  	}
 >  
 >  	ret = ad4170_parse_channels(indio_dev);
