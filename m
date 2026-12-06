@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599860;
-	b=RT+SBKBKaN/+pBePaFMMzRBEnKB7w6jS5zTjMpwg5B1DNJa4bpB5UOzHZ8lZqyyTDUp1
-	 PtUbbnGlTsdGR8MasSe4oekCB3Zs5fQBzttu/nsYsRQUGY7ffJB6fVm3ZC1E3NLoKGKpU
-	 BUqbGdrSz0prhPOyfzSIicKVnNO2hnEp0hBd2USG2o39PXhNwon2M92QCRwZPK+vtoO+k
-	 lSNHeCbx/n5ehX17ov8awMOuWRU5AhNz7LJaQtfSEprPqlxyXFa8Z5+gjYedJfekMXj++
-	 GLgn/awslsx9kKLcYsWIFuTgLBZRIudOu5syDIj333H6YdtsAd+GDozbYFo0DVyIoSQ==
+	t=1796600658;
+	b=J1QGunk50Mh69FzgmBw0wXRGG24hPXSyJTVHDbM8DlIPIE2aq0aHn872udhKrcPxhJao
+	 liTGn9Z9SjXkBnerSMelT6NWG8XjjHZy+n3ugnJ3wCVZK1MvtC9wO9W1om8hfEeYHoZdW
+	 FE9rUd9Ijt4U15FV77P+Fm9QUBLwuxpaLiODAR32h8MRv0vimAgb0vCPF0LNtV4c1Lawj
+	 x3+7h/MDJjs7P0AHfmBbAWiY2T0/XU+Xg5rIVAJtqRmvOGcwDh0tMs8ozzxGOj2PPRuBE
+	 x8PuM3RI9r5GY6VZkomp7WcAQGraN7R1IHadDqFGwNj02X+qpYWV+vefdazPMqahjuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600658;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=iwR7rT37+9m6U2Nu/SUP7kX57yFLmqvp5ihF4dtavz8=;
-	b=Iob48rFMPBz+tqQxdh/WFJk3E7wn/mh3yxx7IvfyLyPtuZRPc1raGQQKTUhTu2GbrhIC
-	 q4awGXFlSV4HJZ4KAN7hWK/LOxyet8v7jGcVAgW8EP7LQxwCMMHbFHaOxqdTLG940fuMz
-	 lqQSXFccan1kCN7sIH/CGe4FbxErc51XzdomGmtYPCX4wVepmp7OsdpYPZsc4pZmzv7wt
-	 5NfUyYeJlQgHZivSogdwJIY0enZCulbvNDy1X2TLaYWyCFoVDA685GVZTOItaJuXAgAo8
-	 kkpJLInKtOS+cQa5zAI0iu5TwZK38UHdOw5B1aV5Cs2hSgkAiRhVKMG64YifxkWplKw==
+	bh=IXarL0dZxkGElSYz8C2gn9h7bACyX1yniPpt9UTegpY=;
+	b=TVV0NsO0nBc12bpvg2SWQFlnlpwKIJiTMGKgETpotSxkVHhOzPEH24GFfv+bp03InNqf
+	 J0Aa4906dk33sIDln4b7MuKC+pxDA/16F03FpUyfwkBI7Pu8sYgfj6Afb9QcXVCI/S8HK
+	 jQWKue60aS6k1LVmrffTPp/c7/EZwG3gbHjLaYpaaU82NIqGuakSD81ewmbBV8H/Wg9ts
+	 FdIiEfxiAqPlNSAiL7yi4NfAaoiOrDBlN8O0np2a6LmxB8a86BDnadP54Fg+FwC+pUINE
+	 oJb9lHr9vI1aYh4t7EEUhkCJcRQQ/25bRdy0kE0EnzXUD97p2s6wm8kPui54VvKkDxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKNrVy7z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4F+4agX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABF9606A31F;
-	Sun,  6 Dec 2026 23:31:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF15B606A31F;
+	Sun,  6 Dec 2026 23:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKNrVy7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0741E1F0092B;
-	Sun,  6 Dec 2026 23:30:59 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4F+4agX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACE21F0092B;
+	Sun,  6 Dec 2026 23:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599860;
-	bh=iwR7rT37+9m6U2Nu/SUP7kX57yFLmqvp5ihF4dtavz8=;
+	s=k20260515; t=1796600657;
+	bh=IXarL0dZxkGElSYz8C2gn9h7bACyX1yniPpt9UTegpY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KKNrVy7zrnkYcAhb0ZHyN97NSVVYzrUQwmVVGdNxkwS/5GwCAihOXGq1XZg7oh8VD
-	 qqT7PtpxHGhb433zkC9miifsfPVAmAMfrod5GCZyCuCZKOcXrCAj9A9PFx6cPw+b75
-	 EmEnhUsa5wDwitwlV9L1HzkI0i4rnt+db1gqz1NE3hdL7H87ARiGwszSb5qAUQ83iR
-	 xh91x8LQp/ecEtV8Rs38rcFEHYYgGZgMi6LgTwrp2vMsAwYuvovCGdBxl4SpHEBCb8
-	 sW8PqhzHiZYP8Ehq7Ccvm9eDPV3vCj4OdVSSp8l9Z/J/Ode6P7hklyqBqhr5sIj/b6
-	 2JxX/uovgIa2Q==
-Date: Sun, 6 Dec 2026 23:30:54 +0000
+	b=G4F+4agXcz1XwBxGzoDRoUQBSxbZnB1GdugvmXyPZgFS8zBUNu2978rmKYISOl6hG
+	 31jldPXYjYRH+MXpo6KDBKPPX2KOxPgp9DKn6b6e4FPmXtzTnnG3Iem+HoCsgH5ZfI
+	 0X0qSwJksy0YmnII/YJ3HKvFrU3BOsIgBnB3PL3T20TcLEPvlOL9cr+2X8D2lKwyq1
+	 yPl/mVHn9WcCFfQaEKCwIiIxCxC2xHbRifLpXZbiOBYT0q4Brk+3L7ka88s0EvnKhr
+	 P9WsTV8mGPzgh6nmGIsW3WVK4FmiNmfM6Hjg9AU1Zgjdp2cWRZE3MPmQFpkT42YShx
+	 3iYojZq7XVouA==
+Date: Sun, 6 Dec 2026 23:44:09 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Arnav Kapoor <kapoorarnav43@gmail.com>,
- linux@analog.com, linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] iio: adc: ad7779: reject sampling frequencies below
- 1 kHz
-Message-ID: <20261206233054.1587a99a@jic23-hlaptop>
-In-Reply-To: <20261205095252.18-1-shxzhaosr@163.com>
-References: <20261205010555.77-1-shxzhaosr@163.com>
-	<20261205095252.18-1-shxzhaosr@163.com>
+To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v4 2/2] iio: proximity: add Imagis ISG5320A SAR sensor
+ driver
+Message-ID: <20261206234409.0ac7d635@jic23-hlaptop>
+In-Reply-To: <20261205-isg5320a-v4-2-a9bb8573c064@gmail.com>
+References: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
+	<20261205-isg5320a-v4-2-a9bb8573c064@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,77 +65,242 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat,  5 Dec 2026 17:52:52 +0800
-Shirong Zhao <shxzhaosr@163.com> wrote:
+On Sat, 05 Dec 2026 06:35:41 +0300
+Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
 
-> ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-> HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only upper
-> bounds are validated; there is no lower bound.  Writing a
-> sampling_frequency between 0 and 999 to the attribute therefore makes
-> freq_khz 0 and the following division raises a divide error in the kernel:
-> 
->   dec  = div / freq_khz;
->   frac = div % freq_khz;
-> 
-> iio_write_channel_info() passes the parsed integer straight to
-> write_raw(), so writing the attribute can trigger this.  The driver
-> computes the divisor in whole kHz, so reject anything smaller than
-> HZ_PER_KHZ up front.
-> 
-> Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
-Hi,
+> Add an IIO driver for the Imagis ISG5320A capacitive SAR/grip sensor
+> (I2C), as fitted on the Samsung Galaxy XCover5. It exposes one
+> IIO_PROXIMITY channel (the B-channel signal minus its baseline) and a
+> rising/falling threshold proximity event.
+>=20
+> There is no public datasheet; the register map, init table and the
+> reset and calibration sequences follow Samsung's vendor driver.
+>=20
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+https://sashiko.dev/#/patchset/20261205-isg5320a-v4-0-a9bb8573c064%40gmail.=
+com
+Some stuff in here is good.
+The lack of synchronize IRQ in the events shut down for example.
+For some of the corners of error handling it may not be worth trying
+to paper over them.  If we have to reset the device to recover that is fine.
 
-A few process things.
+Also the need to check there is an irq.
 
-1. Slow down.  Enthusiasm is good but it is better to wait a while before
-   sending a new version so that you can gather the feedback of multiple
-   reviewers.
+I stopped looking in detail after that.
 
-2. Don't send a new version in reply to an older one. New thread every time.
-   This avoids making life difficult for tooling and the humans who might otherwise
-   get confused by the threading.
+A few comments from me below.
 
-Patch looks fine to me, but I'm going to leave it on the list a few days
-to let others look before I pick it up.
-
-Thanks,
-
-Jonathan
-
-
-> ---
-> v3:
-> - Rephrase the trigger: IIO writable attributes are mode 0200, so drop the
->   "unprivileged" wording.
-> - Give "the driver computes the divisor in whole kHz" as the reason for the
->   1 kHz lower bound instead of claiming a hardware limit.
-> - Add Reviewed-by from Arnav Kapoor.
-> ---
->  drivers/iio/adc/ad7779.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> ---
->  drivers/iio/adc/ad7779.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
-> index 79fb38d..537c281 100644
-> --- a/drivers/iio/adc/ad7779.c
-> +++ b/drivers/iio/adc/ad7779.c
-> @@ -278,6 +278,10 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
->  	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
->  		return -EINVAL;
->  
-> +	/* freq_khz is a divisor below; it is zero for sampling_freq < 1 kHz */
-> +	if (sampling_freq < HZ_PER_KHZ)
-> +		return -EINVAL;
+> diff --git a/drivers/iio/proximity/isg5320a.c b/drivers/iio/proximity/isg=
+5320a.c
+> new file mode 100644
+> index 00000000000..407f2c7e2d8
+> --- /dev/null
+> +++ b/drivers/iio/proximity/isg5320a.c
+> @@ -0,0 +1,745 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Imagis ISG5320A capacitive SAR/grip sensor.
+> + *
+> + * The register map, init table and the reset/calibration sequences and
+> + * their timings follow Samsung's vendor driver for the Galaxy XCover5
+> + * (drivers/sensors/isg5320a.c, Copyright (C) Imagis Technology); there =
+is
+> + * no public datasheet.
+> + *
+> + * The chip is used as one proximity channel: the B-channel signal minus=
+ its
+> + * baseline is exposed as in_proximity0_raw, and the chip's CLOSE/FAR
+> + * interrupt is exposed as IIO threshold events (rising =3D grip, fallin=
+g =3D
+> + * release).
+> + */
 > +
->  	div = AD7779_HIGHPOWER_DIV;
->  
->  	freq_khz = sampling_freq / HZ_PER_KHZ;
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/errno.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/minmax.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/pm.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +
+> +#include <linux/iio/events.h>
+> +#include <linux/iio/iio.h>
+
+> +
+> +static int isg5320a_initialize(struct isg5320a_data *data)
+> +{
+> +	unsigned int val;
+> +	u8 buf[6];
+> +	int ret;
+> +
+> +	ret =3D regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_write(data->regmap, ISG5320A_REG_SCANCTRL1,
+> +			   ISG5320A_SCAN_STOP);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The vendor driver waits 30 ms after stopping the scan. */
+> +	fsleep(30 * USEC_PER_MSEC);
+> +
+> +	ret =3D regmap_multi_reg_write(data->regmap, isg5320a_setup_reg,
+> +				     ARRAY_SIZE(isg5320a_setup_reg));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_bulk_read(data->regmap, ISG5320A_REG_B_PROXCTL3, buf,
+> +			       sizeof(buf));
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->thresh =3D get_unaligned_be16(&buf[0]);
+> +	data->close_hyst =3D get_unaligned_be16(&buf[2]);
+> +	data->far_hyst =3D get_unaligned_be16(&buf[4]);
+
+Any reason to not just make buf __be16 and be able to use
+be16_to_cpu() as well as making it obvious what the data type is.
+
+> +
+> +	return 0;
+> +}
+
+> +
+> +static int isg5320a_mode_normal(struct isg5320a_data *data)
+> +{
+> +	unsigned int tries, val;
+> +	int ret;
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	ret =3D regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The chip clears ISG5320A_CFCAL_BUSY once the calibration has run.
+> +	 * Now and then the bit stays set and nothing is measured. Running
+> +	 * the sequence again on the running chip does not help; it has to be
+> +	 * put to sleep first.
+> +	 */
+> +	for (tries =3D 3; tries; tries--) {
+
+	for (unsigned int tries =3D 3...
+
+Might as well make the scope of that obvious.
+
+
+> +		ret =3D regmap_multi_reg_write(data->regmap, isg5320a_normal_seq,
+> +					     ARRAY_SIZE(isg5320a_normal_seq));
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D regmap_read(data->regmap, ISG5320A_REG_SCANCTRL1, &val);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (!(val & ISG5320A_CFCAL_BUSY))
+> +			return 0;
+> +
+> +		ret =3D regmap_multi_reg_write(data->regmap, isg5320a_sleep_seq,
+> +					     ARRAY_SIZE(isg5320a_sleep_seq));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return -ETIMEDOUT;
+> +}
+
+> +
+> +static int isg5320a_read_irq_status(struct isg5320a_data *data, bool *cl=
+ose)
+> +{
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	lockdep_assert_held(&data->lock);
+
+I'd be tempted to use the __must_held() marking for the function
+rather than runtime checks for this. That should still avoid any bugs
+where we forget to take that lock.
+
+> +
+> +	ret =3D isg5320a_read_sample(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_read(data->regmap, ISG5320A_REG_IRQSTS, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*close =3D val & ISG5320A_IRQSTS_PROX;
+> +
+> +	return 0;
+> +}
+
+> +
+> +static int isg5320a_events_on(struct isg5320a_data *data)
+> +{
+> +	struct device *dev =3D regmap_get_device(data->regmap);
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dev, pm);
+> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> +	if (ret)
+> +		return ret;
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	ret =3D regmap_read(data->regmap, ISG5320A_REG_IRQSTS, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->close =3D val & ISG5320A_IRQSTS_PROX;
+> +
+> +	/* Release the INT line before unmasking the interrupt. */
+> +	ret =3D regmap_read(data->regmap, ISG5320A_REG_IRQSRC, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_write(data->regmap, ISG5320A_REG_IRQFUNC,
+> +			   ISG5320A_IRQFUNC_ENABLE);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enabled events keep the chip awake until isg5320a_events_off(). */
+> +	pm_runtime_get_noresume(dev);
+ok. Not sure I like the getting two references part of this to ensure
+it is elevated when the cleanup happens.
+
+Go back to old style manual handling of the pm state for this one. =20
+That may also mean manual unlocking depending on how you do it.
+
+> +	data->ev_enabled =3D true;
+> +
+> +	return 0;
+> +}
+
 
