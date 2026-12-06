@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592468;
-	b=SkfbH9G+PaoTfCOArzl6lxytZOzouYPQGZ8wtJROvoN66mB0JF+xeyTod1lJwbu7NHiF
-	 uuy5AhSoeNSG+jn9LXLC+Xvdu81gwfF8IsTcxR6PzRKLqMjNkvC/7FV57VtnN/3oftI78
-	 v1lRWxasgsSTldw/daxkk2GraNLQ0ATN7pPtMEv4pPXv3z6WoLDj+zkUbh9/ykcXlSokY
-	 eU1DAeOlFWJUzGtCBbTEYqT/LRc8RBjHH4glSU9+OAPpfLoNi3LixESwNeUK0TwRJVETn
-	 rjIn/pvBhA+iUzhE/N0Wvsa9640jY8KCBMGM74DJPonSA00DrEpgYUHXPURKx7k6g2A==
+	t=1796592651;
+	b=PTNsDJdBOtPuffDr7IkXtY4vCglCDv0IUYXRwcRrLvpEl2og3SDGxk1W6zRtpgcZDUhC
+	 TM9SuXROd++cBiYaflqz7Jr8fuqIexNIO50olWO0W3IZoCJxpSBaJ3AcRFJAHcAFA4iRx
+	 fYswsInHd936pKsGeSPZaVUYW70O4NTPJuViQlnaCw7n8lKyLiTNJjZwNIGG1m/WeNe7p
+	 n2UJYuMmexEhGb4h8YNJcyDAcYHB38gIH6clMyqWKL5NZDOeu96RQx/9GjTFVFILrYHCf
+	 hjf+c86e9QBMVx01XwjcuBMkhbH2TzVOHncpUvpGEFigDnUdk6+QSfgo/mLqUhIpIbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592651;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3X1AEkp2S30QmZzlwD5sqmmYyr6ON+n52XC1gjcQR0g=;
-	b=p9JFj7PjSXFw/geZqU8ui+xMk1y5VuVmqhNjixH5EuU8c5Ptqwl0ENjeQyrHPRWwXXTQ
-	 owCvqcI4Ahw8R78zIw5YKE1k4nT/f/YbQWGfSCFFeLk4Pe1CNCV9F4YRdCELnVmcCxf8K
-	 gSZmN8B4Z+In1ygELqChRTOZfNiw+grpvAtzVKJ2cLmFGrOW6OgEsDumKPnNQM+iVKz1i
-	 hF0Ew5Si8TaKB3lPVg69rNvGMn1kRtJL+2zQDoC+j1KN8pVVU9eUrgagI64mimMk2/lqp
-	 jkAMMmpOW6il8DyvuKCRGWUAWK2t6GR0qxKJUMCGjyrw/DxdFH1y3CWVYy3JTtpM8cA==
+	bh=J8+CzmOcO0b20UpHH/k2DUttwbE4nbm5dSv3XjT5tdQ=;
+	b=sNyj520PJ3nOYYE0WIegWEgrWsnF/742e6cfGw52wLXCyTGCTWRxaoeYGVd284C/Md1x
+	 2pggIG+bveltsHusm0vkJMH3hXMK/YUc7rjjlmw8XLt6noPR/VsO4a1j6mCedDzTKbHHN
+	 EDEAuaOefvFm9hLZOzliu/V+AzfQGsQcl6u8XEoc9N+6WjdGRdvk90iK6mRDS5tz9o1oB
+	 OwOars4zCym1Y2ydrxveG5RpUasEfK6BdGajSwu5yn+0CCIcpk8RMJOgA6EDKJlBjDJaQ
+	 CnXCylKMaibAEZTzq9Tdg/f1H1JFCsYUSoJGK78TqieGhA9Jo6frHXqKGB+/YQPJcfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YztzWAHg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuOmNUcF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CCB606A31F;
-	Sun,  6 Dec 2026 21:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40314606A31F;
+	Sun,  6 Dec 2026 21:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YztzWAHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CE501F00A07;
-	Sun,  6 Dec 2026 21:27:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuOmNUcF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B06A1F0092B;
+	Sun,  6 Dec 2026 21:30:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592467;
-	bh=3X1AEkp2S30QmZzlwD5sqmmYyr6ON+n52XC1gjcQR0g=;
+	s=k20260515; t=1796592651;
+	bh=J8+CzmOcO0b20UpHH/k2DUttwbE4nbm5dSv3XjT5tdQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YztzWAHgDck70hrHrPH8R93Eh0Jt2iaOqOSH6PugAWdz4HVtWl9MHVcFNRTpD83dF
-	 EsCb7B944x3VEVjb/q00z1nqI5uGgUdM9DQxbaTYRo/+e5LAZwHfjCWgnaIPfacuGS
-	 jAUxjV7E2La10Lz6zxw6uX0ug7NY2ryLG4yRqwWPCDldX50Wc5j0Fn2lqJI2qDO1s9
-	 0N8mHDzM5T5c/bnEzF+0Zn23XOqJyK6zeAVDNa7VkwM8VcaftcKrC6pM59bg4FR6x4
-	 omdgnBcLv2XoYFkxYtnLfwelX6HYRl2Ydm7YV/sPtXlADyaXYmRpmY5vmfZe4+Ymjp
-	 VfbTqSk+ghidw==
-Date: Sun, 6 Dec 2026 21:27:42 +0000
+	b=SuOmNUcFzQ9fM59PkaHYZ1GpV5hO2IcHy5Kaop38HJk9+XUBy9r1xHMJWAg+Ggtpw
+	 uplCwS5zNRG8ngrKWCUHRxYwrcwZHtKZKXB4vWnakiBk5o+dCp467h3CdghRhlOvv/
+	 G/kifa7LN8FWhQn0TIwnKV5ZFkWFWytHrOvimMBdqO9g3Qs9ijw0TTbVoLU/YVpA4+
+	 F3OKlGAl5o8mWHzZiW4fHpgQ7P7D61VlbL5UqsQdC9Ce9eBFJayJ39hcboUx69a1qu
+	 I2gwfbT5vHyt8iEucL7ec2IKa2sdz9wo7XdGCdjkL0P+JKFUsz+JezIZj7q+DqplXD
+	 g2cxclR5GS7Kw==
+Date: Sun, 6 Dec 2026 21:30:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Vineet Thakran <vineet789thakran@gmail.com>
 Cc: linux-iio@vger.kernel.org, Kevin Tsai <ktsai@capellamicro.com>, David
  Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] iio: light: cm3232: unregister the device before
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Joshua Crofts
+ <crofts@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] iio: light: cm3232: unregister the device before
  powering it down
-Message-ID: <20261206212742.5a688294@jic23-hlaptop>
-In-Reply-To: <20261203165254.135545-2-vineet789thakran@gmail.com>
-References: <20261203165254.135545-1-vineet789thakran@gmail.com>
-	<20261203165254.135545-2-vineet789thakran@gmail.com>
+Message-ID: <20261206213044.05a52f54@jic23-hlaptop>
+In-Reply-To: <20261205095909.47225-2-vineet789thakran@gmail.com>
+References: <20261205095909.47225-1-vineet789thakran@gmail.com>
+	<20261205095909.47225-2-vineet789thakran@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,7 +66,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu,  3 Dec 2026 16:52:52 +0000
+On Sat,  5 Dec 2026 09:59:07 +0000
 Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
 > cm3232_remove() shuts the sensor down before calling
@@ -83,18 +83,23 @@ Vineet Thakran <vineet789thakran@gmail.com> wrote:
 > 
 > Fixes: b84894c7f088 ("iio: Added Capella cm3232 ambient light sensor driver.")
 > Cc: stable@vger.kernel.org
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
 > Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
-I prefer that we just use devm for this.  You will just need one driver
-local callback passed to devm_add_action_or_reset()
-and to move to devm_iio_device_register()
+Hi Vineet
 
-This also resolves what looks to be a second bug related to this one
-where we leave the power on if iio_device_register()
-returns an error and probe fails.
+Please slow down with new versions.  For a first posting of any patch
+leave it a week before moving on to v2. That gives time for multiple
+reviewers to take a look and saves everyone time in the long run.
+
+Enthusiasm can be a good thing, but at the traffic volumes for linux
+kernel patches, it is better to reign it in a little!
+
+Anyhow, see my feedback on v1 that says to do this differently.
+
+Thanks,
 
 Jonathan
-
 
 
 > ---
