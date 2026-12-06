@@ -1,116 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523335;
-	b=xNkAgcGXKQO3E/CimpOuC3nrX8lQn7OlBf773LUSN0GmB/cUN4iv4c/n0UicUD0uAZL8
-	 TSXGP4kMkhip9+qji2btHwiisnLo0hww4EiHhJMb2r0Vycegd/5/a/fZOH/qjTu2wK+YV
-	 iMX6OW5hEZMC1l6awWPSS9TFld7Q4aAj4qxaSYFxJh5Zk5EjwzBUBmpA1Zz2+1QhTZkNj
-	 +w+9hJfygbN7KIX6zxQjxyzIIjjGWxyZ+NPuNFIDCu48+bOT1O/ACs/61YvvrRJT+aPMn
-	 o6KngwIdgv+LYOGAwzrdPLV/nanGcJoe1xxyCFxmoH4GDmysEMZl9o/phgvy/5mu26w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523335;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
-	b=0uHECaQM/8K/setme2YICVhuQ2RvJBrVuKYrxAnVFYS4ozMKknG2l8U2mSuA8QeHJhf9
-	 7VG0Dx3SwfzRNjzUhKkkPufRgYvGBCxc1mAttf6sZ3i6b+Y08cYggnvTPvkXNE8irK5AE
-	 L+P1f1uiMxinDb5eGG9B9jFu6MYsW6A2DnRVnTeF2p/YJesm9QffpuRCScdSCbTR+B+Z+
-	 n4IIvLRUiwIpCkc2bsXDeoZ05D6D7c+AScgJ6XZKtu5BBBZ+NK0zsrADtFgna/A9j8wLs
-	 3Inh2pn7g/IerpexLKkSc6ggDSDyXm1WQCVN1YJNVaf0NHBcuRelXH8cqLyNZTKxzCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7BuU2TY;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796526537;
+	b=Me4k+bgU7DX4swhgiEl5mtpFX8pO8MXJ5O2Wp4TEqB0UWJaJ/4AP8EdIsD+ygFQp3bXw
+	 /BnRP82mElASuIQSl4ZqQHhQHDSgGhtAcRm1JXOIQRpoTi9tuMfasl4iEmRI0se5nIFRL
+	 n5GnAZ38eQD2/Tsg2OrQY36ExlyPJc+LYQH2DLMqVbjbQjwJC+QOKd7e7K/MHjvHVw1tP
+	 fjb0EroeqgSceOnMmAXpe90V0KPHw1NAyMTdPFb2kD+Vm3XKKA+XHNje4G8/5TAILNChC
+	 /w4Kt89BogzrY8PxAuQkeTT/CK0onUcEvEMqKG+G0gRybOquv2Frl/Gu5ChVJs7wkbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526537;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=8nt/0ia4osZwbtqezrgz/XajqCP9F+JYEQyGxacJzDM=;
+	b=oon6utYISadEcZuwAXTPCVAlafZZaj/rZG+9v5xz4S7Jfpey1ph0grD33rgMfojXpOF9
+	 NnjlGbo6dpo0kWoECNr+teOIEPpwgGmAuTiABvD7fcf1KIrfk3vNbPJrbYYfccy2X8ycF
+	 /MKMA3oKrNzhswrBxc9iekm2GTlnxE7D0mW3v+RSmQiyqnNwAYZjyxXtAKTRQRHcff3/p
+	 GxNliUqZAT9jsPskKgkATveOLa28KB6RS07PuPSyuXy7akfegHHpJxs38muAgyIbU2gbN
+	 pOJ9OwiTbW+xvTDh4KXBJE58LVYstmi5PcnvAD+QpbeYSCb24/iPVkSKVC32i529+HA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="acbl6c/P";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5995606A338;
+	Sun,  6 Dec 2026 03:08:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acbl6c/P
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796526537;
+	b=kL6JLTOE317C0h5xxuenNMT72ebCHPCkqqZ4mENp17QIrydyvk9VKCfZKQ3pO+1GSQ8u
+	 eNolGMYVCe2nGdX8kX8vhYKk+GUy6NnmD2HIAvoCCPfmxkmn7hfVRQEZDldPbWXnUlnWl
+	 5dU8V0f8k2ghQZDJjt8pi/44fQtp6U/PCRGHeZpd46D8MBOdli2OugZuBOgZzEu9wCIW9
+	 IAbmbnc37wE/32O/vzP+Eej9yX8mOxulbcM/En6yle6WC1RbmXrUI9RzO5CqX6HluK8i7
+	 mZHY2yZyaRchfvyZhTIYNJwSIZiyGmcuAgBUWLKbxuIdmlG9WJuRif64odOFRBvXbsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796526537;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=8nt/0ia4osZwbtqezrgz/XajqCP9F+JYEQyGxacJzDM=;
+	b=FrI6OaTZ5hPyxD4GkgvIyDvCG48OX9bUY8yxI4KU41teQ6jFt7oZ/z9TjorRqYkhGLqL
+	 3hNKdwPHPmi7fMxy93fWetdQkiHAedmvrJSOSmeUsENHc5tKmFnfbD2rlphsyGZX8LD3S
+	 ixNcEF/Cd6wXu3t9s7xm0QT/bAPa/Qemk/AhUpiQadCTYNwzK91MR1E6MmhCgEM1kWAec
+	 bpvl8I9U0da3bVpCQmXoIW61gFSia76uMFiH1pJb5XeiCBIwPLBLWJCqf6obUL282p7Ip
+	 3aC83ZOTBKANovmSMM5tda11B7CU28TTF6DH5UomJzRmcyHzOntuwBfDez7WdGj/1Dg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E91A606A321
-	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 02:15:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E91A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7BuU2TY
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso3604224eec.0
-        for <linux-iio@vger.kernel.org>; Sat, 05 Dec 2026 18:15:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796523334; x=1797128134; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
-        b=l7BuU2TY8aC0xOjIS+s06rmOq5cmWSEaxri+WiQHr59634S+b1BIc5ADxLRNmQu9HZ
-         GWByi6Y6laH7P0aRHOxcx0vJr0iBzxi5BktnMlVAA/jftEnWuKGjyKWJPNe9gOYHkzG7
-         CAik/OwBZN16HIWPo1KHszUOCf71SHKsVyd4IVq7+dgl7j+3zvbEdxLn3TuAVgbDAZ+p
-         Hm+pfOfrtJ8UyP3YRC5d71nYNQYvVPb/qAXWv8v3XvtffWNWqTooUfe8bkYWJxfI5d7S
-         aWBJqOxCgBbHIi5P6vKX3V3/y3sb08cGAAsmV71Xlsn8qVGPIpe7Nb0IgHAKTr+yBVf4
-         8QyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796523334; x=1797128134;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
-        b=VHWasy4p3La0AiSyJJoN+EY5gz7+Gno2UXxbbzerQEofP1fwDhBdFgVBjE2e9bOKVz
-         yjSGYrGL15YvP8mqHUPDBqaK770ywuZTQkBWnG09F4ocXAb1socT+tC77HqQHVvBrT1r
-         4xLsvtwFN3vJdg2rjNvqzKTN26mf/TXxOs3VJyJv8HcoGm90clsL0P060r14qwLft/Di
-         6HjyjXuR9KMDzTizfsaSUIjoXYOGitrFK4I2PRJ8kFifsH67zGu6hA7JjsDabCKkcmFm
-         PqjEElV0y6QIlaRshzguB3ngiQabikfQZs2vYDJijftIodIT/PiNt57pB5qFstAeyTXJ
-         AtEg==
-X-Forwarded-Encrypted: i=1; AL+hErHgoGDJrqO4BABtw6OPXJ63MdKV7zRPmnV4R5Vo4Jc2KeQNOS916VUp8x0B8IvHYQHrq8qtRtcvTRg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmAoltMxh9yC8OZF9/xBB2nw9oY4cIo9s9iVt5mN9t3x3siA/E
-	u/USyvPIG33rMJq8n8hjW05nmvwDOq0LlHoU3A4qbrMZYsvsE1bh7V8=
-X-Gm-Gg: AZFdTZeAYBiTXMr+fGYXfjHPEf0KTJPY/8iFE5VfDDQbTz7UXt57uK+QwADndEnTHsb
-	xbSrue8CThXzP8t88z7tvsvP81Ewd+eA+SW5pLSdtOBc/nMI7RpFVvnkfBCmC1f2gHp4mJrTAwq
-	c4SkpB2YOYvH/fR+qvrAJ5pKd9Ng26KVrZeuJB2ylHy0cPdaSiOI1wj4MeDee8VH8sNCLt4eKb8
-	wnbJwa9pZ2Anrcpb8RnNaFMlcfPADCE157hl80w/pgBJggEq49BMKDeSIgaKAhXlgAVKpfiO1cw
-	iEeYUmLa5fMLXhyIJ6BAeuJjipTzQ3j01KpfK5hLpcrXjadjbCdA8Sr74Zq+z+e3uN0yl2Qdhfq
-	4N7X7rLz9qyODeW24yZizbUivpMQouLFPHLVlnxS4g6CdDolkCaVJenn1J45fYZ9wIoAl1pRHX+
-	9TMdteIv3Ku/535n+XelU84N9o5vkKZUGk7rPfeJ1DmXoZ5fb27Ywszm1EY8DMoRnCwrcYpPfoi
-	vIPaK6wdJJlkR/97qWF/bdDUfRTsdi60cXEba9VNhvPx74KbuTcV8a/fVS8TOxzeN+6qcXuyOQ8
-	msx70wdqylBGlr8xSnbl+UAtVjdTJO3rxfO085JXlkFE2Rwjps4BMqjyFDv4Ugc=
-X-Received: by 2002:a05:7300:ac82:b0:386:b621:d8ec with SMTP id 5a478bee46e88-3875218f90fmr8161032eec.19.1796523334091;
-        Sat, 05 Dec 2026 18:15:34 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([117.99.50.232])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm28483047eec.0.2026.12.05.18.15.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:15:33 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: linusw@kernel.org
-Cc: andy@kernel.org,
-	antoniu.miclaus@analog.com,
-	asahi@lists.linux.dev,
-	atharvatiwarilinuxdev@gmail.com,
-	bp@alien8.de,
-	brgl@kernel.org,
-	dave.hansen@linux.intel.com,
-	dlechner@baylibre.com,
-	j@jannau.net,
-	jic23@kernel.org,
-	lenb@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux@roeck-us.net,
-	mfd@lists.linux.dev,
-	neal@gompa.dev,
-	nuno.sa@analog.com,
-	pv4k@odayny.com,
-	rafael@kernel.org,
-	sven@kernel.org,
-	x86@kernel.org
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
-Date: Sat,  5 Dec 2026 21:15:22 -0500
-Message-ID: <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
-References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 76DE01F0093B;
+	Sun,  6 Dec 2026 03:08:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796526537;
+	bh=8nt/0ia4osZwbtqezrgz/XajqCP9F+JYEQyGxacJzDM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=acbl6c/Pl9oieNFeeLd5GbDO3hb/DocmY4LCUMoIh8XzyKPwDOW/QSy4eaYoTVyrX
+	 6rNAtl6tBsx3kCKbaxMAcUabCq0J60Gj5T+L7O2+8/B9F/qsRY+cAySbqXARd8CbCu
+	 56YMWoURk4NsTAQWb6llNla1uvOWc9ICw/2iqqgCsQqoRJANyk0/PdrfKZlBwG1yNJ
+	 kAic/fSKfnvYqHoreDydpIwS/J+6+auUxTsG2ix4ycRh7/RkfU9zf9sq4vNK1JLLet
+	 TzJZM8JbM/UF8slGCjuutOtSOTC5cNYEJdhb1roT2otPanBcdbnYErY68ZZ3tZt4V2
+	 4XW8LSlDj7x2Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 073C450597;
+	Sun,  6 Dec 2026 03:08:56 +0000 (UTC)
+From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 04:08:53 +0100
+Subject: [PATCH v7 1/9] dt-bindings: iio: adc: axp209: Add AXP192
+ compatible
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -120,37 +83,91 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261206-axp192-v7-1-0200fc77da53@gmail.com>
+References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+In-Reply-To: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
+ linux-input@vger.kernel.org, mfd@lists.linux.dev, 
+ Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
+ Alex Bee <knaerzche@gmail.com>, 
+ =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>, 
+ Chen-Yu Tsai <wens@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526534; l=1436;
+ i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=Cfq50NUv6qFJI2Ivc8bPArWWMRDTXe28KewAHxqe9iM=;
+ b=pKV9nvyaM7AhzZMJwchCAmWtqBc49OVtTr+epHcYCRXp7viPPOCODxAlYRvCNOpe+tX6Kh9CR
+ 1Ra7jZTORQMANIAkz2u2hU+tPYYHSuUqLQOLjFZAIZVUy4PjyZvrkR8
+X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
+ pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
+X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
+ auth_id=1759
+X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+Reply-To: matemolnar88@gmail.com
 
-> I see there is a precedent for free-fall and shock detection being reported
-> like this in the ADXL372 driver.
-> 
-> Still I'm a bit confused: is it *crystal clear* to a userspace consumer what is
-> going on here?
-> 
-> Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
-> and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
-> that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
-> IIO_MOD_X_OR_Y_OR_Z?
-> 
-> (Really a Jonathan question but I wanna raise it, perhaps existing
-> drivers like ADXL372 would need to be changed because two wrongs
-> don't make one right.)
-> 
-> The orientation thingy I don't fully understand, we usually deduce orientation
-> from gravity and a mount matrix translating it such that you can see what
-> way is "down".
-> 
-> Yours,
-> Linus Walleij
+From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
 
-I did some variations of what you're suggesting in the previous version of the driver:
+The AXP192 is identical to the AXP20x, except for two additional
+GPIO ADC channels.
 
-https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev@gmail.com/
+Acked-by: Rob Herring <robh@kernel.org>
+Reviewed-by: Chen-Yu Tsai <wens@csie.org>
+Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+---
+ .../bindings/iio/adc/x-powers,axp209-adc.yaml          | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of custom interrupts, so I removed it.
+diff --git a/Documentation/devicetree/bindings/iio/adc/x-powers,axp209-adc.yaml b/Documentation/devicetree/bindings/iio/adc/x-powers,axp209-adc.yaml
+index de91cb03f..b3ab1a9e1 100644
+--- a/Documentation/devicetree/bindings/iio/adc/x-powers,axp209-adc.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/x-powers,axp209-adc.yaml
+@@ -14,6 +14,23 @@ description: |
+   Device is a child of an axp209 multifunction device
+   ADC channels and their indexes per variant:
+ 
++  AXP192
++  ------
++   0 | acin_v
++   1 | acin_i
++   2 | vbus_v
++   3 | vbus_i
++   4 | pmic_temp
++   5 | gpio0_v
++   6 | gpio1_v
++   7 | gpio2_v
++   8 | gpio3_v
++   9 | ipsout_v
++  10 | batt_v
++  11 | batt_chrg_i
++  12 | batt_dischrg_i
++  13 | ts_v
++
+   AXP209
+   ------
+    0 | acin_v
+@@ -60,6 +77,7 @@ description: |
+ properties:
+   compatible:
+     oneOf:
++      - const: x-powers,axp192-adc
+       - const: x-powers,axp209-adc
+       - const: x-powers,axp221-adc
+       - const: x-powers,axp717-adc
 
-And as for your orientation question, I can't really tell you because I don't know either.
-The names were taken directly from the macOS driver,
-and when testing I wasn't able to get an orientation interrupt at all,
-so I can't really tell what it means.
+-- 
+2.43.0
+
+
