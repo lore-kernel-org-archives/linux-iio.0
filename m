@@ -1,81 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598762;
-	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
-	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
-	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
-	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
-	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
+	t=1796599260;
+	b=0k/9W4LdzaEanjc14tjdKA8ZfWg4wbN2pUrWtkvO9u3jLq4Ywydx2HsVKp0MMEcsSxI7
+	 CRpYGjAnPETTgIOZM1Ako7b5BcWwPCtJIRa84bba+iHdSj+jEbZfi3OL8PWLt648vWw6h
+	 xqcbY1x+Sitbpn7lAKfAe3i8r7JL18bInWxt76E/vUGYGV1DaMzwmXp4lKDFIQa6Wc01c
+	 tW7KEUcgrqthMDVig5ndR8HWpLBbgdCz6E6GRnkPK4uP4PTM2Ixch/ofypDopwVzp7Cdt
+	 26tz/5DT/sbq+Pm4ODHrFsF6O2DPIdOtinwODB7wBtRhJBRhbp7UhC5eDnb52J8faFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599260;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
-	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
-	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
-	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
-	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
+	bh=yVrpqMG+SOAVro1PSbnnp3MO2hQPSfuVWyDeNsgdXKI=;
+	b=qkidP9RiXhVeREL/dG6VltrJVsfWWlCnsFifgI05NYm59y2Qv8zdwrLRRH3gfwXHNYJS
+	 KscJiR/AlxRxLNQyifSNga7u+NaROfkyYFHIpscxca4jtWVz7ItikqUXpVPwbRGUTKSzT
+	 qkuxfJGLpMePQvlQ5rMD1w1OELWkwHRWO1yO7t7dZWWlTlUCRYSRrDRTLrMRtHgzfjI8a
+	 FYJblyXpMfF4DMmeCQG1vGJCkF94z+4WuIJBezCIqQLS5Xc/TKyNRUNLUo2KaugW1e1TV
+	 z7HrITGaHgx7ZVFZmRvriqiuJoFu8U0IbFfp0Ni1OgWBO3pUxSCwi3uAOiPhY3C+kJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/wd9bl9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
-	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2C4606A32F;
+	Sun,  6 Dec 2026 23:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
-	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/wd9bl9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382E11F0093B;
+	Sun,  6 Dec 2026 23:20:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598762;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	s=k20260515; t=1796599260;
+	bh=yVrpqMG+SOAVro1PSbnnp3MO2hQPSfuVWyDeNsgdXKI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
-	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
-	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
-	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
-	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
-	 6tVL+yTdZuKoA==
-Date: Sun, 6 Dec 2026 23:12:29 +0000
+	b=U/wd9bl9WKp/Zm3/w/dZGkcC9n4i3Pf9VBU7R8XX2+lXa2aWxOlS3ScZEWwIS3oEm
+	 x8jlcxQx6NQtTfCfayZS2Web/JHT78AJOmHXUCucyor7c7ZgGnIrmmSkUS0TkZVoRu
+	 X3IycEPhAnSkMhg4FZ6Nu8ZPJPMHWJhVO7h71s/UjnkUea/6iSr8/1SE+3HYvF+Kgo
+	 VnbslRdGpsJp00L+YR7BB/ydnvwqXBZcoQDRbEdqYYqm+WYJtzAQrn8+XB1uov1Egw
+	 FBJvLg0hTPi0LYVQ2B0H6yYHLMKpnnHmbyc3D8KJiJwuDoWt/VAw6tvWLpVJBg5m4Y
+	 FtXChdLaVsq8Q==
+Date: Sun, 6 Dec 2026 23:20:55 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
- <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
- <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
- <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
- <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
- Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
- <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
- <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, Gwendal Grignou <gwendal@chromium.org>,
+ Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/6] iio: proximity: sx93xx: fix raw reads,
+ thresholds, hysteresis and gain
+Message-ID: <20261206232055.3ddefffd@jic23-hlaptop>
+In-Reply-To: <20261204162221.923093-1-kapoorarnav43@gmail.com>
+References: <20261204162221.923093-1-kapoorarnav43@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -89,71 +66,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  4 Dec 2026 08:12:47 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+On Fri,  4 Dec 2026 21:52:13 +0530
+Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
 
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
+> The remaining sx93xx fixes, grouped by driver.
 > 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
-> 
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> 1: sx_common: a raw read can return on a stale completion (left by an
+>    interrupted read, or by conversions while another device uses the
+>    sensor's trigger), and it then turns off the CONVDONE interrupt the
+>    trigger depends on.
+> 2, 5: sx9324/sx9360 write_thresh() lowers the threshold by one register
+>    value when the value just read from an odd register value is
+>    written back, and lets some negative values through.
+> 3, 6: sx9324/sx9360 write_hysteresis() turns negative values into the
+>    largest hysteresis.
+> 4: sx9360 gain encoding, as in Semtech's own SX9360 driver and as
+>    sx9324 got in 108e4d4de2b5.
 
-One small comment below.
+Whilst I'd ideally like more eyes on this, they look fine to me, so
+I'm going to queue them up for next merge cycle + mark them for stable
+to get backported after that.  Still time for feedback and comments
+though!
 
-> ---
->  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
->  1 file changed, 112 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
-> index 8fe883066..900a46339 100644
-> --- a/drivers/rtc/rtc-macsmc.c
-> +++ b/drivers/rtc/rtc-macsmc.c
+Thanks,
 
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
-> +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
-> +
-> +	for (i = 0; i < 4; i++) {
-FWIW it is now generally considered fine to do
-	for (unsigned int i = 0; i < 4; i++)
-in kernel code to keep the scope of index variables tighter.
-
-> +		for (j = 0; j < 40; j++) {
-
-I'd do that here as well so it is clear this j is locally scoped.
-Ideally add any info you have on why 40 times.
-
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
-> +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
-> +	}
-> +
-> +	return -EIO;
-> +}
-
-
+Jonathan
