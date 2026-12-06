@@ -1,81 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597725;
-	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
-	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
-	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
-	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
-	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
+	t=1796598471;
+	b=qVrQuZNbduTf4F5zJ6ZnchKHuQNt0OTpAn3gY5wxJs4TxzJiad2EbpHgj/Ue/5iWgdm7
+	 OPWPhY4XL7leD++vpZdSe5+u6vLyYK1oHP0KK9sq/M9mCSHVyfyZHsu6LMOnaLBZ2i/ob
+	 P58oZ+Jc5DTgk1Dw23eDgsAqba2gsiyvTwXbt238aSFbDgN0vLtBixnFYmSkEx5O7clc6
+	 IxUQyslqqLkPd5UQ5BCWxzxpzOZartKp8ldnldZOiaxNWTeH7i85SFfVeXzW2sKcYaELE
+	 2oBTbbJu4NoYUrpWZAqe28ZqMp6AKBXlpbKMcyckPkbWERuG9IdSgfq0/HkfRX+Lqtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598471;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
-	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
-	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
-	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
-	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
-	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
+	bh=BSa0SMaDIoZNRlTlzVs6pcZatQiuZ0oo1+A2rMolTjE=;
+	b=Loe9bm/KprcPiwmNziMGY7TLhXXDEqNAWm8H3EYMaVX/DfQmX/D5D6lZCNMjiBwFCaeg
+	 F7YmlwTtl8jLAcfLLuHZBLIzmhk0uUPk2FZ82A5n/TPvq91Ucnp6aXU8C9PKqnTydCaOG
+	 Ku33+WecfFfywmEL0KVfoPlkNlxvLEXaxIx+dFhqxzCB1+r1BCC4jb0VLZO7UxxLcsOE+
+	 yvwCQiJiiX+QYhsxxuJW6KG0kfKZqrnMyptvqwXEpWEzEoEvUKbResM1LyXrVNbrcLIR6
+	 aFebLLV4fFu7gBsReQc2YvuGbkeOYyLUVcUpmLlHcKdZe4bfFkID77As6pgnqfubLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOUzkc2g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
-	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66254606A330;
+	Sun,  6 Dec 2026 23:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
-	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOUzkc2g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B5D1F0093B;
+	Sun,  6 Dec 2026 23:07:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597725;
-	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	s=k20260515; t=1796598470;
+	bh=BSa0SMaDIoZNRlTlzVs6pcZatQiuZ0oo1+A2rMolTjE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
-	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
-	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
-	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
-	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
-	 mwZk46Ee7jCkw==
-Date: Sun, 6 Dec 2026 22:55:10 +0000
+	b=gOUzkc2gWD6r52ZRf1v13bYdiyEBi/uBYAMPITEiBxQH6ftGv66y3ZhaZa5gDR5SX
+	 pbnhONB8iBAnd2LwaR7Kxh6OUoneV9k8FeVLA26xC1kid0zwAEOl78klPKpeYo6rMx
+	 7qEKUaPLT3eyDb3TB3rtpEsu1eJtQJel4fa298mCenDhYueEoOVnTFtN8AFs4QV70S
+	 nb96sNKHw2Nc6J1lWvoAvC0e7rwh9d+MAV2JQpk7O0FVGKFKn6EP0dpHISsy+M3Ehv
+	 us1fq40YriITY4Wf+Wb9CGKnmng6BA9PZEs6URkoyAE3a5n/8xg9n70VlvfbivjcBS
+	 G3LG2PKZWq6kA==
+Date: Sun, 6 Dec 2026 23:07:41 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
- <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
- <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
- <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
- Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
- <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
- <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+Cc: linusw@kernel.org, andy@kernel.org, antoniu.miclaus@analog.com,
+ asahi@lists.linux.dev, bp@alien8.de, brgl@kernel.org,
+ dave.hansen@linux.intel.com, dlechner@baylibre.com, j@jannau.net,
+ lenb@kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-iio@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev,
+ neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org,
+ sven@kernel.org, x86@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Message-ID: <20261206230741.12ba0f93@jic23-hlaptop>
+In-Reply-To: <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
+References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+	<20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -89,92 +70,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  4 Dec 2026 08:12:44 -0500
+On Sat,  5 Dec 2026 21:15:22 -0500
 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-> Add a driver for the ambient light sensors, exposed through
-> the standard IIO interface with left and right channels.
+> > I see there is a precedent for free-fall and shock detection being reported
+> > like this in the ADXL372 driver.
+> > 
+> > Still I'm a bit confused: is it *crystal clear* to a userspace consumer what is
+> > going on here?
+> > 
+> > Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
+> > and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
+> > that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
+> > IIO_MOD_X_OR_Y_OR_Z?
+> > 
+> > (Really a Jonathan question but I wanna raise it, perhaps existing
+> > drivers like ADXL372 would need to be changed because two wrongs
+> > don't make one right.)
+> > 
+> > The orientation thingy I don't fully understand, we usually deduce orientation
+> > from gravity and a mount matrix translating it such that you can see what
+> > way is "down".
+> > 
+> > Yours,
+> > Linus Walleij  
 > 
-> This replaces the light sensor support in applesmc.
+> I did some variations of what you're suggesting in the previous version of the driver:
 > 
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> ---
-Hi,
+> https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev@gmail.com/
+> 
+> But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of custom interrupts, so I removed it.
 
-This had an RFC I think?  There should be a change log either
-here (always my preference as focused on individual patches!) or
-in the cover letter (which can work better if big changes spanning
-lots of the series).
-
-
-Otherwise this is looking good to me.  One suggestion inline
-that we might be able to generalize the notifier devm stuff so
-we don't need to keep open coding that!
-
-> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
-> new file mode 100644
-> index 000000000..12d88035a
-> --- /dev/null
-> +++ b/drivers/iio/light/macsmc-light.c
+This is how it tends to be implemented in practice though there are other
+variants of impact detection. Freefall is always all axis acceleration magnitudes
+are simultaneously below some threshold.   Where possible I prefer to
+describe what is actually being detected rather than the vague naming
+of these events we get otherwise.  Given the conventions are old (go
+all the way back to the first IIO accelerometer drivers) I'd hope
+userspace figured it out by now. In practice, the kernel is generally
+too slow to do anything much with these anyway (as it was about parking
+disk heads before the laptop hit the ground) so they are kind of there
+because the data is there rather that because it is that useful.
 
 
-> +
-> +static void macsmc_light_unregister_notifier(void *data)
-> +{
-> +	struct macsmc_light *drv = data;
-> +
-> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
-> +					   &drv->nb);
+> 
+> And as for your orientation question, I can't really tell you because I don't know either.
+> The names were taken directly from the macOS driver,
+> and when testing I wasn't able to get an orientation interrupt at all,
+> so I can't really tell what it means.
 
-See below.  Feels like this driver alone justifies a general solution!
+Orientation is a less obvious fit.
+       case SMC_INT_SMS_ORIENTATION:
+               code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
+                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
+               break;
 
-> +}
+Normally that's just a course threshold on a specific accelerometer axis and
+so has a clean mapping.  Might as simple as whatever axis is normally down when
+laptop is on the desk has a reduction in magnitude to the point that some other
+axis must be 'more down'.
 
-> +
-> +static int macsmc_light_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct macsmc_light *drv;
-> +	struct apple_smc_key_info info;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	drv = iio_priv(indio_dev);
-> +	drv->smc = dev_get_drvdata(dev->parent);
-> +
-> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
-> +	if (ret < 0)
-> +		return -ENODEV;
-> +
-> +	if (info.size < 3 || info.size > 10)
-> +		return -ENODEV;
-> +
-> +	drv->size = info.size;
-> +	drv->single_sensor = info.size == 10;
-> +	drv->indio_dev = indio_dev;
-> +	drv->nb.notifier_call = macsmc_light_event;
-> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
+Do we have any info on what triggers it in this case?  A bit of experimentation
+on moving the laptop through various orientation changes might allow it
+to be figured out and perhaps we can map it to something simpler!
 
-This turns up quite a bit with devm_ actions added to unregister it again.
-Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-I would be a little more complex as it would need to allocate storage for
-the two pointers needed to unregister but not too hard and there
-are a lot of devres examples that do this to copy.
+A directionless change event on 'something' is rather non obvious.
 
-If that's for some reason not acceptable outside this driver you could
-still have a local version.
+There are a few events that are really non obvious mappings due to complex
+maths (double tap for example) for those we have no way to describe them
+generically.
+
+Here if we were to have an ORIENTATION event, it could mean radically different
+things on different devices, hence we need a more precise definition if possible.
+
+Jonathan
 
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
-> +	if (ret)
-> +		return ret;
+
+
+> 
 
