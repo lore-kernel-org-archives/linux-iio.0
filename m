@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593659;
-	b=PQYiNgaYOIPYKxCM7yKKtTSlG+O0k2VT2OTfzrLQeL1snkXTJHRswbzJKPWLkrxj7eiM
-	 8yhqAYbyC+DpEoiK/kISs4SaEAMny1rROkY3rONyOaKx/LfK/Q7x2RVsY8COR28XJHaHi
-	 3aUN7v72AE4U3FS5joDcvmHMywo+CfajJEhwc5fkrZxVM7539exq0fSEYnOUtob8jGjYl
-	 T7rkJ75XGuablTNmf9DNavj8nzb3YFjWQhFOKCnNJkEGRB320AffHyoGVrVOwfYSXOzU6
-	 FhMns9UQVj/2BbDa0GSrXX3yejzem+eXfyy71S1+ddD3Hby7rH5ZDVDLNMmhSvpt0uA==
+	t=1796594134;
+	b=kF9zGsIPqwE+T8v8BLFcwEaa5iiepmiE3rAr0vxMttNlRq+SU92lrnsSjxv7c+0EYIsl
+	 MtVPJ4bIXAjn+Kgb37TXEgGkjVr2xFRd9oPZrhzHB7PL1TIpqcOsKHguobv9+EFR7S6gN
+	 YloEcD3v3/MI/kVnO6RuzTZjOVoJZlVFYs544B4WXxgPFW1D9YJLdJJ4WhFloAMRvCoCH
+	 UXmmxtBdZIxwKlFCsz21CWVjxEZTX92N23Po8/K9o0GISA5mHcMETf6whAizqOvPRGqYC
+	 ZJA+SZeWL+69mtIC4y/lhVv5RjCl78fhifSUyjAbNIksG1UM4vR0aDDKc7A4YukDiNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594134;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/iZfMdnecTH4HKvrCtaSwJGOte7vKL69YGIHXObYEpw=;
-	b=EhZ8DICoR6mgttAgvWPA/NK20YAvV3pUYO84e7ttktRnRHWbL6Xp2U2qPgnjFkGy/j+2
-	 keBLmdW+oUFDnM9g6Fa7OhPaHYs7JXukjhQA7x6e6TjFr4gu3YygFGMr5q5mwAhx6UGx8
-	 qigxFc8nHUpUaQNL0Zxu9I8VNuyUUy89XV7PAMhsGHKkYLT0VBLI7ybwh6rEMF29jz8aE
-	 M6vh9qpmZoIiK0HOB8ZYMK0+redB8rPZGL8YrQDBZccWBlBoE3KreUvo+uOYB4k1h97nv
-	 Rt2pnhjJEwwmLFXxt0igel05Px9Az2Y3TNX9pt0HasRwOuW0tEnbigm8FaooJKz2xqQ==
+	bh=H4fJfXMGJwkqwWzcEP5cMUUcor4tG1k7FzS7Lp75N00=;
+	b=GI3vEexReEXOd/NBbiiZazjq19SgR2a7/g0q//GL676ZGzaQj7wZvxLnKB/S+OMovJiL
+	 KMXhkB7H7ZyK+RXvyjzXi0LOvuBMMclCo1LpuOKzG9DiPEwOGquZ4uloMyAZvzD5epqKN
+	 F4hiMGFKn5y/J/VU0hauyfLI0127TZCn8LiF8uuJODoESAGWv/Vch+e2IUZiyJzdHCz/7
+	 n23pn5PIq2gQj1sdNK2C8AMqARrXeQUmnsOdFKNn6ZbfzkAijUQW3wWSGEaY2x3wfueQn
+	 kSvWTp8e996paPE9Th6pCjbjkh0IMkYVn2sgoUt2AaF8hXBQg7NEOHXtPfeIUJ8+obQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcxyNlf2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BH/JcL8O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA140606A31F;
-	Sun,  6 Dec 2026 21:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A309E606A324;
+	Sun,  6 Dec 2026 21:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcxyNlf2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EA11F0092B;
-	Sun,  6 Dec 2026 21:47:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH/JcL8O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1931F0092B;
+	Sun,  6 Dec 2026 21:55:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593659;
-	bh=/iZfMdnecTH4HKvrCtaSwJGOte7vKL69YGIHXObYEpw=;
+	s=k20260515; t=1796594134;
+	bh=H4fJfXMGJwkqwWzcEP5cMUUcor4tG1k7FzS7Lp75N00=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YcxyNlf2y6cg7Urysr91+vYcBtmIFJnxts7haUI9v9glddSCk7LgRMxKteykJ6YqJ
-	 M2gzR4R4vDwHjQg+oaMi49MbggZo8uqi6DWY2YNroAMjvpCx3EGgnwyJNoNOvv1xuM
-	 DRV+oqdjWlRhtHxNwTdcEH0vLbcFkR7zolvYO9HLTQMuOCM1f5yF8spkfwcbwBpUUP
-	 m0izKk6YMf0/sfU9xqA5Rm8NuFGduhVMnm6Qlzy/J98Rvwdp5eOreNdfVpNmcVxSF/
-	 6b2fOeP7KbBdBOHMbkc29nL/O1YVHvuWDEhrYW+oXgG/szSYRW9vP2sSyHtSrQAuyz
-	 My8NVLN2eEG8w==
-Date: Sun, 6 Dec 2026 21:47:31 +0000
+	b=BH/JcL8OJ+cy8dhhNTZ00VJY7XhC4S64hMZnJe4z6CFxzW/WHOsdHuHO8ZuthKJUD
+	 bfOj73Yg519T4OKjmP/OoAajIRhpvQpW6AMh8FuLHiocPK0aTn7Oqf1cJEUG2LrAeF
+	 ZUTSWfDAjPXi0gQXnFSJhC9OgjuiJZJ4xpUCCiGiLr//VZhiqU9wx5+48eUtJ6Td42
+	 8HadD6YLxxCukN0fUMGyujUuk6tSkUXvt+3tcJF/467UGDr+FNqQHQzlpAXr1zYQVn
+	 xdfergFRvUk7Hq7nHagmqoK3XBYZyVXgv6TWXCCgKZAKcWBI1rUCLMWFvVlZvS5HVH
+	 8JCqePnFMsMVQ==
+Date: Sun, 6 Dec 2026 21:55:27 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Nicolas Ferre
- <nicolas.ferre@microchip.com>, Alexandre Belloni
- <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
- Maxime Ripard <mripard@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
- linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, Joshua Crofts
- <crofts@kernel.org>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v6 0/8] iio: adc: at91_adc: fix NULL trigger dereference
- and convert to devm
-Message-ID: <20261206214731.793486ae@jic23-hlaptop>
-In-Reply-To: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+To: NanamiKite <nanami@yosoro.hk>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Message-ID: <20261206215527.69276a6e@jic23-hlaptop>
+In-Reply-To: <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
+References: <20261204085504.184447-1-nanami@yosoro.hk>
+	<tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -70,24 +66,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 19:30:04 +0200
-Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:
+On Fri,  4 Dec 2026 16:55:03 +0800
+NanamiKite <nanami@yosoro.hk> wrote:
 
-> This series fixes a NULL pointer dereference during trigger teardown in
-> at91_adc and modernizes the driver to use firmware-agnostic property
-> APIs and device-managed (devm) resources.
+> Add DT binding documentation for the QST QMI8658C 6-axis IMU over I2C.
 > 
-> When the "atmel,adc-use-external-triggers" property is omitted from the
-> Device Tree, at91_adc_trigger_init() leaves external trigger slots in
-> st->trig as NULL. Patch 1 provides a minimal fix in at91_adc for easy
-> backporting to stable kernels, while the subsequent patches modernize
-> the driver and convert it to devm_* APIs (removing the manual teardown
-> code and the st->trig array altogether).
+> Signed-off-by: NanamiKite <nanami@yosoro.hk>
 
-FWIW I took a look and had nothing to add to Andy's thorough review.
-So hopefully we should be good to go for v7 with those minor changes.
 
-thanks,
+Just one trivial thing inline.
 
-Jonathan
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ee1adff49..2166f80a0 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23143,6 +23143,12 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc6308.yaml
+>  F:	drivers/iio/magnetometer/qmc6308.c
+>  
+> +QST QMI8658C 6-AXIS IMU DRIVER
+> +M:	NanamiKite <nanami@yosoro.hk>
+> +L:	linux-iio@vger.kernel.org
+
+We have been a bit random about this in the past but no need to have the
+list here. All the tooling should find the top level IIO entry and +CC
+the list anyway.
+
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
+> +
+>  QT1010 MEDIA DRIVER
+>  L:	linux-media@vger.kernel.org
+>  S:	Orphan
 
