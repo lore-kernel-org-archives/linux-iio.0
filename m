@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796560091;
-	b=GDDLMuqcqg8xlxEOKuHuYre+1A0L4pCTIfORJiOJJBjcsPrN/QbjLOXPP3+FDn0rFLaF
-	 anuI2o7bmFboxg5Rh4BgZPmupKrb1CT1752yiS4VAi0rU+XQXOoliZmrOFA1PE2kHYmvx
-	 JzE0vpQfJieCw0uLJdwa2pMyipfvpCzgx5pSBdvOwHrd1k7ecJXyzi17/FgWSSjXQAHK+
-	 SpAYy/Pxgz6WzKb4VevjZ0+vRAOt2k9/bQvXw9RcvJCegNtzpSKsuk3IrOKjJgySelmKW
-	 Lgh+6O5oe0lKs9OKmhM0pzK4nhztLB/R5RvLeyJzLgY84lXRjlprO62gA7EBA5BALBw==
+	t=1796560092;
+	b=ANmPXu6TJzePVGJ38Ri5jm0xYkBvBer66YRWGwAN3ArM3iJ0Q3qhrd+vwSjoqQ7bcwYp
+	 fB9+w1U6RMeONSKkxPIPWY10PNdu2B88qAXZn7HtBPjQchtnouR/BZOdUgLOa9VtX5CEh
+	 TCr+FSoBFl/Sp8L0i+53M+b7kRWJyPTCk+33+YcaSXIo/9PuXmNJBuiToKWe4MQhG3tif
+	 axMzEiSD5Bnrk0dI0A1IMybB96h7ntyf0B19IWsQkqfV5eaAsjcwv19ih/2wIeDUZWvSP
+	 KZlhnVX1xaxEfPjXTiUqMgvFMJmWFpN7BSrs7KoD4JgrLkfmVEFcDlRiax+OMf4jytg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560092;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
-	b=vLeQPmxmTEfK93ZtIUXqYHfiZU35BozJxXrEbN3Egmwp0iPdIcEW1g2oMPkZ7o9c3ZeL
-	 MR7Ku2QtdmqkL3GAk17MDBLVT1VkHFqIqYi04Kgu0rEe3Mop0e7R0e4IqPxkUhU8i9r2x
-	 zps6vFNjy2YU6bGZEq6Q9wdZc4Lox5J9zZBP/TpQ1K/gFs3TABCfCQdir6i7eQy1eJdQ7
-	 6RWi+P0wkCE02ymwSvRBVNNXhMCoJ2nAoS5r4Hv0fixowpwEXrAZKdZrFQZXYBK4JmVar
-	 rBWxN8pzabFph+Xuj027pWnmy9gdjDRWK6JftYkXe16845B/11U0+Fh1fxNWXUuspUg==
+	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
+	b=B6nEOLJrXa9rSbrVDnqnt/w+zf4Ya6JvKaHx4pyuiQA/5qvCVbNrQ/W9mq0CY23mSeEk
+	 Rk4ZNqYavZ9wi97dvfPTE0OEAr4iPikdrxpqVPceAAGT8Q5n+sVy3UzpaeR/SEuT7T2ug
+	 swko3/Mb+kLGKfOBvahibjECS4no6gWxHSdplB+PeBOFqV2k6MG2bTsiUM8AspNmDCwAG
+	 z9gGd1wPTtlLKSFS2VZHSlMuJtSkflQLi9blRbEg2oCk1fnOiKwrRcLWth/AOKvyuwtYP
+	 C4wZQC36/ufZtD9btaYPATu9I1wLGvVEbAv0UmllF/BdHvLuSmouh6gXJ3OBjaf2uKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAYRBYBg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPFsmIQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C63606A31F;
-	Sun,  6 Dec 2026 12:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B09606A688;
+	Sun,  6 Dec 2026 12:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAYRBYBg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPFsmIQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796560091;
-	b=IQh+AnXR9DIuxii1X/IlvovhS68RYoSDC3AtaPEFV9f4RWpYJrNKk3Vyjar3ebw6EqYy
-	 3SMN0PYyJvNmpHUGPtk9dXcduq4TnnAP1LQY5ulcWg6klRmtyHXX4/src/8qvaQKBD+qH
-	 /Zk1GTEWYL9zCw3OryIVZPd1img1mRLsRk45Sec981K2KLkfQhBkS3xwbNIgo1CtOJV/7
-	 iYsfY1Tl4eR1WG6NjE3v6JzsNlmnv6Q1eiZ05DNRIZAdwU63JcJsnXJUJthyqQYA8cZVk
-	 Yi33lt0HGw4rPHYzQRzwTttC9lqp3Ukrbaztxr0Yu8xfrS7QXtFma5O2fHc8CQQcJew==
+	b=N2QTCnbiO9uwBjorZiSaCiRal9feTBZ8HWHmSDj5yLtQq0w6KvESYcdBzGFD3zZwm9me
+	 gQAdlKgEitp//eA0CX0tGvrBPavqIBFnJggqdmDPDXFXsx60KmPPgOSOQCBAbtYO+0yce
+	 wkpqCFTWqpWvjBzigswEilfkRawxJQV6gyYDp3WGkBWQnzQMnxE1QyyWXRqDdjFrDNNxV
+	 8C/AG+IqpCJifcON6FK9ERgpn//qhXfdYp7iog4+1PHK4DViwlNeRdr3FfEyzD2r6R5q+
+	 zgBWha+Z0eSxWqnluHBm76QJHaZ3N67kuWYBS2oQ/UFM3OMWSlYgrPIENjq3etTzH4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796560091;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
-	b=eXNMf6GXDfWZY2T4+UhvdJnkwvwB5qZQ/l02ip8T4BYTD/Yu8Com2itddUrGXWJdgIp5
-	 Ph9rYU8VVjXOmUHjslo6C4/khlMWFhqix7zWnaypQFD8UADo8Ao381xitZkhMqJl5mXwx
-	 Y8rWczCttFwAdE+TqQ3Z1nbv0ThRFBzaoPQ84J9XxLNLdJHXBQQhxpS+aZzuART6HPRmg
-	 86rv4+1nRs8bh/QRT5WojOuKGL1eF6CW2nxB7ZqE3v8HhlDRi635Z9S2E+H0UJfZB7Pci
-	 cElsbqyzyP5q1k44b/6eeRM6e1aXzOnn1jFh3OT8jvPqzl8321bDawgzs7CKEPbU0eA==
+	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
+	b=hNYk2IufffTKvTZLXlMSguO7l/7islJJ4SsdcTuborxmi9Wop+yi3KLFzAOVOWNSSfOv
+	 oiz+VYRbqGgZ8Bhv+LsSRNSN50Mqg4C4OEKIevRhvUWvw7z9HylPKXK3TzKCekF9K/Qhz
+	 +T6stB40zYVGXE1RcabJ5A6/BXtjVrIoZzn5vRzLmNy/5zgX/0iDPUR5LdVBS1nLfGXR2
+	 /nsAFCDEdwpL6yoS9ayTT1Y7kgR8/PQWugunPm1QttrE0rw7uHv3djJHgULFtT6coxAMq
+	 2T8pn0wNYXvGBsaM8djuMO79MBZzhkVxwWP6jc6v9TNtrZhVtv0PK4n1I5zHmBQPJfQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 065471F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 305251F00A10;
 	Sun,  6 Dec 2026 12:28:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796560091;
-	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HAYRBYBgIoFMURYF2dMeJ4E0M8vdlC3Pi0XtfhKvtsvd0JjPTTqo++FEhWgHtdkFR
-	 0vF4TauTpet4rGdm7HF671BYfP6aPZdcjLeGSIk7+wU34Lasf6pqQU+hxFAFTWGIlc
-	 JlALD3VgigBLyg6RUvE7r1WBjiaRAGXJT4AKjnYGMVg6vUWFRtxLQ3DmyAfmyJEiqV
-	 WGsBjoQtZvr0uLiCCxACvnv0e9ZZdz3uknriCC7EhF5LumivaGwqU1h/na3/++8YK6
-	 mT5dwh2ZuquTskg6FhH+vOGLSIZpYloxNvj78yYw3/m5Xws571h3nW4S0SPdzpL5GF
-	 qULF1NJJYeRWQ==
+	b=gRPFsmIQMNpxZUKo2opNEeyLxH58oD2j8XHFDPwBVd45qcr5npymupWEEDwENGZMU
+	 x6bwv0h1JRXehyjgxnwYWtVCM5Sp8JpF+w5rMR8wWqxA/lxl3dDGwhaCAsqSkvaTxB
+	 JKcGNAidEqrm32sbNgV7g3/3euc2Tk+hTqgqFDsIflrFT2qXTsr7f4haW+dqoW/1ZN
+	 RFOWShg7U9rK8th0uhVt3ej7vBj+5CYZ8zHX/6WnBW3gTSAGl1qJoFWtf7SfyKPo0W
+	 BnJBP8wKVU3DfLwTgS16N4pKdStziOteW8uQK9OFXd5zfbm1vLAVMJ0+ekd5Qr0CQn
+	 SPLS35PUIn8hg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8B68C50765;
+	by lkml.kernel.org (Postfix) with ESMTP id B640B50770;
 	Sun,  6 Dec 2026 12:28:10 +0000 (UTC)
 From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 12:28:07 +0000
-Subject: [PATCH v4 1/3] ASoC: codecs: nau8360: set val_bits to the widest
- register size
+Date: Sun, 06 Dec 2026 12:28:08 +0000
+Subject: [PATCH v4 2/3] regmap: mask values to val_bits on write
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-regmap-kunit-val-bits-v4-1-b8b9bac69d9a@gmail.com>
+Message-Id: <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
 References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
 In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
 To: Mark Brown <broonie@kernel.org>, 
@@ -98,11 +97,11 @@ Cc: Andy Shevchenko <andriy.shevchenko@intel.com>,
  linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>, 
  Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796560089; l=1897;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796560089; l=3894;
  i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=JtoiIZBSgQWLgUfHX+0oV8XepiuXh0sLdsFtw7Od4h8=;
- b=kC0x9DL0R5ah8rcrpTTaSdETGnh6YPmZnmhLMy2+/Hr5VUl06NvdmYcXWLmSKP0MJX+P7TdAP
- eYaRbUkY6wqA/1LhJtgdEq1sLQbNVrJpV3HJxGS+uiy6QScImM1oFzt
+ bh=alulXe9pGoj8pBvNSwi5DEnluhVbJwauzkwSbt8AVkw=;
+ b=JDKSpkKvxaRGERM71xFu9xCz27Y6/f2or44A0qYWRUWvbiyPElqaqXrjCODh+wolmPK4wu8zq
+ bcdLEk0DBoNBOCRrpKxDCQfb4s/2Lh/iokuX2q1uDV+KddE7LysQW1A
 X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
  pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
 X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
@@ -113,51 +112,103 @@ Content-Transfer-Encoding: 7bit
 
 From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 
-The regmap is configured with val_bits = 16, but the two DSP registers
-are 32 bits wide: nau8360_reg_write() sends four bytes for them, and the
-DSP messages written with snd_soc_component_write() use all 32 bits.
+regmap_write() takes an unsigned int, also for regmaps with val_bits
+smaller than 32. What happens to the bits above val_bits depends on the
+bus and on the cache type:
 
-This works because the driver provides its own reg_read() and
-reg_write() and regmap passes the value through unmodified. As regmap is
-going to mask values to val_bits, set it to 32, the size of the widest
-register. The size of each access is still selected in the driver's
-reg_read() and reg_write().
+- buses with a raw write() go through the value formatters, which drop
+  the bits that do not fit in the formatted value;
+- buses and users with only reg_write() get the value unmodified. Some
+  of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
+- the cache may store a value that differs from the one written to the
+  device.
 
+For example the adux1020 driver writes ~u16, which is promoted to int,
+to a 16-bit register. This works on I2C adapters and fails with -EINVAL
+on SMBus-only ones.
+
+Mask the value to val_bits in _regmap_write(), before updating the
+cache, so that all buses and cache types behave the same. Do the same
+for the values cached by _regmap_multi_reg_write(), which does not use
+_regmap_write() on devices supporting multi register writes.
+
+val_bits is documented as mandatory, but some users providing their own
+reg_read() and reg_write() leave it at 0, for example because their
+registers have different sizes. Do not mask values for these.
+
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 ---
- sound/soc/codecs/nau8360.c | 3 ++-
- sound/soc/codecs/nau8360.h | 3 +--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ drivers/base/regmap/internal.h |  1 +
+ drivers/base/regmap/regmap.c   | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/sound/soc/codecs/nau8360.c b/sound/soc/codecs/nau8360.c
-index f0942739d7ab..d4cab3c8e29d 100644
---- a/sound/soc/codecs/nau8360.c
-+++ b/sound/soc/codecs/nau8360.c
-@@ -1918,7 +1918,8 @@ static int nau8360_reg_read(void *context, unsigned int reg, unsigned int *value
+diff --git a/drivers/base/regmap/internal.h b/drivers/base/regmap/internal.h
+index ea375cc8ae87..6a7efb10127b 100644
+--- a/drivers/base/regmap/internal.h
++++ b/drivers/base/regmap/internal.h
+@@ -33,6 +33,7 @@ struct regmap_format {
+ 	size_t reg_bytes;
+ 	size_t pad_bytes;
+ 	size_t val_bytes;
++	unsigned int val_mask;
+ 	s8 reg_shift;
+ 	void (*format_write)(struct regmap *map,
+ 			     unsigned int reg, unsigned int val);
+diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+index 46527d9c2827..cf03e70e1308 100644
+--- a/drivers/base/regmap/regmap.c
++++ b/drivers/base/regmap/regmap.c
+@@ -6,6 +6,7 @@
+ //
+ // Author: Mark Brown <broonie@opensource.wolfsonmicro.com>
  
- static const struct regmap_config nau8360_regmap_config = {
- 	.reg_bits = NAU8360_REG_ADDR_LEN,
--	.val_bits = NAU8360_REG_DATA_LEN,
-+	/* Codec registers are 16 bits wide, DSP registers are 32 bits wide */
-+	.val_bits = 32,
++#include <linux/bits.h>
+ #include <linux/device.h>
+ #include <linux/slab.h>
+ #include <linux/export.h>
+@@ -1107,6 +1108,11 @@ struct regmap *__regmap_init(struct device *dev,
+ 	map->format.reg_shift = config->reg_shift;
+ 	map->format.reg_bytes = BITS_TO_BYTES(config->reg_bits);
+ 	map->format.val_bytes = BITS_TO_BYTES(config->val_bits);
++	/* Some users with their own register accessors don't set val_bits */
++	if (config->val_bits)
++		map->format.val_mask = GENMASK(config->val_bits - 1, 0);
++	else
++		map->format.val_mask = UINT_MAX;
+ 	map->format.buf_size = BITS_TO_BYTES(config->reg_bits + config->val_bits + config->pad_bits);
+ 	if (config->reg_stride)
+ 		map->reg_stride = config->reg_stride;
+@@ -2001,6 +2007,9 @@ int _regmap_write(struct regmap *map, unsigned int reg,
+ 	if (!regmap_writeable(map, reg))
+ 		return -EIO;
  
- 	.max_register = NAU8360_REG_MAX,
- 	.readable_reg = nau8360_readable_reg,
-diff --git a/sound/soc/codecs/nau8360.h b/sound/soc/codecs/nau8360.h
-index 71396747c0fa..3d9711804073 100644
---- a/sound/soc/codecs/nau8360.h
-+++ b/sound/soc/codecs/nau8360.h
-@@ -123,9 +123,8 @@
- #define NAU8360_RF002_DSP_COMM			0xf002
- #define NAU8360_REG_MAX				NAU8360_RF002_DSP_COMM
- 
--/* 16-bit control register address, and 16-bits control register data */
-+/* 16-bit control register address */
- #define NAU8360_REG_ADDR_LEN			16
--#define NAU8360_REG_DATA_LEN			16
- 
- /* NAU8360_R03_CLK_CTRL0 (0x03) */
- #define NAU8360_MCLK_DIV_SFT			10
++	/* Make sure that the cache and the device see the same value */
++	val &= map->format.val_mask;
++
+ 	if (!map->cache_bypass && !map->defer_caching) {
+ 		ret = regcache_write(map, reg, val);
+ 		if (ret != 0)
+@@ -2029,6 +2038,9 @@ int _regmap_write(struct regmap *map, unsigned int reg,
+  * @reg: Register to write to
+  * @val: Value to be written
+  *
++ * If the regmap_config sets val_bits, any bits of @val above it will be
++ * ignored.
++ *
+  * A value of zero will be returned on success, a negative errno will
+  * be returned in error cases.
+  */
+@@ -2628,6 +2640,9 @@ static int _regmap_multi_reg_write(struct regmap *map,
+ 		for (i = 0; i < num_regs; i++) {
+ 			unsigned int val = regs[i].def;
+ 			unsigned int reg = regs[i].reg;
++
++			val &= map->format.val_mask;
++
+ 			ret = regcache_write(map, reg, val);
+ 			if (ret) {
+ 				dev_err(map->dev,
 
 -- 
 2.56.0
