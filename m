@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515226;
-	b=O1RE/cudEE/co6PRtIALk3zl3KUOrZX/2A/vnlc/0QkPrlxwdg4MOkF6ylnbrUf5nfIC
-	 ApNoUql/U7Sa7tBhB3JQrEpzewAe89VZXUgdMg0XIw3gluctrt9gQe7hIrx/0juXz+G7M
-	 LdTWZGfY9aclyJR9sP0Q0PUsMKKq06s1MmqJ6MUlXoIThRh2L7M/bYyib0yuSOISgz8gZ
-	 Z1+/fy0evyHbWs9ImsBuMPZXBbR0w1prCgCwCezmWyncpDvHZjEADFTcMzswnBl4k3R1k
-	 aQgB2hLtdNNNMOM0NSqLa05+4cuvBMys5nZHiRg2ZD//SqpK7hPt7gPsA783dvNuvsA==
+	t=1796516067;
+	b=thrr977kxqsD7t1x+iNOwPFZkSVIc35i+P9U/z63LnNz2ENj1yxXPFSJa9xM3sgDUAW6
+	 8faPMfgVHBaVOzxX1hBWLqAbFGaSa7XaeTpgGuwx5KKnoXWwlNscMfQAsgc+pxrNgv830
+	 jf0Gc0cr/8qtzVMypVzZUxsfsTBj45h8LCFSK0tlk80g9AR6O0nSZvqBmB+iNrubFD+LE
+	 j8ElDEqer4XorJKAuHiipnqyPaq41Aw//zZyI33+wuLjoiaIFiZHFUmybq892SVId9dG7
+	 Z+emGJg9RxNQBMILW1VsljsHot3808JW26HT7BCTBkVc/Zhm86vep1elz44fvblqoSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516067;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Q+KnUxcOasPwBpj4dsToFah/qZVZIhJidLlI2IJps3o=;
-	b=yW5kvYOQJc23xX/R6Kh4uHZb0U265oG+9wbVXiJXtLZ3TOEongjMAhq2MHjIVl67pY8L
-	 HhgD6WZKrxpRp6PlFeAHtdV1x45Y9l0ppLL+fLF47HbsVN+j6Yb/3cXfBHZllsnknuUbK
-	 9y20PutS0AJ8fPNbkYeUN4V4cAMLU9QnmmpO4+vtGlquPtxjs/QStw9lhTo+oMjY2RoqI
-	 GpldkBYiWH6BNQ9B1U5iVhAChNrXGyw0vf/xTH2wqCeS936unoHe200aPhhkvHzv1PgMi
-	 zy7NMdJwuA4dNeZVrvDLiPptuKDzscq2uMTrDN15wlxp0rs3RnCkKlw90cW8O/qNVlQ==
+	bh=xNjvrE8UbFbN7KyRJDhnikRl2zSUp4dw0f6d3zBB/0E=;
+	b=f26JvtwP5o209EbEmdYxQwJ7hL2UwO0nXbV9EV6XRtxhYZfiKl5jLRD35dXgaA6CLGph
+	 bk0sosnBbmnPfL2kvp9ylnFWzWqh0s7eK9GeN52MH2BM1DLobwysjIWKX2OFg4deskQ/f
+	 EXVDk0RlfKZi+3MeKRGlL8gTRikA+bbYVfsadJcjlWpVg2EZ81A5UnFB5eG6jSoQHZ+lm
+	 I55BRU/6xtJ9u0cjRPKocA2aHiHz9IxaYCXyra0CM0HQwS/J0pBCHZyiv+c0XLWGnr7O6
+	 rID4/V7TYv0pS/WXVjz4pYEDmvGzEAEMFS/JLQh2ah2sHvopOdKA9pjEZaZOHt1ocKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F7heHgz/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deWHHDjz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3F5606A31F;
-	Sun,  6 Dec 2026 00:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9866F606A31F;
+	Sun,  6 Dec 2026 00:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7heHgz/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9ED1F00A10;
-	Sun,  6 Dec 2026 00:00:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deWHHDjz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F551F0092B;
+	Sun,  6 Dec 2026 00:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796515225;
-	bh=Q+KnUxcOasPwBpj4dsToFah/qZVZIhJidLlI2IJps3o=;
+	s=k20260515; t=1796516067;
+	bh=xNjvrE8UbFbN7KyRJDhnikRl2zSUp4dw0f6d3zBB/0E=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=F7heHgz/jY/Q5I8YQktpPpj9uXD0JOIeWdqB4AwLPwbLIfGTz4ojGdGlWaEzlzAlz
-	 FF/mlf2UtJfwezuTMeUMnJWZ/21SYctpIddAYGRoCg7i99BqnZHBbOGfAPyzdhnKr+
-	 WySpRrFkl3giNFi93gily/RPEUpMoCl0ttHBThJe/EVoz60aCV5uWNUaQ+d/Utp/cD
-	 A5u1V+3qsVeYc0eyKSOukLAVjQ9ELUVzVsspr/d2xKnJwxXmVjG8DAIkdNr2fVB8MB
-	 51VEY4mHwt0/waTMsw6jxhbnlo6QgcvbrUIEESrfP8nklNnRLRJQMW8qwA2Hmt5uI/
-	 YEyq9sU6k9I+A==
-Date: Sun, 6 Dec 2026 00:00:17 +0000
+	b=deWHHDjzAwH/hYtE2ZBwPRLUQcqdQINf5q9uOVpPcLTG5wdAiHBPR+H5x7syGGIiX
+	 BW8lkG9zsGcAELMY33SvzDFh3Z+pwSAdDXM2BBzhZULoGIANBZPJtSDk3XEMy4KUH3
+	 U1heTZao33bm/ogZPMiOpUpg3VWU/z9fMLdnFZn8/gyZfLQFMJKHBnQ17yG1B1TIWi
+	 PJ/iaSou1cSUsrojMNkDVD6JI8l6UohKXZE+cOvVLK1YaWdOlfoTYgqCKL/HMbx4wU
+	 9UV0F1tzVVZ8n5ay0aSd2kPvLvTe4QFbNrGNLaKElyYDZ8YvDWm8CxGWQq6QULNyPo
+	 ZzxzR7UKIs95w==
+Date: Sun, 6 Dec 2026 00:14:22 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Lin Tzu Yang <rongh7426@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: dummy: free the sw device on configfs release
-Message-ID: <20261206000017.4a77de9b@jic23-hlaptop>
-In-Reply-To: <axFQOkZurmA-2USI@ashevche-desk.local>
-References: <20261202101313.944902-1-rongh7426@gmail.com>
-	<axFQOkZurmA-2USI@ashevche-desk.local>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+ dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+ joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
+ u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <20261206001422.1e54c47b@jic23-hlaptop>
+In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
+References: <cover.1796211342.git.akhilesh.patil@linux.dev>
+	<8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,34 +68,96 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 3 Dec 2026 13:19:22 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Wed, 2 Dec 2026 12:25:22 +0000
+Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
 
-> On Wed, Dec 02, 2026 at 06:13:13PM +0800, Lin Tzu Yang wrote:
-> > iio_dummy_probe() allocates the struct iio_sw_device that embeds the
-> > configfs group of a dummy device, but nothing frees it:
-> > iio_dummy_remove() frees the iio_dev only, and iio_dummy_type has no  
-> > ->release(). Every mkdir/rmdir of a directory under  
-> > /sys/kernel/config/iio/devices/dummy/ leaks it.
-> > 
-> > Free it from the ->release() callback of the config_item_type, which
-> > configfs calls when the last reference to the item is dropped, as
-> > commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
-> > configfs release") does for the software triggers.  
+> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> Use serdev interface to communicate with sensor over UART.
+> Implement read co2, get software revision, get instrument number
+> commands.
 > 
-> Sounds correct to me.
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Tested on TI am62x sk board on UART5 with 1200 baud rate.
 > 
+> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+There is one bit off feedback from sashiko.
+https://sashiko.dev/#/patchset/cover.1796211342.git.akhilesh.patil%40linux.dev
 
-We had pretty much the same patch back in September 
-https://sashiko.dev/#/patchset/20260914115404.1691763-1-lgs201920130244%40gmail.com
+I think it is a 'yes but we don't care' case but please take
+a look and confirm if so.
 
-There was minor feedback and a question that should have
-been answered, but never a v2.
+Just a couple of other small things to add to Uwe's comments
 
-Anyhow, this looks good to me. Applied to the testing branch of
-iio.git (so lined up for the next merge window)
-
-Thanks,
+Thanks
 
 Jonathan
+> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+> new file mode 100644
+> index 000000000000..a77dde636ea7
+> --- /dev/null
+> +++ b/drivers/iio/chemical/acd10.c
+
+> +struct acd10_state {
+> +	struct serdev_device *serdev;
+> +
+> +	/* Lock to acquire during CMD/RESP sequence */
+> +	struct mutex lock;
+> +	struct completion buf_ready;
+> +
+> +	/* Single buffer to hold tx and rx data */
+> +	u8 buf[16];
+> +	u8 buf_idx;
+> +	u8 rx_expected_len;
+> +
+> +	u8 sw_rev[16];
+
+Noted below that this is only used in one function, don't
+store it in here. If you need it at all, it is small enough to
+have on the stack.
+
+> +	u8 inst_num[16];
+> +};
+
+> +
+> +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
+> +{
+> +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> +	struct device *dev = &indio_dev->dev;
+> +	int ret;
+> +
+> +	guard(mutex)(&drv_state->lock);
+> +
+> +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
+> +	if (ret)
+> +		return ret;
+> +
+> +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
+> +	drv_state->sw_rev[10] = '\0';
+
+No point in keeping a copy around as only used for this print.
+
+> +
+> +	dev_dbg(dev, "Software revision: %s\n", drv_state->sw_rev);
+
+Can you use
+	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
+to get same result?
+
+> +
+> +	return 0;
+> +}
+
+
+> +
+> +static IIO_DEVICE_ATTR_RO(serialnumber, 0);
+> +
+> +static struct attribute *acd10_attrs[] = {
+> +	&iio_dev_attr_serialnumber.dev_attr.attr,
+> +	NULL,
+
+No trailing comma on a terminating entry like this.
+Nothing can come after it, so let us not make it easy for anyone to
+make a mistake and add something there!
+
+> +};
+
+
