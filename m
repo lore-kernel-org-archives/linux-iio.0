@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516067;
-	b=thrr977kxqsD7t1x+iNOwPFZkSVIc35i+P9U/z63LnNz2ENj1yxXPFSJa9xM3sgDUAW6
-	 8faPMfgVHBaVOzxX1hBWLqAbFGaSa7XaeTpgGuwx5KKnoXWwlNscMfQAsgc+pxrNgv830
-	 jf0Gc0cr/8qtzVMypVzZUxsfsTBj45h8LCFSK0tlk80g9AR6O0nSZvqBmB+iNrubFD+LE
-	 j8ElDEqer4XorJKAuHiipnqyPaq41Aw//zZyI33+wuLjoiaIFiZHFUmybq892SVId9dG7
-	 Z+emGJg9RxNQBMILW1VsljsHot3808JW26HT7BCTBkVc/Zhm86vep1elz44fvblqoSQ==
+	t=1796516476;
+	b=JYM7NW0yN35SUm7tpUe1j0HvWl7Z26RsvC+cWGH19nVnnStX+xXnosX94sveZHKftktA
+	 TYjTPxVmO+NDKBiGSXw+OCQPnUI90JCslLi36fYrzyvTlGJbFvcjdV5ISRXFPrRJi1Wgh
+	 BqMnIB0SdJ/ENysi6mRzWpvni70HbJomD57mqFDPhaUj1kXXgu1QyDqeUOvzVtpm4zGjT
+	 N2aSElYFly1bbmHaXryuL+F6C2tL+IwWMVvppZiqkEyfmvgMxgO0Zit5POSQ8Y8mDWPK4
+	 PMecObTLGas+AG4q8LMsKD1nhUNqdy2lcljHKUV8jeeUO5DgqxxY/WFB1tiJgvxNzsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516476;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xNjvrE8UbFbN7KyRJDhnikRl2zSUp4dw0f6d3zBB/0E=;
-	b=f26JvtwP5o209EbEmdYxQwJ7hL2UwO0nXbV9EV6XRtxhYZfiKl5jLRD35dXgaA6CLGph
-	 bk0sosnBbmnPfL2kvp9ylnFWzWqh0s7eK9GeN52MH2BM1DLobwysjIWKX2OFg4deskQ/f
-	 EXVDk0RlfKZi+3MeKRGlL8gTRikA+bbYVfsadJcjlWpVg2EZ81A5UnFB5eG6jSoQHZ+lm
-	 I55BRU/6xtJ9u0cjRPKocA2aHiHz9IxaYCXyra0CM0HQwS/J0pBCHZyiv+c0XLWGnr7O6
-	 rID4/V7TYv0pS/WXVjz4pYEDmvGzEAEMFS/JLQh2ah2sHvopOdKA9pjEZaZOHt1ocKQ==
+	bh=yqJY8dA8ofqenC8NlJB7iWacYrgPLxzJaXRQRJCXsw0=;
+	b=SQ/cesKQHnnFYOevIWQQ/2PcpGXvzj5tquf4HqsJ1pcPdo6sRoLX+kiDYcUyfqidkziO
+	 Vwjlzwr0auVLXAV6sqyfq7+VyB5xOpeY/+lFbvIZnIIE3aHoCv1zj39Z4ClvBt2ExyA5z
+	 VPDt9FWmfamKEgLX5PX9g0tgOMrBWeW5ak5rm0sChs+2gpMOollp1+sf9DcIdpSQLmVBP
+	 LW3P0nKzarLR9sKgaZXXqVQgZmDxtuGCS2barLwrZnCOQd2lbA0EYEgJgWV4MCYUtIplw
+	 AE9g6wP7nA8LlBw4IiMsPqohAKglOSJQrkRRCZZ8P0iM77ba0g9DuSALYdWxhsXXhcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deWHHDjz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNVuNKlR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9866F606A31F;
-	Sun,  6 Dec 2026 00:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41624606A31F;
+	Sun,  6 Dec 2026 00:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deWHHDjz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F551F0092B;
-	Sun,  6 Dec 2026 00:14:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNVuNKlR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEBD1F0092B;
+	Sun,  6 Dec 2026 00:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796516067;
-	bh=xNjvrE8UbFbN7KyRJDhnikRl2zSUp4dw0f6d3zBB/0E=;
+	s=k20260515; t=1796516475;
+	bh=yqJY8dA8ofqenC8NlJB7iWacYrgPLxzJaXRQRJCXsw0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=deWHHDjzAwH/hYtE2ZBwPRLUQcqdQINf5q9uOVpPcLTG5wdAiHBPR+H5x7syGGIiX
-	 BW8lkG9zsGcAELMY33SvzDFh3Z+pwSAdDXM2BBzhZULoGIANBZPJtSDk3XEMy4KUH3
-	 U1heTZao33bm/ogZPMiOpUpg3VWU/z9fMLdnFZn8/gyZfLQFMJKHBnQ17yG1B1TIWi
-	 PJ/iaSou1cSUsrojMNkDVD6JI8l6UohKXZE+cOvVLK1YaWdOlfoTYgqCKL/HMbx4wU
-	 9UV0F1tzVVZ8n5ay0aSd2kPvLvTe4QFbNrGNLaKElyYDZ8YvDWm8CxGWQq6QULNyPo
-	 ZzxzR7UKIs95w==
-Date: Sun, 6 Dec 2026 00:14:22 +0000
+	b=jNVuNKlRB7/MZ5MJpbKMkx3ljACtlj78lETpc2SgmTPuyvmsJux9e0szTkssj+1Fu
+	 BdI2Uxmi+kJ5KL4iCjxM9kOzg2/zHnhiLQffdxJ3dIDKamiR6i9O2DGbqV3Gsx5uf7
+	 VS7vE6fef1wdiptfWbPj4LvoSEXnAaksQ2sx3LPljihWXIP7womiyBDJApyPHWzKK7
+	 1jSXZw2HeC1Od+P335oavAA/OuMkwlxj7tn5w2+GJN5IDoDbDb9dMJAepgBbaB882O
+	 kfNB+aTc0em4pPsgthMskI30xsFXwbkLSIA706nrhtPLzhe/JIX55ccTKFgEWEotMx
+	 tXVkwfDqtQG+A==
+Date: Sun, 6 Dec 2026 00:21:08 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
- joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
- u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <20261206001422.1e54c47b@jic23-hlaptop>
-In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
-	<8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
+To: Matti Vaittinen <matti.vaittinen@linux.dev>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Matti Vaittinen
+ <matti.vaittinen@fi.rohmeurope.com>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
+Message-ID: <20261206002108.2caa9e4f@jic23-hlaptop>
+In-Reply-To: <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+	<dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,96 +68,79 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 2 Dec 2026 12:25:22 +0000
-Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+On Wed, 2 Dec 2026 15:39:21 +0200
+Matti Vaittinen <matti.vaittinen@linux.dev> wrote:
 
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
+> From: Matti Vaittinen <mazziesaccount@gmail.com>
 > 
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
+> The BD7971x are logically similar to BD7970x. Main difference is the
+> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+> BD7971x use 10-bit DAC word.
 > 
-> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-There is one bit off feedback from sashiko.
-https://sashiko.dev/#/patchset/cover.1796211342.git.akhilesh.patil%40linux.dev
+> The SPI data format differs. The BD7971x requires two least significant
+> bits to be zeroes, and carries the DAC word in following 10 bits. The
+> channel number is in highest 4 bits.
+> 
+> Add support for the BD7971x family of DACs.
+> 
+> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+Trivial stuff only inline.
 
-I think it is a 'yes but we don't care' case but please take
-a look and confirm if so.
-
-Just a couple of other small things to add to Uwe's comments
-
-Thanks
+Thanks,
 
 Jonathan
-> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> new file mode 100644
-> index 000000000000..a77dde636ea7
-> --- /dev/null
-> +++ b/drivers/iio/chemical/acd10.c
 
-> +struct acd10_state {
-> +	struct serdev_device *serdev;
+> ---
+>  drivers/iio/dac/rohm-bd79703.c | 91 ++++++++++++++++++++++++++++++++--
+>  1 file changed, 87 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
+> index b6508e1e1c4f..32f283714852 100644
+> --- a/drivers/iio/dac/rohm-bd79703.c
+> +++ b/drivers/iio/dac/rohm-bd79703.c
+> @@ -17,6 +17,8 @@
+>  #define BD79703_DAC_BITS 8
+>  #define BD79703_REG_OUT_ALL GENMASK(2, 0)
+>  
+> +#define BD7971X_DAC_BITS 10
 > +
-> +	/* Lock to acquire during CMD/RESP sequence */
-> +	struct mutex lock;
-> +	struct completion buf_ready;
-> +
-> +	/* Single buffer to hold tx and rx data */
-> +	u8 buf[16];
-> +	u8 buf_idx;
-> +	u8 rx_expected_len;
-> +
-> +	u8 sw_rev[16];
+>  /*
+>   * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
+>   * channel(s) which are operated on, and also the mode. The mode can be to set
+> @@ -38,11 +40,27 @@ static const struct regmap_config bd79703_regmap_config = {
+>  	.cache_type = REGCACHE_MAPLE,
+>  };
+>  
+> +/* The BD7971X uses 16-bit data transfers. Four high bits define the channel
 
-Noted below that this is only used in one function, don't
-store it in here. If you need it at all, it is small enough to
-have on the stack.
+ /*
+  * The BD...
 
-> +	u8 inst_num[16];
+> + * and following 10 bits define the DAC word. Two last bits must be zero.
+> + *
+> + * Let's try having the 4 channel-bits as an address and following bits as data
+> + */
+>
+
+> +/*
+> + * The BD7971[0,3] have same amount of channels as BD7970[0,3]. Also the SPI
+
+same number of channels
+
+(ever so slightly clearer English).
+
+
+> + * command number for 'set DAC and output fir channel N' is same, although
+> + * bits where the value is placed differ. We can still use the same channel
+> + * config and only provide a different regmap config.
+> + */
+> +static const struct bd7970x_chip_data bd79710_chip_data = {
+> +	.name = "bd79710",
+> +	.regmap_conf = &bd7971x_regmap_config,
+> +	.channels = bd79700_channels,
+> +	.num_channels = ARRAY_SIZE(bd79700_channels),
+> +	.num_vfs_chan = 0,
+> +	.num_bits = BD7971X_DAC_BITS,
+> +	.l_shift = 2,
 > +};
-
-> +
-> +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
-> +{
-> +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> +	struct device *dev = &indio_dev->dev;
-> +	int ret;
-> +
-> +	guard(mutex)(&drv_state->lock);
-> +
-> +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
-> +	if (ret)
-> +		return ret;
-> +
-> +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> +	drv_state->sw_rev[10] = '\0';
-
-No point in keeping a copy around as only used for this print.
-
-> +
-> +	dev_dbg(dev, "Software revision: %s\n", drv_state->sw_rev);
-
-Can you use
-	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
-to get same result?
-
-> +
-> +	return 0;
-> +}
-
-
-> +
-> +static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-> +
-> +static struct attribute *acd10_attrs[] = {
-> +	&iio_dev_attr_serialnumber.dev_attr.attr,
-> +	NULL,
-
-No trailing comma on a terminating entry like this.
-Nothing can come after it, so let us not make it easy for anyone to
-make a mistake and add something there!
-
-> +};
-
 
