@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601345;
-	b=GwtkzahrZh2Kp6MLacEXkPuTOGHlI2wYxHlfVBwlGW+hZlVlC/6zQrui8gEP5mRwSih5
-	 2jSCCad30crjpBs9R2VphC9ObrAermJ//XZDgRPLk6GHIvbGQYVvffti1oAh8ECOVmrEr
-	 kPX5pPY258UGL6tbkFKrRmg2nKnFuBjgPSI1oKBWEP7+Dz5Qrb285JJnhDk39SH1gI1W2
-	 5xSNOtJw4vARf5vw9pfqyiSi+mFNhxj8l4i981T+Ni/W4a7+8EaS5V50Jk2cKVYWbJt4n
-	 Yx6+oSFElfPYZkemLbTIc9Wc7YUjOG45zz79K+tc1mEn+KbGm+I0WaYyr6j5K/1zv+A==
+	t=1796601492;
+	b=ugH9UpxIa5plQ1aoKPPB7Pf4ggrkF44/2UOSacQivw4Fzbes0Hu9jf6PCCk5f1eouHC0
+	 ZySek5ah0u9tq6v+0rPdQ5knuTnggHADRsuLrO12ryq3Nlj6uhAVOssKTvNTW3Rs367zj
+	 7bbTubLBPZZaG3fxfeyroIYa4OOKE0c3K3gBp/8wuS6Qe5PXZdps59OQrWAmCNb334IxS
+	 +IoHu48VGOHNJonFiIAutG7NRJwKpkvgZBLdkYsPfwjE073f/kZY8gAIgimIUEQr6NUI3
+	 Clh7tG/9l2/kFAMX9HvQuc/0sAqrFDQ1ndLtwhZ9UmV3XUkal65qQ+yOc3QOb468bTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601492;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0WLj6aNrb2DR1sXllbDz67K0BX30y0/op/swL0jN7jc=;
-	b=OueZXsufqpxHhKfPaP24KZr8vBilwI04SeZRvF/v7SohY9NFII5went7zYm8qRSfpl0c
-	 r9B82ZnI/RJCxl6HyBAGanN+LzpH28ZGvpZTFaQHyqg71CmpWxjGUB9xGfJnMgE2YMu7r
-	 3WQ3sjBuOkLNAZYyj6NSenSIvzzt7JLQdmG3+sWVPng2t7SvaugUuQfv0hnGk7GGkiJdO
-	 6gDjIvnGlppn+IgssqjLMhAJTB5ggBsXLDeH0uGBkro9hQ1sD1fM+Je1OxYlaDgAq83cH
-	 D3gV0FbYLi1lqUC2s3sVWxpY8vg6T4GQO2K4oqv+unAmJQ5l1gldcuwfzQuOCJrI+ZQ==
+	bh=t4Xep8jqZvWAOnHMM4yYlLxGveICgmVzXiyQr5Z1hhk=;
+	b=AnvfTAEjlhjDK6X2GfvcVun8NjXpeeJrCJn467vH4PjNRcHrxspBIRqj2mHcQUXJTmBy
+	 JKLBXHBcC4Nn3zyjHQvslMo9MP5K8acHv0mZXPw3wxPOjoiDJIBK3u7idD6Wq9/Mu/y3u
+	 K436xDU0kvqJUYh7uunfDvFmJt1cY+6nnI8hv99omLC6JW2NB+X7VzFrZgDqXvQspzuCt
+	 TbrQ2q9axGSSMki8Oo/Lj1KBfS/3u88AaFDfX4SPN9StDbeyQWE9SGWZDYgjxLLN9AGCR
+	 cEGVH7aDC5XawrHdzFdYzkrOpyVXC7WmIGIZ37tocMfKgrdB65UU2UMjuUb4Q47re0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6tcK6TQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQUeNCit;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF77606A31F;
-	Sun,  6 Dec 2026 23:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CD9606A31F;
+	Sun,  6 Dec 2026 23:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6tcK6TQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1FDA1F0092B;
-	Sun,  6 Dec 2026 23:55:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQUeNCit
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430DC1F00A07;
+	Sun,  6 Dec 2026 23:58:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796601344;
-	bh=0WLj6aNrb2DR1sXllbDz67K0BX30y0/op/swL0jN7jc=;
+	s=k20260515; t=1796601492;
+	bh=t4Xep8jqZvWAOnHMM4yYlLxGveICgmVzXiyQr5Z1hhk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J6tcK6TQxd99DFbbmZDU9vomm1n460yw58gH9S17Tloj2o7B0LrAV/XsvSMu2jw0M
-	 qKIHLxk9yhO09m4EdII4rKzCvoDgYrzI1LxpjuT1+uZb4xoh0IUXGTDkmUfvqXQ+vh
-	 NdFP5Ub4rhupVO5eAE3hUL6mOcTQY3dDWSowSa3wZMPnLDt72qzkP79FkZCr3htyxZ
-	 qSLwnAC6lPKWVcF18kRX+HZKLit3yzX80ozMjIPwvp/gMwo4IadXlk3ewmlKOMLCx8
-	 rPqTCggUxHMmaO5WgQ81xG1D5j4bCyypxknED83lfFwx27f4gVN1ENrcinLOiZgxcW
-	 T9O+qsWzdaRrQ==
-Date: Sun, 6 Dec 2026 23:55:40 +0000
+	b=CQUeNCitb5T8Pkaimjfz6gZD15VehDHB4k9SGwS/n2rlGYasswGrFiZEFzsk3wFz+
+	 GEHeo8UUo8VCA1iRMLL7TYwnEClHE+D/Jyw49YYf7rt0zZyGV0UH8kHX9wmBLDRBB4
+	 rclmGli6s/3Id7UJYzMRHqg/5qGd9wT6KY5g1Vqbe9QV93Wq251GWHDSEAJ5TJQ17F
+	 db3YGrHPcR7ZMuGfs1NyM86xNT7+975bphqLESds/3QSF/Wb2Cw/+lBSOTRfiuizgh
+	 bak48rACsAo/WKC48PTV4KFf4qKApY7baj+X1QkqdFqCZOxmqlD+6ulRXIR9tF5aIG
+	 RKHz1YDKst1OQ==
+Date: Sun, 6 Dec 2026 23:58:06 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Punnay Sharma <punnaysharma805@gmail.com>
 Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -49,12 +49,12 @@ Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
  <gregkh@linuxfoundation.org>, linux-iio@vger.kernel.org,
  linux-staging@lists.linux.dev, linux@analog.com, Marcelo Schmitt
  <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v2 2/7] staging: iio: impedance-analyzer: ad5933: reject
- frequency code overflow
-Message-ID: <20261206235540.304fc958@jic23-hlaptop>
-In-Reply-To: <20261205072727.72026-3-punnaysharma805@gmail.com>
+Subject: Re: [PATCH v2 1/7] staging: iio: impedance-analyzer: ad5933: fix
+ swapped real and imag data
+Message-ID: <20261206235806.29ffcc6c@jic23-hlaptop>
+In-Reply-To: <20261205072727.72026-2-punnaysharma805@gmail.com>
 References: <20261205072727.72026-1-punnaysharma805@gmail.com>
-	<20261205072727.72026-3-punnaysharma805@gmail.com>
+	<20261205072727.72026-2-punnaysharma805@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,97 +68,65 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat,  5 Dec 2026 12:57:22 +0530
+On Sat,  5 Dec 2026 12:57:21 +0530
 Punnay Sharma <punnaysharma805@gmail.com> wrote:
 
-> With a 500 kHz external MCLK, writing 30000 to
-> out_altvoltage0_frequency_start succeeds, but the chip starts at about
-> 14375 Hz and the attribute reads back 14374.
-> out_altvoltage0_frequency_increment has the same problem.
+> With only in_voltage_real enabled, every buffer sample is the imag
+> value. With only in_voltage_imag enabled, every sample is the real
+> value. Nothing reports an error.
+> 
+> ad5933_work() picks the register to read with
+> test_bit(1, indio_dev->active_scan_mask). But real is scan index 0 and
+> imag is scan index 1. With only real enabled, bit 1 is clear, so the
+> driver reads AD5933_REG_IMAG_DATA (0x96). With only imag enabled, bit 1
+> is set, so it reads AD5933_REG_REAL_DATA (0x94). With both enabled, the
+> read starts at 0x94 and covers both registers, so that case works.
+> 
+> The driver tested bit 0 until the bitmap conversion in the commit
+> below changed it to bit 1.
+> 
+> Test bit 0 instead.
 
-Starting with an example just hides what is going on.  Just state
-that the written value is masked to lowest 24 bits but that we don't
-check freq 2 ^ 27 / (MCLK / 4) fits.
+Too much info.   Simplify to something like
 
-Otherwise, only the bit about moving code is necessary.
+Fix inverted choice between REAL and IMAG when reading channels.
+REAL has scan index 0, IMAG scan index 1, but code assumes they are
+the other way around.
+
 
 > 
-> The start and increment registers are 24 bits. ad5933_set_freq() turns
-> the frequency into a code, freq * 2^27 / (MCLK / 4), and writes only
-> the low 24 bits, so a bigger code just loses its top bits.
-> ad5933_store_frequency() only checks the fixed 100 kHz limit, and with
-> an MCLK of 3.2 MHz or less 100 kHz already overflows. The datasheet
-> suggests a 500 kHz MCLK for measurements between 100 Hz and 1 kHz.
-> 
-> Move the conversion into ad5933_freq_to_code() and use it in both
-> ad5933_set_freq() and ad5933_store_frequency(), so the check and the
-> value sent to the chip use the same math. Return -EINVAL from
-> ad5933_store_frequency() when the code doesn't fit in 24 bits.
-> 
-> Leave the 10 kHz probe default as it is. It also overflows when MCLK
-> is 320 kHz or less, but failing probe there would break boards that
-> work today.
-
-Can we modify the default in those cases to avoid the overflow?
-
-> 
-> Fixes: f94aa354d676 ("iio: impedance-analyzer: New driver for AD5933/4 Impedance Converter, Network Analyzer")
+> Fixes: 32b5eecab0f2 ("staging:iio: Switch the channel masks to bitmaps so as to allow for more channels.")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 > ---
 > 
 > Notes:
->     v2: use >= BIT_ULL(24). Fix the example frequency in the message (about
->     14375 Hz, not 14374), and say that the 10 kHz probe default also
->     overflows at 320 kHz or less.
+>     v2: no changes.
 >     
->     Tested in a virtme-ng VM with i2c-stub and a fake 500 kHz "mclk" clock.
->     I have no AD5933 hardware, so this does not check the real output
->     frequency.
+>     Tested in a virtme-ng VM with i2c-stub. I have no AD5933 hardware, so
+>     there is no real sweep and no real ADC data here. The stub holds 0x1234
+>     in REAL_DATA and 0x5678 in IMAG_DATA.
 >     
->     Before: a write of 30000 to frequency_start returns 0 and reads back
->     14374. A write of 15625 returns 0 and reads back 0.
+>     Before: with only real enabled, the sample is 0x5678. With only imag
+>     enabled, it is 0x1234.
 >     
->     After: both writes fail with -EINVAL, and the register keeps its old
->     value. 15624 still works and reads back 15623. frequency_increment
->     behaves the same. With the internal clock, 100000 works and 100001
->     fails, before and after.
+>     After: only real gives 0x1234, and only imag gives 0x5678. Both enabled
+>     gives 0x1234 0x5678, before and after.
 > 
->  drivers/staging/iio/impedance-analyzer/ad5933.c | 10 +++++++++-
->  1 file changed, 9 insertions(+), 1 deletion(-)
+>  drivers/staging/iio/impedance-analyzer/ad5933.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 > diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
-> index bd85cb37ca4b..f675b52eecc4 100644
+> index 51d73c5ab9a1..bd85cb37ca4b 100644
 > --- a/drivers/staging/iio/impedance-analyzer/ad5933.c
 > +++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
-> @@ -187,6 +187,11 @@ static int ad5933_wait_busy(struct ad5933_state *st, unsigned char event)
->  	return -EAGAIN;
->  }
->  
-> +static u64 ad5933_freq_to_code(struct ad5933_state *st, unsigned long freq)
-> +{
-> +	return div64_ul(BIT_ULL(27) * freq, st->mclk_hz / 4);
-> +}
-> +
->  static int ad5933_set_freq(struct ad5933_state *st,
->  			   unsigned int reg, unsigned long freq)
->  {
-> @@ -196,7 +201,7 @@ static int ad5933_set_freq(struct ad5933_state *st,
->  		u8 d8[4];
->  	} dat;
->  
-> -	freqreg = div64_ul(BIT_ULL(27) * freq, st->mclk_hz / 4);
-> +	freqreg = ad5933_freq_to_code(st, freq);
->  
->  	switch (reg) {
->  	case AD5933_REG_FREQ_START:
-> @@ -307,6 +312,9 @@ static ssize_t ad5933_store_frequency(struct device *dev,
->  	if (val > AD5933_MAX_OUTPUT_FREQ_Hz)
->  		return -EINVAL;
->  
-> +	if (ad5933_freq_to_code(st, val) >= BIT_ULL(24))
-> +		return -EINVAL;
-> +
->  	if (!iio_device_claim_direct(indio_dev))
->  		return -EBUSY;
->  
+> @@ -624,7 +624,7 @@ static void ad5933_work(struct work_struct *work)
+>  		int scan_count = bitmap_weight(indio_dev->active_scan_mask,
+>  					       iio_get_masklength(indio_dev));
+>  		ret = ad5933_i2c_read(st->client,
+> -				      test_bit(1, indio_dev->active_scan_mask) ?
+> +				      test_bit(0, indio_dev->active_scan_mask) ?
+>  				      AD5933_REG_REAL_DATA : AD5933_REG_IMAG_DATA,
+>  				      scan_count * 2, (u8 *)buf);
+>  		if (ret)
 
