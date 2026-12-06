@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516797;
-	b=Da75KOTGYcFNuuUzCA8c5zIRcseKiGpXIKOQQef/QMGQrdn5nQ317pO3tgVlAEuYCmr6
-	 30AzDII/+hN/kj3VjR+AmPE3+HHf92OzquXLYZRhTplFgTRevFoWGyAXlAnNyQLCXh8ZJ
-	 SI7hlBFnTy4baOVAAEfl2RpLFMLEvvd6zWzwP0f44O72bR+ntkedeA0bduAWASc7Svex8
-	 rY3D+ovSgrgO++8uE/BWcZudbSTCFYWTdNvfPpIg7spi/aqFTzftze/Un0nS+oACeY4sS
-	 Crt7dXUY+D6fHx9T4/BIGha3GcDcgXumtiE+PRsF1yeFxSWBxFVNuA2xB41RW8qWRew==
+	t=1796517098;
+	b=UXHlCxC2UfiKqttdk2npCNCq15yf1ihRYfLCesiDruLI6sKTkZWeekuqRPM9AvPhrJOI
+	 wcQJFEkwupxxeb+UnEuAFTtrIwCCNrf/AIjGKck8XMwbFAhvRfRCF9IssTiJIHZ87rDkM
+	 gZkemtuGc1pjvFArZ5oDbKO9bGUrm+PWWH3iEvagtWMX/IZ7K/H6gg9a8YZeC9Lw+i5aN
+	 tEgif1EGii/OCLMm8XDhEt/bsv5d0Vd7m8MURaMZ9ks4i78IPPSMP4QmFTtrIIX62+whN
+	 zgCKCkFn7rWvkaqRWmx+YTe0+f8j6rqpo1D3NfWNyyiAtcY0ksjp+H5bhf26xauS1Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796517098;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7tKM2gpQ8bqo/qYLZwdbe5zzgxD0hKQb2yv7pgUD9JI=;
-	b=LWgZ0KyJHyM94tO4rf6qDhifUD1HkLHGOloX+I8diCrbnzPkQyKPMTqH/eCt/4mcAibP
-	 02eWp8fDdf049zp4xcxjiA/1gozlkZmk6rMnDdiesFs3aTStka0xzZFOCqT8iLT8zb0ms
-	 mpR66T3aYPYIo/QsgaZu3M5KqwFWdjg3/QnOfrYvuMKLKW/yluJzwvra/q5LGSuF/QWp6
-	 CRtJgSWpBuh+cxJMc14lhKwI2e4htQgngxyIRqwjd6mzqrXeIVS7NgNQQfxIiwr17Ph8w
-	 6j8h7uNqh8hDUye5iHKE96jZeOG+qc4awN+5j8aDRqsoYKfVCEjx6jmWlzu0x1TYpsw==
+	bh=Ic1MTSHOSCPlaxA5KzBMYcHDVo1Rc0rjZR/tA8+ECsw=;
+	b=PxvCBRtdjIdedMidYZilCTr/W2hwczR0pAVKZihO57RttrSnTUuaWtjwX0qomXGJ6BMV
+	 Y/60pZQ/XLvBWXdgl8guoXadwTbHP7GYJ3hHiNwJm8gdVisKqEO+dDq6ExhZ2DIBxHndj
+	 IsCexv/9/+PTlESpaEu57bXzYrjgPqVARsw+dChiseCGenu7X8MTc5sGk/SpAK6hysYHy
+	 zHyxbYwzXFZW4X1bI1JidoNMCmkfis1UAcnsrx9WFBHUbMOOvhQr5e9/PcamDL3YPYPN2
+	 190OF/e14fNrXLL1syMZAaYriup4wDxQZAxNFf/qndAy0oDPfI801DRi2jYpXmTqNSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHN0AvRp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhHDMXX1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1AA606A31F;
-	Sun,  6 Dec 2026 00:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D81606A31F;
+	Sun,  6 Dec 2026 00:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHN0AvRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F5F1F0093B;
-	Sun,  6 Dec 2026 00:26:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhHDMXX1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524CE1F0092B;
+	Sun,  6 Dec 2026 00:31:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796516797;
-	bh=7tKM2gpQ8bqo/qYLZwdbe5zzgxD0hKQb2yv7pgUD9JI=;
+	s=k20260515; t=1796517097;
+	bh=Ic1MTSHOSCPlaxA5KzBMYcHDVo1Rc0rjZR/tA8+ECsw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jHN0AvRpW9toYoCIXwV3iTLGdA7LJeGvmFG10dbKBoq2aqSXZoZ/v/uYpqndjfpdQ
-	 N0D1wKHman8c4z1sf2MbVQywKt0YT2MSr/iEfTPGTliZcqxyiNCsgsaCL0gvAPDJbn
-	 FbegNzOzMZEU7BdYeNEsw/O83pAXn8AvBL/Jk6inhyMJpy203g8FCBo/n+A5XoSqJL
-	 yi6vciE4+YmLjyc3wHmtgx6+NWJtDvRoCgxn6hIZg+tMfDgw9oKvNKJ2cSVPbz/ES3
-	 tygmgxjBL2CgqbkIKpFgTg7b0aV/3GodVQStOasIdLB0DSHpInCEWHnxzpP+EBHpkx
-	 BOrNAGfxRNxuw==
-Date: Sun, 6 Dec 2026 00:26:30 +0000
+	b=FhHDMXX1SEy98C3WWtMAmfPCQ2yzIZJq7wovCCv+KpQpMhba/968h6Qov24qzjxRp
+	 fPvrbYFOYgGzG43gjDwH9GSO55yTFql/X7to975B2TwI9oQ5WC7M0ABqd5gUMvsJkN
+	 9fgwEh+gycwWnqtW3k0y+y972pQin7eR5afC1HXJVy8ZPYsN9B3gLUo7pA3TRfXNMV
+	 Qh/hz90BE/vyvLFErdaLZMJ5Dbx70husJjDFOXFDE/OVbzGZkS95mKQu/TPQbmAeSH
+	 87QqT5NrJD6eUAtlgpGB198hmjQckDAv/CXK9JzQdRkVk6tw2jTh5c9jhwm4Mvt6zg
+	 CjSKTTKm0lEJg==
+Date: Sun, 6 Dec 2026 00:31:34 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
 Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -48,12 +48,12 @@ Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
  <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
  Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
  Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v2 04/11] iio: adc: ad7791: drop platform data support
-Message-ID: <20261206002630.3e111072@jic23-hlaptop>
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-4-0fd64abe73f4@analog.com>
+ Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 11/11] iio: adc: ad7793: add firmware support
+Message-ID: <20261206003134.10525eef@jic23-hlaptop>
+In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
 References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
-	<20261202-iio-adi-legacy-platdata-v2-4-0fd64abe73f4@analog.com>
+	<20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,18 +67,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 02 Dec 2026 17:05:36 +0000
+On Wed, 02 Dec 2026 17:05:43 +0000
 Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-> There are no in-tree users of struct ad7791_platform_data. Without it,
-> the driver already keeps the power-on reset configuration: buffered
-> mode (on parts that have a buffer), bipolar mode and no burnout
-> current.
+> The driver refuses to probe without platform data, which no one can
+> provide anymore. That means the driver can not be used at all on a
+> modern system.
 >=20
-> Drop the platform data header together with the code applying it.
-> As a result, ad7791_setup() can no longer fail, so make it return void.
+> Get the configuration from firmware properties instead, following the
+> binding:
 >=20
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
+>   refin2-supply is present, and the internal 1.17 V reference otherwise.
+>   Parts without an internal reference need refin-supply.
+> - An external clock on the CLK pin is used if given. A 128 kHz clock
+>   is divided by 2 internally.
+> - The input buffer stays enabled (as it is at power-up) unless
+>   adi,low-source-impedance is set, and unipolar coding is used unless
+>   bipolar is set.
+> - The bias voltage generator and the excitation current sources get
+>   their own properties.
+>=20
+> Also add an OF match table.
+>=20
 > Acked-by: Arnd Bergmann <arnd@arndb.de>
 > Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-Applied.
+I had nothing to add to Andy's review.
+
+Probably wait on the DT binding getting reviewed before sending v3.
+Looked fine to me, but I still miss things in those!
+
+Jonathan
