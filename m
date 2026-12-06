@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796560092;
-	b=ANmPXu6TJzePVGJ38Ri5jm0xYkBvBer66YRWGwAN3ArM3iJ0Q3qhrd+vwSjoqQ7bcwYp
-	 fB9+w1U6RMeONSKkxPIPWY10PNdu2B88qAXZn7HtBPjQchtnouR/BZOdUgLOa9VtX5CEh
-	 TCr+FSoBFl/Sp8L0i+53M+b7kRWJyPTCk+33+YcaSXIo/9PuXmNJBuiToKWe4MQhG3tif
-	 axMzEiSD5Bnrk0dI0A1IMybB96h7ntyf0B19IWsQkqfV5eaAsjcwv19ih/2wIeDUZWvSP
-	 KZlhnVX1xaxEfPjXTiUqMgvFMJmWFpN7BSrs7KoD4JgrLkfmVEFcDlRiax+OMf4jytg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560092;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
-	b=B6nEOLJrXa9rSbrVDnqnt/w+zf4Ya6JvKaHx4pyuiQA/5qvCVbNrQ/W9mq0CY23mSeEk
-	 Rk4ZNqYavZ9wi97dvfPTE0OEAr4iPikdrxpqVPceAAGT8Q5n+sVy3UzpaeR/SEuT7T2ug
-	 swko3/Mb+kLGKfOBvahibjECS4no6gWxHSdplB+PeBOFqV2k6MG2bTsiUM8AspNmDCwAG
-	 z9gGd1wPTtlLKSFS2VZHSlMuJtSkflQLi9blRbEg2oCk1fnOiKwrRcLWth/AOKvyuwtYP
-	 C4wZQC36/ufZtD9btaYPATu9I1wLGvVEbAv0UmllF/BdHvLuSmouh6gXJ3OBjaf2uKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPFsmIQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B09606A688;
-	Sun,  6 Dec 2026 12:28:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPFsmIQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796560091;
-	b=N2QTCnbiO9uwBjorZiSaCiRal9feTBZ8HWHmSDj5yLtQq0w6KvESYcdBzGFD3zZwm9me
-	 gQAdlKgEitp//eA0CX0tGvrBPavqIBFnJggqdmDPDXFXsx60KmPPgOSOQCBAbtYO+0yce
-	 wkpqCFTWqpWvjBzigswEilfkRawxJQV6gyYDp3WGkBWQnzQMnxE1QyyWXRqDdjFrDNNxV
-	 8C/AG+IqpCJifcON6FK9ERgpn//qhXfdYp7iog4+1PHK4DViwlNeRdr3FfEyzD2r6R5q+
-	 zgBWha+Z0eSxWqnluHBm76QJHaZ3N67kuWYBS2oQ/UFM3OMWSlYgrPIENjq3etTzH4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796560091;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
-	b=hNYk2IufffTKvTZLXlMSguO7l/7islJJ4SsdcTuborxmi9Wop+yi3KLFzAOVOWNSSfOv
-	 oiz+VYRbqGgZ8Bhv+LsSRNSN50Mqg4C4OEKIevRhvUWvw7z9HylPKXK3TzKCekF9K/Qhz
-	 +T6stB40zYVGXE1RcabJ5A6/BXtjVrIoZzn5vRzLmNy/5zgX/0iDPUR5LdVBS1nLfGXR2
-	 /nsAFCDEdwpL6yoS9ayTT1Y7kgR8/PQWugunPm1QttrE0rw7uHv3djJHgULFtT6coxAMq
-	 2T8pn0wNYXvGBsaM8djuMO79MBZzhkVxwWP6jc6v9TNtrZhVtv0PK4n1I5zHmBQPJfQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796573246;
+	b=mRDExnYEycz35eler/pViBpChU3n0GSeCgcVw0qnm7sWHmM6i1LrJfBlAhCMTH/+vKMI
+	 Vuw/D6YGj6mWFLr28txltYeCapWUgQCzoQZlRG2uCjpOxJ+MjGeeJp9lVz+8n7UTy7M46
+	 jeePKN69ie4u9kreQL3mH5HgTTGuPRBxRWRqkgBHa4n6AjqIdWIppaYaqC3HJeTU1pBtR
+	 R+XGjZoOHMfmszk91n8smSjW2Y+KIRWWifDDF8hVGIK8kKa9vWalRCbyArb6cq3B3xQUU
+	 sfzRL4/e0yI0gagvwlzxSWs/fA2EvagNqXdqqCD9EoI4oiMhPymDFu4t3b0+tneJ/DQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
+	b=0/UJfUWfxJ3d0bKS7qGEdyE8O6c+n+yTh1TQcgzOjPdB+d2S39mm6QyupMZgTa15WdxA
+	 SW1BaCpg2HPJyPeiIrFPCzheMrp+evjX2oT4c2orMjr4kkAvBenFG4o3Jxg/04D8ptcKm
+	 2YG9Aq0TrszAHSFi7EGmZRPyhtvUv7mAmvr94IYMLkA55kOd4ppDel3kfBTLEuUjOA+zH
+	 s8q3ZmnYueLdT9seM39Pqdh6ZymXSnoBLBPAtftxTA/qCvBXBoWaGfsKlIvCpHFD9HYoU
+	 oUi6UUmciReI5Jd6k3EZkii1JdA0xFxXqU3UdJJdJ4XGgQc/O9Oa16ufMIKUoAjLo+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6oUDHd+;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 305251F00A10;
-	Sun,  6 Dec 2026 12:28:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796560091;
-	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gRPFsmIQMNpxZUKo2opNEeyLxH58oD2j8XHFDPwBVd45qcr5npymupWEEDwENGZMU
-	 x6bwv0h1JRXehyjgxnwYWtVCM5Sp8JpF+w5rMR8wWqxA/lxl3dDGwhaCAsqSkvaTxB
-	 JKcGNAidEqrm32sbNgV7g3/3euc2Tk+hTqgqFDsIflrFT2qXTsr7f4haW+dqoW/1ZN
-	 RFOWShg7U9rK8th0uhVt3ej7vBj+5CYZ8zHX/6WnBW3gTSAGl1qJoFWtf7SfyKPo0W
-	 BnJBP8wKVU3DfLwTgS16N4pKdStziOteW8uQK9OFXd5zfbm1vLAVMJ0+ekd5Qr0CQn
-	 SPLS35PUIn8hg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B640B50770;
-	Sun,  6 Dec 2026 12:28:10 +0000 (UTC)
-From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 12:28:08 +0000
-Subject: [PATCH v4 2/3] regmap: mask values to val_bits on write
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34279606A31F
+	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 16:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34279606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6oUDHd+
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387609bc451so1199559eec.1
+        for <linux-iio@vger.kernel.org>; Sun, 06 Dec 2026 08:07:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796573245; x=1797178045; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
+        b=S6oUDHd+HxTS+Uv/wCkrHDq+Smtb4q4Yo5JmoopQozuV9TFE/PQcvbGMFbTRA/Qs+m
+         O1U4zLjy30P7mW1ndS2xUFFQF4f/r+CZc37jIaahVprViaQmiYfvtWdcR0g5uA2np+f6
+         p5Jrm21DaK8mw6wi90VP/12tcNQfoccis0VvBR4LY0qOkeVoJ9kPCNcqaWnOVoOEpZ+F
+         3Rue+xLv7FembKAH5xCqv6c3FkeWIRVTQwLtSu7ys9pFLnTZP3+JEC6UxJbayGzL98IU
+         TLO+PqRzWYyKdTFKHb9HDevMYA1Hf0AInGFc4JgLQGqhU3dVNXVU5C8qm/Q1BYpoCgL9
+         4UVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796573245; x=1797178045;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oWeHAQs+2LYsmRYgbGKlwWMYIV0u1bSAc/gHF1QWBH4=;
+        b=bvJdFeHioZFA4Xbm6Ruqts6KaO78xYSVqVLEV2Uumctd6UM4lr9r0GBSOPX2RXXVZ2
+         7OtwpYjJgmi/CCLNNJjmOnUpnJJgFvCXSSMq4T5HPZjl0XTIqrZT4qPx1mT13B7ZWdk+
+         q75pa3l0kSdZymgw9DngirPgKSG2vdIJE5VJNJl7b9vcYrdWX0zAoTpAYq1g/tQDSmRk
+         XS3eMMthT14bGvbofXGUu/69YzxImtdfdNulWqSa7l63vTAS9mo0UD7px/A3vujAPNXP
+         cFqD+PwYXGE2vMM6xj7UgY97e0yt8+a27aGjE5Fo6kdgnT6Z8+jyTo5TETwSgeUMbZ2p
+         VkPA==
+X-Forwarded-Encrypted: i=1; AL+hErFtuQnV5wHnA8hJtOx+HAh4r7DKyAFAQKtJjw0to6viFCmI67HzDDMJHAmX1NLjadbY8Gv2koNRuk8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UexxOY8oIdWvDbZ3F9511iq5pKzd6cVT5a8y+N90W7Zzrp/0k
+	zaDB3CPh63L6ImyDy9raHz0ir1eNIwY39m+twpl5uyWZjGJmPaTycwG2
+X-Gm-Gg: AZFdTZeqvG2ALd8dFWkN96Rj3LO2daJcDvUKYEJ/W0LVczsGvH/+Ufm7A6GTvqbW1/i
+	NW8+GUwkXN/RCJl/+sKbAgu2FOryHIxYpoXhph0+js5toR73gAtlaLxq9p7evqVukUptD0hX9b8
+	6SYnI7u5F+E/AGlU7wcB/XzyI+rksGHHwyG2tOQJW2BjTTSF5zBwCAUfG0opmVTFErLQ6wYqwBd
+	KgZa+TlJkOHP01gc1KiJ7Z3zkGT/z1oz3U4YpCEgplz3ap8N+d5JC5lM+74Y3oLbE7F4WGvw8Xi
+	IvKA8k/A3GKvqfiEAF+6zqzkIBP4srsp5GL6A07z2GyohxtsDepd2eHgs6OELRbNg76XMjcnku4
+	BgRukKOXtCH7aikwZPAhdbaFswZDw02Xfc917+2bKWbI5aeuO2ekuMVX7kw1J6VNU1OIYhU1nv2
+	yFHK4n02ZVjy4ijuQMf2N4WJPmPgOJw/JbAKQTlBuVNsydhYqoJpY39rWH90EsBWjlXOcM4I180
+	Y/m0VnOZ7hvbGcbOpBSvyVo/fBKQDhdWJRoGXMuCqRNHccPk3LvRr9J3Mp7UB1c7MgVeqvh6l+W
+	IFUFUfM6vWprk0fNtH6ZFmts58QlSgv3b9BBDxA3S7V0hdIvQVBxG9/qnq5xeLOGMwH10o175vX
+	Xejpzs4gaUFWhoctlMR7G29WabsWIMDEa1uCwmO3wlR6fWWs2/wT3V2RQXEOJTacEyC4vZWE7f3
+	BHNt8lKdZXQ7TVT/V4I8CMEmDFHUNR0guL71NOJ8O0RQ==
+X-Received: by 2002:a05:7022:1718:b0:1b5:b7c8:2607 with SMTP id a92af1059eb24-1b5d70fe51dmr7986377c88.15.1796573245012;
+        Sun, 06 Dec 2026 08:07:25 -0800 (PST)
+Received: from kapoor.iiserb.ac.in ([203.18.51.239])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm30491798c88.8.2026.12.06.08.07.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:07:24 -0800 (PST)
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] iio: proximity: sx93xx: reject fractional event values
+Date: Sun,  6 Dec 2026 21:37:15 +0530
+Message-ID: <20261206160718.219937-1-kapoorarnav43@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,135 +102,39 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
-References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
-In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
-To: Mark Brown <broonie@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>, 
- Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796560089; l=3894;
- i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=alulXe9pGoj8pBvNSwi5DEnluhVbJwauzkwSbt8AVkw=;
- b=JDKSpkKvxaRGERM71xFu9xCz27Y6/f2or44A0qYWRUWvbiyPElqaqXrjCODh+wolmPK4wu8zq
- bcdLEk0DBoNBOCRrpKxDCQfb4s/2Lh/iokuX2q1uDV+KddE7LysQW1A
-X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
- pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
-X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
- with auth_id=1160
-X-Original-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Reply-To: raffaele.tranfaglia@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
+event values (threshold, period, hysteresis) are integers and read back
+as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
+is stored as 1 and -0.999999 is accepted as 0. Each patch returns
+-ERANGE for a non-zero val2, once at the top of the callback, so it
+covers every event value and not only the hysteresis.
 
-regmap_write() takes an unsigned int, also for regmaps with val_bits
-smaller than 32. What happens to the bits above val_bits depends on the
-bus and on the cache type:
+This is the follow-up Jonathan suggested on v3 of the gain/threshold
+series:
+https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
 
-- buses with a raw write() go through the value formatters, which drop
-  the bits that do not fit in the formatted value;
-- buses and users with only reg_write() get the value unmodified. Some
-  of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
-- the cache may store a value that differs from the one written to the
-  device.
+Changes in v2:
+- Return -ERANGE instead of -EINVAL, and test val2 != 0 (Andy)
+- Rebase on the current iio testing branch
+- Link to v1: https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/
 
-For example the adux1020 driver writes ~u16, which is promoted to int,
-to a 16-bit register. This works on I2C adapters and fails with -EINVAL
-on SMBus-only ones.
+Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
+don't have SX93xx hardware.
 
-Mask the value to val_bits in _regmap_write(), before updating the
-cache, so that all buses and cache types behave the same. Do the same
-for the values cached by _regmap_multi_reg_write(), which does not use
-_regmap_write() on devices supporting multi register writes.
+Arnav Kapoor (3):
+  iio: proximity: sx9310: reject fractional event values
+  iio: proximity: sx9324: reject fractional event values
+  iio: proximity: sx9360: reject fractional event values
 
-val_bits is documented as mandatory, but some users providing their own
-reg_read() and reg_write() leave it at 0, for example because their
-registers have different sizes. Do not mask values for these.
+ drivers/iio/proximity/sx9310.c | 4 ++++
+ drivers/iio/proximity/sx9324.c | 4 ++++
+ drivers/iio/proximity/sx9360.c | 4 ++++
+ 3 files changed, 12 insertions(+)
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
----
- drivers/base/regmap/internal.h |  1 +
- drivers/base/regmap/regmap.c   | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
 
-diff --git a/drivers/base/regmap/internal.h b/drivers/base/regmap/internal.h
-index ea375cc8ae87..6a7efb10127b 100644
---- a/drivers/base/regmap/internal.h
-+++ b/drivers/base/regmap/internal.h
-@@ -33,6 +33,7 @@ struct regmap_format {
- 	size_t reg_bytes;
- 	size_t pad_bytes;
- 	size_t val_bytes;
-+	unsigned int val_mask;
- 	s8 reg_shift;
- 	void (*format_write)(struct regmap *map,
- 			     unsigned int reg, unsigned int val);
-diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
-index 46527d9c2827..cf03e70e1308 100644
---- a/drivers/base/regmap/regmap.c
-+++ b/drivers/base/regmap/regmap.c
-@@ -6,6 +6,7 @@
- //
- // Author: Mark Brown <broonie@opensource.wolfsonmicro.com>
- 
-+#include <linux/bits.h>
- #include <linux/device.h>
- #include <linux/slab.h>
- #include <linux/export.h>
-@@ -1107,6 +1108,11 @@ struct regmap *__regmap_init(struct device *dev,
- 	map->format.reg_shift = config->reg_shift;
- 	map->format.reg_bytes = BITS_TO_BYTES(config->reg_bits);
- 	map->format.val_bytes = BITS_TO_BYTES(config->val_bits);
-+	/* Some users with their own register accessors don't set val_bits */
-+	if (config->val_bits)
-+		map->format.val_mask = GENMASK(config->val_bits - 1, 0);
-+	else
-+		map->format.val_mask = UINT_MAX;
- 	map->format.buf_size = BITS_TO_BYTES(config->reg_bits + config->val_bits + config->pad_bits);
- 	if (config->reg_stride)
- 		map->reg_stride = config->reg_stride;
-@@ -2001,6 +2007,9 @@ int _regmap_write(struct regmap *map, unsigned int reg,
- 	if (!regmap_writeable(map, reg))
- 		return -EIO;
- 
-+	/* Make sure that the cache and the device see the same value */
-+	val &= map->format.val_mask;
-+
- 	if (!map->cache_bypass && !map->defer_caching) {
- 		ret = regcache_write(map, reg, val);
- 		if (ret != 0)
-@@ -2029,6 +2038,9 @@ int _regmap_write(struct regmap *map, unsigned int reg,
-  * @reg: Register to write to
-  * @val: Value to be written
-  *
-+ * If the regmap_config sets val_bits, any bits of @val above it will be
-+ * ignored.
-+ *
-  * A value of zero will be returned on success, a negative errno will
-  * be returned in error cases.
-  */
-@@ -2628,6 +2640,9 @@ static int _regmap_multi_reg_write(struct regmap *map,
- 		for (i = 0; i < num_regs; i++) {
- 			unsigned int val = regs[i].def;
- 			unsigned int reg = regs[i].reg;
-+
-+			val &= map->format.val_mask;
-+
- 			ret = regcache_write(map, reg, val);
- 			if (ret) {
- 				dev_err(map->dev,
-
+base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
 -- 
-2.56.0
-
+2.53.0
 
