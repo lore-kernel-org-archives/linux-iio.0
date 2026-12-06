@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796518057;
-	b=CmuW+KEBtcYP6+uyORLwXWC60y+gRHhWai7YDYm7GWJY5TMcE34+ZP0QUN+1LQh1qcMC
-	 cspc0229XZxZ9u2kCR8QA9dO23E9qlgIQCwLIjE3RvgJ27XKn2jGkn9izlbLWvuLW//F9
-	 BmJ6n1SuQmWc+V1DrYiGilOE0NGPaKtpJb8pDC2pOB89onxb+QZ207YpKdnh5NfEcpuV/
-	 U5ZqzEqjKvkic8zJVnd2ZXrx0ZpH+eMVDEYUL3StVc0u3wzwr+EZWc3ia7joM/XuBAHY5
-	 dXkb7fmKuHnKkTewc6eXCKTTI+Ifo7oqrVGPc0pnSVntYft2fh4q4vqLKuw6MCxgYsg==
+	t=1796518511;
+	b=QYEa5ji1hCzCDr9d+fC6nfIpsus9Z3N+TGAFtx7BTQw/FSQIWanOVjmp+Aghuq64SoT7
+	 NdwF2wBtUovmWZAOsxW61KsBPpCDsuHYEusbRL8jVgieaRlNkF1f0CDLliDG0iNUOIZDc
+	 sXcJ2ZdbjEd+acnROgpQy6ISZD95774NV2oi6ljdDBT6Bd7FDHnt6lJFZBIeOZbFcdmnl
+	 KC0JjYuetOnwjOp/c51r3n6pHZJFvhJD1GTTqMx2TmcPtFIYtyO+DZZgNSgbJNX47VaLR
+	 IfnlMMtKSj+c04FbRc0GY11oG6sY2uGVxCvp7g57+VX1k2DtNdH5yEYB28oDTLnHdjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796518511;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ObYky8AqG0FPcV3Kgf3PvgxkeWSxPrEtnKS8MCvhQ7c=;
-	b=xa0ipxB1Us8qZvLWYE0j73xuJPd8TqUpns6mlkn215wAMjx7jJQ0OHmuv8EkwYps0V7W
-	 gfoguKfqjTkr02u+xiKyUvDnHDi4d7SIDx1mO6EiBFhDhS2iJJ0EQ45mk4C+yq63IBRD9
-	 LMKaABTqyHcKrNcHidHK3r5qU6/0BreOVNslUyPWtt1CWOrjJ4XCyBqjAuz2LnH205zxG
-	 vEWsoiPmt1DzAigVaC7S25aZHUQfDjYyB60Kk71YDsQ7RP7AXFCQeOUwgS7ahwbwkjXQx
-	 P5fRSouHt6RX6xrsx84xbdrWw9TH2sXMTyd/oVvHHJBEF1QKMjZvWTug5+NHYZJnDVQ==
+	bh=DqznTVcRTBuF7UZFkT356xSixdNVurHIpObSZiNMoVc=;
+	b=NaCCIdScX8EYB4PUjIZJA9ZoKk6XyIUOAbJu7MN+4u+Fgb5CtGk5OE2kl3+0t4hPsQlG
+	 E862Cu6I2zG4U0+W/y+eaA3sfJIcpI6KWIWriLDtoTaQNi1LiHHSagA75bXHMWcsRZ9lu
+	 Dj6F1IcRTKAAu6mAAIhc4IMCYTPyejKEReVrOGWCxLXhggoJ1aAFjCeoBHu63zHaIH3CN
+	 VhEC2Pq7gprmoXbXOc8XuNVhpRoBNQZ0NLds0LheAIx10kYloX8Qm1k+TY9sHrO6v6Bhd
+	 hCVCnRPhlMiZbLJ2AICd2N7P58KK4EcMEy8Hizi3nxIJ3FwQOSMXl+I7cDhVSh+387w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6U7U5gu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvK6gGHL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E32C606A31F
-	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 00:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3368E606A31F
+	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 00:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6U7U5gu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431E21F0092B;
-	Sun,  6 Dec 2026 00:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvK6gGHL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776531F0092B;
+	Sun,  6 Dec 2026 00:55:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796518057;
-	bh=ObYky8AqG0FPcV3Kgf3PvgxkeWSxPrEtnKS8MCvhQ7c=;
+	s=k20260515; t=1796518511;
+	bh=DqznTVcRTBuF7UZFkT356xSixdNVurHIpObSZiNMoVc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=R6U7U5guPeSCRQ8kIIJQ1+Uk8aBjdebHWrAxObYmd1jyWPJ3DLZFa7wObdu435ETi
-	 oSO6woKvvwRtvVeouypuFmqVz2ULSrhECBp6yfwnLWkx5dWdI1xuu6XRGWbfpzQWD+
-	 npKKz8J4c77YZGB9OpCtPmyPmvdUyzNWYI8W+mahrlplbnWcAJljLvtDJaIysiaJig
-	 ehrK6EOSlsNi4wri+JoEQwzJrny382feXvX0eTtNVvNcQ9a2BTotfHrEKhvqUam6aL
-	 OI47ReQs8m6TajNC2bBqxhuHZM8pz2vUTDnzR8KFp+4mW8DUi7wKWIVcaAQmGbzb3E
-	 /YQawtK/YyJxQ==
-Date: Sun, 6 Dec 2026 00:47:32 +0000
+	b=lvK6gGHL5pJdFvuD4k6ZXN9yrz/B70iQh2IwcuSJJvR7EgyymwWA6ZjPDrzn0TEl3
+	 o7d5OcsHso3dtJTKKr5OytVmH+vNzcLy1eTNmX1kyjTPZsuIn1jYAjRotBmyLBHTx+
+	 m1ZUwFYu2ilqkCuaIe+EpRzjK1NYFlXIb6vFN2DeBtAy0sCtgkZvQttom2RN/Vb63D
+	 YI1eDTKmiw2oMesEr4i5wqFXe1SukbBqHGhwu/vSqhczZ2sSSDqO8sNGBqAygcN5uB
+	 nEZwvBNv9zFZVtELknwJch3biD7Qf5blF2bPPg6c0yjqDXNWgOoOOs3Q4Nym+RaoYb
+	 hNO3bKv7FnQCA==
+Date: Sun, 6 Dec 2026 00:55:05 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jakkapong Saksrisuwan <me@jakkapong.dev>, linux-iio@vger.kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- kapoorarnav43@gmail.com, gizero@gmail.com
-Subject: Re: [PATCH v2] iio: adc: mcp320x: Fix scale of the MCP3301
-Message-ID: <20261206004732.0bda4195@jic23-hlaptop>
-In-Reply-To: <axLvoWy4n5aaaZZR@ashevche-desk.local>
-References: <20261204014023.19018-1-me@jakkapong.dev>
-	<axLvoWy4n5aaaZZR@ashevche-desk.local>
+To: Jochen Henneberg <jh@henneberg-systemdesign.com>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Maoyi
+ Xie <maoyixie.tju@gmail.com>, Andrea Merello <andrea.merello@iit.it>,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2] iio: imu: bno055: Fix reset pin operation
+Message-ID: <20261206005505.7dd3ee3c@jic23-hlaptop>
+In-Reply-To: <87se0ds4g1.fsf@henneberg-systemdesign.com>
+References: <20261204084844.141321-1-jh@henneberg-systemdesign.com>
+	<20261204092525.690676-1-kapoorarnav43@gmail.com>
+	<87se0ds4g1.fsf@henneberg-systemdesign.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,24 +67,80 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 4 Dec 2026 18:51:45 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Fri, 04 Dec 2026 11:52:46 +0100
+Jochen Henneberg <jh@henneberg-systemdesign.com> wrote:
 
-> On Fri, Dec 04, 2026 at 08:40:23AM +0700, Jakkapong Saksrisuwan wrote:
-> > mcp320x_read_raw() reports the scale as Vref / 2^resolution: it returns
-> > Vref in mV and chip_info->resolution as an IIO_VAL_FRACTIONAL_LOG2 pair,
-> > and the IIO core shifts right by the resolution.
-> > 
-> > The sign bit of the MCP3301 should not be counted toward resolution, so
-> > set it to 12.  
+> Thanks for the quick feedback,
 > 
-> Looks perfect now, thanks!
+> > On Fri, Dec 04, 2026 at 09:48:43AM +0100, Jochen Henneberg wrote:  
+> >> The reset input is low-active and this is how the dt bindings example
+> >> configures it. However, the driver code treats it as high-active
+> >> because the gpio functions set the logical state not the physical
+> >> state.
+> >>
+> >> Instead of using the gpio the driver now probes for a reset
+> >> controller.  
+> >
+> > Thanks for the respin. The logic looks right to me now: reset-gpio
+> > requests the line asserted, probe deasserts it after 5-10 ms, and
+> > bno055_system_reset() asserts then deasserts. It applies to
+> > iio/testing, and checkpatch --strict and a W=1 build are clean.
+> >
+> > Some comments:
+> >
+> > - The DT still describes the line as reset-gpios, so it now only works
+> >   when CONFIG_RESET_GPIO is enabled (see my reply to your question on
+> >   v1). Please say that in the commit message. It would also help to
+> >   say why the driver switches to the reset API (Andy's request) rather
+> >   than only flipping the values.  
 > 
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> 
-Applied to the testing branch of iio.git, so lined up for next merge window.
+> Would it make sense to also leave a note in the bindings description
+> that the gpio is used by a reset controller? Because then it's obvious
+> that a reference to a reset controller would also work. Or maybe add
+> such an example to the bindings?
 
-thanks,
+I think this one is common enough that we typically don't call it out.
 
-Jonathan
+> 
+> >
+> > - Fixes: and stable. The reset-gpio driver only exists since v6.9
+> >   (cee544a40e44), but the bno055 driver is in v6.1. If this goes to
+> >   6.1 or 6.6 stable as is, the reset is silently lost there. One option
+> >   is a 2-patch series: your v1 polarity fix with the Fixes: tag first,
+> >   then the conversion to the reset API without it. Jonathan may prefer
+> >   something else, though.  
+> 
+> Will wait for further feedback then.
+
+What normally happens in cases like this is we add a comment to the
+Cc: stable@vger.kernel.org # Requires different solution before 6.9
+
+General rule is don't bother expending too much effort to make a fix
+easy to backport if it has impact on how we fix it today.  Just do
+a separate patch to backport if we need it.  If you don't care, not
+your problem to do that though!
+
+> 
+> >  
+> >> +#include <linux/reset.h>
+> >>  #include <linux/module.h>  
+> >
+> > Please keep the includes sorted: this goes after linux/regmap.h.
+> >  
+> >> +	else if (!priv->reset)
+> >> + dev_info(dev, "No reset controller, fallback to reset
+> >> register\n");
+> >> +	else
+> >> +		dev_info(dev, "Using reset controller\n");  
+> >
+> > I'd drop these two messages (or make them dev_dbg()). The driver
+> > already warns when there is no usable reset method at all, and
+> > otherwise a successful probe shouldn't need to print anything.  
+> 
+> I prepared the requested changes for the next version. I dropped the
+> messages, I wanted to remove them anyway, just used them to get an
+> explicit feedback during testing.
+> 
+> Regards
+> -Jochen
 
