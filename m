@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599361;
-	b=C3ezhEtmMuXReSBDKm33jYQF334je7U2s6e4mzDgagF9YanDXLFy4by3G1Y0AgNtgH+K
-	 E5Wk08k39UcJP1NDKplEUajh6vQM/eG8DNWVUOsxn8DDsedkzLHlw7VkaNtXl6JURGqc9
-	 pmnvDBJHs3pPxZNaMoCctnYxoAAIVw9DeTrfd7yJAFhzFdk+2eqoqBRREiFZbe/DIDteA
-	 W2Jzn0pDKv3/yx7Bg+MPnKlGOA+7WTuB0xN0msHEPA+mDHtGKqK7ZSzo1RPc8Pf7U20O4
-	 rvV1CKnmqY3MjUPRGaE6PUnxn/Kb0t5w5QYsGDHSSgc+hLhjShkHezM31Uhk7bgS5GQ==
+	t=1796599422;
+	b=oQgra1+iWuHQi0C4cGQPgtz7Bz6BzaSrdMuV7uTfmmIZLWGoe/36n8a/5uCZSfSbCKLO
+	 XuyUakpUhHUh1V0mf/OvED7aRxg17HFKRMDUOcOgzGA+pPTJopoox32qlbJJXciCqC07D
+	 SGfVZZ1iSCzG55VGJAsRIOBpqa0eJA4AiihnyR0jOhjA5w8KbD1ghY9TTvWkt2pHOEwow
+	 4G93nYtxWOuBY+NsrYV28FqXxLj/7mGWSUssMk65DzQyG+3PIPzOANKu03cReso/6hRKg
+	 uSvKzNxuWxB+SzVsUFBxAxBvPJfLx7wmm+qA/aOG1ajkjhPQvOgBrgWO7fNoIrhQIvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599422;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NaP2qkMKbe96b0qeIAWyTsL0lulvAGXr5/s4r3aGWgY=;
-	b=CMDXdCFS0CD9vzLaxWR3kQc4xGEPMg4iTYLvPA5qXypNtuIPr+Lhel1QIic2WXP30i1a
-	 sR5DEHDLF0NWdMSkweAV4dSDjQwrhPKEkaXnHiC6g/P6zgWlfz45vxy9XKxP9twjVo4jU
-	 ffk40LPSTDqbw7fbGT6G0jE+l9DQQsneeOyXY+/ceOYLmGqa4E/8vmWvUmYPUfH+ambLI
-	 onehorkLtz9f+BkRaNAXO2VtHVf+xaxiF6HIp9Mh6ewHeUBtbGmVweyZ43+1a5+8KQc3R
-	 0/jkK2puVWLADgOZTtND4V4eIh/r1ULN89sR050w622Yy+zZ+NfF+EXlbaK85kkr03g==
+	bh=htav3j5B95TJTSY65Ssm9PmuEpjFsrpDm4x9aWWek+Q=;
+	b=NdLUsMR+DHpKjl2AdNXNTQJgbIOJerk667onTxAYFY5nFzNnan2lzq2vYggu8GPvVoND
+	 P/2VuVlN+xfBO9IP7Lrm2b1lxFt2H6D/KQUrwR8k5oLOPJ5QhYQS6jM6TEkrGYuIjklEw
+	 yF7Qa4tRPBIqEr7nAL8x5AaHw2i1cm8yoar53fy9+Wv2NFIf7WxNn/2xqHbcxIf8VK7mr
+	 tdqCNHN6euEDuhoaIXVEIwoERVkK6H3VO9Hw525dr1A3TT3wv6QG0H9Wk5cZy8St0JFtv
+	 wJeMvDRRkBQWU6CVbQ9JMsMXweacIEPxkjKeSIKDePR3dLT2HnR8iSjkrT0Q2iV6HTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXdolqC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpyglbgV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457AB606A31F;
-	Sun,  6 Dec 2026 23:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62576606A31F
+	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 23:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXdolqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008A11F00A07;
-	Sun,  6 Dec 2026 23:22:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpyglbgV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413E21F0092B;
+	Sun,  6 Dec 2026 23:23:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599360;
-	bh=NaP2qkMKbe96b0qeIAWyTsL0lulvAGXr5/s4r3aGWgY=;
+	s=k20260515; t=1796599422;
+	bh=htav3j5B95TJTSY65Ssm9PmuEpjFsrpDm4x9aWWek+Q=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jcXdolqCYbY4uxFZffcGll6uKePkNPoSq+Non9/ib5UwCkOjjTD6UqE6nl6RfBhA3
-	 e8jZBOI8NiLf/Y0fZUlklR0ocAtzNqi+nLHjBocQb3NowILfo0XjLNQPp2X8p7ZvB7
-	 c7sXt79guCFnED7J7ZlwqIqnlkKVPKgE8La65e2DXNWnWklymsBxLWnNguPfcyoS2m
-	 yjy2xsFCCu4e3L3T6m0uyXVt2ucA8wyKm+VkTtEITRoXd35eE3H7/VbJZ80/XvuusG
-	 ATMcDyZ0gwOMZveU5+4gU/xOPW+Bv6LV4H8jmd53kOz+w/zXDR/tD8rhee8u+2r4/B
-	 S7756e1zv0wBQ==
-Date: Sun, 6 Dec 2026 23:22:37 +0000
+	b=lpyglbgVkk4JDgULlRK/d84oRHKPZ93RKrwu//6NwKxpblvvSSUtfBcsI6eFTTwkk
+	 6oiLbq3LcIAwE4pI/zRuDs2kKjPfndPVsZDUrBRy6smlvhlSXlZ2xPeqLMQhYdwpzw
+	 WvFGDJB5rC7nCXox9aH7Ko/az1FtQIO0iSe2ftOl9DGJU+/f+ypec9Z0usYe7s9198
+	 GoBVYjZtWP23VgQnNocxK8f8syzi3enO0H3m9KNVKMWtm06PjcrnkVaiJe9ocFgA1j
+	 MeAZQvOtLFFjerPcrZlLyu6VDY558zlcId7lNtt3Rutzm4OZn0QTqC/i9OQ40K7hMT
+	 YdLpiYIgIz1+Q==
+Date: Sun, 6 Dec 2026 23:23:36 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Gwendal Grignou <gwendal@chromium.org>,
- Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] iio: proximity: sx9310: reject fractional event
- values
-Message-ID: <20261206232237.187622dd@jic23-hlaptop>
-In-Reply-To: <axL46K69aR67PnIl@ashevche-desk.local>
-References: <20261204163201.924347-1-kapoorarnav43@gmail.com>
-	<20261204163201.924347-2-kapoorarnav43@gmail.com>
-	<axL46K69aR67PnIl@ashevche-desk.local>
+To: fuwh1120  <fuwh1120@163.com>
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ giorgitchankvetadze1997@gmail.com, dakr@kernel.org,
+ u.kleine-koenig@baylibre.com, kees+treewide@kernel.org, gg@slimlogic.co.uk,
+ balajitk@ti.com, oleksandr.kozaruk@ti.com, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v5 1/3] iio: adc: twl6030-gpadc: use
+ devm_add_action_or_reset() to disable IRQ
+Message-ID: <20261206232336.718361a6@jic23-hlaptop>
+In-Reply-To: <2dab39ad.2e8f.1a2469ba861.Coremail.fuwh1120@163.com>
+References: <20261204171539.2120579-1-fuwh1120@163.com>
+	<20261204171539.2120579-2-fuwh1120@163.com>
+	<20261205003208.4cda38fe@jic23-hlaptop>
+	<2dab39ad.2e8f.1a2469ba861.Coremail.fuwh1120@163.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,38 +68,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 4 Dec 2026 19:31:20 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Sat, 5 Dec 2026 22:28:56 +0800 (CST)
+fuwh1120  <fuwh1120@163.com> wrote:
 
-> On Fri, Dec 04, 2026 at 10:01:56PM +0530, Arnav Kapoor wrote:
-> > sx9310_write_event_val() ignores val2. The threshold, period and hysteresis
-> > are all integers and are read back as IIO_VAL_INT, but the core parses
-> > writes as IIO_VAL_INT_PLUS_MICRO, so a write like 1.5 is silently stored
-> > as 1 and -0.999999 is taken as 0.  
+> Hi,
 > 
-> > Return -EINVAL when val2 is not zero.  
+> At 2026-12-05 08:32:08, "Jonathan Cameron" <jic23@kernel.org> wrote:
+> >
+> >Unfortunately without that the Developer Certificate of Origin
+> >doesn't apply and I can't apply it! :(
+> >
+> >So please send a v6 with that fixed up and Andy's tag.  
 > 
-> ERANGE is better.
-> 
-For this I'm a bit in two minds. It's not really out of range
-in a conventional sense because that is controlled by val.
-It's 'inappropriate precision'.
+> Really sorry for this! I will send a v6.
 
-Ah well, doesn't matter a huge amount either way, I just
-don't want patches fixing this case to report -ERANGE across
-the tree!
+No problem. We've pretty much all managed to do something
+like this at somepoint.   You don't want to know how often
+I've miss spelt my own name ;)
 
 J
-> ...
-> 
-> > +	/* All event values are integers */
-> > +	if (val2)  
-> 
-> 	if (val2 != 0)
-> 
-> slightly better as we operate on 0 as not anyhow special value (in opposite to
-> error codes).
-> 
-> > +		return -EINVAL;  
-> 
-
