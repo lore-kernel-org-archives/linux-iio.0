@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588047;
-	b=Ob6fM72XdHYwkpkW8UIcywhyxiTT6vf48SYGa+jejnOTa/v87OJxGM094qUI5C7KY/pj
-	 vnMlBYKa/bjw8m7nQ5pOC86/1DnoNWiIH8dPHOucz0wWwTmLtcxApGwJOXJXi5YVAmDgN
-	 TdzVdxZkv3WT25KsBvSskBglYeGHwbSMZcmXGMZUriOmooyq60eouZRx/Y1rwrLIiI5VU
-	 iPubCF+p7LiUhp7nf53kyGk1KoLtvuyfwO3GM4D1Sb0bf4ot6ZShSi2gUZkq6KGMLFzHA
-	 AWe7vXJVSjyCNl9ed+MWk5TDrFLNVU9nb1EQTp1+SjlD40B1/4C3R8/00wcckzTaK0Q==
+	t=1796590106;
+	b=K0wWLKeVFfOafu4jPYq70bvKnx+cjYsXGaaDEi7FtTVwW7a67z4N5LGLJXF2QJWu+/G7
+	 qQFbr91uNo87WWXgUVRx33nSNPTiD0sFzX6FXGVVPMU8MGuXU3k/izko/ctqzx5N7VxmI
+	 2swE1uSM/0Wcb0+MPhSLaEYGqI0qU7rqizgHJyDPZzkjW+34pRYBvr+xVgf6dCTxI3uGf
+	 knZKMfN+uuad6La35oDbfsaAi5k00n2MtWgRYoXeEDVmmY//J4LHHzypnM/SxgixgeQi6
+	 4Xxepf/lL+u+aO69bSNsTGaSAZwxXPehVv45lNYNUzZM3klU3xEq/ky0OLSkbbu2JUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588047;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0Pd1orNjHKlAnyDAmRvnekE25MRH2Gyv4FjR4AqPV08=;
-	b=TYqR9BAmf778KjlbMan/T2Ij8Tdd7CaSDnje0b2pUwl11p5aguOVIAEC3KJdN6SvqR/R
-	 tXefTVYJ5MN0XzPrv2Yy27K10bPWSFHcX7/g3tRlfA4hBVBgsW7FIDtMgm/Vg3FPIMlAJ
-	 0E3gYvbVfpZDov34bLMRMqjgHdNL5297O70A9TNOkzw6PSW7sPUau4/DYY/Op/2bLxLsj
-	 JzLwjmODIVkuAj427IoiF8fXK38FBUj/tcJ+8B79o/WNwJLtSsHOxdSkZ7Pm831MsDo/N
-	 8ujKyRB07G6/h+cuFEa9f96UsbpZKpRUlpX/U4CuYKp9kt9MEKdZuaXKZCiKrDJGdGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590106;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=JitUCn1vI5LXa9JQl9NPHbJ725Pr7/PQA/kC5Wp7lyA=;
+	b=MfHxZDUElEhKa2nGe7RoMUEGoQ5OXOrpeJhlubABrgF6x3dpZBXBtUNdNHp2i5q7T5Q/
+	 Yi9g0pmDC+zyD0FFxNJ0TyOdIKACTYkPt0MXs/oAzayrilgVhiEFhuF1UUP79fbRNyPf8
+	 eiIpBE5GuQ4AFoQDQh0nxAghQuc42x8RfSsstYeo+NO2sYdKRgfl3fyCHmsAtc/jdZ4WD
+	 qoMjX628PsW+YVKH3yHa4qK84MDgqaeldv5ehfAE6bT+vUFdv0Cz8KES8bZ9rWfFayZZm
+	 mg0Tds2OC7AiqzI3uwxjJ6UGJ6OlxNCbaaA6dfScV9mdD4/duBJ2Ftbw3brtSIZT78A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQak1hYn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="OW3/69io";
+	arc=none smtp.remote-ip=95.215.58.170
+Received: from mta1.migadu.com (out-170.mta1.migadu.com [95.215.58.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A380606A31F;
-	Sun,  6 Dec 2026 20:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F34606A31F
+	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 20:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F34606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQak1hYn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78FFF1F0092B;
-	Sun,  6 Dec 2026 20:14:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796588047;
-	bh=0Pd1orNjHKlAnyDAmRvnekE25MRH2Gyv4FjR4AqPV08=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TQak1hYnwDR6n3mYTHRasBaj/uu3hg5fi0/1B7KcsZPcUbEzDzaPcuDYrXm2SF+FC
-	 Mzn6KT9P83TRwbeP6HCXY3hoaGl12BR1CHAYh6zs6XBUuuNkUw8Ne4muRC6w38L0Ko
-	 XrPv7ZE4ePShSRYN9qPaBttYmqp48ltcxGWpFv7COLepHaZkRKpTF93Pw5pNXiiHjq
-	 lTOoYMvNRbKxW/ia4xzMHTpZ7Qg4rx5sLj1RoKq/Yt1FRtRikxYjJ+g/ag/hKygjwk
-	 6pm7qFyRmIXUon8GShGebfVpXAA6YgVrjLL2bUIGPBvGtJ/f1V9Q2KKycp1Ze00Ae9
-	 NnRkvdsTliXqw==
-Date: Sun, 6 Dec 2026 20:13:58 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Janani Sunil <janani.sunil@analog.com>, Marcelo Schmitt
- <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ana-Maria Cusco <ana-maria.cusco@analog.com>, Conor
- Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
- fractional part
-Message-ID: <20261206201358.57b7a7c2@jic23-hlaptop>
-In-Reply-To: <axGjK6SiqLf3lzKd@ashevche-desk.local>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
-	<20261203-ad419x-release-v1-7-18578ab50524@analog.com>
-	<axGjK6SiqLf3lzKd@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OW3/69io
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JitUCn1vI5LXa9JQl9NPHbJ725Pr7/PQA/kC5Wp7lyA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796590097; v=1; x=1797194897;
+ b=OW3/69ioer0kl0HMfSAQk126FiLKNEw3ihs1zazKDqrrAvHfr/4VdCoPo/i81b5+fZ2SR0SV
+ RnBX1WjurHDU++wrzlujtpSnKaLVbsjTAhofJgZ0rWSMrBJvNLMRbMZQwAy1QNQxquWPP7O+Ae7
+ 06JXfk+dC6aD1+cMNjFqsiVw=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 5e2e92a5c09ec870;
+	Sun, 06 Dec 2026 20:48:17 +0000
+X-Mizu-Trace-ID: 5e2e92a5c09ec870
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -68,83 +57,73 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] iio: adc: ad7768-1: check the filter index in
+ ad7768_get_filter_type_attr()
+From: Siratul Islam <siratul.islam@linux.dev>
+In-Reply-To: <20261206012842.168165-1-kadusicadi1@gmail.com>
+Date: Mon, 7 Dec 2026 02:48:02 +0600
+Cc: jic23@kernel.org,
+ =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>,
+ Andy Shevchenko <andy@kernel.org>,
+ linux@analog.com,
+ linux-iio@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <708F257B-67C1-48B6-824A-A8F3684D2309@linux.dev>
+References: <20261206012842.168165-1-kadusicadi1@gmail.com>
+To: =?utf-8?B?QWRpIEthZHXFoWnEhw==?= <kadusicadi1@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Thu, 3 Dec 2026 19:13:15 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> On Thu, Dec 03, 2026 at 04:19:47PM +0100, Janani Sunil wrote:
-> > ad4170_fill_sps_tbl() computes the fractional part of each sample rate
-> > with mult_frac(), which works in the type of its first argument. The
-> > remainder times MICRO overflows unsigned int for remainders above 4294,
-> > so the fractional part reported for FILTER_FS 65532 at the 16 MHz main
-> > clock is 7.001085 instead of 7.629860. A slower main clock makes more
-> > entries overflow.
-> > 
-> > Compute the fractional part with 64-bit arithmetic.  
-> 
+
+> On Dec 6, 2026, at 7:28=E2=80=AFAM, Adi Kadu=C5=A1i=C4=87 =
+<kadusicadi1@gmail.com> wrote:
+>=20
+> ad7768_get_filter_type_attr() takes the 60 Hz rejection bit and the =
+filter
+> type bits of the digital filter register together and uses them as an
+> index into ad7768_filter_regval_to_type[] without a check. These are =
+bits
+> 7 to 4, so the index can be 0 to 15, but the table has only 12 =
+entries,
+> and the values 12 to 15 read past the end of the table. The driver =
+itself
+> writes only valid values, so this only happens if the chip or the bus
+> returns a bad value.
+>=20
+> Check the index against the size of the table and return -ERANGE.
+>=20
+> Signed-off-by: Adi Kadu=C5=A1i=C4=87 <kadusicadi1@gmail.com>
+> ---
 > ...
-> 
-> >  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
-> >  				   &tmp1);
-> > -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
-> > +		tmp1 = div_u64((u64)tmp1 * MICRO,
-> > +			       32 * ad4170_sinc3_filt_fs_tbl[i]);  
-> 
-> A single line is okay in this case.
-> 
-> 		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+> {
+> struct ad7768_state *st =3D iio_priv(dev);
+> int ret;
+> - unsigned int mode, mask;
+> + unsigned int mode, mask, idx;
+Move this line above "int ret;"
+>=20
+> ret =3D regmap_read(st->regmap, AD7768_REG_DIGITAL_FILTER, &mode);
+> if (ret)
+> return ret;
+>=20
+> mask =3D AD7768_DIG_FIL_EN_60HZ_REJ | AD7768_DIG_FIL_FIL_MSK;
+> + idx =3D FIELD_GET(mask, mode);
+> + if (idx >=3D ARRAY_SIZE(ad7768_filter_regval_to_type))
+> + return -ERANGE;
+I'm not sure if it's possible to reach this, unless we somehow read some =
+garbage.=20
+But a check for array out of bounds doesn't hurt.
+> +
+> /* =46rom the register value, get the corresponding filter type */
+> - return ad7768_filter_regval_to_type[FIELD_GET(mask, mode)];
+> + return ad7768_filter_regval_to_type[idx];
+> }
+...
+Feel free to add my tag if you send a v2.
 
-Sashiko calls out some issues with the patch description.
-
-I also wonder if we can tweak mult_frac() to deal with 64 bit division?
-Would be some fun __builtin_choose_expr stuff.
-
-Not sure we need all the options, but some lazy LLM usage later
-(this was more or less what I was thinking it might look like!)
-
-/* n / d, using math64 helpers only when operands are wider than a long. */
-#define __div_auto(n, d)						\
-	__builtin_choose_expr(						\
-		sizeof(n) <= sizeof(long) && sizeof(d) <= sizeof(long),	\
-		(n) / (d),						\
-	__builtin_choose_expr(is_signed_type(typeof(n)),		\
-		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
-			div_s64((n), (d)),				\
-			div64_s64((n), (d))),				\
-		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
-			div_u64((n), (d)),				\
-			div64_u64((n), (d)))))
-
-/*
- * mult_frac(x, n, d) - compute x * n / d without overflowing x * n,
- * safe for 64-bit operands (including a u64 divisor) on 32-bit arches.
- * Requires (d - 1) * n to fit in the type of x * n.
- */
-#define mult_frac(x, n, d)						\
-({									\
-	typeof(x) __mf_x = (x);						\
-	typeof(n) __mf_n = (n);						\
-	typeof(d) __mf_d = (d);						\
-									\
-	typeof(__mf_x) __mf_q = __div_auto(__mf_x, __mf_d);		\
-	typeof(__mf_x) __mf_r = __mf_x - __mf_q * __mf_d;		\
-	__mf_q * __mf_n + __div_auto(__mf_r * __mf_n, __mf_d);		\
-})
-
-
-> 
-> ...
-> 
-> >  	for (i = 0; i < ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl); i++) {
-> >  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc5_filt_fs_tbl[i],
-> >  				   &tmp1);
-> > -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc5_filt_fs_tbl[i]);
-> > +		tmp1 = div_u64((u64)tmp1 * MICRO,
-> > +			       32 * ad4170_sinc5_filt_fs_tbl[i]);  
-> 
-> Ditto.
-> 
+Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
+>=20
 
