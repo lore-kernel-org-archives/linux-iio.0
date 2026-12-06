@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594233;
-	b=VT+d8ee2K3Y1EeqWBwVh8ibaq6TQRwrb2tJikh2WDzc4HnpuDSx8UPZRJZn37HH8f57t
-	 wuJZjvK43nEYvy3iIsjCiWEa2tDYRcsQwPOL6FxxBPZri5pMynaLL1Eps4PmS7RBSsQI5
-	 pukmytbkz4N+oHQjxmwSA3GHyC7BnRvarOUE+ygihLiokEQjSUbdVuaSjvZWac8G8g4I8
-	 gkxdZHR5RTk4CGQ8boAVbvkxheCC4lv/5g2yaIr7U8ve6a1phKjoxDD8ptYqDugEzdqDg
-	 Ifj0ebcIquswt7WJBZLsM+FOduWexzlmAMaa9hpylcLoWSb9glO5QMuGp8Vvd0y6I4Q==
+	t=1796595187;
+	b=ZdvqGPoI918XaZov+LWSSLv5a4s0/NySOmB9iUKLtU7+TakhsnPjQPBSTMHuJ9JXRPWz
+	 P5TcoXsVEgxvSFvQTKivT3GYEkyKYjhyf9RphR6Kfl7nbi/uj+zZ/cO2zm2c3uuxoNbzz
+	 L56QRMXgazjRqn0AI8uj43/ayYRQfyna7wCwpDWiBpVtI/P3x8QlJbphbczhUcfJOTiKz
+	 quRuaa1YLEh+Wy/1JUfilwbQiplnyRqxqP2leZrKjhj47EACtlqfF9QuEwgOu4SDwWNHQ
+	 O/NH3m8+jsbN4ZTSNJfHTp3UVCyIQj5b0QGicA7QEumzqH+SxWXVySrU4l5xtDW4t+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=t/bqxc4ccknm8kbMedgFh1+QPJaMhY+3mtqmt/EQTVU=;
-	b=bDAeJdE8wgNkm5Xil6ynfTRm1722gqPUwvY1C3AmlyFFct3cBLcxl99MyvUcVkwrJeaR
-	 NM6/MNQbHwEkBv5svBTNxaBy5axiX7bzqOjBGj2Gpw0h5HdFqOfKKy065DC0GTSQ+GYHK
-	 KVwAITyyN+agRTpcXByHYOndvszPzx4DDziz1ActES91QsfuiXP637uzBUJFI2aKhDiNj
-	 K3ZJvX/5+na3jaLoeFsZFKpvunM59BIQADJS37goUt1vfQEiQ6DRVyuXWGZlJHAwsbR6R
-	 y7aA8ekxmv5M2Y2+v2IipRU6MZNmF+/ikWLRI45B/0jpVmvBmHV00HO4BUlcUoKrbpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595187;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
+	b=opLj+xMZM7+G5GQ/AsWs8LiWEcwKzIePZJSCHMZVzhS1Wspn/RPNyitNeexBjqJn0L4A
+	 ZZLAxsHgzUtusFzsx+6jcWosxs/+N+xT9/pqlGwxFi8t+M3sreA1GiDs/iWYh4XNk80He
+	 8aUSsBfqh9eY2tdCKWPAbmwePUGHrL/HS+Udjx2jhA/vfnka/fxL+VQMtuj1BzGfmfS36
+	 uzmRebMqyV+1zeIjtPbMw8L1yN+wMUkogiUy440UBrly8qDROQNOL7sqcSHAS+/3SCMjE
+	 KQgtN0XU/ljKRr2FwfYgn4zKXQG8bkUCR+ZRxoBsCufRmiJHC4VwqI+Sh0LazBuap/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DfK1A0B4;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6209606A31F
-	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 21:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6209606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA34606A31F;
+	Sun,  6 Dec 2026 22:13:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DfK1A0B4
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so3755758eec.0
-        for <linux-iio@vger.kernel.org>; Sun, 06 Dec 2026 13:57:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796594232; x=1797199032; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t/bqxc4ccknm8kbMedgFh1+QPJaMhY+3mtqmt/EQTVU=;
-        b=DfK1A0B46DkflE98AN3NF0d+a2W8PAM6FfThf1Z4fyY/l05lP9xXY1ydlINKGIwidq
-         LlsaXGs3dMWGuFz2ez+51GL/6LaDMd0oAG5UWjvWL9YvVbqdPNuZ4hLTCmwhJL0DF0/G
-         wsPXj0ThVe0AyNrD/gCnxdsct8tMFSKLrEMvg7qfZADyXAzyz8uBs7ICx+M/FwyLp033
-         tyLtdF8D6A1Nadiq4bhOhRV1XXGwwnO+S5kKP1pYHU4EzJG/Ak17UZ7dE82Cs4A/B+oc
-         rGB1efafmekTQo1rnEg9aKnICWWzC0H7ihyVrc7Hh3qiHi6xFqf1asnQt++bulwONiaI
-         FWMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796594232; x=1797199032;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t/bqxc4ccknm8kbMedgFh1+QPJaMhY+3mtqmt/EQTVU=;
-        b=D4jtymxptMjx/V9kNkmPv2AA6gUH73j4F7PBtL51DnN5hcdYrDwrShUQXzppP8/x8w
-         pUwF5d8A8G6KfVwepTm8HqydjObmWh37ZjfrT9gbU0ramUvrIlJ1JMSNngMrKBk2TIgi
-         27ymU7aK6wGgc3lH9/95DuUYTAWXDUoakgb1qGRGv03HHOSbCF5juUkFCVDDQZj6+EYr
-         PaZMugWzCYg4GcXYCm3xJ4LwHEzj7TuzapzECkGB++WWsXdxVgzJPTkDqO2K8FWYuUDw
-         YMu6XVmRGfZXi4N2q6TyMeQWi8HN5QWUhSTKFm+fGmN1Y8mRv28KSnVkvs7J/qzZx5vi
-         9GrA==
-X-Gm-Message-State: AB4q+uFarSS7Sn9rExLyZ70bD3qGKTOk5FoK75Gypi3O9Ifxxx2XhtWT
-	xMXNlMybYKvIQpAA+vOkc1/95WzoGc5KkrOOuBWtizfGOYVINIT5+kQD
-X-Gm-Gg: AZFdTZd1N+hZui+g7KQ+nzHFuvMqPPvuGIGPQ7RNip2RC+CK06POkhtF/uHAMkejc/s
-	vJ1ewXp4oszLH8h6sVBCKqOu6vt87YpokEW0+/ojObdlY8RQhGSfKKQE/JAw7tcsMVS1I5/mYMY
-	ZStergCnrQlrhHL34O6vHS6AL2SJbR8IrBZ7HgZ66ROUYZfBIfUtppwTHkgBVMeVtoafQK7sE/+
-	g/yIN1RJuNX6dX3LpacyUy6n7jGuyOwI/YlFsz8w+hRLZmbtyoUa1+W6lTC87O+0MFQp1XYncdW
-	/xwDQoJIPgnbPJSB8tACMlsQR5lco3pbIJ18NIwumm06TTTu7mIQw1asrxqxL6zkq1GuAkljq65
-	NhSNPPyVxtbKaiqtP4zFAqQGuP+64TSWgiQCDNGm1em29XQaOqpf9eNBhCv0pA17/GH5KabuBfr
-	kh8bBz6uuT9f15Muz+nPXgB/lxMJI2RBXNIHakB+j7r44JCvUpdH73t313x8fgBoKMcoUznABL6
-	R69yRkQ5+AvZXbY4j9bMTQfc30DhOVcCuQVLYenXFAckb3rjHGn+p2lMePseCIaimjAVJkXwEIu
-	xHljMkSmKU0ZTdVh5jCntlDGskOMgMCfmKn03PlwGHbteSK6wj/s9DpO1IXhByNaY8tk/REOMMj
-	MBzbcFikhXyXihQiFtkzBnCDzETL/QVKOlFV9wh/uPwYAQQPa4po=
-X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id 5a478bee46e88-38752129223mr8621458eec.25.1796594232019;
-        Sun, 06 Dec 2026 13:57:12 -0800 (PST)
-Received: from andreesc ([2804:7f0:77c0:883:1fdc:70b9:f224:7e0c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm34646369eec.20.2026.12.06.13.57.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:57:11 -0800 (PST)
-From: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
-To: Matteo Martelli <matteomartelli3@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Victor Duicu <victor.duicu@microchip.com>,
-	Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
-Subject: [PATCH] iio: adc: pac1921: Reject negative fractional shunt resistance
-Date: Sun,  6 Dec 2026 18:56:39 -0300
-Message-ID: <20261206215639.104032-1-andrescgoncalves@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B5C1F0092B;
+	Sun,  6 Dec 2026 22:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796595186;
+	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LzmdBwI8oolNld6+sHxCyj4AhO8eL5Xkp75brEPWc1RIRnC3j4pNgNFk1kBqJ2Cg8
+	 PDKv51CLCLOLiISd75fNq8ifkOOiCuTHDT7fyR/TtHUBPhwBc8d+xD5gCmyE1Rk+dO
+	 xoJJGn91PJAHtbRBXfCjzXedLxIzoFXPSfWNFLR+HOfxfLN2pY8WOiU5VBC9uxTn8h
+	 HW6CG7/KuuG6PZKKBbR/phUDhq1rY6cLW024tXxheUZYh+3zeBTrzbXWkNwlV9eXas
+	 6SDw+d36U24QrfJkKxQL8M1yB0mZu9kt8aCiEBJ5OWv0i6InvDhWz4Zxiuk7qMm/qd
+	 9Ax+b0lK8m3fQ==
+Date: Sun, 6 Dec 2026 22:12:57 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
+Message-ID: <20261206221257.566c5d33@jic23-hlaptop>
+In-Reply-To: <3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
+References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
+	<20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
+	<3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -98,41 +65,66 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-pac1921_write_shunt_resistor() currently accepts negative values when
-the integer part is zero (e.g., -0.120 ohms), leading to invalid
-negative current and power scales.
+On Mon, 7 Dec 2026 02:01:16 +0600
+Siratul Islam <siratul.islam@linux.dev> wrote:
 
-Reject non-positive fractions when the integer part is zero.
+> > On Dec 3, 2026, at 6:50=E2=80=AFAM, Donggeun Yoo <donggeunyoo.kernel@gm=
+ail.com> wrote:
+> >=20
+> > Add a driver for the STMicroelectronics STHS34PF80, an infrared sensor
+> > for presence and motion detection, connected over I2C.
+> >=20
+> > Each read triggers a one-shot measurement. The driver exposes the
+> > ambient temperature and the object temperature. The object temperature
+> > is not linear in the raw readings. The driver computes it from the raw
+> > object and ambient readings and the sensitivity stored in the device,
+> > as described in AN5867, and reports it as a processed value.
+> >=20
+> > Presence and motion detection, the interrupt, buffered capture and SPI
+> > are not supported yet.
+> >=20
+> > Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
+> > Assisted-by: LLM
+> > Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+> > --- =20
+> ...
+> > +
+> > + ret =3D regmap_read(regmap, STHS34PF80_REG_WHO_AM_I, &whoami);
+> > + if (ret)
+> > + return dev_err_probe(dev, ret, "Failed to read WHO_AM_I\n");
+> > +
+> > + if (whoami !=3D STHS34PF80_WHO_AM_I_VAL)
+> > + dev_info(dev, "Unknown WHO_AM_I: 0x%02x\n", whoami); =20
+> How about say here something more conventional like unknown "device id"=20
+> instead of naming the register? Users would have to look into datasheets=
+=20
+> to know what's "WHO_AM_I".
+> This is also, I think, serious enough to at least deserve a "dev_warn" in=
+stead of "dev_info"#
 
-Tested on x86_64 QEMU with i2c-stub. The fixed driver now
-rejects -0.120 without changing the shunt resistance or scales.
+Nope. dev_info() is the most this should print.  If we are hitting this we
+mostly assume that is down to a new part that is fully compatible (up
+to the WHO_AM_I) and hence using a fallback compatible in DT.
 
-I used an AI coding assistant to help identify the issue.
-I reviewed and tested the fix myself.
+The print is just there in case that isn't the case.
 
-Fixes: 9fdf1d033316 ("iio: adc: pac1921: Add ACPI support to Microchip pac1921")
-Signed-off-by: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
----
- drivers/iio/adc/pac1921.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks,
 
-diff --git a/drivers/iio/adc/pac1921.c b/drivers/iio/adc/pac1921.c
-index 730416ba147b..98847e812733 100644
---- a/drivers/iio/adc/pac1921.c
-+++ b/drivers/iio/adc/pac1921.c
-@@ -808,7 +808,7 @@ static ssize_t pac1921_write_shunt_resistor(struct iio_dev *indio_dev,
- 	 * INT_MAX. The check is done before calculating in order to avoid
- 	 * val * MICRO overflowing.
- 	 */
--	if ((!val && !val_fract) || val > INT_MAX / MICRO ||
-+	if ((!val && val_fract <= 0) || val > INT_MAX / MICRO ||
- 	    (val == INT_MAX / MICRO && val_fract > INT_MAX % MICRO))
- 		return -EINVAL;
- 
+Jonathan
 
-base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
--- 
-2.56.1
-
+> > + =20
+> ...
+> > +
+> > +MODULE_AUTHOR("Donggeun Yoo <donggeunyoo.kernel@gmail.com>");
+> > +MODULE_DESCRIPTION("STMicroelectronics STHS34PF80 presence and motion =
+sensor driver");
+> > +MODULE_LICENSE("GPL");
+> > --=20
+> > 2.53.0
+> >=20
+> >  =20
+> Best regards,
+> Sirat
