@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599422;
-	b=oQgra1+iWuHQi0C4cGQPgtz7Bz6BzaSrdMuV7uTfmmIZLWGoe/36n8a/5uCZSfSbCKLO
-	 XuyUakpUhHUh1V0mf/OvED7aRxg17HFKRMDUOcOgzGA+pPTJopoox32qlbJJXciCqC07D
-	 SGfVZZ1iSCzG55VGJAsRIOBpqa0eJA4AiihnyR0jOhjA5w8KbD1ghY9TTvWkt2pHOEwow
-	 4G93nYtxWOuBY+NsrYV28FqXxLj/7mGWSUssMk65DzQyG+3PIPzOANKu03cReso/6hRKg
-	 uSvKzNxuWxB+SzVsUFBxAxBvPJfLx7wmm+qA/aOG1ajkjhPQvOgBrgWO7fNoIrhQIvw==
+	t=1796599589;
+	b=rpK0i7QtgGy5Q9Xl/EByHHkNgFBHZxSGmJqMjxXHkYUJw3Aoc0TGd2uuGkZvkf1GRgU1
+	 POwyuCZvq782Lm9X5GNq8w0XlsYm9huU2/EZuOI3cD3bE7N8WKVCMuQR3jHHnNt7RYhGg
+	 mmj6wkzLaUEprL17u5lFvgZ/GFrK5CTrhxjV+q6fkTISZgHC3Mg20X8FNumMiZB3EIZNy
+	 VysC5q5X+7KJBKC8X7OnLp65Xocs1Q4VQ23fed5I8TMt1cqc5QK3uLVOwCw6IlBh29bbO
+	 rOkX7a/VfXdaTkzOHG0HDmhdXLA0mvrLtfsdUBt6pSYjdf63j1jM7MpIZE00j9tTogg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599589;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=htav3j5B95TJTSY65Ssm9PmuEpjFsrpDm4x9aWWek+Q=;
-	b=NdLUsMR+DHpKjl2AdNXNTQJgbIOJerk667onTxAYFY5nFzNnan2lzq2vYggu8GPvVoND
-	 P/2VuVlN+xfBO9IP7Lrm2b1lxFt2H6D/KQUrwR8k5oLOPJ5QhYQS6jM6TEkrGYuIjklEw
-	 yF7Qa4tRPBIqEr7nAL8x5AaHw2i1cm8yoar53fy9+Wv2NFIf7WxNn/2xqHbcxIf8VK7mr
-	 tdqCNHN6euEDuhoaIXVEIwoERVkK6H3VO9Hw525dr1A3TT3wv6QG0H9Wk5cZy8St0JFtv
-	 wJeMvDRRkBQWU6CVbQ9JMsMXweacIEPxkjKeSIKDePR3dLT2HnR8iSjkrT0Q2iV6HTg==
+	bh=FPqiY7uQUbd2KXOyVSeby9+T2SZnrcoNMwxcQOjEKrM=;
+	b=umoMa0AryiiFQrFvkS37XjBeMdrTWe8U8eMhhIPHaNE3CGWd7MYsyw/zKgE6sV7I/BoQ
+	 g/SScA3gRghgBHSLPB05W8leurkzAf6moQX4GPVCujgk3k4/ydJWJ6ZBFXIqYkReL7jRD
+	 gzjEUbxT/GKynN2JTbz+UVl4Cu+y5+DjvrD+W2Y7a3i0qYFdTpjY7tieVseQDsO7gh92W
+	 5s7QEcZ84ZLS3GqKSgsRNNeTX00r7+gFlaHn5wxIhX0im4lYbkAVx4OhtWvJiwcpdnM87
+	 0woLsxIo/1fTMmXfTdfK2PSldKOVtc9PG0ZbAMMogCbr0mPNhIJG6fBHTx8ERJgC84A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpyglbgV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDh+HvjD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62576606A31F
-	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 23:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A12606A31F;
+	Sun,  6 Dec 2026 23:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpyglbgV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413E21F0092B;
-	Sun,  6 Dec 2026 23:23:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDh+HvjD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224301F0092B;
+	Sun,  6 Dec 2026 23:26:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599422;
-	bh=htav3j5B95TJTSY65Ssm9PmuEpjFsrpDm4x9aWWek+Q=;
+	s=k20260515; t=1796599589;
+	bh=FPqiY7uQUbd2KXOyVSeby9+T2SZnrcoNMwxcQOjEKrM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lpyglbgVkk4JDgULlRK/d84oRHKPZ93RKrwu//6NwKxpblvvSSUtfBcsI6eFTTwkk
-	 6oiLbq3LcIAwE4pI/zRuDs2kKjPfndPVsZDUrBRy6smlvhlSXlZ2xPeqLMQhYdwpzw
-	 WvFGDJB5rC7nCXox9aH7Ko/az1FtQIO0iSe2ftOl9DGJU+/f+ypec9Z0usYe7s9198
-	 GoBVYjZtWP23VgQnNocxK8f8syzi3enO0H3m9KNVKMWtm06PjcrnkVaiJe9ocFgA1j
-	 MeAZQvOtLFFjerPcrZlLyu6VDY558zlcId7lNtt3Rutzm4OZn0QTqC/i9OQ40K7hMT
-	 YdLpiYIgIz1+Q==
-Date: Sun, 6 Dec 2026 23:23:36 +0000
+	b=ZDh+HvjD1w/LuV5FFLujdoh4zGQoD2Hu0mJD69y+exsRQ8WIZlhIU2563Rgef82C8
+	 jl4N1J9kB1dcPB3WkvINuSjm7Yz71bmupAoGsStRG84l8V1nEpZwOe9WJ7uofiyVXJ
+	 hMj0Wq12r5VGKIqhiEXFIg+7V/Rx4UP1b4HUNTqbrEmw8T7VXeLkgnqL8RpRslAw0P
+	 eEheJ1xGUp11div2RiBT/gQlNb755UYA0oaOarvAoXYedhL37OO1XI2i+OgwqkCS31
+	 0RjzdoayeG4jR5P4mz9fOyVq+5Y6novAzBkUmcvOjEL1o6CsOxnYR2swDGMauaLyB7
+	 Vf02yMklcdO1g==
+Date: Sun, 6 Dec 2026 23:26:24 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: fuwh1120  <fuwh1120@163.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- giorgitchankvetadze1997@gmail.com, dakr@kernel.org,
- u.kleine-koenig@baylibre.com, kees+treewide@kernel.org, gg@slimlogic.co.uk,
- balajitk@ti.com, oleksandr.kozaruk@ti.com, linux-iio@vger.kernel.org
-Subject: Re: [PATCH v5 1/3] iio: adc: twl6030-gpadc: use
- devm_add_action_or_reset() to disable IRQ
-Message-ID: <20261206232336.718361a6@jic23-hlaptop>
-In-Reply-To: <2dab39ad.2e8f.1a2469ba861.Coremail.fuwh1120@163.com>
-References: <20261204171539.2120579-1-fuwh1120@163.com>
-	<20261204171539.2120579-2-fuwh1120@163.com>
-	<20261205003208.4cda38fe@jic23-hlaptop>
-	<2dab39ad.2e8f.1a2469ba861.Coremail.fuwh1120@163.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, Yasin Lee <yasin.lee.x@gmail.com>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/6] iio: proximity: hx9023s: fix sampling frequency,
+ resume and event value handling
+Message-ID: <20261206232624.20dfb083@jic23-hlaptop>
+In-Reply-To: <20261204162808.923774-1-kapoorarnav43@gmail.com>
+References: <20261204162808.923774-1-kapoorarnav43@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,22 +65,70 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 5 Dec 2026 22:28:56 +0800 (CST)
-fuwh1120  <fuwh1120@163.com> wrote:
+On Fri,  4 Dec 2026 21:57:57 +0530
+Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
 
-> Hi,
+> Five fixes for the HX9023S capacitive proximity driver, and one cleanup.
 > 
-> At 2026-12-05 08:32:08, "Jonathan Cameron" <jic23@kernel.org> wrote:
-> >
-> >Unfortunately without that the Developer Certificate of Origin
-> >doesn't apply and I can't apply it! :(
-> >
-> >So please send a v6 with that fixed up and Andy's tag.  
+> 1: writing 67108864 (or any value for which val * 10^6 + val2 is a
+>    multiple of 2^32) to sampling_frequency divides by zero: div_u64()
+>    takes a u32 divisor. The check added in a318cfc08537 only catches 0.
+> 2: reading sampling_frequency indexes the 32-entry period table with
+>    the PRF_CFG register value unchecked; the configuration file loaded
+>    by hx9023s_bin_load() can put any 8-bit value there.
+> 3: resume re-enables the chip interrupts only when the trigger is
+>    enabled, so threshold events stop after the first suspend.
+> 4: out-of-range threshold values are masked into the 10-bit field
+>    instead of being rejected (-32 becomes the largest threshold).
+> 5: same for the 4-bit debounce fields (16 becomes 0).
+> 6: cleanup, no functional change: get_samp_freq() doesn't need a
+>    64-bit division either.
+Hi Arnav
+
+These look fine to me, but I'm going to let them sit on the list a while
+in the hope that Yasin has time to look at them.
+
+Thanks,
+
+Jonathan
+
 > 
-> Really sorry for this! I will send a v6.
+> Changes in v3:
+> - 1: compare with 1 * HZ_PER_KHZ, and write the division with named
+>   constants, MSEC_PER_SEC * MICRO / (val * MICRO + val2), with a
+>   comment on the units: val2 is in micro-units, so the frequency is
+>   counted in uHz (Andy). Same values as v2 for every input.
+> - 4: reverse xmas tree order for the locals, and the comment moved to
+>   the line it describes (Andy)
+> - Rebase on the current fixes-togreg
+> 
+> v2: https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/
+> v1: https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/
+> 
+> Yasin, if you could test these on hardware, Jonathan would like that
+> before taking them; I don't have an HX9023S.
+> 
+> Patch 2 assumes the whole PRF_CFG register is the period index, as the
+> driver already does; I don't have the datasheet to check whether it has
+> other fields.
+> 
+> Applies to both fixes-togreg and testing.
+> Compile-tested only (W=1 for every patch, checkpatch --strict clean).
+> The checks in 1 and 4 were tested with a userspace copy on 32-bit and
+> 64-bit: all 32 table periods are still accepted, and the threshold
+> check matches the v1 one for every value.
+> 
+> Arnav Kapoor (6):
+>   iio: proximity: hx9023s: fix division by zero in set_samp_freq
+>   iio: proximity: hx9023s: check the sampling frequency index
+>   iio: proximity: hx9023s: re-enable interrupts on resume for events
+>   iio: proximity: hx9023s: reject out-of-range threshold values
+>   iio: proximity: hx9023s: reject out-of-range debounce values
+>   iio: proximity: hx9023s: use plain division in get_samp_freq
+> 
+>  drivers/iio/proximity/hx9023s.c | 55 ++++++++++++++++++++++++++-------
+>  1 file changed, 44 insertions(+), 11 deletions(-)
+> 
+> 
+> base-commit: 23c47e17ad8c18057f17be2a5beeccde9b5ca112
 
-No problem. We've pretty much all managed to do something
-like this at somepoint.   You don't want to know how often
-I've miss spelt my own name ;)
-
-J
