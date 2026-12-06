@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796526538;
-	b=MM7PQpBw7M/ozeGaaX9q5RMuydH7zqZJ2YiogP0cN2tPaEgNYbfT8716K9kGu0Q8BCCx
-	 Fh1riJodGzAWrJgY1XftCaVO2qh2UydZOi7QFio95bE9SXcxJzv6g2i3Smz92cTK2ubJU
-	 JIfQnIau1FCHrn1CQ+Hhf6cKrBrne7Riu3bLE+D0C144BatprC/fKU4yyvja20d6frazK
-	 PAEYKNhwrgUrU4Wd+TKImK6ueLq5cqa8cZ/mfQQVirZD0SGiGPFTAnKE3eupSASDVe4Z0
-	 euU8v0EqSJ+3BMcPqZ3M8MWBSsakoqzlFFpEv9bT0KVBSSWc1DnFZdARKPsvVu8kIuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526538;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FYsifbZzFlvUje6kPlrOWhiljfIZA2OrsAg4scESip4=;
-	b=FNFn4/V8mMMetMbpWo8O0EaiIzPGa3wKoVHSLgEAe7T8rQz0AV1qr0UF0subHR8M5mjg
-	 kEhfzuf2uMowsR2wQnVzuTV6uyrt1lMayg2akN2d+3TFXfu5B/EHnS9tZO8Lbcl59hitj
-	 7xhBWZcIb7nEMHz9LB7Kgljp4TfiutvqgUNjLtjuc4JlSySDK2hECtgqltYrG+iITbVm8
-	 G6YIrmG7n7t0XIap5bDaDx78pEzywNBkDucR6zmIGn3vYMrWDdb4RxcR9f33vBZfmi0vF
-	 wFdefU/87jIzt8/jjhBfIzKy2PExdI2Ve2Z1jyHshCFwFmTwZPR5FTNAcnbWrq/nCOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rytn3wpm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2721606A332;
-	Sun,  6 Dec 2026 03:08:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rytn3wpm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796526538;
-	b=VCz/V1szklhLDcv/r2hBRv5Zgu9tSoZAFeXX8X3s6KkvuMfUI0yK3cW39NEdLBRSnyoC
-	 W9TuNww2FYp3FLUvhEt/3a34Ip0baTxobSK93pkrqnyik42kD22/ykN6kaPynBrRj9flf
-	 Kw5IlpWo+If0oHEQa2fh4VAiT9F0DHUc8OwhOpUiPfEnRNMhaHBhe2L/D6ZD2V67LjQse
-	 2GzG9EKqzZXgEAV6j0sYWOc8FvewwOVqyTIgNEfBUhhZiWVuzyRD8OpFg37snNRb0HNiS
-	 XD8H29hq79WkW1APnwTLIS6gZDXF5RgfX+9gIzPUDDGCIt0lkRxmvbRIq4ydvUwO9+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796526538;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FYsifbZzFlvUje6kPlrOWhiljfIZA2OrsAg4scESip4=;
-	b=01W0UPDXpeFLLR5Yb0dqxxg8mKWkXZuxHd7/Pi9Gwe4IhYUxEgAaJbP424b3Rag8asy2
-	 FbYQg4+LvdcJjD+8be8HeOn6pdY7EKUD66wYy0RTPifC+NgZ/qJIg8UegxgBdksjgvu5X
-	 BHWtvw13+BpUnbtAEkSsRu3JmnIrZ+/FyUvIMLLX7nrY5fIKXcD+jVH4uo3iNlbWkmCQH
-	 gAE3guf2PoVFS0zIiGVga6dFp0wmBlPxOfb0KF9LRsYmV8clPEH/OKBAvJL/WAZMLS3j5
-	 nM8KvKBxlbcX0rHMbDsYn3BtQ8fEzaEwvQH2w5HsV5qbLCtDlbThHGdtPg2t7AmsRCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796532288;
+	b=QsIcsuUTExyNezYdBdmUeiD0wVdRl4RDioH5gUIP/xuMiIOAmkdX8cz/nZkdKJYwX5li
+	 JTDy8IvJ8nRIwF410s1lyy3BY4Hf+2Ls+RxoqgBoTdnNziNMp+e2rO/kX0FSX7eLFpO1L
+	 UqvunejbuRYmVisTZa1nCHxK6IwGGIn7MK9JJB2b+tIe2Oh6OS6wrWmlvZtZy3jgtPTiz
+	 iwrYbUd8fyLUzbzWTIhsjzkLY/SAEA+lSB2I8GkXX9EmH4qIVVMJElQZVE0IQt4gBO/Lr
+	 nvDU2OuoKoCyXX8RJ7z9RC/IJBquLSbiiWAXzeGZPPyQbiWboalHEeWauUOrbx1Aj+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532288;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=SIisI0MXGE6LbwNzZDuLTXdSchwMkrbwS8E+3ohe86k=;
+	b=dwMemf8YkRU4nnTzKbLq4Kd3H2nq3kWwSOhUDHqIKcE4SdkZaDLljci7WxxVYMq8FF2+
+	 B3cFLOonn5Tp4elV9X6Gs6Dl3b0N0i/BlspSrWDY6AQqlJUfb5dwnRTuGWSKWuFFPmPBJ
+	 6rs5FjRa6sdT5yV01Ys/gPpYzxOsKJ/yywMW2eatD1wlZ8VlZ7h8RKTxsa61jmWItdaNC
+	 yDvajUOvvhvjV1QfXWwmVJOV+liCNRJsF7F5rtPEuHvIbAwKx0XR2X1ALc1V5Q525yzOV
+	 v/7p5PsT2TyyUmkUkYzpGQMGxq9hEigh19l5l/Usl6CSK5mQAgv67ByKa29J/MzLXMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzDavPba;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06F501F00A1E;
-	Sun,  6 Dec 2026 03:08:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526538;
-	bh=FYsifbZzFlvUje6kPlrOWhiljfIZA2OrsAg4scESip4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rytn3wpmd0rr6N9g5PA1E9ky/UnFQpn/wqlPgnTkcrzFTyM7sMtGddw0i3nCZww35
-	 TvHw+/eIzZrRq7fmvLyOmI4siGvUK9F7Qn+NZpEKzV3bkL9jlTYBLjXCB5F3+E+BQM
-	 hTOyqOOfq6NR1f26Hx/XJKpl98nZSAzWr0RjbiQnG+1MIl4qV3hhPFomnIXox+BxFI
-	 oAzGmdJq9opPDptQkeYpv390t+/i0hPk8+PvCMZH5Oa0rnSAo671fRLHfqFU4xHSFj
-	 YG9dt/NrxWdT0ExifDNWpMf/qBKUwU43+dchEf6w95nqzAEVhcLQAkGd4V0Fkn6wc0
-	 JeycGYgHwLmVg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 876B4505A2;
-	Sun,  6 Dec 2026 03:08:56 +0000 (UTC)
-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 04:08:56 +0100
-Subject: [PATCH v7 4/9] power: axp20x_battery: Add constant charge current
- table
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DFB606A32F
+	for <linux-iio@vger.kernel.org>; Sun,  6 Dec 2026 04:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2DFB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzDavPba
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38699cf08dfso3291215eec.1
+        for <linux-iio@vger.kernel.org>; Sat, 05 Dec 2026 20:44:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796532287; x=1797137087; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SIisI0MXGE6LbwNzZDuLTXdSchwMkrbwS8E+3ohe86k=;
+        b=GzDavPbaXPZ+iBsSma0C5l/r/CBm7TQ/fF9VgUUSuNguBy5AB4k6WluweGarrhGZzk
+         IbUAvTYJ+CEoayUyH3WB1ijvw9xdXTSQn6npKJKpy9bTnSWv5foktXfARFBpEWEAUq3X
+         jznOWRtXNxwBjjWxnXgekKLH7+53W1618WhYD62WLTySUxStG9gibjRClB2cPez4mcTY
+         J/k1mahtgNIg5zX6VAikaO3YQUqlcow2OVdJhYKhYSrKvgB/CE4YIu2VkV1x00EkRfGq
+         3qHEZw3b3pJziPnRoGqZ03zejONwHZgQFd5BhxTsOGuH62p1yilzhIiUgZgH84CM4ahk
+         PqoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796532287; x=1797137087;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SIisI0MXGE6LbwNzZDuLTXdSchwMkrbwS8E+3ohe86k=;
+        b=k3h2DgYUJNaHLwTqFp8YbCauidhIxekE8ORQ9LD7aat3ZJuNLRr6ZUvFEnmjSFB8Pe
+         NBkFIyT35bnpsvUIznL6/Riix5GZmHmecUmiDcTtRqhqXqgDd0PWmRe+Liv1UmCcaTL+
+         rGUApibk7EWnrRcEIv2VvwxQtKsRJP4HC+otLuCZAR26IqSfV66uNhNbgP7V0O/A9/JW
+         06X/qGCo9jyLtrZwYKHiY+NzImvof4d0gxIqVChCgsOw01Qb+S/ILobyN0DqcQpZjiaW
+         AEEbqD3mzhNi62EtL26pBzoo6Ons9/GySbKz2dEBvBiMO+rfRdukR1mm4bfvjTo9e6sk
+         mgfA==
+X-Forwarded-Encrypted: i=1; AL+hErG+2mVyP3DAuY/Rqv24UuNwM7qaJo8ELAuxwJJqUGaHKu+yxnDYyyWCOhkmgmp5vPPC4sII+2Tr5fQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7C2U6qpqNDg4INByv5AuHV/xbuUUkld3UByYfh3X1kYZqp9i2
+	75szSoi9iYybWFtmqLjoZBaegLAiUgDuJlY2d5bi92JgDR9l2UvlVb6v
+X-Gm-Gg: AZFdTZedHqixaOv+q3prt1kdEWasCfTkx9SLwdYPN4wae6jPGy5bKEu9ipjmsV6gJAm
+	F1OJPu++6nSlU/q3Hxl4U0iFA7zK8hFcfDeORo9MWY5eOWynTbiozvbI4iyoNoTTJ57HHeLjmrW
+	R70lcoWStipVMJXqtcVlVS1IHqcMJUYWWv2yEYKTYfRS8bBgfxe3z0uc8Xx7+R1g044WOrk+ti6
+	1UMAGRGy9gzCa2nyLdET9zbUiiIESZm4Bvi74L41+8MOTfo9NCSqZxz8W4uyy2XGCITwjtrfBAx
+	rz/giO01aKoRjo5cfYhc8y6ZrEMpBlXPmLof4pey9lS7PPb11eqiJ/U7N0IzXy+dqSVl7VmrSEl
+	BeMOfAfv1+TjES5a12p3yqjf6JhztD6W7QIZ3z1Gc3QucRI6Ge+ioY6wUYeBTxakzCVLN/Wyy6Y
+	u4KqHpqp5kF3zeGsdCsdsgbjxZbOvlB5np+S0AqYUG0i0bV4ptmoZcFxSpiO4EBr07HWWtC2YY1
+	kOp0utuqU4EwsZSAc5d+BckkGqqr5+8vZ3u9ywepCncmOcJpy+5tp8MnBeLvOx2DD6ZIKMCcm6E
+	zfYkvaqQvjsbePpH0uXwJ52vei2RACmbyQ/3csWlhQC2li0/dfhKqCoYv4E3v7XD1eqhPA==
+X-Received: by 2002:a05:7301:db83:b0:386:fbc1:95ca with SMTP id 5a478bee46e88-38752199254mr7383193eec.33.1796532286835;
+        Sat, 05 Dec 2026 20:44:46 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9c1c:d617:9ac7:42d5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm26493058eec.13.2026.12.05.20.44.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 20:44:46 -0800 (PST)
+Date: Sat, 5 Dec 2026 20:44:42 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: matemolnar88@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Sebastian Reichel <sre@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, 
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v7 8/9] Input: axp20x-pek: Add AXP192 support
+Message-ID: <axTnsH2GJSzR2I9C@google.com>
+References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+ <20261206-axp192-v7-8-0200fc77da53@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,166 +105,44 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261206-axp192-v7-4-0200fc77da53@gmail.com>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
-In-Reply-To: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
- linux-input@vger.kernel.org, mfd@lists.linux.dev, 
- Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
- Alex Bee <knaerzche@gmail.com>, 
- =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526534; l=4376;
- i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
- bh=D5ti3GIYhSUEohzAorgIlBk6Ij2FsVmivq5onb5mcM0=;
- b=LHxLWjD+K245EQo4bd4MZHXgzxBgfCz79hFaAjDgtyCpUw2GACuI/JHhS0jyciqI84ZVosy+5
- ZIzHX4esMPjBkRvfh9bvYRuc84B8vJdz6gaopymRRP6IL8KkETEm3DH
-X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
- pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
-X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
- auth_id=1759
-X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
-Reply-To: matemolnar88@gmail.com
+In-Reply-To: <20261206-axp192-v7-8-0200fc77da53@gmail.com>
 
-From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+On Sun, Dec 06, 2026 at 04:09:00AM +0100, Moln·r M·tÈ via B4 Relay wrote:
+> From: Moln·r M·tÈ <matemolnar88@gmail.com>
+> 
+> The AXP192 has no rising/falling edge interrupts for the power key.
+> It only raises short-press and long-press events, after the key has
+> been released. Add an axp192-pek variant that reports each of those as
+> a complete press, so userspace sees a normal KEY_POWER press/release.
+> 
+> Set the variant info before the input device is registered, as the
+> interrupt handler now uses it.
+> 
+> Signed-off-by: Moln·r M·tÈ <matemolnar88@gmail.com>
+> ---
+>  drivers/input/misc/axp20x-pek.c | 29 +++++++++++++++++++++++++++--
+>  1 file changed, 27 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20x-pek.c
+> index a02cdabcf..739da57ca 100644
+> --- a/drivers/input/misc/axp20x-pek.c
+> +++ b/drivers/input/misc/axp20x-pek.c
+> @@ -35,6 +35,11 @@ struct axp20x_info {
+>  	unsigned int startup_mask;
+>  	const struct axp20x_time *shutdown_time;
+>  	unsigned int shutdown_mask;
+> +	/*
+> +	 * The PMIC only reports short and long presses after the button is
+> +	 * released, not the edges, so each event is a complete press.
+> +	 */
+> +	bool press_events_only;
 
-Add a table-based lookup method for constant charge current,
-which is necessary when the setting cannot be represented as
-a linear range.
+Does it still register 2 interrupts?
 
-This also replaces the hard-coded 300 mA default ccc setting
-if the DT-specified value is unsupported; the minimum value
-for the device is now set exactly instead of relying on the
-value being rounded down to a supported value.
-
-Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-[Moln√°r M√°t√©: rebased onto the current driver, which now has per-variant
- descriptors and callbacks; dropped the review tags because of the rework]
-Signed-off-by: Moln√°r M√°t√© <matemolnar88@gmail.com>
----
- drivers/power/supply/axp20x_battery.c | 59 ++++++++++++++++++++++++++++-------
- 1 file changed, 47 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
-index 4af1a209c..f31b735ed 100644
---- a/drivers/power/supply/axp20x_battery.c
-+++ b/drivers/power/supply/axp20x_battery.c
-@@ -98,6 +98,14 @@ struct axp_data {
- 	int		ccc_offset;
- 	unsigned int	ccc_reg;
- 	unsigned int	ccc_mask;
-+	/*
-+	 * Lookup table for constant charge current, if provided this is used
-+	 * instead of ccc_scale/ccc_offset.
-+	 *
-+	 * The table is indexed by the field AXP20X_CHRG_CTRL1_TGT_CURR so it
-+	 * must have AXP20X_CHRG_CTRL1_TGT_CURR+1 elements.
-+	 */
-+	const int	*ccc_table;
- 	bool		has_fg_valid;
- 	const struct	power_supply_desc *bat_ps_desc;
- 	int	(*get_max_voltage)(struct axp20x_batt_ps *batt, int *val);
-@@ -253,7 +261,10 @@ static int axp20x_get_constant_charge_current(struct axp20x_batt_ps *axp,
- 
- 	*val &= AXP20X_CHRG_CTRL1_TGT_CURR;
- 
--	*val = *val * axp->data->ccc_scale + axp->data->ccc_offset;
-+	if (axp->data->ccc_table)
-+		*val = axp->data->ccc_table[*val];
-+	else
-+		*val = *val * axp->data->ccc_scale + axp->data->ccc_offset;
- 
- 	return 0;
- }
-@@ -675,16 +686,35 @@ static int axp717_battery_set_max_voltage(struct axp20x_batt_ps *axp20x_batt,
- 				  AXP717_CHRG_CV_VOLT_MASK, val);
- }
- 
-+static int axp20x_get_constant_charge_current_sel(struct axp20x_batt_ps *axp_batt,
-+						  int charge_current)
-+{
-+	int i;
-+
-+	if (axp_batt->data->ccc_table) {
-+		for (i = AXP20X_CHRG_CTRL1_TGT_CURR; i >= 0; i--) {
-+			if (axp_batt->data->ccc_table[i] <= charge_current)
-+				return i;
-+		}
-+
-+		return -EINVAL;
-+	}
-+
-+	i = (charge_current - axp_batt->data->ccc_offset) / axp_batt->data->ccc_scale;
-+	if (i > AXP20X_CHRG_CTRL1_TGT_CURR || i < 0)
-+		return -EINVAL;
-+
-+	return i;
-+}
-+
- static int axp20x_set_constant_charge_current(struct axp20x_batt_ps *axp_batt,
- 					      int charge_current)
- {
- 	if (charge_current > axp_batt->max_ccc)
- 		return -EINVAL;
- 
--	charge_current = (charge_current - axp_batt->data->ccc_offset) /
--		axp_batt->data->ccc_scale;
--
--	if (charge_current > AXP20X_CHRG_CTRL1_TGT_CURR || charge_current < 0)
-+	charge_current = axp20x_get_constant_charge_current_sel(axp_batt, charge_current);
-+	if (charge_current < 0)
- 		return -EINVAL;
- 
- 	return regmap_update_bits(axp_batt->regmap, AXP20X_CHRG_CTRL1,
-@@ -714,14 +744,14 @@ static int axp20x_set_max_constant_charge_current(struct axp20x_batt_ps *axp,
- {
- 	bool lower_max = false;
- 
--	charge_current = (charge_current - axp->data->ccc_offset) /
--		axp->data->ccc_scale;
--
--	if (charge_current > AXP20X_CHRG_CTRL1_TGT_CURR || charge_current < 0)
-+	charge_current = axp20x_get_constant_charge_current_sel(axp, charge_current);
-+	if (charge_current < 0)
- 		return -EINVAL;
- 
--	charge_current = charge_current * axp->data->ccc_scale +
--		axp->data->ccc_offset;
-+	if (axp->data->ccc_table)
-+		charge_current = axp->data->ccc_table[charge_current];
-+	else
-+		charge_current = charge_current * axp->data->ccc_scale + axp->data->ccc_offset;
- 
- 	if (charge_current > axp->max_ccc)
- 		dev_warn(axp->dev,
-@@ -972,7 +1002,12 @@ static void axp209_set_battery_info(struct platform_device *pdev,
- 	if (ccc <= 0 || axp20x_set_constant_charge_current(axp_batt, ccc)) {
- 		dev_err(&pdev->dev,
- 			"couldn't set ccc from DT: fallback to min value\n");
--		ccc = 300000;
-+
-+		if (axp_batt->data->ccc_table)
-+			ccc = axp_batt->data->ccc_table[0];
-+		else
-+			ccc = axp_batt->data->ccc_offset;
-+
- 		axp_batt->max_ccc = ccc;
- 		axp20x_set_constant_charge_current(axp_batt, ccc);
- 	}
+Thanks.
 
 -- 
-2.43.0
-
-
+Dmitry
