@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655605;
-	b=WkOiBWKhfjI5XWb29k8JrS2aHEI21o0X16s/8mcMN6vZ2UiJKSHLWd8nth8AyL1ddv5E
-	 ZMM23geLin8e0fU0v8UrbCyB9/mqJZyHzzbj2s62Nnr0r1K+cqDWhCjUHMx1dG+RzwdeI
-	 iEHaqMJPE3HeiYBh7zAbELUN2zswHFB8b3gGa3uxKvG5+QE9A3W900/v/jC8zQL7YHM4p
-	 UnZ4tSj9982wX5TmWvXK1Qqu66CU57GPYO7WSTjJCtRFQUVTbp77ZYmysrGMgVrqKmXyF
-	 1Ci/5jdux4Z+UahK0z+lsMaO9myreSQ+0vdIj2aU9FxJiBdgMBrfeCUjb3a7MD2wkLA==
+	t=1796655665;
+	b=MEgzPXowRFxVEiIMX5+SYla53vUcIWmKyIZVryRqflBpR6uo7o8eZGNpWAC4hohj1br4
+	 ZZRbgqSBgM32S+CsWFWj7YXMEqzdkmgmVQepxrf+jy4Emb6tLKXJYF3o0QiTti0GYZSJN
+	 g5H9OpHlZhVlggDYTHIWt+QQEx2iQ31KoD94g8sWg8RV6EDh9RR1vrZWv1baEAGdbcxeh
+	 rSWktBZWjE00jq8rVbsW8Cn/wYuaQqlIJN4xdmp+bhe/RToNpc3MbUQXmUP1MDo0/2TGW
+	 eBmjl0QRhGR1aPLxds3nckAKSLRiEZhXM15PsXZnkwb99rpZJMfNVpumzIEM7mnYgew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655665;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=4NKJldNVrgY6BQJOEWWIXtpdvbwVaLvQWpfJFPGIeDc=;
-	b=tdEpRgwqsUeu7a5dI/4ZfBdt9y85PjavoLGZTIxwkdomrQ1Ob8qieLoPjK64BPEfN+nk
-	 f88shH3YRXKID7lTKK64C0F0DW0fxvP891iXmBfVWDSgZGTKJFm6jWM5IRcbOH+4Db8sw
-	 SwuAkoe0YxHNqdgV4sl6PHauWzcBTPRICyao7KgabJN2xaCOsY0LQnZFcUVm0tlyiTT1E
-	 XSeeCMFmTb/7SAE10QnWIkShLLz27ky8++HSnagFwRIOKsChi696GRQWG+HLobW5H2m6o
-	 9FowbD0TlJJ17D1DBVfruFIXx8HC9RQr5ZJ9oflRAcSfFi4/Bejr5e5C7JZa62J143g==
+	bh=0POXar2929YoAdIxGczBNf9qLpFnL0rmqluIuzWPl0M=;
+	b=W1zp62IAvbs1OXyC//RWipJuHGhp3CmQV+S9HaHO5FzLISwhj7QKUiBMS6DHNngJJKlW
+	 jkeOuuqh7ESh/QjjdIjhy5yh3VHQfaUE4tvwsrUWPGHaIUSwKutARS7+q2KJRVqTD9UB9
+	 IMit0bUaxoE/2UWQvcNJp3+uVVwzbDADeAIadNa9fQPeKSkqDLjjz0ENw29wknG5cO3Fg
+	 hmrHBi1C+MpFIWV42MyxJfGnJszFyaEk4HFaZfzKsJ3m5oNhmDqYJoa7/SemYLuQP3wRr
+	 LS2ShvqwDcuGZH6vV+dF/hJ0OLRlF9I4ZsRAM6TjjhF7iHgnkBBvT2L57Q23qO0Xc2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="G/Zt35/9";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuNvqaZQ;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAE1606A6AD
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 15:00:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CAE1606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A161606A697
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 15:01:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A161606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G/Zt35/9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuNvqaZQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796655605; x=1828191605;
+  t=1796655665; x=1828191665;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=4NKJldNVrgY6BQJOEWWIXtpdvbwVaLvQWpfJFPGIeDc=;
-  b=G/Zt35/9dQQ0hEQzfQaKAaWY2zV9P/szqJ86FZfcM3sD3NSl8jrsHA1r
-   jnSTxRWgH7P6iub8oJ564CM8Zb3zxxBV8+ltORdBjwrqSU6sfxw1LGfcb
-   TWkWPs5OCoyKefk/gJ0Y7gvRShwCkieOOVMBSfOtAOb7pu5RMGL0VoMOw
-   pEh6KjKcMW/9ZwJNSpX6XBhH9soC1S/TyFIKjuVgEMMXgp6yd+RmbWlYR
-   LEVHEDnzdlpGl8sPf50NoNiVbGGA/1dsBTN+DIbhRJKCkdbT/PjCE/Z4O
-   UPrHxeeflT+rPAxFKFLVu42vJ1VBGgDZs9zBxSAEz2scH0cRUAR/dboDK
-   w==;
-X-CSE-ConnectionGUID: j/805H8cSVGWUy1AJWf6/w==
-X-CSE-MsgGUID: gYJEMBs1TSmXSv+5n39CeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5586904"
+  bh=0POXar2929YoAdIxGczBNf9qLpFnL0rmqluIuzWPl0M=;
+  b=RuNvqaZQYc0rCZlK2ccyafLj0AfjEvR2GOlgkAYmTZI8uHNOfKnj83ww
+   WoOTnFAMjpVtt8JmpvqPpqUXPKiipHUp1d0nc8ivSRzsQOtI6i/cW50Yo
+   vvaJ6ffCSk7NFwB20s7Bb2P5r2VlqEzHaO2oj68msUw5Mt5/iPhyem8m1
+   1y6M2ROfZkVMnlneOQmxP+nhbiJ0iA9S0kJ38d4bPhtPw3c7tVEH1NKME
+   2j2ZTJnLtyFTFiNGPv7Npr4iVIEvK1u+nyjbH9d/5CGGJaiLZoBMnlq8c
+   W6BWmGJVuF2sgtkE1H6nky+Qkfs/8mjq1GCyRrH2KEN4qxtjrLKm0opjL
+   g==;
+X-CSE-ConnectionGUID: eqNr0oBmQpSMZ/dGOGBHUA==
+X-CSE-MsgGUID: dgJsTOW5RjuAki4aURVKug==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5423288"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5586904"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:00:05 -0800
-X-CSE-ConnectionGUID: 3/Qujh9lQWe/rPAwflP5ZQ==
-X-CSE-MsgGUID: RrOrMYBkRWmKMzX6GtChNw==
+   d="scan'208";a="5423288"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:01:04 -0800
+X-CSE-ConnectionGUID: rgdV62BnTfOxke5Ocj5EtQ==
+X-CSE-MsgGUID: oKczI/KSRPa2KiSVEaykRQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16470464"
+   d="scan'208";a="14515607"
 Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:00:03 -0800
-Date: Mon, 7 Dec 2026 17:00:00 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:01:03 -0800
+Date: Mon, 7 Dec 2026 17:01:00 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Vineet Thakran <vineet789thakran@gmail.com>, linux-iio@vger.kernel.org,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
 	Arnav Kapoor <kapoorarnav43@gmail.com>
 Subject: Re: [PATCH] iio: light: tsl4531: Use local struct device pointer in
  probe
-Message-ID: <axbJ8PZARMWA_VGd@ashevche-desk.local>
+Message-ID: <axbKLCe2cPYGpJH5@ashevche-desk.local>
 References: <20261206113424.94257-1-vineet789thakran@gmail.com>
+ <20261206214123.428d7d0b@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,31 +85,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206113424.94257-1-vineet789thakran@gmail.com>
+In-Reply-To: <20261206214123.428d7d0b@jic23-hlaptop>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 06, 2026 at 11:34:24AM +0000, Vineet Thakran wrote:
-> tsl4531_probe() already has a local struct device pointer. Use it for
-> the remaining &client->dev uses in the function too.
-> 
-> No functional change.
+On Sun, Dec 06, 2026 at 09:41:23PM +0000, Jonathan Cameron wrote:
+> On Sun,  6 Dec 2026 11:34:24 +0000
+> Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
 ...
 
->  	ret = tsl4531_check_id(client);
->  	if (ret) {
-> -		dev_err(&client->dev, "no TSL4531 sensor\n");
-> +		dev_err(dev, "no TSL4531 sensor\n");
->  		return ret;
->  	}
+> >  	ret = tsl4531_check_id(client);
+> >  	if (ret) {
+> > -		dev_err(&client->dev, "no TSL4531 sensor\n");
+> > +		dev_err(dev, "no TSL4531 sensor\n");
+> Whilst here make this
+> 	if (ret)
+> 		return dev_err_probe(dev, ret, "no TSL4531 sensor\n");
+> 
+> It isn't worth the churn of leaving this for another patch.
 
-Right, but you can go a step further, make another patch that converts probe
-error messages to dev_err_probe().
+I haven't checked, but if it's the only message I agree with you,
+otherwise separate patch is better.
 
-	ret = tsl4531_check_id(client);
-	if (ret)
-		return dev_err_probe(dev, ret, "no TSL4531 sensor\n");
+> >  		return ret;
+> >  	}
 
 -- 
 With Best Regards,
