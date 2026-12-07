@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675095;
-	b=CcFnRtTzI2roidicfP1elGei1+7yJqf+8jscSNDxftNdFRGSZvyzoso8CE/VSbAP5rr9
-	 ePoXY3xqTh3zpoHlzEoaSNvjHDqK914+97MpWrdHuWIjoQ5H/htp2H1+DVcIT8LfQk7AM
-	 feS7US7vDrPP/J3Lzb4EuUqHvXFalMljBZk1fIEN7ln8UcpXwq6GhDCZUAiaVqFtcUoyI
-	 TkPMa09yCeClMVC7rYG+Kc5jNdrGaVlk9zczApbIMGahhNTX6uGBaHvYtGjNBPtcjsx0T
-	 u/7xtp5x/JqCQsK6Z6FisWkpvaeVfvyhZgn/wgT2ohDt7Ub5Ex2uSBzojJUObdGk5EQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
-	b=if2aoEwZ6hFOo61t+8PJ+yrm8JIpIxHGWun7xwioq5lx8eEgRV8/Y8SZ6T7W0mNmoaCq
-	 wGbyMighj6gVZvvMn5qMgs3AdRkC4mNsRpcQgz1z8tn/7B+NCFCRLqk0edTt2EbzBZrSd
-	 rtsESS70ScTMGAzX4VL4saoDLeXWKEzXvt+AEW3Bbpru9Q5DaFhhCZcbKeoJy+tRKTQJ4
-	 jYie3GpFIcFpZroIffQ24r4Jqyav2ss1Yq52JeF6+iMb4F/K19rS0eIzz9cCpd6LO9twm
-	 r1SEKJckdvgcRZTmcotgSAcE2tkV2Y+xUtOjd3t/9QYQLjz1/E1bN/lJtuDdQUHDINQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zovw+8J6;
-	arc=none smtp.remote-ip=209.85.167.72
-Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com [209.85.167.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796678150;
+	b=sigSJ5e6vmB6OdbYy6AD1tHISokcGBLQxmGV+LENx9qSjyLC1kAKdwN5M5qme8KXbqmc
+	 dRuFTyuVj43F7Y2v1jO5L0I+HOzqu99AHLOP+E+oDupgVRbFHHPo1yS0xH+pWTpixitaX
+	 9QD2xpGp98kfZOuciU98QUugawiTdg6bxVWW4OX0r3hsvm1ubvfife7w24yg+AzDCMydQ
+	 mgON8DFnkKVyk4x/cmw9WeOzQeEDYJ/f3ysYC7RngWWtUy3QhLnSxpKzSSKt1qo1+vhSj
+	 KNrp0MYqzcsbLj63Neh0wAoHWcakx1ySvlwieMIoJn/9LAc4CINI8gHCxXtMrViPNng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678150;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=X71PUTMVRl4UTOv08aVkErbdixRdjycM/P+Z3IdgKo8=;
+	b=jCb8KD/seOTlx0R8Ex5jWxgBC31zxbdTh25uFJDdK+zLdMq2nnCMPj6WltGyAuori54O
+	 y3pqXtI42Bv1eu21s5DKqYXIaaE28nMyA6ENIvRjfVFq62KWy9W+PmgsOp4qIj+UUtc7Q
+	 TSxAjYzILaFrYc4QIgornlriTYbGhk936ywLaJCzhIblpOjrr9SRH9UlTVXuWzphaE4gx
+	 tKAPquy3Z90b7OF/2XXC1jNvwSUrVF8Gn3kJq8dMBT/MZS+3QcEzSSEYlcjRVaOs3ZxFe
+	 5TQRDgzjOMsXwu4m9E6qYaeudb01i/cmpoivI0YpdjttGAssoQEhmUWf3D1zZQe+iGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo0caoXs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78943606A31C
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 21:15:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo0caoXs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796678150;
+	b=dz/IJnY78MImie0P9oLLNcHTRH8sDLwgCF1fxdDhxjRg7/6epANR0rPXq6FoSBDHkHyz
+	 bci4c0q4c8vPUt4lr7QKy5VwrUqKwd1M4jagNTUCGaTSU5ywwNP8vKMCZVUxnEntkJ1Sx
+	 LlKXx1b3nonDfSLE8/lg/iMarMv0oP2g1kfB1Ea9LFkUP7jb9Ub1C5SVAj3MngjKZJsqD
+	 tMoHvEamYh1NO9XU3Vs6DVl/1KrH8M8zyvK0mVhxTZ/iumkdUdFwuPDbAa5bdVCHZM/CH
+	 IsW1zsHedHyVtyv1B7K4nuT+7JPEudV2eTh4vsM+fdKhzin675Xf/TrgNSeNhhAwePA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796678150;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=X71PUTMVRl4UTOv08aVkErbdixRdjycM/P+Z3IdgKo8=;
+	b=vExhLYCjOjy1gf3v0C1cFMIW/5AtAFCX4W5PfQSxTwV2ESIB+B0p5YqkjO0vEJtyItli
+	 8X1TZ7DcUFeMqKoqSB5YD+AAR4UjsaJ27clBiUHRgJ8xortZeG5DDQHPmMNvEjiMthYls
+	 0CEismkgljIHZtsh0ex3BD6Z0r4FZfaOMFZA+3SISKr9VV1Rph2DCPOzWFrmr3YCktaXn
+	 yTsonJdODSdDJc37/nU0tRdB0/uRR7znYsBgCjIcB8BiQ9lG5SMERLyfs02ywY/Tw5VQs
+	 V5kJUhRZBzuYa/sGVn8rxM2PXXUbxp03ZX+2D8fm52CW4wx6N6CGt/dgJcPmjLwT9KQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFFB606A32F
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 20:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFFB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zovw+8J6
-Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c156f01aabso1838044e87.2
-        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 12:24:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796675093; x=1797279893; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
-        b=Zovw+8J6DOMeXKQ97RtIbGP17DIbqSFctMKn0nscYrzSHHOuN4WOkF8TGe/twHvjIC
-         OrH7wqd1COCcUq4BGIH9Y6Fydm1Y83aDwzcbaQnvFTK+JLX35pl40Wgy7x+VwxWbEQ1o
-         NweGnv9rhWpM8nQHIT/ApPVpfZ0KUsgEGqYfUcpXa8c6pU6wQNqdUaDlLKdwpUMy8DW8
-         ltT0zFntHw1qLXi2dZuGYm81l8rgomLMEZUWNTTRuGmP0ZHF831VgVxVU1nD+UPw4eof
-         WyaSn3Ji05jX5VQlgOSgXLPVC5yFXSC9lkFqT9Sswz6Dmsg5r/gCvAQsbsugg02HhKnH
-         KMwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675093; x=1797279893;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
-        b=LZYNiVLyKxxd6pWE416IanQvmYjWFLoYBOblXo/ZFV7VJeTEPDwRbwJRvZNUd514ep
-         1dOEsrZqbcEO612cvnq7HYpQkwcchu34TDdyDZnMIYaktMh9deaEkLOm0j6NpAN1fmFw
-         0XFpCv5E8WFpOxhjfQUGTtBYbnyRIn029vIEcV+/AB7sKIxI08Yiq3eOgvcy/4GApS70
-         +qlXyV6sfEGeIC7Ph1fwo4Gnf677GQavtzmOdu2g0BldTenqn6a2rApzs9HPnmruRLXa
-         VDkROySnrceEZ2Jf+2F08v8Y2Ol7bpZqR3uMw/AgvZ95Qm1NywxZo6g869u9B8XZQXJ5
-         1CGA==
-X-Forwarded-Encrypted: i=1; AL+hErHsQHHZvIP4/WBkkJ545hwxRdFF0zYUY++cfCTGNoX1NOuSVtUy1DgqQOmS7LVQ0zDLOg93I8cRjB4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1JQAYvBE1RpjUn02Iq9yooYTOyL9N+hh80aJA9O3tioJbi2lc
-	Pk6B+WURHmVQ8FtKjEf4qon81LRgcq2yDiJFICdhPSnYyEg9o9osgZuTiq1JB8IxInu3O3fNq5R
-	8hLWocKg6wQ==
-X-Received: from lfru12.prod.google.com ([2002:a05:6512:20cc:b0:5c3:a740:a9dc])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3c95:b0:5c3:a4ef:df16
- with SMTP id 2adb3069b0e04-5c3a4efe64amr758089e87.11.1796675093526; Mon, 07
- Dec 2026 12:24:53 -0800 (PST)
-Date: Mon,  7 Dec 2026 20:24:48 +0000
-In-Reply-To: <axbGs0ZZAqMAOyba@tzungbi-laptop>
+	by smtp.kernel.org (Postfix) with ESMTPS id 998EB1F00936;
+	Mon,  7 Dec 2026 21:15:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796678150;
+	bh=X71PUTMVRl4UTOv08aVkErbdixRdjycM/P+Z3IdgKo8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Xo0caoXsECX3izZ4Aw7PwBI6rxQjpCwlX6yp4db8JzkdelQ0v3VHowITsFWprUhJK
+	 oCvTxFMO3yiq7MWHKb3TNsKTIngAMq42NGanmpN5266+DZqdj5IOH1M8RQ/xrZktE2
+	 KhYWwcCaD3lV2rkaFJPSU8cbzId+1VA6rdz8gFHrmDLj+8REI0ocLSD9UakCJmrcbj
+	 xuSPZdJFChkOEpREJfdV01Q6dEun0P3ijW6sgLOpvq+nl/uUmz4pfZt2SZvBtYMmHV
+	 Cq7Mj21yultFoS45A8PCsKuvuHUjoVUpGaxNiNg54RvrzLRMpBB4Mk9Wyl2jLnn/BB
+	 bHQvCBnaNuGDQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ED5A350EFB;
+	Mon,  7 Dec 2026 21:15:48 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Subject: [PATCH v2 0/2] iio: pressure: hp206c: Drop the unofficial ACPI ID
+ and use a fixed name
+Date: Mon, 07 Dec 2026 15:15:48 -0600
+Message-Id: <20261207-kbug-l2432-v2-0-bc28f39879f9@illinois.edu>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,65 +83,67 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130201635.3600292-1-dbalint@google.com> <20261130201635.3600292-2-dbalint@google.com>
- <axbGs0ZZAqMAOyba@tzungbi-laptop>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207202448.2750422-1-dbalint@google.com>
-Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
-From: Daniel Balint <dbalint@google.com>
-To: Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Daniel Balint <dbalint@google.com>, Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
-	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAQiF2sC/22NwQ6CMBAFf4Xs2Zq2YBFO/ofhQGGBVVJMSxsN4
+ d9t8epxknnzNnBoCR3U2QYWAzlaTAR5yqCbWjMioz4ySC6VkFyxp/Yjm2WRS1ZWbT7oig/FpYU
+ 4eFkc6H3E7s2PndcP7NZUSMZEbl3s53gLInl/w0EwwXhsFyXXWl3LG80zmYXcGXsPzb7vX5K+r
+ n+5AAAA
+X-Change-ID: 20261206-kbug-l2432-79a3fb90f45a
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
+ Leonard Crestez <cdleonard@gmail.com>, linux-iio@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796678148; l=1293;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=XdWpZPBSQxFSGPDwPF82Cif7zGxc0LxY9sZfArtKazQ=;
+ b=twKhVd1h66KM/PMg2+E1t1JxoHKnKhmkDRkAUTH9VRDba33wkfEUyrpSjFGUo/dOiN663c1fz
+ EC/I0VrW6CTDTVIqgkiYogxiJCL45zoVC423uEtnk1+NzI6Gtsy52Y+
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 
-On Mon, Dec 07, 2026 at 10:46:11PM +0800, Tzung-Bi Shih wrote:
-> More of an architectural question: why does this have to rely on MKBP
-> events to retrieve the data?  Couldn't the EC gather the data and return
-> it in a synchronous host command response?
+Andy pointed out that the ACPI ID HOP206C is not official and that no
+device uses it. Patch 1 drops it, which also removes the ACPI path to
+the NULL dereference that v1 fixed. Patch 2 is the v1 change, now a
+cleanup with a rewritten commit message.
 
-Hi Tzung-Bi,
+Changes in v2:
+- New patch 1 drops the ACPI ID, as suggested by Andy.
+- Patch 2: rewrote the commit message and dropped the Fixes tag (Andy).
+  Kept Joshua's Reviewed-by, as the code is unchanged.
+- Rebased from fixes-togreg onto togreg.
+- v1: https://lore.kernel.org/all/20261206-kbug-l2432-v1-1-03fb470bb687@illinois.edu/
 
-Thanks for the review!
+The patches and the changelogs were drafted with AI assistance (Claude
+Code), then reviewed by the submitter.
 
-Asynchronous delivery via MKBP is mandated by the existing EC power
-monitoring interface (synced in commit b57af7f8d194 ("platform/chrome:
-cros_ec: Sync host command header with EC")). During the architectural
-review of the EC power monitoring subsystem, it was a specific
-requirement from EC firmware owners that the EC has to avoid returning
-all rails synchronously from the host command handler for latency
-reasons: after EC_PWRMON_LATCH refreshes the power accumulators,
-reading back up to 64 channels across multiple ADCs over I2C takes
-non-trivial time and would block the EC host-command task, risking
-host-command timeouts and stalling unrelated EC requests. Returning
-immediately from EC_PWRMON_LATCH lets the EC sample/read the latched
-rails asynchronously and emit each channel via MKBP.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/iio/pressure/hp206c.o after each patch; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
 
-Since this protocol is already fixed on the EC side, the driver collects
-the async MKBP events triggered by EC_PWRMON_LATCH.
+---
+Weidong Wang (2):
+      iio: pressure: hp206c: Drop the unofficial ACPI ID
+      iio: pressure: hp206c: Use a fixed name for the IIO device
 
-> `accumulated_energy` is never reset to 0.  Is it intended?
+ drivers/iio/pressure/hp206c.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+---
+base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+change-id: 20261206-kbug-l2432-79a3fb90f45a
 
-It is intentional. It exposes a free-running cumulative energy counter
-in microjoules since probe, matching standard IIO_ENERGY accumulator
-semantics. This is what userspace expects as it computes deltas between
-consecutive timestamped buffer frames. I can add a brief comment in v4
-about this.
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
-> Consider using `mul_u64_u64_div_u64()` to avoid any potential overflow in
-> the multiplication.
 
-Switching to mul_u64_u64_div_u64() in v4.
-
-> `st->lock` looks redundant:
-> - This handler runs in a threaded IRQ, so it won't be called concurrently.
-> - `cros_ec_pwrmon_stop()` is called via devm after IIO resources have been
->   cleaned up (LIFO), so it cannot race with this handler either.
-
-Good catch. Dropping redundant st->lock in v4.
-
-Thanks,
-Daniel
