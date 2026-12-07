@@ -1,89 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644098;
-	b=qk/7AL6QKb3lQDxTNqUe4fhLuEnhRf+j3wlb6H+5BifxT+grgJC15lijAU+mgD4+PXbF
-	 rCrNW86Kh55QCDJj5YgPmMLFUonjwkDKQqaoDu/hBr594YJ5Xc3mOVeK93MyWfWVqVneE
-	 7jvmHKJbxeWYPLZWrN9VXv67HNPRrkc4Nm6Dbj5gvRGKtw2d5IIcwbEVDzsQ6uOQLjDu1
-	 XBFtyW9vSqCbS3KiA/F36SQz2bwxUwpHVKVWtgDTOLHQ0iimcw/ndmYMyrayOegourPss
-	 F7CoryHrX3wqFFzTHyV+yClBNL/zyAUlsp1oWFbeuHD+E83XNLGYkgzPQZj2CINLFKw==
+	t=1796644803;
+	b=RSnzyTAMnDyVQdiJrCv/e8YpOYFx/gj185adquu7e1kZuml17x0UXgMsdZzIkzFZLa8T
+	 v7xv3axrvEqktBEqrNJ8pMXE/0griIBMRYVqyAGDOwM3oRFwIw5pDIxatuj8aInnPvlAh
+	 nEtP1Bz7TGEMGaFENBOmHrLfHqtpM01k+w+36pj7LM/ID+aroT/VofgZimcBxKI85ydD0
+	 3uKe0yMvscgnm7f1FTUn7DGVEIf23UaUzv41d3Fk68aof2FE76BFjYvSOtH5GyvdpLUpO
+	 Sur2yFExy8ILIWvishs1ldxFiN+5enO2BmeHrGaChUyWu90xWjRfyilPBSXa8r/ktPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644098;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
-	b=iDLlhuk7KA39LvlrOSttulNO8kcaK84z+sTdnPzcCu3uZFCYYzo9eNz9uVcFynZ6oDEQ
-	 1j27vgmnfUnETI6sknzVtJAf3pA2mrirp/IUzWZFs2xZ/BCoI2quS2zzRbu43A9ldZ0p/
-	 oj0Oc1MnUPL3amQV+oS01HOHyVLc8ApMuiRg2KmidBQM8mwxBdHDyoY5gnRcxYGLKIaP8
-	 IHRlsY3PpL5DwtFYBu0y9mlKT27DYM6tNIUXQIekVD6Y18ESyy/lcgHQKfeeKnD+J0ake
-	 MW1HptromsvUe6Rb6x5O5WOHVHp0Q8FGycAKyZuSRnfoKWcMQ81Qs1uWTq8MNaXlL+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644803;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=YCV2+E8HcwVBTUNHD6kLbBwu8CDW6kT2g3O6cikzIv4=;
+	b=ZlQf2lrPCvYO5rHCFU6otBrpm4QN7QhvTGLkuYfxydUgOqSaiIeAJFU5Ru3ZSXHgXNbT
+	 Rd4jpY021m/FdV/WthcfzP7WpBJZr2b7AxL5ghLBz9HNF9H4Y48IGrROdmKrKPQbyfGOo
+	 Xk/sR9HGXHr9PfztrK/Ucnv//HmK43LdW1KeveJAM1/lxPtJ0Eabf9x0R+ZICPzoJJHJe
+	 mnYntqfR41L54sAFL32JMtzCZE7nZRsxYe9dvhFjdL8XtHzbJmXqFcYWUXZ9TQTm9qcTb
+	 vlXB9eYO9SoJL3OVRzEdnhbw6RtQOs8SIRg0mavanyLSqPlOVVbE3WkaFgOzJr4S0Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyzAK0YI;
-	arc=none smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jxj9o8WS;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0380606A31F
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 11:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0380606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBA0606A6A1;
+	Mon,  7 Dec 2026 12:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBA0606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyzAK0YI
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so32213e87.3
-        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 03:48:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jxj9o8WS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644091; x=1797248891; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
-        b=VyzAK0YIoT1apt+toCAl2TBeJPlRGMXcVPIHhIMYZV9q26rbPv/kZCJOGslfLm0ihF
-         +VwxN/QtCdJiBAfQ6n4f75gasgUS5425NiO98cPTwTcvUNojFtHZnuo3MjIctqTyiXLZ
-         mHQopMM5mlW3ymvX/tnQoeH59ou5yz7f1kw96q+iqKsREfxtmqWrKHzAZDCSL/aBsuEx
-         DRak8M8BIYGx1+SRh9sYA8Nv2r1aFGhsW08PWlK1mJm/L4sq41ZsCjKGH/RGnKBqRHza
-         W6vav+Gh91ZwXDYkIorUCpmbdGH8uxOGq/g1svxWjNamp53IPLASABorMiSbo22lPJd3
-         aU0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644091; x=1797248891;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
-        b=oigQPYdDqqVmQgzWL8OH+o9EHagT+iFWSBhOD5LsWZcRg2DhvdHeUyllfpISXtk5IQ
-         ZZ+Ee71NBAzOUi3ZLMZWIVpozFZnXLyDfFp4bsNCLs2bQI4PYRSMFt7pzeLtf3dDXs44
-         UFk80khLO13h9+eOZeQl6npxAuh2A19ykuCL+hKtnLz2mKih8ZeCJfbh7dTlRPd6KSSt
-         lE+flFEXrvnQ7Xs3cLhn0zENaXkrHwzKwS6eUvJB28lpkieAx8Xiry/EVGqmRZZMuyNE
-         W46vd4VZf0AsMjZg1bUODhc6UeMVIn8MhAjeQoxRMGTd60ry/oRoelkNWJYg2T81LdSc
-         uf7A==
-X-Forwarded-Encrypted: i=1; AL+hErEOVcDvQ7PGf3qteoXOjVMQl41Q3spqKf3s09J0g3LTZRA/sZ9qu2Gr7ssPxFWmnCgYDCy8q2Zq2f8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFh8lpPrSbbKRwXax6xDoOj5Asa922zcei2cTFvm9Wcdjh+rwbK
-	R6xnOxM5YQYI7yFND0QhCIwyDsFwDAaEgrI5W+mv7Z/V0HDlyQ/8z47rPI7c5o3G
-X-Gm-Gg: AZFdTZfNTwZWjYxqMFQIZvAe204v6MYuuN6MTdawRmPsWQSXpOkK1WyO+3PzHOSXrF+
-	AZrMIzliggh1GOzmr9eg/wz82akfVKQWkBjbxbJomg09q5Q/gsorCQQm1VSUxRiTErHC1XVpMUJ
-	AWJnAPIwIukW3BqNlbLaKdrWDPZk4bqi0cq00dMUHX0TjRdC3+blzO4h9MKW0fmnjiADipod7Ck
-	sR37ZeQE0rUVS0DNOEnDjCDRRh6enLh1OHSBwofAkVTdS7SbI+qNMUvpg1ghuQxXareNmJFAmSD
-	LuY0OUyuHia1kZm/sXk3OIgrVgH1vD4hh3o4nvFOAAaTDA7JYSTyjwz7b83fvR1kvWSaY0lBPe6
-	y3S8vEpIKjc7pz9rwbAxqRgm86m+iCE0dtuyAW5XPM1rs1/Go3FFKXy3sm0F0B6HCR3O7sJ8UDj
-	8VyzLy0GCKuSikjx/DzC8zV5nte4Z23QBM/2LuUZUd9D/uAwCU2jPs1y4AirG7LYVYSgscUqL/Q
-	pp9gC82Zr6ZXzK3MlkbH2IDTrAmRMrwHYd/DbqIGt2DQkHRe2eWnMlEI7gHbMwFwgZzJB8ennnn
-	Eq2TO89QC7FJlXRT66pjsHy4a0nzau7K2Xh/xewleMSMs7GBI26wDWhGmjWn5lyWNm4Ogqr9XyP
-	XVi/u3F9d
-X-Received: by 2002:a05:6512:ad5:b0:5bf:d653:ff04 with SMTP id 2adb3069b0e04-5c3861cc211mr2252563e87.60.1796644090636;
-        Mon, 07 Dec 2026 03:48:10 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b01e08ec4dsm16871131fa.26.2026.12.07.03.48.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 03:48:10 -0800 (PST)
-Message-ID: <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
-Date: Mon, 7 Dec 2026 13:48:08 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796644804; x=1828180804;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=YCV2+E8HcwVBTUNHD6kLbBwu8CDW6kT2g3O6cikzIv4=;
+  b=jxj9o8WSthSSZegU+mSwZ6zljxuyvc7wxv2TYkcQ4vugI1Dz87MWXzGE
+   MzajH1pITO64UuMti6DqfZs0NvaqtWNgKk/K4bqSlZSY+AfIfKqj68ejK
+   qT93x2DK9vEFkdIdGWfRQ81nReATxq6M0ET1v+o3g6bxT+N9IczWVnMsi
+   b8hJrK/OpmtLQQuXfzCvD88WV9OTGHzHXN1M3FAHJMBtg1/HY2xMsn3yQ
+   PqdITSiCg/TiNH0Etuum2WBwAUYxPJYi20kPx/mEh2tMmkhUKSG2aeB7B
+   BwSD37oJBl9h/QWUjA5v3zkRcJFVNd48+IwUL3plLEukSh3K+YHcfzw6n
+   A==;
+X-CSE-ConnectionGUID: SBhgtvfuS/qbD9hBYDbLRw==
+X-CSE-MsgGUID: D81JIQpiRbKDfak+nz29GQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5454647"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5454647"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:00:03 -0800
+X-CSE-ConnectionGUID: mUmlv1weR4OJ7/tx400NXg==
+X-CSE-MsgGUID: ZzdiVW8RRS6hmhqZJi5lTQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14728351"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:00:00 -0800
+Date: Mon, 7 Dec 2026 13:59:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: robertijtsma@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
+ light sensor driver
+Message-ID: <axafvRaD8vIEnxzP@ashevche-desk.local>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+ <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -93,134 +87,145 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kim Seer Paller <kimseer.paller@analog.com>,
- Ariana Lazar <ariana.lazar@microchip.com>,
- Rodrigo Alencar <rodrigo.alencar@analog.com>,
- Joshua Crofts <joshua.crofts1@gmail.com>,
- Janani Sunil <janani.sunil@analog.com>,
- Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
- <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
- <axaU_7h35oD_UNG_@ashevche-desk.local>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <axaU_7h35oD_UNG_@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 07/12/2026 13:14, Andy Shevchenko wrote:
-> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
->>
->> The BD7971x are logically similar to BD7970x. Main difference is the
->> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
->> BD7971x use 10-bit DAC word.
->>
->> The SPI data format differs. The BD7971x requires two least significant
->> bits to be zeroes, and carries the DAC word in following 10 bits. The
->> channel number is in highest 4 bits.
->>
->> Add support for the BD7971x family of DACs.
+On Sun, Dec 06, 2026 at 08:31:03PM +0100, Robert Ijtsma via B4 Relay wrote:
 > 
-> ...
+> Add an IIO driver for the ams OSRAM TCS3430 ambient light and CIE 1931
+> XYZ tristimulus color sensor (found at I2C address 0x39 on devices such
+> as the Microsoft Surface Pro X).
 > 
->>   config BD79703
->> -	tristate "ROHM Semiconductor BD79703 DAC driver"
->> +	tristate "ROHM Semiconductor BD797xx DAC driver"
+> Unlike the older TAOS RGBC drivers (tcs3414, tcs3472) that use the 0x80
+> COMMAND-bit SMBus protocol and RGBC channels, and unlike the banked
+> MAZeT/JENCOLOR as73211 driver, the TCS3430 uses ams's direct-addressed
+> 0x80..0xdd register map and exposes Z, Y, IR1, and X tristimulus channels.
 > 
-> This...
+> The driver exposes:
+> - Illuminance (photopic Y channel) with lux/count scale
+> - Modified intensity channels for CIE 1931 X, Y, Z, and IR1 with
+>   per-channel (nW/m^2)/count scales derived from datasheet Figure 8
+> - Per-channel scale and shared integration time controls via the IIO GTS
+>   helper across 1x/4x/16x/64x/128x gain and 50.04/100.08/200.16/400.32 ms
+>   integration time settings
+> - Regulator management and system sleep suspend/resume support
 > 
->>   	depends on SPI
->>   	select REGMAP_SPI
->>   	help
->> -	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
->> -	  to Analog Converter (DAC).
->> +	  Say yes here to build support for a few ROHM Semiconductor Digital to
->> +	  Analog Converters (DAC).
->> +
->> +	  | 8-bit   |  10-bit | channels | voltage ranges |
->> +	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
->> +	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
->> +	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
->> +	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
-> 
-> This is an interesting approach, does it look like a table in the help? What if
+> Tested on Microsoft Surface Pro X SQ2 (SC8180X).
 
-Yes. I see it as a table, (but I am biased). If you ask whether the help 
-is actually rendered as a table in same way as markdown:
+...
 
-| col 1 | col2 |
-----------------
-| foo   | bar  |
-| baz   | baf  |
+> +struct tcs3430_scale_spec {
+> +	int max_scale_int;
+> +	int max_scale_nano;
+> +};
 
+Useless. Just use 2D int array directly.
 
-might be rendered by a viewer - then no. It is displayed as monospace 
-text. (Tested only with `make menuconf` from a terminal, which I tend to 
-use anyways).
+...
 
-> the screen terminal is narrow, does it look okay? Also it's not how we have it's
+> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> +						     prev_time, val2,
+> +						     &new_gain, &gain_in_range);
+> +	if (ret)
+> +		return ret;
+> +	if (!gain_in_range)
+> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
 
-It looks okay to me. I mean, rows aren't messed up. The rightmost side 
-of the help is just not visible if it doesn't fit. And, since most of 
-the other lines are longer than the table (which is less than 60 chars 
-wide), the problem of end of the lines not being visible hits other 
-parts of the text long before reaching this table. So, if one is 
-interested in the help text, he needs anyways widen the terminal to read 
-the help.
+Why is it not a problem? new_gain is still supplied below...
 
-> done in the many other drivers that support number of chips. Not that I insist
-> to follow the style, but just questioning the chosen approach.
+> +	time_sel = iio_gts_find_sel_by_int_time(gts, val2);
+> +	if (time_sel < 0)
+> +		return time_sel;
+> +
+> +	gain_sel = iio_gts_find_sel_by_gain(gts, new_gain);
+> +	if (gain_sel < 0)
+> +		return gain_sel;
+> +
+> +	ret = tcs3430_apply_itime(data, time_sel);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return tcs3430_apply_gain(data, gain_sel);
 
-I tried a few other approaches, but the table was finally the cleanest 
-way to explain the differences while having the part-IDs properly visible.
+...
 
-> 
-> ...
-> 
->> - * BD79703 ROHM Digital to Analog converter
->> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
-> 
-> ...this...
-> 
-> ...
-> 
->> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
->> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
-> 
-> ...and this have three (!) different texts. Please, unify to have
-> the same or very similar one.
+> +static int tcs3430_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct tcs3430_data *data;
+> +	struct iio_dev *indio_dev;
+> +	unsigned int dev_id, i;
 
-I suppose I can do this, although my personal opinion is that this is 
-again a _very_ silly requirement. I am wondering what artificial problem 
-this solves...
+'i' is local to the loop.
 
-Furthermore and in general, the requirements for a first line of a 
-header comment is completely different from the requirements for a 
-single line of help-text, that is also baked into a binary. Also, 
-requirements for the first line of a config text is different from the 
-above mentioned requirements. Finally, even if the text serve same type 
-of purpose, the purpose is still different for each of them. Hence, it 
-is just natural they _can_ be different, and it would be better if we 
-didn't invent yet another "general rule of thumb", just for the sake of 
-inventing it. That'll actually degrade the outcome.
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_regulator_get_enable(dev, "vdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
+> +
+> +	data = iio_priv(indio_dev);
+> +	data->regmap = devm_regmap_init_i2c(client, &tcs3430_regmap_config);
+> +	if (IS_ERR(data->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(data->regmap),
+> +				     "failed to initialize regmap\n");
 
-Yours,
-	-- Matti
+> +	for (i = 0; i < TCS3430_NUM_CHANS; i++) {
+
+	for (unsigned int i = 0; i < TCS3430_NUM_CHANS; i++) {
+
+> +		ret = devm_iio_init_iio_gts(dev,
+> +					    tcs3430_max_scales[i].max_scale_int,
+> +					    tcs3430_max_scales[i].max_scale_nano,
+> +					    tcs3430_gain_sel,
+> +					    ARRAY_SIZE(tcs3430_gain_sel),
+> +					    tcs3430_itime_sel,
+> +					    ARRAY_SIZE(tcs3430_itime_sel),
+> +					    &data->gts[i]);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	data->gain_sel = TCS3430_DEFAULT_GAIN_SEL;
+> +	data->atime = TCS3430_DEFAULT_ATIME_SEL;
+> +	i2c_set_clientdata(client, data);
+> +
+> +	ret = devm_mutex_init(dev, &data->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(data->regmap, TCS3430_REG_ID, &dev_id);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read device ID\n");
+> +	if ((dev_id & TCS3430_ID_MASK) != TCS3430_ID_VAL)
+> +		dev_info(dev, "unexpected part ID 0x%02x\n", dev_id);
+> +
+> +	ret = tcs3430_init_hw(data);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to initialize device\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, tcs3430_power_off, data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "tcs3430";
+> +	indio_dev->info = &tcs3430_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = tcs3430_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(tcs3430_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
 
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+With Best Regards,
+Andy Shevchenko
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+
