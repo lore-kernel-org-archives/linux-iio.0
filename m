@@ -1,89 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642056;
-	b=Lh7lACBqG4M6CmpGnGv0WGsbstUPhd3UDCnMOAMHdi0AZQKTRz2NqwUpSmCkdP8HShGu
-	 KIvlI/BSmUTKog/S9yo4/FvnUvMdpNH1WBi8DxYxHr2U/5h4mb2iph455WLO++zRijlHQ
-	 /xE2PV94DxeTlvuX3lGPr+mZtlt6OZJ2jUqqEhuolUw4PvMmoy39sQ7lea659kmB+YGuN
-	 ElsFjGX/ZiFYFo/1W8tQsLiAlrTisbaV6bIhzhCNBmNHGPiyHjITK4Gj690pG4OAHoO1M
-	 zrvX28y5yBpImrgJCK7/s1R4z9KvUErUY0qRIF0yv8PbRKvBzhsA8e9RODI3VbRJKHw==
+	t=1796642377;
+	b=C6SGATT0tu+dt62l4FbkNrDtf/xsCQYbl9863+0T0FdMlZq1fVVl34Gp+43q8uq5rsQ7
+	 QLxniYTIU9B76J3XvnpDlmfgEcoHBxgxk0ea67258g4a5UcYtLhdDy6gNHFlysu6CiQQv
+	 0y3MS81rIrUXoWYmbTg0w2cUOu7r+PXoEVubJ0dBCrMyo4Nf/URd2vZmwLvM3TPrMUOS4
+	 hCp9DhNajpeib//qeA4H+rrCAYWd1tvym9hbfAMwSVuks5FMCfojW6QEvw1QwVZ9Uee4H
+	 l3iXbvZnn2MdMt88qbPosKzxVHnNXQFahXVC/L/hzCrjGyJ5pWab6fBnFwRunIoRFbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642377;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=085WPgqXFZdhVjCP8hjDcDxTHeEZP1asxztBk1p10Gk=;
-	b=YyYBORowpd3qepz+9+GbcS9Aim30XVWTjkATWrco8Sh+0pz98fcHguE0sD6H6BeQ3C7B
-	 fWAmdVyc6cxj+lwqiFo//kdgwBx72s5HYUaKOo/ropWePYmHntta1jLtBvSombcdm25Mv
-	 tudm2HxK4BmSrPi2dY0swcSuU0+HfTXXfmU2bCVUkJ6N4u19NK2DMXLL3M/Rn4yq6umUf
-	 LZtOpBKlvVnF01rL24Fz8r50BUmHkPAzOI2NidO9jTG36VLhl4w5ZLi05VVGGGioVbtBq
-	 4huej0cfguGLnQP0ZKrLj+j8fNhJhDntAoxMzn/EaI4jT/2oUT+6OI1WrmsFnC9T/1g==
+	bh=NMnSQ24Z52H4vpYghIAA21L/5eA/DIqerzCC8pjcHhk=;
+	b=Qu9MSZtIvsrUZcb6d5l63jAMg67RW1ZAtZveO89WI1spijVS6xEAH4+hdcn9QP9g81aP
+	 PxYoy9N49jETe09ID0B5ng9DXBEnPC1eVmw9ZYvt7w+I04p/mT3KO3n08AdphnwyPR7SS
+	 FXnE2JVyT2VcarejpApa8tMzL3eLZ4motmQE1yslyWhTWKGcLeM0kgpLo3aZr97BZUut1
+	 6j9W0rNf6k4KTAgGXeN1MBcsKOzCNhZtSahLNY4PdWxKgm63aagGZM0oIG0TTKswe4lHC
+	 JL9P9mufFeeXAujTz6oyhfS3ikB6sgfdswFWUefcbAnmmHC25FEWYMtNq8wXHFdXLBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QcYTYsQv;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8ssQbRh;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A61A606A31D;
-	Mon,  7 Dec 2026 11:14:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A61A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2795606A321;
+	Mon,  7 Dec 2026 11:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2795606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QcYTYsQv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8ssQbRh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796642055; x=1828178055;
+  t=1796642376; x=1828178376;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=085WPgqXFZdhVjCP8hjDcDxTHeEZP1asxztBk1p10Gk=;
-  b=QcYTYsQvzQiGnKlGkS9ihyWSGBoeY45oLCR6FYeNq6V1tUn7G5ss1FEB
-   yUs2eqvFfGcLTUOx/Z9jmoJoJeD82iw8z1FR6EZbOYWsC2JS3goSg5H5I
-   sIquCJyNWtLJELKOFjFxKqWhld4rkpVLWJbXvYy5Ig0R9rBmH3zmEwtpd
-   1RcHHXGcqqZAkwdQkgb5yg6vqrM9P1+JrQdhiafjwEInhIhG025NM+L3Q
-   bUuU1zZYhhDv1iiwGuNhB0aB3N8xykV46EtXp5ZJrXh19owBoxjUH6jGI
-   f8Di0s/8gE5Y79HP26CRtteOunbzfYZpKFur+M0BkEh2x1SO8AOsXsV83
+  bh=NMnSQ24Z52H4vpYghIAA21L/5eA/DIqerzCC8pjcHhk=;
+  b=f8ssQbRhzrOARKwwcsB8IvBD7EFmwBgCbZ39tu89gtqHwc0GmlCsTh+I
+   PgqyVI3H449F5voiqO13WtF043mgeUkQMNOgAarHTvVviNKsTXmMjRl7z
+   oc6Ffmb72xdClYR3l1rbL+pxNX+m+M006GQIBqSA5CU8uTCzVeP/mx7PH
+   Txm8SrpYJ3+7ntGfoLqA09rnNlj3GqAo2cG82ri1Ytv+Usk2ABUZOoqOI
+   wSa2N8lcPWma/nHoa5R4GI0novMFAKWb4bB8rIepTgVWuJYbdGVW2XNVE
+   i5oV1QRMI4OuT8hBKB4qrqZatJbL+ogGHesqS/IrtQeqUWMPmr2fOV/3H
    w==;
-X-CSE-ConnectionGUID: v5/C+RdKTkqpsl6NmDtlqg==
-X-CSE-MsgGUID: c8llMuuJTgeBk9i2Wpfc8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5562083"
+X-CSE-ConnectionGUID: W7DTiWsiTLyxGTybTJctIg==
+X-CSE-MsgGUID: wiPK83mUQ/KrgqqWnLfmuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5559888"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5562083"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:14:14 -0800
-X-CSE-ConnectionGUID: zcx4Vs/1T2O1trQUOP5tdA==
-X-CSE-MsgGUID: GPAcS5f8RauVXmpLqYXBNg==
+   d="scan'208";a="5559888"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:19:35 -0800
+X-CSE-ConnectionGUID: dKKsOaKiTO6XcchVWTxyxw==
+X-CSE-MsgGUID: 2FHl+95tSJCAWHYnLqihyQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14719471"
+   d="scan'208";a="14938089"
 Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:14:10 -0800
-Date: Mon, 7 Dec 2026 13:14:07 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:19:32 -0800
+Date: Mon, 7 Dec 2026 13:19:29 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <axaU_7h35oD_UNG_@ashevche-desk.local>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
- <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+To: raffaele.tranfaglia@gmail.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH v4 2/3] regmap: mask values to val_bits on write
+Message-ID: <axaWQUQqMdule_Pf@ashevche-desk.local>
+References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
+ <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,63 +88,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+In-Reply-To: <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
+On Sun, Dec 06, 2026 at 12:28:08PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
 > 
-> The BD7971x are logically similar to BD7970x. Main difference is the
-> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-> BD7971x use 10-bit DAC word.
+> regmap_write() takes an unsigned int, also for regmaps with val_bits
+> smaller than 32. What happens to the bits above val_bits depends on the
+> bus and on the cache type:
 > 
-> The SPI data format differs. The BD7971x requires two least significant
-> bits to be zeroes, and carries the DAC word in following 10 bits. The
-> channel number is in highest 4 bits.
+> - buses with a raw write() go through the value formatters, which drop
+>   the bits that do not fit in the formatted value;
+> - buses and users with only reg_write() get the value unmodified. Some
+>   of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
+> - the cache may store a value that differs from the one written to the
+>   device.
 > 
-> Add support for the BD7971x family of DACs.
+> For example the adux1020 driver writes ~u16, which is promoted to int,
+> to a 16-bit register. This works on I2C adapters and fails with -EINVAL
+> on SMBus-only ones.
+> 
+> Mask the value to val_bits in _regmap_write(), before updating the
+> cache, so that all buses and cache types behave the same. Do the same
+> for the values cached by _regmap_multi_reg_write(), which does not use
+> _regmap_write() on devices supporting multi register writes.
+> 
+> val_bits is documented as mandatory, but some users providing their own
+> reg_read() and reg_write() leave it at 0, for example because their
+> registers have different sizes. Do not mask values for these.
 
-...
-
->  config BD79703
-> -	tristate "ROHM Semiconductor BD79703 DAC driver"
-> +	tristate "ROHM Semiconductor BD797xx DAC driver"
-
-This...
-
->  	depends on SPI
->  	select REGMAP_SPI
->  	help
-> -	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
-> -	  to Analog Converter (DAC).
-> +	  Say yes here to build support for a few ROHM Semiconductor Digital to
-> +	  Analog Converters (DAC).
-> +
-> +	  | 8-bit   |  10-bit | channels | voltage ranges |
-> +	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
-> +	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
-> +	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
-> +	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
-
-This is an interesting approach, does it look like a table in the help? What if
-the screen terminal is narrow, does it look okay? Also it's not how we have it's
-done in the many other drivers that support number of chips. Not that I insist
-to follow the style, but just questioning the chosen approach.
-
-...
-
-> - * BD79703 ROHM Digital to Analog converter
-> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
-
-...this...
-
-...
-
-> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
-
-...and this have three (!) different texts. Please, unify to have
-the same or very similar one.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
 -- 
 With Best Regards,
