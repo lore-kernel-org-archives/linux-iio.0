@@ -1,88 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650332;
-	b=KpjDH5CR8XtFe+l6MuX4sv3mNEcL2ffMa+UvMkUrCLFeJJh2nRVbtV57BO3nypuygMBJ
-	 kw6eiY5Jk6rrQbPvACEJupI4gwhbPXt91wj4xS1y3jsuwj4GEK2M/AxZsbz5IrxObzitW
-	 qHRUvY8NL+CMV0Jp9AJFvLRBMowTX6wmMRpw2HprCW7POTCG7XbHX9Lk/g+PF9T3v3RMu
-	 XZAm59Eh8HcgnEMPwJYpqqxFAckyUXoGIiwiHDGLrEfBnw4OkBekdiDp13eLzcvLPp4rT
-	 fX4fnqwAU4TtSf9hhbZFniOavLucBKF6Azy20x1won//2K50Qi6z2xYk4sNk1P7mvmQ==
+	t=1796651107;
+	b=C8I0K+fEDPD/UMao46qa8WnGl3S2jHpQWX5no2aD1VBNckVs90xVmtgoGXiPow9hrTaY
+	 QS/DnmZm4ZHQOCInm+FtytP8X7UnDrzHmlICxgN+5MbFREI+KGHVGvZ1jQyrswMgJUlVy
+	 sgCsIJdhIpvDF/66jGu8z3wp2W+Ho89wyFxpJNg6PKHH+z//yyHN2iEsg49XZ9JfyuSLw
+	 G+fk077dfrAi/1CEwd5A0psVLEB41oeKeveuUdYy7mMxvlskTZaouFGLOhimGKgIcUT8l
+	 L5XNBUzNyefGyKpaGk5kcGxhftOW9aYhsbysLgFwk3s4bQ28vTIoBS7GiXeU50jJrEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650332;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fhYPT+TS8E0Kn51gzaNEvv13nwuJW7uyXR/dCu5mn0g=;
-	b=BoMsQ0Aa01zjtZbwAbUTqdCQn18W9jR26af+rjgEEumQN7pt3zdmsZyUhYbAR+1OWoue
-	 wG5miySBCTQ4bFlxl2DDEtG4Gu2884ZHikCs8sezm8MIBJlvIPom2dhhDsorRO8N/nMpw
-	 cvDXsNApMu9qLUfwgb5P5H+RiQibgqAjH02Di815Z/+ZVkr6CDdTk893gbuvqGbDXMwgt
-	 lL1BKHAJ9lNXLL+neSdAr0NzZ77bITFfZ0lA1ec+Kij2cOhd7WvFwDm/q3ATxCp+BrRX2
-	 E8ROptunAhmuzHf6uW3YjaqGMBzyz/BW2m5hoCB4bRXffw0Z8INfudQbO7jepKxwb+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651107;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=NFlC6HmlxZs8NRyCSqLbtDHJgGG9lhZv2+98KrtQ5Yw=;
+	b=qVBkXRTnAjyLoYHvRPqncumjHNshMp9H5ISjOvX5HQ0N5HFYpWO6aWcqFPRuR0eqDs8p
+	 POwjFgI9wWlnKpz+5/Hh9STPWjlSJSeaTQlOprINAJTYMp5sVACNGfilVO/oBhVI8mANh
+	 ManpEMALcNdkV7NsLRlwBzN0in1J3YFi3+Wecdf/nEA5ruh0im8BgT2eBg3BsXaOqGqNR
+	 67NzWcEal8F4ii0n5ysDBh27/kK7L65TWNCSKqQoH8XEiFVmIH1G26DLp+gCaUQIMKYfO
+	 CPb0bcM6LGlfrbN0ZQUMaEsQq1m1wqG33J+b8yQ1lSPN+7c+3dRvpZcwZ//orSyl5IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNRMkV20;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Og6ukB6z;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEBF606A321
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 13:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DEBF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEA3606A68B;
+	Mon,  7 Dec 2026 13:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EEA3606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNRMkV20
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff917a861so30058591fa.2
-        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 05:32:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Og6ukB6z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796650330; x=1797255130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fhYPT+TS8E0Kn51gzaNEvv13nwuJW7uyXR/dCu5mn0g=;
-        b=yNRMkV205orzH2Lr9xJQdb0bcnHWzURzXG0hu3CPqMvcUIOVLFPnPHza6q4kNykCN5
-         /q5MvLc3Z1BAXiFaObwRmYxb2Coh6ylx/1Hw0Bd0YVQnCJ0t5eiy6jvgmrdyS6Kx0914
-         v2+EoDOYahQvJA9VBtxofkJ1V6oE4ucBeKWBDx8nvA4+pB1pwDu07Og1NHzt72IdtvLI
-         +vMPMZb47Vk3F2YIiw1fffb4S1hw/DyuD+WqqH3Mwaelce6sZxp6S0z0fg72Mmtkv+39
-         qBfobMU0R0AGzifPXLyqAMkZGWdTaOGGH4wbSvoCSba/zd8R1qEBU9gUCm4Qh+/SV62D
-         55wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650330; x=1797255130;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fhYPT+TS8E0Kn51gzaNEvv13nwuJW7uyXR/dCu5mn0g=;
-        b=tEHseibUQdsCAbH6DweCY1X7qdl47sotbjNezufkT0LjgrEb0xYo2ctZMePv82W80o
-         NWFtleLHpDZ1UcGMj1BL86KVcJUopMOndUDP8Yo669QzKtweH65hvHf+x9KYuJ/D7BTd
-         vstzwZ3CYIAWoEHCzo+al9X2OlZjt/1o2An2S3xdmWMJ01xpNjoSJSmXiBq85tPZ1hA7
-         6jJMNWI5RQtnxgCfa3PoogO2s0T6gMoAMXKJe6ZBSUjtgfnzushWtDZl+RRrYu6n2Amb
-         8eiakL8ojOPhbVTUcPf2FyC9zSCZeQMfl0+aMH9hHFZZBJePEVDf02AGV1bjC6z8EqFC
-         uaWg==
-X-Forwarded-Encrypted: i=1; AL+hErGHErpmGR3kfmTgcFdqNFmsUth/mFCyDQw/McaXGy9hSop7sqiFBYPv1OUV7UWtpOb6J69YB5L87s4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoW0vQp2ZcEii9sXCMeic9b9Jhs6rMt5uWj1GVg9XeCbehNdBY
-	OQG6urKYV/Ve9M3QIRB9FxzXvsoRRa6Eo6m9IJe5psRwx6LE5eg/9DJ+twmcP3qq
-X-Gm-Gg: AZFdTZdZwTYKHnli+nSvrRa3x6MB1oOeHW+oEJAq7O2ZLSAYdi9EmgLfaN0mBlUa3xC
-	rcgg1yApPHXAA/Oy04L3gLHCQOJH9YdWKu6BKI9dhPEFmrg7HT8TdWt/oMC2DWePEXLP4zlTrZ8
-	DkcNk6eBvSwrmb7tDH3NezZH08moSZbrzHa61YGdR9iNdqSeGTlecuz91HxHw5O8fSdX9ZSznbD
-	K0DTAOkmTu4tSSVboEYpFxcFfktNrQEBL+8UTrM+ongKvtwljT7Kv4f80cHDXmIxNHjdUkmSUco
-	cOa/RpuhWVI3833G1BeVSfUBLhKo3dGpbajZ33KSl+dTQdfPMzuZVJ8HKQADTrTE/XvRAbvisl7
-	DmSdhnldmopdgHDVODCqD+YDr5IPoUGFaZCUpBRLJkOwxDnn45g3sNYY0m1JdW/+r1riXxRIqs7
-	jnvVblk6USgOvJYuPvEjNunBOMU+Cu/4wyTDyqTvJBZu6JXGJt1vjrti2r3EP8C3+VR4gsOrpNL
-	5SJDGuRC50CP1YkKMMe/Fo6fA6OWdZOtdR1BQy/lMGyZtLtnwp69J8cqmfRhRmGxOhgGgw3bfAf
-	3uVm3LP9MiVe3dDn7fIzXf6Df8Qd2apm/HBm6BsZdqhrAYmxWdP+hhW7EIg3mjbtGFDZiJD6tIa
-	TGm6SV21d
-X-Received: by 2002:a05:651c:4207:b0:3ac:df51:9c2a with SMTP id 38308e7fff4ca-3b0045177cfmr18485301fa.25.1796650329927;
-        Mon, 07 Dec 2026 05:32:09 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b02561aab5sm9734601fa.19.2026.12.07.05.32.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 05:32:09 -0800 (PST)
-Message-ID: <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
-Date: Mon, 7 Dec 2026 15:32:08 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796651107; x=1828187107;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=NFlC6HmlxZs8NRyCSqLbtDHJgGG9lhZv2+98KrtQ5Yw=;
+  b=Og6ukB6zXGW9tFZM1k8aWVX4xQanMbAQGR50/OsGA05hVHNQtseDTe8g
+   kKGzFA13fILBFhsbmLjzlGH7R3kWCrlkYztt+ls4sCvb3koXbdTUb0sF3
+   EADx5FOxH3L3Kntrl6A68Ynprjxf7zi8pKl/+qnoW15kpXJ+FzDvBkuzp
+   jSoyjs2jX6jzVaPQBrnHc9BbfWwi6XiTOEciSvW2smH8w5TepFyhUjYUH
+   C/SjqhF8uDJObBE7XbGNFwF5ddjmQWdc0nnZMrIOEJ9FDbbADvhlBeG4W
+   oVVuVcGXpHDHNKH5GKYrYAqEhaXxpN+28HDo5VTtWByfNeChW34nFH+23
+   A==;
+X-CSE-ConnectionGUID: M6s/X5ExRuiSdGCUsHNBVw==
+X-CSE-MsgGUID: gNfQ75wsTGGd2VULt7gklg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5474063"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5474063"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:45:06 -0800
+X-CSE-ConnectionGUID: IPIjLZMOTD6jepu6AE3DLQ==
+X-CSE-MsgGUID: 3/baYgl2TnWh89R4BiJCtA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14566836"
+Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.220.129]) ([10.124.220.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:45:05 -0800
+Message-ID: <4ffa13d9d2a1db83dfc4de151d9f245aae411d42.camel@linux.intel.com>
+Subject: Re: [PATCH] HID: sensor-hub: Fix report 17 interval size on Chicony
+ 04f2:b872
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Jonathan Cameron <jic23@kernel.org>, Shan Rizvi <shan@rizvi.nu>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ 	linux-input@vger.kernel.org, linux-iio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Chia-Lin Kao <acelan.kao@canonical.com>, 
+	stable@vger.kernel.org
+Date: Mon, 07 Dec 2026 05:45:02 -0800
+In-Reply-To: <20261206212300.2d7e0aa0@jic23-hlaptop>
+References: <20261203153842.565409-1-shan@rizvi.nu>
+	 <20261206212300.2d7e0aa0@jic23-hlaptop>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -92,69 +86,190 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-To: Robert IJtsma <robertijtsma@gmail.com>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
- <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
- <axafvRaD8vIEnxzP@ashevche-desk.local>
- <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 15:18, Robert IJtsma wrote:
-> On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
->>> +struct tcs3430_scale_spec {
->>> +	int max_scale_int;
->>> +	int max_scale_nano;
->>> +};
->>
->> Useless. Just use 2D int array directly.
-> 
-> Will do in v6.
-> 
->>> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
->>> +						     prev_time, val2,
->>> +						     &new_gain, &gain_in_range);
->>> +	if (ret)
->>> +		return ret;
->>> +	if (!gain_in_range)
->>> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
->>
->> Why is it not a problem? new_gain is still supplied below...
-> 
-> When the ideal gain needed to keep the scale constant at a longer
-> integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
-> sets gain_in_range = false and clamps new_gain to the minimum supported
-> hardware gain (1x) so the integration-time change still succeeds without
-> saturating. I'll add a brief comment and clarify the dev_dbg() message in
-> v6 (and move 'i' into the for-loop header in probe).
+On Sun, 2026-12-06 at 21:23 +0000, Jonathan Cameron wrote:
+> On Thu,=C2=A0 3 Dec 2026 10:38:42 -0500
+> Shan Rizvi <shan@rizvi.nu> wrote:
+>=20
+> > On the Chicony HP 5MP Camera sensor hub (04f2:b872, bcdDevice
+> > 0x1020,
+> > HP OmniBook X Flip 16 8EA2, BIOS F.07), probing the secondary
+> > proximity
+> > sensor (feature report 17) via iio_info or iio-sensor-proxy stalls
+> > runtime PM resume for hours.
+>=20
+> This is too much detail.
+>=20
+> All we really need is that it reports the wrong size and that the
+> symptom
+> of misaligned parsing is that we get a very wrong timing value
+> leading
+> to runtime PM stall for hours.
+>=20
+> >=20
+> > All byte offsets below include the leading report ID at byte 0.
+> > Report
+> > 17 declares Report Interval (usage 0x030e) and Minimum Report
+> > Interval
+> > (usage 0x0304) as 32-bit fields for a 122-byte report. On the wire,
+> > GET_REPORT returns 120 bytes: a 16-bit Report Interval at bytes
+> > 6..7
+> > followed immediately by the 32-bit Minimum Report Interval (100 ms)
+> > at
+> > bytes 8..11 and the remaining fields, shifting every subsequent
+> > field
+> > left by two bytes (including Friendly Name and Persistent Unique
+> > ID):
+> >=20
+> > =C2=A0 parsed at declared offsets (bytes 26..57): "P AI SENSOR"
+> > =C2=A0 actual wire layout=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 (bytes 24..55): "HP AI SENSOR"
+> >=20
+> > Because hid-sensor-hub parses Report Interval as 32 bits, the
+> > default
+> > wire bytes (d0 07 64 00) decode as 6,555,600 ms instead of 2000 ms,
+> > causing in_proximity0_sampling_frequency to read 0.000100 and
+> > stalling
+> > hid-sensor-trigger's runtime PM resume in
+> > msleep_interruptible(poll_value * 2) for ~3.64 hours. On the write
+> > path,
+> > hid-sensor-hub likewise constructs a 122-byte SET_REPORT with every
+> > field after Report Interval shifted right by two bytes. Because
+> > this
+> > device exposes working ALS (report 10) and primary proximity
+> > (report 1)
+> > sensors, adding 04f2:b872 to hid_ignore_list would regress working
+> > sensors.
+> >=20
+> > Fix report 17's Report Size (32 -> 16) and Logical Maximum
+> > (0x7fffffff -> 0x0000ffff) in-place in sensor_hub_report_fixup(),
+> > matching the 1846-byte descriptor and the 18-byte item sequence at
+> > offset 1553.
+> >=20
+> > Tested on kernel 7.2.15 with stock hid-sensor-trigger:
+> > in_proximity0_sampling_frequency reads 0.500000 and round-trips
+> > across
+> > 10, 1, and 0.5 Hz; raw HIDIOCGFEATURE dumps confirm SET_REPORT
+> > updates
+> > bytes 6..7 without altering trailing fields; warm reads of
+> > in_proximity0_raw return a live value (~212 ms) without stalling
+> > runtime PM resume. After runtime autosuspend, a raw read can still
+> > hit
+> > the pre-existing 5 s completion timeout in
+> > sensor_hub_input_attr_get_raw_value() (returning 0), which is a
+> > separate issue not addressed by this patch. Primary proximity and
+> > ALS
+> > continue working.
+>=20
+> Move this bit under the ---=C2=A0 Testing stuff doesn't need to be in the
+> commit log unless the situation is very unusual and so changed how
+> the
+> patch was written.=C2=A0 It is useful for review discussion though.
+>=20
+>=20
+> >=20
+> > Link:
+> > https://lore.kernel.org/r/179591783777.39.15448655394533903125@rizvi.nu
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shan Rizvi <shan@rizvi.nu>
+> > ---
+> > Notes:
+> > - Based on hid.git for-next; runtime-tested on 7.2.15 against stock
+> > =C2=A0 hid-sensor-trigger.
+> > - In the linked thread, Srinivas noted he plans to send a generic
+> > =C2=A0 hid-sensor-trigger poll-interval clamp. Even with trigger-side
+> > =C2=A0 clamping, report 17 still needs this descriptor fixup so
+> > GET_REPORT
+> > =C2=A0 and SET_REPORT field offsets align.
+> > - Kept in-kernel in sensor_hub_report_fixup() rather than HID-BPF
+> > =C2=A0 because probing this sensor can stall runtime PM resume for hour=
+s
+> > on
+> > =C2=A0 systems without udev-hid-bpf installed.
+> > =C2=A0drivers/hid/hid-ids.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=
+=C2=A0 1 +
+> > =C2=A0drivers/hid/hid-sensor-hub.c | 28 ++++++++++++++++++++++++++++
+> > =C2=A02 files changed, 29 insertions(+)
+> >=20
+> > diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+> > index f841667..a6d84a7 100644
+> > --- a/drivers/hid/hid-ids.h
+> > +++ b/drivers/hid/hid-ids.h
+> > @@ -349,6 +349,7 @@
+> > =C2=A0#define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA	0xb824
+> > =C2=A0#define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA2	0xb82c
+> > =C2=A0#define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA3	0xb882
+> > +#define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA4	0xb872
+> > =C2=A0
+> > =C2=A0#define USB_VENDOR_ID_CHUNGHWAT		0x2247
+> > =C2=A0#define USB_DEVICE_ID_CHUNGHWAT_MULTITOUCH	0x0001
+> > diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
+> > hub.c
+> > index 2a7f247..8fdee5a 100644
+> > --- a/drivers/hid/hid-sensor-hub.c
+> > +++ b/drivers/hid/hid-sensor-hub.c
+> > @@ -674,6 +674,34 @@ static const __u8
+> > *sensor_hub_report_fixup(struct hid_device *hdev, __u8 *rdesc,
+> > =C2=A0		rdesc[917] =3D rdesc[938] =3D rdesc[959] =3D 0xff;
+> > =C2=A0	}
+> > =C2=A0
+> > +	/*
+> > +	 * Chicony HP 5MP Camera (04f2:b872) declares report 17's
+> > Report
+> > +	 * Interval (usage 0x030e) as 32-bit, but firmware sends
+> > and expects
+> > +	 * 16 bits (119-byte feature payload instead of 121). Fix
+> > Report Size
+> > +	 * and Logical Maximum so report 17 matches the wire
+> > layout.
+> > +	 */
+> > +	if (hdev->vendor =3D=3D USB_VENDOR_ID_CHICONY &&
+> > +	=C2=A0=C2=A0=C2=A0 hdev->product =3D=3D USB_DEVICE_ID_CHICONY_HP_5MP_=
+CAMERA4
+> > &&
+> > +	=C2=A0=C2=A0=C2=A0 *rsize =3D=3D 1846) {
+> > +		static const __u8 report17_interval[] =3D {
+> > +			0x0a, 0x0e, 0x03,=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 /* Usage
+> > (Report Interval) */
+> > +			0x15, 0x00,=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* Logical
+> > Minimum (0) */
+> > +			0x27, 0xff, 0xff, 0xff, 0x7f, /* Logical
+> > Maximum (0x7fffffff) */
+> > +			0x75, 0x20,=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* Report
+> > Size (32) */
+> > +			0x95, 0x01,=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* Report
+> > Count (1) */
+> > +			0x55, 0x00,=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* Unit
+> > Exponent (0) */
+> > +			0xb1, 0x02,=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* Feature
+> > (Data,Var,Abs) */
+> > +		};
+> > +
+> > +		if (!memcmp(&rdesc[1553], report17_interval,
+> > +			=C2=A0=C2=A0=C2=A0 sizeof(report17_interval))) {
+> > +			hid_info(hdev, "fixing up Chicony HP 5MP
+> > Camera report 17 interval size\n");
+> > +			rdesc[1561] =3D 0x00;
+> > +			rdesc[1562] =3D 0x00;
+> > +			rdesc[1564] =3D 0x10;
+> > +		}
+> > +	}
 
-I think you're using this API for the exact purpose it was written for. 
-I see this exactly same usage pattern in all drivers using it. I don't 
-think there is anything exceptional here. Hence, I am not sure it 
-warrants a comment. (Not against one though, assuming people see it 
-worthy. It's just a bit 'meh' to me, if we end up replicating the same 
-comment in all drivers using this API. Especially so, because it seems 
-to me this is the sole purpose it exists.)
+This is not unusual to fix up like this as we had to do for ThinkPad.
+My fix is still required for better handling of long report interval.
 
-Yours,
-	-- Matti
+Thanks,
+Srinivas
 
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+> > +
+> > =C2=A0	return rdesc;
+> > =C2=A0}
+> > =C2=A0
+> > base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
