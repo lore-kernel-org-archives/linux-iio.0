@@ -1,59 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671518;
-	b=Z68vOzm7HZH9G5NC16IuYErlh+AyhHxv3ujCRGsDrJd/dZrhBf2yuwYu8TFkALpmKQvO
-	 Ha8JZK3xyxkkCRilex2QPI9H7KXuN8vteoLCJKH+Ibf19u/jXQVPIXbE6596bRzSTYO5D
-	 20XQtBkJpuNYxAfISEvLmC95HIM8fmohFdx3K7flRsAZjRNPsB+Ihm6zoe5VYjmQchDWM
-	 SuhqO2lMjTYLOVnr5c7UcUFpzYaxWOWMqXSblgvJcZt89AovSgFKJ8u6FYTIgwREmw35E
-	 9WvHaNWjt5Rmrd0dDgdrMXOeAaNJaSrGhjWMaOI7fmT7CS6fHAxM+Tq8Nk37Lxag3Ag==
+	t=1796672890;
+	b=YH9FZPUtpVZNwQGrztIp75Nw0Z7MRgF/x4QM3R8pfEkgiD06E1SM12pYI4c6sua0xHue
+	 SX1fKKbQL1V7i70EIhLzVGTvmJ90zXpQg6+bWSK/TjdFAJJBd6RP6ua3QkJKgISeG7wLm
+	 Ww0ltAXocBWi5yWb8yD4okYFFklsb42npE9tjvWpVJ4HVoErJeOUJ1U+M/CQayJYce+4l
+	 Gv9SJq9m4BIA4qqMpTnTx4C25H1TLioWG9e27jgLwK211KuDKc2ja239iwfs3HQwTPNRU
+	 dpJT5qW8Ft2gISalm/sTbr6iVkB30A4GdUA1KbIr5MwBXp707AeppTD1vLPA3AaLn3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672890;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OQ7XtdoZQv5GVouW88fy2/tpr8p3bbAUHvnqZtaPXho=;
-	b=LD5q7ReqTg2BXHFe76eNVL/zcpqn5p4F8ja7hAZKK1RQUnFzyoTTp1nqZoktSkblG+6g
-	 sxvPodLivgpo9SHAp4bsd5Mj7MFk2YQA/txHPY1UtOaS/syXWPI8c846dbGC1zXn20SN0
-	 2lVdbgFQOlVPajf12Bw+oT3O5Qk+UgePasdA/moRRhI91G8254cnLpRDRb26SKiRpSYiP
-	 vFtStC2m5RxNgIVoKjU6YJEkV+iJ+36/xqRsOo8KbcyVoCfaiA3XVJ6v8HdhBewd96DSZ
-	 f/cvNnkZXlngh+kMO5JNCoKgwaf17PFZaiJyYbmAC7f6BMxCKqU+cAMgc96fJhWqaQw==
+	bh=RBas2kIUyl6zM/Y8YJpNu4eMoTG7PEZXj1c9jUgpZRg=;
+	b=L5Jwad2qlfn3tII8NhQONOYb4jJy+XSZso99xmUzBmesifSWargbkucB3JNNq9EV53ad
+	 LKtutgkkwNqETiAjqHtHm1HHtpxQnPhqRAqaDBpYantGPN5tkzxLxJ2mxjuGQKqk1wyZJ
+	 +3fzcPenIIKU6veL1DizDakGuGnbIaLBC84cPQO4PqZsIDw7O/qMVoYVYuODED1/+gyTJ
+	 3CKGtpQAkhH5uvnihqMb2SoSxtXOwZuQwbpamvmMp+fZUc3dHhrsi2P7WV6LSoLQoa+k/
+	 IsvqGOQUMNvA0j5t/1GKD+q66DCSoM1dHzWl5YQsJu+JZ6TS/0h0irsWWOi6ZT11wEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJo8yc6P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqgst3KY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16318606A32F;
-	Mon,  7 Dec 2026 19:25:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961C0606A31C;
+	Mon,  7 Dec 2026 19:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJo8yc6P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861951F0093B;
-	Mon,  7 Dec 2026 19:25:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqgst3KY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78DF1F00936;
+	Mon,  7 Dec 2026 19:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671517;
-	bh=OQ7XtdoZQv5GVouW88fy2/tpr8p3bbAUHvnqZtaPXho=;
+	s=k20260515; t=1796672890;
+	bh=RBas2kIUyl6zM/Y8YJpNu4eMoTG7PEZXj1c9jUgpZRg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LJo8yc6P2lbL3wOCXCFx21wfUFPjmYAnyZ+R6AKw9KJ1STb9MrLNFR/2GjWBoQ6Ab
-	 trh8fZ+5ESOO3nj60GS3Zm9BhSojq0hOEqftt08A/KBwcVfnFv1kyfwMC0jpFujQdl
-	 i/QNrgW2KzWO4HGuCe3scjz2a7lxAbS73Fkj+CmNV/0wte0gEYxgYV9LMX53jt646D
-	 KoioOtdwqW8pD9hxK2PWaG+7nqI89LkUPJ1/1uI/Age5dE74Sz6cjqf6V1O5pQXrN/
-	 4Ft+iPFPd7c+0h8z4St0L40hvBVjLJ54JQQqGnl1PRIQFj7FWZGuTGfYQ5vnay4mrW
-	 eQwLjajJnWEKw==
-Date: Mon, 7 Dec 2026 19:25:13 +0000
+	b=Aqgst3KYN5hXIEz/FtRdIeoIImPNe07V6SpaVC96uQyEdBk+5bN40sEbUnyG7gSKk
+	 nhjbt2s88XRe8e2ETCnmCMgncql+4O4J0WJDvNlGJzqztFX6H2UR7PJHFaoYrZ1sUD
+	 MXj5Z0wOKw6E26QYUdpdFEJN85qFHvogX2zXu3pGEb+ZlX6HAcDZYzY+jfGsAmDFHX
+	 +Z8rM2/E68wyAt4tbjd9lR8Mq9UrgKBkDqZOugCnwcZkszdkeDEdHsqhF58ag4DhRk
+	 B5PvSpgAS7uv7O219gK/6Az7iO0SqhutVWyPkrN6bHfGKmqHRSsbTwvEn29W6FnfMh
+	 ANG2pH1wdFVVA==
+Date: Mon, 7 Dec 2026 19:48:03 +0000
 From: Conor Dooley <conor@kernel.org>
-To: aurelie.fontaine@tdk.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: iio: magnetometer: add TDK-Invensense
- ICT-1531x
-Message-ID: <20261207-wistful-richly-31ec85587ae5@spud>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+Message-ID: <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,155 +76,282 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="0B/RhXCPYasnU5vV"
+	protocol="application/pgp-signature"; boundary="fuiqDNEz5bePADVt"
 Content-Disposition: inline
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+In-Reply-To: <20261207123026.2491912-2-damon.ding@rock-chips.com>
 
---0B/RhXCPYasnU5vV
+--fuiqDNEz5bePADVt
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 03:17:09PM +0100, Aurelie Fontaine via B4 Relay wro=
-te:
-> From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
+> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 >=20
-> Add the device tree bindings for TDK Invensense ICT-15318 and ICT-15312
-> 3-axis magnetometer sensors.
+> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+> several new features, and consequently differs in its bindings.
 >=20
-> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> Instead of expanding the ever-growing rockchip-pwm binding that already
+> has an if-condition, add an entirely new binding to handle this.
+>=20
+> The PWMv4 hardware is a multi-function block: PWM generation, capture
+> and other functions share the same register range, clocks and
+> interrupt. Model the shared resources in the controller node and
+> describe the individual functions as child nodes, whose drivers live in
+> their respective subsystems. Only one function may be enabled per
+> channel at a time, so the function is selected statically by enabling
+> the matching child node.
+>=20
+> The controller can use the "pwm", "osc" or "rc" clock as its working
+> clock. And the interrupt is used to signal events of the individual
+> functions, such as the end of a capture.
+>=20
+> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>=20
 > ---
->  .../iio/magnetometer/invensense,ict15318.yaml      | 58 ++++++++++++++++=
-++++++
->  MAINTAINERS                                        |  9 ++++
->  2 files changed, 67 insertions(+)
 >=20
-> diff --git a/Documentation/devicetree/bindings/iio/magnetometer/invensens=
-e,ict15318.yaml b/Documentation/devicetree/bindings/iio/magnetometer/invens=
-ense,ict15318.yaml
+> Changes in v6:
+> - Model the PWMv4 block as a multi-function controller node with
+>   function child nodes instead of a single PWM controller node.
+> - Add child bindings for the PWM generation and capture functions.
+> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>   "ROCKCHIP PWM".
+> - Describe the clocks as controller working clocks, and select the
+>   source statically via "rockchip,clk-src".
+> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+> ---
+>  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++++
+>  MAINTAINERS                                   |  13 ++
+>  2 files changed, 153 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576=
+-pwm.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.ya=
+ml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
 > new file mode 100644
-> index 000000000000..52bd75bd9921
+> index 000000000000..b9ab894c9485
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15=
-318.yaml
-> @@ -0,0 +1,58 @@
+> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> @@ -0,0 +1,140 @@
 > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 > +%YAML 1.2
 > +---
-> +$id: http://devicetree.org/schemas/iio/imu/invensense,ict15318.yaml#
+> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
 > +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +title: InvenSense ICT-1531x Magnetometer Unit
+> +title: Rockchip PWMv4 controller
 > +
 > +maintainers:
-> +  - Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> +  - Damon Ding <damon.ding@rock-chips.com>
 > +
 > +description: |
-> +  High Precision 3-axis TMR magnetometer sensor.
+> +  The Rockchip PWMv4 controller is a multi-function hardware block found=
+ on
+> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
+> +  signals, capturing PWM signals and several other functions that share =
+the
+> +  same register range, clocks and interrupt.
+
+> +  The node describes the shared resources of a single channel. The indiv=
+idual
+> +  functions are described by child nodes, whose drivers live in their
+> +  respective subsystems. Only one function may be enabled per channel at=
+ a
+
+Driver subsystems have nothing to do with a binding.
+
+> +  time, as they share the mode bits in the control register; the functio=
+n is
+> +  selected statically by enabling the matching child node.
 > +
-> +  It has a configurable host interface that supports I3C and I2C serial
-> +  communication.
-> +
-> +  Hardware-based reset coil mechanism reduces and stabilizes offset shift
-> +  in challenging external magnetic environments, while maintaining the l=
-owest
-> +  power consumption.
+> +  The controller can use the "pwm", "osc" or "rc" clock as its working c=
+lock.
+> +  And the interrupt is used to signal events of the individual functions=
+, such
+> +  as the end of a capture.
 > +
 > +properties:
 > +  compatible:
-> +    enum:
-> +      - invensense,ict15312
-> +      - invensense,ict15318
-
-Please note what differs about these devices that prevents using a
-fallback compatible.
-
+> +    const: rockchip,rk3576-pwm
 > +
 > +  reg:
 > +    maxItems: 1
 > +
-> +  vdd-supply:
-> +    description: Regulator that provides power to the sensor
+> +  clocks:
+> +    items:
+> +      - description: Working clock of the controller, from a configurabl=
+e PLL.
+> +      - description: APB bus clock used for register accesses.
+> +      - description: 24 MHz crystal oscillator clock, fixed alternative =
+source.
+> +      - description: 400 kHz RC oscillator clock, fixed alternative sour=
+ce.
 > +
-> +  mount-matrix:
-> +    description: 3x3 mounting rotation matrix.
+> +  clock-names:
+> +    items:
+> +      - const: pwm
+> +      - const: pclk
+> +      - const: osc
+> +      - const: rc
+> +
+> +  rockchip,clk-src:
+> +    description: |
+> +      Select the clock source of the PWM controller. The "pwm" clock com=
+es
+> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the inte=
+rnal
+> +      RC oscillator.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [pwm, osc, rc]
+> +    default: pwm
 
-Does this not require a ref to iio.yaml?
+Why is this a fixed property of the hardware?
 
-And probably also a default of some kind (or is that always assumed to
-be identity for mount matrices?), or else made required.
+Should this not be a runtime decision, selecting that which best matches
+the current request?
+
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Used by the individual functions to signal events.
+> +
+> +  "#address-cells":
+> +    const: 0
+> +
+> +  "#size-cells":
+> +    const: 0
+> +
+> +  pwm:
+> +    type: object
+> +    allOf:
+> +      - $ref: /schemas/pwm/pwm.yaml#
+> +    additionalProperties: false
+> +    description: PWM generation function.
+> +
+> +    properties:
+> +      compatible:
+> +        const: rockchip,rk3576-pwm-output
+> +
+> +      "#pwm-cells":
+> +        const: 3
+> +
+> +    required:
+> +      - compatible
+> +      - "#pwm-cells"
+
+Why is this not just part of the parent node?
+There's no conflict of resources, it looks like a convince to probe a
+driver rather than some actual property of the hardware.
+
+> +  capture:
+> +    type: object
+> +    additionalProperties: false
+> +    description: PWM capture function, exposed through the counter frame=
+work.
+> +
+> +    properties:
+> +      compatible:
+> +        const: rockchip,rk3576-pwm-capture
+> +
+> +    required:
+> +      - compatible
+
+Same here, no properties at all so this looks like it exists just to
+probe a driver conveniently.
+
+Why can't you drop the child nodes entirely and do your pwm v
+tach/counter decision based on whether or not there is a #pwm-cells
+property in the node?
+
+Thanks,
+Conor.
 
 > +
 > +required:
 > +  - compatible
 > +  - reg
-
-Surely the supply is required?
-
-
+> +  - clocks
+> +  - clock-names
+> +  - interrupts
+> +  - "#address-cells"
+> +  - "#size-cells"
 > +
-> +unevaluatedProperties: false
+> +additionalProperties: false
 > +
 > +examples:
 > +  - |
-> +    i2c {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
+> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
 > +
-> +        ict15318@1e {
-
-magnetometer@1e
-
-pw-bot: changes-requested
-
-Cheers,
-Conor.
-> +            compatible =3D "invensense,ict15318";
-> +            reg =3D <0x1e>;
-> +            vdd-supply =3D <&vdd>;
-> +            mount-matrix =3D "1", "0", "0",
-> +                           "0", "1", "0",
-> +                           "0", "0", "1";
+> +    soc {
+> +        #address-cells =3D <2>;
+> +        #size-cells =3D <2>;
 > +
+> +        pwm@2add0000 {
+> +            compatible =3D "rockchip,rk3576-pwm";
+> +            reg =3D <0x0 0x2add0000 0x0 0x1000>;
+> +            clocks =3D <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_=
+PWM1>,
+> +                     <&cru CLK_RC_PWM1>;
+> +            clock-names =3D "pwm", "pclk", "osc", "rc";
+> +            interrupts =3D <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+> +            #address-cells =3D <0>;
+> +            #size-cells =3D <0>;
+> +
+> +            pwm {
+> +                compatible =3D "rockchip,rk3576-pwm-output";
+> +                #pwm-cells =3D <3>;
+> +            };
+> +
+> +            capture {
+> +                compatible =3D "rockchip,rk3576-pwm-capture";
+> +                status =3D "disabled";
+> +            };
 > +        };
 > +    };
-> \ No newline at end of file
 > diff --git a/MAINTAINERS b/MAINTAINERS
-> index 02015eaec312..cb392c312ec6 100644
+> index 84cb98ef4c49..e98092b8eafe 100644
 > --- a/MAINTAINERS
 > +++ b/MAINTAINERS
-> @@ -13995,6 +13995,15 @@ W:	https://invensense.tdk.com/
->  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
->  F:	drivers/iio/imu/inv_icm45600/
+> @@ -24349,6 +24349,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt=
+-rkisp1.rst
+>  F:	drivers/media/platform/rockchip/rkisp1
+>  F:	include/uapi/linux/rkisp1-config.h
 > =20
-> +INVENSENSE ICT-1531x MAGNETOMETER DRIVER
-> +M:	Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> +ROCKCHIP PWM
+> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> +M:	Damon Ding <damon.ding@rock-chips.com>
+> +L:	linux-rockchip@lists.infradead.org
+> +L:	linux-pwm@vger.kernel.org
 > +L:	linux-iio@vger.kernel.org
 > +S:	Maintained
-> +W:	https://invensense.tdk.com/
-> +F:	Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-> +F:	Documentation/devicetree/bindings/iio/magnetometer/invensense,ict1531=
-x.yaml
-> +F:	drivers/iio/magnetometer/ict1531x/
+> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> +F:	drivers/counter/rockchip-pwm-capture.c
+> +F:	drivers/mfd/rockchip-pwm-v4.c
+> +F:	drivers/pwm/pwm-rockchip.c
+> +F:	include/linux/mfd/rockchip-pwm-v4.h
 > +
->  INVENSENSE MPU-3050 GYROSCOPE DRIVER
->  M:	Linus Walleij <linusw@kernel.org>
->  L:	linux-iio@vger.kernel.org
->=20
+>  ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+>  M:	Daniel Golle <daniel@makrotopia.org>
+>  M:	Aurelien Jarno <aurelien@aurel32.net>
 > --=20
 > 2.34.1
 >=20
 >=20
 
---0B/RhXCPYasnU5vV
+--fuiqDNEz5bePADVt
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcIGQAKCRB4tDGHoIJi
-0pl9AQCenO7O3SYOzZREePpdxPELJAwFpBYcvg+N/2apEgDylgEA9RWf+U68yEcX
-Kqk8Rxqf2HluHlJDE+N/VW7KqayFXwI=
-=VKUw
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcNcwAKCRB4tDGHoIJi
+0rSUAQDXTFy4WOP14BBx+tA3B1as3udEDcHiFhPrzQ6VmX+wnQEAxHIRnhsLLoYl
+Tgiz0K8thEUWqMA/oD5BeKXkm6KCcQk=
+=USga
 -----END PGP SIGNATURE-----
 
---0B/RhXCPYasnU5vV--
+--fuiqDNEz5bePADVt--
