@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661590;
-	b=tjmKRCWKacQ6HS3ZxxDv+0/H/AH/2E3/dfoCDvMxK+px0EMZX/F/z7IJeB2yKHS3Xot/
-	 o8ClvUESQvI2i+dfYz2X5+PIcY958uJ/G62kWMUM9R7ntaMx6d2OyaayZRiJXJNmWbG34
-	 FG42wsHfWcXgbQz7kkRYvPosFvzDp6wxbQhzS0cYtV1ji7a15h+X2qUfEWsWthHunJgI8
-	 Nc4o+5jL0rN1wWBhaMvyND/BZI1xSzILxFdF0LQhW6MTObe8ZTtg+V1bEjpttqrY6/JUL
-	 WT6F9UfMmmPW7JnyLJMQ+y9p0Dwanljs5eH5DGl693zbilqEKqlBKgujLnHvMgWJvVQ==
+	t=1796663784;
+	b=Q1CF6ZP5U4ecvmqwQRPwXd2M9vc8OIPkgigaMZswvoLe2jEoit8e+FHYX3ERdCu1wJfS
+	 JTUkOqqPmgf7AXKqROoQ2qxYWILq9HSdy7jiJQglMmKJK9UKn8fkfFr6lrIYUVgkGT41B
+	 XQmZ7ergYrXCq1MnsDcRjURliIOUNNNw4tE5ThgdNdo/JSecDtiBsK1aHjmCODUQ/3zNY
+	 EpKrF0AvDgzjynWZ3A6ZKtz3WWE27l2wIHFDlp2HrKlWMW1468GS1/YZU3toC59PhisdB
+	 hocFPvGdqMxZ4mK4ncNiQe/x5SS6LQ4uE/m16RW5oChjmTi5OFE+unyg5bTxl0qL5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663784;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=v8eHrDDf5ovegopzCW/sYPBlOfa0azWm5gN0aBJRlpg=;
-	b=w5sM/clxpVF/eUv4FXz+RX0Jids55HWhnGMd5YsETON6e9Iye9bRQRUUcD1xDFdW2Byp
-	 RnbAiaoes7h2Me8C8Lv1768ijylalQjXap0wGmKMVm6fLRbBFOfs2E7a9A2VvpbaIB3RL
-	 kWe3wy3lfkYSo6pvku28cCBffoadLSZQB1mQfNS12Y2QpxQm9C/y4A6jExudpd2MQ5Di8
-	 tM9Wq2TB2yH3rS0EVbccI9WpTmu6eYIkAtLSXVnl14x6GwM85EU/NaD+DLnCCnN3ZE0FP
-	 4T7/czEeLWDNQt3X7NVIkQGLQSRJyPP9C1k+ySOmk5p9wkcpsPy7NnNLNyLGybbM0TQ==
+	bh=e9n12ZOoDjE8QuI6UQjgegZp9XzPN/6+yS9EjjSeApI=;
+	b=F23Yvn9BPSlAz/b8UiNjowLHt+eLLr3wRovm702Wn7WgkZtDtOC/8U0idgSoclk3gQtZ
+	 +fPcIr5OniFuRjTWKXl5s/+H1AvcsHixpByRnEDVaqOZKZRIUDDfC196kpHsawTq3Wfln
+	 x5X3EbBtwCPs4qPSFC0plT4sZw+eysGh6Lvb72ECByP5pES/QWzwSBNKLkxgVrbMqvJgZ
+	 HUuyEYupcCslmEABQZ3s5XIXIuByuFor33nT0UUQKhh1lEK1Tgjz8jts/fZL/AR08ZBa0
+	 zlke2Ee+NWnqABLCj2dbRBW9Av8jTI0K3VOoM1A5OD+EiAcZtbi8C7UHeYqgAdhmbHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wsi2+Xs8;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DKs2mgfM;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23DB606A31D;
-	Mon,  7 Dec 2026 16:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23DB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E09D606A31D
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 17:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E09D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wsi2+Xs8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DKs2mgfM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796661590; x=1828197590;
+  t=1796663784; x=1828199784;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=Wr+XsFweL8g9zhhj/BvA00F8hNADxiiyKaic+t/Bx1g=;
-  b=Wsi2+Xs8MMYm5GR6NIGSbDVh+eO+kTh3ES2FIr/N1vAkJ2leolsnp7kP
-   JD4fCRCmaCWYFXcNdTgt5E156PDIpZtHacDdoume82YLmJB7XJhIsR60G
-   AZ3lTTxdL/F38wsZOnr9zoYjzYy4VDv4/G6xW/Qma6Wd02I1ND8E+oEi5
-   5moHfrPoZicXf5ew+jjbM7nqjUFzdSUeTT53MEmS23u9ja5xhf6SAai0B
-   OIWssnT+P/GJHxu4USbPzWXaxF4FhCzUy5vuoe0N7dCBuULHdfJHhYzpj
-   CeX0YVRlwwh7hKhTlXKFMBXeVHbRUlAYtoPwYDWsUGjCm5wWpMcLb2Lml
+  bh=e9n12ZOoDjE8QuI6UQjgegZp9XzPN/6+yS9EjjSeApI=;
+  b=DKs2mgfMb6HpHH4bD0ICfKEdlsmlGDWNE0sWgQW7PPzOsnxfIgEQ7qOs
+   OZHStE6ppaN7m0paxwb2wYdLlJyqtd8aptT5FpkfAvSKMSRt1BKJCPq3R
+   YVebBvAFoYg2Mwy1PinpJSfHInh0j/Ceplckd7oN29QjAsUygqqf3bC49
+   NdSWg2gn88Bd4SdiFV8gWRoaAXsC4f79lmmzA+2+uClhibED2sSIRb+Ru
+   EbtWZ6fS7uvpSlbFBzMJgi8CLPjdnSTh/5Tmh3JJIUVahM+wT1JP6cUZP
+   GlBeYdcJlx9G8FYQnpDnWetXvm3wNXkGDvdq0RqLXXtsAsA9IjN7kSfgr
    w==;
-X-CSE-ConnectionGUID: ZAjg7USkRv2PnjQAMK6YGA==
-X-CSE-MsgGUID: 9jEHbNmKQsekcKJA0zmPjA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="332947"
+X-CSE-ConnectionGUID: XdsMDRUCRZqf9q8Cu9cnDg==
+X-CSE-MsgGUID: AABOh+v0R6O7MDXy3f4PeQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5630958"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="332947"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:39:50 -0800
-X-CSE-ConnectionGUID: yYjbwijpQDmraq7gPdWgHA==
-X-CSE-MsgGUID: oCErvP+2QY+hus+LoIVDWg==
+   d="scan'208";a="5630958"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:16:23 -0800
+X-CSE-ConnectionGUID: ZMibFC7vRL+yQYhY3I3P0g==
+X-CSE-MsgGUID: ee+CCTx1RR6rJDpc+Piy9g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14629115"
+   d="scan'208";a="16748015"
 Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:39:47 -0800
-Date: Mon, 7 Dec 2026 18:39:44 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:16:20 -0800
+Date: Mon, 7 Dec 2026 19:16:17 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: aurelie.fontaine@tdk.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: hexin@hexin.host, linux-iio@vger.kernel.org,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	Ramona Gradinariu <ramona.gradinariu@analog.com>,
+	Petre Rodan <petre.rodan@subdimension.ro>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/6] iio: magnetometer: add ICT-1531x driver
-Message-ID: <axbhUEXpEiVKZxXW@ashevche-desk.local>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-2-e64942d73e49@tdk.com>
+	Andy Shevchenko <andy@kernel.org>, linux@analog.com
+Subject: Re: [PATCH v2 16/18] iio: accel: mxc6255: support mount matrix
+Message-ID: <axbp4a6CEBeAUFPk@ashevche-desk.local>
+References: <20261130-work-v2-0-9eccecc71702@hexin.host>
+ <20261130-work-v2-16-9eccecc71702@hexin.host>
+ <aw6hoAxd_hoYULZJ@ashevche-desk.local>
+ <20261205004836.6dc38fa0@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -86,28 +91,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-2-e64942d73e49@tdk.com>
+In-Reply-To: <20261205004836.6dc38fa0@jic23-hlaptop>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 03:17:10PM +0100, Aurelie Fontaine via B4 Relay wrote:
-> 
-> Add support for the TDK Invensense ICT-15312 and ICT15318 3-axis
-> magnetometers, connected over I2C. The driver exposes the raw
-> magnetic field readings through the IIO sysfs interface.
+On Sat, Dec 05, 2026 at 12:48:36AM +0000, Jonathan Cameron wrote:
+> On Tue, 1 Dec 2026 12:29:52 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > On Mon, Nov 30, 2026 at 02:29:45PM +0800, He Xin via B4 Relay wrote:
+> > > 
+> > > The driver ignores the mount matrix described by the firmware (ACPI
+> > > _DSD "mount-matrix" or the devicetree property), so the orientation
+> > > reported to userspace is wrong whenever the sensor is not mounted
+> > > axis-aligned with the display.
+> > > 
+> > > Read the mount matrix at probe time and expose it through
+> > > IIO_MOUNT_MATRIX(), as several other accelerometer drivers already do.  
 
 ...
 
-> + * Copyright (C) 2024 InvenSense, Inc.
+> > >  struct mxc6255_data {
+> > >  	struct i2c_client *client;
+> > >  	struct regmap *regmap;
+> > > +	struct iio_mount_matrix orientation;  
+> > 
+> > Looking at number of patches doing the same, the proper location for this most
+> > likely is IIO opaque structure with the parser filling it and IIO core handle
+> > without exposing to each user that needs it.
+> > 
+> > TL;DR: I don't like the idea of duplication.
+> > Jonathan, what's your view on this?
+> 
+> I'd like to see what that looks like.  I replied to another thread
+> on this earlier. If we think the ACPI interfaces are reliable enough
+> and can pull those in as well, 'maybe'.  One big complexity is the
+> 'shared_by' that varies a lot across drivers. Perhaps more than it
+> needs to. Given that the ABI usage is probably correct (if inconsistent)
+> for all the options we need a way to carry that over to any core helper
+> and we need a way to tell it what device to look at for the firmware.
+> 
+> So it might end up being something like
+> 
+> iio_register_mount_matrix_from_fw(struct device *dev, struct iio_dev *indio_dev);
+> that would grab the mount matrix, stash it in iio_opaque.
+> 
+> Then a magic bit in iio_info_mask_* that is handled different from the others
+> so that we keep the channel association and 'shared_by' that ext_info is giving us.
+> You'd need to add something in iio_device_add_info_mask_type() I think.
+> 
+> Hence I'm not sure this won't end up uglier than the current repetition with
+> the heavy lifting already being done by core helpers, the drivers are just
+> stitching that together.
+> 
+> So it's one of those 'show me the code' situations.  If anyone is
+> looking at this, base it on my testing tree as Rodrigo just rewrote
+> how we handle the attributes (I picked that up earlier today)
 
-Yeah, this driver should have 2027 most likely and hence it's obvious why it
-has tons of outdated style that we established for the last couple of years in
-IIO.
-
-I even *not* going to review details, just recommend you to summarize the issues
-that were pointed out for the last half a year in linux-iio@ mailing list and
-act accordingly. Even on a very shallow glance there are many that needs to be
-adjusted to the style we use.
+For the record, the Jonathan's answer to the same topic in another thread:
+https://lore.kernel.org/r/20261204230212.1bce17ab@jic23-hlaptop
 
 -- 
 With Best Regards,
