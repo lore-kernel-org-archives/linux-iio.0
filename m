@@ -1,91 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626879;
-	b=uxnNl3Bq7qGfNOHfOQX/HNb49FmgnWf3V86z8e4B7G88EcXa1whBnSTk9nch06GzrLD1
-	 uyCaEVj3513C+qStXE9gzx8qfB/7agyJn3XeY09rKuX6g0nXsNKt4+B9Zt0TJZp6ciCT9
-	 Uvw/0d5hquvk+9+SY45/opPFJd2UCa5CMm6HmZy8vPgLuxLPWcXNbUCEqpwQru2fmBvLX
-	 eg13faDPk8BBuejQIrNQzBGTUHDepSyUOvWBdo8ZM528JrtM+T7XLSKO6CFvQ07vVgfo4
-	 WeWbJ8talCOGiSRNC3XetdhFq3fq7ppBIvHatublR8QP4POpLindP0GsAcXVyHkqlAQ==
+	t=1796628065;
+	b=lmMH9WgQ/ephO3D3jTlreQR+jar0FeL4DmC9Hg771Vmxx4fWaELhvBjqg7BPYCLv3rIh
+	 4g3KmF9vZQMoYb0q/fievh8vu63ekzyXw0OvU8hEgpvw5KP4737cPFLb/rS1O8oFlUpt7
+	 zh6mq8bfY/gCVLOZueOZkN1QLMRU5oKkB7eAlZE0125YMHzLpE2N0yh2s0Z5kC+XiMuPc
+	 YUEmk6vbumDmL0XL9c8rFq+JNDU+WFyyyS2v0MDdG5+4fr44Ur71TNjoNQ+Z6jxGHowJV
+	 rG9kEKi2eyPjKefcKPkX/eIh0AZANE+PBMaZ0r0WvIiofAWHDEHjfQ7OB+NOdwAKlKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626879;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type:X-Provags-ID:
-	 X-Spam-Flag:UI-OutboundReport:Content-Transfer-Encoding;
-	bh=Kg0P9QcMIkrGEUMMGwcJbyU4BWwFT/JxheYkqmJVsvU=;
-	b=5oOWdAkaw/g2HMxVIwu4vCDo0XdjtZXhLbFlAixiYxM48ej7rakDPPUTU3C/Ow/kRjV5
-	 7RBq1pc40pE5YBD1+ffxlr1pI9I56eGoC+r/ldN3jiUmuuzAScDKRUyrzuT3xI+4+u4Hi
-	 EM2xIgrp52LJDOsSC2VjrqTCmlpoUw56gafmQG7aJL33UoOZEZn6kRuyi26X+eE9GLKRr
-	 7+5rfJzplGrNSPS2puk/C8O0kuXnSELi+6Hk++Yr0cizVa06i8UdZgsm9NRMKLiivvgvO
-	 b4AiMOzB1yU4QvhnFdzukjbUcjaIRP+Hqlwyr4rytfs4Z67epB9XKIxVwfn5dQpMkEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628065;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=eYytCdWvFr0ZaALWy7fnfn8E/kI8OmKgRNPH2BFFDjg=;
+	b=rE+s2PYVuiom1EdZlyhjEY1jCAZ2RZOWQhTMNgUQmgkIYRB4r7uzwpg/BcmdhHwsLRvH
+	 uKnX7oUU6ZqMY+Q5EhDsctEaTDjl/pHY4xlpUBLFc3jJ/ZXELK2uCYof8jnhn15n+ofX6
+	 0DGi6xyBkw031lpIUh56uFuF2fysfZtsOCl02yFrEdiiXqw3UKfw29p3B8zMWDiCR4DXQ
+	 xGARuSdkR2nZ5ranqoYGdsozNnQe51mw6p8RFJyOguCyKeZpfHPIBB8/dLQqyY+Hi8iV1
+	 QQf3PcwiXSBJYdIOePlcEGUPABYq/PCE0Zw6bVM7QdwwL1gMoSOPCKlFa1M3cDbouEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=henneberg-systemdesign.com;
-	spf=pass smtp.mailfrom=henneberg-systemdesign.com;
-	dkim=pass header.d=henneberg-systemdesign.com header.i=jh@henneberg-systemdesign.com header.a=rsa-sha256 header.s=s1-ionos header.b=mgdr0ffg;
-	arc=none smtp.remote-ip=212.227.126.133
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZ+mYG+h;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1928606A321
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 07:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1928606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=henneberg-systemdesign.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=henneberg-systemdesign.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380C4606A31F
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 07:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380C4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=henneberg-systemdesign.com header.i=jh@henneberg-systemdesign.com header.a=rsa-sha256 header.s=s1-ionos header.b=mgdr0ffg
-DKIM2-Signature:  i=1; m=1; t=1796626876;
- mf=PGpoQGhlbm5lYmVyZy1zeXN0ZW1kZXNpZ24uY29tPg==;
- rt=PGxpbnV4LWlpb0B2Z2VyLmtlcm5lbC5vcmc+;
- d=henneberg-systemdesign.com;
- s=s1-ionos:rsa-sha256:c9JFHe4LdSTsp3RsHEFYZbI1bVAR
-   6aA+yTN1xlfj+2WAIV7U9KldYWSAREQoEFrEMXFN0eYgDz6HN4OXM+ekMibfd8lCQc5Elm1liNl
-   VwYySLXiDU6zfvE0xfCGTlIkkUpgMjMSnKEZNgI5RsEY44JMTxPCwLqjVx/jxmDZzMpAh6SdJgB
-   RqFx71K/RecyZdamA7n9qVNyH2Nvcoeg/KMNIqCCvyr0cfrv9jTK5oRaUIOUrRRVXMZLbAoeKUQ
-   sBId6DvWaqnQZ18lTcMt1ecdDsIz6CDd7k3VWTkM4n0k3nNq2oRXZYUU3g9yyw/jryqFmnV3jKs
-   VGAMsnAjHA2i1A==;
-Message-Instance:  m=1;
- h=sha256:
-   Qf/Dk9kcV+wt/2qBpbXxaqYQWA9m2G4pFZNxZnVJPUI=:
-   qVF0NC/WoIUIZOyQUQw8qgKDCHrzOTG1jNHW1WWFaNI=,
-  sha512:
-   Krxob5cHGg0LeLQTP4A1CLlXyOdfjUR270V06OZ0SpaZVzSGO//6ZUoxdtvkF72w87XzUCsP1HO+obHRNlOIxw==:
-   GuJUGdI8NZM0bTfpfk/w0E28o0EegPqC5s2SeshW4W8or8ybsFQ1MkqBVbEPr0Xa+03rLqg9QiFeUblI8gPisg==;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZ+mYG+h
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a2af4c8d00so3612487c88.0
+        for <linux-iio@vger.kernel.org>; Sun, 06 Dec 2026 23:21:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=henneberg-systemdesign.com; s=s1-ionos; t=1796626873;
-	x=1797231673; i=jh@henneberg-systemdesign.com;
-	bh=Kg0P9QcMIkrGEUMMGwcJbyU4BWwFT/JxheYkqmJVsvU=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=mgdr0ffgjLRM8feOv69xh7lJusgi4iH57Yaqv94FC0BwTdGlDThixa/TWOrXgnZO
-	 LPtvYE4Nk4SLPFUcCp8VnFwxbJoPC21+ZvIrVSnxOInyXzTwr0x2j7hOb0AMkurHA
-	 4q5PJlGH/w2S2dJmvCGWMw8I6I+F2DX2xVPF45D8LiD39WNbwj/GvOZY1WrOdEVmn
-	 TIQiw3bmCzQbBJHFrc854MD5bOMbT+FI5dvEkj7X1o8eK6Vo7Wbn1eZZBMkZffC/O
-	 GNpj/ixp365XAAFDxYmhy1diNrTUBSZX/ivHg1kikEAYzsWVyVuoh55fWHUYkG0vi
-	 VSiXwKvFmbqmWKaMzQ==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1MKbPg-1xt5XB0pAK-00JcR2; Mon, 07
- Dec 2026 08:01:13 +0100
-From: Jochen Henneberg <jh@henneberg-systemdesign.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Arnav Kapoor <kapoorarnav43@gmail.com>,  David Lechner
- <dlechner@baylibre.com>,  Nuno =?utf-8?Q?S=C3=A1?= <nuno.sa@analog.com>,
-  Andy Shevchenko
- <andy@kernel.org>,  Philipp Zabel <p.zabel@pengutronix.de>,  Maoyi Xie
- <maoyixie.tju@gmail.com>,  Andrea Merello <andrea.merello@iit.it>,
-  linux-iio@vger.kernel.org
-Subject: Re: [PATCH v2] iio: imu: bno055: Fix reset pin operation
-In-Reply-To: <20261206005505.7dd3ee3c@jic23-hlaptop>
-References: <20261204084844.141321-1-jh@henneberg-systemdesign.com>
-	<20261204092525.690676-1-kapoorarnav43@gmail.com>
-	<87se0ds4g1.fsf@henneberg-systemdesign.com>
-	<20261206005505.7dd3ee3c@jic23-hlaptop>
-User-Agent: mu4e 1.14.4; emacs 31.1
-Date: Mon, 07 Dec 2026 08:01:11 +0100
-Message-ID: <87ecbtbmmg.fsf@henneberg-systemdesign.com>
+        d=gmail.com; s=20260707; t=1796628064; x=1797232864; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=eYytCdWvFr0ZaALWy7fnfn8E/kI8OmKgRNPH2BFFDjg=;
+        b=DZ+mYG+hcg8LyF30NT+t+qeFkks+ZDktMi8VF6mCyt1tndsOarvZEHDQJ7dKc351eD
+         dAny3QdTV6y/oCSOeWmvvBGSNNLRe5KiWSn/PFwnWRXZLEc1L6Lsxqw+yI4oPz3KBki6
+         G5MwGqhMWb4lAOt3azpUkU4g3mConbLvS3m0mFWUJiE16zXT7wEIFcOfYaAaXRyZt93P
+         jiRb/1fJEnXWuqpy/02JwAZqfD/Azi7d6ryI1iD3Fl/TDJ9wsDVAk+XFC+rHYkyRzo5/
+         Qgqn2DnM72ove/5XMtB0euhYfHd32zPc2Ba2jLi609Z9SIm5/XTn8U5Fi8/Mn22Py3Ne
+         p9Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796628064; x=1797232864;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=eYytCdWvFr0ZaALWy7fnfn8E/kI8OmKgRNPH2BFFDjg=;
+        b=RJq10vP7iCT6GLShOJrIxDr5Lqx7vinrQJGlPmqFOe+TC9WnNqcvMV5vR9T5a5+5bY
+         Fr78SZ/NRhD/EV9rs15FkssXOIf4Gr5UqAvZxsfRNjbEkk9RewMNmYwJdA17o8I6Q5aH
+         U+6h/DTpA/A4hbKNLGipJS3f8CUQtlXaP6FVaR6Zi5HSwaMNh/9nzm8G3lBB618zjv8p
+         4Iunk/FXXnrmElAgN3nD1Cz5g/6j5uVLBv2GFdVkPW/EwGG95aeSMWLUNjHjg7Ln0yOJ
+         R9j2VXWdDw22RzsBGhZWRakHdWPIie91emZhywmFpcC9+VgDsI3g7tkszVSwbawHS9Iu
+         B+dQ==
+X-Gm-Message-State: APuU4Z+WdlEm20ewnwGqC9RBm+mEF/hf0gkZm9L80EGysW41ETPPCaf7
+	1zszYMPxn1LO/6A50NCDv0llaR8ChNo5PdspHpxy5J59/57m3kLPxSaeDjluaA==
+X-Gm-Gg: AZFdTZe1gucPclPr/KWD2zG44jwqPlMi+lG1OK26ku8phLHQYbxRQWYvnpCzLLDmfEP
+	QBxr3/878zGsyYa8qPLE0Xb1fkb8hngAi2R/OD9Hu8NGkd5lriZi2TV5e1q81kn61JkRspEGaST
+	B7ptsiog8o/EiYeorGtlpCd568eLQHSZk1hQOdYPiMx/rIth8HPTe5R3gshENhSKFudJmjM6Jxz
+	zwP8Ut0caG/N6wiicEbB4/BWkNkBWER000Dw567KxbLDZt9AcOvAwgUYVHHtHhzb6k++CqxIaj6
+	Kl89rIpgqcN+lQngAiQ3xVQy99G/USjsEcDi+SqtW1qjbusiL47jBzz+taTrTYYsPMTmdE8gBwL
+	fTGotYpdf4CVgxTenGtRPDjKbO4dqsbdSFiCQlGhr4rL8JrU3V3jKiN+bDYLggdwvwivjgtgBZv
+	W0vd7ghAOZGHQg7MkRsbWdUSSMPWunxrMS7fgb9gk2ud+asUISqzQkPpNzHBBuEvz9NixirW/HC
+	rfISCrwekpxW1I+MsMNu59FKLspqDkRCoWooMKVPR0KAOzOvdv8UytMbbkKnzXyCTTHbBGeOYFz
+	Wrx/PqP5XfZAf06A+vId7SU4lh+9YNscTFkM2bvq2c9csf54avUz6Hx/Cw==
+X-Received: by 2002:a05:7022:221b:b0:1b3:a9c6:b293 with SMTP id a92af1059eb24-1b5d7118900mr16179963c88.25.1796628064126;
+        Sun, 06 Dec 2026 23:21:04 -0800 (PST)
+Received: from hu-ckantibh-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6480265sm34613465c88.14.2026.12.06.23.21.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 23:21:03 -0800 (PST)
+From: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+Date: Mon, 07 Dec 2026 12:50:50 +0530
+Subject: [PATCH v3] iio: magnetometer: hid-sensor-magn-3d: remove redundant
+ probe errors
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,143 +91,143 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Provags-ID: V03:K1:lxc72Y63SPOP9PcsbRkTdQf6jGhhXxzY8VGVv12V7LEME3CPNLH
- bQL3577H69fCChMWAtBRSxPOrrVXr6A1bI05u4IJ3FXP0ySEChM3OoW7vDmXurFQ1i7qHKc
- i1VlLDaoxAhZCzUO/g4B0rbcAXzxlmLUgJN0e0udUFdH/8ywkojDfPKZnJL1/AWwCfskABU
- xLFe4enrulzPtQHuIWRlA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:tPNWgtVElRA=;NkpChiQK4bZSHsZ9WWpAnBZI0Qd
- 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
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261207-19-oct-hid-iio-unified-print-framework-v3-1-ec0385912bce@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFFeFmsC/42OzQ6CMBAGX4X07Jr+ABVPvofxgO0WVoWaFlFje
+ HeLXjiS7GWSLzP7YREDYWT77MMCjhTJ9wnUJmOmrfsGgWxiJrksBRcVpPNmgJYsEHl49OQILdw
+ D9QO4UHf49OEKyuy0zrVwRiuWZPeAjl6/0PH05/g4X9AMs31etBQHH96/T0Yx7/5RwYu10VEAB
+ 35WJbdVUUhbHZquptvW+I7N0VEutFKv1sqkVS7XpUNRVzlfaqdp+gLvEJhrRQEAAA==
+X-Change-ID: 20261019-19-oct-hid-iio-unified-print-framework-3c877471fc73
+To: andy@kernel.org
+Cc: linux-iio@vger.kernel.org, Sanjay Chitroda <sanjayembeddedse@gmail.com>, 
+ Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, linux-input@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796628060; l=4551;
+ i=sanjayembeddedse@gmail.com; s=20260702; h=from:subject:message-id;
+ bh=Qxy4Di2f+zFtC/+pE98Lac+H/Aomulnn1P/3YZzsHaQ=;
+ b=3K0ah/xDS/oqSDtXrD5Q57pFJ+sN+SqRmm7K+7Uf48Vx2uQTmMXn7tcPl8pGhZNeVXQ8zwmok
+ xDPm5dQu3isA3zVs72arahiHOXviyczS+kXkpL1TT96wDsviEnx0tEE
+X-Developer-Key: i=sanjayembeddedse@gmail.com; a=ed25519;
+ pk=PcneEFtkmY+Ldl+KmOTpB/Q/HDsqko6Fb0/Z/5cuycI=
 
-Jonathan Cameron <jic23@kernel.org> writes:
+The probe path emits error messages for failures where the returned
+error code already identifies the cause, or where existing debug
+messages from magn_3d_parse_report() provide sufficient context.
 
-> On Fri, 04 Dec 2026 11:52:46 +0100
-> Jochen Henneberg <jh@henneberg-systemdesign.com> wrote:
->
->> Thanks for the quick feedback,
->>=20
->> > On Fri, Dec 04, 2026 at 09:48:43AM +0100, Jochen Henneberg wrote: =20
->> >> The reset input is low-active and this is how the dt bindings exampl=
-e
->> >> configures it. However, the driver code treats it as high-active
->> >> because the gpio functions set the logical state not the physical
->> >> state.
->> >>
->> >> Instead of using the gpio the driver now probes for a reset
->> >> controller. =20
->> >
->> > Thanks for the respin. The logic looks right to me now: reset-gpio
->> > requests the line asserted, probe deasserts it after 5-10 ms, and
->> > bno055_system_reset() asserts then deasserts. It applies to
->> > iio/testing, and checkpatch --strict and a W=3D1 build are clean.
->> >
->> > Some comments:
->> >
->> > - The DT still describes the line as reset-gpios, so it now only work=
-s
->> >   when CONFIG_RESET_GPIO is enabled (see my reply to your question on
->> >   v1). Please say that in the commit message. It would also help to
->> >   say why the driver switches to the reset API (Andy's request) rathe=
-r
->> >   than only flipping the values. =20
->>=20
->> Would it make sense to also leave a note in the bindings description
->> that the gpio is used by a reset controller? Because then it's obvious
->> that a reference to a reset controller would also work. Or maybe add
->> such an example to the bindings?
->
-> I think this one is common enough that we typically don't call it out.
->
->>=20
->> >
->> > - Fixes: and stable. The reset-gpio driver only exists since v6.9
->> >   (cee544a40e44), but the bno055 driver is in v6.1. If this goes to
->> >   6.1 or 6.6 stable as is, the reset is silently lost there. One opti=
-on
->> >   is a 2-patch series: your v1 polarity fix with the Fixes: tag first=
-,
->> >   then the conversion to the reset API without it. Jonathan may prefe=
-r
->> >   something else, though. =20
->>=20
->> Will wait for further feedback then.
->
-> What normally happens in cases like this is we add a comment to the
-> Cc: stable@vger.kernel.org # Requires different solution before 6.9
->
-> General rule is don't bother expending too much effort to make a fix
-> easy to backport if it has impact on how we fix it today.  Just do
-> a separate patch to backport if we need it.  If you don't care, not
-> your problem to do that though!
->
+Remove the redundant error messages to reduce log noise and simplify
+the error handling path.
 
-Understood, thanks for clarification. I've sent a v3 for this patch and
-will send a new patch (which is the old patch) for the version <6.9.
+Also replace the attr_count and *chan_count checks from <= 0 to == 0.
+Both variables represent counts and cannot contain negative error
+values, so checking for zero is sufficient to detect failure.
 
--Jochen
+Signed-off-by: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+---
+This series provides consistent support for logs in probe() path for
+HID IIO drivers with suggestion and input from Jonathan.
 
->>=20
->> > =20
->> >> +#include <linux/reset.h>
->> >>  #include <linux/module.h> =20
->> >
->> > Please keep the includes sorted: this goes after linux/regmap.h.
->> > =20
->> >> +	else if (!priv->reset)
->> >> + dev_info(dev, "No reset controller, fallback to reset
->> >> register\n");
->> >> +	else
->> >> +		dev_info(dev, "Using reset controller\n"); =20
->> >
->> > I'd drop these two messages (or make them dev_dbg()). The driver
->> > already warns when there is no usable reset method at all, and
->> > otherwise a successful probe shouldn't need to print anything. =20
->>=20
->> I prepared the requested changes for the next version. I dropped the
->> messages, I wanted to remove them anyway, just used them to get an
->> explicit feedback during testing.
->>=20
->> Regards
->> -Jochen
+This is followup series on top of multiple sub-series submitted for HID
+IIO device drivers which included fixes, devm support, cleanup and using
+preferred kernel coding style. This series adopts a common logging
+approach throughout the HID IIO device drivers in probe path and from v2
+6/7 commits are part of the iio/testing branch.
+
+Testing:
+  - Compiled with W=1 for each patch in series
+PS:
+- Sashiko reported an issue in a different driver and noted that it is not
+  introduced by this series. I have taken this feedback into account and
+  will address the actual issue in a separate series focus on that driver.
+
+To: Jiri Kosina <jikos@kernel.org>
+To: Jonathan Cameron <jic23@kernel.org>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: David Lechner <dlechner@baylibre.com>
+To: Nuno Sá <nuno.sa@analog.com>
+To: Andy Shevchenko <andy@kernel.org>
+Cc: linux-input@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+---
+Changes in v3:
+- Following Andy's review comments, replace the <= 0 checks for
+  attr_count and *chan_count with == 0, as these variables represent
+  counts and cannot contain negative error values.
+- Keep this as part of the same commit since the count checks are in
+  the probe error-handling path being cleaned up and do not represent
+  an independent functional change.
+- From v2 series 6/7 changes are part of iio/testing branch.
+- Link to v2: https://patch.msgid.link/20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com
+
+Changes in v2:
+- Following suggestion of Joshua, remove the comparison and change the
+  checks to `if (ret)` as respective devm_*() API `return 0` on success.
+- Link to v1: https://patch.msgid.link/20261105-19-oct-hid-iio-unified-print-framework-v1-0-0b360d9552d9@gmail.com
+
+To: Jiri Kosina <jikos@kernel.org>
+To: Jonathan Cameron <jic23@kernel.org>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: David Lechner <dlechner@baylibre.com>
+To: Nuno Sá <nuno.sa@analog.com>
+To: Andy Shevchenko <andy@kernel.org>
+Cc: linux-input@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+---
+ drivers/iio/magnetometer/hid-sensor-magn-3d.c | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/iio/magnetometer/hid-sensor-magn-3d.c b/drivers/iio/magnetometer/hid-sensor-magn-3d.c
+index 8d6327628c59..9e8385420d97 100644
+--- a/drivers/iio/magnetometer/hid-sensor-magn-3d.c
++++ b/drivers/iio/magnetometer/hid-sensor-magn-3d.c
+@@ -357,11 +357,8 @@ static int magn_3d_parse_report(struct platform_device *pdev,
+ 			attr_count++;
+ 	}
+ 
+-	if (attr_count <= 0) {
+-		dev_err(&pdev->dev,
+-			"failed to find any supported usage attributes in report\n");
++	if (attr_count == 0)
+ 		return  -EINVAL;
+-	}
+ 
+ 	dev_dbg(&pdev->dev, "magn_3d Found %d usage attributes\n", attr_count);
+ 	dev_dbg(&pdev->dev, "magn_3d X: %x:%x Y: %x:%x Z: %x:%x\n",
+@@ -373,11 +370,8 @@ static int magn_3d_parse_report(struct platform_device *pdev,
+ 	/* Setup IIO channel array */
+ 	_channels = devm_kzalloc_objs(&pdev->dev, struct iio_chan_spec,
+ 				      attr_count);
+-	if (!_channels) {
+-		dev_err(&pdev->dev,
+-			"failed to allocate space for iio channels\n");
++	if (!_channels)
+ 		return -ENOMEM;
+-	}
+ 
+ 	for (i = 0, *chan_count = 0;
+ 	i < MAGN_3D_CHANNEL_MAX && *chan_count < attr_count;
+@@ -401,11 +395,8 @@ static int magn_3d_parse_report(struct platform_device *pdev,
+ 		}
+ 	}
+ 
+-	if (*chan_count <= 0) {
+-		dev_err(&pdev->dev,
+-			"failed to find any magnetic channels setup\n");
++	if (*chan_count == 0)
+ 		return -EINVAL;
+-	}
+ 
+ 	*channels = _channels;
+ 
+
+---
+base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
+change-id: 20261019-19-oct-hid-iio-unified-print-framework-3c877471fc73
+
+Best regards,
+--  
+Sanjay Chitroda <sanjayembeddedse@gmail.com>
+
