@@ -1,58 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796602735;
-	b=zVold1W6P/fvECm4RK0coa9ADa1intl/QXf/iiToWAoOImiwRqfI95thphtc1Ar54jDi
-	 EKvKieCtH6zG2tNdagvzvoj3tXe4esXJjB0RZg0Axcg02VfFUlRIlq+74cw0HbuThBnUm
-	 nLEP5y7CE0o2X6o/NpcdaMMDs812SmAgJFGdkdQDaatsK63Y/bj6ZrFgyGh9fvNrPZiB9
-	 3yWdOPnbfrmfVz5OdDkQadLSM9LPgWjC0xwO/b9X16lZkDJiDDoqfqzl+Wu1EnzUAtWew
-	 iKBNjOuv9KZdgYW8HB10BO1DHJzheR+k+WOroFBVNjf9ejST6deBolbTHgLbqGtrSZA==
+	t=1796602832;
+	b=IIUewRYJZpBIshX6uKOmpzuNS91DNWQX/GVyQ3fBzwQ9KJWl/ZjD7R69Rj7fTPpTlO5s
+	 q6dSor3et05UX7igw+AbrMvIRAplKS1rpNZW2YJBarifwWT5xUtcFmrKKJ/IxwmEld44j
+	 yrzU8mujZwOpaZwMwtjMcto3qCNA/D6yw62pHBnelObWGGtS74FdUpi7mtMoGpjxnSfhJ
+	 JpqH3HDtVmJAm5763bQqdQ7Jh3zhLvp7HuIek7LmsQdaUabVQpLaciLPf0p0tRyGa73b3
+	 i2/klFubS2gKjG+bE9Js+W2VbhBgWxU5jVzDMi/F8/i4lCH3zC4AIYUuzoA9a0AI+wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796602735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796602832;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kG/6p06OwcdYKfDcJSU6dAEX+axHqxV5LBixX3FXyNM=;
-	b=CdVNOAzRJ9DEteeqEPkNg6KhIbtCf0CD6KOvffoLTx1MD9H9nG5ScOBbo/XtmtbO6HM+
-	 2SO13rRpgqi5EDk0Cnw2j9t9vB4EBegjzRNQFTkZztCUTMMSXSJeAC7qHAzqOGzVzpF8X
-	 tqSHqOrgvFNT9aooa4hzO1bWqoYQO7cl4hGZEP+OFhRtTbkEnPoC0z5GrQo/Ld6wcxOKv
-	 mXUrHQF1jBL1d5HbKFfWkTykm1q57E93f2uxCALj4VTZKl1seGeIaSgLWJHjDCOH04xQ5
-	 /LfndLSSNOHdHyUE9eDEtPEGzlHZp5RICmxosjHPJHE83hQf5Fbm22X3CAzfWhA7nIA==
+	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
+	b=nOnYnOOrCrmmO977iCCeeD9frCZr8id2WhYpWhVYL7Vdbo92i3B7AN7NWnlw/gTAkDmz
+	 rssrirUin7ZJfbrGJVptrXkcqNyQmXoDtrH/h3kMri+mSmlJiKQcEVuifvCA5xCRY/0gf
+	 17ysj2DqwkaKHY7466NcvMJQ2t2lulOghvoquQ0PlZlKc7qE5qJhoccuvUbC1FzRBrFK5
+	 wlrTcQiLmuIWoJx6c7/70uXXdrh2+CCR0o3h56ro19eMItdVha2kbPrp8GtXqP6fJdR3l
+	 3FRvvE9qiqDCwpHXPGTL4eRYCSSt/gVCpWtspqubzNXK5th1QER9BDbRdOrpTB+b4nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jONG0l2Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0221606A31F
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 00:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BDC606A31F;
+	Mon,  7 Dec 2026 00:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jONG0l2Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439991F00936;
-	Mon,  7 Dec 2026 00:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055D91F00936;
+	Mon,  7 Dec 2026 00:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796602734;
-	bh=kG/6p06OwcdYKfDcJSU6dAEX+axHqxV5LBixX3FXyNM=;
+	s=k20260515; t=1796602832;
+	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jONG0l2YWks2Zb9iTbJyUOLL/vXdznDJB3zVRz4FH2W5xxDpohiUy9KCFu3kl74Ga
-	 mt0+GRppy7D44DVQ0PlIb8ZQsNc+W6dOkaDz9Xs1h6FGuA1nWE2zXX5VkpclkgXVet
-	 xxqyyS6e7JVJSy4Lh50+NS6htsD0kbuFtB67LRFWxJ15bbDr2m/yPGN9p1h3VutUIR
-	 Ovr/8iwP9XhVdRLDfLHBfmG3yoktHPDluiYtw3WxCZtpUwaT07GipDsBnlJ1NAgkON
-	 U2UZBoZlSTVFCxF0TPZ7nIrKR9NqLzdHxbvgwhmI98zscgFjtKy1A5ACy1Ep6h2UUh
-	 hWUcC1go5D7EA==
-Date: Mon, 7 Dec 2026 00:18:47 +0000
+	b=Gou5xnVvZm/jqybD5+WaFpD2bREh52sOPRInfevgXJIHfc7G545BjM+5fFzcZSkDp
+	 5v5roGT8EggM95w5fR0yHsRKR0WQyzhbk8GRlQZMtbyyjy1W3mb8CQNo1eDYbGz04q
+	 k1NQvXvAb7rLxLlXt6sqxDtzmomJdIm9Z9mWECfNivmqFvDRQiehPRHw+3sG85cIPs
+	 99NtFkfutgWpHYF5tewsFoJJv948uIIVlITE52OHEQ0THCXekEUb1bRGt5XWrUAMM0
+	 0suHmkfd8QGOdpIzNWICGkeSb8Z3muld2nD1tolw+PVrnH1V91RhbGlfBnCsCfpBmV
+	 XgFzu5kMVPCvw==
+Date: Mon, 7 Dec 2026 00:20:24 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Adi =?UTF-8?B?S2FkdcWhacSH?= <kadusicadi1@gmail.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, linux@analog.com, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ad7768-1: check the filter index in
- ad7768_get_filter_type_attr()
-Message-ID: <20261207001847.779ba0d0@jic23-hlaptop>
-In-Reply-To: <708F257B-67C1-48B6-824A-A8F3684D2309@linux.dev>
-References: <20261206012842.168165-1-kadusicadi1@gmail.com>
-	<708F257B-67C1-48B6-824A-A8F3684D2309@linux.dev>
+To: =?UTF-8?B?TW9sbsOhciBNw6F0w6k=?= via B4 Relay
+ <devnull+matemolnar88.gmail.com@kernel.org>
+Cc: matemolnar88@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-input@vger.kernel.org, mfd@lists.linux.dev, Aidan MacDonald
+ <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v7 1/9] dt-bindings: iio: adc: axp209: Add AXP192
+ compatible
+Message-ID: <20261207002024.7ddab4d4@jic23-hlaptop>
+In-Reply-To: <20261206-axp192-v7-1-0200fc77da53@gmail.com>
+References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+	<20261206-axp192-v7-1-0200fc77da53@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,71 +74,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 7 Dec 2026 02:48:02 +0600
-Siratul Islam <siratul.islam@linux.dev> wrote:
+On Sun, 06 Dec 2026 04:08:53 +0100
+Moln=C3=A1r M=C3=A1t=C3=A9 via B4 Relay <devnull+matemolnar88.gmail.com@ker=
+nel.org> wrote:
 
-> > On Dec 6, 2026, at 7:28=E2=80=AFAM, Adi Kadu=C5=A1i=C4=87 <kadusicadi1@=
-gmail.com> wrote:
-> >=20
-> > ad7768_get_filter_type_attr() takes the 60 Hz rejection bit and the fil=
-ter
-> > type bits of the digital filter register together and uses them as an
-> > index into ad7768_filter_regval_to_type[] without a check. These are bi=
-ts
-> > 7 to 4, so the index can be 0 to 15, but the table has only 12 entries,
-> > and the values 12 to 15 read past the end of the table. The driver itse=
-lf
-> > writes only valid values, so this only happens if the chip or the bus
-> > returns a bad value.
-> >=20
-> > Check the index against the size of the table and return -ERANGE.
-> >=20
-> > Signed-off-by: Adi Kadu=C5=A1i=C4=87 <kadusicadi1@gmail.com>
-> > ---
-> > ...
-> > {
-> > struct ad7768_state *st =3D iio_priv(dev);
-> > int ret;
-> > - unsigned int mode, mask;
-> > + unsigned int mode, mask, idx; =20
-> Move this line above "int ret;"
-I tweaked that whilst applying.
-
-> >=20
-> > ret =3D regmap_read(st->regmap, AD7768_REG_DIGITAL_FILTER, &mode);
-> > if (ret)
-> > return ret;
-> >=20
-> > mask =3D AD7768_DIG_FIL_EN_60HZ_REJ | AD7768_DIG_FIL_FIL_MSK;
-> > + idx =3D FIELD_GET(mask, mode);
-> > + if (idx >=3D ARRAY_SIZE(ad7768_filter_regval_to_type))
-> > + return -ERANGE; =20
-> I'm not sure if it's possible to reach this, unless we somehow read some =
-garbage.=20
-> But a check for array out of bounds doesn't hurt.
-
-Indeed, this stuff is defensive checking against bad values surfacing
-somehow.  Good to have but not something I'd normally consider a fix
-unless we had reports from users.
-
-> > +
-> > /* From the register value, get the corresponding filter type */
-> > - return ad7768_filter_regval_to_type[FIELD_GET(mask, mode)];
-> > + return ad7768_filter_regval_to_type[idx];
-> > } =20
-> ...
-> Feel free to add my tag if you send a v2.
+> From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
 >=20
-> Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
-> >  =20
+> The AXP192 is identical to the AXP20x, except for two additional
+> GPIO ADC channels.
 >=20
-I picked that up (well b4 did it for me ;)
-
-Applied to the testing branch of iio.git.
+> Acked-by: Rob Herring <robh@kernel.org>
+> Reviewed-by: Chen-Yu Tsai <wens@csie.org>
+> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+> Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
+Applied this one as independent of the rest.
 
 Thanks,
 
 Jonathan
-
->=20
-
