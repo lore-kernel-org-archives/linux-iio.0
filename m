@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603468;
-	b=5W0uHpmjfF1XSVgPfD9IGIU8ziseLIXMb1V/oIzK5l2P7wSQD4ksJZ4BfZqsJ5tbZm9h
-	 yOxI7ekfGYgZc420pq2HpIUiutPKuK/w1DaVCCLKR6+GmZ9JnPiSxPusv8k3mPDacXtKx
-	 EHPZYwo7CtAjPdHjNU8elj27OYn7caBgbCxD2o8KaIsLw9sdg/Vmv4euzg8wpxG8CfRRT
-	 na1xlS9S50q3w7xS0YkJLP8/Rm23l26fbJ/1R0jlgvfFkFHb/H5assLdXcLE62V7djEaX
-	 gE1aAXQH6NNZmlhN9g6N8do7fR/fo3ewqiPkQ1CgwY6j5enH3rqBl1c0DPmk05pJkdA==
+	t=1796603633;
+	b=j/YP763KnMgtpZAXC1Amskn14v0wAMG0JAki0DYBKRg1csKXbNXN1xIh4HBsvA5Hz4oe
+	 KKCHJ5Qdbg7zpsjJHJcVYCNGDgH5Vpsd5rJd97jo53WvSV9oZhOL8kk0HpCVNECg7yb4N
+	 Sbwn7k85k1mEk6ERXAkXYiJMCKDX/0I+1f4d8ohpyacCTQ52YyeNwRctlPRfHmGbId6xd
+	 nou6495uwXazg53LBlr7ioWwSP9l6Ze8wHF/JSK3+e/gOQ7uNfvsqF93/LrCFNJHGbJmo
+	 9Brsb+4jRpeOSXylMAVXKnHQgckHHdh/64rIYjSsUsmLIY/SeRW3J5pkGk3dBog+o9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603633;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=w5IxsfU2M0dJ3udg64RGvrg6lpQgANQ2r5boU6rhtN8=;
-	b=tPXzabBaqI3gR5DR4hu3ulUsuUl/kCC5t2ztM3JSOkNs1ziYqUVVFwG3TDEy8wk2IyDI
-	 5CZpZikKz9SFcaZJbiy0dBwwXFu0V1mtLSyP1SUCpXsbCSUrsKIaUTSXg41Be1waJLbeM
-	 ckcWkEoH4HAv74K1Z9EPRNqrHuhwIZfrcYn+G339PA46c71wy/DUEfE7gdbqEvuY9mVFj
-	 kbwr9oPkshnQCwdoP4A6wC0UBvvLxQsKSjrU4BHj8XyW/2A20H0WuBMJ4GtnGxQcp+ZlM
-	 SW7/H4ub+vM/upjdI4ol10BEPQSmP5a7FGELuEDkxFAJ4ecCfn0p3CN8vcBd9+W1rSA==
+	bh=A7ZGYqxAdKsK62yvlif2QnnFaCsOL5FJB1kbRRqsu7Y=;
+	b=Kg9IBGLuhWqmGOpUhcjdQbnoFfsyq4iuUWGwqNpTN80i2mbLJAbu49qtvCUtxkiOU41k
+	 AncF3fg8wDw/rPET18e3Z40Imul5Yu8sZB/vrFGHNPR3lRva7TWcE1H38oGfk39BiIFeB
+	 WPVjfX79YwuPpiQlGV8JmvmxiLYBFEuzAZenHB2lGotxjZNxz+1gr03IZX3jwCgMLQdve
+	 AZZYwZpedqFNveHxiT1aa1y4gp2o8EebxODc4KrJPgyqE2pOQcQ+9ujWmqwbd2W1XdHlO
+	 B+LALyL2uLFRBQle6qHzJ6gcZMC20dSfMrPLApgj1hunc4O5o9ucosPnGwsHFdiwjjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBujsSYx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlGMI6A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B4A606A33D;
-	Mon,  7 Dec 2026 00:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38085606A31F;
+	Mon,  7 Dec 2026 00:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBujsSYx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613861F00A12;
-	Mon,  7 Dec 2026 00:31:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlGMI6A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B8A1F0093B;
+	Mon,  7 Dec 2026 00:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796603468;
-	bh=w5IxsfU2M0dJ3udg64RGvrg6lpQgANQ2r5boU6rhtN8=;
+	s=k20260515; t=1796603632;
+	bh=A7ZGYqxAdKsK62yvlif2QnnFaCsOL5FJB1kbRRqsu7Y=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UBujsSYxoXeHH/bELXaR6d3QjyV9iAtXyZw7VB0Nq42ZW/DUv4xh8kMuKrbJH0I4G
-	 dQphXfMaPaIgPJLRBeM3loXd6YSSuEyy2oDEScgqbsE1YR93Dj0J9LWXmLWpv5qrry
-	 qdLX4nhk0Fndhp7jHNrkWCmvuSsTPQdPc21GqVyDSKe0MdmZ3DljIMfVWGmCAXtNiC
-	 5YbzPApgu6iTu9Js9PUvHHo2TxYY1Z6GBTrAckpeq4RT302sjOp0kFkrQjx5xiZecz
-	 ARIq3oDsrUsfWHHyJJCpv40A51ziyNuuYvpet55wPhdFezOo3XbP+cGrqSQ8yKgw1z
-	 gOy13LMUFZezw==
-Date: Mon, 7 Dec 2026 00:31:01 +0000
+	b=AIlGMI6AyNTm48W+ReZ6GEOdZjAL0LO4ZB5bZB4vBjZlv3SHW9Ta6HMjsh5ZAHVE/
+	 i898SOkPcJbXoK/6oOnGn35ebjq4WZGEetlQ3hbYKBCzimbOWZEqnEzGxlZ5pYKCsN
+	 qeqsdPmoAUekF90DmuKusIX14UvJp0LY4ejkDbpgE0xMClqhJxpmcx6dPljl1sKA/X
+	 qGJITp7VZA3OAO9EgnpEaj6zx5tCfI+0gb8VXJ6raKMxBTMmLVgW34dkPW3BZF+dlf
+	 xn9GYMQolRO8Kca/q1u2JTagAJ3vTULECKY5NllQkLdlcVhtSvqBHwUJ1mRaYGlP1h
+	 n6XkchX462wBA==
+Date: Mon, 7 Dec 2026 00:33:46 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Wenqiang Zhao <berringtoni36@gmail.com>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Lothar Rubusch <l.rubusch@gmail.com>,
- linux@analog.com, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: adxl345: check ACT_INACT_CTRL for activity
- axes in IRQ
-Message-ID: <20261207003101.09afa35a@jic23-hlaptop>
-In-Reply-To: <20261206100513.89195-1-berringtoni36@gmail.com>
-References: <20261206100513.89195-1-berringtoni36@gmail.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, Gwendal Grignou <gwendal@chromium.org>,
+ Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] iio: proximity: sx93xx: reject fractional event
+ values
+Message-ID: <20261207003346.50d35a62@jic23-hlaptop>
+In-Reply-To: <20261206161819.300987-1-kapoorarnav43@gmail.com>
+References: <20261206161819.300987-1-kapoorarnav43@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,88 +66,54 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun,  6 Dec 2026 18:05:13 +0800
-Wenqiang Zhao <berringtoni36@gmail.com> wrote:
+On Sun,  6 Dec 2026 21:47:47 +0530
+Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
 
-> In adxl345_irq_handler(), checking whether to read the volatile
-> ADXL345_REG_ACT_TAP_STATUS (0x2B) register before ADXL345_REG_INT_SOURCE
-> clears the interrupt mistakenly tests ADXL345_ACT_XYZ_EN against
-> axis_ctrl, which was read from ADXL345_REG_TAP_AXIS (0x2A).
+> sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
+> event values (threshold, period, hysteresis) are integers and read back
+> as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
+> is stored as 1 and -0.999999 is accepted as 0. Each patch returns
+> -ERANGE for a non-zero val2, once at the top of the callback, so it
+> covers every event value and not only the hysteresis.
 > 
-> In the ADXL345 register map, ADXL345_REG_TAP_AXIS only contains tap axis
-> enable bits in bits 2:0 and TAP_SUPPRESS in bit 3, while bits 7:4 are
-> reserved and read as 0. The activity axis enable bits
-> (ADXL345_ACT_XYZ_EN, bits 6:4) reside in ADXL345_REG_ACT_INACT_CTRL
-> (0x27). As a result, FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl) always
-> evaluates to 0, so whenever activity detection is enabled without tap
-> detection, ADXL345_REG_ACT_TAP_STATUS is never read and pushed activity
-> events always carry IIO_NO_MOD instead of the triggering X/Y/Z axis.
+> This is the follow-up Jonathan suggested on v3 of the gain/threshold
+> series:
+> https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
 > 
-> Read ADXL345_REG_ACT_INACT_CTRL into a separate variable and check
-> ADXL345_ACT_XYZ_EN against it. ADXL345_REG_ACT_INACT_CTRL is non-volatile
-> and initialized during adxl345_core_probe(), so reading it in the IRQ
-> handler is served from regcache without extra bus transactions.
-> 
-> Fixes: 66a1af6d8a63 ("iio: accel: adxl345: add activity event feature")
-> Signed-off-by: Wenqiang Zhao <berringtoni36@gmail.com>
+> Changes in v2:
+> - Return -ERANGE instead of -EINVAL, and test val2 != 0 (Andy)
+I don't care that strongly about this.  ERANGE suggested to me
+that it meant out of range, but it is documented as
+#define	ERANGE		34	/* Math result not representable */
 
-Excellent example of why in remotely modern drivers I tend to insist
-that field names should always be named such that we can tell which
-register they are in!  Avoid this sort of confusion.
+Which I suppose is sort of valid here.
 
-Looks correct to me.  Lothar, can you take a look and confirm?
+Anyhow this passes my good enough test and I don't really want
+to bikeshed the return code for ever!
 
-Thanks,
+Applied to the testing branch of iio.git
+
+Thanks
 
 Jonathan
 
-> ---
-> Testing and limitations:
-> - Linux kernel Kbuild compile-tested on x86_64 (Linux v7.4-rc5, GCC 11.4.0,
->   CONFIG_ADXL345=m, CONFIG_ADXL345_I2C=m, CONFIG_ADXL345_SPI=m) with
->   `make W=1` and objtool:
->   * drivers/iio/accel/adxl345_core.o, adxl345_i2c.o, adxl345_spi.o built
->     with 0 warnings and 0 errors.
-> - Host reproducer extracting production adxl345_push_event() and
->   adxl345_irq_handler() compiled with clang -std=gnu11 -Wall -Wextra
->   -Wno-unused-parameter -Werror -fsanitize=undefined:
->   * Unpatched fixes-togreg (23c47e17ad8c): 6/14 passed, 8/14 failed (all
->     6 DC/AC activity-only X/Y/Z cases lost axis modifier, reserved
->     TAP_AXIS upper bits triggered spurious status read, and
->     ACT_INACT_CTRL read error was not checked).
->   * Patched: 14/14 passed with no UBSan diagnostics.
-> - Verified clean apply on jic23/iio.git fixes-togreg (23c47e17ad8c),
->   testing (27bae9cc834c), and Linux v7.4-rc5 (fe6ff8d5d675); full-tree
->   checkpatch.pl --strict reported 0 errors, 0 warnings, 0 checks.
-> - Not tested on physical ADXL345 hardware.
+
+> - Rebase on the current iio testing branch
+> - Link to v1: https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/
 > 
->  drivers/iio/accel/adxl345_core.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
+> Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
+> don't have SX93xx hardware.
 > 
-> diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
-> index 6c9080d88..66d96c230 100644
-> --- a/drivers/iio/accel/adxl345_core.c
-> +++ b/drivers/iio/accel/adxl345_core.c
-> @@ -1789,6 +1789,7 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
->  {
->  	struct iio_dev *indio_dev = p;
->  	struct adxl345_state *st = iio_priv(indio_dev);
-> +	unsigned int act_ctrl;
->  	unsigned int regval;
->  	enum iio_modifier tap_dir = IIO_NO_MOD;
->  	enum iio_modifier act_dir = IIO_NO_MOD;
-> @@ -1800,8 +1801,12 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
->  	if (ret)
->  		return IRQ_NONE;
->  
-> +	ret = regmap_read(st->regmap, ADXL345_REG_ACT_INACT_CTRL, &act_ctrl);
-> +	if (ret)
-> +		return IRQ_NONE;
-> +
->  	if (FIELD_GET(ADXL345_REG_TAP_AXIS_MSK, axis_ctrl) ||
-> -	    FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl)) {
-> +	    FIELD_GET(ADXL345_ACT_XYZ_EN, act_ctrl)) {
->  		ret = regmap_read(st->regmap, ADXL345_REG_ACT_TAP_STATUS, &regval);
->  		if (ret)
->  			return IRQ_NONE;
+> Arnav Kapoor (3):
+>   iio: proximity: sx9310: reject fractional event values
+>   iio: proximity: sx9324: reject fractional event values
+>   iio: proximity: sx9360: reject fractional event values
+> 
+>  drivers/iio/proximity/sx9310.c | 4 ++++
+>  drivers/iio/proximity/sx9324.c | 4 ++++
+>  drivers/iio/proximity/sx9360.c | 4 ++++
+>  3 files changed, 12 insertions(+)
+> 
+> 
+> base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
 
