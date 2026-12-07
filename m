@@ -1,107 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647355;
-	b=fP2zvZdBB+aUPeNoQyQev+2iZbRdub0EYQ2SOR0i4Qa/VbHka5ko6o8LgxqDBm4gn235
-	 WKyMumszZcT73cSEkg1UA7pTBbvzwl4ZgAPtUeyzyfcfpIKGgjvOORzMIUdBwhQXjh10P
-	 KaOWWKah4dmEAtLep71eKs7Rvr/bCleRoIX5aCFRiQfbRGMNnC8vOGFCcghgPOORFKNv8
-	 Fb4xdhm9htyZcRUwk4q4Y9xGBZdQPLj7sDNU4884m74Al0feD6kP2ocvI4hY6bJyG5SNK
-	 Yyy+iYJHeDCd5/G1A8xAAwXWpnpWvbJbZ2jJVNWHKw4zeG8FPdc+EHVr6LBTx7Az2+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647355;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796648998;
+	b=HqRIXlTAupVWwEZwiTTPaQmIU67BwGMp6xtckEMwWN78P+T3TY9r8lfZTRD41jx6bg9f
+	 TLRmEVNwbpKG5DUgMS1iCIAtgfP46T8rEo9JrMANansbSeoTev4kLYf3XK/Lr4dj/PVmn
+	 lKJCCAV5WOY8+rZTRb4lwEBlC/6szRVfKVsQ+WsEf0W+qKrld8eRD21yX1VchnAkx563m
+	 1gv9QLSQbEPtnHna11coNDJ0snwHmbwBvb+yra/pcvsE0ysWl62gxOpH4GdJg+YBDLxX1
+	 befQovyj07uvuX84XUP93STS18LDU68HHMBeBP02TS6OptmdygOCiBTM3esNLXH4/Xg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648998;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hMZxT6Lt5wQSWUe5zb7zxtfyYQATmj2CiZAyY5l0qQM=;
-	b=fLORCqrJD6ar5tzcduNaWsnmd7DcmGRwnaRqiRYx0Clujl/01JVRMhAQVMfeoFBXjf1u
-	 hGKO9HH9kmUkQf5YIoAoetNpdqHe6rfC09teBLS4b5A8esP4QSTCfD4wCU2sUDclXwYSb
-	 5rw7etY25L4yke89O7+Rx5eedXzShgPHfWf65U672vUSVh5SKByTQyZXOWjOgSvKUpFkU
-	 euCO0FFVgA28mmOl2nXFFGEO+Wh14DBwY7sAjwlDiV+kNrLsvTAljf/WCa18oyS6EI9y6
-	 QTT+bS+uXV5hGLwOXMhuC6lGgRBApPCVYoR4xlDANgrr5KWJVBxyURpO3p6HSUhl1Gw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+hzj1h+;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+	b=YyZC94a2cmZi4eYVeqkCVNkdzuM4BsGXeeufSCX2AFiy9W+Wpvr83FbU9R7n960D9J9w
+	 01lBOysjG5hRkYFMtaaeuwBVAVAJyAgLxzV+wyn7Xa7QJ34VOCUgqOrOrzYqaIs6fdbOV
+	 HVhEr2+3JQDUAKNHJTvi3rS+fMGNdJHfS4a+Js/f0aL2L/JWGLbH9rFCs4Kz9ErtII3YX
+	 xesoVI45nvCGemG3xjH4sJIzq2+oOrzbDWuTDqaTEpIwt87gFSdCFxWZudVofwkTudSWz
+	 KCdWsVJh+CJkC3iL3FvC7RvkyqzPWxR2BcrHPrVXP/k+s8ilv8su4yKwCCNe32P97RA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bcFKgIXJ;
+	arc=fail smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68033606A31D
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 12:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68033606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B45B606A683
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 13:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B45B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+hzj1h+
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5273da69b9so393224266b.0
-        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 04:42:35 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bcFKgIXJ
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b335eeb340so22797947b3.0
+        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 05:09:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796648997; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hHK9TRincFgpeXLrHcH50jXUCxv5n/n780KwHndDKHmYWdhMbmq1DHipk5VEp3KlP1
+         ljCMCON9ujKMTY+UaLFE/8IajnHzlY/9LE6/IYRC2z/VPF6ag9YbyK3NGV8Mu2cm0Ivr
+         c54ybbDaMPs7BQSzX11D1J985l2CFWqtON4rKWL2gfCJ/VBrP4PEZmrSmKymlnLWF73p
+         x9ifiL1N8AGyw9Wpczcnote8D0HSAqaisaablbs1cWgaMlF6CAx67LfgiGkDLlyUkM5D
+         7n66gkB+dmgoYY6bQDBSYIkL57vdGPqhWTP56x/EACrf81Kf2msxzw0fDs2ZdQ7yEIwg
+         vqow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+        fh=4e8AaXFzQrQ0hVI5rtnNNml4kQGZ1FnwzSgG8420zhI=;
+        b=mXnLk4m0wCayJoYBagC+oNevDlc6gFXv47RL8yT5YOQ6p9/QJt2A2sWZd2l0ulHUar
+         /UyzuP388hBWYy8sw5zX43uX65KuTSDz+7HF5MM0NCsDMZylpM5LH9gpoazvU9tdmPAI
+         sihwyz1JzHbeanucZ0kkecH1kbhXUrgOoQ1ERiufP1taZt1aIbkASArieCZFfWWrhoHH
+         KTO0HhR+1PrzOKs5DGTL5iSspJzCpywsiUlYzTsqddw2vlYjLpLw25k89od467HgcpJQ
+         lAUFs+3XXQ6XFQFMiOap8JlUTqjzgeblMRpRLpntNrZfX59TMJ461bb+jOpZhxQNxzJ4
+         dXUA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647354; x=1797252154; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=chromium.org; s=google; t=1796648997; x=1797253797; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=hMZxT6Lt5wQSWUe5zb7zxtfyYQATmj2CiZAyY5l0qQM=;
-        b=p+hzj1h+1Z8G/IoXWxspMJUU2W/4qN85CPN8FlLv9LreQ27sLr459bIfikzNi5q0Fk
-         HhLoRyO23cIBgRF+xrgJcl/2JbKmCIEuU3aOhKpy1xpb2ul3J4MYzAO9JhhNpsx0dJ6J
-         i4KvaarOA8G14m6W0OC9yXeqW0xEe+3wwkCRSkHXU33r683O8ZYXS6uxePnLToefr8Sl
-         atlJajVeaNoyczlK1b5iM+f8j5gi84d2qjsCSUboyz+/Y8l8EDlAsUiExhVglZLC+SBT
-         pJoeWghlrDNZIQGzoF/ahT/dxAEDx0mR+33uVG0JAMEVYXTFyIjwrVpWvLMjrtuaNDJQ
-         BiWw==
+        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+        b=bcFKgIXJ+U/4ONXdjMGsh0FcmYrCBakhPEcvgYG6BglRrsg2Cr64GleK5J9he6bnWZ
+         xaFEA088mLMgZhP9BzpgGqsOwp2JehNpUPhgqR9njMUBXz8ozFzT5AWM0BzVTtefHbsf
+         f5OLyr9dSIxLPQXYrNPFTjBYV3T4VEWPMAiTw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647354; x=1797252154;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796648997; x=1797253797;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hMZxT6Lt5wQSWUe5zb7zxtfyYQATmj2CiZAyY5l0qQM=;
-        b=MR7msJ5MFDJbuA4IjL4wx9/TBdsDBMpf0Hr3EPIGC5yO53APYwzFXcFC252FPmYhOw
-         eVX7VDGbrtVE0mDOfVLYEviiyyHH3YJ7M9mc1D7IKAtfYaDX4aYXZUYfIoiTeEi0Ia7q
-         Nk1Ji426emvEB5BbzJddLBCVh3RXZtLN4u/Ri143PI/Z5DwyxASchPfEvJaWBjxI52F0
-         Bh/AIfyftmHXTVB2jUvmNpfefepo2nHB1v6UadWKPKEpYeluSlm+QXC6HQqucO/SDfvi
-         u6ZV5WOh5jTRBOwslAN8XgiuvoSZ5EQOMeE5oFlI+OvlJsDwQDV6q4RxN8Ig8zd+WfzZ
-         SzoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGi7AxdIZXTG2tIv2dAVINjDQgrdeslpQJdFa5+OQprcKPtJVquSYe8IQ2leCsNlvWrnrC3Opkffto=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zESEhUsYugnz8PaVd3uCn2+FW5g8SOCwj1gb06jLbYeI9buCm
-	IEWkL8vLkW7XBeiCVp9FtP7RpVlD2yzEiEZm0gQs3jEL63oBLQeE+aYE
-X-Gm-Gg: AZFdTZdHhDu2Nv7XbA8hDgI1DqT8dzlNR2cvMBIGe0R5+yFJVfAcEb4Y+qitTkBEYUM
-	/RPJEtMji6WtqGoXUNEqUdcbjQXKFWNb+IvmJlFO48+y9TGf4eZ2KMGit6dUkD7FYbAl5NplGxj
-	7+EobTT/k0cgKNHo3PBI4LW5gTWbarcW1wCUPV1epuIXlCh01J2GoJmEweZ3ABnAlqt0NX6BRjH
-	5gIHV1Oui8kibWfMXxGGIep3nmXU+4o2qqvkT6IjDPqdq5iYXX6Sl3uznbeqY2HmDLqjeLPysnL
-	f7vNa5Wj/I1xCoKT+4ES/E+BA+QriOkO/LEVAER5kEnp0IdN6iNLHulBxon6lGE3UlkELXk2aLd
-	yxpn2fGdRryXv7/21aoocQCN1pa0F39CEEpwaJLZvHlrXLrpfU90tvJMhneVHUL/CDzYI/wbL+o
-	jXGoHFFrHmbmi6Woc7ABIicG6fRylUrAfUEKw2XdxsSu3QjIoOwC9AW61dkvdiZXUM/JMRT/W4o
-	ENGdex7c5z4drFKOgJNdoIvm5LY1KOoZqCUGrDUvKjcwhahObtFIxQwhfDEHlvtkgf9ku4ry9iO
-	CZHK8ANsb9KTOS6wQ+z8ffwpQ5xSJlf6rK8wuWnncksJWvKy3rBgHvN4ZdAFwCQL
-X-Received: by 2002:a17:906:595a:b0:c54:c9de:953c with SMTP id a640c23a62f3a-c54c9dea567mr275364666b.24.1796647353706;
-        Mon, 07 Dec 2026 04:42:33 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3fbc2asm424992266b.46.2026.12.07.04.42.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:42:33 -0800 (PST)
-Date: Mon, 7 Dec 2026 12:42:31 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Janani Sunil
- <janani.sunil@analog.com>, Marcelo Schmitt <marcelo.schmitt@analog.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Ana-Maria Cusco <ana-maria.cusco@analog.com>, Conor Dooley
- <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
- fractional part
-Message-ID: <20261207124231.7ba72193@pumpkin>
-In-Reply-To: <axZ_tQ6rH7UtdRm8@ashevche-desk.local>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
-	<20261203-ad419x-release-v1-7-18578ab50524@analog.com>
-	<axGjK6SiqLf3lzKd@ashevche-desk.local>
-	<20261206201358.57b7a7c2@jic23-hlaptop>
-	<axZ_tQ6rH7UtdRm8@ashevche-desk.local>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+        b=1HHqBB1X+nxyOdMOgS5PuwPJgb9nAsMCG5uWkokfVlEf9e+pYfo/AdrEFN5Q+QtG9Y
+         iKxJu57P3Ct4AfpS072JxJONhBtOpjmCxiSV0jYraW7fbPZ+Wr7/Ts8WmOqqxHIveMWz
+         iHXU+BRvZR9LXAOwDRdxSqdnyT4NkmnJCGecQxRdOQNuhk1+1PLyA7AxW8WlEvpVUfQb
+         R7vh+HdIUg/AklscSSdq4GBRyl6NU79mGyWFadAw4U6yGxewSKRwlXFqGZdUBqYcREGQ
+         axvgdJUqJY/CLt/l4vHQaJ/Ui9rvsUd+C6EmrILSMjm8dJXMXL5pr33ibAeWmwlejkJ1
+         7gow==
+X-Forwarded-Encrypted: i=1; AL+hErF1M91ZZ5e6EP3elalIIkyN7DLK0LJ/eK6UeoE9fzO9VLgILrWJ0D0dINQd2byWz+n5cBVlw81s7tw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUSl2/uMWcL3hlyjemAOg4z1+1BG0hQL5V1znZT4PzcrnKbDk8
+	JedPZsoOmofLa0gdNIgGL8+/5AepRPff3N9QHsNd/1V0L7CgJPVCBfknz1NIYOda8+BY+02oMgg
+	oua7YStcy2iJZJgoM+f5TDlgqmTGZcElUkwGFcXrK
+X-Gm-Gg: AZFdTZdAz6Q5rO3Bpn2sn7psCemoZqvout2DGqsyh8oa94tBaeUfnH9ZdGDLie4Z78R
+	7jkBFCwbpFEBno5leIFoUH3UX9znIyqdidwpZwoOcWw3B7xi5He9poOnikMEoMHKGsG5Y03ofBJ
+	TcEEUKpGW54pWsSlv8Mf0tOmIpPFEKNq29/WpH8KzM6/zhrODk2Ox7IYFr8M4vBSew+KdJbhzkX
+	Kyf08ANfJjvfdldXxUR8kEZImdBVDVOmhCNAKO3LDokJ/CAkepKf24ehn9PtiouuJMELxKahblA
+	EpcBM8Ic8A9zuKYoG4kG4EbZRSKEK/xWq0dUDuIgtroWMhSGHSnIXC7Uo2EPIuLDElbYs6bxkv4
+	+HrmzE7h0O+izSh83Xj8uWqa5C7DueQUjPfXYhpuMeUa0U7Vox9Gft7Y7s0Q=
+X-Received: by 2002:a05:690c:6b0b:b0:8ab:40c4:ed5 with SMTP id
+ 00721157ae682-8b660deb3e3mr37184927b3.111.1796648997158; Mon, 07 Dec 2026
+ 05:09:57 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -111,85 +101,59 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261126081155.501493-1-wenst@chromium.org> <20261126081155.501493-2-wenst@chromium.org>
+ <CA+V-a8tqzDTbMu5375vub=DBHmpJWW2TvUGKfsuPf_gjpSuC=w@mail.gmail.com>
+ <awgoaQTep07E_w6i@shikoro> <awhNqrbdy_pJ9r0T@ashevche-desk.local> <ujnzfnj666gkvu6zdpsqt7qovc65fnthxirlykeinjcgy6islj@ya35vuxrl4cp>
+In-Reply-To: <ujnzfnj666gkvu6zdpsqt7qovc65fnthxirlykeinjcgy6islj@ya35vuxrl4cp>
+From: Chen-Yu Tsai <wenst@chromium.org>
+Date: Mon, 7 Dec 2026 22:09:45 +0900
+X-Gm-Features: Aa3M54qhHjN2xJYxExT_5e_wx2X9_RL-O-7k6eGucJdkm_x1Jn9Xh-KSTUYqP0k
+Message-ID: <CAGXv+5HXS17bhQ5Jv5Bu7ctqYSETiZcq0vdGDewmDWgDxoka-A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] power: sequencing: Allow desc=NULL in
+ enable/disable stub functions
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	"Lad, Prabhakar" <prabhakar.csengg@gmail.com>, 
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, linux-pm@vger.kernel.org, linux-iio@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Biju Das <biju.das.jz@bp.renesas.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 7 Dec 2026 11:43:17 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Fri, Nov 27, 2026 at 12:33=E2=80=AFAM Bartosz Golaszewski <brgl@kernel.o=
+rg> wrote:
+>
+> On Thu, Nov 26, 2026 at 05:18:02PM +0200, Andy Shevchenko wrote:
+> > On Thu, Nov 26, 2026 at 01:39:09PM +0100, Wolfram Sang wrote:
+> >
+> > ...
+> >
+> > > > >  static inline int pwrseq_enable(struct pwrseq_desc *desc)
+> > > > >  {
+> > > > > +       if (!desc)
+> > > > > +               return 0;
+> > > > > +
+> > > > >         return -ENOSYS;
+> > >
+> > > Bike-shedding alert: What about the ternary operator? It is nicely
+> > > concise here:
+> > >
+> > >     return desc ? -ENOSYS : 0;
+> >
+> > In long term this may grow to something else and ternary would be harde=
+r
+> > to read. (Gave a comment with my true love to ternary and Elvis in part=
+icular.)
+> >
+>
+> I prefer an explicit early return.
 
-> On Sun, Dec 06, 2026 at 08:13:58PM +0000, Jonathan Cameron wrote:
-> > On Thu, 3 Dec 2026 19:13:15 +0200
-> > Andy Shevchenko <andriy.shevchenko@intel.com> wrote:  
-> > > On Thu, Dec 03, 2026 at 04:19:47PM +0100, Janani Sunil wrote:  
-> 
-> ...
-> 
-> > > >  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
-> > > >  				   &tmp1);
-> > > > -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
-> > > > +		tmp1 = div_u64((u64)tmp1 * MICRO,
-> > > > +			       32 * ad4170_sinc3_filt_fs_tbl[i]);    
-> > > 
-> > > A single line is okay in this case.
-> > > 
-> > > 		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);  
-> > 
-> > Sashiko calls out some issues with the patch description.
-> > 
-> > I also wonder if we can tweak mult_frac() to deal with 64 bit division?
-> > Would be some fun __builtin_choose_expr stuff.
-> > 
-> > Not sure we need all the options, but some lazy LLM usage later
-> > (this was more or less what I was thinking it might look like!)
-> > 
-> > /* n / d, using math64 helpers only when operands are wider than a long. */
-> > #define __div_auto(n, d)						\
-> > 	__builtin_choose_expr(						\
-> > 		sizeof(n) <= sizeof(long) && sizeof(d) <= sizeof(long),	\
-> > 		(n) / (d),						\
-> > 	__builtin_choose_expr(is_signed_type(typeof(n)),		\
-> > 		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
-> > 			div_s64((n), (d)),				\
-> > 			div64_s64((n), (d))),				\
-> > 		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
-> > 			div_u64((n), (d)),				\
-> > 			div64_u64((n), (d)))))
-> > 
-> > /*
-> >  * mult_frac(x, n, d) - compute x * n / d without overflowing x * n,
-> >  * safe for 64-bit operands (including a u64 divisor) on 32-bit arches.
-> >  * Requires (d - 1) * n to fit in the type of x * n.
-> >  */
-> > #define mult_frac(x, n, d)						\
-> > ({									\
-> > 	typeof(x) __mf_x = (x);						\
-> > 	typeof(n) __mf_n = (n);						\
-> > 	typeof(d) __mf_d = (d);						\
-> > 									\
-> > 	typeof(__mf_x) __mf_q = __div_auto(__mf_x, __mf_d);		\
-> > 	typeof(__mf_x) __mf_r = __mf_x - __mf_q * __mf_d;		\
-> > 	__mf_q * __mf_n + __div_auto(__mf_r * __mf_n, __mf_d);		\
-> > })  
-> 
-> We need David to take a look...
-
-A quick look before lunch...
-There isn't (usually) a big advantage in using __builtin_choose_expr().
-The code for ?: is pretty much the same unless you need the type of
-the result to differ.
-That then lets you use statically_true() and check the compiler-known
-ranges for the value rather then the limit for the type.
-
-If you are calculating a 'sample rate' can the values ever be negative?
-
-If not there is already a function that does 'a * b / c' for u64 types
-with a u64 result (allowing for a 128bit product).
-(Something like mul_u64_u64_div_u64())
-It doesn't come with a compile-time check for small values.
-But there are run-time checks.
-OTOH I didn't check whether it's division code is actually better
-then the u64/u64 code on 32bit archs that don't have a 64/32 divide.
-
-David
+So I guess this is ready for you to pick?
 
 
+ChenYu
