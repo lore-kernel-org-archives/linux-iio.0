@@ -1,75 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685747;
-	b=TTda0Go9XR7S5fjGAWsr6RUqSVf6LA4J2POj10SAfnuJfVlvieZS/l+bRsLmiQj99S/E
-	 bkLyAi5oR713ATUWJzdl4NYTBf46zay2m/T6k6k5VY1YiFzyCsvTN7na4ba2BLEz+iuxk
-	 7wXgQXCvJD5vGypBYGLqDJo4nzmz076UKU1VVaA5ZohJNE8PxNpmCzKC7XL6CVnDkO/+f
-	 tGNEtLypAW5JdJDNE5xephOZOzfC2rbFyngxI3uwjUiKNTb072PaP+q7qH/tKweW5W9cX
-	 6tyj4tw6dx13ziMY7FWKBeejv8NICxI0ZWF3/FbMGbpWRbNlVDbo52ZNOgqa8eO66dA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685747;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796687861;
+	b=gGRWL1DrZwb1ar+JHwvJY68pvQHA2Ca6oNxNwXN6p8lX9C7dmhPpclQ2Aob57KIrbjiO
+	 TBBRsbkMeYKwPxJn3Bpws8Bg/VCc30m9DRJkSApAfq4h7MVWjqwg+vyTpJXAqkosUmzQF
+	 /dvgrQ4oKOcvGWxVOfbF7/o3EbH45uO5uyNARpcEpsobNrvXBAV+rPGGJFmes0o+btGIT
+	 24KoiPqreHx9ZR+UXiqHe1hhWFvyf7oeicL0c5FgjzqHuz1wO+YV+H+X3GBplCVCZCI7Y
+	 T50hXl9BH4Rn5kTpenmGhJwJbtIzyBm0DGM1WeJnhMlbSzDJErYiFSLQaKy7DOdMrng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0QVXBna5aNe2ufbvYzWFqZxgT+rPZdm4acWmbVUkVU4=;
-	b=u2EOYKsW5WiIDahZBodMtG0aNWHQMwHp4kmcxmWY0xVepidFpqoomlyI9tWJtg7mH8Zj
-	 jigqZEVb5Jg3y9rgq7p8WfG5UGiigFV2qJElneEHbcbEpAvu47pQex1n3xCHC1+sYItVU
-	 AsVMSXcv5pILUKs9ANA03Pn/PUibi560zLncxQqkCE5TvJqCyvBlT1nA4AMigbnJ3G7de
-	 vx+kkjndde2zgGvDTbzcdM1hLHB20xKi3H78DVzwMgp8FCPJChI9D/JILRKZLRhEUPR0A
-	 sp9lGzMIlglEsqAS794qMZSE0/uXk0ieZKT5iWs+Z9ckvLIIpcWJB5NmAxqUmUhkLxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ffs7Ru2E;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3UTrbKTKa2lv4dtJkfVL/FyNjhw+w316nIZB+N+MK9Y=;
+	b=fhqjnGOxDR3VyTeUME9CngAWg1mgE4ANjL9lspZ3wo4mW0ix7tgvBGtV8/a/Qs76SMVG
+	 iwOGYY+xUlpIKfLFVLP9lDfHjA09wwUrXq1REJguRzk0Jt+8cfeKCDdxCZXGIsEnNfkMr
+	 bsP4RguAgLgrGFRPKCFFm/v/r1qS9Q4orBj7HspxF9TNXX5wVMJYPAHQAWYr5SV/Ae4m9
+	 /oLZuh0GwDAf1u7WG7bYm+N36HMaYGfWvhsp+IQduxg/GJvLhv0uraQwYRUVXRm7IjgI7
+	 93VudJra0/9K1N8dF6Oj2O/W54Ksj7cxt7JfImcDwvJqbCbFs72YN7coBPO7tlJXz/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf332P5z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4D7606A330
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 23:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B4D7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5E8606A32D
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 23:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5E8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ffs7Ru2E
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce13c91257dso1087857a12.1
-        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 15:22:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf332P5z
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6548421c88.1
+        for <linux-iio@vger.kernel.org>; Mon, 07 Dec 2026 15:57:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796687860; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ocQshLbGB0Ri9nMjMqAzDE34PEQnXCYz4aJRaLpHOQ2Pse6hoiLLojKkg4kDxCHBcb
+         NUpaibWYHVl+27PSimw44h7BOXoVJv7hgcd1yUOf77OGe0NZiQLdP+8ZVwK110qrkfMz
+         9wnkR8Wik+TGaoyoJG5Ce9/YjVewTHFgfGB1qWL4OR/n/SQrT9r7Mh1Mbtr7EkoXOlzX
+         79B8JkE/1WZPdPjhztT7kGGU9GOJvwisArpD+zZ4dsAlO3IlZmBsk5AC8J3CUuVpih19
+         9DTYeFxwh1BNvPJhBzOqsxrfxeiBI9p3coAO07axETiTBTGIeN+rH9eCdhtccq6tqIOR
+         qxaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3UTrbKTKa2lv4dtJkfVL/FyNjhw+w316nIZB+N+MK9Y=;
+        fh=X/6jsiHZtguTtpf4Bwr6NdYm5YVlP2axtOZIPiJ9Mno=;
+        b=kcu2JH3G9I8mmZQJUfMAOrpwoOfvn/WOLgzSnycIhPWA/nRoUdnxauUsPeIGaDwAwh
+         A9vJbVi4sJE/KCYe6a2y4kmBTPrJ5XcmGCMPahlG6xTDorY/0hqL9eyy5AW2FDE9PvlA
+         gsXInLaE1zeJeBGuI2wtHzrBDeJKogkKArHWfpWqfjFxqMYs8e0wIRHH/LpSLdR5Q4qr
+         9M/e8PZQj1Vj1eiQ4AyIZw2N/ssiNzfJ01+nj8qY10rw7pYGbBlF9Z+CvF2R8//av3gn
+         Ufhq180c/MPJRsGjoTk3MgAIJ86Z4l/VhBv+m3DXq9p/QuECFzXphLXamMoJNoqv/P97
+         K+zw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796685747; x=1797290547; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0QVXBna5aNe2ufbvYzWFqZxgT+rPZdm4acWmbVUkVU4=;
-        b=ffs7Ru2EWOIBGj78X+fuLNUmkX9RiJHm6kZEOlkL1UOwnMK0ETRmPo/c47Dorfxj3l
-         Cs8AgDetYA8MrMHUMaOnfGzbbf4xOzPMsCqWUeM2klFRDZg4Tk7MVRgP8XnSzSZPf+RI
-         vPkqLfLHXDtI9jJEIjEasMmMq2TCwxM/b+1T0e8b3GylDQfO9ONCuDtiuOWYPlp9pqQk
-         8X7iKAKEhibeaEpvyn45LR/vL9cUHhiuuT4A7oL2qtxCbL2kGxEEq0N9+dxbIgezpdJw
-         jN83hhynmGD7y0dP7BqWR9jJXPDkfDZi/WByJjEcr67ldwRYMmHk+01Dk1ROIC69xHB7
-         xCKA==
+        d=gmail.com; s=20260707; t=1796687860; x=1797292660; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3UTrbKTKa2lv4dtJkfVL/FyNjhw+w316nIZB+N+MK9Y=;
+        b=rf332P5zoerS+vFQlv1WmLhxKnf03htP3m4qryZDz+0jIUND9gFujnnmB3T/zN+IAr
+         ZDz/Rqb/iPmGe2q6vsBy3xS0zkmcgjEuHSCwZAqYgunLTl8s7NAtWRSAsZt/R6s7L2tQ
+         4BmqJMT4YK8LKdfLVbXMzhJIja+F4wymLdDUfJQDk+IagkPRbje4TKtpnoYltD/r7tY3
+         419H0cCU1lV9o+Kzpn3eKP6oG3dE3CzxjhqzDnpawV9sD59V60NlW0G5WyZlNDnqaXQ4
+         9YEVMTMuzEW9XAGoeJLUM4gNcTRTrGTjA/0n/s1jX04OAeBsTvoTm2K5UX0VRHS660wy
+         YYkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685747; x=1797290547;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0QVXBna5aNe2ufbvYzWFqZxgT+rPZdm4acWmbVUkVU4=;
-        b=EXvm+yTptsm+AZweX3/tUihkanC3Wdu3cdVy18Po/McQNcTDaOlnJwp2GxgfgWxBHu
-         N9tmQXq/LR7TvoNG4m4TIeLU9BATd9o+ZqXCcQje7eFY7p1lj6K8b8KsJlFVTWAjL03E
-         TyHRAYJsLyH9ecYm9BmoDDb6qjlEEtKZldhY8N3MGkTEvEi9gqhRCvELoYjzM6pDEVND
-         PNLe03CVNQTqsF+f//AO5Q1QE399NlLaIus8qKJmWCuVHEY+OqdkxRc96sUVISvgurB+
-         EFqZpT21+PlHaI/HNa15ahKs01rHLCZRUTG8scZzVyYP8kENCpBA3XBC4awas8GPVPWd
-         bQMg==
-X-Forwarded-Encrypted: i=1; AL+hErFr4E7iBACvtMFum3IepUXHZciSQuxLxg6exgZ5fD5hK7Q5MZBpCMhBRkiFw6mWm+12n7vvoWwchB8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81u+Ebtvt98wZWRzTOehPUkSX0IfVmGTYtE6obbPBIpQtDtAJT
-	WTUq6krIMy0Hf+BCqMNouUfgPgFXxp2d83KqGBKvrF7c2S4r42xvzTQe7SOYiJ879p+WjIDsln6
-	DuAWIH65UyTMaog==
-X-Received: from pgjh3.prod.google.com ([2002:a63:df43:0:b0:ce0:ea30:5bd2])
- (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:7785:b0:3f8:c7b1:6897 with SMTP id adf61e73a8af0-4156123fb09mr10844409637.33.1796685746466;
- Mon, 07 Dec 2026 15:22:26 -0800 (PST)
-Date: Mon,  7 Dec 2026 15:21:46 -0800
-In-Reply-To: <20261207232146.3649746-1-scollyer@google.com>
+        d=1e100.net; s=20260707; t=1796687860; x=1797292660;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3UTrbKTKa2lv4dtJkfVL/FyNjhw+w316nIZB+N+MK9Y=;
+        b=QtMGaqLG8fCjGQzqPYdmWaghgpSFaF54ks+8q7J5TP9peeg1lrhkUqRO9exLw8fTqK
+         kXUPDughx/wbypU97Kpd/0V5jdm101dvgfEM7ax5qMZiSfLGaiVVVUeje8YXfOBa+3Hy
+         Y4LEvOKFvwJ2GIPKM0wrkDvbl3QyClF/iJn2t+6xUVJk35mPuxtnGfeTWR+sGWxeMrJJ
+         lLaRiIt8EUg7gTBw0UPEcey/iHHPKZB0pyArHWERCfULnYxQ/4wixPTEpeksjcIIIBt8
+         N6d9XYOm+0UVG8c5LCfvQrR8w/eyR8RRRA220wLocR/f5i7QmInGDLzoGlGpUct28QZg
+         brQA==
+X-Forwarded-Encrypted: i=1; AL+hErGmKzOTzNcyrlWkXeAV/bLcM/599X/3C59cl0bIlvU0uwLn1sUH7p6NdzLGszIaL9wamu/A0N+ifks=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaij8TrIptop/oO6sXvgJwD0ZJIPB5IM4DqW2yJSlYwcFLcPac
+	CJYQzILRdFvMPGJAN47Qb6WYJtPHooGLS3/V9lvaFAZNs6GX3wtxZvpRI0VsNLFNDevubxAw95I
+	qPlY/waMOy1QwvEOne7QFizVv/FIreHA=
+X-Gm-Gg: AZFdTZe5VNW6M/QwQiQaVvKMUoZuvcux1PFMo0v0j9jXp7aTHHY6NV/8J3YbRr78KgN
+	v77yrWjsmVh3InK1IH/LGzsPWMxht974stkddoXWaSgTg6PUDZw5pQ5RM1fF1531TIF1Br7+phS
+	2Vc3E7nXmiO/n80Ejt9gEzaCFunOCjtbeywFKloMe6u9OtV6wn5z/y4jN+k9JO86IFcdxIadTEe
+	ZzNqPrPONArm79RPAU+WclLgUmnbWb5oMvpNQk54X5bpVkp9doMZOL7uMv0wfq7+a+836ryhfSU
+	I1ngmQl8tunDUmX1hgyL14jTcfZQ8TmsJVw0t3ST8Ba8RFfjmdupP/keh9pLiS5SgCxXdc3njcK
+	UX/2JxSfWB5w5+KBAJZVAdSFqTRne7IPPhvjRzh5SzcK47TM0RkYKAovXjdAYqUJGWk+1fkLtxY
+	gcV4GSMbouewf/y9GwJhOKg/M/sP/yb+n35jgvwCFAaaOkgamRe1+9KlU2jHrPV3PVZ5/TIL9dn
+	wF9Iu/hsBdHbQ==
+X-Received: by 2002:a05:693c:8211:b0:386:b823:d6c0 with SMTP id
+ 5a478bee46e88-38751fbefccmr12204039eec.4.1796687859968; Mon, 07 Dec 2026
+ 15:57:39 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,219 +105,97 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207232146.3649746-1-scollyer@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207232146.3649746-3-scollyer@google.com>
-Subject: [PATCH 2/2] iio: cros_ec: Restore sensor configuration on EC_HOST_EVENT_INTERFACE_READY
-From: Scott Collyer <scollyer@google.com>
-To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
-	Jonathan Cameron <jic23@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>, 
-	"=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, chrome-platform@lists.linux.dev, 
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Scott Collyer <scollyer@google.com>
+MIME-Version: 1.0
+References: <20261206215639.104032-1-andrescgoncalves@gmail.com> <axbTCmnLNIXtya4n@ashevche-desk.local>
+In-Reply-To: <axbTCmnLNIXtya4n@ashevche-desk.local>
+From: =?UTF-8?Q?Andr=C3=A9_Sciarra?= <andrescgoncalves@gmail.com>
+Date: Mon, 7 Dec 2026 20:57:27 -0300
+X-Gm-Features: Aa3M54ppDtBGJHXXh5-tE1lrk9vthj6xhy3eecujuQ5UiM6tprbkyM9Ronsnink
+Message-ID: <CAMC3AdqNGjVPfYbB-LbjsCkuRP5nYtgqNy7P=skJxGueBqWiMg@mail.gmail.com>
+Subject: Re: [PATCH] iio: adc: pac1921: Reject negative fractional shunt resistance
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matteo Martelli <matteomartelli3@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
+	linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, 
+	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Victor Duicu <victor.duicu@microchip.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When an integrated sensor hub running ChromeOS EC firmware (such as an
-Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
-the AP stays running (for example, following a firmware panic or a
-host-initiated ISHTP reset), the firmware reinitializes its motion
-sensors to default settings with sampling disabled (ODR = 0), then emits
-EC_HOST_EVENT_INTERFACE_READY. Active userspace sensor streams stall
-until clients close and reconfigure the sensors.
+> Why not rejecting negative for integer part? Do you expect that -1 is oka=
+y?
 
-Cache each sensor's sampling frequency (ODR) and report latency
-(EC rate) in struct cros_ec_sensors_core_state alongside the existing
-cached range, and register an event_notifier callback at priority -2 in
-cros_ec_sensors_core_register() for FIFO-backed sensors to replay the
-cached range, EC rate, and ODR back to the sensor hub after
-cros_ec_ready_event() (priority 0) and cros_ec_sensorhub_event()
-(priority -1) complete. Unregister the notifier in
-cros_ec_sensors_core_clean().
+The shunt resistance must be positive. The existing check already
+rejects every input with a negative integer part, including -1.
+The comparison against INT_MAX / MICRO converts val to unsigned long,
+so any negative val exceeds that limit. The gap is when val is zero
+and val_fract is negative, as with -0.120.
 
-Signed-off-by: Scott Collyer <scollyer@google.com>
----
- .../cros_ec_sensors/cros_ec_sensors_core.c    | 80 ++++++++++++++++++-
- .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
- 2 files changed, 86 insertions(+), 4 deletions(-)
+> This shouldn't be in the commit message, comment block is okay.
 
-diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-index d03e40c91582..3fbb9ea80161 100644
---- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-+++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-@@ -17,6 +17,7 @@
- #include <linux/iio/triggered_buffer.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/notifier.h>
- #include <linux/slab.h>
- #include <linux/platform_data/cros_ec_commands.h>
- #include <linux/platform_data/cros_ec_proto.h>
-@@ -115,6 +116,8 @@ static ssize_t cros_ec_sensor_set_report_latency(struct device *dev,
- 		mutex_unlock(&st->cmd_lock);
- 		return ret;
- 	}
-+	if (st->param.ec_rate.data >= 0)
-+		st->curr_ec_rate = st->param.ec_rate.data;
- 
- 	/*
- 	 * Flush samples currently in the FIFO, especially when the new latency
-@@ -211,6 +214,58 @@ int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
- }
- EXPORT_SYMBOL_GPL(cros_ec_sensors_push_data);
- 
-+static int cros_ec_sensors_restore_range(struct cros_ec_sensors_core_state *st)
-+{
-+	st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-+	st->param.sensor_range.data = st->curr_range;
-+	st->param.sensor_range.roundup = 1;
-+	return cros_ec_motion_send_host_cmd(st, 0);
-+}
-+
-+static int cros_ec_sensors_reset_event(struct notifier_block *nb,
-+				       unsigned long queued_during_suspend,
-+				       void *_notify)
-+{
-+	struct cros_ec_sensors_core_state *st =
-+		container_of(nb, struct cros_ec_sensors_core_state, notifier);
-+	u32 host_event = cros_ec_get_host_event(st->ec);
-+	int ret;
-+
-+	if (!(host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)))
-+		return NOTIFY_DONE;
-+
-+	mutex_lock(&st->cmd_lock);
-+	if (st->range_updated) {
-+		ret = cros_ec_sensors_restore_range(st);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u range: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->curr_ec_rate > 0 || st->curr_freq > 0) {
-+		st->param.cmd = MOTIONSENSE_CMD_EC_RATE;
-+		st->param.ec_rate.data = st->curr_ec_rate;
-+		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u EC rate: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->curr_freq > 0) {
-+		st->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
-+		st->param.sensor_odr.data = st->curr_freq;
-+		st->param.sensor_odr.roundup = 1;
-+		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u ODR: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	mutex_unlock(&st->cmd_lock);
-+
-+	return NOTIFY_OK;
-+}
-+
- static void cros_ec_sensors_core_clean(void *arg)
- {
- 	struct platform_device *pdev = (struct platform_device *)arg;
-@@ -220,6 +275,8 @@ static void cros_ec_sensors_core_clean(void *arg)
- 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
- 	u8 sensor_num = st->param.info.sensor_num;
- 
-+	blocking_notifier_chain_unregister(&st->ec->event_notifier,
-+					   &st->notifier);
- 	cros_ec_sensorhub_unregister_push_data(sensor_hub, sensor_num);
- }
- 
-@@ -372,6 +429,7 @@ int cros_ec_sensors_core_register(struct device *dev,
- {
- 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
- 	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
-+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
- 	struct platform_device *pdev = to_platform_device(dev);
- 	struct cros_ec_dev *ec = sensor_hub->ec;
- 	int ret;
-@@ -390,6 +448,21 @@ int cros_ec_sensors_core_register(struct device *dev,
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * Run after cros_ec_ready_event() (priority 0) and
-+	 * cros_ec_sensorhub_event() (priority -1) so protocol state and
-+	 * FIFO interrupts are restored before re-enabling sensors.
-+	 */
-+	st->notifier.notifier_call = cros_ec_sensors_reset_event;
-+	st->notifier.priority = -2;
-+	ret = blocking_notifier_chain_register(&st->ec->event_notifier,
-+					       &st->notifier);
-+	if (ret) {
-+		cros_ec_sensorhub_unregister_push_data(sensor_hub,
-+						       sensor_platform->sensor_num);
-+		return ret;
-+	}
-+
- 	return devm_add_action_or_reset(
- 			dev, cros_ec_sensors_core_clean, pdev);
- }
-@@ -843,6 +916,8 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
- 		ret = cros_ec_motion_send_host_cmd(st, 0);
- 		if (ret)
- 			break;
-+		if (frequency >= 0)
-+			st->curr_freq = frequency;
- 
- 		/* Flush the FIFO when a sensor is stopped.
- 		 * If the FIFO has just been emptied, pending samples will be
-@@ -870,10 +945,7 @@ static int cros_ec_sensors_resume(struct device *dev)
- 
- 	if (st->range_updated) {
- 		mutex_lock(&st->cmd_lock);
--		st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
--		st->param.sensor_range.data = st->curr_range;
--		st->param.sensor_range.roundup = 1;
--		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		ret = cros_ec_sensors_restore_range(st);
- 		mutex_unlock(&st->cmd_lock);
- 	}
- 	return ret;
-diff --git a/include/linux/iio/common/cros_ec_sensors_core.h b/include/linux/iio/common/cros_ec_sensors_core.h
-index bb966abcde53..62683c228d3a 100644
---- a/include/linux/iio/common/cros_ec_sensors_core.h
-+++ b/include/linux/iio/common/cros_ec_sensors_core.h
-@@ -10,6 +10,7 @@
- 
- #include <linux/iio/iio.h>
- #include <linux/irqreturn.h>
-+#include <linux/notifier.h>
- #include <linux/platform_data/cros_ec_commands.h>
- #include <linux/platform_data/cros_ec_proto.h>
- #include <linux/platform_data/cros_ec_sensorhub.h>
-@@ -45,6 +46,12 @@ typedef irqreturn_t (*cros_ec_sensors_capture_t)(int irq, void *p);
-  *				updated.
-  * @curr_range:			If updated, the current range value.
-  *				It will be reapplied at every resume.
-+ * @curr_freq:			Current sampling frequency in mHz, reapplied
-+ *				after a sensor hub reset.
-+ * @curr_ec_rate:		Current report latency in ms, reapplied after
-+ *				a sensor hub reset.
-+ * @notifier:			Notifier to restore sensor state after a
-+ *				sensor hub reset.
-  * @calib:			calibration parameters. Note that trigger
-  *				captured data will always provide the calibrated
-  *				data
-@@ -69,6 +76,9 @@ struct cros_ec_sensors_core_state {
- 
- 	bool range_updated;
- 	int curr_range;
-+	int curr_freq;
-+	int curr_ec_rate;
-+	struct notifier_block notifier;
- 
- 	struct calib_data {
- 		s16 offset;
--- 
-2.56.1.987.g2ec0ab4260-goog
+I'll move the AI assistance note below the --- separator.
 
+> This becomes somewhat cumbersome. Let's start splitting it?
+
+I'll separate the calculation from the range check in v2. I'll first
+compute the complete resistance in micro-ohms as an s64, then reject
+values outside the range 1 through INT_MAX.
+
+> We expect that the val_fract be from 0 to 999999, what is the INT_MAX
+> doing here?
+
+INT_MAX limits the complete resistance in micro-ohms because
+pac1921_calc_scale() takes it as an int divisor. The existing check
+uses INT_MAX % MICRO to see how much room is left for the fractional
+part when val is at its maximum. I'll update the comment to explain
+why the complete value must fit in an int.
+
+Thanks for the review,
+Andre
+
+
+On Mon, Dec 7, 2026 at 12:38=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
+>
+> On Sun, Dec 06, 2026 at 06:56:39PM -0300, Andre Sciarra Goncalves wrote:
+> > pac1921_write_shunt_resistor() currently accepts negative values when
+> > the integer part is zero (e.g., -0.120 ohms), leading to invalid
+> > negative current and power scales.
+> >
+> > Reject non-positive fractions when the integer part is zero.
+>
+> Why not rejecting negative for integer part? Do you expect that -1 is oka=
+y?
+>
+> > Tested on x86_64 QEMU with i2c-stub. The fixed driver now
+> > rejects -0.120 without changing the shunt resistance or scales.
+>
+> > I used an AI coding assistant to help identify the issue.
+> > I reviewed and tested the fix myself.
+>
+> This shouldn't be in the commit message, comment block is okay.
+>
+> ...
+>
+> >        * INT_MAX. The check is done before calculating in order to avoi=
+d
+> >        * val * MICRO overflowing.
+>
+> Most likely you also want to revisit the comment above.
+>
+> > -     if ((!val && !val_fract) || val > INT_MAX / MICRO ||
+> > +     if ((!val && val_fract <=3D 0) || val > INT_MAX / MICRO ||
+> >           (val =3D=3D INT_MAX / MICRO && val_fract > INT_MAX % MICRO))
+>
+> This becomes somewhat cumbersome. Let's start splitting it?
+>
+> ...
+>
+> It actually seems to me that the entire check is semi-broken.
+> We expect that the val_fract be from 0 to 999999, what is the INT_MAX
+> doing here?
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
