@@ -1,66 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796602832;
-	b=IIUewRYJZpBIshX6uKOmpzuNS91DNWQX/GVyQ3fBzwQ9KJWl/ZjD7R69Rj7fTPpTlO5s
-	 q6dSor3et05UX7igw+AbrMvIRAplKS1rpNZW2YJBarifwWT5xUtcFmrKKJ/IxwmEld44j
-	 yrzU8mujZwOpaZwMwtjMcto3qCNA/D6yw62pHBnelObWGGtS74FdUpi7mtMoGpjxnSfhJ
-	 JpqH3HDtVmJAm5763bQqdQ7Jh3zhLvp7HuIek7LmsQdaUabVQpLaciLPf0p0tRyGa73b3
-	 i2/klFubS2gKjG+bE9Js+W2VbhBgWxU5jVzDMi/F8/i4lCH3zC4AIYUuzoA9a0AI+wQ==
+	t=1796603039;
+	b=lk/QSHF1UxwXHmYXjrWDICcZbcbNeKFvlUWmHA7QSOssR3P+gqhFLZr60qelo2mF/5KM
+	 3lrICTkMTUczGXBYsIPf/7X+N0G8b4yGfeldERkmkjyCdySVgs/o6DciP8yYu7zdGq8Ob
+	 Wox6sfYXLsQZu9gB/XWjJftfMrVJg0Jsoa20Y5jOr1cMuZgD3w08X7sqW4KEGMFjhb+B4
+	 hDus1cYuNZ9/CWCCqPrBKACtVrepaNMavMwvQzD4oIZR/47JoWKyWkiICI7yuaBuIk1ed
+	 zARuzMjhkshGCfMjIW5+UiI84PZYUpNriiwqgVI1eRDUQOOWCTwdaS/EBiE+1MzesRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796602832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603039;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
-	b=nOnYnOOrCrmmO977iCCeeD9frCZr8id2WhYpWhVYL7Vdbo92i3B7AN7NWnlw/gTAkDmz
-	 rssrirUin7ZJfbrGJVptrXkcqNyQmXoDtrH/h3kMri+mSmlJiKQcEVuifvCA5xCRY/0gf
-	 17ysj2DqwkaKHY7466NcvMJQ2t2lulOghvoquQ0PlZlKc7qE5qJhoccuvUbC1FzRBrFK5
-	 wlrTcQiLmuIWoJx6c7/70uXXdrh2+CCR0o3h56ro19eMItdVha2kbPrp8GtXqP6fJdR3l
-	 3FRvvE9qiqDCwpHXPGTL4eRYCSSt/gVCpWtspqubzNXK5th1QER9BDbRdOrpTB+b4nQ==
+	bh=fAsyk9Me1ngQ5aIY3mgeBr78om+/0bAnbbyBSACJ8Vw=;
+	b=SexFYSOYuGxGcEGTm902Z7wx/7FNhLx7wX7pa7QUOo2nyJ4vb30tUWG/INEfjSmde4km
+	 Y1E1JLs2JJWJoNhfXaJLp3Ru77EikuHKJKIKyqzbDlGGO3Pp1WPOznpiZLX7Og86mPvcE
+	 vK1RhEFI61XMn4ztbKb5TeDLxt5dVDRf6m+HHO0aN+SMcs+P4dgQTUa/43YDowRwJhgcO
+	 Ogk3z2QEzneoKzs1lQpxCzh8Liphv6gG0LNytlDi421fnOJLP6d4Z9Tdc3tu6e+4Q4BE4
+	 eRo8zZ/PZ8vpaX+IQhpmSb61aChw3UWmcNOiE6nEGutjVysFnUHXa9MtLtGL1JHoqcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK4bmhQ+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BDC606A31F;
-	Mon,  7 Dec 2026 00:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66158606A31F;
+	Mon,  7 Dec 2026 00:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055D91F00936;
-	Mon,  7 Dec 2026 00:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK4bmhQ+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A783C1F00936;
+	Mon,  7 Dec 2026 00:23:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796602832;
-	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
+	s=k20260515; t=1796603039;
+	bh=fAsyk9Me1ngQ5aIY3mgeBr78om+/0bAnbbyBSACJ8Vw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Gou5xnVvZm/jqybD5+WaFpD2bREh52sOPRInfevgXJIHfc7G545BjM+5fFzcZSkDp
-	 5v5roGT8EggM95w5fR0yHsRKR0WQyzhbk8GRlQZMtbyyjy1W3mb8CQNo1eDYbGz04q
-	 k1NQvXvAb7rLxLlXt6sqxDtzmomJdIm9Z9mWECfNivmqFvDRQiehPRHw+3sG85cIPs
-	 99NtFkfutgWpHYF5tewsFoJJv948uIIVlITE52OHEQ0THCXekEUb1bRGt5XWrUAMM0
-	 0suHmkfd8QGOdpIzNWICGkeSb8Z3muld2nD1tolw+PVrnH1V91RhbGlfBnCsCfpBmV
-	 XgFzu5kMVPCvw==
-Date: Mon, 7 Dec 2026 00:20:24 +0000
+	b=WK4bmhQ+9m4OS/C/kPCmX4151Q/1M3akl6+36AaWSlIXEEUT/pK/MnYdrEonfF2lz
+	 u7PqMZoZ6L4UkSVfwSU9leaXWwYy5z9DzT7Sw8vpISQLSP3+aC4u6lD99wXnu+Tze+
+	 mgpx0u/+w4bfAQSHPsyD4/N6nqUvQ+Ibl02UT7HbbrvXsLxq3X60Qt38tycn6SbWoV
+	 xw0XHWnEqkPI9UC+VuOgQhMh5RGnagAWSsUeUyPIlVGeJwBwWqvtqSPAq13ZaoUHQj
+	 LavHt8kG0B/hfBz3L1KN+fDZjNE/p9kEPc/uPpotuo/mJula4T0tR1TwdS6o77qyAb
+	 hEmBB9sZvTKrg==
+Date: Mon, 7 Dec 2026 00:23:51 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?TW9sbsOhciBNw6F0w6k=?= via B4 Relay
- <devnull+matemolnar88.gmail.com@kernel.org>
-Cc: matemolnar88@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-input@vger.kernel.org, mfd@lists.linux.dev, Aidan MacDonald
- <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
-Subject: Re: [PATCH v7 1/9] dt-bindings: iio: adc: axp209: Add AXP192
- compatible
-Message-ID: <20261207002024.7ddab4d4@jic23-hlaptop>
-In-Reply-To: <20261206-axp192-v7-1-0200fc77da53@gmail.com>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
-	<20261206-axp192-v7-1-0200fc77da53@gmail.com>
+To: Rupesh Majhi <zoone.rupert@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Antoniu Miclaus
+ <antoniu.miclaus@analog.com>, David Lechner <dlechner@baylibre.com>, Eddie
+ James <eajames@linux.ibm.com>, Jonathan Corbet <corbet@lwn.net>, Lucas
+ Stankus <lucas.p.stankus@gmail.com>, Marcelo Schmitt
+ <marcelo.schmitt@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Petre Rodan <petre.rodan@subdimension.ro>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ linux@analog.com, linux-doc@vger.kernel.org, linux-iio@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@intel.com>, crofts@kernel.org
+Subject: Re: [PATCH v4 1/7] iio: core: move iio_get_debugfs_dentry()
+ kernel-doc to the C file
+Message-ID: <20261207002351.5d59979b@jic23-hlaptop>
+In-Reply-To: <20261206100326.45569-2-zoone.rupert@gmail.com>
+References: <20261206100326.45569-1-zoone.rupert@gmail.com>
+	<20261206100326.45569-2-zoone.rupert@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,24 +69,77 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, 06 Dec 2026 04:08:53 +0100
-Moln=C3=A1r M=C3=A1t=C3=A9 via B4 Relay <devnull+matemolnar88.gmail.com@ker=
-nel.org> wrote:
+On Sun,  6 Dec 2026 12:03:20 +0200
+Rupesh Majhi <zoone.rupert@gmail.com> wrote:
 
-> From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
->=20
-> The AXP192 is identical to the AXP20x, except for two additional
-> GPIO ADC channels.
->=20
-> Acked-by: Rob Herring <robh@kernel.org>
-> Reviewed-by: Chen-Yu Tsai <wens@csie.org>
-> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-> Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
-Applied this one as independent of the rest.
+> The kernel-doc of iio_get_debugfs_dentry() is in iio.h, above the
+> CONFIG_DEBUG_FS ifdef. Move it next to the function in
+> industrialio-debugfs.c.
+> 
+> That file is not in the generated documentation, so add it to core.rst
+> to keep the function there.
+> 
+> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Rupesh Majhi <zoone.rupert@gmail.com>
 
-Thanks,
+https://sashiko.dev/#/patchset/20261206100326.45569-1-zoone.rupert%40gmail.com
 
-Jonathan
+Looks like a minor update is needed to the doc to add
+a Return section.
+
+> ---
+> htmldocs: the function is in driver-api/iio/core.html before and after,
+> with the same text. The page does not depend on CONFIG_DEBUG_FS.
+> 
+> Cc: crofts@kernel.org
+> 
+>  Documentation/driver-api/iio/core.rst | 2 ++
+>  drivers/iio/industrialio-debugfs.c    | 5 +++++
+>  include/linux/iio/iio.h               | 4 ----
+>  3 files changed, 7 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/driver-api/iio/core.rst b/Documentation/driver-api/iio/core.rst
+> index 42b580fb2989..02229605531f 100644
+> --- a/Documentation/driver-api/iio/core.rst
+> +++ b/Documentation/driver-api/iio/core.rst
+> @@ -180,3 +180,5 @@ More details
+>  .. kernel-doc:: include/linux/iio/iio.h
+>  .. kernel-doc:: drivers/iio/industrialio-core.c
+>     :export:
+> +.. kernel-doc:: drivers/iio/industrialio-debugfs.c
+> +   :export:
+> diff --git a/drivers/iio/industrialio-debugfs.c b/drivers/iio/industrialio-debugfs.c
+> index a8a3c7a3e85d..a331a7c6f8da 100644
+> --- a/drivers/iio/industrialio-debugfs.c
+> +++ b/drivers/iio/industrialio-debugfs.c
+> @@ -25,6 +25,11 @@ static struct dentry *iio_debugfs_dentry;
+>   * There's also a CONFIG_DEBUG_FS guard in include/linux/iio/iio.h for
+>   * iio_get_debugfs_dentry() to make it inline if CONFIG_DEBUG_FS is undefined
+>   */
+> +
+> +/**
+> + * iio_get_debugfs_dentry() - helper function to get the debugfs_dentry
+> + * @indio_dev:		IIO device structure for device
+> + */
+>  struct dentry *iio_get_debugfs_dentry(struct iio_dev *indio_dev)
+>  {
+>  	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(indio_dev);
+> diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
+> index 8b3fd7673293..5104392cce38 100644
+> --- a/include/linux/iio/iio.h
+> +++ b/include/linux/iio/iio.h
+> @@ -1000,10 +1000,6 @@ __printf(3, 4)
+>  struct iio_trigger *__devm_iio_trigger_alloc(struct device *parent,
+>  					     struct module *this_mod,
+>  					     const char *fmt, ...);
+> -/**
+> - * iio_get_debugfs_dentry() - helper function to get the debugfs_dentry
+> - * @indio_dev:		IIO device structure for device
+> - **/
+>  #if defined(CONFIG_DEBUG_FS)
+>  struct dentry *iio_get_debugfs_dentry(struct iio_dev *indio_dev);
+>  #else
+
