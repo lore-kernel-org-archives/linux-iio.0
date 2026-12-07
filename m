@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796678150;
-	b=ynrF9h4t0vAi2tOyp/UAD2GCMaXLzbMr1K9Xnn54Ogp4p+1N1XlGTcmD3Vut8VijGXCA
-	 8BeZb/9uzYOI7WjTpppD2ZvY3+cMRadV6re1Az3C3uiSdmt4hjOUWZyehqV47CD6JtTpA
-	 Lx0EoSLDCfXf8ulTGoTUCiBnj5UAeIPDnVWInmjd4536bLtzYwJtwG1XlzMUDudO6uccr
-	 wRpdI22fAgTviqI0UlHbBf4/LFJUqjZdgpZAtrdC8yhUMcOTY85wSPAqj9XJQtmndaLkh
-	 5qvU8KSPVwPhE9/DQr7ymD7JmRxkjbDwLDNjK6mWG96rmffRms7vS9295HEm+HS5oPA==
+	b=mG5xFhkwqynvTIl1JkG7rHakl+xO19EHJQU/yZTsRMtH9MRc6/nDSgN2GYe0Tf4bkkJt
+	 lS+C2IY58wb47h/2a2G82Rl/FJBs4oWIR+t1JmpONxlXxw58zAlZa8CD9HjUrIceauOep
+	 Ci0cuplgYyNQXPxuWarW+oq/qIv3SO05sCGhOrqJNAt+XS/U77qwVNo5vWj8R5aogaypf
+	 VUVEztyYAUMFmaqm+joXKcdtyccADCH636vImHwnknaASY23kGN5dAd6y3x237Etyxls9
+	 KBDfNEKmMqSBnYb5qVtjjvs764Wyy88PtBS83xhjWdjmahfZij6obacyeNP8OWNTPYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796678150;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CLP1OgTH/eQR5g4AUWb33uTpD5QC6QxIEFh/GjNOA1c=;
-	b=udKgBDH1UsMaiVnSoqJzKFMyZI5JBVOlJZHPXyVXx4D18yqakD7LJMwBEsYE2o/Owrk9
-	 lhA7ulyutIjgZLdVFK+d+GeT+mfkWsSnDC/zrtllwnx1sY5FBoyLugEQNb+jH70oNwbkY
-	 ig2eCk00xAK74UxQYCoOZZ3UUThE/iSOXgtCfbkJP4EKHts+PixrGIxNgCU1iGIaoAxkS
-	 M1x4XwFfp7Nmf3KGNCS0fYOtaYGUi7VYntEWQtoLTAOeHtBjDsOyTHr6D+LBZRO5sku9+
-	 g9Q+W9hzix0MboZyI/KiWVKgHlxZDvRJLLjpUctLlj9aGbKLDgLInhi50vq26oacUyQ==
+	bh=f1a3dlg2wAhkp4GHRpLf4zb3znPrRpntQNygkswZzM0=;
+	b=5c7RPidQGqrxrE9Y0HHn5qM+vDkPeKM8IVUzeCtzqzuRDWpY+PeVdq6yzORvbUWvNrFt
+	 Tg9z6ItS0oBYXgowJRYzyeXVozgh+BYtlvFWmC1QZRZMz7Tt1GpNTyKjT2DSSFjEMcgWt
+	 gpJMMJt0j5ovQFiGjCU3PCTHqycNHxsGUstZnNuLMUu0R8Vtk7H/fGlBGD8MLg8Q/fHBG
+	 sXFHY9fIQla9b030Ruzq58wuLZUxM5esHgIfuhwI3yC4OMp6tUsTPxPf9toxj5oc+5Mwr
+	 lUSORJi5rJS+oE+bpiYCyPnW6EG28CiquakAL0e2uTqrh+3khV8vH19iY/WiVl3srDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw90BoJs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcCQb6kO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE8A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE12606A330
 	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 21:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw90BoJs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcCQb6kO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796678150;
-	b=iX69ku6WHFp8rg5ZpgfW+GXdokH4aWD76QRaZVk+omtjXWP84fZvW6CczseYjuODsnHR
-	 W7vGjALlJocD/ynjfwyPZD8ItJmPxB7Vxnexjn5igbaDEDOJvnYjpob/yV2VlB9mq4HTq
-	 CWT0g7B4dxkCn04/ozIZ+7/HcNERWo78lpv41v2rUx7aaUMTGdnvrnMbq6DakZBWtIoW2
-	 WQO3P0eFUrp4tnL3wymk0Y+YtFpqgxzadezkOzcE7GqDHH2eUF3jU21Q2Duv4/251OqNY
-	 vLn+4Z/XBkdqZ9njzkv1sl4u6AH4bWzP8oWq1GebABE+qChFikVx+8W/yx1YjqXIeuw==
+	b=0biZiWFR8bv3z94eFUHy7a49jT/+ZoLEFxPYbaqkrHqk2gWnp1Tor7kW1ruGaVliCCvZ
+	 InD9NqXEPGBO9nZbhdQnZ4NhOczWJxIQfnH/M/GyRX4PUvFXCjW9wQeoWVT58c5o4vCMZ
+	 Ws0rTCzC2A6WRvkzJ2ubN3YNvdRekKN378crGJ1RUqDIJBeFUB0dxjlvs4CPhxCobDidv
+	 1g5RSOYcNAS0JatnGkzOqhfRmzW5wjWb+VUpip9QzvEhqyAeIx19lIJfnCH23Fib7KCmV
+	 pXm+ZctekFec4lJUv5vSAcOk9XsQk5TTdkXS0wqadie6r1ILRzwLEwKfjOj93TXbhkA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796678150;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CLP1OgTH/eQR5g4AUWb33uTpD5QC6QxIEFh/GjNOA1c=;
-	b=FBwhk90rH+f4NIZMUrGKPm543S5O5PGGoggC4qrLAdVy6JRLxa5xQ+tBeV8JKOk9FdmH
-	 WD9RWk1bQeQerPQ/J8mAy5F519cJlYJTVmzp9FYAdC4S0GQSkPuIGyhnebewlYjIXqGKJ
-	 5xe7rPuVCzmnjma0SFLxxKCTppsylQfjK/jhqJX31cWBxPmR+SfJqt1RpzfO+/jfz+oLT
-	 HWKUvWvrcfLFdWWjnhaEC4A1IzROdKGyieqhFMFIIwWm/v5JilLyoIiWBrTcs9D1P2+iA
-	 QJwJNJs0VuHpsZiNm7ytHszvVPm5Pq/vVSnvpjwR/gmY5bGGKH1HOZOLmNtvNBNY0JA==
+	bh=f1a3dlg2wAhkp4GHRpLf4zb3znPrRpntQNygkswZzM0=;
+	b=VCV316bHTJCQJS5eLLlSlIyFyZgHje9ALZEghiSi7mQh0ucH+d+KNS2Jf3wapYbF4eWq
+	 gKiiQmKu5D3TmIDIJGxxE8kFDCdxGrUr53dd+5LdO3iWrQTs3lpGLP8NTex2dLtrYG1Ni
+	 HZtVQLKuRAaXqZ1H9j3IyQrCHno15Aki5PInIK71EccOBUA++ybQqyg4nOt5HiTSqRkiO
+	 RBwJ3E82YZMoUUmGz85KzmVqlN7u0sYohJnNLJAD6jWi8k2SOw/SdM6BVL3gcBj1lcink
+	 tiXTwVcvJxTl2sasQ5KO87FYZRtt+h/aziiu6NQVgzytvCyu6dLSk6J6ZZaz3gzXm0A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E972E1F0093B;
-	Mon,  7 Dec 2026 21:15:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1FF0E1F00A04;
+	Mon,  7 Dec 2026 21:15:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796678150;
-	bh=CLP1OgTH/eQR5g4AUWb33uTpD5QC6QxIEFh/GjNOA1c=;
+	bh=f1a3dlg2wAhkp4GHRpLf4zb3znPrRpntQNygkswZzM0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lw90BoJshubuB9OfoMqLcIC7kzXd5q3ijMKXBCbGXSFhIE3B/Qp7uoygjYpb+GtRJ
-	 E7t6BewsjVHU0Toz2+PzhEmMAHF0XaZeujncQMdk5DRPiNtl+iCLcoVthKI1xMZKDC
-	 j5lAJg7DCIkf5NaKF1VLAfU498WIhCLCyXaJ6oc2vtMU2b27ZnEVLWjwQl5hGHChAH
-	 09KWXfI9nELtCBdoD0Y7kq9MZd5CnMEEEzzVssJsh982s7usD9M8rie+J7DyxfXTTa
-	 UZb82vxKs8kI+0FD/N/OI0TXerUN7yoqXejO1tfu8eYYbxOvQW8pgNKLp4wbKf8Rx0
-	 xHVIFEEhJEr7A==
+	b=ZcCQb6kOgAfr/hQuo3gj3JcAb+eudkqWhVTeOCQFcZWzVQqLkVR/6td8l1jL9yY5R
+	 ZXy+gbEBRpZd2deWhHwfx1La7RlHBXgyEOfdbLKadJv4OW1J6agSGUsu0dYE1hRu7U
+	 0wbrzckKfJVsWSl49q65Qo6ZKdP44m0iEnfTAuLuFBWROnQAPpT92sZP3P8QsUiB2/
+	 cpGPL40G1Bd8KLMZtTmh9mnOVOTBxToNpjFhgsCnTtA7zRWKgRQLxtoFGnu1Obu9N/
+	 vXoYuu69sUpacpJVqr9lOUUl7/vsWLZyCF1tvIhQNPKtOqhlQpOGaPHAhtJqX9DtDJ
+	 kJSwjVLoHm9jA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 76BAF50F0F;
+	by lkml.kernel.org (Postfix) with ESMTP id A107E50F18;
 	Mon,  7 Dec 2026 21:15:49 +0000 (UTC)
 From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Mon, 07 Dec 2026 15:15:49 -0600
-Subject: [PATCH v2 1/2] iio: pressure: hp206c: Drop the unofficial ACPI ID
+Date: Mon, 07 Dec 2026 15:15:50 -0600
+Subject: [PATCH v2 2/2] iio: pressure: hp206c: Use a fixed name for the IIO
+ device
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-kbug-l2432-v2-1-bc28f39879f9@illinois.edu>
+Message-Id: <20261207-kbug-l2432-v2-2-bc28f39879f9@illinois.edu>
 References: <20261207-kbug-l2432-v2-0-bc28f39879f9@illinois.edu>
 In-Reply-To: <20261207-kbug-l2432-v2-0-bc28f39879f9@illinois.edu>
 To: Jonathan Cameron <jic23@kernel.org>
@@ -91,14 +92,13 @@ Cc: David Lechner <dlechner@baylibre.com>,
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
  Leonard Crestez <cdleonard@gmail.com>, linux-iio@vger.kernel.org, 
- Andy Shevchenko <andriy.shevchenko@intel.com>, 
  Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796678148; l=1331;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796678148; l=1288;
  i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=bjAGgHX2MS7bFfn9uzxP5Qm82taoH00HXtIcXz7l/PI=;
- b=DOnag/UsYV+sEyd+bYJT9sPG5rthbqgAu3Y8WC4C463f7jEBVZFli3dsbfzFvaqUFCCNyo0Yq
- IkYtgnPDKBDBtGe8cb1y41+nnr4ngvwiwtZDhJjbaim8khCu+hIE3hG
+ bh=TZo/XOHS7Sc7jmZCFAxgLL1Qy+hy9XLPe68VMQwBEVo=;
+ b=4vEXw3wGijFz4zYKPCJfXXFuB4DLzHRSDOc5USUkzYj8mwOuU15D93SU+hx9cZk0CjU+AwGU+
+ ijE0QMEHUbMBnvY0vj+ELnZfcPAtKZdu69u1xJ92b9dYkPfi+yG9krn
 X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
  pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
 X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
@@ -109,47 +109,38 @@ Content-Transfer-Encoding: 7bit
 
 From: Weidong Wang <weidongw@illinois.edu>
 
-The driver matches the ACPI ID HOP206C, added together with the driver.
-"HOP" is not a registered ACPI or PNP vendor ID, and no device with this
-ID is known.
+hp206c_probe() takes the IIO device name from the I2C id table entry
+returned by i2c_client_get_device_id(). The driver supports a single
+chip, so use the fixed name "hp206c" instead and drop the lookup, which
+would return NULL for a client that matches no table entry.
 
-Binding through it would also oops: probe takes the IIO device name
-from the I2C id table entry, and an ACPI-enumerated client matches no
-entry, so i2c_client_get_device_id() returns NULL.
-
-Drop the ACPI ID. The device can still be instantiated by its I2C name.
-
-Found by a static analysis tool.
-
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- drivers/iio/pressure/hp206c.c | 7 -------
- 1 file changed, 7 deletions(-)
+ drivers/iio/pressure/hp206c.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/drivers/iio/pressure/hp206c.c b/drivers/iio/pressure/hp206c.c
-index 29797dd9af85..e8e4ccaef859 100644
+index e8e4ccaef859..1f306d271df9 100644
 --- a/drivers/iio/pressure/hp206c.c
 +++ b/drivers/iio/pressure/hp206c.c
-@@ -399,18 +399,11 @@ static const struct i2c_device_id hp206c_id[] = {
- };
- MODULE_DEVICE_TABLE(i2c, hp206c_id);
+@@ -353,7 +353,6 @@ static const struct iio_info hp206c_info = {
  
--static const struct acpi_device_id hp206c_acpi_match[] = {
--	{ .id = "HOP206C" },
--	{ }
--};
--MODULE_DEVICE_TABLE(acpi, hp206c_acpi_match);
--
- static struct i2c_driver hp206c_driver = {
- 	.probe = hp206c_probe,
- 	.id_table = hp206c_id,
- 	.driver = {
- 		.name = "hp206c",
--		.acpi_match_table = hp206c_acpi_match,
- 	},
- };
+ static int hp206c_probe(struct i2c_client *client)
+ {
+-	const struct i2c_device_id *id = i2c_client_get_device_id(client);
+ 	struct iio_dev *indio_dev;
+ 	struct hp206c_data *data;
+ 	int ret;
+@@ -376,7 +375,7 @@ static int hp206c_probe(struct i2c_client *client)
+ 	mutex_init(&data->mutex);
  
+ 	indio_dev->info = &hp206c_info;
+-	indio_dev->name = id->name;
++	indio_dev->name = "hp206c";
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->channels = hp206c_channels;
+ 	indio_dev->num_channels = ARRAY_SIZE(hp206c_channels);
 
 -- 
 2.54.0
