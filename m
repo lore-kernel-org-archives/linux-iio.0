@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796653040;
-	b=RnYaWz8QGevPndV8umojYZwAVk1FjgG6aURWZrEPk2jlp6XAuPrkfV8SJZbKj2F5a8Oy
-	 w9L86hCkSKA76ISaHccBayrxSDXsjgRD7RdRNr+yjJZ5UrbkyePmQmm1lRHLmvHaW4Y26
-	 fWPoAK5yatN0rENEkJauP7h93S44h7xIGVPM+3aOysHMBkhF+URN7n8PR+h4Wisfndgcp
-	 8kqrIKnXqWWw/PHuRDABLO3I/u+ri/GeKFanvbirEPjM3OyXbdJBRfkv8V4ur5bTqpL9s
-	 T52MbFR2PbUu2jfi7ULxJWTK/0h574o1daLeuoRZIG2ec88cDz//uZo1uGtoI/cXdgA==
+	b=4niQkryMRtv9/Q6AYHgIkRlMYegpm57S6JcB3zqCCpybpTaKkj0N2mlYQKbL+IWYWxAv
+	 Xqw8mxr4flCDi+tB01opdVhNHkkM+9F68rHEZnx4SWcw1L/WKXfQjciAANpRrW8XH0Ktv
+	 3a9gBxctUAS75aZ50J4ARULbBiXU6+fhTIPM9KMR5/hJR7hWCsfdqtFoPWgWW0u3dx/M9
+	 OYHYffkph8MXMiQo44sPKWce9vlidjqjb2E4zuAJeN8shYXKbvLtZnZM7ofMAfpzMLdW4
+	 pmHalzZcKBwhSkdIkb2DkLKi19itI5rn2x328WQ4LNhgQOjAOaH4vSp/pRxEawPeb1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796653040;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=L7i+lS95blg/vTNH5rohg/9Hwh48LObFdyIEIlWDf0k=;
-	b=4SIYJtkMySmAn8Bho2sq2AWBqoZzies79KpXRcSQvwkgdJsM86lhw96LqCNVjNJIBqaF
-	 30kHvg5d4ZSlLWEvbWb5hQz02qejP8NSDKDTre0Z1KOGsgrBQXI4F0EyRXP+oS6shzs5A
-	 pTQEi5slMtkV08heTq4QDev26YtRTxy9YRUzO7f8uPuAuOZCRDF/5x0XFy60V4O0f7sWj
-	 y//ZrKylnOGB6TMW8UO0KaU83oysSDhpt0Vawf4SyXovAVI24gVy/mDzPjl8DS955W29c
-	 2jJ7Hq44avDvj7WNVjq2lyU0B2B9CGoLfSdDy53DkJ9mI0+lGNesVi+7ZS539Yz+LDA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yV+57+dH7A6DXiIgUcpy02KBj6iT5yGRPGU/am3S/mQ=;
+	b=MaYFvWlvS3Y4pIITOVHVrdbzLz8Adp9kJuUvAWdxzEV/IddQrVfKYCkTFaVEJWIdzcLb
+	 /LGWU3zVl5edWUu2oGO8dIccgbnx7yfIbS9Cyapqrpx9heZ93iWyOAwhOzyVayrKXka3A
+	 EHhInuMUyCrQq4qCphxgO4H7FB3YaQKKR39XfU17hLH+MgX9uumYw4vMrC1l79TUVaShv
+	 qY2eSBscAWmYAU7ljO3BlZA5qvuQLBx8ai9dEX6mrGgsISr16fhrnCj62weY9Qrcb1bji
+	 jgXMWWS9QDXm7M214RBXQITeSN9CwRdegXq/W0nxLX9iwN7p4GgvmClauD12pvCh/Ig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mp/VNluM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIvU09WL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07588606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075B2606A332;
 	Mon,  7 Dec 2026 14:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mp/VNluM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIvU09WL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796653039;
-	b=tQka/WwUvneN7ZGis3M6HURuMmMvEQw6SFCM98Sn3R9CPRsaC/3cppYazwU4mAeEq/5Q
-	 5ISpVayxKYYSwt6mOl6V8pYfc3xwAYTq7Q2k+vhKOA7Y8Xd2pk46iJitbnaW59LdrfYQ7
-	 4G6Y4iSf53D6MS/wTHmY0peSLFRm3MYKbXeh+lhLEt4jlmhoW9MEN6lfSqZ1z+VEYGrbe
-	 5j+I1hdyVSZdUlb/HvR2MdvZCOcmwhEtz86YCkYMV3uUvCh1rXVBt0EIwr7IQU2mS5YC7
-	 5ezEtgdadKCkjFpQhOnnnkQKPEjkwQTxS2yF1zltOfWxAtV+GlfFAy8GjDz2QHg8ksA==
+	b=y6ot96J1BysOf9mzUKc6UIQQyeFRUyr1Y8PNM/xP/+dUPTK6sS5nCkK6jeSA9EJkgi8Q
+	 ITRU8PTS127LGalLFlDLiFq/WkKsgb2A7PsKsrpuwfXGiP+o1Jl7K9Ri7DCEJzRN1ke0O
+	 ZhzMuVjQ5ag0XDbbJKbuH5dO0VPjS6sGm8ToN6Vge4MxorQrXFyQuYvTSxGbJbq095Tyo
+	 4vuLAjzV5tq2i6Bp65e3+BaQMwqFcij29jQ7gTjsDKiVcvI6xiewsrcJI3Y1s1THPndVD
+	 5B+R0t+OMjZCqiQhqJT6J6JQOnPYiIe8Mvhc7a7bI3PcxJKlfPns9nGpoQA7G0ID1Tg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796653039;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=L7i+lS95blg/vTNH5rohg/9Hwh48LObFdyIEIlWDf0k=;
-	b=P6e8A2t8vt3GKLTocvtfWbhR5koPDdL/FeSse9fPM/Hikr2cVcCYhR4Yg6lqx2tNxOos
-	 tpSkMM+8333PUgQX2dg4nLk6g0KMsUk5KWHKjiIQThw1YUhnLZX57+LA2T/Z0gauWicwc
-	 iSkZuoA8Pw1Rjids0KWv1K+ti2qY/0SRpnX6fU4zo5HTCax9rn7fkAzqb9pG27KXv8HLO
-	 S/7TBPsJ4GQLQyCiK05DQAmI3hjBO9G4cyrVHMHesthif9Oz84kl/ah7hW28f0le70QX/
-	 ZpFAGm4K2S/2aBka1bl8yta1vCRShGmczQUiBSyzu1yGh0QRVnBcdIYlG+L6hGYDrVA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yV+57+dH7A6DXiIgUcpy02KBj6iT5yGRPGU/am3S/mQ=;
+	b=l9Ua/Pc95eAdNip1LIe+F/P87eaUT3O+vif5OiCvMYTmbKbksBsNBKYAt7yyYrIBlwqU
+	 /zJWYrC+aXdNxDsVc0y02phkzvg4i8jTwr34Ab5UTj4YKgmD26fFLjhOowlNtUTXn7+zz
+	 Y6WBkmlzHQ83UaJYzaVA0wXbH+I0r7/VIdvZQxJHym9+Y+fBKj8oWOV5Hdy1XlYhQACN/
+	 hw2+nGAzYmjQHxe9pZX23O7BNJ8qO6IVIffJHeMhY0C2Yebg9KgG1uP18aihZQeLJ3xy4
+	 6Cr/Rit4yaIELVqVeI2I19Y5n+mmVVZNc4b3xW53tW5Udyo3VGkz+/wndNgsnDJfNwg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D4DCD1F0093B;
-	Mon,  7 Dec 2026 14:17:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C1261F00936;
+	Mon,  7 Dec 2026 14:17:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796653039;
-	bh=L7i+lS95blg/vTNH5rohg/9Hwh48LObFdyIEIlWDf0k=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Mp/VNluMNp7ITN35dhPv+3I3YQ631RgJ/+6SIjiSTwCrA+itcQH6AfKLw6jqhB36E
-	 ddVF0PeLO4I18nDGhGXpZVNTwqlFxEG8nF5q7Q57YtZKXnyQ4S5t+9Mk13HHdKc+2p
-	 Kljf5P+SxpBjo7vi19E92271fQxQiVhtofDdXaDsg8PzgCe7oeTI0jkzF0JeAfkFdJ
-	 o1KvNVnHiQwb3uB1//lrpS2QM2prBCxWZyhnSWUCduSzjDuTiGH1fPYczNtPmzPlRr
-	 PYIITi6zPM06uiNqaNYShfkhqsuVDafZtb2cZVvt+GFVX32wAYgy8xIpqGo7akurDs
-	 7s3QQfxXgfvoA==
+	bh=yV+57+dH7A6DXiIgUcpy02KBj6iT5yGRPGU/am3S/mQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eIvU09WLDTqkmDkw3yBjkIGZ7gDBqh9wCnPJAi04l0ftZBN0p2KkoeFbOtLgkZCww
+	 6gFA6JBnTB72I/gH67DyKrIaCib2e8XDN2vGAth0/DX9zUaFBOpYVW/joUD9iFWLPR
+	 ATgp29TtcT296mM79srhN2ytPoYwpSbMl+UMTBOIu8ZeIDuoIm6By4Up3W4EVT1yWm
+	 HKRTh0dsnWBEHZ5hZKkOR+DZRHd0XqISGdohpsaBvt6nCUI7fRmVU4voDBlu9aYbAN
+	 xBTVx0lovHLbHYOjNlgk51BSrsWOrSP7Y8m/Kw2RgYXF/mUDc0jS1FRUlFOSAog+E3
+	 uWuy7b05yf1Sw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6502F50D66;
+	by lkml.kernel.org (Postfix) with ESMTP id 91A4750D7A;
 	Mon,  7 Dec 2026 14:17:18 +0000 (UTC)
 From: Aurelie Fontaine via B4 Relay <devnull+aurelie.fontaine.tdk.com@kernel.org>
-Subject: [PATCH 0/6] iio: magnetometer: add ICT-1531x driver
-Date: Mon, 07 Dec 2026 15:17:08 +0100
-Message-Id: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+Date: Mon, 07 Dec 2026 15:17:09 +0100
+Subject: [PATCH 1/6] dt-bindings: iio: magnetometer: add TDK-Invensense
+ ICT-1531x
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOW/FmsC/yXMywqEMAxA0V+RrA2Y+oL5FXHRxqgRfNCqCOK/2
- 5lZnsW9NwTxKgE+yQ1eTg26LhGUJsCjXQZB7aLBZKYiohpVV5ztgMo7lTldaGxRcOVcaYkhZpu
- XXq/fsmn/DoebhPfvB57nBeks3l90AAAA
-X-Change-ID: 20261117-iio-mag-ict1531x-2a44c6bb5a1c
+Message-Id: <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -98,62 +96,117 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Aurelie Fontaine <aurelie.fontaine@tdk.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796653037; l=1885;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796653037; l=2911;
  i=aurelie.fontaine@tdk.com; s=20261207; h=from:subject:message-id;
- bh=Qwv4SyfCW356GGn1gxRBapOY31u19hwymXQIsNBIZpQ=;
- b=OYiLU75vq3GvL4o29Z3gSmkYyPQI6j91fqi53YOjnlGMcm6pnkwi0rdar/C0j8tT+X3rL/79Q
- ehkaszUGZ6qCqdEqjGUA64XhInc5lFen2dwZzBO8yOt+SXmeGmTrr+p
+ bh=sXr6GtEKCW9Lf79j/dNvHzdj4z7sLq/aVo0G3+/icy8=;
+ b=o68UfTkBYP5l+xcaPEzoC6pH9v3UjYvUVZSvmEGy8MXotZBVOMHv2ggT7ZhI4P4mtqEi/jupI
+ x58s2p+OGW5A/CjqYEMaytd5bA8d6KhaOLd+qm6Ajcu+axYnP86QkOf
 X-Developer-Key: i=aurelie.fontaine@tdk.com; a=ed25519;
  pk=pv0WyxZm5hYkO8AL1UtIgOYL7E6rg8MOBfqHD+5ItyM=
 X-Endpoint-Received: by B4 Relay for aurelie.fontaine@tdk.com/20261207 with
  auth_id=1776
 X-Original-From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 Reply-To: aurelie.fontaine@tdk.com
+Content-Transfer-Encoding: 7bit
 
-This series adds an IIO driver for the TDK-Invensense ICT-15312 and
-ICT-15318 3-axis magnetometer, connected over I2C, with device tree
-binding and documentation.
+From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 
-The device exposes raw X/Y/Z magnetic field readings and supports
-configurable output mode. The driver uses the standard IIO magnetometer
-channels and the triggered buffer for sampling.
-
-Patches:
-	dt-bindings: iio: magnetometer: add TDK-Invensense ICT-1531x
-	iio: magnetometer: add ICT-1531x driver
-	iio: magnetometer: ict1531x: :add pulsed mode and sampling
-frequency attribute
-	iio: magnetometer: add PM suspend
-	Documentation: ABI: testing: add ICT-1531x sysfs attribute for
-magnetic reset
-	iio: magnetometer: ict1531x: add magnetic reset
-
-Testing:
-- Tested on i.MX 93 QSB board with the chip on I2C bus reading values.
+Add the device tree bindings for TDK Invensense ICT-15318 and ICT-15312
+3-axis magnetometer sensors.
 
 Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 ---
-Aurelie Fontaine (6):
-      dt-bindings: iio: magnetometer: add TDK-Invensense ICT-1531x
-      iio: magnetometer: add ICT-1531x driver
-      iio: magnetometer: ict1531x: :add pulsed mode and sampling frequency  attribute
-      iio: magnetometer: add PM suspend
-      Documentation: ABI: testing: add ICT-1531x sysfs attribute for magnetic reset
-      iio: magnetometer: ict1531x: add magnetic reset
+ .../iio/magnetometer/invensense,ict15318.yaml      | 58 ++++++++++++++++++++++
+ MAINTAINERS                                        |  9 ++++
+ 2 files changed, 67 insertions(+)
 
- Documentation/ABI/testing/sysfs-bus-iio-ict1531x   |  11 +
- .../iio/magnetometer/invensense,ict15318.yaml      |  58 ++
- MAINTAINERS                                        |   9 +
- drivers/iio/magnetometer/Kconfig                   |  16 +
- drivers/iio/magnetometer/Makefile                  |   2 +
- drivers/iio/magnetometer/ict1531x.c                | 654 +++++++++++++++++++++
- 6 files changed, 750 insertions(+)
----
-base-commit: 94921bc9eb214f838481faa847cda5c42e486013
-change-id: 20261117-iio-mag-ict1531x-2a44c6bb5a1c
+diff --git a/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15318.yaml b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15318.yaml
+new file mode 100644
+index 000000000000..52bd75bd9921
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15318.yaml
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/imu/invensense,ict15318.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: InvenSense ICT-1531x Magnetometer Unit
++
++maintainers:
++  - Aurelie Fontaine <aurelie.fontaine@tdk.com>
++
++description: |
++  High Precision 3-axis TMR magnetometer sensor.
++
++  It has a configurable host interface that supports I3C and I2C serial
++  communication.
++
++  Hardware-based reset coil mechanism reduces and stabilizes offset shift
++  in challenging external magnetic environments, while maintaining the lowest
++  power consumption.
++
++properties:
++  compatible:
++    enum:
++      - invensense,ict15312
++      - invensense,ict15318
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: Regulator that provides power to the sensor
++
++  mount-matrix:
++    description: 3x3 mounting rotation matrix.
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ict15318@1e {
++            compatible = "invensense,ict15318";
++            reg = <0x1e>;
++            vdd-supply = <&vdd>;
++            mount-matrix = "1", "0", "0",
++                           "0", "1", "0",
++                           "0", "0", "1";
++
++        };
++    };
+\ No newline at end of file
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 02015eaec312..cb392c312ec6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13995,6 +13995,15 @@ W:	https://invensense.tdk.com/
+ F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+ F:	drivers/iio/imu/inv_icm45600/
+ 
++INVENSENSE ICT-1531x MAGNETOMETER DRIVER
++M:	Aurelie Fontaine <aurelie.fontaine@tdk.com>
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++W:	https://invensense.tdk.com/
++F:	Documentation/ABI/testing/sysfs-bus-iio-ict1531x
++F:	Documentation/devicetree/bindings/iio/magnetometer/invensense,ict1531x.yaml
++F:	drivers/iio/magnetometer/ict1531x/
++
+ INVENSENSE MPU-3050 GYROSCOPE DRIVER
+ M:	Linus Walleij <linusw@kernel.org>
+ L:	linux-iio@vger.kernel.org
 
-Best regards,
---  
-Aurelie Fontaine <aurelie.fontaine@tdk.com>
+-- 
+2.34.1
 
 
