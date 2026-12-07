@@ -1,87 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628065;
-	b=lmMH9WgQ/ephO3D3jTlreQR+jar0FeL4DmC9Hg771Vmxx4fWaELhvBjqg7BPYCLv3rIh
-	 4g3KmF9vZQMoYb0q/fievh8vu63ekzyXw0OvU8hEgpvw5KP4737cPFLb/rS1O8oFlUpt7
-	 zh6mq8bfY/gCVLOZueOZkN1QLMRU5oKkB7eAlZE0125YMHzLpE2N0yh2s0Z5kC+XiMuPc
-	 YUEmk6vbumDmL0XL9c8rFq+JNDU+WFyyyS2v0MDdG5+4fr44Ur71TNjoNQ+Z6jxGHowJV
-	 rG9kEKi2eyPjKefcKPkX/eIh0AZANE+PBMaZ0r0WvIiofAWHDEHjfQ7OB+NOdwAKlKQ==
+	t=1796628321;
+	b=w+OCjBET4x7uVS/RaAV1MzL2QpDq8dLJ0QJXf+5cHwyopwPlOIZlkpy+VjfEiGECW/pP
+	 qeW8O80x7hIS3OWpLt936h5ajzGX1kN17eTHDD0u+dKYl6Fe+JCWy6G/HGIjN0opUt2xA
+	 YJEwdBro4zYEPFa+/22qL94I8oqsVAd8GpF72N4Jbq8tg6G31WTQa9LL9U1EeVREb0Z7i
+	 hgKwgq4AJ92QZWi2D9Ay7qri3rcLWDCWjlUtOLdbd5wJfQiQTSFg31zN30KIZCrZo3fw5
+	 6dNCL/Gumcep2oMH+uT1Lp4Xjq+iE/fiN+Iv1BEib29xzLmBVxI4DKtFJ1Q0KviJ5ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=eYytCdWvFr0ZaALWy7fnfn8E/kI8OmKgRNPH2BFFDjg=;
-	b=rE+s2PYVuiom1EdZlyhjEY1jCAZ2RZOWQhTMNgUQmgkIYRB4r7uzwpg/BcmdhHwsLRvH
-	 uKnX7oUU6ZqMY+Q5EhDsctEaTDjl/pHY4xlpUBLFc3jJ/ZXELK2uCYof8jnhn15n+ofX6
-	 0DGi6xyBkw031lpIUh56uFuF2fysfZtsOCl02yFrEdiiXqw3UKfw29p3B8zMWDiCR4DXQ
-	 xGARuSdkR2nZ5ranqoYGdsozNnQe51mw6p8RFJyOguCyKeZpfHPIBB8/dLQqyY+Hi8iV1
-	 QQf3PcwiXSBJYdIOePlcEGUPABYq/PCE0Zw6bVM7QdwwL1gMoSOPCKlFa1M3cDbouEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628321;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YZdf4EXYLgf+TFyO+t+uBPJhfNqhl2AY3xPPud4QLRw=;
+	b=U1+Hmm5Y24QdaDA+wgE2mm2vk1uynCfqonmRNxInIb+/110B+CcauqJujdBj+7KeIeKb
+	 NoRFyrWDG0bmNuyW/diLRA+dWFFg2KPPoYgdg4/V/GfkMyWVF9N4O0RTmkX48HqhtjEFw
+	 70u1XoQ0V2//OyO9G6WDaVEQh0Z9qh6ndXycCS5kKTcaYBhQ54QbNWnlQH20Cg+cL0U1G
+	 lyV4UdbgLJ+RpeXhHZqiguJJr/QkpBmJ4B/lyfJ1cBBeBe7/c/X7Ksi0q+NR5sDpWnlpR
+	 JLfdlUjhE4becJvuP25zK87CzG5cgUBl61ZbcQldmbqqeMWZA1yBpDdfjm7DUWfsoog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZ+mYG+h;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=dA9i6Cto;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=hAcbT2c6;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380C4606A31F
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 07:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380C4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F09606A31D
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 07:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZ+mYG+h
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a2af4c8d00so3612487c88.0
-        for <linux-iio@vger.kernel.org>; Sun, 06 Dec 2026 23:21:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796628064; x=1797232864; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eYytCdWvFr0ZaALWy7fnfn8E/kI8OmKgRNPH2BFFDjg=;
-        b=DZ+mYG+hcg8LyF30NT+t+qeFkks+ZDktMi8VF6mCyt1tndsOarvZEHDQJ7dKc351eD
-         dAny3QdTV6y/oCSOeWmvvBGSNNLRe5KiWSn/PFwnWRXZLEc1L6Lsxqw+yI4oPz3KBki6
-         G5MwGqhMWb4lAOt3azpUkU4g3mConbLvS3m0mFWUJiE16zXT7wEIFcOfYaAaXRyZt93P
-         jiRb/1fJEnXWuqpy/02JwAZqfD/Azi7d6ryI1iD3Fl/TDJ9wsDVAk+XFC+rHYkyRzo5/
-         Qgqn2DnM72ove/5XMtB0euhYfHd32zPc2Ba2jLi609Z9SIm5/XTn8U5Fi8/Mn22Py3Ne
-         p9Eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796628064; x=1797232864;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=eYytCdWvFr0ZaALWy7fnfn8E/kI8OmKgRNPH2BFFDjg=;
-        b=RJq10vP7iCT6GLShOJrIxDr5Lqx7vinrQJGlPmqFOe+TC9WnNqcvMV5vR9T5a5+5bY
-         Fr78SZ/NRhD/EV9rs15FkssXOIf4Gr5UqAvZxsfRNjbEkk9RewMNmYwJdA17o8I6Q5aH
-         U+6h/DTpA/A4hbKNLGipJS3f8CUQtlXaP6FVaR6Zi5HSwaMNh/9nzm8G3lBB618zjv8p
-         4Iunk/FXXnrmElAgN3nD1Cz5g/6j5uVLBv2GFdVkPW/EwGG95aeSMWLUNjHjg7Ln0yOJ
-         R9j2VXWdDw22RzsBGhZWRakHdWPIie91emZhywmFpcC9+VgDsI3g7tkszVSwbawHS9Iu
-         B+dQ==
-X-Gm-Message-State: APuU4Z+WdlEm20ewnwGqC9RBm+mEF/hf0gkZm9L80EGysW41ETPPCaf7
-	1zszYMPxn1LO/6A50NCDv0llaR8ChNo5PdspHpxy5J59/57m3kLPxSaeDjluaA==
-X-Gm-Gg: AZFdTZe1gucPclPr/KWD2zG44jwqPlMi+lG1OK26ku8phLHQYbxRQWYvnpCzLLDmfEP
-	QBxr3/878zGsyYa8qPLE0Xb1fkb8hngAi2R/OD9Hu8NGkd5lriZi2TV5e1q81kn61JkRspEGaST
-	B7ptsiog8o/EiYeorGtlpCd568eLQHSZk1hQOdYPiMx/rIth8HPTe5R3gshENhSKFudJmjM6Jxz
-	zwP8Ut0caG/N6wiicEbB4/BWkNkBWER000Dw567KxbLDZt9AcOvAwgUYVHHtHhzb6k++CqxIaj6
-	Kl89rIpgqcN+lQngAiQ3xVQy99G/USjsEcDi+SqtW1qjbusiL47jBzz+taTrTYYsPMTmdE8gBwL
-	fTGotYpdf4CVgxTenGtRPDjKbO4dqsbdSFiCQlGhr4rL8JrU3V3jKiN+bDYLggdwvwivjgtgBZv
-	W0vd7ghAOZGHQg7MkRsbWdUSSMPWunxrMS7fgb9gk2ud+asUISqzQkPpNzHBBuEvz9NixirW/HC
-	rfISCrwekpxW1I+MsMNu59FKLspqDkRCoWooMKVPR0KAOzOvdv8UytMbbkKnzXyCTTHbBGeOYFz
-	Wrx/PqP5XfZAf06A+vId7SU4lh+9YNscTFkM2bvq2c9csf54avUz6Hx/Cw==
-X-Received: by 2002:a05:7022:221b:b0:1b3:a9c6:b293 with SMTP id a92af1059eb24-1b5d7118900mr16179963c88.25.1796628064126;
-        Sun, 06 Dec 2026 23:21:04 -0800 (PST)
-Received: from hu-ckantibh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6480265sm34613465c88.14.2026.12.06.23.21.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:21:03 -0800 (PST)
-From: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-Date: Mon, 07 Dec 2026 12:50:50 +0530
-Subject: [PATCH v3] iio: magnetometer: hid-sensor-magn-3d: remove redundant
- probe errors
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=dA9i6Cto;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=hAcbT2c6
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k4LO2058309;
+	Mon, 7 Dec 2026 02:25:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=DKIM; bh=YZdf4EXYLgf+TFyO
+	+t+uBPJhfNqhl2AY3xPPud4QLRw=; b=dA9i6CtoEXuWOZzXuHF39HWSEWF1rUe0
+	lbjiE3kRew/XxxMD6w/ZW5pG/pNPZp68ZpUZUV0Idm63TItJlUS4DmPvcuLp3XOR
+	49vUU+PmU8ARYbPGu9EBNKrxEqglYlyHg24cuKHR6GfVhz1koUeR87gHVywlH1xm
+	cWMnEuQUM0VtXolql7saX8X0Q3guwNIWHhHbJfivoSKCYaxagf8+lNtoUTO6Ow0M
+	57UYXxPei4nLoxUyGMEoAp5Igvk6V11Dw/Y/ny/Sa/XPSEEWNnJZxo2uoAijgo+V
+	/EgxSO/1RRk71nstmqIVpupkMOECu4aQDtg5DpEPbbrW/NKcycY3Hw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=YZdf4EXYLgf+TFyO+t+uBPJhfNq
+	hl2AY3xPPud4QLRw=; b=hAcbT2c60Jf074tnFbqZ/HfVTQjtKVNER8ueO8EXOtX
+	EyWv4lKXByjXbPxDL7b7sL6AdTTIbS++4KEPxaKXivhsGuS2CkMlCfXpj/L0gT0P
+	bClbqRPXb/6cJwYUNsvZByuBXrSnnmGK6PPmigFzQnOb0OBvLKdYeaz+lGLgNmmS
+	WzTsLI+FrJfxousBOKR50s3VHYLFlKuqmiuuUtGDhf+Vz8x0aEBbAq190diIMDF9
+	BKTbDLxh6iDbGZZu0Zjt2zSnUaw5jvLBLgijLZougQPIOa5CyBNLtsznVz/iFk6c
+	5DoHKEoUb5vfeZizYdD+EVssmG9wh8kZPKLldibnwvg==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jd4tmcbdw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 02:25:10 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6B77P9EG050116
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 7 Dec 2026 02:25:09 -0500
+Received: from ASHBCASHYB5.ad.analog.com (10.64.17.133) by
+ ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 02:25:09 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB5.ad.analog.com (10.64.17.133) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 02:25:09 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 7 Dec 2026 02:25:09 -0500
+Received: from JGERONI2-L01.ad.analog.com ([10.66.6.191])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B77Ovpa020613;
+	Mon, 7 Dec 2026 02:25:00 -0500
+From: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+To: <jic23@kernel.org>, <linux-iio@vger.kernel.org>
+CC: <dlechner@baylibre.com>, <nuno.sa@analog.com>,
+        <Michael.Hennerich@analog.com>, <andy@kernel.org>,
+        <joshua.crofts1@gmail.com>
+Subject: [PATCH 1/2] iio: temperature: max30210: drop stale STATUS flags before enabling a source
+Date: Mon, 7 Dec 2026 15:24:48 +0800
+Message-ID: <20261207072449.840-1-johnerasmusmari.geronimo@analog.com>
+X-Mailer: git-send-email 2.44.0.windows.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -91,143 +100,209 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-19-oct-hid-iio-unified-print-framework-v3-1-ec0385912bce@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFFeFmsC/42OzQ6CMBAGX4X07Jr+ABVPvofxgO0WVoWaFlFje
- HeLXjiS7GWSLzP7YREDYWT77MMCjhTJ9wnUJmOmrfsGgWxiJrksBRcVpPNmgJYsEHl49OQILdw
- D9QO4UHf49OEKyuy0zrVwRiuWZPeAjl6/0PH05/g4X9AMs31etBQHH96/T0Yx7/5RwYu10VEAB
- 35WJbdVUUhbHZquptvW+I7N0VEutFKv1sqkVS7XpUNRVzlfaqdp+gLvEJhrRQEAAA==
-X-Change-ID: 20261019-19-oct-hid-iio-unified-print-framework-3c877471fc73
-To: andy@kernel.org
-Cc: linux-iio@vger.kernel.org, Sanjay Chitroda <sanjayembeddedse@gmail.com>, 
- Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, linux-input@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796628060; l=4551;
- i=sanjayembeddedse@gmail.com; s=20260702; h=from:subject:message-id;
- bh=Qxy4Di2f+zFtC/+pE98Lac+H/Aomulnn1P/3YZzsHaQ=;
- b=3K0ah/xDS/oqSDtXrD5Q57pFJ+sN+SqRmm7K+7Uf48Vx2uQTmMXn7tcPl8pGhZNeVXQ8zwmok
- xDPm5dQu3isA3zVs72arahiHOXviyczS+kXkpL1TT96wDsviEnx0tEE
-X-Developer-Key: i=sanjayembeddedse@gmail.com; a=ed25519;
- pk=PcneEFtkmY+Ldl+KmOTpB/Q/HDsqko6Fb0/Z/5cuycI=
+Content-Type: text/plain
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX7k1d1Ej9jVDT
+ UfY4ZYRYEdvMLP3OQJTDlBoeyZA3dtQC5RT2NtmB88PiMglFL6byLkRUVPHqMQE4OaeO3ulaBex
+ AkW5To8TF7SCIYrgmKZeXYd968yP3Daa4AcqLabWdHqBk3s3Y//8
+X-Authority-Analysis: v=2.4 cv=Woy+otfv c=1 sm=1 tr=0 ts=6b165f56 cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8 a=7om9AbZGShWSJvKZq8kA:9
+X-Proofpoint-ORIG-GUID: Jy8DA5RvMl5rbGWRBUpkMmnA4E_BOeE6
+X-Proofpoint-GUID: Jy8DA5RvMl5rbGWRBUpkMmnA4E_BOeE6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX9XQ+DgCY+N4R
+ REaV8bK9n7Bd7U/RR3TufcKmMu9gwlzO+LucZyp34M11EgnCd1WxXPjN3QvF4JmwBINcEtjpL83
+ cno5uW6NMSzhaRd7d35uxtdlnPhof58IJrcg0m9EspK5buva+teXkPsKsCwyvHJ+wbDOBiEy4Nc
+ CjIakfWMu1mnoy1or5qyxj2IsVDhCuBOLYRHi1wYSa2+1nsboGJGuX1D1iZrAGDPpqred9SXIns
+ x9C+0GC9QwGklzOAgblDId0GS0WItY7UGvCvYqnKOO29Cx2Is047kGuQ9vEfOsIei9gFCH1Smvj
+ VZZlYe2fLdUla6YT4Z8nadTEujePmW4pwwXu/ZmvH8GLhp9mhs5a/Ltqv3pvPXvRYlPJqdHJsN3
+ 5JG1RpaBDHd8bGfaRkKMC2H2wWgQEKgMi4XsfjPHuPrTZaIdD0Y50yZ/SZjcE68EUTTQgPhVJQG
+ SyGfWTjLKGxIWpuS7dQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 adultscore=0 phishscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 suspectscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070019
 
-The probe path emits error messages for failures where the returned
-error code already identifies the cause, or where existing debug
-messages from magn_3d_parse_report() provide sufficient context.
+STATUS latches the A_FULL, TEMP_HI and TEMP_LO flags whether or not the
+matching source is enabled in INT_EN, and is cleared on read. A flag
+that was latched while its source was masked stays set, a stale A_FULL
+even survives a FIFO flush, and is then serviced together with the next
+real interrupt. That can push a spurious threshold event right after a
+threshold event is enabled, or make max30210_fifo_read() read a full
+watermark from an almost empty FIFO.
 
-Remove the redundant error messages to reduce log noise and simplify
-the error handling path.
+Read STATUS through a common helper that drops the flags of sources
+which are not enabled and services the others. Use it in the interrupt
+handler, in postenable() before the autonomous conversion is started and
+in write_event_config() before a threshold event is enabled.
 
-Also replace the attr_count and *chan_count checks from <= 0 to == 0.
-Both variables represent counts and cannot contain negative error
-values, so checking for zero is sufficient to detect failure.
+postenable() used to skip the STATUS read when a threshold event was
+already armed, so that it could not swallow a pending TEMP_HI/TEMP_LO
+flag. The helper pushes those events instead, so the read is now always
+done.
 
-Signed-off-by: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+Take st->lock in the interrupt handler so that the STATUS handling of
+the handler, postenable() and write_event_config() cannot interleave.
+
+Reported by sashiko.
+
+Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
 ---
-This series provides consistent support for logs in probe() path for
-HID IIO drivers with suggestion and input from Jonathan.
+Follow-up to the v7 series applied to the testing branch, as discussed in
+the v7 2/2 thread. Applies on top of commit 748813403868.
 
-This is followup series on top of multiple sub-series submitted for HID
-IIO device drivers which included fixes, devm support, cleanup and using
-preferred kernel coding style. This series adopts a common logging
-approach throughout the HID IIO device drivers in probe path and from v2
-6/7 commits are part of the iio/testing branch.
+Tested on a real MAX30210 (Raspberry Pi 4, 6.12 based vendor kernel, no
+KASAN or lockdep), build-tested against iio testing. A test that arms a
+threshold event or starts the FIFO with a stale flag latched fails on the
+applied driver (spurious LO event, short FIFO read with "Invalid data")
+and passes with this patch. The buffer/event enable and disable
+sequences in both orders, 80 rmmod/insmod cycles with live interrupts
+(60 of them timed to land within about 250 ms of interrupt traffic), a
+20 s hammering of events, thresholds, sampling frequency and the buffer
+together, 15 removals under that load, the no-powerdown-GPIO
+configuration and the probe without an interrupt were re-run with this
+change.
+ drivers/iio/temperature/max30210.c | 70 ++++++++++++++++++++----------
+ 1 file changed, 47 insertions(+), 23 deletions(-)
 
-Testing:
-  - Compiled with W=1 for each patch in series
-PS:
-- Sashiko reported an issue in a different driver and noted that it is not
-  introduced by this series. I have taken this feedback into account and
-  will address the actual issue in a separate series focus on that driver.
-
-To: Jiri Kosina <jikos@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: David Lechner <dlechner@baylibre.com>
-To: Nuno Sá <nuno.sa@analog.com>
-To: Andy Shevchenko <andy@kernel.org>
-Cc: linux-input@vger.kernel.org
-Cc: linux-iio@vger.kernel.org
----
-Changes in v3:
-- Following Andy's review comments, replace the <= 0 checks for
-  attr_count and *chan_count with == 0, as these variables represent
-  counts and cannot contain negative error values.
-- Keep this as part of the same commit since the count checks are in
-  the probe error-handling path being cleaned up and do not represent
-  an independent functional change.
-- From v2 series 6/7 changes are part of iio/testing branch.
-- Link to v2: https://patch.msgid.link/20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com
-
-Changes in v2:
-- Following suggestion of Joshua, remove the comparison and change the
-  checks to `if (ret)` as respective devm_*() API `return 0` on success.
-- Link to v1: https://patch.msgid.link/20261105-19-oct-hid-iio-unified-print-framework-v1-0-0b360d9552d9@gmail.com
-
-To: Jiri Kosina <jikos@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: David Lechner <dlechner@baylibre.com>
-To: Nuno Sá <nuno.sa@analog.com>
-To: Andy Shevchenko <andy@kernel.org>
-Cc: linux-input@vger.kernel.org
-Cc: linux-iio@vger.kernel.org
----
- drivers/iio/magnetometer/hid-sensor-magn-3d.c | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/iio/magnetometer/hid-sensor-magn-3d.c b/drivers/iio/magnetometer/hid-sensor-magn-3d.c
-index 8d6327628c59..9e8385420d97 100644
---- a/drivers/iio/magnetometer/hid-sensor-magn-3d.c
-+++ b/drivers/iio/magnetometer/hid-sensor-magn-3d.c
-@@ -357,11 +357,8 @@ static int magn_3d_parse_report(struct platform_device *pdev,
- 			attr_count++;
+diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
+index 5f704bf9a8480..b9ab6155caa98 100644
+--- a/drivers/iio/temperature/max30210.c
++++ b/drivers/iio/temperature/max30210.c
+@@ -228,50 +228,72 @@ static void max30210_fifo_read(struct iio_dev *indio_dev)
+ 	}
+ }
+ 
+-static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
++/*
++ * Read and clear STATUS and service the flags that are enabled in INT_EN.
++ * Flags of sources that are not enabled are dropped: STATUS latches them
++ * whether or not they are enabled, so reading it before enabling a source
++ * discards a stale flag. Returns the number of enabled flags serviced or a
++ * negative errno.
++ */
++static int max30210_service_status(struct iio_dev *indio_dev)
+ {
+-	struct iio_dev *indio_dev = dev_id;
+ 	struct max30210_state *st = iio_priv(indio_dev);
+ 	unsigned int status, enabled;
+-	int ret;
++	int ret, handled = 0;
++
++	lockdep_assert_held(&st->lock);
+ 
+ 	ret = regmap_read(st->regmap, MAX30210_STATUS_REG, &status);
+ 	if (ret) {
+ 		dev_err_ratelimited(&indio_dev->dev, "Status read failed\n");
+-		return IRQ_NONE;
++		return ret;
  	}
  
--	if (attr_count <= 0) {
--		dev_err(&pdev->dev,
--			"failed to find any supported usage attributes in report\n");
-+	if (attr_count == 0)
- 		return  -EINVAL;
--	}
- 
- 	dev_dbg(&pdev->dev, "magn_3d Found %d usage attributes\n", attr_count);
- 	dev_dbg(&pdev->dev, "magn_3d X: %x:%x Y: %x:%x Z: %x:%x\n",
-@@ -373,11 +370,8 @@ static int magn_3d_parse_report(struct platform_device *pdev,
- 	/* Setup IIO channel array */
- 	_channels = devm_kzalloc_objs(&pdev->dev, struct iio_chan_spec,
- 				      attr_count);
--	if (!_channels) {
--		dev_err(&pdev->dev,
--			"failed to allocate space for iio channels\n");
-+	if (!_channels)
- 		return -ENOMEM;
--	}
- 
- 	for (i = 0, *chan_count = 0;
- 	i < MAGN_3D_CHANNEL_MAX && *chan_count < attr_count;
-@@ -401,11 +395,8 @@ static int magn_3d_parse_report(struct platform_device *pdev,
- 		}
+-	/* STATUS flags are set whether or not they are enabled in INT_EN. */
+ 	ret = regmap_read(st->regmap, MAX30210_INT_EN_REG, &enabled);
+ 	if (ret) {
+ 		dev_err_ratelimited(&indio_dev->dev, "Interrupt enable read failed\n");
+-		return IRQ_NONE;
++		return ret;
  	}
  
--	if (*chan_count <= 0) {
--		dev_err(&pdev->dev,
--			"failed to find any magnetic channels setup\n");
-+	if (*chan_count == 0)
- 		return -EINVAL;
+ 	status &= enabled;
+-	if (!(status & (MAX30210_STATUS_A_FULL_MASK |
+-			MAX30210_STATUS_TEMP_HI_MASK |
+-			MAX30210_STATUS_TEMP_LO_MASK)))
+-		return IRQ_NONE;
+ 
+-	if (status & MAX30210_STATUS_A_FULL_MASK)
++	if (status & MAX30210_STATUS_A_FULL_MASK) {
+ 		max30210_fifo_read(indio_dev);
++		handled++;
++	}
+ 
+-	if (status & MAX30210_STATUS_TEMP_HI_MASK)
++	if (status & MAX30210_STATUS_TEMP_HI_MASK) {
+ 		iio_push_event(indio_dev,
+ 			       IIO_UNMOD_EVENT_CODE(IIO_TEMP, 0,
+ 						    IIO_EV_TYPE_THRESH,
+ 						    IIO_EV_DIR_RISING),
+ 			       iio_get_time_ns(indio_dev));
++		handled++;
++	}
+ 
+-	if (status & MAX30210_STATUS_TEMP_LO_MASK)
++	if (status & MAX30210_STATUS_TEMP_LO_MASK) {
+ 		iio_push_event(indio_dev,
+ 			       IIO_UNMOD_EVENT_CODE(IIO_TEMP, 0,
+ 						    IIO_EV_TYPE_THRESH,
+ 						    IIO_EV_DIR_FALLING),
+ 			       iio_get_time_ns(indio_dev));
++		handled++;
++	}
++
++	return handled;
++}
++
++static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
++{
++	struct iio_dev *indio_dev = dev_id;
++	struct max30210_state *st = iio_priv(indio_dev);
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	ret = max30210_service_status(indio_dev);
+ 
+-	return IRQ_HANDLED;
++	return ret > 0 ? IRQ_HANDLED : IRQ_NONE;
+ }
+ 
+ static int max30210_reg_access(struct iio_dev *indio_dev, unsigned int reg,
+@@ -397,6 +419,11 @@ static int max30210_write_event_config(struct iio_dev *indio_dev,
+ 	 * of whether the FIFO buffer is also enabled.
+ 	 */
+ 	if (state) {
++		/* Drop a flag latched while this event was masked. */
++		ret = max30210_service_status(indio_dev);
++		if (ret < 0)
++			return ret;
++
+ 		ret = max30210_autoconv_get(st);
+ 		if (ret)
+ 			return ret;
+@@ -606,21 +633,18 @@ static int max30210_buffer_preenable(struct iio_dev *indio_dev)
+ static int max30210_buffer_postenable(struct iio_dev *indio_dev)
+ {
+ 	struct max30210_state *st = iio_priv(indio_dev);
+-	unsigned int status;
+ 	int ret;
+ 
+ 	guard(mutex)(&st->lock);
+ 
+ 	/*
+-	 * Clear a stale A_FULL so it cannot fire on the flushed FIFO. With
+-	 * no autoconv user no threshold event is armed, so STATUS holds
+-	 * nothing worth keeping; otherwise leave it for the IRQ handler.
++	 * Clear a stale A_FULL so it cannot fire on the flushed FIFO. A_FULL
++	 * is still masked here; pending threshold flags of armed events are
++	 * pushed as events instead of being lost.
+ 	 */
+-	if (!st->autoconv_users) {
+-		ret = regmap_read(st->regmap, MAX30210_STATUS_REG, &status);
+-		if (ret)
+-			return ret;
 -	}
++	ret = max30210_service_status(indio_dev);
++	if (ret < 0)
++		return ret;
  
- 	*channels = _channels;
- 
-
----
-base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
-change-id: 20261019-19-oct-hid-iio-unified-print-framework-3c877471fc73
-
-Best regards,
---  
-Sanjay Chitroda <sanjayembeddedse@gmail.com>
+ 	ret = max30210_autoconv_get(st);
+ 	if (ret)
+-- 
+2.34.1
 
