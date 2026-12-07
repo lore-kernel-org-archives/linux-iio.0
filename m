@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655665;
-	b=MEgzPXowRFxVEiIMX5+SYla53vUcIWmKyIZVryRqflBpR6uo7o8eZGNpWAC4hohj1br4
-	 ZZRbgqSBgM32S+CsWFWj7YXMEqzdkmgmVQepxrf+jy4Emb6tLKXJYF3o0QiTti0GYZSJN
-	 g5H9OpHlZhVlggDYTHIWt+QQEx2iQ31KoD94g8sWg8RV6EDh9RR1vrZWv1baEAGdbcxeh
-	 rSWktBZWjE00jq8rVbsW8Cn/wYuaQqlIJN4xdmp+bhe/RToNpc3MbUQXmUP1MDo0/2TGW
-	 eBmjl0QRhGR1aPLxds3nckAKSLRiEZhXM15PsXZnkwb99rpZJMfNVpumzIEM7mnYgew==
+	t=1796655734;
+	b=a/kdHERxB+KTTyM3H64YVb1QSQl/qyffudTgRUMJsm53ArKl8bkDQHJBBfck42NTBLkH
+	 hfEGtpO8laDciHguvRvwfvcNPAaiIr9IYR73YnHDsFFX3IBd+pW+cO5aBSo9XPVAhaJUM
+	 EL16gKkXrjnFcIz/qY/yFmg3HO2Mu00NsRJ/7e9Glod8mGGOrND381iG/28FUnYS/WtmZ
+	 88fB6oZHnov9M5W17gif2iQEEyyhrHPSs1J1+wB/LIQkQ1zR3cs1C/zaDgUekp+rAtMu1
+	 Op4RtHmIOCtkkXDFtiHcvp3+cZpg7L6o3Ax4+SGD6FZc7apKLCmFz4fC9GdkyBcOFKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655665;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=0POXar2929YoAdIxGczBNf9qLpFnL0rmqluIuzWPl0M=;
-	b=W1zp62IAvbs1OXyC//RWipJuHGhp3CmQV+S9HaHO5FzLISwhj7QKUiBMS6DHNngJJKlW
-	 jkeOuuqh7ESh/QjjdIjhy5yh3VHQfaUE4tvwsrUWPGHaIUSwKutARS7+q2KJRVqTD9UB9
-	 IMit0bUaxoE/2UWQvcNJp3+uVVwzbDADeAIadNa9fQPeKSkqDLjjz0ENw29wknG5cO3Fg
-	 hmrHBi1C+MpFIWV42MyxJfGnJszFyaEk4HFaZfzKsJ3m5oNhmDqYJoa7/SemYLuQP3wRr
-	 LS2ShvqwDcuGZH6vV+dF/hJ0OLRlF9I4ZsRAM6TjjhF7iHgnkBBvT2L57Q23qO0Xc2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655734;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=Z6V5M0IHr4vUbcNSfQ5asA5+utkwuBV49IZ8qoCeAzM=;
+	b=AZ77mmL4C6fQJB0WyOKmjLvK1uwiV05sppcrSHlAPe7mGLfLMtjgn+WN/lSvXrviC+2R
+	 jRpWH6L1upcZ5jDoBSaG6MfPtp0KJXfGZdjyw/fAxtdql71C7vVnL3ag5f2GQfU8myaw4
+	 AF8iJOwwP1gMaWCtN6qg5wuEP+IfGpk2H94xxSTq6PlmjKRukhsNAoytJFm7H4uTr40nT
+	 viBkH+ZmjYexXoVD/F8ao6N4h4MuDbNkDtJgbwM6C6hC238YxFy/u7GdHERCzqMP52LAc
+	 8h2rbZNB/tg6muQj48vmbML+bNcuQQoF9e004P8z8bATXy+BLymxL5/GmYjCbk1tcjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuNvqaZQ;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RiGZk+Ac;
+	arc=none smtp.remote-ip=95.215.58.77
+Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A161606A697
-	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 15:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A161606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A302606A6AB
+	for <linux-iio@vger.kernel.org>; Mon,  7 Dec 2026 15:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A302606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RuNvqaZQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796655665; x=1828191665;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0POXar2929YoAdIxGczBNf9qLpFnL0rmqluIuzWPl0M=;
-  b=RuNvqaZQYc0rCZlK2ccyafLj0AfjEvR2GOlgkAYmTZI8uHNOfKnj83ww
-   WoOTnFAMjpVtt8JmpvqPpqUXPKiipHUp1d0nc8ivSRzsQOtI6i/cW50Yo
-   vvaJ6ffCSk7NFwB20s7Bb2P5r2VlqEzHaO2oj68msUw5Mt5/iPhyem8m1
-   1y6M2ROfZkVMnlneOQmxP+nhbiJ0iA9S0kJ38d4bPhtPw3c7tVEH1NKME
-   2j2ZTJnLtyFTFiNGPv7Npr4iVIEvK1u+nyjbH9d/5CGGJaiLZoBMnlq8c
-   W6BWmGJVuF2sgtkE1H6nky+Qkfs/8mjq1GCyRrH2KEN4qxtjrLKm0opjL
-   g==;
-X-CSE-ConnectionGUID: eqNr0oBmQpSMZ/dGOGBHUA==
-X-CSE-MsgGUID: dgJsTOW5RjuAki4aURVKug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5423288"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5423288"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:01:04 -0800
-X-CSE-ConnectionGUID: rgdV62BnTfOxke5Ocj5EtQ==
-X-CSE-MsgGUID: oKczI/KSRPa2KiSVEaykRQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14515607"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:01:03 -0800
-Date: Mon, 7 Dec 2026 17:01:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Vineet Thakran <vineet789thakran@gmail.com>, linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: Re: [PATCH] iio: light: tsl4531: Use local struct device pointer in
- probe
-Message-ID: <axbKLCe2cPYGpJH5@ashevche-desk.local>
-References: <20261206113424.94257-1-vineet789thakran@gmail.com>
- <20261206214123.428d7d0b@jic23-hlaptop>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RiGZk+Ac
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xgwTKKiWhsa2Y87Tbce/PDDnIk1FK6WPUnX4mIrqCog=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796655727; v=1; x=1797260527;
+ b=RiGZk+AcpM00SKUD/jlyaVlnCChe1sEoJFbrM3uo9dG4Obbp25Ztlznv7rZu7ueTnomDBnjw
+ ImJSbVN9lt2t0TwOYZCX299LlHUp5sd1b087igQE4mcHxQJUxuZRmc3VIup3nuN/8/dblvY5PMy
+ sVYrE65jKPmY+lAqUBFuXn2w=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 62492d6f976e05f2;
+	Mon, 07 Dec 2026 15:02:06 +0000
+X-Mizu-Trace-ID: 62492d6f976e05f2
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,37 +57,92 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206214123.428d7d0b@jic23-hlaptop>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 1/2] dt-bindings: iio: chemical: Add aosong acd10
+From: Siratul Islam <siratul.islam@linux.dev>
+In-Reply-To: <45372cd111b6f23539227e6b568fd807a0b7cd91.1796211342.git.akhilesh.patil@linux.dev>
+Date: Mon, 7 Dec 2026 21:01:49 +0600
+Cc: jic23@kernel.org,
+ andy@kernel.org,
+ krzk+dt@kernel.org,
+ robh@kernel.org,
+ dlechner@baylibre.com,
+ nuno.sa@analog.com,
+ conor+dt@kernel.org,
+ joshua.crofts1@gmail.com,
+ maxwell@maxwelld.cc,
+ u.kleine-koenig@baylibre.com,
+ linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ akhileshpatilvnit@gmail.com,
+ akhilesh@ee.iitb.ac.in
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <21A173A6-B3D6-45B2-9210-0ECD8CC8C992@linux.dev>
+References: <cover.1796211342.git.akhilesh.patil@linux.dev>
+ <45372cd111b6f23539227e6b568fd807a0b7cd91.1796211342.git.akhilesh.patil@linux.dev>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Sun, Dec 06, 2026 at 09:41:23PM +0000, Jonathan Cameron wrote:
-> On Sun,  6 Dec 2026 11:34:24 +0000
-> Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
+
+> On Dec 2, 2026, at 6:24=E2=80=AFPM, Akhilesh Patil =
+<akhilesh.patil@linux.dev> wrote:
+>=20
+> Add bindings for acd10 CO2 sensor. This sensor has UART serial =
+interface
+> with 1200 baudrate and can measure CO2 concentrations in the range of =
+400
+> to 5000 ppm.
+>=20
+> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+> ---
 ...
-
-> >  	ret = tsl4531_check_id(client);
-> >  	if (ret) {
-> > -		dev_err(&client->dev, "no TSL4531 sensor\n");
-> > +		dev_err(dev, "no TSL4531 sensor\n");
-> Whilst here make this
-> 	if (ret)
-> 		return dev_err_probe(dev, ret, "no TSL4531 sensor\n");
-> 
-> It isn't worth the churn of leaving this for another patch.
-
-I haven't checked, but if it's the only message I agree with you,
-otherwise separate patch is better.
-
-> >  		return ret;
-> >  	}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: aosong acd10 carbon dioxide sensor
+> +
+> +maintainers:
+> +  - Akhilesh Patil <akhilesh.patil@linux.dev>
+> +
+> +description:
+> +  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to =
+5000 ppm.
+> +  It provides serial interface over UART communication with fixed =
+baud rate of 1200.
+> +
+> +properties:
+> +  compatible:
+> +    const: aosong,acd10
+> +
+> +  vcc-supply: true
+> +
+> +required:
+> +  - compatible
+Shouldn't vcc-supply be required as well?
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    serial {
+> +        co2-sensor {
+> +            compatible =3D "aosong,acd10";
+Should also specify the supply here in that case.
+> +        };
+> +    };
+> +...
+> --=20
+> 2.47.3
+>=20
+Also, the MAINTAINERS entry for this file should be introduced with this =
+commit,=20
+not the driver commit, as per convention.
+>=20
+Best regards,
+Sirat
 
