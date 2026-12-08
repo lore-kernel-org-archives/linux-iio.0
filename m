@@ -1,59 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692038;
-	b=VCaMMGhSHXgcwDEdyZSGGedxXTP2RvGizd5WnTfZl/h/v4/ifpGN35NYmsp6pfOPJDwt
-	 suKJwsq0xUYVaczP1/hlFLMhx5fhukf0g8fpVmXLREYJu8JQN1MK2vs4zFO1A533F/kTn
-	 TrVeYUAvEVg2acCVImYx+GAdl/jScS+/orkzm4af/Baib5AiexQXLN29vCm8h1uPpVepp
-	 fXw97cIEjX7GncgbDtvb9h9+usQdxGMAKAjVAV31I4WZ+dhOZ82Jd7iZfc6qf28UcICom
-	 pMQpdjQJYjerq3KUni3LMTvb8WEeURv3PK1mTGeFknAD3Kg94IE1pZzyTwS7yLNw3wQ==
+	t=1796692552;
+	b=zIa7ebyQPyH1TXMyy4fMZMydVjV0H/je7l8sFBO6sX5iw8nOKTxg65eqQZO17mqbcO++
+	 V0vohF6rU9F6wzkEw7z61o4Wf3nJXjzFnprZFInONfLLh1JHPfiPOxO+kHKSlnWInVXRB
+	 I0sKpaW0Dlox/nDPu/tW9fH+oIGxquuetxe1MPxzONYld21z5bJ6weKOFL/NWIOPYvGKI
+	 fkI+35cllcmmghf8O+aeaw43bai8G2H4FeDT0feX1mqpUghRnTbzwVe2x+eXtoRCsZ0T8
+	 51xEwPn+5zrAldN5l/ODFZgE78LafgL0AK1WzLJCfGNmZ3QT8WNRu8Ue+wuM0b57icw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692552;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tnC/1TsrEHGk1EaFMfyVNQ79HB8o0AfAewZI/qqAjQU=;
-	b=AhHpLmRLK0bKuV158Xwt65PZhGAkRu3APG+4fNcjQ+cWorXaLfMTKDeAUSG1TltdlBig
-	 P+wKUUPuVCwVmwC3ihG4lI7l+PA9+1jijLQ/MxcdLl6C8bW2rj7D9PCJhQmBK4WPxvbOy
-	 6RFBKNDPxFBPreIrcZsga5xal0rCtXMISJh+I35FuZ9H8i1kw7fesWdHIrS/MxurUkWp/
-	 PQOqRGTuZBtEM/p6HntIipTmba2yJh3Z178G902vL//osnmtEsB7xkoHN6TcTfT36H/f1
-	 sj53h82CulZPhaPhVjo+8cgw1v/icETlVAdR31W+5fzfZaAwioH1u8YHHtnDEVim/jA==
+	bh=j9bsx0jKYn5FUKBxGuNcHa281fbhZxGmCjfj3HrOROc=;
+	b=Twt98sKofLQImcKf6xgMt2dIPe7hUpUUxk+XKOV0/p+0IMGqV12QTgB4jHn8VQ1KkqGP
+	 +gNWuHu3FEiCnDyQ7Nu3kILz6T+24QhmFLx5kndJMtwK4FeohsM5EhHjKeEQYrQfYw36J
+	 7tHpYs5SmcpSQOcyLbnUBrb1CROUpRXVXOLseQZDEnHBltY30NlbuicBG/xOyC5VeLzDp
+	 wm+34vauVqnmQng1/FisRnNi8VQ13NdhzVdeW5mWq7g0tPgbNRtLbVk/Tcevq+eJfNjXb
+	 jKGlSwA6CsIi75DcnDHWL971vpDs/sSHhueRoPcNEvlQ36RsoiONHe3+7liIQITsOYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS4KalUP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELsdW1/M";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB95606A31D;
-	Tue,  8 Dec 2026 01:07:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012B5606A31D;
+	Tue,  8 Dec 2026 01:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS4KalUP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EEB1F00936;
-	Tue,  8 Dec 2026 01:07:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELsdW1/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0021F0092B;
+	Tue,  8 Dec 2026 01:15:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692037;
-	bh=tnC/1TsrEHGk1EaFMfyVNQ79HB8o0AfAewZI/qqAjQU=;
+	s=k20260515; t=1796692551;
+	bh=j9bsx0jKYn5FUKBxGuNcHa281fbhZxGmCjfj3HrOROc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JS4KalUPAtemy+/z31pWtqGWNoofmuk4QxmVpM7hcRktVQYMokjfqtz3cjDyHCLXf
-	 57QZB8WkYfzk3Ux6IiaXOL31bqR9oszWHVdWHJYI8TBV6SCBY32ycUnAyqLqQg1c3q
-	 v37rjuu9wGyl2jXsUWoHGJ21NOnVHAClOFYz9usHUKOU9e3tJcXL0B5NUqSbvJU6YF
-	 JDrc6e/Ph3zWoawPlbG3kACPXUCfDqS2763tuNTTSjPxzn3yJnlWfn7tXqpsvF2m9r
-	 3wv8nIfmBWeDSibnC5JkcHP7DIXPXEH5OWUyDwfcE9InLFjhSveeMaE0CREsYFTjbw
-	 Py26r7MAAgHVQ==
-Date: Tue, 8 Dec 2026 01:07:13 +0000
+	b=ELsdW1/M4J4nImLO59i7vQjPQUruJySd4VEcmD4ZCViUpb97y5Xar5bkhgsUkPR3v
+	 M5xZFHFujko60UBdaDbqb3S+3paHFT83nCQiuRPE6JC/seJAG0xADPYIyjtVmjsd0X
+	 L6AshBpfSgAOW2OG7FtTPAi3UICWvoj+jFJe6YGDoVBMNwpQEViQf9L2MXpZQbWwsV
+	 gKU0Ufp6FCaFlWlUNfFhYLZGHUhXimE0uIiP4jGTM9qNam9AsSTIXw6kGGIdqUTUuv
+	 zs5PSnqTjz9GoBmuaB59ij1zc6kOAOUUWXoC16ZMavZ+3rbgY3hrnSCy9Lt3YBYeOl
+	 hjTN4Foz66AHA==
+Date: Tue, 8 Dec 2026 01:15:45 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>, andy@kernel.org,
- linux-iio@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, Srinivas
- Pandruvada <srinivas.pandruvada@linux.intel.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- linux-input@vger.kernel.org
-Subject: Re: [PATCH v3] iio: magnetometer: hid-sensor-magn-3d: remove
- redundant probe errors
-Message-ID: <20261208010713.7ccba338@jic23-hlaptop>
-In-Reply-To: <ffca3069-3470-4b6c-a43c-882468ea0e64@kernel.org>
-References: <20261207-19-oct-hid-iio-unified-print-framework-v3-1-ec0385912bce@gmail.com>
-	<ffca3069-3470-4b6c-a43c-882468ea0e64@kernel.org>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Matti Vaittinen
+ <matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
+ <matti.vaittinen@linux.dev>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kim Seer Paller
+ <kimseer.paller@analog.com>, Ariana Lazar <ariana.lazar@microchip.com>,
+ Rodrigo Alencar <rodrigo.alencar@analog.com>, Joshua Crofts
+ <joshua.crofts1@gmail.com>, Janani Sunil <janani.sunil@analog.com>, Alexis
+ Czezar Torreno <alexisczezar.torreno@analog.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+Message-ID: <20261208011545.63dfb548@jic23-hlaptop>
+In-Reply-To: <e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+	<02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+	<axaU_7h35oD_UNG_@ashevche-desk.local>
+	<297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+	<axahl_Ad1Ren2Ytz@ashevche-desk.local>
+	<e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,24 +77,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 7 Dec 2026 11:47:35 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+On Mon, 7 Dec 2026 14:29:12 +0200
+Matti Vaittinen <mazziesaccount@gmail.com> wrote:
 
-> On 07-Dec-26 8:20, Sanjay Chitroda wrote:
-> > The probe path emits error messages for failures where the returned
-> > error code already identifies the cause, or where existing debug
-> > messages from magn_3d_parse_report() provide sufficient context.
+> On 07/12/2026 14:07, Andy Shevchenko wrote:
+> > On Mon, Dec 07, 2026 at 01:48:08PM +0200, Matti Vaittinen wrote:  
+> >> On 07/12/2026 13:14, Andy Shevchenko wrote:  
+> >>> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:  
 > > 
-> > Remove the redundant error messages to reduce log noise and simplify
-> > the error handling path.
+> > ...
+> >   
+> >>>>    config BD79703
+> >>>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+> >>>> +	tristate "ROHM Semiconductor BD797xx DAC driver"  
+> >>>
+> >>> This...
+> >>>  
+> >>>> - * BD79703 ROHM Digital to Analog converter
+> >>>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.  
+> >>>
+> >>> ...this...
+> >>>  
+> >>>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+> >>>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");  
+> >>>
+> >>> ...and this have three (!) different texts. Please, unify to have
+> >>> the same or very similar one.  
+> >>
+> >> I suppose I can do this, although my personal opinion is that this is again
+> >> a _very_ silly requirement. I am wondering what artificial problem this
+> >> solves...  
 > > 
-> > Also replace the attr_count and *chan_count checks from <= 0 to == 0.
-> > Both variables represent counts and cannot contain negative error
-> > values, so checking for zero is sufficient to detect failure.
-> > 
-> > Signed-off-by: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-Applied.
+> > It solves these:
+> > - whenever we change one text, we may see that there is another that most
+> > likely needs an update
+> > - grep on the tristate makes it easier to find the driver without parsing
+> > Makefile
+> > - the same information in the `modinfo` makes user easily to see if the
+> > module at the config is the same that is mentioned in the module description.  
+> 
+> Thanks for the explanation. I don't think I agree with the first bullet 
+> though.
+> 
+> For the second one, I think it is valid to some extent. I am not at all 
+> worried that people seeing:
+> 
+> tristate "ROHM Semiconductor BD797xx DAC driver"
 
-Thanks,
+FWIW  I really don't like wild cards. They'd be fine if device manufacturers
+didn't love to name new devices in the middle of what felt like a reasonably
+well defined range.
 
-Jonathan
+Strong preference for a real part number and then weasel words like
+'and similar'.
+
+> 
+> and
+> 
+> Driver for the ROHM BD79703 and similar Digital to Analog converters.
+> 
+> or
+> 
+> Driver for ROHM BD79703 DAC et al.
+
+
