@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696692;
-	b=Fwuo0ynNHfsZHzZA+mAnpu8s6GVaGu4gjLVw03his1kx6H2KTGRhtWQRqH++9QG0Y3Am
-	 1BPWl2F51NhjuyGEHEXCuGy1b94/ZiIVtM/3EUHPv9qWBeBgrhsz8xZtqh76W3t6hAPhC
-	 QrqFGncAtTavHCU6826f4Ki3g1fAcwDux2t21YLTMpbSrTNhdMUarZ3737o9pYPGp2WHu
-	 AaAuHoWZeYEwoh81SvQLu0VG+a+lz78fRkiFwFLL1xwLoi58vXsCUIiXfQXbZ3bN0iR/m
-	 tOaAmYJKVwlAJGQzhpM8iS6l145sueqR/nKeV+5OeGiUhMuOqmiFYyDc+Ea80gu7OMw==
+	t=1796697280;
+	b=Y72AKJMi51rCg8LlilgnOxO0q+Xi+IUlS9WMKDGX3aUWXjKimXpvcKyr6RC+zak6bSkZ
+	 hsgpI6ZdDr5nfjwRvDM/f5B9+EyqIRWJiJNDBFpc56wdbuTf6dM5M0UtegZnMQ8FYfM8H
+	 jwrCe5ImXX4YOHgEEWDWQuY5VOT+hWxTPQcnZZkKnbsRd6wgp+Slk8HBDCrv926Ylx5tW
+	 hFD2GXw80b1oUucGHS8jUO5eyAb9G/XNo7TP52tgyTnyq0dbAZGrg767ouEYZXI+3iAEa
+	 kCtS2WVRonPNhGmMCXWRAXjQS3lF5kaG2aLXXkEeiE/IKVLfufPs0b0Nem2CBBtzyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mmSVXaVQXHA6LU9UyQcHfCyuuoIM+poPDR7aYlJXKzY=;
-	b=jiRHh4VwJ7b7xON7QH3R8Dc4UJYRdV/19zOY+tAeGRr+ojGBCYVlPyGJysGX4ckMM5w6
-	 XHeKYMaQUKKzUaOYjhu7YOZcr4BPWX1A/gSo17D1ocflHnlOWGpkd20R/IGFhiH0qkE6p
-	 q+DeUUS3kwG2L/g4jO3s3YB1xKsJpIJmtvA6drW+dqZ7I2ZVv/xzeM4QQ4RRWGyyIG8jQ
-	 uVUxd/OfRlvuEQ00+Hevha2AQszvl6ylUxS19cv/i5Td2jbQ6BXgLD7bY9UuYhnrDFkQY
-	 6WtfE+9oEOm8eNTJG4x4IYzUnFVTIe5Vj/pKd8Dpp16U9PzlbQrRIC/OpQyTlMkkloQ==
+	bh=+T+t+32JP1GaJ0hnwlvazQZHizOwB3y+78T3eEJ4jDs=;
+	b=FSHEHHxB9TQ5r06fx0nt+FyDIn7CzrAuPKVbf5DDLXdeM6vHDGOEvgWYoLL8Cbfnulsf
+	 GDve3V5c3a5gSIAWe2HbDA1rwzvMxxLOlqJQkg2O8x74ZluloOzSEmEm7wGpmDrCQ+h3L
+	 DKE3JqifPwRLVdEnXRf9Udrs6d47dQJi8SJStp92xTEy5P2BzCrQI21i2ddmu1d7aGBaY
+	 dPogc9uwKkKQuf5EdLj03NO5AUJLRstPk6+bj3bVGTn8XuukY8dJWwVWAzKjXo1c6JBgW
+	 dU7DUxKc0TN9IIYYCBLBmJwRGntkWyjKjLL91jgyblI4KaAesiVd5ugeopn4JyeycBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IL4vYxW7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey0dkqlw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20904606A31D;
-	Tue,  8 Dec 2026 02:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D55F606A32F;
+	Tue,  8 Dec 2026 02:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IL4vYxW7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1C81F00936;
-	Tue,  8 Dec 2026 02:24:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey0dkqlw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F97B1F0092B;
+	Tue,  8 Dec 2026 02:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696692;
-	bh=mmSVXaVQXHA6LU9UyQcHfCyuuoIM+poPDR7aYlJXKzY=;
+	s=k20260515; t=1796697279;
+	bh=+T+t+32JP1GaJ0hnwlvazQZHizOwB3y+78T3eEJ4jDs=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IL4vYxW7ua4bsQGlkUzQ2cBRnLn2Onw56B1VzBVAybq9q+wUF1/roLgSpxHcBgPRG
-	 4nagv7ArI6//JZvVNatCuwuCgkaZ40V4dlnlbNfHiFqYQ4LB3xPIQMJD3YgKrq2jNZ
-	 wSFWIRLrFgA8ZM1UA5gJdNLCLr+UAhKtTUSx3YnieC7Rp17w/+VKYt/X0KLuo5eKmq
-	 snZLjYdUS81YoJ62Jj7WVOMclSC9Fs1bGGZzhJaasL4mhqNOsdDNVwIBW4YXyIevVP
-	 1j4sK4JF2/Y/OdxeGmjTtMDx2MFbCkFY6aI4adWR4iiHcj+7ILsrInB8gAOslMY5kZ
-	 TtNEO5diFhSHw==
-Date: Tue, 8 Dec 2026 02:24:48 +0000
+	b=Ey0dkqlwOuqXX8up0dlifTQJhlP8MkWk5qzVqUQ+BOHhZKVWfRRpeDtfquwpTniZK
+	 FEOJybg+7gTrY1/u9VHf5dwZDnaDYnqcLNVXmkucLSx1RMdqkpxi3WLU5+p0B1v1bf
+	 gQYoNA8FKDwN5qdW8tDsSfm6qBUpnuCpCT7ZBny//utxYTd2s82u0sIHQDYp0TTTLQ
+	 FrXwMY0dpHM9m6JZUkQO9ovDvSIcX3O6aO+EwtKNp3Ui6Hn3t8gCooZeHGiPpQBE85
+	 l34XOwVwP7eFSd6z2Ns7a3enz7ywhkDXm1PrXOEeRbNXRL9dlo0VPJzpfn8jADEHY2
+	 zIfWGPZDEEmuQ==
+Date: Tue, 8 Dec 2026 02:34:32 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Aurelie Fontaine via B4 Relay
  <devnull+aurelie.fontaine.tdk.com@kernel.org>
@@ -49,12 +49,12 @@ Cc: aurelie.fontaine@tdk.com, David Lechner <dlechner@baylibre.com>, Nuno
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] Documentation: ABI: testing: add ICT-1531x sysfs
- attribute for magnetic reset
-Message-ID: <20261208022448.2613abd9@jic23-hlaptop>
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
+Subject: Re: [PATCH 3/6] iio: magnetometer: ict1531x: :add pulsed mode and
+ sampling frequency attribute
+Message-ID: <20261208023432.1dbf7960@jic23-hlaptop>
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
 References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
-	<20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
+	<20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,49 +68,234 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 07 Dec 2026 15:17:13 +0100
+On Mon, 07 Dec 2026 15:17:11 +0100
 Aurelie Fontaine via B4 Relay <devnull+aurelie.fontaine.tdk.com@kernel.org> wrote:
 
 > From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 > 
-> Add file documenting the TDK Invensense ICT-1531x non-standard api
-> named magnetic_reset to trigger a magnetic reset of the sensor.
+> Add Pulsed mode support for ICT-1531x. It configures sampling data rate
+> with the available frequencies: 200Hz, 100Hz, 50Hz, 20Hz, 10Hz and 5Hz.
+> The sampling frequency value 0 is kept for Single-Shot measurement mode.
+
+Good, so we have a self clocked mode, but have to poll for data ready?
+I guess that is why we have the hrtimer trigger complexity.
+
+Don't do that, use a local timer to poll at a suitably faster rate
+than we expect new data.  I guess you want a trigger here to be able
+to also use other triggers like the sysfs one?  That is fine, it is
+easy enough to check if it is your own trigger or not and change
+behaviour to match.  Note you will have to register a custom
+trigger that polls the data ready register.
+
+Various related comments inline.
+
+Thanks,
+
+Jonathan
+
+
 > 
 > Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 > ---
->  Documentation/ABI/testing/sysfs-bus-iio-ict1531x | 11 +++++++++++
->  1 file changed, 11 insertions(+)
+>  drivers/iio/magnetometer/ict1531x.c | 136 ++++++++++++++++++++++++++++++++++--
+>  1 file changed, 130 insertions(+), 6 deletions(-)
 > 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-iio-ict1531x b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-> new file mode 100644
-> index 000000000000..d70d15d5e365
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-> @@ -0,0 +1,11 @@
-> +What:		/sys/bus/iio/devices/iio:deviceX/magnetic_reset
-> +KernelVersion:	6.18
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Magnetometer power mode. Setting this attribute will set the
-> +		requested power mode to trigger a magnetic reset of the TMR
-> +		sensor with a pulsed current.
-> +		This mode should be used to get the output data which is
-> +		within the datasheet's characteristics at power on and
-> +		if FSR is exceeded. This mode should not be set over
-> +		+/-1.2 mT in-situ environmental magnetic field.
+> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetometer/ict1531x.c
+> index bc7ea859998b..82379cd8135c 100644
+> --- a/drivers/iio/magnetometer/ict1531x.c
+> +++ b/drivers/iio/magnetometer/ict1531x.c
+> @@ -93,6 +93,7 @@ struct ict1531x_state {
+>  	struct regulator *vdd;
+>  	struct iio_mount_matrix orientation;
+>  	struct iio_sw_trigger *sw_trig;
+> +	int odr;
+>  	int frame_cnt;
+>  	struct ict1531x_data sample __aligned(IIO_DMA_MINALIGN);
+>  };
+> @@ -112,6 +113,15 @@ static int ict1531x_do_single_meas(struct ict1531x_state *st)
+>  	return 0;
+>  }
+>  
+> +static int ict1531x_start_pulsed(struct ict1531x_state *st)
+> +{
+> +	unsigned int val;
+> +
+> +	val = ICT1531X_MODE_CTRL_MODE(ICT1531X_MODE_CTRL_MODE_PULSED) |
+> +		      ICT1531X_MODE_CTRL_ODR(st->odr);
+> +	return regmap_write(st->map, ICT1531X_REG_MODE_CTRL, val);
+> +}
+> +
+>  static irqreturn_t ict1531x_read_data(int irq, void *handle)
+>  {
+>  	struct iio_poll_func *pf = handle;
+> @@ -126,11 +136,13 @@ static irqreturn_t ict1531x_read_data(int irq, void *handle)
+>  
+>  	guard(mutex)(&st->lock);
+>  
+> -	/* launch single measurement */
+> -	ret = ict1531x_do_single_meas(st);
+> -	if (ret) {
+> -		dev_err(regmap_get_device(st->map), "single measurement error %d\n", ret);
+> -		goto exit;
+> +	/* launch single measurement if pulsed mode off */
+> +	if (st->odr < 0) {
+> +		ret = ict1531x_do_single_meas(st);
+this will depend on the trigger selection rather than odr.
+> +		if (ret) {
+> +			dev_err(regmap_get_device(st->map), "single measurement error %d\n", ret);
+> +			goto exit;
+> +		}
+>  	}
+>  
+>  	ret = regmap_bulk_read(st->map, ICT1531X_REG_FRAME_CNT, &st->sample, sizeof(st->sample));
+> @@ -232,8 +244,92 @@ static const struct iio_chan_spec_ext_info ict1531x_ext_info[] = {
+>  	{ },
+>  };
+>  
+> +static const unsigned int ict1531x_mode_freqs[] = {
+> +	[ICT1531X_MODE_CTRL_ODR_100Hz] = 100,
+> +	[ICT1531X_MODE_CTRL_ODR_50HZ] = 50,
+> +	[ICT1531X_MODE_CTRL_ODR_20HZ] = 20,
+> +	[ICT1531X_MODE_CTRL_ODR_10HZ] = 10,
+> +	[ICT1531X_MODE_CTRL_ODR_5HZ] = 5,
+> +	[ICT1531X_MODE_CTRL_ODR_320HZ] = 320,
+> +	[ICT1531X_MODE_CTRL_ODR_200HZ] = 200,
+> +};
+> +
+> +static ssize_t ict1531x_samp_freq_show(struct device *dev,
+> +				       struct device_attribute *attr, char *buf)
+> +{
+> +	struct ict1531x_state *st = iio_priv(dev_to_iio_dev(dev));
+> +	unsigned int freq;
+> +
+> +	scoped_guard(mutex, &st->lock) {
+> +		if (st->odr < 0)
+> +			freq = 0;
+> +		else
+> +			freq = ict1531x_mode_freqs[st->odr];
+> +	}
+> +
+> +	return sysfs_emit(buf, "%u\n", freq);
+> +}
+> +
+> +static ssize_t ict1531x_samp_freq_store(struct device *dev,
+> +					struct device_attribute *attr,
+> +					const char *buf, size_t count)
+> +{
+> +	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+> +	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	unsigned int sampling_frequency;
+> +	int odr;
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	if (kstrtouint(buf, 10, &sampling_frequency))
+> +		return -EINVAL;
+This will all change when you base decision on which trigger is selected.
+The one that is running of the data_ready status bit (and polling for that)
+or an external trigger.
 
-This is a strange interface to expose to users. From a quick look at the
-datasheet it must be used to recover from any situation where the field
-norm exceeded 2.4 mT and then dropped back to normal operation. Can we
-detect such a situation and do this in driver without asking the user
-to 'know it happened'?  Similarly can we even approximately guard against the
-mode being set when we are outside the expected range?  
+> +
+> +	/* set odr to -1 if sampling frequency is 0 for single shot in trigger */
+> +	odr = -1;
+> +	if (sampling_frequency == 0)
+> +		goto exit;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(ict1531x_mode_freqs); ++i) {
+> +		if (ict1531x_mode_freqs[i] == sampling_frequency) {
+> +			odr = i;
+> +			break;
+> +		}
+> +	}
+> +	if (odr == -1)
+> +		return -EINVAL;
+> +
+> +exit:
+> +	scoped_guard(mutex, &st->lock) {
+> +		st->odr = odr;
+> +		if (iio_buffer_enabled(indio_dev) && st->odr >= 0) {
+> +			ret = ict1531x_start_pulsed(st);
+> +			if (ret)
+> +				return ret;
+> +			/* init frame count for ignoring 1st value */
+> +			st->frame_cnt = -1;
+> +		}
+> +	}
+> +
+> +	return count;
+> +}
+> +
+> +/* do not advertise 320Hz because it is not possible with single measurement */
+> +static IIO_CONST_ATTR_SAMP_FREQ_AVAIL("0 5 10 20 50 100 200");
+> +static IIO_DEV_ATTR_SAMP_FREQ(0644, ict1531x_samp_freq_show, ict1531x_samp_freq_store);
+> +
+> +static struct attribute *ict1531x_attributes[] = {
+> +	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
+> +	&iio_dev_attr_sampling_frequency.dev_attr.attr,
 
-What actually happens if that rule is broken and this is used when the field
-is too high?  This feels like the sort of foot gun we don't expose
-in sysfs.  I'm even doubtful about exposing this in debugfs.
+These need to become trigger characteristics given how this device works
+and your desire to support other triggers effectively (the 0 case).
 
-> \ No newline at end of file
-Fix this.
-> 
+If they were staying here though you'd use read_raw_avail() callback
+and appropriate bits to have the core register them.
+
+> +	NULL,
+No comma for a terminating entry. We never want anything after this.
+> +};
+> +
+> +static const struct attribute_group ict1531x_attribute_group = {
+> +	.attrs = ict1531x_attributes,
+> +};
+> +
+>  static const struct iio_info ict1531x_info = {
+>  	.read_raw = &ict1531x_read_raw,
+> +	.attrs = &ict1531x_attribute_group,
+>  };
+>  
+>  #define ICT1531X_CHANNEL_TEMP(_index, _addr)				\
+> @@ -294,17 +390,43 @@ static const unsigned long ict1531x_scan_masks[] = {
+>  static int ict1531x_enable_buffer(struct iio_dev *indio_dev)
+>  {
+>  	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	int ret;
+>  
+>  	guard(mutex)(&st->lock);
+>  
+> +	/* start pulsed mode if odr is configured */
+> +	ret = 0;
+> +	if (st->odr >= 0)
+> +		ret = ict1531x_start_pulsed(st);
+
+As below. Base it on the trigger set, not a magic odr value.
+
+> +
+>  	/* init frame count for ignoring 1st value */
+>  	st->frame_cnt = -1;
+>  
+> -	return 0;
+> +	return ret;
+> +}
+> +
+> +static int ict1531x_disable_buffer(struct iio_dev *indio_dev)
+> +{
+> +	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	ret = 0;
+> +	/* stop pulsed mode if odr is configured */
+> +	if (st->odr >= 0) {
+
+See above, this will be based on which trigger not the magic value of 0.
+
+> +		val = ICT1531X_MODE_CTRL_MODE(ICT1531X_MODE_CTRL_MODE_SLEEP) |
+> +		      ICT1531X_MODE_CTRL_ODR(st->odr);
+> +		ret = regmap_write(st->map, ICT1531X_REG_MODE_CTRL, val);
+> +	}
+> +
+> +	return ret;
+>  }
+
 
