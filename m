@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724442;
-	b=3livwcBRc4KQIG7jO8mprh0Bnqv5RUq/CVTbbzZ3OollBMRhyk/Jl4wZZYU3R0R3pZpP
-	 lwfmFUFnBfJr1CcW3QBIbZqTePC/Fmy0v0ldo3d6DfwJkl9w06Pyz8eqwGSkQyVoy8C30
-	 7DVp42vIR1VsRyF0tjWC+0l79hOOsiSvTZCXnNGGtjjwNh6mybKStm7u7tGYTYF2WlKFI
-	 Z73vi+2mcA1OdSyVV7KclBBrrAg29FsYb/t+SaX5Rnz1G+b3mYFRS79OVSscX8Z0yRhyT
-	 xhSnalFRMx6LITWAdaLmv/lWjWnKt7FI1fZ4eaFdUQaLQ9OZYiLJbLdoJVo7OZIPaJA==
+	t=1796724451;
+	b=lQ/jNFkN/XY02egHsqhac75cGFfWj0zisiUU4NJyEF4O/Yu26oZnzwuH7UwVnJA1DF8A
+	 QTp6h9Jpeh6CGmVdAMUh7wJJCI1pOm573ApJy4rdrfla6cUV/6/61kta7o6ZM38Oli9rZ
+	 Ft6he4ZuCKRF0JwUcdnh/9NHxJ0ZFnETiIkYlxH/u3hLWMF20YjnbeJ9lPEzr65Toi+/l
+	 u5nGuuOVmIHlOz4q/ztzqZHQit2Qi/T8/+ERSV266WuqEKxCOClyXvy7emTg0HYGFME7w
+	 KU5QW49i4achqwZPI8/t3pywUTwsTkFN8VubFlVwbHMAK+toqKpYmcDO6hqbhOTbjzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724451;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=/BlJ1QZVxJy+iqZG27TYZehjeMwS/qtlDpwznggpe+I=;
-	b=JFw2XrYerx+LQYsU7iYxy0cxOQSLgUWlct1fzWQTMwt4A9aGJtU09HZb+zr2ZLTAUzv0
-	 /yChCGX6WRVYn1S6Q2pFR2ha7BEfUR325NaAaAjDB7RYL7RlnaSbqO3ePZHPB+pNDja0L
-	 wL51VWkZeyjAoNGpr1lwJ262x0tauAEfAkqX1Bu9F5JQfg4gZjIAG2HUKzCs+SoyCZWcv
-	 3ureFBzlrqkw60Cmr5o0rQo93eg+Y7HlhvlTGX/OjnG/onF6pb9XJ689TAjb6H4Wpb1Ye
-	 IJX3ZkednnCLq6g657iwoFt6Ra8372PeSApBLE/5xFisNolVkB2nLcoZmFPNfDfyXNQ==
+	bh=FbQr1zMJ9V0wZ0hOd+dMlh4lg8pwNap+X2IOLCzRXJc=;
+	b=NjPOHIV+Mp6gX+K9JhK+vBTYiAbO5QP6hdxbbpIzi/Ja1rmfp92flvORQjjzc0TZhHDb
+	 ln1b7yatwqBa/BpLFiByC4lyudu2z2CuYwfWz5BR7zgI4TJ4ztyI6IZxsK5BDOlWsjZ1W
+	 KBPYhTbMCgrFcWjbWbecyVcyxN4/f9Cuob4/pIzVuBJvDndIRHumRuyI4GmWRIyznj2YW
+	 WUJBKgLtlC2UgjkZKQnlOfQUsMZazlZjt/m8R4jTl/dqM4heznHaWVIW8pcFybq/7LjbY
+	 +iS1XwgYgQ2i2heNLQMI9oY5Dz/Zq7ot/FuM6E0Z+xrrZ+WHxdTL79RFa3Mr4vtUCPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jakkapong.dev;
 	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=bRepBLMK;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=MXJ9Ldkx;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=ZdYtd8N6;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=W7Gp7yfM;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B09D606A31D
-	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 10:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B09D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8110E606A31D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 10:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8110E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=bRepBLMK;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=MXJ9Ldkx
-DKIM-Signature: a=rsa-sha256; b=bRepBLMKblvCncMr38HMVDcUNMDKWWNsFiOTFb550RFcHWnm3g2vrIo1KYSPkUw29ont7NLeYxcxS2h0wb7b22A79JUlbobIzC9U7qjbQrDuSg1XNYbRDUW+YOmL9S+FfgeagHI/qPm7uYjxJUQAehaPzNlKyI7iKSLRU2AeXzDNigR/LR0Z7fmm5VlqmJslfuALHv4+Ht6tHizkK63+puKCrm8MMjM9tzLbHtH+muCOpYwXKqS1GT5ZpvraiI9FNSPiKV9ZK9ECOXUgDetfXDtD6Gh/WbcXuq9vo8ullgilFbujSfx6pBZJMqwDosuISbJVcVyYeXtmOctinJ7VLw==; s=purelymail1; d=jakkapong.dev; v=1; bh=duZLb9bPtrJl+Y3eoOeKLUHlAdzvmWLvoOFiuhNzPtE=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=MXJ9LdkxOMxMJMGeu7lGZEB6ZsoZMYeQGiAbVzynp3+25gXtxofgZ8rPeDy6j89lZN8WoXTyA3SWWm+aDfcfs286vkR7VunLNL8VlGzUcDuyz47wjTGyM717JC5qvOQYNVTrpwl8q2U+NKmTh5MsXRGAsF7TRc2bXQuYCyTimq13UsFh4HsGXBSfCNVAl2pycg/2V6hddEYCd7Cp02Jz9UjIW3tSzAL98PoLCZJkpl412huHtR5YkcYylD3ieQ1PzGZZeOurgkUTGd5R9S0vjY15hPTAZwykhjV1F5bwlq5XXJb7paqATIN/EGxmwz3lsOYT0b35TR1EQiUSUFVx6A==; s=purelymail1; d=purelymail.com; v=1; bh=duZLb9bPtrJl+Y3eoOeKLUHlAdzvmWLvoOFiuhNzPtE=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=ZdYtd8N6;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=W7Gp7yfM
+DKIM-Signature: a=rsa-sha256; b=ZdYtd8N6rhPZUKLvTeRB94peJf3+/0o4XrSX6HirOnW3zQXsniox7CIm7e9MuOstitjyE4bjYEriB+uUwxw1AkNhKMCE4p2mXD6Rvl3MO9ZsLAmchoWeZ2feOXwUaVfit54ndOQBhtXso03PwJTaa58KEAsPX6t6Itfy7Aq870KP3ox8wj1+FxTYazkO/cgUKJf1eTrqZsDkz+XmZmfqMetns7aROMUQGQe+eCPaYgpi7WP4vIYQAELcTTTt0ljEa6RZW/c2vFqrWlDbYdtN05D6JTGMDhJD9UYGqPlwQjKXOW/hmvgBjdmtgy6b7bC/vCiqdJi+25kAa6L1+EmXAA==; s=purelymail1; d=jakkapong.dev; v=1; bh=xt+wPUZ7aoq4jIco0XQAW0LyEHfC6swxyaTL3Mi5DNo=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=W7Gp7yfMq8QEwgeAONhbfcjFBe04ANXqEfrY6/zf9L/6D+HOd2ZzoDdkXKrKwGAbW2z8PItYRzmroLbhqskxCtXPtcrO3aw7IspxjCzJAqQ8f/ZAq8OT/9WyrezeQUwUsuGrvv/Ukm82QJIizn0CgzgW/zuPlpsWt8EvEaQyUXOcQRPZERR2rfpzWpy/BLt10muvKjM/1g8WtPLYD+GV7ItSXZtQGfl9y6uvfQ+9ncgFVFyWLW9WHpgrLdXHr8Vwy3zcQTOHMncMXmq2wHDjSkiIy2L+CsBR5FvEkk9AJXyO4eOiYdYsR7Lj4vqo4fypPH/J9cJqjAWSumwiB/UKMg==; s=purelymail1; d=purelymail.com; v=1; bh=xt+wPUZ7aoq4jIco0XQAW0LyEHfC6swxyaTL3Mi5DNo=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1845159:69071:null:purelymail
 X-Pm-Original-To: linux-iio@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
 Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1978296353;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 08 Dec 2026 10:07:19 +0000 (UTC)
+          Tue, 08 Dec 2026 10:07:24 +0000 (UTC)
 From: Jakkapong Saksrisuwan <me@jakkapong.dev>
 To: linux-iio@vger.kernel.org
 Cc: jic23@kernel.org,
@@ -53,9 +53,9 @@ Cc: jic23@kernel.org,
 	josua@solid-run.com,
 	architanant5@gmail.com,
 	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH 1/2] iio: adc: ti-ads1015: Use the chip's channel count
-Date: Tue,  8 Dec 2026 17:06:56 +0700
-Message-ID: <20261208100657.76724-2-me@jakkapong.dev>
+Subject: [PATCH 2/2] iio: adc: ti-ads1015: Add support for TLA2021
+Date: Tue,  8 Dec 2026 17:06:57 +0700
+Message-ID: <20261208100657.76724-3-me@jakkapong.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208100657.76724-1-me@jakkapong.dev>
 References: <20261208100657.76724-1-me@jakkapong.dev>
@@ -72,57 +72,138 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-Use the number of channels of the chip, instead of ADS1015_CHANNELS, to
-initialise the per-channel data in probe() and to check the channel
-nodes. The timestamp, last in each channel array, is not counted.
+The TLA2021 is the member of the TLA202x family without an input
+multiplexer and without a programmable gain amplifier. It has a single
+channel measuring AIN0 - AIN1, with a full-scale range fixed at 2.048 V.
 
-This prepares for the TLA2021, which has a single channel.
+The driver exposes only one channel at a fixed scale, and refuses any
+other scale. A "ti,gain" devicetree property asking for another range is
+treated like any other invalid gain: an error is logged and the default
+channel configuration is used.
 
-No functional change for the supported chips.
+The compatible is already in the binding and used by
+cn9132-clearfog.dts.
 
+Datasheet: https://www.ti.com/lit/ds/symlink/tla2024.pdf
 Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
 ---
 
 Notes:
-    AI assistance: Claude analysed the problem, wrote the commit message an=
-d
-    changed the channel node check; a local Qwen model changed the loops.
+    I have verified the chip details against the datasheet (SBAS846: device
+    comparison table, input multiplexer and PGA sections, configuration
+    register). Build-tested (W=3D1, C=3D1) only; I do not have the hardware=
+.
+   =20
+    Josua, if you have the ClearFog at hand, a test would be very welcome.
+   =20
+    AI assistance: Claude read the datasheet, designed the change, drafted
+    the commit message and rewrote the gain handling; a local Qwen model
+    applied the other edits.
 
- drivers/iio/adc/ti-ads1015.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/iio/adc/ti-ads1015.c | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/adc/ti-ads1015.c b/drivers/iio/adc/ti-ads1015.c
-index a677ec7abda2..416e1121f2eb 100644
+index 416e1121f2eb..7837c8cc7898 100644
 --- a/drivers/iio/adc/ti-ads1015.c
 +++ b/drivers/iio/adc/ti-ads1015.c
-@@ -875,7 +875,7 @@ static int ads1015_client_get_channels_config(struct i2=
+@@ -86,6 +86,7 @@ struct ads1015_chip_data {
+ =09const int=09=09=09*scale;
+ =09const int=09=09=09scale_len;
+ =09bool=09=09=09=09has_comparator;
++=09bool=09=09=09=09no_pga;
+ };
+=20
+ enum ads1015_channels {
+@@ -125,6 +126,10 @@ static const int ads1015_scale[] =3D {=09/* 12bit ADC =
+*/
+ =096144, 11
+ };
+=20
++static const int tla2021_scale[] =3D {=09/* 12bit ADC, fixed gain */
++=092048, 11
++};
++
+ static const int ads1115_scale[] =3D {=09/* 16bit ADC */
+ =09256, 15,
+ =09512, 15,
+@@ -355,6 +360,11 @@ static const struct iio_chan_spec ads1115_channels[] =
+=3D {
+ =09IIO_CHAN_SOFT_TIMESTAMP(ADS1015_TIMESTAMP),
+ };
+=20
++static const struct iio_chan_spec tla2021_channels[] =3D {
++=09ADS1015_V_DIFF_CHAN(0, 1, ADS1015_AIN0_AIN1, 12, 4, NULL, 0),
++=09IIO_CHAN_SOFT_TIMESTAMP(ADS1015_TIMESTAMP),
++};
++
+ static const struct iio_chan_spec tla2024_channels[] =3D {
+ =09ADS1015_V_DIFF_CHAN(0, 1, ADS1015_AIN0_AIN1, 12, 4, NULL, 0),
+ =09ADS1015_V_DIFF_CHAN(0, 3, ADS1015_AIN0_AIN3, 12, 4, NULL, 0),
+@@ -456,6 +466,10 @@ static int ads1015_set_scale(struct ads1015_data *data=
+,
+ =09int fullscale =3D div_s64((scale * 1000000LL + uscale) <<
+ =09=09=09=09(chan->scan_type.realbits - 1), 1000000);
+=20
++=09/* No PGA: .scale[0] is the only full-scale range of the chip */
++=09if (data->chip->no_pga && fullscale !=3D data->chip->scale[0])
++=09=09return -EINVAL;
++
+ =09for (i =3D 0; i < ARRAY_SIZE(ads1015_fullscale_range); i++) {
+ =09=09if (ads1015_fullscale_range[i] =3D=3D fullscale) {
+ =09=09=09data->channel_data[chan->address].pga =3D i;
+@@ -883,7 +897,8 @@ static int ads1015_client_get_channels_config(struct i2=
 c_client *client)
- =09=09}
 =20
- =09=09channel =3D pval;
--=09=09if (channel >=3D ADS1015_CHANNELS) {
-+=09=09if (channel >=3D indio_dev->num_channels - 1) {
- =09=09=09dev_err(dev, "invalid channel index %d on %pfw\n",
- =09=09=09=09channel, node);
- =09=09=09continue;
-@@ -984,7 +984,7 @@ static int ads1015_probe(struct i2c_client *client)
- =09 * Set default lower and upper threshold to min and max value
- =09 * respectively.
- =09 */
--=09for (i =3D 0; i < ADS1015_CHANNELS; i++) {
-+=09for (i =3D 0; i < indio_dev->num_channels - 1; i++) {
- =09=09int realbits =3D indio_dev->channels[i].scan_type.realbits;
+ =09=09if (!fwnode_property_read_u32(node, "ti,gain", &pval)) {
+ =09=09=09pga =3D pval;
+-=09=09=09if (pga > 5) {
++=09=09=09if (pga > 5 ||
++=09=09=09    (data->chip->no_pga && pga !=3D ADS1015_DEFAULT_PGA)) {
+ =09=09=09=09dev_err(dev, "invalid gain on %pfw\n", node);
+ =09=09=09=09return -EINVAL;
+ =09=09=09}
+@@ -1125,6 +1140,18 @@ static const struct ads1015_chip_data ads1115_data =
+=3D {
+ =09.has_comparator=09=3D true,
+ };
 =20
- =09=09data->thresh_data[i].low_thresh =3D -1 << (realbits - 1);
-@@ -995,7 +995,7 @@ static int ads1015_probe(struct i2c_client *client)
- =09ads1015_get_channels_config(client);
-=20
- =09/* Channels without a label property fall back to the datasheet name */
--=09for (i =3D 0; i < ADS1015_CHANNELS; i++) {
-+=09for (i =3D 0; i < indio_dev->num_channels - 1; i++) {
- =09=09if (!data->channel_data[i].label)
- =09=09=09data->channel_data[i].label =3D
- =09=09=09=09indio_dev->channels[i].datasheet_name;
++static const struct ads1015_chip_data tla2021_data =3D {
++=09.channels=09=3D tla2021_channels,
++=09.num_channels=09=3D ARRAY_SIZE(tla2021_channels),
++=09.info=09=09=3D &tla2024_info,
++=09.data_rate=09=3D ads1015_data_rate,
++=09.data_rate_len=09=3D ARRAY_SIZE(ads1015_data_rate),
++=09.scale=09=09=3D tla2021_scale,
++=09.scale_len=09=3D ARRAY_SIZE(tla2021_scale),
++=09.has_comparator=09=3D false,
++=09.no_pga=09=09=3D true,
++};
++
+ static const struct ads1015_chip_data tla2024_data =3D {
+ =09.channels=09=3D tla2024_channels,
+ =09.num_channels=09=3D ARRAY_SIZE(tla2024_channels),
+@@ -1139,6 +1166,7 @@ static const struct ads1015_chip_data tla2024_data =
+=3D {
+ static const struct i2c_device_id ads1015_id[] =3D {
+ =09{ .name =3D "ads1015", .driver_data =3D (kernel_ulong_t)&ads1015_data }=
+,
+ =09{ .name =3D "ads1115", .driver_data =3D (kernel_ulong_t)&ads1115_data }=
+,
++=09{ .name =3D "tla2021", .driver_data =3D (kernel_ulong_t)&tla2021_data }=
+,
+ =09{ .name =3D "tla2024", .driver_data =3D (kernel_ulong_t)&tla2024_data }=
+,
+ =09{ }
+ };
+@@ -1147,6 +1175,7 @@ MODULE_DEVICE_TABLE(i2c, ads1015_id);
+ static const struct of_device_id ads1015_of_match[] =3D {
+ =09{ .compatible =3D "ti,ads1015", .data =3D &ads1015_data },
+ =09{ .compatible =3D "ti,ads1115", .data =3D &ads1115_data },
++=09{ .compatible =3D "ti,tla2021", .data =3D &tla2021_data },
+ =09{ .compatible =3D "ti,tla2024", .data =3D &tla2024_data },
+ =09{ }
+ };
 --=20
 2.47.3
 
