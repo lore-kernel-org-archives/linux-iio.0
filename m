@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796731530;
-	b=WhMAEVGu4Le382kZkhK37xS72TY0Xi/pEiCGFeA2LRr7mbqs/MaeWNdugUR6jLqFwgsA
-	 CppqVYz2mtAHpRHdA7xlBOiPu/JQdD9ksPB/VeJoTkXYokoiEplmMiMgNC+vPdvUG4Jo8
-	 G2jsawXq7aAo0IJNSpuy0ZZHp6PTX9ln95BhCp4nFVkoK/NY9Lz9L56SV78jirLaNVqBL
-	 UheEzwDlT888XxvW08XkipXEmCzw0MQVs8pu/tmIg1Esei+gpMoIyhMzqEFGHBt95y5SW
-	 Cfw9l89qm8wpd2b22kT7eLLNQTTSwfSqnCXWceemusQUZqTue+YVIJMok+TOet5cclw==
+	t=1796731531;
+	b=xac3z7XfKU3EmLFn5VFN3u1SpT+00paU/GAQ1agIm7nFfc7MtJt6pSCp1gmNn1jrq1Lf
+	 y/1JosZmYfSsepungH7yK16xF0NPUpGlIwTaDqjiO/VZGmfQYnMEPz2pHDKwMpbe7syGX
+	 qvhUm5swnt+2tsobBneDoViIOQ/Esa0Hd99Pz8IWw9sDFmKXwwYzQ6j6+3Y5/+b2K6WMz
+	 qCMsplR930QfxmecngGzdzY+b+lJdGyfgQ+JqkKp00e/wPdZyc+ZBpM+HMJ+tcdxQxgrH
+	 hrQpkKHSghNC99NOIQqHgLOi30sIt/Ra180PP/8ZudsWDPxr5+WwE3T2c077YYkstmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731531;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zztcXn05wIUkS3ZMZmgNy/x1mUVakpxeGhULnaIa73w=;
-	b=cC2jKkNnwc3UH66lL+XG+UrlhyWhSVStOztBPIDaVDEuF2QbJT+DrSwf/KlvZzzhgqgU
-	 yLGy0tx5+HGVruIy0xLXU9aez1+DByXOEoqAFMf4rofnd7s66fE6AwSrbeQmdUoc+BSh8
-	 Xrku8FZ8KzRCtKaSkwjlPW5ECEVNBTCiF7uXxpQeftMsCfVOLKYeQ+vwoCag3uGWncuHC
-	 aQ80nzFIjUzQAaiiUQ/KmBjI1MLhFrPAeo4tlvmhXHsp5r3JDxaMF2JH8WZqn/YeWv8Sz
-	 AuAApAp6Nf9IX9+kQQ6SnXeMSA56wtxXwdRZE8xGXMG9wNSOTmFvTDyMZLFKfp9UaLQ==
+	bh=QM7+cQgEAMMQilsxSexeILHpEnCrcFoWoOAZsA0LEWA=;
+	b=cWcwkwkQh9nDurb/9Mrey8z29auXeXJ3Ip7fNDpTrSzw1/evHp2/chZYa46tC4CrW14w
+	 um+EAgr56PipYJKvbuLUZp1G/Ml22gSVq7wMmknoaSv10Q/fB9qPI87uLjkSnOYFN5G9n
+	 QWgZu2SW1q6MWCM95BGI0kf0xyGN7aKkNpK54y+AelcsR8dStpkfKuO4Dl5xKq39zcuuD
+	 8JWu8jaxFu2CuELkBtp5KFGa2BdU3riF4XvVzkQ3R+prS53VIxoezXh25q8HVl33wLarW
+	 Jn74g5sZvoSPb5I5vLwR/PLt0Qa9l8c32QoTSxUbDnEdaeTrG9fIIADVfvRJNqv5G7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksspz3RJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaOrwGj3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6D0606A33B
-	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 12:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FBC606A32D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 12:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksspz3RJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaOrwGj3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796731529;
-	b=PnzipemgZ01f3Y5P3E8I1UO4vww0fH/qkheM2DT0et2WiwlNkGR1UL/fDa+vuvtzhSke
-	 LInDO6eNpT5zWyBfwKp+3bRFcVpjnq5/mhaSAdisd9pBc3aIuWzw+JgigZDOI+uW/enaB
-	 fDrlV9+xjMhdOLgFlKl0Ir6V4bx9/9tiR7UXCDSQbwC7VIvII7RrOuHy83MozCo79xxUg
-	 MEDuxQUhq6Y4CA/EMYEp23krpBt52ngCG3vhV+Me0tplJarYNxoYg3cyiVZy78px/NbWA
-	 Jpejbzzjh3F/F1IqJw1JIGbckKljHG2h1OOe5VEq4DmqlFET8jGtv77cWxIRHiq0NrQ==
+	t=1796731530;
+	b=wM+6EopQ5QX8K2GYJsMS5vFejl0lfyIL7h/eREFbRsGdQQJHB46Ss23ay6wpnqdARqqj
+	 KRkXuo5JGLssZtmBi2aHkSLLxqwzDw1SGMkKbBU1s7Vo2gbm5l5nIKsLHZbUd79a+TsP5
+	 QLfKiKn/IpTz+YAikIbmLDG+O7CBFymedCZlYTlsSAEEgkrkrcPAZxVWgXD+hhoggfmBG
+	 Unw5a3EeJKSUMz91nSxJluoiNMkx25o5oYzKBa89t7vuxxmxN+e05xDY0kL7Tz0/szW6l
+	 s2VQlTfZtq3IMrNl2/EIMgUj9n48q1WBUnoQ5bi2antHSQ2lSfWEV/raz/HzcbAUrbw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796731529;
+	c=relaxed/relaxed; t=1796731530;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zztcXn05wIUkS3ZMZmgNy/x1mUVakpxeGhULnaIa73w=;
-	b=Jv/rOxcJqI/LF/+kfWrFJ27Kr2qTedwhjdMGLboG67F3Hz2q2+mc5ijcKpbtwKESnrhu
-	 aLPwjRdd+Jo3Is+Tb6TG6tFQJzdjoQu08fVVu2z80/uaNXNQSXxB5GGpqRJBksmseeGjl
-	 xdhE59aKOipM5Br4yqjr6MHMcKdoXoNIzW8uhRNfAn2Smny4XmzeRQ5MMbAvUDKwsz/BG
-	 4T97ZcxS9AOaFO35It4AloWrdWQa/WBk0az4b31u9c142Xn2rRzEZKMOwXrRMoUC/vzlo
-	 9qgIipxX3y230yEcnHc3hroj6CgoyyRzLhnqg0LvscDce8snQmTI5ciW0g1VzgIPhhA==
+	bh=QM7+cQgEAMMQilsxSexeILHpEnCrcFoWoOAZsA0LEWA=;
+	b=wQdaJ+QLM8+1GF3JzZpdmFdIT25W3gQ5yxnZ7zfQhU3DScoSB4dmUK7SvAg36le7omv0
+	 tL7k+KT4pZ8+Prsmq1hH9X87MnmjuAaVHcIh60AjqsmTWH3M94nxxGiP8LKWqni/5jTlH
+	 CFyFVQaM+DtY2CV3NSF7fvW70VtikXalysYMtT1XGJQg5vPmGbFEulnZ/PGI2JVoKm7bV
+	 ZqUxXgawkrTNXw+X0dx9AtM7v5YuhsbbcXptO/+QKRCFbXAsc+bHzLbzhyjDplPaP9l8P
+	 D3PgfMda1ckZzKhzidCHJMvGoPE3WuZPlrabuUkyx+7kZcTxa3p/MHiImHDpkFq2DDw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1A2A51F00A11;
+	by smtp.kernel.org (Postfix) with ESMTPS id C68E01F00A17;
 	Tue,  8 Dec 2026 12:05:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731529;
-	bh=zztcXn05wIUkS3ZMZmgNy/x1mUVakpxeGhULnaIa73w=;
+	s=k20260515; t=1796731530;
+	bh=QM7+cQgEAMMQilsxSexeILHpEnCrcFoWoOAZsA0LEWA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ksspz3RJJGeeGjaCt5h2MAX62qumOElYLWIjJI/XtYwHfB+JkyIFekXy/ctTa7x/9
-	 7n2i68OA5QYblf4KXnWb+yZpvcUxowVVG0x7af7AB26kYT9hohdTGborB2IA6sVSKl
-	 MURvKIdc3m5rtnfwTq0MqKi2u2PF8n4kznIV4GxGhoxIi4y7bTDQOVHTP4fQT+fq71
-	 dU5pgL1P8XRuAfYapQeaksUdhKIjaVC8BVbWPZR6znfMEKVw9hdm2sbjD6i2HnEO7q
-	 KJYVJdpxxc6hKmIzjD8TF1D42vyvlMq/v/cVxNZf7JZeOJfq7qlyIiqVswySLbluqW
-	 IGAayIbFm9/Jw==
+	b=EaOrwGj3qhBh5YJVZo9Q+4NPQX9WAzK/EcMGuUO4rjqzb2BIu7v2Hm41+ZooI7m7I
+	 BZiD7ELNIxHdrFbBziVD0iny9I6vDdD1gKE8Au0jC88zoHhNKcdDetnTf7cPUNU9C7
+	 +PPSE+zK7JlwGmLbl8LtmpdxeQGc5QFWPFxmeD8QGUwiYgBO08LCPpI0AhY/x1iogH
+	 BUBlk302mgwqn0r8a00TjPz0YwqJJt3cuHrRsrNmw8DiRU+GCILuLHiTL16hiSXZbn
+	 LZ2ioPget6P6HtWeuYzSDpGINHowPlf6pR4AxEC+FOs2JeRMTXk0zDJH2kkSyHlx96
+	 h8EDBskaTX1YQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9148D5130F;
-	Tue,  8 Dec 2026 12:05:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4D36A5131F;
+	Tue,  8 Dec 2026 12:05:29 +0000 (UTC)
 From: Radu Sabau via B4 Relay <devnull+radu.sabau.analog.com@kernel.org>
-Date: Tue, 08 Dec 2026 14:05:19 +0200
-Subject: [PATCH v2 2/6] iio: imu: adis16475: Pass the device and timestamp
- to the sample helpers
+Date: Tue, 08 Dec 2026 14:05:23 +0200
+Subject: [PATCH v2 6/6] iio: imu: adis16607: Report loss of external sync
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-adis-fifo-v2-2-7641a629553d@analog.com>
+Message-Id: <20261208-adis-fifo-v2-6-7641a629553d@analog.com>
 References: <20261208-adis-fifo-v2-0-7641a629553d@analog.com>
 In-Reply-To: <20261208-adis-fifo-v2-0-7641a629553d@analog.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -95,11 +94,11 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Radu Sabau <radu.sabau@analog.com>
 Cc: linux-iio@vger.kernel.org, linux@analog.com
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796731526; l=3328;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796731526; l=1798;
  i=radu.sabau@analog.com; s=20261001; h=from:subject:message-id;
- bh=5BQh5nF/fg8PKi8MMyTgUuL98vgwuiTzBq54Q+UqpWE=;
- b=pRugal5AHOKELWk3uj1tu6+qXy5Wnz59y7sOaorTXCSs57HKSOcAqQBtPsrVoq1VLtKaElpnR
- sXm6Ui6lo6oDBZxzcbaUJbgp+VpmwN9Qnf4qZAXzmJfIt+aYNbbNNqa
+ bh=D/3JQHtEbEblBts1hroWUCOSYvXFIQIdEskdL+Ap2yw=;
+ b=PpEbZW+g1bgi+rwoaTpj+gzMcGMMprZppvXWrrk/wdPkBaLdxgEWUNEkoqinwQPWMMhcU1UFH
+ bNeabik3BL0ACGbGYp08cmacqi0Q7EgqRVkMl+NsyuVKvwU3+Mn74mf
 X-Developer-Key: i=radu.sabau@analog.com; a=ed25519;
  pk=XOZSO/Ut8qfYw7khL8lUF65Pgl+VLihISyS+Iy9jY8c=
 X-Endpoint-Received: by B4 Relay for radu.sabau@analog.com/20261001 with
@@ -110,95 +109,52 @@ Content-Transfer-Encoding: 7bit
 
 From: Radu Sabau <radu.sabau@analog.com>
 
-adis16475_push_single_sample() and adis16575_custom_burst_read() take the
-struct iio_poll_func only to get the IIO device and the timestamp from it.
-Pass those two instead, so the helpers don't depend on being called from a
-trigger handler.
-
-No functional change.
+Loss of the external clock or of the sync PLL lock raises DEV_NOK like any
+other DIAG_STAT flag, and the interrupt handler already reads DIAG_STAT.
+Warn about SYNC_LOST and DPLL_UNLOCKED there, rate limited, without
+stopping the capture, since a short loss of the clock can recover. An
+interrupt raised by one of these flags is handled even when the FIFO
+threshold is not met.
 
 Signed-off-by: Radu Sabau <radu.sabau@analog.com>
 ---
- drivers/iio/imu/adis16475.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/iio/imu/adis16607.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/imu/adis16475.c b/drivers/iio/imu/adis16475.c
-index 44520d9216a2..6922ffb48516 100644
---- a/drivers/iio/imu/adis16475.c
-+++ b/drivers/iio/imu/adis16475.c
-@@ -1561,9 +1561,8 @@ static void adis16475_burst32_check(struct adis16475 *st)
- 	}
- }
+diff --git a/drivers/iio/imu/adis16607.c b/drivers/iio/imu/adis16607.c
+index 4a7e063f8854..d259d2709fb1 100644
+--- a/drivers/iio/imu/adis16607.c
++++ b/drivers/iio/imu/adis16607.c
+@@ -84,6 +84,10 @@
+ #define ADIS16607_FIFO_THR_MET_MASK	BIT(0)
+ #define ADIS16607_FIFO_DATA_CMD		0xA9
  
--static int adis16475_push_single_sample(struct iio_poll_func *pf)
-+static int adis16475_push_single_sample(struct iio_dev *indio_dev, s64 timestamp)
- {
--	struct iio_dev *indio_dev = pf->indio_dev;
- 	struct adis16475 *st = iio_priv(indio_dev);
- 	struct adis *adis = &st->adis;
- 	int ret, bit, buff_offset = 0, i = 0;
-@@ -1652,7 +1651,7 @@ static int adis16475_push_single_sample(struct iio_poll_func *pf)
- 	}
- 
- 	/* There might not be a timestamp option for some devices. */
--	iio_push_to_buffers_with_timestamp(indio_dev, st->data, pf->timestamp);
-+	iio_push_to_buffers_with_timestamp(indio_dev, st->data, timestamp);
- 
- 	return 0;
- }
-@@ -1663,7 +1662,7 @@ static irqreturn_t adis16475_trigger_handler(int irq, void *p)
- 	struct iio_dev *indio_dev = pf->indio_dev;
- 	struct adis16475 *st = iio_priv(indio_dev);
- 
--	adis16475_push_single_sample(pf);
-+	adis16475_push_single_sample(indio_dev, pf->timestamp);
- 	/*
- 	 * We only check the burst mode at the end of the current capture since
- 	 * it takes a full data ready cycle for the device to update the burst
-@@ -1694,9 +1693,9 @@ static void adis16575_update_msg_for_burst(struct adis *adis, u8 burst_req)
- 	tx[0] = ADIS_READ_REG(burst_req);
- }
- 
--static int adis16575_custom_burst_read(struct iio_poll_func *pf, u8 burst_req)
-+static int adis16575_custom_burst_read(struct iio_dev *indio_dev, u8 burst_req,
-+				       s64 timestamp)
- {
--	struct iio_dev *indio_dev = pf->indio_dev;
- 	struct adis16475 *st = iio_priv(indio_dev);
- 	struct adis *adis = &st->adis;
- 
-@@ -1705,7 +1704,7 @@ static int adis16575_custom_burst_read(struct iio_poll_func *pf, u8 burst_req)
- 	if (burst_req)
- 		return spi_sync(adis->spi, &adis->msg);
- 
--	return adis16475_push_single_sample(pf);
-+	return adis16475_push_single_sample(indio_dev, timestamp);
- }
- 
- /*
-@@ -1748,18 +1747,19 @@ static irqreturn_t adis16475_trigger_handler_with_fifo(int irq, void *p)
- 	 * First burst request - FIFO pop: popped data will be returned in the
- 	 * next burst request.
- 	 */
--	ret = adis16575_custom_burst_read(pf, adis->data->burst_reg_cmd);
-+	ret = adis16575_custom_burst_read(indio_dev, adis->data->burst_reg_cmd,
-+					  pf->timestamp);
++/* DIAG_STAT sync flags */
++#define ADIS16607_DIAG_DPLL_UNLOCKED	BIT(1)
++#define ADIS16607_DIAG_SYNC_LOST	BIT(2)
++
+ /* FIFO limits */
+ #define ADIS16607_MAX_FIFO_WM		38
+ #define ADIS16607_FIFO_WORDS_PER_SAMPLE	26
+@@ -397,8 +401,17 @@ static irqreturn_t adis16607_irq_thread(int irq, void *p)
  	if (ret)
- 		goto unlock;
+ 		return IRQ_HANDLED;
  
- 	for (i = 0; i < fifo_cnt - 1; i++) {
--		ret = adis16475_push_single_sample(pf);
-+		ret = adis16475_push_single_sample(indio_dev, pf->timestamp);
- 		if (ret)
- 			goto unlock;
- 	}
++	/* Only warn: a short loss of the clock should not stop the capture */
++	if (diag_stat & ADIS16607_DIAG_SYNC_LOST)
++		dev_warn_ratelimited(&st->adis.spi->dev, "external sync lost\n");
++
++	if (diag_stat & ADIS16607_DIAG_DPLL_UNLOCKED)
++		dev_warn_ratelimited(&st->adis.spi->dev, "sync PLL unlocked\n");
++
+ 	if (!(diag_stat & ADIS16607_FIFO_THR_MET_MASK))
+-		return IRQ_NONE;
++		return diag_stat & (ADIS16607_DIAG_SYNC_LOST |
++				    ADIS16607_DIAG_DPLL_UNLOCKED) ?
++		       IRQ_HANDLED : IRQ_NONE;
  
- 	/* FIFO read without popping */
--	ret = adis16575_custom_burst_read(pf, 0);
-+	ret = adis16575_custom_burst_read(indio_dev, 0, pf->timestamp);
- 
- unlock:
- 	/*
+ 	ret = __adis_read_reg_16(&st->adis, ADIS16607_REG_FIFO_WORD_CNT, &word_cnt);
+ 	if (ret)
 
 -- 
 2.43.0
