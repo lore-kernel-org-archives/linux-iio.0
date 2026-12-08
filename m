@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730965;
-	b=rP6/Xs/JXtKygGRqQg08c6Sck2vgobqybjBWwtUlm1sjjxxCjymIaFaHFxHJ33ua2be+
-	 oLEilL/fOo9ezny0WAJw3ALVDax8iUdzjiMLW4v5tEu5c4wS+NxoI58G/DQS83chnFT5+
-	 38qF+sZI95MOt0pQaYPY9TW9e3DUuhbfLm7Izbj5CE99u5megUTCanXFOSNKZaueue0+U
-	 JOO868r58Gb8zdqx9Exw9WaDAQ/7M30FPruZbqgnvrzyraCCeiFMjaWYHiHs5YUgqF7cA
-	 9LEG5dXFNmjUMKK37c7JntLz9ePwMTpLMnglGVsFHOOgmDnws/vNFs9guQnZk+hgtAQ==
+	t=1796731127;
+	b=U0Jj0v3XPkstZC+ZRVoviyDjLo/sJUBbqyR20F7CsJioF516O1xWrzrQO4Jp1EwptGZe
+	 cAz+AuvlL3FVQv+ifN0m5e1eSSKBhx+k9+EZyITLCgJ7LhxhHzFq58VPl0aHoVpug9q0Q
+	 /hZBzEI4fUthvA+KYYAEiLOSIe6J1esp8+YbDCAxF6XFcWg2+FOyG4OFU42MvyPlnmUCK
+	 u2lIfX5wyvgTYx/89rjWvXowyMIyHMQuKmqaJajYNkueBnb1Fe0okF8cM0J6e3JLXm/nf
+	 eW5Elox0wrdmxJH6/f1q9P3a+INrYhEU8CW65hdI2CmNyPL23YZY02fAzockI9LtuYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-	b=FQct8EtqK3TrvJIr4EZWma06CsLSNCH9hQUwoipaiGUB72GWm/76C2atXrgeLnKDGD8A
-	 5CdIT1ZaQr9lN+5vXytuDFJBLujOzHpt6sCjtBmGDd9UdOMnkeXf5GKZpH9sUs7t9mfcm
-	 8u6pfRhL3hWAKYxgQV1kJN6czml5Lv+Kdnb4cEhhcReXDE+ckaG1RLsbXv2q6GXuBcdDn
-	 mWkvR7wM63n3klIL0+GABgmyO0KN9rAywMygNwhytcpwMrAFuOBq10lhnGQLEtlAa1MdV
-	 quTIUNZNtfnwKfCMQYM0a7k55oBwqGdo2fmdGozg57CPM//smTLhXngEUQsmg3UV4vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731127;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=t+wqjs+/yYywuDh5+V83ey3Z8dBDJG4VGmNJjk2qQMU=;
+	b=1WK6LoKjBC5nifzOCOR8bmw+9Rl2aq0TN8W+Pz1NfE6bosK7LlU9UqEHxPF3fkjHyT2s
+	 +8jkwCYyjEakoQDoleqIkG5nG/m1SIWnvCz1AMfe6443+eYR5GGk317/9Q+OwiGQzBeXf
+	 VI9CF3bshSXZhpqAS7Y2cfiXKYf6d3WucMzixPGGUbK5joLexh7TM6WEM+bZaCK9xDl5w
+	 Jjx76L3dN8MIBv5wPe9b/R6DMwOlmy/bKOKgWIoX7igWsK/s/fieFuHj9RDdqM4xFsNG1
+	 qQmp2qg5PiBj9moAFml2gQM4OaIe8xZGF7etA1FUKrwZp2gVxbECBYIQwnVCiXCwssQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nfx4vqi7;
-	arc=none smtp.remote-ip=209.85.167.70
-Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com [209.85.167.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OSJPL+C/";
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BEFB606A68D
-	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 11:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BEFB606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74317606A31D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 11:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74317606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nfx4vqi7
-Received: by mail-lf1-f70.google.com with SMTP id 2adb3069b0e04-5c39d76f884so1059095e87.2
-        for <linux-iio@vger.kernel.org>; Tue, 08 Dec 2026 03:56:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OSJPL+C/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796730964; x=1797335764; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=Nfx4vqi7+SnYIo8yan07LFNsZ9JtQQOs213TiDiZfQZytMhA5YfPdnWXN2CS+r13d5
-         jqasOqOkhUEJdF++0vhEBkgkXuyMKBAHOD7tgfb8IKck8UpX4/G3hLdmXRhbTP2G56o4
-         7XT3xWflTH7nhNuE0SOLPknlptPv2ND7GLiypcaqO1mfl3u30Ubfrr7XzTBTWG1kVPwC
-         yTUOhR7ODpuY/Dwe7Tk0NCaAt/hNZEbNZSymmNl1PLK53HT+AazB/df+WSXg66ZGdlB9
-         wtSIzlT0HxYorVrPn6D54Oo0t6iEVJx4305qSfyQOVKveyyEjwRacCaFyszLZguEqavt
-         gZCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730964; x=1797335764;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=QSjXGKz0Ijtfy0ZE3gpAIEYfjkZ+nS1PpvXR/BCpRnmC2NBsw2T9N7jIO78EhG15ji
-         I/gYfweeBbuCjXjQFOycEZNlobJXGdOvoAR3GXUfklaLnIBB4DKbhzSlGhGH0sKHtBIv
-         IAVbtfyRxIubrwuVDTh7yIFmTZrYHbkJGuUOx/DwCjYHi4ohB8pQ86AGexGU87lY2RBT
-         BjnKET5esbprm88lYX4pFOyC+22dBpk16daEBGVG8KMpiSmzflYD6vkJscfe7Cy2jCMU
-         mtKf6i2UQ6fLGBQ+hI+D3l665Wi3WSWMK2v3mNs4+4BC6/ubiAYu4IcDIWZr7FLsEmqG
-         O2xQ==
-X-Forwarded-Encrypted: i=1; AL+hErEw/MpPKHKwkiK7q85nP4ge7cDlovogyU4x+Cc/ePhpNfodPZIFc9DCSm1hTyTw3QU4JdO+EM1i+7c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj8KmFpVRzy/ijH7s8aAD2w8oACRLLn9c5ZiTbE1NrkssS1wPB
-	LlZmGX1CirDWm1vp9pk7ysgJZrGTZ5qkH8gsxwmM5CHpk3JOZEhr5qUSYNeqtEyYsz/BMLoOULL
-	LeveWyrIt1Q==
-X-Received: from ljgk7.prod.google.com ([2002:a2e:9207:0:b0:3b0:38fa:6bb2])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:1112:b0:5c1:57b9:90cf
- with SMTP id 2adb3069b0e04-5c385f40d3dmr3289387e87.3.1796730963408; Tue, 08
- Dec 2026 03:56:03 -0800 (PST)
-Date: Tue,  8 Dec 2026 11:55:56 +0000
-In-Reply-To: <20261208115556.3427527-1-dbalint@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796731127; x=1828267127;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=t+wqjs+/yYywuDh5+V83ey3Z8dBDJG4VGmNJjk2qQMU=;
+  b=OSJPL+C/qjUnIgB2fwvV5zvszbPBnPwHq1ZtE1b82bx8FoqKRb2+Z5zp
+   MeaoaB0sMnQHCtyYjlLOICrNtiHCG2yCIjs2x6s7i50KX/KgyUizA4BzZ
+   +yVuilRn1uYNb26PP3YUrWGbCFvqd8aA0m0Sp30Lf7+zH88ENtCY5koVI
+   QTrzen0i+fatxhsAd84AIwwqrC8Epek35sSoiesKHxKeISClHCXmYAJgP
+   20uSDMYvE/8TOcCibom08hh0Lyo1i5CNhKXi9zotPnocubvg2bMiPYQFT
+   AhxqnNYstif7DzsNm11T1RdcCTbz/DPkLbVRmClsdVYNSOevR8FAfOfaH
+   w==;
+X-CSE-ConnectionGUID: Z48dTrtdS4mEG3MCGPe30A==
+X-CSE-MsgGUID: MmqBWA6MR4y0rmwy2E57UA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5572294"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5572294"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:58:46 -0800
+X-CSE-ConnectionGUID: di1s3vXrQdSfmd6GzqCPVA==
+X-CSE-MsgGUID: hOr1R9fQRTqg7Mxq9ElOfw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15209048"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:58:44 -0800
+Date: Tue, 8 Dec 2026 13:58:41 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: He Xin <hexin@hexin.host>
+Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: accel: stk8ba50: support mount matrix
+Message-ID: <axfw8aEkSHGck-cH@ashevche-desk.local>
+References: <20261208-stk8ba50-mm-v1-1-ef47302f3c0c@hexin.host>
+ <axfCttxe1PJyTLWr@ashevche-desk.local>
+ <73A15351245A6DD8+281f9ae5-d2bd-4b64-a237-8f54cdfe4edd@hexin.host>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,55 +82,31 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208115556.3427527-1-dbalint@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208115556.3427527-3-dbalint@google.com>
-Subject: [PATCH v4 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-From: Daniel Balint <dbalint@google.com>
-To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, 
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Daniel Balint <dbalint@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <73A15351245A6DD8+281f9ae5-d2bd-4b64-a237-8f54cdfe4edd@hexin.host>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-EC_FEATURE_PWRMON.
+On Tue, Dec 08, 2026 at 06:22:57PM +0800, He Xin wrote:
+> On Tue, Dec 08, 2026 at 10:41:26AM +0200, Andy Shevchenko wrote:
+> > These two paragraphs may go to the comment block after '---' line below.
+> 
+> They are in the message because Jonathan asked for a description of why
+> this one is unusual, and that description is only of use if it stays in the
+> log. 
 
-Signed-off-by: Daniel Balint <dbalint@google.com>
----
- drivers/mfd/cros_ec_dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Right, but the log of the mailing list is kept archived as well.
+Not sure if Jonathan really wanted this to be in the Git history as well.
 
-diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 529a23b804f7..9cf85636b7f9 100644
---- a/drivers/mfd/cros_ec_dev.c
-+++ b/drivers/mfd/cros_ec_dev.c
-@@ -115,6 +115,10 @@ static const struct mfd_cell cros_ec_charge_control_cells[] = {
- 	{ .name = "cros-charge-control", },
- };
- 
-+static const struct mfd_cell cros_ec_pwrmon_cells[] = {
-+	{ .name = "cros-ec-pwrmon", },
-+};
-+
- static const struct cros_feature_to_cells cros_subdevices[] = {
- 	{
- 		.id		= EC_FEATURE_CEC,
-@@ -151,6 +155,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
- 		.mfd_cells	= cros_ec_charge_control_cells,
- 		.num_cells	= ARRAY_SIZE(cros_ec_charge_control_cells),
- 	},
-+	{
-+		.id		= EC_FEATURE_PWRMON,
-+		.mfd_cells	= cros_ec_pwrmon_cells,
-+		.num_cells	= ARRAY_SIZE(cros_ec_pwrmon_cells),
-+	},
- };
- 
- static const struct mfd_cell cros_ec_platform_cells[] = {
+> I can move the second one below the cut if you and he both prefer
+> that, and if a new version is needed anyway I will fold in the `dev`
+> variable at the same time so that line fits in 80 columns.
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+With Best Regards,
+Andy Shevchenko
+
 
