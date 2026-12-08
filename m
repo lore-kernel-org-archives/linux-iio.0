@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753122;
-	b=RFZFu4mRKmB21qw61flpjJeZtbZ1pZUPks53SMdQgmu7ROYnyLU00DNUKPY4+lDP5iKi
-	 BH2ifoVS1ui5SDwIflkCuQfSZ6sqpZhS4jdM/jEuQ50/+hW/rEEv+OTcZRxTzBqsPLTlY
-	 wwkabrdn2ICHVkd6O+Pbzi1FdMqJ1KC75I4F0cSpO/uQgT0YBaLMh+09tbaZNKuYqTdnh
-	 ZLXmO3E6LSH8Vj/hYxRxEShVxrzEJph41ooHhtP4Y70sjzN0GLmWQKPPkrdXXjgpb5QNG
-	 AJ2w7DairlQYmhoSMPLrX1xEwWH7DJhZAeVNC5SePaqwqdWudlhmLuDibTvS7E56eBA==
+	t=1796753300;
+	b=Dyazu7+Zbb69ffVcfEiCQhz+GizbsoIbjEgnOj0ONxZhjq6PBFM9Ap5i/fqF71+p2qi4
+	 qH4ErBgfveWZjsPovuOL7ABHylfdHhhDekL6ryOcv7nW3VAYaQL2w9Bayvl6OaVMTTNXt
+	 xgI7/VPFWdPo+1QZCs4zq9UiOWiscmlnGAJy7JXzyfp8kLcsRxCcJrSOO5Mw6muu0rDJA
+	 RL7pBnzNRfrUnmwzCkrypdWQZSC2mbUUBuZKcjMzmzrEsutawsT7npQUNlFHjpRF3Gm+h
+	 u9dyfnqCRwTrq1WeJjAQh3EWB8OHpz8W/F0GQKtqmMWfFLlkWrpecyxtmbJE9tLEWUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753300;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1a2o8rFw9SqQ8guLbDvskRx3LlLQuQhr7sZkDndhvdE=;
-	b=oXfgopDDNxm6dd53gmG4hR6u0ZSCKANWmFeXIqekdMGLCqAFryvhBIuyFI0Q/xWFEKV6
-	 x+md485B04+t2vbAXq9/R9I1R45u+a1yKvFyFtXBNCeA2eKqnJ8ug0UXHuOzp0YcMWs50
-	 1O0mL8k0Uw3YWSX6gbr9O0TeqniH5JpgDO/FJB2S7jjW2k4YiErgcTUukyQP5Z4sWcjgK
-	 3PZP/31b8ooFl/GCexsuJQSYgRCe/hCXe/FJQRsVk1nEV8zxGYYbHfiXlzs/njZDsE84A
-	 KlltqE81Xwi2732R8RdAQiva/g4OnKfygPfYENfD/tnP1tItvizfm+IiUjeIgqlAnoQ==
+	bh=CBQw+mv3zi6VnlMWRX5GK+FjCszTfTao8nijtKfY0Ms=;
+	b=PgCv1ajJecoSqA/gJpPL7cOzr3DH/3rONv4YvioxZsEODD8kqSN6M5iFQJKrvhkecuaw
+	 6SQ678ziwldBvfjse1vfBP5Q5M3pKTt8VZZhI6KFtbyaQMxkSnXdss9zdG2I2qvHwxp9s
+	 8iEBKblyorrQZaSsnluB0rez9fIISOMecr4HDfxIM0RN0cSS2EdYpbwtaW7lV2IZeNQ1R
+	 3cwkDTtWxdxNRIWmONIpUiAgLOQAZNph12E4RtBX9j6yC3Rasz96gyUqrJmh7J3SDmsTn
+	 sB6dTgKQcRbHKfgmNiHgu8+UpT5zIs0q9Gbj/mJtgIAiiak9WBYBObQH4WJkQISVbLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkW1zGZa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8o8P6tM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970C8606A31D;
-	Tue,  8 Dec 2026 18:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6D8606A31D;
+	Tue,  8 Dec 2026 18:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkW1zGZa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC97B1F0092B;
-	Tue,  8 Dec 2026 18:05:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8o8P6tM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5051F0092B;
+	Tue,  8 Dec 2026 18:08:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753122;
-	bh=1a2o8rFw9SqQ8guLbDvskRx3LlLQuQhr7sZkDndhvdE=;
+	s=k20260515; t=1796753300;
+	bh=CBQw+mv3zi6VnlMWRX5GK+FjCszTfTao8nijtKfY0Ms=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dkW1zGZafiVU2a1LQksEJVyKVF9fHzD6KTuHvc4SRLW/UfYZLiIZ7j52uLYM3Pxlh
-	 CN2l/0YPKBPU8OIACk/ECSkOnAS9JdJY02z+9wfKrXf+8BgPvGZGMKBmRGmIGOdmpS
-	 kE4vAPlPIB9ErEvfYuQfSzD18MENUmgBEP3YBQdYjN4yzXKmnbrY9WZMXBqHGQNbdL
-	 bgs6E0/RK0w2JwCrmnyjdsEzKBUpPg9YexmTbLhCFE3hPja0NGTYCPZmDmHn5YW3sG
-	 Uc13amQu9d8JJIJcNNv+u4KGMSurkKG6yDl0m4JF8idoUdQnJChZX+O+o3BUC4S7eI
-	 Hxh5tUlLjiS5g==
-Date: Tue, 8 Dec 2026 18:05:20 +0000
+	b=K8o8P6tMdsGMdcldof5x8rKi6K1tbwGhaLCkw1ZSsfoiGfMNzb5RJqOx+xsHxz9Ub
+	 4wp0zwnrXxK3rc78WBbYUv1lZOoB6ddRB0TQpyNa5LO3faK7CC+EYelBTgmtORf9sH
+	 23HjRzosoAMAeDvp3/cWxzIJ4UN280f6zvuf81J/dpz77NuuYhYnYtxiYt7P+V6Dm3
+	 zgGiv6kfGZYyeIHJSDu/Pvn3DVN3gx6GAs9vgN1jFY626ExjmzjbXXXRWhP92F6xfc
+	 xaiR7vu9SjE3+OKYV0C7V6lrFMYF9tiu5RLY6EUL/p4NiA7lBiR0pZlScDzLAp0fgF
+	 +AaK02V3gXn3w==
+Date: Tue, 8 Dec 2026 18:08:16 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>, John Erasmus Mari Geronimo
- <johnerasmusmari.geronimo@analog.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, "Matthew Wilcox (Oracle)"
- <willy@infradead.org>, Mark Brown <broonie@kernel.org>,
- linux-iio@vger.kernel.org, linux-next@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: temperature: max30210: include linux/interrupt.h
-Message-ID: <20261208180520.1c32ea80@jic23-hlaptop>
-In-Reply-To: <4311f58d-9479-490e-a484-defc407995eb@kernel.org>
-References: <20261208141042.2466839-1-sashal@kernel.org>
-	<4311f58d-9479-490e-a484-defc407995eb@kernel.org>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andriy.shevchenko@intel.com>, David Lechner
+ <dlechner@baylibre.com>, linux-arm-msm@vger.kernel.org,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] iio: adc: qcom-spmi-adc5-gen3: Reject empty reg
+ property in probe
+Message-ID: <20261208180816.42e98b08@jic23-hlaptop>
+In-Reply-To: <2f8d8810-5bbd-4f88-8619-340877a10f41@oss.qualcomm.com>
+References: <cover.1796242847.git.lee@kernel.org>
+	<d9bad47b19f3a0401f3a9c460b385321b711686a.1796242847.git.lee@kernel.org>
+	<2f8d8810-5bbd-4f88-8619-340877a10f41@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,33 +68,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 8 Dec 2026 15:26:42 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+On Tue, 8 Dec 2026 14:26:58 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-> On 08-Dec-26 15:10, Sasha Levin wrote:
-> > The driver uses irqreturn_t, synchronize_irq() and
-> > devm_request_threaded_irq() but does not include <linux/interrupt.h>.
-> > It gets the header indirectly, through <linux/regulator/consumer.h>,
-> > <linux/suspend.h> and <linux/swap.h>.
+> On 12/3/2026 1:51 AM, Lee Jones wrote:
+> > If a firmware node supplies an empty reg property,
+> > device_property_count_u32() returns 0, which passes the negative error
+> > check in adc5_gen3_probe() and leaves num_sdams set to 0.  Subsequent
+> > zero-length allocations return ZERO_SIZE_PTR, which is then dereferenced
+> > when requesting the VADC SDAM interrupt, and num_sdams * 8 - 1 wraps in
+> > unsigned comparisons when counting TM channels.
 > > 
-> > The pagemap-headers tree in linux-next removes the swap.h include from
-> > <linux/suspend.h> ("headers: Remove swap.h from suspend.h"). With the
-> > two trees merged, an x86_64 allmodconfig build fails:
-> > 
-> >   drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
-> >   drivers/iio/temperature/max30210.c:241:24: error: 'IRQ_NONE' undeclared (first use in this function)
-> >   drivers/iio/temperature/max30210.c:825:23: error: implicit declaration of function 'devm_request_threaded_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
-> > 
-> > Include <linux/interrupt.h> directly.
-> > 
-> > Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
-> > Signed-off-by: Sasha Levin <sashal@kernel.org>
-> > ---  
+> > Return -ENOENT when device_property_count_u32() reports zero elements.
+> >   
 > 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> Reviewed-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Applied 1 and 2 to the togreg branch of iio.git given we are late in the cycle.
+That should mean these go upstream in the coming merge window.
+
+> 
+> > Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
+> > Closes: https://sashiko.dev/#/bug/linux-d8ad5868-82f5-4c97-bc67-84ceebb10a1a
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> > 
+> >    
 > 
 
-Ah.  Whilst Sasha's patch was first, I saw Mark's version first and already
-picked that up!  Thanks though for quick fix for this.
-
-Jonathan
