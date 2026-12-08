@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690407;
-	b=AQhIU4DqId4FOLUwvSneIUCVkqIJskmhvv2G9Zyb2P90xLYQDtDTgR+eEQoPP3emw7Zv
-	 VOHL0eW0ET8ZklhUAvAMF0r6VabZBD9QTbzkpLXT4dbZdIPxiya4RDJpxZSZQw4pyr7s/
-	 fAMtGZdUWmVeuzaqg97ErnlLf3iqz2ArBtdyEA6leRobI1JU0o/i0zq+r7R/qmTvR6HhW
-	 fPuxNyiR4dIep/MEoulTUFi1/PUFfydJKUo2pfRTf5NsDsB9iKhlPjcI8Y8B5GUfC7h+g
-	 84s3wubRwROVXEjamy0JGQvtezD31GHYU7XcwweHzHMi2Q0op2OyUiB+OZJ3htaqAYQ==
+	t=1796691438;
+	b=NDZd4bV8mvIQL3fWMMYS0bMxx4/USy9V5YyJmOADJVeHQxFlgq8eqhja/jSkVZN+A1LX
+	 YuoYehIGdAXpIJDtcFHQkCogh0+kiuUmCAmqdtBWUzjYKYt1IVRGQQ6ZKP+NKOt9Y+Hl8
+	 Elx7T0mLcUTxlugWurmi9sogr+598nRk4FKyuuPaHc5CFbmV7gaPXwr+Mbq1G+7/EuhzP
+	 nflfY4TZgzebapDHGV1/Ak9iSh9+fI/BkoOuqLeJScAOEj/bTdsZfeXEiMRvp+zz4nX2j
+	 xYqYJAYNtuEckuaTdX8tciImGGFId+eqpunebG0BvFhrxQEjMEi6VFfLmRGk46vdFuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691438;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AZwzVtbZ5snF9oiJJcTLUuaiBTmlOxu8yuGunJ5GlEY=;
-	b=JuSOOzh4sgqOHbQBevRm2YXnbqTt+EZ6vU638j8U93A1mS+DEktKS7smRjjZMYROe02V
-	 ljCIS0k6ojpEFWidD0RihbUIdmXm0J8rTlblV+9DYxKUxyTFthiUFGRFUn8nKRI5qz73Y
-	 xf4C3F2TqNnV3nrG9suxtE1sjfJBKa7FOnXrtPNePPXLpLU7fyDHjsrj4MZ7CkP9yrGNq
-	 1nVVJhoioOI8gVtzz8mpNUMJHio1B2zqr5lc7bws03lgzbev3bB+4SphNAk8J9HISohs1
-	 OaKU0Cd6M0cSatvXZvSr0ocZxf97y6djYHhdGoTziXDzs6oxKohX/oWyWOu3XK0V/rg==
+	bh=vklIRX3YiJSunv1Ms/0KZWa8grC9HghOgp0qQ0Bs8dE=;
+	b=ZpmXfukrKjVUiel1psrmZRxRsyiW1BPcFY/vSgIRlwU4PxMcXF3AL6+rpQad2fc4nQeL
+	 gMxC2Ek5N6hBS8ziBhMb2ZP3ihi1zHRCcH51BrTT2X6KRK04pC+GZUV37QbfMmYW2y2m1
+	 Ig5VUDrd8Feyb6aAREjqWc0w57Ph+JnTv4Tz4h0CRHMk2Kkaaf9+m5Mf97cAlweAUJ63h
+	 2+5oK0zENSG07mz1oWPd6kIKL4HfZWpPde5c2lzI4G8QAnCqU1xfUXmNozG/5r9epPYyu
+	 qCNnWKpBx9H3FcEEqU5OSghBL1ICOJCbapWoJfGSqQNhnRqHvHgMv/hTecvNFqGEa0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF2g4waV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4Zf4Xb4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD1A606A32F;
-	Tue,  8 Dec 2026 00:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17948606A31D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 00:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF2g4waV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063E01F0092B;
-	Tue,  8 Dec 2026 00:40:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4Zf4Xb4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34BF1F00936;
+	Tue,  8 Dec 2026 00:57:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690406;
-	bh=AZwzVtbZ5snF9oiJJcTLUuaiBTmlOxu8yuGunJ5GlEY=;
+	s=k20260515; t=1796691437;
+	bh=vklIRX3YiJSunv1Ms/0KZWa8grC9HghOgp0qQ0Bs8dE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GF2g4waV0VIRQ52DaqrKqmN6gsNkTqGE3R4BOdFfekPkmmpLMfNZHX7MU6tg14gHL
-	 ZLAHltmMbFi/E1UJ727ay1SxRZYwA0F+HVokdqbq5nDf2fTFi6Zim58K4GNEgKfkOA
-	 RUDiAlbHTggqM67lCBx8GZJwe9iAa3x9OXRFlrClho3veo8GSVyriSXGjyzfbJsQVb
-	 nNSWfZJmVuB5qM9FTIQELMzLbZH+RwCOIK6AusO1R9lJ26kbU0dDm2qSiyrtcoa/CI
-	 m1HkqC6+v+Q+5thUB8KM/2ugtAtMtS44fQe5Cr3JJGQ09dbmz9OPSW0WUSc69jFJfK
-	 Fw9+eP3PbwzcA==
-Date: Tue, 8 Dec 2026 00:40:03 +0000
+	b=C4Zf4Xb4VEU9j+EwiMkTO78M7Ib0Srsawm/vsQYrjhv7i62ZsZ++q5ajW238awSXm
+	 l2LSp8kv5WLq61Ri1k+IqWGZPFVH9sSSYAQL2sFMWXSaCoF06quj4e/kCMw/l9OH+S
+	 kUtYC48+XZcInDV4hjvzpfY+YDqFURbuK3/ERhtPDqiyf0E1nPNhvSqgSqFMgx+ZsW
+	 ByElcwrOXSfgOyGiMHLzj5g966NXIDgWe/cbkZaRQx3ExdEmCdpuFwK0uYtT+sANFq
+	 ylQc0httvAZtE7YYQNVUbiImfbprGsxtHdI7M1fHey0VKdrIKkHUFm9iLyvYyiL6jN
+	 guP9NbzMyx1NQ==
+Date: Tue, 8 Dec 2026 00:57:12 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Eric Westphal <bonanzaeric@gmail.com>
-Cc: Joshua Crofts <crofts@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: pressure: bmp280: fix bmp580 buffer channel
- order
-Message-ID: <20261208004003.56f1af6b@jic23-hlaptop>
-In-Reply-To: <CAJP9nBd0MYQC3KO9v9_rn7aq0sxcu1sm_ziXw5dG+4u0TTxU1g@mail.gmail.com>
-References: <20261206-bmp580-buffer-order-v2-1-3c1bd8b59845@gmail.com>
-	<2c067107-75fc-494d-9fac-7cb65befb5cf@kernel.org>
-	<CAJP9nBd0MYQC3KO9v9_rn7aq0sxcu1sm_ziXw5dG+4u0TTxU1g@mail.gmail.com>
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, William Breathitt Gray <wbg@kernel.org>
+Subject: Re: [PATCH] iio: MAINTAINERS: Drop redundant iio list from drivers
+Message-ID: <20261208005712.666df8f1@jic23-hlaptop>
+In-Reply-To: <20261207024606.472344-2-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261207024606.472344-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,62 +63,1282 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 7 Dec 2026 06:27:01 -0600
-Eric Westphal <bonanzaeric@gmail.com> wrote:
+On Mon,  7 Dec 2026 03:46:06 +0100
+Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com> wrote:
 
-> Thanks, Joshua. The suggestion to use b4 was very helpful.
+> Individual driver maintainer entries (not subsystem) do not need to
+> repeat the generic subsystem mailing lists in "L:", because
+> get_maintainers.pl will get them from the subsystem entry. They only
+> need to mention additional lists, e.g. SoC-specific ones, or list the
+> IIO if it includes any file pattern not matched by IIO subsystem entry,
+> like driver-specific Documentation/ABI/ files.
+
+I think the gap here is
+
+Documentation/ABI/testings/debugfs-iio*
+
+The other entries in the main IIO file should get all the other ABI files.
+
+With that in mind, how about this diff as a tweak?
+Some of these are new this cycle :(
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2da0a2fd965b..7f4061723a4a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1712,7 +1712,6 @@ F:        drivers/iio/amplifiers/ad8366.c
+ ANALOG DEVICES INC AD9467 DRIVER
+ M:     Michael Hennerich <Michael.Hennerich@analog.com>
+ M:     Nuno Sa <nuno.sa@analog.com>
+-L:     linux-iio@vger.kernel.org
+ S:     Supported
+ W:     https://ez.analog.com/linux-software-drivers
+ F:     Documentation/ABI/testing/debugfs-iio-ad9467
+@@ -1736,7 +1735,6 @@ F:        drivers/iio/dac/ad9739a.c
+=20
+ ANALOG DEVICES INC AD9910 DRIVER
+ M:     Rodrigo Alencar <rodrigo.alencar@analog.com>
+-L:     linux-iio@vger.kernel.org
+ S:     Supported
+ W:     https://ez.analog.com/linux-software-drivers
+ F:     Documentation/ABI/testing/debugfs-iio-ad9910
+@@ -1757,7 +1755,6 @@ F:        drivers/iio/dac/max22007.c
+=20
+ ANALOG DEVICES INC MAX30210 DRIVER
+ M:     John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+-L:     linux-iio@vger.kernel.org
+ S:     Supported
+ W:     https://ez.analog.com/linux-software-drivers
+ F:     Documentation/devicetree/bindings/iio/temperature/adi,max30210.yaml
+@@ -1833,14 +1830,12 @@ M:      Nuno Sa <nuno.sa@analog.com>
+ M:     Ramona Gradinariu <ramona.gradinariu@analog.com>
+ M:     Antoniu Miclaus <antoniu.miclaus@analog.com>
+ M:     Robert Budai <robert.budai@analog.com>
+-L:     linux-iio@vger.kernel.org
+ S:     Supported
+ W:     https://ez.analog.com/linux-software-drivers
+ F:     Documentation/devicetree/bindings/iio/imu/adi,adis16550.yaml
+=20
+ ANALOG DEVICES INC ADIS16607 DRIVER
+ M:     Radu Sabau <radu.sabau@analog.com>
+-L:     linux-iio@vger.kernel.org
+ S:     Supported
+ W:     https://ez.analog.com/linux-software-drivers
+ F:     Documentation/devicetree/bindings/iio/imu/adi,adis16607.yaml
+@@ -12899,7 +12894,6 @@ F:      include/linux/iio/adc-helpers.h
+ IIO BACKEND FRAMEWORK
+ M:     Nuno Sa <nuno.sa@analog.com>
+ R:     Olivier Moysan <olivier.moysan@foss.st.com>
+-L:     linux-iio@vger.kernel.org
+ S:     Maintained
+ F:     Documentation/ABI/testing/debugfs-iio-backend
+ F:     drivers/iio/industrialio-backend.c
+@@ -12948,6 +12942,7 @@ Q:      https://patchwork.kernel.org/project/linux-=
+iio/list/
+ T:     git git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git
+ F:     Documentation/ABI/testing/configfs-iio*
+ F:     Documentation/ABI/testing/sysfs-bus-iio*
++F:     Documentation/ABI/testing/debugfs-iio*
+ F:     Documentation/devicetree/bindings/iio/
+ F:     Documentation/driver-api/iio/
+ F:     Documentation/iio/
+
+With a bit of care should be possible to do the same for William's counter
+drivers and drop most of the remaining references to that list.
+
++CC William.
+
 >=20
-> On Mon, Dec 7, 2026 at 2:42=E2=80=AFAM Joshua Crofts <crofts@kernel.org> =
-wrote:
+> Having the list address listed for each driver entry is noticeable
+> duplication of data without any benefits.  Better if entries contain
+> only the useful part of information.  If list address is ever changed,
+> then less places would need to be updated.
 >=20
-> > On 07-Dec-26 1:05, Eric Westphal wrote: =20
-> > > bmp580_channels[] declares pressure at scan_index 0 and temperature at
-> > > scan_index 1, which is also the order of enum bmp280_scan. Before
-> > > commit 872c8014e05e ("iio: pressure: bmp280: drop sensor_data array"),
-> > > bmp580_trigger_handler() filled the scan buffer in that order: pressu=
-re
-> > > first, then temperature.
-> > >
-> > > That commit replaced the array with an on-stack scan struct, but
-> > > declared its fields as comp_temp followed by comp_press. The memcpy()
-> > > calls still target the right fields, so the buffer pushed to userspace
-> > > now has temperature in the pressure slot and pressure in the
-> > > temperature slot.
-> > >
-> > > This is visible with triggered-buffer capture on a BMP581 (chip ID
-> > > 0x50, IIO name bmp580). On a Raspberry Pi 5, running kernel 6.18.65,
-> > > the buffered samples decoded as about 26800 Pa and 98 degC, while the
-> > > sysfs in_pressure_input and in_temp_input attributes at the same time
-> > > reported 100601 Pa and 26.2 degC.
-> > >
-> > > Put comp_press before comp_temp so that the scan layout matches
-> > > scan_index.
-> > >
-> > > This only affects the BMP58x triggered-buffer path. The scan struct is
-> > > local to bmp580_trigger_handler(), which is used only by
-> > > bmp580_chip_info (chip IDs 0x50 and 0x51, BMP580 and BMP581). The
-> > > BMP085/BMP180, BMP280, BME280 and BMP380/BMP390 families each have
-> > > their own trigger handler and are unchanged. The sysfs read_raw path
-> > > is also unaffected.
-> > >
-> > > Fixes: 872c8014e05e ("iio: pressure: bmp280: drop sensor_data array")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Eric Westphal <bonanzaeric@gmail.com>
-> > > --- =20
-> >
-> > Much better!
-> >
-> > Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Applied to the testing branch of iio.git. That means it is lined up for
-the rapidly approaching merge window.
-
-Thanks,
-
-Jonathan
-
-> >
-> > --
-> > Kind regards,
-> > Joshua Crofts
-> > =20
+> Change has no impact on get_maintainers.pl output when used by tools
+> like b4, but when used manually the output differs a bit.
+>=20
+> $ scripts/get_maintainer.pl -f drivers/iio/potentiometer/ad5110.c
+> Before:
+>   linux@analog.com (open list:ANALOG DEVICES INC IIO DRIVERS)
+>   linux-iio@vger.kernel.org (open list:AD5110 ANALOG DEVICES DIGITAL POTE=
+NTIOMETERS DR...)
+>=20
+> After:
+>   linux@analog.com (open list:ANALOG DEVICES INC IIO DRIVERS)
+>   linux-iio@vger.kernel.org (open list:IIO SUBSYSTEM AND DRIVERS)
+>=20
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+>  MAINTAINERS | 148 ----------------------------------------------------
+>  1 file changed, 148 deletions(-)
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 857ad039c997..7d326584fa69 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -454,7 +454,6 @@ F:	sound/pci/ad1889.*
+> =20
+>  AD5110 ANALOG DEVICES DIGITAL POTENTIOMETERS DRIVER
+>  M:	Mugilraj Dhavachelvan <dmugil2000@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/iio/potentiometer/ad5110.c
+> =20
+> @@ -475,7 +474,6 @@ F:	drivers/regulator/ad5398.c
+>  AD5446	ANALOG DEVICES INC AD5446 DAC DRIVER
+>  M:	Michael Hennerich <michael.hennerich@analog.com>
+>  M:	Nuno S=C3=A1 <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad5446.yaml
+> @@ -664,7 +662,6 @@ F:	drivers/input/misc/adxl34x.c
+> =20
+>  ADXL355 THREE-AXIS DIGITAL ACCELEROMETER DRIVER
+>  M:	Puranjay Mohan <puranjay@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/accel/adi,adxl355.yaml
+>  F:	drivers/iio/accel/adxl355.h
+> @@ -675,7 +672,6 @@ F:	drivers/iio/accel/adxl355_spi.c
+>  ADXL367 THREE-AXIS DIGITAL ACCELEROMETER DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/accel/adi,adxl367.yaml
+> @@ -1526,14 +1522,12 @@ F:	drivers/media/platform/amphion/
+> =20
+>  AMS AS73211 DRIVER
+>  M:	Christian Eggers <ceggers@arri.de>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/light/ams,as73211.yaml
+>  F:	drivers/iio/light/as73211.c
+> =20
+>  AMS AS7343 DRIVER
+>  M:	Chang Yu <marcus.yu.56@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/light/ams,as7343.yaml
+>  F:	drivers/iio/light/as7343.c
+> @@ -1564,7 +1558,6 @@ F:	drivers/net/amt.c
+> =20
+>  ANALOG DEVICES INC AD3530R DRIVER
+>  M:	Kim Seer Paller <kimseer.paller@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad3530r.yaml
+> @@ -1573,7 +1566,6 @@ F:	drivers/iio/dac/ad3530r.c
+> =20
+>  ANALOG DEVICES INC AD3552R DRIVER
+>  M:	Nuno S=C3=A1 <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad3552r.yaml
+> @@ -1582,7 +1574,6 @@ F:	drivers/iio/dac/ad3552r.c
+> =20
+>  ANALOG DEVICES INC AD4000 DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
+> @@ -1593,7 +1584,6 @@ AD4030 ADC DRIVER (AD4030-24/AD4630-16/AD4630-24/AD=
+4632-16/AD4632-24)
+>  M:	Michael Hennerich <michael.hennerich@analog.com>
+>  M:	Nuno S=C3=A1 <nuno.sa@analog.com>
+>  R:	Esteban Blanc <eblanc@baylibre.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4030.yaml
+> @@ -1610,7 +1600,6 @@ F:	drivers/iio/adc/ad4062.c
+> =20
+>  ANALOG DEVICES INC AD4080 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4080.yaml
+> @@ -1619,7 +1608,6 @@ F:	drivers/iio/adc/ad4080.c
+>  ANALOG DEVICES INC AD4130 DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-adc-ad4130
+> @@ -1628,7 +1616,6 @@ F:	drivers/iio/adc/ad4130.c
+> =20
+>  ANALOG DEVICES INC AD4134 DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4134.yaml
+> @@ -1637,7 +1624,6 @@ F:	drivers/iio/adc/ad4134.c
+> =20
+>  ANALOG DEVICES INC AD4170-4 DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+> @@ -1645,7 +1631,6 @@ F:	drivers/iio/adc/ad4170-4.c
+> =20
+>  ANALOG DEVICES INC AD4691 DRIVER
+>  M:	Radu Sabau <radu.sabau@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4691.yaml
+> @@ -1656,7 +1641,6 @@ ANALOG DEVICES INC AD4695 DRIVER
+>  M:	Michael Hennerich <michael.hennerich@analog.com>
+>  M:	Nuno S=C3=A1 <nuno.sa@analog.com>
+>  R:	David Lechner <dlechner@baylibre.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4695.yaml
+> @@ -1668,7 +1652,6 @@ ANALOG DEVICES INC AD4851 DRIVER
+>  M:	Sergiu Cuciurean <sergiu.cuciurean@analog.com>
+>  M:	Dragos Bogdan <dragos.bogdan@analog.com>
+>  R:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad4851.yaml
+> @@ -1676,7 +1659,6 @@ F:	drivers/iio/adc/ad4851.c
+> =20
+>  ANALOG DEVICES INC AD5529R DRIVER
+>  M:	Janani Sunil <janani.sunil@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad5529r.yaml
+> @@ -1684,7 +1666,6 @@ F:	drivers/iio/dac/ad5529r.c
+> =20
+>  ANALOG DEVICES INC AD5706R DRIVER
+>  M:	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad5706r.yaml
+> @@ -1692,7 +1673,6 @@ F:	drivers/iio/dac/ad5706r.c
+> =20
+>  ANALOG DEVICES INC AD7091R DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	http://ez.analog.com/community/linux-device-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7091r*
+> @@ -1700,7 +1680,6 @@ F:	drivers/iio/adc/ad7091r*
+> =20
+>  ANALOG DEVICES INC AD7191 DRIVER
+>  M:	Alisa-Dariana Roman <alisa.roman@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7191.yaml
+> @@ -1709,7 +1688,6 @@ F:	drivers/iio/adc/ad7191.c
+> =20
+>  ANALOG DEVICES INC AD7192 DRIVER
+>  M:	Alisa-Dariana Roman <alisa.roman@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7192.yaml
+> @@ -1717,7 +1695,6 @@ F:	drivers/iio/adc/ad7192.c
+> =20
+>  ANALOG DEVICES INC AD7292 DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt1@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7292.yaml
+> @@ -1725,7 +1702,6 @@ F:	drivers/iio/adc/ad7292.c
+> =20
+>  ANALOG DEVICES INC AD7293 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad7293.yaml
+> @@ -1734,7 +1710,6 @@ F:	drivers/iio/dac/ad7293.c
+>  ANALOG DEVICES INC AD74115 DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/addac/adi,ad74115.yaml
+> @@ -1743,7 +1718,6 @@ F:	drivers/iio/addac/ad74115.c
+>  ANALOG DEVICES INC AD74413R DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/addac/adi,ad74413r.yaml
+> @@ -1763,7 +1737,6 @@ F:	drivers/iio/adc/ad7625.c
+> =20
+>  ANALOG DEVICES INC AD7768-1 DRIVER
+>  M:	Michael Hennerich <Michael.Hennerich@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7768-1.yaml
+> @@ -1772,7 +1745,6 @@ F:	include/dt-bindings/iio/adc/adi,ad7768-1.h
+> =20
+>  ANALOG DEVICES INC AD7768 DRIVER
+>  M:	Janani Sunil <janani.sunil@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7768.yaml
+> @@ -1782,7 +1754,6 @@ F:	drivers/iio/adc/ad7768.c
+>  ANALOG DEVICES INC AD7780 DRIVER
+>  M:	Michael Hennerich <Michael.Hennerich@analog.com>
+>  M:	Renato Lui Geh <renatogeh@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ad7780.yaml
+> @@ -1791,7 +1762,6 @@ F:	drivers/iio/adc/ad7780.c
+>  ANALOG DEVICES INC AD8366 DRIVER
+>  M:	Michael Hennerich <Michael.Hennerich@analog.com>
+>  M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/amplifiers/adi,ad8366.yaml
+> @@ -1809,7 +1779,6 @@ F:	drivers/iio/adc/ad9467.c
+> =20
+>  ANALOG DEVICES INC AD8460 DRIVER
+>  M:	Mariel Tinaco <Mariel.Tinaco@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad8460.yaml
+> @@ -1818,7 +1787,6 @@ F:	drivers/iio/dac/ad8460.c
+>  ANALOG DEVICES INC AD9739a DRIVER
+>  M:	Nuno Sa <nuno.sa@analog.com>
+>  M:	Dragos Bogdan <dragos.bogdan@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ad9739a.yaml
+> @@ -1837,7 +1805,6 @@ F:	drivers/iio/frequency/ad9910.c
+> =20
+>  ANALOG DEVICES INC MAX22007 DRIVER
+>  M:	Janani Sunil <janani.sunil@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,max22007.yaml
+> @@ -1845,7 +1812,6 @@ F:	drivers/iio/dac/max22007.c
+> =20
+>  ANALOG DEVICES INC ADA4250 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/amplifiers/adi,ada4250.yaml
+> @@ -1853,7 +1819,6 @@ F:	drivers/iio/amplifiers/ada4250.c
+> =20
+>  ANALOG DEVICES INC ADE9000 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ade9000.yaml
+> @@ -1861,7 +1826,6 @@ F:	drivers/iio/adc/ade9000.c
+> =20
+>  ANALOG DEVICES INC ADF41513 DRIVER
+>  M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,adf41513.yaml
+> @@ -1870,7 +1834,6 @@ F:	drivers/iio/frequency/adf41513.c
+> =20
+>  ANALOG DEVICES INC ADF4377 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,adf4377.yaml
+> @@ -1892,7 +1855,6 @@ F:	drivers/net/phy/adin.c
+> =20
+>  ANALOG DEVICES INC ADIS DRIVER LIBRARY
+>  M:	Nuno Sa <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/iio/imu/adis.c
+>  F:	drivers/iio/imu/adis_buffer.c
+> @@ -1901,7 +1863,6 @@ F:	include/linux/iio/imu/adis.h
+> =20
+>  ANALOG DEVICES INC ADIS16460 DRIVER
+>  M:	Dragos Bogdan <dragos.bogdan@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/imu/adi,adis16460.yaml
+> @@ -1909,7 +1870,6 @@ F:	drivers/iio/imu/adis16460.c
+> =20
+>  ANALOG DEVICES INC ADIS16475 DRIVER
+>  M:	Nuno Sa <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/imu/adi,adis16475.yaml
+> @@ -1927,7 +1887,6 @@ F:	Documentation/devicetree/bindings/iio/imu/adi,ad=
+is16550.yaml
+> =20
+>  ANALOG DEVICES INC ADL8113 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/amplifiers/adi,adl8113.yaml
+> @@ -1943,7 +1902,6 @@ F:	drivers/hwmon/adm1177.c
+> =20
+>  ANALOG DEVICES INC ADMFM2000 DRIVER
+>  M:	Kim Seer Paller <kimseer.paller@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,admfm2000.yaml
+> @@ -1951,7 +1909,6 @@ F:	drivers/iio/frequency/admfm2000.c
+> =20
+>  ANALOG DEVICES INC ADMV1013 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1013.yaml
+> @@ -1959,7 +1916,6 @@ F:	drivers/iio/frequency/admv1013.c
+> =20
+>  ANALOG DEVICES INC ADMV1014 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1014.yaml
+> @@ -1967,7 +1923,6 @@ F:	drivers/iio/frequency/admv1014.c
+> =20
+>  ANALOG DEVICES INC ADMV8818 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/filter/adi,admv8818.yaml
+> @@ -1989,7 +1944,6 @@ F:	drivers/power/supply/adp5061.c
+> =20
+>  ANALOG DEVICES INC ADRF6780 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,adrf6780.yaml
+> @@ -2031,7 +1985,6 @@ F:	drivers/media/i2c/adv7842*
+> =20
+>  ANALOG DEVICES INC ADXRS290 DRIVER
+>  M:	Nishant Malpani <nish.malpani25@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/gyroscope/adi,adxrs290.yaml
+>  F:	drivers/iio/gyro/adxrs290.c
+> @@ -2054,7 +2007,6 @@ F:	sound/soc/codecs/ssm*
+> =20
+>  ANALOG DEVICES INC AXI DAC DRIVER
+>  M:	Nuno Sa <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,axi-dac.yaml
+> @@ -2162,7 +2114,6 @@ F:	sound/aoa/
+> =20
+>  APEX EMBEDDED SYSTEMS STX104 IIO DRIVER
+>  M:	William Breathitt Gray <wbg@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/addac/stx104.c
+> =20
+> @@ -4134,21 +4085,18 @@ F:	drivers/media/i2c/ak7375.c
+> =20
+>  ASAHI KASEI AK8974 DRIVER
+>  M:	Linus Walleij <linusw@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	http://www.akm.com/
+>  F:	drivers/iio/magnetometer/ak8974.c
+> =20
+>  AOSONG AGS02MA TVOC SENSOR DRIVER
+>  M:	Anshul Dalal <anshulusr@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/chemical/aosong,ags02ma.yaml
+>  F:	drivers/iio/chemical/ags02ma.c
+> =20
+>  AOSONG ADP810 DIFFERENTIAL PRESSURE SENSOR DRIVER
+>  M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/pressure/aosong,adp810.yaml
+>  F:	drivers/iio/pressure/adp810.c
+> @@ -4577,14 +4525,12 @@ F:	include/uapi/linux/map_to_7segment.h
+> =20
+>  AVAGO APDS9306 AMBIENT LIGHT SENSOR DRIVER
+>  M:	Subhajit Ghosh <subhajit.ghosh@tweaklogic.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/light/avago,apds9300.yaml
+>  F:	drivers/iio/light/apds9306.c
+> =20
+>  AVIA HX711 ANALOG DIGITAL CONVERTER IIO DRIVER
+>  M:	Andreas Klinger <ak@it-klinger.de>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/avia-hx711.yaml
+>  F:	drivers/iio/adc/hx711.c
+> @@ -4625,7 +4571,6 @@ AXIADO SARADC DRIVER
+>  M:	Petar Stepanovic <pstepanovic@axiado.com>
+>  M:	Akhila Kavi <akavi@axiado.com>
+>  M:	Prasad Bolisetty <pbolisetty@axiado.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/axiado,ax3000-saradc.yaml
+>  F:	drivers/iio/adc/axiado_saradc.c
+> @@ -4842,7 +4787,6 @@ F:	fs/befs/
+> =20
+>  BENEWAKE TF-LUNA LIDAR IIO DRIVER
+>  M:	Vidhu Sarwal <vidhu.linux@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/proximity/benewake,tf-luna.yaml
+>  F:	drivers/iio/proximity/tf-luna.c
+> @@ -5016,28 +4960,24 @@ F:	tools/testing/selftests/drivers/net/bonding/
+> =20
+>  BOSCH SENSORTEC BMA220 ACCELEROMETER IIO DRIVER
+>  M:	Petre Rodan <petre.rodan@subdimension.ro>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/accel/bosch,bma220.yaml
+>  F:	drivers/iio/accel/bma220*
+> =20
+>  BOSCH SENSORTEC BMA400 ACCELEROMETER IIO DRIVER
+>  M:	Dan Robertson <dan@dlrobertson.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/accel/bosch,bma400.yaml
+>  F:	drivers/iio/accel/bma400*
+> =20
+>  BOSCH SENSORTEC BMI270 IMU IIO DRIVER
+>  M:	Alex Lanzano <lanzano.alex@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/imu/bosch,bmi270.yaml
+>  F:	drivers/iio/imu/bmi270/
+> =20
+>  BOSCH SENSORTEC BMI323 IMU IIO DRIVER
+>  M:	Jagath Jog J <jagathjog1996@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+>  F:	drivers/iio/imu/bmi323/
+> @@ -5330,14 +5270,12 @@ F:	lib/buildid.c
+> =20
+>  BROADCOM APDS9160 AMBIENT LIGHT SENSOR AND PROXIMITY DRIVER
+>  M:	Mikael Gonella-Bolduc <m.gonella.bolduc@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/light/brcm,apds9160.yaml
+>  F:	drivers/iio/light/apds9160.c
+> =20
+>  BROADCOM APDS9999 AMBIENT LIGHT SENSOR DRIVER
+>  M:	Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/light/brcm,apds9999.yaml
+>  F:	drivers/iio/light/apds9999.c
+> @@ -7683,7 +7621,6 @@ F:	drivers/misc/dw-xdata-pcie.c
+> =20
+>  DEVANTECH SRF ULTRASONIC RANGER IIO DRIVER
+>  M:	Andreas Klinger <ak@it-klinger.de>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-distance-srf08
+>  F:	drivers/iio/proximity/srf*.c
+> @@ -7814,7 +7751,6 @@ F:	drivers/rtc/rtc-sd2405al.c
+> =20
+>  DFROBOT SEN0322 DRIVER
+>  M:	T=C3=B3th J=C3=A1nos <gomba007@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/chemical/sen0322.c
+> =20
+> @@ -11261,7 +11197,6 @@ F:	scripts/gdb/
+> =20
+>  GE HEALTHCARE PMC ADC DRIVER
+>  M:	Herve Codina <herve.codina@bootlin.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/gehc,pmc-adc.yaml
+>  F:	drivers/iio/adc/gehc-pmc-adc.c
+> @@ -12313,14 +12248,12 @@ F:	tools/testing/selftests/mm/*hmm*
+> =20
+>  HONEYWELL ABP2030PA PRESSURE SENSOR SERIES IIO DRIVER
+>  M:	Petre Rodan <petre.rodan@subdimension.ro>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/pressure/honeywell,abp2030pa.ya=
+ml
+>  F:	drivers/iio/pressure/abp2030pa*
+> =20
+>  HONEYWELL HSC030PA PRESSURE SENSOR SERIES IIO DRIVER
+>  M:	Petre Rodan <petre.rodan@subdimension.ro>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/pressure/honeywell,hsc030pa.yaml
+>  F:	drivers/iio/pressure/hsc030pa*
+> @@ -12328,7 +12261,6 @@ F:	drivers/iio/pressure/hsc030pa*
+>  HONEYWELL MPRLS0025PA PRESSURE SENSOR SERIES IIO DRIVER
+>  M:	Andreas Klinger <ak@it-klinger.de>
+>  M:	Petre Rodan <petre.rodan@subdimension.ro>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/pressure/honeywell,mprls0025pa.=
+yaml
+>  F:	drivers/iio/pressure/mprls0025pa*
+> @@ -12429,7 +12361,6 @@ F:	include/linux/hte.h
+> =20
+>  HTS221 TEMPERATURE-HUMIDITY IIO DRIVER
+>  M:	Lorenzo Bianconi <lorenzo@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	http://www.st.com/
+>  F:	Documentation/devicetree/bindings/iio/humidity/st,hts221.yaml
+> @@ -13034,7 +12965,6 @@ F:	drivers/media/rc/iguanair.c
+> =20
+>  IIO ADC HELPERS
+>  M:	Matti Vaittinen <mazziesaccount@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/adc/industrialio-adc.c
+>  F:	include/linux/iio/adc-helpers.h
+> @@ -13050,7 +12980,6 @@ F:	include/linux/iio/backend.h
+> =20
+>  IIO DIGITAL POTENTIOMETER DAC
+>  M:	Peter Rosin <peda@lysator.liu.se>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-dac-dpot-dac
+>  F:	Documentation/devicetree/bindings/iio/dac/dpot-dac.yaml
+> @@ -13058,7 +12987,6 @@ F:	drivers/iio/dac/dpot-dac.c
+> =20
+>  IIO ENVELOPE DETECTOR
+>  M:	Peter Rosin <peda@lysator.liu.se>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-adc-envelope-detector
+>  F:	Documentation/devicetree/bindings/iio/adc/envelope-detector.yaml
+> @@ -13066,7 +12994,6 @@ F:	drivers/iio/adc/envelope-detector.c
+> =20
+>  IIO LIGHT SENSOR GAIN-TIME-SCALE HELPERS
+>  M:	Matti Vaittinen <mazziesaccount@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/industrialio-gts-helper.c
+>  F:	include/linux/iio/iio-gts-helper.h
+> @@ -13074,14 +13001,12 @@ F:	drivers/iio/test/iio-test-gts.c
+> =20
+>  IIO MULTIPLEXER
+>  M:	Peter Rosin <peda@lysator.liu.se>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
+>  F:	drivers/iio/multiplexer/iio-mux.c
+> =20
+>  IIO SCMI BASED DRIVER
+>  M:	Jyoti Bhayana <jbhayana@google.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/common/scmi_sensors/scmi_iio.c
+> =20
+> @@ -13107,14 +13032,12 @@ F:	tools/iio/
+> =20
+>  IIO CORE KUNIT TESTS
+>  M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/test/iio-test-channel-prefix.c
+>  F:	drivers/iio/test/iio-test-format.c
+> =20
+>  IIO UNIT CONVERTER
+>  M:	Peter Rosin <peda@lysator.liu.se>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/afe/current-sense-amplifier.yaml
+>  F:	Documentation/devicetree/bindings/iio/afe/current-sense-shunt.yaml
+> @@ -13201,7 +13124,6 @@ F:	include/linux/ipack.h
+> =20
+>  INFINEON DPS310 Driver
+>  M:	Eddie James <eajames@linux.ibm.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/pressure/infineon,dps310.yaml
+>  F:	drivers/iio/pressure/dps310.c
+> @@ -13215,7 +13137,6 @@ F:	sound/soc/codecs/peb2466.c
+> =20
+>  INFINEON TLV493D Driver
+>  M:	Dixit Parmar <dixitparmar19@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	https://www.infineon.com/part/TLV493D-A1B6
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/infineon,tlv493d-a=
+1b6.yaml
+> @@ -14078,7 +13999,6 @@ F:	drivers/media/i2c/isl7998x.c
+> =20
+>  INVENSENSE ICM-426xx IMU DRIVER
+>  M:	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	https://invensense.tdk.com/
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-inv_icm42600
+> @@ -14087,7 +14007,6 @@ F:	drivers/iio/imu/inv_icm42600/
+> =20
+>  INVENSENSE ICM-456xx IMU DRIVER
+>  M:	Remi Buisson <remi.buisson@tdk.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	https://invensense.tdk.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+> @@ -14095,14 +14014,12 @@ F:	drivers/iio/imu/inv_icm45600/
+> =20
+>  INVENSENSE MPU-3050 GYROSCOPE DRIVER
+>  M:	Linus Walleij <linusw@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/gyroscope/invensense,mpu3050.ya=
+ml
+>  F:	drivers/iio/gyro/mpu3050*
+> =20
+>  INVENSENSE MPU-6050 IMU DRIVER
+>  M:	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	https://invensense.tdk.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/invensense,mpu6050.yaml
+> @@ -15053,7 +14970,6 @@ F:	include/linux/mfd/khadas-mcu.h
+> =20
+>  KIONIX/ROHM KX022A ACCELEROMETER
+>  M:	Matti Vaittinen <mazziesaccount@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/iio/accel/kionix-kx022a*
+> =20
+> @@ -15955,14 +15871,12 @@ F:	drivers/power/supply/lt8491_charger.c
+> =20
+>  LTC1660 DAC DRIVER
+>  M:	Marcus Folkesson <marcus.folkesson@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/dac/lltc,ltc1660.yaml
+>  F:	drivers/iio/dac/ltc1660.c
+> =20
+>  LTC2378 IIO ADC DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,ltc2378.yaml
+> @@ -15971,7 +15885,6 @@ F:	drivers/iio/adc/ltc2378.c
+>  LTC2664 IIO DAC DRIVER
+>  M:	Michael Hennerich <michael.hennerich@analog.com>
+>  M:	Kim Seer Paller <kimseer.paller@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/dac/adi,ltc2664.yaml
+> @@ -15980,7 +15893,6 @@ F:	drivers/iio/dac/ltc2664.c
+> =20
+>  LTC2688 IIO DAC DRIVER
+>  M:	Nuno S=C3=A1 <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-dac-ltc2688
+> @@ -16008,7 +15920,6 @@ F:	drivers/hwmon/ltc2991.c
+> =20
+>  LTC2983 IIO TEMPERATURE DRIVER
+>  M:	Nuno S=C3=A1 <nuno.sa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/temperature/adi,ltc2983.yaml
+> @@ -16080,7 +15991,6 @@ T:	git https://github.com/linux-test-project/ltp.=
+git
+> =20
+>  LTR390 AMBIENT/UV LIGHT SENSOR DRIVER
+>  M:	Anshul Dalal <anshulusr@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/light/liteon,ltr390.yaml
+>  F:	drivers/iio/light/ltr390.c
+> @@ -16471,7 +16381,6 @@ F:	include/uapi/linux/matroxfb.h
+>  MAX14001/MAX14002 IIO ADC DRIVER
+>  M:	Kim Seer Paller <kimseer.paller@analog.com>
+>  M:	Marilene Andrade Garcia <marilene.agarcia@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,max14001.yaml
+> @@ -16586,7 +16495,6 @@ F:	sound/soc/codecs/max9860.*
+> =20
+>  MAXBOTIX ULTRASONIC RANGER IIO DRIVER
+>  M:	Andreas Klinger <ak@it-klinger.de>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/proximity/maxbotix,mb1232.yaml
+>  F:	drivers/iio/proximity/mb1232.c
+> @@ -16600,7 +16508,6 @@ F:	drivers/media/i2c/maxim-serdes/
+> =20
+>  MAXIM MAX11205 DRIVER
+>  M:	Ramona Bolboaca <ramona.bolboaca@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/maxim,max11205.yaml
+> @@ -16636,14 +16543,12 @@ F:	drivers/regulator/max20086-regulator.c
+> =20
+>  MAXIM MAX30208 TEMPERATURE SENSOR DRIVER
+>  M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/iio/temperature/max30208.c
+> =20
+>  MAXIM MAX40080 CURRENT SENSE AMPLIFIER DRIVER
+>  M:	Ciprian Hegbeli <ciprian.hegbeli@analog.com>
+>  M:	Stefan Popa <stefan.popa@analog.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/adc/adi,max40080.yaml
+> @@ -16809,7 +16714,6 @@ F:	drivers/net/can/spi/mcp251xfd/
+> =20
+>  MCP4018 AND MCP4531 MICROCHIP DIGITAL POTENTIOMETER DRIVERS
+>  M:	Peter Rosin <peda@lysator.liu.se>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-potentiometer-mcp4531
+>  F:	drivers/iio/potentiometer/mcp4018.c
+> @@ -16817,14 +16721,12 @@ F:	drivers/iio/potentiometer/mcp4531.c
+> =20
+>  MCP47FEB02 MICROCHIP DAC DRIVER
+>  M:	Ariana Lazar <ariana.lazar@microchip.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/dac/microchip,mcp47feb02.yaml
+>  F:	drivers/iio/dac/mcp47feb02*
+> =20
+>  MCP4821 DAC DRIVER
+>  M:	Anshul Dalal <anshulusr@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/dac/microchip,mcp4821.yaml
+>  F:	drivers/iio/dac/mcp4821.c
+> @@ -16847,7 +16749,6 @@ F:	include/linux/mdio/mdio-regmap.h
+> =20
+>  MEASUREMENT COMPUTING CIO-DAC IIO DRIVER
+>  M:	William Breathitt Gray <wbg@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/dac/cio-dac.c
+> =20
+> @@ -17248,7 +17149,6 @@ F:	drivers/mmc/host/mtk-sd.c
+> =20
+>  MEDIATEK MT6323 PMIC AUXADC DRIVER
+>  M:	Roman Vivchar <rva333@protonmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/adc/mt6323-auxadc.c
+>  F:	include/dt-bindings/iio/adc/mediatek,mt6323-auxadc.h
+> @@ -17260,7 +17160,6 @@ F:	drivers/nvmem/mt6323-efuse.c
+> =20
+>  MEDIATEK MT6397 PMIC AUXADC DRIVER
+>  M:	Ryan Brue <ryanbrue.dev@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/adc/mt6397-auxadc.c
+>  F:	include/dt-bindings/iio/adc/mediatek,mt6397-auxadc.h
+> @@ -17418,21 +17317,18 @@ F:	drivers/scsi/megaraid/
+> =20
+>  MELEXIS MLX90614 DRIVER
+>  M:	Crt Mori <cmo@melexis.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	http://www.melexis.com
+>  F:	drivers/iio/temperature/mlx90614.c
+> =20
+>  MELEXIS MLX90632 DRIVER
+>  M:	Crt Mori <cmo@melexis.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	http://www.melexis.com
+>  F:	drivers/iio/temperature/mlx90632.c
+> =20
+>  MELEXIS MLX90635 DRIVER
+>  M:	Crt Mori <cmo@melexis.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	http://www.melexis.com
+>  F:	drivers/iio/temperature/mlx90635.c
+> @@ -18193,7 +18089,6 @@ F:	include/uapi/mtd/
+> =20
+>  MEMSIC MMC5983 MAGNETOMETER DRIVER
+>  M:	Vladislav Kulikov <vlad.kulikov.c@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/memsic,mmc5983.yaml
+>  F:	drivers/iio/magnetometer/mmc5983.c
+> @@ -18498,7 +18393,6 @@ F:	drivers/regulator/mcp16502.c
+> =20
+>  MICROCHIP MCP3564 ADC DRIVER
+>  M:	Marius Cristea <marius.cristea@microchip.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/ABI/testing/sysfs-bus-iio-adc-mcp3564
+>  F:	Documentation/devicetree/bindings/iio/adc/microchip,mcp3564.yaml
+> @@ -18507,7 +18401,6 @@ F:	drivers/iio/adc/mcp3564.c
+>  MICROCHIP MCP3911 ADC DRIVER
+>  M:	Marcus Folkesson <marcus.folkesson@gmail.com>
+>  M:	Kent Gustavsson <kent@minoris.se>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/microchip,mcp3911.yaml
+>  F:	drivers/iio/adc/mcp3911.c
+> @@ -18547,14 +18440,12 @@ F:	include/dt-bindings/nvmem/microchip,sama7g5-=
+otpc.h
+> =20
+>  MICROCHIP PAC1921 POWER/CURRENT MONITOR DRIVER
+>  M:	Matteo Martelli <matteomartelli3@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1921.yaml
+>  F:	drivers/iio/adc/pac1921.c
+> =20
+>  MICROCHIP PAC1934 POWER/ENERGY MONITOR DRIVER
+>  M:	Marius Cristea <marius.cristea@microchip.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1934.yaml
+>  F:	drivers/iio/adc/pac1934.c
+> @@ -18613,7 +18504,6 @@ F:	drivers/gpu/drm/bridge/microchip-lvds.c
+> =20
+>  MICROCHIP SAMA5D2-COMPATIBLE ADC DRIVER
+>  M:	Eugen Hristev <ehristev@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
+>  F:	drivers/iio/adc/at91-sama5d2_adc.c
+> @@ -19376,7 +19266,6 @@ F:	drivers/hwmon/pmbus/d1u74t.c
+> =20
+>  MURATA IRS-D200 PIR SENSOR DRIVER
+>  M:	Waqar Hameed <waqar.hameed@axis.com>
+> -L:	linux-iio@vger.kernel.org
+>  L:	kernel@axis.com
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/proximity/murata,irsd200.yaml
+> @@ -20068,7 +19957,6 @@ F:	net/sunrpc/
+> =20
+>  NICERA D3-323-AA PIR SENSOR DRIVER
+>  M:	Waqar Hameed <waqar.hameed@axis.com>
+> -L:	linux-iio@vger.kernel.org
+>  L:	kernel@axis.com
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/proximity/nicera,d3323aa.yaml
+> @@ -20289,7 +20177,6 @@ F:	include/linux/mfd/nct6694.h
+> =20
+>  NUVOTON NCT7201 IIO DRIVER
+>  M:	Eason Yang <j2anfernee@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/nuvoton,nct7201.yaml
+>  F:	drivers/iio/adc/nct7201.c
+> @@ -20416,7 +20303,6 @@ F:	drivers/spi/spi-nxp-fspi.c
+> =20
+>  NXP FXAS21002C DRIVER
+>  M:	Rui Miguel Silva <rmfrfs@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/gyroscope/nxp,fxas21002c.yaml
+>  F:	drivers/iio/gyro/fxas21002c.h
+> @@ -20426,7 +20312,6 @@ F:	drivers/iio/gyro/fxas21002c_spi.c
+> =20
+>  NXP i.MX 7D/6SX/6UL/93 AND VF610 ADC DRIVER
+>  M:	Haibo Chen <haibo.chen@nxp.com>
+> -L:	linux-iio@vger.kernel.org
+>  L:	imx@lists.linux.dev
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/fsl,imx7d-adc.yaml
+> @@ -20468,7 +20353,6 @@ NXP i.MX 8QXP ADC DRIVER
+>  M:	Cai Huoqing <cai.huoqing@linux.dev>
+>  M:	Haibo Chen <haibo.chen@nxp.com>
+>  L:	imx@lists.linux.dev
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/nxp,imx8qxp-adc.yaml
+>  F:	drivers/iio/adc/imx8qxp-adc.c
+> @@ -21487,7 +21371,6 @@ F:	drivers/platform/x86/panasonic-laptop.c
+> =20
+>  PARALLAX PING IIO SENSOR DRIVER
+>  M:	Andreas Klinger <ak@it-klinger.de>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/proximity/parallax-ping.yaml
+>  F:	drivers/iio/proximity/ping.c
+> @@ -22528,7 +22411,6 @@ F:	drivers/scsi/pm8001/
+> =20
+>  PNI RM3100 IIO DRIVER
+>  M:	Song Qiang <songqiang1304521@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/pni,rm3100.yaml
+>  F:	drivers/iio/magnetometer/rm3100*
+> @@ -23125,14 +23007,12 @@ F:	include/uapi/linux/fsl_mc.h
+> =20
+>  QST QMC5883L 3-Axis Magnetic Sensor
+>  M:	Siratul Islam <siratul.islam@linux.dev>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc5883l.y=
+aml
+>  F:	drivers/iio/magnetometer/qmc5883l.c
+> =20
+>  QST QMC6308 3-AXIS MAGNETIC SENSOR
+>  M:	Jorijn van der Graaf <jorijnvdgraaf@catcrafts.net>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc6308.ya=
+ml
+>  F:	drivers/iio/magnetometer/qmc6308.c
+> @@ -24107,7 +23987,6 @@ F:	drivers/ptp/ptp_rcar_gen4.c
+> =20
+>  RENESAS R-CAR GYROADC DRIVER
+>  M:	Marek Vasut <marek.vasut+renesas@mailbox.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/renesas,rcar-gyroadc.yaml
+>  F:	drivers/iio/adc/rcar-gyroadc.c
+> @@ -24156,7 +24035,6 @@ F:	sound/soc/renesas/rz-ssi.c
+> =20
+>  RENESAS RZ/G2L A/D DRIVER
+>  M:	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> -L:	linux-iio@vger.kernel.org
+>  L:	linux-renesas-soc@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/renesas,rzg2l-adc.yaml
+> @@ -24181,7 +24059,6 @@ F:	drivers/media/platform/renesas/rzg2l-cru/
+> =20
+>  RENESAS RZ/T2H / RZ/N2H A/D DRIVER
+>  M:	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> -L:	linux-iio@vger.kernel.org
+>  L:	linux-renesas-soc@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/renesas,r9a09g077-adc.yaml
+> @@ -24311,7 +24188,6 @@ F:	drivers/clk/clk-versaclock7.c
+> =20
+>  RENESAS X9250 DIGITAL POTENTIOMETERS DRIVER
+>  M:	Herve Codina <herve.codina@bootlin.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/potentiometer/renesas,x9250.yaml
+>  F:	drivers/iio/potentiometer/x9250.c
+> @@ -24744,7 +24620,6 @@ F:	drivers/iio/adc/rohm-bd79124.c
+> =20
+>  ROHM BH1745 COLOUR SENSOR
+>  M:	Mudit Sharma <muditsharma.info@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/iio/light/bh1745.c
+> =20
+> @@ -24756,13 +24631,11 @@ F:	drivers/iio/light/bh1750.c
+> =20
+>  ROHM BM1390 PRESSURE SENSOR DRIVER
+>  M:	Matti Vaittinen <mazziesaccount@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/iio/pressure/rohm-bm1390.c
+> =20
+>  ROHM BU270xx LIGHT SENSOR DRIVERs
+>  M:	Matti Vaittinen <mazziesaccount@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/iio/light/rohm-bu27034.c
+> =20
+> @@ -25848,7 +25721,6 @@ F:	drivers/iio/chemical/sgp40.c
+>  SENSIRION SLF3S LIQUID FLOW SENSOR DRIVER
+>  M:	Wadim Mueller <wafgo01@gmail.com>
+>  R:	Maxwell Doose <maxwell@maxwelld.cc>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/flow/sensirion,slf3s.yaml
+>  F:	drivers/iio/flow/slf3s.c
+> @@ -25931,7 +25803,6 @@ F:	net/smc/
+> =20
+>  SHARP GP2AP002A00F/GP2AP002S00F SENSOR DRIVER
+>  M:	Linus Walleij <linusw@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git
+>  F:	Documentation/devicetree/bindings/iio/light/sharp,gp2ap002.yaml
+> @@ -26877,7 +26748,6 @@ F:	arch/alpha/kernel/srm_env.c
+> =20
+>  ST LSM6DSx IMU IIO DRIVER
+>  M:	Lorenzo Bianconi <lorenzo@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  W:	http://www.st.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/st,lsm6dsx.yaml
+> @@ -26991,14 +26861,12 @@ F:	drivers/media/i2c/vgxy61.c
+> =20
+>  ST VL53L0X ToF RANGER(I2C) IIO DRIVER
+>  M:	Song Qiang <songqiang1304521@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/proximity/st,vl53l0x.yaml
+>  F:	drivers/iio/proximity/vl53l0x-i2c.c
+> =20
+>  ST VL53L1X ToF RANGER(I2C) IIO DRIVER
+>  M:	Siratul Islam <siratul.islam@linux.dev>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/proximity/st,vl53l0x.yaml
+>  F:	drivers/iio/proximity/vl53l1x-i2c.c
+> @@ -28126,7 +27994,6 @@ F:	drivers/leds/flash/leds-tps6131x.c
+> =20
+>  TEXAS INSTRUMENTS' DAC7612 DAC DRIVER
+>  M:	Ricardo Ribalda <ribalda@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/dac/ti,dac7612.yaml
+>  F:	drivers/iio/dac/ti-dac7612.c
+> @@ -28181,7 +28048,6 @@ F:	drivers/iio/adc/ti-tla2528.c
+> =20
+>  TEXAS INSTRUMENTS' TMP117 TEMPERATURE SENSOR DRIVER
+>  M:	Puranjay Mohan <puranjay@kernel.org>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/temperature/ti,tmp117.yaml
+>  F:	drivers/iio/temperature/tmp117.c
+> @@ -28312,26 +28178,22 @@ TI ADC12xs and ROHM BD79104 ADC driver
+>  M:	Matti Vaittinen <mazziesaccount@gmail.com>
+>  S:	Maintained
+>  F:	drivers/iio/adc/ti-adc128s052.c
+> -L:	linux-iio@vger.kernel.org
+> =20
+>  TI ADS1119 ADC DRIVER
+>  M:	Francesco Dolcini <francesco@dolcini.it>
+>  M:	Jo=C3=A3o Paulo Gon=C3=A7alves <jpaulo.silvagoncalves@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,ads1119.yaml
+>  F:	drivers/iio/adc/ti-ads1119.c
+> =20
+>  TI ADS112C04 ADC DRIVER
+>  M:	Kyle Hsieh <kylehsieh1995@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,ads112c04.yaml
+>  F:	drivers/iio/adc/ti-ads112c04.c
+> =20
+>  TI ADS112C14 ADC DRIVER
+>  M:	David Lechner <dlechner@baylibre.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,ads112c14.yaml
+>  F:	Documentation/iio/ads112c14.rst
+> @@ -28339,21 +28201,18 @@ F:	drivers/iio/adc/ti-ads112c14.c
+> =20
+>  TI ADS1018 ADC DRIVER
+>  M:	Kurt Borja <kuurtb@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,ads1018.yaml
+>  F:	drivers/iio/adc/ti-ads1018.c
+> =20
+>  TI ADS1262 ADC DRIVER
+>  M:	Kurt Borja <kuurtb@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,ads1262.yaml
+>  F:	drivers/iio/adc/ti-ads1262.c
+> =20
+>  TI ADS7924 ADC DRIVER
+>  M:	Hugo Villeneuve <hvilleneuve@dimonoff.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml
+>  F:	drivers/iio/adc/ti-ads7924.c
+> @@ -28512,7 +28371,6 @@ F:	include/media/i2c/ds90*
+>  TI HDC302X HUMIDITY DRIVER
+>  M:	Javier Carrasco <javier.carrasco.cruz@gmail.com>
+>  M:	Li peiyu <579lpy@gmail.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/humidity/ti,hdc3020.yaml
+>  F:	drivers/iio/humidity/hdc3020.c
+> @@ -28574,7 +28432,6 @@ F:	drivers/regulator/lm51772-regulator.c
+>  TI LMP92064 ADC DRIVER
+>  M:	Leonard G=C3=B6hrs <l.goehrs@pengutronix.de>
+>  R:	kernel@pengutronix.de
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,lmp92064.yaml
+>  F:	drivers/iio/adc/ti-lmp92064.c
+> @@ -28594,7 +28451,6 @@ F:	sound/soc/codecs/tas571x*
+> =20
+>  TI TMAG5273 MAGNETOMETER DRIVER
+>  M:	Gerald Loacker <gerald.loacker@wolfvision.net>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/ti,tmag5273.yaml
+>  F:	drivers/iio/magnetometer/tmag5273.c
+> @@ -28609,7 +28465,6 @@ F:	drivers/nfc/trf7970a.c
+>  TI TSC2046 ADC DRIVER
+>  M:	Oleksij Rempel <o.rempel@pengutronix.de>
+>  R:	kernel@pengutronix.de
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/ti,tsc2046.yaml
+>  F:	drivers/iio/adc/ti-tsc2046.c
+> @@ -31113,7 +30968,6 @@ F:	drivers/platform/x86/xiaomi-wmi-keys.c
+>  XILINX AMS DRIVER
+>  M:	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+>  M:	Conall O'Griofa <conall.ogriofa@amd.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/xlnx,zynqmp-ams.yaml
+>  F:	drivers/iio/adc/xilinx-ams.c
+> @@ -31235,7 +31089,6 @@ F:	include/linux/cdx/edac_cdx_pcol.h
+>  XILINX VERSAL SYSMON DRIVER
+>  M:	Salih Erim <salih.erim@amd.com>
+>  M:	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/xlnx,versal-sysmon.yaml
+>  F:	drivers/iio/adc/versal-sysmon*
+> @@ -31253,7 +31106,6 @@ F:	drivers/watchdog/xilinx_wwdt.c
+>  XILINX XADC DRIVER
+>  M:	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+>  M:	Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+> -L:	linux-iio@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/adc/xlnx,xadc.yaml
+>  F:	drivers/iio/adc/xilinx-xadc*
 
