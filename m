@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743471;
-	b=uJwDALCo0r0H3PTzBgwqljzzxl8DxURam1SK+r65bhIsQQYzx4k6vk9bV++6S36Hf6Gd
-	 cE/7Pgkq9tc/5S7c/L97c68XCrBM+XrKDHSzR2ZYu8PYc+WOOa2zVRdWp1LWPgW47cXpi
-	 t6NtBn73YlGE4vzFto1pvFq4LWwVIclUoZWRrv3VSHPH8nuocVdHyko5z3ZProbVB8yHe
-	 rfbt0TB4Gxx4uMz+LqyottCcY2aU3pKp9FIh/CDHLJntW8bWnqvV8gYHplhIBIE2D9o8p
-	 Ah6PwMRoH+U4WLok5gfqlF/GQWHhbJP6VmDMlKqDMeHC8iqwf52axZ1fLaCSDuefg7w==
+	t=1796743496;
+	b=XQk00WMcyo6cs6pn+/E1oXzfhQZW5g3xh/FiHDh0Fz87Kb9BzTquUsARG1v8Ap7XfUzY
+	 1YHWWg7MFO8T2HljZJt/Xjw/cVZjfYjqBmX4444ASWf1UeXYiVyWGjHlN4+R5cOfgDiUN
+	 mnlL3tT7j5umHQn5BuCKYepyn28xwB2u7DUYLpboufYp2sIJAgo0Op5eW3EoDU/TO9lUt
+	 WGX3rtnUjCbmWvLnoAymR7g98DXad4E6AOIML0JCm545X9Uq0/5FPPVIMamwBuWZB+XXk
+	 K6twSdFcOmvKAxBZFkq/kSSvFxDa/bfzpFkqnzM8NiJu3QVhbyJXwx0mjFr8+gME/3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743496;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=O3IWCS1zOqGlK0U9RMMrRiYvnKW4C2hzUdKuROwSlBU=;
-	b=NB7Wpdw6wR6dXNBbDaDhxOKkdlBvSYLvOXUxexqVncxBKSK2j8Ag0ajHutq9pc622qSe
-	 JF4G/vExRuromyQ0/UMwwAKL7DhwXJsdac3d/+zCSVmT42qE6oGyeREqv5BSRahW7Q/4A
-	 5SZ7FBDAi6mGQf2MD5i1DViwWJqlOFIwvHLvWFK4tyBZLkwupBlZgGWyjAwCQ4cKXSh3M
-	 UK8Ur30cSBLkAb5qmNHMdeV8d+ECQTQJmCmJOOorpVPRpF+NujN8KFTmceDHA4SItHFEr
-	 QSLFVYl4K8jTTNhPNMhtvj6Tt2UeEyX/Hgp6oJqDidk6lm4j2YyzV58pzLAtgNOsKNg==
+	bh=1/M5qjpYhaNDAntNmU7UBVynYQN3bM7cPn2euuAl9kg=;
+	b=C40z4TS4dC6+u+0adFVjnoes3eur967PlWnD9Hkz9GIH73NuFIBQunPJml7S4aTjJdu4
+	 y2Y908KPwzs0w5fJ3ZOQMvobdp0x1VeJjE43AOmgd2X/dt51xKi8EPVn3OuRbWGjVdzU5
+	 j/WKaMCwF/t316FuTh4/ReWnuWof8Yo0Hm8sfTLgFdf7jnMNPNJIG9sqm65Va4pIOt7rh
+	 fWAyUMWGGiMKoE/Zi6JHSZALZePV9KvZvx2CfOJroOq5iXROO3TF1PzcyGqh9WPTfskdY
+	 HMN7Uqp3zGNqL+0GFg4r3PGNwMmRm8+E0773BxLKucL2XmuhoNdO+nH2kiTfRTE8j/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyOYWEHa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEFAfGtN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFAA606A681;
-	Tue,  8 Dec 2026 15:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D077A606A31D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 15:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyOYWEHa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0CC1F00936;
-	Tue,  8 Dec 2026 15:24:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEFAfGtN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB5781F00936;
+	Tue,  8 Dec 2026 15:24:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743471;
-	bh=O3IWCS1zOqGlK0U9RMMrRiYvnKW4C2hzUdKuROwSlBU=;
+	s=k20260515; t=1796743496;
+	bh=1/M5qjpYhaNDAntNmU7UBVynYQN3bM7cPn2euuAl9kg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IyOYWEHaaC4Rf4UrCoCqxPoSShlYL4/Fk9fwYnBUSE/ZvmEISVYs1TRpWqtrJOISn
-	 +Ny+bwwLP+CioNNMigzojxAumRX8MIapgVRfwj5apv24U0n864SRuAtnf5j7i+mUUg
-	 5V3MtJns104wtJMMgc5+re9E7D+noLj6Z6rTHNI2ltKlNgSa3bI2M9rWekE+2QUmiH
-	 K2cztlOBIWdwH1F3kO4KkuggfsGHA/8sfsM9VDrwEXS+T7zrm1wAjdx76P5xE3kN3x
-	 r+sQpmbjzWyBi+W1P+S49pruedZOw6LwG9bRBF9GbN/0PrUGeTALLafSFivBLHiiNy
-	 lz8GDfX4MV1DQ==
-Message-ID: <0436a455-f964-4225-a75f-13e4709a1a47@kernel.org>
-Date: Tue, 8 Dec 2026 16:24:27 +0100
+	b=DEFAfGtNTUsWjPXsna6f5CrGJL0O14lmdcwkErWPTC5CCwSZ66bPP18nrB6UhtFCx
+	 zLOrWZbdBR6B3aev/IPOBuPCiUdyhNb1sF3lYviVes1DV+e6gfv1T8Q3dXj+PzL2f1
+	 2Nuy+q8XeMwh/KYTrINpS+KEuOT3Dlf3ypIDogw6do0PtdSqWel5Ik87YiQbqHLpl1
+	 bFSTNAVKeTe4DT7Gyyd3gxAiV0fYegYUetW6Sm3d4/PJA9SF0S7V5mGhK31sWt8Dwo
+	 Jwpxih2JXo3+2d0CFm6fn4cOfadPqmYiplKSPv7Kx5IqpdIV0BdaFX2pDEwR8XqJ/y
+	 jnJtd7zSVtNJQ==
+Message-ID: <e20cc4fb-737b-409f-ac64-49806cf2e602@kernel.org>
+Date: Tue, 8 Dec 2026 16:24:54 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,48 +51,59 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 0/2] iio: adc: ina2xx: Fix capture thread delay math
-To: Yu-Ti Kuo <yuti@eastwillow.dev>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- =?UTF-8?Q?Stefan_Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
- Arnav Kapoor <kapoorarnav43@gmail.com>,
- Andy Shevchenko <andriy.shevchenko@intel.com>
-References: <20261208143119.679788-1-yuti@eastwillow.dev>
+Subject: Re: [PATCH] iio: max320210 Fix missing header in max30210
+To: Mark Brown <broonie@kernel.org>,
+ John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: linux-iio@vger.kernel.org
+References: <20261208151957.1079882-1-broonie@kernel.org>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261208143119.679788-1-yuti@eastwillow.dev>
+In-Reply-To: <20261208151957.1079882-1-broonie@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 08-Dec-26 15:31, Yu-Ti Kuo wrote:
-> Fix two delay calculation bugs in ina2xx_capture_thread() that can
-> stall the capture thread and hang buffer teardown.
+On 08-Dec-26 16:19, Mark Brown wrote:
+> The new driver implicitly relies on linux/interrupt.h:
 > 
-> Changes in v3:
-> - Put timespec64_add_ns() in patch 1 on a single line (Andy).
-> - Replace 1000 with NSEC_PER_USEC in patch 1 for consistency (Andy).
+> /tmp/next/build/drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
+>   231 | static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
+>       |        ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:241:10: error: use of undeclared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+>   241 |                 return IRQ_NONE;
+>       |                        ^~~~~~~~
+>       |                        TT_NONE
+> /tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declared here
+>    18 |         TT_NONE         = 0,
+>       |         ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:248:10: error: use of undeclared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+>   248 |                 return IRQ_NONE;
+>       |                        ^~~~~~~~
+>       |                        TT_NONE
+> /tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declared here
+>    18 |         TT_NONE         = 0,
+>       |         ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:255:10: error: use of undeclared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+>   255 |                 return IRQ_NONE;
+>       |                        ^~~~~~~~
+>       |                        TT_NONE
+> /tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declared here
+>    18 |         TT_NONE         = 0,
+>       |         ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:274:9: error: use of undeclared identifier 'IRQ_HANDLED'
+>   274 |         return IRQ_HANDLED;
+>       |                ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:645:2: error: call to undeclared function 'synchronize_irq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+>   645 |         synchronize_irq(st->irq);
+>       |         ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:825:9: error: call to undeclared function 'devm_request_threaded_irq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+>   825 |                 ret = devm_request_threaded_irq(dev, client->irq, NULL,
+>       |                       ^
+> /tmp/next/build/drivers/iio/temperature/max30210.c:826:29: error: use of undeclared identifier 'IRQF_ONESHOT'
+>   826 |                                                 max30210_irq_handler, IRQF_ONESHOT,
+>       |                                                                       ^
 > 
-> Changes in v2:
-> - Split into two patches and shorten commit messages.
-> - Explain and add an inline comment for halving short sampling periods.
-> - Drop v1 Reviewed-by tag due to splitting the patch.
-> 
-> v2: https://lore.kernel.org/linux-iio/20261207141441.7488-1-yuti@eastwillow.dev/
-> v1: https://lore.kernel.org/linux-iio/20261201172037.107305-1-yuti@eastwillow.dev/
-> 
-> Yu-Ti Kuo (2):
->   iio: adc: ina2xx: Fix 32-bit overflow in delay
->   iio: adc: ina2xx: Avoid negative sync poll delay
-> 
->  drivers/iio/adc/ina2xx-adc.c | 17 +++++++++++++----
->  1 file changed, 13 insertions(+), 4 deletions(-)
-> 
-> 
-> base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
-
-LGTM.
+> Signed-off-by: Mark Brown <broonie@kernel.org>
 
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
