@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732930;
-	b=Ez7h1hWLcsP1l24ideyHz72kp7AbaGYp15fV2FzDnREUbyS2dwDPBcP7jexXku/bOO4j
-	 /KxUlwZJ6DsgnS7gf8ayDgioLf4/TFxNY2ZRsfdaANy8KJYI1OBW4RAUEtH291PIex6Y/
-	 sNMQAQjJHIkpPRuBG+81/l3gz4bVvVpX0j+5xAQ6+y1fHlSZZUUlVWQlwc+VNWKUHvOJn
-	 GL6gWuCFecVRZtJomm5YVDWxacltclnCBtt07cHadZktwkIk9CaWMhwdgwahVeMv7SZsd
-	 i2LaihIsen0HiSoGedZnuTUTgUcs1l1rLKIrLsD/HCrn8tNKJObEmNLgd0w7SCuSQOA==
+	t=1796736360;
+	b=Qe5lgw8Z745lFjlanp/qgSagw9iJta/E24VGRRn+BSaICzHj2dsqy0iVCItukoTh9X4l
+	 yj0smDfDyz4Rd//MvpKK1dBkgs+h6ae2C74F/pgq7Hx35GHIxbcBIICtyu+KhbecKO1A8
+	 Pz04MpdRrM5/5GjwWPLdHZv/AVbbs9ElUVaWEC6W8nVFeKRWd5oRCkFuha/fjPOZEVMkc
+	 Q0QYgfj5j0IIq7iqvU3BQYUD8IBOZ1/yD80BILkRM1KSowBnCwUIMTcWK5ryXOD/ST0EE
+	 uLGMMlBubAowFnGqbTRs+vvVfUps7huofjZsyrxD3DzQk/m6eRn0lgTZ2H1axcJiFUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732930;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=D/OIIo3BaPIveSXW2tR8aHxy7cUk1oQfUCQBtr+lwFs=;
-	b=YruZmTIVIY8UicRlu+K1MbmvmuQE5KwtU7X7y4OGfDxnse9a05dPcnNcpU06hUfueSjn
-	 pRGzgIg8DwmkyPeLbp8HlwHLQJ5sD9TxBTX4Eu0nQcBH/L3mdGvPt1KWpgQcCLBkvzVOw
-	 QDASTM4G5jCrE+rHy0sXjsqKXlE/qv4dSKZcIRjgb1ay4Dif/3166xPDDRhg5h+MC9Apm
-	 m2IYFiTA2MTAocnH2p7wdWTd/VDb0sPqiN8rewLILbtDq/74VbILqAcmMj9oV0L8c7W2p
-	 7vKHOyt+CyIFE5CNjoNZPbsME3gKXm5pp/8IC8OCoozGZ5PBKVzIuVklo7UXwwetZbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736360;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
+	 In-Reply-To;
+	bh=G59tJhXz+GJfUWD92WxRZPGbrEVnLigrPPkJ3g2zhPo=;
+	b=zN1p+kpEZJpDAlYWf0ZnLC6MmDqT1Tei5RGEMz0uUst2isGIqHg7k02yT/64PmSqv1vz
+	 Vk9pmiInXYRR8KoXkhGr0ahIFB1l2M5torOr6eqiGzn/nQ4GrQ8cA15CBIBebzCXlrsbt
+	 AYUURfONrFI5ILlavPGXvgUoMBbnaCvkizSkop3P2r/Hax+JnnO25re1DEfXx5dasPQrM
+	 tNvyN6Fpw7Cda8efwmxoNvfTlu3Tor0T6+7F1xf6GqqWQaoF91MOh5e7uPUSA6uhhPgUK
+	 IEhtNGcaN9OxItowQX1y/XEjryhba4nTUxE5a96WxbP9F+AzFH7KGfRpT+aPMj6uDJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=oSdaoKyF;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=JVznCkxr;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=CqfZhPnk;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3AD606A31D;
-	Tue,  8 Dec 2026 12:28:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F3AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3E5606A31D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 13:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A3E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=oSdaoKyF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=D/OIIo3BaPIveSXW2tR8aHxy7cUk1oQfUCQBtr+lwFs=; b=oSdaoKyFgx/YWi8cEdNa6ZabBK
-	jJenU7R7cM8W7c0tbqJyPJ6w0Y4F9DkySGIzHgf5sXBB/mWFAkqHPuQIhuziuhiZJR5hkkb3tATUO
-	jJSo+Rut/zQot/gjOefvgO2BhExeayrHvPv3ayzcEgL+xABIyyueGyAwH9S8tjKHuDwhPyYAxoEuy
-	JQrYJRfNkKdKw4Jt2/yesXqOfgu7baJcP3RjU9k5lyl8ENA54OJaiLud32FaDaGHXQ6lNThP3G9KO
-	IenhmnYnHpVMzY3Gn8e5pmUjwHYt1+7HIuVVzE5+xA4nZYli5iTR7a7nHC11MTqD07v4OOErzOtAm
-	e8GqHG5A==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Conor Dooley <conor@kernel.org>, Damon Ding <damon.ding@rock-chips.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <ukleinek@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, William Breathitt Gray <wbg@kernel.org>,
- Lee Jones <lee@kernel.org>, Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-Subject:
- Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Date: Tue, 08 Dec 2026 13:28:28 +0100
-Message-ID: <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
-In-Reply-To: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
-References:
- <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=JVznCkxr;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=CqfZhPnk
+DKIM-Signature: a=rsa-sha256; b=JVznCkxrmygY2bI+H16WtCsGHbAdOCdGXMx8rQW9/sBSqKLPnpCVoVpb9FPhCngWm9u81/WdxPu5Hx3h5YV5lJhnMgsRHJE0SAB2NZZ8tNShD76/v2D5QojvwFHzgUApcRhoFfJoC59716eYj23wI6IXT4UPKgi2ayUail2eCajgrgsTDT51WVA7ragd0I/eElBEi7ZoWr85u2vWjkzbVzyY5P8HHq63EeCXBzknJmY7j+6U680tL5vZQYtEbYYgAH42vMrui6KUHqtqEuefWtNVw4uY0uuB9WW2/qmiKrQbscSc6x8DElQjM85z1ujXsZXSGJc16lJAf1PGOOiMPg==; s=purelymail1; d=jakkapong.dev; v=1; bh=sSl1Edu0pWTvjDDSZ6TzK9jLEI/rzKKMCvpbszGhglQ=; h=Received:Date:Message-Id:Subject:From:To;
+DKIM-Signature: a=rsa-sha256; b=CqfZhPnkXLNEZuWi9YLH0a6hz0Kja17MErt+brnTuB+u0aKbVhl+ZHpfqM5xozDMC2bBFA6XopoMrgYhNzyzpdav1KjTg1jkAS/bhzaqWBfC9B84ohmng/8Z/BL3AEUtdrcdsU2c1pAozhECcj3IZhV4renSZMyvctIDMR8qrQKTbrY6qmjIdspgwHx5W+ct3gIyVGplMgVG0LftZqTHC6PXOpBzOke1LAfV5rpGPvC6U9ZtiAtSuDUlZutLy6r7W5HewePm9kuXpimYFlPVlwvTlrGGtQJd+p1yAOVwBvW/MzfCkNO9byoah333aiE9wYBFAjAFNO8yAsk8uT8Z7Q==; s=purelymail1; d=purelymail.com; v=1; bh=sSl1Edu0pWTvjDDSZ6TzK9jLEI/rzKKMCvpbszGhglQ=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: linux-iio@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -876026964;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 08 Dec 2026 13:25:55 +0000 (UTC)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,183 +52,41 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 20:25:50 +0700
+Message-Id: <DNFDVOBQBDFK.1ZD9BF9TQXMSD@jakkapong.dev>
+Subject: Re: [PATCH 2/2] iio: adc: ti-ads1015: Add support for TLA2021
+From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+To: "Andy Shevchenko" <andriy.shevchenko@intel.com>, "Jakkapong Saksrisuwan"
+ <me@jakkapong.dev>
+Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>,
+ <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
+ <josua@solid-run.com>, <architanant5@gmail.com>
+X-Mailer: aerc 0.22.0
+References: <20261208100657.76724-1-me@jakkapong.dev>
+ <20261208100657.76724-3-me@jakkapong.dev>
+ <axf0in16NpEQx_Mb@ashevche-desk.local>
+In-Reply-To: <axf0in16NpEQx_Mb@ashevche-desk.local>
 
-Am Dienstag, 8. Dezember 2026, 07:54:37 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Damon Ding:
-> Hi Conor,
->=20
-> On 12/8/2026 3:48 AM, Conor Dooley wrote:
-> > On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
-> >> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> >>
-> >> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> >> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> >> several new features, and consequently differs in its bindings.
-> >>
-> >> Instead of expanding the ever-growing rockchip-pwm binding that already
-> >> has an if-condition, add an entirely new binding to handle this.
-> >>
-> >> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> >> and other functions share the same register range, clocks and
-> >> interrupt. Model the shared resources in the controller node and
-> >> describe the individual functions as child nodes, whose drivers live in
-> >> their respective subsystems. Only one function may be enabled per
-> >> channel at a time, so the function is selected statically by enabling
-> >> the matching child node.
-> >>
-> >> The controller can use the "pwm", "osc" or "rc" clock as its working
-> >> clock. And the interrupt is used to signal events of the individual
-> >> functions, such as the end of a capture.
-> >>
-> >> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> >> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> >>
-> >> ---
-> >>
-> >> Changes in v6:
-> >> - Model the PWMv4 block as a multi-function controller node with
-> >>    function child nodes instead of a single PWM controller node.
-> >> - Add child bindings for the PWM generation and capture functions.
-> >> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
-> >>    "ROCKCHIP PWM".
-> >> - Describe the clocks as controller working clocks, and select the
-> >>    source statically via "rockchip,clk-src".
-> >> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> >> ---
-> >>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++=
-++
-> >>   MAINTAINERS                                   |  13 ++
-> >>   2 files changed, 153 insertions(+)
-> >>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk=
-3576-pwm.yaml
-> >>
-> >> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm=
-=2Eyaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> >> new file mode 100644
-> >> index 000000000000..b9ab894c9485
-> >> --- /dev/null
-> >> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> >> @@ -0,0 +1,140 @@
-> >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> >> +%YAML 1.2
-> >> +---
-> >> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
-> >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> >> +
-> >> +title: Rockchip PWMv4 controller
-> >> +
-> >> +maintainers:
-> >> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> >> +  - Damon Ding <damon.ding@rock-chips.com>
-> >> +
-> >> +description: |
-> >> +  The Rockchip PWMv4 controller is a multi-function hardware block fo=
-und on
-> >> +  several Rockchip SoCs, such as the RK3576. It supports generating P=
-WM
-> >> +  signals, capturing PWM signals and several other functions that sha=
-re the
-> >> +  same register range, clocks and interrupt.
-> >=20
-> >> +  The node describes the shared resources of a single channel. The in=
-dividual
-> >> +  functions are described by child nodes, whose drivers live in their
-> >> +  respective subsystems. Only one function may be enabled per channel=
- at a
-> >=20
-> > Driver subsystems have nothing to do with a binding.
-> >=20
->=20
-> Got it. The binding should describe the hardware instead.
->=20
-> Will drop the driver-related comments in v7.
->=20
-> >> +  time, as they share the mode bits in the control register; the func=
-tion is
-> >> +  selected statically by enabling the matching child node.
-> >> +
-> >> +  The controller can use the "pwm", "osc" or "rc" clock as its workin=
-g clock.
-> >> +  And the interrupt is used to signal events of the individual functi=
-ons, such
-> >> +  as the end of a capture.
-> >> +
-> >> +properties:
-> >> +  compatible:
-> >> +    const: rockchip,rk3576-pwm
-> >> +
-> >> +  reg:
-> >> +    maxItems: 1
-> >> +
-> >> +  clocks:
-> >> +    items:
-> >> +      - description: Working clock of the controller, from a configur=
-able PLL.
-> >> +      - description: APB bus clock used for register accesses.
-> >> +      - description: 24 MHz crystal oscillator clock, fixed alternati=
-ve source.
-> >> +      - description: 400 kHz RC oscillator clock, fixed alternative s=
-ource.
-> >> +
-> >> +  clock-names:
-> >> +    items:
-> >> +      - const: pwm
-> >> +      - const: pclk
-> >> +      - const: osc
-> >> +      - const: rc
-> >> +
-> >> +  rockchip,clk-src:
-> >> +    description: |
-> >> +      Select the clock source of the PWM controller. The "pwm" clock =
-comes
-> >> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the i=
-nternal
-> >> +      RC oscillator.
-> >> +    $ref: /schemas/types.yaml#/definitions/string
-> >> +    enum: [pwm, osc, rc]
-> >> +    default: pwm
-> >=20
-> > Why is this a fixed property of the hardware?
-> >=20
-> > Should this not be a runtime decision, selecting that which best matches
-> > the current request?
-> >=20
->=20
-> The clock source is fixed at board design time rather than chosen at
-> runtime. The CRU clock provides the highest precision, while OSC and RC
-> keep the PWM running in deeper suspend states. The required sleep level
-> of the PWM consumer is therefore decided when the board is designed. For
-> example, a breathing LED may use RC to stay active in deep suspend,
-> while a regulator may use OSC to work in shallow suspend.
->=20
-> I also considered keeping the CRU clock at runtime and switching to
-> OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
-> switching the clock source would break the continuous PWM output. That
-> makes a runtime switch undesirable.
+On Tue Dec 8, 2026 at 7:14 PM +07, Andy Shevchenko wrote:
+>>  	const int			*scale;
+>>  	const int			scale_len;
+>>  	bool				has_comparator;
+>> +	bool				no_pga;
+>
+> To me sounds like it should be inverted and called has_pga.
+> Yes, it will require to update all other chip info to set
+> it to true. But it will get the consistent field naming schema.
+>
+>>  };
 
-Hmm, the firefly-rk3576-pc is the only schematics I have for a rk3576,
-so this might be inaccurate. But I'm wondering where the board-level
-design choice for the clock source should be visible.
+was minimizing line of changes.
+will change to has_pga in v2 if there's no further comment on the
+contrary.
 
-I do understand that a pwm driving a regulator should not change it's
-clock-rate/-parent while running, but where does that affect you while
-the pwm _is_ running?
-
-As far as I know both the regulator and pwm frameworks go to great
-lengths to not touch running settings when creating regulator instances?
-
-So the only thing touching the clock-rate is rockchip_pwm_v4_write_wf()
-the pwm write waveform callback, and this should be called just when new
-pwm settings are written anyway?
-
-Am I missing something?
-
-
-Heiko
-
-
-
+--=20
+Best regards,
+Jakkapong Saksrisuwan
 
