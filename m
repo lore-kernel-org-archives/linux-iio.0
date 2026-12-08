@@ -1,61 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725088;
-	b=mzP6KDdRyvjZP4A+jzEiaV/yyJLeK4TXaOcqwk0fPiyJXAK0BC91r2tFaAshxtWYADvm
-	 FYo1OB1DEb2ZWSNw74EtpeoDakUhkc9YPE1+zeIkbyDB38lvTrva2TkXIZb+D9V+EHKw3
-	 kg8Ov4D4JK+vK/ss7IFv751w/06cAjG2R31Zh4IG5G5j9GUErTxnO//xGIhwpFbon9QLA
-	 FR3+kIKH2DXSLlviPhTVceQccauYWMRW4jfwc4/Nkf+ubfoHAoVw0CzTbKciRrd5RDybF
-	 ZU34OBVFIjfmeDNRXbca7iLPWExy23dR5LWACLk6YBFXk6Ujx5t5T3X0hFsM2Z0B+kg==
+	t=1796725428;
+	b=S/CeNtbRhxu1jth6oxISoPCd7fBrj/NHTi6LKjWvWVRiGZOy4+NPFRdVHhrSRJ1eK6OQ
+	 ZiY6AnTn3ea5XKZz27Rx7Q4l08mIKtJMVAI/fi5IVwaTDgZKaSBYdyP4wgq75tk38ddA3
+	 eW39r58M/6Bp4GgrrshbrXi8jsIEN4EBdw2ElJ5+BTRKJe7yW4vLaheTcisvYmbfV9jjg
+	 wX8s0IBR7Rd6eTvA0oFJ+yBttoZt/GaGPuvWa2EqIm+MNkzTZS3T/yOeGJhd0c0e8fQnK
+	 zoDD78DGusEODThyWatjd70UaO3ZdqGFL8VWVtgC4LgEheLf+DLoN9xqW/GUKFu0whQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725088;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QN+gc5wYDhLs+TEm1fnFsJDVZzvzOOaNf8Rdue+lfHk=;
-	b=NZjkR+sD1XUkabfJiSLrPR9rN6A0tZD8buZfvngrJwOgf9cdkFvUDtBEpQG1yu4ZvVe5
-	 4A0r5M3uLt8VVlDtHoeqKg8qTojBYZJfHLn4rM4DlhhPKEC3/uXGnd4LCtPyB/KhfxkMp
-	 /pSX+KEQcH3bcKr3UAFpfNo3h1QCvViTkyGKUMireCT7z6k/DPNKwx7gupDFBGyGGVCHj
-	 sdzb/xV5zqhcIf2bUhaXPIYoNvCu/NFpSabeUxzch8uC1RsZPy/K69zxctc3ECmXG5xRx
-	 xavD1z/O5FTXiHlTjKnkJI0HjkyTLbpz/sWsm1+10r/fsA7u45KrAN7h+mGQmMJiL7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725428;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=BVFAwZ3A4+jz+ex0wm30/7ts+4ScWOd+hxRLB8cDj7Q=;
+	b=WigHt//zW+McnrramzkvBVtBeu7SRFW9/JJMDhTKETSpZ9jL7SBTCQYIC3Q/+eVyaNZI
+	 8ADiZD5n02WuFAY4lDYiqZCHKFC8S/CE52h4kl37zTo6xsIvXim4I40+NxYVgiB5aQS/o
+	 pQ4ggKZ9RmFEZM79K0F5f1B6UibsPjfJMFJ36oumLEMSUUPvq9+IAAl06ZYwmpVfHuCyI
+	 x9SK18G0SZ8vTsiiN/eC8joIrP0ZN9O7dMsm9Kve4G7unWpzz029mkpj7TW8GijxCOhj6
+	 0yCP63JUbknQQW6g+aa/X+1wL9wNEYUAcaP+ohoY8AH7vWSE9SBR0qxZ3ZaDUNRqPYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=drx5eChD;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=hexin.host;
+	spf=pass smtp.mailfrom=hexin.host;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FB2606A31D;
-	Tue,  8 Dec 2026 10:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20FB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=drx5eChD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QN
-	+gc5wYDhLs+TEm1fnFsJDVZzvzOOaNf8Rdue+lfHk=; b=drx5eChDHB5S5f3rZl
-	1zNCDQ2NyaAeV0Cbzawa+yq9A+gEEKkoJ++GevmU3qzSOveDFNd+Rn/h+6ipc76d
-	N4yhWYyUKknkoyjqcoA618ziMwxaMipiECyCNKJKTLd6MknlYarzGIHfMqkXVuyA
-	694CawCddGN5aEY2VnyQo16WQ=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_6892RdrkMkGMw--.3797S2;
-	Tue, 08 Dec 2026 18:17:35 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v5] iio: adc: ad7779: reject sampling frequencies below 1 kHz
-Date: Tue,  8 Dec 2026 18:17:31 +0800
-Message-ID: <20261208101732.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3006D606A31D
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 10:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3006D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hexin.host
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hexin.host
+X-QQ-mid: zesmtpip3t1796725379t5d9673d0
+X-QQ-Originating-IP: 4ZcVvMZlKBRNnMJWAo1lRUV2DY8CVPh1N2T8oSZJcdE=
+Received: from [IPV6:2408:8207:8434:2f71:6ecd: ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 08 Dec 2026 18:22:57 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1691428439094628136
+Message-ID: <73A15351245A6DD8+281f9ae5-d2bd-4b64-a237-8f54cdfe4edd@hexin.host>
+Date: Tue, 8 Dec 2026 18:22:57 +0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,68 +50,64 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iio: accel: stk8ba50: support mount matrix
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
+References: <20261208-stk8ba50-mm-v1-1-ef47302f3c0c@hexin.host>
+ <axfCttxe1PJyTLWr@ashevche-desk.local>
+Content-Language: en-US
+From: He Xin <hexin@hexin.host>
+In-Reply-To: <axfCttxe1PJyTLWr@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_6892RdrkMkGMw--.3797S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uryfCFy5Zw4ftryUtFW8Zwb_yoW8ZF1fpr
-	Z8Ga4DtryktFn0k3WkJr4kua4rCanrAw429Fy0yayUAw45uFs8tryYgrySgr13GrZ7KFs3
-	Jrs8GrZ8WFyq9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR1GQ3UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7h8mZGsX2T+8WgAA3P
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:hexin.host:qybglogicsvrgz:qybglogicsvrgz5b-1
+X-QQ-XMAILINFO: MW//binZVb2s5onWqKxxsOqU8Wdb/wUxigJQZOfvF2GbkR4B688EVh0k
+	H1VaJbSxLT4nMrb8B+Rrs+IQUMo5FmMI44Mvze06oK/LKYOwkuunSjkaHxQVXMslt3ia0hc
+	DVd7nPATPTDNfK3tVdrEKmFrZrk4bUz5E9mgkesiGenF6kLF23VLrXt31GUYfpsi8YeMYNH
+	e8i4SpytKzIRnXXSxRK+QEwWIy88xdoIH0C8YUcgdSc5Ka/C9B+4+dNGIx44jvWSzk+Bo1c
+	w5UcqSXppo+mKzUn+1433q00XC8qsCWCh0Bx0XCkUh7tCjbvoamBkNExNuQjPQHCPjhYwDe
+	y1nHicArKCCzgHEd3/mi0ed+duB0FMJtSycIK5GjCoRUWp1rBLml6FqOB22QItEfmTkRDH5
+	7scSeJW7fS58KuXoIUPIuaQxt997iHkvrHJID2eMhEeGKP6dixy5YGbdOGsKQiGgSdKzaLU
+	7gzW49KncNk8/7Uy2YFCzVAjW9T7D1cIeL3bVDCY4uYy3BCgDI84+x9Ysb6jYArW9Spr0Tw
+	od/uj/WJFx3A1HGIGpyADrdF5UcvQzVeLufELW7Sm2QSIQA5X/ZgdtZIfpI836QSHE6Jhxv
+	NeAI8qauxp+0LXZih7b7q5xEmf3VopQoNOAj/Djn6l6TKEbngpDndRVZYq8DaOutr1g/T1B
+	Ph9/oBXs6jldZ5urcBPj9G9qOg10B6bSunleVWOVtMa0rR6yrMkGZYMwxgQXMCShv+AsH3w
+	eix1nUmLbRP+4dX2dsgFWGoiAzOqdCagF3hXA524fBvHN08bDMvSf7W70y4zluy1StcOHhA
+	SRITjzDcg7DmOU7ncbj59BFCxHDuXQvP1vQlJxWvEOfPGrAbpGqf+NUymu2cgiPSH/A8DK7
+	c8FU28spub6Hr9GsL2oo0O9E2zI/hp+1mH6Bnt1iw3r0VY25ktPf7o1zOo4x9FfLhJnSOOp
+	K+fNZAmKlSRJZWjPmyGJ1szJY/rUllWrnZISwveRE8D3neWUQKrrLnmt34Gkvc1a0ZS7/TV
+	iJnS4+UPuf1+7+dEC6AwpZacre4wU=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only the
-upper bound is validated, so writing a sampling_frequency between 0 and
-999 to the attribute makes freq_khz 0 and the following divisions raise a
-divide error in the kernel:
 
-  dec  = div / freq_khz;
-  frac = div % freq_khz;
+On Tue, Dec 08, 2026 at 10:41:26AM +0200, Andy Shevchenko wrote:
+> These two paragraphs may go to the comment block after '---' line below.
 
-iio_write_channel_info() passes the parsed integer straight to
-write_raw(), so writing the attribute can trigger this.  The driver
-computes the divisor in whole kHz, so a frequency below 1 kHz is out of
-range.
+They are in the message because Jonathan asked for a description of why
+this one is unusual, and that description is only of use if it stays in the
+log.  I can move the second one below the cut if you and he both prefer
+that, and if a new version is needed anyway I will fold in the `dev`
+variable at the same time so that line fits in 80 columns.
 
-Fold the new lower bound into the existing upper-bound check and report
-both with -ERANGE.
 
-Fixes: c9a3f8c7bfcb ("drivers: iio: adc: add support for ad777x family")
-Cc: stable@vger.kernel.org
-Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v5:
-- Fold the lower bound into the existing upper-bound check and return
-  -ERANGE, as suggested by Andy Shevchenko.
-- Write the lower bound as (1 * HZ_PER_KHZ); we compare values, not
-  multipliers.
-- Rephrase the trigger: IIO writable attributes are mode 0200, so drop the
-  "unprivileged" wording.
-- Add Reviewed-by from Arnav Kapoor.
+> On top of that, we may introduce a helper that does these two at once.
 
- drivers/iio/adc/ad7779.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/adc/ad7779.c b/drivers/iio/adc/ad7779.c
-index 79fb38d..13790ba 100644
---- a/drivers/iio/adc/ad7779.c
-+++ b/drivers/iio/adc/ad7779.c
-@@ -275,8 +275,13 @@ static int ad7779_set_sampling_frequency(struct ad7779_state *st,
- 	    sampling_freq > AD7779_SINC5_MAXFREQ)
- 		return -EINVAL;
- 
--	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
--		return -EINVAL;
-+	/*
-+	 * freq_khz below is a divisor, so the frequency has to be at least
-+	 * 1 kHz to produce a non-zero divisor.
-+	 */
-+	if (sampling_freq < (1 * HZ_PER_KHZ) ||
-+	    sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
-+		return -ERANGE;
- 
- 	div = AD7779_HIGHPOWER_DIV;
- 
--- 
-2.53.0
+I will post that helper separately.  Five places repeat the block today:
+kxcjk-1013, mxc4005, bmi323, st_lsm6dsx and this one; bmc150-accel is not
+one of them, it also has to try ROMS and set the display label. With the
+helper each of them needs one call instead of carrying the block.
+
+The rest of that series stays on hold until the core question settles.
+
+Thanks,
+He Xin
+
+
+
 
