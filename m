@@ -1,66 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703077;
-	b=f9hOtRLPlCLZR+lZAcJEL2Y3JFWyoAyzfPTYMEViQW8r+PpWtgzMRaJ74eRHPQ2PNfsH
-	 5NBahRE6tXNdO4D+GFLWYueM8Fq0kTgCEpjA35uT1sNT3wAFLaz/rrse7R+ugvHKC0fb1
-	 kVhX6dycJYTatelBOckEq9h4NuFSqcua8cvPyqj2IM7akX99FlLwf6tZjbqfybPQv8o6L
-	 7unUHbWI9o9xriK0+t0E+7BxMAxtrJUrQ82jUXMcb6k4ciyM0JTFPHRS4IxCYNPF6pnmB
-	 g8RRNyl4jeq7DtwAQysJnzzLKwwezlGIswf7nf6E4Xa9N3qtjHSp4Q0OJON6a7Rtn6w==
+	t=1796712888;
+	b=bPfYRzNXLLD90cHvqtK+NFtjjjIfq4TBb1fGRZDZqaopiuZ4QeFjv8oY2jK5VKdqWle4
+	 xwkCM0X0AMLPksyaiNM/ZKbzvoAhNXOe4PKEOibacAA6WowhvvE6tJ5hXdocHbYB57n91
+	 iPWFInfWz7AWLOyjD1+8Bg4srdNfF4k7d4UCI2Kw0wRP8Snwj97nHByEtgRFM0XGbDLtI
+	 68K9zHzyKDpjKab6eDQfW2ZqPU65QWBzYfJMASjpT08uf4r009YRTuaPabNHL8YFuCRQ0
+	 zI8foDX4u0jtbTU4RoRe95TzOCdcfDd1OKPgimJOOkvlGGo/rNY9kFjZUgUXcD+9lDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703077;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=gSh1yGVIdahi5/dlo4CmB7LeBvmgUpa6ZQEPkBA9dX8=;
-	b=iV8o3ZNbw0OnLbAgsN/Vc6byUw8QZRyGNS/ftdcZzcFpY/Li5F+fiZl7L3/ICcepj+EJ
-	 Uu88vyv1paRiqHReGkPUyaBNhYqSvEc3s/nXbUwvj8j9Ov+toSy4R0j6miFq19tOM5FlD
-	 GO2Ckghi6CiG/cL75Hqk/3hI6jdpPntrP/uKwBaKK6e8XKsUA7OpJBEVAbhu66S86W7nq
-	 TpqqSKVJTiK6SElOlNj0UVxZmcRFnxd2N/FbuwjpPXBx1As18pV0nV+9fzQzjRgK6RzyZ
-	 mn2toFRe6K2hwIqp+5sOAHaLAaOoR/P0/8uvCdHDHossJd1FY9GW/ZWZtBs8lpIpoMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712888;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=zi9ijM33aBJ6n4m0fZrjGIpw1k3krRJgs9wuFPIdYD0=;
+	b=h3WDJvtajG//NV7Lr7223S/t5GGBOFIL+rCXs53Z2v5ue8Bsw3Ey3X9KbszkTlsza0pX
+	 DSdazXMh8/pWJ0QZ0fcKJF6hHJNlBHOePe9JvLKX5fNOyV3GpFxTYNlZjMvTtU9x7jnY4
+	 sJiQ34Vmg/eSrUBIldspZF6Zmr7zmmrF4NBMTxWsxgLcGjQ3BmjOUk3NspnoVCjgLjw08
+	 7hGBpJZBnA4fnCMhFSaIBuZ+eHQ+/tfAYfunAcE9I66blg8J/XRbl/p8bFROVs9wokXi+
+	 0FcIIPhZQwjPTSbwdUNPVZiuNe8Lckcl/Pe0op5Hnvh+Cs+FiYqHytVTQ5VQGZccjDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=GA7dWl12;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=HO8B7QDD;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gJ3LA8YU;
+	arc=none smtp.remote-ip=103.209.128.145
+Received: from mail-m128145.netease.com (mail-m128145.netease.com [103.209.128.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E35606A31D
-	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 04:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E35606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F015606A31D;
+	Tue,  8 Dec 2026 06:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F015606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=GA7dWl12;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=HO8B7QDD
-DKIM-Signature: a=rsa-sha256; b=GA7dWl12K0qgYnjGLuZGs6pQJ5JroKszQBH9vhCJgPQA0HYRCo+d1iJ+s/3FIEYfyXe7jxWZ59n13ScHOhuyeQ6p3AdVW+EpV2QglEYYTULnR2ZnV5V4C5EaDdr3R7S3ESPkPFSCF1HfTH8Ey2KFglVq62dmF+J4vbpS6f9XGC+U7YQ+rRjJ3UtocVLi4I+JKQxz329Shi/7wJs85xc28nJrTdFxp9d5fTVKeBSUlpzW/QJQpIDUAgW1w8TA0Mj2mgsSLUiTpJ2ZRpGbBnSeJ3lshaBdFBuWaql6peFv1gPjTkp7UCN/bOQ5om4HdNygwD0XGDbFHY+h0snF3CepkA==; s=purelymail1; d=jakkapong.dev; v=1; bh=s7Zltq1wmWYur4smvBT0p8OGtvprJ8qS9Z9mCH3iN0E=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=HO8B7QDD733Uk1u6o8GKqrVnbPh3xtzE4O6v/zf/+LlVX5owEf28OM5FUzwUJrhQaLejXq6s8uh0Wm0+q2Z8QN01AqoMKE+vfQbna6XkX1Es3JI/rDpqL4sAP0J2U2UrLZIi6jTCsg0NHAqhWF/VKOGxPZidb/ewod/WOuxdY1JeTwHLj6nAulM2SgCS24RdX8rFUvdtvUo6HcZADCehCupHzyJfrsvFW+ZrqPn6mqHtJCTodq3+OJNW7XUorOJpFjoI6lzbsJ37BdFfiC01Yt2QM8/A0tHlFcLIilwWbJmPHlokKTYDMYBxcJZmdyLa7m6Sdbr+y1wKGxVkJeopyw==; s=purelymail1; d=purelymail.com; v=1; bh=s7Zltq1wmWYur4smvBT0p8OGtvprJ8qS9Z9mCH3iN0E=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: linux-iio@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1996624943;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 08 Dec 2026 04:11:13 +0000 (UTC)
-From: Jakkapong Saksrisuwan <me@jakkapong.dev>
-To: linux-iio@vger.kernel.org
-Cc: jic23@kernel.org,
-	andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH v2 3/3] iio: adc: mcp320x: Add support for MCP3302 and MCP3304
-Date: Tue,  8 Dec 2026 11:09:02 +0700
-Message-ID: <20261208040902.66513-4-me@jakkapong.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208040902.66513-1-me@jakkapong.dev>
-References: <20261208040902.66513-1-me@jakkapong.dev>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gJ3LA8YU
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 701e07b93;
+	Tue, 8 Dec 2026 14:54:36 +0800 (GMT+08:00)
+Message-ID: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+Date: Tue, 8 Dec 2026 14:54:37 +0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -70,151 +48,318 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+From: Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+To: Conor Dooley <conor@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+ Amin Gattout <amin.gattout@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Alexey Charkov <alchark@flipper.net>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+Content-Language: en-US
+In-Reply-To: <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2546ec9f203a8kunm2aacf3342ca708
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHktDVk8ZQx9NGU0YHx5KTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=gJ3LA8YU4uZh4rDG3GU29Hc4EhBhTVL0MyQ/YNAxFGqz9i5Kwi/XkvVY9TQLra4kuvBWDfOGqbakJZX4u0LgXvssO7JWS5rsAoTEBI3CukKJXeSMY3MVPViSIqmaa03GJfP2CbsQYN1aD4Eeeux/rvBudFpvsTL4p1JxNEaDu9o=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=zi9ijM33aBJ6n4m0fZrjGIpw1k3krRJgs9wuFPIdYD0=;
+	h=date:mime-version:subject:message-id:from;
 
-The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
-ADCs with 4 and 8 input channels. They take the same command bits as the
-MCP3204 and MCP3208, but return two's complement data.
+Hi Conor,
 
-The sign bit is not counted toward resolution, which is set to 12.
+On 12/8/2026 3:48 AM, Conor Dooley wrote:
+> On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
+>> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>>
+>> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+>> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+>> several new features, and consequently differs in its bindings.
+>>
+>> Instead of expanding the ever-growing rockchip-pwm binding that already
+>> has an if-condition, add an entirely new binding to handle this.
+>>
+>> The PWMv4 hardware is a multi-function block: PWM generation, capture
+>> and other functions share the same register range, clocks and
+>> interrupt. Model the shared resources in the controller node and
+>> describe the individual functions as child nodes, whose drivers live in
+>> their respective subsystems. Only one function may be enabled per
+>> channel at a time, so the function is selected statically by enabling
+>> the matching child node.
+>>
+>> The controller can use the "pwm", "osc" or "rc" clock as its working
+>> clock. And the interrupt is used to signal events of the individual
+>> functions, such as the end of a capture.
+>>
+>> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v6:
+>> - Model the PWMv4 block as a multi-function controller node with
+>>    function child nodes instead of a single PWM controller node.
+>> - Add child bindings for the PWM generation and capture functions.
+>> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>>    "ROCKCHIP PWM".
+>> - Describe the clocks as controller working clocks, and select the
+>>    source statically via "rockchip,clk-src".
+>> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+>> ---
+>>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++++
+>>   MAINTAINERS                                   |  13 ++
+>>   2 files changed, 153 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>>
+>> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> new file mode 100644
+>> index 000000000000..b9ab894c9485
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> @@ -0,0 +1,140 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Rockchip PWMv4 controller
+>> +
+>> +maintainers:
+>> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> +  - Damon Ding <damon.ding@rock-chips.com>
+>> +
+>> +description: |
+>> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
+>> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
+>> +  signals, capturing PWM signals and several other functions that share the
+>> +  same register range, clocks and interrupt.
+> 
+>> +  The node describes the shared resources of a single channel. The individual
+>> +  functions are described by child nodes, whose drivers live in their
+>> +  respective subsystems. Only one function may be enabled per channel at a
+> 
+> Driver subsystems have nothing to do with a binding.
+> 
 
-Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
----
+Got it. The binding should describe the hardware instead.
 
-Notes:
-    This is based on the datasheet (DS21697F) and the driver cross-check
-    only. I do not have an MCP3302/04, so it is untested on hardware.
-   =20
-    AI assistance: I used an AI assistant (Qwen) to help read the
-    datasheet and the driver and to draft this message. I checked the
-    channel tables (DS21697F Tables 6-1/6-2, cross-checked against the
-    MCP3204/08 datasheet DS21298E) and the RX bit math against the timing
-    diagrams (Figures 6-2 and 6-3) myself. Build-tested (W=3D1, C=3D1) and
-    checked with checkpatch.pl --strict; not tested on hardware.
-   =20
-    For v2, I also used Claude to help address the review comments and
-    word the changes.
+Will drop the driver-related comments in v7.
 
- drivers/iio/adc/Kconfig   |  2 ++
- drivers/iio/adc/mcp320x.c | 28 ++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
+>> +  time, as they share the mode bits in the control register; the function is
+>> +  selected statically by enabling the matching child node.
+>> +
+>> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
+>> +  And the interrupt is used to signal events of the individual functions, such
+>> +  as the end of a capture.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: rockchip,rk3576-pwm
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: Working clock of the controller, from a configurable PLL.
+>> +      - description: APB bus clock used for register accesses.
+>> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
+>> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: pwm
+>> +      - const: pclk
+>> +      - const: osc
+>> +      - const: rc
+>> +
+>> +  rockchip,clk-src:
+>> +    description: |
+>> +      Select the clock source of the PWM controller. The "pwm" clock comes
+>> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
+>> +      RC oscillator.
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum: [pwm, osc, rc]
+>> +    default: pwm
+> 
+> Why is this a fixed property of the hardware?
+> 
+> Should this not be a runtime decision, selecting that which best matches
+> the current request?
+> 
 
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index 23aff5d14da8..9b58d05e9d53 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -1230,6 +1230,8 @@ config MCP320X
- =09  - MCP3204
- =09  - MCP3208
- =09  - MCP3301
-+=09  - MCP3302
-+=09  - MCP3304
- =09  - MCP3550
- =09  - MCP3551
- =09  - MCP3553
-diff --git a/drivers/iio/adc/mcp320x.c b/drivers/iio/adc/mcp320x.c
-index 9b3f4fc058e2..bac7a73752bf 100644
---- a/drivers/iio/adc/mcp320x.c
-+++ b/drivers/iio/adc/mcp320x.c
-@@ -20,6 +20,8 @@
-  * ------------
-  * 13 bit converter
-  * MCP3301
-+ * MCP3302
-+ * MCP3304
-  * ------------
-  * 22 bit converter
-  * MCP3550
-@@ -34,6 +36,7 @@
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21034D.pdf  mcp3202
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21298c.pdf  mcp3204/08
-  * https://ww1.microchip.com/downloads/en/DeviceDoc/21700E.pdf  mcp3301
-+ * https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf  mcp3302/04
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21950D.pdf  mcp3550/1/3
-  */
-=20
-@@ -43,6 +46,7 @@
- #include <linux/module.h>
- #include <linux/iio/iio.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/unaligned.h>
-=20
- enum {
- =09mcp3001,
-@@ -54,6 +58,8 @@ enum {
- =09mcp3204,
- =09mcp3208,
- =09mcp3301,
-+=09mcp3302,
-+=09mcp3304,
- =09mcp3550_50,
- =09mcp3550_60,
- =09mcp3551,
-@@ -105,8 +111,10 @@ static int mcp320x_channel_to_tx_data(int device_index=
-,
- =09case mcp3202:
- =09=09return ((start_bit << 4) | (!differential << 3) |
- =09=09=09=09=09=09=09(channel << 2));
-+=09case mcp3302:
- =09case mcp3004:
- =09case mcp3204:
-+=09case mcp3304:
- =09case mcp3008:
- =09case mcp3208:
- =09=09return ((start_bit << 6) | (!differential << 5) |
-@@ -160,6 +168,10 @@ static int mcp320x_adc_conversion(struct mcp320x *adc,=
- u8 channel,
- =09=09*val =3D sign_extend32((adc->rx_buf[0] & 0x1f) << 8
- =09=09=09=09    | adc->rx_buf[1], 12);
- =09=09return 0;
-+=09case mcp3302:
-+=09case mcp3304:
-+=09=09*val =3D sign_extend32(get_unaligned_be16(adc->rx_buf) >> 3, 12);
-+=09=09return 0;
- =09case mcp3550_50:
- =09case mcp3550_60:
- =09case mcp3551:
-@@ -343,6 +355,18 @@ static const struct mcp320x_chip_info mcp320x_chip_inf=
-os[] =3D {
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
- =09=09.resolution =3D 12,
- =09},
-+=09[mcp3302] =3D {
-+=09=09/* same channel layout as the MCP3204 */
-+=09=09.channels =3D mcp3204_channels,
-+=09=09.num_channels =3D ARRAY_SIZE(mcp3204_channels),
-+=09=09.resolution =3D 12,
-+=09},
-+=09[mcp3304] =3D {
-+=09=09/* same channel layout as the MCP3208 */
-+=09=09.channels =3D mcp3208_channels,
-+=09=09.num_channels =3D ARRAY_SIZE(mcp3208_channels),
-+=09=09.resolution =3D 12,
-+=09},
- =09[mcp3550_50] =3D {
- =09=09.channels =3D mcp3201_channels,
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
-@@ -467,6 +491,8 @@ static const struct of_device_id mcp320x_dt_ids[] =3D {
- =09{ .compatible =3D "microchip,mcp3204" },
- =09{ .compatible =3D "microchip,mcp3208" },
- =09{ .compatible =3D "microchip,mcp3301" },
-+=09{ .compatible =3D "microchip,mcp3302" },
-+=09{ .compatible =3D "microchip,mcp3304" },
- =09{ .compatible =3D "microchip,mcp3550-50" },
- =09{ .compatible =3D "microchip,mcp3550-60" },
- =09{ .compatible =3D "microchip,mcp3551" },
-@@ -485,6 +511,8 @@ static const struct spi_device_id mcp320x_id[] =3D {
- =09{ .name =3D "mcp3204", .driver_data =3D mcp3204 },
- =09{ .name =3D "mcp3208", .driver_data =3D mcp3208 },
- =09{ .name =3D "mcp3301", .driver_data =3D mcp3301 },
-+=09{ .name =3D "mcp3302", .driver_data =3D mcp3302 },
-+=09{ .name =3D "mcp3304", .driver_data =3D mcp3304 },
- =09{ .name =3D "mcp3550-50", .driver_data =3D mcp3550_50 },
- =09{ .name =3D "mcp3550-60", .driver_data =3D mcp3550_60 },
- =09{ .name =3D "mcp3551", .driver_data =3D mcp3551 },
---=20
-2.47.3
+The clock source is fixed at board design time rather than chosen at
+runtime. The CRU clock provides the highest precision, while OSC and RC
+keep the PWM running in deeper suspend states. The required sleep level
+of the PWM consumer is therefore decided when the board is designed. For
+example, a breathing LED may use RC to stay active in deep suspend,
+while a regulator may use OSC to work in shallow suspend.
+
+I also considered keeping the CRU clock at runtime and switching to
+OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
+switching the clock source would break the continuous PWM output. That
+makes a runtime switch undesirable.
+
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +    description: Used by the individual functions to signal events.
+>> +
+>> +  "#address-cells":
+>> +    const: 0
+>> +
+>> +  "#size-cells":
+>> +    const: 0
+>> +
+>> +  pwm:
+>> +    type: object
+>> +    allOf:
+>> +      - $ref: /schemas/pwm/pwm.yaml#
+>> +    additionalProperties: false
+>> +    description: PWM generation function.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: rockchip,rk3576-pwm-output
+>> +
+>> +      "#pwm-cells":
+>> +        const: 3
+>> +
+>> +    required:
+>> +      - compatible
+>> +      - "#pwm-cells"
+> 
+> Why is this not just part of the parent node?
+> There's no conflict of resources, it looks like a convince to probe a
+> driver rather than some actual property of the hardware.
+> 
+>> +  capture:
+>> +    type: object
+>> +    additionalProperties: false
+>> +    description: PWM capture function, exposed through the counter framework.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: rockchip,rk3576-pwm-capture
+>> +
+>> +    required:
+>> +      - compatible
+> 
+> Same here, no properties at all so this looks like it exists just to
+> probe a driver conveniently.
+> 
+> Why can't you drop the child nodes entirely and do your pwm v
+> tach/counter decision based on whether or not there is a #pwm-cells
+> property in the node?
+
+Agreed. Will follow your suggestion in v7.
+
+I think the boards can use /delete-property/ to make that choice, since
+there are only two functions now.
+
+For the future: when we add more functions (say an A/B phase counter or
+IR transmit), would a "rockchip,pwm-mode" property selecting the
+function be acceptable, similar to "atmel,usart-mode" in
+drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
+drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
+function driver based on the mode?
+
+Best regards,
+Damon
+
+> 
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - interrupts
+>> +  - "#address-cells"
+>> +  - "#size-cells"
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    soc {
+>> +        #address-cells = <2>;
+>> +        #size-cells = <2>;
+>> +
+>> +        pwm@2add0000 {
+>> +            compatible = "rockchip,rk3576-pwm";
+>> +            reg = <0x0 0x2add0000 0x0 0x1000>;
+>> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
+>> +                     <&cru CLK_RC_PWM1>;
+>> +            clock-names = "pwm", "pclk", "osc", "rc";
+>> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+>> +            #address-cells = <0>;
+>> +            #size-cells = <0>;
+>> +
+>> +            pwm {
+>> +                compatible = "rockchip,rk3576-pwm-output";
+>> +                #pwm-cells = <3>;
+>> +            };
+>> +
+>> +            capture {
+>> +                compatible = "rockchip,rk3576-pwm-capture";
+>> +                status = "disabled";
+>> +            };
+>> +        };
+>> +    };
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 84cb98ef4c49..e98092b8eafe 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -24349,6 +24349,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
+>>   F:	drivers/media/platform/rockchip/rkisp1
+>>   F:	include/uapi/linux/rkisp1-config.h
+>>   
+>> +ROCKCHIP PWM
+>> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> +M:	Damon Ding <damon.ding@rock-chips.com>
+>> +L:	linux-rockchip@lists.infradead.org
+>> +L:	linux-pwm@vger.kernel.org
+>> +L:	linux-iio@vger.kernel.org
+>> +S:	Maintained
+>> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> +F:	drivers/counter/rockchip-pwm-capture.c
+>> +F:	drivers/mfd/rockchip-pwm-v4.c
+>> +F:	drivers/pwm/pwm-rockchip.c
+>> +F:	include/linux/mfd/rockchip-pwm-v4.h
+>> +
+>>   ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+>>   M:	Daniel Golle <daniel@makrotopia.org>
+>>   M:	Aurelien Jarno <aurelien@aurel32.net>
+>> -- 
+>> 2.34.1
+>>
+>>
 
