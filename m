@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718992;
-	b=dve8mxUaLf0JIFvUgebTGIWBYFYye7DItcTCZSaLMqasPa68U0/a08c9lVcT/1LDnVVu
-	 l7XcrENRz5aL4SNsf8UBJ7IpkRdMwtbJSby+cn6mi0QZGBzNUwDwHoIgcf80pU6jebJFm
-	 tl4kmAZtDE4qq3dccaY/fFUG4oERAwoNnKAzd7Y3tbKvqGQA8ykiWXVhdYWjgzCdjuqNu
-	 Q7y8gGRdZatG+wZ2oemEhCHvGbWLBKFlYgXFaORp4CNf6RYcgIIP8zWmYfhRX3/EZ4Kql
-	 68x8x92kXJLziaiViSKqnLfJAhrh0rOv6LcZo9janrTK2aemv3tmXG2lgVL4zMiUhbQ==
+	t=1796719291;
+	b=JU1TfFT2Sy4XVHMPs4XBjS2VitHYExcuQiGpkPhfiDmdRYSU9sMg0BF1IuDuOEy2K13v
+	 j/JNskCz86r75bKRI/T5hxbmv8uYdbwoZ757wM40Xlc36K8lWy41tSsqlU/HAOJ/SeTX3
+	 plH9YGfe+DUNaHYSUk7xeFSZwsdllDn7KtxNtemBCcnDae/U39SOrhwyNucGiq938Aq1V
+	 BVNjh29nWmbKviYJgTr9sr+RQXs3TMJ778E1Xu7ZNLNe0b1CFEADLN9OTwbFmUMHruGBM
+	 u4PzNcSeOsoS+Fgwe0kjLV4kNOwjig9enjyIcSTO2lLXnZqaz4ukcbFRy1FAgGAxphg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719291;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=dUxRAv0yc/cYYSBEnq06PbxlBaydK9VuCfxgUqIDgg4=;
-	b=ltiNG4phodtIVX9gGsb0LZd7ykoxmk87iWl27SHWIIAnkAV0N0dKbWS+zbbkppHIK8Cg
-	 HM0Y2SWDVNWSWySpvemm7cxeQeNpsmK2qgbRnsH1fE5sErrt5Euk9nykl6mmnd3k46Ntn
-	 KJfmeGE0j9NQkQ7wuqxsa+jfNzQx16oYg9i8eAtjG+h9L+isyxfJGVGmY7O/riOOnJv5h
-	 NQaRAEu0g2gGzwU8sUupastjaG7yGCTN1T3pA7pWVSd1kEDK9oVIq520CLdsMw4KNvbRF
-	 acqTfEWb9d+QF/0BlYCdvbI2GBKjk/2aNk0+3pmqbc30ohNRTzgOwSr7EKdwjuxm/5g==
+	bh=nC6vIQO0mvaNTaDgIqGP/Gj1Jkw2HpOCowcHzQ6M0bg=;
+	b=mCCcfLynhFsQghi22Rxk1woRt++iZjuS/jASYdAf54n2f0/HWDEl+pdSUA5CTbBqJf2h
+	 z5K8cTxZV4kQmAa850BC/OrABMRYE9MroOciqv2WgaICoTY5BNbzkpYr/B5aQrS6ut9D6
+	 vP7zcuLofTcYRBUk/gRi6nACvdQ0ihEMfy76YRYPyVq6h+y8yI4nboORTNtLZLUf2DdM2
+	 jrbS2zIg5sCFayjvfmGWdfZC1q0RNO+zfgfRd3LGWGvz/qbT3CGocErgjgS1XOcmDYnfK
+	 7Kc+XBdUckZuhjRexMoER/au9cg/GOOBFUZnJ9FfKp9Hb4AIIOGipNWWyAtIwRT1+iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Yn36mTL/";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CgrrlAon;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D614B606A68F;
-	Tue,  8 Dec 2026 08:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D614B606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CED606A687
+	for <linux-iio@vger.kernel.org>; Tue,  8 Dec 2026 08:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CED606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yn36mTL/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CgrrlAon
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796718992; x=1828254992;
+  t=1796719290; x=1828255290;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=dUxRAv0yc/cYYSBEnq06PbxlBaydK9VuCfxgUqIDgg4=;
-  b=Yn36mTL/m0ABctIdruqJU3FORhN12GxvRGXSYRDCaQTb01Jxewb+YXdN
-   aXCnhC1+AKTJkTFVpaZVfgQBpJrZV4DqS+hAIKCO0NFY/CRrXOCfKGCot
-   zgXvU6H/PowCWFBVW2CBcKN+NzAUni1xWU/VzHqUT3IrlWi0U2I40GSFd
-   fVwAhww4N2kQykp0m4f2CvXUyTMPMFgk9eQGvb4n3WCqpQ9n+cRSf3YGh
-   V5MuY63MGIMTUKKSjbL/6IkLNe6H81pEALVE/YDUPsyHSsstVSrWaoJaS
-   s2//mEK4BNUa8f/9BL6EkQEKKF4tXHlCwz0KpRDDPljYiAaKq3Z9X+mmY
+  bh=nC6vIQO0mvaNTaDgIqGP/Gj1Jkw2HpOCowcHzQ6M0bg=;
+  b=CgrrlAoncyv/VnAP5Sz48TfQ91/imRRPZ9gUcpWVDJ5I8nPFtJ2USl/F
+   +MpasKzqg18u0tJ9y1Ehckd2Yp8kFz/gLEKhSeGC3YZ+ieJl8h/r09gvm
+   gMaMn+LkRBubBVu99/fVha0HVkuUx+o123tVJwK9dUbzqXBzm3XIUgny2
+   1zT7Q84ldyGF8kF+PWg+0akfDXrpBwgkFZhAVO3Q+TRw7IeqkqjuL2uJR
+   z4MGjFOB9XMPMb/vXm9ccAx+/VHlU5DNvbYxgADBxe48Snd1pP7/A0pKF
+   jwhZb2lNr+CD6v4Cy99eHES5Bcta7rxT91Q2yZf46qPXa3NSAlnSF+wrJ
    A==;
-X-CSE-ConnectionGUID: JIXAum0eQeCokmqrGjVmWQ==
-X-CSE-MsgGUID: 5gdX/Y64Qzy6zeKXSlJ23A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5566105"
+X-CSE-ConnectionGUID: bY97huEERkCsWSfTiIl/7Q==
+X-CSE-MsgGUID: Kk7Z43ZXT2mxOlLpPrTFew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5729445"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5566105"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:36:31 -0800
-X-CSE-ConnectionGUID: bK6AWzSeTW65nzMJmkkxEA==
-X-CSE-MsgGUID: 6qNerpqaShaBZVaTipcudQ==
+   d="scan'208";a="5729445"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:41:30 -0800
+X-CSE-ConnectionGUID: XrXMTHY8S42xXd+ydV978g==
+X-CSE-MsgGUID: aOkUA4pjQAOS3PIVU5hPgQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14804969"
+   d="scan'208";a="15442768"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:36:29 -0800
-Date: Tue, 8 Dec 2026 10:36:26 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:41:28 -0800
+Date: Tue, 8 Dec 2026 10:41:26 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
+To: hexin@hexin.host
+Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	stable@vger.kernel.org, Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: Re: [PATCH v4] iio: adc: ad7779: reject sampling frequencies below 1
- kHz
-Message-ID: <axfBirnDXds74wrm@ashevche-desk.local>
-References: <20261208011630.330-1-shxzhaosr@163.com>
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: accel: stk8ba50: support mount matrix
+Message-ID: <axfCttxe1PJyTLWr@ashevche-desk.local>
+References: <20261208-stk8ba50-mm-v1-1-ef47302f3c0c@hexin.host>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,42 +82,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208011630.330-1-shxzhaosr@163.com>
+In-Reply-To: <20261208-stk8ba50-mm-v1-1-ef47302f3c0c@hexin.host>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 08, 2026 at 09:16:30AM +0800, Shirong Zhao wrote:
-> ad7779_set_sampling_frequency() computes freq_khz = sampling_freq /
-> HZ_PER_KHZ and then divides AD7779_HIGHPOWER_DIV by freq_khz.  Only upper
-> bounds are validated; there is no lower bound.  Writing a
-> sampling_frequency between 0 and 999 to the attribute therefore makes
-> freq_khz 0 and the following division raises a divide error in the kernel:
+On Tue, Dec 08, 2026 at 10:42:19AM +0800, He Xin via B4 Relay wrote:
 > 
->   dec  = div / freq_khz;
->   frac = div % freq_khz;
+> The driver ignores the mount matrix described by the firmware, so the
+> orientation reported to userspace is wrong whenever the sensor is not
+> mounted axis-aligned with the display.
 > 
-> iio_write_channel_info() passes the parsed integer straight to
-> write_raw(), so writing the attribute can trigger this.  The driver
-> computes the divisor in whole kHz, so reject anything smaller than
-> 1 kHz up front.
+> Read the matrix once the private data is allocated: try the ACPI ROTM
+> method first, fall back to the "mount-matrix" property (devicetree, or
+> _DSD on ACPI platforms), and expose the result through
+> IIO_MOUNT_MATRIX().
+> 
+> This one is sent on its own because the firmware it is needed for is
+> unusual: it describes the orientation in _DSD "mount-matrix" rather than
+> implementing a ROTM method, and those tables are part of the board
+> firmware, so they cannot be corrected on units that already shipped.
+> The hardware is a Phytium D3000M tablet shipped in volume, with an
+> STK8BA53 accelerometer behind the STK8BA50 ACPI ID; it is the only
+> sensor on that platform that exposes the property.  Newer firmware will
+> carry a ROTM method, which the driver then uses without another change.
+
+> The other accelerometer drivers that ignore the property are not part of
+> this change; they can follow once the generic handling in the IIO core
+> is settled.
+> 
+> Tested on that tablet, sensor mounted rotated 180 degrees about X:
+> without the patch in_accel_mount_matrix is absent, so iio-sensor-proxy
+> falls back to a udev/hwdb override; with it the matrix from _DSD is
+> reported and the orientation is correct.
+
+These two paragraphs may go to the comment block after '---' line below.
+Otherwise LGTM,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
 ...
 
-> static int ad7779_set_sampling_frequency(struct ad7779_state *st,
+> +	if (!iio_read_acpi_mount_matrix(&client->dev, &data->orientation, "ROTM")) {
+> +		ret = iio_read_mount_matrix(&client->dev, &data->orientation);
+> +		if (ret)
+> +			return ret;
+> +	}
 
->  	if (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ)
->  		return -EINVAL;
->  
-> +	/* freq_khz is a divisor below; it is zero for sampling_freq < 1 kHz */
-> +	if (sampling_freq < (1 * HZ_PER_KHZ))
-> +		return -EINVAL;
+If you need a new version, you can simplify this by
 
-AFAICS these two can be united and actual error code upgraded to ERANGE.
+	struct device *dev = &client->dev;
+	...
+	if (!iio_read_acpi_mount_matrix(dev, &data->orientation, "ROTM")) {
+		ret = iio_read_mount_matrix(dev, &data->orientation);
+		if (ret)
+			return ret;
+	}
 
-	/* ...a comment for both limits... */
-	if ((sampling_freq < (1 * HZ_PER_KHZ)) ||
-	    (sampling_freq > AD7779_SPIMODE_MAX_SAMP_FREQ))
-		return -ERANGE;
+In this case it will satisfy 80 character limit per line.
+
+...
+
+On top of that, we may introduce a helper that does these two at once.
 
 -- 
 With Best Regards,
