@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804275;
-	b=pbn5l/fXulzB9UAMySp45tsqmc2HzvcQqeSNCxBjqT3aKlQj81GJGUp0t4zWJW9uM2gx
-	 sbg/A9iDYHs4yp5ndudHGNjzNd2sxdJRbNE2l51/M1pJgjcq9wvxcqDBlVHJQsisCUhpd
-	 bW90S+8Veq726nHqmaO0dB4MT1ItL61YKS4z7MiGimgYoD4b5NgdG0F6NvvY50OQWaduq
-	 z94rl7H232roeCWpBtPA2zXjJeya4GerxmGR+9llv11TgY0mA7ZIFZHOCORqTTkjI75iy
-	 nqTtnz7gFJJWXN6Lkx5b2I8ferqaLlX74x3l0FQFnu55XigU6XdIkUri2nA4O0ew2Tw==
+	t=1796805542;
+	b=rkaKXjC1bOaRMHcuTwR+1iaS4Kpdu1IWI51LwAPDVshGV2lc4EvuCymwTp3MfGi3LYOz
+	 Hv15MrT33zQQUX9rD5MkUYRQRTqrgomnLppD3D9l01zMAzh8zccCeGRrqJv7YGiK8fjfs
+	 N7+xSAc6DIbPLhCGItWYvg/J4/kiFmxwvla87iWmreGRQ72cceThpuWZB7SsuMUAxm7nt
+	 12BTYSWALDzBIGrSo6Di99vmyujpC2QRhwVRPZVns9XMUKIMxAAEVZd7vdphZFLIc6XPx
+	 5LOZyHrsP4v366wGRYqCLV7AQieGJKrXq3rTH80DwHnwNa5+7gM1GGDRz0D4PihV28w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804275;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xRLa2N9zTSKmQl3/cPFdMFMvraO75mdny/X8yo5OcjQ=;
-	b=jhKiFgRp2ipyNN/u4a4XSTwYQtLNAP/PE5tMXiTGTYggAilu7NQSDkvgaDN45UZcTd/G
-	 XpIFik1THlQKmEJNDC/qUiFal/8h8Jy+JdPB7ANTiP11ZGLEWNkq7+OFJNA+H9A9cGNz0
-	 QmrbUJOsDotlq6z1vQHgt+Uau4bQJPcnu5fHWj6D0Ea8vSIyzyC410Cu/IzGVcycyA/gG
-	 jNBTRVwqsBvMzyqdBLX2KayrnLIj1MvlqqepdHYYlxJWKCtm1ExpwS1Px8j9CX/0SRzMn
-	 gzGNVdfgcDga203OiqPdg/NVxdi+ewkvrDN5LBarNAf1q2YqtK6oQe/HlADi1m59NWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805542;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yPnoQ6AQlFp4TjHzmensAN24BOYILL7VjDuBiYR/Wmc=;
+	b=v/x37UadPuC+rGzKPtOh6jzwLt+BgFSujTQEAeDKP8ush2kLCMQOw5JGG/MyO5PYK/h7
+	 /ItW8o8lFWteRYhu2UmVt0iuIuN+XX+y9JcyRyyAYEpLzZhfoHaZ0s5obwCVGQpfKX24S
+	 UyY4IL3qIuPJAEBonSuVt2WUnU7AnpfNrwjF+gvCXuu6EUtMCCOsDETwYbu88WurnEQY5
+	 buwQB6/ONHPL5Uilg1EiNgeUJrYpUlQndfo7WJJlNA//KcRSXU0nlVUHb7dsj+RmvjKxU
+	 fXN2FzjOxo19A0Sc35HPmT7kzGnbsY4bYC0NbjolLf2vD/AEc1WN4ywfJAJ/daX9o6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGw7WKT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IWaucB9n;
+	arc=none smtp.remote-ip=91.218.175.69
+Received: from mta0.migadu.com (out-69.mta0.migadu.com [91.218.175.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803A2606A31D;
-	Wed,  9 Dec 2026 08:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E22F606A335
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 08:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E22F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGw7WKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A7E1F0092B;
-	Wed,  9 Dec 2026 08:17:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804275;
-	bh=xRLa2N9zTSKmQl3/cPFdMFMvraO75mdny/X8yo5OcjQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bxGw7WKT+sSLRqglSmTJsiJGcee3eP/nfElNDlvzk2s6fwuj25LJRJxkt+DtfxGzg
-	 1QOCpSdU22mHaQygc5j56gbLUb0Ar7uOe6rYQzJszp0ekGRFzJt6omq2F+zbTs9rm0
-	 vv3tVfCa5U1CV7DTA8d5z0QeRJ5bcEeWL2dHpPgknSrLMNI2K14My27j0eCYSI5tyh
-	 akkXpjz1D3TgoqhfAZ/nEcm8y+yBSa62YJWJpArOVDGkhUaVoiN/P9dZhZqO4b4QOl
-	 LYjBmus9GDPSb6nrqD94sFpgsiJeBDSWKmK2HSUsto/0pFdaxBa/Bp1KA20Y7XiYKl
-	 +YCuZbPedDGfg==
-Date: Wed, 9 Dec 2026 16:17:50 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
-Message-ID: <axkOrnpPfayH-nxZ@tzungbi-laptop>
-References: <20261130201635.3600292-1-dbalint@google.com>
- <20261130201635.3600292-2-dbalint@google.com>
- <axbGs0ZZAqMAOyba@tzungbi-laptop>
- <20261207202448.2750422-1-dbalint@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IWaucB9n
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cyCL4rAN1ButidsjTM3rW0wxsvayHNMDiKre53A5ggM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796805539; v=1; x=1797410339;
+ b=IWaucB9nGmApMe3z+e2BhNMjbM4Iim7OqxeRt/+dtWdvhaI4RF+2JrvcvHno98+fPBlLEtz7
+ 1bf9HpYaz0kxNEggX0AjUeqI9rLmRjU59ezAJ+ESHv0vtFB0sS7ymL1e+lwXqZv+fqiD7dw+a04
+ JEmKhxFgILg2gffbHmWbzHwE=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 499cb014199a9d46;
+	Wed, 09 Dec 2026 08:38:59 +0000
+X-Mizu-Trace-ID: 499cb014199a9d46
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,43 +56,94 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207202448.2750422-1-dbalint@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 1/3] iio: potentiometer: max5481: Protect DMA buffer
+ with a mutex
+From: Siratul Islam <siratul.islam@linux.dev>
+To: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+In-Reply-To: <20261209-max5481-cleanups-v1-1-c9a76d882c65@gmail.com>
+References: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
+ <20261209-max5481-cleanups-v1-1-c9a76d882c65@gmail.com>
+Date: Wed, 09 Dec 2026 14:38:51 +0600
+Message-Id: <179680553128.4554.4944603722684073708.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1796805537; l=2064;
+ i=siratul.islam@linux.dev; h=from:subject:message-id;
+ bh=cyCL4rAN1ButidsjTM3rW0wxsvayHNMDiKre53A5ggM=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
+ 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QOYKq/1gftObpcWd0BEWCygKFDETtvzViQky0JShF3VKvatb+zwR4Fs3sfDftTcSh4scAT3ABS8
+ c5Az7DnGvlgM=
+X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
+ fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-On Mon, Dec 07, 2026 at 08:24:48PM +0000, Daniel Balint wrote:
-> On Mon, Dec 07, 2026 at 10:46:11PM +0800, Tzung-Bi Shih wrote:
-> > More of an architectural question: why does this have to rely on MKBP
-> > events to retrieve the data?  Couldn't the EC gather the data and return
-> > it in a synchronous host command response?
+> max5481_write_cmd() modifies the DMA-aligned buffer data->msg and
+> submits an SPI transfer without any serialization. Concurrent sysfs
+> writes to out_resistance0_raw or simultaneous module removal can corrupt
+> the transmitted SPI frame.
+Not sure about the module removal part as this driver uses devm_
 > 
-> Hi Tzung-Bi,
+> Add a mutex in struct max5481_data initialized via devm_mutex_init()
+> and serialize max5481_write_cmd() using guard(mutex).
 > 
-> Thanks for the review!
-> 
-> Asynchronous delivery via MKBP is mandated by the existing EC power
-> monitoring interface (synced in commit b57af7f8d194 ("platform/chrome:
-> cros_ec: Sync host command header with EC")). During the architectural
-> review of the EC power monitoring subsystem, it was a specific
-> requirement from EC firmware owners that the EC has to avoid returning
-> all rails synchronously from the host command handler for latency
-> reasons: after EC_PWRMON_LATCH refreshes the power accumulators,
-> reading back up to 64 channels across multiple ADCs over I2C takes
-> non-trivial time and would block the EC host-command task, risking
-> host-command timeouts and stalling unrelated EC requests. Returning
-> immediately from EC_PWRMON_LATCH lets the EC sample/read the latched
-> rails asynchronously and emit each channel via MKBP.
-> 
-> Since this protocol is already fixed on the EC side, the driver collects
-> the async MKBP events triggered by EC_PWRMON_LATCH.
+> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+>
+> diff --git a/drivers/iio/potentiometer/max5481.c b/drivers/iio/potentiometer/max5481.c
+> index ec1b7bdc706b..4bbb7a9c1347 100644
+> --- a/drivers/iio/potentiometer/max5481.c
+> +++ b/drivers/iio/potentiometer/max5481.c
+> @@ -9,7 +9,9 @@
+>  
+>  #include <linux/iio/iio.h>
+>  #include <linux/iio/sysfs.h>
+> +#include <linux/cleanup.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/property.h>
+>  #include <linux/spi/spi.h>
+While at it, move the iio specific headers a line below the general hearders
+>  
+> @@ -42,6 +44,8 @@ static const struct max5481_cfg max5481_cfg[] = {
+>  
+>  struct max5481_data {
+>  	struct spi_device *spi;
+> +	/* Protects SPI transfer buffer msg */
+> +	struct mutex lock;
+>  	const struct max5481_cfg *cfg;
+>  	u8 msg[3] __aligned(IIO_DMA_MINALIGN);
+>  };
+> @@ -63,6 +67,8 @@ static int max5481_write_cmd(struct max5481_data *data, u8 cmd, u16 val)
+>  {
+>  	struct spi_device *spi = data->spi;
+>  
+> +	guard(mutex)(&data->lock);
+> +
+>  	data->msg[0] = cmd;
+>  
+>  	switch (cmd) {
+> @@ -143,6 +149,9 @@ static int max5481_probe(struct spi_device *spi)
+>  	data = iio_priv(indio_dev);
+>  
+>  	data->spi = spi;
++ blank line here 
+> +	ret = devm_mutex_init(&spi->dev, &data->lock);
+> +	if (ret)
+> +		return ret;
+>  
+>  	data->cfg = device_get_match_data(&spi->dev);
+>  	if (!data->cfg)
+Besides those nits, LGTM.
 
-I see.
+Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
 
-Just as a follow-up thought (not a blocker): sending up to 64 separate
-MKBP events per latch adds quite a bit of overhead.  If even only one
-event is dropped or delayed, the driver will timeout and discard
-everything.
+--
+Best regards,
+Sirat
 
-If the protocol is ever revisited, having the EC accumulate the data and
-send a single MKBP notification (to notify the data are ready) might be
-worth considering.
+-- 
+Siratul Islam <siratul.islam@linux.dev>
