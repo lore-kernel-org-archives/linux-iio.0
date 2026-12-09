@@ -1,76 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797840;
-	b=Y+iBUGpFIpiGJxZa1A2la1qWWeWVLMMuZ0IEGoPvIm82CR3x3BtIYm22NRK8CjZumkSZ
-	 GlTYnFjSVEobPDHS4RDBx5nLt6aSqEJp5UL7NqiiLaxnaR6qZg3oQAkJPSf/Fz2l94Z/v
-	 Y+yjTy9MnUyYVmT7wlYGHXCXX7bnD9X4n4wsOJHwv9hrJvw+GpYW+cw6R9uU42OJ8b3Pw
-	 BJkuvQ2fokyz25SlRo3GZGw1VXYMkGRaIumDLsYp+WgF544CTFCgBqFRRbqI03p65FjZI
-	 yjUVs3a39Sb8vdBj/xTloovwts7dH8aZUwEfddRhG1hUniTY8eBbQDJY66xWhDtRjwg==
+	t=1796797985;
+	b=0SgVKkizxzq0EpW3+02INoRywjTUsTkqDSerYP6rPoig0i+zHdCk5+qdQ6qNgz0GxQxg
+	 4k44gppkeX5QeqFgcY+H0Lf5RuLKIWag7JXFvRIZgZS+kuSS6JiaFdq8diqmBXt+s+Jln
+	 EzWo1++jNH83u7LbKnTpTk51IU3MM+5UpVNhchD0hbQ2Xk2Nv/iLg0Yw3lhYcGuDWOrEN
+	 YWtptNdOm9vhHJOj6VRsT7YIxgzGN9kIlX+05fDX/2iOS9JKCHKUQpvrwkEBeTKm2CZM5
+	 3IO+YkGfGyETiTY0uCQGEHAlHqJ2Vvc7jH6uyR/Ii64kVdv73fykdjtEsxcksjqJkYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797840;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=34aHd0sMWp2nauiLDcSPW6EwCflhN38ZSNu0wW9XF2w=;
-	b=aKAxfuV83ZL0H3akW1E95KzmvrcTpI2/9a0DMjIk93sLIlPVTetgR+uoGtLwxBnE1Wll
-	 prMi71gcXPjAYV0JCT3ttw98Be9TwbnPwDmi7XId4cyDxhH1UsW/SSRFwW4ZmsWrotkAJ
-	 XVWokVmBOc5JeQnnLjGVCbGmKINQAppJFTD82B4CByk2iUsi4B4AyUSKy6/pA9MocXIeT
-	 U6ofGNOgxPbkX9tTFBTQD1SsgbK9+h8mA4lO6qrRvk8i3my59FjgOW+MxP3BUuq4aaqpp
-	 EiCvo+DkW7MIglda6OJc8CX9iptEX+XO06xo1NGvWprdLsKGuWMYunou4t37Lra36dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=lyLrvKwKjnD1ie4lU5aY373ZkGyUTZjWhuRW8Skk1Wo=;
+	b=daVEIb7Sbo92mqSJhGXZy3tKB1JL42ccBEPFegbq+BcKfXQZFc5Dyu0RvNoTJgVgthXc
+	 TO7wdceb8UUKt4qa2n3H63UGmw5FHmDraXvkwsJTBc8vRaLu7wAJp3+v+Hre6RSNL9dO2
+	 8WO4n2/ouyHgbIhA5edNuXtAIghwtw/cRmPHg6xCwQmTODtJbLncQXVGshQhiMMt01AKK
+	 zCg1N4zfOhwCX5A7kPcTKY8Yrs0hWmgfLnQWSlJvYbsCMoLeS8reAhnhBlevi1M4Aw5Gf
+	 Otspfs+RUrb27uet6yZLACcYCIrdxHTALWinlvZtzig7yob1UShsY8c+zzvScOFzB1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H4gHOgZ7;
-	arc=none smtp.remote-ip=95.215.58.52
-Received: from mta1.migadu.com (out-52.mta1.migadu.com [95.215.58.52])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="KG8NGP/O";
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF706606A320
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 06:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF706606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DE8606A32F
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 06:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01DE8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H4gHOgZ7
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CvQ9pV2pIS/Jsy5njPqQPdaR/6MZFJEHlX7agTp6C7I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796797838; v=1; x=1797402638;
- b=H4gHOgZ7OangHxmr6bvPUHYu2A1I1WsqPKCqIkSHfe4V3cDNyYZsxbMOYUuw8NBbNJWWbEDQ
- WwI56+Z+Ks6teSY1wnpQb3MtadwF6U2TT7UutUplHT3zEGaM/0+nNPVT/sQYbZ237JbxFRYXWTk
- kUo1yq10/CJCDQBvLH6ntX2I=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 6a3d3add9eba9aea;
-	Wed, 09 Dec 2026 06:30:37 +0000
-X-Mizu-Trace-ID: 6a3d3add9eba9aea
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 08:30:33 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Angelo Dureghello <adureghello@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 5/5] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <67adcdf861c0d722663b40fa8d16410f5e13fe3d.1796797097.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796797097.git.mazziesaccount@gmail.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KG8NGP/O
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5578d07096so248748266b.1
+        for <linux-iio@vger.kernel.org>; Tue, 08 Dec 2026 22:33:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796797983; x=1797402783; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lyLrvKwKjnD1ie4lU5aY373ZkGyUTZjWhuRW8Skk1Wo=;
+        b=KG8NGP/OtBdmQ6uJrt9KeuiEyTj73e1+8uGdEDRVcQOX0m2ZZD9UBmI0zaOA04Jh1B
+         /pDctvqSFH9WwiM30FmTbDNKFNaVKFmh7diwQp1ZVW7blHx/BhLu5V5bvuvFpZK81PVY
+         rCRnLuvA5B0OIF2qKcH6TVBnex0Lrrfsne637f+iW1gdyocfHgP+s2fNYEN2dwl4K6Qi
+         HOkb8GP5mqas9u0UgPaDtQoVibq4DbGqarzLH+z60GxfEJvDONASm90zNbZIeTxigCM2
+         HQKo+7Oh/rEokNFwxPtH4kpL1wpxYLz6ErPxMz4lGiEOmYhgrU6qlJSSnsc8kNDGFY86
+         GOug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796797983; x=1797402783;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=lyLrvKwKjnD1ie4lU5aY373ZkGyUTZjWhuRW8Skk1Wo=;
+        b=kMGU4fuFTs5O8KhMV0u5AThCmJpvJ+l1K2LsJbl1NOrCZo1L8rLcVXHWL7GmjXXqqP
+         DrcLkzM7xnka7J+FvQuVjAKvu4/4nVGfhl1qGYGtkwcNb76v77uf2WGojEf7qlb4f2rA
+         WeIM/S66g76oVVvgt1c61z0KT3yUqrMXo+A3EFjwW2aj43XCAOw5q4We4xNO5VGgwc4J
+         hHLG/3Rci0cRajOkapI789s6eYiu67e+VKs0QhWa5p+uCWCjhmSnZJF/Y3pKS87JnWm5
+         +r88msDjlUZvRQR0X32xdR6cSrmoSUNdrfdpC9KfAVT5rdf6o0o1hQNkaPeS9HdeWBt0
+         fawg==
+X-Gm-Message-State: AB4q+uEPRkMq9go9qmufaDvCLxk1SND8kkN/Z7ockyqAfi+45+TVXv3L
+	+eBFiQjO//y7wHe9nHizsvA5JTY92Ht4ZKv84EVZW4puQgBkdyZb8jmZ1PzPLRDttDE=
+X-Gm-Gg: AZFdTZeCGP3Bd9hAwKquoXIPsiBrZCGIZkrCap5Ty+pCkQ5AsYfqzY2c5HIbYaOhrTK
+	Y0uXaDuzU58hbcHTeHc5pHEoBEspbI8S9EdkwEat4MwWH766LUgbERGBNAJtmquTL5EqcHFG09n
+	f7GIk2ePadvgsCjgSS918DLqQwDfcbPiQ4a51rhSY4ZaNJm8nKxZggAOh/dFSSr9G11wdTsss+n
+	To8b4OxumSDEThwAFQZM6rKgchTDmX9/ZeoXcHtkhqg7DYgnnARtDReS+c7Yleb5O54H+9PazGP
+	Sd/J2F/rIySIrAgcDg8cPi2nu2T7KgijZW+TLzbIGpPZVNxFKGc5QlzqFCBsg6wRiT361Kv6h6i
+	ucjo9D5RhHTnjjwOUxbCniwBuL/lL9+/DMtyArUJh/BmVwpjb7f6P2wSyO9f8EOdYtHhrLQXc2I
+	SnmxAEWH7VPbGTSMRKFTP6ZIT2qEfnyz8luuIIOdWrfs4wXPGkKpLEYiTG91uKoN/VdIIDX4Jnj
+	LsqHMcrAcLBtG5NiyqaW8uQbTr9d12MbQAy2dt5jTDZHiDK6j+D3dsgiQTP5su5e7w3/noW1DAH
+	2vJQ8/eRYvwqCkZYIjE+OTAJZQ4ane0sZVAhw2ExCdV9sL9PGRXuu+coS3Q6q1plaRVFvXa4OG7
+	RH1En26CNxr4CX++QYw==
+X-Received: by 2002:a17:907:3f28:b0:c52:7255:54b5 with SMTP id a640c23a62f3a-c5595fc0a8fmr149880666b.9.1796797983301;
+        Tue, 08 Dec 2026 22:33:03 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597983fe2sm52808966b.11.2026.12.08.22.33.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:33:02 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Wed, 09 Dec 2026 06:33:02 +0000
+Subject: [PATCH] iio: inkern: check info in iio_read_channel_label()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -80,308 +90,101 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="TPCrKv7Y2ls8wivm"
-Content-Disposition: inline
-In-Reply-To: <cover.1796797097.git.mazziesaccount@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAB32GGsC/x3MQQqAIBBA0avIrBuwCUK7SrTQmmooLBQiEO+et
+ HyL/zMkjsIJBpUh8iNJrlDRNgrm3YWNUZZqIE19S9qgyIUSDo4BT+f5xN5oa4nmtfMGanZHXuX
+ 9l+NUygdPtSsMYgAAAA==
+X-Change-ID: 20261208-iio-inkern-label-6809922cf3b8
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Sean Anderson <sean.anderson@linux.dev>
+Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
 
---TPCrKv7Y2ls8wivm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+When a provider is unbound while a consumer driver such as iio-hwmon
+still holds an iio_channel, a subsequent label read through
+iio_read_channel_label() triggers a NULL pointer dereference:
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+    Unable to handle kernel NULL pointer dereference at virtual address
+    0000000000000030
+    pc : do_iio_read_channel_label+0x18/0x70
+    lr : iio_read_channel_label+0x2c/0x60
+    Call trace:
+     do_iio_read_channel_label+0x18/0x70 (P)
+     iio_read_channel_label+0x2c/0x60
+     iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
+     dev_attr_show+0x28/0x80
+     sysfs_kf_seq_show+0x90/0x128
+     kernfs_seq_show+0x4c/0x68
+     seq_read_iter+0x10c/0x490
+     kernfs_fop_read_iter+0x40/0x60
+     new_sync_read+0xa8/0x1a0
+     vfs_read+0x1b0/0x208
 
-The BD7971x are logically similar to BD7970x. Main difference is the
-amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-BD7971x use 10-bit DAC word.
+iio_device_unregister() sets indio_dev->info to NULL under
+info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
+directly to do_iio_read_channel_label(), which dereferences
+indio_dev->info without checking whether the IIO device is still
+registered.
 
-The SPI data format differs. The BD7971x requires two least significant
-bits to be zeroes, and carries the DAC word in following 10 bits. The
-channel number is in highest 4 bits.
+Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
+as iio_read_channel_raw() and the other consumer helpers that call
+into the provider's iio_info callbacks do.
 
-Add support for the BD7971x family of DACs.
-
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-
+Fixes: 0214b27fc949 ("iio: Add iio_read_channel_label to inkern API")
+Cc: stable@vger.kernel.org
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Revision history:
- v2 =3D> v3:
- - Reworded config title to contain same part name as driver
- v1 =3D> v2: (As suggested by Andy and Jonathan)
- - Fix the subject line (add missing iio: dac: -prefixes)
- - Improve comments
----
- drivers/iio/dac/Kconfig        |  12 +++-
- drivers/iio/dac/rohm-bd79703.c | 103 +++++++++++++++++++++++++++++++--
- 2 files changed, 106 insertions(+), 9 deletions(-)
+Reproduced on a Pixel 6 on next-20261208 with iio-hwmon as consumer of
+the Samsung S2MPG10/S2MPG11 power meter driver (not upstream yet). With
+fw_devlink=permissive there is no device link between iio-hwmon and the
+provider, so iio-hwmon stays bound when the provider is unbound through
+sysfs:
 
-diff --git a/drivers/iio/dac/Kconfig b/drivers/iio/dac/Kconfig
-index e373885e7c7a..675aa599e0a0 100644
---- a/drivers/iio/dac/Kconfig
-+++ b/drivers/iio/dac/Kconfig
-@@ -429,12 +429,18 @@ config AD8801
- 	  ad8801.
-=20
- config BD79703
--	tristate "ROHM Semiconductor BD79703 DAC driver"
-+	tristate "Driver for ROHM Semiconductor BD79703 and similar DACs"
- 	depends on SPI
- 	select REGMAP_SPI
- 	help
--	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
--	  to Analog Converter (DAC).
-+	  Say yes here to build support for a few ROHM Semiconductor Digital to
-+	  Analog Converters (DAC).
-+
-+	  | 8-bit   |  10-bit | channels | voltage ranges |
-+	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
-+	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
-+	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
-+	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
-=20
- config CIO_DAC
- 	tristate "Measurement Computing CIO-DAC IIO driver"
-diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
-index b6508e1e1c4f..35c80a46ea2d 100644
---- a/drivers/iio/dac/rohm-bd79703.c
-+++ b/drivers/iio/dac/rohm-bd79703.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * BD79703 ROHM Digital to Analog converter
-+ * Driver for the ROHM BD79703 and similar Digital to Analog converters.
-  *
-  * Copyright (c) 2024, ROHM Semiconductor.
-  */
-@@ -17,6 +17,8 @@
- #define BD79703_DAC_BITS 8
- #define BD79703_REG_OUT_ALL GENMASK(2, 0)
-=20
-+#define BD7971X_DAC_BITS 10
-+
- /*
-  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
-  * channel(s) which are operated on, and also the mode. The mode can be to=
- set
-@@ -38,11 +40,28 @@ static const struct regmap_config bd79703_regmap_config=
- =3D {
- 	.cache_type =3D REGCACHE_MAPLE,
- };
-=20
-+/*
-+ * The BD7971X uses 16-bit data transfers. Four high bits define the chann=
-el
-+ * and following 10 bits define the DAC word. Two last bits must be zero.
-+ *
-+ * Let's try having the 4 channel-bits as an address and following bits as=
- data
-+ */
-+static const struct regmap_config bd7971x_regmap_config =3D {
-+	.reg_bits =3D 4,
-+	.val_bits =3D 12,
-+	.max_register =3D BD79703_MAX_REGISTER,
-+	.cache_type =3D REGCACHE_MAPLE,
-+};
-+
- /* Static, IC type specific data for different variants */
- struct bd7970x_chip_data {
- 	const char *name;
-+	const struct regmap_config *regmap_conf;
- 	const struct iio_chan_spec *channels;
- 	int num_channels;
-+	unsigned int num_bits;
-+	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
-+
- 	/*
- 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
- 	 * We need to know these channels to get correct scale
-@@ -72,7 +91,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
- 	else
- 		*val =3D data->vcc_mv;
-=20
--	*val2 =3D BD79703_DAC_BITS;
-+	*val2 =3D data->cd->num_bits;
-=20
- 	return IIO_VAL_FRACTIONAL_LOG2;
- }
-@@ -82,14 +101,24 @@ static int bd79703_write_raw(struct iio_dev *idev,
- 			     int val2, long mask)
+  echo s2mpg11-meter > /sys/bus/platform/drivers/s2mpg1x-meter/unbind
+  cat /sys/class/hwmon/hwmon7/power1_label
+
+Without this patch, the label read oopses. With it, the read fails with
+-ENODEV, like reads of the value attributes, and sensors shows N/A.
+
+The patch applies to v6.18 and v7.0 with fuzz. v6.12 needs a small
+backport, because iio_read_channel_label() has no buffer check there.
+---
+ drivers/iio/inkern.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/iio/inkern.c b/drivers/iio/inkern.c
+index 565beff763a8..dc4322d5a27d 100644
+--- a/drivers/iio/inkern.c
++++ b/drivers/iio/inkern.c
+@@ -1041,11 +1041,17 @@ EXPORT_SYMBOL_NS_GPL(iio_write_channel_ext_info, "IIO_CONSUMER");
+ 
+ ssize_t iio_read_channel_label(struct iio_channel *chan, char *buf)
  {
- 	struct bd79703_data *data =3D iio_priv(idev);
-+	/*
-+	 * The DAC word is unsigned, so we can do this assignment w/o worrying
-+	 * about the negative values. On BD7971x we shift this left. Even
-+	 * though we know the DAC word on BD7971x is only 10-bits, let's still
-+	 * avoid shifting signed values as it might cause problems if we
-+	 * one day support greater DAC words.
-+	 */
-+	unsigned int tmp =3D val;
-=20
- 	if (mask !=3D IIO_CHAN_INFO_RAW)
++	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(chan->indio_dev);
++
+ 	if (!buf || offset_in_page(buf)) {
+ 		pr_err("iio: invalid label read buffer\n");
  		return -EINVAL;
-=20
--	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
-+	if (tmp >=3D 1 << data->cd->num_bits)
- 		return -EINVAL;
-=20
--	return regmap_write(data->regmap, chan->address, val);
-+	tmp <<=3D data->cd->l_shift;
+ 	}
+ 
++	guard(mutex)(&iio_dev_opaque->info_exist_lock);
++	if (!chan->indio_dev->info)
++		return -ENODEV;
 +
-+	return regmap_write(data->regmap, chan->address, tmp);
- };
-=20
- static const struct iio_info bd79703_info =3D {
-@@ -156,30 +185,84 @@ static const struct iio_chan_spec bd79703_channels[] =
-=3D {
-=20
- static const struct bd7970x_chip_data bd79700_chip_data =3D {
- 	.name =3D "bd79700",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79700_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79701_chip_data =3D {
- 	.name =3D "bd79701",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79701_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79702_chip_data =3D {
- 	.name =3D "bd79702",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79702_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
- 	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79703_chip_data =3D {
- 	.name =3D "bd79703",
-+	.regmap_conf =3D &bd79703_regmap_config,
-+	.channels =3D bd79703_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79703_channels),
-+	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD79703_DAC_BITS,
-+};
-+
-+/*
-+ * The BD7971[0,3] have same number of channels as BD7970[0,3]. Also the S=
-PI
-+ * command number for 'set DAC and output fir channel N' is same, although
-+ * bits where the value is placed differ. We can still use the same channel
-+ * config and only provide a different regmap config.
-+ */
-+static const struct bd7970x_chip_data bd79710_chip_data =3D {
-+	.name =3D "bd79710",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79700_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79700_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79711_chip_data =3D {
-+	.name =3D "bd79711",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79701_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79701_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79712_chip_data =3D {
-+	.name =3D "bd79712",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79702_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79702_channels),
-+	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79713_chip_data =3D {
-+	.name =3D "bd79713",
-+	.regmap_conf =3D &bd7971x_regmap_config,
- 	.channels =3D bd79703_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
- 	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
- };
-=20
- static int bd79703_probe(struct spi_device *spi)
-@@ -200,7 +283,7 @@ static int bd79703_probe(struct spi_device *spi)
-=20
- 	data =3D iio_priv(idev);
-=20
--	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
-+	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev, PTR_ERR(data->regmap),
- 				     "Failed to initialize Regmap\n");
-@@ -247,6 +330,10 @@ static const struct spi_device_id bd79703_id[] =3D {
- 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
-a },
- 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
-a },
- 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
-a },
-+	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
-a },
-+	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
-a },
-+	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
-a },
-+	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
-a },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, bd79703_id);
-@@ -256,6 +343,10 @@ static const struct of_device_id bd79703_of_match[] =
-=3D {
- 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
- 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
- 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
-+	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
-+	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
-+	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
-+	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, bd79703_of_match);
-@@ -271,5 +362,5 @@ static struct spi_driver bd79703_driver =3D {
- module_spi_driver(bd79703_driver);
-=20
- MODULE_AUTHOR("Matti Vaittinen <mazziesaccount@gmail.com>");
--MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-+MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
- MODULE_LICENSE("GPL");
---=20
-2.56.1
+ 	return do_iio_read_channel_label(chan->indio_dev, chan->channel, buf);
+ }
+ EXPORT_SYMBOL_NS_GPL(iio_read_channel_label, "IIO_CONSUMER");
 
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261208-iio-inkern-label-6809922cf3b8
 
---TPCrKv7Y2ls8wivm
-Content-Type: application/pgp-signature; name=signature.asc
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsY9YkACgkQeFA3/03a
-ocUAPQgAsS6f20Mcy9hXZ5oHuv/CuelL9EdHEInNrLKbq2qfR1EXxbaanVTxCzxU
-AGeYo7mhPcjcRAn+SUnZLET2QrFz2szrd8zr60nM8U48YrSKrzqqBk8eJpW8Ctg3
-g/sY3/rX6W8+9X8c80ORYhrGqeUqh4KaqQ//oO1s5WV7Nrt4bK+KMdgFL+yvnGdQ
-dI4AxockP1ZXjtMSNGfeD7i6zCENBe/CaB88qa5Chpu3lWa/vh3VBRHYBdsBbj2H
-7b4tTRwgUU3GxUOmMz6xku83q3UZN0vGhk1sqMmNu9Kd6wMa3tktVsEvj9qrYNIQ
-FlDz8V9dw1nHoTpj13EaYlNxiPRXSA==
-=NVKh
------END PGP SIGNATURE-----
-
---TPCrKv7Y2ls8wivm--
