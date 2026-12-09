@@ -1,82 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857360;
-	b=qv/lM4JtddiJmyjKzeOLiX/gLHtuiA6X4p5QAC1BkKreQDQcDqleAZLTl3CMbCwHw1zG
-	 WS1RiFgZQoLHFoUM1dc6kYmBqzutLFphmv1EyhKO5uNMKy928e2r9NpnML2dG0YvU71y0
-	 bXyZKh+HDAJZkr8Gag0Q0oSKIB8OyIDJ+072uX7c6HS1SPkZUQnwNwknGXyUtPv4AsJkh
-	 VTXrCt6dSBv7zwvre/a0ibqydDASa4H30FuY/qoL07rQnpjgXF2sWpADK46+vWW+VxAhV
-	 Z+MtyIwk2ACVtRQh9FSBHT7nK993YE6qVpD0ETdhDBz4w+ODP+ugnyV+qbbyEA7sK8g==
+	t=1796860288;
+	b=jXss2HbkwbreP1HNSHQzEJ1a9R8/u8gFJXaYpZy0q3xFFnA7jlTpBxF3owoGzgPOiL/g
+	 7oBDRumIY5mT4cYfsL6s680ZB4HYXXYSyAamGuSHU6L5uRGC7NTkQH0Zgpjm6+L7O3yKH
+	 gM+p/1pbK7gofq3O8aHLCDyx/UcftBPAjeDlVqUEPLvlI2Ezyj6J9rE0KUQ0rKOHGr8QH
+	 i7QuFRtxQuLQeCkD49AotQOm4E9YdfLdwrdYqq9IepQ91eVjUVFiDll3dlLSXZAIQKu9z
+	 vPdodSHQbgU6dedn10B5a84LsS688uiznpUVtaPBtDkxDVH0EKkILKJcLxsHKhCXnkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857360;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=a0qr9oKk9BhVHP/KzDAicVrDo2hk0IETehmO40aX1tU=;
-	b=k8WsehF0qQQSZEy/lw6FRh8pWyYjdzM38xxmOjCjbUa+JGWP4M/95/XZKrZhEVYydEDi
-	 QmnVFs2SWcxZlFC2djV1yzs+ZPeCTPGwoPoo7hKkl3Aq17AfJiPhxYjlIE8mqE/PPwQCt
-	 cjaYKxQPTtrRmRcEdPc51Ye4GfOhJCo1+84hwsNGe+/YVSOJ9z2aenS5rWQGzUwsH8P1T
-	 ggwUi/Wg0ACSOpfE1fF4lH3sJWBUh7MCX+oGFvJacX2Hb/uHbt3Sl93NsCxuHvUxCnRyy
-	 rv5oNZ1+URriou0kAkHMauja12V4Oj21smjqqqwI2x/538y4/tCX2uSib2pqRqMXNvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860288;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UiQkGu7TNN4YQd/xFoizZQI7Da5kv8to46WJeDY7z94=;
+	b=PMXHvZPWlqKzpov1gphtVIcqduQk1bTCKWLx+Jh05Heak1yBbceaiPUL0OLlfDM6OQR+
+	 qplhYhxpaGd8Zdz7fDBzlWwkOsLrmiFv5Lxs7j1h2q7+P7f975AlCBHt7BAj+t0fZwaHY
+	 A9k+8/N1ndWbM3MH1iShdUVoI8kJSBTamt3WcbpC6Y7VWAiN2QrpZkyEqheiVqN5+WPhK
+	 WqVrRstxxnRu9ULb5WFAdzfK11G21JXlptWmFNBGMnZPTPFQE4+Sh9jv8N+GlQykIJSsD
+	 pMKzEKq1+ge1STIhscc+tUdKcyCiDyZ4o8uXmtN8zat4IAtUl2iEBxdVYnQz2XUj7ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpmfvMBG;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjCD3sHB;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BAA606A31A;
-	Wed,  9 Dec 2026 23:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BAA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C86606A69F
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 23:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C86606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpmfvMBG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bjCD3sHB
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d60183f9so2161627c88.1
+        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 15:51:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796857359; x=1828393359;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=a0qr9oKk9BhVHP/KzDAicVrDo2hk0IETehmO40aX1tU=;
-  b=RpmfvMBG9jVilbWLR6n9KIuUnSJlbX4ELOrfeKzbTTkovQW0lAJTCqyB
-   eDrk40s656kjfYAopajI/M23kWpjNN26dgZlyfOo9cN9oNMDY4XwTRvv+
-   WMqTs2iQGuL4iMQKtN8rvwqv6WCOgzqX2x3Uo2IWl+z2UkyL5bYXkyjZ9
-   KrSTnfZNP6EJeAbgksrZOFe5UTC89qrsT3ePrqjRITlArXFvWMJJpr1Gl
-   R6m62RvLIfBMrB+2Bx3ZcL3qdGnDSBo/PQXHn6IB0aDLOy3CWRfrzNR+b
-   yIHTW5uIJarxFVfZvD05lQkuRamWQ+lApc46EgpDoT11yowA31mo4fP62
-   Q==;
-X-CSE-ConnectionGUID: ytQV6JscQ6eIqJS0l2r2Ug==
-X-CSE-MsgGUID: TSja6UxNS1S8/QAKE5e7Qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5786253"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5786253"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:02:38 -0800
-X-CSE-ConnectionGUID: TyJF3fXKQViSp1WMOyzFDQ==
-X-CSE-MsgGUID: 8+iHou04T0KKB53s/+q+tg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15544459"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.13]) ([10.124.221.13])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:02:38 -0800
-Message-ID: <f29a44def3bce1cbb711d6c0bebbd9d57f926e32.camel@linux.intel.com>
-Subject: Re: [PATCH 1/5] HID: hid-sensor-hub: Fix pending buffer race and
- unaligned access
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: LeVraiArdox <ardox@axos-project.com>, Jiri Kosina <jikos@kernel.org>, 
- Benjamin Tissoires
-	 <bentiss@kernel.org>, Jonathan Cameron <jic23@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-iio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 15:02:36 -0800
-In-Reply-To: <20261209185634.144123-2-ardox@axos-project.com>
-References: <20261209185634.144123-1-ardox@axos-project.com>
-	 <20261209185634.144123-2-ardox@axos-project.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        d=gmail.com; s=20260707; t=1796860287; x=1797465087; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UiQkGu7TNN4YQd/xFoizZQI7Da5kv8to46WJeDY7z94=;
+        b=bjCD3sHBcHTlxh7fbT5pTPAYqJcw7B6z/ACenl8G1MDt5VuckZiwZw3sV35RozjOOw
+         Z+fZW3L6zDPxVq4uctoYJTPw4JUBi7cu6WJYrHVj7N/B0aLjRQrVlnZ3owoFcG/gYkz8
+         1HTVCAmaxCmm2XScjudXRYl1GAb8HgyS6O176TOFqOHZJeuznbUi/yYL+YLPbKMGJjGA
+         /z2Cn957RETSKBMVo9OHALKRVfP1yYxRR7tj65LKeVkdC8HRqNxTg/RZtpwLziNaY17l
+         MQ4Q2agecYV6F7dgX8XtLJkSz/1/PSh2gxn7nI6r2THWsq0ahKQ9268ERZnLHgUS/h5l
+         +BYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796860287; x=1797465087;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UiQkGu7TNN4YQd/xFoizZQI7Da5kv8to46WJeDY7z94=;
+        b=UzfsuX4KoUtm+fgLDfjPCYTMeZygthU7EsymfAxSE3o9QNo0vdiGa5W1dPECzbEY+H
+         4zAO42uxBhURj9COT7d6XnhhuQfXbuWPOERdOUGA3U/Objt+pDXHTxPOJuHH9GUHEvTi
+         6UkVKRcM5q6LNsd74QAdolpVXBiW9EQvgS3DRRbrJXb269CtAIrRKxBM/ZfDcBscdB+a
+         lbvlJ2Mm7cUa5+dbUixnpmuqONdZjgSa9IqY8oS1PeNnBaBhdH8cuwxb2s/aZ30F2Vh7
+         d9XNdt+9HpWh9I74qSwF3dKG/K6eKhhQIeh7O+2IVzfftaDETFmuFTIcrp9KvLYtiruk
+         h3+Q==
+X-Gm-Message-State: APuU4Z8WkCU6Vimgrcb8zzYCYWEL8LtTf2DQbHv1nkg6E5Llg7zg3RwW
+	53cZ9nCzsMGjNvw01bL+3+9KL0KsEhXt3ZWJmlGGxMT8qrC9E5PQWJaVcmprzM8igxc=
+X-Gm-Gg: AZFdTZdZXQyxkKU9Ph9S97/x/+MlY4aZIZGVNVQcpf59ZyNjR2QhdxTFgLmJE86aWx5
+	gkUVUgoCQdvnmz90elzD5+BAWIQ6eTK7AmQCRbCMftswQom8LTKnHj70jx3NSPnXJHZaKy2eSu4
+	NRexRQeBWyqtU8R1GXomNggSIwhW1FetZJnskExCZIRGknXgb83VI3V8oaWz+E4ilnqvR1gR51S
+	yYxGRw8IX15bc4uDrp3pwly9zEmIQEaa3dNtuIDpXz40zhcWcJsPncP0kU+RD42EAkENO1rS4co
+	Kf6Xl1isuGCDkCbFv7LNY/SWrUuQ2fkD2nvrpwWvXB/JJjCyC9XQh4oVc80EP5zVz6xZ/honVZY
+	uOqVTvJjKCWU1heXUjRdZi02ZT7zCNdkeF+MDl1KOGvQ/8NYkziLNi59eUNgDrtz4fD2HwiwLIq
+	4OFguMtU4JJyVcqbYl2yS36qqeEr2PJJjUnjED5dkXXC77gFkW8wXdSYUfhYvhja7sGG/7J1Myx
+	kejxGVBypADeu7+p+vumBXdkcP51EIE7qjfUo/io65wT1++1fPNQ8EOdBI5OZuSLozue2mX+X4K
+	CO/KHlJw1dwNNEwDWMRfvwY8bGc7YemX3WJigXVi+5U5nWuhUjTsD53X3AqHNwzAWltkOXBZ2Md
+	dCKfYjg3xJWGoM5VC9I0/0pdYPiQF8RYovEZ4mAvUTkUmxxN/Ns9sUxEunTfA3wAClnlprnZ7
+X-Received: by 2002:a05:7022:b18f:10b0:1b5:f6c5:fa75 with SMTP id a92af1059eb24-1b5fe8792d4mr3479174c88.12.1796860287116;
+        Wed, 09 Dec 2026 15:51:27 -0800 (PST)
+Received: from andreesc ([2804:7f0:77c0:414:e698:4764:a1b7:e41d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm11337665c88.14.2026.12.09.15.51.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 15:51:26 -0800 (PST)
+From: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
+To: Matteo Martelli <matteomartelli3@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Victor Duicu <victor.duicu@microchip.com>,
+	Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
+Subject: [PATCH v3] iio: adc: pac1921: Reject negative fractional shunt resistance
+Date: Wed,  9 Dec 2026 20:51:09 -0300
+Message-ID: <20261209235109.34360-1-andrescgoncalves@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -86,128 +99,90 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-09 at 19:56 +0100, LeVraiArdox wrote:
-> In sensor_hub_input_attr_get_raw_value(), hsdev->pending.raw_data and
-> hsdev->pending.raw_size are read and freed without holding data-
-> >lock,
-> racing against concurrent input reports in sensor_hub_raw_event().
-> Additionally, dereferencing raw_data directly as u16/s16/u32 assumes
-> natural alignment on a kmalloc'd byte stream.
->=20
-> Snapshot and clear the pending buffer pointers under data->lock
-> before
-> freeing, protect pending.status clearing in
-> sensor_hub_input_attr_read_values(), and use get_unaligned_le16() /
-> get_unaligned_le32() to decode multi-byte values safely.
->=20
+pac1921_write_shunt_resistor() already rejects values with a negative
+integer part. It still accepts values with a zero integer part and a
+negative fractional part, such as -0.120 ohms. This results in
+negative current and power scales.
 
-Check this:
+The scale calculation (pac1921_calc_scale()) uses the shunt resistance
+in micro-ohms as an int divisor, so the value must be greater than zero
+and fit in an int. Keep returning -EINVAL for zero. Store the computed
+resistance in an s64 and return -ERANGE for negative values or values
+above INT_MAX.
 
-https://lore.kernel.org/all/20261127170712.3163443-5-lee@kernel.org/
+Tested in x86_64 QEMU with i2c-stub. Zero is rejected with EINVAL,
+while -1, -0.120 and 2147.483648 ohms are rejected with ERANGE.
+The rejected writes leave the shunt and scales unchanged.
+Values of 0.000001, 0.120 and 2147.483647 ohms are accepted.
 
-Thanks,
-Srinivas
+Fixes: 9fdf1d033316 ("iio: adc: pac1921: Add ACPI support to Microchip pac1921")
+Signed-off-by: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
+---
+Changes in v3:
+- Keep -EINVAL for zero and return -ERANGE for out-of-range values.
+- Use a single cast when computing the resistance in micro-ohms.
+- Reorder the declarations, use the uOhm suffix, and update the comments.
+- Verify the error codes and range boundaries in QEMU with i2c-stub.
 
-> Signed-off-by: LeVraiArdox <ardox@axos-project.com>
-> ---
-> =C2=A0drivers/hid/hid-sensor-hub.c | 55 +++++++++++++++++++++++----------=
--
-> --
-> =C2=A01 file changed, 35 insertions(+), 20 deletions(-)
->=20
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
-> hub.c
-> index 6470a290e..1905c1dda 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -12,6 +12,7 @@
-> =C2=A0#include <linux/list.h>
-> =C2=A0#include <linux/hid-sensor-ids.h>
-> =C2=A0#include <linux/hid-sensor-hub.h>
-> +#include <linux/unaligned.h>
-> =C2=A0#include "hid-ids.h"
-> =C2=A0
-> =C2=A0#define HID_SENSOR_HUB_ENUM_QUIRK	0x01
-> @@ -335,7 +336,9 @@ int sensor_hub_input_attr_read_values(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0		else if (cycles < 0)
-> =C2=A0			ret =3D cycles;
-> =C2=A0
-> +		spin_lock_irqsave(&data->lock, flags);
-> =C2=A0		hsdev->pending.status =3D false;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> =C2=A0	}
-> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
-> =C2=A0
-> @@ -375,29 +378,41 @@ int sensor_hub_input_attr_get_raw_value(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
-> =C2=A0	mutex_unlock(&data->mutex);
-> =C2=A0	if (flag =3D=3D SENSOR_HUB_SYNC) {
-> +		u8 *raw_buf;
-> +		int raw_sz;
-> +
-> =C2=A0		wait_for_completion_interruptible_timeout(
-> =C2=A0						&hsdev-
-> >pending.ready, HZ*5);
-> -		switch (hsdev->pending.raw_size) {
-> -		case 1:
-> -			if (is_signed)
-> -				ret_val =3D *(s8 *)hsdev-
-> >pending.raw_data;
-> -			else
-> -				ret_val =3D *(u8 *)hsdev-
-> >pending.raw_data;
-> -			break;
-> -		case 2:
-> -			if (is_signed)
-> -				ret_val =3D *(s16 *)hsdev-
-> >pending.raw_data;
-> -			else
-> -				ret_val =3D *(u16 *)hsdev-
-> >pending.raw_data;
-> -			break;
-> -		case 4:
-> -			ret_val =3D *(u32 *)hsdev->pending.raw_data;
-> -			break;
-> -		default:
-> -			ret_val =3D 0;
-> -		}
-> -		kfree(hsdev->pending.raw_data);
-> +		spin_lock_irqsave(&data->lock, flags);
-> +		raw_buf =3D hsdev->pending.raw_data;
-> +		raw_sz =3D hsdev->pending.raw_size;
-> +		hsdev->pending.raw_data =3D NULL;
-> +		hsdev->pending.raw_size =3D 0;
-> =C2=A0		hsdev->pending.status =3D false;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> +
-> +		if (raw_buf) {
-> +			switch (raw_sz) {
-> +			case 1:
-> +				if (is_signed)
-> +					ret_val =3D *(s8 *)raw_buf;
-> +				else
-> +					ret_val =3D *(u8 *)raw_buf;
-> +				break;
-> +			case 2:
-> +				if (is_signed)
-> +					ret_val =3D
-> (s16)get_unaligned_le16(raw_buf);
-> +				else
-> +					ret_val =3D
-> get_unaligned_le16(raw_buf);
-> +				break;
-> +			case 4:
-> +				ret_val =3D
-> get_unaligned_le32(raw_buf);
-> +				break;
-> +			default:
-> +				ret_val =3D 0;
-> +			}
-> +			kfree(raw_buf);
-> +		}
-> =C2=A0	}
-> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
-> =C2=A0
+I used an AI coding assistant to help identify the issue.
+I reviewed and tested the fix myself.
+
+v2: https://lore.kernel.org/r/20261208235550.58780-1-andrescgoncalves@gmail.com/
+v1: https://lore.kernel.org/r/20261206215639.104032-1-andrescgoncalves@gmail.com/
+
+ drivers/iio/adc/pac1921.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/iio/adc/pac1921.c b/drivers/iio/adc/pac1921.c
+index 730416ba147b..c550d65faa5a 100644
+--- a/drivers/iio/adc/pac1921.c
++++ b/drivers/iio/adc/pac1921.c
+@@ -792,8 +792,8 @@ static ssize_t pac1921_write_shunt_resistor(struct iio_dev *indio_dev,
+ 					    const char *buf, size_t len)
+ {
+ 	struct pac1921_priv *priv = iio_priv(indio_dev);
+-	u32 rshunt_uohm;
+ 	int val, val_fract;
++	s64 rshunt_uOhm;
+ 	int ret;
+ 
+ 	if (chan->channel != PAC1921_CHAN_CURRENT)
+@@ -803,20 +803,22 @@ static ssize_t pac1921_write_shunt_resistor(struct iio_dev *indio_dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/*
+-	 * This check validates the shunt is not zero and does not surpass
+-	 * INT_MAX. The check is done before calculating in order to avoid
+-	 * val * MICRO overflowing.
+-	 */
+-	if ((!val && !val_fract) || val > INT_MAX / MICRO ||
+-	    (val == INT_MAX / MICRO && val_fract > INT_MAX % MICRO))
++	/* This check validates the shunt is not zero */
++	if (!val && !val_fract)
+ 		return -EINVAL;
+ 
+-	rshunt_uohm = val * MICRO + val_fract;
++	rshunt_uOhm = (s64)val * MICRO + val_fract;
++
++	/*
++	 * The scale calculation uses the shunt resistance as a positive
++	 * integer divisor.
++	 */
++	if (rshunt_uOhm < 0 || rshunt_uOhm > INT_MAX)
++		return -ERANGE;
+ 
+ 	guard(mutex)(&priv->lock);
+ 
+-	priv->rshunt_uohm = rshunt_uohm;
++	priv->rshunt_uohm = rshunt_uOhm;
+ 
+ 	pac1921_calc_current_scales(priv);
+ 
+
+base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
+-- 
+2.56.1
+
