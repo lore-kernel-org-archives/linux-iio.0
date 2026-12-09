@@ -1,63 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=154.81.10.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784944;
-	b=RO5YVUb8FOenCx/MDAFaaGOpj/2gN6klOHCGYGPsq3HpF7/2Ge9Yn2FCIuU9A4Ahkz31
-	 /EfxL2hBBNhjpQR6qtrHgxNwicW4M/IOWxfz/9ZJ1baGdJP2Lz14qrnAnSKJO0lkHXprc
-	 x8xctd5pMc+JKFJfTHyLfJemic7T1Y0H90s8MHvtvGhUnKs2T5IOr4DYRpSpnTuvtUa6V
-	 EG3dns3mhYXU+z+ThC0qtjW8WUd3itXo3lGOelIjxYXRArYxBsqhPWXGNm8xyWsCDOGJn
-	 Uyxnv/BW67QNPYwZf7XqkKb/WQggv/JMOVSiiMDwgHyaHObYBXwvL9LdKZ4jT7Yxa9A==
+	t=1796787444;
+	b=N1DKfLoC2fT9WVfBrw0XbnyO8Ov6Ndu8fvQHhT0wxNpsJhwdH/atZm3HVh5EbyRxnoS6
+	 ORE+kettJjbFDuBz4I382ZV3+nt59VIf2SJhrz4XJhuQfj8tpxdiUEk+vQhs1y/mj278X
+	 gA859LO1MQ85AraA0fRwtjMbBumT1bUrH3g7+yXvUUsl0tymbAtR+dSrVGhe9TG3+iUAP
+	 6QEQOmkFkRZnqrhMGcxi/w4vrvxQRz97NnYjCf2tZVz2mUvbMWNC34ZngqYwtno1ll1KE
+	 KRZHBD4su7+Z4gwp+3Z3SoCE81OFeWa6B8QNIsxCzqykqKk+u8KC7Ge8bSPbETTSHTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784944;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=U7O2ti9Rczda14KInAArx6tvOHGrGT14+LvIcUCuJ04=;
-	b=MJYtSGdU8m0b7fgHH/nlbfDQlCjiCSB/vC6DKnjHku8oGyU3eJtoV4Cgvu98u3cTTVJ6
-	 jfiokeHh6ayyFlUorhvlY15KOV8eaeH0CmS4crEjhwaVYN4q36fGKWXT1jW3jQJoW38tY
-	 24w92cDqPfdwmrdRGkyPcWF9vZ0cYE4BASPr+LclI5/a+7ExrGH1+Vu5o7W9MAJW4hyId
-	 xNo+9eHQfJOuQjqNOUuGtayOWxJS6x/DX4bXuqCCkveNL06XG+pJXimLSOTTvBl3V8cTm
-	 XHEiaFB8NSMcBajXx4ykt61iuBILkcFpItlwmDl3WWTq50M33dZZKzMT63NdzlXw6uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787444;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
+	b=tIV1t8NB4IARUrutDSIt+OMVfJuv1goQjEAvvO0uqA7dERbW4O6/IqbO/IT/GnGC+JED
+	 73nrU5HQXlX1xKdmRlnD3HjRyS+0aSTMWAk37rngE2VJMUcfEah98fJ3A+01MsdwzTQCZ
+	 WYEfjN4FVmKuewDeQoc+zD1jQJniHnTB28CwM78IaEHdSXK3emvgjlkP37SQNcQZM4Z5E
+	 OmjSyD6t1pR5hEHZWI50UNMFRf0xh5gv/fRYVmE4kBYQ+zZdBO4d8X/wutmQCEmxae9rw
+	 q3NmJBTSKpGbEAxpF+B2jxo2NBGwY82U89D2XYTgsSUcCStxEUWRwItmW26RvrEiaTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b="E9k/c9l0";
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=gd2dSqjw;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt;
+	arc=none smtp.remote-ip=154.81.10.142
+Received: from mail-m10142.netease.com (mail-m10142.netease.com [154.81.10.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA20606A31D
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 02:55:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA20606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E92606A330;
+	Wed,  9 Dec 2026 03:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E92606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=E9k/c9l0;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=gd2dSqjw
-DKIM-Signature: a=rsa-sha256; b=E9k/c9l07mmgkBuZPZjptgZnS0GB1nCIUAr+Ln7V4W4Bjzqr1Jbq96E34qcI5CKMk4E7p7YcHWSMAc9E1wtC7fjR0sDxQSJ3L57RNPA5TAuyomA9FysdSUgBr4mhfGrmroQQeFiwIj6yPTSpTcDUVByLLjbNqnyjmgV/syhLmsIl6razEvyfHQVArju8FY01vP/fhI8osA46c5jv4LeRB5wakUD9bWF8ptXlrlTNNcXX0lCMTe8Is7cATcFFHIANQzu3rghXoYL3yYc7nTEhWMbSynHMuqF6kqI3l16wjzEql9dHz6SsPdGiWtZEWlIg35l1937Ke5Yhu8ZF8chQjg==; s=purelymail1; d=jakkapong.dev; v=1; bh=jvrbVmtvOu6DWcOcZr4sQ64n3uuqkLc3XVqo7fJ1Oi0=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=gd2dSqjwbDcykTPlyBlyWr0gDE3OiM0RbPucgONQ2T0kQpbRjeUTQTCk4RaASm0MZHbMnIHzWlODlOzVWdDfLERasDckSL7buMpXic6bg/jBpL2qle/5u1QaECS9zxD3XybNfp2kC+KkfsYqDZiYAJFuQvpWo66cKJ2Kw9B0aCDxHNgzwkn0SypxR82onJb1O8hUwmnMUb3n1PINbZhTiD3GsGvsObzoWPJJNK+5NTSN2JThgZ2v9pGrY+Aa8pxJaJXDwXerIPEyIc1LmtYaNudRvryGo+pNpCH0qvfGzAYYEfnBm9y65Y55+CoLIJV2l0pJpHIBCbc5c1nD1BkV7Q==; s=purelymail1; d=purelymail.com; v=1; bh=jvrbVmtvOu6DWcOcZr4sQ64n3uuqkLc3XVqo7fJ1Oi0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: linux-iio@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -675884972;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Wed, 09 Dec 2026 02:55:33 +0000 (UTC)
-From: Jakkapong Saksrisuwan <me@jakkapong.dev>
-To: linux-iio@vger.kernel.org
-Cc: nuno.sa@analog.com,
-	Michael.Hennerich@analog.com,
-	eblanc@baylibre.com,
-	jic23@kernel.org,
-	dlechner@baylibre.com,
-	andy@kernel.org,
-	linux@analog.com,
-	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH] iio: adc: ad4030: Add support for AD4032-24
-Date: Wed,  9 Dec 2026 09:55:23 +0700
-Message-ID: <20261209025523.80747-1-me@jakkapong.dev>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 703dc16e6;
+	Wed, 9 Dec 2026 11:37:11 +0800 (GMT+08:00)
+Message-ID: <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+Date: Wed, 9 Dec 2026 11:37:12 +0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -67,95 +48,150 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+To: Conor Dooley <conor@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+ Amin Gattout <amin.gattout@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Alexey Charkov <alchark@flipper.net>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+ <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+ <20261208-friction-crabbing-cd2dc56b2358@spud>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261208-friction-crabbing-cd2dc56b2358@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa258e0687903a8kunm31a4f2fc5f3ab
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh4ZVkJLSkMdHh9KTklOTlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=JFPo3hRtv9ZM1gb3EwsZufUijCPGLuq2KIOgoEYA8zF+ART2zEDRVS3qPH/KO2xqYA7aNyMTCxwxnlGNzJAJiUiJUI2DiDrD0BklZHbEEqVPv1y4e1B5DozAXY4F+3fkhXIEwDTrtcoGFbOqzACqvX63mIxUUdITeyABZsVw9gQ=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
+	h=date:mime-version:subject:message-id:from;
 
-The AD4032-24 is the 500 kSPS version of the 2 MSPS AD4030-24. The
-binding and Documentation/iio/ad4030.rst already list it.
+Hi Conor,
 
-Add it to the driver, with its chip grade, a 2000 ns conversion cycle
-time and a maximum sampling frequency of 500 kHz.
+On 12/9/2026 3:42 AM, Conor Dooley wrote:
+> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
+> 
+>>>> +
+>>>> +  interrupts:
+>>>> +    maxItems: 1
+>>>> +    description: Used by the individual functions to signal events.
+>>>> +
+>>>> +  "#address-cells":
+>>>> +    const: 0
+>>>> +
+>>>> +  "#size-cells":
+>>>> +    const: 0
+>>>> +
+>>>> +  pwm:
+>>>> +    type: object
+>>>> +    allOf:
+>>>> +      - $ref: /schemas/pwm/pwm.yaml#
+>>>> +    additionalProperties: false
+>>>> +    description: PWM generation function.
+>>>> +
+>>>> +    properties:
+>>>> +      compatible:
+>>>> +        const: rockchip,rk3576-pwm-output
+>>>> +
+>>>> +      "#pwm-cells":
+>>>> +        const: 3
+>>>> +
+>>>> +    required:
+>>>> +      - compatible
+>>>> +      - "#pwm-cells"
+>>>
+>>> Why is this not just part of the parent node?
+>>> There's no conflict of resources, it looks like a convince to probe a
+>>> driver rather than some actual property of the hardware.
+>>>
+>>>> +  capture:
+>>>> +    type: object
+>>>> +    additionalProperties: false
+>>>> +    description: PWM capture function, exposed through the counter framework.
+>>>> +
+>>>> +    properties:
+>>>> +      compatible:
+>>>> +        const: rockchip,rk3576-pwm-capture
+>>>> +
+>>>> +    required:
+>>>> +      - compatible
+>>>
+>>> Same here, no properties at all so this looks like it exists just to
+>>> probe a driver conveniently.
+>>>
+>>> Why can't you drop the child nodes entirely and do your pwm v
+>>> tach/counter decision based on whether or not there is a #pwm-cells
+>>> property in the node?
+>>
+>> Agreed. Will follow your suggestion in v7.
+>>
+>> I think the boards can use /delete-property/ to make that choice, since
+>> there are only two functions now.
+>>
+>> For the future: when we add more functions (say an A/B phase counter or
+>> IR transmit), would a "rockchip,pwm-mode" property selecting the
+>> function be acceptable, similar to "atmel,usart-mode" in
+>> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
+>> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
+>> function driver based on the mode?
+> 
+> It's going to be hard to add this after the fact though, because what is
+> the default that no property represents? The current binding brings in
+> two modes - counter and PWM.
+> 
+> This kind of thing is why we like having bindings complete from their
+> addition, even if the drivers don't make use of the features.
+> 
+> A/B phase counter sounds more like a counter mode than a PWM mode. IR
+> transmit on the other hand does seem like a PWM-ish thing, but how does
+> it actually work? Seems like something that would require more
+> properties than just a mode in order to use properly, like a carrier
+> frequency or similar?
 
-Datasheet: https://www.analog.com/media/en/technical-documentation/data-she=
-ets/ad4030-24-4032-24.pdf
-Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
----
+Let me list all PWMv4 IP functions, all mutually exclusive. This series
+only implements the first two:
 
-Notes:
-    The chip grade, cycle time and maximum rate were checked against
-    datasheet Rev. B. Build-tested (W=3D1, C=3D1) only; I do not have the
-    hardware.
-   =20
-    AI assistance: Claude analysed the problem, checked the datasheet
-    with my confirmation, wrote the commit message, and a local Qwen
-    model applied the edit.
+1. PWM TX: standard PWM output
+2. Capture: measure pulse durations on input
+3. Frequency meter/Counter: measure input signal frequency or count
+input edges
+4. A/B phase counter: quadrature encoder, motor control
+5. IR TX: infrared transmit
+6. IR RX: infrared receive
 
- drivers/iio/adc/ad4030.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+#pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
+subsystem and are mutually exclusive with capture; a generic counter
+mode would still need extra properties to differentiate them. IR RX
+works with the standard `linux,rc-map-name`, while IR TX has no matching
+standard binding.
 
-diff --git a/drivers/iio/adc/ad4030.c b/drivers/iio/adc/ad4030.c
-index d619501290831..beebddacfb336 100644
---- a/drivers/iio/adc/ad4030.c
-+++ b/drivers/iio/adc/ad4030.c
-@@ -44,6 +44,7 @@
- #define AD4030_REG_PRODUCT_ID_H=09=09=09=090x05
- #define AD4030_REG_CHIP_GRADE=09=09=09=090x06
- #define     AD4030_REG_CHIP_GRADE_AD4030_24_GRADE=090x10
-+#define     AD4030_REG_CHIP_GRADE_AD4032_24_GRADE=090x12
- #define     AD4030_REG_CHIP_GRADE_AD4630_16_GRADE=090x03
- #define     AD4030_REG_CHIP_GRADE_AD4630_24_GRADE=090x00
- #define     AD4030_REG_CHIP_GRADE_AD4632_16_GRADE=090x05
-@@ -1646,6 +1647,24 @@ static const struct ad4030_chip_info ad4030_24_chip_=
-info =3D {
- =09.max_sample_rate_hz =3D 2 * HZ_PER_MHZ,
- };
-=20
-+static const struct ad4030_chip_info ad4032_24_chip_info =3D {
-+=09.name =3D "ad4032-24",
-+=09.available_masks =3D ad4030_channel_masks,
-+=09.channels =3D {
-+=09=09AD4030_CHAN_DIFF(0, ad4030_24_scan_types),
-+=09=09AD4030_CHAN_CMO(1, 0),
-+=09=09IIO_CHAN_SOFT_TIMESTAMP(2),
-+=09},
-+=09.offload_channels =3D {
-+=09=09AD4030_OFFLOAD_CHAN_DIFF(0, ad4030_24_offload_scan_types),
-+=09},
-+=09.grade =3D AD4030_REG_CHIP_GRADE_AD4032_24_GRADE,
-+=09.precision_bits =3D 24,
-+=09.num_voltage_inputs =3D 1,
-+=09.tcyc_ns =3D AD4632_TCYC_ADJUSTED_NS,
-+=09.max_sample_rate_hz =3D 500 * HZ_PER_KHZ,
-+};
-+
- static const struct ad4030_chip_info ad4630_16_chip_info =3D {
- =09.name =3D "ad4630-16",
- =09.available_masks =3D ad4630_channel_masks,
-@@ -1770,6 +1789,7 @@ static const struct ad4030_chip_info adaq4224_chip_in=
-fo =3D {
-=20
- static const struct spi_device_id ad4030_id_table[] =3D {
- =09{ .name =3D "ad4030-24", .driver_data =3D (kernel_ulong_t)&ad4030_24_ch=
-ip_info },
-+=09{ .name =3D "ad4032-24", .driver_data =3D (kernel_ulong_t)&ad4032_24_ch=
-ip_info },
- =09{ .name =3D "ad4630-16", .driver_data =3D (kernel_ulong_t)&ad4630_16_ch=
-ip_info },
- =09{ .name =3D "ad4630-24", .driver_data =3D (kernel_ulong_t)&ad4630_24_ch=
-ip_info },
- =09{ .name =3D "ad4632-16", .driver_data =3D (kernel_ulong_t)&ad4632_16_ch=
-ip_info },
-@@ -1782,6 +1802,7 @@ MODULE_DEVICE_TABLE(spi, ad4030_id_table);
-=20
- static const struct of_device_id ad4030_of_match[] =3D {
- =09{ .compatible =3D "adi,ad4030-24", .data =3D &ad4030_24_chip_info },
-+=09{ .compatible =3D "adi,ad4032-24", .data =3D &ad4032_24_chip_info },
- =09{ .compatible =3D "adi,ad4630-16", .data =3D &ad4630_16_chip_info },
- =09{ .compatible =3D "adi,ad4630-24", .data =3D &ad4630_24_chip_info },
- =09{ .compatible =3D "adi,ad4632-16", .data =3D &ad4632_16_chip_info },
+So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
+select the mode up front would be a better fit.
 
-base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
---=20
-2.47.3
+Best regards,
+Damon
 
