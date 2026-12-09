@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805548;
-	b=b9VAqH9Eh+qweUZgwZSUB72UpDKooR58hljAmey6JLsFGSO5ylsfv1G4V6COA5yb0gxf
-	 Bz/PKZSjO6Y35gc7Ktv3kBjeyHjymWV0tGos5kxJODoHRxiOJSD8RZDlWLkZAD1tlcFY3
-	 wZJmTpLVT9sQ40gqrats+LxH21MAIUi1x7peoZOTBYMAUksePaInIqiU7CEf8oribyQmL
-	 sWicCCI1IKb7XNVa82TpvK8HJDr37bb5VdL1hmscs83lsHa/BCBMVm/EIk9ujFmYK3fui
-	 W6QqpH9KI92vFaqOYLC5NJHfYfixFzghdFwDWNIeIeXAF8yya9FvjMH3CGCgNUOVqRA==
+	t=1796805757;
+	b=A9UXgkzdnLJBLJCPkhzOKRqnkFBt9rA7I/EWvGFw/hkutWW7LKbii7Hk+9fnEr67wLIV
+	 QTw7LXt94FzTU3xyiouBAXiZ/n6n4LkJLwptMp8bvjN/sqs0RmOWdFUqqCIVn39gy0lv8
+	 yzuf9dTzKEK5H3F385fIPTlChCvx9gkPNWeSpDSDs46i8tZGMwOqKTljod3L4dU6bE6oH
+	 kS0JBts2eGYNW+EVZMLWf5dSDpcQXXxzJgpJwQ487lDRMxmGnEs4cWIKUySIHvGDm+B9G
+	 0kXzQ6sEBG23YgQSPTDO5O/eD4NSw2KJT5tPTRQ5J2HED5cvACV3fd80UD2R5A+ZaAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805548;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZYpgwBEx90KlbCLdNZpK1WuFx2EsFbXCyrMMdKvVtvs=;
-	b=uUrD8D0B79xzdmqSKuxeh6RVi0oOeMA9xPlIlbrXRBVWm6kvqH8tg/Uk1adnIU/y4j6J
-	 6Dpuj0VH+38bASixBjbV/OS8R1uHJHxIQqCnJmEh0ko026rJ9wopx1VsGNHD3ER3/+GcA
-	 u5JbjaSX7VHZ6596sC0gPFw5w9eSM38l4BgXkPCzqDlSsia3K/wt4nQ7IVg4BayW2b076
-	 C8rsw1nbuV7gnRlWMgU06tYu7/Kuok34kB8ij8TbzpVwJ2teqvFeX+fsXm3ULlWWj0h39
-	 tXU0rH6jBY2ah+CJFVplvAZsCvvJo3o4xgeKdTM/nQ3DbFLsHI9bkXPsuXj0TB1pENQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805757;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KpATW8QiXigDvpM24/fvHApAI78Fo5xLTK3Ner9iWH0=;
+	b=MCm6gzQXc6qcj2tP3H3xJ7JhKL0Z1mYPi8QUcPGyhaiwBECLbOaZbKwcJbu711I+eUfz
+	 yKExUn15NNgbv7xYy/w9977oQNGyVoOptzFGSM/1Yxgv4Ttyf0bgdyQcBszd9uz0vM2x4
+	 jeONwFwb4OAjkaKG6Cu3p0hhimCVkj9cpcbp12YASi/V5B8vj5R+I2wiGLAxg0QYCrbVD
+	 s1CImuEgndpbPuSdQl1eynqDMUsGMoV654cJx2Y/9FCYGZE0Vladaq0+NB6xvZwDRQOtY
+	 eGzrvcK4p2QtVJr+eu0qSc0aZ20F+3kA89CPT5POPckHkZnf6lGmRjeAIMi4s1E0XYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TRbtVyJ+;
-	arc=none smtp.remote-ip=95.215.58.144
-Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fC4iPy65;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94A8606A31D
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 08:39:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94A8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468E5606A31D;
+	Wed,  9 Dec 2026 08:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TRbtVyJ+
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ySitL2BEMReq2G9V5PZoBKqK8m/NIe2HzCyctwe/z1E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796805545; v=1; x=1797410345;
- b=TRbtVyJ+18pbx365STdKw7Hee4wtpugsTIdRwwVO/H/aGEUxn3cYns/0vlwzhFLLg281r/UB
- ZJthIA9AHd8iQhVTv8SweD3ym77EB04RqorFiz93dEWNGe5fEvMfeXefqkZk0Swd4bcXUFaBJwi
- OvTTD7OP9tjScGLXGlQ7/NkY=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 909c80cb3a7330b3;
-	Wed, 09 Dec 2026 08:39:05 +0000
-X-Mizu-Trace-ID: 909c80cb3a7330b3
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fC4iPy65
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E151F0092B;
+	Wed,  9 Dec 2026 08:42:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796805757;
+	bh=KpATW8QiXigDvpM24/fvHApAI78Fo5xLTK3Ner9iWH0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fC4iPy65HWkbaIoW/I7T5MtvVs1/uqQ6PCimlgAIQJKWXmS3pUt0Uqb9ek9pn/+aX
+	 FnZ6Jt0B92ipFJ4VEHwmfCpJ+H4xEoYfkX2UxlVyw988jf5hdj8DHe7v7uHSu6LKAG
+	 2c3qUijLquzhGDlbuGgGaYZVVf9pe/x+x7XcBbfUmO+/q6jDlh4oInshENHLIhXoqM
+	 7bfO17DEmeNzdk7Qkv+DfFL8G0PPo+SmtB/blCOo/WtwKGEX5OjMgeQ3jPzRidFRBl
+	 x6J+YFietZGxS/KXsZ3o4SxVk25QvwUjBJziPvWfdkrUa9Ml641knwXaEfcYr5yDA/
+	 qhTwr9c7dR93g==
+Date: Wed, 9 Dec 2026 09:42:33 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Gerard Marull-Paretas <gerard@teslabs.com>
+Cc: jic23@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
+	fabrice.gasnier@foss.st.com, dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature
+ sensor calibration cells
+Message-ID: <20261209-agile-marvellous-dragon-d8ccbf@quoll>
+References: <20261203165214.54424-1-gerard@teslabs.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,55 +60,31 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 2/3] iio: potentiometer: max5481: Use
- spi_get_device_match_data() and guard id
-From: Siratul Islam <siratul.islam@linux.dev>
-To: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-In-Reply-To: <20261209-max5481-cleanups-v1-2-c9a76d882c65@gmail.com>
-References: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
- <20261209-max5481-cleanups-v1-2-c9a76d882c65@gmail.com>
-Date: Wed, 09 Dec 2026 14:38:51 +0600
-Message-Id: <179680553128.4554.1707774328083349081.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796805537; l=1021;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=ySitL2BEMReq2G9V5PZoBKqK8m/NIe2HzCyctwe/z1E=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QPrhGNYAxr6BxBlfgfFnogUfLEaKe4jO6lwpEf6oLM10N/r7TtPfIxLIGDtxyVabUVPOujKUKQ8
- Krk2SDR2WTQ0=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203165214.54424-1-gerard@teslabs.com>
 
-> When instantiated purely via firmware nodes (such as ACPI PRP0001)
-> without matching spi_device_id, spi_get_device_id() may return NULL,
-> leading to a NULL pointer dereference when accessing id->driver_data or
-> id->name.
+On Thu, Dec 03, 2026 at 05:52:14PM +0100, Gerard Marull-Paretas wrote:
+> The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
+> ADCs is calibrated in the factory at two temperatures, and its
+> calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
+> along with the internal voltage reference calibration (VREFINT_CAL).
 > 
-> Use spi_get_device_match_data() to look up the variant configuration
-> and fall back to dev_name(&spi->dev) if id is NULL.
+> Only the vrefint calibration can be passed to an ADC today. Allow the
+> two temperature sensor calibration points to be passed as nvmem cells as
+> well, so the ADC the temperature sensor is connected to can convert its
+> readings.
 > 
-> Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
->
-> diff --git a/drivers/iio/potentiometer/max5481.c b/drivers/iio/potentiometer/max5481.c
-> index 4bbb7a9c1347..33d17d3552e3 100644
-> --- a/drivers/iio/potentiometer/max5481.c
-> +++ b/drivers/iio/potentiometer/max5481.c
-> @@ -153,11 +153,11 @@ static int max5481_probe(struct spi_device *spi)
->  	if (ret)
->  		return ret;
->  
-> -	data->cfg = device_get_match_data(&spi->dev);
-> +	data->cfg = spi_get_device_match_data(spi);
->  	if (!data->cfg)
-> -		data->cfg = &max5481_cfg[id->driver_data];
-Why remove this fallback?
+> No Linux driver reads these cells yet: on the STM32MP1, the dedicated
+> digital temperature sensor is used for thermal protection instead, and
+> the STM32H7 device trees are deprecated. The binding is also used to
+> describe these SoCs outside Linux, though: PebbleOS describes the
+> STM32H747 with it and reads the temperature sensor through the ADC
+> using these cells.
 
--- 
-Siratul Islam <siratul.islam@linux.dev>
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
