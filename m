@@ -1,102 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829013;
-	b=MAUIBx8uM/z+PvCRNEvc8WV8ENiDevsuIMhrJ/Mzoy/pW6WVqF8/e+qvCEnIq1Q7F624
-	 ET/xE99XGSsZ/+a7umNjLPA5h2utkQCcCtxZN5+LxKGUtU9VBcj69a/9xX3bx2ukhBSaY
-	 2utDy6YzAG8mrtOpA8BBHCdHgap4Z5At6P/+dO4XwjwHoZog7NANXq0qJItVpyF4hODF8
-	 oFasMnKnQxkvctjgpQvmE9fDN0VvZLClNjSFgxtlQFJnSPnCz7uGQAQG7D/e8yqj/sgpG
-	 132wysRRvqP5oFUtjd7kEH/zB10YSAAqHp47SycY/l9mUbkIdcbQ6YYMYnYepm+geAg==
+	t=1796835218;
+	b=Ikgvp5lHSBW/6xCtd+6oh2hlcrccyrbbbRchph1zgy4HuPX8SQT6pu64VJf5c1dYUJEB
+	 0JM5Ofr4nLP12mxAtK1k25DtBLzM5UKj+G7pgJn4LSBMz8b07Zi4LaVXwPR77+5SDS3jp
+	 qR4l9Ou9z654s+d4/dknvIs5ATeOGYsDkc/GvK0clw35b66PiFe2b3Icf6aL7ZZZhLcL1
+	 jiakKuKB/fzsKj5bIiWGfeg1j/frjPBvCbM2NZ8Qhbn1+hZEqOD0PVdUSL1ARpYc04n5l
+	 46hkEbUKyFRoepP0LRLh8nCs7zmL20rbK2CXPoRXTpssZrd46XFkJ3ibnj8dvHeJqsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HmtuPQ0Pb+dcmA4AJBdwFkIZ0Xp1NzvxMK98GQyzecg=;
-	b=X3ugdcaK860GYf0b6MLKesRFolfgjETzMWW/SHuiEseIIaxKaqpsaSW8lRb2s9kPLP43
-	 w2kX41vl/t1g86Hm8W1bdyrGbf+MpLHuwgTOPp6Lh9UCvh6qSLu42vcjpsqrMVI8hhaBs
-	 VMg2577bMawAs+2B8rrDg6V3wGsuKOca0sf9ountJZuv7IgcDiGjRyIUGUuw7kZLlDi7g
-	 V7oLR4HCi5j6QH9VTwyM57J2JawIz3GvsQ5H7ri3SZTWkx5Q9raC6ygol1s+jXOhfZTNX
-	 +0VY3xtuWfE+NWvVg+t02sfbKJWa0qi9nmOWtRPG8qFNgzuSF1viDtPyJAyem9wpGgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835218;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XklRUY5fmRLbfKjKGi0dad1piu9B1WtfByC3l38ZsKI=;
+	b=o21uL2G/qXN0FQttqhQhkWA+kCuYUcSdZVghynXKfrIlJWctl5HTF9Q3BJld8UZL6DfJ
+	 Tea1ass5hYBujABCqhQxm5dwdyPgC8eKujWfR3uc3avZC7ONzGDIg47DXbnTCEZ/dKu83
+	 LfU68QqfTFTQ4CU67DkLf0IGupfCv8m2CGMU67y1o0cqdB/kEm0zgwYFGE531rjeFFCdx
+	 GfxjAxFkiTNyjSbjXK0heja9AiSIBSZBukl8v0/V4AQsPojmhDX8qFv51aOA8oEuwsG2p
+	 0C6QI6ZQY6u1a0kvN7TcsDVLq1I5EffGesA/Gs3iXu4CQuVBzXyZ3abkjocJ33QdS/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo+Zl1vD;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=true.cz;
+	spf=pass smtp.mailfrom=true.cz;
+	arc=none smtp.remote-ip=178.217.244.18
+Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF7F606A31D
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 15:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF7F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo+Zl1vD
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso1481928eec.1
-        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 07:10:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796829012; x=1797433812; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HmtuPQ0Pb+dcmA4AJBdwFkIZ0Xp1NzvxMK98GQyzecg=;
-        b=yo+Zl1vDaTk/JEEYwBzXCvrC9DZ8+2LQgMjGT+dhD72w3Apt3DiTSgRF02K2MPTbRn
-         9zNQ2+wwkUO61jrMM6KssIsyCOSl9DCosFkZjtnAMqGcyLCJE4YtJ8EyMnJH/Gi9gyTq
-         FwMbEQA7Pco/XZjnGFFRFRTtG8fERvi/C2hHddQ6vODvBmSZYuTNQDw1QCAhqsCWiCWT
-         tR00V/ygyFwZIedz2+Bl0A7Cf6jDz4meeh8XGBaDaspGjMuj5I1Igbu8KXr0zUYIFzUk
-         j8f3GGcFBjVwY4FeQyJzPs720cxQGg0UAI8zo3QrmD7SF2BE6J4V4LXcn170PF/kXcU0
-         p2SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796829012; x=1797433812;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HmtuPQ0Pb+dcmA4AJBdwFkIZ0Xp1NzvxMK98GQyzecg=;
-        b=gNnucjX3jCDLclakD+luw8AaVBLi3VgiKBbdMObID0tFn1iorhDx3B33SIc+sv71OX
-         4zL3WSTC5xHouZOPzkqRcXmVNjRbD5s/awfzomQh05lKNhQe6KmAHkiJXY092Fw3jPLt
-         sHmyv4e6Ygt+MN5hPG1mad+PmSUopHC5mNSVKOFq1kQFb6hjtM012le7r3jFWDcEuQ4h
-         95wFwdp+BAxelg/JR8v3QXYFSQf58CyLG9kGbYt6WVkls4OctcgCRWr6Q1dLbBnB/i2y
-         sWxAEOAFfdqZUvEhsJhbSMlSU4EHwx/gs640Obfa3pcROjgHYZ2WjTIHw+FbWvnNSSqI
-         G+eA==
-X-Forwarded-Encrypted: i=1; AL+hErFHfVaReXnsbWzVNXqBW3gVIqWJeJSG77k6gsF1GIIml2l7cgv4/+LgIG7iCfSJ+vGHcudPupXS9Vk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFH+r2o82GiLkbjcNbxdtY4JBqfGQPhvl3sed9q9AiqiZr30tw6
-	NNxIhLplv5OgZaV42TPCjnwn9ku+sd34jW34VSTc1dLn+d/iQAI9+GO/
-X-Gm-Gg: AZFdTZf7tifgqcZDwHrTxrV9z/oaRP5Urrc8BPj0e4/fcKHHDb2v2HEG5fW6VaJDCe6
-	ZsioviKOEPvSQWfvN8uNI0bxDOo2g+s//DxiUs2aaW8Gs1Yh6bKCFONB4PcvOh8njeDZT8osUZb
-	NotrN/pzjfJw6fRRxNF8xxYvcMISIIClVNAxOqP9Qmwst09jNQXNTVI2outYdk4XeytTTAfENmL
-	NzVc1m2zNdjWHwWMeo9t0PjkaWXJigZiWGWzeDVGKn6YLWhneh9wUWzgL70oYQmWY/eFqAJZDqP
-	zBw7ShIVqlF2YLLkmlBZwWNlTAVIt55/478n2BIDW1CWrsIs0xNvRIbyqMh1kWBlmhvycEUzc2N
-	GZQqX4vCYNpECLiov/t4pM32J0otENQcmffsqb9vq4gDkF5x1Sy4+PX3Z4rLOD6ac3d3ynrcyH/
-	csaUZVWx+rVtWURa34P4AjDHfUSPA1f8CzsFMcveA6VkxuHqCpvGGITmGH4sv+r+MnFK3+o1mDo
-	LzokD8MgaH5bAUWlD1vM6vTnpAMKiYOrKgaXbLMlUSMQOgsThG/PliATVPahNqiU6JeT8qetcFT
-	PtFc3DyHuHcp11FMh/VLiz4E/NQ+
-X-Received: by 2002:a05:693c:88d5:20b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-389bc3deab7mr2775375eec.34.1796829011846;
-        Wed, 09 Dec 2026 07:10:11 -0800 (PST)
-Received: from operator.. ([36.255.89.1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm10318161eec.13.2026.12.09.07.10.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:10:11 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: nikhilgtr@gmail.com
-Cc: andy@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dlechner@baylibre.com,
-	jic23@kernel.org,
-	krzk+dt@kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A261606A689;
+	Wed,  9 Dec 2026 16:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A261606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
+Received: from meh.true.cz (meh.true.cz [108.61.167.218])
+	(Authenticated sender: petr@true.cz)
+	by smtp-out.xnet.cz (Postfix) with ESMTPSA id BAACB3F08;
+	Wed,  9 Dec 2026 17:53:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
+	t=1796835207; bh=ypqXM8pYYTmlLciGGjedjCKENaJ+gvfAo4FRtcNEYs8=;
+	h=From:To:Cc:Subject:Date;
+	b=UdzUQy3Txf2f+LDf0PqzZABeCBk+P7CanfemLW/LnwA6PegRY0eudSf8Pl9q9oSec
+	 u/eW90as7H55xymBqu2aFcVVeYRGsyrwix99Ttm0GDj1QDZhMR8u8FJC8PMo6xSrnV
+	 pQl6dr6ir+a4YcZHnyazi4Vtq7teAGlKAgf8ux9c=
+Received: 
+	by meh.true.cz (OpenSMTPD) with ESMTP id 9c36aa84;
+	Wed, 9 Dec 2026 17:36:09 +0100 (CET)
+From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
 	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	nuno.sa@analog.com,
-	robh@kernel.org,
-	u.kleine-koenig@baylibre.com
-Subject: Re: [PATCH v4 0/2] iio: magnetometer: add support for Melexis MLX90393
-Date: Wed,  9 Dec 2026 20:39:58 +0530
-Message-ID: <20261209150958.21237-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260627095519.8377-1-nikhilgtr@gmail.com>
-References: <20260627095519.8377-1-nikhilgtr@gmail.com>
+	=?UTF-8?q?Petr=20=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Subject: [PATCH 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Date: Wed,  9 Dec 2026 17:53:16 +0100
+Message-ID: <20261209165318.3819642-1-ynezz@true.cz>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -106,18 +65,35 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Nikhil,
+From: Petr Štetiar <petr.stetiar@prplfoundation.org>
 
-I am interested in working on support for the MLX90393. Could you please
-share the current status of this series? Is a newer revision planned, or
-has it already been queued for merging?
+This series adds Device Tree bindings and an IIO driver for the TDK
+InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
 
-If you are no longer working on it, I would be happy to continue the
-series and address the remaining review comments. After the core and I2C
-support are settled, I am also interested in adding SPI support as a
-separate follow-up series.
+The driver exposes direct single-shot pressure and temperature reads
+(raw, scale, and offset) using forced Mode 4 conversions.
 
-Thanks,
-Ashutosh Yadav
+Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+Device Tree). The Rev A OTP boot path was exercised via KUnit tests
+rather than Rev A silicon.
+
+Petr Štetiar (2):
+  dt-bindings: iio: pressure: add InvenSense ICP-20100
+  iio: pressure: add driver for InvenSense ICP-20100
+
+ .../iio/pressure/invensense,icp20100.yaml     |  53 ++
+ MAINTAINERS                                   |   7 +
+ drivers/iio/pressure/Kconfig                  |  11 +
+ drivers/iio/pressure/Makefile                 |   1 +
+ drivers/iio/pressure/icp20100.c               | 503 ++++++++++++++++++
+ 5 files changed, 575 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+ create mode 100644 drivers/iio/pressure/icp20100.c
+
+
+base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
