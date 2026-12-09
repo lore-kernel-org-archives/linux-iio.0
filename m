@@ -1,93 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824033;
-	b=KB4zLCfANYG1B+CoFTccEpe2F01bOTO5xL45BR6MfHVhiD/awJOZPmMP7HY2Hk7WuM8g
-	 bjN53QF2tmG/jJRlvwn7XygxPhb8ztkfpvG+T4MnPElnTCw3Lu9uH5TTU11MWYX03rFE8
-	 PdflneZaWV176O3N4FZKqeDMUjwLQnzMetQybX7mxx1oYv7XtAItWitFeibVZL8HngmGb
-	 q+yA7Omr6L4n7ldw82OQ7qInL6UjlHgKiwYjd9yBuOhqMQDk59eqNy+Gcy/sPk1RZMy5C
-	 PmA9TLiTJWUsuk+YEx7VatNp9fW1kbQPr5GZ8TUQQrv9Uvrh5KlsRbMRYq8X4v3rCNQ==
+	t=1796824052;
+	b=4f00AFhNN4kVTy5gXUqpgpMuZvc47sQs2eJAaviM4NfL0olZJFq7Ec4y9L3JwQpbqQlr
+	 1d6OGMbRTuqJJFITwTdXYsW9JvOSy3hn3jMsAJXSk8FE4/y0CLH0JS4dvANiUGTH4L+WK
+	 vgdAVfH13IazUMkkxqrqtq/AqB6IwynPNWDexLQHskknUc6XHqHnSf0mmZXJC9ez5baGY
+	 4P0K5C9czJHpeQjV7hxPTRppCGLX3zMuBa3UhHFlrEepkYumNO3F2fQ3iKts0qYTgV0ld
+	 nNd12OqVbI3687+M/GAELutmrRe6q7BJ8S8Y5bJiqai1VIKYe4/vBCpj47nHck5zmFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824052;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:Received:Received:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
 	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=HAU05BWCdjjX4AHugP7RGdIk7CSJrijfwg8hK6sLNVY=;
-	b=c44DJy2rLnkRk9Htov8rwlINatL5TFSU2pa/9DbdTH31lgmIVKTiGdGkyB57NFb+Yb2J
-	 qaS/NpLfVWsfUFhaiWl1B+WL881Ft4YrUzbb3GZsrt24zq5SRMG8NBs5jfwOWzDWBED8Z
-	 eQUZf+r9+BX9/O9+3Dhy5Igfy+Z/z1SP1mkT52Rf+MJY9OBlUrdeKLNNsEbdEtB4YAfSx
-	 L+olFUKVQasuRAbDxhtqolUawGpL5q0hYH3fM7bYCRa/meHJphCrZDA9F+f0TEfr9RPos
-	 prA57TW0f+ibiAoVIqfSRn7teawcUsctWr4cMmirud2Kx47scRu9ZIibpmToiwNZ4nA==
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Pk5rTP8bh5yr76rpXl0SfNgmr00TxetjfCynVu6y+Zc=;
+	b=gXb4e/g8ttqRyOMsayjYMxJbiDjPsyRSr74M7jiR9eQdNSy9k2wYSsepViP79skdZcj7
+	 D0e65re7yfND8vdf+MxrtFe76XLijiAnD2d3Vn2Pp3vICNN514uphOph1MuHI8+mBHSCB
+	 k0vaWR0p1CK+42HK5geZpd6FOcI/OAo/N3LhtONCQEObLfuHmjnSTaf1h92o+YUeL40XM
+	 iCZfBeyXsps043C+g+Tmw1pLm02oJKapf8FvZg6DHrQoDy54R617FT6s2fK11gNSmpqU0
+	 qlLuywdzDMEbXnbRAJQ8WbowgH67KG5NuuzDFGbVvqX9d3JLcs91qsMwqsp2Hikid2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=jzA9whVX;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=s9tN3UtD;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=P53p2uuA;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=FFR7Sgng;
 	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A35606A31D;
-	Wed,  9 Dec 2026 13:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A35606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821A1606A33C;
+	Wed,  9 Dec 2026 13:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821A1606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=jzA9whVX;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=s9tN3UtD
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9DScWB1324804;
-	Wed, 9 Dec 2026 08:47:02 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=P53p2uuA;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=FFR7Sgng
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ATwab2112125;
+	Wed, 9 Dec 2026 08:47:20 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=HAU05BWCdjjX4AHugP7RGdIk7CSJrijfwg8hK6sLNVY=; b=jzA9whV
-	XbbTcjzOfmmPdnGc3bPn6UCu5vhAhS0cOFlNT0lpStPhRoT9Iq2TDmT1ibiTBG4I
-	B8kpBvjTpJAQNi1ZS0b/puwhOmR5V0MLraAgESznLyN+nFCdV1xrgzNTsIX24YGm
-	k3lO+0QPC+Et41UtsYFpGoeP2ecw2/vau70/ovFBbNWoB1KqpKbnqAWVLrLgpAWW
-	jRjYfNYhFC5Czg5FgYrzhkV3yahhSP9Tpo/F6gv8b+BhKOp0VEui+kfj5u9K/r6f
-	sOC+vKFxjgo3+xul5LRCAJyX7Hge9hv2CJcib3NqmzBl50ADRWMFtcWMrljm4s7+
-	0fPyjdkpvEfJGEg==
+	DKIM; bh=Pk5rTP8bh5yr76rpXl0SfNgmr00TxetjfCynVu6y+Zc=; b=P53p2uu
+	ARlOU5tUyK03XZPb1YZ/DIfc16YigGkc8lYUEbT/VaCtRlagv5HUFqOWFclIshQs
+	A1ahZGHqJWf/BITbFtHfyZCruubTjoke2iF2jcChwYTj96+bHPQnLRvwJKR/QV4i
+	u2lRxMGWUj5m5+mo9BUyXBNdrxE4pnNaYIinJGgBKxBAT8u7IRoFzbUCmJluyte4
+	4PT+k1xz6qjXMFkjGfhfHSa4ylBtcdAIhl1KS7q8XUhtuCBp9gaRAgipYgESRj8x
+	uLUMWsqC7BhLq3AYjtKLIl1mI0LU1HktrcJHzNQ7QTSJM1fsDPgQjDE6YyMozppv
+	3Sq9e9Na80wcKzQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=HAU05
-	BWCdjjX4AHugP7RGdIk7CSJrijfwg8hK6sLNVY=; b=s9tN3UtD5RCRv4aq6NekP
-	F+0HoBWCkxiqg0SkAEo+pNPaCaYHXBxeb9oC6bP3AlGfY+o3VPgYLqtzPHMiUfSv
-	Wlzey+I+8slBAbGUZoxrHomlzG0BEX++ij+5Hush9dKVabVf2fyoIOF1DxsbqoYv
-	gLE/ZwMS1fo2gNtwPZUov8LsIQOzcBxRPpWJrqQ97/HfbNQ+rO3FIlcz5JQjMczI
-	+byxFYZX7MSOPCpsd/km+t+lUHqvUEcVBIiCE5agIXXteNk3RrB38piLn898Z3NU
-	J+mNi5ofWG+Q5pAmooWEUh293mSsG7pfN3MBwlT4JZJp800/2Ne627pm3asUdRfm
-	g==
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=Pk5rT
+	P8bh5yr76rpXl0SfNgmr00TxetjfCynVu6y+Zc=; b=FFR7SgngKZ9BNhGauZS+J
+	UHLvjdF9nMQq7QJZhulvAznh23huc/fJNH0DeUcA7mKYFpQmBEyDSpdijFom0dqQ
+	NCRrZ6+YKPmPdt2aOcjsC9MqJXWg7BcarvzScCVzjcW1w87lhFxdGakKuRgHRZxY
+	JrDWICWGLXeY+3STk5D7c3fk/tk6dEmgKb1xn0Hf2rFv8vdZIYQsytKzGwEQB6nH
+	OeMseqYFlihYNxJzpTXmmniQFnvg6Bs1tb1owPPeZB9oEO8GMsuPMVXNBnhm4QlY
+	+CHCf2i/SSuetyx0YVxobTz9GBwSMKekxprDoaCYuaCrkujycjBZ6DObObI8HyJ1
+	w==
 Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jev4741p9-1
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jeqn6cyu0-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:47:02 -0500 (EST)
+	Wed, 09 Dec 2026 08:47:20 -0500 (EST)
 Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6B9Dl1pi041312
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6B9DlIPg041315
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 9 Dec 2026 08:47:01 -0500
+	Wed, 9 Dec 2026 08:47:18 -0500
 Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
  ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 08:47:01 -0500
+ 15.2.2562.56; Wed, 9 Dec 2026 08:47:18 -0500
 Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
  ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 08:47:00 -0500
+ 15.2.2562.56; Wed, 9 Dec 2026 08:47:18 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 9 Dec 2026 08:47:00 -0500
+ Transport; Wed, 9 Dec 2026 08:47:18 -0500
 Received: from HYB-e1y2fvUQ3cx ([10.66.6.190])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B9DkkJB028148;
-	Wed, 9 Dec 2026 08:46:48 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B9Dl4RP028154;
+	Wed, 9 Dec 2026 08:47:06 -0500
 From: Janani Sunil <janani.sunil@analog.com>
-Date: Wed, 9 Dec 2026 14:45:50 +0100
-Subject: [PATCH 2/3] iio: adc: ad7768: Allow selecting the modulator
+Date: Wed, 9 Dec 2026 14:45:51 +0100
+Subject: [PATCH 3/3] Documentation: ABI: Document AD7768 modulator
  frequency
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -100,7 +100,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-ad7768-power-mode-v1-2-0489ab11896d@analog.com>
+Message-ID: <20261209-ad7768-power-mode-v1-3-0489ab11896d@analog.com>
 References: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
 In-Reply-To: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
@@ -118,440 +118,191 @@ CC: <linux@analog.com>, <linux-iio@vger.kernel.org>,
 	<jananisunil.dev@gmail.com>,
         Janani Sunil <janani.sunil@analog.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823962; l=13203;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823962; l=7241;
  i=janani.sunil@analog.com; s=20261204; h=from:subject:message-id;
- bh=RF9CMMwjj2NvrMofZVfckjM2ZvawMlVAc7GhO+LmCDs=;
- b=PFa6QWsOJsHZoJtgevoypxYuXv359r209GFX/bzWQP6r5wJyZdruDfaFGzRdGIf86kgghUlcw
- J5L4PCPpSXzD+AK2MZUuNhQvYFBuorSJSkmVHbafgXigyjOx092uw7X
+ bh=OCnyB3VL+hKUGVH4LcT5dKH0hPFIkBx6uWCFwtuybDA=;
+ b=H4Xqixut/yN7C14jEZisQ/EsB2Aonv2XmD/5kYZdOlhE+K+l4fG1wu0fKjlHQiDsyByhRXQG0
+ s/I9ibg76yICHRMqjjSsSNeZZzh7g2k5SU/ucyOUMlEikouS8tZq/VQ
 X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
  pk=3xjKf3X67DXqV0IvObqiCJeB3fgDQyNgb85YYg50Zec=
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Authority-Analysis: v=2.4 cv=CeOdd7rl c=1 sm=1 tr=0 ts=6b195bd6 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX5jNvEYs081Lr
+ OT855RTp6CBqb3iz2qBgftSx/TyxHb/nuAQ6pgBuJw9Zi0cf88dvmPScIGYgcDFfui2V603JFYK
+ bsFKJfxuycRWqxRSrGRD1K7jKB53FeRSYKNt4V7Q0w6NUQvjTz7uzuSgcf0U7kya4ThvnU4MBYX
+ c4PiVSwj4bbZNOuQDTLZiyi42UlFYBOuKM/ZrPOc+N+Wo1OUqmaewq+Qrx05SXUxFoFeGYzDM5g
+ MibTqVLh6uq+r29DuD1yl5/upspm4/0BvPanFpykMeZQFQKcC2Bi6Rl8D3J6WWnrJHwagH27hwO
+ cegkTw8IpUZKf+fb4mNECbv5mJwnvyzW92IZG3zdQJ4GGMQnSWLu2lR7X00l1dzUzLW9VMgnLk4
+ bk7h7vztN6aAtbYDaJavcYb/Cig+5+SPARA6YgZEi0qd+UwugMo9SMdHHK5O675XpAPuJ1Tutyl
+ VRT7r+oxCSo8MB54l2A==
+X-Proofpoint-ORIG-GUID: EVjgUYerJn-LjhF-8Kaea_93yCntDnX2
+X-Authority-Analysis: v=2.4 cv=aoQnmiZV c=1 sm=1 tr=0 ts=6b195be8 cx=c_pps
  a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
- a=gttdV8bUB-4H8fNg_KcA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: PvwHKsVtJh2PedO-ePrUehhYT3mWIcKH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX0FX52L7dwAlz
- 71E7WclpBORubGDbXSt2dYEmz2TlUCoM+WY7J1C2en/IuCjKFjV5yP28+6nd1V5JUOV4QCfukyU
- B+G6f3BodJy3vL+JaESTNli/9E1rx/sCgzlpyl/9ygFhRUzFR+0MKONbLs0qgVzX/4qXqQX4/Jx
- WSoMNErGsam19O2vG634zFwG5ra+i9YRBrShxJCJpXkXMU5VmawG8rFUr0t3qVH6vtuDPfCza8P
- /tNLYNXgoVP3DTUpoqqVTAUSCXUZfWoMfVoBUIy678RMoj+K9X9df4YMfvfJ28kmhfJL2dr46eT
- Q2L1Ka/VJF3cUWwZUkVMxpxIPZNFcYwhJz7fYJIkjOGTumGSx8/u2bqAvfzFk4db6Z2SqFeE3o8
- 0XONXtALzBvhZH3Lcnyhrw+ovChEwBJ2KgRFG78XOX7CmkOVrZb5v01cw915furo2Z4j5piojJ3
- sZHu0QA+hfE5ld/lBzw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX/OdypP7JDHKT
- RRsqf8K7HwWamzemHYFRWqlNLndzVKGnT7pAk5dJ15ANeJtyeRzLyoRQXEfC0W0Lw0n/rhqP5rp
- Xb+3Qo4zHaw93HLlvLOVOXJPsXZRGZb0cmjHcHKbLYY1AmWE4Dj8
-X-Proofpoint-ORIG-GUID: PvwHKsVtJh2PedO-ePrUehhYT3mWIcKH
+ a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
+ a=VwQbUJbxAAAA:8 a=b8_oKd7KDwB9DUSJQ2AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfXymsjxOifXMfs
+ 1vAcjKvuzKVl7VPqKJeO5KFfa5ieX/52+Av+iYslnLDJHO9pZjLokWQ69l8awYUxjflGiYmGEUZ
+ 7xEELUwbbX+YKQaMJ9EiJ/dhE0kDRNb01Y6NBQNC8a/5kR5fCfvs
+X-Proofpoint-GUID: EVjgUYerJn-LjhF-8Kaea_93yCntDnX2
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 bulkscore=0 impostorscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 suspectscore=0 phishscore=0 adultscore=0
+ suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0
+ malwarescore=0 bulkscore=0 clxscore=1015 priorityscore=1501 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090051
 
-Several MCLK dividers can produce the same output data rate with
-different power and noise characteristics. Let userspace choose the
-divider by setting the device-wide modulator frequency.
-
-Expose modulator_frequency and modulator_frequency_available. Allow
-changes while buffered capture is disabled and apply the selected
-divider and power mode when capture starts.
-
-List and accept only the channel sampling frequencies supported by the
-selected divider. Preserve each channel's decimation when the modulator
-frequency changes and update its requested sampling frequency accordingly.
+Document the device-wide modulator-frequency controls, their
+relationship to power mode and per-channel sampling frequency, and the
+decimation-preserving update behavior.
 
 Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- drivers/iio/adc/ad7768.c | 229 +++++++++++++++++++++++++++++++----------------
- 1 file changed, 150 insertions(+), 79 deletions(-)
+ Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 | 22 ++++++++
+ Documentation/iio/ad7768.rst                       | 59 +++++++++++++++-------
+ MAINTAINERS                                        |  1 +
+ 3 files changed, 64 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/iio/adc/ad7768.c b/drivers/iio/adc/ad7768.c
-index 30ea814ab560..8db6d499986d 100644
---- a/drivers/iio/adc/ad7768.c
-+++ b/drivers/iio/adc/ad7768.c
-@@ -15,6 +15,7 @@
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/err.h>
-+#include <linux/kstrtox.h>
- #include <linux/log2.h>
- #include <linux/math.h>
- #include <linux/minmax.h>
-@@ -27,6 +28,7 @@
- #include <linux/regulator/driver.h>
- #include <linux/reset.h>
- #include <linux/spi/spi.h>
-+#include <linux/sysfs.h>
- #include <linux/time.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
-@@ -158,9 +160,6 @@ static const struct ad7768_mclk_div_info ad7768_mclk_divs[] = {
- 	{ .reg_value = AD7768_POWER_MODE_MCLK_DIV_4, .divisor = 4 },
- };
- 
--#define AD7768_MAX_FREQS \
--	(AD7768_MAX_FREQ_PER_DIV + ARRAY_SIZE(ad7768_mclk_divs))
--
- struct ad7768_precharge_config {
- 	bool prebufp_en;
- 	bool prebufn_en;
-@@ -203,8 +202,9 @@ struct ad7768_state {
- 	enum ad7768_clock_source clock_source;
- 	const struct ad7768_chip_info *chip_info;
- 	struct ad7768_avail_freq avail_freq[ARRAY_SIZE(ad7768_mclk_divs)];
--	unsigned int n_freqs;
--	int freqs[AD7768_MAX_FREQS];
-+	int freqs[ARRAY_SIZE(ad7768_mclk_divs)][AD7768_MAX_FREQ_PER_DIV];
-+	unsigned int modulator_freqs[ARRAY_SIZE(ad7768_mclk_divs)];
-+	unsigned int n_modulator_freqs;
- 	u64 ch_convdelay_ps[AD7768_MAX_CHANNEL];
- 	unsigned int ch_freq[AD7768_MAX_CHANNEL];
- 	unsigned int mclk_div_idx;
-@@ -685,6 +685,21 @@ static int ad7768_find_power_mode(unsigned int fmod_hz)
- 	return -EINVAL;
- }
- 
-+static int ad7768_find_mclk_div(const struct ad7768_state *st,
-+				unsigned int fmod_hz)
-+{
-+	for (unsigned int i = 0; i < ARRAY_SIZE(ad7768_mclk_divs); i++) {
-+		unsigned int available_fmod;
+diff --git a/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+new file mode 100644
+index 000000000000..272cd4f56d7b
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+@@ -0,0 +1,22 @@
++What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency
++KernelVersion:	7.4
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Sets the requested device-wide ADC modulator frequency in Hz. The
++		selected frequency and corresponding power mode are applied when
++		buffered capture starts. The available frequencies are derived from
++		the input master clock and the MCLK divider settings supported by the
++		device.
 +
-+		available_fmod = ad7768_get_modulator_freq(st, i);
-+		if (fmod_hz == available_fmod &&
-+		    ad7768_find_power_mode(available_fmod) >= 0)
-+			return i;
-+	}
++		The output sampling frequency of each channel is the modulator
++		frequency divided by that channel mode's digital filter decimation
++		ratio. Changing the modulator frequency preserves each channel's
++		decimation setting and updates its requested sampling frequency. It
++		also changes the set of available per-channel sampling frequencies.
 +
-+	return -EINVAL;
-+}
++What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency_available
++KernelVersion:	7.4
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Reading returns the list of device-wide ADC modulator frequencies
++		available with the current input master clock, in Hz.
+diff --git a/Documentation/iio/ad7768.rst b/Documentation/iio/ad7768.rst
+index 9f5fbcae7173..0c88b6399ddd 100644
+--- a/Documentation/iio/ad7768.rst
++++ b/Documentation/iio/ad7768.rst
+@@ -45,14 +45,13 @@ The AD7768 family supports three power and performance modes:
+ * **Median mode** - Balanced power and performance
+ * **Fast mode** - Highest performance with maximum sampling rates
+ 
+-The driver initializes the device in fast mode and uses the maximum fast-mode
+-output data rate as the default sampling frequency.
++The driver selects the power mode from the device-wide modulator frequency.
++It uses the lowest-power mode whose recommended maximum modulator frequency
++supports the requested operating point. At the overlapping 1.024 MHz and
++4.096 MHz boundaries, this selects low power and median mode, respectively.
+ 
+-When buffered capture starts, the driver selects the lowest-noise mode that can
+-produce the requested output data rates for all enabled channels. Where output
+-data rates overlap, fast mode is preferred over median mode, and median mode is
+-preferred over low power mode. This prioritizes the lower RMS noise and higher
+-dynamic range offered by a faster mode at the same output data rate.
++The device is initialized with the highest supported modulator frequency and
++the maximum output data rate available at that frequency.
+ 
+ Data output configuration
+ -------------------------
+@@ -88,12 +87,13 @@ Channel modes
+ * **Mode B** - Second set of filter and decimation settings
+ 
+ The hardware provides two mode profiles (A and B), each holding one
+-(frequency, filter) combination. When buffered capture is started,
+-enabled channels are grouped by their configured (frequency, filter)
+-pair. Up to two distinct groups are supported; the driver automatically
+-assigns each group to a mode slot and programs the hardware accordingly.
+-If the enabled channels request more than two distinct pairs, buffer setup
+-fails and capture does not start.
++(decimation, filter) combination. When buffered capture is started, enabled
++channels are grouped by their configured (sampling frequency, filter) pair.
++Because all channels share the same modulator frequency, each sampling
++frequency maps to one decimation setting. Up to two distinct groups are
++supported; the driver automatically assigns each group to a mode slot and
++programs the hardware accordingly. If the enabled channels request more than
++two distinct pairs, buffer setup fails and capture does not start.
+ 
+ Precharge and reference buffers
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+@@ -157,7 +157,7 @@ GPIO3 remain available in these configurations.
+ Device attributes
+ =================
+ 
+-The following IIO attributes are available for each enabled channel:
++The driver exposes the following per-channel and device-wide IIO attributes:
+ 
+ Voltage scale
+ -------------
+@@ -186,10 +186,29 @@ Sampling frequency
+      - Requested sampling frequency in Hz for channel N. Enabled channels are
+        grouped into up to two profiles at capture time.
+    * - ``in_voltage<N>_sampling_frequency_available``
+-     - Available sampling frequencies in Hz for channel N across all power
+-       modes, based on the master clock frequency. Buffer setup fails if no
+-       single power mode supports the frequencies requested by all enabled
+-       channels.
++     - Available sampling frequencies in Hz for channel N at the currently
++       selected modulator frequency. These correspond to the x32, x64, x128,
++       x256, x512, and x1024 digital-filter decimation settings.
 +
- static int ad7768_set_operating_point(struct ad7768_state *st,
- 				      unsigned int mclk_div_idx)
- {
-@@ -736,6 +751,22 @@ ad7768_find_freq_config(const struct ad7768_state *st,
- 	return NULL;
- }
- 
-+static const struct ad7768_freq_config *
-+ad7768_find_dec_rate_config(const struct ad7768_state *st,
-+			    unsigned int mclk_div_idx,
-+			    unsigned int dec_rate)
-+{
-+	const struct ad7768_avail_freq *avail_freq;
++Modulator frequency
++-------------------
 +
-+	avail_freq = &st->avail_freq[mclk_div_idx];
-+	for (unsigned int i = 0; i < avail_freq->n_freqs; i++) {
-+		if (dec_rate == avail_freq->freq_cfg[i].dec_rate)
-+			return &avail_freq->freq_cfg[i];
-+	}
++.. list-table::
++   :header-rows: 1
++   :widths: 40 60
 +
-+	return NULL;
-+}
++   * - Attribute
++     - Description
++   * - ``modulator_frequency``
++     - Requested device-wide ADC modulator frequency in Hz. The selected
++       frequency determines the MCLK divider and power mode that are applied
++       when buffered capture starts. Changing it preserves each channel's
++       digital-filter decimation setting and updates the requested channel
++       sampling frequencies accordingly. It can be changed only while buffered
++       capture is disabled.
++   * - ``modulator_frequency_available``
++     - Available modulator frequencies in Hz, calculated from the master clock
++       using the supported MCLK/32, MCLK/8, and MCLK/4 divider settings.
+ 
+ Filter configuration
+ ---------------------
+@@ -249,6 +268,10 @@ Example usage
+ 	# Update sampling frequency for channel 0
+ 	echo 8000 > /sys/bus/iio/devices/iio:device0/in_voltage0_sampling_frequency
+ 
++	# List and select a device-wide modulator frequency
++	cat /sys/bus/iio/devices/iio:device0/modulator_frequency_available
++	echo 4096000 > /sys/bus/iio/devices/iio:device0/modulator_frequency
 +
- static int ad7768_set_clk_divs(struct ad7768_state *st, unsigned int freq)
- {
- 	const struct ad7768_freq_config *freq_cfg;
-@@ -785,57 +816,15 @@ static int ad7768_set_clk_divs(struct ad7768_state *st, unsigned int freq)
- }
+ 	# Read current filter type for channel 0
+ 	cat /sys/bus/iio/devices/iio:device0/in_voltage0_filter_type
  
- static int ad7768_set_mode_decimation(struct ad7768_state *st,
--				      unsigned int freq, unsigned int mode)
-+				      unsigned int dec_rate, unsigned int mode)
- {
--	const struct ad7768_freq_config *freq_cfg;
--
--	freq_cfg = ad7768_find_freq_config(st, st->mclk_div_idx, freq);
--	if (!freq_cfg)
-+	if (dec_rate >= ARRAY_SIZE(ad7768_dec_rate))
- 		return -EINVAL;
- 
- 	return regmap_update_bits(st->regmap, AD7768_REG_CH_MODE(mode),
- 				  AD7768_CH_MODE_DEC_RATE_MSK,
- 				  FIELD_PREP(AD7768_CH_MODE_DEC_RATE_MSK,
--					     freq_cfg->dec_rate));
--}
--
--static int ad7768_set_lowest_noise_mode(struct ad7768_state *st,
--					const unsigned long *scan_mask)
--{
--	unsigned int mclk_div_idx = ARRAY_SIZE(ad7768_mclk_divs);
--
--	/*
--	 * The output data rate ranges overlap between the power modes. At a
--	 * common ODR, the faster mode has lower noise, so prefer the fastest
--	 * mode that supports every enabled channel.
--	 */
--	while (mclk_div_idx--) {
--		unsigned int channel;
--
--		for_each_set_bit(channel, scan_mask, st->chip_info->num_channels) {
--			if (!ad7768_find_freq_config(st, mclk_div_idx,
--						     st->ch_freq[channel]))
--				break;
--		}
--
--		/* All enabled channels support their requested frequency. */
--		if (channel == st->chip_info->num_channels)
--			return ad7768_set_operating_point(st, mclk_div_idx);
--	}
--
--	return -EINVAL;
--}
--
--static bool ad7768_freq_supported_in_any_mode(const struct ad7768_state *st,
--					      unsigned int freq)
--{
--	for (unsigned int mclk_div_idx = 0;
--	     mclk_div_idx < ARRAY_SIZE(ad7768_mclk_divs); mclk_div_idx++) {
--		if (ad7768_find_freq_config(st, mclk_div_idx, freq))
--			return true;
--	}
--
--	return false;
-+					     dec_rate));
- }
- 
- static int ad7768_set_sampling_freq(struct iio_dev *indio_dev,
-@@ -843,10 +832,10 @@ static int ad7768_set_sampling_freq(struct iio_dev *indio_dev,
- {
- 	struct ad7768_state *st = iio_priv(indio_dev);
- 
--	if (!freq || !ad7768_freq_supported_in_any_mode(st, freq))
-+	guard(mutex)(&st->lock);
-+	if (!freq || !ad7768_find_freq_config(st, st->mclk_div_idx, freq))
- 		return -EINVAL;
- 
--	guard(mutex)(&st->lock);
- 	st->ch_freq[channel] = freq;
- 
- 	return 0;
-@@ -890,21 +879,111 @@ static const struct iio_enum ad7768_filter_types_enum = {
- 	.get = ad7768_get_filter_mode,
- };
- 
-+static ssize_t ad7768_read_modulator_frequency(struct iio_dev *indio_dev,
-+					       uintptr_t private,
-+					       const struct iio_chan_spec *chan,
-+					       char *buf)
-+{
-+	struct ad7768_state *st = iio_priv(indio_dev);
-+	unsigned int fmod_hz;
-+
-+	guard(mutex)(&st->lock);
-+	fmod_hz = ad7768_get_modulator_freq(st, st->mclk_div_idx);
-+
-+	return sysfs_emit(buf, "%u\n", fmod_hz);
-+}
-+
-+static ssize_t ad7768_write_modulator_frequency(struct iio_dev *indio_dev,
-+						uintptr_t private,
-+						const struct iio_chan_spec *chan,
-+						const char *buf, size_t len)
-+{
-+	struct ad7768_state *st = iio_priv(indio_dev);
-+	unsigned int ch_freq[AD7768_MAX_CHANNEL];
-+	unsigned int fmod_hz;
-+	int mclk_div_idx;
-+	int ret;
-+
-+	ret = kstrtouint(buf, 10, &fmod_hz);
-+	if (ret)
-+		return ret;
-+
-+	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-+	if (IIO_DEV_ACQUIRE_FAILED(claim))
-+		return -EBUSY;
-+
-+	guard(mutex)(&st->lock);
-+	mclk_div_idx = ad7768_find_mclk_div(st, fmod_hz);
-+	if (mclk_div_idx < 0)
-+		return mclk_div_idx;
-+
-+	for (unsigned int channel = 0; channel < st->chip_info->num_channels; channel++) {
-+		const struct ad7768_freq_config *new_cfg;
-+		const struct ad7768_freq_config *old_cfg;
-+
-+		old_cfg = ad7768_find_freq_config(st, st->mclk_div_idx,
-+						  st->ch_freq[channel]);
-+		if (!old_cfg)
-+			return -EINVAL;
-+
-+		new_cfg = ad7768_find_dec_rate_config(st, mclk_div_idx,
-+						      old_cfg->dec_rate);
-+		if (!new_cfg)
-+			return -EINVAL;
-+
-+		ch_freq[channel] = new_cfg->freq_hz;
-+	}
-+
-+	st->mclk_div_idx = mclk_div_idx;
-+	for (unsigned int channel = 0; channel < st->chip_info->num_channels; channel++)
-+		st->ch_freq[channel] = ch_freq[channel];
-+
-+	return len;
-+}
-+
-+static ssize_t
-+ad7768_read_modulator_frequency_available(struct iio_dev *indio_dev,
-+					  uintptr_t private,
-+					  const struct iio_chan_spec *chan,
-+					  char *buf)
-+{
-+	struct ad7768_state *st = iio_priv(indio_dev);
-+	ssize_t len = 0;
-+
-+	for (unsigned int i = 0; i < st->n_modulator_freqs; i++)
-+		len += sysfs_emit_at(buf, len, "%u%c", st->modulator_freqs[i],
-+				     i == st->n_modulator_freqs - 1 ? '\n' : ' ');
-+
-+	return len;
-+}
-+
- static struct iio_chan_spec_ext_info ad7768_ext_info[] = {
- 	IIO_ENUM("filter_type", IIO_SEPARATE, &ad7768_filter_types_enum),
- 	IIO_ENUM_AVAILABLE("filter_type", IIO_SEPARATE, &ad7768_filter_types_enum),
-+	{
-+		.name = "modulator_frequency",
-+		.shared = IIO_SHARED_BY_ALL,
-+		.read = ad7768_read_modulator_frequency,
-+		.write = ad7768_write_modulator_frequency,
-+	},
-+	{
-+		.name = "modulator_frequency_available",
-+		.shared = IIO_SHARED_BY_ALL,
-+		.read = ad7768_read_modulator_frequency_available,
-+	},
- 	{ }
- };
- 
- static int ad7768_find_matching_mode(const bool *mode_used,
--				     const unsigned int *mode_freq,
-+				     const unsigned int *mode_dec_rate,
- 				     const enum ad7768_filter_type *mode_filter,
--				     unsigned int freq,
-+				     unsigned int dec_rate,
- 				     enum ad7768_filter_type filter)
- {
- 	for (unsigned int mode = 0; mode < AD7768_NUM_CHANNEL_MODES; mode++) {
- 		if (!mode_used[mode] ||
--		    (mode_freq[mode] == freq && mode_filter[mode] == filter))
-+		    (mode_dec_rate[mode] == dec_rate &&
-+		     mode_filter[mode] == filter))
- 			return mode;
- 	}
- 
-@@ -1035,6 +1114,7 @@ static int ad7768_apply_channel_modes(struct iio_dev *indio_dev,
- 				      const unsigned long *scan_mask)
- {
- 	enum ad7768_filter_type mode_filter[AD7768_NUM_CHANNEL_MODES] = { };
-+	unsigned int mode_dec_rate[AD7768_NUM_CHANNEL_MODES] = { };
- 	unsigned int mode_freq[AD7768_NUM_CHANNEL_MODES] = { };
- 	bool mode_used[AD7768_NUM_CHANNEL_MODES] = { };
- 	struct ad7768_state *st = iio_priv(indio_dev);
-@@ -1047,10 +1127,7 @@ static int ad7768_apply_channel_modes(struct iio_dev *indio_dev,
- 
- 	guard(mutex)(&st->lock);
- 
--	ret = ad7768_set_lowest_noise_mode(st, scan_mask);
--	if (ret == -EINVAL)
--		return dev_err_probe(dev, ret,
--				     "No power mode supports all ODRs\n");
-+	ret = ad7768_set_operating_point(st, st->mclk_div_idx);
- 	if (ret)
- 		return ret;
- 
-@@ -1059,11 +1136,14 @@ static int ad7768_apply_channel_modes(struct iio_dev *indio_dev,
- 	ad7768_keep_xtal_channel_active(st, &standby_mask);
- 
- 	for_each_set_bit(c, scan_mask, st->chip_info->num_channels) {
-+		const struct ad7768_freq_config *freq_cfg;
- 		unsigned int mask;
- 		int mode;
- 
--		mode = ad7768_find_matching_mode(mode_used, mode_freq,
--						 mode_filter, st->ch_freq[c],
-+		freq_cfg = ad7768_find_freq_config(st, st->mclk_div_idx,
-+						   st->ch_freq[c]);
-+		mode = ad7768_find_matching_mode(mode_used, mode_dec_rate,
-+						 mode_filter, freq_cfg->dec_rate,
- 						 st->ch_filter[c]);
- 		if (mode < 0)
- 			return dev_err_probe(dev, -EINVAL,
-@@ -1071,6 +1151,7 @@ static int ad7768_apply_channel_modes(struct iio_dev *indio_dev,
- 					     AD7768_NUM_CHANNEL_MODES);
- 
- 		mode_freq[mode] = st->ch_freq[c];
-+		mode_dec_rate[mode] = freq_cfg->dec_rate;
- 		mode_filter[mode] = st->ch_filter[c];
- 		mode_used[mode] = true;
- 
-@@ -1091,7 +1172,7 @@ static int ad7768_apply_channel_modes(struct iio_dev *indio_dev,
- 		if (!mode_used[mode])
- 			continue;
- 
--		ret = ad7768_set_mode_decimation(st, mode_freq[mode], mode);
-+		ret = ad7768_set_mode_decimation(st, mode_dec_rate[mode], mode);
- 		if (ret)
- 			return ret;
- 
-@@ -1305,9 +1386,10 @@ static int ad7768_read_avail(struct iio_dev *indio_dev,
- 	if (info != IIO_CHAN_INFO_SAMP_FREQ)
- 		return -EINVAL;
- 
--	*vals = st->freqs;
-+	guard(mutex)(&st->lock);
-+	*vals = st->freqs[st->mclk_div_idx];
- 	*type = IIO_VAL_INT;
--	*length = st->n_freqs;
-+	*length = st->avail_freq[st->mclk_div_idx].n_freqs;
- 
- 	return IIO_AVAIL_LIST;
- }
-@@ -1403,13 +1485,16 @@ static void ad7768_set_available_sampling_freqs(struct ad7768_state *st)
- 		if (ad7768_find_power_mode(fmod_hz) < 0)
- 			continue;
- 
-+		st->modulator_freqs[st->n_modulator_freqs++] = fmod_hz;
- 		avail_freq = &st->avail_freq[div_idx];
- 		while (dec--) {
-+			unsigned int freq_idx = avail_freq->n_freqs++;
- 			struct ad7768_freq_config *freq_cfg;
- 
--			freq_cfg = &avail_freq->freq_cfg[avail_freq->n_freqs++];
-+			freq_cfg = &avail_freq->freq_cfg[freq_idx];
- 			freq_cfg->dec_rate = dec;
- 			freq_cfg->freq_hz = fmod_hz / ad7768_dec_rate[dec];
-+			st->freqs[div_idx][freq_idx] = freq_cfg->freq_hz;
- 		}
- 	}
- 
-@@ -1418,20 +1503,6 @@ static void ad7768_set_available_sampling_freqs(struct ad7768_state *st)
- 	    st->chip_info->num_channels == AD7768_MAX_CHANNEL &&
- 	    st->avail_freq[n_mclk_divs - 1].n_freqs)
- 		st->avail_freq[n_mclk_divs - 1].n_freqs--;
--
--	for (unsigned int div_idx = 0; div_idx < n_mclk_divs; div_idx++) {
--		const struct ad7768_avail_freq *avail_freq;
--
--		avail_freq = &st->avail_freq[div_idx];
--		for (unsigned int i = 0; i < avail_freq->n_freqs; i++) {
--			unsigned int freq = avail_freq->freq_cfg[i].freq_hz;
--
--			if (st->n_freqs && st->freqs[st->n_freqs - 1] >= freq)
--				continue;
--
--			st->freqs[st->n_freqs++] = freq;
--		}
--	}
- }
- 
- static int ad7768_init_sampling_freqs(struct ad7768_state *st)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3a2dfd1a4fd8..6140a5371163 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1675,6 +1675,7 @@ M:	Janani Sunil <janani.sunil@analog.com>
+ L:	linux-iio@vger.kernel.org
+ S:	Supported
+ W:	https://ez.analog.com/linux-software-drivers
++F:	Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+ F:	Documentation/devicetree/bindings/iio/adc/adi,ad7768.yaml
+ F:	Documentation/iio/ad7768.rst
+ F:	drivers/iio/adc/ad7768.c
 
 -- 
 2.43.0
