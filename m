@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809612;
-	b=mj8/NZfqHssZq8G1tzUPbZYJ3gXqFjWKbe3nYo3vV0iir6RHn0OZoMmdiTKGkWKOCeQF
-	 2yCQ5QPX8maSRsheGp6PGqp8gXg4sBCJaS4Rw+NgAkqsXKZ2MV76WxuP20t+Vx9Plh05Z
-	 3hW3clVML+j0E08Dc63HBZIkJLsDkmOg24fmyKRb5vDvcIREHa+LY3moUP4XATGyriQ9x
-	 ULqKHrTQx8pLqi8xniwLsmPq1HzK8R/jw35PGH61pbJ+CIASfAmccJD93zxWv4PuShnYJ
-	 wrWK51Mx7maYc55OWToj+YuxOijBdZ9gqnfpRDHUHa6Zk0WfFq0YslvrCp7+XbIDwTA==
+	t=1796809617;
+	b=t9lD7K0DedI9QgSVOs97Gl75QaNn6+RAGDdweQwCB8nV4l0HEGTSm93ewXyHt7aw9cKQ
+	 egxOkR7V7TMKnQDLwnk6exKlCtthkmmKjulDJGU/Rv0mCKIDKf4URhLBGM1m5N9/EynbR
+	 pwVGJDaDI2M5roRaAN8ewGjsgbPh/kPSdL+ROuKlmtCPHP/7fhkSDAdDYr7hgKCB4bnfM
+	 0QHT46QpnkGMD/hcLZlkXt5kiBLphXZy/yM6FEYw3y/eavxESe5EVlOw6o/QflUJf+dbr
+	 ZjApKMNoPTpth71aFMRE8mhmHe+vPKHhsDtxWamWQG1vQndwxE1sdL/+WLyXISH+sHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809617;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pbx0MqN347EESquTHq0le6/xcW0O+D03T9C/i0OHnos=;
-	b=pEPP2tA5WbPFhCUb+jcf8jzrByZlLVpGMvYVJU9LxpLONQIj28RCXUz9KI0zK6SqYEDD
-	 iDYY82hXnf7zkDDOZ7XBPE2DMvVYHvxuKlgsDw6FEiUut+4esTP2oiAVZjsBjfK/exfw3
-	 8YPLbZagg94lJIy5KJhXRLZGzIXPK7qqUpDlkn5BXGgX/5dtPEXC/yxnxAlq6B9Qp1b4b
-	 Ik+CMZ8LQ8D2j4wcfW/IShk8uOt5xUtn4bTQZ0KvMO+MoPJecBp0GjHwAh8vN6Z/Tdd+x
-	 96FcsqZQANyCbwSgx0vihP5CIoQqPUsByeBqIRRrdP6CF6XSzjxNgiDTw1S+40jGMMg==
+	bh=mfYeM/Bq7aNvadZZnB19Me8tDekxr+uZOORkWdo+mkc=;
+	b=v25n+Z3t18syaoOLMZx4H17R1wbvod8Rkrlk+QSn0wd7QAlpp8byZMGmUR5fIBxGrqzC
+	 sfW8ZhVYua1sGVCJ8XLTtNB7U/OLL0DhpcxettAjJvYuT0gMpurDU3UZDkUIyOW/r2axX
+	 WNTVx9I0eEk+VSd/th2bDGU1mqpqU6UVuKcLa1iVfeUSRaV8l1VaTVolsB7KS3lMgoUgn
+	 XUbldYPyZwB0WA7OpNL8npg8iJII2wYURwGeCX0MhqsxXnpYVQeESGfyirPn6XeJGQ5sD
+	 f5jhWpnJksRwCllLb1kp+baDlg0IaYNJFLpIC7T2kf9MszKw8JB5kTVlAWjqrDbCdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SCwFpXdC;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5h6iBS8;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12414606A31D
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 09:46:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12414606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981A8606A330
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 09:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981A8606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SCwFpXdC
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385c497bf94so1496387eec.1
-        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 01:46:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5h6iBS8
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3869f03af6aso1004812eec.1
+        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 01:46:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796809610; x=1797414410; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796809616; x=1797414416; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pbx0MqN347EESquTHq0le6/xcW0O+D03T9C/i0OHnos=;
-        b=SCwFpXdC4Ld8IViRPDvkzGVn9PBd2ebiwuJBGigw9nMXHZD26zuZj3IlrBR6Y7joVH
-         R3f57zs/gquU9fKgGF0IIPTM68EgwyazP08DVWspHEHBongV/HmD4+oRBTaKzJP3SMrP
-         0YgCvTtUZx9MEzaESnNB5YpOmjUZz/hpf0Xbdr0P74uhSYrXYE88TmoOY0TcizybOXdm
-         33n/X3KTgTioJOunD+3eD4f/jMDXk+NWDpJT/7mkNjfmSJ7bGVhXhCZQK7udXdOVHxBq
-         BheOZmsG7lCus5wNNuE96L36yRyNoWZJ0tbmE7l3cJ543zY0bex4jd1XfhqXj4HG0FqU
-         1qqA==
+        bh=mfYeM/Bq7aNvadZZnB19Me8tDekxr+uZOORkWdo+mkc=;
+        b=r5h6iBS8PeCE9fPEWWHLus3w3s6OOpTiPKkzJcBBtdSZbC1WhxM8nnFbKxsPoNbfbr
+         mwRGhKjVa0Wk+zc7D1jvJRRKwnaUvsUyqMgMeA+l5A55a5S6FNDLrbleDxZ+hZenMLSV
+         23VGHM4Zz5q87I0kv4iy23QphhtwTLck/x2PTVJFBLopfH3pdaSwAKXcrDiJiBIWxEj4
+         AusLqK+tZH9APqTBUGwa62iZTVkE6bcCOO8Ur4FDlCOIAmwrkTt9O2ecAmryRWOy3yBr
+         EYXSM6MdYXWY7NxUoE2k8k5MSWz5YYJFDZ53qzYG+3ib40Vz+M8ncSNyD/VT/2YfDHMy
+         6S9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809610; x=1797414410;
+        d=1e100.net; s=20260707; t=1796809616; x=1797414416;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pbx0MqN347EESquTHq0le6/xcW0O+D03T9C/i0OHnos=;
-        b=er/IwJvCAR6uubtvTR9P9ZTZsfYuH5wLlCDAMSjCJpBd5YUQOcYG5qc1uRyeb38qW9
-         y3pA4eNBIDBMfwL7HEl5wlhYl6zzoFOqoVQ2VjneBL17YnBbLgYkMNafxu/2cmYFmU34
-         rHxDpHaqJVh7ZYw3ZLXwIyohHltFlqUjzAzzXpMcwdHrPFfjVoDlyBREYy6UnUeZRs8c
-         MbQHT/cv2c0tS7pWVCMyO7XKWDHajvicOHOZ+eKX1pUQN6/7amtiUm/nlH2oTP46T08t
-         fbfD+7gQjwm0zoM0Y2oCUE2ljJHt1RVmj9iymbXfEqFF8bIpvRP+/CM1D8Iz6kiQnx4/
-         kcyw==
-X-Forwarded-Encrypted: i=1; AL+hErEWI/9Ct4SXLw1keZc1/MnYbO7y6/lK5kseviJPQE3A9JMf9SpLD3kNNTKSVB4BPnRkJsehRnHqXXg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZQ2bLE3tJwiSycsIi0hJ7m7UVvpCo+224xZEGVfOxKCzsG9E7
-	TS8eVq0Ag4xrVFCplK3K+KnXjyCAR+ftwpEJwzyuQApAa7Y4aRW/mGhFjerhM/leA7E=
-X-Gm-Gg: AZFdTZdtT9hrb9MpJJNWxnRGJjQoCBYn9+oEyLBUK0DNDTCUm6Jts0GlYLyCeWKlmo5
-	ji4fenaQ0Z+GIQHJgdGLU/EjGICcuArc0ZtrMbwAXfjB2AVvmhw5cbxcBcIQ/lf8yUG8eCZU9Sz
-	WJCQbk1/n70AibIltQQiUnI94zvsm8CNBib5fKVeaYp829B1jdpxWiO+07O36t3j9BLyosiV0+Z
-	o6yffF7XkbYSiH2iYBwtYxEHDPdQpM5BC+CVB/8MpAkRKdd4HZvZaP2Bsho+7smYfSOkrN6tY/V
-	MxsdDZLKyuevKtyeyeGL7Z42Nk4K3ct7Iih4djHyPZgTNBdRK0rEMM3UqaRjk3JZMLMKZ7Out3L
-	9Mhw5IIi0gQDaftP+j5EfuFAdLkrWgF5b0eikc0otVRMBdjUZfebEJlzUVCGZHq7plmSAdJdEaj
-	ZFWiVyUQUG74RD5O8ufDCsXif/10b5cl5YnyRchKEdWlbqFuliuZv20VizwAU/YpHoWW3txeAnb
-	CAog34FRtdVmsf/xFX9nM7JZiPId9iP7YKagEtjvD1dM/qG7234/Di+UsSvGKgyJ5lkJkIbLtw6
-	h2Bq52PKjxSoQPXUUuiVeOLyHBpw6Uk4ks3Uxiw87LAybtpUxGX/IMID74nRnqrPOL7HFAFgpiy
-	aTj2DskjKCqh26W8SJtCLcyNC17EGFEQ1m5SfLN6tDe3zmYOlGhgp/N3HH/sq73MglBfM4VQWB0
-	T9/pA8IEq7nhSc+nJmZLBUymgpQk/RjkqfdjuiB9TW6O/SYGHqNw5C9T5UcZ6XjQY=
-X-Received: by 2002:a05:693c:8390:10b0:389:9b9e:15e2 with SMTP id 5a478bee46e88-389bc4fc54dmr2409848eec.13.1796809610110;
-        Wed, 09 Dec 2026 01:46:50 -0800 (PST)
+        bh=mfYeM/Bq7aNvadZZnB19Me8tDekxr+uZOORkWdo+mkc=;
+        b=pUB4+e4IHCFzQpaKgHeyejFsqvJJCZG1N3a95YZr5yTpiwkSLeDsjIMAp4wgE2xIGx
+         kMVEKAtwk1v8zUW0bHC8jD2R1mZCVWlxDI2UWPLEd/7YU5JHw0PtJ5Igsq+ISbI3o7Gt
+         eVua5P2tpPT/bTjMZUfuGe927zo1KScVdJWtgaKEXAMDKEWYaFIQwfw/HJiDSjoDORUM
+         XSeoCZz0HYG0HyJcMZzmFD3+VL6hR2soFkVQUesKbRfrilPrDG96pMRb6mb8p11F74pz
+         sBLs24G8n+J9a/RSAyaW26O1F0PaNqWhYilhhS/eKk67wmbOXxAalRQUX057d2KY3SiY
+         ec/A==
+X-Forwarded-Encrypted: i=1; AL+hErGa6AYNCw7vtSmr3CEXAJQUVT4C/drhLXr22Y9MKJNZ0FlJVpKZ3hFeLvxvF+TQI2E23ir/FC+urDE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQ4XN+YmY8Vh9/Z8TLLdj8a6M+JQx7RHfwVG9iDAIPIAuv1rek
+	ycVFN3MtOyjcnmk9JXHoyM97IFFJwa5m6ywxqI0VtMLdfqp1y0aGAMbI
+X-Gm-Gg: AZFdTZf/7RW7czyQZpvVhSQraVsz73qt/05UeZ5LECi3OaejIaTzvy1mh40xkIqxQo5
+	TYo5fpaS7sViWbdxWsB3bBWSvs2La7pg4q9GOMVrrs9k8O2DIVrLumH6NUfNI8ViDLk7MeEPb8U
+	gnBYFa0SUJE0CIerrfLW7UC8CDkhKXDr4FAIZ5CbP8P6l3fbnRfiNWBBPz118FA2wZGXRDBoC7/
+	Byf8M2xdGb8Jt8ZPPtkcJ/jkKuBM0HkNIGv0o2+DoOkOUnvVZWk9MbKqfFbO3U85tPeYl8aRUwh
+	o+RR1iqd/SPG0LcIg7PkxuvR/2kr2HlpxBjrPyGgfcUyV3CJKCJgAHEtUC708QwXKiYWsyfWN81
+	n+f5IqFUQ7Y0FBH610dRBEgmwwu+Lt6GjE/B8aQOTeYuv6rK60jXfPhAXfiy7pJZpbM4cq35L9z
+	Tpzu0E9qoH0gCLW+R8TdB6niJKoY8TzFZJRxryT+hXolhn1tkgA1uLhVGenGANv0vZ5nSkmKmFq
+	CC/Hy03lc8qtHCg/kf6sIfcbj8ul98mIQ+HoEQDbdq+QN1t8rzcBeLzyKCs+zgOEc03QCtIl46Z
+	o18riB0oNpZI7mlHJI+IfPoTtXZ3mFjP+OIdTo3QrF4FLyq3NglzRzXelBDV6+BS0IYZ1nb4SWv
+	rRN/nik7hpTBo4ncCfVKWpvwscBhBC11PtjL1/pmbACLc2Bntr2cnw0iJlW+66N8nQu7dpLpA/b
+	JIFnUokGPP6ByhEfEhsOsvCImCUYhdU5+DbogCAckL8fbsKLF3O2woV+8i3ThDGsrQ
+X-Received: by 2002:a05:7300:e9d5:10b0:386:d466:51f1 with SMTP id 5a478bee46e88-389abec5a7fmr5482678eec.4.1796809615547;
+        Wed, 09 Dec 2026 01:46:55 -0800 (PST)
 Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm7077226eec.2.2026.12.09.01.46.45
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm7077226eec.2.2026.12.09.01.46.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:46:49 -0800 (PST)
+        Wed, 09 Dec 2026 01:46:55 -0800 (PST)
 From: Arnav Kapoor <kapoorarnav43@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -91,9 +91,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH 1/2] iio: proximity: sx9310: use an int array for the sampling frequency table
-Date: Wed,  9 Dec 2026 15:15:35 +0530
-Message-ID: <20261209094636.7679-2-kapoorarnav43@gmail.com>
+Subject: [PATCH 2/2] iio: proximity: sx9324: use an int array for the sampling frequency table
+Date: Wed,  9 Dec 2026 15:15:36 +0530
+Message-ID: <20261209094636.7679-3-kapoorarnav43@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209094636.7679-1-kapoorarnav43@gmail.com>
 References: <20261209094636.7679-1-kapoorarnav43@gmail.com>
@@ -108,7 +108,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sx9310_samp_freq_table[] is an array of struct { int val; int val2; }
+sx9324_samp_freq_table[] is an array of struct { int val; int val2; }
 that read_avail() hands to the IIO core by casting it to int *. That
 relies on the struct having no padding, and the cast drops const.
 Declare it as an array of int[2], as commit ca86ac56df73 ("iio:
@@ -118,56 +118,56 @@ did for sx9360.
 No functional change.
 Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 ---
- drivers/iio/proximity/sx9310.c | 15 ++++++---------
+ drivers/iio/proximity/sx9324.c | 15 ++++++---------
  1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/iio/proximity/sx9310.c b/drivers/iio/proximity/sx9310.c
-index 0f7e46ec40a5..4eb8daec801b 100644
---- a/drivers/iio/proximity/sx9310.c
-+++ b/drivers/iio/proximity/sx9310.c
-@@ -176,10 +176,7 @@ static const struct iio_chan_spec sx9310_channels[] = {
+diff --git a/drivers/iio/proximity/sx9324.c b/drivers/iio/proximity/sx9324.c
+index 762c327063f9..7312b1d9ed05 100644
+--- a/drivers/iio/proximity/sx9324.c
++++ b/drivers/iio/proximity/sx9324.c
+@@ -241,10 +241,7 @@ static const struct iio_chan_spec sx9324_channels[] = {
   * Each entry contains the integer part (val) and the fractional part, in micro
   * seconds. It conforms to the IIO output IIO_VAL_INT_PLUS_MICRO.
   */
 -static const struct {
 -	int val;
 -	int val2;
--} sx9310_samp_freq_table[] = {
-+static const int sx9310_samp_freq_table[][2] = {
- 	{ 500, 0 }, /* 0000: Min (no idle time) */
- 	{ 66, 666666 }, /* 0001: 15 ms */
- 	{ 33, 333333 }, /* 0010: 30 ms (Typ.) */
-@@ -325,8 +322,8 @@ static int sx9310_read_samp_freq(struct sx_common_data *data, int *val, int *val
+-} sx9324_samp_freq_table[] = {
++static const int sx9324_samp_freq_table[][2] = {
+ 	{ 1000, 0 },  /* 00000: Min (no idle time) */
+ 	{ 500, 0 },  /* 00001: 2 ms */
+ 	{ 250, 0 },  /* 00010: 4 ms */
+@@ -424,8 +421,8 @@ static int sx9324_read_samp_freq(struct sx_common_data *data,
  		return ret;
  
- 	regval = FIELD_GET(SX9310_REG_PROX_CTRL0_SCANPERIOD_MASK, regval);
--	*val = sx9310_samp_freq_table[regval].val;
--	*val2 = sx9310_samp_freq_table[regval].val2;
-+	*val = sx9310_samp_freq_table[regval][0];
-+	*val2 = sx9310_samp_freq_table[regval][1];
+ 	regval = FIELD_GET(SX9324_REG_GNRL_CTRL0_SCANPERIOD_MASK, regval);
+-	*val = sx9324_samp_freq_table[regval].val;
+-	*val2 = sx9324_samp_freq_table[regval].val2;
++	*val = sx9324_samp_freq_table[regval][0];
++	*val2 = sx9324_samp_freq_table[regval][1];
  
  	return IIO_VAL_INT_PLUS_MICRO;
  }
-@@ -382,7 +379,7 @@ static int sx9310_read_avail(struct iio_dev *indio_dev,
+@@ -478,7 +475,7 @@ static int sx9324_read_avail(struct iio_dev *indio_dev,
  	case IIO_CHAN_INFO_SAMP_FREQ:
  		*type = IIO_VAL_INT_PLUS_MICRO;
- 		*length = ARRAY_SIZE(sx9310_samp_freq_table) * 2;
--		*vals = (int *)sx9310_samp_freq_table;
-+		*vals = (const int *)sx9310_samp_freq_table;
+ 		*length = ARRAY_SIZE(sx9324_samp_freq_table) * 2;
+-		*vals = (int *)sx9324_samp_freq_table;
++		*vals = (const int *)sx9324_samp_freq_table;
  		return IIO_AVAIL_LIST;
  	default:
  		return -EINVAL;
-@@ -645,8 +642,8 @@ static int sx9310_set_samp_freq(struct sx_common_data *data, int val, int val2)
+@@ -491,8 +488,8 @@ static int sx9324_set_samp_freq(struct sx_common_data *data,
  	int i;
  
- 	for (i = 0; i < ARRAY_SIZE(sx9310_samp_freq_table); i++)
--		if (val == sx9310_samp_freq_table[i].val &&
--		    val2 == sx9310_samp_freq_table[i].val2)
-+		if (val == sx9310_samp_freq_table[i][0] &&
-+		    val2 == sx9310_samp_freq_table[i][1])
+ 	for (i = 0; i < ARRAY_SIZE(sx9324_samp_freq_table); i++)
+-		if (val == sx9324_samp_freq_table[i].val &&
+-		    val2 == sx9324_samp_freq_table[i].val2)
++		if (val == sx9324_samp_freq_table[i][0] &&
++		    val2 == sx9324_samp_freq_table[i][1])
  			break;
  
- 	if (i == ARRAY_SIZE(sx9310_samp_freq_table))
+ 	if (i == ARRAY_SIZE(sx9324_samp_freq_table))
 -- 
 2.53.0
 
