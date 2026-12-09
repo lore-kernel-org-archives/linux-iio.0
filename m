@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796811565;
-	b=xUWeOI8OSd4zbNtFR81zUnOtpXMPEDSX/1yEHZUjhkuHcqsZigumptiOpLJpft3bqPNs
-	 cd3zds9bVcIpOAUGcG9oxDB4nf4JZToGXDYm1jXw5c6kxEfsYOrh1QLJXZlbG5odR2rcm
-	 AUjFk1BWnLrHt9zPh/5+vDY2U7uRpj8+piJQ8HirAV21NjUhvtgFWHth7DH4CjiYCt15j
-	 nVQBPV9xnZg6JIdthG57/D0lCXShlrHtoL/xMWey5a24quJwH/wYo6Kd/ksaFbs4fylXa
-	 7rJWD3L0/rZECF0Ds8IASW3HXsafcj+mkuqsaK/jQJSSC6j4PMNxyA76KzQoylryh3A==
+	b=eRDd0wQwdAbbVxYlk7+l+uhNdNQrULBpvYR6lRVq2kDd7gDYEtUMthTf4GM4ThSz3x33
+	 E9fvqymmi2SNM7m7LQ3peqibL86l69zhQQ5qJzdKavOmaSFH/yYulwRMRvZwpBIyQt1+S
+	 xroQMJ5wzRjU+NQOL4sNtfF4VD+0D52zNkzAbmMKd7qKtxsJdn+ow1mIgUCOWkp9lUD82
+	 bgm3ujEaMQXmdFTJeslbM87IxguthmnglZPVXBI6eHtZPyjt+PB2rkeHB6ZPRFwjO6Vv2
+	 sIO8WFq21Z+cc+/imksPMjKrg8e0O3VoSnMFv0Y4AOfTchFltx37T763N/YFXTX/RRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796811565;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hfq2MxXvhCxfbGpcI8kUcKhl+Lk5rOnWL87SnjsRhPo=;
-	b=284mJTdjIaaG2cNN3tTO0fl6+b9EJIhvIh0TpQ7tnpduLvjPLcqYU1KoBlH0yRJOLsbB
-	 wDB8gnG25WclaLkfGMr9XpYieqgY+tSIPp3nmopMqin/xCt8URPshrTS+aLcrbOrY399m
-	 jtvvDDQKJ8uVzp06Xmzi18nzaDUIbLsc0AtfjyZHt07rF5etuPp/rsj/Jo4BMVXpu3Gtm
-	 zdwk1bEXnfb5hpFNEPhOiRXmqkDcDdTWlErAc2Jw4CZrfq56UEsl/vQq+F/ZnbUUJdK+2
-	 lpe6Fyy68Cq5YChx1DAfLb1YCI5BJ7W3bA/dfKo3NqapbX4e69kNDgw5VnzegxH/gzQ==
+	bh=Vb5I0hUEtfJvfGVgjbmE+mW+hdZO1QKoSogI61yrBNk=;
+	b=GJI7vE2igNOOipNpJ4WQRoOeUerODacttDjPfH32Aogr2n3lA4M/Yt/rb9l1wl3s6EC+
+	 R22xawF13fUodyaGMnsQKRFgEmTr9/S5b/aBFoPHO+xwnCo26iklMj4skF8jh8sj4O5Zj
+	 UAcJrIbnk9IUbiNC0eV9fbGEydliCaa9SXjkxD5Zv7CfRxBES/80SHatP0EhGfas4XMY/
+	 Z/JqWmI/iERhxjqsWcXw/0SIuzYC0gCpjMddQ8ATNYMZPlQlKuTVTOBYBgNRlWUp7XeL8
+	 nmaoeGQB6D393SjZLvZ1La+mkPzWYg7ZlnnzVB/P5qXe+GC0lpYaRJTRFNWo1liNzsA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1XbljEg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJeGKMSl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627AD606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BE7606A336
 	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 10:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1XbljEg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJeGKMSl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796811565;
-	b=dNvozxdnQJGgLi/jzUKxS/73W38l5o+nR25HyDX7wlK7t20obuZtT/nmO+o1qLuJNZOR
-	 Z5ly1AG2WpzfpuhjnPtTklQ1RP2xgssaJTNUDySOtdqNEMqkiK1TKsqOl5ZXM9mundPZe
-	 eZUsDUzYMKZwuz1NSVOwfoKZDi5lAgkWWMT5aRe8wMVfmAZt84Va1Yf8K43c1nov3IQb6
-	 YvSMeIf0sXR2oLjyQ58j723vwk09V55JRrHCRXUGh+Z7t0sl2s3bDfha6t3vJs3qP79ML
-	 +VyHslItiVQubg32gr+L/6OdLYm8Pl2O38J+9YNAzk0w5ErNOqZpX3An+OYxWcu/bLg==
+	b=1Pvgjip7iYV5RXnENHGUmySmuAjSr58yanPfLzLH206kycgxI4r3BjjmDKVg8rZh7cJw
+	 aErYJBMQcycNxnHh6Mll4tqlssglw1nIwVTr3ujjN1muYJ2bBWkYuOGYjFq+Z7kGWxxOz
+	 y1vdbUuVq9hUIL0qz9t29wwTkGzei9eaoCAGrYsT/L2HMplvqcAT5LT4WIl523FIqmfSh
+	 BT1xOx0Rh2gKWh6bbseCwCem+l+GUDQgsCqJNhz9n5QDAywEfETU23DZzf/m4egxSG0CK
+	 HZWCc1vQjCdQU0y7xe49KQCdlM5pp4+9bncq7bBvEzbfT4wM7n19sfhfbvh86v2KQeg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796811565;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hfq2MxXvhCxfbGpcI8kUcKhl+Lk5rOnWL87SnjsRhPo=;
-	b=x0/mfrVw0qTQYYsOMD5FxCDoVMwyK9RISS2EIJt5oST6nbZ8+KeM6oAfG1fJV/1PXtVD
-	 x6b/1IQ/BS9RNVNQ5s/usKhQZUCFQondfMNiZ4Ooz6gujLvzYUDT4MfIWfkgiM2nV08xH
-	 hrqepJB5UBQIxW9t4dw8KV/rx8RgSq5Ik28nMqP60bps9D0qA4/hHtL57U6PTcxH44ZQD
-	 pcWUW5NjYvnNGkeIx2fZBvCj11QbPvRNGMiKPgKkyfiZgiRPkVHVqAICaI+h6Pz3rzIi7
-	 zNFrYNlBq8n1yJqfd9JdfoutXI15cBLj4HMgjN6jYr9gF6nj/RxthVcyAaR5EHNTw5w==
+	bh=Vb5I0hUEtfJvfGVgjbmE+mW+hdZO1QKoSogI61yrBNk=;
+	b=QqmkRbSayYJ1CKsZWte+D3IWkbjo5QvYuha+J9N356SZDC9Sp7sXtiDqaxREYZonP3+j
+	 ZuvkW0zVJrWMM1iRomuV6aJuJ+27nLVYPWIb1axKKK/viETchWLb5nnicjDhVRo8GsDKf
+	 TajeG/AT7NqVG3xaalvfkONZSFqyuLaBGMIpgFlZszOTkGQCi+jV3vlRYf8d/OoJaBb8o
+	 yma8/rPnXOiWjNVDSwt8ZJViTLCcguouXJkchx6NnnKEL34PRJnkKrv7XIkuy9oekATEp
+	 xpExeEqrQ4lWzVm7Xq6oMpxgi0MgdHCZDUO8kuhQMCa9x4Q9n9jBx7sadPrfkqI5m5Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AED761F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id E11091F00A07;
 	Wed,  9 Dec 2026 10:19:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796811565;
-	bh=hfq2MxXvhCxfbGpcI8kUcKhl+Lk5rOnWL87SnjsRhPo=;
+	bh=Vb5I0hUEtfJvfGVgjbmE+mW+hdZO1QKoSogI61yrBNk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=U1XbljEgURrGjATAMgBxkllnsbnkKKAMVizzwB4gpgtnQ4rQl0tCriwr7qNqPC+sg
-	 AQ0/lRA7T1qvBYEHtM8OrfstZyB5ZzPKqV7hhSqJ6LEFvG9oSRxR/DJPlGnCSjHnoj
-	 8jWp5rjWmWyMaxelh8O7pLI0DGPrFJHD5yEg+6TgNoHD5mKNaMsZRY2hHEUEnKuXEJ
-	 DeLEJG5ifLi5VtJBDj15fCq8xBnH3vsWrGAEJ1xgKHcHa4wXrSieUTInXeQkwth+ix
-	 FsCPs4hrKSZcd/CzGvx9MHw/jHRJ6k9a415t5ep3GZWj6UtYEQ6PHOFXHdOZ538WqV
-	 1ADUgn5xsWG2Q==
+	b=QJeGKMSl6zIrEdeQW3gc7D7s9YM/d1jVuLwXWMQYC0niTLloHnJNkVVSBJjWc/JyN
+	 69oDAzy0Uh2VQ2R+jcjItEICK/wB+gj2+ijkhW0xuxiAms5A9KSgBZ+yNEKjP3tZG6
+	 I+dz71KRLfZ4fti7sfN0BXmbJQ/MR3X9zhHH6myRXGai5Pdv4wYfROLh6twhJ716wI
+	 KStOGkvigIOoNZ7FI6HdqQhaJuBVGM1+F7nM9cW9SLB/tEPbEuyWkiIwwWtD1MCjgl
+	 oljrmgHxvoC6VljTV3oB9K60jsUY12oJxt2mfbuB2sKe9DcQC4I3n6rj+HnsTl0FNg
+	 x/h5ZwGOfO8fg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3953B51842;
+	by lkml.kernel.org (Postfix) with ESMTP id 67F3751844;
 	Wed,  9 Dec 2026 10:19:24 +0000 (UTC)
 From: He Xin via B4 Relay <devnull+hexin.hexin.host@kernel.org>
-Date: Wed, 09 Dec 2026 18:19:06 +0800
-Subject: [PATCH v2 1/2] iio: accel: stk8ba50: support mount matrix
+Date: Wed, 09 Dec 2026 18:19:07 +0800
+Subject: [PATCH v2 2/2] iio: accel: stk8ba50: use a local device pointer
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-stk8ba50-mm-v2-1-15588f022d0b@hexin.host>
+Message-Id: <20261209-stk8ba50-mm-v2-2-15588f022d0b@hexin.host>
 References: <20261209-stk8ba50-mm-v2-0-15588f022d0b@hexin.host>
 In-Reply-To: <20261209-stk8ba50-mm-v2-0-15588f022d0b@hexin.host>
 To: linux-iio@vger.kernel.org
@@ -92,11 +92,11 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>, He Xin <hexin@hexin.host>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796811562; l=2789;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796811562; l=3137;
  i=hexin@hexin.host; s=20261130; h=from:subject:message-id;
- bh=P6RbyvKTElVNdJ/qP6WJbQg7nXb/kQmSWQi+WqaEHdY=;
- b=azmAYihjWmKHJCgUt+TTVaS8f9FqTMfwpooGSnzfkjHSTxGBuCO6iSy8j8wSM2ZC2akuseDzg
- LhtTblVraxoDEFO6c+WKhV3oLtqSgVGzNGYKx0eixQEQdcTe/cXKAm+
+ bh=rml8hxSBpvzyzPsv9HkeTBAy6Y2IWtVXH3EVk2HBJpM=;
+ b=JLwIr+A7sPJ7gFUK24FmitQi9EQuPLrWob2JvB0/w1iqrJ9hopupOyBXrOQ4QVPbys0PyPhBJ
+ QS+aOnulExDCjAfY70mbC2Awbc8xovToxwnMX3tTnpC5Y382KZZSDGI
 X-Developer-Key: i=hexin@hexin.host; a=ed25519;
  pk=XShmjlZrsbSLtSY1GT4Ptl+4KQ/QVjE9VGdvbN87rFk=
 X-Endpoint-Received: by B4 Relay for hexin@hexin.host/20261130 with
@@ -107,85 +107,92 @@ Content-Transfer-Encoding: 7bit
 
 From: He Xin <hexin@hexin.host>
 
-The driver ignores the mount matrix described by the firmware, so the
-orientation reported to userspace is wrong whenever the sensor is not
-mounted axis-aligned with the display.
-
-Read the matrix once the private data is allocated: try the ACPI "ROTM"
-method first, fall back to the "mount-matrix" property (devicetree, or
-_DSD on ACPI platforms), and expose the result through IIO_MOUNT_MATRIX().
-
-Firmware shipped on the Phytium D3000M tablet describes the orientation in
-_DSD "mount-matrix" instead of the pseudo standard ROTM method used on
-other ACPI systems, so both forms are supported here.
-
-Tested on that tablet, sensor mounted rotated 180 degrees about X: without
-the patch in_accel_mount_matrix is absent, so iio-sensor-proxy falls back
-to a udev/hwdb override; with it the matrix from _DSD is reported and the
-orientation is correct.
+The probe function spells out &client->dev in every dev_err() and devm_*
+call.  Use the local pointer the mount matrix read already needs, which
+also brings those lines well inside 80 columns.
 
 Signed-off-by: He Xin <hexin@hexin.host>
 ---
-The other accelerometer drivers that ignore the property are not part of
-this change; they can follow once the generic handling in the IIO core is
-settled.
----
- drivers/iio/accel/stk8ba50.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/iio/accel/stk8ba50.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/iio/accel/stk8ba50.c b/drivers/iio/accel/stk8ba50.c
-index 6c1e286c0a..69bbcc0478 100644
+index 69bbcc0478..0d817c760c 100644
 --- a/drivers/iio/accel/stk8ba50.c
 +++ b/drivers/iio/accel/stk8ba50.c
-@@ -102,10 +102,26 @@ struct stk8ba50_data {
- 		s16 chans[3];
- 		aligned_s64 timetamp;
- 	} scan;
-+	struct iio_mount_matrix orientation;
-+};
-+
-+static const struct iio_mount_matrix *
-+stk8ba50_get_mount_matrix(const struct iio_dev *indio_dev,
-+			  const struct iio_chan_spec *chan)
-+{
-+	struct stk8ba50_data *data = iio_priv(indio_dev);
-+
-+	return &data->orientation;
-+}
-+
-+static const struct iio_chan_spec_ext_info stk8ba50_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, stk8ba50_get_mount_matrix),
-+	{ }
- };
- 
- #define STK8BA50_ACCEL_CHANNEL(index, reg, axis) {			\
- 	.type = IIO_ACCEL,						\
-+	.ext_info = stk8ba50_ext_info,					\
- 	.address = reg,							\
- 	.modified = 1,							\
- 	.channel2 = IIO_MOD_##axis,					\
-@@ -386,6 +402,7 @@ static const struct iio_buffer_setup_ops stk8ba50_buffer_setup_ops = {
- 
- static int stk8ba50_probe(struct i2c_client *client)
- {
-+	struct device *dev = &client->dev;
- 	int ret;
+@@ -407,7 +407,7 @@ static int stk8ba50_probe(struct i2c_client *client)
  	struct iio_dev *indio_dev;
  	struct stk8ba50_data *data;
-@@ -395,6 +412,13 @@ static int stk8ba50_probe(struct i2c_client *client)
+ 
+-	indio_dev = devm_iio_device_alloc(&client->dev, sizeof(*data));
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
+ 	if (!indio_dev)
  		return -ENOMEM;
  
- 	data = iio_priv(indio_dev);
-+
-+	if (!iio_read_acpi_mount_matrix(dev, &data->orientation, "ROTM")) {
-+		ret = iio_read_mount_matrix(dev, &data->orientation);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	data->client = client;
- 	i2c_set_clientdata(client, indio_dev);
- 	mutex_init(&data->lock);
+@@ -433,7 +433,7 @@ static int stk8ba50_probe(struct i2c_client *client)
+ 	ret = i2c_smbus_write_byte_data(client,
+ 			STK8BA50_REG_SWRST, STK8BA50_RESET_CMD);
+ 	if (ret < 0) {
+-		dev_err(&client->dev, "failed to reset sensor\n");
++		dev_err(dev, "failed to reset sensor\n");
+ 		goto err_power_off;
+ 	}
+ 
+@@ -447,25 +447,25 @@ static int stk8ba50_probe(struct i2c_client *client)
+ 	ret = i2c_smbus_write_byte_data(client,
+ 			STK8BA50_REG_INTEN2, STK8BA50_DREADY_INT_MASK);
+ 	if (ret < 0) {
+-		dev_err(&client->dev, "failed to set up interrupts\n");
++		dev_err(dev, "failed to set up interrupts\n");
+ 		goto err_power_off;
+ 	}
+ 	ret = i2c_smbus_write_byte_data(client,
+ 			STK8BA50_REG_INTMAP2, STK8BA50_DREADY_INT_MAP);
+ 	if (ret < 0) {
+-		dev_err(&client->dev, "failed to set up interrupts\n");
++		dev_err(dev, "failed to set up interrupts\n");
+ 		goto err_power_off;
+ 	}
+ 
+ 	if (client->irq > 0) {
+-		ret = devm_request_irq(&client->dev, client->irq,
++		ret = devm_request_irq(dev, client->irq,
+ 				       stk8ba50_data_rdy_trig_poll,
+ 				       IRQF_TRIGGER_RISING | IRQF_NO_THREAD,
+ 				       "stk8ba50_event", indio_dev);
+ 		if (ret)
+ 			goto err_power_off;
+ 
+-		data->dready_trig = devm_iio_trigger_alloc(&client->dev,
++		data->dready_trig = devm_iio_trigger_alloc(dev,
+ 							   "%s-dev%d",
+ 							   indio_dev->name,
+ 							   iio_device_id(indio_dev));
+@@ -478,7 +478,7 @@ static int stk8ba50_probe(struct i2c_client *client)
+ 		iio_trigger_set_drvdata(data->dready_trig, indio_dev);
+ 		ret = iio_trigger_register(data->dready_trig);
+ 		if (ret) {
+-			dev_err(&client->dev, "iio trigger register failed\n");
++			dev_err(dev, "iio trigger register failed\n");
+ 			goto err_power_off;
+ 		}
+ 	}
+@@ -488,13 +488,13 @@ static int stk8ba50_probe(struct i2c_client *client)
+ 					 stk8ba50_trigger_handler,
+ 					 &stk8ba50_buffer_setup_ops);
+ 	if (ret < 0) {
+-		dev_err(&client->dev, "iio triggered buffer setup failed\n");
++		dev_err(dev, "iio triggered buffer setup failed\n");
+ 		goto err_trigger_unregister;
+ 	}
+ 
+ 	ret = iio_device_register(indio_dev);
+ 	if (ret < 0) {
+-		dev_err(&client->dev, "device_register failed\n");
++		dev_err(dev, "device_register failed\n");
+ 		goto err_buffer_cleanup;
+ 	}
+ 
 
 -- 
 2.53.0
