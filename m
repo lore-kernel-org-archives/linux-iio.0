@@ -1,78 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796811565;
-	b=eRDd0wQwdAbbVxYlk7+l+uhNdNQrULBpvYR6lRVq2kDd7gDYEtUMthTf4GM4ThSz3x33
-	 E9fvqymmi2SNM7m7LQ3peqibL86l69zhQQ5qJzdKavOmaSFH/yYulwRMRvZwpBIyQt1+S
-	 xroQMJ5wzRjU+NQOL4sNtfF4VD+0D52zNkzAbmMKd7qKtxsJdn+ow1mIgUCOWkp9lUD82
-	 bgm3ujEaMQXmdFTJeslbM87IxguthmnglZPVXBI6eHtZPyjt+PB2rkeHB6ZPRFwjO6Vv2
-	 sIO8WFq21Z+cc+/imksPMjKrg8e0O3VoSnMFv0Y4AOfTchFltx37T763N/YFXTX/RRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811565;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vb5I0hUEtfJvfGVgjbmE+mW+hdZO1QKoSogI61yrBNk=;
-	b=GJI7vE2igNOOipNpJ4WQRoOeUerODacttDjPfH32Aogr2n3lA4M/Yt/rb9l1wl3s6EC+
-	 R22xawF13fUodyaGMnsQKRFgEmTr9/S5b/aBFoPHO+xwnCo26iklMj4skF8jh8sj4O5Zj
-	 UAcJrIbnk9IUbiNC0eV9fbGEydliCaa9SXjkxD5Zv7CfRxBES/80SHatP0EhGfas4XMY/
-	 Z/JqWmI/iERhxjqsWcXw/0SIuzYC0gCpjMddQ8ATNYMZPlQlKuTVTOBYBgNRlWUp7XeL8
-	 nmaoeGQB6D393SjZLvZ1La+mkPzWYg7ZlnnzVB/P5qXe+GC0lpYaRJTRFNWo1liNzsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJeGKMSl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796813033;
+	b=rgmeVNpPew40gky4tVztocFSFW5b0JTD6gjYcisT+aYwjr8volim9AKDxtlF+IAUOQQt
+	 NPXrA2C6hyCzI9vTOiz9X6EBBMR4zsByGIOyHETA+XGZM1O7eWBtBqtg9pbbQ4f5TP2SB
+	 r0YAGFI7jnabeohBhHfRvlj8p6q5s2iz6A9ZZa+oJ8D0aCyMNunjQo1gt92F7Volh4vuU
+	 TQuQgVjsRLfMQrhHV9IoVNDOr84IFeIfelUkZ6jX9DDsXpretExhThiHbfcgN1OUrAEN7
+	 xRIAl7m9qxnADDIIsLbijLpkcwfVbWDm4jTWNG+PtPUGwO7kXZj2Uva83OaGjzHa7mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813033;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8S2Fuke/qfK/1MtFJYJj56JeCLAfWfedpXeVyLt6x/A=;
+	b=dbHwAq/yTyja+BZmOWAjmUvo2ni/t3XQXG9cgipwme+zZDkk/ZeI/B1FzFxIz7v10+vV
+	 7/xLbjHPMJe/FuWd9oRpaFwvDPz98jM0Kcol+Om/hqvVRhRF6ANEfmHfUpO2yI4xi0P26
+	 l36gVUSRR9m7SbLqrNyx/XBsueY/u6G71JQ+rgLc1IrOWpajB/hgaeiZu3UG/skh/a4tu
+	 E1+x03bA4H5tCRU8SffMp6gt7dLLkH0+zXAhl2dhlPMldjb67I6Rg5obYYsVd8VEDLncS
+	 s6mZDyErIGo73FLmUiHDOXWl/4cbKlZGkYWSH4laT0j9rDIBsn1JpFbUAodezt8Ep1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn7bQgQX;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BE7606A336
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 10:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6903E606A31D
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 10:43:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6903E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJeGKMSl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796811565;
-	b=1Pvgjip7iYV5RXnENHGUmySmuAjSr58yanPfLzLH206kycgxI4r3BjjmDKVg8rZh7cJw
-	 aErYJBMQcycNxnHh6Mll4tqlssglw1nIwVTr3ujjN1muYJ2bBWkYuOGYjFq+Z7kGWxxOz
-	 y1vdbUuVq9hUIL0qz9t29wwTkGzei9eaoCAGrYsT/L2HMplvqcAT5LT4WIl523FIqmfSh
-	 BT1xOx0Rh2gKWh6bbseCwCem+l+GUDQgsCqJNhz9n5QDAywEfETU23DZzf/m4egxSG0CK
-	 HZWCc1vQjCdQU0y7xe49KQCdlM5pp4+9bncq7bBvEzbfT4wM7n19sfhfbvh86v2KQeg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796811565;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vb5I0hUEtfJvfGVgjbmE+mW+hdZO1QKoSogI61yrBNk=;
-	b=QqmkRbSayYJ1CKsZWte+D3IWkbjo5QvYuha+J9N356SZDC9Sp7sXtiDqaxREYZonP3+j
-	 ZuvkW0zVJrWMM1iRomuV6aJuJ+27nLVYPWIb1axKKK/viETchWLb5nnicjDhVRo8GsDKf
-	 TajeG/AT7NqVG3xaalvfkONZSFqyuLaBGMIpgFlZszOTkGQCi+jV3vlRYf8d/OoJaBb8o
-	 yma8/rPnXOiWjNVDSwt8ZJViTLCcguouXJkchx6NnnKEL34PRJnkKrv7XIkuy9oekATEp
-	 xpExeEqrQ4lWzVm7Xq6oMpxgi0MgdHCZDUO8kuhQMCa9x4Q9n9jBx7sadPrfkqI5m5Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E11091F00A07;
-	Wed,  9 Dec 2026 10:19:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811565;
-	bh=Vb5I0hUEtfJvfGVgjbmE+mW+hdZO1QKoSogI61yrBNk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QJeGKMSl6zIrEdeQW3gc7D7s9YM/d1jVuLwXWMQYC0niTLloHnJNkVVSBJjWc/JyN
-	 69oDAzy0Uh2VQ2R+jcjItEICK/wB+gj2+ijkhW0xuxiAms5A9KSgBZ+yNEKjP3tZG6
-	 I+dz71KRLfZ4fti7sfN0BXmbJQ/MR3X9zhHH6myRXGai5Pdv4wYfROLh6twhJ716wI
-	 KStOGkvigIOoNZ7FI6HdqQhaJuBVGM1+F7nM9cW9SLB/tEPbEuyWkiIwwWtD1MCjgl
-	 oljrmgHxvoC6VljTV3oB9K60jsUY12oJxt2mfbuB2sKe9DcQC4I3n6rj+HnsTl0FNg
-	 x/h5ZwGOfO8fg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67F3751844;
-	Wed,  9 Dec 2026 10:19:24 +0000 (UTC)
-From: He Xin via B4 Relay <devnull+hexin.hexin.host@kernel.org>
-Date: Wed, 09 Dec 2026 18:19:07 +0800
-Subject: [PATCH v2 2/2] iio: accel: stk8ba50: use a local device pointer
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kn7bQgQX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796813033; x=1828349033;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=fq9NbBDsBFxWsTNmvHO7IONT31aeFE6wMDP9P+a+oh4=;
+  b=Kn7bQgQXz2JcFQa3rmliYophgd7AC/UJ8R+8RqGW9i49VyFlelis32DH
+   /+k/l7Iwr5OfU+1yg4EVVFFUqOwkiDPF91jrB5u6UkB7ZP704wZ4Oi7/m
+   qJdmjD70+TKrxSTGRg8WaDvSGvA9HinA6ZDceTU34nTSvWstJWDfWEok0
+   3O+cDS9XJa01PBKfogJKqVpnI6S8hPlfCGqEVtdYutCKjbyZ8mBV09cHg
+   bii6bKy8b4foz6mpfYhz4MB4zwM+sMxdH9A9/2CUa/LDvVX1uXrJJYEf9
+   XIckTJtmntV3lxJtNXJl+dRcSF0e4fIVxRbqpLVENr2pW7FZ6hp0Gkw8e
+   Q==;
+X-CSE-ConnectionGUID: zZ5AC6B4Tv2sDW8xm1zqeQ==
+X-CSE-MsgGUID: stN8MNU0TQqOP/h9+kbhQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="78268"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="78268"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:43:52 -0800
+X-CSE-ConnectionGUID: uVng7B8PSmKG12umw4gDNg==
+X-CSE-MsgGUID: q6Fg0tLESlyREjVg+bptug==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15358182"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:43:50 -0800
+Date: Wed, 9 Dec 2026 12:43:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Oscar Alejandro =?iso-8859-1?Q?S=E1nchez?= Lucero <aleszlucero@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH 1/3] iio: potentiometer: max5481: Protect DMA buffer with
+ a mutex
+Message-ID: <axkw5OKd6EMwQdfR@ashevche-desk.local>
+References: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
+ <20261209-max5481-cleanups-v1-1-c9a76d882c65@gmail.com>
+ <179680553128.4554.4944603722684073708.b4-review@b4>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,119 +84,38 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-stk8ba50-mm-v2-2-15588f022d0b@hexin.host>
-References: <20261209-stk8ba50-mm-v2-0-15588f022d0b@hexin.host>
-In-Reply-To: <20261209-stk8ba50-mm-v2-0-15588f022d0b@hexin.host>
-To: linux-iio@vger.kernel.org
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, He Xin <hexin@hexin.host>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796811562; l=3137;
- i=hexin@hexin.host; s=20261130; h=from:subject:message-id;
- bh=rml8hxSBpvzyzPsv9HkeTBAy6Y2IWtVXH3EVk2HBJpM=;
- b=JLwIr+A7sPJ7gFUK24FmitQi9EQuPLrWob2JvB0/w1iqrJ9hopupOyBXrOQ4QVPbys0PyPhBJ
- QS+aOnulExDCjAfY70mbC2Awbc8xovToxwnMX3tTnpC5Y382KZZSDGI
-X-Developer-Key: i=hexin@hexin.host; a=ed25519;
- pk=XShmjlZrsbSLtSY1GT4Ptl+4KQ/QVjE9VGdvbN87rFk=
-X-Endpoint-Received: by B4 Relay for hexin@hexin.host/20261130 with
- auth_id=1691
-X-Original-From: He Xin <hexin@hexin.host>
-Reply-To: hexin@hexin.host
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179680553128.4554.4944603722684073708.b4-review@b4>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: He Xin <hexin@hexin.host>
+On Wed, Dec 09, 2026 at 02:38:51PM +0600, Siratul Islam wrote:
+> > max5481_write_cmd() modifies the DMA-aligned buffer data->msg and
+> > submits an SPI transfer without any serialization. Concurrent sysfs
+> > writes to out_resistance0_raw or simultaneous module removal can corrupt
+> > the transmitted SPI frame.
 
-The probe function spells out &client->dev in every dev_err() and devm_*
-call.  Use the local pointer the mount matrix read already needs, which
-also brings those lines well inside 80 columns.
+> > Add a mutex in struct max5481_data initialized via devm_mutex_init()
+> > and serialize max5481_write_cmd() using guard(mutex).
 
-Signed-off-by: He Xin <hexin@hexin.host>
----
- drivers/iio/accel/stk8ba50.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+This sounds like a fix, needs a Fixes tag?
 
-diff --git a/drivers/iio/accel/stk8ba50.c b/drivers/iio/accel/stk8ba50.c
-index 69bbcc0478..0d817c760c 100644
---- a/drivers/iio/accel/stk8ba50.c
-+++ b/drivers/iio/accel/stk8ba50.c
-@@ -407,7 +407,7 @@ static int stk8ba50_probe(struct i2c_client *client)
- 	struct iio_dev *indio_dev;
- 	struct stk8ba50_data *data;
- 
--	indio_dev = devm_iio_device_alloc(&client->dev, sizeof(*data));
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
- 	if (!indio_dev)
- 		return -ENOMEM;
- 
-@@ -433,7 +433,7 @@ static int stk8ba50_probe(struct i2c_client *client)
- 	ret = i2c_smbus_write_byte_data(client,
- 			STK8BA50_REG_SWRST, STK8BA50_RESET_CMD);
- 	if (ret < 0) {
--		dev_err(&client->dev, "failed to reset sensor\n");
-+		dev_err(dev, "failed to reset sensor\n");
- 		goto err_power_off;
- 	}
- 
-@@ -447,25 +447,25 @@ static int stk8ba50_probe(struct i2c_client *client)
- 	ret = i2c_smbus_write_byte_data(client,
- 			STK8BA50_REG_INTEN2, STK8BA50_DREADY_INT_MASK);
- 	if (ret < 0) {
--		dev_err(&client->dev, "failed to set up interrupts\n");
-+		dev_err(dev, "failed to set up interrupts\n");
- 		goto err_power_off;
- 	}
- 	ret = i2c_smbus_write_byte_data(client,
- 			STK8BA50_REG_INTMAP2, STK8BA50_DREADY_INT_MAP);
- 	if (ret < 0) {
--		dev_err(&client->dev, "failed to set up interrupts\n");
-+		dev_err(dev, "failed to set up interrupts\n");
- 		goto err_power_off;
- 	}
- 
- 	if (client->irq > 0) {
--		ret = devm_request_irq(&client->dev, client->irq,
-+		ret = devm_request_irq(dev, client->irq,
- 				       stk8ba50_data_rdy_trig_poll,
- 				       IRQF_TRIGGER_RISING | IRQF_NO_THREAD,
- 				       "stk8ba50_event", indio_dev);
- 		if (ret)
- 			goto err_power_off;
- 
--		data->dready_trig = devm_iio_trigger_alloc(&client->dev,
-+		data->dready_trig = devm_iio_trigger_alloc(dev,
- 							   "%s-dev%d",
- 							   indio_dev->name,
- 							   iio_device_id(indio_dev));
-@@ -478,7 +478,7 @@ static int stk8ba50_probe(struct i2c_client *client)
- 		iio_trigger_set_drvdata(data->dready_trig, indio_dev);
- 		ret = iio_trigger_register(data->dready_trig);
- 		if (ret) {
--			dev_err(&client->dev, "iio trigger register failed\n");
-+			dev_err(dev, "iio trigger register failed\n");
- 			goto err_power_off;
- 		}
- 	}
-@@ -488,13 +488,13 @@ static int stk8ba50_probe(struct i2c_client *client)
- 					 stk8ba50_trigger_handler,
- 					 &stk8ba50_buffer_setup_ops);
- 	if (ret < 0) {
--		dev_err(&client->dev, "iio triggered buffer setup failed\n");
-+		dev_err(dev, "iio triggered buffer setup failed\n");
- 		goto err_trigger_unregister;
- 	}
- 
- 	ret = iio_device_register(indio_dev);
- 	if (ret < 0) {
--		dev_err(&client->dev, "device_register failed\n");
-+		dev_err(dev, "device_register failed\n");
- 		goto err_buffer_cleanup;
- 	}
- 
+...
+
+> >  #include <linux/iio/iio.h>
+> >  #include <linux/iio/sysfs.h>
+> > +#include <linux/cleanup.h>
+> >  #include <linux/module.h>
+> > +#include <linux/mutex.h>
+> >  #include <linux/property.h>
+> >  #include <linux/spi/spi.h>
+> While at it, move the iio specific headers a line below the general hearders
+
+But if it's a fix, this should be addressed later on (in a separate patch).
 
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
 
 
