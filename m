@@ -1,44 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=154.81.10.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787444;
-	b=N1DKfLoC2fT9WVfBrw0XbnyO8Ov6Ndu8fvQHhT0wxNpsJhwdH/atZm3HVh5EbyRxnoS6
-	 ORE+kettJjbFDuBz4I382ZV3+nt59VIf2SJhrz4XJhuQfj8tpxdiUEk+vQhs1y/mj278X
-	 gA859LO1MQ85AraA0fRwtjMbBumT1bUrH3g7+yXvUUsl0tymbAtR+dSrVGhe9TG3+iUAP
-	 6QEQOmkFkRZnqrhMGcxi/w4vrvxQRz97NnYjCf2tZVz2mUvbMWNC34ZngqYwtno1ll1KE
-	 KRZHBD4su7+Z4gwp+3Z3SoCE81OFeWa6B8QNIsxCzqykqKk+u8KC7Ge8bSPbETTSHTw==
+	t=1796787931;
+	b=XR7gNqJPZwNzLdZkElSxeRtSSQtpfjVCab0CT8C/7RF7H/0BZFc3MFazschX9WPzBkBF
+	 5hI0E2Bv9d1+BTAH8NqXqdsgrBoFClxWwq3mgHXpYOLk8gTMTtWwzdGusuSnQo4RCHhQq
+	 piPoUK2fu4n8gxgLiyKJ5udQtoS8IE61BvRi/cEzuc87ojyXVR0bkivs00oczmavFWIUV
+	 uZGIgJbH26/OIFxpa9Korho71LRqxtFpXgUD2nLnrGKee80Oprbm8gcabrb9lnIQvj4dz
+	 cRnVeYrolNWRPCVk/p7w0glIRmdh4hsvGqj5JdJcsZDaFv7C7Tn+QBxfjGldHk6Epcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787444;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
-	b=tIV1t8NB4IARUrutDSIt+OMVfJuv1goQjEAvvO0uqA7dERbW4O6/IqbO/IT/GnGC+JED
-	 73nrU5HQXlX1xKdmRlnD3HjRyS+0aSTMWAk37rngE2VJMUcfEah98fJ3A+01MsdwzTQCZ
-	 WYEfjN4FVmKuewDeQoc+zD1jQJniHnTB28CwM78IaEHdSXK3emvgjlkP37SQNcQZM4Z5E
-	 OmjSyD6t1pR5hEHZWI50UNMFRf0xh5gv/fRYVmE4kBYQ+zZdBO4d8X/wutmQCEmxae9rw
-	 q3NmJBTSKpGbEAxpF+B2jxo2NBGwY82U89D2XYTgsSUcCStxEUWRwItmW26RvrEiaTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=NEYpa/o/J2qHaVKpZqTI6Z9jWpJgPG6/B69l4xhwnGs=;
+	b=m75aESLxC4Jx+yGwY1zFvUKVXkIg9k5H76sb+DiygXO/kLCiuaWtxa0NlhGeVXV7X4Pg
+	 VdfAVTjDa1Ur97vBOObU4I3KAPfORNOPPRbN7QwCFel4t40/cQ3Lhqykoe8Xa3isPqXZI
+	 GUK3Rkjnx9R1EVDeVbSrtaoSzh7DeaJz0+4J/c+4NZPxVT9Q43uevMewNouow8jnadkW8
+	 1TnIVNzRnNV1OmjuO8F/w/jO3un9OY7hirAQi//3XqjoFHmCBsw88QdC3jgnMzK+g2rom
+	 zJPidhMRQ9tl5UjgGhNffxKVrHQj1ZjgHBLlUwMaV1lmozGC/0TaU17w6ay0kbo3+mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt;
-	arc=none smtp.remote-ip=154.81.10.142
-Received: from mail-m10142.netease.com (mail-m10142.netease.com [154.81.10.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpF+pOMl;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E92606A330;
-	Wed,  9 Dec 2026 03:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E92606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA1C606A31D
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 03:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA1C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 703dc16e6;
-	Wed, 9 Dec 2026 11:37:11 +0800 (GMT+08:00)
-Message-ID: <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
-Date: Wed, 9 Dec 2026 11:37:12 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpF+pOMl
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso270708a91.0
+        for <linux-iio@vger.kernel.org>; Tue, 08 Dec 2026 19:45:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796787930; x=1797392730; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NEYpa/o/J2qHaVKpZqTI6Z9jWpJgPG6/B69l4xhwnGs=;
+        b=IpF+pOMlvMEQaTMbyzDz/5hJ9BFRsje6dt7SRtpJGwWwO1ejwNBdVn0h1EVpekB62x
+         Ve8rWFS6u3Y2NYRyV2RHYTLFmHDF1nrWpGcrguiNPtFmgbh7KbPYq8fhOoUVV1j7jpeF
+         0IV7ITySS/RRO4J7aaIU/oR3TDf0IkYDMYZDPhhaqNeTsrwBJh4VIrzHD2IkRF0IzCpK
+         bWKd39oLjmj5/pvGmvP1csB7XIIQaE4616FvYAMo8daqRYm+lwEJiGohy4fcxNykp1n/
+         JdCsRHVNJYhMKkAWxUYGa4oyMKz7tZAW8ed5Kuu60Y8UGtr/3eV85sdifYqboP/S7OPh
+         5dJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796787930; x=1797392730;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NEYpa/o/J2qHaVKpZqTI6Z9jWpJgPG6/B69l4xhwnGs=;
+        b=PQubahb6w+LA5j90QABOAw+6Rxgm0vLl/bhAo8LI4Gk2EUp3NBjLHBj4myjn/oKqut
+         gHT/33wlJ1nxPtcLMoJP27EPPTCNNVEWs3W44IJrPijSvzwmka+0maHCXI3qXm3hcd6J
+         W80qZbM3+5sEDgN2Na0kojvd6sqMOee39/7KVkUDQDgcqN5nOn9LmsXWetNDfpoq4EWy
+         /PXiJrBQFzFPsYxX8veZ1DTyDd/hNW8XtScDXdh7ytfbO85rr7FPg8FCBzucwkU+lZbl
+         B78LTMzHMaZLSxVcH335UNkzUQz1cArec6L1H2hzzvYpkACRbvQSb+rZ/sN885L76w48
+         40PQ==
+X-Gm-Message-State: AB4q+uG9rtyGF2plmUK9X3Dr6nu1mKFpqxCuOm1IAloLYTKDTd7RUtHE
+	rwWpw3nnmGDGjJOTALVUTRkivTdCYPIUev9Eww6Ea/F5XNODjCgDwIaG1cOhZH5ZYqY=
+X-Gm-Gg: AZFdTZdmDnPbjXd0AnrkwgAkvOxwp/u2AqZJ6Ecp/+lE0ouxLAmtnevKaU8cmopOmLs
+	OiFOStcJMgn6Iq1XA+Fgu+29eIFDaE9lCBdwMtKF5ffYgEEiqQrvrSXVLAwotOBiV8ibmAKYtsH
+	Y7Rygwk7TGdXOhJdTp1tNmnrqXhp2tuMrAen5YsvpkOMFkC3wi9hlf59pU57EBBA2jeG+ZqUCuE
+	ZYRYKHJbq26CD+L08rsncBzCDH2J6onegzumGLq2eqdZXMsSR2tkFJugxlvBcJqccty05sy3VOF
+	W37HG0GCidh8D4LNVIFE4Z+KS27R0TBNC+aylGUWoWC0GGIL+CyeCTtCa+6eOFMsYeMoqYxuP1r
+	7byE8rWon1QN5MD1LDPuMm4mpRL9PrdSUq+v+2rJgDiuT41W8a1b8ckRGaV1UIwd2nTBci4yqVV
+	VX8ING94YPiZnJwrBWkrfYL6ZQmW8BcAwjLIEaxkKjRsOEDIoXNUVnkCGAX0w+LAPmEWRB58zc9
+	GZg0L8l4c5bHk1iOI6bW/DB/zOEJjosvXqy5fhcY/VcyhWMPStntA6vEJL16ufQ5qGWEDLinImu
+	GfyM/KChPhQ1vBzFHNIIzpk0VA0kIswUCQ1MPYaRwQ7fUvKq9MrLfqNCj/nj9Xg8cvtlZHMBMqI
+	fW3Y3nd9HRJOO/Yi9aFJsAVdgIwg3E73D
+X-Received: by 2002:a17:90b:2882:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b86f509c49mr1568834a91.47.1796787929843;
+        Tue, 08 Dec 2026 19:45:29 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org. [2605:bc80:3010:104:21e:67ff:fefd:7034])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0db16sm45211a91.5.2026.12.08.19.45.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:45:29 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Subject: [PATCH 0/3] iio: potentiometer: max5481: Fix concurrency and
+ firmware match handling
+Date: Wed, 09 Dec 2026 03:45:27 +0000
+Message-Id: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -48,150 +92,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: Conor Dooley <conor@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
- Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
- <20261208-friction-crabbing-cd2dc56b2358@spud>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261208-friction-crabbing-cd2dc56b2358@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa258e0687903a8kunm31a4f2fc5f3ab
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh4ZVkJLSkMdHh9KTklOTlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=JFPo3hRtv9ZM1gb3EwsZufUijCPGLuq2KIOgoEYA8zF+ART2zEDRVS3qPH/KO2xqYA7aNyMTCxwxnlGNzJAJiUiJUI2DiDrD0BklZHbEEqVPv1y4e1B5DozAXY4F+3fkhXIEwDTrtcoGFbOqzACqvX63mIxUUdITeyABZsVw9gQ=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWdOkLWisVyEuavmrQ7CSjhgSw
+ t2puPwW760kyAyha7VSxpeF36nA1BWFp08PKO6LyWp7NlY79fLLqb0YFUb4NE+iNJroou5di4Z
+ KNmVEXo5ld/tb5vuA8Pl9aNt2y9GJkXQAAAA=
+X-Change-ID: 20261209-max5481-cleanups-0e3f9f0d94e3
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org, 
+ =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+X-Mailer: b4 0.16.0
 
-Hi Conor,
+This series fix a DMA buffer race, guards against a NULL spi_device_id
+lookup, and updates managed cleanup registration in the MAX5481 driver.
 
-On 12/9/2026 3:42 AM, Conor Dooley wrote:
-> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
-> 
->>>> +
->>>> +  interrupts:
->>>> +    maxItems: 1
->>>> +    description: Used by the individual functions to signal events.
->>>> +
->>>> +  "#address-cells":
->>>> +    const: 0
->>>> +
->>>> +  "#size-cells":
->>>> +    const: 0
->>>> +
->>>> +  pwm:
->>>> +    type: object
->>>> +    allOf:
->>>> +      - $ref: /schemas/pwm/pwm.yaml#
->>>> +    additionalProperties: false
->>>> +    description: PWM generation function.
->>>> +
->>>> +    properties:
->>>> +      compatible:
->>>> +        const: rockchip,rk3576-pwm-output
->>>> +
->>>> +      "#pwm-cells":
->>>> +        const: 3
->>>> +
->>>> +    required:
->>>> +      - compatible
->>>> +      - "#pwm-cells"
->>>
->>> Why is this not just part of the parent node?
->>> There's no conflict of resources, it looks like a convince to probe a
->>> driver rather than some actual property of the hardware.
->>>
->>>> +  capture:
->>>> +    type: object
->>>> +    additionalProperties: false
->>>> +    description: PWM capture function, exposed through the counter framework.
->>>> +
->>>> +    properties:
->>>> +      compatible:
->>>> +        const: rockchip,rk3576-pwm-capture
->>>> +
->>>> +    required:
->>>> +      - compatible
->>>
->>> Same here, no properties at all so this looks like it exists just to
->>> probe a driver conveniently.
->>>
->>> Why can't you drop the child nodes entirely and do your pwm v
->>> tach/counter decision based on whether or not there is a #pwm-cells
->>> property in the node?
->>
->> Agreed. Will follow your suggestion in v7.
->>
->> I think the boards can use /delete-property/ to make that choice, since
->> there are only two functions now.
->>
->> For the future: when we add more functions (say an A/B phase counter or
->> IR transmit), would a "rockchip,pwm-mode" property selecting the
->> function be acceptable, similar to "atmel,usart-mode" in
->> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
->> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
->> function driver based on the mode?
-> 
-> It's going to be hard to add this after the fact though, because what is
-> the default that no property represents? The current binding brings in
-> two modes - counter and PWM.
-> 
-> This kind of thing is why we like having bindings complete from their
-> addition, even if the drivers don't make use of the features.
-> 
-> A/B phase counter sounds more like a counter mode than a PWM mode. IR
-> transmit on the other hand does seem like a PWM-ish thing, but how does
-> it actually work? Seems like something that would require more
-> properties than just a mode in order to use properly, like a carrier
-> frequency or similar?
+Changes were found with code inspection and compile-tested with W=1 on
+x86_64 (no physical hardware available for runtime testing).
+  
 
-Let me list all PWMv4 IP functions, all mutually exclusive. This series
-only implements the first two:
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+Oscar Alejandro Sánchez Lucero (3):
+      iio: potentiometer: max5481: Protect DMA buffer with a mutex
+      iio: potentiometer: max5481: Use spi_get_device_match_data() and guard id
+      iio: potentiometer: max5481: Use devm_add_action_or_reset() and drop unused header
 
-1. PWM TX: standard PWM output
-2. Capture: measure pulse durations on input
-3. Frequency meter/Counter: measure input signal frequency or count
-input edges
-4. A/B phase counter: quadrature encoder, motor control
-5. IR TX: infrared transmit
-6. IR RX: infrared receive
-
-#pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
-subsystem and are mutually exclusive with capture; a generic counter
-mode would still need extra properties to differentiate them. IR RX
-works with the standard `linux,rc-map-name`, while IR TX has no matching
-standard binding.
-
-So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
-select the mode up front would be a better fit.
+ drivers/iio/potentiometer/max5481.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261209-max5481-cleanups-0e3f9f0d94e3
 
 Best regards,
-Damon
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 
