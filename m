@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815485;
-	b=fkIVwQMkfcyODDEHc4yAEBesu4BoR9QWT7fdoVpLHGf++NfiS8VEvuCiZthJld7IOt0D
-	 iBqFViG1qyp6J/KHqnOOhDiYhnbEVbEaQl76QxpgIp6z2PXp4rYpJhufVHqX79WZXKVPq
-	 TE8zM7/Yzp/8mRmyy2+Oi+L+gKSGhGU/2LafKznZIYn5c3CTRTfSnrE274leyElaP3lsH
-	 +4iNfIubxNHKC6RAccZHeVV/doMlYCdSePo1BVfM15Ns8fUo2Z8ccH64KgIeWD9bqHBFh
-	 qht/pr4YVPUnY/3Kg4WwpQHdKtkQsRlBYYc0B//XkIkST+HYbbuyN/Jj0jTucwAi9pQ==
+	t=1796815709;
+	b=W7RYpCrUVIvdDvFYML/PFDa8RjQTHfS3Rr58sxr0gp8N/5QiIFKxV0KQR+4pBiCnkvuL
+	 +KHdxHOBeoLptcR+4p86bIATOBf9ddfPUbCixCB3NmSMFw/NP2UR9Fo5fW5u1kWPw3SMx
+	 7ZyE4OuZ06Blha0fXUR69SKGXtfeFhHcfI9GEWSrBnPu50Zs/DuQhBy2wwG6uK5jmQRXk
+	 5UvhkO80Gp3vT0xiR/cNWIAAx/XwH13he07aPTvOzvDR8B9HqVd2Sbxk3U+2K8R52vIas
+	 5M0/Jg5lhv9KEu57sIGVJo2/tZZBXeEjIV49IirhoFAoOuac72nk3FmsSoEuQLzLnhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815485;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=s0/EU/GT6+Ut4wirDKaCjcU1OJH7X4vsaI3/CAWEJoU=;
-	b=dFwwodgyIlqG6YRIJY9pOdzHXWfA0oqSSp+2YFp4cz3PY4Nq/VtDmwhnZNVo6EuarBh+
-	 DZNN1kt/rnKEHxc45DgShptQrbYPgQZAu+s8PgcAz+J286pQkVf1lL3IeOUf2zEZ4QBpa
-	 pjXS6yydU/VVuMJG6H54p3U6Y9bNBswc/SolbtJJowC+5gBb0B5DpiApp6dNiXVidhT2e
-	 9Mz6ltjW+1URze/SpAzAEC80ODdEMci3M/Y+FXR8CVazh/kpSYDFSVhtRRQ425jrCPEHd
-	 sMBAbYsMVNTAxqX+D9quRZvFsa3fYZjUGVjwpEDVIvh1nQpSV832ki1xiqCH9TIqHAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815709;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
+	b=kUr2jL8IS8Yrkqs3Z+i3qrOiOyuApKktFhfog5Qn9ovea6XegRtK652j3a3phZpk0fF2
+	 aFIIsDr8R/3Sbt4Jvf/ItvVnlb4w/OCFQa1kx5pG9kb+Z4jPZeAYm80U/y/kAQWEJmd27
+	 FjnyDu8JNPKEOXu47CA1f8ZrHA1V8YzwObzDrbivOuHDkBcdbrjfJad7AvA0nZ57cn4R/
+	 LFkGk2zUNCQT/HQgHrTKbecWeLiIAirg0LF7/e3xS0+yfOCs/4UplC7j2EbT41UdrFsZK
+	 tj7QT/icI8r3KVtuqSj8lEmf9eDcAQoTGL4FZLR6cSEiTdE45UPyYAjUacoawC4Vxmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SfrjhevB;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB117606A32D;
-	Wed,  9 Dec 2026 11:24:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB117606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15B9606A68E
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SfrjhevB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796815486; x=1828351486;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=s0/EU/GT6+Ut4wirDKaCjcU1OJH7X4vsaI3/CAWEJoU=;
-  b=SfrjhevBnhKFdc+FyT825L+4OIf/90zOJVHWl1b8YfOETPQ8JO0qG6Vw
-   8LJJYw8Grgd54jbI1SiVwWNScPiGI9WmRq5jTwPtsfqChGXqHOiWzKIH0
-   UKJpkSvkywyaZMU2nLlLKC8iS88tvkyvzht8Y5ZPtV8P6sqgj6VbfYRqD
-   CGxniXdT0hgzncoKDUmmCw/uUsbnm81JKHciRaCck1KJ0L8cmpq2V2AnS
-   I74X49rhKL2c57LzK+Ecc2a4qKjQnVMqHd/BkdPh/gFadUX92BdtQnq2Z
-   fCaVrdfq0ouxnFEsvDrLiCd+aI4GsEnsfspMAQp6H6ZpryRmUN8He0pgM
-   g==;
-X-CSE-ConnectionGUID: 6YVPhd76R0mrvSGzJD5qHQ==
-X-CSE-MsgGUID: xUwhije8Rw227EWUnr4nzg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5888603"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5888603"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:24:45 -0800
-X-CSE-ConnectionGUID: ea7m4EuLQxaoq7zPokGXow==
-X-CSE-MsgGUID: zP+HqFYlR4WDlCIcbdMqyQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15638833"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:20:08 -0800
-Date: Wed, 9 Dec 2026 13:20:05 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Sean Anderson <sean.anderson@linux.dev>, linux-iio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iio: inkern: check info in iio_read_channel_label()
-Message-ID: <axk5ZUPeSLpiCXFW@ashevche-desk.local>
-References: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AC71F00A1A
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796815709;
+	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eepOkVW5qnSa9md/oLPBFtUQ8ZeOG9OPokShclfKrONSoM/3lGIX9d0ogEYyFuPFN
+	 rhR/eTMB4hfbv7AbGdXUm5eJRJropoV4UDCsqnGTqSrFIbHf3+FrfLAJDj35dmX6+f
+	 NFqMcvevUExaqE1I9yeCTT8gNj6wmPYIH9+yQOGOaBvl6Fns0XSIWdYi+y6KJpW35C
+	 USYUUl7963Gn5C/OVofZN2Bo7DkdWcKc4yz5u8j/D4TnG6g/tbtXMFmxPahAEXpSsw
+	 0sr61V7+sG8ZDXnHhHHde3P+QwVxxqrb4pNLBW+5U8EqUilrqWWFjEyp7wE+Kmi1GJ
+	 QAVGEeWTY7H3A==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso565692e87.3
+        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 03:28:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHlhAxOJBGUjcO0Qxw2zTJBZ3Zxm2uGEG612moK6wMXAqTGZbPizAe7uu4bdrrWkc01Wld3uIwgeNM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzDt93NgNu2s08kfVI3c3E3NzM3sJJLovPTYuC7rlUjz5L9YrO
+	71e3THZ1aeK/5BztQz9j3vfcd4arzoKmzZ7Ri18M6xEKHXKsXPBdKgogFCNIa+b5nIbBu/XewX5
+	qNwkAyIzt/+WWoqo0xesj3JNQB1hzpSw=
+X-Received: by 2002:a05:6512:1245:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c3b4bfbecdmr678541e87.50.1796815708068; Wed, 09 Dec 2026
+ 03:28:28 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,70 +59,62 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+ <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com> <20261206230741.12ba0f93@jic23-hlaptop>
+In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 9 Dec 2026 12:28:15 +0100
+X-Gmail-Original-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
+X-Gm-Features: Aa3M54qPHZmWAfwJSCKWflfuqRMeDbNuNUkPVneQlyhIe35M-zz2aROiaj2aUH0
+Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, andy@kernel.org, 
+	antoniu.miclaus@analog.com, asahi@lists.linux.dev, bp@alien8.de, 
+	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com, 
+	j@jannau.net, lenb@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-iio@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev, 
+	neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org, 
+	sven@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 06:33:02AM +0000, André Draszik wrote:
-> When a provider is unbound while a consumer driver such as iio-hwmon
-> still holds an iio_channel, a subsequent label read through
-> iio_read_channel_label() triggers a NULL pointer dereference:
-> 
->     Unable to handle kernel NULL pointer dereference at virtual address
->     0000000000000030
->     pc : do_iio_read_channel_label+0x18/0x70
->     lr : iio_read_channel_label+0x2c/0x60
->     Call trace:
->      do_iio_read_channel_label+0x18/0x70 (P)
->      iio_read_channel_label+0x2c/0x60
->      iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
->      dev_attr_show+0x28/0x80
->      sysfs_kf_seq_show+0x90/0x128
->      kernfs_seq_show+0x4c/0x68
->      seq_read_iter+0x10c/0x490
->      kernfs_fop_read_iter+0x40/0x60
->      new_sync_read+0xa8/0x1a0
->      vfs_read+0x1b0/0x208
+On Mon, Dec 7, 2026 at 12:07=E2=80=AFAM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
+> Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-Submitting Patches documentation has a subsection to advice how to handle
-backtraces in the commit messages. Please read and act accordingly.
+> > I did some variations of what you're suggesting in the previous version=
+ of the driver:
+> >
+> > https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev=
+@gmail.com/
+> >
+> > But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of cu=
+stom interrupts, so I removed it.
+>
+> This is how it tends to be implemented in practice though there are other
+> variants of impact detection. Freefall is always all axis acceleration ma=
+gnitudes
+> are simultaneously below some threshold.   Where possible I prefer to
+> describe what is actually being detected rather than the vague naming
+> of these events we get otherwise.  Given the conventions are old (go
+> all the way back to the first IIO accelerometer drivers) I'd hope
+> userspace figured it out by now. In practice,
 
-> iio_device_unregister() sets indio_dev->info to NULL under
-> info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
-> directly to do_iio_read_channel_label(), which dereferences
-> indio_dev->info without checking whether the IIO device is still
-> registered.
-> 
-> Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
-> as iio_read_channel_raw() and the other consumer helpers that call
-> into the provider's iio_info callbacks do.
+OK I believe you.
 
-...
+Gnome's iio-sensor-proxy does not detect it, so that would be
+an authoritative reference if someone would implement it.
 
->  ssize_t iio_read_channel_label(struct iio_channel *chan, char *buf)
->  {
-> +	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(chan->indio_dev);
-> +
->  	if (!buf || offset_in_page(buf)) {
->  		pr_err("iio: invalid label read buffer\n");
->  		return -EINVAL;
->  	}
->  
-> +	guard(mutex)(&iio_dev_opaque->info_exist_lock);
+> the kernel is generally
+> too slow to do anything much with these anyway (as it was about parking
+> disk heads before the laptop hit the ground) so they are kind of there
+> because the data is there rather that because it is that useful.
 
-+ blank line, so we see at a glance that guard()() is used.
+One usecase I've heard about is a phone making a sound if you drop
+it, so you don't loose it. It doesn't require very fast response.
 
-> +	if (!chan->indio_dev->info)
-> +		return -ENODEV;
-> +
->  	return do_iio_read_channel_label(chan->indio_dev, chan->channel, buf);
->  }
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Yours,
+Linus Walleij
