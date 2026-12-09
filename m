@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810175;
-	b=zJgfqDSyfvAcX2pKGs9wbRQPnIByslHnVMGQC9R2RAFQ2aLnI8WJYccdgspx5wjHiWcZ
-	 g73fpBaBP8LIGJHuVJqZ4Ub6w+yxLQoCyef1a5LNrBy6qwOa7u7oy6TW47tyVZI4HpsLj
-	 qqfP3T3m1hih+hHcPoOJaqK6HhnNUzlTBgZoYqbYEQJQCB9ekrEIHp4jpPabAH8g+e/Sj
-	 ky5aoQI8MDDzpF3MRHLxbfqc3Ps+N6sX2XL4uFhT3d5N6UGIisdfJ1z1EHhjpp6j4rnn3
-	 QPiDyCoSfqr+714q7qvuQ9oAmGUg5BA1QGKwNCl+vSRP3Hoq+i8z+hxk3Fpw2ybdrYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810175;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pB9AzaLfuDZMPaS3iIXyN2GHoNOQKy2lGfVF4g/ED+M=;
-	b=w6bT505WZao9crh970bOJtd8tpyGpR0CixAAso0ani/ygf35aJaABs+L85nxsFW77FuO
-	 ljmoxuV7EpPd/GNdkQiFksS4kbZULFa+EeOvql2Gyd8zpvzS7lqqE3OFdeAu2Ij2dYmbh
-	 M4RBZVO8SmHLBDHGnqeUKaljoylK+rqvGeIXeyjpTV3CTdNJZSAGUUMKrt+d8nNLrpd+c
-	 mXjSPkgK56msWnZNucGViq+Un86FtvX4zwfQQQ+b0T7jYASckXrweqMXEsUM3HH4OqFD/
-	 Rid17LYV/lCUeWLZdKx21gw9tb1ASq8gQY+mSouK2GmxwR/+fro/6cs1b0UQIYaTR7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sEXaogzI;
-	arc=none smtp.remote-ip=91.218.175.223
-Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796811565;
+	b=o6PIA1KOOxo2bq1IG+MspvxnaRUEnd642eb2Q48m8iIrg0kF4Pm61s+dW7wABudd+nbq
+	 nMFxJ/UC+w3qGnuvYURK95rHVpwyiQ7WcBZmTM5QYkZGzN4yHn/07GdrxPEG7ds6lLxC6
+	 X+Z/rp3TRl+NWm6+6J4P8jiFLO7ghKA89lXGsIsrcHcdEzoACjTL9a7Uo3jwsZMNtDcJs
+	 GFH4sqdA61xj9GAMkb9DgweYScKL83zyQ95RH2E8Er5etK81Y9hBmjoyLsqtEUqpiAyod
+	 ijmofCIDZ4J3T47nXMQuD2C+IAUWtIm6kMAEQOJh8L+ovhBaxTne5uoxZY4lLVcvywA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811565;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=P1BzcOze2o1TcZxXEp6xhS5cW7ZDxw46gJihXSA3RJQ=;
+	b=dxZAzEc/P80y1KIlaPQVD3Qcgko42xjrE4mmuEgnLRQgWkLa3y0aisRPuWXlVLelDyWn
+	 BfOK1NRuIUOxWhgqnbhS95EBYLzEPENz6UflvCAqCX3TDFyfChnilzg2Uoga1taEUyqei
+	 xwrvnXlfIU1gcKf1K/4RpeaYYsbLKw/wM8lLiGpkq9yNeWYZac0PMJpgy7GLKwX8d9fUM
+	 S3+dTWohH642+Zh0RkulK+ABkICkwzwIxQdtJHajy42ElMAiibE7MgW+qmtSM4C/vVZP/
+	 jUhBIkZi1osmA/WbXtmALZcV8LIIf2iPTcMxzKgynVYrJG2VlAOQqCyfSBPGRibumxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezN22rCt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0B4606A31D
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 10:19:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezN22rCt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796811564;
+	b=y49+rrCnAz8zcw09BykqarHnyPRCUXirN2Q6wHaMupu1JPa8weF5+zY3UcQLpEkYwMy+
+	 F5b32GPdN1mR/tP2FOn7pKNyHoRDjzAq3Ze8SVPmmN22jjgdLKiBIWvHjyjyCGOvRxa8T
+	 vBbdWYljX4XaPt8vBGbA5aSlB/D3EIdA1RFYLwIv69e7XLx4iKFE2q/xk9YhitWq4zHyM
+	 2RZHFv7DJ5VAhuapjghero6BDCFKk6R8w5qY42zYQ7ePsDtMh5cc1Apd/+EAddQtUvs3v
+	 2K4P9De1tco/UoouNK6kvc8cSmkzx/c68FgoViEkt56QACF6kEE3fdU4kzXBn5m8SKg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796811564;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=P1BzcOze2o1TcZxXEp6xhS5cW7ZDxw46gJihXSA3RJQ=;
+	b=PoHDi2NRSq/8vxJip630Q4rJVxdRh8dBUWJ10Ht6nW8/YvL/GXhz0n2KaSR1fVrUT/Qo
+	 FGguTJ0eKuabgeRdjP3uGeErHPIsFRT1z3yTb42BTRxCOzFKiUbB3rvyXWwFvgAFWtO6M
+	 DOFa+IG5rqJUIuvZ7UFOgz0mXp2IN9rhis9qifkdSqdbC5SwMAF78VBLglp0tDU+CIxx9
+	 i25XjBpBJVCxiliTCZrWiAEIYi6D7iLxmf07c797HGqjievQeN2RfcbNRAK0kuf4uhQvD
+	 H7imE0JrFbS4uvkAzuw2j4n4WRRBKmu6Yv5cDy38+c+nNJi6K/TAKzTmd3/psxBESPw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4B6606A32F
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 09:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4B6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sEXaogzI
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gobVnyvVgB5fbb8Gb7Q3Ahw0K483HlhS1v+2reqCmC8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796810172; v=1; x=1797414972;
- b=sEXaogzICWsY9rIMLoUzRGUjCMzjdbg5pRpf+fRg/r3CQRsRuZltCnE2bXU+slx3l/PXs82i
- XhNH766KVqzWNP70ehyF1RdNa6DmLZKkYELvhgHYrzCe0QYt8UcXaaVoalWrDgJ/Sv45JHczf/3
- U2ZJkznKfIQR2NMnQ2Gleblg=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d386d303fb19d5ed;
-	Wed, 09 Dec 2026 09:56:12 +0000
-X-Mizu-Trace-ID: d386d303fb19d5ed
-X-Migadu-Flow: FLOW_OUT
+	by smtp.kernel.org (Postfix) with ESMTPS id 365211F00936;
+	Wed,  9 Dec 2026 10:19:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796811564;
+	bh=P1BzcOze2o1TcZxXEp6xhS5cW7ZDxw46gJihXSA3RJQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ezN22rCtore1wDDGWzwK7FALybsXaUjrKgJfCr5ygTQsZSOeqaG4duuNcGdKL7Hc9
+	 hMfN1q3CnfMrwc5MT21E63bLHyLX4ev+7wtwDZWq2GFKstYUEkj9FZsezPQJ87beYY
+	 xc6LAxNpLzuoVhlpsKYbXo1WCjKsQ1+fBE6cuv+RcFXcwjUJVwuUHiIj1p9TdG0B6X
+	 AhQ27fmgm2TY2cL2edy3RXIvRtmNGMJKYw4IF+f2P7dNYExjA1u8kh15IE+yPF7b/w
+	 O9Si3vDk5w0hIcsTTwCpQIfwq6hbH0b9hSuHrAjFAhN2KdWe49Mxe/uKPWSpTZEE9c
+	 c5J9FR6uCx8vA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8C17851836;
+	Wed,  9 Dec 2026 10:19:23 +0000 (UTC)
+From: He Xin via B4 Relay <devnull+hexin.hexin.host@kernel.org>
+Subject: [PATCH v2 0/2] iio: accel: stk8ba50: support mount matrix
+Date: Wed, 09 Dec 2026 18:19:05 +0800
+Message-Id: <20261209-stk8ba50-mm-v2-0-15588f022d0b@hexin.host>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -57,68 +84,53 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] iio: inkern: check info in iio_read_channel_label()
-From: Siratul Islam <siratul.islam@linux.dev>
-To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1XMQQ6DIBCF4auYWZcGUNF21Xs0LigOZdIoBgixM
+ d691KSLLv+XvG+DiIEwwrXaIGCmSH4uIU8VGKfnJzIaS4PkUgnJOxbTq3/olrNpYo1oFarLqNF
+ oKI8loKX10O5DaUcx+fA+8Cy+68/p/5wsmGBom67m0taGm5vDleaz8zHBsO/7BwVaLYCnAAAA
+X-Change-ID: 20261207-stk8ba50-mm-4156e69daeca
+To: linux-iio@vger.kernel.org
 Cc: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Sean Anderson <sean.anderson@linux.dev>, 
- linux-iio@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-References: <20261209-iio-inkern-label-v1-1-3058d0c51728@linaro.org>
-Date: Wed, 09 Dec 2026 15:55:59 +0600
-Message-Id: <179681015952.17864.17643754303899864943.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796810166; l=1525;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=gobVnyvVgB5fbb8Gb7Q3Ahw0K483HlhS1v+2reqCmC8=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QFbu1pPgSXZjiAvng6pANRsNEt0MxdsBnqNpZHjCZQWR5YzaQDVsmOQROHLVP/Blx/AD2/ObPvN
- Qqf/Y0NP+swk=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+ Andy Shevchenko <andy@kernel.org>, He Xin <hexin@hexin.host>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796811562; l=906;
+ i=hexin@hexin.host; s=20261130; h=from:subject:message-id;
+ bh=PFyWpLlXEeExEevoRtUJh0h2nbHFlg1nZOC2GlVzAEo=;
+ b=etPhjmx3HcC4eLShxHLyg6e7hDZNiouWLDSgyFbXvdPI3RSmJBci/r/375Isb4MoTyuDlKuvD
+ oOrpwZ50ROACc2WkFx+X85VAScC6WdhS12WvqZ9M4Xgvpazj0K5ru6N
+X-Developer-Key: i=hexin@hexin.host; a=ed25519;
+ pk=XShmjlZrsbSLtSY1GT4Ptl+4KQ/QVjE9VGdvbN87rFk=
+X-Endpoint-Received: by B4 Relay for hexin@hexin.host/20261130 with
+ auth_id=1691
+X-Original-From: He Xin <hexin@hexin.host>
+Reply-To: hexin@hexin.host
 
-> When a provider is unbound while a consumer driver such as iio-hwmon
-> still holds an iio_channel, a subsequent label read through
-> iio_read_channel_label() triggers a NULL pointer dereference:
-> 
->     Unable to handle kernel NULL pointer dereference at virtual address
->     0000000000000030
->     pc : do_iio_read_channel_label+0x18/0x70
->     lr : iio_read_channel_label+0x2c/0x60
->     Call trace:
->      do_iio_read_channel_label+0x18/0x70 (P)
->      iio_read_channel_label+0x2c/0x60
->      iio_hwmon_read_label+0x30/0x48 [iio_hwmon]
->      dev_attr_show+0x28/0x80
->      sysfs_kf_seq_show+0x90/0x128
->      kernfs_seq_show+0x4c/0x68
->      seq_read_iter+0x10c/0x490
->      kernfs_fop_read_iter+0x40/0x60
->      new_sync_read+0xa8/0x1a0
->      vfs_read+0x1b0/0x208
-> 
-> iio_device_unregister() sets indio_dev->info to NULL under
-> info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
-> directly to do_iio_read_channel_label(), which dereferences
-> indio_dev->info without checking whether the IIO device is still
-> registered.
-> 
-> Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
-> as iio_read_channel_raw() and the other consumer helpers that call
-> into the provider's iio_info callbacks do.
-> 
-> Fixes: 0214b27fc949 ("iio: Add iio_read_channel_label to inkern API")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
->
+Split out of the 18-driver series at Jonathan's request, so the platform
+that needs it today is not held up by the generic handling of the mount
+matrix in the IIO core.
 
-Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
+Changes in v2:
+ - shorten the note about the firmware to the brief form Jonathan asked
+   for, and move the remark about the other drivers below the cut
+ - introduce the local device pointer in the first patch, and convert the
+   remaining uses in probe in a second patch
 
--- 
+Signed-off-by: He Xin <hexin@hexin.host>
+---
+He Xin (2):
+      iio: accel: stk8ba50: support mount matrix
+      iio: accel: stk8ba50: use a local device pointer
+
+ drivers/iio/accel/stk8ba50.c | 42 +++++++++++++++++++++++++++++++++---------
+ 1 file changed, 33 insertions(+), 9 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261207-stk8ba50-mm-4156e69daeca
+
 Best regards,
-Sirat
+-- 
+He Xin <hexin@hexin.host>
+
 
