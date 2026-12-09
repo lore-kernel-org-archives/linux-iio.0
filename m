@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841396;
-	b=GbX/VrCfLTfR9iNcKEg109QyNLSApQlQRAPMkUtXRBIDUoPdYpdTlWUPxZ74K9LWhLs3
-	 flJih9/WO5DZHnSLQnYTlTQQgduXtoJU2mfJoNiYieSuUAxYo4eUU5etCf9SwUYSDg3hv
-	 Dj+06UqyvuYz4S+4mGS6QHKHnbTOdwRkTEYUq+SGNJrNspy/dOSryO6WdVlebq64qdDk+
-	 X44KPKCNgxLdAcNIbBTX85BZCYUkBtsLEd81WefFAdWfXQPPH/r7Wk2rQCaRBxZKjB9uq
-	 HaRDJs8p39WULrjT3SFdtxY5yWxnyiGcZMdB65BKRSYpfaYyA6QC9W3KKjjvDzgDVuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841396;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
-	b=vZkFYiEKT+Imjk1SZj4ckWGbZwfB0Kdo/ekHW1CN7BKnAIcGzcIPhx1TxHCNKMKISkLx
-	 JTA2fTKM672ZZ3D3lOpM7PXezEaAXERgLRVt2lF7eEmgxtVpPI5AyxwLRmZg+1bDQLSnB
-	 w4SAQb8ZDRPt97Pzv/AmMUwEHhU/eRTGeybQ64BqGOVhkighuYgDYsTZPO3+F2M5QJgbp
-	 7+ptxDVp/59DAW6ka+Dj5HUPpzLry4pGz5mOk05ihE4lO6kVB3Skl2EIXB2fuq8GhosaS
-	 IVmq3NDb6iZBXUMO3gg6LtR2T0SQVSH3XUafCI0FqC+ELTXOnZ1R8CvgnHJIdYRuLSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796842538;
+	b=FUFdtYBZaYluInFOeyJA3bhkm5lpHaw/OmcW1vY6NIb7i06hbC6XgIrq3yeWsO/o1MsT
+	 YQZnjamCNBTbOqI0bo7GLnNGYTO3mWSMZmeBpESTQlod4l1ke2fNySn0mgp03lsrDeb6E
+	 tkZAQpDXgyB4S7NroVpU9wgv3YOPGla3X+xyo/cHp/9qUqPOXlgybGyBaHSVQayCXn/vd
+	 oS4ApF6lvSCr2P18XstjYMuWwO3kPhVcsMyACFUvqAUenzRBZHBKZpOhMafZnZvUlIQP4
+	 kOfHs+L/4uwB+DXZOB+5HhqnzCpAdjF85NhmAL8HhYxeG0RnMJ8zG+sKunobYBv0vww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842538;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=PaZ0GeOU0rd9xM7BvC+boKHSQCbL2d4gNJI6xPu8QSuL05GXrhXACPv0CRFjLCd4F46D
+	 Nqo3o61RYeUk8eyYergSOnTDXBwR13YQifjZgMAVUSczjkQPmFhpgdp/hYOhYIdr6ykWW
+	 jOvW7NqYUnL9rGy6vM5ny0+WVxCUlG34CqVgklL6QXY5uALvUPSUKXZ8SQVtlYSaKO9X4
+	 6eFGeBBq4p5w04Zw+er+93m75sFhK4Bpo2/knVRWV4IDTmcsih1z++e4NHNHvF8rQVlez
+	 Jk9pumns4B7t2w9ggUwaqkwHJFpeXmLt4PeNAl3ZqhIv75XOOo0Zr8IemK4rB46bycQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T41RX6ac;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2200D606A31A;
-	Wed,  9 Dec 2026 18:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CAE606A327;
+	Wed,  9 Dec 2026 18:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8821F00936;
-	Wed,  9 Dec 2026 18:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T41RX6ac
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796842538;
+	b=zZX/OGQQmfgIFiiIcUGW4dghbRLD2rXc0Nd6zdLSplKqaH2G/w+vD5tXkyv/8bJVxECX
+	 wlhTKnWBiBWtq2+7IU3CGyikpAusaiypg6WaZDClnnR8XWDzY0hjlgAhofm8QJx/NI0zP
+	 faSwRIiaaBDbKhE9boDkabpCEmWiAl2A/pdbflMbkbotZTZI8XGQQFMPDQoXmmDRJv62m
+	 apIlZCNO6HixDZmOICdlvYN0xThsxMLNTB1chwkgNunkbMzuqittc7Zpe/h6bK7Pp8Jg0
+	 WyE/mS0aBgyUBFtIB9DOlm53x7BzyqbFqF45qbsY1SFMUcJ9sMzBzfyT/EhZltAglog==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796842538;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=MIpeSIfplClmzy3uGoqGpJFs6CGmgprKoT3YPri7XeDDFDrCAmTqr8GppZ19rhNAQ7oO
+	 wJJ79iIid/tx8BQdTyG3Ld7uz9wP34fZbmo9so/ooVBnrNL61iWu7YhtmHW0FVka6Lt6Q
+	 zlJcAcL96gcwn8JJuT/TlWIHH89GG+nCe31UoGmxv1Q37JottJf1AVfiPwZyqPWHUBTrx
+	 HEIk2k9t66Nc41IxluAXa0HV5VDeiIOyV3L3sjRHo2Mjx03a9DckJYijc9grhwTlNVkzx
+	 T91phMENVqw5dRR06KDTZrjk7nKEQoy3skHA3FXaOE0xRHDFf7hqmls2zT9FYZM+lZg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 823F91F00A06;
+	Wed,  9 Dec 2026 18:55:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841395;
-	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P5icHI6vBa7aB76xFAn5eyFg4T3UCV8tPU8Z8HAzVMCDj3wRgPPM0VpOZ+lgMSVMu
-	 DSlrRtNgz/wYLMgzOSaDi++xq8t2LFPmy85Uej9aU0KNVsATMDcpcTtH89D6G/GQ2r
-	 CNesdU9x2xl3C2d0tfo7mJYg63gDBDWc42KwC3ry4jW0i5+SNgCHFCsdAwY2gGF+u/
-	 lxj0Y4uCM0+i900xJdDqq7jdrhHuW9PG6crHcIl2/IbnSSpyfY93BG8L5kXjjbAZ95
-	 W60VnzUzqVNIm/9Vc/t8MzrtSz1QapLNjm7h7Wy7QPpJvC1SPkZNp5BAhar+WW5Z7V
-	 1ipEX5xNw6DIg==
-Date: Wed, 9 Dec 2026 18:36:29 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Message-ID: <20261209-reunite-customary-0ee7bb9796ae@spud>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
- <20261208-sharpener-shorter-987c41b2b587@spud>
- <EaL-0bImRs6JRp2icNWyxg@sntech.de>
- <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
+	s=k20260515; t=1796842538;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=T41RX6acT8voOw81ufkG1mOHOFt7U2RmBXXVZ4XidOtwIlIMOKsg85E63mc/nIRy4
+	 eVTRt1S25Ry3jSGjHdFuUM57kR8u7cPNlNI5CkqBEZKVZRj/9O8FFA8sBey3LLitqY
+	 dOhINN6OJbhEX2TPLgP4wpMpSu7EoByHS4FjCUjax4tOeyo+DQGWzRk7M4vbeHaIFG
+	 1tjtVPbbFb3/aXl3YjVP/nPUmxg+WWJ0foTSj5WnCklKYRPcadQ69+NjqLZhGYHchP
+	 mV48dwMm99x3JgAtUKGJx3qws+wnBcq9ON3AHLGsAc7eyPANXG4mSCPqxUxXelg+NP
+	 6V81KQBJ/QL6A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 10BFB51B08;
+	Wed,  9 Dec 2026 18:55:37 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 19:52:41 +0100
+Subject: [PATCH v7 1/2] dt-bindings: iio: light: add ams OSRAM TCS3430
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,52 +82,123 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="i9C4jmq9RCVBsZ/M"
-Content-Disposition: inline
-In-Reply-To: <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-iio-tcs3430-v7-1-f38e5faac109@gmail.com>
+References: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
+In-Reply-To: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, linux-iio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842536; l=2459;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=q35jOuAaw6WlLoAipasQOy6RMDi0sHCIbOPMW3iKJuI=;
+ b=QorRO/u6SXGHgM+cbWzy3vDb085OBJk2uN8PlwGN/TWyoEmv677srgsQ3u6xLNv+SQVCjXlI7
+ js8OqV7QZAWCLuyWZ3k74U+GDDMEf8ES7ykjrXPyKuDRtckRoI1dgIC
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
---i9C4jmq9RCVBsZ/M
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-On Wed, Dec 09, 2026 at 10:35:20AM +0800, Damon Ding wrote:
-> > >=20
-> > > I assume the case where linux is the one turning on the regulator on =
-and
-> > > then wants it to stay on during suspend, so needs to pick !pwm or
-> > > similar?
-> >=20
-> > right ... didn't think enough about suspend - that parts of the clock-t=
-ree
-> > might get turned off - and only the individual clk inputs might be
-> > available then.
-> >=20
-> > So I guess the property in the binding is fine then?
+Add Devicetree binding schema for the ams OSRAM TCS3430 ambient light
+and CIE 1931 XYZ tristimulus color sensor.
 
-Yeah, it (or effectively it) sounds necessary.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ .../devicetree/bindings/iio/light/ams,tcs3430.yaml | 52 ++++++++++++++++++++++
+ MAINTAINERS                                        |  5 +++
+ 2 files changed, 57 insertions(+)
 
-> >=20
->=20
-> Exactly as Conor assumed: the PWM itself cannot know whether it has to
-> keep working in shallow (OSC/RC source alive) or deep (RC source alive)
-> suspend. This really has to be decided at board hardware design time.
->=20
-> Best regards,
-> Damon
->=20
->=20
+diff --git a/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+new file mode 100644
+index 000000000000..085a70e5557b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/light/ams,tcs3430.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ams OSRAM TCS3430 XYZ Tristimulus Color and Ambient Light Sensor
++
++maintainers:
++  - Robert Ijtsma <robertijtsma@gmail.com>
++
++description: |
++  The ams OSRAM TCS3430 is an I2C ambient light and CIE 1931 XYZ tristimulus
++  color sensor with photopic Y, Z, X, and IR channels.
++
++  Datasheet: https://look.ams-osram.com/m/43d518b4cd81e3f2/original/TCS3430-DS000539.pdf
++
++properties:
++  compatible:
++    const: ams,tcs3430
++
++  reg:
++    maxItems: 1
++
++  vdd-supply: true
++
++  interrupts:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        light-sensor@39 {
++            compatible = "ams,tcs3430";
++            reg = <0x39>;
++            vdd-supply = <&vdd_reg>;
++            interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..ea8ebd8ccd84 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1489,6 +1489,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/light/ams,as73211.yaml
+ F:	drivers/iio/light/as73211.c
+ 
++AMS TCS3430 DRIVER
++M:	Robert Ijtsma <robertijtsma@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
++
+ AMT (Automatic Multicast Tunneling)
+ M:	Taehee Yoo <ap420073@gmail.com>
+ L:	netdev@vger.kernel.org
 
---i9C4jmq9RCVBsZ/M
-Content-Type: application/pgp-signature; name=signature.asc
+-- 
+2.56.1
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmfrQAKCRB4tDGHoIJi
-0iHFAP9MCPz5YF/YuJAuCRBi9LUxfKFdIBYClr1rHdsXUeUQZwEAhCZDKDEiCEFB
-SzWLf+IkKx2XKdhXEszBAQVh6P58+gA=
-=MWt+
------END PGP SIGNATURE-----
-
---i9C4jmq9RCVBsZ/M--
