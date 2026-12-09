@@ -1,88 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787933;
-	b=X5rznSroVCHGe39gIS/6ih0V3T4WpVqi1xmZEBur03W/L/denhSsYQXL0vCi6Fp7XQX1
-	 uivWGiUjHjJEbEIJKWbhAeUrA44hh8ExhT5hW/yB3garYtmWSSIxqjC00mRP3tL+vlDpK
-	 rcp9zPOAbXQXS3Jjq/n3wwj2G2IItIZNRpUdaUcAC60o4d7nF38FQB+LEI8ld3lX6f5+Q
-	 XqkVKnNFidfk60SdEHZZJkUq39BMkxlghSW70zgHeY9bTa0SG8/tifSFPBu8geGCDR2p2
-	 urSbBDzyobn7o588b2JXizZXKVGaAtvOKW+TXyWu+D4BChOcaSCKhqHlO5GzcwU24aw==
+	t=1796797763;
+	b=ryL1ATah3kFGjP5wIdX2tzAjxAKT3lKpdt1wFKWeXl7fwYkBBNDAZx6JNul/WK8pd3v3
+	 /tE6NYA6O4kbs4ZM/L/z4oeCIajmF/jl1SWqvhEp4RYiGOh8jv/rQYuhhf1xsxOIfF7kM
+	 cu2RcFgeICVWGZsd4/ndrroFZgyUmAjskJ6VHbRcts+Ypd3g+YqtsOhLAfEEzBoLfTubv
+	 4hT5sDlrVcQEIACzrNpKrtAiTgBNAQErzYG06rBwqD2mZd49y+ik48tdU6NWeqIfwp+Q5
+	 Uuz5L54dzAF9lN/doeYL4Mn5MKQuu4kdhaLxj/ZMNqPrdZwyXd4TDQERxmKs5lFTxvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787933;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=qLWDn+u+/83fGOZp1R7tBwKHhzn/Q8UU2oxLRwArvOg=;
-	b=4RVAgbaRoCpg8Hwza6vBONUsJtmWA6+HdCDbkpk72DyTJ2xpbEDmEpLCkXeJHr/7K7Qn
-	 hzWnJAtAPVm0Pt5/+g2vcia37HsxDdsELTkCyDprJCtXnUZujw6gfyavnAH6hS2MGeK2p
-	 ZHP8GPAhYvj5xoNf0oiVx7uNW1mSr+vUGCmmNfx8t63k9kvfESGOBp3+3woaGErhad2SK
-	 ZMpvq8pEXvDAsdnOGnbWQ6HsaeffNRHehs4H84Hew9iCcX8aTavcL5yQ/Yqqhwvp+6ewp
-	 DM7ij7RmIG3D1CNnsrJzCRGw9VZkvhu4VgGkzjG2MXbw4eNOX1svxdstLXGC6htWstA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797763;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=g8BC/1pIjT78GL/iAVk+KjP2LdlG5swWvr/VaVAT7AY=;
+	b=myN2D4xR2JYqlSeXDWKu/Q4AiHAjpgzWcubhekiTqrMDwvsSfXcaI6wLBX40qdihI+hl
+	 iqSaV0TOyco/WMAvuSc0Zki8nCPkUyDjObX/SjZ5leFysGI/DTjDehvPP27gQVMQ1cXCB
+	 Xz9T8P29OkNZoATHB94RFhs4V9kyEw50VYaxBogTrbVEe2sEJJ+lWa3JDt/bttBg03hsz
+	 SPUt7L6moWVYAhgQ9hMMQ1t3sZVf15W52lxSpBUV66HWUnp9dtvG6aHrQ7+Ia6DAhPW9v
+	 Am8lW/Nq4qJe4/jT6WcjETqWrN4NE781/H96SCej1b4tVn/X0C2ZZoVKxPmlq+Ty+Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8znn79U;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=95.215.58.8
+Received: from mta1.migadu.com (out-8.mta1.migadu.com [95.215.58.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7237F606A330
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 03:45:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7237F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8znn79U
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso143966a12.2
-        for <linux-iio@vger.kernel.org>; Tue, 08 Dec 2026 19:45:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796787933; x=1797392733; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qLWDn+u+/83fGOZp1R7tBwKHhzn/Q8UU2oxLRwArvOg=;
-        b=b8znn79UbRpCq5Ub/nN6X3akkLsyc6QXCqD8AQXyitO+3SYOVLRWv6ESqBSjLCcmFS
-         QfnTZcT6k6uBmocBRlgtf452/xI6+jSxWPnZvBdYl753FYTWPBVypwKzTilyCg13WfFt
-         PKxmCLW7bqWaeusMkK5RIHRi/d/tCm+uXlFKqcd2mJ6j0RThXoIh6nUkuBCECHDkShfJ
-         pWW+59lv/ycf9DW11frV+825/X5GJIz+dpyXjGi6wYAAa/+Ut4gMlrq58Bf7KSJo7I34
-         npZUnInU9AjfMqinTsOolAu3+Qt34fgX1D0EqQncRoFATiYoHtvnfCZTGsUrYgVWTqR/
-         ZK+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787933; x=1797392733;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qLWDn+u+/83fGOZp1R7tBwKHhzn/Q8UU2oxLRwArvOg=;
-        b=suYV6ut9o1udIK9E/t66SDhIb/+ofPTWp9asg9rr/xsvzbH7fqd0tbEEfZ1Kp0egiA
-         gZjYLqSusIa35BcsOk+ETbcbYOUskiIqb/Er45XN77q1JFajEkBE1U1Vb3qEjEKp3f6Y
-         3W3u8SNhBRtARz9XtH5DlguCl36Aea8klKA55r83aZNQYzy0/1jQPfOvJcw4abG2BZ+8
-         CSnWCWwykJNweaRRBjcIPwg8fHWa5OaIchFCZXluF7C5KPQkBRl7g7VQqHA3Pl6dB++b
-         67fr8pIfavxpgPIfDgCmb6KP7q0E31eybhKInSWWBs8IorZAhYzWDP7FDelD+9ZjMujV
-         QUyg==
-X-Gm-Message-State: AB4q+uHjm2bpGqUGgSr+bbmr+gmMz7uoWuYr6qOL27wQTyJup/VP70e7
-	Wh2tyM1dDoXg2ZXDPfJ8xJP02evBOatOqHSUaiXfAMoMoht51U1k+yguflVRnqGU
-X-Gm-Gg: AZFdTZfQJq5Sfq7DcVixWUsIAw4OPbMlqoOJhLZMq+sfIKI9Z7m2pFsXqdvbJo5+0mY
-	/3jTRiqVqLEatBqbEBo6SpZtL6bU90Lxe4eYwIeKuwNuUrWCApFWhZVaQNDBwKuHgraNiUmVOo1
-	nWM21CU2v9EgfQr5cwpDYsnZgjLTw7xEXB17nh7R2xVdMcrXV48vANN2L9gAiBY10baFCZz4eju
-	mjxsr7CPciJMvN1VPRWJwJaPHlNO7rfAaWdkAI+I7mw/uso5ofbUlog4YAeDuKC0kO0xyXfgtri
-	Kyn+9bSQgdVPuqJjCwl2Wc9xTIlXnxT6v1p03rfsQcY0t+C/Sqn/NanTIOCF5K2YHrNJiYnOUYX
-	qIzssaMeBiybtrjyr/avxVejoAu09zKKCKz++y8A30CbHcniQIATzhyxK26aJ8JAyR6w8UYP8k+
-	EcQyG5GwCmRYh5OB0qkJjylgAkgFhQo3O73I9H2OlinlsV1pF6MlJgJ4lCvK/uMl/E5zEVskx7e
-	aBbPZfYVw6FeUr5V9nBRKIPjicgtqYE5bTXWMQByZ8k/RRtQ8Hk9K0pyntV878E6lL/1VNDKLtk
-	6XQRbNWsRkF13wfmAMEJRDGmFU1LT89bSI361mtWLAnF1T70/TsMcANhOSmWxvCOJ+P4KrOgv69
-	KlTMab3yn7o3Lf1o+HHnOF/aYPa0L8us=
-X-Received: by 2002:a17:90b:4b8e:b0:3b5:35eb:5e86 with SMTP id 98e67ed59e1d1-3b86f4f63bamr1913494a91.59.1796787932655;
-        Tue, 08 Dec 2026 19:45:32 -0800 (PST)
-Received: from cfarm136.osuosl.org (cfarm136.osuosl.org. [2605:bc80:3010:104:21e:67ff:fefd:7034])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0db16sm45211a91.5.2026.12.08.19.45.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:45:32 -0800 (PST)
-From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Wed, 09 Dec 2026 03:45:30 +0000
-Subject: [PATCH 3/3] iio: potentiometer: max5481: Use
- devm_add_action_or_reset() and drop unused header
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84704606A32F
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 06:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84704606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VKk4SBo7Mhgv5g//SZKpt6FcBpbKT6XJrJmook00p8A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796797754; v=1; x=1797402554;
+ b=DVAfo+hUMed7Ph4X/uAEvZ5cLhLRhdgMnvLa2F6MbbprzTGcL5pjii1zjy5YXNNsiPMUgLEN
+ VcbGuYt8WhOJBmX2+15l2Z8n145RrpuIQF3puon9ejPtoFDo76N2AVGd7xQvWk6jSqDGbA544a9
+ 3Al71A7xHf+kI+AbT60tSNIY=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id b490c10ddef43029;
+	Wed, 09 Dec 2026 06:29:14 +0000
+X-Mizu-Trace-ID: b490c10ddef43029
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 08:29:07 +0200
+From: Matti Vaittinen <matti.vaittinen@linux.dev>
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Rodrigo Alencar <rodrigo.alencar@analog.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Kim Seer Paller <kimseer.paller@analog.com>,
+	Ariana Lazar <ariana.lazar@microchip.com>,
+	Janani Sunil <janani.sunil@analog.com>,
+	Angelo Dureghello <adureghello@baylibre.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/5] Support ROHM BD7971x family of DACs
+Message-ID: <cover.1796797097.git.mazziesaccount@gmail.com>
+Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -92,50 +75,96 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-max5481-cleanups-v1-3-c9a76d882c65@gmail.com>
-References: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
-In-Reply-To: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, 
- =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-X-Mailer: b4 0.16.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yGne2bw8qs0LJkJQ"
+Content-Disposition: inline
 
-Use devm_add_action_or_reset() so max5481_wiper_save() is properly
-invoked if registering the cleanup action fails, and drop the unused
-<linux/iio/sysfs.h> include.
+--yGne2bw8qs0LJkJQ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
----
- drivers/iio/potentiometer/max5481.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Support ROHM BD7971x family of DACs (and fix existing binding doc)
 
-diff --git a/drivers/iio/potentiometer/max5481.c b/drivers/iio/potentiometer/max5481.c
-index 33d17d355..8a0b4326c 100644
---- a/drivers/iio/potentiometer/max5481.c
-+++ b/drivers/iio/potentiometer/max5481.c
-@@ -8,7 +8,6 @@
-  */
- 
- #include <linux/iio/iio.h>
--#include <linux/iio/sysfs.h>
- #include <linux/cleanup.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -170,7 +169,7 @@ static int max5481_probe(struct spi_device *spi)
- 	if (ret < 0)
- 		return ret;
- 
--	ret = devm_add_action(&spi->dev, max5481_wiper_save, data);
-+	ret = devm_add_action_or_reset(&spi->dev, max5481_wiper_save, data);
- 	if (ret < 0)
- 		return ret;
- 
+The ROHM BD7971[0-3] are 10-bit DACs which have similar SPI command
+logic, channel numbering, and VCC / VFS pin logic with the 8-bit ROHM
+BD7970[0-3] family DACs.
 
--- 
-2.53.0
+Both families use 16-bit SPI transactions where the channel which DAC
+word is being set, can be specified by the SPI command. The SPI command
+resides in the first half of the transaction, and DAC word to be set
+follows. The position of the SPI command and the DAC word differ, (as
+does the length of the DAC word).
 
+While adding the support for the new family of DACs, I noticed I had
+misread the existing BD7970x family of DACs data-sheet. As a result, the
+information about VFS pin usage on BD79702 and BD79703 is incorrect.
+First patch in the series is a fix to the binding documentation.
+
+During review for v2, Sashiko pointed out that the dt-binding for the
+BD797x0 and BD797x1 allow specifying a vfs-supply, even though the
+VFS-pin does not exist on these ICs. The patch 2 tightens the binding
+and disallows vfs-supply for ICs with no VFS-pin.
+
+Rest of the patches add support to the BD7971x family of the DACs to the
+existing BD7970x driver. The series is based on the v7.4-rc1 + driver
+VFS fix, which is identical to the one in the IIO tree's 'fixes-togreg'
+-branch:
+7b9c4d1c895f ("iio: dac: rohm-bd79703: Fix full-scale voltages")
+
+The driver-fix patch shouldn't be needed for the binding part as I
+forgot to fix the bindings at the same time, hence missing it from the
+base shouldn't conflict (what comes to the code).
+
+I can do rebasing / split the series as (if) needed.
+
+Revision history:
+ v2 =3D> v3:
+   dt-bindings:
+   - Add new patch to disallow vfs-supply on devices which do not have
+     VFS-pin. (Pointed out by sashiko).
+   driver:
+   - Reword Kconfig title line.
+
+ v1 =3D> v2:
+   dt-bindings:
+   - Improve commit message to explain why there is no fallback
+     compatibles.
+   driver:
+   - Improve comments as suggested by Andy and Jonathan
+   - Fix the subject line for patch 4 (add missing prefixes)
+
+Matti Vaittinen (5):
+  dt-bindings: iio: bd79703: Fix VFS explanation
+  dt-bindings: iio: rohm-bd79703: Validate vfs-supply
+  dt-bindings: iio: dac: Add ROHM BD7971x
+  iio: dac: rohm-bd79703: Avoid copying chip-data
+  iio: dac: bd79703: Support ROHM BD7971x DACs
+
+ .../bindings/iio/dac/rohm,bd79703.yaml        |  37 ++++--
+ drivers/iio/dac/Kconfig                       |  12 +-
+ drivers/iio/dac/rohm-bd79703.c                | 120 ++++++++++++++++--
+ 3 files changed, 142 insertions(+), 27 deletions(-)
+
+
+base-commit: 0723d51fa973f0204e1c436c08a784b7b1cca795
+--=20
+2.56.1
+
+
+--yGne2bw8qs0LJkJQ
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsY9S8ACgkQeFA3/03a
+ocUB3wf9FDBsBhFtjtb4zeV9JGkhbWDpGqSno8+JMbdVqUtmh8+EYa0EITe/V8hT
+x+THg4e50OPNAPZ2D3T4BDy7Dccb+uAIDzkEYCXqyRD54cHE/dnAjs7zcfmRTosO
+e/KRN/MEYvirExMG/yOLEl2irB9tAB4eiJGOjkXZ1ki4qD4BPt9ULlmixunc+V0c
+h/I8WYusgjf7sMWMs1Tewv6kqzpUQC56HPpx0KiFEJewDvb8LsIikjHdP73mWP6W
+UJWXl1SKX4e3+vGhVKHtaUvbNJkQzTZewgJhcvI3FZebRVN0OVexngrdEEUWX9FR
+bYhfSUoga46V6a5FQCfzcZ/soPgilw==
+=Mf3r
+-----END PGP SIGNATURE-----
+
+--yGne2bw8qs0LJkJQ--
