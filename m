@@ -1,68 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840518;
-	b=NYcwet8gpbH1kmss1/J71AYlMJVwD/UfJYA8I68Bri3Y6ZTbRd7EYa5EP3qEVn1yRIbR
-	 LDByuBQpVxp9QxZOu06t9d3DIYoqYh+y0+XpHtMPBKnW8s3kzQJs81oCOU4kBNUusT0uC
-	 QvahHGiNDCY8x35qZrc4Huij6Vjxtkn2UJ4cUKjmBsHFqvsLVIaN8Tm1k6tg27Bs+922H
-	 i6rl7bbgbnkWTJN0QO1lwp7CrWHjaaMpIQ7gG8zPaiEJflMJwJQwI4cehcndnT6kPLImr
-	 QOkQAG5Mhm85uEaQc+TQT0ugC6cJwLWRZp98XTDCh3ugDYcS4jyRjxEpssEIbyiXe3g==
+	t=1796841396;
+	b=GbX/VrCfLTfR9iNcKEg109QyNLSApQlQRAPMkUtXRBIDUoPdYpdTlWUPxZ74K9LWhLs3
+	 flJih9/WO5DZHnSLQnYTlTQQgduXtoJU2mfJoNiYieSuUAxYo4eUU5etCf9SwUYSDg3hv
+	 Dj+06UqyvuYz4S+4mGS6QHKHnbTOdwRkTEYUq+SGNJrNspy/dOSryO6WdVlebq64qdDk+
+	 X44KPKCNgxLdAcNIbBTX85BZCYUkBtsLEd81WefFAdWfXQPPH/r7Wk2rQCaRBxZKjB9uq
+	 HaRDJs8p39WULrjT3SFdtxY5yWxnyiGcZMdB65BKRSYpfaYyA6QC9W3KKjjvDzgDVuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841396;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wx+JcaA6CdWWyTXbnWpeQn0unA9kKQHV4W59RCZ5lXw=;
-	b=rEAj6qIZ7CTwrfUa3jZGLF4vul/87gfl9DDZ0q5EB/ZLIJYPZGpPUILzPK5B8y3rJofE
-	 JDRFzoUah2MZ+2mgEwKMp7iyf4GyBD541QT96UO6uYSioWBHd4RKQXrDnSrbL2psQwRFe
-	 vhc/WnZATdi3tXSBYjNpk4rxMW01qSK+CBcXP0ALIad5iFw/u9gGuI4Ohtm7gbXy7wQM9
-	 24r8UZZtMcge1ag/LVaPkMEljUw4yRe6JrZPSVxWGYKxZbt+K3v+gn6Sd3wcVqn92ib8e
-	 EjJ1nPg/ca6ixlWiIJ9x5s7P6TGV1fo8qSEfpS1p+/PopzeHMprQbJP48QAYKo++x0g==
+	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
+	b=vZkFYiEKT+Imjk1SZj4ckWGbZwfB0Kdo/ekHW1CN7BKnAIcGzcIPhx1TxHCNKMKISkLx
+	 JTA2fTKM672ZZ3D3lOpM7PXezEaAXERgLRVt2lF7eEmgxtVpPI5AyxwLRmZg+1bDQLSnB
+	 w4SAQb8ZDRPt97Pzv/AmMUwEHhU/eRTGeybQ64BqGOVhkighuYgDYsTZPO3+F2M5QJgbp
+	 7+ptxDVp/59DAW6ka+Dj5HUPpzLry4pGz5mOk05ihE4lO6kVB3Skl2EIXB2fuq8GhosaS
+	 IVmq3NDb6iZBXUMO3gg6LtR2T0SQVSH3XUafCI0FqC+ELTXOnZ1R8CvgnHJIdYRuLSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/92+SvD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C7A606A31A;
-	Wed,  9 Dec 2026 18:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2200D606A31A;
+	Wed,  9 Dec 2026 18:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/92+SvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469361F0092B;
-	Wed,  9 Dec 2026 18:21:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8821F00936;
+	Wed,  9 Dec 2026 18:36:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840517;
-	bh=Wx+JcaA6CdWWyTXbnWpeQn0unA9kKQHV4W59RCZ5lXw=;
+	s=k20260515; t=1796841395;
+	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V/92+SvDXozttcmdI8fL0X4q9rN1KsEWxr6xNkv5ozuzTXSRXJT5ItBvk+aiFYkY0
-	 JDvlp2P0TyGlkDrMAfwc36d2ty+ETIhQqBcb75pd+KzuiLXjEPlbelgL24eSOT3lqm
-	 FtHJaZ62LntEgfqCYaOylhACmdjMLww23q6e4NYN/trKlOUGy8jdogGQy2VOZTHcMc
-	 fzKPbcXFnUlBwpPWKVIXklSPSanmv+CANZY2vGYCVEny5EkfMiFedJEiolgPTwG+Vb
-	 1WRjtUcmEdZn83Z8aHsx0dcpZ9gVyr6GR8LUKlRPX18xZtimq96S8aE3y6LTceNT60
-	 RGxlKXaz5Mk8g==
-Date: Wed, 9 Dec 2026 18:21:52 +0000
+	b=P5icHI6vBa7aB76xFAn5eyFg4T3UCV8tPU8Z8HAzVMCDj3wRgPPM0VpOZ+lgMSVMu
+	 DSlrRtNgz/wYLMgzOSaDi++xq8t2LFPmy85Uej9aU0KNVsATMDcpcTtH89D6G/GQ2r
+	 CNesdU9x2xl3C2d0tfo7mJYg63gDBDWc42KwC3ry4jW0i5+SNgCHFCsdAwY2gGF+u/
+	 lxj0Y4uCM0+i900xJdDqq7jdrhHuW9PG6crHcIl2/IbnSSpyfY93BG8L5kXjjbAZ95
+	 W60VnzUzqVNIm/9Vc/t8MzrtSz1QapLNjm7h7Wy7QPpJvC1SPkZNp5BAhar+WW5Z7V
+	 1ipEX5xNw6DIg==
+Date: Wed, 9 Dec 2026 18:36:29 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Angelo Dureghello <adureghello@baylibre.com>,
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
 	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/5] dt-bindings: iio: rohm-bd79703: Validate
- vfs-supply
-Message-ID: <20261209-untaxed-stamp-e5f4068965fe@spud>
-References: <cover.1796797097.git.mazziesaccount@gmail.com>
- <463f8c85d52bd6e39f725a35325886672490be58.1796797097.git.mazziesaccount@gmail.com>
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+Message-ID: <20261209-reunite-customary-0ee7bb9796ae@spud>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
+ <20261208-sharpener-shorter-987c41b2b587@spud>
+ <EaL-0bImRs6JRp2icNWyxg@sntech.de>
+ <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -73,26 +79,51 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4Rrx7xcEi3SaOHvo"
+	protocol="application/pgp-signature"; boundary="i9C4jmq9RCVBsZ/M"
 Content-Disposition: inline
-In-Reply-To: <463f8c85d52bd6e39f725a35325886672490be58.1796797097.git.mazziesaccount@gmail.com>
+In-Reply-To: <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
 
---4Rrx7xcEi3SaOHvo
+--i9C4jmq9RCVBsZ/M
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Wed, Dec 09, 2026 at 10:35:20AM +0800, Damon Ding wrote:
+> > >=20
+> > > I assume the case where linux is the one turning on the regulator on =
+and
+> > > then wants it to stay on during suspend, so needs to pick !pwm or
+> > > similar?
+> >=20
+> > right ... didn't think enough about suspend - that parts of the clock-t=
+ree
+> > might get turned off - and only the individual clk inputs might be
+> > available then.
+> >=20
+> > So I guess the property in the binding is fine then?
 
---4Rrx7xcEi3SaOHvo
+Yeah, it (or effectively it) sounds necessary.
+
+> >=20
+>=20
+> Exactly as Conor assumed: the PWM itself cannot know whether it has to
+> keep working in shallow (OSC/RC source alive) or deep (RC source alive)
+> suspend. This really has to be decided at board hardware design time.
+>=20
+> Best regards,
+> Damon
+>=20
+>=20
+
+--i9C4jmq9RCVBsZ/M
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmcQAAKCRB4tDGHoIJi
-0juYAQCMRU3xoTbruMqQWYtRm3CkqDXtw/xfajTRr80WBI9DFQD+IZInTQmCAy+Z
-eZ7p1X3LB6JcJOUIYPWAYbdGakBN2QI=
-=A5xD
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmfrQAKCRB4tDGHoIJi
+0iHFAP9MCPz5YF/YuJAuCRBi9LUxfKFdIBYClr1rHdsXUeUQZwEAhCZDKDEiCEFB
+SzWLf+IkKx2XKdhXEszBAQVh6P58+gA=
+=MWt+
 -----END PGP SIGNATURE-----
 
---4Rrx7xcEi3SaOHvo--
+--i9C4jmq9RCVBsZ/M--
