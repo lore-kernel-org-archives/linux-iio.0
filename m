@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.75.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.127.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842595;
-	b=UKyf56NIL2hHfgnoQxawpWpVP6mVFzE613FOKSc6ovWoLGviPK63SoZxX0Yol/C9g2M9
-	 bhmOFikxAiRUa0mCbtQRjyrAUIiTSpE3NlIjjiLLrbl0wmg7Nn2IKe7klEiQYt8OPNf7Q
-	 hSBshB+XUn2U6I2TEG3VRyrzCqFSFnhtTH+d07JLO0D5qldhpey0UNmVq62aSoePjdTkZ
-	 vkn71w6Ds2999wwzSfbtpfwqqY3LJYkW4Wf2Lbk+ncRlJUQaQonUdxcKHFI9G+2gx0htc
-	 xE5ocel1Cv9UVMWVTumgMOemmopNKpIsxryU381a5YKuaQ/3Tt0dYmSCLm6hPdwNoQw==
+	t=1796842596;
+	b=vTYq6zeJsSdASQYCQ3NmPbQCb+pVhtfXzstBtgKlBt42MJAmjHPklmENxkI6TOgaR9Ue
+	 DeHc7k5IdbtjP3nuvsMkMqqVNWQTc01nRqOtdP8NZ4h5DDdAaDzNASLFDXPtd1VkbQ2H/
+	 squVyAcf6MT4gDz4tpSjUC2Gf41ORQaZ7Dpl1kFhfWvQqS+trTFmBq/fC4FFeBCy9AQxb
+	 jXBudKSHHxmK0RixkIk5F7GdFoEvPxcs+fNuyeRXq7N+x7n2uoQ586DSpT5+movNuE6nv
+	 pk/N3S/m3HK1bZhCs1LzQxy0GN6mSdUbUe4uKoEMWMkFlv+nE46ypaSUYM/cYwhvtZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842596;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=w1cgGmsKgsFgXjnVklCilLEJy0QZDCQSqgmfpoUBKq8=;
-	b=fgLBUh6y8l8IvhsLWHEeb/KjSToOxgbI6TOo1/VwiGWKtn3H46vhUuWeEzHdoC8YFNqf
-	 +pb4RHcLVsil1puew0/TC+ZTyxui0ryqcG0I0rElsBXVHouSYUJ4wTya7S4q5SzpS0523
-	 kM9R5T6TzHt7h4hrFGXgCvfUCAct53BB98e3hTD0xDlMMagVCRv6yHA90Aqo8l7lYdLcx
-	 aoVF9JRM6sFTGRp9WwS/T9oQIbIfNpCAOZWRRxZtvGEZwCY6QCAArKVZ3EHKX9AW1SDEl
-	 V3qhp5lpb6c8XNWc+33e1Wt0e/UjFoNQLmVIF6wRaeXu2Yp0b8TV87q3sm3NNhUDjeA==
+	bh=U0vzlFKoXz4a3TiOF8b33riBSg0Yt56b4WJv1n/qlqs=;
+	b=eqoEtc4HA1tMuWnhiQAx2MsOJcvx3uOpqnfRgJEg7t4yF7ul45XGz+SyM00Mk9xm/0yW
+	 ZbNOEhMX2oI7PR6bO9wThpe8QGEBaqUfJrgWezBP5XAp43owLqtK8SxVHteA1GBitGENq
+	 vxsV67sgqZin4z+Jj3yAUma6ttErBfcwGKtPKzIvPEejSuxWnWjjs0hwbX5jAZ/ZoTrsM
+	 S3exU9WI+kSGSykK5AVnC2GYvzyN4J2mLjPh8HTwLQtrTk3YKrHAoWF9l8YfgGXtGo4OL
+	 hrC/jx24KYVNWlzY2dCsapH+6vjHwKFH5SiBllvqR6nNczL1ZOH1Cua8cB/ByWFim9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.75.36
-Received: from 2.mo561.mail-out.ovh.net (2.mo561.mail-out.ovh.net [46.105.75.36])
+	arc=none smtp.remote-ip=178.32.127.22
+Received: from 1.mo550.mail-out.ovh.net (1.mo550.mail-out.ovh.net [178.32.127.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DC3606A32D
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 18:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DC3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A31606A33A
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 18:56:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A31606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director1.ghost.mail-out.ovh.net (unknown [10.110.0.231])
-	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4jl4n64vllz5xwC
-	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 18:56:26 +0000 (UTC)
+Received: from director1.ghost.mail-out.ovh.net (unknown [10.109.231.204])
+	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jl4n75CvSz5y1x
+	for <linux-iio@vger.kernel.org>; Wed,  9 Dec 2026 18:56:27 +0000 (UTC)
 Received: from ghost-submission-7ccd8bbbb6-gnqgp (unknown [10.109.231.55])
-	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 51EFFC1299;
-	Wed,  9 Dec 2026 18:56:26 +0000 (UTC)
+	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 56549C1299;
+	Wed,  9 Dec 2026 18:56:27 +0000 (UTC)
 Received: from axos-project.com ([37.59.142.114])
 	by ghost-submission-7ccd8bbbb6-gnqgp with ESMTPSA
-	id S6ofG1mkGWurRi0A/cY0UA:T2
-	(envelope-from <ardox@axos-project.com>); Wed, 09 Dec 2026 18:56:26 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-114S00852982dd5-7893-4d31-af2b-906d6dc74de1,
+	id S6ofG1mkGWurRi0A/cY0UA:T4
+	(envelope-from <ardox@axos-project.com>); Wed, 09 Dec 2026 18:56:27 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-114S00812d7ac3b-7370-4575-ae91-32d9df0cbdd3,
                     6BD4AAD100884CACF8FCF518D06D915DCB440ED9) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:88.188.1.141
 From: LeVraiArdox <ardox@axos-project.com>
@@ -53,9 +53,9 @@ Cc: linux-input@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	LeVraiArdox <ardox@axos-project.com>
-Subject: [PATCH 1/5] HID: hid-sensor-hub: Fix pending buffer race and unaligned access
-Date: Wed,  9 Dec 2026 19:56:30 +0100
-Message-ID: <20261209185634.144123-2-ardox@axos-project.com>
+Subject: [PATCH 3/5] HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD sensor
+Date: Wed,  9 Dec 2026 19:56:32 +0100
+Message-ID: <20261209185634.144123-4-ardox@axos-project.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209185634.144123-1-ardox@axos-project.com>
 References: <20261209185634.144123-1-ardox@axos-project.com>
@@ -69,119 +69,97 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 11842778170747185898
+x-ovh-tracer-id: 11843059645670484714
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTE01vCqNFHEgo7w8ObjNY5azPBusxCgw94PyO+b+7HFayGWS0Tp89+Q6YUPuOscDJwZklMHvkF+ynKQcb21lgGOlwJmH+lSnPaTWZ9EkTOQHbKS+a43KULIhXiXm8o1su1HjJbnKHwqEpb/cdXE6CI6PT/wakcb67uu9WF4wEYtDIepknnIVuWarnan26PDptSFlM0ImqrSms5cPNN2FZCfmPrTJNYwthxanxCt3IooVfuwwq2rM6hFmlLCIQFspXoO8nJs84Zjfn3J60xvCW4yLC7v1/31VaMEkLG3YG+b2GBNC8kF2Rm5edKRnNYtHMHJxImQS0NnhZ7Z+GFuYfcOUC48VKggXfDHlUbV8oGdXqwgU6YQY2qynbQREusiLJecHNQnalPGrPIVA17dsKshp1jtER0Pkq1J3SpQ2xz3Vv1rsBepDuLQDjxtcAnsJc5+zI95G/eP+kTQgOxyXDi3/T/WRkZ/O2HFVVdSjwAxD51FNUyPAYys2IZXfQBrGiFCg2A5x229F70wPq7vUTYd6UpkYS/L8rQ7AHNRe1FWJUlP9pETXqhPghl/5VDSxboT9OCz67vP+1fuS+HTs2yVt7yPjZTrh7D5hrLE/fA2jB9963N+h/b74GESLTpvljMvIL9/0OLaf7hKsVh4RIRRwKUEhdj89/LYGpd6eIcUEw
-DKIM-Signature: a=rsa-sha256; bh=w1cgGmsKgsFgXjnVklCilLEJy0QZDCQSqgmfpoUBKq8=;
+X-VR-SPAMCAUSE: dmFkZTEpj/BQ+xfVL2pyYF/JAd+FSaV8CnlXmIZ4Udr6iz2M6kDgrN45Ods4tfzccdIvaWtdFbO+Rzt9KVTjr+5bdiUFBSzU9yH1i6JBZSRQaZpQ9xeXD7EiSsR+fn6Pldz4LPnq/K7CvBhLo7cES1Db0u8L7otFEY7RidSRo24ixxa7FyO0lVaLRJ0ZXOLrxURVoKLmdNFN2/2QbxfzK0OF895HzPpYKy/3M88xHvKE+hLw84Fnvn8S1kX/POKS2UW0t8vfbFWCc3v7HFgucVDHaKj9njdvDTA1soLJImztLxVJA9aq99Z1ZnfAV29/e8hASNObUbIZRtIzLyZoEVLkgFQLSN+V+FnYMFh0clJ1uqYJOhwdEQjeftRqRIP/gX6bMNFXZecdOWTsPt/yX9Y79Y+YbmVkORncH1GSSL1VPTmLa9eV+kGW8lFTniJE7qCC8Htu4TWGstVyn5P8egamD2IUrt07w+mbKCV8JGrMmw45t4RFtK0JOvqvfBvKRqNVLT//wgduZ95J+/M0QbiqIszvX2iRm6MiGP0sshbPBhTKLnuUbbjENGKDjh4P3Et9dyj1AGIjXQzluj8XWJn5UU34+r1vYa9BD1p3vO1HZFOaeOyuIuZ8Q47LTNdaDS5Wczo5aWPaheHA8dTdDMIeQ2TyeU6c2ASRFaVEjpnkqQitFQ
+DKIM-Signature: a=rsa-sha256; bh=U0vzlFKoXz4a3TiOF8b33riBSg0Yt56b4WJv1n/qlqs=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1796842586; v=1;
- b=QV9lqUOrGt3Ft0cdATmkZ6VAfRZ2nTkgxy5hznhhRzzLkJsM+6QSSMLCOcDjEug8HAfAStcn
- awbCd31LK/qq9rgxUhvyEkQGRd7OqOUHP5w6wqvd/4f9cbuS+6AB9nLWY2KlhOvrLdgseXORSkO
- 5PUXn2Lu1gXmAHZFH33yYEOr/RNRlVk61LCtnvyKPxVeWPaY5nV7ytVmxN86TNXmUqXGEqDr0FX
- lyglwC9jSCiMI3GTB0Yxztf7xUOF/gjLcy+nhorwC825SpLLTW+4xihmaLcT8I//zO8eIDQPChl
- izK59lkwzLadZIl6VxZyXUFoOUZQofNIZn6WjLGRlk9Tw==
+ t=1796842587; v=1;
+ b=q1uTwmHF/ErABhOiKEemFwx/FGfL845gTQDUaRS6HD9JWni9D3Jd5nnESTDx8iM7ABjihzwX
+ mNFEwi8+RXPNuIrpNexhA7t8RkXUqdqGIsqlWedtz1O2ECXFlRN8C6+JrU2RveLpzTXbTsU6Dzd
+ 9cs2jJlFBuLb9uHURz6hrCoMXTmeLelWAIbkVzd1oIA8bJmz3x1PvM6KrW8y1V8ARm3ftvDGY/c
+ SriTO+qtGUv4BVM2bfN4ONe1Zt0uZmiTZos2nzYwYutyI7NIBct9jwt8YJRRWYqetV3+DK0Xsjy
+ +xHX+sc5P6ucyxaieU1tsxh4X4vlV1+5qZGtHujNyEKUQ==
 
-In sensor_hub_input_attr_get_raw_value(), hsdev->pending.raw_data and
-hsdev->pending.raw_size are read and freed without holding data->lock,
-racing against concurrent input reports in sensor_hub_raw_event().
-Additionally, dereferencing raw_data directly as u16/s16/u32 assumes
-natural alignment on a kmalloc'd byte stream.
+The Human Presence Detection (HPD) sensor integrated into the Shinetech
+ASUS FHD webcam (3277:0059, found on ASUS Zenbook S 16 UM5606GA) reports
+1-based enum indices (1..N) in its firmware reports, while its 971-byte
+HID report descriptor declares 0-based logical bounds (0..N-1) across
+seven enum collections.
 
-Snapshot and clear the pending buffer pointers under data->lock before
-freeing, protect pending.status clearing in
-sensor_hub_input_attr_read_values(), and use get_unaligned_le16() /
-get_unaligned_le32() to decode multi-byte values safely.
+Verify the exact descriptor byte patterns at those offsets and shift
+their logical minimum and maximum from 0..N-1 to 1..N so HID core and
+hid-sensor-hub do not reject valid sensor reports as out of range.
 
 Signed-off-by: LeVraiArdox <ardox@axos-project.com>
 ---
- drivers/hid/hid-sensor-hub.c | 55 +++++++++++++++++++++++-------------
- 1 file changed, 35 insertions(+), 20 deletions(-)
+ drivers/hid/hid-sensor-hub.c | 45 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
 diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 6470a290e..1905c1dda 100644
+index 3945f2331..1c6cd3798 100644
 --- a/drivers/hid/hid-sensor-hub.c
 +++ b/drivers/hid/hid-sensor-hub.c
-@@ -12,6 +12,7 @@
- #include <linux/list.h>
- #include <linux/hid-sensor-ids.h>
- #include <linux/hid-sensor-hub.h>
-+#include <linux/unaligned.h>
- #include "hid-ids.h"
+@@ -17,6 +17,13 @@
  
  #define HID_SENSOR_HUB_ENUM_QUIRK	0x01
-@@ -335,7 +336,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
- 		else if (cycles < 0)
- 			ret = cycles;
  
-+		spin_lock_irqsave(&data->lock, flags);
- 		hsdev->pending.status = false;
-+		spin_unlock_irqrestore(&data->lock, flags);
- 	}
- 	mutex_unlock(hsdev->mutex_ptr);
- 
-@@ -375,29 +378,41 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
- 	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
- 	mutex_unlock(&data->mutex);
- 	if (flag == SENSOR_HUB_SYNC) {
-+		u8 *raw_buf;
-+		int raw_sz;
++#ifndef USB_VENDOR_ID_SHINETECH
++#define USB_VENDOR_ID_SHINETECH			0x3277
++#endif
++#ifndef USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM
++#define USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM	0x0059
++#endif
 +
- 		wait_for_completion_interruptible_timeout(
- 						&hsdev->pending.ready, HZ*5);
--		switch (hsdev->pending.raw_size) {
--		case 1:
--			if (is_signed)
--				ret_val = *(s8 *)hsdev->pending.raw_data;
--			else
--				ret_val = *(u8 *)hsdev->pending.raw_data;
--			break;
--		case 2:
--			if (is_signed)
--				ret_val = *(s16 *)hsdev->pending.raw_data;
--			else
--				ret_val = *(u16 *)hsdev->pending.raw_data;
--			break;
--		case 4:
--			ret_val = *(u32 *)hsdev->pending.raw_data;
--			break;
--		default:
--			ret_val = 0;
--		}
--		kfree(hsdev->pending.raw_data);
-+		spin_lock_irqsave(&data->lock, flags);
-+		raw_buf = hsdev->pending.raw_data;
-+		raw_sz = hsdev->pending.raw_size;
-+		hsdev->pending.raw_data = NULL;
-+		hsdev->pending.raw_size = 0;
- 		hsdev->pending.status = false;
-+		spin_unlock_irqrestore(&data->lock, flags);
+ /**
+  * struct sensor_hub_data - Hold a instance data for a HID hub device
+  * @mutex:		Mutex to serialize synchronous request.
+@@ -903,6 +910,44 @@ EXPORT_SYMBOL_GPL(sensor_hub_device_close);
+ static const __u8 *sensor_hub_report_fixup(struct hid_device *hdev, __u8 *rdesc,
+ 		unsigned int *rsize)
+ {
++	/*
++	 * Shinetech ASUS FHD webcam (3277:0059) HPD sensor uses 1-based enum
++	 * indices (1..N) in firmware, but declares 0-based logical bounds
++	 * (15 00 25 0X = 0..N-1) at 7 enum collections in its 971-byte report
++	 * descriptor. Shift all 7 ranges to 1..N after verifying the bytes.
++	 */
++	if (hdev->vendor == USB_VENDOR_ID_SHINETECH &&
++	    hdev->product == USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM &&
++	    *rsize == 971) {
++		static const unsigned int enum_offsets[] = {
++			19, 44, 72, 106, 140, 450, 487
++		};
++		bool all_match = true;
++		size_t idx;
 +
-+		if (raw_buf) {
-+			switch (raw_sz) {
-+			case 1:
-+				if (is_signed)
-+					ret_val = *(s8 *)raw_buf;
-+				else
-+					ret_val = *(u8 *)raw_buf;
++		for (idx = 0; idx < ARRAY_SIZE(enum_offsets); idx++) {
++			unsigned int off = enum_offsets[idx];
++
++			if (rdesc[off] != 0x15 || rdesc[off + 1] != 0x00 ||
++			    rdesc[off + 2] != 0x25 || rdesc[off + 3] < 0x02 ||
++			    rdesc[off + 3] >= 0x7f) {
++				all_match = false;
 +				break;
-+			case 2:
-+				if (is_signed)
-+					ret_val = (s16)get_unaligned_le16(raw_buf);
-+				else
-+					ret_val = get_unaligned_le16(raw_buf);
-+				break;
-+			case 4:
-+				ret_val = get_unaligned_le32(raw_buf);
-+				break;
-+			default:
-+				ret_val = 0;
 +			}
-+			kfree(raw_buf);
 +		}
- 	}
- 	mutex_unlock(hsdev->mutex_ptr);
- 
++
++		if (all_match) {
++			for (idx = 0; idx < ARRAY_SIZE(enum_offsets); idx++) {
++				unsigned int off = enum_offsets[idx];
++
++				rdesc[off + 1] = 0x01;
++				rdesc[off + 3] += 1;
++			}
++			hid_info(hdev,
++				 "Fixed Shinetech HPD report descriptor 1-based enum bounds\n");
++		}
++	}
++
+ 	/*
+ 	 * Checks if the report descriptor of Thinkpad Helix 2 has a logical
+ 	 * minimum for magnetic flux axis greater than the maximum.
 -- 
 2.56.1
 
