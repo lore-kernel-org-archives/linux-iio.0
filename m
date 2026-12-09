@@ -1,21 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796835218;
-	b=Ikgvp5lHSBW/6xCtd+6oh2hlcrccyrbbbRchph1zgy4HuPX8SQT6pu64VJf5c1dYUJEB
-	 0JM5Ofr4nLP12mxAtK1k25DtBLzM5UKj+G7pgJn4LSBMz8b07Zi4LaVXwPR77+5SDS3jp
-	 qR4l9Ou9z654s+d4/dknvIs5ATeOGYsDkc/GvK0clw35b66PiFe2b3Icf6aL7ZZZhLcL1
-	 jiakKuKB/fzsKj5bIiWGfeg1j/frjPBvCbM2NZ8Qhbn1+hZEqOD0PVdUSL1ARpYc04n5l
-	 46hkEbUKyFRoepP0LRLh8nCs7zmL20rbK2CXPoRXTpssZrd46XFkJ3ibnj8dvHeJqsA==
+	b=GbvAhsK/prWXe6gOsHS8p/U/ORg9RkaFQY9kH0JdsMqJE9Vyf1RcS9noPNdHfoeV00/O
+	 CiY1Dd2918HIEkcqxXPAqvU31bC+Grmc82TA0h7Qk65zYc9yX16rkghBTgKcByW0ieXop
+	 9dppl6UXw0Dq4tx390eQKFiLrk5ZjATg3FUjM3QnlKXbxOACQaxfq6BPGYpOPuyC0J7CR
+	 bEgsY3eEQuYJAgTVQuiqGg6wod4N4jihzOh/cJOUYvkv/XQun8nRLACol+6MGLrE6YD8I
+	 yh+K5JQm0X11oojkQAbd/04YdcThJkM36BZb0jomWc9jhAe9MxlfbQ0/neJtcLnMnig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796835218;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XklRUY5fmRLbfKjKGi0dad1piu9B1WtfByC3l38ZsKI=;
-	b=o21uL2G/qXN0FQttqhQhkWA+kCuYUcSdZVghynXKfrIlJWctl5HTF9Q3BJld8UZL6DfJ
-	 Tea1ass5hYBujABCqhQxm5dwdyPgC8eKujWfR3uc3avZC7ONzGDIg47DXbnTCEZ/dKu83
-	 LfU68QqfTFTQ4CU67DkLf0IGupfCv8m2CGMU67y1o0cqdB/kEm0zgwYFGE531rjeFFCdx
-	 GfxjAxFkiTNyjSbjXK0heja9AiSIBSZBukl8v0/V4AQsPojmhDX8qFv51aOA8oEuwsG2p
-	 0C6QI6ZQY6u1a0kvN7TcsDVLq1I5EffGesA/Gs3iXu4CQuVBzXyZ3abkjocJ33QdS/A==
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fs0RybP6jX/qtgcYoG7Lrs4I2rxcBZx/D9C+pE3UF3s=;
+	b=iZtgmkohxvidNngPoQtYEB8TX7maKWtTYki1H27ONtuOZId8DlKI8WyUqZNwd5ouycSL
+	 4pCxa6beI6IgZihX/jzGkfWdr8BuBh7MC93hc901DRyWrjHqc0RgKhLefRxDm6KBZsPp2
+	 dQ1611o7Ra2w2VKv9Y9tFJp9bTLgogy9oHh6aPhuHJ6yWl8+MvdHmVH3MiJIeDxqh8g97
+	 n6+KXTu3THGr2/W+veMkiOE3rSp2g0qg+CGfRgnrtnctjlQeopZjKKPIfcB3BGAlNiRqQ
+	 u4loOUA1WsEG9SPC7vxaXUmgmQBrDpvy03T5GEZapxE6Geyu95F7XrhxKgg3ppytPPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=true.cz;
 	spf=pass smtp.mailfrom=true.cz;
@@ -23,23 +24,23 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A261606A689;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A27D606A68A;
 	Wed,  9 Dec 2026 16:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A261606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A27D606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
 Received: from meh.true.cz (meh.true.cz [108.61.167.218])
 	(Authenticated sender: petr@true.cz)
-	by smtp-out.xnet.cz (Postfix) with ESMTPSA id BAACB3F08;
-	Wed,  9 Dec 2026 17:53:26 +0100 (CET)
+	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 1AE723F09;
+	Wed,  9 Dec 2026 17:53:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
-	t=1796835207; bh=ypqXM8pYYTmlLciGGjedjCKENaJ+gvfAo4FRtcNEYs8=;
-	h=From:To:Cc:Subject:Date;
-	b=UdzUQy3Txf2f+LDf0PqzZABeCBk+P7CanfemLW/LnwA6PegRY0eudSf8Pl9q9oSec
-	 u/eW90as7H55xymBqu2aFcVVeYRGsyrwix99Ttm0GDj1QDZhMR8u8FJC8PMo6xSrnV
-	 pQl6dr6ir+a4YcZHnyazi4Vtq7teAGlKAgf8ux9c=
+	t=1796835207; bh=//Qt/U9ITu88MdsR18eSnrMrals/SjvvcrdvM99lm+Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eI2eqD384bGEMmOHeD0N4FUSa4CvNKHqd2PsfGpSE/TZm8CxD1dOIG83wlIpKGjyg
+	 A0q7YxA/ItzCI+ZWyUTXpHDYQzvK2ob52R8FjbbVSz7cEWOD30LTV512YoTdE8LGDv
+	 V/gZDvNOUFbBMETxf8g51A911x1xzxFb+XfRqGV4=
 Received: 
-	by meh.true.cz (OpenSMTPD) with ESMTP id 9c36aa84;
+	by meh.true.cz (OpenSMTPD) with ESMTP id cff3b11e;
 	Wed, 9 Dec 2026 17:36:09 +0100 (CET)
 From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
 To: Jonathan Cameron <jic23@kernel.org>,
@@ -53,9 +54,11 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Petr=20=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-Subject: [PATCH 0/2] iio: pressure: add InvenSense ICP-20100 driver
-Date: Wed,  9 Dec 2026 17:53:16 +0100
-Message-ID: <20261209165318.3819642-1-ynezz@true.cz>
+Subject: [PATCH 1/2] dt-bindings: iio: pressure: add InvenSense ICP-20100
+Date: Wed,  9 Dec 2026 17:53:17 +0100
+Message-ID: <20261209165318.3819642-2-ynezz@true.cz>
+In-Reply-To: <20261209165318.3819642-1-ynezz@true.cz>
+References: <20261209165318.3819642-1-ynezz@true.cz>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -70,30 +73,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Petr Štetiar <petr.stetiar@prplfoundation.org>
 
-This series adds Device Tree bindings and an IIO driver for the TDK
-InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
+The ICP-20100 measures barometric pressure and temperature. Describe
+its I2C connection and optional interrupt. Require both supplies
+because VDD powers the sensor core and VDDIO powers its digital
+interface.
 
-The driver exposes direct single-shot pressure and temperature reads
-(raw, scale, and offset) using forced Mode 4 conversions.
-
-Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
-jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
-a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
-Device Tree). The Rev A OTP boot path was exercised via KUnit tests
-rather than Rev A silicon.
-
-Petr Štetiar (2):
-  dt-bindings: iio: pressure: add InvenSense ICP-20100
-  iio: pressure: add driver for InvenSense ICP-20100
-
- .../iio/pressure/invensense,icp20100.yaml     |  53 ++
- MAINTAINERS                                   |   7 +
- drivers/iio/pressure/Kconfig                  |  11 +
- drivers/iio/pressure/Makefile                 |   1 +
- drivers/iio/pressure/icp20100.c               | 503 ++++++++++++++++++
- 5 files changed, 575 insertions(+)
+Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
+---
+ .../iio/pressure/invensense,icp20100.yaml     | 53 +++++++++++++++++++
+ MAINTAINERS                                   |  6 +++
+ 2 files changed, 59 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
- create mode 100644 drivers/iio/pressure/icp20100.c
 
+diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+new file mode 100644
+index 000000000000..2b0f5a52413b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+@@ -0,0 +1,53 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: InvenSense ICP-20100 Barometric Pressure Sensor
++
++maintainers:
++  - Petr Štetiar <ynezz@true.cz>
++
++description: |
++  InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
++  Datasheet:
++    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
++
++properties:
++  compatible:
++    const: invensense,icp20100
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  vdd-supply:
++    description: Sensor core power supply.
++
++  vddio-supply:
++    description: Digital interface power supply.
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - vddio-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pressure@63 {
++            compatible = "invensense,icp20100";
++            reg = <0x63>;
++            vdd-supply = <&vdd>;
++            vddio-supply = <&vddio>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d748974b429f..84441e8f7807 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
+ F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+ F:	drivers/iio/imu/inv_icm45600/
+ 
++INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
++M:	Petr Štetiar <ynezz@true.cz>
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
++
+ INVENSENSE MPU-3050 GYROSCOPE DRIVER
+ M:	Linus Walleij <linusw@kernel.org>
+ L:	linux-iio@vger.kernel.org
 
 base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
