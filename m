@@ -1,95 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821101;
-	b=nN/hkO44QHyeRPxtmASrbp+EwMcHY4SNAOjA9OuOdggJgGfdusp92AR8VCaZWmPF/CKS
-	 1qLdRXonQ5J9IrBrLhAKWT3Uousu0APFScXe56b/mn0LWb5fhkIKuCN5Fn90bvEeO0SlH
-	 P63f03FEFrveLUTkf2O336SEgeYVIMLOMTZxNkesZ7LIso+k/svmFX5syZnd7qW2htAqA
-	 +sS6ZIfOo8uHGXzBxRymScbdO7K1jvYcWs+qYJecziCM7uCGm8v0mqjQvmfTZSUSoi/pZ
-	 Md5TCHZAgVWFKj5yKzgJQin0W8MznXuCESWTxL9Qiufz4ckdRAE3MzABSsXFsLNbgEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821101;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=fTWTU3f+WPIDHkrk0LDJxcgTsa4p6kN8NfGPDQdFd9A=;
-	b=hNQrPMszmqOpQ8rH06Q+S8oR3vWbpXXFYsP05yQ6yQ1T3vfGcuQEml3Pl0iPL0dmB48d
-	 cAeiI0lw2Rnk/BekfEEFuAwElkqpHGEmCipmeD9iPJggigORdUMN+eJXtIc0CLasFVDzx
-	 mTJHPlk83VLZRCPfPHb2dhC46a/OLJgPZgMAg9SPJqz3ZbYlCdLIMDGtdIX9l43oRepVa
-	 A4eyH57kO1/V+z2cF8aPrszizjcu3MhCMIEoKDVXEy2BbfEJe4DzTEV2X/m4d87JLc2RB
-	 KypE7B+2Zcb5eq6RoCMTyGBa+8SfQnFKxrKMg0nLisXdhA/ZInW0AHpb9HwcSJ+VzZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XvDP736f;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796822857;
+	b=rZ/MJXhihWLMSrEhwgRtx9oLHDR0sybPkNw44JK/9r5PeMg4d6Tg6dyvT9Ztpr8C63Gn
+	 9zsGtF+bLhZhMiRThiDki4pHQXyFNPXJqh9xiwgt/BbBsqUp9bxzyS8u0AS6PVzrhfsKY
+	 PCljd25q4xCRA+FHvELUH3tOODw1DWI6EwHjHG8R2FXucwSkNJKQZUUKSN1V9RSv5VqLM
+	 8P4AZbOnAyn+4ykh5x3h01fVYPZ8JI53Z6VCx8Tc9MGDXjX2iqyF5KmQfOrA6l3TpNYKQ
+	 BpKLqVKI2GiQ+IRho1GWycKuRZ2vIw8yMEZCN8iogQUGbUBrcp9IQdFv8euEuPS9GCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822857;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TkUWIb5GJNdph07JihOH1NgoiVT+Rt7JyNi4FE2PEbE=;
+	b=wILdFij828fzMRpE9H6vSxgzUY6nCq6UbvVjn+AyKC+WJXxYgIYFmYrOOHULFq6C0uRT
+	 aXkAM/fy1pRVcuX1GesGCS8WmI9vAKmoJbD8Fhr+d0t4qqCItIwuUmJnU7FTU4kTdTSh7
+	 +8SViMlLnuLyktTYfrd0Ge1LKODPJl3R9Dq3W9AJ8SWaqJuVGAJL/ZMpQy2In1wWF0rzz
+	 KfVBPVTSYf26uBWzANz++6sG91NrxG0KrE9tgbpwDKJF7XcGfPd2CIoioVSbWnzcGXFY2
+	 k8//JgGiFyFNStaGJGtQvkLx+zpoWQmTB2euuVZFTkrW49LLR5fsC/XBK0cBudTrlOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=b6HJ3V94;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.38
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010038.outbound.protection.outlook.com [52.101.228.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22E1606A338;
-	Wed,  9 Dec 2026 12:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22E1606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0126A606A32D;
+	Wed,  9 Dec 2026 13:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0126A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XvDP736f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796821101; x=1828357101;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uj0GCfRmDoQA7IDNXTGvA3ISbZ2TMS1ZDnjVLc8yTpo=;
-  b=XvDP736frk4y5uttwVjJWtcimWTXKnVvt4eRNNUfHkMP9UpArD5B6o+L
-   QwsTgNY0///rG9IRal56FfKe5n4QvvWIVkUT+PB5slrJFqWP8BOP5qSDW
-   CliPTXYmez7TgVT+5wyNn+6hAcESkNUV1B3W67hppDZLNY2IJhAib9h7K
-   MvJsidtVHoaXe/yD6Ett0UrTfuBKr6tATPTlK8JkSGaDfgQIkt1jvuQT+
-   5gvT3rX74UAKL0fvOFNz4dwWFuXZcbl28YMLWWrs2vqJ2+b8m+md/m/xG
-   0RxKQtSMpkFsVbgf337/YTd3QHIdyqi3mVd84dgQsGC30f95ssqPCRhsi
-   A==;
-X-CSE-ConnectionGUID: Do/dBM+bQ5i9DXu0zGA6sg==
-X-CSE-MsgGUID: dWzXVZI0RFWxeTzgpKYR+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="546308"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="546308"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:58:20 -0800
-X-CSE-ConnectionGUID: qJfMmmTjRBab8dwSzucomw==
-X-CSE-MsgGUID: ebCOZLQxTM+gSQ8EPx3PcQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15363637"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 09 Dec 2026 04:58:16 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbHFM-000000002pb-0Chh;
-	Wed, 09 Dec 2026 12:58:12 +0000
-Date: Wed, 9 Dec 2026 20:57:22 +0800
-From: kernel test robot <lkp@intel.com>
-To: Damon Ding <damon.ding@rock-chips.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v6 3/5] pwm: rockchip: Add support for PWMv4
-Message-ID: <20261209204812.UTEX10EL-lkp@intel.com>
-References: <20261207123026.2491912-4-damon.ding@rock-chips.com>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=b6HJ3V94
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uOXGSRiW8yi+DJ+/yit9xEph1WrFpmyZj+RqlS+VRPpcz2PRwZhcxeOFVmwuS0WgH5C3PJJPcvmnVHbgeqxVK8iIzqOElGdE7rxuDwzqn0MT3HFXGMxqu2G8JLzttIxF8NTW+0vWvQgGmVmYZEkkYiAhxmiy9cvMGRaC7iHd0sMi62qKpBPxfZuoHgqY2LOUF7eE6Dy1BeW/kd03B3t7XeQGiBZlY5igQqQ9FCPBomKZPxoZy6aE4ku3ScMIh4jmPF+4dI/3pbRgNebPGPsV2HM4/f9PSa8PBWytCnjaN/7wRH1hvpGnKqi6VjIGP/8c0Gxlkth/P65sERc/UI3RRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TkUWIb5GJNdph07JihOH1NgoiVT+Rt7JyNi4FE2PEbE=;
+ b=moxSzJhCt4g6y9SgGy+H963ukJm/y41OCFaCDFUS8vkmmhlxYcge0EJumh5N3gaPxGBhVamNf8xq10vgH61J75NOnhpecUopkhJPTIR456aoR7tDG5nnX/8a48UXLjs2YXQoElI41at2CyESOg430y67ifNLT1xxOzVlSsERufXc3+wFeHqOIoTdC3do6iR1M1DOFaDDaDKPr8wie75JIMHZ8UPMRXBrKJ+BHgU0kvyH8ncNjpowvgttr2Mc4uhEED8ItO00s3oyqyr9j9urERrl1aKG3mug3dZG45ul9kgu3F1KFThx2PeWEvHDDdcNEEcL2e4OvSBKjoWtARv/qQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
+ dkim=pass header.d=renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TkUWIb5GJNdph07JihOH1NgoiVT+Rt7JyNi4FE2PEbE=;
+ b=b6HJ3V94n1CFGplDDZa+9mT5Yeg8DPQ+EEfv0CrM2+azi7gBKba2+oWje4vDLMqq9Wigy9LBsNWxyVENtdIoaBsbVNUhcvx4Il+xSX8LLbWNDeCnM0ToXNenWvSQ/Ku8Z8YT3lolHE0xrPzrHlRelry0Fdk8tnKvDmq3wCNPTkA=
+Received: from OS3PR01MB8667.jpnprd01.prod.outlook.com (2603:1096:604:19b::10)
+ by TY7PR01MB17761.jpnprd01.prod.outlook.com (2603:1096:405:38d::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 13:27:33 +0000
+Received: from OS3PR01MB8667.jpnprd01.prod.outlook.com
+ ([fe80::a7ca:1a29:beab:1921]) by OS3PR01MB8667.jpnprd01.prod.outlook.com
+ ([fe80::a7ca:1a29:beab:1921%7]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 13:27:23 +0000
+From: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+CC: William Breathitt Gray <wbg@kernel.org>, Biju Das
+	<biju.das.jz@bp.renesas.com>, "linux-iio@vger.kernel.org"
+	<linux-iio@vger.kernel.org>, "linux-renesas-soc@vger.kernel.org"
+	<linux-renesas-soc@vger.kernel.org>
+Subject: RE: [PATCH v4 04/15] counter: rz-mtu3-cnt: read enable value from
+ cache
+Thread-Topic: [PATCH v4 04/15] counter: rz-mtu3-cnt: read enable value from
+ cache
+Thread-Index: AQHdgd/rAU40Rf/EL0GjUYgrXVhSCbdUqwmAgAAQDJA=
+Date: Wed, 9 Dec 2026 13:27:23 +0000
+Message-ID:
+ <OS3PR01MB8667833775C84A5E5860D83D85552@OS3PR01MB8667.jpnprd01.prod.outlook.com>
+References: <20261201220257.647022-1-cosmin-gabriel.tanislav.xa@renesas.com>
+ <20261201220257.647022-5-cosmin-gabriel.tanislav.xa@renesas.com>
+ <20261209121827.186819-1-ramesh.shanmugasundaram.vt@renesas.com>
+In-Reply-To: <20261209121827.186819-1-ramesh.shanmugasundaram.vt@renesas.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: OS3PR01MB8667:EE_|TY7PR01MB17761:EE_
+x-ms-office365-filtering-correlation-id: 690679c7-a47b-491f-060a-08df55f828dc
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|22082099003|38070700021|10067099003|261009223027099003|261026121527099003|18002099003|56012099006|4143699003|11063799006;
+x-microsoft-antispam-message-info:
+ 2Y3/TJUornYKAF0SPvEFE/6eDYlDeYuE8YdQS52l7r9jItuNQBmrgbSJIKKNVnBMBcmoE0xkrXmS0W3caOFccwke02FeAs2tsWyAVFJtZxaInU6n/MKNWaRmHox0XAE/G8nVSjozqJHus7adBkNP4QHjwee0fjF84C9cAahgABfY9PvJBIddGSOvSa+4wWJu6RRAO+8l3OSLzdrCwSW/h27RF7cdpF8ESRVy6Vtu28Haodp1zX12+XsG69Q12MUQ6jDQwBbURmA1Ju6GWlWUsgVM0aJlmPCBFqAW2hQE5Pp46zG42Lq6vOZGkleQ48BeXeeXLcHkJfdiufBambVW8Vd259apcTDvkWEIHdUpkMG/5lHzBVI0Ipigokii1WRxaKfMSYRX1pIbmRKqOTapz4rQ2dEmtGpTISy1y+c7h+CdEBMkMQJoo174QjdGX35WOWhDv+2rjmOtaaqXwlCEX9FJDOjkIMjdO/iJXkJoogEV6nTKfkhipmzLe23QAG0Fshh552Kths1mEFqJWSI0RRsTpnX/bENX6dpgOzTRDpGDKrdiHCCP6ECIxyrBNIq/IaU1YwBkC3BNdxYKjnfdyyiJ/7WJV8BLLbiS6rJAcBCzfWnxpB3ItwqhsGxduzb1TpYzjb+4ZrRsjGw9zKdgAP7xSw1otD2ERTeLBrdMKjFNJmRUIwvADiZdz0ekADi2XmZBZ3E+ICFOjUQDVPQKWDuGsdgI/+4UphSKIPzaPO4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS3PR01MB8667.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(22082099003)(38070700021)(10067099003)(261009223027099003)(261026121527099003)(18002099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?7aFndyft5rInfMD/aXAnMxYPT+t7ZiyGM7drIbYaDBIGgIeEoyN6+0VVxGID?=
+ =?us-ascii?Q?7Y7gvCLM1lC5eL87nN0GzjRpMra0d+ETRkt1nYtkW/0G7zegKk3C+LsW6Y6O?=
+ =?us-ascii?Q?wZc09D0WnlL06idx9NpeR2sBfQBA1sBWPYKt5ZVPP5isKQFn7Vbndtv6g59v?=
+ =?us-ascii?Q?OmkhOd1p5igXijsP/JdBK5ZaL+0IUEFH9i2IXsC7hmR66z4o4Y4aLG4zOlMY?=
+ =?us-ascii?Q?O43gOsMEkoSPVDXWdHl5jl52P+L2qmy3IJL9v1hUi87pgBHPjGsxEoZR07Uv?=
+ =?us-ascii?Q?NQ/ekdn/VaHgAeL7UCpoi4Q3owsgjDO3cRmlN4NG9DC/LHQncr2AwyToqeQn?=
+ =?us-ascii?Q?hgXdSqLPQiVSdIE/zjasKKvot62fpAFR0Go+DBa5UycNL6FN7ii8ckdTlh8u?=
+ =?us-ascii?Q?2AF9DHfWHOv0OtyesF3JoRJl44jSTkFFNopjAzBFVcQAeQVszd3kC19EWQUK?=
+ =?us-ascii?Q?IlvGiMfP+YIgx8rhX5WszesbkWrZYsJcWioUmJHl4G534AWcu1hOXAX7rIqs?=
+ =?us-ascii?Q?sy5WpBsllHusIHuTt+zIG17/2aWsqhlLf7OUFdJET3s988zF5E+jOtGsq7l9?=
+ =?us-ascii?Q?sEOVwQY7NLgbIT1OH9MzkXmc91AsXR+njk5WU5ChiGqo/is8Vv0UYC6uUsLB?=
+ =?us-ascii?Q?HAtN4hUlNyKReLPBqw0nmZBrqukLZUfL577OyeaKuGGVf/Po+61A0dpXPVsx?=
+ =?us-ascii?Q?I+u3kxk7Hgn3bBPev3GMX5pDowqD1mKLdd/mbYsfqqF4cORNRemRhHf4swv0?=
+ =?us-ascii?Q?wEN+tLctYK+mZh2pY/feoLhpPJBMVCDrFkl0Y4zo3pZ7KRxcRFiqVdXu6sQ8?=
+ =?us-ascii?Q?cL5X6m2sTCe4lHgWN3EhODcnLJEMQsXHlc8vaQajH2bFxDktqugYcOtLfApm?=
+ =?us-ascii?Q?/N6ZyTFE4IML6lfG9v/oouNFSN94cmqfDeWKkt8aV/t56XcDkZm4iilpMwM0?=
+ =?us-ascii?Q?ZjxX7ejG6shU7TqwmQuNVII+ll+wcDAydvDVCmMI6bYnF7lYiH2XOYfHxHO3?=
+ =?us-ascii?Q?ZgHztJFWCEfqNejwjryYoSCY4AkIKdp7PPxOAfV7r+J0NNXVRr6DjlP4a0BM?=
+ =?us-ascii?Q?OlFmLSoBIyNwHbNYW8U4ZiRw3xhus5aWD0p7DiE8smjQ4gXvfQ0xJIuzuGQF?=
+ =?us-ascii?Q?/eYniqKatgw/VvpbkevFrr7FiuVdT8AI4dSTZ9aJ2NlflsAzWCgbxsKTNJ6S?=
+ =?us-ascii?Q?+88VZ/Ay1p9d7td3RQBWHuSAFqbonkicYLRuqmfuqFGVf+EkwCUqz5X5eGNs?=
+ =?us-ascii?Q?iDHRmEyBwMftX43vvC1QJg7+jKk6MvDvMOKV/aB/rtwYAYi0Ad8SCEJMxM43?=
+ =?us-ascii?Q?hCArBnR9uH70Q2lPbzFilvhaZe8WNHYketY/CFm2SlBvvR9SLnvGK+xZblNy?=
+ =?us-ascii?Q?VcEmNMDIIPFci6DfJDtZQJloQJ/MLKmruRR+Ont1f9qgj7aIBtz7p8VFEisv?=
+ =?us-ascii?Q?Ct1Ywecj1IV5dG0Gsy/GuridcKrbjcAhkzU6RYYhprNgr4vwSJ9LYcMlU73y?=
+ =?us-ascii?Q?lLe394SbVRgOwT/V33j1xTvDQmTCDm6iJBj+rveqkPltEgEPEVLq3X3d8lOC?=
+ =?us-ascii?Q?BX7j7xf4hJGh0SoAliGtA6fqViJrqqf3jTgFenSVS7F/jiwZUoN4ATErbFSj?=
+ =?us-ascii?Q?jhghJ3/XwUc9SGXWFTgWRz/zbm5aOwFZBgV4eC2hruL6kgkcxXsUZ3NOmMck?=
+ =?us-ascii?Q?NGL91SIU2M4TVsHLvILDN4fB2h9ZwtJyxMVkZoYTD7YQ0pjiN7WSgdLlKzGJ?=
+ =?us-ascii?Q?eBHTSfGXqkwMuhQIdBWRQkysOjN4haz6BKLJe6J5cPJKtCZL9gck?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -99,43 +149,70 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207123026.2491912-4-damon.ding@rock-chips.com>
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB8667.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 690679c7-a47b-491f-060a-08df55f828dc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 13:27:23.5046
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: hJ3HqM7IJAMa+6Dvt1fzlEs5GwU2eoFvEo8vdUJNuIwVR83b7xiyK52WsjkSWfSk+Qx0DiSMxPHgx5rNufQVQJvN1xljsxUyvPXG5wGFO6D3cxkmfKi7IYWeGLoRLSN2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB17761
 
-Hi Damon,
+> From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+> Sent: Wednesday, December 9, 2026 2:18 PM
+>=20
+> Hi Cosmin,
+>=20
+> On Wed, Dec 02, 2026 at 00:02:46 +0200, Cosmin Tanislav wrote:
+> > Reading the enable value when PWM is in use returns -EINVAL because of
+> > the checks inside rz_mtu3_lock_if_count_is_enabled(). Reading the enabl=
+e
+> > value should not be an issue even if PWM on that specific MTU channel i=
+s
+> > enabled.
+>=20
+> This patch also fixes a crash. Without it, reading a count's enable
+> attribute while no count and no PWM channel is enabled reads TSTRA with
+> no runtime PM reference held, and the read takes a synchronous external
+> abort. Seen on RZ/G3L SMARC EVK with a next-20261204 based kernel:
+>=20
+>   # cat /sys/bus/counter/devices/counter*/count*/enable
+>   Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
+>   pc : rz_mtu3_shared_reg_read+0x64/0x80
+>   lr : rz_mtu3_is_enabled+0x54/0xd0
+>   Call trace:
+>    rz_mtu3_shared_reg_read+0x64/0x80 (P)
+>    rz_mtu3_count_enable_read+0x78/0xe0
+>    counter_comp_u8_show+0xd4/0x100
+>    dev_attr_show+0x20/0x78
+>    sysfs_kf_seq_show+0xa4/0x12c
+>    kernfs_seq_show+0x2c/0x40
+>    seq_read_iter+0x100/0x470
+>    kernfs_fop_read_iter+0x150/0x1c4
+>    vfs_read+0x244/0x33c
+>    ksys_read+0x64/0x100
+>=20
+> rz_mtu3_count_enable_read() reads TSTRA through rz_mtu3_is_enabled()
+> without pm_runtime_get_sync(). This patch removes that read by returning
+> the cached count_is_enabled[] value, so the abort cannot happen.
+>=20
+> rz_mtu3_action_read() also reads TMDR3 after its helper calls
+> pm_runtime_put(). I didn't observe an abort on this path. Since the put
+> is asynchronous, the read can race with runtime suspend. Patch 10/15
+> removes that register read.
+>=20
+> Could you mention the abort in the commit message and add
+>=20
+> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
+> Cc: stable@vger.kernel.org
+>=20
 
-kernel test robot noticed the following build errors:
+Hi Ramesh, thank you for testing.
 
-[auto build test ERROR on rockchip/for-next]
-[also build test ERROR on lee-mfd/for-mfd-next robh/for-next linus/master v7.4-rc6 next-20261208]
-[cannot apply to lee-mfd/for-mfd-fixes]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+I'll do this for V6 and also move the patch earlier in the series.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/dt-bindings-pwm-Add-a-new-binding-for-rockchip-rk3576-pwm/20261207-203022
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git for-next
-patch link:    https://lore.kernel.org/r/20261207123026.2491912-4-damon.ding%40rock-chips.com
-patch subject: [PATCH v6 3/5] pwm: rockchip: Add support for PWMv4
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261209/20261209204812.UTEX10EL-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209204812.UTEX10EL-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209204812.UTEX10EL-lkp@intel.com/
-
-All errors (new ones prefixed by >>, old ones prefixed by <<):
-
-ERROR: modpost: drivers/pwm/pwm-rockchip.ko: symbol '__udivdi3' undefined!
->> ERROR: modpost: drivers/pwm/pwm-rockchip.ko: symbol 'clk_set_rate_exclusive' undefined!
-ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+I'll also try to see if we can fix rz_mtu3_action_read()'s missing runtime
+PM reference earlier in the series.
