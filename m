@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915977;
-	b=zhh30w222d/laIeyOQ4uNtAgypTbg8BhKkTQY9IA/QHDpd88eIH6W0hk+o5BY/Uu8/fF
-	 LPHfBYPB0uOcc8OzltTSnMjQMaUC6B6W9ba7bhL5MxY3XUToj87jDXn5NY+pY4MdnTmb2
-	 PrZFhhGQwbqIv6Z0TjS7tDLNAQJxlYuAT9na78dfO2FscYIcFBVhYDpnxZFTsDcX8ZWzB
-	 EGwEkp03GpWmgd1h3BoX9MwwZ3mQ+WAhsSkZJD0dNQneqSqA6nCgZbmTYpdI78J1UvHo4
-	 DiPpzt/4LkR+DwNLOWjO0xgMASj50F5aHI6SmBXv7SGiBAkeemBi+K/Tu60AMfE/CRw==
+	t=1796916116;
+	b=JBRBVsvXmCJAT7WnrGQBW9s6CXZsYvfcQvUaFkmBW4oaOlnkJrYAI2yMhG4DTiONXAoK
+	 FWsfMTdrLjW+TYW5zqvKNJWJEJJvjZ0l5kbN8Ox5QsKC3sQY92pSysEMoEcYDS4bXCd/a
+	 dMN6BNAsrXLnwYZB298j2EH7NtupRdryWzGF2oxGU0+jfFYCUCA9+orB+gU5O7VV+TcYP
+	 DpEYBymsY/rZA2X0IoB7rWGqXnZwqL4ucqR9Omyc6hK4bV/iRlt0oJ8nhKG+YUmNz3EyG
+	 oXEgRn+bjgGmXYOSVvog6OqpnoPXFakJYwWbfDF+PhnpX1b27NU8/uhUIOelFvs5SwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915977;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6mNyXO7eZ8eRz2gFcfX7skE0joNodXAvcQmVY6i9KBg=;
-	b=WMkqdH+vHVEkYQDR+OYft6qE3IdshN6H1uAi92bAWVkJQrGfZSizRLzFIcws/dIreD35
-	 gv4lwpSvIDo37FsIJCgqlDtcUP9HlHslLUIuc+2q7SH55pBZf8eVvlrJVJXc9c0gFMYog
-	 55v/Wu3PfXsMhSS//AxyhMVVnODL+d6hFqhwobD9zkanhuEhDp/fC3T/GWxfUoqwDv+4f
-	 qDVQ6mP9XaLkZl5Q8K0k5FH0C/K9QzeeVDo1rbOjFYxmGQYGSGo1pKycs/rRPm+NRu8+h
-	 XsYvwmqlax0XyPUKLxfdwR7EC1eIv4/3Cc/mvZPlh515cycAzQGn+ATwKomAyzDRe0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916116;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=N5rfJh7PBeEgTdhd/XrOW/gPAQ8zwWWIi+sEAPUv9mw=;
+	b=r4pXW2bRvi0rCWehVNXqyCospbgS9i6yqm6p0+aMv+aUZofDqXlVNjWGO2MISfINYoea
+	 7J7+cbQmpk6rw/dr2t3JI2bkwLfd094NN67PI6RpwbDMzuZeaBe9eVZNR6x23EEDZF660
+	 YjhA31H/yrI4WQ8jb2bjTS9QnhvnSN3x6PH88VmFh+pWuiIBhDim8Znq1jBhnJirZ/4s3
+	 0jKReBo1oMXFC/susoFJBbQbS2KtUdUDPYcImTBbkJnvdaMgwL71wtS2L0PD2palzlTJ+
+	 jxDIpt5n4D3k3Qu0BT4XeyrrNuwmo2Xt+T0Zk8LXkdHrmaAWkozgGcoX1tIAgfI1FPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMgUZgYh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Zc/Gsbzx";
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEB4606A31A;
-	Thu, 10 Dec 2026 15:19:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99611606A31A;
+	Thu, 10 Dec 2026 15:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99611606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMgUZgYh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB691F00A06;
-	Thu, 10 Dec 2026 15:19:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915977;
-	bh=6mNyXO7eZ8eRz2gFcfX7skE0joNodXAvcQmVY6i9KBg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SMgUZgYh/hqiGSqiDb20KY+aQPHwSoiq7L4PCXnoW+Maw2zpW0Jb7eKQVS/plCnZs
-	 xW9b7RnWSSZjlP01fYTdIK7mfF+cXLPTB4GDPAYlJoJTlfNSWrUjB1nZ5CAF1yenzL
-	 i9tQ8eeyGBeyNM85TymnRs5JngZ4GICoIPTYxsvNMR7g0cS42Wry+JZq90p9l5eejO
-	 dsvY/CcIOmqDP7fwdQ7Lc3QU8dGk+Rria9ugSzvM+t86l+H1B76okaH+3Hs84OX1pv
-	 bB1YYJOl5NScsJhWJba+Juo3JGQj7U067A/y4CTCLyw4YXhGurpgLVMf2o4EJw3vlG
-	 izavTP6ox58iw==
-Message-ID: <2f53e053-357c-4387-9763-a6ae03fa210e@kernel.org>
-Date: Thu, 10 Dec 2026 16:19:31 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zc/Gsbzx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796916116; x=1828452116;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=N5rfJh7PBeEgTdhd/XrOW/gPAQ8zwWWIi+sEAPUv9mw=;
+  b=Zc/GsbzxGd7CdPnk/zhmPW/wCBLGhlc+08N7VRUo1Asr4ANnHLV1inGl
+   rmwXm8iFNORT8ktBIiuRckjTIFcYp9SISy3XqQIcxqjuo1PwlRzFqea7+
+   u0MO4ePRgYhgCbgpeQEaVTyegYQtwwdhXAyX9psxHDd35fLGSSeNkpGXY
+   oGGkBOWSunbshbVx7HujslOwHr8a8jiSXR671J5MAOfvaY4gZkTxawUlO
+   For6/cq1TGjGq+inphEsTdOxssKKubOYeBbcKKZjJxHxPAy/E9M/pW5jj
+   WHy25n6QcXmy+wbX/Ww82xOh5tM3kzxSN9CtQdk4gmG89d8MKBXfrHxua
+   Q==;
+X-CSE-ConnectionGUID: iNKSTliYRm6ZP5Q1t1VsTw==
+X-CSE-MsgGUID: yN6sZ/6VRK+y5a1dPUiHsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5766331"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5766331"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:21:48 -0800
+X-CSE-ConnectionGUID: wV7x7A0NQ8W53DLq6DWtqQ==
+X-CSE-MsgGUID: JecWtXQuS3e8dCKiCVvXTQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15732585"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:21:44 -0800
+Date: Thu, 10 Dec 2026 17:21:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH v2 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Message-ID: <axrDhpzOCwn7SSZg@ashevche-desk.local>
+References: <20261209165318.3819642-1-ynezz@true.cz>
+ <20261210082543.654036-1-ynezz@true.cz>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,64 +86,31 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 2/6] iio: chemical: sgp40: Add missing header files
-To: Jaakko Koivisto <jmatko@utu.fi>, Andreas Klinger <ak@it-klinger.de>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210133756.1122466-1-jmatko@utu.fi>
- <20261210133756.1122466-3-jmatko@utu.fi>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261210133756.1122466-3-jmatko@utu.fi>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210082543.654036-1-ynezz@true.cz>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 10-Dec-26 14:37, Jaakko Koivisto wrote:
-> Include missing header files to conform with include what you use
-> (IWYU) principle, and sort includes in alphabetic order. Missing
-> headers identified with the help of iwyu-tool.
+On Thu, Dec 10, 2026 at 09:25:41AM +0100, Petr Štetiar wrote:
 > 
-> Signed-off-by: Jaakko Koivisto <jmatko@utu.fi>
-> ---
->  drivers/iio/chemical/sgp40.c | 17 ++++++++++++++---
->  1 file changed, 14 insertions(+), 3 deletions(-)
+> This series adds Device Tree bindings and an IIO driver for the TDK
+> InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
 > 
-> diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
-> index 3a239fb6847f..c9e5a9b24a00 100644
-> --- a/drivers/iio/chemical/sgp40.c
-> +++ b/drivers/iio/chemical/sgp40.c
-> @@ -29,12 +29,23 @@
->   * by writing to the out values of temp and humidityrelative.
->   */
->  
-> -#include <linux/delay.h>
-> +#include <asm/byteorder.h>
+> The driver exposes direct single-shot pressure and temperature reads
+> (raw, scale, and offset) using forced Mode 4 conversions.
+> 
+> Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+> jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+> a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+> Device Tree). The Rev A OTP boot path was exercised via out-of-tree
+> KUnit tests rather than Rev A silicon.
 
-Ideally asm/ headers should go after the linux/ headers and grouped
-separately.
-
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/compiler_attributes.h>
-
-Don't need this one.
-
->  #include <linux/crc8.h>
-> -#include <linux/module.h>
-> -#include <linux/mutex.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device-id/i2c.h>
-> +#include <linux/device-id/of.h>
-
-Up to you if you want to include these. The majority of IIO drivers just
-rely on the specific bus header to include linux/device-id stuff.
-
-The IWYU principle is a *little* bit loose when it comes to minuscule stuff.
+Why a brand new driver?
 
 -- 
-Kind regards,
-Joshua Crofts
+With Best Regards,
+Andy Shevchenko
+
 
