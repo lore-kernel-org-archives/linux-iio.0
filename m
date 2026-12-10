@@ -1,67 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.232.247.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909956;
-	b=w2AqqZEzJoLVXet/8gj8MYvvpqR5eWqCiQK/Wj7objDDzQhqicWHEpOs0QY8oMbP7gj3
-	 PoSq+7k/mnVjlQ8sQCleHxaUFOJs0q/nXVRojsKsvowjhAZXxxO9rV4Zynsb0jHQAz6Ml
-	 KcgCU3H9AL3YRd2MrBVZIssDOXVyJ/A2O7fSr+mZ/mWQTtXt4u+BhZgjyMYpM1Bks+mdi
-	 pEe2QUZljfYMNMbWpKlFp8/o+E9A8hTmIuQnqxu9p2lA0FFbhqb38OnnIKIh4DCDUZjvP
-	 v7Qzlw+bHvk2yRZGkveCSkAcq7m39zI4U3mUh2FHvbaRyAwjzLTjc9WpGCORPhyVd1g==
+	t=1796910759;
+	b=0KATvz+QoIHR9IlIm9lr2rcH3bzeu9ahPC26x/+MLtu/2xOmaXPWO4qNkAmF1EicXLxl
+	 z6eVgsnS1qpuoHH4+9IYmaPC0LRQyV5NerA/v08Qmploigy89UrXguHikxbD1+2U6izxi
+	 aR3AS7iGqgERYo+RWHCQrqbhuJhlkVk4bKbjnxpA+Y2zbRSOBO2+TTzZPU2FHT+bNKf4z
+	 +IYw6zPzWRXnQ433e+tbVE6clSh8hd80w0GXcgNXxSaAnJdX8TL+CbPNUUOGjcqUl6NxW
+	 UH0Z3FWR9Uue1x7OfQA0RCPbE64zeVUsaSmcpK4dR1GtJC2pv3PSnmo3mwFkDBtfRGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909956;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-FEAS-BEC-Info:X-FEAS-Client-IP:
-	 X-FE-Last-Public-Client-IP:X-FE-Policy-ID:X-FE-Hostname:
-	 DKIM-Signature;
-	bh=HHqQ4KMuCHp15jQ+QGVGQ5JlceM4gSw7V8KxY58pjpA=;
-	b=wR7+BuZnngbk8Vx5DWolfbvvTqJ01unhcUk8beOIC6CWnyKvaVMfsTcbdxkwGIFDCOTh
-	 071eo8Jz+UNRjeLx4OEfGeheemzljzt5xJdpmKOzS81fBRm7/Y+LWuvnPPEIo97EMJJZF
-	 ShEH4UjtG1y48b406ZHxrAWnbCf8rC03D4ilgi5dE1DBqcukWUhwVb2lU2sSyAFFF4BIq
-	 3Bv6HCK36MSm2fLGD4S6HaKiBgzjT/05H6sgzCKDj5L5s7gh1ctASWbiO3ICWWPB4R6kA
-	 x5MUEI6YtnziPzmXKQMfYRfsWVE8+5aBLCA1lrMZpKeakm9bQ5+pUu+H9fug3T2NKbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910759;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=C/XwQXaDCdMVWkVlNUHGjo/UX8J90DifOZWUTf7HzMg=;
+	b=kgJ2N+H7yZxZbtPb/ytfqJOScyQ/UhXmRfUBsmDUIsoaAwcrc+/GT+H543XQIqlhIFSU
+	 Q3HQCKPrSFmhfyiRbj6cy5zkh7jdAREiyyFVB43i51WKRhrxhPm3Ed6qpKdile2a0TXjd
+	 8ltqi7d4E35tz/CewwRI56OYx/0m3wjihE+sgpR4XbRKu/izRxpa5cEamNsaAEED93sEm
+	 tjbw4/NWdTZssWTf1t6LhX/4vwly6hsJdf13oUteggQUAcWUe1irbDfWr5RmrLTX/qJx+
+	 GffoyFiMKQjQ8WDERatJugl+o2/doq4EEEOwdwclAZNKkGzF24g1Ch8kSKh4VXvybhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=utu.fi;
-	spf=pass smtp.mailfrom=utu.fi;
-	dkim=pass header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=ZsEeaF0k;
-	arc=none smtp.remote-ip=130.232.247.4
-Received: from fortymile.utu.fi (fortymile.utu.fi [130.232.247.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LIuNh9NU;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A555606A31A;
-	Thu, 10 Dec 2026 13:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A555606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=utu.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=utu.fi
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D16A606A31A
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 13:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D16A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=ZsEeaF0k
-Received: from smtp-03.utu.fi (smtp-03.utu.fi [130.232.207.30])
-	by fortymile.utu.fi  with ESMTPS id 6BADcrLj027426-6BADcrLl027426
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 10 Dec 2026 15:38:53 +0200
-Received: from ex19-16.utu.fi ([130.232.247.56])
-	by smtp-03.utu.fi with esmtps  (TLS1.2) tls TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <jaakko.ma.koivisto@utu.fi>)
-	id 1xbeMH-00EMgd-Hd;
-	Thu, 10 Dec 2026 15:38:53 +0200
-Received: from lorpotin (91.145.105.139) by ex19-16.utu.fi (130.232.247.56)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 15:38:53 +0200
-From: Jaakko Koivisto <jmatko@utu.fi>
-To: Andreas Klinger <ak@it-klinger.de>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?=
-	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
-CC: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Jaakko
- Koivisto <jmatko@utu.fi>
-Subject: [PATCH v3 6/6] iio: chemical: sgp40: Implement turn_heater_off-command
-Date: Thu, 10 Dec 2026 15:37:56 +0200
-Message-ID: <20261210133756.1122466-7-jmatko@utu.fi>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210133756.1122466-1-jmatko@utu.fi>
-References: <20261210133756.1122466-1-jmatko@utu.fi>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LIuNh9NU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796910759; x=1828446759;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=C/XwQXaDCdMVWkVlNUHGjo/UX8J90DifOZWUTf7HzMg=;
+  b=LIuNh9NUkTNSN1Ectql4takWFonGMsWFcmcJ289ofS6evu7JFVkvtY4e
+   Y03mjddpoo10p5HHjiHc57q2cBPTFG5h+hi1EmbXwDC9Y9Au/EOTUf/Me
+   QjwnjoZKzwrSUlrm8ia6f2eF/n9Mdp40DsDuK1uL8A72GaR1uVRNHscAH
+   +zQXYGyYxVAlN+Z5Jq7KOl71h3shOmVMoPl0T7cUFnpf6oQ7ZsEQ7DTDi
+   X2st0iAq/C0G+BZ1ImDacM0gA204M5FZv0qtVwUzH/6otMvmP/er+Addm
+   f4/F5mL31ZPxGB88k9owpngXsC+osyqKeNtMdpGsKuZdEVtaPCs7razd4
+   w==;
+X-CSE-ConnectionGUID: q2Z4PPjoTC+VZQ6vxfmj/w==
+X-CSE-MsgGUID: N+odE+7ISpab5NusAPQUvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5934274"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5934274"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:52:38 -0800
+X-CSE-ConnectionGUID: Whnh8tBzSvWpBvRafuqLUg==
+X-CSE-MsgGUID: fb9MTutvQyacAgoT780QVA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="7079752"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:52:35 -0800
+Date: Thu, 10 Dec 2026 15:52:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v3 2/6] staging: iio: impedance-analyzer: ad5933: reject
+ frequency code overflow
+Message-ID: <axquoAKq1JHy9EUy@ashevche-desk.local>
+References: <20261209122901.168754-1-punnaysharma805@gmail.com>
+ <20261209122901.168754-3-punnaysharma805@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -71,156 +86,85 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ex19-06.utu.fi (130.232.247.46) To ex19-16.utu.fi
- (130.232.247.56)
-X-FEAS-BEC-Info: WlpIGw0aAQkEARIJHAEHBlJSCRoLAAEeDUhZUEhYSFhIWkhZXkguLT4lWFxYWFhYWFBeUVxfSFhISFpdSAIJCQMDB0YFCUYDBwEeARscBygdHB1GDgFIWUhZXkgJAygB
- HEUDBAEGDw0aRgwNSFhIWkhZXEhZW1hGWltaRlpYX0ZbWEhQSFhIWEhdSFhIWEhYSFleSAkDKAEcRQMEAQYPDRpGDA1IWEhZXUgJBgwRKAMNGgYNBEYHGg9IWEhaWUgM
- BA0LAAYNGigKCREEAQoaDUYLBwVIWEhaXUgEAQYdEEUBAQcoHg8NGkYDDRoGDQRGBxoPSFhIWVBIBh0GB0YbCSgJBgkEBw9GCwcFSFg=
-X-FEAS-Client-IP: 130.232.207.30
-X-FE-Last-Public-Client-IP: 130.232.207.30
-X-FE-Policy-ID: 3:5:2:SYSTEM
-X-FE-Hostname: fortymile.utu.fi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; d=utu.fi; s=out-utu-v3; c=relaxed/relaxed;
- h=from:to:cc:subject:date:message-id:references:mime-version:content-type;
- bh=HHqQ4KMuCHp15jQ+QGVGQ5JlceM4gSw7V8KxY58pjpA=;
- b=ZsEeaF0kSKa4/gFKFC2avOelLRE/ilJKpvnG5jWXIQELhVSOidpCvlgEGC2lz517wmSW5Uz0aJE5
-	7HuydTRcmrk1r50/i3bvgPd+WLiD+OWaK4WOBe2urk2OunD0FMjcfFYfhU7hJ6564k6zbzjblKgG
-	F9rg+IdA9WDm3NE7uY14x9/MjLqW0LOMgxWZStNrFMfI0SEvpMtuCyNCpvl7TnkAbFmPYsOSuRto
-	QcOZLF2bcPbSnLMp61N6tI7UBJ4hgQ4SWCq3cs31xlrhvGC0xU29fQubfw3c8AAL4omYUDGHONfz
-	i5UXRab3Ggx7W6OXRPwJ4EjSQ0AW7QnMPmRP3g==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209122901.168754-3-punnaysharma805@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Add functionality for turning the SGP40 sensor heating element
-on or off manually. After turning the heater off, the sensor enters
-idle mode. Track the state of the heater in the driver, as the device
-does not expose current heater state via any register.
+On Wed, Dec 09, 2026 at 05:58:57PM +0530, Punnay Sharma wrote:
+> The frequency code is masked to the lowest 24 bits when it is written
+> to the start and increment registers, but we don't check that
+> freq * 2^27 / (MCLK / 4) fits. With a slow external MCLK the chip then
+> runs at a different frequency from the one written.
+> 
+> Move the conversion into ad5933_freq_to_code() and use it in
+> ad5933_store_frequency(), which now returns -EINVAL when the code doesn't
+> fit. The 10 kHz start and 200 Hz increment defaults in ad5933_setup() can
+> overflow the same way, so fall back to the highest frequency that fits for
+> those.
 
-Turning the heater off saves approx. 2.5 mA compared to regular
-operation. The heating element is automatically turned back on
-when measurement is performed.
+So, these BIT_ULL():s become magics. Can we define them with good names and
+reuse?
 
-After a cold power-up the heater must run for up to 60 seconds to
-reliably detect events, and up to 60 minutes for the sensor to reach
-datasheet specifications. After warmed up, turning the heater on
-170 ms before measurement is sufficient when running at 1 Hz sample
-rate. The driver does not enforce any of these limits, user must do
-it manually. If in doubt, leave the heater on constantly.
+...
 
-Signed-off-by: Jaakko Koivisto <jmatko@utu.fi>
----
- drivers/iio/chemical/sgp40.c | 66 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 65 insertions(+), 1 deletion(-)
+> +static u64 ad5933_freq_to_code(struct ad5933_state *st, unsigned long freq)
+> +{
+> +	return div64_ul(BIT_ULL(27) * freq, st->mclk_hz / 4);
 
-diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
-index 27d94ffdab02..ba96132d7ffe 100644
---- a/drivers/iio/chemical/sgp40.c
-+++ b/drivers/iio/chemical/sgp40.c
-@@ -44,6 +44,7 @@
- #include <linux/i2c.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
-+#include <linux/kstrtox.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -68,7 +69,8 @@ struct sgp40_data {
- 	int			rht;
- 	int			temp;
- 	int			res_calibbias;
--	/* Prevent concurrent access to rht, tmp, calibbias */
-+	bool			heater_enabled;
-+	/* Prevent concurrent access to rht, tmp, calibbias, heater_enabled */
- 	struct mutex		lock;
- };
- 
-@@ -288,6 +290,30 @@ static int sgp40_execute_self_test(struct sgp40_data *data)
- 	}
- }
- 
-+static int sgp40_turn_heater_off(struct sgp40_data *data)
-+{
-+	struct sgp40_tg_measure turn_off = { .command = {0x36, 0x15} };
-+	struct i2c_client *client = data->client;
-+	struct device *dev = &client->dev;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = i2c_master_send(client, (char *)&turn_off, sizeof(turn_off.command));
-+	if (ret < 0)
-+		return ret;
-+	if (ret != sizeof(turn_off.command)) {
-+		dev_err(dev, "i2c_master_send ret: %d, expected %zu\n",
-+			ret, sizeof(turn_off.command));
-+		return -EIO;
-+	}
-+
-+	fsleep(1000); /* Max duration for command turn_heater_off. Datasheet table 8. */
-+	data->heater_enabled = false;
-+
-+	return 0;
-+}
-+
- static int sgp40_measure_resistance_raw(struct sgp40_data *data, u16 *resistance_raw)
- {
- 	int ret;
-@@ -318,6 +344,7 @@ static int sgp40_measure_resistance_raw(struct sgp40_data *data, u16 *resistance
- 		return -EIO;
- 	}
- 	msleep(30);
-+	data->heater_enabled = true;
- 
- 	ret = i2c_master_recv(client, (u8 *)&tgres, sizeof(tgres));
- 	if (ret < 0)
-@@ -451,10 +478,47 @@ static ssize_t serialnumber_show(struct device *dev,
- 	return sysfs_emit(buf, "%llu\n", serial_number);
- }
- 
-+static ssize_t heater_enable_store(struct device *dev,
-+				   struct device_attribute *attr,
-+				   const char *buf, size_t len)
-+{
-+	struct sgp40_data *data = iio_priv(dev_to_iio_dev(dev));
-+	u16 __ignore;
-+	bool val;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (val)
-+		ret = sgp40_measure_resistance_raw(data, &__ignore);
-+	else
-+		ret = sgp40_turn_heater_off(data);
-+
-+	if (ret)
-+		return ret;
-+
-+	return len;
-+}
-+
-+static ssize_t heater_enable_show(struct device *dev,
-+				  struct device_attribute *attr,
-+				  char *buf)
-+{
-+	struct sgp40_data *data = iio_priv(dev_to_iio_dev(dev));
-+
-+	guard(mutex)(&data->lock);
-+
-+	return sysfs_emit(buf, "%d\n", data->heater_enabled);
-+}
-+
- static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-+static IIO_DEVICE_ATTR_RW(heater_enable, 0);
- 
- static struct attribute *sgp40_attributes[] = {
- 	&iio_dev_attr_serialnumber.dev_attr.attr,
-+	&iio_dev_attr_heater_enable.dev_attr.attr,
- 	NULL
- };
- 
+	return div64_ul($NEW_DEFINE_BIT_27 * freq, st->mclk_hz / 4);
+
+> +}
+> +
+> +/*
+> + * The probe defaults can be too high for a slow external MCLK. Use the
+> + * highest frequency that fits in 24 bits instead.
+> + */
+> +static unsigned long ad5933_fit_freq(struct ad5933_state *st,
+> +				     unsigned long freq)
+
+Why freq is unsigned long? Do you expect values bigger than 4GHz?
+
+> +{
+> +	if (ad5933_freq_to_code(st, freq) < BIT_ULL(24))
+
+	if (ad5933_freq_to_code(st, freq) < $NEW_DEFINE_BIT_24)
+
+> +		return freq;
+> +
+> +	return ((BIT_ULL(24) - 1) * (st->mclk_hz / 4)) >> 27;
+
+	return (($NEW_DEFINE_BIT_24 - 1) * (st->mclk_hz / 4)) >> 27;
+
+> +}
+
+...
+
+> -	ret = ad5933_set_freq(st, AD5933_REG_FREQ_START, 10000);
+> +	ret = ad5933_set_freq(st, AD5933_REG_FREQ_START,
+> +			      ad5933_fit_freq(st, 10000));
+
+I would leave a single line.
+
+...
+
+> -	ret = ad5933_set_freq(st, AD5933_REG_FREQ_INC, 200);
+> +	ret = ad5933_set_freq(st, AD5933_REG_FREQ_INC,
+> +			      ad5933_fit_freq(st, 200));
+
+Ditto.
+
+...
+
+> +	if (ad5933_freq_to_code(st, val) >= BIT_ULL(24))
+
+	if (ad5933_freq_to_code(st, val) >= $NEW_DEFINE_BIT_24)
+
+> +		return -EINVAL;
+
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
