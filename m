@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896939;
-	b=Awy/7QNURDnbMqhzNSzxbnamhba1x5c5RyirgUL873dc8t0H+z1sYjHIvS4EM3gDtfcY
-	 XKTsOgD9DuA97NSnUkJTQUKqznwW9ypqnep9Us0DbnWtwNlCMBHOsQrazS6PdqIbgqikV
-	 dbC5EdhgATyEuTB9WGaH6mIP8NWynKo4x7crSwQkPs5BEAVGmpXA5wK6JpLKbcJnPqCDs
-	 fbGddEL73l/GLDE18r0stcWvjVNIU18Wftlptq3N1YaF2z1SnUh9TuHvSR9sC9TlPcsJu
-	 3rzySJi6rueowafAMPzGHBYUdTBFLs65yprq5yNrfpILM43Xsf7+Jupyotf75SHycbQ==
+	t=1796899321;
+	b=vlbdAFQIKhHr0xKyPUAvdzb+jMIHo2xXceIyhV6J0iRtlr+/NteqiM87IMBNbCVvFgg7
+	 jRWDWXjt+bq1M5Vthh9y3R2GBl3+Kmgdj0lKIMbOYkeOOGZeo8Qj/BsfPS8mmTRn9mDmA
+	 IlVoQG5LFrvFn7f9BSJ93OIEZwj3D2/AiNOBfUP6BAgE9jdY3kBjO/LAp4cg2qzKh6VQa
+	 apd8MW9Bw3GiifQYSpre6BMMCRKKyirDVD5avleTgbttvZH2bwYS+qTi5zd/jG2xEqW1G
+	 6GKX2ax59eS9c9ejZ1Koly3spAl0Y2ayTgpJ87jDNJ7s6yjrAj8FMIeg8IKg07PtAJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896939;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=p9OPHGLH7OXdNtH5AN77na1wyZbogqD3W5hyQMlpkiU=;
-	b=IJpMJVj8gwvtXiddAXrSWYvnfWMNArpkaFqq3vrFVqbTJnx4fHwH6gmaVuMnvlnweqRQ
-	 TgWfKkZ7d9u+JegewLp4uiZLyQyuIvMpomeauZOTAc42yweJ4y+XRbbp6odB4WSlsYlzE
-	 hpFiLTgplrWyqfsacGEp2DjuUv9Q7bRbRjnET0HSwwDHxPIfXgakJpTm5S1a42NYnkJUI
-	 wrMlq8Lmp36yFmvNyd7GvJbcbSKKDu/ODR/lkhPrsAhj7/zHTl1eJaaAao3ZkI0QMrYaC
-	 SDIeVLiFUktLPNh3Z1lNW/318bHJbbCp4gmVQTDTWGFt3X7cjxZtlWePMQf/EsOl62g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899321;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3C23xm1T4A6UtZPrNQD9vom32I78WEOmWSEz1A3e5qU=;
+	b=5dMRUkdLF4+rtnkFkgdq2j0fuRuL1OGetcDg/fUn7O4AAXA96UhNX4lT0i7PCKtSgNRu
+	 Ulm5ROPOEph+6iAGjlT77R3KbwHt+g1FKrdMw5JVhq4QvKFYGjojG8jppCAnX5MlTiYhq
+	 vUogGAvm+biOcl9Sn2wZC2yYHN5JvCwhPFS34ROLBcq7ZoMKif1lyPKefxL/bj/DGS7mw
+	 NrSNOFpG+W3D6vTc29rfBju6TVSbEo6mqsmpb5al9mF/YFaVVIpkreA8NtNWCcvgAijJY
+	 0Xs9Uz+vg8qUKbqAAOaSO8f7sNTCgRgbfCNOnRdXk3mfXe6OjoAyWYEeqyjldtUjlmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RSgVLgje;
-	arc=none smtp.remote-ip=160.236.53.224
-Received: from mail-m16023653224.xmail.ntesmail.com (mail-m16023653224.xmail.ntesmail.com [160.236.53.224])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgXzFoPF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DFD606A682;
-	Thu, 10 Dec 2026 10:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2DFD606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED47C606A31A;
+	Thu, 10 Dec 2026 10:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RSgVLgje
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 707279491;
-	Thu, 10 Dec 2026 18:01:47 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v7 5/5] arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
-Date: Thu, 10 Dec 2026 18:01:31 +0800
-Message-Id: <20261210100131.2726134-6-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210100131.2726134-1-damon.ding@rock-chips.com>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgXzFoPF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7581F00A06;
+	Thu, 10 Dec 2026 10:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796899320;
+	bh=3C23xm1T4A6UtZPrNQD9vom32I78WEOmWSEz1A3e5qU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YgXzFoPF9TSz0/xY5/stTgx2j7Vzg7pocmk7+mYhLhCOnExAn5bO9C/KP9DMDwgV7
+	 8WKOXpGaJLm1Gl47CfHihgWo7iNGxOja+qR72n4LQUCzyhwR0ofjRR93rdl7UlXNTB
+	 nnoiiYIVampFRM+Fr3+fk9MDG2kgXXMz93d/x971mGSe+d0hxZIWAjBQzWyK2D75nl
+	 wGKRZZr6vCuMlSwKLY2cgpUYnXqgT1J8eKgPFNMaOpCYOpBCa3v5GF1+7wgp0ZE0Hx
+	 cLa0FL8HMWD8esiYkwEF4MEgFYccOO0o2hZDXWJY9C4NMOGk9DKWp6xomdsjCqHMBx
+	 rylKUTTVH+ViQ==
+Date: Thu, 10 Dec 2026 18:41:56 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Scott Collyer <scollyer@google.com>
+Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] platform/chrome: sensorhub: Reset FIFO state on
+ EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <axqB9JUegkd4YRq3@tzungbi-laptop>
+References: <20261207232146.3649746-1-scollyer@google.com>
+ <20261207232146.3649746-2-scollyer@google.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -76,275 +64,57 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25f66dfdb03a8kunm07bfe31b135fcb
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTktNVk1PGk0ZSxhJGRpPH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RSgVLgjeCoxr+jM/GGs4LVua+/U7dsJBXLe0dZDkm9Z36qehyw5iiiK9CKxI2jyW8+VtDZlp+GIQzv5bITZ1hnETTveo/6qDfA8iPh7fLg/zI0rOpRtVrEeJV6EsgpaljaH0edXHzHtDbsaK+Y8VHK1QGSfI4KcPpj53WQ7CUyY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=p9OPHGLH7OXdNtH5AN77na1wyZbogqD3W5hyQMlpkiU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207232146.3649746-2-scollyer@google.com>
 
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+On Mon, Dec 07, 2026 at 03:21:45PM -0800, Scott Collyer wrote:
+> Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() by
+> clearing the overflow, filter, batch, and future-timestamp tracking
+> state, resetting CROS_EC_SENSOR_LAST_TS, and re-enabling the sensor FIFO
+> interrupt via cros_ec_sensorhub_ring_fifo_enable(). Set
+> notifier.priority to -1 so cros_ec_ready_event() (priority 0) refreshes
+> EC protocol state first while the FIFO is still reset and re-enabled
+> before individual IIO sensor drivers restore their configuration.
 
-The RK3576 has 16 PWMv4 channels across three controllers: two channels
-in the PMU1 domain (PWM0), six channels (PWM1) and eight channels
-(PWM2). Each channel is a multi-function hardware block: PWM
-generation, capture and other functions share the same register range,
-clocks and interrupt.
+Please drop the forward references to IIO sensor drivers.  They don't
+exist for this commit.
 
-Add one controller node per channel, carrying the shared resources and
-the pinctrl of the default output mux. The function of a channel is
-selected with the "rockchip,pwm-mode" property, which defaults to PWM
-generation.
+The patch overall looks good to me but it seems it isn't based on the
+latest linux-next.  Please rebase.
 
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> diff --git a/drivers/platform/chrome/cros_ec_sensorhub_ring.c b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+> index 448f11ba5e62..9409633f1665 100644
+> --- a/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+> +++ b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+> @@ -978,6 +978,32 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
+>  	sensorhub = container_of(nb, struct cros_ec_sensorhub, notifier);
+>  	ec_dev = sensorhub->ec->ec_dev;
+>  
+> +	if (cros_ec_get_host_event(ec_dev) &
+> +	    EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)) {
 
----
+It deserves a line of code comment.
 
-Changes in v6:
-- Model each channel as a PWMv4 controller node with function child
-  nodes.
-- Add a PWM generation child and a capture child per channel.
+> +		int ret;
+> +
+> +		mutex_lock(&sensorhub->cmd_lock);
+> +		memset(&sensorhub->overflow_a, 0, sizeof(sensorhub->overflow_a));
 
-Changes in v7:
-- Model each channel as a single controller node: the pwm and capture
-  child nodes are gone, and the function is selected by the
-  "rockchip,pwm-mode" property of the channel node.
----
- arch/arm64/boot/dts/rockchip/rk3576.dtsi | 208 +++++++++++++++++++++++
- 1 file changed, 208 insertions(+)
+overflow_a was removed since 5d4991976df2 ("platform/chrome:
+cros_ec_sensorhub: Unwrap sample TS relative to FIFO TS").
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-index 9d9e9d7868a0..7f0babeff430 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-@@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
- 			status = "disabled";
- 		};
- 
-+		pwm0_2ch_0: pwm@27330000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x27330000 0x0 0x1000>;
-+			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-+				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm0m0_ch0>;
-+			status = "disabled";
-+		};
-+
-+		pwm0_2ch_1: pwm@27331000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x27331000 0x0 0x1000>;
-+			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-+				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm0m0_ch1>;
-+			status = "disabled";
-+		};
-+
- 		pmu: power-management@27380000 {
- 			compatible = "rockchip,rk3576-pmu", "syscon", "simple-mfd";
- 			reg = <0x0 0x27380000 0x0 0x800>;
-@@ -2809,6 +2835,188 @@ uart9: serial@2adc0000 {
- 			status = "disabled";
- 		};
- 
-+		pwm1_6ch_0: pwm@2add0000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add0000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm1m0_ch0>;
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_1: pwm@2add1000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add1000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm1m0_ch1>;
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_2: pwm@2add2000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add2000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm1m0_ch2>;
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_3: pwm@2add3000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add3000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm1m0_ch3>;
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_4: pwm@2add4000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add4000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm1m0_ch4>;
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_5: pwm@2add5000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add5000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm1m0_ch5>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_0: pwm@2ade0000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade0000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch0>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_1: pwm@2ade1000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade1000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch1>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_2: pwm@2ade2000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade2000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch2>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_3: pwm@2ade3000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade3000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch3>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_4: pwm@2ade4000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade4000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch4>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_5: pwm@2ade5000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade5000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch5>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_6: pwm@2ade6000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade6000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch6>;
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_7: pwm@2ade7000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade7000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&pwm2m0_ch7>;
-+			status = "disabled";
-+		};
-+
- 		saradc: adc@2ae00000 {
- 			compatible = "rockchip,rk3576-saradc", "rockchip,rk3588-saradc";
- 			reg = <0x0 0x2ae00000 0x0 0x10000>;
--- 
-2.34.1
+> @@ -1082,8 +1108,15 @@ int cros_ec_sensorhub_ring_add(struct cros_ec_sensorhub *sensorhub)
+>  	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
+>  		cros_ec_get_time_ns();
+> 
+> -	/* Register the notifier that will act as a top half interrupt. */
+> +	/*
+> +	 * Register the notifier that will act as a top half interrupt.
+> +	 * Use priority -1 so cros_ec_ready_event() (priority 0) refreshes EC
+> +	 * protocol state first, while FIFO state is still reset and re-enabled
+> +	 * before individual IIO sensor drivers (priority -2) restore their
+> +	 * configuration on reset.
+> +	 */
 
+Same here, drop the forward references to priority -2.
