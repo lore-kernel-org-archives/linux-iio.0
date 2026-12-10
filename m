@@ -1,47 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914269;
-	b=Y5nbVggMr8Op6bmNqgAbqTp5ljdnWx3UUcTz2qP+xLg6ePJ/Zb4BWUbTT4/puJNrJtCe
-	 CiG4gBP3Rr93KC+RxY93lw4Z0nagITS2WTYjCJ/YBUnGvcn9oebkXfdXzmTV7rspU9nq2
-	 uwJaeLtny45YOUYXuG2cp7XeMcwC5vBEL42qcHv+PY7NEJZq+/hjx8MjnowWtFQBqlMoM
-	 EQIbt/PpYA2pMQE4xUBm/Xat19jai+DuAF3LxGcGMK72vAkBBweHigdzUs5n6g6lEkXuf
-	 XFwUecM5NX1eyEKuM1BKY1o74fGA05zZI18GPf2O0PclS0dLtgQssp11zHa7mSf+5JQ==
+	t=1796914393;
+	b=s5av2UvXVDQrH6//qfFnsXWMR8VFikE0aXgSlmfu+3GwdAbNIggGW3BB+6nez/DAAJT+
+	 831wEiELlkOjiL3vlCXjO+IV987YL2MP3CPkxGmoEekcDtW5JVdsLywdXhSAIRAXM9hr8
+	 ApfP+LiQJxjrd2c1hG+sBQ4tHbTHaBuqWLxwpThm3Ftc+MAUelkymniwCZoGlyC0YRK0A
+	 DA/ET7c5uO+gThcFUWnDGzIwHIRRoga4bGzWzs2isl7elylSzvdsGBSExj5pBe+K4nUwX
+	 Ehgfr0R69gHm56evxZDSR98PjlnkV04JLGLtJ0jqWz42mN0d68gW+/KUqhPvdo84e+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914269;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
-	b=q7R8BNeDY/7PXVbYPmKykTjkaeAgzRNE37Zu9zR6bjWkxpLVx9SOPEFSdmQfZmdu9teh
-	 Z4goUvxnIhuW0+u79xrhJwHWVEvv8lXcOd5cXZGeeMCaXxeCByO+rgoundlxuX0/eq2IC
-	 c17BLOdsnMnyuJKMlValOlr8Jvg9tPbhKQg/yyYcMN+YjaJ16wAJFpsHjOeoBa6E6MRlA
-	 +PIXBskaxC9qYcI/4Nfn3SejcjNaz3KTHpUHbTBV+VIKvTkCKdzMMXuytrFgtWs36Trk9
-	 JLDOQ7VmgtAavsb2y3yFr50hFlLJustrzFGitqVXSOIt3qawrXwUKhFga+of/5ora3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914393;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=n85I6pie4kkO+En61C+4HbfkM4forzMRMLWihr90vMg=;
+	b=NF52q1JJIOPwQzEUnmfzGwjmsbjeDUQ8wTrGMilRkmVRV/JpWQ4QxPa+KFEyvAzeGZ3w
+	 5249d2YmWgv/iekASHYA9ys0g/ORVr/XFpr1z/iJkfMpjFVz+dc+V9/BQHe8SPibclHQU
+	 NwGj3XE18eC3P9qJK4z4B3ExkoaITctWvwcXOEJwCzhqMmZus7DODwBtuSNDBdfwrTvEp
+	 gyVbsaG9hqj11/u0RBo2F7eJILARZXDk5PM52NBSeRM0eKiqr7xpXfjdPL/4CTMdVs3AB
+	 Druiji5Lyl/PgWCiW5o64heAfftuQpG4piK2ZO4FQY8wJadRd5v8ZmFhjZj+a5jrJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NNyUH/8j";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A6606A33A;
-	Thu, 10 Dec 2026 14:51:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB00606A31A;
+	Thu, 10 Dec 2026 14:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB00606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8D71F00A13;
-	Thu, 10 Dec 2026 14:51:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914269;
-	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nt2BaprkFQpkKfGAxw3r4gnwB4JoQlWtRufPWvuCtNS/WR+zxCH9tUhX2odLoSAkt
-	 Pibz06Ads91uqIeoitKUc0O2mJJlpIama/Ccz4i3JmnX3je9GVaEbq9oy5j3W+JR3O
-	 7e0V1s/5CBLe37N/CSmBg7JjJfkb6BLhUYW+3ndwtUM0679lZ+7G4dXR2B3Y8QFiBS
-	 EfyeEkC47cin2LK+3BIXEpkMozBd8jlpZOMBrVR2sFKeLBKXTg3j+UJ6KBS7cSOvSW
-	 BHqMele0KRqj82zkJ2x+xgAt47nieXJ0kML3cVqj+qoHJb6vZQFq0ql/MZWqPM9NEX
-	 ZxvmvpYimwfWQ==
-Message-ID: <38eb65a0-222f-468c-a8cd-e822b8297452@kernel.org>
-Date: Thu, 10 Dec 2026 15:51:03 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NNyUH/8j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796914394; x=1828450394;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=n85I6pie4kkO+En61C+4HbfkM4forzMRMLWihr90vMg=;
+  b=NNyUH/8jejTjd0kZoqQLlGX8KaazGe4vbSDdgTBbL5vW5OYS+R4OgFey
+   aRd0xm1gaethAjuGd18boC3p+Wza3FCUuiw0QoV/QnQGy5aacEFyW/1ek
+   XNctjhes3p+mUHhz+CR95uwAxOl3TgpsxhcT5sTBcIkRfwcih+sjKe8YX
+   cj1FPtC+1dxr4W1bvgXQyWXZ6/6MSBt63UkYuII1JBPtcg29DuxmG3Nz/
+   t8BGUGC51meES4+YqQ1joudiTdGFruPJqStyjDWHAmMJ94//VeeZmrLSz
+   wjuxQC3nengPVa8uHuqNW1LCdzk6q2T634qagsusUx/nJZxekenslgQcz
+   Q==;
+X-CSE-ConnectionGUID: vzoXnynpRn2DFw/faTY5Xg==
+X-CSE-MsgGUID: TkQ7rBHASbmH9NY9eiv/8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5859971"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5859971"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:53:14 -0800
+X-CSE-ConnectionGUID: l4IRHNFXS4Kbs4omJz5kNQ==
+X-CSE-MsgGUID: YeQRE8/WSNWGA8Vfw7zDNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15555749"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:53:10 -0800
+Date: Thu, 10 Dec 2026 16:53:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ariana Lazar <ariana.lazar@microchip.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Marius Cristea <marius.cristea@microchip.com>
+Subject: Re: [PATCH v6 2/4] iio: core: add IIO_CHARGE channel type
+Message-ID: <axq807O6OOJzk4fk@ashevche-desk.local>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+ <20261210-pac1711-v6-2-2be708c1376d@microchip.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,43 +87,38 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v6 1/4] unaligned: introduce be56 unaligned accessors
-To: Ariana Lazar <ariana.lazar@microchip.com>,
- Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Marius Cristea <marius.cristea@microchip.com>,
- Andy Shevchenko <andriy.shevchenko@intel.com>
-References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
- <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-pac1711-v6-2-2be708c1376d@microchip.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 10-Dec-26 15:34, Ariana Lazar wrote:
-> From: Marius Cristea <marius.cristea@microchip.com>
+On Thu, Dec 10, 2026 at 04:34:06PM +0200, Ariana Lazar wrote:
+> Add a new channel type for Coulomb counters, which accumulate current
+> measurements over time. The sysfs attribute is in_chargeY_raw and after
+> applying in_chargeY_scale, the value exposed is in milliCoulombs,
+> following the SI convention used by the IIO subsystem.
 > 
-> The MAX34417, IIO driver, is using some unaligned 56-bit registers.
-> Provide some helper accessors in preparation for the new driver.
-> 
-> Signed-off-by: Marius Cristea <marius.cristea@microchip.com>
-> [narmstrong: update commit message and move to include/linux/unaligned.h]
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
-> ---
+> This new channel type will first be used by the pac1711 driver to report
+> Coulomb counter measurements.
 
-You can drop this patch now, as it has been merged as part of Neil's series:
-https://lore.kernel.org/linux-iio/20261130-topic-sm8x50-iio-max34417-adc-v8-2-6efef2782816@linaro.org/
+...
+
+> +What:		/sys/bus/iio/devices/iio:deviceX/in_charge_raw
+> +What:		/sys/bus/iio/devices/iio:deviceX/in_chargeY_raw
+> +KernelVersion:	7.4
+
+No way. This boat is sailed long time ago... Minimum one for new ABI is 7.6.
+
+> +Contact:	linux-iio@vger.kernel.org
+> +Description:
+> +		Raw charge value read from the channel. The device acts as
+> +		a Coulomb counter by accumulating current measurements over
+> +		time. Units after application of scale are milliCoulombs. X
+> +		is the IIO index of the device.
 
 -- 
-Kind regards,
-Joshua Crofts
+With Best Regards,
+Andy Shevchenko
+
 
