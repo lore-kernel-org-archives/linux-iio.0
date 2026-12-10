@@ -1,87 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884834;
-	b=Gs5ONscEgAduQCt/I0/L15y6tGVeUdSXcdZTolIFJjdnQdHv7PWD6dq+lPX+FC9S73G6
-	 +CyFtDe+kHixCgVs5mrberPTMhIjx4BzvCe7SC14aO30vG0HPoaFvJIMrIOO+/VH1U5Z5
-	 AfQF6N34rgd+/7PZ3/1Yeyj/ttks1yPdaplxMJt/Gj0LfykaPZz1QmJRvZCoFj+eme9bK
-	 VgRZY/wlEqHX2r7zDsIqFBiaBTBEcjNYEHabTuAPW+duYgQoLJJDYYZtDm1qAEeEwv7tT
-	 A5BTeSPjRo9LmITcGTHHixSgClaedawNW7NXu7iCF4P4R9sZVv7lQgg9F1SZYl8yLBQ==
+	t=1796887090;
+	b=VIvaxqAYo9+EfizEtGcCShbN9aYAn4sLUtwM3p/Le5Ck/9elEXP3PqdC/Fk9F1oSrezx
+	 HO+hpUyzEbzza/TXHW7AasJb7hqM7pqNwlCcwkqkzbQ5RjeEqyt+Mv8FkWbsPuui9qwEq
+	 lRmtUpDMzTlz5T1xiNfCfgrr3SIiLs4bSgMuOB3ZJ5cpd6s+G1YCxSBV+5N51kmYfCvRW
+	 T2CCikXNuqBV9YOL5z3Pn6+fSmIfC2vzQOvNxJN7cLJRzt+L2WuwBvCbHW+FYCn4YmmPC
+	 VFNtijhB45F0uuGFnAYCGVQHE6aeSU7gZSr9stycl8iuWWg9j4uNbpRWqZeFPVaRzyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JSSXzEtfQGJXq5a9oQmgV77pYyo6kafCPez575gQotI=;
-	b=ydgms2JylQffbia+RvLtyQgtCtEs3A0mXzVdnA5Im+F+FzX1IpW7/N/m4BiBcQwXPCy2
-	 Z7ahgci7PgVyLieOLdseyYWROaBO/GZPzGYizLK1Tv7eyJKa3SQSdR6NqtSI74chshz8A
-	 4yiSP5ReTG1fY3pJKDDeJMF1uTcsdMKPXsT9cRiwNN/fAUbOTfPyTuMH40CGPpcsFpgG2
-	 CBLLFDkZavMOCkGMguivgdSQnantLm7UFI91EFkXNw4nYBH6g4PZX9618eQ1j4I0pdf25
-	 PLaLSPMPLin43vaamDhs1G9fp1xHuNGFFAry7h8QR0vsBKuLGJusIX/VuCnjLvpmFJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887090;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=StT/KPA/CiDmZpHAGr872stV0y0/xJaHLnMoa0icFWA=;
+	b=IM7W/yX5i094t/EvItMVdyoCSf+aYjvafFYIl5aUmzvG4oSPud0tAiPlLpQrjtsGqOoz
+	 xiEtmujIccs3OB4xXT490zz5X1mkGqyjqMig+VWd3spwwW5MswIPMnu0HYKIy3xDQjlPV
+	 4eUqVrJPegDZUAevhB6BfYa65fXbE3QncSmoghpn7CP/bR9bkHmJRShTpLNmPLztdxoBo
+	 o1E6QbwVdzP0mNgg2YDnw/UL2Dd8jd15/84i3MgV9ZqjTSlAxEpdrTsI3AePXmSH1i50t
+	 jkqdgfb+nSaOgSXII1J+RNgb3Ct/Q7p0PbaLz7pEsFCe0veJAwVZKpEHADb2haVCEdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvZ1vaoq;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Ckab2/PQ";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KhtX5+ND;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5087A606A32F
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 06:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5087A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DE9606A31A
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 07:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29DE9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvZ1vaoq
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b040694fe2so2626371fa.0
-        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 22:40:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ckab2/PQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KhtX5+ND
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA5kgUB218971
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 07:18:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	StT/KPA/CiDmZpHAGr872stV0y0/xJaHLnMoa0icFWA=; b=Ckab2/PQfCtrWUTt
+	I+FrmSmlor4bsizOwI3gdxcOKk3PvbSlOsWV9n7J29JewRWHqMBTwIZ+MDu/T7dZ
+	q6vb9fZwyJq+hwaPjWLhEFuAD27UDksaT3dLBDn1QxbEwnfVYbvO62RxVeeduDMV
+	l5OfImcX2F6eDUUoppADIvfRBFu/AED+I7YbTIwiqd62M+bxycNDYkTxKhGGPwpo
+	iMJLhTY5kwqxYGLBBwtLprJ+KKifrJJdt/aQpp1CgNbAATolI+C8Y/pU7HyqOsDe
+	iSboBVhlG5ABbNSrC8y+sshgsvNhnHwgni4Ylz8SPIsJNtCDGUvjrtcMtp2jb8aH
+	FbLZWw==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pqkj51-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 07:18:09 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so1347774a12.3
+        for <linux-iio@vger.kernel.org>; Wed, 09 Dec 2026 23:18:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796884832; x=1797489632; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JSSXzEtfQGJXq5a9oQmgV77pYyo6kafCPez575gQotI=;
-        b=gvZ1vaoqpwfNQIhygZ/8MNAEBAMgy9JS6fJw2mnh/0EQiu5gZT/Y2g0Fj3eV7lrJJj
-         XUJs1FDuebZFqojjpWQ7Dg0bobkWum1LypjwIkcPvhkikJjiYRQzKsFutNHDMTxhT/tw
-         +RXbZqIMsEVNdRIuN98EedrGmTDIlojO6gOA5ilIdfpZuphuZ14Fq0JuZDy/NdPHflmc
-         WHRCF0V2bu/DPYBLq3NMvvsblmdzBzQIgUr74Mxq1EnzaLkoaQp7PRkeX3m7LwZaOlQ+
-         UTdsKMhVrkLHYHRUV4vDuKvlzIhGItFMHDWDUbYA3N87MPCz0u5Rp8rvF68DauESx6co
-         YchQ==
+        d=oss.qualcomm.com; s=google; t=1796887088; x=1797491888; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=StT/KPA/CiDmZpHAGr872stV0y0/xJaHLnMoa0icFWA=;
+        b=KhtX5+NDqvarLFTKNZ7+ETg/gzJ1AFLg+2X1jKClX0xfFtFN177my1XzLqu+uxsqka
+         GAxeYAQ4c8eUJCxVEywa5J5pJtu9ojkU3xjA7tgjvlocgc/gMMxdSJSLJBs3Gu3jKvqz
+         IkvcM1oPGDaMKtazgIp81812wpUE1I2zrcamuW9Wh8vLl2UUuD1emLRIUXZmpdOXvg6Q
+         lcHRMkZKx/4zO6wDYrAv/lVELhrVKCezhhJbgECloE1Ui5pDsMvqTLhQlvcHvKf6nLaf
+         7GLJcGcGYBRgzGmT+PfNHhyBbxwBFF6y0sfChZfel2U+gdMnFEyDSnmE3brg1uv2W2Q5
+         JJBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796884832; x=1797489632;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796887089; x=1797491889;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JSSXzEtfQGJXq5a9oQmgV77pYyo6kafCPez575gQotI=;
-        b=iTU37VVJDOoA81Uu3WUDobzLKmp7W2clbLBGbPUspCqvAyKQ1K9+ooXW+ntAoupi8j
-         7n/uoJaqINj033WWmKa2SZ8EEufIA9Oc1DkLEU8JcC20bEdymNpJ3XErf/NqV8AQDQCD
-         c7D89637X92DKUvqFhRQ7c0jsmt/DdlR2Ro7ZhxckUm4FH/Z+W+T3FVnciJlD568BU/2
-         TlpoKaRE1uUe4ff+gFMVtEBZSBMyJTsrH/8f/Afnv+MJr2sv2d570pDMsymg5+OzpAb6
-         ZmBXFL5gU8z+c0txb61RTLQKdqDmfLMrJ5hMq84ZUnw55yDztNhId1c+rf7LhjRy976e
-         DRew==
-X-Gm-Message-State: AB4q+uFbSmj8wrFeXBp2TYLHDGWvk6sGngrT1mWY/LELUknPs9nX0p+n
-	OH9NYL45v5rCVA7r/fmY4y+ugTvNlwKfNtlbY3iGAoXgl/gRNjVpP7QK
-X-Gm-Gg: AZFdTZcWXohSofqfcyKcorcfNSKWm0ZWuyKva74WiV8LpBbryt7+Gv46GGKPIRk8P++
-	9aTSEANNQ0H80TYLvYBPzODsibLCTpBsEIsPE2bJnogol9sbVkyTvjCKDXLohx60Qh0KT9voRUa
-	x1aQc5VbQ4o40iG52ilGwHgmynTSWsPfn0iqDu1VCkdst8V7Z6wurawzecbQBso0kR+Y1iRAyOP
-	/7tkEnrppa0/iwkUn4bso7NHH2y9cC5b26FdPd7ysWJB3bmnOR2BaQMv308DDABm1aygjaUxSiQ
-	r++VCCthm4ni98KxvmYHxob/R7HS1mUsXo9xZ5m6GSiWw41OUxsop5mn3nOPFUdzxdlhsiom1Vx
-	Todc/w/5pr2zX3GcgOQdkN77cAmSi25EAAM+CBRV1iwatb4x7Rcww9+OXr1ho9HgRpG1+zHSxGi
-	ytmMg7jjJhZJWx5l3Kzb8G2V3ivHuAo0q1dMYX+AdG024DSi4bHotYk8rZ7El7V+4w82g2E3S1a
-	W1XaPHm1tg/SzwAnYNA+JnznZPzMEz7YUo7JP0/wORKL/VeE+bhVIsNgRtfYn0cG7M3UF1EHU/W
-	qKIKsRYFXXtRHbcPHwneB8h8BQqVjyaMm9KkmGRyqRrTtddzXGvHPmO07lwkB21M9hY+ixyRFYT
-	59kP3g8LA8uY=
-X-Received: by 2002:a05:6512:39c9:b0:5c3:abc3:305f with SMTP id 2adb3069b0e04-5c3b4a7199cmr1266664e87.9.1796884832130;
-        Wed, 09 Dec 2026 22:40:32 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b459630bsm1052120e87.15.2026.12.09.22.40.31
+        bh=StT/KPA/CiDmZpHAGr872stV0y0/xJaHLnMoa0icFWA=;
+        b=Qq7H3ikM3ikiI2iavLkMx9uj9qDoHjk7IU7IKE6eUtNyQXfsQOAp/fCRYdROqzEp9J
+         ngQqSjVj0oo74KtGzFKi5XooFZsE2MIAK4qijFM7fFaoSwQnVsN1Y53+PNzkdoKsobuW
+         j14s+5w7iu/yXgh4o39YVGkkxJM6JsF5GpuNKY7bi/3W7gg5MFHuedU0s5F2WafD/zaX
+         E5rU/zBDE7FND9/0f5nveHHziDLZCJAChSJ+W+lLeNBia1UVJZ3LAh3rXvjgKzdBxkE/
+         xjhukREbNqQ1xktPoq50AiaEB1NxNTyQpTt/KrZbScIr7WGCd2TFbqZtHWbk033kN+yk
+         VW5g==
+X-Forwarded-Encrypted: i=1; AL+hErFWnCW138vgC4q+l9MmAO/TjKTxcSvuW84iMaG/DahnNGis6Kz77pl2pO3vwP8SpHDhKPWGK2Rd5xY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWBP7XVSgs+Tt4Rppj4wVbneky+GhPT/5gw4kl84F6jQOkfJc/
+	RPefSZY70lYrQ6/GIleNA9QKMXGsDC0/p4NAf2ao7JCa1shuGl1S/kB3f7+fIeMLW5CN42SWLsO
+	5mkG7Ca2g++OHxPxjeO4hw3c1AlU7uXfANgLCiokGhNNzK7sF5Z7/fEfMpjeU9Xs=
+X-Gm-Gg: AZFdTZebKEuLTOMnUw8g0ECvZ4qedX1goXkZtPKNu6Wj2J43Ss64b1Gw/5gPE3aM7KJ
+	BLf1tNv6u01vt5UflugumjqHRUKcqqP1WR9pP75Bpsx98rejrMfkPRPvKmjAWXA0tGuMLijeof+
+	ndjAsbpdWVkAFBDZbpmfx2lv8z+VomVBBan2OXcD+giGeTe8Lca/zrSwS9SzfT0h/v1dBCyyexK
+	bGu5IPy+6Cw0BLYJbsALBmeEw79rI9T1q8H3xkOgXoGQqa/wm3IS7i2K+iQVzfj4fxz9eNCCwdx
+	HnkSeL5494iKjAry6kgyJ/kRHxCTDtuqs7tErSHewyDAO7TQHkaYFQjuyzvL+tWF4YlHqVKuLo4
+	LcluoNfm/QqxkMBAwm11P8MAJ+xLpZwXm2cfwhvwQ59Aserr+07EFTV+wq38XRMEzYBL9bdrcQJ
+	oWGJnzr3y0y39K4BD5eTK3vvo74F7NPLVDspA=
+X-Received: by 2002:a17:902:da87:b0:2ea:33eb:7375 with SMTP id d9443c01a7336-2f42c42b6ddmr57726885ad.45.1796887088577;
+        Wed, 09 Dec 2026 23:18:08 -0800 (PST)
+X-Received: by 2002:a17:902:da87:b0:2ea:33eb:7375 with SMTP id d9443c01a7336-2f42c42b6ddmr57726605ad.45.1796887088159;
+        Wed, 09 Dec 2026 23:18:08 -0800 (PST)
+Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5c64sm33184825ad.29.2026.12.09.23.18.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 22:40:31 -0800 (PST)
-Message-ID: <328308de-a7f8-41db-8d02-ecaf137c5633@gmail.com>
-Date: Thu, 10 Dec 2026 08:40:30 +0200
+        Wed, 09 Dec 2026 23:18:07 -0800 (PST)
+Message-ID: <44a90601-6e2c-4767-9463-d8aa7c0ce4f0@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 08:18:03 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -92,170 +115,71 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-To: robertijtsma@gmail.com, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@intel.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
- <20261209-iio-tcs3430-v7-2-f38e5faac109@gmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261209-iio-tcs3430-v7-2-f38e5faac109@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH] iio: MAINTAINERS: Drop redundant iio list from drivers
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+        =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>,
+        Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+        William Breathitt Gray <wbg@kernel.org>
+References: <20261207024606.472344-2-krzysztof.kozlowski@oss.qualcomm.com>
+ <20261208005712.666df8f1@jic23-hlaptop>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261208005712.666df8f1@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=N+68hG9B c=1 sm=1 tr=0 ts=6b1a5231 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=893-Av8fJp-PZb2890UA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-GUID: uK4UR7Dedw_9hBbLqMnZN3pXlWEzUvru
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyOCBTYWx0ZWRfX9as94Ov/vP7e
+ N/tETmrR3vZPdd+R2bz1UL3DPtoWP44xeZApymP4WHewTlsBrihm5Qk2K7NCDxaIipjoKoX4o9E
+ T/dk5rUd3uwu0lI9vJJSss8st12gzbs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyOCBTYWx0ZWRfX5atG52XvPiST
+ YaMjq6s6qNUl0UmO5SxZ2LKOziPF9IIsAlwit8Gd1Ug8zs2a4M/37kw5KwkElum5y7LkL8NbXCO
+ oNitpS0zpyBU15dg1I09kgwlrz3hBZlvpYlfaBZNDGqxYOLNcta+J4UrvpDApyJXa/J5l5u4qtZ
+ Qthmbdrq0G77HaBgpbHn5RZE68zn7Fb89ANW/Sv3fX9Q12/9LoOHvVMgJbiZ4EjV/EFGNp+H982
+ Ecd2QJrLJlHakbtGB6waC4qczx0KLfSyByhBIMWzdTFZ3ZhEsz/Qn08C52JXsYeXLpdx4vqB99w
+ YPqwr+ihZSqeL+nw3VaDuF5F6rarTw+si+81s3XC3e1A2YGF02rDrmyhgvOb3GKfRjZx3MSUs4o
+ hdEdhJVSuhrIeFqeFYDCuxqk8fKmLkq4PFzKw7fcq02aToOcllgltv5E3tqGzC9ycCnBgK3pkYo
+ qUP+6/Qkt5C3bMYALdg==
+X-Proofpoint-ORIG-GUID: uK4UR7Dedw_9hBbLqMnZN3pXlWEzUvru
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0
+ spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100028
 
-On 09/12/2026 20:52, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
+On 08/12/2026 01:57, Jonathan Cameron wrote:
+>  F:     Documentation/ABI/testing/debugfs-iio-backend
+>  F:     drivers/iio/industrialio-backend.c
+> @@ -12948,6 +12942,7 @@ Q:      https://patchwork.kernel.org/project/linux-iio/list/
+>  T:     git git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git
+>  F:     Documentation/ABI/testing/configfs-iio*
+>  F:     Documentation/ABI/testing/sysfs-bus-iio*
+> +F:     Documentation/ABI/testing/debugfs-iio*
+>  F:     Documentation/devicetree/bindings/iio/
+>  F:     Documentation/driver-api/iio/
+>  F:     Documentation/iio/
+
+Ack all above
+
 > 
-> Add an IIO driver for the ams OSRAM TCS3430 ambient light and CIE 1931
-> XYZ tristimulus color sensor (found at I2C address 0x39 on devices such
-> as the Microsoft Surface Pro X).
+> With a bit of care should be possible to do the same for William's counter
+> drivers and drop most of the remaining references to that list.
+
+
 > 
-> Unlike the older TAOS RGBC drivers (tcs3414, tcs3472) that use the 0x80
-> COMMAND-bit SMBus protocol and RGBC channels, and unlike the banked
-> MAZeT/JENCOLOR as73211 driver, the TCS3430 uses ams's direct-addressed
-> 0x80..0xdd register map and exposes Z, Y, IR1, and X tristimulus channels.
-> 
-> The driver exposes:
-> - Illuminance (photopic Y channel) with lux/count scale
-> - Modified intensity channels for CIE 1931 X, Y, Z, and IR1 with
->    per-channel (nW/m^2)/count scales derived from datasheet Figure 8
-> - Per-channel scale and shared integration time controls via the IIO GTS
->    helper across 1x/4x/16x/64x/128x gain and 50.04/100.08/200.16/400.32 ms
->    integration time settings
-> - Regulator management and system sleep suspend/resume support
-> 
-> Tested on Microsoft Surface Pro X SQ2 (SC8180X).
-> 
-> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> ---
+> +CC William.
 
-...
+I'll do that in separate patch.
 
-> +
-> +#define TCS3430_REG_ENABLE		0x80
-> +#define   TCS3430_ENABLE_PON		BIT(0)
-> +#define   TCS3430_ENABLE_AEN		BIT(1)
-
-By the way, I forgot to say that I don't think I have seen this kind of 
-indenting the masks related to a register before. I've often thought 
-what would be a good way to denote which defines are related to a given 
-register. Nice! I like this!
-
-> +#define TCS3430_REG_ATIME		0x81
-> +#define TCS3430_REG_CFG1		0x90
-> +#define   TCS3430_CFG1_AGAIN_MASK	GENMASK(1, 0)
-> +#define TCS3430_REG_ID			0x92
-> +#define   TCS3430_ID_MASK		GENMASK(7, 2)
-> +#define   TCS3430_ID_VAL		0xdc
-> +#define TCS3430_REG_CH0DATAL		0x94
-> +#define TCS3430_REG_CH1DATAL		0x96
-> +#define TCS3430_REG_CH2DATAL		0x98
-> +#define TCS3430_REG_CH3DATAL		0x9a
-> +#define TCS3430_REG_CH3DATAH		0x9b
-> +#define TCS3430_REG_CFG2		0x9f
-> +#define   TCS3430_CFG2_DEFAULT		0x04
-> +#define   TCS3430_CFG2_HGAIN		BIT(4)
-> +#define TCS3430_REG_CFG3		0xab
-> +#define   TCS3430_CFG3_DEFAULT		0x0c
-> +#define TCS3430_REG_INTENAB		0xdd
-> +
-> +#define TCS3430_DEFAULT_GAIN_SEL	2	/* 16x */
-> +#define TCS3430_DEFAULT_ATIME_SEL	71	/* 72 * 2.78 ms = 200.16 ms */
-> +
-
-...
-
-> +};
-> +
-> +struct tcs3430_data {
-> +	struct regmap *regmap;
-> +	struct iio_gts gts[TCS3430_NUM_CHANS];
-> +	/* Protects device configuration across multi-register updates */
-> +	struct mutex lock;
-> +	/*
-> +	 * Current gain and integration time selectors. The regmap is not
-> +	 * cached,
-
-Oh, I missed this during my initial review! Obvious question is if the 
-cache was beneficial? Oh well, I suppose cache can be added later if needed.
-
-Thanks for adding this comment.
-
-> +	u8 gain_sel;
-> +	u8 atime;
-> +};
-> +
-
-...
-
-> +
-> +static int tcs3430_apply_gain(struct tcs3430_data *data, u8 gain_sel)
-> +{
-> +	struct regmap *map = data->regmap;
-> +	int ret;
-> +
-> +	/* 128x is AGAIN = 64x plus HGAIN, which is only valid at AGAIN = 64x */
-> +	if (gain_sel == 4) {
-> +		ret = regmap_write(map, TCS3430_REG_CFG1,
-> +				   FIELD_PREP(TCS3430_CFG1_AGAIN_MASK, 3));
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = regmap_write(map, TCS3430_REG_CFG2,
-> +				   TCS3430_CFG2_DEFAULT | TCS3430_CFG2_HGAIN);
-> +		if (ret) {
-> +			if (data->gain_sel < 3)
-> +				regmap_write(map, TCS3430_REG_CFG1,
-> +					     FIELD_PREP(TCS3430_CFG1_AGAIN_MASK,
-> +							data->gain_sel));
-> +			return ret;
-> +		}
-> +	} else {
-> +		/* Clear HGAIN before AGAIN can drop below 64x */
-> +		ret = regmap_write(map, TCS3430_REG_CFG2, TCS3430_CFG2_DEFAULT);
-> +		if (ret)
-> +			return ret;
-
-nit: If this for some reason gets delayed to the next cycle, and if you 
-need to re-spin, please consider using the regmap_clear_bits() to make 
-this more obvious. (With no regmap cache it probably causes an extra 
-transaction on bus though. I still doubt setting gain is performance 
-critical? Unless there is something I don't see here - which is quite 
-often the case. :) )
-
-> +
-> +		ret = regmap_write(map, TCS3430_REG_CFG1,
-> +				   FIELD_PREP(TCS3430_CFG1_AGAIN_MASK, gain_sel));
-> +		if (ret) {
-> +			if (data->gain_sel == 4)
-> +				regmap_write(map, TCS3430_REG_CFG2,
-> +					     TCS3430_CFG2_DEFAULT |
-> +					     TCS3430_CFG2_HGAIN);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	data->gain_sel = gain_sel;
-> +
-> +	return 0;
-> +}
-
-All in all, this driver looks very good to me.
-
-Yours,
-	-- Matti
-
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+Best regards,
+Krzysztof
