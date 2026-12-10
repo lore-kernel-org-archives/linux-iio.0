@@ -1,76 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913361;
-	b=JTlHNe7weUimkXkDTLPrw3vLsq0KUMfs4vAdPZJ2DpwjNEQcxsjhEMEcd0tMA+zx0Amr
-	 0MpSLPyLBxkMiIXpi5R7jP9Mru06WbE6RnGqcL3SNsyahGNBk/AocgKgmdYXIcyCs+CMm
-	 VlCWtqlXiTIruX7+MP9SoBpWs92nL3zp+TzAuaFGinXPBsQPIHDQq0toCQX7lCaqZaAe/
-	 kLwOByye4pMpExE5HYsn8GMOBVi5hPJWpm75ZAd+7C+c1S4hlJE+ao3yVsFWSdHNNu7jX
-	 BRORdZeDaKF6I6TSgiGeWpDS6kpCplJmAReSGeHF5YvUhQsqlGxF2Ac8wojaF1p+AnQ==
+	t=1796914269;
+	b=Y5nbVggMr8Op6bmNqgAbqTp5ljdnWx3UUcTz2qP+xLg6ePJ/Zb4BWUbTT4/puJNrJtCe
+	 CiG4gBP3Rr93KC+RxY93lw4Z0nagITS2WTYjCJ/YBUnGvcn9oebkXfdXzmTV7rspU9nq2
+	 uwJaeLtny45YOUYXuG2cp7XeMcwC5vBEL42qcHv+PY7NEJZq+/hjx8MjnowWtFQBqlMoM
+	 EQIbt/PpYA2pMQE4xUBm/Xat19jai+DuAF3LxGcGMK72vAkBBweHigdzUs5n6g6lEkXuf
+	 XFwUecM5NX1eyEKuM1BKY1o74fGA05zZI18GPf2O0PclS0dLtgQssp11zHa7mSf+5JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913361;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=G06ttZkN3Cgkmuc+B4+bjctFjYqrvil1G763972wkX4=;
-	b=UhwPkV45hGSKTvs4L2HyoblHtGlYJpnEuCmmMHGNVr3Ji8YsIuqnXI3m0sYXMw74Tjr7
-	 sJAzR+XQJDTqj8MlZ39j6ENM919SuY0KaEojnzUg7dF99L+J9TCPMuIMONNhk3gdec51A
-	 jz7gt5Jw+MgCyGq5pcPOHP0oF/XLJL5CEschyV8zs597hIm0YEGV5R+6vbnoaDsI5Tk8J
-	 hAyIK0hj3HHyISn76pbtRvGfWx3MiPzxi8kpju4fH6fHljHh7/G1BrHY2gjD96pXw/ncH
-	 xUHCtjbUhMVh27corblFr3PPhRlRNLhKU/p7yBBtR8XzvmgMrgoVvglEExopLonqaqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914269;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	b=q7R8BNeDY/7PXVbYPmKykTjkaeAgzRNE37Zu9zR6bjWkxpLVx9SOPEFSdmQfZmdu9teh
+	 Z4goUvxnIhuW0+u79xrhJwHWVEvv8lXcOd5cXZGeeMCaXxeCByO+rgoundlxuX0/eq2IC
+	 c17BLOdsnMnyuJKMlValOlr8Jvg9tPbhKQg/yyYcMN+YjaJ16wAJFpsHjOeoBa6E6MRlA
+	 +PIXBskaxC9qYcI/4Nfn3SejcjNaz3KTHpUHbTBV+VIKvTkCKdzMMXuytrFgtWs36Trk9
+	 JLDOQ7VmgtAavsb2y3yFr50hFlLJustrzFGitqVXSOIt3qawrXwUKhFga+of/5ora3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+bl+Q7g;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278A4606A338
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 14:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278A4606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A6606A33A;
+	Thu, 10 Dec 2026 14:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+bl+Q7g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796913361; x=1828449361;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=G06ttZkN3Cgkmuc+B4+bjctFjYqrvil1G763972wkX4=;
-  b=A+bl+Q7gfuphM4GvD5gVD7epsC3DSanFmcN1lF4gqDm1pZjtB3bRvAqe
-   Dkl+IRnIc/AUCxxzuokMaCh+1b4Xtdpyxv9BbNFbkZGpfrmyjdahAgDIc
-   GgdHfB7jnPe4GNLfgVgW0wWls1637z9ENiQCxiLYZUrnv3IzrRXjRtlyn
-   gp/US+BPSzmOqAzBUZCzqdKECuPtUEuTv4bnPyVJzGi4HH8JdlaeFXZL4
-   fbwgoK/2XM3BKgNrAg9qwZMXheaJ3V+PcMNZcg+vS68zD/zPovUiKhKcS
-   7reXdci3gOib1XlYh3sudtgkntBDv3u3P7pBKDjQcZBlxNm9lkdOgUU+h
-   w==;
-X-CSE-ConnectionGUID: p0+V3arPQEuMZNOwZvNJUQ==
-X-CSE-MsgGUID: lI/1zphSQaGz/koHxZdv0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5816501"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5816501"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:36:00 -0800
-X-CSE-ConnectionGUID: gr8c/6mYQWyLI8O1/uZPeg==
-X-CSE-MsgGUID: qupga7k/SyiALp1SfNlCaw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15620435"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:35:57 -0800
-Date: Thu, 10 Dec 2026 16:35:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: jic23@kernel.org, linux-iio@vger.kernel.org, dlechner@baylibre.com,
-	nuno.sa@analog.com, Michael.Hennerich@analog.com, andy@kernel.org,
-	joshua.crofts1@gmail.com, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 1/2] iio: temperature: max30210: drop stale STATUS
- flags before enabling a source
-Message-ID: <axq4yxDOsShbeODD@ashevche-desk.local>
-References: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8D71F00A13;
+	Thu, 10 Dec 2026 14:51:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914269;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nt2BaprkFQpkKfGAxw3r4gnwB4JoQlWtRufPWvuCtNS/WR+zxCH9tUhX2odLoSAkt
+	 Pibz06Ads91uqIeoitKUc0O2mJJlpIama/Ccz4i3JmnX3je9GVaEbq9oy5j3W+JR3O
+	 7e0V1s/5CBLe37N/CSmBg7JjJfkb6BLhUYW+3ndwtUM0679lZ+7G4dXR2B3Y8QFiBS
+	 EfyeEkC47cin2LK+3BIXEpkMozBd8jlpZOMBrVR2sFKeLBKXTg3j+UJ6KBS7cSOvSW
+	 BHqMele0KRqj82zkJ2x+xgAt47nieXJ0kML3cVqj+qoHJb6vZQFq0ql/MZWqPM9NEX
+	 ZxvmvpYimwfWQ==
+Message-ID: <38eb65a0-222f-468c-a8cd-e822b8297452@kernel.org>
+Date: Thu, 10 Dec 2026 15:51:03 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -80,40 +51,43 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Subject: Re: [PATCH v6 1/4] unaligned: introduce be56 unaligned accessors
+To: Ariana Lazar <ariana.lazar@microchip.com>,
+ Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Marius Cristea <marius.cristea@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+ <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 06:50:20PM +0800, John Erasmus Mari Geronimo wrote:
-> STATUS latches the A_FULL, TEMP_HI and TEMP_LO flags whether or not the
-> matching source is enabled in INT_EN, and is cleared on read. A flag
-> that was latched while its source was masked stays set, a stale A_FULL
-> even survives a FIFO flush, and is then serviced together with the next
-> real interrupt. That can push a spurious threshold event right after a
-> threshold event is enabled, or make max30210_fifo_read() read a full
-> watermark from an almost empty FIFO.
+On 10-Dec-26 15:34, Ariana Lazar wrote:
+> From: Marius Cristea <marius.cristea@microchip.com>
 > 
-> Move the STATUS handling of the interrupt handler into a helper that
-> drops the flags of sources which are not enabled in INT_EN and services
-> the others. Use it in postenable() before the autonomous conversion is
-> started and in write_event_config() before a threshold event is enabled,
-> so a stale flag is cleared before its source is enabled.
+> The MAX34417, IIO driver, is using some unaligned 56-bit registers.
+> Provide some helper accessors in preparation for the new driver.
 > 
-> postenable() used to skip the STATUS read when a threshold event was
-> already armed, so that it could not swallow a pending TEMP_HI/TEMP_LO
-> flag. The helper pushes those events instead, so the read is now always
-> done.
-> 
-> Take st->lock in the interrupt handler so that the STATUS handling of
-> the handler, postenable() and write_event_config() cannot interleave.
+> Signed-off-by: Marius Cristea <marius.cristea@microchip.com>
+> [narmstrong: update commit message and move to include/linux/unaligned.h]
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
+> ---
 
-Much cleaner now,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+You can drop this patch now, as it has been merged as part of Neil's series:
+https://lore.kernel.org/linux-iio/20261130-topic-sm8x50-iio-max34417-adc-v8-2-6efef2782816@linaro.org/
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Kind regards,
+Joshua Crofts
 
