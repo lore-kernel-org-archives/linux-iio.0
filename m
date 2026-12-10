@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933871;
-	b=FDMJXorG52MC7aDwH2S0a3QWgy8gPd+Hq7AYlN6tIVDyrvfMxFu4pPZESexdYgY0ALLW
-	 4y06OTBjh8FyCzub9/tMmZp/t2pIDq1jJmsk5oQdZ6HuPe5CvQ7L7alU4yaSZGElBlYqQ
-	 hgNwzvq3DPWNZtTg62TK6wOMIdeb7OfcWkWRl8GytWD3qJYDJz9MJljtY3/Kn6M3sdpyA
-	 7jKOkfq3TpEoIGp5jeaUZ1uV74gugW3dErEFSxeSs2WvKnvX5/jE89Xrg4LWTmgWSst2V
-	 7fDFaFn6TfqEtzsO9LwieIjvieDq/lSw6mv6B6KjGSB/ELKkKHvbvA0vMvEoGRfWZPw==
+	t=1796934640;
+	b=fbvf6UG9u7Z1kd+N+FgzoqOYxgJ9ohMVCmUJLothLBaxCF1sdDpNUAzkr3nb8pTi869l
+	 F9dsvKeS1xln4oP1C15I8oY+DI3a9hNgx6b/rWCleLDJSoDrTANBG/xKSomlC9eBPqz6H
+	 Bvg0uTc3DLZflZXq2q2iF1q6xUiWGsH1QWqA2crKFyd4HTpRemBINs+xcEpI1QnMd5x/Q
+	 +fi/p7Iu3VgdLthdTqiHiUrHy0PeWaP9loeUo5ZnXvX+tl+86B/wdTDKTGzC1OhFAF8S6
+	 tirpPOCMDQat0TEpaoqnVGyLCB8bd9eeoeUwzuyJSqDk1zInAuqoK00gyKrqzmrWIuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pPetj5ZR3hswE1tJkMkdv2aU80/U7IgxVpMQiKqcmcQ=;
-	b=Tvy3Q5eTcNDSmMC80eH9/6sw0Qb1SblVfeHm1G80LE1x73NqFbcmYL9Tk/Bo/Fk+W7qB
-	 9kTP+atizfGMYA57CI7ufyXZfmQN4kIsSHxQx1nAVMlAS61Qzy0vE1xXRTa796l9xOjzD
-	 ufIiLJq+cd4i5S++k0wlZCRC4nURy2ilyyP7BJ85YYa5LIfUOocVK3nkZWH7kJjsCPFOP
-	 30c4Qg1tSBaMwbDpw9mKAm+fFguZHo3qdgUFFFVZw17FuvJDu7Lont5cjkZ5ddfUiAupy
-	 j3VJCTOk/ndignSS+wh1urQ2iR1VmLXIzgdx1gRanC7J1EtyaAQtlLAVCh0P7AJ9wUQ==
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=idvsBd4Wsda/lRhDZbYsTCuhOBDSKf2oAiJ2zToFDP4=;
+	b=FUQkZa4a29dNNXp5BNfNWgVPWnB+2QyjRnqfot9AxVK7JWXcYjHXBSd82uUdf3mS0eI5
+	 g7KniF83ycHl0vM4MeGew43Qfq5cdjvHgD2sUOsz2nQj/QMjTpCEKF+6NOU89ZJa6enMu
+	 nK+AG/W7utbQGkQRvCtXy6oRycRy0CsllHFsNYAeilTQq7P0TxIXJzah/tMNuLkSNaE2x
+	 3jo0oDjmdq4ZWVfFINOOUXptNb8U2/0L02rGuXH5BEOINZrxGDytSvGAjTdsTyzH3pnpI
+	 VGNjFWfMnlk70q+qSqPC/CL/ctXpR5Fen2leL35/zdRDfuQi7ZacbzCuEeVOMLjt5+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL13Wbu9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UU9qDS+X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB08A606A31A;
-	Thu, 10 Dec 2026 20:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3E6606A325
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 20:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL13Wbu9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A131D1F0092B;
-	Thu, 10 Dec 2026 20:17:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UU9qDS+X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9561F00A06;
+	Thu, 10 Dec 2026 20:30:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933871;
-	bh=pPetj5ZR3hswE1tJkMkdv2aU80/U7IgxVpMQiKqcmcQ=;
+	s=k20260515; t=1796934639;
+	bh=idvsBd4Wsda/lRhDZbYsTCuhOBDSKf2oAiJ2zToFDP4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HL13Wbu9oK2PLRNo2I0W7TGY0hlPwjyfmQlFK/90fa39QbvYVf+22sevf80NK+/8E
-	 QFACgTwkrxWg9Ic1R/ypWV+mfoyuIh+9YsiAmVOofJF/oQVpOex+mneIJ7pPZ6OBDw
-	 C+m2rUskD21eHGS4KvGY48fTS36ahSr1D7tYdyowrMdf0zFDfjyprEeuffbBR9euqc
-	 Liu7Nw4LbnsvTEaEC68OsAiRK+l9CXhO/5aY4qpk41sSW49dSXCbDju8m/mZ9m89M8
-	 pRzXHQmUAAmlXReY7WamzUzdL1H6G+ukFFaT5pdyTJ9kVVadIYA/qnhCIhDh0Y03hE
-	 ul8t/Yebu8M2w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jiri Kosina <jikos@kernel.org>,
+	b=UU9qDS+XZ+GtqZfvmgZF5L8d3THczwlk30z25w8BfN12b3plMBXhO3amBVhIIKYMg
+	 6YpfBeMh6/Md/b29kIdUvGJkLkvpxBIonvzlPeNQYTxXEKUVhWBJMXih/8b+GIonXj
+	 a1i18GURQhV8rTNRXPrcsMrvTzAG/f3DfXv1k1L/ksADG0s2CtzQvxDDVGgIJJLyA8
+	 Wx/smKaZAPE9/1SyYCDoYYky2EesqpZeUZJ4PzZRGJU7BL684N+YBuoAAIirN9ZyeS
+	 Hx+TImkAQNW7KBTDV5mInCJBonVUmMhCX+wUmhvOjErtmoybjCB/yBUuMxqgS4UnR5
+	 TNwWHDrv9HJZQ==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: William Breathitt Gray <wbg@kernel.org>,
 	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [RESEND v2 04/10] HID: sensor-hub: Serialise synchronous read teardown under data->lock
-Date: Thu, 10 Dec 2026 20:16:15 +0000
-Message-ID: <20261210201714.3623433-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
-References: <20261210201714.3623433-1-lee@kernel.org>
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v2 1/2] iio: MAINTAINERS: Drop redundant iio list from drivers
+Date: Thu, 10 Dec 2026 15:30:32 -0500
+Message-ID: <20261210203034.286740-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210072215.23745-3-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261210072215.23745-3-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -66,118 +64,38 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1503; i=wbg@kernel.org; h=from:subject; bh=/8MxTKBLmWC9On0QH9gNEV5rYJmpqAC2kss8/fVmRNo=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnS3NeXx9nkZRxoTeWpe/lgylRByfUWZdM3/3++v/Z5V YjE/4gFHaUsDGJcDLJiiiy95mfvPrikqvHjxfxtMHNYmUCGMHBxCsBE0mczMhz6x3+hiGe6Ts20 e6eP8Z7fJKSlMq92prt+vZ9C7MHW6TcYGR5xVJuVBpa8ZPqd5PMyI2vupQ8WqqFa7BXyx5csWf1 LjxUA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
 Content-Transfer-Encoding: 8bit
 
-sensor_hub_input_attr_read_values() and
-sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
-data->lock, sleep in wait_for_completion_interruptible_timeout(), and
-then clear hsdev->pending.status and consume or free
-hsdev->pending.raw_data without acquiring data->lock.  When a wait is
-interrupted by a signal or times out while sensor_hub_raw_event() holds
-the same spinlock, sensor_hub_raw_event() can memcpy() into the
-caller's popped stack buffer in sensor_hub_input_attr_read_values() or
-race with kfree() and leak kmemdup() allocations in
-sensor_hub_input_attr_get_raw_value().
+On Thu, Dec 10, 2026 at 08:22:15AM +0100, Krzysztof Kozlowski wrote:
+> Individual driver maintainer entries (not subsystem) do not need to
+> repeat the generic subsystem mailing lists in "L:", because
+> get_maintainers.pl will get them from the subsystem entry. They only
+> need to mention additional lists, e.g. SoC-specific ones, or list the
+> IIO if it includes any file pattern not matched by IIO subsystem entry,
+> like driver-specific Documentation/ABI/ files.
+> 
+> Having the list address listed for each driver entry is noticeable
+> duplication of data without any benefits.  Better if entries contain
+> only the useful part of information.  If list address is ever changed,
+> then less places would need to be updated.
+> 
+> Change has no impact on get_maintainers.pl output when used by tools
+> like b4, but when used manually the output differs a bit:
+> 
+> $ scripts/get_maintainer.pl -f drivers/iio/potentiometer/ad5110.c
+> Before:
+>   linux@analog.com (open list:ANALOG DEVICES INC IIO DRIVERS)
+>   linux-iio@vger.kernel.org (open list:AD5110 ANALOG DEVICES DIGITAL POTENTIOMETERS DR...)
+> 
+> After:
+>   linux@analog.com (open list:ANALOG DEVICES INC IIO DRIVERS)
+>   linux-iio@vger.kernel.org (open list:IIO SUBSYSTEM AND DRIVERS)
+> 
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Hold data->lock when clearing hsdev->pending.status and detaching
-hsdev->pending.raw_data in both helpers, and clear
-hsdev->pending.status in sensor_hub_raw_event() when completing the
-request so only the first matching report is consumed.
+For the STX104 and CIO-DAC entries,
 
-Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-Fixes: f784fcea4506 ("HID: sensor-hub: Add sensor_hub_input_attr_read_values() for multi-byte reads")
-Closes: https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 9b91b957d912..da89e7bc7b8b 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
- 	long cycles;
- 	int ret;
- 
-+	if (flag == SENSOR_HUB_SYNC && (!buffer || !buffer_size))
-+		return -EINVAL;
-+
- 	report = sensor_hub_report(report_id, hsdev->hdev, HID_INPUT_REPORT);
- 	if (!report)
- 		return -EINVAL;
-@@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
- 		else if (cycles < 0)
- 			ret = cycles;
- 
-+		spin_lock_irqsave(&data->lock, flags);
- 		hsdev->pending.status = false;
-+		hsdev->pending.raw_data = NULL;
-+		spin_unlock_irqrestore(&data->lock, flags);
- 	}
- 	mutex_unlock(hsdev->mutex_ptr);
- 
-@@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
- 	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
- 	mutex_unlock(&data->mutex);
- 	if (flag == SENSOR_HUB_SYNC) {
-+		u8 *raw_data;
-+
- 		wait_for_completion_interruptible_timeout(
- 						&hsdev->pending.ready, HZ*5);
--		switch (hsdev->pending.raw_size) {
-+		spin_lock_irqsave(&data->lock, flags);
-+		raw_data = hsdev->pending.raw_data;
-+		switch (raw_data ? hsdev->pending.raw_size : 0) {
- 		case 1:
- 			if (is_signed)
--				ret_val = *(s8 *)hsdev->pending.raw_data;
-+				ret_val = *(s8 *)raw_data;
- 			else
--				ret_val = *(u8 *)hsdev->pending.raw_data;
-+				ret_val = *(u8 *)raw_data;
- 			break;
- 		case 2:
- 			if (is_signed)
--				ret_val = *(s16 *)hsdev->pending.raw_data;
-+				ret_val = *(s16 *)raw_data;
- 			else
--				ret_val = *(u16 *)hsdev->pending.raw_data;
-+				ret_val = *(u16 *)raw_data;
- 			break;
- 		case 4:
--			ret_val = *(u32 *)hsdev->pending.raw_data;
-+			ret_val = *(u32 *)raw_data;
- 			break;
- 		default:
- 			ret_val = 0;
- 		}
--		kfree(hsdev->pending.raw_data);
-+		hsdev->pending.raw_data = NULL;
-+		hsdev->pending.raw_size = 0;
- 		hsdev->pending.status = false;
-+		spin_unlock_irqrestore(&data->lock, flags);
-+		kfree(raw_data);
- 	}
- 	mutex_unlock(hsdev->mutex_ptr);
- 
-@@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
- 					hsdev->pending.index += copy_size;
- 					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
- 						hsdev->pending.raw_size = hsdev->pending.index;
-+						hsdev->pending.status = false;
- 						complete(&hsdev->pending.ready);
- 					}
- 				}
-@@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
- 					hsdev->pending.raw_size = sz;
- 				else
- 					hsdev->pending.raw_size = 0;
-+				hsdev->pending.status = false;
- 				complete(&hsdev->pending.ready);
- 			}
- 		}
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Acked-by: William Breathitt Gray <wbg@kernel.org>
