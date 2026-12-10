@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868304;
-	b=MfoL89tbWIQp2gu1syqzhKJG6mfX3kTxyP4Az+osrgs6Gjj6ioPAcyzemD3m6coF7Sb/
-	 BVmxf1IYX2Ea8l3hy/rigH70Kuzal0nI1ywXKjfUbwM+92vPH3T6eC8PvYsG4e933I82P
-	 KDdeNQKnOQSO6hcup2PhTqsV73TwQGS/u+dHrS+sMjDy62gIf+yH72Lhp2TcQSDT+Io11
-	 YEi/24a3GpANwCK/dnP0GMjEbSY2VJ5VqO3uIRDJRsUdHztbXKFg8f7EmrrFd2+bNvo6r
-	 nkxcc3M/RjzAEOvjLoQDPLSc2xwvLvDFiRiVuB4vfvPZAggfcx5Rhfca/tmkqydSIYQ==
+	t=1796868533;
+	b=Dz7ba0su2o6+1aoz5gzNCXpkorP+TqdlrSubeMS4u1CoATBx5IoWERGfb4DFEjHSXFpF
+	 FImwA9jnjUYtDnD6AFAgDADOU7atmgGNdbNI7Nd4QBRqbGUBipy0W6YO3Wwq8cqAMvk9v
+	 KW9a45iRc4yE1fUbcq+ACfVidZsqVryZZoJst0BCxhYcMcHhha9JXkaNz/gN58xqHG84n
+	 B+OrFcWgAnOmIg3pADZAscgQ/RcdM94wU3C4IIPdOOAppKRwXX6eJ99CPVy4yvS1nUBuy
+	 PBaqP1Jcq2YwLEQ79sWNXnmjZAdSVZIJq6SMmbgm8tRY1p8IX1GGoYG3tzrgta3HDkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868533;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9okvgwfGsnL32VeAcoalNtWY3Fu6gC+TokSbYxrEAE8=;
-	b=HaydN76Ws1D/xNuOX9YlPO40+/ragrucwICvbdAIcm3XSPQA0OtI29ItrgLx4skm5JL6
-	 fxv0g6AOVxWHOCvFMdyDsF997wUWPE89W6dBkbwyi1w/x7w/ZCwspdX2NMUkK0HCSZBpo
-	 KdZlgZqDMv3y4zIoTKTX2D7NbdSkvS2Pw8Fy+sZqnRwZcyVr3gZm/bwYYdIMjk3UeEpds
-	 ncoIUdLhjFTdfJY2WB9YO6wuT0bhbfrxxqsKBab43u3HNeTesU4n8kQN3yofQd+BqJved
-	 VyGNhqhOtfuWmbrExZEkUWTQk8qhrdq5ij+00di4vDhwCQd+dvsagtoVKeRZ7F3v8nA==
+	bh=hJ8zFJwLxY22PJDocECFQuSVn8rwc7TfwlaLs9Ks8Y0=;
+	b=nn+gQcweXzQIspi6HT88d5gIbGPJUtc30pKrwj+v+Oz1mDyjtLCBLt68mgYppmHexAba
+	 J91Fb1fsJX0wF6lMAIGRw8FYyyUv5enBCjA13zpLnPx5rBH2lniC1SjrHDStYY9A6YvLP
+	 d0ZvkiTJQhMeCAOyMrtu2Sd/0sP7wjwvse3xd341AWCKxcdxvkA3fxmcwcUb0ECMkfUsm
+	 2hhAfzIEUToRYEtxteu1o4fDly3gPh37lPZ5Bpxca9IL7iAIibCEnSN2rpPcYVC0Ms0vH
+	 JAq+OeuZbFevRl75urBeqzfDK1mLfh7FeehXE4rj7YyilHh96xsuhCUXQMcJk/+kAUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqsUoNsq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF0WHGXM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1347606A31A;
-	Thu, 10 Dec 2026 02:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA94606A31A
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 02:08:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqsUoNsq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A2D1F0092B;
-	Thu, 10 Dec 2026 02:05:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF0WHGXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76EC71F0092B;
+	Thu, 10 Dec 2026 02:08:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868303;
-	bh=9okvgwfGsnL32VeAcoalNtWY3Fu6gC+TokSbYxrEAE8=;
+	s=k20260515; t=1796868533;
+	bh=hJ8zFJwLxY22PJDocECFQuSVn8rwc7TfwlaLs9Ks8Y0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SqsUoNsq3Ujjc2YNgs4LmTBXv+OyDF9m5vb17uEmyqNfHbPEXNTKg2VNOfiDxGbJz
-	 6376FrFX/PS7kudqMEEwKJnhUjKobwQkAyyVQ8MRk4bP4pbJLMwAtexm71SEgJsE1S
-	 oh8XTmVy0XQKOSunqsQAs7824JaH23iemErqUwEacq0955p/wchmqCiVXxXUlZT7iM
-	 +zIrNdo0gGCols/O5sCaBWjJxuH0BUwtSM7bMLCLOwbOD2WABDp08TcCqXo/sE0YAh
-	 1ckKIzGR7QmEcxde3DlqSOKJrMa5fV1P0fjXGZnuY3m8CL/+0ENJUW1S8WRXepESmo
-	 fHqZh9eVtWzcg==
-Date: Thu, 10 Dec 2026 02:04:56 +0000
+	b=EF0WHGXMNPdB/0t6+wwRAiN5wgSIDdyMQj5FhvQ6Fz2EluDpUMnGScYvashBP0kZH
+	 WmWx0MSrl3WVHqMSwv/hwSYioSRHNdbEz2qjnDynp9wDqg4ENOv0W0l7AMdG/4oggi
+	 e7XJm+jNCTGVCPPHMjpNOrEGP8Dzk/CU/2fjdSLJqQORIO7iFQdAFPJPCckNwKUeIr
+	 RnAx4KhBNZH0pTYGhKNBRYHc+cEWWf+O8YyYK9STjOb0SOA5JRVReEpL7cTSdSyiXy
+	 hwQp82k++q5vLprYOyK5xyNrRtkfLeZCtcqoT89HEa0ZVMYqu9QV7dWw3sIryUqdxv
+	 E0LzcSHiNxRgQ==
+Date: Thu, 10 Dec 2026 02:08:47 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, andy@kernel.org, dlechner@baylibre.com,
- nuno.sa@analog.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] iio: adc: mcp320x: Add support for MCP3302 and
- MCP3304
-Message-ID: <20261210020456.686060c2@jic23-hlaptop>
-In-Reply-To: <20261208040902.66513-4-me@jakkapong.dev>
-References: <20261208040902.66513-1-me@jakkapong.dev>
-	<20261208040902.66513-4-me@jakkapong.dev>
+To: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+Cc: "Andy Shevchenko" <andriy.shevchenko@intel.com>,
+ <linux-iio@vger.kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
+ <andy@kernel.org>, <josua@solid-run.com>, <architanant5@gmail.com>
+Subject: Re: [PATCH 2/2] iio: adc: ti-ads1015: Add support for TLA2021
+Message-ID: <20261210020847.07d4f271@jic23-hlaptop>
+In-Reply-To: <DNFDVOBQBDFK.1ZD9BF9TQXMSD@jakkapong.dev>
+References: <20261208100657.76724-1-me@jakkapong.dev>
+	<20261208100657.76724-3-me@jakkapong.dev>
+	<axf0in16NpEQx_Mb@ashevche-desk.local>
+	<DNFDVOBQBDFK.1ZD9BF9TQXMSD@jakkapong.dev>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,50 +66,32 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue,  8 Dec 2026 11:09:02 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
+On Tue, 08 Dec 2026 20:25:50 +0700
+"Jakkapong Saksrisuwan" <me@jakkapong.dev> wrote:
 
-> The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
-> ADCs with 4 and 8 input channels. They take the same command bits as the
-> MCP3204 and MCP3208, but return two's complement data.
+> On Tue Dec 8, 2026 at 7:14 PM +07, Andy Shevchenko wrote:
+> >>  	const int			*scale;
+> >>  	const int			scale_len;
+> >>  	bool				has_comparator;
+> >> +	bool				no_pga;  
+> >
+> > To me sounds like it should be inverted and called has_pga.
+> > Yes, it will require to update all other chip info to set
+> > it to true. But it will get the consistent field naming schema.
+> >  
+> >>  };  
 > 
-> The sign bit is not counted toward resolution, which is set to 12.
+> was minimizing line of changes.
+> will change to has_pga in v2 if there's no further comment on the
+> contrary.
 > 
-> Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Hi Jakkapong,
+Nothing extra from me. Rest of this looks clean.
 
-I might have tweaked what follows, but given Andy's comments as well
-it looks like you'll be doing a v3.
-Please drop the two comments below.
+Note, no rush for new version as at this point we are looking at merging
+things for next cycle, not the one that starts in about 10 days time
+
+Thanks,
 
 Jonathan
-
->  	case mcp3550_50:
->  	case mcp3550_60:
->  	case mcp3551:
-> @@ -343,6 +355,18 @@ static const struct mcp320x_chip_info mcp320x_chip_infos[] = {
->  		.num_channels = ARRAY_SIZE(mcp3201_channels),
->  		.resolution = 12,
->  	},
-> +	[mcp3302] = {
-> +		/* same channel layout as the MCP3204 */
-
-Trivial but why state the thing that is obvious in the code that follows?
-There are a lot of instances of this already in the driver, don't need more that
-I can see.
-
-> +		.channels = mcp3204_channels,
-> +		.num_channels = ARRAY_SIZE(mcp3204_channels),
-> +		.resolution = 12,
-> +	},
-> +	[mcp3304] = {
-> +		/* same channel layout as the MCP3208 */
-
-Drop this comment as well.
-
-> +		.channels = mcp3208_channels,
-> +		.num_channels = ARRAY_SIZE(mcp3208_channels),
-> +		.resolution = 12,
 
 
