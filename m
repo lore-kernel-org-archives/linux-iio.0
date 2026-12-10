@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911106;
-	b=W0oMQtzP/LDic4ILX+fzKINWUBI6ZXf/2W1xGsNh4StqtmjchN4WqmEl/eb6Am8fp5Vb
-	 BmBZWQdPxbXDxzKeZZ6iKCpppix/OYSIEM7mWkSw7GBi3hcmqVqYO4R2phg7bSOEi/P/v
-	 /cZj7BQVwwMmh1YtPJxbUv3x89CaKeuBr5bSbVlousDJXy5IO65S2QNF93T3T312HMSr/
-	 Y7VPm1MFlYA/unFAbSLMRYW2WCpaRFd56Cs0aHvvEHGZP06i6VztJpiocyFxCSwXdOtC8
-	 BvAxH9UzG3QxGfYO7qL9KHrZdC+Uxwj8Uw/b5IULGpjBg4ZoGHt4XVljfgrd+lj99RQ==
+	t=1796911210;
+	b=s7lBi6FvvhND+VhgyGGUMqoXjZ0eF7jCryZcT15EPFoDIg1mLDmyQQYeSh/e7E09Zn3v
+	 JWwRKJEEchDZaBBi3sksipBlgeKHz2YJBStHG/+l0e1WXVIQzGGLS7xL7xRLjBPCVWpBv
+	 C5O1uKFLLFtZKRQIeNDHBCCWgaz9hJmSagEW7hjmMeVqBJ+AU0CUW3tBNWF35tX/I8eQz
+	 zg6iOFnA8in/3tLx/12eDnw4bDryAX/NOa0if4po4UR7LEhLU5k0xBx7jkho0BBSgeqjM
+	 sCEuxfa6jsV0hbjQxxrtCcohF/zRE41a382wm1xTW29d1z9USYSYeG9vc4r7538ajkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911210;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=00I6XsH7ZlQWgvdbacXqEqZD+42oA42SVpPCdRDTt60=;
-	b=m5lgXeGaoq8dN/m6+4mqXbDZS+RP++wDwGzKXpNB2FMjHqeBGpAUrFHHAi6AY08rLtAW
-	 kRMatYg9DrxkKTIpg1ZrtJqul4tndu+9PDg1MXRqIW6/UVC2RbI0C57ojlGnUrbb2xEZ8
-	 tgNJhxfZ2Bv7XxUrUI+Id+1gCdVu6xenXPQ164kZdD2njZFMZSaY3dJlLHUIKFHKVSM6C
-	 07xlSKQGm81tYJ9e1OJKEZchMWt1tn1ggC90+W5j18J48pW4cfUTtl5UVaQo8jg7tMbwP
-	 TVGmmiNRX7YbYkp5MTuutAnnWIJsz/8Nez06gkjukuEgey6jw7pPrcFB2WdnjK/c/KQ==
+	bh=lK4dD7WhGEUuGmV+7nYcq1BeP1qvig41ibdlPZKxAfQ=;
+	b=PSH2sdVasY0qyWKK2WPmn47cXR9bCuU0FTPB2HBLe+1M2jFhlATYN4JmBioCa07hDXIs
+	 HqE2ksBYsEEb0N0ntGB3xM7xGlVDirQ5u0zhxLUHjvChbaCoY/Xzqj/H01lg1plGK2Xgz
+	 fQyc7dmQAgXsrC3c/K70halAKc14v+K2LU2TdVEeiTALTT5WnV64YrdaTqDkyJM1OjHYb
+	 gN2cB6CANC15zJiLrp/i5xvGTQHe950fdYgDSkRIThkYlYBkad72JPML5doTE34dt3DRP
+	 CN6oMNTuqt6aDOGEqp04Tvpea+BX3X63cWcWRj7hDwTv+Si7zyGLTZyHslA9fc74/ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XXPbf02K;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z6RDwv6v;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D05F606A339
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 13:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D05F606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DBD606A689
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 14:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DBD606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XXPbf02K
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z6RDwv6v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796911106; x=1828447106;
+  t=1796911210; x=1828447210;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=00I6XsH7ZlQWgvdbacXqEqZD+42oA42SVpPCdRDTt60=;
-  b=XXPbf02KP0s69hfEfVw1wzPentfb6MwlkhKj4oBWwHJKt3ITBvDXTJyi
-   YMTOvq93rQmyRW/3D8enFPQ29ooGNhRBCeTzGz4+QEIvqhxPkRwWBcqqk
-   HvSDFf+O+EO3azBYF+d+rdxDNyXhb2yRYgmXGGAQJGqxc7TFLxlxGfl/2
-   o7UX60h0aaD2i1K5+JS9KnbCmv7hT+iJI4u4QrF3AtyTQnlU5489bNC1Q
-   0qonSqRi8i0henAvBEzntk++6wof/VMhSMbms88VYDOp13EdrT7Tx2A5s
-   r83fhbapWE2HeWwkqCRccX+CMhEEicprACjACPOxcM6sFxH3dFnyQF/hn
-   g==;
-X-CSE-ConnectionGUID: 4UuPQlVRQt+AOrM3drvPFQ==
-X-CSE-MsgGUID: aEnc1s8FRnyI1XlSvLvhNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5801501"
+  bh=lK4dD7WhGEUuGmV+7nYcq1BeP1qvig41ibdlPZKxAfQ=;
+  b=Z6RDwv6vfQZlJKw5MQaB9LgO7iUbd8CiucOvkbO0jYxiudqLetO04yet
+   1vUnWi8OXzpSx0vjCu5+a26hdqpQ1YbrRdb11ekFJFJ1f3Ov8+kYwXya/
+   0IZbEsqtzeKbt8txoLM9mLTD+Wl77Y65udtWgbn/MTkN+IoMa4gafvKhD
+   aITgtqXfVZ4ddElhH5Ds1F4otyNx7RtzMaYWG/xw7kOH430UD2EoxE69p
+   m7mQSifPDF3J3U+Qw7kLDEXTTLQh1bWyje5Dyj1HY2FPT5q+fmFDP6yDQ
+   NZ5vkq9CV88Q12hRcKtk+MZUYJPEbX7BiF6Y5rBB/dziUTAK+YybUVuEr
+   Q==;
+X-CSE-ConnectionGUID: Xcgf1BJXQbe6iproREHCXA==
+X-CSE-MsgGUID: MypD2o5FRCigez5x9a3oqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5782609"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5801501"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:58:25 -0800
-X-CSE-ConnectionGUID: JpkJ9Dd7SGGv5mDOZVJ+OQ==
-X-CSE-MsgGUID: TwB1BgdATKC2khNUqmFkNg==
+   d="scan'208";a="5782609"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:38 -0800
+X-CSE-ConnectionGUID: LgebnM01Tu+eoSmt6SD65A==
+X-CSE-MsgGUID: wyz0z9KgTv2ZYbnUhhFxBg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17233011"
+   d="scan'208";a="15613788"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:58:22 -0800
-Date: Thu, 10 Dec 2026 15:58:20 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:36 -0800
+Date: Thu, 10 Dec 2026 15:59:31 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Punnay Sharma <punnaysharma805@gmail.com>
 Cc: Jonathan Cameron <jic23@kernel.org>,
@@ -74,9 +74,10 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
 Subject: Re: [PATCH v3 3/6] staging: iio: impedance-analyzer: ad5933: fix
  settling cycles readback
-Message-ID: <axqv_LJt1mjvQnqw@ashevche-desk.local>
+Message-ID: <axqwQxU5njA2K0my@ashevche-desk.local>
 References: <20261209122901.168754-1-punnaysharma805@gmail.com>
  <20261209122901.168754-4-punnaysharma805@gmail.com>
+ <axqv_LJt1mjvQnqw@ashevche-desk.local>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,44 +89,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209122901.168754-4-punnaysharma805@gmail.com>
+In-Reply-To: <axqv_LJt1mjvQnqw@ashevche-desk.local>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 09, 2026 at 05:58:58PM +0530, Punnay Sharma wrote:
-> Read back of settling cycles does not take into account the rounding
-> that occurs due to the register value having an integer multiplier.
-> Store the adjusted value so that readback reflects the actual hardware
-> state.
+On Thu, Dec 10, 2026 at 03:58:25PM +0200, Andy Shevchenko wrote:
+> On Wed, Dec 09, 2026 at 05:58:58PM +0530, Punnay Sharma wrote:
 
 ...
 
->  	case AD5933_OUT_SETTLING_CYCLES:
->  		val = clamp(val, (u16)0, (u16)0x7FC);
-> -		st->settling_cycles = val;
->  
->  		/* 2x, 4x handling, see datasheet */
-> -		if (val > 1022)
-> +		if (val > 1022) {
-> +			st->settling_cycles = round_down(val, 4);
->  			val = (val >> 2) | (3 << 9);
-> -		else if (val > 511)
-> +		} else if (val > 511) {
-> +			st->settling_cycles = round_down(val, 2);
->  			val = (val >> 1) | BIT(9);
+> >  	case AD5933_OUT_SETTLING_CYCLES:
+> >  		val = clamp(val, (u16)0, (u16)0x7FC);
 
-Not for this patch, but I would rewrite the calculations using plain decimals,
-or using definitions and multipliers like 2 and 4.
-
-			val = (val / 4) | ((4 - 1) << 9);
-
-			val = (val / 2) | ((2 - 1) << 9);
-
-See the pattern now?
-
-> +		} else {
-> +			st->settling_cycles = val;
-> +		}
+Oh, and this has to drop castings. Yet another change...
 
 -- 
 With Best Regards,
