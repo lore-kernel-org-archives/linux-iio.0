@@ -1,76 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912385;
-	b=WVqeSKvhj+SP1ubKZV1XomBo3Nqc+jm2uDEsczls1NWJQJ7aMrSbXtVsi2Wu6x4+azqQ
-	 J6B+nwsLFCShlTve/hX/8dzFlqMFPFFUBGrLELaPYh3QhNLLb8e0jDDxXHk3Qxr8FYSod
-	 /jDlhOdx1zW8QNxYnpwroI29uZqorAwxfX5FlAWORyiLrODhfZ/qH8zBdFkn57yhKtBWB
-	 kUw4kenPJ/fD0zZ7Z924LpbvKHbXJqEbp8zYlq0QTx3or8VJzF5y0J7+3lPn7uqjazaDl
-	 efyO3jLmLg7YbqCqHP4Ijb3rBKVZqPoCAsJwRiMUk5iPQ2xIJemZDYlkt7y/Xp7Or/Q==
+	t=1796912424;
+	b=TdJEzGNflFk8i2UbH3+VLSsp66D7x9rq0RtPgHMICeXvs2lSLQGg9vC1Q7eGMkwYNwc2
+	 aThUpupi2iR9GL1ODoE79Qp6i1CCDSBjLuNQd7tdusE3CmCt9AXIjOgGElwg7bsl+Ui74
+	 UNv9a0T8xIX8fkobdlbUwzZf7fbVnQnZHhgUw4J0WwhdM/YITSBc2iuEmbsCmGU5G4kEl
+	 1BydmzJ9JwRAUI1A4OGpcDarDsgoniLIApw2BdVHhCDiMXxEdVcSnWUsnNF1gcslP8Li+
+	 7bgjfaR1J6CY4FIRFulEd8wZ+isjaYTrORmbHV/xQSRz00svPfPwf4/cy4kaHcVM03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912385;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
-	b=vH8Qy/037aRWPS6KGl1PhZkGBVQ6r71cQhWRDNnV0hfwk28b0eQQ0cB0yVS1TIhO3lTk
-	 jIDEeOApvWQONgWT+lmKSV8ilopTbv8qsBtAKdSjN3N+IZXlyJyDpTrNBCbK1jPB4WRem
-	 LHi+Z25Tcdv6BjjCeH/1+crGCOL57X5e1ghdHdpl70wQtXj6ho4FmYMW+32SDeWpJnXCT
-	 6Ve+2n3AcDYDCVZNO5N+SbWT3jmVdjoGZhVtbjYPhhR6rh6ycNFIO/Urb0625BI9njia9
-	 ROGJCVyOVPS4vFX8vbB7Esw+93VKG1l5hybJD3TS6FbUYk5w/FycdvnbXF80PpXd92w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912424;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
+	b=pyzpflBtMxGhGb/ogr9uT3AcxKB1h3i8a2Neyp/hVCbnD2a7rpE8OYLEJyHE0KzYw81t
+	 aYh1RQLCxiYn8YGO+9PUTAQKd5tsXL7XKKUsxk8lRTil8V+G6WJDgyAKelEWpKUKPYLmO
+	 CVSO8RodFgooF5WN3Hts46UDWsHMeq445nt5I3wTlkPIZ62YBwT6vhVzkhGYH14ra1uqF
+	 qPtSJq13BdFvoOJ9XDVByvWnkdy08DhQFNi5LPdBUrhJmmsrwEgvSYWPE3lFx3nasdV6P
+	 1uhFkbdccRwZJGNYaPGs7wKisKJun2MJgpmLZvAJSgmmB1yEwoKyEhzX1DkvhofD0rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876D9606A31D;
-	Thu, 10 Dec 2026 14:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC0C4606A687;
+	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796912384; x=1828448384;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
-  b=lm8jn+k1FDch+BwvZKaKAk+XRU3EXolGWkDR2xE9JD+gyjniNZxXO4fN
-   pipp6xzkaiSNn23uKd+1klfwec48Xt7hv2aqNpGJbkAeWwMjluNKgIobz
-   EYyQBqlhZ2Dj1l65YBclBEDR4MrZTFk1VRhN/divH+P/BpLE5yv7itS+6
-   k3eh8OAzzqINsvcabja1xvrjCdM7sM1nShG90KWAkEETQHsCwW0tss+E1
-   IM9xLU6MRKSBQTlSqwxMJILHDjwr0lcAaDDOlILjyayyHpBqvakW9HbNn
-   PEhrNikF2eVOE7Kc9Lz+yzYWTE+OChJ7kNnjwrU399/meUXmAu++N3xJA
-   g==;
-X-CSE-ConnectionGUID: FpU+vohgSRSrUOHCqAN0xQ==
-X-CSE-MsgGUID: qcEi+QmCQm+3hJDo/Hxy6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5890181"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5890181"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:44 -0800
-X-CSE-ConnectionGUID: xYYaIEd5SVWTaVWgYrcAsA==
-X-CSE-MsgGUID: +mlBKVrURsqEjFFo2K5dfg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="16199501"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:42 -0800
-Date: Thu, 10 Dec 2026 16:19:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chi-Wen Weng <cwweng.linux@gmail.com>
-Cc: jic23@kernel.org, andy@kernel.org, dlechner@baylibre.com,
-	nuno.sa@analog.com, benato.denis96@gmail.com,
-	linux-iio@vger.kernel.org, cwweng@nuvoton.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iio: trigger: Initialize pollfunc IRQ to zero
-Message-ID: <axq0-7QHohh3rn4u@ashevche-desk.local>
-References: <20261210114936.2437932-1-cwweng.linux@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283ED1F00A1D;
+	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912424;
+	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=k6xBap2rUjnHQVKKLB2NZJ/zgfrMSZwdkgq6JcwT0byZaUEqv2Iknlq8734u/JcnK
+	 l25Yhj8KNKtQiIut+gLXrdPJY7JS84eFkt+omeqq0sQdK86f19U1xTdbRXb2Xlvcco
+	 eBRnMEx8xxL4cC/V+H82fxhMdO2gZU5wCA50valU7SI49Td26+cr7qBeIG9nmiSl1B
+	 pXJSeNAhKmuoEE658L+nzdSjdGid1kziqTWr2iadzGoy9jwKOFUSgFo59dh7oLvY1m
+	 RDo1EkC1tjAPJiBemNFyi9m2AYSllCqRQCxsPmHsO3ka6tM3N5FuCbkqVtB1SmE5ge
+	 U2r7Uu8YeqpIQ==
+Date: Thu, 10 Dec 2026 08:20:23 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -80,37 +51,113 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210114936.2437932-1-cwweng.linux@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Lee Jones <lee@kernel.org>, 
+ Detlev Casanova <detlev.casanova@collabora.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Michael Riesch <michael.riesch@collabora.com>, 
+ Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org, 
+ linux-pwm@vger.kernel.org, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>, 
+ William Breathitt Gray <wbg@kernel.org>, 
+ Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, mfd@lists.linux.dev, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
+To: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261210100131.2726134-2-damon.ding@rock-chips.com>
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-2-damon.ding@rock-chips.com>
+Message-Id: <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
+ controller
 
-On Thu, Dec 10, 2026 at 07:49:36PM +0800, Chi-Wen Weng wrote:
+
+On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
+> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+> several new features, and consequently differs in its bindings.
 > 
-> The suspend and resume triggering helpers check whether pf->irq
-> is positive before operating on the associated IRQ.
+> The PWMv4 hardware is a multi-function block: PWM generation, capture
+> and other functions share the same register range, clocks and
+> interrupt. Model the shared resources in the controller node; only one
+> function may be active per channel at a time, selected by the
+> "rockchip,pwm-mode" property.
 > 
-> However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
-> the pollfunc is first attached to a trigger. Calling these helpers
-> before the first attachment may therefore operate on an invalid
-> or unrelated IRQ.
+> The controller can use the "pwm", "osc" or "rc" clock as its working
+> clock. And the interrupt is used to signal events of the individual
+> functions, such as the end of a capture.
 > 
-> Initialize pf->irq to zero when allocating the pollfunc,
-> consistent with the normal detach path.
+> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+> takes over maintainership of the existing pwm-rockchip driver and its
+> binding.
 > 
-> Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
-> Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
-> Cc: stable@vger.kernel.org
-
+> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> 
+> ---
+> 
+> Changes in v6:
+> - Model the PWMv4 block as a multi-function controller node with
+>   function child nodes instead of a single PWM controller node.
+> - Add child bindings for the PWM generation and capture functions.
+> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>   "ROCKCHIP PWM".
+> - Describe the clocks as controller working clocks, and select the
+>   source statically via "rockchip,clk-src".
+> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+> 
+> Changes in v7:
+> - Drop the function child nodes and add "rockchip,pwm-mode" to select
+>   the channel function out of the six hardware functions (default PWM
+>   generation). "#pwm-cells" is tied to the PWM mode in the schema.
+> - Drop the now unnecessary #address-cells and #size-cells properties.
+>   (Sashiko)
+> - Describe the hardware only and reference pinctrl-consumer.yaml, as
+>   the channel node carries the pinctrl of the active function.
+>   (Sashiko)
+> - Move rockchip,clk-src after the standard properties. (Sashiko)
+> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+>   remaining files to it together with the patches introducing them.
+>   (Sashiko)
+> - Drop Nicolas from the maintainers of the new binding and the
+>   MAINTAINERS entry; he is welcome to be added back if he wants to
+>   continue maintaining Rockchip PWM.
+> ---
+>  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+>  MAINTAINERS                                   |  10 ++
+>  2 files changed, 157 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
 > 
 
-No blank line in tag block.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-> Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
+yamllint warnings/errors:
+./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
 
--- 
-With Best Regards,
-Andy Shevchenko
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
+	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
 
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
