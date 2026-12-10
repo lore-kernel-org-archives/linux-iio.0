@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912686;
-	b=vpGl71qzPSriboxbMeqjqo7/jTtRYxpjt14i5vl5HcYcLl9ouz6Wy6L8qaKBh66943c8
-	 1NtqTl6UGSSy4Gb22TpMg4ya4RvcKNoUs6i6T+lQ4XmHTVatu3RraS1HbnGgsL81SbD66
-	 CTBGlrmmZVomDN+gxyyaaGHdypFZbFg8qTEdjWIL3Qv/YF81GGLM3pnE3aS9HL/xTfJGc
-	 P91eoCbomYmu06AkKmjSCSlH0Z5L+JKFB2J10yQzWeNpvXYPYB+sbUVuAuoLOTnTRRJKa
-	 q57AMfTNZeaM8U38wOE3Fw2yrJY4fUxzXbTmBSLnPDhfroWqZdOuV1ReX0QdEUp7rWQ==
+	t=1796912796;
+	b=eBU4XcWjcc+YclzlvyiIwiOblRfBUe3+qiUrrKJLHMN1lceaMZowmM6PX/CfRV7BucYi
+	 34l4s0/PHm1iom8bPMkgOBfhOz/218s3faBsK0ip2QNBBWpWpxcjl9U8xCO0PO3wQ4ONT
+	 Jhw/1Su2CkMcqDH+4K3hl06SNCB39HDWyX91zGpk71/i+RV8z81J73u8SpsZ0SgF1Fwva
+	 zEdetE8jRglD9DpfgSfSXUqSBtAWapx3nvz+M55PZ0njhH0YkV3hMvIntgU83Pisk9SuJ
+	 3UuGLy9J2g/hNiKX2UkKA3Dv4N4NmmERVAwhsoqC29nwMtwBpsHlOOhIYoKaxd7ZaeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912686;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cho6SorrM9Jr0W+wnptA4R5ujVnZJO2amdv/Bdam/2o=;
-	b=aqFwdiRgy7nJebeN1pCoW2Eb57CklKQa1CAUvt856MOK0ow8S+uPansz1Wn8J+IiEu4b
-	 +DJBvW0vNQtv4/8w+8xnBQrMShHHz1jICwL0Eo76pg8Vy2oi2heg6jX2Mxliu/vTl/16l
-	 GM0Bv7j6DBaXTJ/1tUKaFqmDDjJ4Yd4fJ6kbRA+16TX8kq8TmQq8l3wRbgGgy3btDd5ID
-	 OFmN7ES0cJkWDQZGfqXfzWBsY9z6WK2Fh2Dg+Czndbmamc99TKMB7h2pUcKw2wnY970LZ
-	 h4CdQiETnYdAruBgbGINs4cIB7u480Y8DjSLcpevpnnqk789gZR/n53xCaIZOb2Muww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912796;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=2QLI9mGFp/Qcu+ZiNW1Vn7jNCgIh2c8Og2ItmUWKS54=;
+	b=3o1m5f4R/gGru4swKjx3h7zi+lZVL4VVzHOi5zcW/izijEHj6vefrwQFh0xK1ma3/qV6
+	 ntOCkA1DgjBxQgF1bPZCUrIczowoHc363sGuC9hIalh4NUb1j+ahsWusDhakMMCu/vlmB
+	 Kl+foqCMtpbBTvjkXycXCtUtR6M4AozktmOUvQfLHvJxa57xYYc+6kAi/Z/541IjKCgCF
+	 6UCeUJYRnxpEsSbV97M0EeKQZWRk4Yu2wtexYJlVx0IqBT6SsLyDF1wCn7uAoRdHqlSV3
+	 ytWknKhHgGTfTpd4xH8fW5QIxZSmBm9aPoMQ/6YBYQbHrurSr7HmxWgx3cfVIQuvoCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wM1xU9f/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KnosptR8;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E9C606A335
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 14:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 661F7606A31A
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 14:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 661F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wM1xU9f/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635521F00A10;
-	Thu, 10 Dec 2026 14:24:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912685;
-	bh=cho6SorrM9Jr0W+wnptA4R5ujVnZJO2amdv/Bdam/2o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=wM1xU9f/xvwAm1vPn3E08zr27+BSaFulDPKe2OTI2+kSCrGyvkdcUawjSJMfdJtRY
-	 4baIosrwQqQBo70f9Ka7vQFsA8z3JK31nPZqdk3sLCz0tTAGVRoRhDwNMm5809P+u0
-	 oV11s0bV6siAHoqOlqhck3W9WkI/C+TUI1KRmetw=
-Date: Thu, 10 Dec 2026 15:16:16 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org
-Subject: Re: [PULL] IIO: 2nd set of fixes for 7.4 (or merge window given
- timing).
-Message-ID: <2026121002-charter-pavestone-eee7@gregkh>
-References: <20261208185937.4bf41458@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KnosptR8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796912796; x=1828448796;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=2QLI9mGFp/Qcu+ZiNW1Vn7jNCgIh2c8Og2ItmUWKS54=;
+  b=KnosptR8ziPy4JGxVISH0416iz6CIEE4yEl9lKXF89tlvnNKfJ9hKkx2
+   FMgdS+wnESPrxqhQGQLdlEZgR8v3U9NGmGjsvxug+T4YG7CWIHWPeITtU
+   M4SW9HDaqkhTgFe7OMgGL42AVV211/6OKpch1B5gFNbFq9yvMjihntAmr
+   4aG/SqIS0Rl7Ic3DZIih/ZOCk1caKsd1Y519K3b+hooCp//7H/zlMA63G
+   fYQbU6YLtfIDsEcB01H/8dPOJfu673Ue4vekAMHImNR8mRi+YIgS2/RJo
+   aQu3MlhlWyB47lCVaNgJsBPO0GHYZzlD3yTVazPrk7/vRK6Orbmqsqyy1
+   A==;
+X-CSE-ConnectionGUID: 4jdidSp5SwKN5YxvNlHWHg==
+X-CSE-MsgGUID: 1vqCJ6G7SoW2sqMNiR2roQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5938015"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5938015"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:26:33 -0800
+X-CSE-ConnectionGUID: RF+kj2zGQc6LKor0mo+DWg==
+X-CSE-MsgGUID: gDv4T/SSRliXLO/I3Ear5g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15719935"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:26:19 -0800
+Date: Thu, 10 Dec 2026 16:26:16 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: "David Lechner (TI)" <dlechner@baylibre.com>
+Cc: Kurt Borja <kuurtb@gmail.com>, Jonathan Cameron <jic23@kernel.org>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ti-ads1018: use sampling_frequency for direct
+ reads
+Message-ID: <axq2iOPjhGTMc17q@ashevche-desk.local>
+References: <20261209-ti-ads1018-single-shot-samp-freq-v1-1-807334b481d8@baylibre.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,17 +82,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208185937.4bf41458@jic23-hlaptop>
+In-Reply-To: <20261209-ti-ads1018-single-shot-samp-freq-v1-1-807334b481d8@baylibre.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 08, 2026 at 06:59:37PM +0000, Jonathan Cameron wrote:
-> The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+On Wed, Dec 09, 2026 at 03:23:55PM -0600, David Lechner (TI) wrote:
+> Use the data rate of the channel for single-shot conversions.
 > 
->   Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+> Previously, direct reads of in_*_raw always converted at the fastest data
+> rate of the chip and ignored the per-channel sampling_frequency attribute,
+> which only took effect for buffered reads.
 > 
-> are available in the Git repository at:
+> On these delta-sigma ADCs the data rate sets how much the modulator output
+> is averaged, so ignoring it makes direct reads noisier than requested. On
+> an ADS1118 using the +/-0.256 V range with both inputs tied to GND and
+> sampling_frequency at the default 128 SPS, direct reads had 24.0 uVrms of
+> noise. With this change, they have 3.9 uVrms, the same as a buffered
+> capture at 128 SPS.
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git tags/iio-fixes-for-7.4b
+> The conversion delay was the delay of the first SPI transfer, in
+> microseconds. At 8 and 16 SPS the delay is 142858 and 71429 us, which
+> does not fit in the u16 value field of struct spi_delay and would wrap to
+> a much shorter delay. This could be made to work by chaining several
+> delays, but that would make the code more complex. Instead, split the
+> operation into a config write and a data read with fsleep() in between.
+> 
+> On ADS1118, direct reads at the default 128 SPS now take about 9 ms
+> instead of about 1.3 ms. Setting sampling_frequency to the maximum
+> restores the old speed.
 
-Let's take these for 7.5-rc1.  Now pulled and pushed out, thanks.
+Can we use spi_write_then_read()?
 
-greg k-h
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
