@@ -1,97 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906853;
-	b=wiRjrKaBoHule77if9HVyIa7qnq0qcp0yE/jqbMerfT33odC60xyPxsn1VX4qVW+6ACH
-	 zjm9A6CNzzDYIPZoNb9B8f9jBJla3aJVt3QxzRJoq99rDNAI9JVjmga7mNGF17cmCkeVY
-	 EegZxrm6vQMjHYIXkvPLTvm8/NaB4hhWufUQomXsq9Uv3xgyZkvFeH5BlsXaVK2cvVAGc
-	 XGt7u+SSV+vOeDV+Hfui5oaUQK0rea0M6UgtRSm6ca3pJX1WIRtqrA1Hh8IuKf6TzbJTH
-	 jjogf2C6lbO7alLDBgjgZTjc4Yaq6BYjNWbZfeBMUOfjsQF+zbR9fqAZ0/9GSuWOtGg==
+	t=1796907090;
+	b=KYkxIsmq0QTp9cPAFWuFh3yX5WL/PXwjQDD/hhbGT48fS2oyD6SzBP4FnES9f4pBBYiz
+	 mzQ46McFYjRGxpBsUwjaBp99/GJL4JyEefJSR3RVmtWI0yaeYVpXObvvymCZuokhj9lkS
+	 zRczC5mSzinLzp4yayRZQGcnLnUaybdFCgicH6PNkqHN0sK5NRyipx8tJGaSHwrOHI+Jo
+	 KpfQwTWYn+1XVOugCcDVRIfVQP+0JMuY/fod/ogyOzNobnMwYhEYkECJoTaaB2UvzzWL5
+	 rb+hmLZtGYiUOV8x7rblTFq1Csu1r+cQstP4YzxhfVWSO3JpyLREwg7DNBLr3nRJJMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906853;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VzA9bKHQYiLo2/cicE2F2dCsubKnEg8spmENCuPBD5U=;
-	b=3WLGzRyqKtibYzOOonm7wYkSWl2UK+caZ4ddXZ4Masahzb7Ay8QLwsHKSif7LFasdIt3
-	 5jjArE+iUT4fs4T5TubBJdfhZU+ur/2eH4mYvWCkxePfGD1NeBclPMWznQDwVwqUA0HCv
-	 yMjvrSIqPuIySGzq+D3DBbYiVONHNMecWIUUKrwEE8NswpX8yB4efWT9z0z60dKcH/LeI
-	 sBlt4QNs3yMKJ+GWJf2wStmoEjMz/QbgqF/iJYwWaHoUxrvSfqgSk+zOWCnfLGHEd+9q9
-	 VkSevtoVvt53X4pBZPOTwNjEI3+teJ8UVOWSaLIgt7gqEie6vB4ZMbUP/jO7/tDsTTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907090;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Y7qhWsQovEbUe6yULUc47MoFDqIe2VxeWnAYyl8ahCE=;
+	b=K/Q9wuCRDkSjNNfNiNafu4PAakL+o4zZtFHF/iFndqk7nPPOae4NDP+Zsiw5MQAaX9Xz
+	 3PHRMLtEvyU/cKdLJLHAiUGK3Sg/yyGqj3XhWrdBOVQmu3wEa/bB/C8tV4Vod1KKezhqL
+	 OUEBIntoYAtqaYZxbQfvloQbWwMRkcGZlCUviMaSJfKuh5pMAk+56YijTKWptONZEfqPO
+	 KL5+nqJgKZ1DpCQ9VKrNmh2KFWVT1uKPAy0qlCVdjH2jy2uBhk9fZoNK/GqPThpzkL1MI
+	 RPiiqeQtlrymdDxTeDgaroI3eSLT5CLZxmBZbgG0rD+Bgslp5fya1xBPRsaM69v/pVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b="VdWSZD/f";
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=fiKZIv+Z;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NwxJHWHc;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECED606A31A;
-	Thu, 10 Dec 2026 12:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F39606A31A;
+	Thu, 10 Dec 2026 12:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F39606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=VdWSZD/f;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=fiKZIv+Z
-Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9jIlH4190417;
-	Thu, 10 Dec 2026 07:47:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=DKIM; bh=VzA9bKHQYiLo2/ci
-	cE2F2dCsubKnEg8spmENCuPBD5U=; b=VdWSZD/fTFrV813LlChMysonamo+FBlZ
-	G2WwbRny28oolKRNWhtjmcUnkmRAviNmb+FNytEgWE1mutpv6/b6Qtdfmvit1SXz
-	Vk2c6cbFz++6OpV5j/k72vmH7ax8oxeqnzSWNr9ukPodxuNq1+UByyHu7gWxGAdp
-	/LRkBIQ8g0j/NZDTj8M5F5iECZU82vJgeEt0gjVOq/xxveFjjp9tlN32v3za1dSU
-	3or7wmROhbg6qb0G3sNRQyoFounOotIZQ58ITyufa1OOCm8hlQAEVFG1gx9HmexR
-	H5whzIYpvmYECF0YAMid45zKTkQSuvRyu88vlX7lyU0lfDOF/AifLA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=DKIM; bh=VzA9bKHQYiLo2/cicE2F2dCsubK
-	nEg8spmENCuPBD5U=; b=fiKZIv+Z+9PzYNN1w2HPldBnO+OH3kYPXRfyuJpoTZ9
-	H2KsKWkGIG797bCNzwqHWDRcGdXFj0xdV7k6+Oiwmmi2ntgsVhPiqJ7HhgihxAED
-	tQiTXfLXoJy9m8KsRQ1x4dQqet81p4LAJjxcDTxyuQL26BjZ1LfCaa1+vbSH3Gw6
-	RFqat7JRETGZgaQ7r3qztvga9QbMqsxJ+AvYRMNq9MAAfoX6n9eIc7vbipfCpCQK
-	idE0q3g4+JEgNRLsNSmFFdL9xESAS19pxIk4GZ4v6wMWRfMBS/4rlZJyaMbYcbbZ
-	zROAebWKceOjwu+P2XwvyTPwgXqV2uPsyoXyJuXbK5w==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jem61m2aj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 07:47:17 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BAClGM1035733
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 10 Dec 2026 07:47:16 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 07:47:16 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 10 Dec 2026 07:47:16 -0500
-Received: from HYB-JRXo5UEs61B.ad.analog.com ([10.66.6.191])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BACl5me017564;
-	Thu, 10 Dec 2026 07:47:07 -0500
-From: Stefan Popa <stefan.popa@analog.com>
-To: Jonathan Cameron <jic23@kernel.org>
-CC: David Lechner <dlechner@baylibre.com>,
-        =?UTF-8?q?Nuno=20S=C3=A1?=
-	<nuno.sa@analog.com>,
-        Andy Shevchenko <andy@kernel.org>,
-        Ciprian Hegbeli
-	<ciprian.hegbeli@analog.com>,
-        <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Stefan Popa <stefan.popa@analog.com>
-Subject: [PATCH] iio: adc: max40080: disable the unused alert sources
-Date: Thu, 10 Dec 2026 14:46:56 +0200
-Message-ID: <20261210124656.451705-1-stefan.popa@analog.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NwxJHWHc
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c317b;
+	Thu, 10 Dec 2026 20:51:26 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Jonathan Cameron <jic23@kernel.org>,
+	linux-iio@vger.kernel.org
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: adc: palmas_gpadc: calibrate before registering the device
+Date: Thu, 10 Dec 2026 20:51:23 +0800
+Message-ID: <20261210125124.984107-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,92 +57,99 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MCBTYWx0ZWRfXz4G8iJxTdClU
- YJCpUMuicivctrVm57LQLlhd2LDI1lTEXKCDnpaIseoHD3qh2E43sp1xHDL+0/lodK9xKP7tNMe
- ZzYDgYEBu7Dj4xO6nLF5bhjIv5FF/ZLZiciqBQVxPUcBhTaO56k6
-X-Proofpoint-ORIG-GUID: AX23h3b9-WFc7Wv_sryW7Il30YtCB2Ip
-X-Authority-Analysis: v=2.4 cv=NZlzRGD4 c=1 sm=1 tr=0 ts=6b1a9f55 cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8 a=rQYCVlb5t7r8cgSixpkA:9
-X-Proofpoint-GUID: AX23h3b9-WFc7Wv_sryW7Il30YtCB2Ip
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MCBTYWx0ZWRfX5DuW1t76RpDC
- noyu0/dZTT6ZjMGKkEz/j20x2oNFL+vzUGyjKmb1Coyu6nKXRyw6yfkcz73jcfj3fTPt9wcu7+Q
- fx5r+Jm1GpJqMxErI97NOfE9HZZ7/hG6dkcG7zyGjpVG869Oh/syevW85lMdLnV/BU1QLGFc8NY
- Ls3NtY5IqWoppFnX2UTGLgfhRT3xWPhB+ATwz25M9mzn1jcS2bwHSXP5NPidUIAUq4LT4VTnU4V
- l4Z0FKzUOfw/jW0Ob4kDgPm5YMLnOrJJzB1IGs/KiTC3V/DUMJ3HKfp3HASIbx0Lwc8q/SGL1R/
- oySvxEtQRToM+rZDSDDO4js77tdBb63mHLbXt3npsu+oVX7EdNfxsIjaFN/2VkUMPc4sL7l0sgQ
- nQ7vXw7/SRBXi67YIxXAZ0E/m3HagL57euow37GSCZ+wr1Lptb6mG0LUh41VXJoy45IqzIEOxRq
- S3zz1Rkm9BiekYnYkjQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 malwarescore=0 suspectscore=0
- phishscore=0 spamscore=0 adultscore=0 impostorscore=0 clxscore=1011
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100050
+X-HM-Tid: 0aa2600230d103a1kunmed705723938fa
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEpPVhhMQk5JSUwaQkwdTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=NwxJHWHczto6eEkEuZRgaX1OABiRHCc9/8bHpgTE4OC5JPFq0XCsdwewcz5bzE1AnRYXO5hg5FUs60IgoJmGrUQHlUdShka/HVZBzvP86qMOQ3zpaDsLhdNOfLO6CluvYwF6VDV//iC9pVgPtN2EBZJpaOqt8twLgfdp9alyy2E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Y7qhWsQovEbUe6yULUc47MoFDqIe2VxeWnAYyl8ahCE=;
+	h=date:mime-version:subject:message-id:from;
 
-The driver does not use the ALERT_ output, but it leaves the interrupt
-enable register at its power-on value, which enables every alert source.
-According to the datasheet these include the conversion ready flag of
-the single-measurement mode the driver uses, and ALERT_ stays asserted
-until the flag is cleared by a write to the status register, which the
-driver never does.
+palmas_gpadc_probe() publishes the IIO device with
+devm_iio_device_register() and only afterwards runs the calibration
+loop that fills adc_info[].gain_error and .gain via
+palmas_gpadc_calibrate().  Before that loop runs, these fields still
+hold the PALMAS_TO_BE_CALCULATED (0) initialisers from the static
+palmas_gpadc_info[] table.
 
-This matters in two cases:
+Once the device is registered, the in_voltageX_input sysfs attribute
+is immediately readable, and palmas_gpadc_read_raw() ->
+palmas_gpadc_get_calibrated_code() divides by the per-channel
+gain_error field.  A read that lands between the registration and
+the calibration loop divides by zero and takes an x86 #DE (kernel
+oops in palmas_gpadc_read_raw()).  The threshold
+paths (palmas_gpadc_get_high_threshold_raw() /
+palmas_gpadc_get_low_threshold_raw()) divide by .gain and are exposed
+the same way.
 
-- A chip with ALERT_ asserted acknowledges the SMBus Alert Response
-  Address (0x0c). If another device on the bus has that address,
-  transfers to that device can fail.
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  CPU: 1 PID: 90 Comm: cat Tainted: G  O  7.3.0 #2
+  RIP: 0010:palmas_gpadc_read_raw+0x541/0x620 [palmas_gpadc]
+  Call Trace:
+   <TASK>
+   iio_read_channel_info+0x19c/0x1c0 [industrialio]
+   dev_attr_show+0x3b/0x90
+   sysfs_kf_seq_show+0x115/0x1b0
+   seq_read_iter+0x29d/0x790
+   </TASK>
 
-- If ALERT_ is wired to a shared SMBALERT# line or to an interrupt
-  input, the line stays asserted.
+Move the calibration loop ahead of devm_iio_device_register() so the
+gain/offset values are valid before the attributes become visible.
+palmas_gpadc_calibrate() only touches adc_info[] and the regmap, both
+of which are already set up at that point, so no other ordering
+dependency is affected and no failure-path unwind changes are needed.
 
-Write 0 to the interrupt enable register at init, which also covers
-resume.
-
-Fixes: 309bd0104163 ("iio: adc: add MAX40080 current-sense amplifier driver")
-Signed-off-by: Stefan Popa <stefan.popa@analog.com>
+Fixes: e08e19c331fb ("iio:adc: add iio driver for Palmas (twl6035/7) gpadc")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/iio/adc/max40080.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Tested on the v7.3 forensic kernel (x86_64 QEMU, KASAN + lockdep) and on a
+v7.4-rc6 forensic kernel built from unmodified driver sources: reading
+in_voltage0_input while probe is between device registration and the
+calibration loop raises "divide error: 0000" in palmas_gpadc_read_raw()
+(3/3 runs on each kernel).  With only this patch applied, the same read
+returns the calibrated value and no oops is seen.  To make the race
+deterministic the test harness delays the return of
+devm_iio_device_register() with a kretprobe; the driver code itself is
+unmodified in the failing runs.  The driver builds with W=1 with zero
+new warnings before and after the patch.  On master (b83b037f934e)
+the patch was applied with git am and checkpatch --strict reports
+0 errors, 0 warnings.
 
-diff --git a/drivers/iio/adc/max40080.c b/drivers/iio/adc/max40080.c
-index c6946eb6ff5b..509dcc12c6a5 100644
---- a/drivers/iio/adc/max40080.c
-+++ b/drivers/iio/adc/max40080.c
-@@ -41,6 +41,8 @@
- #define  MAX40080_IV_V_MAG_MSK		GENMASK(27, 16)
- #define  MAX40080_IV_VALID_MSK		BIT(31)
+A reproducer is available privately on request.
+
+ drivers/iio/adc/palmas_gpadc.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/iio/adc/palmas_gpadc.c b/drivers/iio/adc/palmas_gpadc.c
+index 0b1ada5696af..1b8944ce341e 100644
+--- a/drivers/iio/adc/palmas_gpadc.c
++++ b/drivers/iio/adc/palmas_gpadc.c
+@@ -970,16 +970,17 @@ static int palmas_gpadc_probe(struct platform_device *pdev)
+ 	indio_dev->channels = palmas_gpadc_iio_channel;
+ 	indio_dev->num_channels = ARRAY_SIZE(palmas_gpadc_iio_channel);
  
-+#define MAX40080_REG_INT_EN		0x14
++	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
++		if (!(adc->adc_info[i].is_uncalibrated))
++			palmas_gpadc_calibrate(adc, i);
++	}
 +
- /* CFG.mode field values. */
- #define MAX40080_CFG_MODE_STDBY		0x00
- #define MAX40080_CFG_MODE_SINGLE	0x02
-@@ -473,6 +475,16 @@ static int max40080_init(struct max40080_state *st)
+ 	ret = devm_iio_device_register(&pdev->dev, indio_dev);
+ 	if (ret < 0)
+ 		return dev_err_probe(adc->dev, ret,
+ 				     "iio_device_register() failed\n");
+ 
+ 	device_set_wakeup_capable(&pdev->dev, 1);
+-	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
+-		if (!(adc->adc_info[i].is_uncalibrated))
+-			palmas_gpadc_calibrate(adc, i);
+-	}
+ 
+ 	ret = devm_add_action(&pdev->dev, palmas_gpadc_reset, adc);
  	if (ret)
- 		return ret;
- 
-+	/*
-+	 * The driver does not use the ALERT_ output. Mask every alert source
-+	 * (they are enabled at power-on): a chip with ALERT_ asserted answers
-+	 * the SMBus Alert Response Address (0x0c), which can be another
-+	 * device's address on the same bus.
-+	 */
-+	ret = i2c_smbus_write_byte_data(st->client, MAX40080_REG_INT_EN, 0);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * Use single-measurement mode: the device stays idle and converts once
- 	 * per SMBus Quick Command (see max40080_trigger_measurement()), so each
-
-base-commit: 23c47e17ad8c18057f17be2a5beeccde9b5ca112
 -- 
-2.53.0
+2.43.0
 
