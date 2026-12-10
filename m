@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.232.247.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909932;
-	b=LlLEemH3sGFg83zyq5zBvfOaR3IqRpPT+ekggftMAI5nCJowWXNJdodgymF+qGOltNiK
-	 hY0aOc1l4L/XXViC79LKm3XU/vkT1xZIyG7lHY0cVKIBLtiNWpk2gr657iK/KekvMkGM7
-	 3hLOlHt2NLfX9z5BncRbSDD1V/q+TUBGOVhCO7tEMsxcAO3nhIiEwFa95aW7hRTNYAwze
-	 NSqxFD7C65ROnWYA7v99f7OFVbkPuSs8c05D2Z5mlve3eVmT2sOZH4kyIlKAB48nR6fmK
-	 sFwUg3peUph9RapW33EHXrcUOHfbinn1ttKPRtQry5qZ2xddeGRZg3B9RnSQ70Z2/4w==
+	t=1796909956;
+	b=w2AqqZEzJoLVXet/8gj8MYvvpqR5eWqCiQK/Wj7objDDzQhqicWHEpOs0QY8oMbP7gj3
+	 PoSq+7k/mnVjlQ8sQCleHxaUFOJs0q/nXVRojsKsvowjhAZXxxO9rV4Zynsb0jHQAz6Ml
+	 KcgCU3H9AL3YRd2MrBVZIssDOXVyJ/A2O7fSr+mZ/mWQTtXt4u+BhZgjyMYpM1Bks+mdi
+	 pEe2QUZljfYMNMbWpKlFp8/o+E9A8hTmIuQnqxu9p2lA0FFbhqb38OnnIKIh4DCDUZjvP
+	 v7Qzlw+bHvk2yRZGkveCSkAcq7m39zI4U3mUh2FHvbaRyAwjzLTjc9WpGCORPhyVd1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909956;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-FEAS-BEC-Info:X-FEAS-Client-IP:
 	 X-FE-Last-Public-Client-IP:X-FE-Policy-ID:X-FE-Hostname:
 	 DKIM-Signature;
-	bh=UDXDESQO1gXrXuabXcnEUUhTgryCeV3OuU0I/A+uxVY=;
-	b=0oD5iEZS47hDN2q8itDDFcuuv6LNPdPDer75dyg04mqU4Hh05d4TbLvk+C+9h0BrFCyV
-	 cpT2cQMvb3fiHdvPOvvgq1BhR1Ktw6neZKFjOWWlhEFHXNOsprOVZ3Yb1t+kxm18lakd6
-	 jRLL4W3GvRtKG4Z8Tzg3gKqDoRiUH6baNZKR+aUl4WNwWvnbiTaDSscbQx1BxOJvqp0iM
-	 CdNtQJcojNhQCiEu7yYppxqMolANgpGNzc9OXR6ATUhjZTXqoqLYf+HAnEmvrILYx2N1s
-	 hhDG+CfwAadAhu6pmPOHFmYl5gx6ecT/hG+gAS4PxvzwB5/fYKnNojxza22K/pEzgaw==
+	bh=HHqQ4KMuCHp15jQ+QGVGQ5JlceM4gSw7V8KxY58pjpA=;
+	b=wR7+BuZnngbk8Vx5DWolfbvvTqJ01unhcUk8beOIC6CWnyKvaVMfsTcbdxkwGIFDCOTh
+	 071eo8Jz+UNRjeLx4OEfGeheemzljzt5xJdpmKOzS81fBRm7/Y+LWuvnPPEIo97EMJJZF
+	 ShEH4UjtG1y48b406ZHxrAWnbCf8rC03D4ilgi5dE1DBqcukWUhwVb2lU2sSyAFFF4BIq
+	 3Bv6HCK36MSm2fLGD4S6HaKiBgzjT/05H6sgzCKDj5L5s7gh1ctASWbiO3ICWWPB4R6kA
+	 x5MUEI6YtnziPzmXKQMfYRfsWVE8+5aBLCA1lrMZpKeakm9bQ5+pUu+H9fug3T2NKbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=utu.fi;
 	spf=pass smtp.mailfrom=utu.fi;
-	dkim=pass header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=Fe1acLpz;
+	dkim=pass header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=ZsEeaF0k;
 	arc=none smtp.remote-ip=130.232.247.4
 Received: from fortymile.utu.fi (fortymile.utu.fi [130.232.247.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE78E606A699;
-	Thu, 10 Dec 2026 13:38:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE78E606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A555606A31A;
+	Thu, 10 Dec 2026 13:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A555606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=utu.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=utu.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=Fe1acLpz
-Received: from smtp-04.utu.fi (smtp-04.utu.fi [130.232.207.47])
-	by fortymile.utu.fi  with ESMTPS id 6BADcSXj026877-6BADcSXl026877
+	dkim=pass (2048-bit key) header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=ZsEeaF0k
+Received: from smtp-03.utu.fi (smtp-03.utu.fi [130.232.207.30])
+	by fortymile.utu.fi  with ESMTPS id 6BADcrLj027426-6BADcrLl027426
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 10 Dec 2026 15:38:28 +0200
+	Thu, 10 Dec 2026 15:38:53 +0200
 Received: from ex19-16.utu.fi ([130.232.247.56])
-	by smtp-04.utu.fi with esmtps  (TLS1.2) tls TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+	by smtp-03.utu.fi with esmtps  (TLS1.2) tls TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <jaakko.ma.koivisto@utu.fi>)
-	id 1xbeLr-00EJEV-VY;
-	Thu, 10 Dec 2026 15:38:27 +0200
+	id 1xbeMH-00EMgd-Hd;
+	Thu, 10 Dec 2026 15:38:53 +0200
 Received: from lorpotin (91.145.105.139) by ex19-16.utu.fi (130.232.247.56)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 15:38:27 +0200
+ 2026 15:38:53 +0200
 From: Jaakko Koivisto <jmatko@utu.fi>
 To: Andreas Klinger <ak@it-klinger.de>, Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?=
 	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
 CC: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Jaakko
  Koivisto <jmatko@utu.fi>
-Subject: [PATCH v3 4/6] iio: chemical: sgp40: Implement get_serial_number-command
-Date: Thu, 10 Dec 2026 15:37:54 +0200
-Message-ID: <20261210133756.1122466-5-jmatko@utu.fi>
+Subject: [PATCH v3 6/6] iio: chemical: sgp40: Implement turn_heater_off-command
+Date: Thu, 10 Dec 2026 15:37:56 +0200
+Message-ID: <20261210133756.1122466-7-jmatko@utu.fi>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210133756.1122466-1-jmatko@utu.fi>
 References: <20261210133756.1122466-1-jmatko@utu.fi>
@@ -73,111 +73,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: ex19-04.utu.fi (130.232.247.44) To ex19-16.utu.fi
+X-ClientProxiedBy: ex19-06.utu.fi (130.232.247.46) To ex19-16.utu.fi
  (130.232.247.56)
 X-FEAS-BEC-Info: WlpIGw0aAQkEARIJHAEHBlJSCRoLAAEeDUhZUEhYSFhIWkhZXkguLT4lWFxYWFhYWFBeUVxfSFhISFpdSAIJCQMDB0YFCUYDBwEeARscBygdHB1GDgFIWUhZXkgJAygB
- HEUDBAEGDw0aRgwNSFhIWkhZXEhZW1hGWltaRlpYX0ZcX0hQSFhIWEhdSFhIWEhYSFleSAkDKAEcRQMEAQYPDRpGDA1IWEhZXUgJBgwRKAMNGgYNBEYHGg9IWEhaWUgM
+ HEUDBAEGDw0aRgwNSFhIWkhZXEhZW1hGWltaRlpYX0ZbWEhQSFhIWEhdSFhIWEhYSFleSAkDKAEcRQMEAQYPDRpGDA1IWEhZXUgJBgwRKAMNGgYNBEYHGg9IWEhaWUgM
  BA0LAAYNGigKCREEAQoaDUYLBwVIWEhaXUgEAQYdEEUBAQcoHg8NGkYDDRoGDQRGBxoPSFhIWVBIBh0GB0YbCSgJBgkEBw9GCwcFSFg=
-X-FEAS-Client-IP: 130.232.207.47
-X-FE-Last-Public-Client-IP: 130.232.207.47
+X-FEAS-Client-IP: 130.232.207.30
+X-FE-Last-Public-Client-IP: 130.232.207.30
 X-FE-Policy-ID: 3:5:2:SYSTEM
 X-FE-Hostname: fortymile.utu.fi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; d=utu.fi; s=out-utu-v3; c=relaxed/relaxed;
  h=from:to:cc:subject:date:message-id:references:mime-version:content-type;
- bh=UDXDESQO1gXrXuabXcnEUUhTgryCeV3OuU0I/A+uxVY=;
- b=Fe1acLpzZcRx9sWOgxeG7JXZqtjSxLg8FhIURm24N5Zr9VvHQNmYhWf5+6cYK/8iQ5RtowUW3L+E
-	8rkFaSYAFKFU8QtjsOvNrOx6bWRHMw+dLWiTS3Nh0zKds7gdqLSchV+lFRvbGCT0AUWaJ+jo6ggP
-	NJExaxRw1CS7VxGLDHQLO3Es1cq8LZedmMFHqM46WuCyZe9QPlgsRPtgbLhB1r9Qg6tEQfUar+dB
-	jaA3qRr7DaK6HNie/QaZ2MPhft4vKLvZwdN0I5wpTheazgPxUoNKHlCuPAEo11kWsf6QFseZG9/A
-	wG2szP0HAWAZkUU8jsVzfSqTJ0Dy5qwNANOAPg==
+ bh=HHqQ4KMuCHp15jQ+QGVGQ5JlceM4gSw7V8KxY58pjpA=;
+ b=ZsEeaF0kSKa4/gFKFC2avOelLRE/ilJKpvnG5jWXIQELhVSOidpCvlgEGC2lz517wmSW5Uz0aJE5
+	7HuydTRcmrk1r50/i3bvgPd+WLiD+OWaK4WOBe2urk2OunD0FMjcfFYfhU7hJ6564k6zbzjblKgG
+	F9rg+IdA9WDm3NE7uY14x9/MjLqW0LOMgxWZStNrFMfI0SEvpMtuCyNCpvl7TnkAbFmPYsOSuRto
+	QcOZLF2bcPbSnLMp61N6tI7UBJ4hgQ4SWCq3cs31xlrhvGC0xU29fQubfw3c8AAL4omYUDGHONfz
+	i5UXRab3Ggx7W6OXRPwJ4EjSQ0AW7QnMPmRP3g==
 
-Add functionality for retrieving SGP40 sensor serial number and present
-it to the userspace using serialnumber ABI.
+Add functionality for turning the SGP40 sensor heating element
+on or off manually. After turning the heater off, the sensor enters
+idle mode. Track the state of the heater in the driver, as the device
+does not expose current heater state via any register.
+
+Turning the heater off saves approx. 2.5 mA compared to regular
+operation. The heating element is automatically turned back on
+when measurement is performed.
+
+After a cold power-up the heater must run for up to 60 seconds to
+reliably detect events, and up to 60 minutes for the sensor to reach
+datasheet specifications. After warmed up, turning the heater on
+170 ms before measurement is sufficient when running at 1 Hz sample
+rate. The driver does not enforce any of these limits, user must do
+it manually. If in doubt, leave the heater on constantly.
 
 Signed-off-by: Jaakko Koivisto <jmatko@utu.fi>
 ---
- drivers/iio/chemical/sgp40.c | 85 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
+ drivers/iio/chemical/sgp40.c | 66 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 65 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
-index e421e50e09d1..60d4e454fee3 100644
+index 27d94ffdab02..ba96132d7ffe 100644
 --- a/drivers/iio/chemical/sgp40.c
 +++ b/drivers/iio/chemical/sgp40.c
-@@ -43,9 +43,12 @@
- #include <linux/errno.h>
+@@ -44,6 +44,7 @@
  #include <linux/i2c.h>
  #include <linux/iio/iio.h>
-+#include <linux/iio/sysfs.h>
+ #include <linux/iio/sysfs.h>
++#include <linux/kstrtox.h>
  #include <linux/minmax.h>
  #include <linux/module.h>
  #include <linux/mutex.h>
-+#include <linux/stddef.h>
-+#include <linux/sysfs.h>
- #include <linux/types.h>
+@@ -68,7 +69,8 @@ struct sgp40_data {
+ 	int			rht;
+ 	int			temp;
+ 	int			res_calibbias;
+-	/* Prevent concurrent access to rht, tmp, calibbias */
++	bool			heater_enabled;
++	/* Prevent concurrent access to rht, tmp, calibbias, heater_enabled */
+ 	struct mutex		lock;
+ };
  
- /*
-@@ -82,6 +85,18 @@ struct sgp40_tg_result {
- 	u8	res_crc;
- } __packed;
- 
-+/*
-+ * Datasheet table 16. Serial number is given as 48-bit value 0xAAAABBBBCCCC.
-+ */
-+struct sgp40_serial_number_result {
-+	__be16	A;
-+	u8	A_crc;
-+	__be16	B;
-+	u8	B_crc;
-+	__be16	C;
-+	u8	C_crc;
-+} __packed;
-+
- static const struct iio_chan_spec sgp40_channels[] = {
- 	{
- 		.type = IIO_CONCENTRATION,
-@@ -175,6 +190,49 @@ static int sgp40_calc_voc(struct sgp40_data *data, u16 resistance_raw, int *voc)
- 	return 0;
+@@ -288,6 +290,30 @@ static int sgp40_execute_self_test(struct sgp40_data *data)
+ 	}
  }
  
-+static int sgp40_get_serial_number(struct sgp40_data *data, u64 *serial_number)
++static int sgp40_turn_heater_off(struct sgp40_data *data)
 +{
-+	struct sgp40_tg_measure get_sn = { .command = {0x36, 0x82} };
++	struct sgp40_tg_measure turn_off = { .command = {0x36, 0x15} };
 +	struct i2c_client *client = data->client;
-+	struct sgp40_serial_number_result res;
 +	struct device *dev = &client->dev;
 +	int ret;
 +
 +	guard(mutex)(&data->lock);
 +
-+	ret = i2c_master_send(client, (char *)&get_sn, sizeof(get_sn.command));
++	ret = i2c_master_send(client, (char *)&turn_off, sizeof(turn_off.command));
 +	if (ret < 0)
 +		return ret;
-+	if (ret != sizeof(get_sn.command)) {
++	if (ret != sizeof(turn_off.command)) {
 +		dev_err(dev, "i2c_master_send ret: %d, expected %zu\n",
-+			ret, sizeof(get_sn.command));
++			ret, sizeof(turn_off.command));
 +		return -EIO;
 +	}
 +
-+	fsleep(1000); /* Max duration for get_serial_number command. Datasheet table 8. */
-+
-+	ret = i2c_master_recv(client, (char *)&res, sizeof(res));
-+	if (ret < 0)
-+		return ret;
-+	if (ret != sizeof(res)) {
-+		dev_err(dev, "i2c_master_recv ret: %d, expected: %zu\n", ret, sizeof(res));
-+		return -EIO;
-+	}
-+
-+	if (crc8(sgp40_crc8_table, (u8 *)&res.A, 2, SGP40_CRC8_INIT) != res.A_crc ||
-+	    crc8(sgp40_crc8_table, (u8 *)&res.B, 2, SGP40_CRC8_INIT) != res.B_crc ||
-+	    crc8(sgp40_crc8_table, (u8 *)&res.C, 2, SGP40_CRC8_INIT) != res.C_crc) {
-+		dev_err(dev, "CRC error in get_serial_number\n");
-+		return -EIO;
-+	}
-+
-+	*serial_number = ((u64)be16_to_cpu(res.A) << 32) |
-+			 ((u64)be16_to_cpu(res.B) << 16) |
-+			 (u64)be16_to_cpu(res.C);
++	fsleep(1000); /* Max duration for command turn_heater_off. Datasheet table 8. */
++	data->heater_enabled = false;
 +
 +	return 0;
 +}
@@ -185,43 +165,62 @@ index e421e50e09d1..60d4e454fee3 100644
  static int sgp40_measure_resistance_raw(struct sgp40_data *data, u16 *resistance_raw)
  {
  	int ret;
-@@ -323,9 +381,36 @@ static int sgp40_write_raw(struct iio_dev *indio_dev,
- 	return -EINVAL;
+@@ -318,6 +344,7 @@ static int sgp40_measure_resistance_raw(struct sgp40_data *data, u16 *resistance
+ 		return -EIO;
+ 	}
+ 	msleep(30);
++	data->heater_enabled = true;
+ 
+ 	ret = i2c_master_recv(client, (u8 *)&tgres, sizeof(tgres));
+ 	if (ret < 0)
+@@ -451,10 +478,47 @@ static ssize_t serialnumber_show(struct device *dev,
+ 	return sysfs_emit(buf, "%llu\n", serial_number);
  }
  
-+static ssize_t serialnumber_show(struct device *dev,
++static ssize_t heater_enable_store(struct device *dev,
++				   struct device_attribute *attr,
++				   const char *buf, size_t len)
++{
++	struct sgp40_data *data = iio_priv(dev_to_iio_dev(dev));
++	u16 __ignore;
++	bool val;
++	int ret;
++
++	ret = kstrtobool(buf, &val);
++	if (ret)
++		return ret;
++
++	if (val)
++		ret = sgp40_measure_resistance_raw(data, &__ignore);
++	else
++		ret = sgp40_turn_heater_off(data);
++
++	if (ret)
++		return ret;
++
++	return len;
++}
++
++static ssize_t heater_enable_show(struct device *dev,
 +				  struct device_attribute *attr,
 +				  char *buf)
 +{
 +	struct sgp40_data *data = iio_priv(dev_to_iio_dev(dev));
-+	u64 serial_number;
-+	int ret;
 +
-+	ret = sgp40_get_serial_number(data, &serial_number);
-+	if (ret)
-+		return ret;
++	guard(mutex)(&data->lock);
 +
-+	return sysfs_emit(buf, "%llu\n", serial_number);
++	return sysfs_emit(buf, "%d\n", data->heater_enabled);
 +}
 +
-+static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-+
-+static struct attribute *sgp40_attributes[] = {
-+	&iio_dev_attr_serialnumber.dev_attr.attr,
-+	NULL
-+};
-+
-+static struct attribute_group sgp40_attribute_group = {
-+	.attrs = sgp40_attributes,
-+};
-+
- static const struct iio_info sgp40_info = {
- 	.read_raw	= sgp40_read_raw,
- 	.write_raw	= sgp40_write_raw,
-+	.attrs		= &sgp40_attribute_group,
+ static IIO_DEVICE_ATTR_RO(serialnumber, 0);
++static IIO_DEVICE_ATTR_RW(heater_enable, 0);
+ 
+ static struct attribute *sgp40_attributes[] = {
+ 	&iio_dev_attr_serialnumber.dev_attr.attr,
++	&iio_dev_attr_heater_enable.dev_attr.attr,
+ 	NULL
  };
  
- static int sgp40_probe(struct i2c_client *client)
 -- 
 2.56.1
 
