@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936234;
-	b=xhCEYpI1GGpsSTQnEPk7eTV4xmfFUHF2pUTujylyiziHmAnnTvC4h0XR81iLx8KJa3PU
-	 yDB5ip7PN0exSfY7TTpagGNiQRslQ+NIzcOYw5a7idAPfVCX+SQjwBBv6+Ziv+JZBNRr7
-	 +QV8nDAcucV9tTexrJ5m/IeHCA7xCijGV/x9uJT5+Q3P6u2FCcrIkxwYxN5fa8DJIkQO2
-	 20qgIK8NniPIOtyBT1PglcnsBUIhAGNyKU0wAHA0AA3K1US305+DbGja/JvbDNMBoB4Kb
-	 W4qd4uJQHXYdzGyUcdC2rgBUJ4t7q0m/jYsGFTLRJLxd+4h4L7C7kNQF943C1wkMDSA==
+	t=1796938133;
+	b=R7xSWWPI0c2t4TOpU0xO37nf1K9FJ+7/G92ZosBT+yLJtI550x6lgNxwGajaE14xg0DD
+	 yda5e6auh505mJYzzCzEMEQWub43/Gepyxsh82PsaOidE9doQ3+lWzTaF2R2GxfORAtOS
+	 zF1u0KG7Cau7UGTbr9lBYYQbxKfCG8VMN2tRFO4tRXoUzxB7YJwDCD90Pl+3GH8K1DijJ
+	 bsDAE7BiA8yi4O2R2mlzxTkd97KD1KdPP29jZKd6Eat/CwpzBvpUERUC9omKiw41mFWv1
+	 xL5cyujxgwC1agUcIJIDi5HKFYna48DNdesQN6WrAloljM1HDj5fErYjJCrwCJrZwuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936234;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=RJBkRrCTbTBMf4ykkfEtAKKF6O9R+BBNWJ2L0fDNzWo=;
-	b=jrRCMGqzdV9Jcg2O6DfjgCkoMDVYQS0Y3R6v09A7+5gyRQgmDf0IQOE2FXirb93i6O/G
-	 pnL1JffTjVfO3920xQd5nZyyaYtSXUV1KmLo08OEpBmse3bPSKqeEdf8zi2JKRGBehMVQ
-	 ts7x48BctMyFMilUR2d6eMC93m5JXyof6oQyYjkCDQGlCO5FeXBPkLDH7iaFbJPsaU1mJ
-	 s/a5fZKJHvfT2LK/AS249QvkiJs5nJrxH6Yv67aia514I5F+zmbR3ou4ppGqZqFe7BYhL
-	 noxc0ZOmKIyQ1TJiYxUDMYillZ6dYKAFRIJGKKyWnSpvJLScs2pLVT5p5r87z+XzgwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938133;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=htQU3tKU7p5+sR8EPdRlWBLM8MgmmxKeKog10N+jPhM=;
+	b=ohbkRebddP+MKfkDUiOzx2kEW3Kdv01PzAg3QlhdPm+D9GGzG/6awCH9NKY+ELf48Naq
+	 MD5Hf6a8f6jNRnYu2jwZHiQiS3MC3ub4d29zQbfie+s7JurG9jNaSJvyi9ip4WPLTwhGB
+	 WUghvI2U4qNwt9vEOoBuH4Kz3otPYuELTm21RooQSAetp1ICrxtv/E2uYn9Svzwr3mhg9
+	 KssSAwSYDSGvdYT1TM0/iNGgDc2FbTAxq+St9ZSJoZdD850mOufO0WtlQWW3V64e669zC
+	 JcWcdLE3YBTKFfUGd0XHIkQ56MlMnUEtySi94Pa1qx+UppUZBOEfPGdh18nt7iXt4/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBVShJMm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GuYiNhKI;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F8606A31A;
-	Thu, 10 Dec 2026 20:57:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246A4606A31D
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 21:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBVShJMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEDCE1F0092B;
-	Thu, 10 Dec 2026 20:57:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936233;
-	bh=RJBkRrCTbTBMf4ykkfEtAKKF6O9R+BBNWJ2L0fDNzWo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EBVShJMmaZlSlMfZf/SQAwKvTR7qZp+w+fOWZnaglh1lztp4cnYiO7wi641ava/42
-	 FIRUSleq6+MsV73iy6AiNQNxiaPwVpFAUEHEZdw2X9uZcBGOAPvgGfTOtJNNYqckAL
-	 2UcBm0bovEM5oHnkpOBIzw76GiIeuvO9VaDndUqKwF/QUdJt5GsDL2zni53IL5f93j
-	 JVulY+AAz9cT3uhQHaUKF/bf7qTjH4QYCW9yL+AMSvxHi89gPidz3KBJ2sDraJpZgY
-	 kJElqusoZKny9NcAixSYn9vA83MZV6A8M8Fs1bW7WvvOcBSnCLLUEXlSNt/S9YhIVU
-	 /OKzT3QTkMyEQ==
-From: William Breathitt Gray <wbg@kernel.org>
-To: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-Cc: William Breathitt Gray <wbg@kernel.org>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v5 16/16] counter: rz-mtu3-cnt: use pm_runtime_resume_and_get()
-Date: Thu, 10 Dec 2026 15:57:07 -0500
-Message-ID: <20261210205708.289052-1-wbg@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
-References: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GuYiNhKI
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1525052a1so156422a12.2
+        for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 13:28:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796938132; x=1797542932; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=htQU3tKU7p5+sR8EPdRlWBLM8MgmmxKeKog10N+jPhM=;
+        b=GuYiNhKIGwT9dzITdO89Uzu6D/rNS6oVeLif/4t3qx5zcBL7fnutzYI5VHjmYPcfyi
+         jNVW4zq2KyOmy3y7EHR2HqhehrC115+S3htvn75VEoZiLI9NbVoiLr7458jb0mnOzJhJ
+         0lOL4CUiRjq7yWOzA7mqJD0vn6BRTffV4HOqqO402y9XIYWD1Y3FYY6W3xlqtzqlAS9k
+         2As+zznj0GY60gPdhHSJaFasTOSDJJ+Qt+FhpL5nTN/B+Ug06ZFWxv15WMKgfuVliJBx
+         6PzdQGNOuzKw3gJ+BDaWVNK8+0zhaHpiLDHwDniLffzE6rVJoppVvkVOksiNhAmgCmWK
+         l0Pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938132; x=1797542932;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=htQU3tKU7p5+sR8EPdRlWBLM8MgmmxKeKog10N+jPhM=;
+        b=Tak47Absj0J5xM6B7ET67WLaRX/LoToasGhilpCgDLw01L0pvDwLjyTa0SSorXNNpq
+         nBAJK2WqC8OVql5UfavqppufNbuumKxydNV7ft9142AC7okyEsKirPvtr2Zi/rOl34xA
+         IHb41oMTdhhUWHXOA620gsnO/TLfyD1TlAHHUmf4/BWdOHTVI4N1yzJqmDUDBGXrpghF
+         uhZvHOCFvOeBAC0Qo6Bktw7upVSdI+qI0a4l514erCPd7lAocs0JkgdRQlUkLVwamVZX
+         qGKGVHJmOwbiqzdAfxEwPoZch2ZeXxAsSUm153Q5hZl8EQfO8OfAVFLWzTGOQHk1bO9b
+         OT8w==
+X-Forwarded-Encrypted: i=1; AL+hErHEUeoqJEEkYO30yozaZj4pU1rog6gyt5oSleXW9nFGPnzKSxdBgWjBGnREfFuCSPRSKoxsgcnH72s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFAALbvf4Nz5IuuxgoUlZX5/hiXmu5oJFV+y8ibPgg/15874U/
+	TrXBiyZLFjztZGT5p/xD79ApQvtNVGonKqPuHbuBrNfxfi6e/jlXW0b3L9B3hm13Xd8=
+X-Gm-Gg: AZFdTZdki0LMuHcSzFJH+/FIox6HXu+mIDaaOs+vMlhNh81qVBPYVgU9fGGJ36fUoxL
+	XbyUQbznVxBg1PTJImm4jMXZ3cBvmPfvRSVSamUfOE4C4QHWvg7xexPhIiy0TJVzKYkbkkufoz0
+	bPocAogySd3e6T5YeonxCWAWqhlAha8aRsrSb45l6eL9/1DBXegb/wQl817fUmlBkdsJsyH8JQb
+	DsGiUtNSyTjYHeRonmYu2r0RWncHq0qGVRG+KpA0mw5lRGhwR6w767BDA0PsP8NEQXY3GLVmxNv
+	gYe00pOVkAB9ehZE+M3ZBTB2+316hIYNLybouViJuU4yCGGgKDKee/sPsZdopvtMQpvNGIP1G9x
+	zGwVwMlfC7OshhB5g2WxG1mMClu5xM81iizNbewxqtAc/ihN1Jtimx4UNMSCw/WvjYRgjpdg09g
+	xx2olEBjc4ZrBlYClhz8z0/6WsIy7fVakSPe4h1CO4jOOndytlSWyhzQH4HB6YLW8K/5iurC/QW
+	TDsoX8o4zbtQaO2TZcoRjmwIMIYhsQ3C6SF+rI0lQMTXVsdNEO4NocW6T881OfSDmP+G/EJWlng
+	c8CWDx+k9UP1s4cS9sZhf4AnhdLN1iw7TP3G07Nf1idzixkBTNYG+tbGAQ/WZFPCtFvCFCjXYVd
+	zfUtiGsja8i+2a5LAaO5+cvP+4nISeCk=
+X-Received: by 2002:a17:902:e790:b0:2f1:9d4e:15ec with SMTP id d9443c01a7336-2f47ba06348mr5809275ad.41.1796938132397;
+        Thu, 10 Dec 2026 13:28:52 -0800 (PST)
+Received: from cfarm136.osuosl.org (cfarm136.osuosl.org. [2605:bc80:3010:104:21e:67ff:fefd:7034])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a4c51sm1451615ad.54.2026.12.10.13.28.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:28:50 -0800 (PST)
+From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
+Subject: [PATCH v3 0/6] iio: potentiometer: max5481: Fix concurrency and
+ firmware match handling
+Date: Thu, 10 Dec 2026 21:28:17 +0000
+Message-Id: <20261210-b4-max5481-cleanups-v1-0-3a00f695be41@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -62,61 +93,55 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1655; i=wbg@kernel.org; h=from:subject; bh=N+HVJcwEUCu8S+8h7jpTwygQqbjOlB2h0KBSQtxKU/E=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnSQgLzS6XYph7rV2i2+71aKGdnfntq97q7gR4u0rJRn PfWhYV3lLIwiHExyIopsvSan7374JKqxo8X87fBzGFlAhnCwMUpABM5W8bwV1xyL/f2Arkbu7M6 1hzsXZu759OXOAPW525+OptMdu75Pp/hv9fTmW/nrpw4fUe4yRKPv63XAzqslmkbdFycH1YZeIN 1DQcA
-X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvEBTq8h+ZewhdnHL2Dpppgjiv
+ 6/Txzu4W8EkqxicqxWyzGr6SQXoVEF8cLoL6q0weOdb8uSwD/jmpQkdYXwJp2k07DiwtORiPTR
+ QyjHLoMt+vcBcw/VwNvVPid//DrbtB1RiGEh7AAAA
+X-Change-ID: 20261210-b4-max5481-cleanups-8a4ae610c3f5
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>, 
+ linux-iio@vger.kernel.org, Siratul Islam <siratul.islam@linux.dev>
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 09, 2026 at 01:59:39PM +0200, Cosmin Tanislav wrote:
-> pm_runtime_get_sync() may increment the runtime PM usage count even if
-> the resume fails, which requires an explicit pm_runtime_put_noidle() to
-> balance it.
-> 
-> This driver ignores the return value of pm_runtime_get_sync(), risking
-> accessing device registers even if resume failed.
-> 
-> Replace it with pm_runtime_resume_and_get() and handle errors properly.
-> 
-> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
-> Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-> Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
-> ---
-> 
-> V5:
->  * no changes
-> 
-> V4:
->  * add Fixes tag
->  * collect Reviewed-by from Biju Das
-> 
-> V3:
->  * no changes
-> 
-> V2:
->  * no changes
-> 
->  drivers/counter/rz-mtu3-cnt.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
-> index 08bc463c2d7d..58ccb448bc28 100644
-> --- a/drivers/counter/rz-mtu3-cnt.c
-> +++ b/drivers/counter/rz-mtu3-cnt.c
-> @@ -445,7 +445,10 @@ static int rz_mtu3_count_enable_write(struct counter_device *counter,
->  		return 0;
-> 
->  	if (enable) {
-> -		pm_runtime_get_sync(counter->parent);
-> +		ret = pm_runtime_resume_and_get(counter->parent);
-> +		if (ret)
-> +			return ret;
-> +
->  		ret = rz_mtu3_initialize_counter(counter, count->id);
->  		if (ret < 0) {
->  			pm_runtime_put(counter->parent);
-> --
-> 2.56.1
+Serialize SPI transfers with a mutex, clean up headers, and avoid NULL
+spi_device_id dereferences when instantiated via firmware nodes.
 
-Does this fix depend on one of the other patches, or can it be picked up
-independent of this patchset?
+Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+---
+Changes in v3:
+- Restore Reviewed-by tag on patch 1.
+- Fix patch 2 commit message to match the header grouping change.
+- Apply full IWYU header cleanup in patch 3.
+- Split match data changes into three patches (drop enum, add chip name
+  to config struct, and use spi_get_device_match_data()).
+- Link to v2: https://lore.kernel.org/all/20261210-b4-max5481-cleanups-v2-0-a36d00cadf7a@gmail.com/
 
-William Breathitt Gray
+To: Jonathan Cameron <jic23@kernel.org>
+To: David Lechner <dlechner@baylibre.com>
+To: Nuno Sá <nuno.sa@analog.com>
+To: Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org
+
+---
+Oscar Alejandro Sánchez Lucero (6):
+      iio: potentiometer: max5481: Protect DMA buffer with a mutex
+      iio: potentiometer: max5481: Group IIO headers separately
+      iio: potentiometer: max5481: Follow IWYU principle for header includes
+      iio: potentiometer: max5481: Drop variant enum and use individual config structs
+      iio: potentiometer: max5481: Store chip name in configuration struct
+      iio: potentiometer: max5481: Use spi_get_device_match_data()
+
+ drivers/iio/potentiometer/max5481.c | 74 +++++++++++++++++++++++--------------
+ 1 file changed, 47 insertions(+), 27 deletions(-)
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261210-b4-max5481-cleanups-8a4ae610c3f5
+
+Best regards,
+--  
+Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
+
