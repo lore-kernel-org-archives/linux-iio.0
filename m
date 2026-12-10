@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913277;
-	b=odE4lFkeUvXurkKMLGfyH9axPEdB45KeTywWwe3HR8KgknEouWYxLy9ahN+ESU0TPJaM
-	 K/ACZ4ZmSZrwRUkjzLRu2fGK0XTsLpkKdnFM1EP5TZqaA3axXAbCQ7XQ6IkSdeX2P5SOP
-	 WGBzGztdrK8P3otJT+uIYo95cOZDsUc+hCAqLrnaLY7naiik56jlmli13Mj0pmxASUvEo
-	 LSn5ar/6xz8nQFiKPhlqC1qEaO56qz3MT2t7uImAmVi36uBR05gA6w34x7z0xcgnJtET9
-	 zQwFFioVn+pi6ZtfFyzhQEkiQCiuzFgUoB5VcsZl3/tdrCt3nyfYz9m8BqEMONbK9YQ==
+	t=1796913273;
+	b=3naSVeWhmKz0egAoILsHkDU5SmDxK/ugSiJALsFDwIs7tbGI8+uw9NLkhhDxRnqQ3lbw
+	 MsSw2Xpi3L9CbfC4mR57q3+t8fJ0/FLjVBzFEYZNt6qqchKt8rYLROG9+xnPf0Mq8N47j
+	 NNyEhGSwe3SXOyJHNazUji4gBul1ASntc0fgO4E0F+MS55MWMl8HcM70YWgd71Fa0xacI
+	 nEnuiPWXA06TO7KlThSf076iI08gR/5VtLhWB+b/tLPEYYHDONmn3Q85jFNqAmU7cZtC/
+	 YUBcaZ5N9KgzR5cI6XG0F3LHY+BU3vNt5Bakse/9n5zbvQdA4laDqZ6aNmfXCdI2jWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913273;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=leHzs4RreBeMv0JjRDW/2jJpJ3s6XFiVTM1A5UvDtmc=;
-	b=ldgfJvRXgmFF+liVqfu/7bt0G1GeajPL9yJOrYw8bHzSBqjZPz+le05qfHgRTbj7yuWy
-	 4du/iYdp5aBSgS2Ferwyorm0stJZky9aGbgZrSL8WNsTZ3u9kdg7OyMttAxYOU2AFFzGY
-	 TCcNIyBAO7sqH3P4tOMfPH5/ON76UhR9MwFFErsvqlc3xXpn1Xm3pmd9IrVGAr8nZic6g
-	 +o0Ie7gBSpCYusvu8eXpNidjamu3Sffv+xMuHoTz0xUMUJ2HyVVQ1gQpqAxj7tDd5Zy7U
-	 kix+BzVUIwZE3JhrbSOvITEoFu6oekCJn9mSNHsJLXFzv9PidD99pUhT18MGBK9jKjQ==
+	bh=9aaHUaZ+v66t3YydydbToNbzzq2UxbY/jPxKZ6dEeQw=;
+	b=lUUjw/ur8/T9zJ6uzRC01fkEwG0nSdrg4g+0C4/Wh4EOcPKgcuuEZSeQwgwwq5+yHDTV
+	 vwrBxc48+jqt1ZIFfVZmQ3Qd3GmFsPuCSLyiDQmcuLinSHPrYXYEumzpUL9tOweeAYtnD
+	 CoLyqfWY94zqNKOa+M0PEmCztD8/RTZvj5CD+DcxekxuGYw+xTZ+q5C9eujFK1WVnjVyZ
+	 llYzyjX8eIgDigNWXpw5rI2DPLPlN7NadaEebZKeMQHKJUjxnaV17jyu58FbdyPyxmm6P
+	 E/ILVWS6g68rnvGzPLcG/ehEQOfxgm5jWdPJQ+frR2bjCGjEp6ndYSrHTD10IpPrl1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="QoYZSR3/";
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=y9f+64Cd;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7128606A329;
-	Thu, 10 Dec 2026 14:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7128606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DEA606A325;
+	Thu, 10 Dec 2026 14:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DEA606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QoYZSR3/
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=y9f+64Cd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796913286; x=1828449286;
+  t=1796913272; x=1828449272;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=DUxQaNWfjyy4GHOs35JjJYUnwSXjtV8jv+KkuiKQfDI=;
-  b=QoYZSR3/NyUjNneLdNuICWKhkOHTnLtotwJBt22YwkCtuFIMGItDQtcA
-   RGR2VCsYVeFsJFgPldPzOPdQtQUPAE0+x0qYFjgLRmctT/CfNWryclHvj
-   DjNK2w5cqU6I5TlVorDqZQEhRLkc0R8MyYU0c7KkJV/GQKhAvMOEtwRZv
-   HF508NweEkZXgo2K5BCWBBDRkVkSCCALnxazs7y3U5FBElmXaWgUvKMO3
-   9H3bwMfbDoZ014eB/cXYnV8hu+eUjBN6UmE24qFWEni8ZtrjWOUF/iw5Y
-   sI7d8qr587YkWkWvTjLSS+eJrtpoMRPAugx8/vGqvAsIwIaEVpQROIKjx
-   g==;
-X-CSE-ConnectionGUID: 25kWx8eRR2ymy7gHP1BFKQ==
-X-CSE-MsgGUID: nymmp/cAQw+pf3BcAdEPwQ==
+  bh=gXvajI6GzObRwvMjgyeEqoXV7MnuP0WEg5kBk1+v4+U=;
+  b=y9f+64CdokBTzUoxb3L0BwxWelip6Jc/qAQvIt4dBVUCDDMy570rDlux
+   +dgiE2fgUPjSIe3tIZ4OymcCdt9pa6b1aj2x+kQMyvCHqiwfQ9c95oveG
+   jKyAff5hwHlgOW8GIfqI7FKxXYlknSRgEZ359omKcRJWmMw5aOk+EcuwW
+   /f9S1QF5Ulyex4vkjVjp9CxV/qIxtDF0FtDjOI1cK6RLUafyrycwcVUBU
+   URsEX7lSBv9SYyNHpNT5eqmOYC/T695gx/dgjb9WXc65Lc2itCjlsgwNc
+   y+dy8zLJIAV973VCkYvSuvtYZReXF0o0RlKkZITWbzjnncqX+VPpySAUg
+   A==;
+X-CSE-ConnectionGUID: btQ+51RbSf62w7yCDpLk7w==
+X-CSE-MsgGUID: w3GCpVP+Q8qm6dIv0TG0kg==
 X-IronPort-AV: E=Sophos;i="6.29,90,1794898800"; 
-   d="scan'208";a="67735207"
+   d="scan'208";a="66726749"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:34:45 -0700
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:34:31 -0700
 Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
  chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 07:34:35 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 07:34:31 -0700
 Received: from [127.0.1.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
  (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 07:34:31 -0700
+ Transport; Thu, 10 Dec 2026 07:34:27 -0700
 From: Ariana Lazar <ariana.lazar@microchip.com>
-Date: Thu, 10 Dec 2026 16:34:07 +0200
-Subject: [PATCH v6 3/4] dt-bindings: iio: adc: add support for PAC1711
+Date: Thu, 10 Dec 2026 16:34:06 +0200
+Subject: [PATCH v6 2/4] iio: core: add IIO_CHARGE channel type
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-pac1711-v6-3-2be708c1376d@microchip.com>
+Message-ID: <20261210-pac1711-v6-2-2be708c1376d@microchip.com>
 References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
 In-Reply-To: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
@@ -89,237 +89,109 @@ CC: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<neil.armstrong@linaro.org>, Marius Cristea <marius.cristea@microchip.com>,
 	Ariana Lazar <ariana.lazar@microchip.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796913258; l=8814;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796913258; l=4074;
  i=ariana.lazar@microchip.com; s=20250825; h=from:subject:message-id;
- bh=DUxQaNWfjyy4GHOs35JjJYUnwSXjtV8jv+KkuiKQfDI=;
- b=K42flTs72l1U8MPGuOZyqqHH0WtYPx2SDLXXUbHOtBIfNdmpuCT+Xrzr1byXd3NYx3IuD3VJa
- Sgdx0vkpOrFDAEAZKTRWrsN01okxkFWA984XXhNYC5cnkOf/X4g5qFL
+ bh=gXvajI6GzObRwvMjgyeEqoXV7MnuP0WEg5kBk1+v4+U=;
+ b=MzxF+t0dSin6z8XK+4HAPffMM2xGKxFNCR2AxrvS/KQYdJ4C8XWc4wE+igq11HNg5/FIyj1o6
+ GsxnN51XJ/bChaWS/QqN7XpwbIAo8ptXPzBP4gJ2dcGRz2O8/E0x6cg
 X-Developer-Key: i=ariana.lazar@microchip.com; a=ed25519;
  pk=jmvf1fSxcnzZmXfITM3L94IwutM+wqA1POQHiYyD6Dk=
 
-This is the device tree schema for Microchip PAC1711, PAC1721, PAC1811 and
-PAC1821 single-channel power monitor with accumulator. The PAC1711 and
-PAC1721 devices use 12-bit resolution for voltage and current measurements
-and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
-resolution and use 32 bits for power calculations. The 56-bit accumulator
-register accumulates power (energy) or current (Coulomb counter).
+Add a new channel type for Coulomb counters, which accumulate current
+measurements over time. The sysfs attribute is in_chargeY_raw and after
+applying in_chargeY_scale, the value exposed is in milliCoulombs,
+following the SI convention used by the IIO subsystem.
 
-PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
-PAC1721 and PAC1821.
-
-The accumulation-source property aims to specify what kind of hardware is
-intended to be used/available for the user. There are two main cases here:
-- the user wants to measure also the current/power consumed before the
-driver insertion (e.g. from the boot to user control) and if this is a
-runtime setting, the hardware accumulator will be reset by the default
-configuration the driver starts with.
-- the driver does not know what type of hardware it's dealing with. In
-case the part is monitoring the charge/discharge current it does not
-make sense in user-space to change the accumulator to calculate energy.
-Same if the hardware is intended to calculate energy it does not make
-sense in user-space to change to Coulomb counter. Changing the setting
-from one mode to another will reset the hardware accumulator inside the
-chip.
+This new channel type will first be used by the pac1711 driver to report
+Coulomb counter measurements.
 
 Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- .../bindings/iio/adc/microchip,pac1711.yaml        | 169 +++++++++++++++++++++
- MAINTAINERS                                        |   6 +
- 2 files changed, 175 insertions(+)
+ Documentation/ABI/testing/sysfs-bus-iio | 13 +++++++++++++
+ drivers/iio/industrialio-core.c         |  1 +
+ include/uapi/linux/iio/types.h          |  1 +
+ tools/iio/iio_event_monitor.c           |  2 ++
+ 4 files changed, 17 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml b/Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
-new file mode 100644
-index 0000000000000000000000000000000000000000..1ddf8a485c9c3e56dc96f82394c137259e00f541
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
-@@ -0,0 +1,169 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/adc/microchip,pac1711.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/testing/sysfs-bus-iio
+index a4f5595722ade77e81b49efffc68c971e60a2e5b..3d569a2169c2100b3fc81d38bd63124fb8b67e84 100644
+--- a/Documentation/ABI/testing/sysfs-bus-iio
++++ b/Documentation/ABI/testing/sysfs-bus-iio
+@@ -510,6 +510,8 @@ What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_blue_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_concentration_co2_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_volumeflow_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_volumeflowY_scale
++What:		/sys/bus/iio/devices/iio:deviceX/in_charge_scale
++What:		/sys/bus/iio/devices/iio:deviceX/in_chargeY_scale
+ KernelVersion:	2.6.35
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+@@ -1781,6 +1783,7 @@ What:		/sys/.../iio:deviceX/in_energy_en
+ What:		/sys/.../iio:deviceX/in_distance_en
+ What:		/sys/.../iio:deviceX/in_velocity_sqrt(x^2+y^2+z^2)_en
+ What:		/sys/.../iio:deviceX/in_steps_en
++What:		/sys/.../iio:deviceX/in_charge_en
+ KernelVersion:	3.19
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+@@ -2509,3 +2512,13 @@ Description:
+ 		Raw (unscaled) volumetric flow rate reading from the channel.
+ 		To convert to standard units (cubic metres per second, m^3/s)
+ 		apply the channel's _scale (and _offset, when present).
 +
-+title: Microchip PAC1711 Power Monitors with Accumulator
-+
-+maintainers:
-+  - Ariana Lazar <ariana.lazar@microchip.com>
-+
-+description: |
-+  This device is part of the Microchip family of Power Monitors with Accumulator.
-+  Datasheet links:
-+  [PAC1711]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/PAC1711-Data-Sheet-DS20007058.pdf
-+  [PAC1721]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/PAC1721-Single-Channel-Power-Monitor-with-Accumulator-DS20007088.pdf
-+  [PAC1811]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/PAC1811-Data-Sheet-DS20007066.pdf
-+  [PAC1821]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/PAC1821-Data-Sheet-DS20007097.pdf
-+
-+  PAC1711, PAC1721, PAC1811 and PAC1821 are Single Channel Power Monitors
-+  with Accumulator, having 12-bit or 16-bit resolution. The devices PAC1711
-+  and PAC1811 can measure up to 42V Full-Scale Range, respectively 9V
-+  Full-Scale Range for PAC1721 and PAC1821.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - microchip,pac1711
-+      - microchip,pac1721
-+      - microchip,pac1811
-+      - microchip,pac1821
-+
-+  reg:
-+    maxItems: 1
-+
-+  vdd-supply: true
-+
-+  "#io-channel-cells":
-+    const: 1
-+
-+  shunt-resistor-micro-ohms:
-+    description:
-+      Value in micro Ohms of the shunt resistor connected between the VSENSE+
-+      and VSENSE- inputs, across which the current is measured. This value is
-+      needed to compute the scaling of the measured current.
-+
-+  label:
-+    description: Unique name to identify which device this is.
-+
-+  microchip,vbus-input-range-microvolt:
-+    description: |
-+      Specifies the voltage range in microvolts chosen for the voltage full
-+      scale range (FSR). The range should be set as <minimum, maximum> by
-+      hardware design and should not be changed during runtime.
-+
-+      The VBUS could be configured into the following full scale range:
-+        - for PAC1711 or PAC1811:
-+            - VBUS has unipolar 0V to 42V FSR (default)
-+            - VBUS has bipolar -42V to 42V FSR
-+            - VBUS has bipolar -21V to 21V FSR
-+        - for PAC1721 or PAC1821:
-+            - VBUS has unipolar 0V to 9V FSR (default)
-+            - VBUS has bipolar -9V to 9V FSR
-+            - VBUS has bipolar -4.5V to 4.5V FSR
-+
-+  microchip,vsense-input-range-microvolt:
-+    description: |
-+      Specifies the voltage range in microvolts chosen for the current full
-+      scale range (FSR). The current is calculated by dividing the vsense
-+      voltage by the value of the shunt resistor. The range should be set as
-+      <minimum, maximum> by hardware design and it should not be changed
-+      during runtime.
-+
-+      The VSENSE could be configured into the following full scale range:
-+        - VSENSE has unipolar 0 mV to 100 mV FSR (default)
-+        - VSENSE has bipolar -100 mV to 100 mV FSR
-+        - VSENSE has bipolar -50 mV to 50 mV FSR
-+    oneOf:
-+      - items:
-+          - const: 0
-+          - const: 100000
-+      - items:
-+          - const: -100000
-+          - const: 100000
-+      - items:
-+          - const: -50000
-+          - const: 50000
-+
-+  microchip,accumulation-source:
-+    $ref: /schemas/types.yaml#/definitions/string
-+    description: |
-+      The Hardware Accumulator may be used to accumulate VPOWER or VSENSE values
-+      for any channel. By setting the accumulator for a channel to accumulate
-+      the VPOWER values gives a measure of accumulated power over a time period,
-+      which is equivalent to energy. Setting the accumulator for a channel to
-+      accumulate VSENSE values gives a measure of accumulated current, which is
-+      equivalent to charge.
-+
-+      The Hardware Accumulator could be configured as:
-+       "energy" - Accumulator accumulates VPOWER (energy)
-+       "charge" - Accumulator accumulates VSENSE (Coulomb Counter)
-+    enum: [energy, charge]
-+    default: energy
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - shunt-resistor-micro-ohms
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          pattern: "^microchip,pac1[78]11$"
-+    then:
-+      properties:
-+        microchip,vbus-input-range-microvolt:
-+          oneOf:
-+            - items:
-+                - const: 0
-+                - const: 42000000
-+            - items:
-+                - const: -42000000
-+                - const: 42000000
-+            - items:
-+                - const: -21000000
-+                - const: 21000000
-+          default: [0, 42000000]
-+  - if:
-+      properties:
-+        compatible:
-+          pattern: "^microchip,pac1[78]21$"
-+    then:
-+      properties:
-+        microchip,vbus-input-range-microvolt:
-+          oneOf:
-+            - items:
-+                - const: 0
-+                - const: 9000000
-+            - items:
-+                - const: -9000000
-+                - const: 9000000
-+            - items:
-+                - const: -4500000
-+                - const: 4500000
-+          default: [0, 9000000]
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        power-monitor@40 {
-+            compatible = "microchip,pac1711";
-+            reg = <0x40>;
-+
-+            shunt-resistor-micro-ohms = <11000000>;
-+            label = "VDD3V3";
-+            vdd-supply = <&vdd>;
-+            microchip,vbus-input-range-microvolt = <(-21000000) 21000000>;
-+            microchip,vsense-input-range-microvolt = <(-50000) 50000>;
-+            microchip,accumulation-source = "energy";
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3a19da74d00c9dfb48e900df71a86d4686d3ec2c..ebba9b0b3f834576b422b96283f9a3cc79405c3a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17889,6 +17889,12 @@ F:	Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
- F:	drivers/nvmem/microchip-otpc.c
- F:	include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
++What:		/sys/bus/iio/devices/iio:deviceX/in_charge_raw
++What:		/sys/bus/iio/devices/iio:deviceX/in_chargeY_raw
++KernelVersion:	7.4
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Raw charge value read from the channel. The device acts as
++		a Coulomb counter by accumulating current measurements over
++		time. Units after application of scale are milliCoulombs. X
++		is the IIO index of the device.
+diff --git a/drivers/iio/industrialio-core.c b/drivers/iio/industrialio-core.c
+index 767a7794624a5026742087eb8885eb2a5ded05f0..90c92e57e8605d2ab443541b88944dab7084babc 100644
+--- a/drivers/iio/industrialio-core.c
++++ b/drivers/iio/industrialio-core.c
+@@ -100,6 +100,7 @@ static const char * const iio_chan_type_name_spec[] = {
+ 	[IIO_ALTCURRENT] = "altcurrent",
+ 	[IIO_COVERAGE] = "coverage",
+ 	[IIO_VOLUMEFLOW] = "volumeflow",
++	[IIO_CHARGE] = "charge",
+ };
  
-+MICROCHIP PAC1711 POWER/CURRENT MONITOR DRIVER
-+M:	Ariana Lazar <ariana.lazar@microchip.com>
-+L:	linux-iio@vger.kernel.org
-+S:	Supported
-+F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
-+
- MICROCHIP PAC1921 POWER/CURRENT MONITOR DRIVER
- M:	Matteo Martelli <matteomartelli3@gmail.com>
- L:	linux-iio@vger.kernel.org
+ static const char * const iio_modifier_names[] = {
+diff --git a/include/uapi/linux/iio/types.h b/include/uapi/linux/iio/types.h
+index d0fb714ca0fd97421d2c8345e3bc34329f1cb1b9..8acf4105216c11718c07f76ac67b93a8ba7fd6a0 100644
+--- a/include/uapi/linux/iio/types.h
++++ b/include/uapi/linux/iio/types.h
+@@ -55,6 +55,7 @@ enum iio_chan_type {
+ 	IIO_ALTCURRENT,
+ 	IIO_COVERAGE,
+ 	IIO_VOLUMEFLOW,
++	IIO_CHARGE,
+ };
+ 
+ enum iio_modifier {
+diff --git a/tools/iio/iio_event_monitor.c b/tools/iio/iio_event_monitor.c
+index b5c5479b9d78f70cab9d6939ceaab32e42b3f718..50c12395767c0c91916eabc420c62631e834a4e5 100644
+--- a/tools/iio/iio_event_monitor.c
++++ b/tools/iio/iio_event_monitor.c
+@@ -67,6 +67,7 @@ static const char * const iio_chan_type_name_spec[] = {
+ 	[IIO_ALTCURRENT] = "altcurrent",
+ 	[IIO_COVERAGE] = "coverage",
+ 	[IIO_VOLUMEFLOW] = "volumeflow",
++	[IIO_CHARGE] = "charge",
+ };
+ 
+ static const char * const iio_ev_type_text[] = {
+@@ -198,6 +199,7 @@ static bool event_is_known(struct iio_event_data *event)
+ 	case IIO_ALTCURRENT:
+ 	case IIO_COVERAGE:
+ 	case IIO_VOLUMEFLOW:
++	case IIO_CHARGE:
+ 		break;
+ 	default:
+ 		return false;
 
 -- 
 2.43.0
