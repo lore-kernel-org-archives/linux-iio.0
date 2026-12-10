@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934885;
-	b=JCH+LwResPo2kWIzgjmFauoSCW5Rm8CdYOEpkjPlWK1s+equP5Sn6ZPkyNsS8ngS310b
-	 FlGqG8S05xjasRoVy8aFCU8bvYAe5rvtA7zuW7t/61jCU9xJ/n+84lRPDEVL0WnxpaP8D
-	 th6AraYufKC/i/c7omrmTkEMvI/CrZpx9YTWctWnVzJ3AgDeBGfFQNMeKJ7Wg0qjteprl
-	 7VNcM9cIaFJGeMu8AGUrkdNUWF5TLU9bZfAfOpbg6CpXVLVXFmJkdq81DZ2IbZiMYB7iY
-	 rzwpUC2S4rjUvje2aYWbIVmWi2tzsNF2m/1vFghGmDD4gJv4ln9bZEidqq+RtA4l2mg==
+	t=1796936234;
+	b=xhCEYpI1GGpsSTQnEPk7eTV4xmfFUHF2pUTujylyiziHmAnnTvC4h0XR81iLx8KJa3PU
+	 yDB5ip7PN0exSfY7TTpagGNiQRslQ+NIzcOYw5a7idAPfVCX+SQjwBBv6+Ziv+JZBNRr7
+	 +QV8nDAcucV9tTexrJ5m/IeHCA7xCijGV/x9uJT5+Q3P6u2FCcrIkxwYxN5fa8DJIkQO2
+	 20qgIK8NniPIOtyBT1PglcnsBUIhAGNyKU0wAHA0AA3K1US305+DbGja/JvbDNMBoB4Kb
+	 W4qd4uJQHXYdzGyUcdC2rgBUJ4t7q0m/jYsGFTLRJLxd+4h4L7C7kNQF943C1wkMDSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=OK2rCk5x8H97+190yDqwZp9bqAEHu0hMvhShE64bIpk=;
-	b=5qhqJVQS69MnOsnKAR8Hrd2i4k5et/RmO+VBkd0SGU5A/H/LqnLm2+H4DGjkV3mfbDBe
-	 5yvHNxXtQiQoYYBkuUNOT44BP541RziJUbP+3f3ax5e9EpKpXXYH92Why1N0NfvHzfrqE
-	 /ncb/istTQXc00rSi3yUMObpdsqHYW+mfgRnefej9Sjsq0WQcROSHGaYpj5hykt7DucdZ
-	 E1X+SsKHTs+rUcON9uwSCiOZ8ys/ntcehAzvqHpH1qekRZuatjfL1MFJuqXkniAI9fetn
-	 1EjnZacpEIR1g2Exik31lF/6lqT8SJXqnSxNGM3SseWR4GWpDZYI9HYJC3OozBcM95w==
+	bh=RJBkRrCTbTBMf4ykkfEtAKKF6O9R+BBNWJ2L0fDNzWo=;
+	b=jrRCMGqzdV9Jcg2O6DfjgCkoMDVYQS0Y3R6v09A7+5gyRQgmDf0IQOE2FXirb93i6O/G
+	 pnL1JffTjVfO3920xQd5nZyyaYtSXUV1KmLo08OEpBmse3bPSKqeEdf8zi2JKRGBehMVQ
+	 ts7x48BctMyFMilUR2d6eMC93m5JXyof6oQyYjkCDQGlCO5FeXBPkLDH7iaFbJPsaU1mJ
+	 s/a5fZKJHvfT2LK/AS249QvkiJs5nJrxH6Yv67aia514I5F+zmbR3ou4ppGqZqFe7BYhL
+	 noxc0ZOmKIyQ1TJiYxUDMYillZ6dYKAFRIJGKKyWnSpvJLScs2pLVT5p5r87z+XzgwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCRkFW53;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBVShJMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9325B606A31A
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 20:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F8606A31A;
+	Thu, 10 Dec 2026 20:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCRkFW53
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C51D1F0092B;
-	Thu, 10 Dec 2026 20:34:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBVShJMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEDCE1F0092B;
+	Thu, 10 Dec 2026 20:57:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934885;
-	bh=OK2rCk5x8H97+190yDqwZp9bqAEHu0hMvhShE64bIpk=;
+	s=k20260515; t=1796936233;
+	bh=RJBkRrCTbTBMf4ykkfEtAKKF6O9R+BBNWJ2L0fDNzWo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VCRkFW536RoFMj/db/+I/pHtipoAlmx9Szw9RelC+wLhBSJNSf/dNi4ES8cYvc0CT
-	 1Pa6jwoxA58HDutpdEpaWcMBMwdSw7XRC96hharGqEyAfCZak0il1SD1xUkglCd65n
-	 CfHeXnfW+aOImovfJ++Dm9uZbhbaOhlDEtIPsSFEU+FYFIdkun4jO3h5EX13RShqu6
-	 Nb4OHIQJEPb6WOWh9luWHQQKDkcWwX2TaMzuQcnKwpVf+rwn3LTEh3aoEvZMIXIrq5
-	 3FKfyXy5ATTIGz5hujR5nyV1gvT4aVxSQuxpYx/dLRNUEeta4AyuG5tRMc38lgmQ2U
-	 A6qDuWwpIuRRg==
+	b=EBVShJMmaZlSlMfZf/SQAwKvTR7qZp+w+fOWZnaglh1lztp4cnYiO7wi641ava/42
+	 FIRUSleq6+MsV73iy6AiNQNxiaPwVpFAUEHEZdw2X9uZcBGOAPvgGfTOtJNNYqckAL
+	 2UcBm0bovEM5oHnkpOBIzw76GiIeuvO9VaDndUqKwF/QUdJt5GsDL2zni53IL5f93j
+	 JVulY+AAz9cT3uhQHaUKF/bf7qTjH4QYCW9yL+AMSvxHi89gPidz3KBJ2sDraJpZgY
+	 kJElqusoZKny9NcAixSYn9vA83MZV6A8M8Fs1bW7WvvOcBSnCLLUEXlSNt/S9YhIVU
+	 /OKzT3QTkMyEQ==
 From: William Breathitt Gray <wbg@kernel.org>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+To: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 Cc: William Breathitt Gray <wbg@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] counter: MAINTAINERS: Drop redundant iio list from drivers
-Date: Thu, 10 Dec 2026 15:34:39 -0500
-Message-ID: <20261210203439.287053-1-wbg@kernel.org>
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v5 16/16] counter: rz-mtu3-cnt: use pm_runtime_resume_and_get()
+Date: Thu, 10 Dec 2026 15:57:07 -0500
+Message-ID: <20261210205708.289052-1-wbg@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210072215.23745-4-krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261210072215.23745-4-krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
+References: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -63,61 +62,61 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2033; i=wbg@kernel.org; h=from:subject; bh=7K1Bb/7iAe+0UCuxEqHWtN9C7pSYuUcq7ON6KmK+5i4=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnSPGeuZeQZq/YoK/9+ILr10weuB5Lyf7eEKjueudw/K VxXP8iuo5SFQYyLQVZMkaXX/OzdB5dUNX68mL8NZg4rE8gQBi5OAZhIxQWG/2VPn67L+29n9n3S uqkvGo4aHlDZuyFop/I53UnFj9ovcmoz/A+SWLLluOvBc9edrnXWp7H+m3dltrGm0W2H5w/FLkk 05nMBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1655; i=wbg@kernel.org; h=from:subject; bh=N+HVJcwEUCu8S+8h7jpTwygQqbjOlB2h0KBSQtxKU/E=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnSQgLzS6XYph7rV2i2+71aKGdnfntq97q7gR4u0rJRn PfWhYV3lLIwiHExyIopsvSan7374JKqxo8X87fBzGFlAhnCwMUpABM5W8bwV1xyL/f2Arkbu7M6 1hzsXZu759OXOAPW525+OptMdu75Pp/hv9fTmW/nrpw4fUe4yRKPv63XAzqslmkbdFycH1YZeIN 1DQcA
 X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 08:22:16AM +0100, Krzysztof Kozlowski wrote:
-> Individual driver maintainer entries (not subsystem) do not need to
-> repeat the generic subsystem mailing lists in "L:", because
-> get_maintainers.pl will get them from the subsystem entry. They only
-> need to mention additional lists, e.g. SoC-specific ones, or list the
-> IIO if it includes any file pattern not matched by the subsystem entry,
-> like driver-specific Documentation/ABI/ files.
+On Wed, Dec 09, 2026 at 01:59:39PM +0200, Cosmin Tanislav wrote:
+> pm_runtime_get_sync() may increment the runtime PM usage count even if
+> the resume fails, which requires an explicit pm_runtime_put_noidle() to
+> balance it.
 > 
-> Having the list address listed for each driver entry is noticeable
-> duplication of data without any benefits.  Better if entries contain
-> only the useful part of information.  If list address is ever changed,
-> then less places would need to be updated.
+> This driver ignores the return value of pm_runtime_get_sync(), risking
+> accessing device registers even if resume failed.
 > 
-> Change has no impact on get_maintainers.pl output when used by tools
-> like b4, but when used manually the output differs a bit:
+> Replace it with pm_runtime_resume_and_get() and handle errors properly.
 > 
-> $ scripts/get_maintainer.pl -f drivers/counter/interrupt-cnt.c
-> Before:
->   linux-iio@vger.kernel.org (open list:INTERRUPT COUNTER DRIVER)
-> 
-> After:
->   linux-iio@vger.kernel.org (open list:COUNTER SUBSYSTEM)
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
+> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
+> Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
 > ---
 > 
-> Changes in v2:
-> 1. New patch
-> ---
->  MAINTAINERS | 8 +-------
->  1 file changed, 1 insertion(+), 7 deletions(-)
+> V5:
+>  * no changes
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 5891bd4004fd..bf1cde20a386 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -250,7 +250,6 @@ F:	drivers/gpio/gpio-104-idio-16.c
+> V4:
+>  * add Fixes tag
+>  * collect Reviewed-by from Biju Das
 > 
->  ACCES 104-QUAD-8 DRIVER
->  M:	William Breathitt Gray <wbg@kernel.org>
-> -L:	linux-iio@vger.kernel.org
->  S:	Maintained
->  F:	drivers/counter/104-quad-8.c
+> V3:
+>  * no changes
 > 
-> @@ -6983,6 +6982,7 @@ L:	linux-iio@vger.kernel.org
->  S:	Maintained
->  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/wbg/counter.git
->  F:	Documentation/ABI/testing/sysfs-bus-counter
-> +F:	Documentation/devicetree/bindings/counter/ti-eqep.yaml
+> V2:
+>  * no changes
+> 
+>  drivers/counter/rz-mtu3-cnt.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
+> index 08bc463c2d7d..58ccb448bc28 100644
+> --- a/drivers/counter/rz-mtu3-cnt.c
+> +++ b/drivers/counter/rz-mtu3-cnt.c
+> @@ -445,7 +445,10 @@ static int rz_mtu3_count_enable_write(struct counter_device *counter,
+>  		return 0;
+> 
+>  	if (enable) {
+> -		pm_runtime_get_sync(counter->parent);
+> +		ret = pm_runtime_resume_and_get(counter->parent);
+> +		if (ret)
+> +			return ret;
+> +
+>  		ret = rz_mtu3_initialize_counter(counter, count->id);
+>  		if (ret < 0) {
+>  			pm_runtime_put(counter->parent);
+> --
+> 2.56.1
 
-With this line fixed in the next version,
+Does this fix depend on one of the other patches, or can it be picked up
+independent of this patchset?
 
-Acked-by: William Breathitt Gray <wbg@kernel.org>
+William Breathitt Gray
