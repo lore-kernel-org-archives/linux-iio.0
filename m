@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873499;
-	b=zu9zZzP6GrZB7V8MjDAY64lzux4rAxXoSIzoKELzywH7XPTn8FDimqZMT/yI9V2/Japs
-	 bOu6r55RVMM8UcHJQ7/AlquX/yJw7KYykH+l4tZktJ2BCHeyYZE3KCqnv8JuOPUWe1uv0
-	 JQdWKcLcwX/rYFbNLK+6MNk658X05UliTrVORd8jCHhbHYHHb4o2cd4YTxZ6iugIUjIL0
-	 3PEyp1eL89XVjmUk8ZacN4PWvSyQgp1NSMB7ELTAVKSFU3myPDYH83dWOl94r4kogMFGy
-	 knVuBz4LkLDYrLZgS8mbFxySMSNoNt+bgYF928brhzQkYNotAg2HRQgV6hCfRoaRDeg==
+	t=1796873694;
+	b=ksYaUN0o+dnh132VCNhDO9FG5kKlFqEOPy38ypkcTFaQ0zKC9itoSPgI6o15zTmMuGQo
+	 UEdP6LhUtKRehmxB/TZGr2HoUskGr/1Kf1tRUSAFV5lg5iVyVmRWAOIwZdxKzXW5UeLt+
+	 SINdedMjryJmTM7MW3wkmW7Y4oDG8Xl/tBhJKyDBKyNNUssX9Y86FfjAQ+xbZ5smYqNn4
+	 gz/34S8EBLa0dUZFnzHOs3xQbIfG6uXnm3GabM6g9fq1K8dIyby7ysRn8CJkwwf2hoS6x
+	 j42h86ESSF4Oaz3PfocjkMLdPEZnvQJhGqcOrMJi+npxYrgumhyA3ZX7Ht5FzSZJcnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873694;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=C5pCB6+rj+bulgih3NbEHDqupuJ+Ofvd3nMyfdAouk8=;
-	b=LJb6VXDIbDhHSPjg+8+8rN4wNOQ8dV4O6rzm+o6z9f7K++e1XDpNDaRb201uhEE8W+6c
-	 bl/ZzC9wWsfbraSEUd+nO43d8qvvHOYU8kEXdbSgwDmxsXgAUNH60c0p49/h7pj/tVaCJ
-	 MRhcrUW4xUzLidCQNX3yCeyPWk3DaS5KubG+lUXS075pVuiqLGdqI3lA51iKyVbv4uUeQ
-	 t+R+rjiF1aVx4yLUbL5PqXYXhc7Hwv9gJRn8ctwQG0/c1JPAwam4HGwjLlQjyq9WG30gu
-	 Gl3lQvsWv2I8FsiPmURJNuoFOFB/XfStudM7zy9mTBm9AkkGkb7XoKty25oEcQ/zQsQ==
+	bh=17B19CBt7fmylR1nLD0cKLMKmh1B0B2JLopyjcmFsRU=;
+	b=FH80EQ1BslRV0Szc0/T3lRDhOL0rDd+SJbTPH6NYuX6wbwsgGSSi8DhEF0iJ+PCHm6i4
+	 yrm1TyeK9GD1uZE+QCG3vLgX8Wt160+Tt7lQlWOltGlLCCaMX5saBLkS6pxTX2sn6dofQ
+	 Px9orstQdoRZNmAIcnI3HWs8NpBDO6KTNwqiDlks0TkK+wNSuSmaLHXzC7IAvOH8gegIS
+	 Asasmght5cYCqilqD0loBOmdkeJlnn9xWCPR+z+KcNGKhmD9w5mxoFsbfcE+kiNdz1jMf
+	 hH+KccTon9wwLq7LgZgSRm0dTp0aD5fB5betLJqnnYKmJnbBz6Hoscz78QdrCnyiXFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyTXhkgK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDXeqIDf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844DB606A31A
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 03:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4935606A31A;
+	Thu, 10 Dec 2026 03:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyTXhkgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 471D71F0092B;
-	Thu, 10 Dec 2026 03:31:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDXeqIDf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4CB1F00936;
+	Thu, 10 Dec 2026 03:34:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796873499;
-	bh=C5pCB6+rj+bulgih3NbEHDqupuJ+Ofvd3nMyfdAouk8=;
+	s=k20260515; t=1796873693;
+	bh=17B19CBt7fmylR1nLD0cKLMKmh1B0B2JLopyjcmFsRU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UyTXhkgKWuRNZItuhSp1KnSePcbpPcZIzwSPtKPOSsF1ScQyqRH+MMNYG7MXzME2U
-	 55+W39zKepSA6+Y7Ri8XlAyDnWvw0l55qfnE4V8xmGCmtI2Cq6GLMYPPWPQZRArJ+i
-	 UZIpEZjw3WopSkBBE/Y9YeXjTY7S+T753HfYE7eaRi+3PUGSqhkKBzk9/chJ9qvD2c
-	 LVxeV3fk2bUtosFhMLnBXZyWQ0vmt4Z9jmWJNVCV0SQMr50NdobYQuDm2Wc5KB9/6h
-	 lypDDmm/KjxeSHAA1i/ccjVwNeLlnDBbw48FQLu/7XIcinh4VUS8+4GTMfIO67BWNZ
-	 fJ3omi94gq8PA==
-Date: Thu, 10 Dec 2026 03:31:32 +0000
+	b=MDXeqIDfzUdxZD4fOXEuq4hVRZib8DDLCKGA+8w6ebWjM+sUs+BXSRLanuF+PABjK
+	 G1aAwNn3EM0GG5uPD4zSr3ezSW1P6iFK5PFFCA6ejx2dsD6AXBgRkntkCyIbp6Zbu2
+	 JhSJmSnpQVeB5lWG2CBjq1kgifzkHN9K6G3D0t7/mny9yIuFipx9lLmbrsCZoENPRH
+	 B8Fq7eFcdZqjs5IMpVveFMK8yE2ry+9MWugSUcCIfTdanf7K5Tdv1bEjAUq2hD+8AO
+	 0vA9aDnjlxUMxlCJdKZWdQ+/QlPQeBZz0STBia2Om0YERI1vYcLAtFJ76BvxdW03mD
+	 b7ICbYpleF9zg==
+Date: Thu, 10 Dec 2026 03:34:46 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Oscar Alejandro =?UTF-8?B?U8OhbmNoZXo=?= Lucero <aleszlucero@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH 2/3] iio: potentiometer: max5481: Use
- spi_get_device_match_data() and guard id
-Message-ID: <20261210033132.33dca902@jic23-hlaptop>
-In-Reply-To: <20261209-max5481-cleanups-v1-2-c9a76d882c65@gmail.com>
-References: <20261209-max5481-cleanups-v1-0-c9a76d882c65@gmail.com>
-	<20261209-max5481-cleanups-v1-2-c9a76d882c65@gmail.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Yu-Ti Kuo <yuti@eastwillow.dev>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Stefan =?UTF-8?B?QnLDvG5z?= <stefan.bruens@rwth-aachen.de>, Arnav Kapoor
+ <kapoorarnav43@gmail.com>, Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v3 0/2] iio: adc: ina2xx: Fix capture thread delay math
+Message-ID: <20261210033446.7eeb22bc@jic23-hlaptop>
+In-Reply-To: <0436a455-f964-4225-a75f-13e4709a1a47@kernel.org>
+References: <20261208143119.679788-1-yuti@eastwillow.dev>
+	<0436a455-f964-4225-a75f-13e4709a1a47@kernel.org>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -62,58 +63,44 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 09 Dec 2026 03:45:29 +0000
-Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com> wrote:
+On Tue, 8 Dec 2026 16:24:27 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-> When instantiated purely via firmware nodes (such as ACPI PRP0001)
-> without matching spi_device_id, spi_get_device_id() may return NULL,
-> leading to a NULL pointer dereference when accessing id->driver_data or
-> id->name.
->=20
-> Use spi_get_device_match_data() to look up the variant configuration
-> and fall back to dev_name(&spi->dev) if id is NULL.
->=20
-> Signed-off-by: Oscar Alejandro S=C3=A1nchez Lucero <aleszlucero@gmail.com>
-> ---
->  drivers/iio/potentiometer/max5481.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/iio/potentiometer/max5481.c b/drivers/iio/potentiome=
-ter/max5481.c
-> index 4bbb7a9c1..33d17d355 100644
-> --- a/drivers/iio/potentiometer/max5481.c
-> +++ b/drivers/iio/potentiometer/max5481.c
-> @@ -153,11 +153,11 @@ static int max5481_probe(struct spi_device *spi)
->  	if (ret)
->  		return ret;
-> =20
-> -	data->cfg =3D device_get_match_data(&spi->dev);
-> +	data->cfg =3D spi_get_device_match_data(spi);
+> On 08-Dec-26 15:31, Yu-Ti Kuo wrote:
+> > Fix two delay calculation bugs in ina2xx_capture_thread() that can
+> > stall the capture thread and hang buffer teardown.
+> > 
+> > Changes in v3:
+> > - Put timespec64_add_ns() in patch 1 on a single line (Andy).
+> > - Replace 1000 with NSEC_PER_USEC in patch 1 for consistency (Andy).
+> > 
+> > Changes in v2:
+> > - Split into two patches and shorten commit messages.
+> > - Explain and add an inline comment for halving short sampling periods.
+> > - Drop v1 Reviewed-by tag due to splitting the patch.
+> > 
+> > v2: https://lore.kernel.org/linux-iio/20261207141441.7488-1-yuti@eastwillow.dev/
+> > v1: https://lore.kernel.org/linux-iio/20261201172037.107305-1-yuti@eastwillow.dev/
+> > 
+> > Yu-Ti Kuo (2):
+> >   iio: adc: ina2xx: Fix 32-bit overflow in delay
+> >   iio: adc: ina2xx: Avoid negative sync poll delay
+> > 
+> >  drivers/iio/adc/ina2xx-adc.c | 17 +++++++++++++----
+> >  1 file changed, 13 insertions(+), 4 deletions(-)
+> > 
+> > 
+> > base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646  
+> 
+> LGTM.
+> 
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> 
 
-Check what this does with an enum value of 0 (which is what
-you can have for this driver).
+Applied to the togreg branch of iio.git.
+Thanks,
 
-These conversions are not this simple!
-https://sashiko.dev/#/patchset/20261209-max5481-cleanups-v1-0-c9a76d882c65%=
-40gmail.com
-Was more generous with explanation than I have been.
-
-
->  	if (!data->cfg)
-> -		data->cfg =3D &max5481_cfg[id->driver_data];
-> +		return -EINVAL;
-> =20
-> -	indio_dev->name =3D id->name;
-> +	indio_dev->name =3D id ? id->name : dev_name(&spi->dev);
-Which will lead on to a solution where this can come from the chip_info
-as Andy suggested.
-
-J
->  	indio_dev->modes =3D INDIO_DIRECT_MODE;
-> =20
->  	/* variant specific configuration */
->=20
-
+Jonathan
