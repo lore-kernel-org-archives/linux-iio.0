@@ -1,61 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866057;
-	b=yef4G7J4s6YIuiYkBztQ36jFiUwg7gdx79B3kTHNzwkuYqNNML0EKraYjBUiIVXO96df
-	 UXsSd5ct25h6huui3ggBawAaMbi5OAXw8QVVnA/8evFgS0EEIS4YByXzXxyDpgxIHuFu1
-	 fAUpc+lnHVHPX0/ouOfIDlK7ILgJo056gv7ukCJ3FLUlwJ7Ksu0X0U1LiXqRLmWo7nVPb
-	 6yTO7P4Z2fJ55rMiWGYWpak3v+wfzvENOwZx+K8IHjphdGULneiAEzmOPf2AxmyhVUX4A
-	 3oSSgNpycT6h2y8yKYeR/QzFVJg6xhEqIz81rMi3ioO0D4gfV6io63Z/ZhXHIZahDBw==
+	t=1796866202;
+	b=QSrco7DgEG7s8PUa4lmWeqz0ZnOFXbK0TD1fNRtk18fMxEXbuOH7HfAgYe7b3IbN8b3v
+	 /KjjKVEOjpR41sMb2O7y3E3/OezN1MG7TzABgv6ZDFB0DEaCx8j/2Bae5tLWJY60FwxzI
+	 p5R49AOM90hcrgi/ycnTzU9U3Cf9Qilba5FFdTDD97f++r+5KT5aVET+Tt51BceOlBOVk
+	 k4FUgLNCYN0NVIghVoztHOhdkecVn/6hdW+ShPKMi++V1EbToEPx10CJszyD0QAb15dRF
+	 RI2V1Rk0uW8SB/0dglQLIlX82YGENSDeHBi6RSHlH7mR1V1lA9VKPoZyFEpGzjjDTKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866202;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P9OmMyOT3wfmvBtsH69OIK6m6NaTp+M/1yRYoLYxOks=;
-	b=mFPorE4UGiqijQUwdR2aPrJKSn4C62+1bKLxIpzvRBoGMP1LeahxB0mTmMpxpcoWnFco
-	 p0NJGNFv9wvPzKm5Ade+jPjqyMKsxGgfGpmlzFjhY5lsvs57fiVM/hEWQ4mbmPwATe63T
-	 FbiFweekM+TbAFx/76GV19AWapJ2ztNPm2JzahsiCgDKyhozjKfDpBe+i+bN06W9ktYhf
-	 HjIsf89fYmCvPyiTMUl9JbOvWemk9wSyaNoFG3AMxCVoYDn/FF37IF4s60BUN+zVqvkbc
-	 R1KGg/uQrwRWVL02gBGcmxGjxSkfxiOLL1UrzOirpcrNPyPJFhyjWXh1OWTfHB8jP5g==
+	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
+	b=gdEqDHNrU3hiLrYXfoRWVbPVO4jt6EcjYlTu4CZ1RKkgN2oC6/BcWjX1NrqZihvw3TYh
+	 Fh7s7TyPGZ2dAtft2OVclWvcYBMYstzzIZYbAdRkxMRwNlmUfxMdVpd/kf6nv6/NZezcp
+	 qaAZe8EUTni5bYrIQS8KZjsAqjqIn2gjT/UAqvgRWUAt//jYVfTReq8ye+A3KgBKMY32F
+	 7HspbpLWl7qT4dQcvt7d1/Jv81h/A/W6pSDByCAJuvlL2eqf2P2fJgFm5VtcEEhTchUIv
+	 2P5IqT/haqiSAl3S6aEAWoJK8mU4XrIQAsEhRrXGfBhNz6iTEFxPT/j9PutD91q6dCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vsb56qk2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lOs/XuEx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A958606A31A;
-	Thu, 10 Dec 2026 01:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36E0606A31A;
+	Thu, 10 Dec 2026 01:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vsb56qk2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0821F0092B;
-	Thu, 10 Dec 2026 01:27:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOs/XuEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BB21F0092B;
+	Thu, 10 Dec 2026 01:29:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796866056;
-	bh=P9OmMyOT3wfmvBtsH69OIK6m6NaTp+M/1yRYoLYxOks=;
+	s=k20260515; t=1796866201;
+	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Vsb56qk2CL2ShM2uVFnbR16FtqAtHg/BB6tozbuQrj8p3p39Uwt700+NVyi/dzyRm
-	 UrF5y6AWNcHvY62mr+hnwaDrJft53BtvHRel9kepuGeuH/7Ra3WYlu5sBPqPouhks4
-	 bP6UvktkHIlC51T10BAF1HO9xab0cOyE6v413KFfORDc4CGf0x8fWBuaWq9NWWDX3P
-	 +uEAvLBjpA8Og00F9hpDcw3HnHnFO2wPOKYFwsmlIyBOGi0MnkT2frc9I6GJkIfeeQ
-	 MZsWXNEIaYDo0UhnVTAxRH2JSMzNtvLMuvw44shcfpskPorSEYwFaTqDZhvD8arqmi
-	 6g7u4ZMfZ0/8g==
-Date: Thu, 10 Dec 2026 01:27:30 +0000
+	b=lOs/XuExVEO3vV/aJsAIYLU9IUQZFRJXasM9PqaAApFmzlvzWEwBcYoUbfZxggNQE
+	 O+iLI2DIwhiCpjMVDhATVjOYOWK8YndNhYbz3s5EkX8r7BSQba3R1XdRsNZ6WqfIwH
+	 9qkuGPlEbCzl8JiF59UfZArM95GtVuN9fYSNAfpbbj0qSVz2LIDmXsOfY8dZUCiTNV
+	 SHxaXO2aVOjmJUehUC6MgXDGoKys/TYrxwGTj4nghY2PEUDOridUXT4Zyg/E08LLSF
+	 +hDbYRCRliPJ0p9HWljIrWd8F/Y4mnl39KgofArRP3DvZi4if5Om8WP0QOq8tSXUYe
+	 V9YtHkjd53CkQ==
+Date: Thu, 10 Dec 2026 01:29:43 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Gerard Marull-Paretas <gerard@teslabs.com>, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, fabrice.gasnier@foss.st.com,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature
- sensor calibration cells
-Message-ID: <20261210012730.7db5161c@jic23-hlaptop>
-In-Reply-To: <20261209-agile-marvellous-dragon-d8ccbf@quoll>
-References: <20261203165214.54424-1-gerard@teslabs.com>
-	<20261209-agile-marvellous-dragon-d8ccbf@quoll>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: alexandre.belloni@bootlin.com, andy@kernel.org, asahi@lists.linux.dev,
+ bhelgaas@google.com, bp@alien8.de, brgl@kernel.org,
+ dave.hansen@linux.intel.com, dlechner@baylibre.com,
+ dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com, griffin@kroah.com,
+ hansg@kernel.org, hpa@zytor.com, ilpo.jarvinen@linux.intel.com,
+ j@jannau.net, jarkko@kernel.org, jmorris@namei.org,
+ keyrings@vger.kernel.org, lee@kernel.org, lenb@kernel.org,
+ linusw@kernel.org, linux-acpi@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+ linux-security-module@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux@roeck-us.net, mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
+ nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
+ platform-driver-x86@vger.kernel.org, pv4k@odayny.com, rafael@kernel.org,
+ roberto.sassu@huawei.com, serge@hallyn.com, sidemantoine@gmail.com,
+ sre@kernel.org, sven@kernel.org, tglx@kernel.org, wim@linux-watchdog.org,
+ x86@kernel.org, zohar@linux.ibm.com
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Message-ID: <20261210012943.5fd4abd4@jic23-hlaptop>
+In-Reply-To: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261206225510.5bda292a@jic23-hlaptop>
+	<20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -69,38 +81,32 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 9 Dec 2026 09:42:33 +0100
-Krzysztof Kozlowski <krzk@kernel.org> wrote:
+On Tue,  8 Dec 2026 03:55:06 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-> On Thu, Dec 03, 2026 at 05:52:14PM +0100, Gerard Marull-Paretas wrote:
-> > The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
-> > ADCs is calibrated in the factory at two temperatures, and its
-> > calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
-> > along with the internal voltage reference calibration (VREFINT_CAL).
+> > This turns up quite a bit with devm_ actions added to unregister it again.
+> > Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+> > I would be a little more complex as it would need to allocate storage for
+> > the two pointers needed to unregister but not too hard and there
+> > are a lot of devres examples that do this to copy.
 > > 
-> > Only the vrefint calibration can be passed to an ADC today. Allow the
-> > two temperature sensor calibration points to be passed as nvmem cells as
-> > well, so the ADC the temperature sensor is connected to can convert its
-> > readings.
-> > 
-> > No Linux driver reads these cells yet: on the STM32MP1, the dedicated
-> > digital temperature sensor is used for thermal protection instead, and
-> > the STM32H7 device trees are deprecated. The binding is also used to
-> > describe these SoCs outside Linux, though: PebbleOS describes the
-> > STM32H747 with it and reads the temperature sensor through the ADC
-> > using these cells.  
+> > If that's for some reason not acceptable outside this driver you could
+> > still have a local version.  
 > 
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-Applied to the togreg branch of iio.git. Lined up for the merge window that
-opens in 10 days or so.
+> I agree that this should be a devm_ action but IMO it should be a separate patch
+> outside of this patchset, as it does not really make sense for a generic change to
+> be in a driver addition.
 
-Thanks,
+A change like this can be done in two ways.
+
+1) Changes to existing upstream code as first user.
+2) Changes to make a forthcoming patch simpler.
+
+In this case we are on number 2.  It will simplify your code hence
+it is appropriate (though not necessary I think) to have it as
+part of this series.  I'd say 2 is the more common of the the cases.
 
 Jonathan
 
-> Best regards,
-> Krzysztof
 > 
 
