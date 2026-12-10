@@ -1,96 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899849;
-	b=PWQZKjY7TsdHUyOWlnKTaYzMbn+6GG0bySLpwGYRmOmk3zBuxREisUO2KDG6r6FuGbxN
-	 4ME5RkodpXuB+S5oGHxUOhuWKCLU8ZxgafX2xo0wNgvKRJD+SL5SWq/i/QyX1WyQRA1c5
-	 1vjoi5B4iUVb9byrR/cclCQRBfLRJNA8Z7Hub7VMfjv5VYhuCESBb4kUnHE8ENp+lRXBL
-	 A85qGvA6NSHbrdjQ3RRNL+I7z2EvwfxzM14IAby8gbp8NimchTOYS8eOcb8jvyf2FcaLi
-	 Vs0ooa6hGxRvEghq6zfzflF6/Vni+KTRqxu49F3kGGaNQGgKsonmBiKBB9ABz0j4k8g==
+	t=1796901073;
+	b=RTPz0MpwFXoIpEU8fwmpTVYyiknOs7mSIw2qleWyKSqe4QsYdH9RJMJRrlfVlAt695em
+	 wfuUHICvjFCR05mRbG5MqaWlKWcJbbsQbojGK1lvB5+Ag4zBGCzxCzLEP/UsQM2p7sQgr
+	 8aoNq1018PFO0l1rLpUEpWDue7SAjex1FrzliM+hQmCbLuN1BDj3wju03RTEKsOhbqIxw
+	 kbRf7d4CZB11sApJDlw8KsPwD+XQAekWlEhhbYNg36L9QvkasgleqDrmiDGkJ1oDmInGn
+	 FoTOe6JZ1a65SWfebluzA48XiYCuJ8X1vIBMEbZ2SPZ3nwaD2KaD6aBEdp7BspvDY/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899849;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XzxVnq2COC6yN/GrFbovDo3bfUHjVlpSBMh5UakEgHo=;
-	b=te6o0yQu3u9FDnK0ntsDv0a0+7GduE/HWVH/+Lv9PQFf5D7+qkGP+kUGnqalWV0aI+Or
-	 Jf9LKDMIos5bsKRcNil/JWd90zOWELANmscXfJ2d1RjqH4M5hsh3DOMIWUqxAM5m2U5uH
-	 4mtq4fO7URYYE57ctVXmvK+/kpfq3XLbsuIEiwHTxIsyCcZMAgP+3l7oWtEOI2qQ7BsKB
-	 /U+Lb1M31/+gudYOF8HB/3DB3q6Ke+GLs0C3dgz45ijJ+LCfZq8gK4PNfgmZLHziUJrYi
-	 t9oDPjft3ewUOifOYxW9R+dkvPPpkOm/h2dbL0u31R9KszdKs3sI6jiRUHgPRjnIQ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901073;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=77WBbeNxPSZLfGEW7vsgXX/PqES9lRKpbmPXiAzvqxk=;
+	b=zHkLC+tendCMcITe4vgCo5/KThLOo2Ss3wWA8U/HpEhmq/AiRt2pmn6FoeAniByMhhYj
+	 EQTYWbie0tavqC8wPKngFvxiFhP4PBbDtvMNhTwIaD/Y9hm2byQRrAuagudJ5veObxL3b
+	 rgPLHOHkjtiVLBt+zm556UYqT1ZXr3aQ2iywwHXtVUsQ8XwqmJTHQHLsGy/s0k86XPOFK
+	 D4GM5fnocMuSW/RgO5DL1oGvIdwknu7CJ7A8Bi6CukXik4qFUCsJ4Ol85qYlPEEHsHZbE
+	 Qcumykccr/RuzxeEh+lJSvRZarJw8de/gbDS53nTg53rm/xlKnQ2FIBGBAaRSvxwFRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=PBg2wIW1;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=v4CN4Jr0;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AAgEs097;
+	arc=none smtp.remote-ip=209.85.167.70
+Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com [209.85.167.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54390606A31A
-	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 10:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54390606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF16606A323
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 11:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF16606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=PBg2wIW1;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=v4CN4Jr0
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA86Bn61973830;
-	Thu, 10 Dec 2026 05:50:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=XzxVnq2COC6yN/GrFbovDo3bfUHjVlpSBMh5UakEgHo=; b=PBg2wIW
-	1jg5nDS4oGWK3uS3pf2wv2E8Xek9dltd16R1Kh9Na8zNwI6zxhnPQOMgQQN7rYHQ
-	g6c/n0BGFwYxGOD4PQKgQXJrCnRfEyZbVbSB2GzpemadCvn5IorMTTeNJ/6HFpEY
-	I2dveXTlbgXR4XaZy3qKahXUXs7ZTv+Posz5ikYlCR2+3GP+OKF4tcnwvn22XmFY
-	8DKWre+OiU0/OsOOsfO6FUBqWAJJAAKt2NnwfpxbQIqsNExQ8JNui37Nl2vre7Ln
-	crRdYylSmdEsLZTUPS0QguAvhcowVEz76cFbVXDQpyNHArWqDjGxPUlGrGYuiAPi
-	sYRMAAVE9ZRTEIQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=XzxVn
-	q2COC6yN/GrFbovDo3bfUHjVlpSBMh5UakEgHo=; b=v4CN4Jr0hdsvGx1BYmMq2
-	/48CXZYs7QZu2/ZoZKEAKicQWwW+o4oQXXeOrckSGFPCgph+KRPsGawjxsE4x/Tv
-	WqwXDnWTN24qVocHO80HZ9hiE4GG8lnXZmYBUtgw4XbBXBzTyun0cAnwP4yrbapT
-	gZWd9xASUGWcn/oiTAXwA/RJ2k50GZD5I9EfzhooEIcjZL1JzRVEOwurYwikH+Fl
-	1l10FetbFvvcnlnRJk3khO6GvnQzD4Hl7vm0vu+9JfmAw1qjGv/D0iBLjtMjdKYT
-	w77OU8G5MWGaFGJaidgXD2OKSOd0EOFCRVVahtzB0Fd9S9/6m0IZuBnRbKEhx3Ep
-	Q==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jev4798eb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 05:50:46 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BAAoi62046907
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 10 Dec 2026 05:50:45 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 05:50:44 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 10 Dec 2026 05:50:44 -0500
-Received: from JGERONI2-L01.ad.analog.com ([10.66.6.191])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BAAoTi8013702;
-	Thu, 10 Dec 2026 05:50:40 -0500
-From: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-To: <jic23@kernel.org>, <linux-iio@vger.kernel.org>
-CC: <dlechner@baylibre.com>, <nuno.sa@analog.com>,
-        <Michael.Hennerich@analog.com>, <andy@kernel.org>,
-        <joshua.crofts1@gmail.com>
-Subject: [PATCH v2 2/2] iio: temperature: max30210: use guard() in buffer_predisable()
-Date: Thu, 10 Dec 2026 18:50:21 +0800
-Message-ID: <20261210105021.426-2-johnerasmusmari.geronimo@analog.com>
-X-Mailer: git-send-email 2.44.0.windows.1
-In-Reply-To: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
-References: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AAgEs097
+Received: by mail-lf1-f70.google.com with SMTP id 2adb3069b0e04-5c3512a44d2so893434e87.0
+        for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 03:11:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796901071; x=1797505871; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=77WBbeNxPSZLfGEW7vsgXX/PqES9lRKpbmPXiAzvqxk=;
+        b=AAgEs097Sj+S74h6yIBJQ8yH07lRkX7LdsGB9IetxP1NHMsZRudf5geSMV5fTok0SC
+         nwns+ohXUDlUvsSGC9pYcr4l63senBsHF/gaa+ha99P41A87o7pueIelsYFaGEPtYqPb
+         Lth+EVxcxdTuM7cCgzX8TMQ+1xfbwB2Ug6hgpIvcExGs3Znh8izsvTugmRdSDpIT6nyb
+         gYsj1nX3rkXkfJ+TBgEQHvQVp7LmluD2A6QwSyHMrfiuHHK5sDmIOh7jTrQJIK7Efdcy
+         6+NyDrLojZhnlTsrsU8YSD0pSEwLDDurhx5KUD+pdSuu7oJEA9zlbWXhxRGT98m60Qfy
+         pxnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901071; x=1797505871;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=77WBbeNxPSZLfGEW7vsgXX/PqES9lRKpbmPXiAzvqxk=;
+        b=k5CICgEuZKIqkuiAp98pSNVJK/wiztaJObLrOtkhApZxQ6GUiYyp/FVjh+Mr3RS4ec
+         f0CIqov2eSwDm5nqM7HLoN2PD3mz2WeV9nA596J8+xa7Ctrbf2oTn/9mNcPKHjON3B4t
+         Gb0FOVJpEKVqZSD3ZJHb1TvwSbLA9XwdzYa6Y5nDD0Q3/UTHieHu7LSDSljNYIuudY37
+         NNdqVLXDXElF52eEMII6xfMx3fg4eISIYyaRc+HDcs3I3stI21X1t9EMCYkfnC03HV5c
+         xc/72hL1PQcywDj1fer/QRbG4bn7VZsec6MhPE6OFM0QkG2gOY/IDAanwqouJdL8n8Pw
+         +Pmw==
+X-Forwarded-Encrypted: i=1; AL+hErHKFGFsa0mkVtW0JyH95mBoF0xlRuD76JQ4e5pixivwedzr7Es21MpK/giTMHRgki1NFgpHyzUuO8E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEb45th3FpzRgxvrAOsdGxSsaiz6xDHNDO0evQNbmgFsVfT+h3
+	S47J3y8A/LSiAAFCkXF/OrjHsL2xKaTgVWq37zeWQGRuzkqnAlLbgmJl+fYKKO/LgbjSGbLRXBi
+	tyoSvVxxVKw==
+X-Received: from lfpm11.prod.google.com ([2002:ac2:4acb:0:b0:5c3:1975:229d])
+ (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3193:b0:5c3:a59e:5f9c
+ with SMTP id 2adb3069b0e04-5c3b4b33d53mr1298826e87.20.1796901070912; Thu, 10
+ Dec 2026 03:11:10 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:11:06 +0000
+In-Reply-To: <axk87KPkjKPdnHep@tzungbi-laptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -99,66 +78,58 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Authority-Analysis: v=2.4 cv=CeOdd7rl c=1 sm=1 tr=0 ts=6b1a8406 cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=N--XFCr6TIEc_64PeIT2:22 a=VwQbUJbxAAAA:8 a=gAnH3GRIAAAA:8
- a=G_hN_4WkrHG6cwDddrkA:9
-X-Proofpoint-GUID: 7uwqQMyvLQZMkgfxW8apivScrbownDP_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfXyJo1f/vUrTNV
- vu1V91sCJWS6KiVVZhC9h7wR1k3QpMlYE/Ohyp0a4TV3RpDezcNSUeev3UU0vQymxD/jAn8nk8d
- u1ne3k5thlU/7YFMoTLYxNt6/k32Xw0BEy4mmWFP5fCoBfN4pns9rFgYdSpkCw/Nun3icfmp7sF
- bye9sbXv+poxHuGqXFTLs3928iJd+XGmTF2LgqD6DLML8RXywDK1FQ29WhOwBbNUpwwcpdLqCsT
- SuRZBdvqXOYLf95RroVuuiWWk6fJmhpAkzFEWz7COix9oND4x6R9QMe7cHeKngHjWOE5E0knevH
- /VcLmfaM7V01xijCq2ZWC399JD9v5LFno6BMtbClUIA/IkLkOhsmqfw/5EE/9SO6ZgE86Ar2a0R
- ySwJqM3Rg8Oe92M42OZn9KlBYUK1nfqrjKiumjWP8y9XrG1qlCDy9V2P78Rx509xlMsvmklMlep
- ZjFC3tilTJVTRXhVJIQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX/FT2cNxogq2h
- P5r9IfVX8lmCKDGZsFc1Txx8mWjywfkCsFTlDbMP5kBvQRwxmUBg6OPU/a4wIadmD3gcwv5kz2Z
- qZbqsO6CLNbB+PLWtvwqt1VbO7zQmsGY08tVsnpAntIXXOsv0xOO
-X-Proofpoint-ORIG-GUID: 7uwqQMyvLQZMkgfxW8apivScrbownDP_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 bulkscore=0 impostorscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 suspectscore=0 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100043
+Mime-Version: 1.0
+References: <20261208115556.3427527-1-dbalint@google.com> <20261208115556.3427527-2-dbalint@google.com>
+ <axk87KPkjKPdnHep@tzungbi-laptop>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210111106.1332754-1-dbalint@google.com>
+Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
+From: Daniel Balint <dbalint@google.com>
+To: Tzung-Bi Shih <tzungbi@kernel.org>, Jonathan Cameron <jic23@kernel.org>
+Cc: Daniel Balint <dbalint@google.com>, Lee Jones <lee@kernel.org>, 
+	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
+	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The mutex is held until the end of the function, so there is no need
-for the scoped variant. Use guard() as suggested in the review of the
-original series.
+On Wed, Dec 09, 2026 at 07:35:08PM +0800, Tzung-Bi Shih wrote:
+> The patch looks good to me, but Sashiko raised [1] a few issues worth
+> addressing:
+>
+> - [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt subsequent
+>   latches
+>   - I'm not sure there is a good way to prevent delayed MKBP events from
+>     corrupting subsequent latches given the current protocol.
+>   - Skipping in cros_ec_pwrmon_notify() when queued_during_suspend is a way
+>     to handle the suspend/resume case.
+>
+> - [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
+>   wakeups
+>   - Avoid treating EC_MKBP_EVENT_PWRMON as a wakeup source.
+>
+> - [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
+>   EC suspend
+>   - Stop latching during system suspend.
+>
+> - [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
+>   snapshot
+>   - Check received < st->num_channels instead of !ret, in case the last
+>     event arrives right at the timeout.
 
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
-Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
----
-Changes in v2:
-- Blank line after guard() (Andy).
-- Explain why: this was suggested in the review of the original series.
- drivers/iio/temperature/max30210.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Hi Tzung-Bi and Jonathan,
 
-diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
-index aa4b8ecc1e980..894ecadda74da 100644
---- a/drivers/iio/temperature/max30210.c
-+++ b/drivers/iio/temperature/max30210.c
-@@ -659,8 +659,9 @@ static int max30210_buffer_predisable(struct iio_dev *indio_dev)
- 				MAX30210_STATUS_A_FULL_MASK);
- 	synchronize_irq(st->irq);
- 
--	scoped_guard(mutex, &st->lock)
--		err = max30210_autoconv_put(st);
-+	guard(mutex)(&st->lock);
-+
-+	err = max30210_autoconv_put(st);
- 
- 	return ret ?: err;
- }
--- 
-2.34.1
+Sashiko findings have some relevance, mostly when it comes to
+userspace triggers tied to suspend events, which we don't implement yet,
+but plan to. Since for both of you the driver looks good, should I
+address these findings in a separate follow-up series and apply v4
+as-is, or would you prefer these folded into a v5?
 
+I was planning to send a dedicated suspend/resume-related follow-up at a
+later date after the initial driver lands. This would keep the initial
+series focused while cleanly covering wakeup filtering,
+queued_during_suspend handling, device PM ops separately, and let us
+test our userspace pre-suspend latch flow end-to-end.
+
+Thanks,
+Daniel
