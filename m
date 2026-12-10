@@ -1,77 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912307;
-	b=vbbtDcdUeLimxtrz77MRHV/C5CSGGTyo0p/GPLkUfh8cwymgxW+C4b2uxFp+bPyGGVow
-	 +jd9Sldf6hWk6fadO/k8RPSubzXVJRjZaMYXjGUybRoJo9RFSqjZWU2lzIgShctRHzdwr
-	 cKOFymM7W05TDgkITClvQx64sGyuiWNGLQT85QUakp+acVdwZYSAHRWJCge0wna7JZC9V
-	 WD1z4pRJHIM68xDIes/q4/6/kT0IBjMUb56gli51sAP2oqkqeNyR+DXLm5h7NeOBF16Ot
-	 7MHXQQ7MfaKaRpnwjV/prcBDsQjFiVydjQGoPZ8tEcYSmwgYSi5tzyQYF9ucjaXs6SA==
+	t=1796912385;
+	b=WVqeSKvhj+SP1ubKZV1XomBo3Nqc+jm2uDEsczls1NWJQJ7aMrSbXtVsi2Wu6x4+azqQ
+	 J6B+nwsLFCShlTve/hX/8dzFlqMFPFFUBGrLELaPYh3QhNLLb8e0jDDxXHk3Qxr8FYSod
+	 /jDlhOdx1zW8QNxYnpwroI29uZqorAwxfX5FlAWORyiLrODhfZ/qH8zBdFkn57yhKtBWB
+	 kUw4kenPJ/fD0zZ7Z924LpbvKHbXJqEbp8zYlq0QTx3or8VJzF5y0J7+3lPn7uqjazaDl
+	 efyO3jLmLg7YbqCqHP4Ijb3rBKVZqPoCAsJwRiMUk5iPQ2xIJemZDYlkt7y/Xp7Or/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912385;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=KdHrQDVV0o3dSf+G7o3Hx2vNsG7FDViQz6GCYbUq8uE=;
-	b=B+r6FH2SjAdnjpylLAwNkqmDPHKSxzi9ZCEXZ3hlpmOKeXxFPtywFSmZa6EKZeR3O5M8
-	 JtwQO38XYPxbV9FswI4EgsTTnCfXI/3qJAIIGdvVcjc5Rw4VOCah8qchiMbhiBJV2uFce
-	 2RKToG3QpIM4cx7j5cdiOxwIbMN4yAjkSZQ+qw4eiGU4zfp9Y+P3WUDLNdSAf+XX9c7MM
-	 8tNP/dn21CqNXNqTyIFzPiFdsYCvHMui30LziW6+CKOi8CmrEjzvvfE1HrkSH7I9oF3rz
-	 SewJ0hAcJt7I0qSQ5JfKHjI1xlLMbf1i+HO+qTIbdlnv00Yl8+vMv3hcBvSbM+n3hDg==
+	bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
+	b=vH8Qy/037aRWPS6KGl1PhZkGBVQ6r71cQhWRDNnV0hfwk28b0eQQ0cB0yVS1TIhO3lTk
+	 jIDEeOApvWQONgWT+lmKSV8ilopTbv8qsBtAKdSjN3N+IZXlyJyDpTrNBCbK1jPB4WRem
+	 LHi+Z25Tcdv6BjjCeH/1+crGCOL57X5e1ghdHdpl70wQtXj6ho4FmYMW+32SDeWpJnXCT
+	 6Ve+2n3AcDYDCVZNO5N+SbWT3jmVdjoGZhVtbjYPhhR6rh6ycNFIO/Urb0625BI9njia9
+	 ROGJCVyOVPS4vFX8vbB7Esw+93VKG1l5hybJD3TS6FbUYk5w/FycdvnbXF80PpXd92w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HKAermNg;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1;
 	arc=none smtp.remote-ip=192.198.163.13
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50335606A329;
-	Thu, 10 Dec 2026 14:18:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50335606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876D9606A31D;
+	Thu, 10 Dec 2026 14:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876D9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HKAermNg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lm8jn+k1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796912307; x=1828448307;
+  t=1796912384; x=1828448384;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=KdHrQDVV0o3dSf+G7o3Hx2vNsG7FDViQz6GCYbUq8uE=;
-  b=HKAermNgy8+0EkImwyhdRsFhyx+SSu4/2PGWVHL48H97psAMzJehK7EC
-   AUvWf3/hJPBLdkP3nRCFg9lEYFhAccEQ/sPvVJfGinSUx98mwOR+6bzOG
-   kgvS6clvEi9J+KiJTGeEz3YRNF4/68yhYWpm8PZijP6ikxQggEQSfXAVU
-   m+mm06FKdUGA66oxN4TtbpQBJL8loN6IrfSa/ZdflBBlP4aIEurcoer6+
-   OIe6YtWR259cacptd7sUvCgr2eaZyZs54r/pyMcS8Q7YytFbeFiZW9eU+
-   /sXBcl6PGQSOD6uEHfvw5n4Sr8c9YAvuzM2j+QAtXWr+Vezu3fMoAs9U0
-   A==;
-X-CSE-ConnectionGUID: fAgPZ2tBSu+lV0xAq1mhOA==
-X-CSE-MsgGUID: bQA/MC8JSSmDdcLvOT4HBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5889914"
+  bh=CuRCvcso8br2TgPGIaaS0CidNrQIKOlWmIzyrA6Hmi0=;
+  b=lm8jn+k1FDch+BwvZKaKAk+XRU3EXolGWkDR2xE9JD+gyjniNZxXO4fN
+   pipp6xzkaiSNn23uKd+1klfwec48Xt7hv2aqNpGJbkAeWwMjluNKgIobz
+   EYyQBqlhZ2Dj1l65YBclBEDR4MrZTFk1VRhN/divH+P/BpLE5yv7itS+6
+   k3eh8OAzzqINsvcabja1xvrjCdM7sM1nShG90KWAkEETQHsCwW0tss+E1
+   IM9xLU6MRKSBQTlSqwxMJILHDjwr0lcAaDDOlILjyayyHpBqvakW9HbNn
+   PEhrNikF2eVOE7Kc9Lz+yzYWTE+OChJ7kNnjwrU399/meUXmAu++N3xJA
+   g==;
+X-CSE-ConnectionGUID: FpU+vohgSRSrUOHCqAN0xQ==
+X-CSE-MsgGUID: qcEi+QmCQm+3hJDo/Hxy6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5890181"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5889914"
+   d="scan'208";a="5890181"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:18:27 -0800
-X-CSE-ConnectionGUID: 4tSDp42nRiy7TdNlNazAPQ==
-X-CSE-MsgGUID: oHbNO4vpRWOfxADfCIuzcw==
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:44 -0800
+X-CSE-ConnectionGUID: xYYaIEd5SVWTaVWgYrcAsA==
+X-CSE-MsgGUID: +mlBKVrURsqEjFFo2K5dfg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="16199334"
+   d="scan'208";a="16199501"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:18:25 -0800
-Date: Thu, 10 Dec 2026 16:18:22 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:19:42 -0800
+Date: Thu, 10 Dec 2026 16:19:39 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: palmas_gpadc: calibrate before registering the
- device
-Message-ID: <axq0roVBBTJlR4As@ashevche-desk.local>
-References: <20261210125124.984107-1-yuanfuxie@stu.pku.edu.cn>
+To: Chi-Wen Weng <cwweng.linux@gmail.com>
+Cc: jic23@kernel.org, andy@kernel.org, dlechner@baylibre.com,
+	nuno.sa@analog.com, benato.denis96@gmail.com,
+	linux-iio@vger.kernel.org, cwweng@nuvoton.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iio: trigger: Initialize pollfunc IRQ to zero
+Message-ID: <axq0-7QHohh3rn4u@ashevche-desk.local>
+References: <20261210114936.2437932-1-cwweng.linux@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,68 +82,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210125124.984107-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261210114936.2437932-1-cwweng.linux@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 10, 2026 at 08:51:23PM +0800, Yuanfu Xie wrote:
-> palmas_gpadc_probe() publishes the IIO device with
-> devm_iio_device_register() and only afterwards runs the calibration
-> loop that fills adc_info[].gain_error and .gain via
-> palmas_gpadc_calibrate().  Before that loop runs, these fields still
-> hold the PALMAS_TO_BE_CALCULATED (0) initialisers from the static
-> palmas_gpadc_info[] table.
+On Thu, Dec 10, 2026 at 07:49:36PM +0800, Chi-Wen Weng wrote:
 > 
-> Once the device is registered, the in_voltageX_input sysfs attribute
-> is immediately readable, and palmas_gpadc_read_raw() ->
-> palmas_gpadc_get_calibrated_code() divides by the per-channel
-> gain_error field.  A read that lands between the registration and
-> the calibration loop divides by zero and takes an x86 #DE (kernel
-> oops in palmas_gpadc_read_raw()).  The threshold
-> paths (palmas_gpadc_get_high_threshold_raw() /
-> palmas_gpadc_get_low_threshold_raw()) divide by .gain and are exposed
-> the same way.
+> The suspend and resume triggering helpers check whether pf->irq
+> is positive before operating on the associated IRQ.
 > 
->   Oops: divide error: 0000 [#1] SMP KASAN NOPTI
->   CPU: 1 PID: 90 Comm: cat Tainted: G  O  7.3.0 #2
->   RIP: 0010:palmas_gpadc_read_raw+0x541/0x620 [palmas_gpadc]
->   Call Trace:
->    <TASK>
->    iio_read_channel_info+0x19c/0x1c0 [industrialio]
->    dev_attr_show+0x3b/0x90
->    sysfs_kf_seq_show+0x115/0x1b0
->    seq_read_iter+0x29d/0x790
->    </TASK>
+> However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
+> the pollfunc is first attached to a trigger. Calling these helpers
+> before the first attachment may therefore operate on an invalid
+> or unrelated IRQ.
 > 
-> Move the calibration loop ahead of devm_iio_device_register() so the
-> gain/offset values are valid before the attributes become visible.
-> palmas_gpadc_calibrate() only touches adc_info[] and the regmap, both
-> of which are already set up at that point, so no other ordering
-> dependency is affected and no failure-path unwind changes are needed.
+> Initialize pf->irq to zero when allocating the pollfunc,
+> consistent with the normal detach path.
+> 
+> Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
+> Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
+> Cc: stable@vger.kernel.org
 
-...
+> 
 
-> +	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
-> +		if (!(adc->adc_info[i].is_uncalibrated))
-> +			palmas_gpadc_calibrate(adc, i);
-> +	}
-> +
->  	ret = devm_iio_device_register(&pdev->dev, indio_dev);
->  	if (ret < 0)
->  		return dev_err_probe(adc->dev, ret,
->  				     "iio_device_register() failed\n");
->  
->  	device_set_wakeup_capable(&pdev->dev, 1);
-> -	for (i = 0; i < PALMAS_ADC_CH_MAX; i++) {
-> -		if (!(adc->adc_info[i].is_uncalibrated))
-> -			palmas_gpadc_calibrate(adc, i);
-> -	}
->  
->  	ret = devm_add_action(&pdev->dev, palmas_gpadc_reset, adc);
+No blank line in tag block.
 
-Okay, have you read the code around? What does this palmas_gpadc_reset()?
-Is it related to the palmas_gpadc_calibrate() calls? Changing an order
-of the actions in probe can lead to this being not called.
+> Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
 
 -- 
 With Best Regards,
