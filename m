@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907384;
-	b=MGZW/n6KBh1mwf5NPEFrEc2yOpy8VV+yvBY3Qc75JM1Tfpjdph8G8VPxDdRajOms1ZLx
-	 NazN/QHhCBqccEyYLC1C/UTQC4XOMokZLX0aOWDQuJEg/aaZLEn3scuEdWKnE5xiuycCJ
-	 Hvp3k2TL0W5DWtQJ04MFRCdCoLcbUU0jUnioI3mKpUCbcQDB1cSdmk0sB+/H8VKNtw/NE
-	 963WjKlqTJhfxXZwHsq1zzuGB5uRYJIs7gQJSX7c12X3wfe6/WayIPlpTBZkeWEXSC8tz
-	 iFth21XDnLY8iBZCjRdL/Bi42OW6jegtIp5hp93kqJtNRnGOMrFCG+JhDdwtivML2Ag==
+	t=1796909840;
+	b=ZsOG/KU6CsF650D8IFOvqkm7H+q34LHbmNnLyKXpSquZryCMwRJF1HgMZhRpa81BvcM1
+	 WJEJ4X5OdqXmDSY/UR3/IoH3D4Wka/EtYOkiB/73hjaLjHZS/Rc2FMaw+Ko/wUceAkVuD
+	 kkj3rAwYJq9QFunjfC5dssmXv+dXEIsZVIDx/UJsvqkb8LXVl91PWsOOJ/jwSDwIsevlK
+	 YM/PkjgGbMNdg1FQIH6ThX6lC12Ak8FXvepZt1jy/Y8rcBvR+1+5Z2U64VeFb3fvpRLTN
+	 Qv2vB4NYjwzB/eUEVywWwAIaioQ7x832ODzLjLUTefb8/KOvROZzgHbJ9j3MVlufdwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907384;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ypSz8P344wyY2w0j90jKBZPRien1NTEqxxdG3RUESpg=;
-	b=UpmCocsj39sJEK4CN24txoY3/EeoNyKhdRAk08VDPZeXtroH79u3gED1p6tnClVc1f5F
-	 h9IU+lddCKQ3dpHsF8w2RfCsSFzgCM6H1ouiirVyjf0dRsFLh1awTdu/fnRUrEPyuJB4D
-	 BgqzGS8r1h7bC5xyFCnEPZDBEVYymgsp4X898IZX9loCjhHhVYe7VIjzdlCmymWYDuue6
-	 doDgMi+iHS6VfUW8srLxmg2jphLm9SJVAx+RzSJTiCi6ountsquHV3g/EnttFKg6HeBJH
-	 vt2oaJdWbZBn+aIBCqEO9FrGy07QTomNa+2PulcsOE7FjgYoKJGKHnVDAQVlY3hrk5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GD0iOa8rxuBheRa/VNr5b+nlyRk2knw3XAoveVcxejk=;
+	b=YF8vs2iaKSTsx7Ot5TraMM503spqFiO+CQAelpA4seQu5Q3BiVQFjJ2GEKc2GK54sz+w
+	 Ml1kX57T2D0TjaH11pta50+fReKoCp4lqCBBkJfAD83qZ8SXgYjOH/ef3t0vQ+LnQKbYH
+	 TDM0PGLY/S+flomqc/k8aEN4xxLbhTH4FeN06Fc5yfw+W7DqSrqUK0VYb/O3HvyVE0Qeu
+	 5aWXD3+6QJaEd1Aw0xnPLhN6QyD5GTusKAvIJEXhuxV4w1pKGcXwdj2C2ajs18mHY04kj
+	 +pzn/9ikMGE0qzGuqFt4QZu2CATkwVhcLibBFQS1ESGfT/q8jO4T5qrRbUFWJuLnZLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=akNWa1Zj;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RtNUuPkD;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE69606A31A;
-	Thu, 10 Dec 2026 12:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE69606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BD5606A31D
+	for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 13:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53BD5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=akNWa1Zj
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076dbb6c;
-	Thu, 10 Dec 2026 20:56:17 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: antoniu.miclaus@analog.com
-Cc: nuno.sa@analog.com,
-	Michael.Hennerich@analog.com,
-	jic23@kernel.org,
-	dlechner@baylibre.com,
-	andy@kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RtNUuPkD
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so6188305e9.2
+        for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 05:37:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796909839; x=1797514639; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GD0iOa8rxuBheRa/VNr5b+nlyRk2knw3XAoveVcxejk=;
+        b=RtNUuPkDeDti3SkzNs4LDSWLNGGp1Z+hKt9vzScXfOctig+4RCS9cz3VCCOHSqowza
+         QaQYtgo0YSAXKKf/65409eIHle3/Sy9IZI7Oo8ICdDWGd+TBDCsZYL5b1K1Nio0xak81
+         qfdnH8sLZciyBTIFyV1viqLskn2SmDGBNpgw8fnO69HjJZ6R+r+LBrPA2aCF8NyfWa6+
+         Pk3vGG5VzAi4LNz6TTjx1ci4J6BZV1eFh1OFTHwMZ54i7TQmIITi60rfgTy7LkdlqCBA
+         XKpWfhMwbPV0JdmC31bTADOQ+hggsM89QnCczopSJaAzwjsyILLnYvHV79TY1a5qkr07
+         v7Vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796909839; x=1797514639;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GD0iOa8rxuBheRa/VNr5b+nlyRk2knw3XAoveVcxejk=;
+        b=fp2HppOiivJ7VOahdjZAGSS1k5iaxkcysKg5sOmiCKq75kja84hrcC+yfNWdNrhWfI
+         KcwkphSjGUS2hdVxqlCiBIUjgQQJzTC8o1q1b6ZjRiI1enI5G67wKAyntj4aJk4l8rY2
+         mfJgkLvsU+U2UKiQ+3d/vsEYuLiNoO5wZiJ3QTBwpZTUAuq4btmTaZVrOiDWGZaxSuz2
+         yhEuTEPwLWVPJvn/oovSmkAHGFhO+X16ogoZuHuFa6B5fDWHcIWgQwJ1NCmXY+QVVLf6
+         V5Z1RM5tZOu/bNWzIfYDvZrfXRBaQQuAChzGdA0jilL27cqwJnsoPr4YT8mVLwJR9DiQ
+         y5Qw==
+X-Forwarded-Encrypted: i=1; AL+hErGYtcayAuzZUklzPzNchzutp+7xGeynXIvdVKMQBs9Z4H19f9UTukjNnG+0aV9dhubEjkozdRuvFuo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SAzX2CSNvf0KnoZejrlk8miU+0EC4QeYCvegzQXZgrksDhk4N
+	Z56U8/Yulr6o7p9qa4h/u7aM9R2kpeePdl1xocaOsVwx64ze3Bjaz3ay
+X-Gm-Gg: AZFdTZdYHmux77+GB0lajXEYdnMtBlJCYSzke+Q94/f62odQ8osGyYE3Rz8TEk5L0fe
+	k539oBh1p09UL5WWNoiAr6SOcyT9kQEBIC6lmsFxhveLFwmn7bF4P6j8OFGwHr/IkVlAkCgVG2C
+	r5wipSKeLLmVRHkNvGryb0916b8CPKMivYtycCOZ4Ufl3oXOc3HVV3eEYUnbOZhwb8J6ByCMNxQ
+	j4zPykS0482UBSG9xtbhITAY1OzeL79vOKqY8/38q5MKbeSXQYLQMIPaIKSC+YbW1KMwNoAMsJH
+	cmcutQtz5jl6rm3KOAZPZrXfdYOVsGt/XQ6cT2hAhrKzCZX5gz+JsnX/OA5Gc+CNpNDL1LuNtAC
+	t1V5eNLKH6KJzoOwifwbZ4RR0Mpe/AagKOVhEgH3/UGB5Nw4J/dBr7BLXSoNQJl8T5FnMlF1rw7
+	0mUrLldU4xn5mQxdEkDJh1WpMvNNfHe7EMngbMtcl2JD94SVamt47Kve37Zh3WUCXZT6Q9R6xWa
+	EA9iEZ63yarJ1ljdupyvF1UIerJuAAVywd/dYMGZmuNINtMf2So0XnrwQG2fC9MPuuRE1tbUD1Y
+	IaZicciZn0mryK06SUgWmZd6Z5lVe06I6FuNvmJXThjO0HSaNynVyUQDoaDGGAdYSNSJQAX7jAw
+	e
+X-Received: by 2002:a05:600c:c172:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc1bc5713bmr34234895e9.11.1796909838394;
+        Thu, 10 Dec 2026 05:37:18 -0800 (PST)
+Received: from legion.. ([5.43.81.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1db62484sm17821695e9.1.2026.12.10.05.37.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:37:18 -0800 (PST)
+From: =?UTF-8?q?Adi=20Kadu=C5=A1i=C4=87?= <kadusicadi1@gmail.com>
+To: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>
+Cc: =?UTF-8?q?Adi=20Kadu=C5=A1i=C4=87?= <kadusicadi1@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: filter: admv8818: init lock before clk notifier registration
-Date: Thu, 10 Dec 2026 20:56:14 +0800
-Message-ID: <20261210125615.1026813-1-yuanfuxie@stu.pku.edu.cn>
+	linux-iio@vger.kernel.org
+Subject: [PATCH v2] iio: adc: ad_sigma_delta: use size_add() in ad_sigma_delta_clear_pending_event()
+Date: Thu, 10 Dec 2026 14:37:03 +0100
+Message-ID: <20261210133704.40399-1-kadusicadi1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -59,86 +102,52 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26006a38103a1kunm637288f793d21
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUxPVhpLQx1KTExCT0pOQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=akNWa1ZjEkfwKLNv4exHAYs6g+25f7Zt/eHTqxqMPjqK3e1T/8fRuOh8TCgDiXUcURnVGivP5tN0pWCqmnZDtbHKQjXnfX2SNvx6/gN9fswz6q/jDBFpPQGXVbfqxT7jgoeeVwlLmQVZSNjVKTp2nuPwW8zwrRxO1m4Ru83g+q4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ypSz8P344wyY2w0j90jKBZPRien1NTEqxxdG3RUESpg=;
-	h=date:mime-version:subject:message-id:from;
 
-admv8818_probe() publishes the POST_RATE_CHANGE callback
-admv8818_freq_change() to the clkin SRCU notifier chain via
-admv8818_clk_setup() -> clk_notifier_register() before it initializes
-the driver mutex with mutex_init(&st->lock).
+Use size_add() for the kzalloc() size so an overflow saturates to
+SIZE_MAX and the allocation fails instead of being too small.
 
-clk_notifier_register() drops the clock prepare_lock before returning,
-so a clk_set_rate() on the same clock from another CPU can run the
-notifier while the probe is still between the two calls.  On that path
-admv8818_freq_change() -> admv8818_rfin_band_select() executes
-mutex_lock() on st->lock, which is still zero-filled at that point:
-the container is devm_iio_device_alloc() (kzalloc) memory and nothing
-else initializes the mutex.  The bad magic is only diagnosed with the
-mutex debugging options; on a kernel with CONFIG_DEBUG_MUTEXES this
-shows up as
+This does not protect against a real issue. data_read_len is at most
+UINT_MAX / 8 given it is the output of BITS_TO_BYTES(), which takes an
+unsigned int as input, so the addition cannot overflow. The change
+follows the best practice of using overflow helpers when computing
+allocation sizes.
 
-    DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-    WARNING: kernel/locking/mutex.c:625 at __mutex_lock
-
-with the notifier call chain on the stack.
-
-The notifier is only registered when the clock exists:
-devm_clk_get_optional(dev, "rf_in") returns NULL when there is no such
-clock, and admv8818_clk_setup() then returns 0 before registering
-anything.
-
-Fix by moving mutex_init() before admv8818_clk_setup() so the lock is
-fully initialized before the callback can run.
-
-Fixes: f34fe888ad05 ("iio:filter:admv8818: add support for ADMV8818")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Link: https://lore.kernel.org/all/avIEiKfQIOkjgaal@ashevche-desk.local/
+Signed-off-by: Adi Kadušić <kadusicadi1@gmail.com>
 ---
-Tested on a 7.4-rc6 kernel with CONFIG_DEBUG_MUTEXES, CONFIG_LOCKDEP,
-CONFIG_PROVE_LOCKING and CONFIG_KASAN enabled.  The ADMV8818 hardware
-is not available here, so the clock rate changes were driven from a
-stub clock provider and the probe window between
-clk_notifier_register() and mutex_init() was widened with a kretprobe.
-Unpatched driver: DEBUG_LOCKS_WARN_ON(lock->magic != lock) fired on
-the admv8818_freq_change() path in 3 of 3 runs (runs before the stub
-was working never opened the window); with this patch: 0 warnings in
-1 run in the same setup, with the notifier callback still invoked
-during the widened window.  Driver and patch both compile with no new
-warnings with default options and with W=1.  Against master
-07aa4b02beee the patch was only applied with git am and checked with
-checkpatch.pl --strict.  A reproducer package is available on request.
 
- drivers/iio/filter/admv8818.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+v2: Explain in commit message that size_add usage here doesn't protect against
+anything real but it's just a good practice, as suggested by Jonathan.
 
-diff --git a/drivers/iio/filter/admv8818.c b/drivers/iio/filter/admv8818.c
-index b88689e60cc8..b29ffdc64fff 100644
---- a/drivers/iio/filter/admv8818.c
-+++ b/drivers/iio/filter/admv8818.c
-@@ -771,12 +771,12 @@ static int admv8818_probe(struct spi_device *spi)
+Link to v1: https://lore.kernel.org/linux-iio/20261210024705.31eb2680@jic23-hlaptop/T/#t
+
+ drivers/iio/adc/ad_sigma_delta.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/adc/ad_sigma_delta.c b/drivers/iio/adc/ad_sigma_delta.c
+index 8e96e88c9de6..10f7b949f3ec 100644
+--- a/drivers/iio/adc/ad_sigma_delta.c
++++ b/drivers/iio/adc/ad_sigma_delta.c
+@@ -18,6 +18,7 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
++#include <linux/overflow.h>
+ #include <linux/property.h>
+ #include <linux/slab.h>
+ #include <linux/spi/offload/consumer.h>
+@@ -312,7 +313,7 @@ static int ad_sigma_delta_clear_pending_event(struct ad_sigma_delta *sigma_delta
+ 	 * shorter than the reset procedure.
+ 	 */
  
- 	st->spi = spi;
+-	u8 *data __free(kfree) = kzalloc(data_read_len + 1, GFP_KERNEL);
++	u8 *data __free(kfree) = kzalloc(size_add(data_read_len, 1), GFP_KERNEL);
+ 	if (!data)
+ 		return -ENOMEM;
  
-+	mutex_init(&st->lock);
-+
- 	ret = admv8818_clk_setup(st);
- 	if (ret)
- 		return ret;
- 
--	mutex_init(&st->lock);
--
- 	ret = admv8818_read_properties(st);
- 	if (ret)
- 		return ret;
 -- 
 2.43.0
 
