@@ -1,61 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866305;
-	b=wh6PWG2SdHn8mBiZ6H1YJ+p3tlJaDRxUtg1p5XALMz9fhubBLAhIRVeG+lXHCS4Y5Zba
-	 4oMIA5GDroo1s6U2w4d6Q7D94cHQaFN3728IbseY3ASTNmTmSGBh42vh7OE3BmCHBahTH
-	 mPUNqmIXe2dwLKqQHdujhVvSzcdvrklBtg39SQRX7BVgyCS1sIvZaESUgBdY9XX7JT8pr
-	 yVgd6LSD24b20sNAZArQJOFJcgrUJUBpbcAUBTqatzV+p9UlGXJYdbEcU+cYWzn/lz09Z
-	 2qVklmmJlCxN7fNs2qnpb+Nx3IeNMrL+3jDMTu/WH3d31TeOk98V5kKJ6ckr77XLCmg==
+	t=1796866735;
+	b=I2GSZjgWCqQkiOGlufGU2bm4TK9oTxC8J9ownT13aB3PtEcduGwcvJ5nW1V+fY3XCLXn
+	 xYXk+bvvlmNoCQXyBe2glzdyHLe2RW8l61y4ramtVmn1Uxnpt5GQqMcZ5kpg5he9f/DSd
+	 Dp4hBiqf79WEMdz4tRKS1dkdUJT0PT9Va9eEQHzn68iXYKYLV17/1DyQlynR3A/xZeUSv
+	 euh1/pZa6QvhW7kaqfxZjc02SHbXwbqslI7vnH2lVhyrvRzq5bA5nt52lKO5HYTbs4Z8T
+	 xDlt2p780+LXEWNr0b2Rk2pd8g8cmcGz+13jGWdx7CEgnlHDFqKDkQyNDflVWbWlEKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866735;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=t5ZINI7+1SZ5DcyQstXTHVcfV8jsBwFbot+p3FGV7pA=;
-	b=vdCbAK5zl0IehyJuV2/WEGNlkJ+qPgsuPrUfCwDyk4G8N62g4ga6picoVZcNr0kpQbYB
-	 xdljPUiawWbwlKTzRA+SpDPcRbKnx66O+bUxuOHJI8QuPRhlifbCzTZM5tWyfwNqDOHVw
-	 dxdxVd/6T9Leqsdd13PyqFUt7tnI7kGuwAsm0r+10GQYuelYNqObupdWivKojIqEV/S5E
-	 065H5mMTMX25P3aaVikogs2HebdpMZTqPGMJwN8HbAski+wdt/Xi76x2LobfqtDIvfzbc
-	 iNiEeh8ebu9oAjGndJ8acwcfN08TMxqx5ps556+SzzeFgjf3tH4LUd9PYd5kkjvpqGg==
+	bh=D/Xb3fac6P5REl+uYwYqseszmtkUI/vQVNc5oMnXCeo=;
+	b=1151eiaXaCif+xjGVrDjF0ci8XX0RDLhVjamTc6djujqUJcJw3wtJCaCo647+HiNjJAs
+	 KzTFSys3TBrEZo8OrRelsyZIy47cUQcoBNt0fUsciabwAjdMWOtnhCUbd7L4flmR3u0Mh
+	 cfO3uYOSoyEujV+bP1jOGczrzWmDfOFxRCBwDGoMIe72nYt7a1DR6W8AE3B1laCYdGbx3
+	 1trXOqZyddBAaOa1ne661JTm6WBTB9Uu6ibnWwlLtlVUNyU8MKcrZeL2V7BAyqRqXUmI9
+	 +Y4ONpjXGbD0EEANhAtxbidIFyXMQoB0i6p3zURmp1n3WAyq+BZ21WRz+HmDyjNA4Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guxXBCIx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzGel7TE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C258606A31D;
-	Thu, 10 Dec 2026 01:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325DF606A31A;
+	Thu, 10 Dec 2026 01:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guxXBCIx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B553E1F0092B;
-	Thu, 10 Dec 2026 01:31:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzGel7TE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F196E1F00936;
+	Thu, 10 Dec 2026 01:38:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796866304;
-	bh=t5ZINI7+1SZ5DcyQstXTHVcfV8jsBwFbot+p3FGV7pA=;
+	s=k20260515; t=1796866734;
+	bh=D/Xb3fac6P5REl+uYwYqseszmtkUI/vQVNc5oMnXCeo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=guxXBCIx31rhj2Y4afaL6tCHWpm7BvTHFFSwPiSC8f1B9X1+g1cVb/bRlO8yxqDE0
-	 LkEDowXjQqHaVizX7PRmPqVWKQml7dgzkZXzZaKW3vOOisfFTWvycZ7IRBXvzbLOjI
-	 TlQLwt3NZhwWN2a1103C0AfRL8Foo4XtTqxn4/rRzGAEdYM3DvovOvXlqqICbLrBUD
-	 KRzn8+AASVLw1AJoUnRA8vWoJ00hGhafWLLP/d5jFWZj5U2jmpOeEHbaK16OX2hkQN
-	 Q0hIr313WkDaJCqKXFMRDwfwJ4azFWpiBA8eYHEo+9rnxKsNZD3rBZev3gPTX+r6xy
-	 jnuWskrWyf/aA==
-Date: Thu, 10 Dec 2026 01:31:34 +0000
+	b=VzGel7TEuB+NwSv9isp3q8mw5+tPDj3dkhxrpKTm3Bem4slRA2PHgcPLDuNto1D8E
+	 I0jZd+6IdKHX0N7T+LJU9sq+yVwFSlgPrG9jFfbf5hbUr8+1SIJVPPdE/PeIgic2Of
+	 JrQnV2SAhN5+e0wywiw9MJwYoWyo6v/6zlTHT6BeMbOpi38KxUfXDzIwwjXsNPyMoQ
+	 xU/lA6sl3VwjJf7GpHAGXe8eLO/VRHctlaExd8tGfL37hxpoNKPzD5xPnx8sOBvt+Q
+	 dK5edzDtZQo99527+9SIVlJPfwd+CrBg8me0tv8iw8rPMXYDsOA+FF9n2Tie3ho+Pg
+	 xvg32qBtr9z5A==
+Date: Thu, 10 Dec 2026 01:38:47 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: andy@kernel.org, antoniu.miclaus@analog.com, asahi@lists.linux.dev,
- bp@alien8.de, brgl@kernel.org, dave.hansen@linux.intel.com,
- dlechner@baylibre.com, j@jannau.net, lenb@kernel.org, linusw@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org, linux@roeck-us.net,
- mfd@lists.linux.dev, neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com,
- rafael@kernel.org, sven@kernel.org, x86@kernel.org
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
-Message-ID: <20261210013134.03d738f4@jic23-hlaptop>
-In-Reply-To: <20261208091538.5389-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261206230741.12ba0f93@jic23-hlaptop>
-	<20261208091538.5389-1-atharvatiwarilinuxdev@gmail.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Robert IJtsma
+ <robertijtsma@gmail.com>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and
+ ambient light sensor driver
+Message-ID: <20261210013847.2abde4b4@jic23-hlaptop>
+In-Reply-To: <0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+	<20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+	<axafvRaD8vIEnxzP@ashevche-desk.local>
+	<CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
+	<3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+	<axbbpqhi7GNlwPtV@ashevche-desk.local>
+	<20261208003049.64c21036@jic23-hlaptop>
+	<0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -69,50 +74,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue,  8 Dec 2026 04:15:38 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+On Tue, 8 Dec 2026 09:52:39 +0200
+Matti Vaittinen <mazziesaccount@gmail.com> wrote:
 
-> > Orientation is a less obvious fit.  
->        case SMC_INT_SMS_ORIENTATION:
->                code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
->                                          IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
->                break;
+> On 08/12/2026 02:30, Jonathan Cameron wrote:
+> > On Mon, 7 Dec 2026 18:15:34 +0200
+> > Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> >   
+> >> On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:  
+> >>> On 07/12/2026 15:18, Robert IJtsma wrote:  
+> >>>> On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:  
+> >>
+> >> ...
+> >>  
+> >>>>>> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> >>>>>> +						     prev_time, val2,
+> >>>>>> +						     &new_gain, &gain_in_range);
+> >>>>>> +	if (ret)
+> >>>>>> +		return ret;
+> >>>>>> +	if (!gain_in_range)
+> >>>>>> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);  
+> >>>>>
+> >>>>> Why is it not a problem? new_gain is still supplied below...  
+> >>>>
+> >>>> When the ideal gain needed to keep the scale constant at a longer
+> >>>> integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
+> >>>> sets gain_in_range = false and clamps new_gain to the minimum supported
+> >>>> hardware gain (1x) so the integration-time change still succeeds without
+> >>>> saturating. I'll add a brief comment and clarify the dev_dbg() message in
+> >>>> v6 (and move 'i' into the for-loop header in probe).  
+> >>>
+> >>> I think you're using this API for the exact purpose it was written for. I
+> >>> see this exactly same usage pattern in all drivers using it. I don't think
+> >>> there is anything exceptional here. Hence, I am not sure it warrants a
+> >>> comment. (Not against one though, assuming people see it worthy. It's just a
+> >>> bit 'meh' to me, if we end up replicating the same comment in all drivers
+> >>> using this API. Especially so, because it seems to me this is the sole
+> >>> purpose it exists.)  
+> >>
+> >> Means that API is not ideal. Or this debug message is confusing and should not
+> >> be put in the first place.
+> >>
+> >> Taking your comment, Matti, I tend to suggest dropping the debug message
+> >> altogether. If we ever need that, the GTS APIs should do that for all users
+> >> (if it's considered helpful).
+> >>  
+> > Dropping the message works for me.  Longer term could indeed move it into
+> > the call so everyone gets the 'unsolveable maths problem' message.  
 > 
-> > Normally that's just a course threshold on a specific accelerometer axis and
-> > so has a clean mapping.  Might as simple as whatever axis is normally down when
-> > laptop is on the desk has a reduction in magnitude to the point that some other
-> > axis must be 'more down'.
-> > 
-> > Do we have any info on what triggers it in this case?  A bit of experimentation
-> > on moving the laptop through various orientation changes might allow it
-> > to be figured out and perhaps we can map it to something simpler!
-> > 
-> > A directionless change event on 'something' is rather non obvious.
-> > 
-> > There are a few events that are really non obvious mappings due to complex
-> > maths (double tap for example) for those we have no way to describe them
-> > generically.
-> > 
-> > Here if we were to have an ORIENTATION event, it could mean radically different
-> > things on different devices, hence we need a more precise definition if possible.
-> > 
-> > Jonathan  
+> I am probably not the one debugging this if users see problems. ;) 
+> Hence, I am not going to insist on keeping the debug message. My opinion 
+> is that, dropping a debug message when driver does something which is 
+> not quite what user asked for, "to ease driver code reading", might be a 
+> poor tradeoff.
 > 
-> I did not get any orientation interrupt at all, i am just as clueless as you are.
-> It might be that the interrupt is only available on even older macs, But I can't really
-> confirm, As I have no way to know.
-> On macOS Any SMS interrupt just notifies the AHCI driver and prints the interrupt's name as debug info
+> I was about to write that I think this was quite straightforward case, 
+> where the integration time and gain are same for all channels. If that 
+> was the case, then it should be pretty easy for user to see why the 
+> scale changed.
 > 
-> I have tried:
-> 	- Setting the mac upside down
-> 	- Setting the mac sideways
-> 	- Dropping it (Created a lot of DROP interrupts and a SHOCK interrupt)
-> 
-> If you have any other idea's i can test that aswell.
+> I did a tad more reading and noticed that the scale is not shared, and 
+> each of the channels has own gts-entry. I feel like I am trying to run 
+> after a train which left the station already an hour ago... Yep, I know 
+> I am late with this but - does the hardware have a per-channel gain 
+> setting, or does the gain and integration time both affect all the 
+> channels? (I think yes). Furthermore, I think that the reason for 
+> per/channels gts-entries is the different "max_scale". I mean, both 
+> possible gains and possible integration times are same for all channels, 
+> but same gain and time pair will cause different scale on each channel.
 
-If you can't test it, don't support it!
+Yes, I think you have this right.  The issue is that we have 4 channels
+with 'real scales' (and one without but gloss over that) because we have
+illuminance (well defined light curves), and CIE RGB, each of which are
+well defined.  The snag is there are constant mutipliers to get to the
+right unit for each of them.
 
-That works for me and kicks any question of what to represent it as into
-the long grass :)
+> 
+> Thus, if time-change is compensated by a gain-change for one channel, it 
+> gets compensated for all channels(?) I hope I got this right. And this 
+> is why it is enough to do this compensation-hassle for one channel.
 
-J
+Any change will affect them all.
+
+> 
+> I feel this is sub-optimal. The GTS should support this type of 
+> device(s) better. As far as I understand, we really have just one set of 
+> gains and times, and one gts-entry should suffice - we should just have 
+> a way to have multiple max_scales associated with the times and gains.
+
+A extra linear multiplier would indeed work. I'm not sure it needs to
+be in GTS, can just apply it at the 'surface'. So map down into one
+share set of GTS scale, it, etc.
+
+I left the other comments as I don't really care either way on
+the print and the other bits about the driver are things for
+the author to address not me. Thanks!
+
+Jonathan
+
+> 
+
