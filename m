@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899321;
-	b=vlbdAFQIKhHr0xKyPUAvdzb+jMIHo2xXceIyhV6J0iRtlr+/NteqiM87IMBNbCVvFgg7
-	 jRWDWXjt+bq1M5Vthh9y3R2GBl3+Kmgdj0lKIMbOYkeOOGZeo8Qj/BsfPS8mmTRn9mDmA
-	 IlVoQG5LFrvFn7f9BSJ93OIEZwj3D2/AiNOBfUP6BAgE9jdY3kBjO/LAp4cg2qzKh6VQa
-	 apd8MW9Bw3GiifQYSpre6BMMCRKKyirDVD5avleTgbttvZH2bwYS+qTi5zd/jG2xEqW1G
-	 6GKX2ax59eS9c9ejZ1Koly3spAl0Y2ayTgpJ87jDNJ7s6yjrAj8FMIeg8IKg07PtAJg==
+	t=1796899331;
+	b=2ExA5jTK8bgttjL66DpW9UMwboJED5y2c5W2XN3YQlmfcD99AB0gdfTN3ITo2Npl6NUP
+	 4efWOK26sTEedSzTF25WY6eDVrtlfuF6r7pErSnHUbN+OY+Oa6Gd+ech1hLXoL3EZ8kEG
+	 cieFdB48zVuHEr2djNv5BV6sa8V7dgMSszz/dgU3C9zGFsp3yzWHR1+z0KQFixm6DwMsl
+	 fxXuLLWZSF88bewrVkTiXn7vbKvAWkBEpn80tJ9WDh9+SPPdBqE8Vp99Pgxg2zGxDHDRY
+	 22y4/DG+ETc5/Jo49/OmhNkxwJrwUc7V1ksPawk0LoDrudxUVvf7A9o++qbccxntzzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899331;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3C23xm1T4A6UtZPrNQD9vom32I78WEOmWSEz1A3e5qU=;
-	b=5dMRUkdLF4+rtnkFkgdq2j0fuRuL1OGetcDg/fUn7O4AAXA96UhNX4lT0i7PCKtSgNRu
-	 Ulm5ROPOEph+6iAGjlT77R3KbwHt+g1FKrdMw5JVhq4QvKFYGjojG8jppCAnX5MlTiYhq
-	 vUogGAvm+biOcl9Sn2wZC2yYHN5JvCwhPFS34ROLBcq7ZoMKif1lyPKefxL/bj/DGS7mw
-	 NrSNOFpG+W3D6vTc29rfBju6TVSbEo6mqsmpb5al9mF/YFaVVIpkreA8NtNWCcvgAijJY
-	 0Xs9Uz+vg8qUKbqAAOaSO8f7sNTCgRgbfCNOnRdXk3mfXe6OjoAyWYEeqyjldtUjlmQ==
+	bh=1fChtw0Xhmwa2AHT3W2DRRQljD6j4O29ICBh8ZJiIRA=;
+	b=H1Wl/S3WNzANXSHnxQVJBP/25WGrOH4SR90zjI5w+uezPmFBf2diVYVDC4IkRQ/oiqJj
+	 ResS3GZW0A9n/EqRo/0ppZWhfdcAK5zbibLtxyBBbsnPNHbpT8tYw2Xzkuui7fSBneO9G
+	 Bbaqzgf02CZF1jqaBup+ekxOBgAJ2SEtmX6QJYzMCkyWQnwlJJYMiAQ6h1NApwScRT+pn
+	 s9mvRF971J7Gti+E+qBr7ZnfAIufPdz0bOnWjhzMKrwguWHRZ1YFdUHdGNIHDatO+vbU+
+	 12cAfTdEzU54olB3bCYC81sF9HE5wRolS6H4w4bdw6NlOKYMPCfMxgBHhIBWfiy8I5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgXzFoPF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kZ4/6FfV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED47C606A31A;
-	Thu, 10 Dec 2026 10:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BE7606A31D;
+	Thu, 10 Dec 2026 10:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgXzFoPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7581F00A06;
-	Thu, 10 Dec 2026 10:41:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ4/6FfV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4651F0092B;
+	Thu, 10 Dec 2026 10:42:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796899320;
-	bh=3C23xm1T4A6UtZPrNQD9vom32I78WEOmWSEz1A3e5qU=;
+	s=k20260515; t=1796899331;
+	bh=1fChtw0Xhmwa2AHT3W2DRRQljD6j4O29ICBh8ZJiIRA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YgXzFoPF9TSz0/xY5/stTgx2j7Vzg7pocmk7+mYhLhCOnExAn5bO9C/KP9DMDwgV7
-	 8WKOXpGaJLm1Gl47CfHihgWo7iNGxOja+qR72n4LQUCzyhwR0ofjRR93rdl7UlXNTB
-	 nnoiiYIVampFRM+Fr3+fk9MDG2kgXXMz93d/x971mGSe+d0hxZIWAjBQzWyK2D75nl
-	 wGKRZZr6vCuMlSwKLY2cgpUYnXqgT1J8eKgPFNMaOpCYOpBCa3v5GF1+7wgp0ZE0Hx
-	 cLa0FL8HMWD8esiYkwEF4MEgFYccOO0o2hZDXWJY9C4NMOGk9DKWp6xomdsjCqHMBx
-	 rylKUTTVH+ViQ==
-Date: Thu, 10 Dec 2026 18:41:56 +0800
+	b=kZ4/6FfVvmBWuXtYiHwrEoT9ROhUcBFkZtz98Ds99CZfVgottKDDTfF5N5U1J/SxS
+	 x0dt7zF1ZwxI3/K296CAj0KM3WLq9kBQGVHtqwriZhssncZSrH0YcCgkHT3RXaqKtV
+	 wL2iuT57y/KfpvkKvdjRmUwfx3Qwq7LK4O66HnHNzjegt9Cl53Fw/hPUqf8ph/niPs
+	 rNquUWROpojMr/2pDhRAZwkgg5Kk3OSWLZ614lBjMWPTOMfk3gAWWqMSEXfabcxBWQ
+	 /rEdY7l8luZ23P5bP9ad9kQaKvKjg/MEKMDMpVBbZfOF0fo+jdEC5VN0psdbaomZy9
+	 3feYBUkwhBsVg==
+Date: Thu, 10 Dec 2026 18:42:07 +0800
 From: Tzung-Bi Shih <tzungbi@kernel.org>
 To: Scott Collyer <scollyer@google.com>
 Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
@@ -50,11 +50,11 @@ Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
 	Gwendal Grignou <gwendal@chromium.org>,
 	chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] platform/chrome: sensorhub: Reset FIFO state on
+Subject: Re: [PATCH 2/2] iio: cros_ec: Restore sensor configuration on
  EC_HOST_EVENT_INTERFACE_READY
-Message-ID: <axqB9JUegkd4YRq3@tzungbi-laptop>
+Message-ID: <axqB_56vsFRNStsF@tzungbi-laptop>
 References: <20261207232146.3649746-1-scollyer@google.com>
- <20261207232146.3649746-2-scollyer@google.com>
+ <20261207232146.3649746-3-scollyer@google.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -66,55 +66,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207232146.3649746-2-scollyer@google.com>
+In-Reply-To: <20261207232146.3649746-3-scollyer@google.com>
 
-On Mon, Dec 07, 2026 at 03:21:45PM -0800, Scott Collyer wrote:
-> Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() by
-> clearing the overflow, filter, batch, and future-timestamp tracking
-> state, resetting CROS_EC_SENSOR_LAST_TS, and re-enabling the sensor FIFO
-> interrupt via cros_ec_sensorhub_ring_fifo_enable(). Set
-> notifier.priority to -1 so cros_ec_ready_event() (priority 0) refreshes
-> EC protocol state first while the FIFO is still reset and re-enabled
-> before individual IIO sensor drivers restore their configuration.
-
-Please drop the forward references to IIO sensor drivers.  They don't
-exist for this commit.
-
-The patch overall looks good to me but it seems it isn't based on the
-latest linux-next.  Please rebase.
-
-> diff --git a/drivers/platform/chrome/cros_ec_sensorhub_ring.c b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
-> index 448f11ba5e62..9409633f1665 100644
-> --- a/drivers/platform/chrome/cros_ec_sensorhub_ring.c
-> +++ b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
-> @@ -978,6 +978,32 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
->  	sensorhub = container_of(nb, struct cros_ec_sensorhub, notifier);
->  	ec_dev = sensorhub->ec->ec_dev;
->  
-> +	if (cros_ec_get_host_event(ec_dev) &
-> +	    EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)) {
-
-It deserves a line of code comment.
-
-> +		int ret;
+On Mon, Dec 07, 2026 at 03:21:46PM -0800, Scott Collyer wrote:
+> +static int cros_ec_sensors_reset_event(struct notifier_block *nb,
+> +				       unsigned long queued_during_suspend,
+> +				       void *_notify)
+> +{
+> +	struct cros_ec_sensors_core_state *st =
+> +		container_of(nb, struct cros_ec_sensors_core_state, notifier);
+> +	u32 host_event = cros_ec_get_host_event(st->ec);
+> +	int ret;
 > +
-> +		mutex_lock(&sensorhub->cmd_lock);
-> +		memset(&sensorhub->overflow_a, 0, sizeof(sensorhub->overflow_a));
+> +	if (!(host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)))
+> +		return NOTIFY_DONE;
 
-overflow_a was removed since 5d4991976df2 ("platform/chrome:
-cros_ec_sensorhub: Unwrap sample TS relative to FIFO TS").
+The function deserves code comments to explain what is happening and
+what it tries to restore.
 
-> @@ -1082,8 +1108,15 @@ int cros_ec_sensorhub_ring_add(struct cros_ec_sensorhub *sensorhub)
->  	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
->  		cros_ec_get_time_ns();
+> +	mutex_lock(&st->cmd_lock);
+> +	if (st->range_updated) {
+> +		ret = cros_ec_sensors_restore_range(st);
+> +		if (ret)
+> +			dev_warn(st->ec->dev,
+> +				 "Failed to restore sensor %u range: %d\n",
+> +				 st->param.info.sensor_num, ret);
+> +	}
+> +	if (st->curr_ec_rate > 0 || st->curr_freq > 0) {
+
+If EC firmware already resets ec_rate to 0, then `if (st->curr_ec_rate > 0)`
+should be sufficient.  Why does it also check `st->curr_freq > 0` here when
+the block doesn't use curr_freq?
+
+> @@ -220,6 +275,8 @@ static void cros_ec_sensors_core_clean(void *arg)
+>  	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+>  	u8 sensor_num = st->param.info.sensor_num;
 > 
-> -	/* Register the notifier that will act as a top half interrupt. */
-> +	/*
-> +	 * Register the notifier that will act as a top half interrupt.
-> +	 * Use priority -1 so cros_ec_ready_event() (priority 0) refreshes EC
-> +	 * protocol state first, while FIFO state is still reset and re-enabled
-> +	 * before individual IIO sensor drivers (priority -2) restore their
-> +	 * configuration on reset.
-> +	 */
+> +	blocking_notifier_chain_unregister(&st->ec->event_notifier,
+> +					   &st->notifier);
+>  	cros_ec_sensorhub_unregister_push_data(sensor_hub, sensor_num);
+>  }
 
-Same here, drop the forward references to priority -2.
+The function has changed since 550e9a0b767a ("iio: cros_ec: Use platform
+sensor_num to unregister FIFO callback").  Please rebase the patch to the
+latest linux-next.
