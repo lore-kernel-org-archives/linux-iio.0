@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003071;
-	b=dCxnGNldrDI92C7yYLTxhGJlyFFqm/ryco2wyJqcq6I0jedKRnch5Vuqvnh/Qp+pWVD5
-	 ggUpL2yl/JdPe36EvhW9OLt1BFJEcF3lXxbbxrWyDbKq5beF6zZR8Ux+zpRUvfxxPis1P
-	 DxzcdVLXv6PdVI86LpSwcEBT56jIUFYPlbPZvXIM7rBdBj1zT7lLQhUDeWYl9uJZNgtrR
-	 YIt1DTcTd50G9EF7/UnbjXZsaJieGb/YSs47avmbob5hE6EydTChU7UYTRbc3QE0FAoiF
-	 5QTNRuAOmruX9lxXKa50lkxVq0h7Ke2Uso/K7j9L5YJgA5fPgCEAOUrHVAHUL+CEXcQ==
+	t=1797003078;
+	b=e48mFS7v8592NRPRG9hP44YsMtGKcCnKQUy1t9fDCnL4dTNPjO6L1rEvXnVIpbnGt7d1
+	 AVnjjUS25Jtono7N/tIunZltw+sGxnwCqwQD3EZA/B1u0wPeNNR3ivtitOPapUpLYBH3h
+	 Dgk9ar37W7jlxIejBRpG9dU7NBUckWhKYCbpeKPbSxF5ZbVt48NkOlo47EU+7ES3IC3zO
+	 rB/XmDUZZqiCquQMozDnhy3EMNBcUi0t5kg787FIzhoFWpsCI1lTA0MH9kdssej/ubK5k
+	 cTSFjIesQYpfHnxs0V9P1D+pqaV4n0ROzcix9q/2XRXr2NSYqdc8sxDghfeapcxSnkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003078;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=By6MxXUWVu/paFjWvSnuP9b2J7P4p/9p4D/xbZ27wqo=;
-	b=DOLyQCKDEk1NDsIQYha32rzQw6xf/QXhGkZcztXiVXs5qT1iCb4PlxMwLWih7mlomDjf
-	 nfzx18iE2Gs4LD1X2SWu2ksIM2p0/ChjAU76xQ6R0/4SqI8AhDD4+ILX+XFSDHWvNqJId
-	 qTRf6WgEFMmVaPL1cIfxrLUDCi/hX6075j2W3dFdt9bIbKcZo0GtFT5NqwSSt0r7EEJjA
-	 PNFbCMLXo1cf9buWKHB7IxX1xdrAiw3+7zWrgbvJcxVWReqONcOtDLlmS6KcQ2g4GYL52
-	 2XC1A0/+7Tdv1d3xJ0483CR2doF9siC14oWbTnHWozGnI+e+e7EBjUJpjnkmhdyfuXg==
+	bh=pBN2IvqYZTrasVh+IYm+7DeIfLtzdGlxmQNRdelTHEU=;
+	b=5PwmhxfvRKxmTpYt9YezUoW11IjL1EjDlr/FsMbtjLvJUG0G6+86xAHlBzRcg5CohBLD
+	 l2Ii9p70iTppLMvqSPZo57ksSTnx3V9zgwwS+V3jiVec/GvtgG8ebz9WScCtbG2b1vQqf
+	 MMzQGwD2uDcgHXXqyBqDgfByoEmzHuckFWjGONwGLWTw22fKWMgzkpVCm19llBTScFryh
+	 6Cv6RC+jfGQDXVDN/TXr7ShALwDuq9KJBKfOei9l64ExiTeX/N2BGWqIIKOsa1igTseTR
+	 A5A5t+GARhHtxexnXwFvhFnhi9NCLBQdv0+S+9zSKqOWIVh7v2LmZbbpZFwO8qbCTzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OooHMFTb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOVrXHq0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40248606A32D;
-	Fri, 11 Dec 2026 15:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ACF606A69A;
+	Fri, 11 Dec 2026 15:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OooHMFTb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0D31F01569;
-	Fri, 11 Dec 2026 15:31:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOVrXHq0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F061F0156F;
+	Fri, 11 Dec 2026 15:31:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003071;
-	bh=By6MxXUWVu/paFjWvSnuP9b2J7P4p/9p4D/xbZ27wqo=;
+	s=k20260515; t=1797003078;
+	bh=pBN2IvqYZTrasVh+IYm+7DeIfLtzdGlxmQNRdelTHEU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OooHMFTbnejDIJDyxx7P/6tUa++YsQ68+RaIfjQOhVxwITjcIgRgMGhbI6G/208f4
-	 AdA6e7DRLjh6me1OWv7e6dMd2cvvEC2d0Nw9YDrDux4htF+SgQwKsAMrFi217V8egf
-	 93IVxdT5z/t26w4av9rNM87sVCugtoUw4HaRwDnbicTE1pEQKr4GCNY4Azmrsn2sHh
-	 3U9ScEw0ZLr78gMEbcD/Qikmp4UETZgoIiIDHKW0ZoVovk5G/RREMuNOlTjiIU9H+f
-	 s/gEZpBOTsckh/LuGYfVOvm6Wo7c9cW0+UxgEwfPR5XpL9/hN0YN44xQ0BcbM6cx7F
-	 XicjB1b368BaA==
+	b=cOVrXHq0VB+jFWzuPtTMXJFS6qfmO2mcP1Ac17R9iuXBbNJB3DyVsUdsJt7yCFdY8
+	 7Hpu4wTQKwHH39URE96NrlL6RxcBg3mlkl9Zz0oGZ5T1XinGHRpONRRzmzO0eidHrT
+	 ovmnmc0sojmTDWIpcZLs2le6Er91sYwTX/IzTALMCcc9192r5CGDz9NcIHgFXd/y6t
+	 jxPE8d5Dhfx48FHfhMbPKYd2JE+KgstsSGUHRQKHqbSaTZW7kZahJ2xpCR3ddrvwe1
+	 muA/GUb1BMFudQMbRE0QFItNx6abRpS5n2300ZL/D9PxgaJQpomD2tEWN7V8qYPJLQ
+	 ESJ1llXTwG7eg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Cosmin Tanislav <cosmin.tanislav@analog.com>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux@analog.com
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	linux-iio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/12] iio: addac: ad74413r: Reject sub-ohm shunt resistor values that truncate to zero
-Date: Fri, 11 Dec 2026 15:29:18 +0000
-Message-ID: <20261211153035.4095032-5-lee@kernel.org>
+Subject: [PATCH 05/12] iio: accel: kxcjk-1013: Request IRQ after trigger setup and free before teardown
+Date: Fri, 11 Dec 2026 15:29:19 +0000
+Message-ID: <20261211153035.4095032-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
@@ -71,35 +66,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ad74413r_probe() divides the shunt-resistor-micro-ohms property by
-1000000 to obtain st->sense_resistor_ohms.  Values below 1000000
-truncate to 0, causing a divide-by-zero when reading current scale via
-iio_format_value().
+kxcjk1013_probe() requests the threaded IRQ before allocating and
+registering data->dready_trig and data->motion_trig, and
+kxcjk1013_remove() unregisters both triggers before devres frees the
+IRQ.  An interrupt arriving during probe or removal can invoke
+kxcjk1013_data_rdy_trig_poll() with NULL or unregistered triggers.
 
-Fail probe with -EINVAL when st->sense_resistor_ohms is zero.
+Move devm_request_threaded_irq() after both iio_trigger_register()
+calls and call devm_free_irq() before unregistering the triggers on
+both probe unwind and removal.
 
-Fixes: fea251b6a5db ("iio: addac: add AD74413R driver")
-Closes: https://sashiko.dev/#/bug/linux-f9ce07ef-3f9a-4831-bdf5-20edafb1539b
+Fixes: b4b491c0832e ("iio: accel: kxcjk-1013: Support thresholds")
+Closes: https://sashiko.dev/#/bug/linux-87db300a-618a-4162-8977-4f5113b7a342
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/iio/addac/ad74413r.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/iio/accel/kxcjk-1013.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/iio/addac/ad74413r.c b/drivers/iio/addac/ad74413r.c
-index c171733f6c03..90b0f1449653 100644
---- a/drivers/iio/addac/ad74413r.c
-+++ b/drivers/iio/addac/ad74413r.c
-@@ -1381,6 +1381,9 @@ static int ad74413r_probe(struct spi_device *spi)
- 	device_property_read_u32(st->dev, "shunt-resistor-micro-ohms",
- 				 &st->sense_resistor_ohms);
- 	st->sense_resistor_ohms /= 1000000;
-+	if (!st->sense_resistor_ohms)
-+		return dev_err_probe(st->dev, -EINVAL,
-+				     "Invalid shunt resistor value\n");
+diff --git a/drivers/iio/accel/kxcjk-1013.c b/drivers/iio/accel/kxcjk-1013.c
+index 0f49f5a2bd78..e6eeabc7f99b 100644
+--- a/drivers/iio/accel/kxcjk-1013.c
++++ b/drivers/iio/accel/kxcjk-1013.c
+@@ -1455,15 +1455,6 @@ static int kxcjk1013_probe(struct i2c_client *client)
+ 	indio_dev->info = &kxcjk1013_iio_info;
  
- 	st->trig = devm_iio_trigger_alloc(st->dev, "%s-dev%d",
- 					  st->chip_info->name, iio_device_id(indio_dev));
+ 	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500) {
+-		ret = devm_request_threaded_irq(&client->dev, client->irq,
+-						kxcjk1013_data_rdy_trig_poll,
+-						kxcjk1013_event_handler,
+-						IRQF_TRIGGER_RISING,
+-						"kxcjk1013_event",
+-						indio_dev);
+-		if (ret)
+-			goto err_poweroff;
+-
+ 		data->dready_trig = devm_iio_trigger_alloc(&client->dev,
+ 							   "%s-dev%d",
+ 							   indio_dev->name,
+@@ -1497,6 +1488,15 @@ static int kxcjk1013_probe(struct i2c_client *client)
+ 			data->motion_trig = NULL;
+ 			goto err_trigger_unregister;
+ 		}
++
++		ret = devm_request_threaded_irq(&client->dev, client->irq,
++						kxcjk1013_data_rdy_trig_poll,
++						kxcjk1013_event_handler,
++						IRQF_TRIGGER_RISING,
++						"kxcjk1013_event",
++						indio_dev);
++		if (ret)
++			goto err_trigger_unregister;
+ 	}
+ 
+ 	ret = iio_triggered_buffer_setup(indio_dev,
+@@ -1505,7 +1505,7 @@ static int kxcjk1013_probe(struct i2c_client *client)
+ 					 &kxcjk1013_buffer_setup_ops);
+ 	if (ret < 0) {
+ 		dev_err(&client->dev, "iio triggered buffer setup failed\n");
+-		goto err_trigger_unregister;
++		goto err_irq_free;
+ 	}
+ 
+ 	ret = pm_runtime_set_active(&client->dev);
+@@ -1529,6 +1529,9 @@ static int kxcjk1013_probe(struct i2c_client *client)
+ 	pm_runtime_disable(&client->dev);
+ err_buffer_cleanup:
+ 	iio_triggered_buffer_cleanup(indio_dev);
++err_irq_free:
++	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500)
++		devm_free_irq(&client->dev, client->irq, indio_dev);
+ err_trigger_unregister:
+ 	if (data->dready_trig)
+ 		iio_trigger_unregister(data->dready_trig);
+@@ -1550,6 +1553,9 @@ static void kxcjk1013_remove(struct i2c_client *client)
+ 	pm_runtime_disable(&client->dev);
+ 	pm_runtime_set_suspended(&client->dev);
+ 
++	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500)
++		devm_free_irq(&client->dev, client->irq, indio_dev);
++
+ 	iio_triggered_buffer_cleanup(indio_dev);
+ 	if (data->dready_trig) {
+ 		iio_trigger_unregister(data->dready_trig);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
