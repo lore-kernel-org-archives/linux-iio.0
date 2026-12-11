@@ -1,97 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947740;
-	b=ClOGwm37x63V6Ih0Xu46aeB6ItJrwGlmbbJOEVSfiUi6bpgiiUJYiJbk1hY8FQ1aqrGc
-	 Qlxv86/HlCU/2+A9k+xA5Rd/0GuZqF8YW1FnbdGSaIehhCs8vleKlOnc/kw2D3H48XgQ9
-	 NlVMXacJP/qx6Reazx6bzvF/K0xhGua5wV4448hyJXMBYqMQrqKR3BBrpfTIQCIC6LMSC
-	 sktzQ06ZTNctVm40xJ6Bx8GX2PobxO63Y/Vp1Xn+gBjQrsITvf+NriiqLa45slp9vTuFH
-	 IMB0dbwzNidLu8GBhyJX1ZqXEpYwpOcqbHmDRsziV+XLew28Gj1OZhFp3xZLrSiWN/A==
+	t=1796952623;
+	b=ZE9ikJ/RnUPSvmM1fLxd0uk6hmkzvAzby/DKjDt/VFpem9DZlleuNDkv6iVACGXiTGnJ
+	 xqT3MGx9hVd/O6V0OrJorFPw5O7Okp/AY8UKMrhAdEGqcFWHa0fMikd/clJLDQ/V9SXmC
+	 FnyhCxzlWmVb9wZODQpntwsTEZm7O4M4aHfFlgXFk6zIYFAET8ofntaclu+lycYLhjJaX
+	 jWVX7TN6vV9UV5w3Jr5VRnLgzvhIinZjmMEHCIo6PGpGyppC9MPla+/LMjbxuEfYzDn1k
+	 hflTWFsjOHRzHZ0P9iRsrA91zH56gLtodctOP7YFJPB7K/229IWahK2Ki7rMPHrxKUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Sr09AYubpzFYL7kTTiutmt8mBOGrYc4yuW1JGTnwqPA=;
-	b=RxYKEx45QP3jZZjLpYKqSVrgpVnDXkpNPJOoc70C2ebSg7Fvp9BIjWOwSx5E0wSZCZlQ
-	 a74epmyfWgC1xewysKmHRnfNZIbzWarpGFcwgKAwCE/OdshoSb4je06zIoiJx7Dvdbb+v
-	 1pN8cjdgNdoWT+MA3SPfETJOVNi3K7UhSeRBfXNeQJwD5q6hXmJ/QxlBkxncmkaDr+nUa
-	 yxLXK1IpKZJKg//jSxaelGW+vUF46NcMU0mLIrmfV0NVHCyzGbL0vFsSnUIfL/4Sag0gt
-	 rMqW450osJKHOPdjQpVvLUUU0IdH+TueZE8kPmcBsyrEqJur1qLpQ4tv7XkyI1TKq/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952623;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Zi0EXHBJUxt68YjmdRIdi3Cy8ShtBbRI8u3h0Bub9ys=;
+	b=XZrsq2WbO5mlX1aPP00/wuHiU8B4xFeO2paEIL4hrZE8L9oJMVJFdocuFrKSlwO5jOiM
+	 HlrHqLZkbbdkMIDt0b9NrRNJsJ43viqlXGfhl5ZlFJgytyI69xIDQHDY8SSw/Zmx2PJBO
+	 Qe/MjQQMXc1LbtvuTe5QMTjgYXX4TspHTXQ0sCK4YZgz8BNGgDpaowqJQdcuV4oAo140L
+	 pB/Y1W9GE7ygJdnnzxBpgmpna5YZlhF5qMoh+pI9o8uxPSBu++djKHjww2fGeYxg/Rh/k
+	 TlW3MV49Wa+BPMwDYUB+wNXN7WVAGormWTXR1H3LHzqy4r0HYv57RijvRbMhDY3DCJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pexA6wRc;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DC5oT2+B;
+	arc=none smtp.remote-ip=160.236.53.34
+Received: from mail-m1602365334.xmail.ntesmail.com (mail-m1602365334.xmail.ntesmail.com [160.236.53.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF182606A31D
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 00:08:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF182606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6E6606A325;
+	Fri, 11 Dec 2026 01:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6E6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pexA6wRc
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f03f3631b2so484965ad.2
-        for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 16:08:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796947739; x=1797552539; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sr09AYubpzFYL7kTTiutmt8mBOGrYc4yuW1JGTnwqPA=;
-        b=pexA6wRcpuLO4z9MzhgO6dad5LO8m3wFQxWCX1/sZD9h/Q3q7M1C0FsTy0w7ycCcYX
-         cDXDMxQXtJ3K77WlEMMIfu+LQc7EkIY7w1b7KknuHvfKwTn6rh7ul/Ysc9g+9qzie9Vf
-         FR4f3iJRN5BA0p76aNdK+zB5FzN9TbHB69iDnbF1GizDsm3wUhi1lwwv+8oKaZhDzCY+
-         /p1HJYkkvapl3shBWH/QQTZExs3EHDQeCVHVqme6Q9cEMGTIXMztpJUIEXrSNwbZZL+j
-         hBMVPlhF5QQGnnxj6YNJwkH895XuJvvH67p/PQcZDAljcbkuFP5ZV/Sn+rbXG+qSZnej
-         hz3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796947739; x=1797552539;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Sr09AYubpzFYL7kTTiutmt8mBOGrYc4yuW1JGTnwqPA=;
-        b=DhDBapoWaLDmgfoFc+whumfMlzXYbZsbX4nSRyWJ7Pip+IxxV85bqq8iEkN27xOMKm
-         F5KGjwHc69+UL2FnLklOAGs0n4ZyKZJOVlj/dzcKbHoUB3YbDbQbce6Yg9FYkArkSlTZ
-         cbvk5fvvHdrtPWo2Hn/PI4BE3/paQDyUp4f2mafg4pJnmfCG15shm8nyia1NmSB8NN7w
-         f8xyVHByexOQ4DEJDX1cYAMazRRTS1TS+m6qpPZfSON1Dkvgq/kC6hG2OxCiRjK4tDMN
-         Xmlkss9t+FCtD61Y1m0gM7/Lu2boTIU/kQW0hmd+4BAxqOU1YCCU2h02IzeYItzxc5Lh
-         aysQ==
-X-Forwarded-Encrypted: i=1; AL+hErESdxy16C1iDr03/f2YCxIMhmQtfiukkZ85sV57rPR4sPuPKu1NhJmZlIYojNtH43EzyzRljb604z4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfq7uZJAtqjT+jeDHyiimsulxAM7RQUagxOOWFqBkQc4miskq2
-	v5qBRBYGIeuyx9eFzzZm+UVJEje2qcWL2tKZ16mT54UGfgjCaWtZq5kzxIHIkw==
-X-Gm-Gg: AZFdTZeqY7iB69mFrejy5Iu/uTbVN6HPhjwMmC3LNoSN/tPFZBmqfhIsug5GDcW3Mw7
-	I0PeubhmbDkFid1DLg8PkG7/cllDG7YlH/BUV7mnApnnP72UINtdzA0DBO5oXgyvTCFuJkaoaX0
-	vJrMovAlOultBtlsC+iTlccbnsoVNLF4J6kxiOqk1wD80EIaBote9TIibNaeLfdhAeM5nNhK65W
-	E//D/mKw8qJGsj0Vf3rW1g/XLZLa1oQTt7J5zFpl28z+m5BRnoUurtCfcIAxJUmHZh/+EeIL9ai
-	UolFohZxcdDb/yTCeMdDuL4jeE1qYhQjlfZKfmuLbVxEkwbQ1FWXqUF2wV/+8ODSc+rgzzcZXwA
-	ay+amAudM23unBnKhc63QZpnqfIfFxYUalrI8cRkjAk63aakLc2bbUwPy/DnbW2Qcx0uqP2SYJ5
-	JHQrpAyq7cd7qtJ3IB/SJ92NLMAvw6s0gOqibmgRAKUektqszeHBXMfc5hR71LSBL0RCrJM8+0E
-	PyNtF9wwWc4IYIihnJeWEcGFpCv2BTTJM3wdN9Qvg/4wWk5kzVMF/QFeobKE6Zy/gIuDDVfi9L6
-	1XDrakKNlxAxXrugg7EQpm5U+HMvwBgxoY+1XqNkcG7TpJAAScLaTd7Q5Tmj/HTIn0xWpvvEtmH
-	nUN9qGVrqNGEU9Ew=
-X-Received: by 2002:a17:903:1cc:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f47b8fb99fmr8843235ad.31.1796947739058;
-        Thu, 10 Dec 2026 16:08:59 -0800 (PST)
-Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990b4dsm3169305ad.30.2026.12.10.16.08.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:08:58 -0800 (PST)
-From: Chi-Wen Weng <cwweng.linux@gmail.com>
-To: jic23@kernel.org
-Cc: andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	benato.denis96@gmail.com,
-	linux-iio@vger.kernel.org,
-	cwweng@nuvoton.com,
-	cwweng.linux@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iio: trigger: Initialize pollfunc IRQ to zero
-Date: Fri, 11 Dec 2026 08:08:16 +0800
-Message-Id: <20261211000816.2455201-1-cwweng.linux@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DC5oT2+B
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 708436089;
+	Fri, 11 Dec 2026 09:30:08 +0800 (GMT+08:00)
+Message-ID: <38b05233-2694-4f6a-a40d-aba4a09aa907@rock-chips.com>
+Date: Fri, 11 Dec 2026 09:30:08 +0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,44 +48,136 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
+ controller
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org,
+ linux-pwm@vger.kernel.org,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>, William Breathitt Gray
+ <wbg@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ mfd@lists.linux.dev, Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-2-damon.ding@rock-chips.com>
+ <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa262b8d01e03a8kunme22a254618c2b6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR1JVkJNGkhKGRhPGEwaHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=DC5oT2+Bhr6wvo1RrS3ADZGHh0e7qcbSoHzEf7mx8M+v7hM98Pp/xT8ib3FPhbYMJQi4dbL/gcPDZjAbcnp68Hpw0icbH/8wWEEXgKarJhMyqOhNZGnoZD/iWVKDs6kjH7mjtQguPjEl6aT0ATctet1/SiqrLbuuWw6CFzs5mzw=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Zi0EXHBJUxt68YjmdRIdi3Cy8ShtBbRI8u3h0Bub9ys=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Chi-Wen Weng <cwweng@nuvoton.com>
+On 12/10/2026 10:20 PM, Rob Herring (Arm) wrote:
+> 
+> On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
+>> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+>> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+>> several new features, and consequently differs in its bindings.
+>>
+>> The PWMv4 hardware is a multi-function block: PWM generation, capture
+>> and other functions share the same register range, clocks and
+>> interrupt. Model the shared resources in the controller node; only one
+>> function may be active per channel at a time, selected by the
+>> "rockchip,pwm-mode" property.
+>>
+>> The controller can use the "pwm", "osc" or "rc" clock as its working
+>> clock. And the interrupt is used to signal events of the individual
+>> functions, such as the end of a capture.
+>>
+>> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+>> takes over maintainership of the existing pwm-rockchip driver and its
+>> binding.
+>>
+>> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v6:
+>> - Model the PWMv4 block as a multi-function controller node with
+>>    function child nodes instead of a single PWM controller node.
+>> - Add child bindings for the PWM generation and capture functions.
+>> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>>    "ROCKCHIP PWM".
+>> - Describe the clocks as controller working clocks, and select the
+>>    source statically via "rockchip,clk-src".
+>> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+>>
+>> Changes in v7:
+>> - Drop the function child nodes and add "rockchip,pwm-mode" to select
+>>    the channel function out of the six hardware functions (default PWM
+>>    generation). "#pwm-cells" is tied to the PWM mode in the schema.
+>> - Drop the now unnecessary #address-cells and #size-cells properties.
+>>    (Sashiko)
+>> - Describe the hardware only and reference pinctrl-consumer.yaml, as
+>>    the channel node carries the pinctrl of the active function.
+>>    (Sashiko)
+>> - Move rockchip,clk-src after the standard properties. (Sashiko)
+>> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+>>    remaining files to it together with the patches introducing them.
+>>    (Sashiko)
+>> - Drop Nicolas from the maintainers of the new binding and the
+>>    MAINTAINERS entry; he is welcome to be added back if he wants to
+>>    continue maintaining Rockchip PWM.
+>> ---
+>>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+>>   MAINTAINERS                                   |  10 ++
+>>   2 files changed, 157 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>>
+> 
+> My bot found errors running 'make dt_binding_check' on your patch:
+> 
+> yamllint warnings/errors:
+> ./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
+> 
+> dtschema/dtc warnings/errors:
+> Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
+> 	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
+> 
 
-The suspend and resume triggering helpers check whether pf->irq
-is positive before operating on the associated IRQ.
+Got it. Will fix in v8.
 
-However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
-the pollfunc is first attached to a trigger. Calling these helpers
-before the first attachment may therefore operate on an invalid
-or unrelated IRQ.
+Best regards,
+Damon
 
-Initialize pf->irq to zero when allocating the pollfunc,
-consistent with the normal detach path.
-
-Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
-Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
-Cc: stable@vger.kernel.org
-Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
----
-Changes in v2:
-- Remove the blank line before Signed-off-by (Andy).
-
- drivers/iio/industrialio-trigger.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-index 1078ffa8e06a..f4bfcf470713 100644
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -386,6 +386,7 @@ struct iio_poll_func
- 	pf->thread = thread;
- 	pf->type = type;
- 	pf->indio_dev = indio_dev;
-+	pf->irq = 0;
- 
- 	return pf;
- }
--- 
-2.25.1
+> doc reference errors (make refcheckdocs):
+> 
+> See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
+> 
+> The base for the series is generally the latest rc1. A different dependency
+> should be noted in *this* patch.
+> 
+> If you already ran 'make dt_binding_check' and didn't see the above
+> error(s), then make sure 'yamllint' is installed and dt-schema is up to
+> date:
+> 
+> pip3 install dtschema --upgrade
+> 
+> Please check and re-submit after running the above command yourself. Note
+> that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+> your schema. However, it must be unset to test all examples with your schema.
+> 
+> 
+> 
 
