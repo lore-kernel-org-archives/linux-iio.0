@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002391;
-	b=FWU4LjVPRH/9zmczzloh5iR8a8yND9hdLMVcCQ6NGJkrPsFjysonPpc//L7Z+Tw7AO6H
-	 +eGZb9DHMCUAMjHALeqhb2hoYgr8kdG/mN9AoT587TO1TXmVn27DAD9adxDkQLiU4dcjJ
-	 PSVU0RnfhT+peMlle1YPVcN57yKAXj9a8ljds5wR7FugujBgw9JaU81zgQcuZEA+WGrEl
-	 sfdvyHu01JF0n6LrG3/X5GNy2Jmcq0fLg7AOqgxP+TXELp22mUmk6XOLYUNJqyHIDY7KQ
-	 qTR8OqADxy7qwZSEb0kdJdX10hEM+HU2pNW88CTr3cEhavMW+aAl9oG0wl1B0x24tzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Qo+dGi2RUjmgAadymSbWV9dIee4zv1s7q/cahennMWQ=;
-	b=OKK0TqPYwP+o+L6NqmGaa+VC3ba2QCzSG729qEOs+JA6ndGCto0YsSHNioGR6I3WMZV6
-	 JWVnxUihcsohzBYOZX2BTwZB4cz6IG4sueSvjITadLqAozVtyplw9VK5sjL4gMLQU/Kfb
-	 bWHg16wq3FzfZ79uKgGgwmnLzDgm2T93Jw034Sc14bdAzmvTP+MxgMlmrAQdsmrztJhe5
-	 prDzA8anDepJdGL6wOVE4O/CEalQbMdzzYVUHUgnJbA4/QORlj4Km+ZkoVqw+WUqkSa2W
-	 P8qrEh4nD4tOoUNUFLfLTYwc0PyGEhvWZPMMJd0EUvhmByMYeQLo8PAXDj0PMbdWkXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fHyGe56z;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797002473;
+	b=syk0rhbsW4c8HWdH4CyiYi6CbSeW6bXJjDVWR4/tIOca/9giZR711IUiHK6Hp+rWc/j5
+	 9VIEaguxnCBFOAzBPZEiyUUdObSziy/Urp8AkYIFyMT1iFVoOe6phQiqorvwKCfyXLO0Q
+	 3HCoTBW2Crzq961Na4yk8PqtVji3259g3+Wv5hKEM0yQIABIsamc1IG7GQdAVTG8y4GOZ
+	 TVtXA5KCnD5ytihKDYzMVRcbZ9WWk9rGCFwirdzcjvCbPSpoUiIs/xK+XNmR3TGReNSAI
+	 9NXhKzaZcCRI7zNveEPEC0jZaXBBoW9Fv2CVWVhFJKqhNP9+GMpBN/TqgH6S1QL4ntA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002473;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0Wdz5t9KGpgV+ZTnPzrgIh72/IXTO8KZoruofkf4k9g=;
+	b=Q8Yb+8zN5x0ulOMJqOTHq9q1mT8X8sC/XGpwr6KDqlyRVaQq54bX3G9FsBUQ7bsdmiDI
+	 joWFSHu9eIe12vx7PohBj3goZmQs6l0HTF6RPjwfOyUzgToQ72rde1oRu6139CGyNtGj0
+	 vITgMea104RqV+QweuAx08RY09ASM0JbGK/Z0oVIR5mSEMMn7zP67UtDLti9mrINYvC/o
+	 Myhvguu48HO7Ul+X6V9reorNYir/iu0AsBbMXjO4OHyVWeYoV5QZR0TqIUqxbvEtaLnF2
+	 +jEI/qy3YOvKtuO2S4DiFbWkY6rRb0RG0rcfyH4E/xSFvO1TLChL/StQmTEmOonpfrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA7Kl+G4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6A6606A31D;
+	Fri, 11 Dec 2026 15:21:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA7Kl+G4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797002472;
+	b=o7lUERADcep06hwBTFKCtM/7CcA6QYhCsrK9JcIKO3YN1jTVrUkdhSW8j4KBFEgtGGyY
+	 sUUyuT5/ao3EiB4ovqDD4riVPZUhf4uHZpcRf/CJfsbCk2wIQd5ygjs6w4hd5ifrlEXAS
+	 kgL5Vc2B3yRBHn3VeV0yubKw7yD4jByI8vuPruWIScMwv4p+W3YtPD+AnSNDJ6CMje1er
+	 VklcBqwZzeRa8CtxXML3Ubaa/1xqlNwq/eHBy1RoPNvGHmrhOoKPBiq9HdKj50qEfCg1K
+	 gG3ljNS48FTZb06ckIAqnmj5lFJ4ZoP/kn6ARPzirLikfGTcTDOn09B1SBoKOXEIKRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797002472;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0Wdz5t9KGpgV+ZTnPzrgIh72/IXTO8KZoruofkf4k9g=;
+	b=flId1a56NDXSDkSAo38Zn0V2WCKcrQ1uMddb7T78tvYMiQJpV7zp4a1KJH/CNRpt6yyb
+	 sUTfSLzT63Al1oKUtB4PEg3Sp0+cURHbL2+L4OO27veiFG+YitL0C2TKvZTXXZF0jMrpa
+	 5OE9palL++bdp0U9NgyoB4+RW5t/IRF0vsYCbE2Q+sUVtmeHkxLR5U0zhgzCs0zVRYZ5x
+	 IgFKX5QZA9EhveofFEjRVTY3+fi1/a1b8c955k/dO2sWNzjaADEjSNlIulUd7zg7EJmhk
+	 yjtQ4/xh1YkYzo2PoFAAlOdtISkY09vWXTLfAOZnqNBaWRrehJCo/dRI0aBcgH4nXNQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63E4606A327
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 15:19:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63E4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fHyGe56z
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2bef5e0bso4692245e9.0
-        for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 07:19:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797002389; x=1797607189; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Qo+dGi2RUjmgAadymSbWV9dIee4zv1s7q/cahennMWQ=;
-        b=fHyGe56z3X6M/fT/hngjb8v6scI9LV1+dETbGYjQz2BOlSB5d59tWqIOBS1YV2vjYi
-         ciC98GplfT1TAEruIuR2ES+noZ4guupV4DDpJgry509CVW+8vKfC9xR50XUFujQ04Cqc
-         od0U8nPld7LaeXkhFbwMNFbzsJonIgMRg8JkDNbe3EutGVAxRj/y9sxv9E5POW4hnFbH
-         IeA6RoYMow4xWgpPRIBecG3wqIRscGeYghDc69T3dfZq0rDendJRRrfog4g9iFI9H6Bm
-         LFJjbtT97p0WGh7AbJG02FXkEjCvQxL7UvzvLXU20I0z9P/loVuZhLXslWAZEAra18aI
-         lqkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002389; x=1797607189;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qo+dGi2RUjmgAadymSbWV9dIee4zv1s7q/cahennMWQ=;
-        b=ujquH++Qq9bwB1FYI+5ACrIKmLCRIqkQKCAgpeKcnrMEr66MCXbmxWxerqwdZWokl4
-         n+9mCrWXTmXlb3RgtBNKKpjE7mMvuNvUN8ZPwGxCF3eNJIzkx4CXmwrwHg2q+HVxXbG0
-         BxrVNv4i4FbVx9LEHxVhc2pxzF00pK4tQA2euE/WWceJy4GsCrBcUR0Dn4EFaCjYRAqT
-         9hvxH7uSjBygiDo7mG4Ns8P0AXZsHEqbZeKow5nVJhKA78ye157l+sG9PDVPc/jkHGmX
-         kpCQL3sTSopIhAywknXIcbAG0S8gePv4VMMUdwS5RXkamgK2CQs3HefQcJbAdEhi2Obz
-         5WyA==
-X-Forwarded-Encrypted: i=1; AL+hErEWFT0TI6geLLqnpaAV7c20Yu6Evx19iJjST2XFWfrcbsM3+LB/WyDX+VBk3Stut+v7xLQxxp49i3U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+f6aC9fWpVM/OyZJT+qcvYsaGr95SZcyVbbJkIvK7DYyDEyC69
-	qFaJbXh7e9nJsZpNwkS5VKEthYWEfdN+3u44UzlLVfCJwRuwRtEJ50A3Cipc1sAz5mk=
-X-Gm-Gg: AZFdTZc3fFTtfy2UpBFQwDjbFLkSlxUp4mHjFjq7J4z8IxAdNM6qBK/entOBAxz+FKq
-	xpKLpmOX6yRsda7WESSfS2jiMbbqTXv+Gr6XMrkBxKyUwP2xyfKcIKJgYm3if9w5ZrcEu94c+ec
-	PkUJGqhPoSnvJaWG4IbWFRAZqb6ZPiLvOZ4CRo6z/AWPzEKTGqMQSd9kWcRiXVpPonye9fiiFxi
-	9/Nyfb6bEVDDygxK97sKp5vTK0fVuVjDfle720lGz8bu+C4MTPNJg1lwIajY2SYXatDAzBNERxz
-	5Vh3a8fZCL4gXCQdZfXgmoI1JL9a3SNvmp/x0WWJ1KMFa0KlpZ71Cym5MKUsZS6+l9tszZ+8/TZ
-	/OUw2us46ldTkHwGr5gN8BsqCSApqIvftv4mERNOEkrGPHhlAqIurlt6zHfrf/0yIBvc3nRVV5p
-	XoKZJom07dxhOP5HnD6lWMUcOdr8FkOYxqN1u4P90GG+Bphlmd4NP0geGQe3WEagTRyW0ASV0+g
-	g3vagwYncyHxFuGYVGVULl9iRsXgGUJugBfq0P6+k6lyCJ71tuYBzRS+3gwA3WYM9KB2X+x4Hq8
-	p2s9ctqnj5BFDOo6ocoxRqAWDaHEQKqD9Bpicm/e+AR6kVdRrO3iLumb8bHVOzWRZe0HJ/B+SL5
-	TIWlQrFGDUOJCxEotkv3RhIm+So9bpAAksvztpfv1k3T6e5hIcoRp0b9w0g==
-X-Received: by 2002:a05:600c:1d06:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bc27b66887mr60062775e9.19.1797002389269;
-        Fri, 11 Dec 2026 07:19:49 -0800 (PST)
-Received: from localhost (p200300f65f125a08f20b099b6d8c11bb.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:f20b:99b:6d8c:11bb])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27c0cb9dsm67297845e9.2.2026.12.11.07.19.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:19:48 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:19:45 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Maxwell Doose <maxwell@maxwelld.cc>
-Cc: Guenter Roeck <linux@roeck-us.net>, Miao Tianzhong <3514767322@qq.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Aurelien Jarno <aurelien@aurel32.net>, 
-	linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
- hwmon_device_register_with_info()
-Message-ID: <axwUDVkSVeEq5LAk@monoceros>
-References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
- <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
- <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
- <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
- <0e1281f9-4c58-40d3-99af-37bd49d0cf27@roeck-us.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E4D31F01562;
+	Fri, 11 Dec 2026 15:21:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797002472;
+	bh=0Wdz5t9KGpgV+ZTnPzrgIh72/IXTO8KZoruofkf4k9g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=aA7Kl+G45CfXwgBwiLnuviEKqpwJkmkqNMSgXeVvSPPwh4ngF9jjUjlTxr6El2dzI
+	 bOC7NoUrRlsG2lhCBROKFHl1okbkXj3CPLuBXfU0cKtrYhNWz7Huh6W/losFbgQ/jJ
+	 I9sxLWTzJqQsIs1nV5ewciLOTrD6R3aJnNR23TJCEx6moIcGLbw4Mqx8pRXe0taNI4
+	 AuckrdDEzvPOhA8tSqfGNTpOZPrNo4N6W8QnznVEv2CCN7ud8RWfFNdLmV0KBZNgne
+	 lBPc7tAvWNdwzVq1sEDR/jlO5GVUms5uiwyhxZ65eYfBfKEzQa7MRxELRFWvsExCAH
+	 HHIErkBpuw3iQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 597D94D860;
+	Fri, 11 Dec 2026 15:21:11 +0000 (UTC)
+From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
+Subject: [PATCH v2 0/3] iio: adc: add NXP PCF8591 driver
+Date: Fri, 11 Dec 2026 23:21:55 +0800
+Message-Id: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -105,48 +83,80 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rxz7rizhol7gh62y"
-Content-Disposition: inline
-In-Reply-To: <0e1281f9-4c58-40d3-99af-37bd49d0cf27@roeck-us.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2Rq2SqGe/A/DAcoiayKFFhsN6
+ b9b8Gwyl5fMvFnBk2PycMlWcBTYsx0TyEMGZmjGOwnuEoPMpUKJKJitmExfFRpFQIGtrPTZlLI
+ pCNJoctTzexfe6h/7V/sgs2yWrTGwX6z77I8Bt95feUouNKrOlCdSqPPrPB+NfUIdY/wCAeRLg
+ 7sAAAA=
+X-Change-ID: 20261211-iio-pcf8591-v1-1b2894c72a5e
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ Guenter Roeck <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>, 
+ Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>, 
+ Miao Tianzhong <3514767322@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797002519; l=2276;
+ i=3514767322@qq.com; s=default; h=from:subject:message-id;
+ bh=inAyu+lzKw8LYYxE4u/izxW9n111T8/sDieF31YbgZM=;
+ b=gDDuhJOnwLcFpp6wqXhL6l1CrYlaznce6wU+ItDghni/xWLELb32UW4a742NU/4aFT4xiZ8Cz
+ Hl9yryfQcS9CAHj6CTZyBGIQTMy82p6hgHEmS+dYdQGBxARSTUjdECa
+X-Developer-Key: i=3514767322@qq.com; a=ed25519;
+ pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
+X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
+ auth_id=1791
+X-Original-From: Miao Tianzhong <3514767322@qq.com>
+Reply-To: 3514767322@qq.com
+
+The NXP PCF8591 is an 8-bit A/D and D/A converter that has so far only
+been supported by the hwmon subsystem. As Guenter pointed out, it is a
+pure A/D converter with a single D/A output and belongs in IIO, so this
+series adds an IIO driver and a devicetree binding for it. It replaces
+the earlier hwmon conversion series.
+
+The chip is still used on embedded boards to read simple analog sensors
+(thermistors, light sensors, potentiometers), and its DAC output is
+useful for setpoints and control signals.
+
+Patch 1 adds the binding, patch 2 the driver. Patch 3 marks the hwmon
+driver as deprecated and makes it depend on !PCF8591_ADC, so that both
+drivers cannot be built for the same device.
+
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
+PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
+check.
+
+Changes in v2:
+- Keep the reference to the original hwmon driver and its copyright in
+  the header, and drop the MODULE_AUTHOR() entry for the original
+  author; the patches are not his work, so no Co-developed-by is added.
+- Add a patch which makes SENSORS_PCF8591 depend on !PCF8591_ADC and
+  documents the deprecation, as suggested by Guenter.
+- Address review comments: remove unneeded includes, add a scope for
+  guard() in pcf8591_read_raw(), return -ERANGE for out-of-range DAC
+  values and add the missing blank lines.
+- Describe the supplies as required in the binding, and add the optional
+  clock and the IIO channel cells.
+
+---
+Miao Tianzhong (3):
+      dt-bindings: iio: adc: add NXP PCF8591
+      iio: adc: add NXP PCF8591 driver
+      hwmon: (pcf8591) deprecate the driver
+
+ .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  59 ++++
+ Documentation/hwmon/pcf8591.rst                    |   6 +
+ drivers/hwmon/Kconfig                              |   8 +-
+ drivers/iio/adc/Kconfig                            |  10 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/pcf8591-adc.c                      | 358 +++++++++++++++++++++
+ 6 files changed, 440 insertions(+), 2 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
+
+Best regards,
+--  
+Miao Tianzhong <3514767322@qq.com>
 
 
---rxz7rizhol7gh62y
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
- hwmon_device_register_with_info()
-MIME-Version: 1.0
-
-On Thu, Dec 10, 2026 at 07:45:23PM -0800, Guenter Roeck wrote:
-> Actually, just for fun, I asked Gemini (using neon-high) to convert
-> the driver to an iio driver. A few minutes later I had the code below.
-> Feel free to use it (or not) as starting point.
-> [...]
-> +#include <linux/i2c.h>
-> [...]
-> +#include <linux/mod_devicetable.h>
-
-<linux/mod_devicetable.h> is not supposed to be included here. So if you
-pick up this driver, drop <linux/mod_devicetable.h>. <linux/i2c.h>
-already provides you with both of_device_id and i2c_device_id.
-
-Best regards
-Uwe
-
---rxz7rizhol7gh62y
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmscFI4ACgkQj4D7WH0S
-/k51IAgAsxCtaGfgXNt3ZpdG44lhCX+gtqbk1dRUTDcYUtELwZctY/OLrB1U2sOu
-0NcsbIIJeM08/q6kwtnvh3Y4Rx2xXC/tQFR9/AyquRwmTgZl6OFfll/ZEPBIBya1
-Nnp5XWowDFXoPGlZ0qulOIGK+jF8M8VD4xHrOublZE2qXcnkndA0Xd5113yjtPj2
-fcYY3Wo1cZXF7LeXj+PGIUyip/5geASlfwH8mJIQY86oQvG7S3y0Pwn69YkCfrxT
-A2uM1Y7XQM69BMQbtthKDRyvXzFcPrcIFTClXoNo5DvjsmYhCy31HN+Jb/Xp5dFi
-SFKMUeYg6TSi/8vNxfOeuFJHU2In0w==
-=qC4F
------END PGP SIGNATURE-----
-
---rxz7rizhol7gh62y--
