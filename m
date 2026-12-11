@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032612;
-	b=Kwncp9AazMtR6AQkVUMEsngjCb1FAFv59u9Ghev00NPH5QiJ3yo+N+Fk6y5vaN+SfMU0
-	 EAIP85o2/grE7t4Cf5mT0IyVE7DXXQl7cUn4UVwoVQjw41I2QWQsLRgqVgjhxOOSZM+ez
-	 U/LgRtfxXWpHJ/ESpEh3EgXTbtuAMTOIcuF9MIq5jqSqJThQhVCD+WN0r1uOPWcqiW+Pu
-	 fBVW/FKbqqM0gu4fG6RAJ92zC5GISvbexSvYaxUM56/i91wb78UQk076E6XPrsKuy68Vj
-	 AhvuwbcZ0AYunWIGg68goYE/YTumZFwC0n76UZ0YE6+M1vggFnmKVncZrm8VUwOySlA==
+	t=1797032933;
+	b=XsmhClRdWjj/Y9Br5CRGDspsY30W7HjhYkqjygRKJwVRhxpR/cAu3BnXZaY1ODMLhsEM
+	 q2M30qgCl85iRnRzoZiX36MJT/x7jsaYrgAeEiWR1ki9v6FoD3hWyCwXh/+ewZ21HGUIO
+	 mqvAxsjdArKs9tg2oKypemODKGU+en9e5UyF5qk1HHR6jpHdmXylq1Up3jvsmQWX723Ft
+	 ual1NwZZyF+BMY32NgmrKrhMmBvrK7utvCL+dVvoqS2W/UGO1Lgr7TQ1D0jKp9cRywPaQ
+	 4Foe2dxQUsgP7aBYLqBS7fSicByCNUnl3VauDFLXLgFV4YzB6S2YuWlJSIypV8e+7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032933;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oNIoTsUXpt7nJgQoyE6/YWw6X3HM6O9eUK10Fo9R3dw=;
-	b=Um4Xfn+IDPlnKJXlN/ED81KpKi93jzQEL/8J4IiTnXWaULfFU+CDI82e7vPag3Q+XvTl
-	 Ijnb9wTSzSbpVeTWug499BUmk+S+ys5Tno8NUeMhBYpKMNObieGI86Z5LcLXLV+WJU3S7
-	 lHlO1CQeQNJ/hoYtkfAIgPDap1M/rwKfIhx3IVCBzTcNLTa2us6zFjNUBcz8t8xOqP1YV
-	 X69IHgUZsuxEU/Yq6tbKp6bobxAsCxh89KqWERKzvlMSAZSIOTzHYIsQy/Y5IJHq3Bn4r
-	 t6OHhErRy8HljEli0pxjflQIEeM8Vqk7YhSyjcj2mVIeaD6rKl+MyVm+k9lOCM1gZ4Q==
+	bh=1XV2Z0A3TQtdFcRira2uMh87fdZIrlTXEA8HjHpq1+U=;
+	b=yerHSZbhwZuKibGhp34wE8TGTQLDtYHbp7pA+aF/zbRqgWyy9IDUsqblSlq4CE6QCJ4d
+	 uFFbL0NPFWckhxcK4OQG/faRWFi1uoctX8mYFnlk/MqIDZDr8mShgjBvyaGpjtbRZx8fL
+	 fqSBuPSHQ/nV6u1MWx2sD8taSOSsMlNHYy7NVZZmERI+5i1UXtTeai8stEtDtlfg8UKF6
+	 uIMpYxbkvROss6wiiZ47NLWYWp6PKp4sTVQH5ABgabWgeUe6hJ+1xQ6I0UiWzklcYMfaO
+	 C4ho8XTfCfbjI5AOABhQEcAOFtdE5st4LpGyda5P435J0SYU2ck83+qrzGUeGIYWSbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/QBgrMp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBvInWuw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB76606A31A;
-	Fri, 11 Dec 2026 23:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75628606A31A;
+	Fri, 11 Dec 2026 23:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/QBgrMp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5927D1F01562;
-	Fri, 11 Dec 2026 23:43:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBvInWuw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39DF1F01563;
+	Fri, 11 Dec 2026 23:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032611;
-	bh=oNIoTsUXpt7nJgQoyE6/YWw6X3HM6O9eUK10Fo9R3dw=;
+	s=k20260515; t=1797032933;
+	bh=1XV2Z0A3TQtdFcRira2uMh87fdZIrlTXEA8HjHpq1+U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=a/QBgrMpK/1e94XQsmfmPmS3vnACdeNxhuxawR1tbFxzkLeIGdbIG1zwLhxxdqf/P
-	 L4PU636itc8jcneQ3qzgM34MWuG27LHAwyAvuAxALWWIXMXzzhp/X2JyzUNdX7LhPW
-	 nQAx9eQRik/ocUUI8dOWibBB8Dtjc2bzRs/pNvv4UDYiAeDGw0RGvZ1JCEcP3J+Ov3
-	 2eT9RoPWjTRU0/g8dBfnSImp92mahWTpfIlxBT9VPdFz11dJYd0LdzVALY/XhhOI0h
-	 jbM6oM9Y/N7tN4fiO8i4z/sE4wY3YALnkZc5EL03bA7+7fYZ6oaMWOaVDAxacijf5D
-	 dsVIkBVAdjSTg==
-Date: Fri, 11 Dec 2026 23:43:24 +0000
+	b=mBvInWuwn44+nRiDmhXeg5V3wp4mhT0L2zLSdCzINIXN9qk01rMDpoWKi37xqwSVF
+	 Pb/58caMA1Pgw5enz7+J/jDOHbpp8wzbZl5FRL6Vpj2SWvX8r7eM9jzJPXVzV0LtUu
+	 Yg/jOI+EXZ8++1a/NpeoM8ASBHvJcnXqTDgi+P08YxDyAsWCKDbE/p1pZBfrX0SoIP
+	 Lh0GDZ+qzqiJMwK34XxtcXs5ae09FUVU54VyLdY9fcm9FtUUb5LyyhoAliGApVXCBx
+	 2T0/wlaRMFJhHokJ2rO5Raw6Col9tizt4dEzZwYiKCjdBonerjMfreHQ3HTI98TX2T
+	 E3djvSyyKiQLw==
+Date: Fri, 11 Dec 2026 23:48:45 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Petr =?UTF-8?B?xaB0ZXRpYXI=?= <ynezz@true.cz>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -49,10 +49,12 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Petr
  =?UTF-8?B?xaB0ZXRpYXI=?= <petr.stetiar@prplfoundation.org>
-Subject: Re: [PATCH v3 0/2] iio: pressure: add InvenSense ICP-20100 driver
-Message-ID: <20261211234324.695f7c3c@jic23-hlaptop>
-In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: pressure: add InvenSense
+ ICP-20100
+Message-ID: <20261211234845.60f8b276@jic23-hlaptop>
+In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-1-c4491aab3628@true.cz>
 References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+	<20261211-submit-iio-testing-icp20100-v3-1-c4491aab3628@true.cz>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,90 +68,151 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, 11 Dec 2026 21:51:35 +0100
+On Fri, 11 Dec 2026 21:51:36 +0100
 Petr =C5=A0tetiar <ynezz@true.cz> wrote:
 
-> This series adds Device Tree bindings and an IIO driver for the TDK
-> InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
+> From: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+>=20
+> The ICP-20100 measures barometric pressure and temperature. Describe
+> its I2C and SPI connections, SPI peripheral properties, and optional
+> interrupt. Require both supplies because VDD powers the sensor core
+> and VDDIO powers its digital interface.
+>=20
+> Signed-off-by: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+A couple of minor comments inline.
 
-Hi PEtr,
-
-Quick process comment first.
-
-Please slow down.  For a new driver wait at least a week between versions.
-That will let you gather up a bunch of review feedback from different
-folk and address it all at once.  Things remain very busy upstream so
-give folk time!
+Thanks,
 
 Jonathan
 
->=20
-> The driver exposes direct single-shot pressure and temperature reads
-> (raw, scale, and offset) using forced Mode 4 conversions.
->=20
-> This is a separate driver rather than an extension of icp10100 because
-> the two devices differ substantially: ICP-10100 uses 16-bit commands
-> with CRC-8 over raw I2C and non-linear OTP compensation in software,
-> whereas ICP-20100 is an 8-bit register-mapped part with on-chip
-> compensation, linear 20-bit output, and a FIFO. A combined driver would
-> only share basic setup and registration while still needing separate
-> initialization, measurement, and conversion paths.
->=20
-> Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
-> jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
-> a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
-> Device Tree). The Rev A OTP boot path was exercised via out-of-tree
-> KUnit tests rather than Rev A silicon.
->=20
-> Signed-off-by: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
 > ---
-> Changes in v3:
-> - cover letter: explain why ICP-20100 is a separate driver rather than
->   extending icp10100 (Andy Shevchenko).
-> - dt-bindings: reference /schemas/spi/spi-peripheral-props.yaml#, switch
->   from additionalProperties: false to unevaluatedProperties: false,
->   constrain spi-max-frequency to 12000000 Hz per DS-000416, allow
->   spi-3wire and SPI mode 3 (mutually dependent spi-cpol/spi-cpha), and
->   add an SPI example (Conor Dooley).
-> - Link to v2: https://lore.kernel.org/r/20261210082543.654036-1-ynezz@tru=
-e.cz
->=20
-> Changes in v2:
-> - Resend with the intended hardware-tested revision (v1 was sent by
->   mistake from an older snapshot of the branch).
-> - dt-bindings: document supported buses (I2C, I3C, SPI) and INT pin
->   electrical properties (open-drain, active-low); drop Conor's v1
->   Acked-by due to these description changes.
-> - iio: pressure: icp20100:
->   - Drop unneeded <linux/mod_devicetable.h> include (Uwe Kleine-K=C3=B6ni=
-g).
->   - Retry the wake-up write up to 5 times regardless of error code
->     (addresses Sashiko AI review remark on -EIO wake-up NACK).
->   - Defensively wait for MODE_SYNC_STATUS after switching to Mode 4
->     standby before flushing the FIFO (per Sashiko AI review; likely not
->     strictly required on the normal post-probe standby path, but cheap
->     and guards error recovery while the 8 kHz clock domain syncs).
->   - Mark FIFO data registers (0xfa..0xff) as precious, mask and clear
->     interrupts at init, enter standby at init exit, log unexpected
->     DEVICE_ID/VERSION, and wait 5 ms after enabling supplies.
-> - Link to v1: https://lore.kernel.org/r/20261209165318.3819642-1-ynezz@tr=
-ue.cz
->=20
-> ---
-> Petr =C5=A0tetiar (2):
->       dt-bindings: iio: pressure: add InvenSense ICP-20100
->       iio: pressure: add driver for InvenSense ICP-20100
->=20
->  .../bindings/iio/pressure/invensense,icp20100.yaml |  84 ++++
->  MAINTAINERS                                        |   7 +
->  drivers/iio/pressure/Kconfig                       |  11 +
->  drivers/iio/pressure/Makefile                      |   1 +
->  drivers/iio/pressure/icp20100.c                    | 551 +++++++++++++++=
+>  .../bindings/iio/pressure/invensense,icp20100.yaml | 84 ++++++++++++++++=
 ++++++
->  5 files changed, 654 insertions(+)
-> ---
-> base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
-> change-id: 20261210-submit-iio-testing-icp20100-eba16ea33d1b
+>  MAINTAINERS                                        |  6 ++
+>  2 files changed, 90 insertions(+)
 >=20
-> Best regards,
+> diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,ic=
+p20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp=
+20100.yaml
+> new file mode 100644
+> index 000000000000..2f42b6028a38
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.=
+yaml
+> @@ -0,0 +1,84 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: InvenSense ICP-20100 Barometric Pressure Sensor
+> +
+> +maintainers:
+> +  - Petr =C5=A0tetiar <ynezz@true.cz>
+> +
+> +description: |
+> +  The InvenSense ICP-20100 barometric pressure and temperature sensor
+> +  supports I2C, I3C and SPI.
+> +  Datasheet:
+> +    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure=
+/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
+> +
+> +properties:
+> +  compatible:
+> +    const: invensense,icp20100
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    description: The INT pin is open-drain, active-low.
+> +    maxItems: 1
+> +
+> +  vdd-supply:
+> +    description: Sensor core power supply.
+> +
+> +  vddio-supply:
+> +    description: Digital interface power supply.
+> +
+> +  spi-max-frequency:
+> +    maximum: 12000000
+> +
+> +  spi-3wire: true
+> +
+> +  spi-cpol: true
+> +
+> +  spi-cpha: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - vdd-supply
+> +  - vddio-supply
+> +
+> +dependencies:
+> +  spi-cpol: [ spi-cpha ]
+> +  spi-cpha: [ spi-cpol ]
+> +
+> +allOf:
+> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        pressure@63 {
+> +            compatible =3D "invensense,icp20100";
+> +            reg =3D <0x63>;
+> +            vdd-supply =3D <&vdd>;
+> +            vddio-supply =3D <&vddio>;
+You have a few examples, so I'd exercise a bit more of the binding.
+Throw an interrupt in one of them for instance.
+
+> +        };
+> +    };
+> +  - |
+> +    spi {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        pressure@0 {
+> +            compatible =3D "invensense,icp20100";
+> +            reg =3D <0>;
+> +            vdd-supply =3D <&vdd>;
+
+Perhaps put a few of the other spi bits in this example.
+
+> +            vddio-supply =3D <&vddio>;
+> +            spi-max-frequency =3D <12000000>;
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d748974b429f..84441e8f7807 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+>  F:	drivers/iio/imu/inv_icm45600/
+> =20
+> +INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
+> +M:	Petr =C5=A0tetiar <ynezz@true.cz>
+> +L:	linux-iio@vger.kernel.org
+
+Drop the list from here. The generic matching to the top level IIO=20
+entry will provide that. There is a patch on list to remove all of
+these from individual drivers.=20
+
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.ya=
+ml
+> +
+>  INVENSENSE MPU-3050 GYROSCOPE DRIVER
+>  M:	Linus Walleij <linusw@kernel.org>
+>  L:	linux-iio@vger.kernel.org
+>=20
 
