@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961623;
-	b=yQSI4TSA6r+3pqJOGeGJ5ragFjWeR2YP70xIfzcGE+WdOqWQEHMbnbNDqmNY8x1qZLVo
-	 KgCVYEflXNannIqZ3hGm4fxHb/IKadvCMQU8B4rzxXZHZCpSIGxKflD5EjfqTxELSJSQ5
-	 Of6VQXwO50NORwF61owuePCWjxmjXhL0mG1WyZpW/aMH0toReS2yOdF///BsmVPLMT+0M
-	 rWDplWL1nMStWQp+RtEYRjR3sEu2eTCv7uS4dXwHLr0wCb3Oko4syh6BAHGipr4hzfXyx
-	 VZo9e5YGlahImhNs3a3hpQY0jaZk1Pn3mox/xJSJKN2CaJdP9dFQA3D5OiFYUpsbnMw==
+	t=1796961680;
+	b=CcrYeuo1ZFDRIDKusVB14KqDSzuXb2bRNMGcKANhrjzJHBNxuL/mFL1dBcrvPxs57XWw
+	 SdoWSdHvzr8FrdyrPv2sy/H746TSYFcr1/84S/JDdPR5KE9/Hd5zshksjY7lW9xffsjI/
+	 //0fZs0MYoOVDXz1IJiiD63CEN6MxZpnl44FASrDfxnZ4DtaZHY69vAeFMx/FQihhLOG4
+	 BQhTZy/R6E9CyABu3Qrj8PZ8FOQyWltMB6Z0nbzry/0oVenmGRU5dERYaXrXjj1jzZVY8
+	 gdZS8QId5RsSLqDoqcm8BN7TTyoynuPEfk23MCUMqgueKhcpi7yUJWHBsdwGY2g+vhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961680;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=q+KeK3fEJM2fCoWB81kC/69eZ/2LE9Bj/1vpvyILRg0=;
-	b=YKxzRxDgZWDq/3cIkCj1MtVRkHibMogjO49THFrCSAWtT9w9dKHVKFFyZh+Pv6Ouh9Tf
-	 b52Czk8B0NCIcO+SEQOEhhFhJJI9TbgYluPXJzC9kBeJhzX3hDYAh3ZoQxv/sqk5io8/d
-	 XxrQWW8Ah4R+VEBlyY3r3W/EVe9OZwByFWmWAM2f7A7cPZ4IwpnwQk5C+aodDNGgt40SQ
-	 ZguZtVkKWggDCysx5TacLHUsly3o2J91wOnOJOl/RYibYCa+97T8ELhwImsNjKcadI22k
-	 2ac16ALY3wvUJTJYSa66ZmGP49dsaKOahgmEwyYOBNk5lSV2rgBMhukcCGo/24kNV2w==
+	bh=zNTnJxv9ShU93bycwT1vQs32bwTOY6nYJ3kO5X0x8C4=;
+	b=3u5xp6BB8/X+Wj2GWTduUiT4KLszyEuu48V5jOBIW2XJ79ZwAEpIrg/lEfLebXnHZR6M
+	 HucJnvWglnc05yh5oN/456zAuEavMK7PTLScFHTwUhsiJvvdFZPqofWgHjh90kYv98gg3
+	 VsSAS6/ciyrNswjhVtCS++RpesZ0HZdLyO04NaOR3f/NN6iVSAaaKSi87mY7aj2Bu3PA7
+	 Yci1c+y5NXYV8GrxfJRNiW/YqxhmEET6wDup0KrDkZr5SQX7uXF9Lkb8ngA3Jk68wmZlO
+	 3eoFQSgWvnQ2Csz0RnWJpCuASe0/8HpcgLyqRhWztofjUkHlQOmO7bbXOmKzA0jn8lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=my99G3JE;
-	arc=none smtp.remote-ip=91.218.175.152
-Received: from mta0.migadu.com (out-152.mta0.migadu.com [91.218.175.152])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m8YKISxX;
+	arc=none smtp.remote-ip=95.215.58.117
+Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28252606A327
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 04:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28252606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293E6606A33F
+	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 04:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 293E6606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=my99G3JE
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m8YKISxX
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vpHeYaAOS/xa2HgVnEZ4+zd+Nx4RmbzVm09kAUaIlNQ=;
+DKIM-Signature: a=rsa-sha256; bh=RLWyva8o3C6aF9hyTj6kGYf8Quk95hYKOaYa9NMTbDI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796961620; v=1; x=1797566420;
- b=my99G3JEM0LMa2qd11qHsf/T8u4UKyEPOSuCoDl7x7yRLTIsj9yU+JvVd4QDrIZEergfoc26
- RIhEvzmIwhGjnKbgsi2kEx1Qv6D8b7N78xLVmJYojYPY4CaCnctYi22/DdNy4Mt1pigcbfcoiVF
- zKoOgRcs7WwowUUJpC9ewdJc=
+ t=1796961678; v=1; x=1797566478;
+ b=m8YKISxXuUjLFkcs7RIOqt1Dy7jazpFqHg8jKCvdQUlnj6M3kiiBB8tkdYhoZNAr1+NQEoqr
+ sjr7PJP8++kkF3eJI3kHzS/MVxzf2/VpUYX6zE77EjflP0vQGPGuGGNfm2S1ud0INA2817dYUaL
+ wfcOsmRzaejKUdwCXfL4FpPw=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 55e603c4698a34cd;
-	Fri, 11 Dec 2026 04:00:18 +0000
-X-Mizu-Trace-ID: 55e603c4698a34cd
+Received: by smtp.migadu.com with ESMTPS id 6db545ca79774929;
+	Fri, 11 Dec 2026 04:01:18 +0000
+X-Mizu-Trace-ID: 6db545ca79774929
 X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 04:00:12 +0000
+Date: Fri, 11 Dec 2026 04:01:08 +0000
 From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Siratul Islam <siratul.islam@linux.dev>
 Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
 	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
 	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <20261211040012.GB486261@u5ce4748bae3b54.ant.amazon.com>
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v2 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <20261211040108.GC486261@u5ce4748bae3b54.ant.amazon.com>
 References: <cover.1796211342.git.akhilesh.patil@linux.dev>
- <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
- <axEt2HAgqaBG5SC-@monoceros>
+ <45372cd111b6f23539227e6b568fd807a0b7cd91.1796211342.git.akhilesh.patil@linux.dev>
+ <21A173A6-B3D6-45B2-9210-0ECD8CC8C992@linux.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -74,150 +73,92 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <axEt2HAgqaBG5SC-@monoceros>
+In-Reply-To: <21A173A6-B3D6-45B2-9210-0ECD8CC8C992@linux.dev>
 
-On Thu, Dec 03, 2026 at 09:56:44AM +0100, Uwe Kleine-König wrote:
-> Hello,
+On Mon, Dec 07, 2026 at 09:01:49PM +0600, Siratul Islam wrote:
 > 
-> On Wed, Dec 02, 2026 at 12:25:22PM +0000, Akhilesh Patil wrote:
-> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> > Use serdev interface to communicate with sensor over UART.
-> > Implement read co2, get software revision, get instrument number
-> > commands.
+> 
+> > On Dec 2, 2026, at 6:24 PM, Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
 > > 
-> > Tested on TI am62x sk board on UART5 with 1200 baud rate.
+> > Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
+> > with 1200 baudrate and can measure CO2 concentrations in the range of 400
+> > to 5000 ppm.
 > > 
 > > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
 > > ---
-> >  MAINTAINERS                   |   7 +
-> >  drivers/iio/chemical/Kconfig  |  10 +
-> >  drivers/iio/chemical/Makefile |   3 +
-> >  drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
-> >  4 files changed, 409 insertions(+)
-> >  create mode 100644 drivers/iio/chemical/acd10.c
+> ...
+> > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: aosong acd10 carbon dioxide sensor
+> > +
+> > +maintainers:
+> > +  - Akhilesh Patil <akhilesh.patil@linux.dev>
+> > +
+> > +description:
+> > +  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
+> > +  It provides serial interface over UART communication with fixed baud rate of 1200.
+> > +
+> > +properties:
+> > +  compatible:
+> > +    const: aosong,acd10
+> > +
+> > +  vcc-supply: true
+> > +
+> > +required:
+> > +  - compatible
+> Shouldn't vcc-supply be required as well?
+
+Referring to my previous reply on v1:
+https://lore.kernel.org/linux-iio/20261202121706.GA698171@u5ce4748bae3b54.ant.amazon.com/#t
+
+===
+    2) Missing regulator support in driver --> applicable
+
+    I use fixed 5v supply for sensor on my board, so regulator support is 
+    not needed, I have kept that property not mandatory in DT bindings.
+    But there is no harm adding devm_regulator_get_enabled() to support 
+    driver for boards with power controlled over regulator. Added this in v2 
+    patch.
+===
+
+But I agree to your point - as bindings describe hardware, this sensor 
+does have vcc pin and requires external power, so we should make this 
+property mandatory. Boards with fixed supply can use fixed regulator 
+here. I will update this in v3.
+
+> > +
+> > +additionalProperties: false
+> > +
+> > +examples:
+> > +  - |
+> > +    serial {
+> > +        co2-sensor {
+> > +            compatible = "aosong,acd10";
+> Should also specify the supply here in that case.
+
+Yes.
+
+> > +        };
+> > +    };
+> > +...
+> > -- 
+> > 2.47.3
 > > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index e8f06145fb54..a5d70cd11dda 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -3743,6 +3743,13 @@ S:	Supported
-> >  W:	http://www.akm.com/
-> >  F:	drivers/iio/magnetometer/ak8974.c
-> >  
-> > +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-> > +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-> > +L:	linux-iio@vger.kernel.org
-> > +S:	Maintained
-> > +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-> > +F:	drivers/iio/chemical/acd10.c
-> > +
-> >  AOSONG AGS02MA TVOC SENSOR DRIVER
-> >  M:	Anshul Dalal <anshulusr@gmail.com>
-> >  L:	linux-iio@vger.kernel.org
-> > diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-> > index b22afa1f6d59..2bbf49135997 100644
-> > --- a/drivers/iio/chemical/Kconfig
-> > +++ b/drivers/iio/chemical/Kconfig
-> > @@ -5,6 +5,16 @@
-> >  
-> >  menu "Chemical Sensors"
-> >  
-> > +config ACD10
-> > +	tristate "Aosong ACD10 CO2 gas sensor"
-> > +	depends on SERIAL_DEV_BUS
-> > +	help
-> > +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-> > +	  sensor driver.
-> > +
-> > +	  To compile this ACD10 driver as a loadable kernel module,
-> > +	  choose M here: the module will be called acd10
-> > +
-> >  config AOSONG_AGS02MA
-> >  	tristate "Aosong AGS02MA TVOC sensor driver"
-> >  	depends on I2C
-> > diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-> > index 2287a00a6b75..2187f596728c 100644
-> > --- a/drivers/iio/chemical/Makefile
-> > +++ b/drivers/iio/chemical/Makefile
-> > @@ -3,7 +3,10 @@
-> >  # Makefile for IIO chemical sensors
-> >  #
-> >  
-> > +CONTEXT_ANALYSIS_acd10.o := y
-> > +
-> >  # When adding new entries keep the list in alphabetical order
-> > +obj-$(CONFIG_ACD10)	+= acd10.o
-> >  obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
-> >  obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
-> >  obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
-> > diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> > new file mode 100644
-> > index 000000000000..a77dde636ea7
-> > --- /dev/null
-> > +++ b/drivers/iio/chemical/acd10.c
-> > @@ -0,0 +1,389 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * ACD10 CO2 gas sensor driver
-> > + *
-> > + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-> > + *
-> > + * Datasheet:
-> > + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-> > + *
-> > + * TODO additional features:
-> > + *	1) single-point calibration feature.
-> > + *	2) Sensor preheat wait feature.
-> > + */
-> > +
-> > +#include <linux/array_size.h>
-> > +#include <linux/bits.h>
-> > +#include <linux/cleanup.h>
-> > +#include <linux/completion.h>
-> > +#include <linux/dev_printk.h>
-> > +#include <linux/errno.h>
-> > +#include <linux/iio/iio.h>
-> > +#include <linux/iio/sysfs.h>
-> > +#include <linux/iio/types.h>
-> > +#include <linux/jiffies.h>
-> > +#include <linux/mod_devicetable.h>
-> 
-> In his review of v1
-> (https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/)
-> Jonathan wrote about <linux/mod_devicetable.h>:
-> 
-> 	Not needed any more unless something is wrong in the serdev
-> 	header. These are now assumed to always come from the bus header.
-> 
-> With "These" refering to *_device_id 
-> I confirm that <linux/serdev.h> indeed provides of_device_id (which is
-> the only one used in your driver). As I'm working on removing that
-> header, please drop it.
+> Also, the MAINTAINERS entry for this file should be introduced with this commit, 
+> not the driver commit, as per convention.
 
-Understood. Thanks for clarification. Removed it.
-Compiles clean on latest master.
+In that case, I will split MAINTAINERS update in 2 commits in v3.
 
-With this -> 
-https://lore.kernel.org/all/199ba71b4ac73f4b4d9f5d2be635c96eec73c70e.1782808461.git.u.kleine-koenig@baylibre.com/
-
-device.h and effectively serdev.h gets *_device_id
-
-> 
-> > +static const struct of_device_id acd10_of_match_table[] = {
-> > +	{ .compatible = "aosong,acd10", },
-> > +	{ }
-> > +};
-> > +MODULE_DEVICE_TABLE(of, acd10_of_match_table);
-> 
-> Please also drop the , just before the closing }.
-
-ACK.
+Thanks for the review !
 
 Regards,
 Akhilesh
 
+> > 
+> Best regards,
+> Sirat
 > 
-> Best regards
-> Uwe
-
-
