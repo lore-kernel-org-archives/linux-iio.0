@@ -1,80 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000224;
-	b=u1DVUg2t+TuPNdgjlIRhHQumOAie5hQjlpqhyeatUhCqdIDAyWTm7zHfDdUvfeSJifzw
-	 VgvBFXXLxWgeYjATsHRxurij25awToWV2YttFnAKOiEAnrgHNtSwekEKzC0IvNmubWX9B
-	 g6JjupXcKFuIod+jSRSMqFMwObU/wgo0Zvx9QL6evkalC8ZC21v8H7amJnobJ63bxpBD8
-	 KblosRv4/uMTGRwShM+XbVGpzId+Ux1qKKixKZyQaMzOrUsEHb0vAhQY5ycTflxuSCh+U
-	 Ornk7oNbTUKkRBfC1f3UmXVoGzrn2smJMluTiXiSM4jIK8diUH34Min0f+Tp8c0ok/Q==
+	t=1797000258;
+	b=0SS2TIOHMzxxf8wALeZbUqCPpHS1QGVeFffxbsub2SkCr0s/p8PBaqK2H+j9Iy56VOZT
+	 I+sbLjLScW6mWTmRVxcq/m/+9+Yq79HqaOA16+JXJ/itvBvhIraddPtxfFbiecgFEL0X5
+	 9jdmcDXFJ/xmf2WSTC9PCfKBMwCd1KudeYDV/MpcdmAuS3UvewJBIeLy+BjQBU9wTSPN+
+	 iGarNsOaDmnuj+6jSWaw6dmR7cENohexnef+04VLilM7IfbdvIrOmxv2ANRHKH2RHK93v
+	 biuNZWvAwvFGRUuUvX2M4ZpEvjtcrmHYT9eyYdGPu/momA2DPgcYxdymVJ/Vgaw/CHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000224;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:MIME-Version:X-Mailer:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J4ctQOO82Vea8qABbhIc17J6Qgy2pEx6hHmsSrK/Roo=;
-	b=YQQB44iextFrl8PQA+i8Wvkl2FmbwleIcUtUP9a+h+xJ84P+/ZffUxMUPD+4m/obLL3Z
-	 wVHQsKG3SK5IJPry1br5M7EYZ175Iawi4Cm98QdfAgTDrULpUVrSddOUZHhfMsVwNKO9F
-	 GQbx6ZAVnKC8fJPfd9j0Jfr0gsjaYWVZQdnLzIBGZ2p2H2p9AB5J19n+fxIBquq81azwG
-	 MvOXbbXVA8uq1vgrni+edpeilk8TdQZ0GpRVoRPdknkKiawV7fhTPf7VRJY5IRNCQMIZc
-	 UTvaXQZ+lnfhs/g+awQ+aiguujFxJCJVx/7OgsVNwSOzbhZblJ/UJa6z9oU4U+uuytQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000258;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=bFsdTlthpexx/Cm9KvJA/B5sIe7tb21/d1GLUI0yzwg=;
+	b=boYDsZkdoYP5GLoOG4BMye/DYlubTak1mCoLcjCj79fCZ9sQee+e+4iq+zROALgoPihX
+	 cZcuAyCe8WyebmwRP+ojJPAuOh9/G495bXF65b9C7bBYx/KGRtXWy6NSPVGqY++Q+YUnf
+	 3CVuM47AewWHqf5EscCSOuwik/uh+uEXREc2pw6dIr2v9nSVoZStZZjD1FCIBFeKhOcU/
+	 eR2QP9WD1Fja1jyRGg05xzD0JEz/swaNTyQ38eJmtT2744RdHiWbva2VV/Vl1BkpMEtVi
+	 9KUacYQRkiMClTP1Wp9auGA5Jg63xYR1wRHysNQYMJu1l+8cUD66rPjQJ9P7r3GqDHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jZm+UGqC;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=giVckjEJ;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE8C606A31D;
-	Fri, 11 Dec 2026 14:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE8C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEE7606A336;
+	Fri, 11 Dec 2026 14:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEE7606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jZm+UGqC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797000205; bh=J4ctQOO82Vea8qABbhIc17J6Qgy2pEx6hHmsSrK/Roo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jZm+UGqCvx8BJDAyTKay29epru2ZsLNBuwfN/KZkDVO0FTtMeljC1MuVzoviXPxjT
-	 ume87wymK3sx4L8tWWAYwVfUbjKlKTgVEWgJnXPAFH3D+j2ML4GKDs2tPEMLrZhMJA
-	 Yi9ib5BJKPe/uwbekBLz/5sRrbzQKPsHn51kZ2iE=
-Received: from archlinux.localdomain ([115.205.249.148])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id AD62E88F; Fri, 11 Dec 2026 22:43:22 +0800
-X-QQ-mid: xmsmtpt1797000202td9g40qoq
-Message-ID: <tencent_D344E036C731354F4FD0FBB8B08E7F0BC907@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5NYuhHuuyPL+tVoMjsNrX6AVZexf5btd7/sUDR/a0uIpn3XGZaw
-	 W2XD95WDu+fxUq96mrPbyaSDElvJ1+f3iS8caipCy0S/ivmFiTdlfS8KneKgXEShdovhO4DdtVYt
-	 KqIwweySMx4BKaKybiewfQjiMcbQmL7iS0cHr0FCRfpfGPaIb8Pi+4SmXN5BNMIpzfrWZheU977Q
-	 Y1U081PHJ0Khe9PhJo36Dzoaps/RttsBdIJD0Kx6XdF3GV7zNI5elocm7CV+6X/NcDWkrMr+tG/a
-	 GOL+uAl+8SvaNk5S+Df6BmRrjlXRz8QSb5bnB5kPMEEX9a9lrptlcyNUoH7hQyQft1rlRbdSAi5o
-	 zK3qDPAWVwkHA4bVuxltJUX8HVW1XokPwRu29/6qmfycGcVCLSvPUwdJz5ZQetg9IIrWC0UIoRFY
-	 529rLT4g3xdMbVO+tqL9jrL7/5HtpLBFRIZh4VSSURFrP/zsyD3niRRtS+XaQI0tS/LLEYnWmFLm
-	 4B75e5hRtoj+FaHcBqyMGgXK0811wC5/vOTX6YdQGVb7vE0HUyCJH/cNHZj/cPGKc1UibTDtyseS
-	 4F6PxRg3l4TniIIECgyWPH883nwsfrLIq2Ex+OkZxUJT6bkNPJ8p7u/78kruPrOHYdZd9/FXggZ4
-	 oyyCAL0Ab4w7XPvTxHwDoL8b0rVwekp+gWtsPXU5mF23YvMH44hifCMAB8/Q+H0veZulKm1zkuNT
-	 U19U2TXNwnAUFINaYZXS/mT0julajXYTF4Ko7+KdV/5Qhd92TWH98T7WxxwdBOpr6OqKTI19sW/X
-	 Zbco+GnQnzVzjfrnLRV2lRF+EWxvOJAqaXKvKZor7+klw7fPeOEN9mV7AAgXZ3t+WRVM1FfLlvKM
-	 zsolNjDKV8xtdLWP60A1dgCJbw0M/Swmpyzz0VfdA/utDO8MF1+JMumlXoWxtOlxjcgx088tnQ3M
-	 HT/rdDLayUlqDppkt7/pltVWiX9JZDU4LrnZlnzyLdX7jlNIYYtttaIFtEiqn2nBJBEK0bFwfUx0
-	 q6RIblVv3pnfOk13wfg88FfCFTjGks8Ry00TsReMSjam+2GXWjompzwJYFgpHjtW3toTpliA==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Miao Tianzhong <3514767322@qq.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>,
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Aurelien Jarno <aurelien@aurel32.net>,
- linux-kernel@vger.kernel.org, Miao Tianzhong <3514767322@qq.com>
-Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
-Date: Fri, 11 Dec 2026 22:44:12 +0800
-X-OQ-MSGID: <179700025274.485.18241968082532312137@qq.com>
-In-Reply-To: <67692b1f-2dbb-48ba-af2c-78890abf157b@roeck-us.net>
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
- <20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
- <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
- <DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc>
- <67692b1f-2dbb-48ba-af2c-78890abf157b@roeck-us.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=giVckjEJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797000259; x=1828536259;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bFsdTlthpexx/Cm9KvJA/B5sIe7tb21/d1GLUI0yzwg=;
+  b=giVckjEJYaDuHpu89AgAGWeDSYoQHFthlaEapqJ7HvA6r/rE11iulv9q
+   CK62lqFMCzQ1rOoj6RE5IabJSIhcJormvZeFlcUovvDP0tlsaCpbe+IFV
+   iXqQgxDsO6Zx/e4+DU0RApHmohK88YEegrxVQF689fM3i/2wyjU6rnb4W
+   Jou8I56fhL+LC+VotI1uKJSukE3FH5r6tq/5mPgSFEyrErIpXqvYh6i3C
+   dQIUfUd2AXPiZkB8qkKY4u/lRU1gsbuBohWwt1I49JiI4O6wEonwgMovP
+   +bb6rNS1xAI9EjdIcm1uy7Inn6bPw5OcUJjXW499y2TZWGT6ENj+UiMGU
+   w==;
+X-CSE-ConnectionGUID: ggZFci2pTG+kbk8C0P13/A==
+X-CSE-MsgGUID: h/rhhKVGRICa52SQSCjidA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6036860"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6036860"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:44:18 -0800
+X-CSE-ConnectionGUID: f5Hp3tx2QDiS0O3CgXfehw==
+X-CSE-MsgGUID: t1ZLPqcFSGiXw+AcJroILw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15999557"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:43:10 -0800
+Date: Fri, 11 Dec 2026 16:43:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Stefan Popa <stefan.popa@analog.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, ciprian.hegbeli@analog.com,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] iio: adc: max40080: sign-extend the voltage reading
+Message-ID: <axwL-ydS_vTINKMS@ashevche-desk.local>
+References: <20261211111403.442252-1-stefan.popa@analog.com>
+ <20261211111403.442252-2-stefan.popa@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,34 +80,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: send_mail.py
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211111403.442252-2-stefan.popa@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Guenter,
+On Fri, Dec 11, 2026 at 01:14:02PM +0200, Stefan Popa wrote:
+> The voltage in the current/voltage word is two's complement with its
+> sign in bit 28, like the current. The driver only takes the 12
+> magnitude bits, so a slightly negative reading, which the offset and
+> the noise give when the monitored rail is at 0 V, is reported as a code
+> near 4095, about 37.5 V.
+> 
+> With the rail off, 60 consecutive readings gave the codes 0 to 4 and
+> 4091 to 4095 and nothing in between. With this change the same input
+> reads -6 to 6.
+> 
+> Take the sign bit into account.
 
-On Fri, Dec 11, 2026 at 06:26:37AM -0800, Guenter Roeck wrote:
-> The common approach here is to refer to the old driver in the
-> header of the new driver, using something like
->
-> * Based on drivers/hwmon/pcf8591.c:
-> * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
->
-> That retains the copyright without claiming authorship.
+...
 
-Thanks, that is already what the driver does, so I will keep that
-reference in the header and drop the MODULE_AUTHOR() entry for Aurelien.
-I did not work with him on these patches, so no Co-developed-by or
-Signed-off-by is applicable.
+>  /* Current is a 13-bit two's-complement value (magnitude + sign bit). */
+>  #define  MAX40080_IV_I_MSK		GENMASK(12, 0)
+>  #define  MAX40080_IV_I_SIGN_BIT		12
+> -#define  MAX40080_IV_V_MAG_MSK		GENMASK(27, 16)
+> +/* So is the voltage: a 12-bit magnitude and its sign bit. */
+> +#define  MAX40080_IV_V_MSK		GENMASK(28, 16)
+> +#define  MAX40080_IV_V_SIGN_BIT		12
+>  #define  MAX40080_IV_VALID_MSK		BIT(31)
 
-For the Kconfig conflict, I will add a patch which makes
-SENSORS_PCF8591 depend on !PCF8591_ADC, and note the deprecation in the
-hwmon Kconfig help and in Documentation/hwmon/pcf8591.rst, as you
-suggested.
+With the same value for sign bit position the two comments are different.
+Can you make the wording consistent?
 
-I will send a v2 with these changes and the other review comments
-addressed.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Thanks,
-Miao Tianzhong
 
