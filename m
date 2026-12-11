@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003078;
-	b=e48mFS7v8592NRPRG9hP44YsMtGKcCnKQUy1t9fDCnL4dTNPjO6L1rEvXnVIpbnGt7d1
-	 AVnjjUS25Jtono7N/tIunZltw+sGxnwCqwQD3EZA/B1u0wPeNNR3ivtitOPapUpLYBH3h
-	 Dgk9ar37W7jlxIejBRpG9dU7NBUckWhKYCbpeKPbSxF5ZbVt48NkOlo47EU+7ES3IC3zO
-	 rB/XmDUZZqiCquQMozDnhy3EMNBcUi0t5kg787FIzhoFWpsCI1lTA0MH9kdssej/ubK5k
-	 cTSFjIesQYpfHnxs0V9P1D+pqaV4n0ROzcix9q/2XRXr2NSYqdc8sxDghfeapcxSnkA==
+	t=1797003091;
+	b=geRA4xmT+1sk9yNrG30r/CUaDV3udq46cdTMashUBVQmNHpH1tmRtNfCvSlFoS1vo5IX
+	 O9Ne63Rm1Y55UncozQrfCM5q+i8oxdQ5YrhpEzFKIWxiGfAbI+NdkhUXXGpUPHDmpPlYQ
+	 kYKnnqNJUGqlATgpiq1sw+OZocSUpVts802OLXgoPFjzXwdsB1Dc/P5Fc5eRQVX0Hzuoz
+	 L1gHfp9+5IhR5dCRnIrB1vKqLt85i4sre2+9SLh8r5jGUy4T3nP9YqSeve9wOOQ1Y7Yda
+	 80QAWyH46YJQ7xDhrseU7UOik5zBwZmdZf9alWRtaNddiO4qcnxChYPqi1p2hi2I1hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003091;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pBN2IvqYZTrasVh+IYm+7DeIfLtzdGlxmQNRdelTHEU=;
-	b=5PwmhxfvRKxmTpYt9YezUoW11IjL1EjDlr/FsMbtjLvJUG0G6+86xAHlBzRcg5CohBLD
-	 l2Ii9p70iTppLMvqSPZo57ksSTnx3V9zgwwS+V3jiVec/GvtgG8ebz9WScCtbG2b1vQqf
-	 MMzQGwD2uDcgHXXqyBqDgfByoEmzHuckFWjGONwGLWTw22fKWMgzkpVCm19llBTScFryh
-	 6Cv6RC+jfGQDXVDN/TXr7ShALwDuq9KJBKfOei9l64ExiTeX/N2BGWqIIKOsa1igTseTR
-	 A5A5t+GARhHtxexnXwFvhFnhi9NCLBQdv0+S+9zSKqOWIVh7v2LmZbbpZFwO8qbCTzA==
+	bh=uszziP9tREbFnhQfqjkXkyLWPpwHjjQM2YRFJaxXOMI=;
+	b=woBhJz3jZef0riaZr7wnwtIeQY2wydZ9VJ0Y3ll5ONCypYxTN1mg9HyEdsjYmPde1fJ7
+	 NdRYbs4UNiV1wRHfoFm5BWz/c8FkYoDx/Kj1Kqt3qq6lzH8u/g9i5KpiK47Ph9wid7c/p
+	 btBBWo+jnxKBhwPH6KlGxjEiV5OxL/TdDAJDM2iZil8KvWs3KTpivkHuK2+O8LwvmuhXv
+	 WZ9m+eeBp2f2km5NGhY1ozKw6JkXzhKfOGbB2wIVV6kEPq7pFIxsJ0+oxHQn7/nAWL0oZ
+	 1QuBoc3+cbU8YoTwAC0CzAyjYRBp3W8gb1meHnYCTI8RWiFahE7rYpb6LA4s/wcu2rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOVrXHq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqQ9FmQ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ACF606A69A;
-	Fri, 11 Dec 2026 15:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3498D606A32F;
+	Fri, 11 Dec 2026 15:31:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOVrXHq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F061F0156F;
-	Fri, 11 Dec 2026 15:31:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqQ9FmQ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C691B1F01D6F;
+	Fri, 11 Dec 2026 15:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003078;
-	bh=pBN2IvqYZTrasVh+IYm+7DeIfLtzdGlxmQNRdelTHEU=;
+	s=k20260515; t=1797003090;
+	bh=uszziP9tREbFnhQfqjkXkyLWPpwHjjQM2YRFJaxXOMI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cOVrXHq0VB+jFWzuPtTMXJFS6qfmO2mcP1Ac17R9iuXBbNJB3DyVsUdsJt7yCFdY8
-	 7Hpu4wTQKwHH39URE96NrlL6RxcBg3mlkl9Zz0oGZ5T1XinGHRpONRRzmzO0eidHrT
-	 ovmnmc0sojmTDWIpcZLs2le6Er91sYwTX/IzTALMCcc9192r5CGDz9NcIHgFXd/y6t
-	 jxPE8d5Dhfx48FHfhMbPKYd2JE+KgstsSGUHRQKHqbSaTZW7kZahJ2xpCR3ddrvwe1
-	 muA/GUb1BMFudQMbRE0QFItNx6abRpS5n2300ZL/D9PxgaJQpomD2tEWN7V8qYPJLQ
-	 ESJ1llXTwG7eg==
+	b=kqQ9FmQ4WG63drQ3WMRXdjMcHym5+u9Xf2WHIPbPIDUu5McMsv/dKPH9j2wD41qbM
+	 KiLmwZ1yc10GMVc7TjyqASsV8P3U4s/AVdpsDx7Z7v9FzZgTY5cwMGMRPVZK25yyUn
+	 uohZ1zY7QAiYARuPsWbVd4aXzxSdcDeNg43X4u3nqWX9u6nAOMdW5M9lUkl6wy/D+O
+	 TP3KLB+VvowgI/+3tQSkxhAAOu7/YJ+jjaHCCCzhLKkv1KBSeZYc9F0Iaz6bNhdpt5
+	 loOarOLA7MLyUao0ljjoJ48k/TLo9M1m+ehCoFO8er3H+RG7E3CniS3K6vRjaQ/KBB
+	 MWpFicjDB39xg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	Carlos Song <carlos.song@nxp.com>,
 	linux-iio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 05/12] iio: accel: kxcjk-1013: Request IRQ after trigger setup and free before teardown
-Date: Fri, 11 Dec 2026 15:29:19 +0000
-Message-ID: <20261211153035.4095032-6-lee@kernel.org>
+Subject: [PATCH 06/12] iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+Date: Fri, 11 Dec 2026 15:29:20 +0000
+Message-ID: <20261211153035.4095032-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
@@ -66,89 +68,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-kxcjk1013_probe() requests the threaded IRQ before allocating and
-registering data->dready_trig and data->motion_trig, and
-kxcjk1013_remove() unregisters both triggers before devres frees the
-IRQ.  An interrupt arriving during probe or removal can invoke
-kxcjk1013_data_rdy_trig_poll() with NULL or unregistered triggers.
+mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
+buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
+violates DMA mapping requirements for I3C controllers that use DMA.
 
-Move devm_request_threaded_irq() after both iio_trigger_register()
-calls and call devm_free_irq() before unregistering the triggers on
-both probe unwind and removal.
+Move all three transfer buffers into struct mmc5633_data aligned to
+IIO_DMA_MINALIGN, and read the measurement result out of data->buf
+while still holding data->mutex.
 
-Fixes: b4b491c0832e ("iio: accel: kxcjk-1013: Support thresholds")
-Closes: https://sashiko.dev/#/bug/linux-87db300a-618a-4162-8977-4f5113b7a342
+Fixes: 6e5f6bf2e3f0 ("iio: magnetometer: Add mmc5633 sensor")
+Closes: https://sashiko.dev/#/bug/linux-c8f21f05-b7b1-45d3-a70e-7b667715e085
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/iio/accel/kxcjk-1013.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ drivers/iio/magnetometer/mmc5633.c | 37 +++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/iio/accel/kxcjk-1013.c b/drivers/iio/accel/kxcjk-1013.c
-index 0f49f5a2bd78..e6eeabc7f99b 100644
---- a/drivers/iio/accel/kxcjk-1013.c
-+++ b/drivers/iio/accel/kxcjk-1013.c
-@@ -1455,15 +1455,6 @@ static int kxcjk1013_probe(struct i2c_client *client)
- 	indio_dev->info = &kxcjk1013_iio_info;
+diff --git a/drivers/iio/magnetometer/mmc5633.c b/drivers/iio/magnetometer/mmc5633.c
+index 26c99db1a13a..be980cb90bc2 100644
+--- a/drivers/iio/magnetometer/mmc5633.c
++++ b/drivers/iio/magnetometer/mmc5633.c
+@@ -91,11 +91,17 @@ enum mmc5633_axis {
+ 	MMC5633_TEMPERATURE,
+ };
  
- 	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500) {
--		ret = devm_request_threaded_irq(&client->dev, client->irq,
--						kxcjk1013_data_rdy_trig_poll,
--						kxcjk1013_event_handler,
--						IRQF_TRIGGER_RISING,
--						"kxcjk1013_event",
--						indio_dev);
--		if (ret)
--			goto err_poweroff;
++/* X,Y,Z 3 channels, each channel has 3 byte and TEMP */
++#define MMC5633_ALL_SIZE (3 * 3 + 1)
++
+ struct mmc5633_data {
+ 	struct regmap *regmap;
+ 	struct i3c_device *i3cdev;
+ 	struct mutex mutex; /* protect to finish one whole measurement */
+ 	struct iio_mount_matrix orientation;
++	u8 data_cmd[2] __aligned(IIO_DMA_MINALIGN);
++	u8 status[2] __aligned(IIO_DMA_MINALIGN);
++	u8 buf[MMC5633_ALL_SIZE] __aligned(IIO_DMA_MINALIGN);
+ };
+ 
+ static int mmc5633_samp_freq[][2] = {
+@@ -221,7 +227,6 @@ static bool mmc5633_is_support_hdr(struct mmc5633_data *data)
+ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void *buf, size_t sz)
+ {
+ 	struct device *dev = regmap_get_device(data->regmap);
+-	u8 data_cmd[2], status[2];
+ 	unsigned int val, ready;
+ 	int ret;
+ 
+@@ -230,14 +235,14 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 			{
+ 				.cmd = 0x3b,
+ 				.len = 2,
+-				.data.out = data_cmd,
++				.data.out = data->data_cmd,
+ 			}
+ 		};
+ 		struct i3c_xfer xfers_rd_sta_cmd[] = {
+ 			{
+ 				.cmd = 0x23 | BIT(7), /* RDSTA CMD */
+ 				.len = 2,
+-				.data.in = status,
++				.data.in = data->status,
+ 			},
+ 		};
+ 		struct i3c_xfer xfers_rd_data_cmd[] = {
+@@ -248,9 +253,10 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 			},
+ 		};
+ 
+-		data_cmd[0] = 0;
+-		data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
+-			      MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
++		data->data_cmd[0] = 0;
++		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
++				    MMC5633_HDR_CTRL0_MEAS_T :
++				    MMC5633_HDR_CTRL0_MEAS_M;
+ 
+ 		ret = i3c_device_do_xfers(data->i3cdev, xfers_wr_cmd,
+ 					  ARRAY_SIZE(xfers_wr_cmd), I3C_HDR_DDR);
+@@ -260,7 +266,7 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 		ready = (address == MMC5633_TEMPERATURE) ?
+ 			MMC5633_STATUS1_MEAS_T_DONE_BIT : MMC5633_STATUS1_MEAS_M_DONE_BIT;
+ 		ret = read_poll_timeout(i3c_device_do_xfers, val,
+-					val || (status[0] & ready),
++					val || (data->status[0] & ready),
+ 					10 * USEC_PER_MSEC,
+ 					100 * 10 * USEC_PER_MSEC, 0,
+ 					data->i3cdev, xfers_rd_sta_cmd,
+@@ -293,9 +299,6 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 	return regmap_bulk_read(data->regmap, MMC5633_REG_XOUT0, buf, sz);
+ }
+ 
+-/* X,Y,Z 3 channels, each channel has 3 byte and TEMP */
+-#define MMC5633_ALL_SIZE (3 * 3 + 1)
 -
- 		data->dready_trig = devm_iio_trigger_alloc(&client->dev,
- 							   "%s-dev%d",
- 							   indio_dev->name,
-@@ -1497,6 +1488,15 @@ static int kxcjk1013_probe(struct i2c_client *client)
- 			data->motion_trig = NULL;
- 			goto err_trigger_unregister;
- 		}
-+
-+		ret = devm_request_threaded_irq(&client->dev, client->irq,
-+						kxcjk1013_data_rdy_trig_poll,
-+						kxcjk1013_event_handler,
-+						IRQF_TRIGGER_RISING,
-+						"kxcjk1013_event",
-+						indio_dev);
-+		if (ret)
-+			goto err_trigger_unregister;
- 	}
+ static int mmc5633_get_raw(struct mmc5633_data *data, int index, unsigned char *buf, int *val)
+ {
+ 	if (index == MMC5633_TEMPERATURE) {
+@@ -316,21 +319,23 @@ static int mmc5633_read_raw(struct iio_dev *indio_dev,
+ 			    int *val2, long mask)
+ {
+ 	struct mmc5633_data *data = iio_priv(indio_dev);
+-	char buf[MMC5633_ALL_SIZE];
+ 	unsigned int reg, i;
+ 	int ret;
  
- 	ret = iio_triggered_buffer_setup(indio_dev,
-@@ -1505,7 +1505,7 @@ static int kxcjk1013_probe(struct i2c_client *client)
- 					 &kxcjk1013_buffer_setup_ops);
- 	if (ret < 0) {
- 		dev_err(&client->dev, "iio triggered buffer setup failed\n");
--		goto err_trigger_unregister;
-+		goto err_irq_free;
- 	}
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW:
+ 		scoped_guard(mutex, &data->mutex) {
+-			ret = mmc5633_read_measurement(data, chan->address, buf, MMC5633_ALL_SIZE);
++			ret = mmc5633_read_measurement(data, chan->address,
++						       data->buf,
++						       sizeof(data->buf));
+ 			if (ret < 0)
+ 				return ret;
+-		}
  
- 	ret = pm_runtime_set_active(&client->dev);
-@@ -1529,6 +1529,9 @@ static int kxcjk1013_probe(struct i2c_client *client)
- 	pm_runtime_disable(&client->dev);
- err_buffer_cleanup:
- 	iio_triggered_buffer_cleanup(indio_dev);
-+err_irq_free:
-+	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500)
-+		devm_free_irq(&client->dev, client->irq, indio_dev);
- err_trigger_unregister:
- 	if (data->dready_trig)
- 		iio_trigger_unregister(data->dready_trig);
-@@ -1550,6 +1553,9 @@ static void kxcjk1013_remove(struct i2c_client *client)
- 	pm_runtime_disable(&client->dev);
- 	pm_runtime_set_suspended(&client->dev);
- 
-+	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500)
-+		devm_free_irq(&client->dev, client->irq, indio_dev);
-+
- 	iio_triggered_buffer_cleanup(indio_dev);
- 	if (data->dready_trig) {
- 		iio_trigger_unregister(data->dready_trig);
+-		ret = mmc5633_get_raw(data, chan->address, buf, val);
+-		if (ret < 0)
+-			return ret;
++			ret = mmc5633_get_raw(data, chan->address, data->buf,
++					      val);
++			if (ret < 0)
++				return ret;
++		}
+ 		return IIO_VAL_INT;
+ 	case IIO_CHAN_INFO_SCALE:
+ 		if (chan->type == IIO_MAGN) {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
