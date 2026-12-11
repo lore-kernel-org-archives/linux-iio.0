@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969263;
-	b=h2LCH3rvMupyrZjCxcYUfy8E40ygGnQhM8ADXJtf2mdQNfJ7lHKhIjo5bsHz4RVRSXz+
-	 v/C4rvEuCyWatbvNoi8VU+a+U7xGDxx+xrvQvV9Lc3Et5O+HKut9dKqOANMGftl/GzhjP
-	 JRmHXZKdGBUQKL9JOTB9f65TZn5oe7J/V+/TrXMaFJqCaLgBSTLlcgd6VYj4hlQY9jOrI
-	 1+wRPXhfxcIA78S/WsEq7BVNugXKQnb9Vg1sB7oqP0TDHGPm2o6ni5JfNT5lWSxHMv8Oa
-	 RbcgI4Ic1OBSeU5oYbfdtvBmUBfSDTgBARm3g0HzIk7BzakvbRF/s1KNAuQCaGfl+ZQ==
+	t=1796969268;
+	b=oKKKrOm3qU+3LRUafS7+BggJMYIDOKmswI3SPkMjhd88C1UbwfJSZYFxyek8B3FCpibP
+	 QJ/78Jx0loFsB2SjZUb7TmskR5vWP6CcbrB1Eowrk7jpdbdHQOGR24R3hwbmiu4cYABfg
+	 eimCFuCerBx+DaxzaA5QKHPlpG30rmItLbIesTw4RUu22XFWe5aAYKmwy6rVgNjF5Y/LA
+	 gw09IMoId2/oPGJ5/yj8s26+Qad1uw4aqNgQkY+6nC9ozsMJErcUyrHxwq7tIagveIOhB
+	 bfb05qbpJ4CsgIDhPRZJCtF/uWUYQlfplUSbTU1jvOZMlF8PnQbGWfyheoyn1CYEn3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ShbzkIQa6iD3Yh19E6sZ/yyHbNgJ2H3YfWH0hJZQ8kw=;
-	b=o08ocTUoPd8Vn9MKD2rcKQJ1Ck2dFiZAaZfvfbpJsix9YVKyw/Z4hZy/lfFKAuman6Z4
-	 G5E3zD4OdF5oAegW8RdqIiDfEGs0qndNj7//CNaE9+i3TEBiAW0Hc9IBk0t9nPplYpBxn
-	 nQ7ZB+VRBizD+pfF6UhUdBx/37hkTT2ko/5My17RO3agGXxEm1xQzLVEhOvD8G/yHzMmG
-	 2oG78+Gnp9PfoXAtW3i+VxyF9lrUONhTzurhdgVaYAa7J/bip5AViadQvH+yF0565IntH
-	 P7YbuYNGXrgHPTso36Fpwrl/c5VJzKns4LKPH9XJglW5WlQldrQB+Y7vJosgfEx0mPg==
+	bh=CtPurh9nP5v6J/PdC9q4yr2Kpc3EGfiQcCFQ/T/qOS0=;
+	b=147cLFMB4zCs+WsgXtI+sTcY/Wi0+at17jiYtKLS0oAheRv1vMIA6/PUKa4pAQRFx5kX
+	 EkODpsUnOE9xZjbin0ik87fV758oo4sSDJVf2lDWLvcWDH2f9msJGl3yOhHiS71vJgj9Y
+	 6/uNwmixSi9L2Z7FrJscfcY5FFrowi9cQZ6bJeqXS+nKwWRZDQK8zBMJ8SkHP+qurqn6n
+	 fJZKDrQJ6WiuKwD5FUitMvY7CSsevIjsFv9jmeRPaVKXYyZrea2BFiX+e5is/mWhqcOST
+	 R3RmMS6uysXJBDk2Qs8mvvRbZ2b0vBC4JhFaqFV8rtww0stTVgHFsEXXUhZ4ajIr6aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0snasBqN;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EMgDoybe;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297AE606A68F
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 06:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 297AE606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8287B606A33C
+	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 06:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8287B606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0snasBqN
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03eeda984so2847365ad.2
-        for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 22:07:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EMgDoybe
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f06ff94acfso1899675ad.0
+        for <linux-iio@vger.kernel.org>; Thu, 10 Dec 2026 22:07:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796969262; x=1797574062; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796969268; x=1797574068; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ShbzkIQa6iD3Yh19E6sZ/yyHbNgJ2H3YfWH0hJZQ8kw=;
-        b=0snasBqN2nA6Y/Q/6b001tFsqA7sEJHP5DfQ2iI1WLU0fvro1uOes+jzWjCZKjq5Xd
-         Htxewnd/FPFuhyByPZpxJ8vDw7QpKRCtdNJmnkRlpsDV4mD5Z6s/EegW8hp0i7Bx0whG
-         a1CFNfkC92Zpu2odVdXoNJJjju3uY9vYQ1jf7kqdjOBdxYTLg5KhxNefdHdDoHEytgtM
-         0SPHY3EHHIlLlu6HeMoeMmw1lJmE27Z1QtRfK5ZrZM4OqqflmS9o471U+1fu9yTUNScY
-         SamvPba0uXQE6U2i8wFK/6vd49gZFx8wLY3TYtP2R/U2BVZtvts1s8AtejKqflJo/2nn
-         feCg==
+        bh=CtPurh9nP5v6J/PdC9q4yr2Kpc3EGfiQcCFQ/T/qOS0=;
+        b=EMgDoybehySc4Uvz43CbMPMNyYq+vrrNenhDcEwRSC6Ptsa0gvC//d9Ky8IaNizO4m
+         j0XgWRXU81pd15l7gHsfe4uG0s62N+j645+9pQoXJH8gM8cBW/5RkDY29kIRWI8El6D2
+         QDIN7uWkXqAA7bM2unl8QDP3+X00yiehBO/bTGyu1m/bYaTg7dJL+9+B9uZLcwbems7S
+         At9uOb8fg7g0CNRddrPuEnBa+tqvB2iG2kGXUGQOA9m5yk/xqz63ALnwGb4TXUl4kmoc
+         V6YSkjwu+nSWLR6lfy9FtLxcnmx6pwx0JDBNfqQEnZTk3VoHUWLjKr+jbahJT3jkmUfz
+         hvyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796969262; x=1797574062;
+        d=1e100.net; s=20260707; t=1796969268; x=1797574068;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ShbzkIQa6iD3Yh19E6sZ/yyHbNgJ2H3YfWH0hJZQ8kw=;
-        b=UsKb6XwnP1vZoek1XAZ/A/W53b1I2hxTt8LQllzbGjpIznT4XBd3eqxXPB2wXZyMpi
-         bLyhXqeVmevpf+ux2JRwkiNKEPUxYSmZIBGbLBKZkcz6KKj7RFwc63U9MGxC8SGNAitf
-         4DbPtNQp+IfsG5s0PppCgo367QOspTbBrgot88nFMIDyD5n1yk5q4K8vt3kYxloKEn7n
-         M5/RAUFEqQxcTxlThpYYBHmoN0KwqB0rubWZEfhwxz0nwMyH3BHkdbkiNK6uobcEYZXW
-         yVwXR8CuhBRaTEGZU4qRHdEJDCK4+fkYfLVe+vGpmI99w3UpkU+hg+rFevUN7O6nDH/c
-         EHyg==
-X-Forwarded-Encrypted: i=1; AL+hErGAckY+MG+Fw578PGSxmcVXsqHsYoInU15J2RZvJU4kloKWm1W6ZSxRa4Uphwz7a444qYCdM8g7lck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0Rku6Fa8Q/rfJ8Odft3ZR5d5eDlmX5Vjzr+1RpF1+ycgeDUWa
-	UkOh48Chwb0ox/7xcZ/y9H3gFRIBKdmrFUyo8/To3BTibHeiUCAKu98Z
-X-Gm-Gg: AZFdTZePXcrDX8A0ZGIwjaiUC9c8FVCY4GtoPHZPfcUlOu+xuLx3wCECak3SpSt6hFM
-	3qvvBy/a3QPlw9Ndym+54ca/xBvU4Yd9vFz5DPropy7u9uubFny4M+a1BK5Q05nwF5CKqundGn2
-	Eo79NTxDknt0XsnB2oSwTOaTrru7XQNwZiBpplrQSF/CvTdn1Cdsc+lVGsud/IY/p/wFjSbPzT8
-	3UowS4Uzj5FapFcsRqQTQCbo03pnxVozFyI/L/T/tIEqPS6VgY8cnp3BOkdRbZeKZP1SFyg4gHR
-	0Zp0lz2reonttLT+qr6bCaQS1H36tuvAhcwojZlsLSP6VKvVDumadJl++TJ8riHtp5KfvvaMzs7
-	oRq292VH4FxpyA63BtmpKOIb7Tf7VRSgC74ngo5uv8Ngo7mYwstEsTAwfEq2tpwktNJxw5xlZCT
-	Mvl1g7hfkcZz4G2CagFcZpr7dDWg8Qw1EleUG0ADhEHFWQ9H1JhLtLhr1xIpUCcugZeeHh25r1s
-	9HkUmNMmPAS5PtMOVjR5O1Z9YHAhtFNjC/VZcz43lyycgN2wxzI91DgURoOTSN1FitHOeUdv5h7
-	QpUgvZD6O+BQMU6Yblw7nZkumVzMSNPQ7sSEaSU4VUTWO4kAGuvl8xIVv8qqHvWy88lt1fvrEOE
-	wPQ==
-X-Received: by 2002:a17:903:2c9:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f47bc41e63mr17227325ad.38.1796969262490;
-        Thu, 10 Dec 2026 22:07:42 -0800 (PST)
+        bh=CtPurh9nP5v6J/PdC9q4yr2Kpc3EGfiQcCFQ/T/qOS0=;
+        b=bNNPX3TjmKHpvBDk6ZuW7QLs3PzzC1TyM/hmvGt+XT6tRH7igPH85OxxOF4DnBMJAS
+         8+75dT5o/74btjyUtV29NH9WMcvSTlbBwltlx77LRd+QLRZMbXZlh3HqYLnCkKP/NXkk
+         Lq/YwTUfohQwrD+40+dFKdTla1V9WBToHrQIdBS6cQdDqvX3P8HAVekGWxxWcs2GM9yT
+         v06NPyThVy7ehfJvM2kCyDHkDSwHHWe3gUzCaLtyH1C5pvoA2ZBB8L6ixJL43/8v+VOJ
+         cIC2eUEwlQivU9CLU1lgDQKp8TtAQHhqyNNJhA5X8DxbeCSCe24Wf4gauS1Z/iav6d4j
+         p13Q==
+X-Forwarded-Encrypted: i=1; AL+hErEX5RHfB+AarTwbkH3fGD8WerYSqR+NWNJyaMeivQBATHp9clblT7lGBX7Prv7bP71IDvou4RrS/jQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4ELVxiIuOMPdJImY7rvA5mZvHYKX0++R61P5wwpxrOav4KItP
+	6RwpUq0Hg44dDp+Hq67UJNQSYaU/0shkNnKS4/WyLGdtbhnojnrt3FZc
+X-Gm-Gg: AZFdTZcBgY7HDpY1ZbYnHpZ43vds7ZOKoT/PsZRyayfwhgCMgyYcORohSfHFnbqX7gq
+	SA1jA4Lsl3n4d2PZsy0ANGfnqI2qXRt9PzbDqXnxa0wQfK2eAhNFTFxFh723aufHWA+/oqLYcjM
+	ET6FWJ5ZxHVujkwI6z6QdvCyXJMbjb8+jnkDaQO6dP1l0N9X1dI9vWraawQACGN1AawCU9GFr1T
+	Mf4PwG6beb3PYksMWWfElts0KDyhIJep5O3/zLOtROdxRTc7EVKTutd+NsXS5r6T/bdJP5bZs6I
+	5VUVTrl4pJ2B2vJ3K6igVDQjCcfVaarkAdNxCzdrvmfIRNASyXJr/O21Ej0cYSYCyoG2AOAbPz4
+	41mPrjDywXqWh1o0Wcz5ueneKqe2jBXAcxk6TZi6eq7l1yJoVbDaB8M2+rvXMZNbPJiQsA33NVi
+	P8FtO0us0mZTYhgFzNg/9gAAQVVN7ZYJPVyvRD3L99gbjuhoSv/4IVTLi6MMT7PoyLFc7P188o6
+	G9lR8KikHRub4/KVljKjH+8b5iKny00JOsVWAHWfyQhF0GDLYd9E/reScGzYpMUYaq20QuR11v7
+	AbgejLCSOUgCvas9kCmDjxnKkWmv2DvhtTmNEPybnX9QQnwr7rkM7lgGtFCu7rffaTQZrTlqiNu
+	Q5B+bpED4BQNJgLbe5QhjWbw=
+X-Received: by 2002:a17:903:3c63:b0:2ef:f61c:f72 with SMTP id d9443c01a7336-2f47bc7f622mr15109615ad.72.1796969267736;
+        Thu, 10 Dec 2026 22:07:47 -0800 (PST)
 Received: from debian.ari ([47.30.31.111])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976640sm8705945ad.18.2026.12.10.22.07.37
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976640sm8705945ad.18.2026.12.10.22.07.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:07:42 -0800 (PST)
+        Thu, 10 Dec 2026 22:07:47 -0800 (PST)
 From: Archit Anant <architanant5@gmail.com>
 To: jic23@kernel.org
 Cc: dlechner@baylibre.com,
@@ -89,9 +89,9 @@ Cc: dlechner@baylibre.com,
 	linux-kernel@vger.kernel.org,
 	joshua.crofts1@gmail.com,
 	Archit Anant <architanant5@gmail.com>
-Subject: [PATCH v7 02/11] iio: adc: ti-ads1015: Sort headers alphabetically
-Date: Fri, 11 Dec 2026 11:37:06 +0530
-Message-Id: <20261211060715.22557-3-architanant5@gmail.com>
+Subject: [PATCH v7 03/11] iio: adc: ti-ads1015: use local device pointer in probe
+Date: Fri, 11 Dec 2026 11:37:07 +0530
+Message-Id: <20261211060715.22557-4-architanant5@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261211060715.22557-1-architanant5@gmail.com>
 References: <20261211060715.22557-1-architanant5@gmail.com>
@@ -106,54 +106,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reorder include headers alphabetically to comply with the preferred
-coding style and improve maintainability.
-
-Drop the redundant linux/iio/types.h include, as its definitions
-are already provided through linux/iio/iio.h.
+Introduce a local device pointer 'dev' in ads1015_probe()
+to avoid accessing &client->dev repeatedly.
 
 Signed-off-by: Archit Anant <architanant5@gmail.com>
 ---
- drivers/iio/adc/ti-ads1015.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ drivers/iio/adc/ti-ads1015.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/iio/adc/ti-ads1015.c b/drivers/iio/adc/ti-ads1015.c
-index 7211cefc731d1..3c2f27f41093c 100644
+index 3c2f27f41093c..af3ba6b75c410 100644
 --- a/drivers/iio/adc/ti-ads1015.c
 +++ b/drivers/iio/adc/ti-ads1015.c
-@@ -11,24 +11,23 @@
-  *	* 0x4B - ADDR connected to SCL
-  */
+@@ -966,6 +966,7 @@ static void ads1015_power_down(void *p)
+ static int ads1015_probe(struct i2c_client *client)
+ {
+ 	const struct ads1015_chip_data *chip;
++	struct device *dev = &client->dev;
+ 	struct iio_dev *indio_dev;
+ 	struct ads1015_data *data;
+ 	int ret;
+@@ -975,7 +976,7 @@ static int ads1015_probe(struct i2c_client *client)
+ 	if (!chip)
+ 		return dev_err_probe(&client->dev, -EINVAL, "Unknown chip\n");
  
--#include <linux/module.h>
- #include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
- #include <linux/init.h>
- #include <linux/irq.h>
--#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/pm_runtime.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
--#include <linux/pm_runtime.h>
--#include <linux/mutex.h>
--#include <linux/delay.h>
+-	indio_dev = devm_iio_device_alloc(&client->dev, sizeof(*data));
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
+ 	if (!indio_dev)
+ 		return -ENOMEM;
  
-+#include <linux/iio/buffer.h>
-+#include <linux/iio/events.h>
- #include <linux/iio/iio.h>
--#include <linux/iio/types.h>
- #include <linux/iio/sysfs.h>
--#include <linux/iio/events.h>
--#include <linux/iio/buffer.h>
--#include <linux/iio/triggered_buffer.h>
- #include <linux/iio/trigger_consumer.h>
-+#include <linux/iio/triggered_buffer.h>
+@@ -1022,7 +1023,7 @@ static int ads1015_probe(struct i2c_client *client)
+ 		return PTR_ERR(data->regmap);
+ 	}
  
- #define ADS1015_DRV_NAME "ads1015"
+-	ret = devm_iio_triggered_buffer_setup(&client->dev, indio_dev, NULL,
++	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
+ 					      ads1015_trigger_handler,
+ 					      &ads1015_buffer_setup_ops);
+ 	if (ret < 0) {
+@@ -1058,7 +1059,7 @@ static int ads1015_probe(struct i2c_client *client)
+ 		if (ret)
+ 			return ret;
  
+-		ret = devm_request_threaded_irq(&client->dev, client->irq,
++		ret = devm_request_threaded_irq(dev, client->irq,
+ 						NULL, ads1015_event_handler,
+ 						irq_trig | IRQF_ONESHOT,
+ 						client->name, indio_dev);
+@@ -1070,22 +1071,22 @@ static int ads1015_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = devm_add_action_or_reset(&client->dev, ads1015_power_down, data);
++	ret = devm_add_action_or_reset(dev, ads1015_power_down, data);
+ 	if (ret)
+ 		return ret;
+ 
+ 	data->conv_invalid = true;
+ 
+-	ret = pm_runtime_set_active(&client->dev);
++	ret = pm_runtime_set_active(dev);
+ 	if (ret)
+ 		return ret;
+-	pm_runtime_set_autosuspend_delay(&client->dev, ADS1015_SLEEP_DELAY_MS);
+-	pm_runtime_use_autosuspend(&client->dev);
+-	ret = devm_pm_runtime_enable(&client->dev);
++	pm_runtime_set_autosuspend_delay(dev, ADS1015_SLEEP_DELAY_MS);
++	pm_runtime_use_autosuspend(dev);
++	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+ 		return ret;
+ 
+-	return devm_iio_device_register(&client->dev, indio_dev);
++	return devm_iio_device_register(dev, indio_dev);
+ }
+ 
+ static int ads1015_runtime_suspend(struct device *dev)
 -- 
 2.39.5
 
