@@ -1,66 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961577;
-	b=vwh74ExltYWLSWqYRb3OPP4e4DZADtTOf2+tpCJjwd3nvRl45En2Vr/4yEk1V8DEaYcK
-	 +fbnzD5VRCrY3T/yrMdHGiOjyBOhC0F+6OdQxkCQJOr39eaVDJ9oUe5tqoaLdtYsKT7mV
-	 afvHtzQdGCS73XsXWFchctOdWOSPhpsK5j/bUhqqR4ZaBDzvbVIF7Et/Zo9dJcrkNgZeG
-	 X7rLX2qjGhVO7NK/8Cu5JsutfUVahPPmK4FEpSNkuvpEuJO1COqFfnlbsR57EpQjJcNIn
-	 XVTiCIAVljLL9v9oQg395sAn2DlIkPmOKTU4g27nk0JfJPcbl/qm/5ver1ygmZMH6RA==
+	t=1796961623;
+	b=yQSI4TSA6r+3pqJOGeGJ5ragFjWeR2YP70xIfzcGE+WdOqWQEHMbnbNDqmNY8x1qZLVo
+	 KgCVYEflXNannIqZ3hGm4fxHb/IKadvCMQU8B4rzxXZHZCpSIGxKflD5EjfqTxELSJSQ5
+	 Of6VQXwO50NORwF61owuePCWjxmjXhL0mG1WyZpW/aMH0toReS2yOdF///BsmVPLMT+0M
+	 rWDplWL1nMStWQp+RtEYRjR3sEu2eTCv7uS4dXwHLr0wCb3Oko4syh6BAHGipr4hzfXyx
+	 VZo9e5YGlahImhNs3a3hpQY0jaZk1Pn3mox/xJSJKN2CaJdP9dFQA3D5OiFYUpsbnMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961623;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3ciLveJ2aoQ6K+UZklyP4WwexW1Br1rh5mj2vxCc+W4=;
-	b=whywdFX+0QvVNhTDKW0qhi3e1tPZbNxn//1Ek+cyKM+ZDkg+JYcJfyMGqxi8q2B8EKmd
-	 A07qnylCPOinEKdbLKntZ6WhH8JtUOC8HvJ41EX7x09NnW/ROB1S4X9nyzQsWN1tUXcTA
-	 4R6xZ/BZu4qybnbOcXF8NmHtvh5GNmvVB6Yg0z7oiyYfHaknl74buY1wlkc4t5yiOnJW1
-	 PMpUK9cNJRjPm38xDLJ6S2AAbu7Bk0T7pY3LlYseJ4YHF866a1+YIXabMVweummKTy8rZ
-	 bDUsy3WmJ9TDkvCxtIsopF2H+ldQ7mv+Lxfm5CRfrNYpmNTg9ZdrK7HpAuhyY5/3Ukw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=q+KeK3fEJM2fCoWB81kC/69eZ/2LE9Bj/1vpvyILRg0=;
+	b=YKxzRxDgZWDq/3cIkCj1MtVRkHibMogjO49THFrCSAWtT9w9dKHVKFFyZh+Pv6Ouh9Tf
+	 b52Czk8B0NCIcO+SEQOEhhFhJJI9TbgYluPXJzC9kBeJhzX3hDYAh3ZoQxv/sqk5io8/d
+	 XxrQWW8Ah4R+VEBlyY3r3W/EVe9OZwByFWmWAM2f7A7cPZ4IwpnwQk5C+aodDNGgt40SQ
+	 ZguZtVkKWggDCysx5TacLHUsly3o2J91wOnOJOl/RYibYCa+97T8ELhwImsNjKcadI22k
+	 2ac16ALY3wvUJTJYSa66ZmGP49dsaKOahgmEwyYOBNk5lSV2rgBMhukcCGo/24kNV2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fWkUy1Vk;
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=my99G3JE;
+	arc=none smtp.remote-ip=91.218.175.152
+Received: from mta0.migadu.com (out-152.mta0.migadu.com [91.218.175.152])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9D2606A31D
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 03:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9D2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28252606A327
+	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 04:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28252606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fWkUy1Vk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=my99G3JE
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jwB5czn5E4x57RCuTnzX3cAzO5Rb1KfMG/ePIIoKYZU=;
+DKIM-Signature: a=rsa-sha256; bh=vpHeYaAOS/xa2HgVnEZ4+zd+Nx4RmbzVm09kAUaIlNQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796961575; v=1; x=1797566375;
- b=fWkUy1Vk+4rPL1pKJgQR+onCqgSAmB+887X00KxhPohgqdN1XSFLp6su43xaA2n5ba6BMhEp
- VdSs0oRzbCGCGBSdOVD65ec27yXd8NdFNEevP5w6b3nq/QPYlPjkVkhtgbN985ro0IaZ90XnpY3
- cUKDWhmO+09s41jtHBO1W72o=
+ t=1796961620; v=1; x=1797566420;
+ b=my99G3JEM0LMa2qd11qHsf/T8u4UKyEPOSuCoDl7x7yRLTIsj9yU+JvVd4QDrIZEergfoc26
+ RIhEvzmIwhGjnKbgsi2kEx1Qv6D8b7N78xLVmJYojYPY4CaCnctYi22/DdNy4Mt1pigcbfcoiVF
+ zKoOgRcs7WwowUUJpC9ewdJc=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3a29738a279f5f2d;
-	Fri, 11 Dec 2026 03:59:34 +0000
-X-Mizu-Trace-ID: 3a29738a279f5f2d
+Received: by smtp.migadu.com with ESMTPS id 55e603c4698a34cd;
+	Fri, 11 Dec 2026 04:00:18 +0000
+X-Mizu-Trace-ID: 55e603c4698a34cd
 X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 03:59:25 +0000
+Date: Fri, 11 Dec 2026 04:00:12 +0000
 From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
 	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
 	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
-	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
 Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
  sensor
-Message-ID: <20261211035925.GA486261@u5ce4748bae3b54.ant.amazon.com>
+Message-ID: <20261211040012.GB486261@u5ce4748bae3b54.ant.amazon.com>
 References: <cover.1796211342.git.akhilesh.patil@linux.dev>
  <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
- <20261206001422.1e54c47b@jic23-hlaptop>
+ <axEt2HAgqaBG5SC-@monoceros>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -70,14 +71,15 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261206001422.1e54c47b@jic23-hlaptop>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axEt2HAgqaBG5SC-@monoceros>
 
-On Sun, Dec 06, 2026 at 12:14:22AM +0000, Jonathan Cameron wrote:
-> On Wed, 2 Dec 2026 12:25:22 +0000
-> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+On Thu, Dec 03, 2026 at 09:56:44AM +0100, Uwe Kleine-König wrote:
+> Hello,
 > 
+> On Wed, Dec 02, 2026 at 12:25:22PM +0000, Akhilesh Patil wrote:
 > > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
 > > Use serdev interface to communicate with sensor over UART.
 > > Implement read co2, get software revision, get instrument number
@@ -86,113 +88,136 @@ On Sun, Dec 06, 2026 at 12:14:22AM +0000, Jonathan Cameron wrote:
 > > Tested on TI am62x sk board on UART5 with 1200 baud rate.
 > > 
 > > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-> There is one bit off feedback from sashiko.
-> https://sashiko.dev/#/patchset/cover.1796211342.git.akhilesh.patil%40linux.dev
-> 
-> I think it is a 'yes but we don't care' case but please take
-> a look and confirm if so.
-
-Reviewed sashiko feedback.
-Yes. It can happen, but according to me, very less likely.
-Even if this happens under rare case, next transfer will cleanly reset 
-frame related variables before transfer.
-
-in v1, sashiko pointed out buffer overflow around this area, which was
-important problem to address, that got fixed in v2.
-
-Hence, with my human judgement, I agree with you 'yes but we don't care' 
-and keep this case in mind. I can revisit it, if, in case any human 
-reviewer raise concern.
-
-> 
-> Just a couple of other small things to add to Uwe's comments
-> 
-> Thanks
-> 
-> Jonathan
+> > ---
+> >  MAINTAINERS                   |   7 +
+> >  drivers/iio/chemical/Kconfig  |  10 +
+> >  drivers/iio/chemical/Makefile |   3 +
+> >  drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
+> >  4 files changed, 409 insertions(+)
+> >  create mode 100644 drivers/iio/chemical/acd10.c
+> > 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index e8f06145fb54..a5d70cd11dda 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -3743,6 +3743,13 @@ S:	Supported
+> >  W:	http://www.akm.com/
+> >  F:	drivers/iio/magnetometer/ak8974.c
+> >  
+> > +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+> > +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> > +L:	linux-iio@vger.kernel.org
+> > +S:	Maintained
+> > +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > +F:	drivers/iio/chemical/acd10.c
+> > +
+> >  AOSONG AGS02MA TVOC SENSOR DRIVER
+> >  M:	Anshul Dalal <anshulusr@gmail.com>
+> >  L:	linux-iio@vger.kernel.org
+> > diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
+> > index b22afa1f6d59..2bbf49135997 100644
+> > --- a/drivers/iio/chemical/Kconfig
+> > +++ b/drivers/iio/chemical/Kconfig
+> > @@ -5,6 +5,16 @@
+> >  
+> >  menu "Chemical Sensors"
+> >  
+> > +config ACD10
+> > +	tristate "Aosong ACD10 CO2 gas sensor"
+> > +	depends on SERIAL_DEV_BUS
+> > +	help
+> > +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
+> > +	  sensor driver.
+> > +
+> > +	  To compile this ACD10 driver as a loadable kernel module,
+> > +	  choose M here: the module will be called acd10
+> > +
+> >  config AOSONG_AGS02MA
+> >  	tristate "Aosong AGS02MA TVOC sensor driver"
+> >  	depends on I2C
+> > diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
+> > index 2287a00a6b75..2187f596728c 100644
+> > --- a/drivers/iio/chemical/Makefile
+> > +++ b/drivers/iio/chemical/Makefile
+> > @@ -3,7 +3,10 @@
+> >  # Makefile for IIO chemical sensors
+> >  #
+> >  
+> > +CONTEXT_ANALYSIS_acd10.o := y
+> > +
+> >  # When adding new entries keep the list in alphabetical order
+> > +obj-$(CONFIG_ACD10)	+= acd10.o
+> >  obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
+> >  obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
+> >  obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
 > > diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
 > > new file mode 100644
 > > index 000000000000..a77dde636ea7
 > > --- /dev/null
 > > +++ b/drivers/iio/chemical/acd10.c
+> > @@ -0,0 +1,389 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/*
+> > + * ACD10 CO2 gas sensor driver
+> > + *
+> > + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
+> > + *
+> > + * Datasheet:
+> > + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
+> > + *
+> > + * TODO additional features:
+> > + *	1) single-point calibration feature.
+> > + *	2) Sensor preheat wait feature.
+> > + */
+> > +
+> > +#include <linux/array_size.h>
+> > +#include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> > +#include <linux/completion.h>
+> > +#include <linux/dev_printk.h>
+> > +#include <linux/errno.h>
+> > +#include <linux/iio/iio.h>
+> > +#include <linux/iio/sysfs.h>
+> > +#include <linux/iio/types.h>
+> > +#include <linux/jiffies.h>
+> > +#include <linux/mod_devicetable.h>
 > 
-> > +struct acd10_state {
-> > +	struct serdev_device *serdev;
-> > +
-> > +	/* Lock to acquire during CMD/RESP sequence */
-> > +	struct mutex lock;
-> > +	struct completion buf_ready;
-> > +
-> > +	/* Single buffer to hold tx and rx data */
-> > +	u8 buf[16];
-> > +	u8 buf_idx;
-> > +	u8 rx_expected_len;
-> > +
-> > +	u8 sw_rev[16];
+> In his review of v1
+> (https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/)
+> Jonathan wrote about <linux/mod_devicetable.h>:
 > 
-> Noted below that this is only used in one function, don't
-> store it in here. If you need it at all, it is small enough to
-> have on the stack.
+> 	Not needed any more unless something is wrong in the serdev
+> 	header. These are now assumed to always come from the bus header.
+> 
+> With "These" refering to *_device_id 
+> I confirm that <linux/serdev.h> indeed provides of_device_id (which is
+> the only one used in your driver). As I'm working on removing that
+> header, please drop it.
 
-Sure. Removed sw_rev[] member from acd10_state as it is only used for 
-one time debug print during probe. No runtime use.
+Understood. Thanks for clarification. Removed it.
+Compiles clean on latest master.
+
+With this -> 
+https://lore.kernel.org/all/199ba71b4ac73f4b4d9f5d2be635c96eec73c70e.1782808461.git.u.kleine-koenig@baylibre.com/
+
+device.h and effectively serdev.h gets *_device_id
 
 > 
-> > +	u8 inst_num[16];
+> > +static const struct of_device_id acd10_of_match_table[] = {
+> > +	{ .compatible = "aosong,acd10", },
+> > +	{ }
 > > +};
+> > +MODULE_DEVICE_TABLE(of, acd10_of_match_table);
 > 
-> > +
-> > +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
-> > +{
-> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> > +	struct device *dev = &indio_dev->dev;
-> > +	int ret;
-> > +
-> > +	guard(mutex)(&drv_state->lock);
-> > +
-> > +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> > +	drv_state->sw_rev[10] = '\0';
-> 
-> No point in keeping a copy around as only used for this print.
+> Please also drop the , just before the closing }.
 
 ACK.
 
-> 
-> > +
-> > +	dev_dbg(dev, "Software revision: %s\n", drv_state->sw_rev);
-> 
-> Can you use
-> 	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
-> to get same result?
-
-Sure.
-Removed sw_rev member and directly print from drv_state->buf with format 
-%.10s 
-
-> 
-> > +
-> > +	return 0;
-> > +}
-> 
-> 
-> > +
-> > +static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-> > +
-> > +static struct attribute *acd10_attrs[] = {
-> > +	&iio_dev_attr_serialnumber.dev_attr.attr,
-> > +	NULL,
-> 
-> No trailing comma on a terminating entry like this.
-> Nothing can come after it, so let us not make it easy for anyone to
-> make a mistake and add something there!
-
-Fixed.
-
 Regards,
 Akhilesh
+
+> 
+> Best regards
+> Uwe
 
 
