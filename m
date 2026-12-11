@@ -1,97 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020871;
-	b=baxbSbORG1s62XGol+Q+VQeMoUJmEWCduyeBsVsAx3L17gmsLOtqgpvoOnyMVqKY5byB
-	 OKp+akded8cF/W+018jvDSJnucZa59IgQcXej46zUYbrvfayOj4F6zBDsXZQ+aHRyRmnE
-	 wZ4aeWstaj1PyTiQefInmqVSSHZvmu9SxJj+Y9vuRTK5McNMGTTUBeMsaDb5fAT/M5lEb
-	 m07INESCzLpkVtMgbtBPKIO8Kj5oeXmhMXRKSe1z+U9HwSgO9Ogj4SjPQYJjjyg5dBmfu
-	 /z9s047NVSx96PKU9PITQ6jepSd1yOx9BjFBVMOs1JCBzKcSlhrGo/AK7Ho8qF8lOEA==
+	t=1797022313;
+	b=31It4pq1fcQk4v/wXlMtONoYREOgZza1W/phPnPZ3+ATVjAtP6SZYvQUIr5fB9aAgzRI
+	 xh9BiIEyNgmWYVz+vOAhs30Fhi+7abKmMtGm2d2D3KKzCioe6fBf5jScQTy8/pKZp1c3e
+	 WCuH2ZuTMOt/My9/asSz005Sdnu9Y1QBEURs7M2fAEd655M4MAKJkWWT8y0xFRNOI9jYS
+	 W7IAERBFMvLvCzAtZ2NrOsNN1blNAO6Zp8sUL/Iklk0wvAy3nTmDtqOn6k5nXGF9BENlr
+	 PTM8Ag7LBc1jlhpDYBds6DawwmU3/IjFUhc9Ao0f0T1qPjD2EkGUJH6KqWX4iEXHgCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020871;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=az1j9WIGwOxBR+QfKjJTZJBhJ5Iyuv1r2qc8TaEvmH8=;
-	b=ZhogFQZ2AKE0svR2RwyW7WFwgNju4FM4NGsgT3+YGJsYx56YGZ3nTRn2rCIOmoo/GW7Z
-	 kJpr1YF6s/zj01UklIi1mm1sZzhFjWJd2182WAkKD8AFE9eUCsgZbIGxnmKuHvwQHXSNN
-	 gb+w7vrEXmxdgLaCxr+eoN/8ZvSlYF7OHUnX7ZYDY/TRs37ZuxnKa1QILs3sudiX4teqj
-	 sGScl6Nv7FsnMhPVb1GNer/2XIHaSPUJ9K+DWoOjcP3ggtNjdDPJP4zybDjBO/8ppAWSd
-	 3/KgSXFr+JHnhvXq9TxNkVP4lISPFYvyaGkHXFu+Vb53wBXjiQAjOGOqVGku5sztGfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022313;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=sME1yOsw49nUbY5EjSqIyKIjyMbqvtcM9qC6tLWtQyQ=;
+	b=SDFlJN+dD0MiFm1uVirX93bbUv6fKw+OyJP/bqRm4ORBXFggtiaZYRsY+L0S0Ji9lSjM
+	 gVPb3jsxtbtubr5d98e7PnHwwTHU47yvVxMG8/ADlV0PtqOmnmPkle7Xtqs3eq8xOyBa3
+	 LAYTe7KgB/gGVg0zOjDKifog6t2F9iYjsLHgif1AqQeozMqO2Ql+Wz15VbildBSO4+14W
+	 9AaheqbiitN3mdkVVAptRlu12tmwMi0LoihbXaITMoHnNYHGs9KR1+tC4n5/jznxftzSA
+	 /twAh1Jk/LQy28Lbd5JVjeEadsVryxBlyWmcp4FW2IbDFA9qv/25Y5Vrz6h9fXcoxVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGfkKNll;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=true.cz;
+	spf=pass smtp.mailfrom=true.cz;
+	arc=none smtp.remote-ip=178.217.244.18
+Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACED606A32E
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 20:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACED606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGfkKNll
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b61c698e77so75855c88.3
-        for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 12:27:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797020871; x=1797625671; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=az1j9WIGwOxBR+QfKjJTZJBhJ5Iyuv1r2qc8TaEvmH8=;
-        b=RGfkKNllkDWV1Vy5pY3HgNnGEE4iPG9jcW7clqgVwpSoRRGAYbUmj8JmYsdf59u8GE
-         7xsi2k9RP24wVsElRJNHdWGbIi/C3HzuarcpoF4kwcAFF7A/zMVp2yuc2ZQVIeXvAR/z
-         Zw6nzwnn8TmNSdU6wNBLxwRT/GG3lEzlfcgC/IYPMsbY5sOa/wZw3OgS2qPjrfxsdC9E
-         LYS1ioMCg3GTHGJyJikGwNHZhi1sVdUraU9AQh1KFR227DU64VKriJUnEroP5Czsdu/e
-         Am8QjYxHhBwV89TDdVHYQHLynpmRU10fnDQsilzPJGy80YVsw7dTXvRyvEB1I5H+j6ff
-         nJbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020871; x=1797625671;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=az1j9WIGwOxBR+QfKjJTZJBhJ5Iyuv1r2qc8TaEvmH8=;
-        b=x0I9aS1fNgFhFUZCILPOrxIGFMfBkJkhnAD40iPA+0uwTshPAYWKRL9siQi7dVf8Ym
-         iKb0GGl1TOIG7wmxEVskqz5c07UW7Rm5Dn8fKMIzne95WSpm+JzjmRvW0KzkrjO3kp0c
-         8p4kLNZkJbn99aCtOxzKCX7Hw6PHhOKV0pmvnrYn+Jts9WtgUDDu53ysWJhTaz39ykJk
-         UYuJ3COuxqKim1gQwdbwGGaBVWakpvcMhdhT8tRIbICiTFCqWOs+4HH0pbVW+Vh/7ihf
-         2dHND54koqLaQnUkdpah2SVbBVbBJbDO5qMSwqk5V3Yyl0Uykv1f5vQH4BDCfo6y4Y5a
-         loLA==
-X-Forwarded-Encrypted: i=1; AL+hErFmiT0ALpIuBLReK8xfAgc3PmMv8QllDeJpqSHJGarOR1G5XASHZpZv6uZV8NU08qYFrc3cMmtF1B4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXxjXRzdR4MdM63iJubTm+GxGt83GqIYfmCGqRuFhLYKDa5poD
-	yiGlHc+yWPAtDCkWww4+FosjDilxT0mXnXxt5R7Xn3/9su3CvUo5p2t87TlJevLmcWg=
-X-Gm-Gg: AZFdTZcL+ftSVoeEBqd2wJRrBNeC0AZ+YBEcEBI5kc4DSp5c5z9GBdpeY6vWkHm/rQA
-	AjSlXNv78b+qh4PVQNJhWQ/LLbXGD7WYsi04Z1F/SHRmSEuDx0SSIFcgSrf5EnDKAP2xyMDzugU
-	ZnmAXV5G+ff9S0pf7UzFQsWVYhlleW2v/rON4LVfjSISFvRWcOW2uJiJ5LgZaEMBmlZCxpu+q6i
-	V24eyjoIM7iiIQi1vQf+W+1goFGTXK+YZOQuxIW+1rLjuLBjbZUzm22uH1h+JH4tEv15V3UZ+q4
-	ZvHngapwtvq+WDxbAg46p+I0U5K3ryY5urhJ5XdZ6wXiDbEd1+KApw/po9UA8mTfwsh1DMWaoL6
-	UZD8NU/R2rRfdrqGkRs52iPjqjQ6QqDCanUb3bZLJQ7UxFXpFQmJtqBg1depROsosAq8SbtPMsL
-	qBb++aymy/8AUooGsbvxRwrtFSyyHVxkORcU58LIX1Q4xGsuD6ktxdjT4QlhyLUngLi4mgZT+4X
-	lSRoqLQmRCbvrigYP7eISRVweFe7S3QeCuBcgV6zISosMf2n70IdDW4QDGUYAYwpr41lRmziZoC
-	I71EHuiaSwvSaQ4ARaUHTjXchZ0x/azxl0J5JWJDXSUB0y9U0jakzHZ4BfKBEEe3fnqxBbZPntD
-	TIDwPnfs97plmckbVcvVCQ8PkDEsSeQKlHZU3OTdlmoMsXSWpkkBAHUdiE2DfwVNXHKvMoT4FZV
-	aegsxJGmAQiOE=
-X-Received: by 2002:a05:7300:828a:b0:36d:cd5d:d809 with SMTP id 5a478bee46e88-389f47d1e9bmr125499eec.1.1797020870438;
-        Fri, 11 Dec 2026 12:27:50 -0800 (PST)
-Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f391737fsm1033362eec.13.2026.12.11.12.27.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 12:27:50 -0800 (PST)
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-To: lucas.p.stankus@gmail.com,
-	jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Subject: [PATCH] iio: accel: adxl313: fix out-of-bounds read of sampling_frequency
-Date: Sat, 12 Dec 2026 01:57:43 +0530
-Message-ID: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D92606A325;
+	Fri, 11 Dec 2026 20:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D92606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
+Received: from meh.true.cz (meh.true.cz [108.61.167.218])
+	(Authenticated sender: petr@true.cz)
+	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 3A58B18343;
+	Fri, 11 Dec 2026 21:51:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
+	t=1797022302; bh=LBuhWHNklEgsZBnqXTL13+sASPMEUO565Dv+I1cgLjU=;
+	h=From:Subject:Date:To:Cc;
+	b=G6OD70GDrpJ7clA+Kht3FBcAfl5uHXd89n28M3ep+Na5Egev4t2Oyz/FubfyASd4u
+	 hb5DYozNbb+9WueRvtYfzet9VagX34xQge4FfrF+4pJkfU172EFPlx9YKu8eXP7V3t
+	 DJjXrehEjqpfYPGIUMKpTFqU1/Y4nBVsaK7sDwNY=
+Received: 
+	by meh.true.cz (OpenSMTPD) with ESMTP id c394385d;
+	Fri, 11 Dec 2026 21:34:23 +0100 (CET)
+From: =?utf-8?q?Petr_=C5=A0tetiar?= <ynezz@true.cz>
+Subject: [PATCH v3 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Date: Fri, 11 Dec 2026 21:51:35 +0100
+Message-Id: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,51 +56,106 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MMQ7CMAwAwK9UnrGIE6kDX0EMcWpaD6RVHBBS1
+ b9jEOMtt4NJUzG4DDs0eanpWh3pNEBZcp0FdXJDDHGkSAHtyQ/tqLpiF+taZ9SyxUAhoHCmUXJ
+ KEzH4sDW56/u3X29uzibILdeyfE8/zv8DjuMD/7JIdosAAAA=
+X-Change-ID: 20261210-submit-iio-testing-icp20100-eba16ea33d1b
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Petr_=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3471; i=ynezz@true.cz;
+ h=from:subject:message-id; bh=LBuhWHNklEgsZBnqXTL13+sASPMEUO565Dv+I1cgLjU=;
+ b=owJ4nAFtApL9kA0DAAoBWO4SDzDMAtMByyZiAGscYlo8ovlVISbi+l6vFNBN0FDEYThtwJNJj
+ P234JsJz2d4fIkCMwQAAQoAHRYhBDwHo9tHpGGQibaN9ljuEg8wzALTBQJrHGJaAAoJEFjuEg8w
+ zALT7OwP/3d7fPQeAhS7aDTxgNdwZVbuujpnoXTWhKYjkMGRF/Lay2KFlLSm7MK1RQ6w/umhorw
+ O4tTehtI1P06o+lWzwswZAK2+ESzCfTep8PS8DUEIj87IApptsxeJXCnz0Faa6LdkFrrc6XxUoE
+ +K3nTmPTVG1Ev3yEPtJR99EalY3uikhYcOc3wzS2Dg/RAkBi1qLPLpIOjpAVv69xH2T3KfqztR9
+ WMU+Mm+AhJuBriu9OIY0XTxDgZO+JBbx07J5zW6pkw9mTugoXlzF66Y2eFYteDQygvSez0vtbld
+ 8sOFh8voHOOgCXQ5cLRn1VxwuwcjrZSTjcKL54MhPpNZIxGXHYUA7r5/Cx6ddCZY4PmkP7GAvr0
+ 2XIdAyI51img35yT3PhNTz00RLgex+PwEd0wUvKxNr8E5IXp/2KJv3jEhqDG0fhFfBZayFplqBv
+ 8Gu2/gijlt65f5+FAHPi4gzcmhqo6/yKA79fM9leXxRJKa5yWKhhMIuIzL1hdeMkGAJBDEXLnL+
+ OA+YVNTj7FUh4ko2FziMmU4XHGXPxn2SNOUr/nGz5Ob+VOpx8OgRbD3EuvstZDXbiIGmAM4PQP0
+ pkMOIytgSkOzc0HfpppOARXIlO2LtaVhJPdpou9FxqOSvO8xb6waHWaGe7NosHqy6MlvK86Mzrf
+ 4qwcLvJUBsdWKtF+kl0EwnQ==
+X-Developer-Key: i=ynezz@true.cz; a=openpgp;
+ fpr=78B6D91CC0955D007EC740AC1F2152094BA2692F
 
-adxl313_read_raw() subtracts ADXL313_RATE_BASE (6) from the 4-bit rate
-field of BW_RATE and uses the result to index adxl313_odr_freqs[],
-whose first row is rate code 6. A chip whose rate code is 0 to 5 sends
-a read of sampling_frequency before the start of the table (6.8 line
-numbers):
+This series adds Device Tree bindings and an IIO driver for the TDK
+InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
 
-  UBSAN: array-index-out-of-bounds in drivers/iio/accel/adxl313_core.c:291:27
-  index -3 is out of range for type 'int [10][2]'
+The driver exposes direct single-shot pressure and temperature reads
+(raw, scale, and offset) using forced Mode 4 conversions.
 
-and sysfs reports whatever precedes it.
+This is a separate driver rather than an extension of icp10100 because
+the two devices differ substantially: ICP-10100 uses 16-bit commands
+with CRC-8 over raw I2C and non-linear OTP compensation in software,
+whereas ICP-20100 is an 8-bit register-mapped part with on-chip
+compensation, linear 20-bit output, and a FIFO. A combined driver would
+only share basic setup and registration while still needing separate
+initialization, measurement, and conversion paths.
 
-Return -EINVAL for a rate code below the table.
+Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+Device Tree). The Rev A OTP boot path was exercised via out-of-tree
+KUnit tests rather than Rev A silicon.
 
-Found by running the driver against random register contents with
-UBSAN enabled.
-
-Tested on Linux 6.8 with a simulated chip, with and without the fix:
-the file now fails with -EINVAL for those rate codes and UBSAN stays
-quiet. Not tested on hardware.
-
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: 636d44633039 ("iio: accel: Add driver support for ADXL313")
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
 ---
- drivers/iio/accel/adxl313_core.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v3:
+- cover letter: explain why ICP-20100 is a separate driver rather than
+  extending icp10100 (Andy Shevchenko).
+- dt-bindings: reference /schemas/spi/spi-peripheral-props.yaml#, switch
+  from additionalProperties: false to unevaluatedProperties: false,
+  constrain spi-max-frequency to 12000000 Hz per DS-000416, allow
+  spi-3wire and SPI mode 3 (mutually dependent spi-cpol/spi-cpha), and
+  add an SPI example (Conor Dooley).
+- Link to v2: https://lore.kernel.org/r/20261210082543.654036-1-ynezz@true.cz
 
-diff --git a/drivers/iio/accel/adxl313_core.c b/drivers/iio/accel/adxl313_core.c
-index 6dc918c4a..d9483f57d 100644
---- a/drivers/iio/accel/adxl313_core.c
-+++ b/drivers/iio/accel/adxl313_core.c
-@@ -648,6 +648,8 @@ static int adxl313_read_raw(struct iio_dev *indio_dev,
- 			return ret;
- 
- 		ret = FIELD_GET(ADXL313_RATE_MSK, regval) - ADXL313_RATE_BASE;
-+		if (ret < 0)
-+			return -EINVAL;
- 		*val = adxl313_odr_freqs[ret][0];
- 		*val2 = adxl313_odr_freqs[ret][1];
- 		return IIO_VAL_INT_PLUS_MICRO;
+Changes in v2:
+- Resend with the intended hardware-tested revision (v1 was sent by
+  mistake from an older snapshot of the branch).
+- dt-bindings: document supported buses (I2C, I3C, SPI) and INT pin
+  electrical properties (open-drain, active-low); drop Conor's v1
+  Acked-by due to these description changes.
+- iio: pressure: icp20100:
+  - Drop unneeded <linux/mod_devicetable.h> include (Uwe Kleine-König).
+  - Retry the wake-up write up to 5 times regardless of error code
+    (addresses Sashiko AI review remark on -EIO wake-up NACK).
+  - Defensively wait for MODE_SYNC_STATUS after switching to Mode 4
+    standby before flushing the FIFO (per Sashiko AI review; likely not
+    strictly required on the normal post-probe standby path, but cheap
+    and guards error recovery while the 8 kHz clock domain syncs).
+  - Mark FIFO data registers (0xfa..0xff) as precious, mask and clear
+    interrupts at init, enter standby at init exit, log unexpected
+    DEVICE_ID/VERSION, and wait 5 ms after enabling supplies.
+- Link to v1: https://lore.kernel.org/r/20261209165318.3819642-1-ynezz@true.cz
+
+---
+Petr Štetiar (2):
+      dt-bindings: iio: pressure: add InvenSense ICP-20100
+      iio: pressure: add driver for InvenSense ICP-20100
+
+ .../bindings/iio/pressure/invensense,icp20100.yaml |  84 ++++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/pressure/Kconfig                       |  11 +
+ drivers/iio/pressure/Makefile                      |   1 +
+ drivers/iio/pressure/icp20100.c                    | 551 +++++++++++++++++++++
+ 5 files changed, 654 insertions(+)
+---
+base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+change-id: 20261210-submit-iio-testing-icp20100-eba16ea33d1b
+
+Best regards,
 -- 
-2.55.0
+Petr Štetiar <ynezz@true.cz>
 
