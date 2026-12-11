@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003542;
-	b=tkLDFBUeePnZcYlfECiVsH7sAW6+3UZ1caXCxsx0089Gx5YNaXoMglwM6ojMQUzVD+H6
-	 LDVePGbIUWjnfTkFoYDo/fSypnWKv5KTx2wZubTm05Dzc3q8bpZ/YnRDRhC8YbsAv/Yho
-	 W6BfFxhVMQhd4HNZKOy8ZoAFl8cfo0QtEPYvQ0ueQF3d4ojKwNqQhe063Hb5ZIHGUOza4
-	 Z6bdhmyuv59DWe+KNGPDmNqI2FWogBsJqSgZUUn4dQZL3k35uP8yBsr5cGb+/1I9Xm+61
-	 3k7Yq9t+WpLUOSzPBQOL4eD4OdepX2OXLSiGeXWhbHNjy3x6/GR6Jbn9aRscy39CdDA==
+	t=1797003651;
+	b=4BBDPQY6yoKHu9+cH5qIlRmnt5/UJLoUTNMGgJq3AEs/Pu14qmXrMoHYKyqEvi6Liu2D
+	 zuz7POSqp/13yYGiz4pA0MYB/WIAVnuQ6/Fr6AJgou+tgW/kcmPx2bVAeZjYUvoPJ+kib
+	 FTKVxRlb629rm7O/ilY3j29ebv5Zyq1Zg1iPA/9RKCaZ0rak+b2W0a9ZTJL+987szerC5
+	 +EMobDhi/BcQ9Qi0BdoZ6cEljqrSf0S+sC/BbG1AlvNWIgJXapL9+0TTQYP0wRLY3dCh5
+	 bytBHT7LqiGEV/XV80gliL524xXAANJFW5JFThJHCraROpRd3yKaYEEAoNYrPhdm/Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003651;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=sVXQQ3ttwqFmVvGMplnFsuM+qK7sUfKEk5NlhKsRL+c=;
-	b=eJCpdwkcIEkD/fxneEmH0ESo7jS9Y4Vr/C8lmICzZma51b3suXGsVqjUL+CrIBP53aTU
-	 zLgoIdYnk/a0CE/KWUvmPPXnDqPDYG9d8bfUlvUHBpm9g7RxOLgJsZWoNkHJLLIAC3ftb
-	 aWkp8QsJSbQeDznoPwZL0RtE1PEz/usbIQ9unf/3k3vbQmfaU4a9qCBhbgbxDR1SLsVt6
-	 MYcKwXNTgveddOsnK5xBOg/7VB78laLJk/Zpo/LUz0HJJdg4/eZpntYc/nbdLC+wzaxtM
-	 lWoLfi9hEzxthQ8znE0MlpXHX0kYNEu0P04FvXSoO3gfgDZIhrUi4mAekcyoAoAHeVA==
+	bh=Waf1XKyreZFDqPTrUmJ7uoItI1jJtjwZPW83kKDm+Ws=;
+	b=2JDhGiAnzO48TT4IspLxsNRa8fjicVBX9h73HLODhcxVqSWvyqne0MFvPyfygAeHj4mS
+	 NIt9TWJ0967BE1y9LZRfh/PrvTNix73dRpBY/T+Jei3noKPT94b4w5Gfrt+oUjEit3e/k
+	 iZAsoL8zLuYeu9h2y8o8P5MiPumsfpcsYyu+b+Bcno3V0jZUw7MtQ4KUbXCNJcFuqy5sx
+	 dLT7X1lT4hbSUTHgqN0e/AMuS8G329yhamFQKyMVR7DLGFfW/czrSdGyMH46GjxdgUCun
+	 ZazuDicT7rKN36g6jKEU50oL1wjB9MimxdzE/72cZar5XjWnnzK/MGmHYatiPmmIDNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="w7NIc/oh";
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BG7ISWHF;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39297606A325
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 15:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39297606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21009606A32E
+	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 15:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21009606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=w7NIc/oh
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BG7ISWHF
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
 	by cmsmtp with ESMTPS
-	id bzuuxXPlp4vCDc2i5xighv; Fri, 11 Dec 2026 15:39:01 +0000
+	id c11Gx27o4OOJnc2jqxdNRC; Fri, 11 Dec 2026 15:40:50 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id c2i4xTrZbXduOc2i4xGtkw; Fri, 11 Dec 2026 15:39:00 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1c1914
+	id c2jpxrmVZl0cZc2jpxkTKm; Fri, 11 Dec 2026 15:40:49 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1c1982
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=dZbOZ2KzAAAA:8
- a=_jlGtV7tAAAA:8 a=gfUrQikoaUDy1fhf2a8A:9 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=e6AnHU271YZuRJqBdk0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=sVXQQ3ttwqFmVvGMplnFsuM+qK7sUfKEk5NlhKsRL+c=; b=w7NIc/ohlZV7
-	sxoYv5YyYr5MB5/P5OqCe53pF1+RNMACrtrxVsN54IOwBSlEOMr6lvj6drmRanMSMBKQ+dgTHsc7F
-	yg5eJc0PxKUjewP8fYOhZTXA098eMU+t9NPjJ9+xWj0Mb3sDBUjWi3s4Czdz74YliqxjXbAoBAfPW
-	aqdNZHtB/I9MIMNTX97fpZ84Jlc9bhd/p60hhJclm/BeSxf0MBrziZXW5Kwt9DddqOo4YzQjS43Zb
-	8I+FLdyVh/s7YVgaU5qA5WHqY8W1aCHaweCOnsBzhMh4lL20nMRYEbhQQHqRzrNIPVEu4yW3xJGdn
-	N5UKb/DLs3RuTlLwVVtcTg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42460)
+	List-Archive; bh=Waf1XKyreZFDqPTrUmJ7uoItI1jJtjwZPW83kKDm+Ws=; b=BG7ISWHFDxBC
+	swrR7e6YLvEjqvwXxdVnlYjvMZAxxGByh/EqsPZ5ted03OfZPma30RUnxZYo1oo55khaqxoh7zXtz
+	cwd5fuvzvMI6dye+4rUXgBKfCseoKVhWjdRl/Y6fbNW+F6WJ4ghv+QTNsoQ182rN2Jkblv6pszXCG
+	HPq0bxizjfhu6dMW68JM9j32bZHz0m77NF9hmiyeZMuCRWqp6wfG8A0yghCOusfnuholrFr8IHtBL
+	sRO66HcQ10ugmlo6QGP4/yhndTLV4bp1KrH6EDbQPx1V+4LAj10MNPY2Oaj3rQSIK3gpG0hknBeU5
+	4XG2M174lQTI5jhD0i4SAw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47380)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xc2i4-00000002COL-13j0;
-	Fri, 11 Dec 2026 21:09:00 +0530
-Message-ID: <1cfc3e0b-1dd1-4232-ac21-b61c8f4a4f90@roeck-us.net>
-Date: Fri, 11 Dec 2026 07:38:59 -0800
+	id 1xc2jo-00000002Cxs-1Uuv;
+	Fri, 11 Dec 2026 21:10:48 +0530
+Message-ID: <ecccff05-fb1b-48a1-b403-d45ff8e0d9a7@roeck-us.net>
+Date: Fri, 11 Dec 2026 07:40:47 -0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -77,13 +77,22 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] hwmon: (pcf8591) deprecate the driver
-To: 3514767322@qq.com, Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- Aurelien Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>,
- Joshua Crofts <crofts@kernel.org>
-References: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
- <20261211-iio-pcf8591-v1-v2-3-803462724b7a@qq.com>
+Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
+ hwmon_device_register_with_info()
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Maxwell Doose <maxwell@maxwelld.cc>
+Cc: Miao Tianzhong <3514767322@qq.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Aurelien Jarno <aurelien@aurel32.net>,
+ linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+ linux-iio@vger.kernel.org
+References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
+ <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
+ <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+ <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
+ <0e1281f9-4c58-40d3-99af-37bd49d0cf27@roeck-us.net>
+ <axwUDVkSVeEq5LAk@monoceros>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -129,9 +138,9 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261211-iio-pcf8591-v1-v2-3-803462724b7a@qq.com>
+In-Reply-To: <axwUDVkSVeEq5LAk@monoceros>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -140,89 +149,35 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xc2i4-00000002COL-13j0
+X-Exim-ID: 1xc2jo-00000002Cxs-1Uuv
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:42460
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47380
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
+X-Email-Count: 17
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfACz4dqD0JYXfIVhpCYsgHR2SMvh1D8sA1NvuzZzfNnpO4rjFslAILmvDfrSvDC7knqMvRsLIocxqkbUih1lp2Wmb6VcKoaejyMtrnrVZQ/hYF2X/hGE
- CYCBGa6/SrgIA//PMq4I63gItV/KUWhDkvIH6bTx7bazLgEuf/OkwkYJFaZj5vQyUDcMYK68dv4wJX0HlgaFgPg0KAkwPbsBUvbYePbn5qGZMzjjS0Qp1U1t
+X-CMAE-Envelope: MS4xfGDGGiAwiiDd1/hkVsSxl0THHC15RFasxZGsG4dFIjS9Li+HluoJQQxOMY1GuxlMNiImZ9UkLRtRSzCZtxbGmXjBDpnnZBNYtcq4VfXJEf8LhM6BLb2P
+ e/L3oCQ8aIkGTeRq7bzCccdigwdDWUGzzSZgFc2/06FhwYVCqmQcjCvuJoyvm3iiMrhi+gakN46zQQ/VOW7FHlhw0lFs0qD7CLqxqZHkdPeVtmtniuOvY5RF
 
-On 12/11/26 07:21, Miao Tianzhong via B4 Relay wrote:
-> From: Miao Tianzhong <3514767322@qq.com>
+On 12/11/26 07:19, Uwe Kleine-König wrote:
+> On Thu, Dec 10, 2026 at 07:45:23PM -0800, Guenter Roeck wrote:
+>> Actually, just for fun, I asked Gemini (using neon-high) to convert
+>> the driver to an iio driver. A few minutes later I had the code below.
+>> Feel free to use it (or not) as starting point.
+>> [...]
+>> +#include <linux/i2c.h>
+>> [...]
+>> +#include <linux/mod_devicetable.h>
 > 
-> The PCF8591 is an A/D converter with a single D/A output, so its support
-> belongs in IIO. An IIO driver for the chip is being added, and the chip
-> is also usable as a hardware monitoring device, but the hwmon driver
-> should not stay around forever.
+> <linux/mod_devicetable.h> is not supposed to be included here. So if you
+> pick up this driver, drop <linux/mod_devicetable.h>. <linux/i2c.h>
+> already provides you with both of_device_id and i2c_device_id.
 > 
-> Mark the driver as deprecated, make it depend on !PCF8591_ADC so that
-> both drivers cannot be built for the same device, and document the
-> deprecation in the hwmon documentation. The driver can be removed once
-> users have moved to the IIO driver.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
-
-Acked-by: Guenter Roeck <linux@roeck-us.net>
-
-I prefer for this patch to be applied through IIO, together with the
-other patch. Jonathan, please let me know if that is ok with you.
+The submitted iio driver does not include mod_devicetable.h.
 
 Thanks,
 Guenter
-
-> ---
->   Documentation/hwmon/pcf8591.rst | 6 ++++++
->   drivers/hwmon/Kconfig           | 8 ++++++--
->   2 files changed, 12 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/hwmon/pcf8591.rst b/Documentation/hwmon/pcf8591.rst
-> index 5c4e85f53177..3d7a5993852f 100644
-> --- a/Documentation/hwmon/pcf8591.rst
-> +++ b/Documentation/hwmon/pcf8591.rst
-> @@ -1,6 +1,12 @@
->   Kernel driver pcf8591
->   =====================
->   
-> +.. note::
-> +
-> +   This driver is deprecated. The PCF8591 is an A/D converter and its
-> +   support has moved to the IIO subsystem (CONFIG_PCF8591_ADC). This
-> +   driver will be removed in the future.
-> +
->   Supported chips:
->   
->     * Philips/NXP PCF8591
-> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-> index 37d8611932f1..db22622ccdaa 100644
-> --- a/drivers/hwmon/Kconfig
-> +++ b/drivers/hwmon/Kconfig
-> @@ -1962,8 +1962,8 @@ config SENSORS_NZXT_SMART2
->   source "drivers/hwmon/occ/Kconfig"
->   
->   config SENSORS_PCF8591
-> -	tristate "Philips PCF8591 ADC/DAC"
-> -	depends on I2C
-> +	tristate "Philips PCF8591 ADC/DAC (deprecated)"
-> +	depends on I2C && !PCF8591_ADC
->   	help
->   	  If you say yes here you get support for Philips PCF8591 4-channel
->   	  ADC, 1-channel DAC chips.
-> @@ -1974,6 +1974,10 @@ config SENSORS_PCF8591
->   	  These devices are hard to detect and rarely found on mainstream
->   	  hardware. If unsure, say N.
->   
-> +	  This driver is deprecated. The PCF8591 is an A/D converter and is
-> +	  supported by the IIO driver (CONFIG_PCF8591_ADC) instead; this
-> +	  driver will be removed in the future.
-> +
->   source "drivers/hwmon/peci/Kconfig"
->   
->   source "drivers/hwmon/pmbus/Kconfig"
-> 
 
