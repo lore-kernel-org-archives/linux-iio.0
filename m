@@ -1,52 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022313;
-	b=cq9YmDUdyQqdee4fCNeHYd9/WX8qi3nT35mYF3lVtQl/nLKkDRK0zCDy1vzzWu9cpjEx
-	 NrVGLI0I1bqLtbKKJ5E//3IIUj5wq/AMZeWVCfWnG5dzAkuYj9r+VrLMkOnFeCFciRbHO
-	 EC7XBN2cUWyHUJIpuUmy80YWrq7bdxv4dx005DsmHNTpfeF5/NJP9jWt/AEFEjFLiMXY+
-	 2U3BqB0kRHkbwrbd+VtGc8QibY4aIkpVbYKLnTPoyeUV8XVUAnwEYe9YRUTskggb9uWPK
-	 TQ15IjpbeBhmDPw8X8BEP4DDVhDOGhJErPPvjH5IGov/EOenwPtmZhkK2cdOfB05iCQ==
+	t=1797023985;
+	b=xd4ZGWfwVlNj+3T3x3oP4r3CU5r9qliG96q5FFs48PBshaOSSl/zDF505K5InO300jN/
+	 3Me6WbeJmmry7cP87n2UpHO0AwGIq9fRYY/ak/ywk11pUZaMBgRwVfoByweP0xe+YgxWl
+	 7Kkss5TuRFIlQVWJOGLLtuEpDAEWu8uZy3CJu9HPuGitCPwa83rxRc0Z6GYh6w5vbs+JE
+	 SqKlnBbY1DuqqPZvekUFznOFFxgDiPGGPhe+ZhbtuP/mOIpalVXpjZTcQcyjlKbiGJqKh
+	 hhCE/9jrZH1WC3mePQ/oQBsIAzJzyn+hHFGXFKSpGBM8vlCSBm7FEVdSE3vmluCxjTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022313;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=5C26Sz9VEyol5/37ijP5RpVulAOOEmZ4nKkBlqHeNvc=;
-	b=pGRe+hL/DqnMNe5tD4YGe/l1Y2/YpKZCvZd1vZxC4FAjnGEZIFKIXA447ysqjbLGtBhW
-	 Vo4SU7c7w5ijwd2BVn2rNQJzthWSLbS5c+v6sKZZi3xZ868F+htVSsXwYuiJ3MxA5EyF6
-	 DnVMbad2TY8OoPE4RbhRRkdgKqYCLSzoM6JtKAPhNe+55QzLfTFyiXPWSix3R3rj+zPxi
-	 CXKax6y6gSH9+MQB4HTgGUjCR/5PJLElr1RgNJtaKncj3N/s4MTHRnih7qAUgcK9x68fP
-	 BGX6VIRVczGOzdBHN3jqQuq99/QFp+PbTrtoOUwZvli9P9/xakZl6yrPckgbR/9JHfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023985;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=5ayNsWxxXM+fO9iN9N/wMbgMv2m53BrvRzBiH/HTO2A=;
+	b=SFQw1XSj2dKynmCoB2Zwo8N4Y7HbbwSIKw4KkFIUK2HAiril3JKi543vy+/6iwJg6FNG
+	 kcGckaucFE4EeOYgKMN43i0lm/W2I+SkeyH4jYsXXJgTuiQSI2lQMNdcYyUjB0znp7MNB
+	 o9tdOCtzYVFqSh0XxLsksxcA+z9ly4hY3E5Mi2yu7GPzDeGE9oNmTDo41cFv6djmerpQ/
+	 R4CnwbJE9of8wexuVR4AGmDCYuBI/VbMZQr0EHRcCh0nBNBrRWYon5c4FoxQH0UT59NPr
+	 UbDJHqw2KvAXhoWsvcdqfez0/n4dPmaBPg4M2kH8ZxG0EZhCRpdVHQEKb3iNzRw0X7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=true.cz;
-	spf=pass smtp.mailfrom=true.cz;
-	arc=none smtp.remote-ip=178.217.244.18
-Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QVvhnFyH;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D75606A31D;
-	Fri, 11 Dec 2026 20:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D75606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
-Received: from meh.true.cz (meh.true.cz [108.61.167.218])
-	(Authenticated sender: petr@true.cz)
-	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 93B4B18344;
-	Fri, 11 Dec 2026 21:51:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
-	t=1797022302; bh=sGlhWk4gJF9aY+l/69S8dZU3Ij5XzWOAbSjKSq/eccM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IqNNRUURFfnJ7Sy9JE5A6KomAsFdEGqfKHbvDlfY1JpZmGhWFCqOVsVhhxtHKImrf
-	 +es3RCIRX28icHj1F+nZRajitAo7B0Ri7NhDtVHmSZwpwMNOIS/533nb0QZbWu2lz2
-	 nJyiy7PGN2vswDHNclr+WSpeil6MiYQXefvREKuI=
-Received: 
-	by meh.true.cz (OpenSMTPD) with ESMTP id 83348a3c;
-	Fri, 11 Dec 2026 21:34:23 +0100 (CET)
-From: =?utf-8?q?Petr_=C5=A0tetiar?= <ynezz@true.cz>
-Date: Fri, 11 Dec 2026 21:51:36 +0100
-Subject: [PATCH v3 1/2] dt-bindings: iio: pressure: add InvenSense
- ICP-20100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7D1606A31A;
+	Fri, 11 Dec 2026 21:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7D1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QVvhnFyH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797023985; x=1828559985;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5ayNsWxxXM+fO9iN9N/wMbgMv2m53BrvRzBiH/HTO2A=;
+  b=QVvhnFyHwVpBfl5Ca26dcVWEtiKJWRwobnav0t/JlsqJY+sYA1vZNvFG
+   7Gu3F8FIHzuf8+oP1GOgca4wZ09nGzolPjMU6GaTb1/JaawYHO0m0BAWy
+   YG5+RkXSjM9fOjQjKUfJWIav/hE80pH/vqWdVqAnpKjluILkuJQWagFcg
+   yhuUFB53YvaHyTHIVRJlM3krDvxbxpSceUIRhkRxDhDyS0ELOZui7Siq4
+   /2hfgSU6l7dERFyEw5DDMz50sgPxdNHMZMOiCHXrriEG4MJqIJIhxDWmY
+   XKscbOl0fWGdKIgabd42zH/xZKOV1dFfMEgozkvD7fmCoDOV6CxX6eeSv
+   A==;
+X-CSE-ConnectionGUID: BJmFL6zkSnqTg+Px7Aa62g==
+X-CSE-MsgGUID: XiuHTIeAR/CEIciQ9VIABQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6098489"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6098489"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:19:45 -0800
+X-CSE-ConnectionGUID: dpaj6M2dTuOEtmf/dc52KQ==
+X-CSE-MsgGUID: GEzzot7nS8K8wpJxLRnTjQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15881614"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:19:42 -0800
+Date: Fri, 11 Dec 2026 23:19:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] iio: temperature: tmp006: fix out-of-bounds read of
+ sampling_frequency
+Message-ID: <axxo7Gs2aoaTfTj6@ashevche-desk.local>
+References: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,159 +80,45 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-submit-iio-testing-icp20100-v3-1-c4491aab3628@true.cz>
-References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
-In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Petr_=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3354; i=ynezz@true.cz;
- h=from:subject:message-id; bh=pnvakhim9eeOCs52IJRK4fpnLeqeYdTujolZdj+e24U=;
- b=owJ4nAFtApL9kA0DAAoBWO4SDzDMAtMByyZiAGscYlrlGuw6DKhsPJnt9bYnt3rbkqUKAJMN1
- 373AmjUMdt3HYkCMwQAAQoAHRYhBDwHo9tHpGGQibaN9ljuEg8wzALTBQJrHGJaAAoJEFjuEg8w
- zALTv6EP/25zu98huu6NPy6n5jwo/1FKQ9Rnpv9Lv+XcqNO+9NgayqeaYRJTIdMV9bylQASRyXt
- 5SkGKavl0LMWEsgirZ5sMU1CTNvRTwpN0aqpUSkkovf+s6Gl82itgpYlrPgUEkVk8y18ajV2sV9
- PI3NvpL2FgIe/jYq5wUZQ+fiOB3yZIt/4C4rmWARZeUoMSSd/D5LLlmaV07TfNQ7NYh+4eyy2b6
- aQrdc9f1S1BFEiKpzrfobplJ0ywQ1+daF0lk8kQqhZOsoNEeX7IOfn0+H3JHWDFbA9q9gNJOO9t
- z+vckK8I9fJL5Ui5PpvPhcgpHkaTUCf/AHrjXuq4Yf4kKotLWa0rIxnMpAKXZ9iS6ZYhu2maLb7
- 7q7Y58K79PqqQuV7xz6sOGgH3d1TuzYzDzALprhNBHx7tPIcYKk7z/ZFU7lGBMGbNal0ZKWnAA/
- dsLrEiqNrZLjIP6y6mnJY5WPd4sNYdc+/aWw2YdeBQNP6IoBUwO4VPJzDJ9pf/hgNHmQ4OKvzG2
- A8UJP+WwPGETazkopH/fwJ3oTRXHll1neF1Py7EE+AXy7LxlVuLpgRJarubFcgcMHN2XU4CT+RV
- WlmT/edFR9rG98bj2pYBtjAqkMfh5d3uJoMtHVROONqqHM5GJ/GW2+T3eEZLTDjoNt03PdVriBL
- XqHnBWW1/HPmeZAoCLUEqrQ==
-X-Developer-Key: i=ynezz@true.cz; a=openpgp;
- fpr=78B6D91CC0955D007EC740AC1F2152094BA2692F
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Petr Štetiar <petr.stetiar@prplfoundation.org>
+On Sat, Dec 12, 2026 at 01:53:26AM +0530, Ayush Kumar wrote:
+> tmp006_read_raw() takes the conversion-rate field CR (bits 11:9 of the
+> configuration register, which probe reads from the chip) and uses it to
+> index tmp006_freqs[], a table of five rows. The field is three bits
+> wide, and the datasheet (SBOS518E, section 8.3.3) names CR settings 101,
+> 110 and 111 as low-power modes, so a chip left in one of them, for
+> example by firmware before the driver probed, sends a read of
+> sampling_frequency past the end of the table:
+> 
+>   UBSAN: array-index-out-of-bounds in drivers/iio/temperature/tmp006.c:114:22
+>   index 7 is out of range for type 'int [5][2]'
+> 
+> and sysfs reports whatever follows the table.
+> 
+> Return -EINVAL for a rate the table does not describe.
 
-The ICP-20100 measures barometric pressure and temperature. Describe
-its I2C and SPI connections, SPI peripheral properties, and optional
-interrupt. Require both supplies because VDD powers the sensor core
-and VDDIO powers its digital interface.
+> Found by running the driver against random register contents with
+> UBSAN enabled.
+> 
+> Tested on Linux 6.8 with a simulated chip, with and without the fix: the
+> file now fails with -EINVAL and UBSAN stays quiet. Not tested on hardware.
+> 
+> The patch was written with the help of an AI coding assistant (Claude),
+> which also found the bug with a test harness that runs the driver's
+> own source against simulated chips.
 
-Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
----
- .../bindings/iio/pressure/invensense,icp20100.yaml | 84 ++++++++++++++++++++++
- MAINTAINERS                                        |  6 ++
- 2 files changed, 90 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-new file mode 100644
-index 000000000000..2f42b6028a38
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-@@ -0,0 +1,84 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: InvenSense ICP-20100 Barometric Pressure Sensor
-+
-+maintainers:
-+  - Petr Štetiar <ynezz@true.cz>
-+
-+description: |
-+  The InvenSense ICP-20100 barometric pressure and temperature sensor
-+  supports I2C, I3C and SPI.
-+  Datasheet:
-+    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
-+
-+properties:
-+  compatible:
-+    const: invensense,icp20100
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    description: The INT pin is open-drain, active-low.
-+    maxItems: 1
-+
-+  vdd-supply:
-+    description: Sensor core power supply.
-+
-+  vddio-supply:
-+    description: Digital interface power supply.
-+
-+  spi-max-frequency:
-+    maximum: 12000000
-+
-+  spi-3wire: true
-+
-+  spi-cpol: true
-+
-+  spi-cpha: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - vddio-supply
-+
-+dependencies:
-+  spi-cpol: [ spi-cpha ]
-+  spi-cpha: [ spi-cpol ]
-+
-+allOf:
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        pressure@63 {
-+            compatible = "invensense,icp20100";
-+            reg = <0x63>;
-+            vdd-supply = <&vdd>;
-+            vddio-supply = <&vddio>;
-+        };
-+    };
-+  - |
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        pressure@0 {
-+            compatible = "invensense,icp20100";
-+            reg = <0>;
-+            vdd-supply = <&vdd>;
-+            vddio-supply = <&vddio>;
-+            spi-max-frequency = <12000000>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d748974b429f..84441e8f7807 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
- F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
- F:	drivers/iio/imu/inv_icm45600/
- 
-+INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
-+M:	Petr Štetiar <ynezz@true.cz>
-+L:	linux-iio@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-+
- INVENSENSE MPU-3050 GYROSCOPE DRIVER
- M:	Linus Walleij <linusw@kernel.org>
- L:	linux-iio@vger.kernel.org
+Do not send a bunch of patches which require the same adjustments.
+For example, these two or even three paragraph has little value in
+the commit message(s), move them to the comment block. The lore.kernel.org
+archive will still keep that information there.
 
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
