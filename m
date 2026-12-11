@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003049;
-	b=ZOoboYogAYpERYg5wN8yS0tzvK/9PpUsbPwFDp9NYV9y43O6GEj/PYFneCypzgedH2WY
-	 WW5HrsB9Ir0bIx9hnEdfMNo9mkKwQ6O2HWzWwLw4SQppwk/vR7lXlnfAPXg0WEZRt0wRE
-	 /UJIjrRY3bI0V/zmezSs7XQvbVXsY+uj/Jk20KD6qQs2omwvnia72rb2uCQTRZeAFScbE
-	 oE6mLbwps3OBzwtueanNwB45Iin9y3umXZUbkq9xBo7qrXkrHqfnrxBtomXd0BNb9Cvut
-	 VAPAEStBrdwf0JmNE20MnF2o+tMoAv3erXeTSHMitutFo4bxaPmiT7QeCwbvS4AsteA==
+	t=1797003057;
+	b=iB/qA7aJcJ1+4r/LKbl7RXMNcBcOCZ159b8cQ7urR/20rXEDRSf75uGfcAmlqTj8Dy7T
+	 sEFuvzyguHk3pMv3a+dDB3SBs+nDKRZVuAyWmsjfydZGtJ3+HjbgPQszNLTOmwI2viCL9
+	 M0ygS2yqvafypoxumZb2iifLEFtyi1AJXfWZlvlvkgkZJf9rBfVnNiimTbCQVtjPfr1FD
+	 +Occ1+WynaPeUqRzq0Wg8f0sRCWRq4xMqhTIzix1aLLAyKMUQgGRfYIIkHPH83SMwP8XI
+	 3LsAkAxtUZrZkRk3ZJlBDTSPlFMyFV4EYFBMkXNO9nR4bgwY5Y80dMQb8mSvMch/uFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003057;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7OLUi1KMyrKciFGrQzhUeZ8Twrh+V7tJlgbYH/YByOo=;
-	b=d8OyBf8kX9U3F0sBbvT3eB/jG1gu01+RKjYPCUJ/mPzGMHe8ccmW1Yb67eCbXzCN/qKl
-	 W3cx+pWq/8D3YCgLBy2PdhToz4g2IwDbDR+jAlxx6Gs+kl7Meegz6682CbCov8nlarnX/
-	 L9lpfhAmWPTQA1PR1Hzhf0AdkHDkExLPs1y36OQnBUiCkgCHcRGExwhUr7nFPkxeWTq+D
-	 kLO2mVkasthXw9yQlYNFFNgkB21WXI4RmwfLfMmM6DWwEttl1Vf/l9TVDfcSbAKUDl0gN
-	 5s/KUOky2C/W95X9OEKLYmSf3Uxpjocy5mU4bsFLQBUnYdMCfffjZOnPwawI34s2xGA==
+	bh=H1MEYy3uprpOG7UCwzeRxFE3ZKrd+Ombsb/nJDdtIVY=;
+	b=r2N7rKZ0nHer18bLrk1FsofJLYXIHBPZ564lsMCr8Si9aVGsvskh9BoXH9LSk9JeBvt0
+	 0rruUvp/TregsoxNJ53jqEu0nL2BHbfGYiUFvN0CfF7MIiv61QKLRX5SVcOPXxCO5iofi
+	 oQOQhqSyhaSGqITP5B38vvf3DKAbN37wBqTJ5M5UCYb/rsa6333+qvEn6FrmYFiqojlFd
+	 KSkpTy2UlXjxqTFQntu4b0Ph7LLBU48kIiHRcIPaBeOXsdK1TBUgOT4FYxYinmJrHN4Xm
+	 SZdKGnGJIJAEHS0z9Ow4X2mENd3c5biJyPVT/FYNxzi+45RC1FMRkF5MrUeOHa/FVzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL5InLZT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZREK6b+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA06B606A32E;
-	Fri, 11 Dec 2026 15:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE50C606A31A;
+	Fri, 11 Dec 2026 15:30:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL5InLZT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64D81F01564;
-	Fri, 11 Dec 2026 15:30:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZREK6b+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA2221F01562;
+	Fri, 11 Dec 2026 15:30:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003049;
-	bh=7OLUi1KMyrKciFGrQzhUeZ8Twrh+V7tJlgbYH/YByOo=;
+	s=k20260515; t=1797003056;
+	bh=H1MEYy3uprpOG7UCwzeRxFE3ZKrd+Ombsb/nJDdtIVY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bL5InLZTDLJNPxk88zqk1V+uWiRuUF3Z6gPgUR6SlwH9m9bUMHOa+dMnK8NMiNhE+
-	 p0hbnkcZx2BNDskoQZ8CoDrBVS5HiMJLBvS5CL3kJQdmj8Vd4CNtvE8vi/u0x1tZ0W
-	 SkLeSGv5zolyWBh8CVtbVIwMreRyyh1yo/N57q/OqO9IJYzHUv7nz5C+oSzSz0g/8q
-	 u41FyJH8SVaek6DVx/9ZD5G/svagt4AgReupAnj5kEka9dLQpwQTsiJLjoXn9F5D5M
-	 Sm+ejs82nhP/viE32XmZsWdFNNrZ1HpSY7zRsl/4E8EhHIgdTBPy2WbUwYr3xICYB6
-	 4YLAif9j/xcIA==
+	b=dZREK6b+D5z029x3G2obTeI2rbR/Qo+RNnIwU6XAGa9nF14bfo2COec44CSCyf4YK
+	 gHmkHvsc7S0MjqWDv26+y9OXeeIiobCX9exGRtO/2zE7UuY+1+31+GrE/d/FIIm8bN
+	 JPYvk81RKmdADFsEhqyhOntJ3/1OM0WkEFmTimW8Tq5cwPfc33tdnn2sN+QaIqKr7J
+	 IA8Wabum9fJcM6yVPdPqG5K08lN5rNY7DkjBP5+ZxnZO4ujtgJyInUrzYaQE0uvASB
+	 jURGitQaxeJvF1ScJtp9NwOTg/uCLou+Ge/rNx6/RbCKjhd49dZINqGhpF4M5rQepD
+	 mjMtRtQtyftYA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jonathan Cameron <jic23@kernel.org>,
@@ -49,9 +49,9 @@ To: lee@kernel.org,
 	linux-iio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 01/12] iio: proximity: hx9023s: Validate firmware size and register count bounds
-Date: Fri, 11 Dec 2026 15:29:15 +0000
-Message-ID: <20261211153035.4095032-2-lee@kernel.org>
+Subject: [PATCH 02/12] iio: proximity: hx9023s: Wait for async firmware callback on probe failure or remove
+Date: Fri, 11 Dec 2026 15:29:16 +0000
+Message-ID: <20261211153035.4095032-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
@@ -66,63 +66,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hx9023s_send_cfg() reads header offsets and reg_count from the loaded
-firmware blob and iterates reg_count register pairs in
-hx9023s_bin_load() without validating fw->size against FW_DATA_OFFSET
-or reg_count * 2.  A truncated or malformed firmware image causes
-out-of-bounds slab reads.  In addition, returning early before
-release_firmware() leaks the firmware struct.
+hx9023s_probe() passes devm-managed data to request_firmware_nowait()
+without synchronising with hx9023s_cfg_update() on subsequent probe
+failures or device removal.  If probe fails or the device unbinds while
+firmware loading is still pending, hx9023s_cfg_update() dereferences
+freed data and regmap.
 
-Validate fw->size >= FW_DATA_OFFSET and reg_count * 2 <= fw_size -
-FW_DATA_OFFSET, and move release_firmware(fw) into hx9023s_cfg_update()
-so it always runs after hx9023s_send_cfg().
+Add a completion signalled on every exit path of hx9023s_cfg_update()
+and wait on it via devm_add_action_or_reset().
 
 Fixes: e9ed97be4fcc ("iio: proximity: hx9023s: Added firmware file parsing functionality")
-Closes: https://sashiko.dev/#/bug/linux-ad6e310c-4cd2-4af3-86df-fcd333ab1b2d
+Closes: https://sashiko.dev/#/bug/linux-fab76b8c-543d-4995-a9b2-515c1ccb942b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/iio/proximity/hx9023s.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/iio/proximity/hx9023s.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
-index 2a6da557f22e..4731d646c8e6 100644
+index 4731d646c8e6..de2441feafe4 100644
 --- a/drivers/iio/proximity/hx9023s.c
 +++ b/drivers/iio/proximity/hx9023s.c
-@@ -1031,6 +1031,9 @@ static int hx9023s_bin_load(struct hx9023s_data *data, struct hx9023s_bin *bin)
+@@ -12,6 +12,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/bitops.h>
+ #include <linux/cleanup.h>
++#include <linux/completion.h>
+ #include <linux/device.h>
+ #include <linux/errno.h>
+ #include <linux/firmware.h>
+@@ -135,6 +136,7 @@ struct hx9023s_ch_data {
+ struct hx9023s_data {
+ 	struct iio_trigger *trig;
+ 	struct regmap *regmap;
++	struct completion fw_done;
+ 	unsigned long chan_prox_stat;
+ 	unsigned long chan_read;
+ 	unsigned long chan_event;
+@@ -1073,19 +1075,29 @@ static void hx9023s_cfg_update(const struct firmware *fw, void *context)
+ 	if (ret)
+ 		dev_err(dev, "regcache sync failed\n");
  
- static int hx9023s_send_cfg(const struct firmware *fw, struct hx9023s_data *data)
- {
-+	if (fw->size < FW_DATA_OFFSET || fw->size > U16_MAX)
-+		return -EINVAL;
-+
- 	struct hx9023s_bin *bin __free(kfree) =
- 		kzalloc(fw->size + sizeof(*bin), GFP_KERNEL);
- 	if (!bin)
-@@ -1041,7 +1044,8 @@ static int hx9023s_send_cfg(const struct firmware *fw, struct hx9023s_data *data
- 	bin->fw_ver = bin->data[FW_VER_OFFSET];
- 	bin->reg_count = get_unaligned_le16(bin->data + FW_REG_CNT_OFFSET);
+-	return;
++	goto out;
  
--	release_firmware(fw);
-+	if ((size_t)bin->reg_count * 2 > bin->fw_size - FW_DATA_OFFSET)
-+		return -EINVAL;
- 
- 	return hx9023s_bin_load(data, bin);
- }
-@@ -1053,11 +1057,13 @@ static void hx9023s_cfg_update(const struct firmware *fw, void *context)
- 	int ret;
- 
- 	if (!fw || !fw->data) {
-+		release_firmware(fw);
- 		dev_warn(dev, "No firmware\n");
- 		goto no_fw;
+ no_fw:
+ 	ret = regmap_multi_reg_write(data->regmap, hx9023s_reg_init_list,
+ 				     ARRAY_SIZE(hx9023s_reg_init_list));
+ 	if (ret) {
+ 		dev_err(dev, "Error loading default configuration\n");
+-		return;
++		goto out;
  	}
  
- 	ret = hx9023s_send_cfg(fw, data);
-+	release_firmware(fw);
- 	if (ret) {
- 		dev_warn(dev, "Firmware update failed: %d\n", ret);
- 		goto no_fw;
+ 	ret = regcache_sync(data->regmap);
+ 	if (ret)
+ 		dev_err(dev, "regcache sync failed\n");
++
++out:
++	complete_all(&data->fw_done);
++}
++
++static void hx9023s_wait_fw(void *context)
++{
++	struct hx9023s_data *data = context;
++
++	wait_for_completion(&data->fw_done);
+ }
+ 
+ static int hx9023s_probe(struct i2c_client *client)
+@@ -1131,6 +1143,7 @@ static int hx9023s_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "channel config failed\n");
+ 
++	init_completion(&data->fw_done);
+ 	fw_name = "hx9023s.bin";
+ 	device_property_read_string(dev, "firmware-name", &fw_name);
+ 	ret = request_firmware_nowait(THIS_MODULE, true, fw_name, dev,
+@@ -1138,6 +1151,10 @@ static int hx9023s_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "reg config failed\n");
+ 
++	ret = devm_add_action_or_reset(dev, hx9023s_wait_fw, data);
++	if (ret)
++		return ret;
++
+ 	if (client->irq) {
+ 		data->trig = devm_iio_trigger_alloc(dev, "%s-dev%d",
+ 						    indio_dev->name,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
