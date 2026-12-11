@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002753;
-	b=hrZzN7qEvzTI7vw3837KQKCdVgfh8efCwPAvI3hWxpSCOnP206ckKdQnJimhlWXOR4jz
-	 aiUyVusPbEuXiXykaQbffWvTF3eOLRYN5v4XLFTRJC4c/88/+SVizO1a7/kjDnoxd7KIY
-	 dnbKY0ETFeY6l++BW3ztG5cusnp5Bm+uTPV3yuwfpS1jTkIur3aNLy5HdEMrTIO6CU7lF
-	 Ycbz3s6dM6LO9tMCcGnxW/ZnUoRMdJVHFgfQFml5bQvmtmBfyM2AYClc14S5s1uDqCHtF
-	 RE1M/oNVtITxpLsJLISNpE1IlIoSCQ0yXi2Cl97rC/nMIFWjVJbzgCm0mvH9364AylA==
+	t=1797003042;
+	b=DXj8wNWRgRHaxEjXAqliaXHFsdShhBVeCysH9zH69WveBvT8vHOxtAhzI+zoidGC0ydi
+	 16BgD+DCm3K3nO+ZAda2AdLR/9kp8HtBrM72/iLEwDMDRzGHS0BNqR5ZMFKuvvruqdrI1
+	 Xh7TSgy1+beP053zIJSDgKzJC4nBWNu45w+mjhYRVa7MS7H40wNBf++gqpJpn8njwM2OB
+	 cpp0u3nsp6YhI5RB2Caz2J60mjS2M8J3rD+Qf8IC4fe+OLrRURr27npiLDZNVqVG5UcnO
+	 XRxorSNPDJZ13V1Q45C2BhWUFWww0q2Be0TaHDv4IkKs22S+EsGdG6dySHqydWK+iKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002753;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RgeJVuPKLIFp+uKyp7W3eD6X3I+0P8weQkRVQcy8hyU=;
-	b=dhrY0eYIiE0osPeNC8BCu4qiX0wQRF+4AgiORcCNAu8wlrziO+ZphZY0CVoT3qC3fNe9
-	 ijB0u3g81pheIfPeIamvX5OIiB+BlN6KaRUI4yoVnpjzOyvxzHbVoSPjCGo/YvZ0TGiZp
-	 CTkUfNil5zG8KEMxyOSYNGRd/tof0ykEpEdIm48fyqJJypLfefD+wH3yUqAVJvsAoa4t8
-	 uRP5G0tsIu+1izG6b4UBVtm4EUa4FoHxWTl5AXJA40IqNeLNSHpQwty6CxG5rPvut3ZyQ
-	 7+cbaI9Ao4ngb4y7XiTMK7p3k7fZ7vlMSBV7Tg9lOn1ifIGLSaCv+PLExiLkWwoMJyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003042;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RVfg49Kj9kFU6ECPq5AzuHIi9TFnZdcq2zB1lxBbDL0=;
+	b=QYqiuZeBtFor1hnh6O8X2AQLuneCbIUaDx9Rh8ZXzbJFDZw3RT2JbXjOsWMNgK/P0KBs
+	 /uVawm0Vk4CMA2Wcbh7jXkvPLavYNMezhDzBrJRM6zlbccn+4Uc/d/NKYFc5PSwZ1xjwU
+	 5aswhEyzFZt/Lkj8HBlasFnOaZJlT/GVB61337jwpxahzXOOGX2S5Tr6xIHWHa87HLXv6
+	 B96sKtWZ+aThw50pF1n/Fr5cstQfMWot3MYaK8msQmA3Rs6Fp6hRCshEceTSiIQXtuEGz
+	 gxVKJQjHTXdc+OmI3s4vA4mnuyJBC6wv65vr8y0TFnGqJqnGjc6dTJFdMOsUMYSw6Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Gh55t/Mo";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G0kO8/6o";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7D8606A31A;
-	Fri, 11 Dec 2026 15:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B84B606A31A;
+	Fri, 11 Dec 2026 15:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh55t/Mo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797002754; x=1828538754;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RgeJVuPKLIFp+uKyp7W3eD6X3I+0P8weQkRVQcy8hyU=;
-  b=Gh55t/MoFp/r9z+GSlQiKJhhVny8iOJZ/s64OnY2sdYalf00ee93H/Ib
-   Sl73pb2qX7mTCXicIu4ha5h2KQYO23ud9DZeDaI5ula2//wlYpyZI7bpS
-   UPse281aA4FVspEqSq1YIPYrOyQMhcTFdBXX1w7BxgxIiMLTDEf39W5b1
-   aPI43z2G6Kt2Fu0IUrRf4UT4+AvjbmsLTcsQFFURncTmTQKYmbVtHtF+e
-   IjMwo2M0ucTfqlLUKZADQTA++zm71Fe827ybtBRypRQVDigwjioSkkUyg
-   eDxETB/cGkYTZnvlJi024vzaHhri6YEGt57i9ZeD1JHDjXV/W6CXco3Fr
-   A==;
-X-CSE-ConnectionGUID: akV461csRn2tZy+/5FPv4Q==
-X-CSE-MsgGUID: gtGLAiTSQY6+4WcGYTK+vQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5932594"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5932594"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:25:53 -0800
-X-CSE-ConnectionGUID: flQzkWCtR7CQTKc0bAAHzQ==
-X-CSE-MsgGUID: WW106Or1T8iLvXkU5yrdOA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15658609"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:25:49 -0800
-Date: Fri, 11 Dec 2026 17:25:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, Michael.Hennerich@analog.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, songqiang1304521@gmail.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH 0/2] iio: adc: add AD5940/AD5941 driver
-Message-ID: <axwV-vUhQqyyX39u@ashevche-desk.local>
-References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0kO8/6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E996C1F01564;
+	Fri, 11 Dec 2026 15:30:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003042;
+	bh=RVfg49Kj9kFU6ECPq5AzuHIi9TFnZdcq2zB1lxBbDL0=;
+	h=From:To:Cc:Subject:Date;
+	b=G0kO8/6oD1KFj6YOFJqr3yozJ0MYCiZiOdARW8QDTtnkehdNTrGYM6FWBj99UsEDH
+	 pGT8yjmcCeUXoAJnij4Z2HsQD373ietvethiMvkmBRT9gasFnoQ7X/WqMQ8f3PnQqt
+	 j+q1oU5CV6RczifM4Y7h3aZExh4sGsvONpOzXTQDNnQYhqTAsRfy9MRyHc0QakLl2d
+	 02JEFSMpAUS8m0vDN80fPIyiiaThyzBLAchqCXYQ8XVB+z+m1L65EyHDFy2C1wNkyl
+	 EEDkxrVN3ragEkZxYTuZ9lBvCFjD+IkzCq273G1PsCBfM3zh8n4zxnODJbKn8Fej9e
+	 SVMM1jfg+3Euw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Anshul Dalal <anshulusr@gmail.com>,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	Archana Patni <archana.patni@intel.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Cosmin Tanislav <cosmin.tanislav@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jyoti Bhayana <jbhayana@google.com>,
+	Kent Gustavsson <kent@minoris.se>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux@analog.com,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Marcus Folkesson <marcus.folkesson@gmail.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Nikhil Gautam <nikhilgtr@gmail.com>,
+	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Yasin Lee <yasin.lee.x@gmail.com>
+Subject: [PATCH 00/12] iio: Fix firmware, DMA, and HID sensor bounds issues (batch 2)
+Date: Fri, 11 Dec 2026 15:29:14 +0000
+Message-ID: <20261211153035.4095032-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -81,35 +81,75 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 10:28:10PM +0800, John Erasmus Mari Geronimo wrote:
-> The AD5940 and AD5941 are high precision, impedance and electrochemical
-> analog front ends with an SPI interface.
-> 
-> This adds a binding and a driver for single voltage conversions on the
-> ADC.
-> 
-> The driver is a forward port of the AD5940 driver written by Song Qiang
-> for the 2019 Google Summer of Code, which was only merged into ADI's
-> rpi-4.14.y_GSOC_2019 branch. Song Qiang is kept as author with his
-> Signed-off-by, and my changes are listed in a [Jem: ...] note in each
-> patch.
-> 
-> Tested on an EVAL-AD5940ELCZ and an EVAL-AD5940BIOZ with a Raspberry Pi
-> 4B (6.12 based vendor kernel).
+These issues were reported by Sashiko.
 
-Cool, but why a brand new driver?
+This second IIO batch fixes twelve firmware-parsing, DMA-buffer,
+HID sensor bounds, and driver lifecycle bugs across IIO drivers.
 
-> Datasheet:
-> https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf
+Cc: "Nuno Sá" <nuno.sa@analog.com>
+Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>
+Cc: Anshul Dalal <anshulusr@gmail.com>
+Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>
+Cc: Archana Patni <archana.patni@intel.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: Cosmin Tanislav <cosmin.tanislav@analog.com>
+Cc: David Lechner <dlechner@baylibre.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: Jyoti Bhayana <jbhayana@google.com>
+Cc: Kent Gustavsson <kent@minoris.se>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: linux@analog.com
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: Marcus Folkesson <marcus.folkesson@gmail.com>
+Cc: Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: Nikhil Gautam <nikhilgtr@gmail.com>
+Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Yasin Lee <yasin.lee.x@gmail.com>
+
+Lee Jones (12):
+  iio: proximity: hx9023s: Validate firmware size and register count
+    bounds
+  iio: proximity: hx9023s: Wait for async firmware callback on probe
+    failure or remove
+  iio: scmi: Prevent division by zero in ODR frequency conversions
+  iio: addac: ad74413r: Reject sub-ohm shunt resistor values that
+    truncate to zero
+  iio: accel: kxcjk-1013: Request IRQ after trigger setup and free
+    before teardown
+  iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+  iio: dac: mcp4821: Use spi_write_then_read() for DMA-safe SPI writes
+  iio: adc: mcp3911: Use spi_write_then_read() for DMA-safe SPI writes
+  iio: orientation: hid-sensor-rotation: Validate raw_len before reading
+    samples
+  iio: accel: hid-sensor-accel-3d: Validate raw_len before reading
+    samples
+  iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
+  iio: pressure: hid-sensor-press: Validate raw_len before reading
+    samples
+
+ drivers/iio/accel/hid-sensor-accel-3d.c       | 29 ++++++++++++---
+ drivers/iio/accel/kxcjk-1013.c                | 26 ++++++++-----
+ drivers/iio/adc/mcp3911.c                     |  2 +-
+ drivers/iio/addac/ad74413r.c                  |  3 ++
+ drivers/iio/common/scmi_sensors/scmi_iio.c    | 13 ++++++-
+ drivers/iio/dac/mcp4821.c                     |  3 +-
+ drivers/iio/gyro/hid-sensor-gyro-3d.c         | 29 ++++++++++++---
+ drivers/iio/magnetometer/mmc5633.c            | 37 +++++++++++--------
+ drivers/iio/orientation/hid-sensor-rotation.c |  8 +++-
+ drivers/iio/pressure/hid-sensor-press.c       | 20 +++++++++-
+ drivers/iio/proximity/hx9023s.c               | 29 +++++++++++++--
+ 11 files changed, 153 insertions(+), 46 deletions(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1.987.g2ec0ab4260-goog
 
