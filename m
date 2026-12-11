@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020859;
-	b=ZX+8ickuFx1xPCcYGYvpbtkc3zPuQTE9r/g6KOFe1zPF7CH+sGxDN7//bvUx1bU81Cwn
-	 KEpD3WhA7AuKGgd9sD6khBiLff60gyHCnGUU/1y5Lhjqxl/5vKtvdgtDTMNiD1cynsbcu
-	 pROXPUxXXdK+t5bRwJ1KtdAwFsXXdjyoRORT7Qlc7c3XtwV0PFzdgfCILGk4R3oHgTTge
-	 ESYmKUscZYNmq8y2lrzuvRS7sFm2cUe3uokUOLe4CJKiN3ubN5hkwJRDyAGiSxQDrUZiO
-	 8aM3YhNWjrv5BJ48s2MkssYP7C4oFtP8PHajzDVAQdxgvcak7eg7R8toChrpAX0wAbA==
+	t=1797020864;
+	b=mOnTzk7dVs+omnI0EgpxbrbXcMFbmM5p+ncbLpjFiatsALtrtT55Kerzj01Vl1N4IQv4
+	 jhklg8ej1FyXovWXXweKq+ax75k8qzLMVPYLa1EmJfXINquRjpdMH0X/0TQpjDGPgtX9Z
+	 mpKlKJbRYCEr1nEDhiiKiJE3mwwfbpYjKlsPx83jRUm3f1yhMk5ysyk1Lr203Qq+xhC6b
+	 GtZ5PemkvvcxsoWc9727wTnGOpIsZpIMYr6gGtXrG7GtPXtJU+MNrtIiAFNGtW1Lvspst
+	 MQcD7SuFhhs4RoNc6FxtXSad40bod6OfLcYcx+VvD2yPKg0VJZ9xGwT8G6I/FpRB5vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4zc7koIobrYhHZmmSle7OkHz6W5tduP3QoPexuFt8Xw=;
-	b=ZYRlLbq8Mb788cv2ChkTxcygxUfJeQl0WKobP/or4RZvNbRZOajHF3d4H/Ng0m5cHlN2
-	 t66tHDb2O5qbcf5NzR4QfWv3CoWWeWJJECNTVw9oSBEqjZgJYv3QIa0VCUjMJmLuQicB0
-	 CQ+Ih1+7pAQ28IupoVJoIOViPAhG37ybARQXrVrGsY6GRB/iKgeWX+24I6Idqh2EK1gfG
-	 vcZ2TeaYEvttsJNlR8L2OLe+LMSvC8KW335PQIrIlvdJRGdhCVslm0kPMOXeLDJppS9kz
-	 B2yNI1/hu5Ql0uWMrdiAkEVfOuRNb9PEcIxSh6QT5PrSaL1GF8EgV3HdR16K+U7cQ/g==
+	bh=wd07Twuv2Hyu/WUCBu79k4RgXOmfpsFkzf7v3xWHTCo=;
+	b=G3N01VCJjbFvf/eoph8fVlavx6FAad3E09LFm7wQ9hWvl6mmyusyWZloTGXpy1f1/UMd
+	 CMTUilIA4lRQgCml+q68QhgMRrMUY+bT3aYffRZ4lnyA1PJVPQMAICqIGPVtG5VR1sMYR
+	 LVwCwvyQYvCINzZ6q30nXyTOTXjEeC94yXYA4Nu0rl65dMBD5gNTnGHRAcRD/wj7P5R6x
+	 /8Rjv6T8RuSQLRG1ZSfgnPxzLPRkuLUIKmFTXA+hyI0ZeV2mGRKrmeFSuzx1mcmTRLBt2
+	 kzZOHnT01N6FdlIBOARsjo4CCZb3ZA+f650SYTuGQO1M4aG2s27eD3fInVVqI8BZOeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6ZEupzd;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUDaBBV+;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20627606A31A
-	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 20:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20627606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AD3606A335
+	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 20:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AD3606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6ZEupzd
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-168de2167deso66413c88.1
-        for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 12:27:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUDaBBV+
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38751528506so193284eec.2
+        for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 12:27:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797020857; x=1797625657; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797020863; x=1797625663; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4zc7koIobrYhHZmmSle7OkHz6W5tduP3QoPexuFt8Xw=;
-        b=K6ZEupzdClNGGT6K/7JNFHOEXOj8Et/M9gRvUNODEqh/SPLTKr7Mfeu+Plu8RbmtbS
-         Wl/FqQH/s+UzJbJJnRvoSTEr043OfJTTr1F8eZAIxTNsUKjNslEitXWYjoxbmr1NX8yX
-         nbyRIUAgIge0UKI9jXPi8qJlT9p7XfN5oJyHF1lHbTCZgcg5udFGWg8xEEG1H9vvhFC6
-         xBCLmW3XSPRXit8ygWTcuutb1PDLi23sRCiGDMtgoOIA3HhNOLRJItrYohd8ogCAE/Do
-         8ZHp9qyb2M/cy0qzpmO71QYKQAjSatWR1CikQUq5mIMlAb3xvyxiN9BTHtInXQOfAZ78
-         FxrQ==
+        bh=wd07Twuv2Hyu/WUCBu79k4RgXOmfpsFkzf7v3xWHTCo=;
+        b=CUDaBBV+dfaWipWlGs4qhy4kzXUbazcryMVCnFEjJgqhj7sPhAIIFz6lmqUjmNl37o
+         WMMex34uIWqN8fzRtgvfep7fHTafDeVaYOgSu6YdEuZdiSLRZjZ1SSO1V1UCKWHHT91D
+         GlBkYQMNf6yodnEiEKk7Pon8aGqkSp7wV/oV/NNksiO3x1+2wYhxFagr4fQEX6ORLRyt
+         s6H/T96FyR86OhnVDKfKgZW5pr0MPet4jxjVlvFMtCpobCU+05zmGUwwoX8gSPm0PgTO
+         pqeTrv02ddX5ZB4YhpvFCXN2sLYA/PQVTEUa4Bej8CzGYw4FG7XUa8bY/WKTFhKz/8DO
+         BFtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020857; x=1797625657;
+        d=1e100.net; s=20260707; t=1797020863; x=1797625663;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4zc7koIobrYhHZmmSle7OkHz6W5tduP3QoPexuFt8Xw=;
-        b=I7pm/NcExuItjVIc0+CnyvNr8FGRDxhopGyuqz1pJGxKGM/57kYMHQ6MW2i8/XYLTd
-         JaJN65gaEQuv3TfB7FaFSLLSP3QsPuOUt//j39ryXm5I2NZHCXzxf0Jfa4dMIcsj7v7l
-         wLsPniF+QHIgVLqAY9/s67jccPtbn3Q+3CJ/9/duPEi3haDrhhe3/h2JxF3if+soEWYv
-         35iXFRCeFOOGj6iLfRbLigeBoZydgENEQatuPWpUvSLj0TLh9rtkdDIk7yOEykDCRJqj
-         wpTX3J0A59dlgk10qdPwxPKU+VcVnT6ZxjSDMwmsRXaJjAdLtmqjrIVRwIJIubALvVM+
-         3QFw==
-X-Forwarded-Encrypted: i=1; AL+hErGC5fUWNSaM2gYDH9azLzLYXSVDNELA0nUbzwsbtQVZguYWVqMJhewLv2UU6E5V3SLDTqYqDqQbYZI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHRo7UieOa+oyWJvJAAhkJSbxVOMNmyQoWqdgMEXyb95MrKJOV
-	Ga55ya68jZhEs3wUazDyxaldbDtRD/utqTsaUHu11bS1RLhXF180aggO
-X-Gm-Gg: AZFdTZevHScndlP4XNS8iKhxGhUkCVbxCaJhxd/xXH/LsZIH3MWoFpPkIRARBhKC9qY
-	2IuFupC20q/s5jq2kkTQkYhXDAJ1I8n06vMNbU4+islZlUBE6/1+4HQJAUvt7uLfi04sNvj50qY
-	hbV0Ukq8S7MMRWE2QiotGoy1YvHHZijQrj81LIyFEoL5qZknr/oFIuKjcFGtxW1FJfBCRSY0Fip
-	dV9QyOcKLE3W/5p68QWkh7bW5dhBJuhDPJUvJV4qoPltUpREmpyPMXueIJXmkJM7btX+4QTG5DO
-	SBCrjIYzGJJaaXl1Kpsmoua6IZWrQSgMfw/iW55CLfTmKC3uIzXYkYMoDnYEbe9Clov/My2gryD
-	T67rNcn5y7HU4QYTOubgd5TVv7aXSNg2CzdzH/+/Altd13vs+koGTu5Ra8A6ReQizYWpC7zZiVN
-	ANeH94ZPEUH77WPzB6XP7amR4R14hmPfz1tThLg8ciP8UJKwnupGt3hJzXDGJiF5IpCZ47UQ9EX
-	U+FSeqCHap5+AXia7uKFAoNUNG4ck5fNPUNZzd/BOAfz3AhNPEEV5B1Zw66HCbPKo9JU6yDY+M1
-	FLOW9BsY1j5VFdFhTGGBhKP6JtXgYtUfktFqoat4tznQTk9xqRfa3a2+kt5M0JxqE1yT8sY2wPA
-	YPgU92TVeNLX8xOanv1GPc/P03aNqgtIEi8aP/h08AN1ZcC7+K0BdL0IYbu88D28VINQv+zTC+R
-	r5FFIVUgDRVQ==
-X-Received: by 2002:a05:693c:87d6:10b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389f480adc5mr136243eec.2.1797020856946;
-        Fri, 11 Dec 2026 12:27:36 -0800 (PST)
+        bh=wd07Twuv2Hyu/WUCBu79k4RgXOmfpsFkzf7v3xWHTCo=;
+        b=VZPGeXLxpiRVjpmZkYuJ9E/kBPMaMu5DJub2L1C4aFbfBhmEqDR2gRreileiG24gkj
+         uQhIvOEkiiEEZOgBbCug8rsqZRQgmO9NYz6L4cwHiTBcPsZX7/l9DdGxA14gZV2KWXe+
+         qO5I52nwISreTX4bfhLvcf/aEMRO+ipFbmmCXFIzCgFN7WByke4lEzHBRKEYWsCcFNmd
+         JZHOxsApD+elRznHzK0otJEZYELKyONYdNXIK6Vg9ucQtyKeJDRJ3r52H+HqhmfRs6Uv
+         6pdbDfmcQexXLluwppf+23P6wdxM0IlRKl5w0W4jeNcwjfJcsbxR9zaejmfnp+kC301Y
+         q7Ag==
+X-Forwarded-Encrypted: i=1; AL+hErFaRXKcr96XawjAvfsD08bJnEE2IUI1FsJTQ5QXmo3y2w6f5OCnwN6YwAU5M17d56mvKAY3K/8s50w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVsnb9oFbhTKqsCX8tbzKZ6iOD5Qkviybaf1mLPHVoJYozaxu9
+	B19M0nWMkq1tmsTKfnBgjwnCwcIOl9+cWQ0ly/Ba0LOa2mgNjuv7e2Fs
+X-Gm-Gg: AZFdTZc3fDjDAs9AkwXjw8GCObU2KsWLJQqOghsbFsjvEfoaXsx5PJLQ4rwrPtUn+UF
+	LoO52nf6pqGW1Ca8gH/VPTIzbMrzIkWEDp6YNV4PM8bxg5a+A13jPAMMBP/kkbRgTvuKUWSj04v
+	y0aWON7KyFn17YBHzZummDwvCnamHW4D5N4MavKfUtJob0NzIGvIiIYFzLWI+6n0NZZvV+FrMNq
+	6gmxevMKPVBklSQf3spNXZCq+Uzfy7AxymVmjRdVkkNo8o7TJiChsZQYRIYaRX2m2GfE4v0ojn0
+	vkI7RZdIdQ0JL3nEI1jk1D2mMZUc3qQKKaY4AoClrfwNmCI+4WbF8k8hKWCb1wSGxrBibJl8AQT
+	KLf6LwdOmy6jgwuAcw+xe3eAE1M+aRf8krO807+/HTmMMtlkEx7vn0naVTpghf4lBd4ts6BrFOe
+	5KBh5WyJOck4MYImlrx17AcJpZrRBi2pTpqiMr8VJ8ihaH3xGDSqJGoJo3gcIQjHtSAFRVMd616
+	a25ZPeQYA9B8YTCmRuuFUEF02EO72qIYazM6ldI0jNN+mXMBj9HkmTO5AoWcMJgvvX+Zzb/wQve
+	Wfgr2B/8oS7WrIogVbW2eOvxSFVOVf71+vf1MHUOSMfe+YQ8DJBQ4u+cHkvFYEns/wSyhj7H0di
+	i3sWk8zNIut3E3eEcXJCL6SmWoC+CMaBjicSq5K3JyDP37KhRiu7s9kN0AZL/xDNuxiiNEJVgry
+	LDvy/wmoyItDo=
+X-Received: by 2002:a05:693c:8804:20b0:386:a698:6755 with SMTP id 5a478bee46e88-389f455a065mr169127eec.0.1797020863315;
+        Fri, 11 Dec 2026 12:27:43 -0800 (PST)
 Received: from localhost.localdomain ([2409:40c4:5c:8fde:4ca4:e194:67b3:5556])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f36e61c4sm864724eec.2.2026.12.11.12.27.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f38e86f6sm1062482eec.6.2026.12.11.12.27.40
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 12:27:36 -0800 (PST)
+        Fri, 11 Dec 2026 12:27:42 -0800 (PST)
 From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 To: jic23@kernel.org
 Cc: dlechner@baylibre.com,
@@ -87,9 +87,9 @@ Cc: dlechner@baylibre.com,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Subject: [PATCH] iio: light: tsl2583: load the defaults before registering
-Date: Sat, 12 Dec 2026 01:57:30 +0530
-Message-ID: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
+Subject: [PATCH] iio: magnetometer: hmc5843: fix out-of-bounds read of sampling_frequency
+Date: Sat, 12 Dec 2026 01:57:37 +0530
+Message-ID: <20261211202737.72111-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -102,56 +102,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tsl2583_probe() enables runtime PM and registers the IIO device before
-it loads the default settings. Registering the device resumes its
-parent, the I2C client, so the chip is first powered on with the
-zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
-of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
-Userspace can also read and write the settings in that window.
+hmc5843_read_raw() reads CONFIG_REG_A and shifts it right by
+HMC5843_RATE_OFFSET to index regval_to_samp_freq[], without masking
+the rate field (HMC5843_RATE_MASK, bits 4:2) first, so bits 7:5 of the
+register stay in the index. On HMC5883L and HMC5983 bits 6:5 set the
+number of samples averaged, and on HMC5983 bit 7 enables temperature
+compensation. With any of them set, for example by firmware before the
+driver probed, the index is 8 or more, past the end of the table, and
+sysfs reports whatever follows it. A rate field of 7, which HMC5843 and
+HMC5883L do not use, also reads one row past their 7-row tables.
 
-Load the defaults before enabling runtime PM and registering the
-device.
+The table is reached through a pointer in struct hmc5843_chip_info, so
+UBSAN does not see the access.
 
-Found by comparing the driver's bus traffic at probe with the settings
-it reports.
+Mask the rate field, and return -EINVAL for a rate the table does not
+describe.
 
-Tested on Linux 6.8 with the driver bound to a simulated chip, with and
-without the fix; not tested on hardware.
+Found by running the driver's unmodified source on Linux and, as a
+user-space process, on another OS against the same random register
+contents, and comparing the two: the values read past the table
+differed.
+
+Tested on Linux 6.8 with a simulated chip, with and without the fix:
+with bits 7:5 of CONFIG_REG_A set, sampling_frequency read values such
+as -1461469528.020621, and now reads the 10 Hz the driver set at probe.
+Not tested on hardware.
 
 The patch was written with the help of an AI coding assistant (Claude),
 which also found the bug with a test harness that runs the driver's
 own source against simulated chips.
 
-Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
+Fixes: f326a5250611 ("staging:iio:hmc5843: Added regmap support")
 Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 ---
- drivers/iio/light/tsl2583.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/iio/magnetometer/hmc5843_core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
-index 2d041b753..564d75ff2 100644
---- a/drivers/iio/light/tsl2583.c
-+++ b/drivers/iio/light/tsl2583.c
-@@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 	indio_dev->name = chip->client->name;
- 
-+	/* Load up the V2 defaults (these are hard coded defaults for now) */
-+	tsl2583_defaults(chip);
-+
- 	pm_runtime_enable(&clientp->dev);
- 	pm_runtime_set_autosuspend_delay(&clientp->dev,
- 					 TSL2583_POWER_OFF_DELAY_MS);
-@@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
- 		return ret;
- 	}
- 
--	/* Load up the V2 defaults (these are hard coded defaults for now) */
--	tsl2583_defaults(chip);
--
- 	dev_info(&clientp->dev, "Light sensor found.\n");
- 
- 	return 0;
+diff --git a/drivers/iio/magnetometer/hmc5843_core.c b/drivers/iio/magnetometer/hmc5843_core.c
+index fc16ebd31..537ef25ba 100644
+--- a/drivers/iio/magnetometer/hmc5843_core.c
++++ b/drivers/iio/magnetometer/hmc5843_core.c
+@@ -384,7 +384,9 @@ static int hmc5843_read_raw(struct iio_dev *indio_dev,
+ 		ret = regmap_read(data->regmap, HMC5843_CONFIG_REG_A, &rval);
+ 		if (ret < 0)
+ 			return ret;
+-		rval >>= HMC5843_RATE_OFFSET;
++		rval = (rval & HMC5843_RATE_MASK) >> HMC5843_RATE_OFFSET;
++		if (rval >= data->variant->n_regval_to_samp_freq)
++			return -EINVAL;
+ 		*val = data->variant->regval_to_samp_freq[rval][0];
+ 		*val2 = data->variant->regval_to_samp_freq[rval][1];
+ 		return IIO_VAL_INT_PLUS_MICRO;
 -- 
 2.55.0
 
