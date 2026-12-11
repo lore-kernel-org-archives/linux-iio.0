@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003057;
-	b=iB/qA7aJcJ1+4r/LKbl7RXMNcBcOCZ159b8cQ7urR/20rXEDRSf75uGfcAmlqTj8Dy7T
-	 sEFuvzyguHk3pMv3a+dDB3SBs+nDKRZVuAyWmsjfydZGtJ3+HjbgPQszNLTOmwI2viCL9
-	 M0ygS2yqvafypoxumZb2iifLEFtyi1AJXfWZlvlvkgkZJf9rBfVnNiimTbCQVtjPfr1FD
-	 +Occ1+WynaPeUqRzq0Wg8f0sRCWRq4xMqhTIzix1aLLAyKMUQgGRfYIIkHPH83SMwP8XI
-	 3LsAkAxtUZrZkRk3ZJlBDTSPlFMyFV4EYFBMkXNO9nR4bgwY5Y80dMQb8mSvMch/uFQ==
+	t=1797003063;
+	b=bSWlFzYC8xHtgYVQY965gbIh8IVAy/mPkw0eIoXzGLUdU4cvcRCDrX7DiZh/A6z836ZY
+	 4YHwxmF9m7jx7IwzcPk4bBilEXRlq8h/7oXsXz2U7vw0Wg1McUYCFLjSwIVmw7z5OsoAZ
+	 sHHbFMT1Ok/+PQ2iJc+ur3KfMV2W5RYLMsVz3xkO9J9rQjrP/dAW5UpvHUHfJdKlVrvfU
+	 KuLLzRcNz3puUytwUgeo/bD4vcuFRgnLF4Pfj5g/JCp9Y6jUmFKV1iWvgU09xTnjnqf+M
+	 QUwAkyf7SPRvdtv2CevWMEbPVEhxnwO5kLdr4+grZCJ2YiFrWKRAyaV8FLgJdAzaTKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003063;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=H1MEYy3uprpOG7UCwzeRxFE3ZKrd+Ombsb/nJDdtIVY=;
-	b=r2N7rKZ0nHer18bLrk1FsofJLYXIHBPZ564lsMCr8Si9aVGsvskh9BoXH9LSk9JeBvt0
-	 0rruUvp/TregsoxNJ53jqEu0nL2BHbfGYiUFvN0CfF7MIiv61QKLRX5SVcOPXxCO5iofi
-	 oQOQhqSyhaSGqITP5B38vvf3DKAbN37wBqTJ5M5UCYb/rsa6333+qvEn6FrmYFiqojlFd
-	 KSkpTy2UlXjxqTFQntu4b0Ph7LLBU48kIiHRcIPaBeOXsdK1TBUgOT4FYxYinmJrHN4Xm
-	 SZdKGnGJIJAEHS0z9Ow4X2mENd3c5biJyPVT/FYNxzi+45RC1FMRkF5MrUeOHa/FVzg==
+	bh=DPUqQ0x/CpOA6UI8L6VMdLM2BjZ7fxnt89cucKFPTaw=;
+	b=tDjO8to6rWREUWbq/ArvV9G7BJb6XDbKC6ZzwV3Edi8N8zEkgodftHNESDQL12wqa2XC
+	 omyIsrNsuMm9QWSNi/UKfS65DjQF2RmoDetqWfGHzB3zYX7ZYyvF1WMusyG+UTCGAVv8O
+	 094KoCTaW9P0JLh6rL6Y9mWYR3ahhwSj6uxIos9gk0eS4XUMFbmFYumuWKC49AjrarOuc
+	 R79PXyX+srtjo0zjM9V7P7jtBTkfHm1rPLixhNJYbxAHWILnj2lcdgfm2u/FHH5MYqWUw
+	 2vUN8kPlm4R6w8mxVqCf6EobSNgDj0OQAp5fc4rVXJXwZUT+D5H1V56AYvxJJD1+7wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZREK6b+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqPyxY4J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE50C606A31A;
-	Fri, 11 Dec 2026 15:30:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D459E606A31D;
+	Fri, 11 Dec 2026 15:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZREK6b+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA2221F01562;
-	Fri, 11 Dec 2026 15:30:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqPyxY4J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A221F01562;
+	Fri, 11 Dec 2026 15:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003056;
-	bh=H1MEYy3uprpOG7UCwzeRxFE3ZKrd+Ombsb/nJDdtIVY=;
+	s=k20260515; t=1797003063;
+	bh=DPUqQ0x/CpOA6UI8L6VMdLM2BjZ7fxnt89cucKFPTaw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dZREK6b+D5z029x3G2obTeI2rbR/Qo+RNnIwU6XAGa9nF14bfo2COec44CSCyf4YK
-	 gHmkHvsc7S0MjqWDv26+y9OXeeIiobCX9exGRtO/2zE7UuY+1+31+GrE/d/FIIm8bN
-	 JPYvk81RKmdADFsEhqyhOntJ3/1OM0WkEFmTimW8Tq5cwPfc33tdnn2sN+QaIqKr7J
-	 IA8Wabum9fJcM6yVPdPqG5K08lN5rNY7DkjBP5+ZxnZO4ujtgJyInUrzYaQE0uvASB
-	 jURGitQaxeJvF1ScJtp9NwOTg/uCLou+Ge/rNx6/RbCKjhd49dZINqGhpF4M5rQepD
-	 mjMtRtQtyftYA==
+	b=RqPyxY4JIOtrQXcT+vT13Q1J/X67vw0smK+5Ieo2IDO+D5DpJx1ANxmbRhhBMacxy
+	 ADw5fD7pWufiFr0A42Dgs50+N4cHsb1Jn3Go4mPGBgNg/YK/wKLerow5j7i63AKUUt
+	 hOIfsQAOqlbqQUJQCRQzSFYLwY5Dz2YBWIdvVNjt+FZBdbw5rHhokTmBH4g0YqUvF0
+	 /pjCbcaD9OtXAhuZ8XpdwmX2P1zfTLxTMqmvB4Mj5HC0y2FaV0WvVMwlnq3LicLW4o
+	 zySyey3Mt/FPb21i8rvBj7ElSMKP4kBJbqQYa9e/ED+gL7nyiZTkVjMeL9t3CVvuxu
+	 EFvfSccr7wqVw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Jyoti Bhayana <jbhayana@google.com>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Yasin Lee <yasin.lee.x@gmail.com>,
 	linux-iio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/12] iio: proximity: hx9023s: Wait for async firmware callback on probe failure or remove
-Date: Fri, 11 Dec 2026 15:29:16 +0000
-Message-ID: <20261211153035.4095032-3-lee@kernel.org>
+Subject: [PATCH 03/12] iio: scmi: Prevent division by zero in ODR frequency conversions
+Date: Fri, 11 Dec 2026 15:29:17 +0000
+Message-ID: <20261211153035.4095032-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
@@ -66,94 +66,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hx9023s_probe() passes devm-managed data to request_firmware_nowait()
-without synchronising with hx9023s_cfg_update() on subsequent probe
-failures or device removal.  If probe fails or the device unbinds while
-firmware loading is still pending, hx9023s_cfg_update() dereferences
-freed data and regmap.
+In scmi_iio_set_odr_val(), writing a zero or negative sampling
+frequency yields uHz == 0 (or wraps negatively) and triggers a
+divide-by-zero in div64_u64(sec, uHz).  Likewise, convert_ns_to_freq()
+divides by interval_ns without guarding against zero.
 
-Add a completion signalled on every exit path of hx9023s_cfg_update()
-and wait on it via devm_add_action_or_reset().
+Reject negative or zero sampling frequencies in scmi_iio_set_odr_val()
+and return 0 Hz when interval_ns is zero in convert_ns_to_freq().
 
-Fixes: e9ed97be4fcc ("iio: proximity: hx9023s: Added firmware file parsing functionality")
-Closes: https://sashiko.dev/#/bug/linux-fab76b8c-543d-4995-a9b2-515c1ccb942b
+Fixes: f774117c96f9 ("iio/scmi: Adding support for IIO SCMI Based Sensors")
+Closes: https://sashiko.dev/#/bug/linux-27269763-4acc-4f2b-ab3c-b384b3803990
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/iio/proximity/hx9023s.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ drivers/iio/common/scmi_sensors/scmi_iio.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
-index 4731d646c8e6..de2441feafe4 100644
---- a/drivers/iio/proximity/hx9023s.c
-+++ b/drivers/iio/proximity/hx9023s.c
-@@ -12,6 +12,7 @@
- #include <linux/bitfield.h>
- #include <linux/bitops.h>
- #include <linux/cleanup.h>
-+#include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/errno.h>
- #include <linux/firmware.h>
-@@ -135,6 +136,7 @@ struct hx9023s_ch_data {
- struct hx9023s_data {
- 	struct iio_trigger *trig;
- 	struct regmap *regmap;
-+	struct completion fw_done;
- 	unsigned long chan_prox_stat;
- 	unsigned long chan_read;
- 	unsigned long chan_event;
-@@ -1073,19 +1075,29 @@ static void hx9023s_cfg_update(const struct firmware *fw, void *context)
- 	if (ret)
- 		dev_err(dev, "regcache sync failed\n");
- 
--	return;
-+	goto out;
- 
- no_fw:
- 	ret = regmap_multi_reg_write(data->regmap, hx9023s_reg_init_list,
- 				     ARRAY_SIZE(hx9023s_reg_init_list));
- 	if (ret) {
- 		dev_err(dev, "Error loading default configuration\n");
--		return;
-+		goto out;
+diff --git a/drivers/iio/common/scmi_sensors/scmi_iio.c b/drivers/iio/common/scmi_sensors/scmi_iio.c
+index 06b44db71e62..0c121aa5ee35 100644
+--- a/drivers/iio/common/scmi_sensors/scmi_iio.c
++++ b/drivers/iio/common/scmi_sensors/scmi_iio.c
+@@ -146,7 +146,12 @@ static int scmi_iio_set_odr_val(struct iio_dev *iio_dev, int val, int val2)
+ 		return err;
  	}
  
- 	ret = regcache_sync(data->regmap);
- 	if (ret)
- 		dev_err(dev, "regcache sync failed\n");
+-	uHz = val * MICROHZ_PER_HZ + val2;
++	if (val < 0 || val2 < 0)
++		return -EINVAL;
 +
-+out:
-+	complete_all(&data->fw_done);
-+}
++	uHz = (u64)val * MICROHZ_PER_HZ + val2;
++	if (!uHz)
++		return -EINVAL;
+ 
+ 	/*
+ 	 * The seconds field in the sensor interval in SCMI is 16 bits long
+@@ -238,6 +243,12 @@ static void convert_ns_to_freq(u64 interval_ns, u64 *hz, u64 *uhz)
+ {
+ 	u64 rem;
+ 
++	if (!interval_ns) {
++		*hz = 0;
++		*uhz = 0;
++		return;
++	}
 +
-+static void hx9023s_wait_fw(void *context)
-+{
-+	struct hx9023s_data *data = context;
-+
-+	wait_for_completion(&data->fw_done);
+ 	*hz = div64_u64_rem(HZ_PER_GHZ, interval_ns, &rem);
+ 	*uhz = div64_u64(rem * MICROHZ_PER_HZ, interval_ns);
  }
- 
- static int hx9023s_probe(struct i2c_client *client)
-@@ -1131,6 +1143,7 @@ static int hx9023s_probe(struct i2c_client *client)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "channel config failed\n");
- 
-+	init_completion(&data->fw_done);
- 	fw_name = "hx9023s.bin";
- 	device_property_read_string(dev, "firmware-name", &fw_name);
- 	ret = request_firmware_nowait(THIS_MODULE, true, fw_name, dev,
-@@ -1138,6 +1151,10 @@ static int hx9023s_probe(struct i2c_client *client)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "reg config failed\n");
- 
-+	ret = devm_add_action_or_reset(dev, hx9023s_wait_fw, data);
-+	if (ret)
-+		return ret;
-+
- 	if (client->irq) {
- 		data->trig = devm_iio_trigger_alloc(dev, "%s-dev%d",
- 						    indio_dev->name,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
