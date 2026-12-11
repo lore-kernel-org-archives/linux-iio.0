@@ -1,84 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990613;
-	b=DG/ZanvdFbyqzJT7D+pv086CIrW1d05sjiOBiq6BQMUMUA2QXfYAfFyFTLPeRhEdNQ6N
-	 DgNx2SJ+aQDrkL5ckLSEsLbZw1eargsDzWTEsgKIL8xjr8RcTheYtGCvSQNodaP9TX8/A
-	 aP0dBn7i0hLs6tjnl/y+eGm/EN1UuMKoGXdUE7UOejdq6++76y8A29wmoYd+MSlX3WHtj
-	 x0iUtpIGNj/OKlEMnvubhq/TyQArnjGhX0h30cmQ83ndmb3ZnwSmntJbZ1CKPmVP3+H2Z
-	 cz4BYHnKvzbC/T8ErsGGPQEz5Rj7YpHOFesA7u9NLorNsCFlAhnkcQsO9++W65vGBGw==
+	t=1796991119;
+	b=ibEHFLKKuNBUsamfNIXWSvdm9hXkZt8bbXaGuhdaexv6y/Z4GcptZ9lkzMhgkoTDg+Wt
+	 VJPSOp5OSiH5Adw+6MaXWrq+6X3sRNjryiwHIlOWGy/JT2+AzHMD+RPL3c+0XZrA0+Mn1
+	 oWt27FfPCMWlV3xjl8641djdJgFimZwQV43HpU+vHnwQmgNaIvPLfkwcIk2x2yndt1KU8
+	 BAf+EckbTJ6OqBz2twJMBYa+edf8ujYJaYjWsF85Qzx20UMfEwBJSZ/20jrByM6xmjDGs
+	 riueyvaS4vjortM5ue0uieoG1cGLo3JkVSC9PS/YjSv+DsE8pseCr9iQAvCb2Ob384w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990613;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=E7t0nz/66OlvSxdBQ2srL8tnWJ9emXC/0UzO2O3uBkQ=;
-	b=MMd+TR6PYeEAsBAB7AxDFNZTBTjpKOGcq1gathRA0EEewWhrjWbdvW/EJiwq/aCjyytg
-	 Qb1mO9M8Wcf93y2Wbz2HQU7e4V+iUOrtVlh12EqXDnkUOCKlADL7OpCSJN1Fuk/5yP8DK
-	 Mu//fo14SkqRUaSY+bSEvX+6uv0vZJ4xFIJiUwiZxgPY/dYUhZkkPBQr6N/Yp3uTqSCx8
-	 wEYwAVvoqJZVJfe5wJekY1Tnt0wI4MLA98qoD9yqjqbF7MlBEQR6Pe4EWN9XaR27QtGqr
-	 +xvfuF83F9liyJqg0Kj0wWJyFq67QJMKkVrMeB/FkRq57VjTJcgdzGlYLt78G836bAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=tzcxtyUKOsxzSkdZDXNhOjZ7pQy65unTQLMAN09azDc=;
+	b=lB5EBRHe9xx1JAB4WCLzXvWpPAt3sROuBciGv5jMVvPNJxCzlt0IxDHY2EPNfZxkJdpz
+	 0oEi7/gy7jXhT7cOO/0wixZMWAoOYASxzIrZstxr+pkeR2XGE4iGztncRQO282mpjO53U
+	 fONuxwA/+HtedtoURjxLc4LoaFrcDyfmXc8ykOPp/4rUnarsxvcovfYzmC0cNVZDN9t0l
+	 2ZiCQp/I5tTJq1nEX9BuxmWkA7GiwXMDNHC2Gp+Qx5SiBBHMuWyvf0IuaFz7i2aIpDPBn
+	 qjFDxEP2xNm2x2w+cj6ZmDtftUFJLxCjFZ+VxhmoeTMJyfs5ZKjxV0BeiYvhuO/+DFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GikgCXHb;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dhvpricP;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90148606A31A;
-	Fri, 11 Dec 2026 12:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90148606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131A2606A335
+	for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 12:11:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 131A2606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GikgCXHb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dhvpricP
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2efe591a1f6so3188295ad.2
+        for <linux-iio@vger.kernel.org>; Fri, 11 Dec 2026 04:11:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796990613; x=1828526613;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=E7t0nz/66OlvSxdBQ2srL8tnWJ9emXC/0UzO2O3uBkQ=;
-  b=GikgCXHb7bVl7yieTijnIr+cA0c4U2ZQIIy5ft9Yb+iUSQDWpKPQTRo/
-   7edvVNzlQi4VCQ2iKPnpZGITc43Ql+nvg36hgikhWPCzgiwmDpU9unB1o
-   Av7FqX6IOL1K2EOTMA+FnC/1R3rDWNU2stOOmigb9uIBQT+udBW9KBf8/
-   vi4jVQ6IfdADEJGz1u6PoB1ElrX4otHwNsz5stXgLBAzFBwMeJ9Zghydu
-   bq/5XVxhGNH2ElmfdNKdcSGWW9snlRdKYsk8FVIyPoRyfj96F6A5sRVRD
-   I/Vtjrq7jHzvsSutSKQE8rRLTsX39EyAFduYRqLUUMgBeqAzcBL2CJjuD
-   Q==;
-X-CSE-ConnectionGUID: j3ZMF9JTTna7sTha5HDrGQ==
-X-CSE-MsgGUID: YamErVvcT2ukDdp6eclOxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5885380"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5885380"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:03:32 -0800
-X-CSE-ConnectionGUID: s/DTgVnpS4WdrceIiYK5Wg==
-X-CSE-MsgGUID: xumNPnqZT3yaeK/yaWYgAQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15888000"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:03:29 -0800
-Date: Fri, 11 Dec 2026 14:03:27 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-Subject: Re: [PATCH v2 0/2] iio: pressure: add InvenSense ICP-20100 driver
-Message-ID: <axvmj3TJz_JsbM30@ashevche-desk.local>
-References: <20261209165318.3819642-1-ynezz@true.cz>
- <20261210082543.654036-1-ynezz@true.cz>
- <axrDhpzOCwn7SSZg@ashevche-desk.local>
- <axrMrffh9KTJnG51@meh.true.cz>
+        d=gmail.com; s=20260707; t=1796991114; x=1797595914; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tzcxtyUKOsxzSkdZDXNhOjZ7pQy65unTQLMAN09azDc=;
+        b=dhvpricP4sa/2+wT3XY3xUSqE4DZLhL1Yyh5YGSeEgne/qvAtKFq7O1Z+7+WV659jS
+         bZQ4L9EL0FxSQUKUOGj1rVZudtSKThTMKDl+K81uptHPjBeOufg5Bq1DbmyBt4X4jh5h
+         Hfy1TmMI80a5dq/LUGbhKTU1xr5ttBu8lLbePdsOrR6hFElcVISCNZ/bDSz2PSzvQuW2
+         tGuvrIuvO+Jhrbkf2mvzF5Gpf64+lt648A309vSYPaNN2+yPBFMRa57QARRHFTh9l3mH
+         reQGpZg8ClUxQUYt86kyEsBTVirzjpzLTBZvYQCEriy28qQOWUvQ1CdjZ71HxXETfx9L
+         Q4tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796991114; x=1797595914;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tzcxtyUKOsxzSkdZDXNhOjZ7pQy65unTQLMAN09azDc=;
+        b=kO1iovCpViJzGe81SnbsDVvqKeQz91dzcFqWcIoiORErTuM4PwbSaxI1iAx7c8FDlO
+         +9SwPt4rC/8xYF+JIWUlJvaFgVv2NlzmgNBXRBMi1RKv3Z5BrJuKDQCCQHNb7pa6p3qy
+         WubmHAtTy6s2ZMIxAK6Y3IxafWSnLyjfpHKrW6WELGvErUoNLu77BoSMScQwDhjDHv2A
+         s/sFRCdRBniNLVJ/xwJHx/yT2iqLlHai0CLnJCDumiQP3eWEFqt5kqErMt+c+Odames4
+         xQklc5PXc1A4RODOWF1p+LXndvV8kOX76Pa3wXqYUmyK154K+lMZAGk1r2/RXLdcbeSJ
+         H9Gw==
+X-Gm-Message-State: AB4q+uEu7DFdCtRXVQP4NUyf6cSjkHQjcvsbcPSn8wlv9BgyWwwYEV7q
+	4dFeq1YVnHUPv7vqDqAX66sGwTub2TH9RAjg6DOv2cfgBkI3dKYZGAI=
+X-Gm-Gg: AZFdTZdGuElAC+gO7DvkoKoIoPioYPUnOxRc0tvJcYq1evaa3X0kGb/WrNZQF9P94/V
+	mh1969hIydxVMnsFcRpAqOIcNOPsXESz7GvAwnXTYyreRCGvp0VaylBTqnY3AVQRNTDaH/JHOJc
+	gM4bcYTjz27UaeHJDgF6UpdaOVW5ve0/ZHF/20S7fCsVApzWnPceu+eAjZiGXY4efENPsJBxluW
+	LndsyDSd1eUx6LNkNvth4e1mUA3i5vYLtSOgtEkQByrkvKZzjHribkeGbFKQT1rfqqiDcyDpNyt
+	gHn73OVXv7Lt2i0f+vtmH9h4Yh+w/et6jUEoICCs2X3utGuXOH1/JKXU7aZ3yU/AVPUmSnL6tDD
+	FJ3QaHRmPvl0lqEkHynUbvUXu32nCrcCg7oeOOCOYtDv8QMqcRjK0DYuOmqVCW88sM5avrZmE7h
+	A151WBSyq4f1clNA7EJAceWhHRXuyOtXXfQLx0CpG22PQ7Ul01/VI42JDHORvU3+agenaDzyCPz
+	7JOj6j6ooUN/54G0Mzw4XvkojaxpOpd7RwLZzXvQ0Y0lP1c9C5RHjkBmMqgrqAFOucOJmUOB9RL
+	ERBLL1TdXQ4mHjlpOq+ZM+j/DLbW/tFs8XEswuDrpV3PZuvIPHQdkoInIPuAt+H+OaEKRkVEBv9
+	gHGA5N0dArHQL449ICLzF
+X-Received: by 2002:a17:902:da88:b0:2ed:b7e4:f5b with SMTP id d9443c01a7336-2f47ba0633cmr24069155ad.40.1796991114160;
+        Fri, 11 Dec 2026 04:11:54 -0800 (PST)
+Received: from [192.168.1.45] ([45.127.46.251])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976208sm16824385ad.25.2026.12.11.04.11.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 04:11:53 -0800 (PST)
+Message-ID: <570f4660-b4c1-434f-9c1a-f6828098b531@gmail.com>
+Date: Fri, 11 Dec 2026 17:41:49 +0530
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,37 +91,158 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] iio: chemical: ccs811: Make sampling frequency
+ configurable
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org
+References: <20261104151138.9968-1-nikhilgtr@gmail.com>
+ <20261107210139.4290dd12@jic23-hlaptop>
+Content-Language: en-US
+From: Nikhil Gautam <nikhilgtr@gmail.com>
+In-Reply-To: <20261107210139.4290dd12@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <axrMrffh9KTJnG51@meh.true.cz>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-
-On Thu, Dec 10, 2026 at 05:00:45PM +0100, Petr Štetiar wrote:
-> On Thu, Dec 10, 2026 at 05:21:42PM +0200, Andy Shevchenko wrote:
-> 
-> > Why a brand new driver?
-> 
-> during the initial assessment I didn't find a suitable existing driver to
-> extend. The closest one I looked at is ipc10100, but the two chips are quite
-> different.
-> 
-> ICP-10100 uses 16-bit commands with CRC-8 over raw I2C and non-linear OTP
-> compensation in software, whereas ICP-20100 is an 8-bit register-mapped part
-> with on-chip compensation, linear 20-bit output, and a FIFO.
-> 
-> Combined driver would likely just share setup and registration, but they would
-> still need separate initialization, measurement, conversion path, so I went
-> with separate driver.
-> 
-> Did you have another driver in mind that I might have missed?
-
-You missed the above summary in the cover letter, that's why I asked.
-Please, make sure you keep it in next versions (if any).
-
--- 
-With Best Regards,
-Andy Shevchenko
 
 
+
+On 08-11-2026 02:31 am, Jonathan Cameron wrote:
+> On Wed,  4 Nov 2026 20:41:38 +0530
+> Nikhil Gautam <nikhilgtr@gmail.com> wrote:
+>
+>> Allow userspace to configure the CCS811 IAQ measurement rate through
+>> the IIO sampling_frequency attribute.
+>>
+>> Support the three IAQ measurement modes with sampling frequencies of
+>> 1 Hz, 0.1 Hz, and approximately 0.016667 Hz, corresponding to
+>> measurement intervals of 1, 10, and 60 seconds.
+>>
+>> Preserve unrelated bits in the MEAS_MODE register when updating the
+>> drive mode, and cache the selected mode after a successful register
+>> write. Expose the supported frequencies through
+>> sampling_frequency_available.
+>>
+>> Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
+> A few trivial things + a note on why you are seeing those build failures.
+>
+> If it wasn't for that scope issue I might have applied this version
+> and possibly tidied up the trivial stuff.
+>
+> There is also one more significant suggestion inline if you want
+> to take it on.  Up to you though!
+>
+> Jonathan
+
+Hi Jonathan,
+
+Thanks for the review, and sorry for the slow response. I was away
+from contributing for a while for family reasons and am picking this
+back up now.
+
+>> @@ -163,16 +185,21 @@ static int ccs811_start_sensor_application(struct i2c_client *client)
+>>   	return 0;
+>>   }
+>>   
+>> -static int ccs811_setup(struct i2c_client *client)
+>> +static int ccs811_setup(struct ccs811_data *data)
+>>   {
+>>   	int ret;
+>>   
+>> -	ret = ccs811_start_sensor_application(client);
+>> +	ret = ccs811_start_sensor_application(data->client);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	ret = i2c_smbus_write_byte_data(data->client, CCS811_MEAS_MODE,
+>> +					CCS811_MODE_IAQ_1SEC);
+>>   	if (ret < 0)
+>>   		return ret;
+>>   
+>> -	return i2c_smbus_write_byte_data(client, CCS811_MEAS_MODE,
+>> -					 CCS811_MODE_IAQ_1SEC);
+>> +	data->drive_mode = CCS811_MODE_IAQ_1SEC;
+> Trivial but a blank line here would be a tiny readability
+> improvement.  Lets the eye immediately spot the 'good' return path.
+
+Will add in v6.
+
+>> +
+>> +static int ccs811_set_sampling_freq(struct ccs811_data *data,
+>> +				    int val, int val2)
+>> +{
+>> +	int ret;
+>> +
+>> +	guard(mutex)(&data->lock);
+>> +
+>> +	ccs811_set_wakeup(data, true);
+>> +	ret = ccs811_update_sampling_freq(data, val, val2);
+>> +	ccs811_set_wakeup(data, false);
+> If you are feeling adventurous and want a follow up, it might
+> be worth thinking about defining a guard for ccs811_set_wakeup.
+>
+>  From a quick glance it looks to me like it would simplify some
+> existing paths in the driver as well.  I suspect it doesn't need
+> to be as tightly scoped as it is in probe() today and can wait
+> for the end of that function.  To prevent races it might be necessary
+> to take data->lock in probe though - I haven't walked through exactly
+> what that is protecting but as wakeup isn't reference counted it
+> seems likely that is part of the protected state.
+>
+> Anyhow, entirely optional - I just noticed it because it would have
+> saved a few lines of code here.
+
+I would like to take this on, but as a separate follow-up patch so this
+one doesn't grow. What I have in mind is:
+
+DEFINE_GUARD(ccs811_wakeup, struct ccs811_data *,
+          ccs811_set_wakeup(_T, true), ccs811_set_wakeup(_T, false))
+
+and then in ccs811_set_sampling_freq():
+
+     guard(mutex)(&data->lock);
+     guard(ccs811_wakeup)(data);
+
+     return ccs811_update_sampling_freq(data, val, val2);
+
+Cleanups run in reverse order, so wakeup is deasserted before the
+mutex is released. I'd then convert the other wakeup users the same
+way. In probe() I'd widen the wakeup scope to the end of the function
+and take data->lock there too, as you suggested, after checking what
+the lock actually protects.
+
+If you would prefer a different approach, please let me know.
+
+
+>> +
+>> +	return ret;
+>> +}
+> The build warnings are because this doesn't have scope defined
+> around the declaration of the variable cleanup that is
+> the magic behind these.
+> 	case IIO_CHAN_INFO_SAMP_FREQ: {
+> 		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
+> 		if (IIO_DEV_ACQUIRE_FAILED(claim))
+> 			return -EBUSY;
+>
+> 		return ccs811_set_sampling_freq(data, val, val2);
+> 	}
+> 	default:
+>
+> should fix that up.
+
+Thanks for explaining. I'll add the braces around the
+IIO_CHAN_INFO_SAMP_FREQ case in v6.
+
+>> +
+>> +static int ccs811_write_raw_get_fmt(struct iio_dev *indio_dev,
+>> +				    struct iio_chan_spec const *chan,
+>> +				    long mask)
+>> +{
+>> +	if (mask == IIO_CHAN_INFO_SAMP_FREQ)
+>> +		return IIO_VAL_INT_PLUS_MICRO;
+> This is the the default, so should be no need to provide get_fmt.
+Agreed. I'll drop ccs811_write_raw_get_fmt() in v6.
+
+Thank you,
+Nikhil
