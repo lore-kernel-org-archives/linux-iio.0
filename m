@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036302;
-	b=je+bZKZvvv2ZxIe9y9hGyXOs+8aWWGLkjiYkh11zTdLPOXhEaIjxSIWpZVJOEJqchF44
-	 OdLiAWSVbS4c9FFLmd3XYt5l/f9sAhbYacVmFMF3mxe06LZ3NpvNrl+TfCk5IwMisvlLL
-	 py5rlZbye476B23bxZXmbkIOWfVq4Y3hKu5ItUgRF3cP19m0m3Ob4kDlc6SdlfhGJ/QOF
-	 8QBD+SKy7xd8yccnOAtK0I69OOFD/BxUg2m+zDrKU7dtlHJYuMt9gf1lK1Fqf85u4O0s7
-	 MCqbPmWLcWfopRHfpLIh96Ce3XqWRKkPoW+en+LaKyK4HSqfwX1DAEB7xpmrvtfrW0A==
+	t=1797036529;
+	b=rIW7IteMr+bDprIOpBUJ2K1NIKza3U6xqkawd3UKPOgFjK+TtWCM08mDLYNrgEM/X+md
+	 rpwhol3bhyP49uX73Ges8M1GSfaAst2y7B/qAzL6EkkCqrL6fgJ8mOpGGJYPlenQfUhcl
+	 +swap5DJrbURkS55vskWMbBYsdDkqFMcHG+fDCRot7zxC4kypQ4NOeEU33EJDojw1y1U/
+	 HppfkuSk+imCt6mHfjNIwnyYtMoUeufkwNuWgRMORz+U1kExUH2ATz33y8cB49p3l6vF0
+	 T1D73YV2kEJkl5ppxBr5fAP+aVWn1KMTytqtzD7BzEsAWSLIv2D/W9qa0XmDanWKvsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036529;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CRlFsC+F+DlwEwhKyDop56LR6Q+YTax/qxW6c9MBp90=;
-	b=h7PAOxlK9/BZ4A22M5qVEbf8ZB5E9b4TCg+TeQLuNNO6TpkdCfMRsDS3O54qlEstVQdO
-	 ehEENsR5Ql17aV8XRzWEO+MeI5SkqUIxGAWQlE8GG16OvW7FTj0VwIaQN4W/Ron+V4uXa
-	 YG2uekZSxTb7M5XORV4Er9BOC/gQt4Nh8VW10fKw9Mo8kTW4nWY3b8RXYI7iG7uqYnVO5
-	 7uyz3EDXwb8Mxdmy4OyYiLP1qMnc6O1b/A3RiRoTsU5acSxjSzmaMdXzLMFarpq+76ce5
-	 EBbURv2NkbaG+qBhlA604Zp8JExNPUPw/+rbgSTCFbDzJKkYfZd578dg1RoSi9APR0A==
+	bh=MbXX3XoiQuAnqxL6M+QBpDO4zQlRNySF8Utf9huOfuA=;
+	b=ADIyLXT2my8mkzjT3+HKJQuf/VlDRSq2dbVnW1bczQ52InxbN4Q/Fyb9VwQvFfdKrSqS
+	 /oyBmClyLW1mhw7387Q5Av9XJSNoDgM6SP4/FuNHaoDI/AoC8HWsrJOMW4gywLE/ImHUc
+	 TiuC8kkLlBNxduH4LFN+2gZTGZWaLG7lCzTKEoTK7wv2dCUXur0TjoTDpPobpnLYvT189
+	 3dVUtVTn0DPx3Cx9q6QQ4mTgooXiTINAIWz7z4KuJN8gE9OPIOYHHqA914gTiO/eE5cIi
+	 vqE5l6loibK3ROPtLG3EmrGAP9H7B/DBtfiPqE5eSeSNGqPRjl23Ngzlv1Jx45d744A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV25NHpP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWEyup3I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D9A606A325;
-	Sat, 12 Dec 2026 00:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD62B606A31A
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 00:48:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV25NHpP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169CC1F00936;
-	Sat, 12 Dec 2026 00:44:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWEyup3I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809661F00936;
+	Sat, 12 Dec 2026 00:48:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036302;
-	bh=CRlFsC+F+DlwEwhKyDop56LR6Q+YTax/qxW6c9MBp90=;
+	s=k20260515; t=1797036529;
+	bh=MbXX3XoiQuAnqxL6M+QBpDO4zQlRNySF8Utf9huOfuA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LV25NHpPfnorZiyB0zBn1svY/udT3Pvn7XK1XdQAF5H3JJsb67ITuVC48nJ3h1zqs
-	 y46O3rADIdtwDzY/AYjw16D3jhsl+4VTcB/uXsjeSzoh0l+zZZjlK13te4MuOIQ4gP
-	 9WbFUYoC6sty4KUYvDMfljtkNvR38Bwds51uHZbiIq2aD0WbFL/jcnJ2XgkTOPwNgr
-	 4NKXsndejyZRW81v5R9UBQVuKGhtYFxnbhgt+1xLawCaSpbl/UhbkvnBvFX9I3i+iX
-	 o0xYBKA5wJnhMQKpuRN3fldI7jKxr5pyMcwwc3BwY3j/dFUPo5KCJGmMlIaG2cSZw7
-	 iL0yLm6YI5fFw==
-Date: Sat, 12 Dec 2026 00:44:54 +0000
+	b=KWEyup3I7so8WTNBVkF6xJ+pMVI1lhkQ+bTGOx8YolWEIL1s7qP2uPXvhCpjW3sFH
+	 10qnMOlKCjyyikQ+FBmDLISTfF+cIFKKHynPQf4oi7sX9+aOcCotxXKzHkQfQBq+gB
+	 YAxXrTAbPV1UdrJC7Y3oKTILwhG+K6gz7RDffp7xgyrsio0z1leqJoZCf9CWVmQVEe
+	 6s/YjemECG4CQuzIgm9WZBhYONmiXOy/TQdbe3o63VhebA5BgBxGoDXKXQWykx1Js2
+	 qsIhTGh5MOoXk08OyC7CuRQcl8aLCylu4LNMgw07nrVzN6ANgpr5ngc6pz7pg8gK05
+	 tyUIkdPQ7Q8aA==
+Date: Sat, 12 Dec 2026 00:48:42 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: lucas.p.stankus@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: adxl313: fix out-of-bounds read of
- sampling_frequency
-Message-ID: <20261212004454.18773a0b@jic23-hlaptop>
-In-Reply-To: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202743.72134-1-ayushkumar2.0ds@gmail.com>
+To: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Cc: maoyixie.tju@gmail.com, David Lechner <dlechner@baylibre.com>,
+ linux-iio@vger.kernel.org, Praveen Kakkolangara
+ <praveen.kakkolangara@aumovio.com>, Andy Shevchenko <andy@kernel.org>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Subject: Re: [PATCH] iio: magnetometer: hmc5843: mask the rate code in
+ hmc5843_read_raw()
+Message-ID: <20261212004842.14e67ba9@jic23-hlaptop>
+In-Reply-To: <20261207-hmc5843-rate-mask-v1-1-2ec8385f3b78@gmail.com>
+References: <20261207-hmc5843-rate-mask-v1-1-2ec8385f3b78@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,56 +65,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 01:57:43 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+On Mon, 07 Dec 2026 17:26:07 +0800
+Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org> wrote:
 
-> adxl313_read_raw() subtracts ADXL313_RATE_BASE (6) from the 4-bit rate
-> field of BW_RATE and uses the result to index adxl313_odr_freqs[],
-> whose first row is rate code 6. A chip whose rate code is 0 to 5 sends
-> a read of sampling_frequency before the start of the table (6.8 line
-> numbers):
+> From: Maoyi Xie <maoyixie.tju@gmail.com>
 > 
->   UBSAN: array-index-out-of-bounds in drivers/iio/accel/adxl313_core.c:291:27
->   index -3 is out of range for type 'int [10][2]'
+> hmc5843_read_raw() indexes regval_to_samp_freq[] with
+> HMC5843_CONFIG_REG_A >> HMC5843_RATE_OFFSET. Bits 7:5 of the register
+> are not masked off.
 > 
-> and sysfs reports whatever precedes it.
+> The HMC5883L and HMC5983 datasheets define bits 6:5 as the number of
+> averaged samples. Their initialization examples write 0x70, which
+> selects 8 averaged samples. On HMC5983 bit 7 enables the temperature
+> sensor. The driver does not reset the chip and only updates bits 4:0. If
+> any of bits 7:5 is set at probe, every read of
+> in_magn_sampling_frequency indexes past the end of the table (7 rows, or
+> 8 for HMC5983).
 > 
-> Return -EINVAL for a rate code below the table.
+> Apply HMC5843_RATE_MASK as hmc5843_set_samp_freq() does. The variants
+> with 7 rows do not use rate code 7, so also check the result against the
+> table size and return -ERANGE.
 > 
-> Found by running the driver against random register contents with
-> UBSAN enabled.
-> 
-> Tested on Linux 6.8 with a simulated chip, with and without the fix:
-> the file now fails with -EINVAL for those rate codes and UBSAN stays
-> quiet. Not tested on hardware.
-> 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
-> 
-> Fixes: 636d44633039 ("iio: accel: Add driver support for ADXL313")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Already have a fix applied for this from Lee Jones.
-
-Makes sure to do a quick query of lore.kernel.org before posting.
-
-Jonathan
-
+> Fixes: f326a5250611 ("staging:iio:hmc5843: Added regmap support")
+> Co-developed-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
+> Signed-off-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 > ---
->  drivers/iio/accel/adxl313_core.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Found with a CodeQL-based static analysis tool that we are developing.
+> Reproduced in a userspace harness under ASan. Not tested on hardware.
 > 
-> diff --git a/drivers/iio/accel/adxl313_core.c b/drivers/iio/accel/adxl313_core.c
-> index 6dc918c4a..d9483f57d 100644
-> --- a/drivers/iio/accel/adxl313_core.c
-> +++ b/drivers/iio/accel/adxl313_core.c
-> @@ -648,6 +648,8 @@ static int adxl313_read_raw(struct iio_dev *indio_dev,
+> I used an LLM to help write the harness and this patch.
+> ---
+>  drivers/iio/magnetometer/hmc5843_core.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/magnetometer/hmc5843_core.c b/drivers/iio/magnetometer/hmc5843_core.c
+> index fc16ebd314f7..449f53eeb242 100644
+> --- a/drivers/iio/magnetometer/hmc5843_core.c
+> +++ b/drivers/iio/magnetometer/hmc5843_core.c
+> @@ -384,7 +384,9 @@ static int hmc5843_read_raw(struct iio_dev *indio_dev,
+>  		ret = regmap_read(data->regmap, HMC5843_CONFIG_REG_A, &rval);
+>  		if (ret < 0)
 >  			return ret;
->  
->  		ret = FIELD_GET(ADXL313_RATE_MSK, regval) - ADXL313_RATE_BASE;
-> +		if (ret < 0)
-> +			return -EINVAL;
->  		*val = adxl313_odr_freqs[ret][0];
->  		*val2 = adxl313_odr_freqs[ret][1];
+> -		rval >>= HMC5843_RATE_OFFSET;
+> +		rval = (rval & HMC5843_RATE_MASK) >> HMC5843_RATE_OFFSET;
+
+Please use FIELD_GET() instead. Include appropriate header if not already there.
+
+Ideally if you have time follow up with a patch that drops all the offsets
+in favour or FIELD_GET() / FIELD_PREP() 
+
+This is a very old driver, so could do with some modernization!
+
+> +		if (rval >= data->variant->n_regval_to_samp_freq)
+> +			return -ERANGE;
+>  		*val = data->variant->regval_to_samp_freq[rval][0];
+>  		*val2 = data->variant->regval_to_samp_freq[rval][1];
 >  		return IIO_VAL_INT_PLUS_MICRO;
+> 
+> ---
+> base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+> change-id: 20261207-hmc5843-rate-mask-035e51e7bb88
+> 
+> Best regards,
 
