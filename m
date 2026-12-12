@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797117523;
-	b=qbo4W7u0iC+5G0DaU0i4e2xhmLRvgCHNroMf0DUz+brkDRiL3v1lrQLD9xZHS/ASYIvL
-	 ZY6IIbybsCRHS4QjCifMJ+IoRrZs1KP+a/DV/IdoVKkQkSoi4wWFaCBo4RYogzhvyFUp5
-	 0HUfVZS/yz73IBs9bEJ/I6VJvMDcRxRAtKmBRmuVQC6AtUoD8ItMdWCGZU6JKmNTS4TtL
-	 naZEQfzAgAB4m0b+SPq/ktPpFZBxQ7WM0WDPRZviMw0ZnWV9qpU+GlW59EwjS2F8PfePE
-	 f2Nrtc5J9YPte7HGvC0AzPyMxfWsF6VrhCc+nGU33GsERAMs8oc+RdYCx8lTh5F6rdA==
+	t=1797117687;
+	b=cj2BSKSWdqDG1gnQvlKTrgcbGIDJpsZwDlsvwpHDJx5zL9CD1loGoGAOuhn14U7AR6au
+	 DANjwMazuNDaC41invFeH6MSGgM/tbeJy2XoG5mYtKgfh4XXyqzSiDRq+hDLU/GlFIb2d
+	 vxJnpdIw1kUHsLT7XWTJZWdUUvR1hY/H6cvhNsfrpHGr7kS1MZKrBRWfo52ZqE5xFluys
+	 hzzd9gXV0ywdd3e0Ks4hlVopPgiZZBiMUzh1rvP9PoffSV3qO22+mEYEUyIsgnJYCMCP4
+	 fAZATVvP8swM0hzok2qHZEKycv0I778rOsjBtG5hoY4nAgj7qaYv9JNCFjuJ8ZmyQ4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117687;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CfTYHPjmqUymRx/UUFMuAC3UGGJCd1s+G6Um/TarsMo=;
-	b=mTeIkLefDWPVSGd9iXfl92b+5rIdnANT/I0WZj8O3N7CjIp2uB4fN55sW+NzxhDGeLA5
-	 bIsV9sv9sHthL8OAHKtzY/AKUE1YCBm89wGZsmoWBAGO9hyKiBIH1NVyDGxi+EU5y8U7/
-	 /Nr3jrwGnyhLHURuuzwMLXESj0gc8h/ieWuch3GRL9/DfMmLbT/5+Sq/1skjWCBSUBFve
-	 esQPfbcvgGgFKF9uXI5yWT+sF9JEveshFo9QYDKTyX+bQlU+KJyE5vrwkpys3BgPiZXnM
-	 Op08HV1eeorJMW+kfzFjpYuQvbmpdpkY23/3BhRws3kzmNEvInUujbjFDenNaWjstfA==
+	bh=svxYm8OkuueUYy8Sj8PUbPDyV7nEX+xe8nD5PkYnsCg=;
+	b=ZYAh054P2qQ2GiXDj2NyP0MYo57v2c9B8RqHmmTIY0AHtNVO+qr1BtxOiv7uK2nFNWjf
+	 4Rfm9n2Md6XKTWEkNn44kLeZEnQIdpHf63sRswNZt2fO8uZjfDxpEqgxtMST3lzfzzN3p
+	 nKmjCUbV8yKChMV1DUcCFj70VF+WwR0Ebq8JKLZfdQ7LEWQUYRy6rzMerMafR3i6RsIe4
+	 36Oe8oNztKye6BEUCoFJY+p/F5zoOhDXuqt6mPPv5LzcRQr/v5ok+rpOoHuX00Fv7S5Bp
+	 EA89pRiFbGSm8OsLiJVD5Wq7ZyiiIC3siKHIV/pKJfpxYaDBOg1OM0Rftvj0NcPRiIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b43zhV+H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM5tDvf2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0842F606A331;
-	Sat, 12 Dec 2026 23:18:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD0C606A31A;
+	Sat, 12 Dec 2026 23:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b43zhV+H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55D01F0156D;
-	Sat, 12 Dec 2026 23:18:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM5tDvf2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21FF41F00936;
+	Sat, 12 Dec 2026 23:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797117522;
-	bh=CfTYHPjmqUymRx/UUFMuAC3UGGJCd1s+G6Um/TarsMo=;
+	s=k20260515; t=1797117687;
+	bh=svxYm8OkuueUYy8Sj8PUbPDyV7nEX+xe8nD5PkYnsCg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=b43zhV+HTXTQhg0z+ZhecRLhoeoYl0joyObJPYVTZwfSSZYGVNn4Czal4B1I1BdHg
-	 meCzuIHfNzhCXph9sWaX49deRs4Cfvhwc9xWVdtzIlM7zwo6xPE3f085g+PX0HSpZc
-	 0cFbYe+x3yaj9/CZI4H38oEJvj8PWZKaO9nDGeS37XwBjvEaOReESON1MVzsJaExxw
-	 OGJqh58jF0GeytHCTI3ebKvvAp1PWOlBwYGbcNfZd6H01aaHSuTLU0I0SgF998RgH/
-	 sx8q19x4jPcqTzG68r+uvFShfD7YyFBZ6pmqV0reCbzONLFdjvu65UturNWPpw2xvN
-	 ZOG/SH4xtyqyg==
-Date: Sat, 12 Dec 2026 23:18:38 +0000
+	b=DM5tDvf2GFM3r49ey7DGXAa1xZcXiXs1ahKENxHDb3ILR48tN2u906WGh/FO/Ki+J
+	 NoEEiAQiIKuJkXn++D+qMMB0KNfwdkWTDKDfCWRHLDnO5u25vF98s3NKMRcuun489O
+	 EDTQBDHMlKdMHgHX+DJ/TmyVcVg/tjNy/WFf859QTHXvP6prwtSAl+bsb8ZjVCOzZn
+	 qLEf2q7c5HmkW+eoNIXUfNN+aHxG8sjNDpprHUYq5rUH63s15L6N++bNexA+P5W33z
+	 yYvWuPcsLrAvubBno1HJuBZEoBcyJku4jVtvMB8ZHYCr8VlxWK5zbvQQwdDrqbo8/Z
+	 y/JLt2bqvG/hQ==
+Date: Sat, 12 Dec 2026 23:21:21 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Cc: 3514767322@qq.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, Aurelien
- Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
- Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v3 2/3] iio: adc: add NXP PCF8591 driver
-Message-ID: <20261212231838.3f1ef716@jic23-hlaptop>
-In-Reply-To: <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
-References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
-	<20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, haibo.chen@nxp.com,
+ linux-iio@vger.kernel.org, dlechner@baylibre.com,
+ linux-kernel@vger.kernel.org, nuno.sa@analog.com, andy@kernel.org,
+ stable@vger.kernel.org, imx@lists.linux.dev
+Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
+ request_irq()
+Message-ID: <20261212232121.1050e480@jic23-hlaptop>
+In-Reply-To: <ax25zFWR51d5siGJ@ashevche-desk.local>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+	<20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
+	<ax25zFWR51d5siGJ@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,148 +67,73 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 23:24:44 +0800
-Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
+On Sat, 12 Dec 2026 23:17:00 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> From: Miao Tianzhong <3514767322@qq.com>
+> On Sat, Dec 12, 2026 at 09:53:55PM +0800, Yuanfu Xie wrote:
+> > vf610_adc_probe() calls devm_request_irq() at
+> > drivers/iio/adc/vf610_adc.c:849 and only calls
+> > init_completion(&info->completion) at :880.  The interrupt is requested
+> > without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+> > the action and starts the line inside the call; vf610_adc_isr() can
+> > therefore run as soon as devm_request_irq() returns, before the completion
+> > exists.  The window is longer than a handful of instructions: it spans
+> > devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+> > regulator_enable() at :863, devm_add_action_or_reset() at :867,
+> > regulator_get_voltage() at :871 and the device-property reads at :873 and
+> > :876.  The clock and regulator calls take mutexes and can sleep; the devm
+> > calls allocate with GFP_KERNEL.
+> > 
+> > info lives in the private area of devm_iio_device_alloc(), which is
+> > kzalloc()ed, so until init_completion() runs info->completion is all
+> > zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+> > is false (currentmode is still zero at this point), the else branch calls
+> > complete() on that zeroed completion.  complete() takes x->wait.lock and
+> > calls swake_up_locked(); with task_list.next zero, list_empty() reports
+> > the list as non-empty and list_first_entry() yields NULL -
+> > offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+> > try_to_wake_up() then reads.
+> > 
+> > With lockdep the zeroed spinlock is reported first as "trying to register
+> > non-static key", followed by:
+> > 
+> >   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+> >   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+> >   Call Trace:
+> >   <IRQ>
+> >   kasan_report+0x96/0xd0
+> >   complete+0x5f/0xe0
+> >   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+> >   __handle_irq_event_percpu+0x115/0x430
+> >   handle_irq_event+0x59/0xc0
+> >   handle_simple_irq+0xdf/0x100
+> >   ...
+> >   </IRQ>
+> >   Kernel panic - not syncing: Fatal exception in interrupt
+> > 
+> > Without debug options the same read faults: 0xfffffffffffffff8 is a
+> > canonical address with no mapping, and on x86 the Oops in interrupt
+> > context becomes a panic.
+> > 
+> > Move init_completion() to just before devm_request_irq(), so the
+> > completion is usable before the handler can run.  init_completion() reads
+> > no probe state and fails never, so the error paths between the two old
+> > positions are unaffected.
+> > 
+> > An interrupt that arrives after init_completion() but before the
+> > calibration starts can complete the completion early, and the calibration
+> > wait would then consume that stale completion and stop waiting before
+> > calibration finishes.  Reinitialize the completion in
+> > vf610_adc_calibration() before enabling the calibration interrupt.  
 > 
-> The PCF8591 is currently supported by the hwmon driver, although it is
-> an A/D converter with a single D/A output. Add an IIO driver for it, so
-> that the support can move to the IIO subsystem.
-> 
-> The driver is based on the old hwmon driver, which is referenced in the
-> file header together with its copyright.
-> 
-> The driver exposes all input configurations as channels: the four
-> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
-> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
-> voltage channel; its powerdown state is available as an attribute.
-> 
-> The reference voltage is taken from vref-supply; if it is not available
-> (for example when the device is instantiated from sysfs), only raw
-> values are exposed. The optional vdd-supply is enabled when present.
-> 
-> The module is named pcf8591-adc so that it does not conflict with the
-> existing hwmon module, which is marked as deprecated in a following
-> patch.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+> The commit message is way too big. Have you read my previous reply to you?
+Also Yuanfu, please don't send a new version in reply to a previous one.
 
-Just a couple of small additional things inline.
+LLMs seem to be suggesting this because the git project itself encourages
+this approach in their own docs. Doesn't apply to the kernel (at least not
+the bits I work with).  Nested versions just end up messy and hard to
+follow if the discussion involves lots of back and forth on different aspects.
 
-Thanks,
-
-Jonathan
-
-
-
-> diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
-> new file mode 100644
-> index 000000000000..2317e7fea985
-> --- /dev/null
-> +++ b/drivers/iio/adc/pcf8591-adc.c
-> @@ -0,0 +1,358 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * NXP PCF8591 8-bit A/D and D/A converter IIO driver
-> + *
-> + * Based on drivers/hwmon/pcf8591.c:
-> + * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
-> + *
-> + * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/err.h>
-> +#include <linux/i2c.h>
-> +#include <linux/kstrtox.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
-> +
-> +#include <linux/iio/iio.h>
-
-
-
-> +
-> +static int pcf8591_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev = &client->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct pcf8591_state *st;
-> +	int ret;
-> +
-> +	if (!i2c_check_functionality(client->adapter,
-> +				     I2C_FUNC_SMBUS_BYTE |
-> +				     I2C_FUNC_SMBUS_BYTE_DATA))
-> +		return -EOPNOTSUPP;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	st = iio_priv(indio_dev);
-> +	st->client = client;
-> +
-> +	ret = devm_mutex_init(dev, &st->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_regulator_get_enable_optional(dev, "vdd");
-
-vdd isn't optional. Device tends not to run well without power.
-
-That's not to say the driver won't work with fallback stub regulators
-if it is missing in DT.  I think the potential nagging message if that
-happens is fine for this.
-
-> +	if (ret < 0 && ret != -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
-> +
-> +	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
-> +	if (ret < 0 && ret != -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
-> +
-> +	if (ret >= 0) {
-
-Is this papering over historical lack of the vref-supply?
-If so we need a comment so let people know that. I don't want this sort
-of handling cut and paste into drivers where there isn't that history.
-
-> +		st->vref_mv = ret / (MICRO / MILLI);
-> +		if (!st->vref_mv)
-> +			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
-> +		indio_dev->channels = pcf8591_channels_with_scale;
-> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels_with_scale);
-> +	} else {
-> +		indio_dev->channels = pcf8591_channels;
-> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels);
-> +	}
-> +
-> +	indio_dev->name = "pcf8591";
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->info = &pcf8591_info;
-> +
-> +	/*
-> +	 * Enable the analog output with an initial value of 0 and select
-> +	 * single-ended channel 0.
-> +	 */
-> +	st->control = PCF8591_CONTROL_AOEF | PCF8591_MUX(PCF8591_AIP_4_SINGLE, 0);
-> +	st->aout = 0;
-> +
-> +	ret = i2c_smbus_write_byte_data(client, st->control, st->aout);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to initialize chip\n");
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-
+J
 > 
 
