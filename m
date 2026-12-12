@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797114702;
-	b=BXhtzBdR9nfqZk+p+OB8L+AOWow9EsQE6mQxNr3bFFxLlteq0RvvNfJbqKTr7lq9AiV+
-	 xu2E111Ek9Un8spacmPpAkmss2b9yX7/PXPm+tHLk+wj+dPbxy/oZBvFQeYEX4ET9T/Ci
-	 BhFCGcF+MHj8Hw4nJWO5YIKKf/4rSQ3gw3Xqhvgf/yMld0n+dYnfl4AXZF45UYgvkCvYt
-	 uhoi1S0gUA7WxW7AjX48Moo69CMEeJWOv7C4GFOlk6WetGlrI/2L/Al4Wp8GkSxT3GXga
-	 +WYL8Gk+lB9rmyBhUq/j59P9sFs3kiuGLrnvIziA/WZPp1D/yxpk6+sF61gtnxyUipg==
+	t=1797114858;
+	b=m5Py7L7Z5fbnCxQO2gCt7rYnGSi8Pjeart++wogaGUw0OJBuP01cDKom9I9ziiP5MeKo
+	 S0WWdCMZc8tZyNFXXWtvzaNm4lIU7olzAYBzDt9+EB4TExhmQQ/QMPGECDc64D+APUGoA
+	 ap6FiyrXHXRUGV+EpmeAevI4hXAC440DORoaTNCCERo35n/s1pJVZHTjUKBe0s4TihcVP
+	 lBplRjG8TPYlb/IHCYi571yJH51tjoHfEQS72kyDtqzFdNUhSLyPuL8JTjmvJHpKTa+oZ
+	 dQwtut7R9g6LOXp33eMuEEW4+K54m1vy5KbEe9gpnrZB17dU1t4S2BBe1qQSlqqOsrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797114702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114858;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VxaDLrpZs97ZdexKv23ebUuhbBOLTKHoptslhIdjWiY=;
-	b=TKOHa6PxW2cAAd1DvOrnMGcz8sc2ld30kQdCu5XapZwX3CAYIFDadseSRN/Ok2CEa8TK
-	 VQlZYiENrdwPiEksD1uGrQve/E5L1bpRDsfYsdFFdcyQStUSc0kZNFCh3icggjjHv0VyG
-	 9/qqLC8hLrC91tW0dmGz85DYUiRBRicLf5XWvo5PGLKl4KdyNcs9EWMqylizflVWAF5Um
-	 RQE0m3KO+FzGpPpoU9Wf8DuUNpSnG5CisFaPLLYaChBQWuOJ3cXhZxQQZ9ATjkm6MrtHL
-	 G6kbf0qL2r1JMBduzIAUQatQd4jAUg4FxTeW1wjaEmWOCh2p1RAhE+/nEnWZCOXrkiA==
+	bh=tmuuj271WaqnbZnyVkMI03PdqDMnBzwxcgU7Fn2TUac=;
+	b=TB5hTmm7tVR05xSGz/aHlySxwm+dU+BY2En0G7O0niQC6G40KHa6qz0ic367z0lHUss1
+	 PBnKR3Wqh9kQi+dC1JRO44O90LlZteVNKvB0qy641RYT4OSkqALXhD/ZSlpkFLyPvImBY
+	 LBUPdMX2v0c7Y7spGyBragmph7SsYkKSp3vYbHAFWC/f4e3+fvYhCLg341rf1OcBxx7h5
+	 MxIrhfROSrH0fFTO7JE6Rsen2i31WQig8lfNeAANDbMuKyfegRH0K57FauMNWkVMzq7Fl
+	 HbSg6Zc42MgcHWtUbuOMDag8wFenc8+zkVZial1XzTunSXL4Xak9w/aPCa4uCIW+ijQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+LTPRiQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz6TuiYR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E7E606A31A;
-	Sat, 12 Dec 2026 22:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93FF606A325;
+	Sat, 12 Dec 2026 22:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+LTPRiQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5B61F00936;
-	Sat, 12 Dec 2026 22:31:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz6TuiYR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC411F00936;
+	Sat, 12 Dec 2026 22:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797114701;
-	bh=VxaDLrpZs97ZdexKv23ebUuhbBOLTKHoptslhIdjWiY=;
+	s=k20260515; t=1797114858;
+	bh=tmuuj271WaqnbZnyVkMI03PdqDMnBzwxcgU7Fn2TUac=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=R+LTPRiQOpCAOZ20ItB+QmQLs6PVTkcgen/TbLKuWBSfj84227++Wm8m4z2R0D5mE
-	 q5UqP+JPRe6g9S6UKG5kB4PMp92H3UHTsy4N59bO6aTyTFwq8gLOYhIFeiinVI4Ygt
-	 TLi6ldS93a580c0R4fIBSJxD1I8mgW48FzoDK68XzU9T3Kf7qPmrU9qMYMnGLt18jb
-	 mIqa7NOOQefJQbable0ykGu7lwiDbvfnshiM7tSy7t78thUdxAKwSQjv032Wbkj0nC
-	 HP36s9EsDZOPUPS18H+ffUa06InyxdPv4nGt+uLQd/qWRD1Z8TjDq6vM0Hneql8vr9
-	 mVi519MAV6KNg==
-Date: Sat, 12 Dec 2026 22:31:36 +0000
+	b=Gz6TuiYRcjwi+YoHtp9DEBKkk9TJk3jQMasA8E8LEjnjPy0eYcJXxvzKMPaMh2hCI
+	 FJiKrGLkUSETPh7HmdUnAe8IIKXdztKRLHJ5DdL06sccQLq8im6dxB/OglBD1bmInh
+	 X1CGRwP587pkxrd1xgDgLE9zp3ccTg3i5sB9WdXlyjgk/L77CkJySWIY99BTj2MtzN
+	 doSV4Q6Onu+P+sycLO6eIggAxvhazsaBsUXb9c8libcjtYtUn4Z4bIKOJya7E/j7nq
+	 AWP+Xzd4Tgay8V93EIHvp8bgvUOdjOltMEpmWUFVzLpbnnrWdobmZrERpY3YYBkj8M
+	 AfhGjeLRZ9h2g==
+Date: Sat, 12 Dec 2026 22:34:11 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Arnav Kapoor <kapoorarnav43@gmail.com>
-Cc: Waqar Hameed <waqar.hameed@axis.com>, kernel@axis.com, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: proximity: d3323aa: reject negative threshold
- values
-Message-ID: <20261212223136.24df5308@jic23-hlaptop>
-In-Reply-To: <20261212214426.20708-1-kapoorarnav43@gmail.com>
-References: <20261212214426.20708-1-kapoorarnav43@gmail.com>
+To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: tsl2583: load the defaults before
+ registering
+Message-ID: <20261212223411.77e676e4@jic23-hlaptop>
+In-Reply-To: <20261212163144.98636-1-ayushkumar2.0ds@gmail.com>
+References: <20261212163144.98636-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,51 +64,74 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 03:14:24 +0530
-Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
+On Sat, 12 Dec 2026 22:01:44 +0530
+Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
 
-> d3323aa_set_threshold() only checks the upper bound of the threshold.
-> A negative value passes the check and is then converted to the u8
-> detect_thresh parameter of d3323aa_setup(), so writing -1 sets the
-> threshold to 255 and writing -200 sets it to 56. The conversion is the
-> same on 32-bit and 64-bit.
+> tsl2583_probe() enables runtime PM and registers the IIO device before
+> it loads the default settings. Registering the device resumes its
+> parent, the I2C client, so the chip is first powered on with the
+> zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
+> of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
+> Userspace can also read and write the settings in that window.
 > 
-> Return -EINVAL for negative values too.
+> Load the defaults before enabling runtime PM and registering the
+> device.
 > 
-> Fixes: e3d455def515 ("iio: Add driver for Nicera D3-323-AA PIR sensor")
-> Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-I mostly think of these as improving on user friendliness rather than
-really fixing anything. 
+> Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
+> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 
-With that in mind I'll take these what is currently the very slow
-route and apply the to the testing branch of iio.git which will get
-rebased on rc1 once available and ultimately go upstream in the 7.6 cycle.
+Applied to the fixes-togreg branch of iio.git. Note I'll be rebasing
+this on rc1 before sending a pull request.
 
-Applied like that.
 Thanks,
 
 Jonathan
 
 > ---
-> Compile-tested only (W=1, checkpatch --strict clean); I don't have
-> D3-323-AA hardware.
 > 
->  drivers/iio/proximity/d3323aa.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Notes:
+>     Found by comparing the driver's bus traffic at probe with the settings
+>     it reports, in a test harness that runs the driver's own source against
+>     simulated chips.
+>     
+>     Tested on Linux 6.8 with the driver bound to a simulated chip, with and
+>     without the fix: the first power-on writes ATIME 0xff without it and
+>     0xdb with it. Not tested on hardware.
+>     
+>     The patch, and the harness that found the bug, were written with the
+>     help of an AI coding assistant (Claude).
+>     
+>     Changes in v2:
+>     - Moved the notes on how the bug was found and tested below the ---
+>       line (Andy, Jonathan).
+>     
+>     v1: https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/
 > 
-> diff --git a/drivers/iio/proximity/d3323aa.c b/drivers/iio/proximity/d3323aa.c
-> index 1f43c1fed342..b53e21779e6a 100644
-> --- a/drivers/iio/proximity/d3323aa.c
-> +++ b/drivers/iio/proximity/d3323aa.c
-> @@ -541,7 +541,7 @@ static int d3323aa_set_threshold(struct iio_dev *indio_dev, const int val)
->  {
->  	struct d3323aa_data *data = iio_priv(indio_dev);
+>  drivers/iio/light/tsl2583.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
+> index 2d041b753..564d75ff2 100644
+> --- a/drivers/iio/light/tsl2583.c
+> +++ b/drivers/iio/light/tsl2583.c
+> @@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
+>  	indio_dev->modes = INDIO_DIRECT_MODE;
+>  	indio_dev->name = chip->client->name;
 >  
-> -	if (val > ((1 << D3323AA_THRESH_REG_NR_BITS) - 1))
-> +	if (val < 0 || val > ((1 << D3323AA_THRESH_REG_NR_BITS) - 1))
->  		return -EINVAL;
+> +	/* Load up the V2 defaults (these are hard coded defaults for now) */
+> +	tsl2583_defaults(chip);
+> +
+>  	pm_runtime_enable(&clientp->dev);
+>  	pm_runtime_set_autosuspend_delay(&clientp->dev,
+>  					 TSL2583_POWER_OFF_DELAY_MS);
+> @@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
+>  		return ret;
+>  	}
 >  
->  	return d3323aa_setup(indio_dev, data->lp_filter_freq_idx,
-> 
-> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+> -	/* Load up the V2 defaults (these are hard coded defaults for now) */
+> -	tsl2583_defaults(chip);
+> -
+>  	dev_info(&clientp->dev, "Light sensor found.\n");
+>  
+>  	return 0;
 
