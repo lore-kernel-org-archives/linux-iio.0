@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036626;
-	b=imSCu+aAXq6VLKmDmFRWrVA9ede23MGJjvXSpmPI47OO0uBQZHLrtto9RuU3WTV3pI4a
-	 s7iM6lgVUGD6vzJTDZpqp8wCyR+fR8IXHr1S0ec+qfibidRGiqr7+6YV9TE0sB8W3YZAl
-	 310jnATY3S4WjX8dWCxx6Ju+Es/zWyio7tBWqhq8aI30r46OPVxKsdG2bkwGU0LS/IZgE
-	 rkABuTYeRinpf3ug+PgiUi/MIaImbkp7OTG+IrWfNDOUfbeEPX8tHLaNb6F9c1oEvaZ17
-	 G/BPhGxbglwPZ4Wu/c8a7+v4Y4PdOYY6Bdxwd2p+ArWjKB7fa2ttD47n1ANtTd3fYCA==
+	t=1797036802;
+	b=NYZaOb5sZ02s+hMtKJk+EqI9IHuUS8CLmyh4u5mrbw7jNpYlzeTbl5OCtbb21KPo0tW9
+	 H8jF64WUSni08Tbtv8DzbvWG9VhTxtgH+xsg+jnppfycgnR2oqNapwRZBP7kRPNOO3OlD
+	 5dYjyul27eSRJH8RFSwRVNi8/mLnBM0C+9PT0GGxtVL29bH0iTgCzcx2JSWbtmSOghhGo
+	 q41lfdAjTT4IsVHjyP87dsKeGiM9I0Oz6kFPKSbdY6tXu3wRYdkq1uGy7EftTISp7227C
+	 EAZQfROlbBstzK5e9iwE8CNNut+ANmeAsQGqAv1gJ42m3f2PVcYFAOzdoZkLENjyglg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036802;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=r1tNtVn30DUwGh5xFZtUJcbEIiOILHF1v7naK2Mbnlg=;
-	b=z7wCgfS06vozb2Gb1z++a4s5cFdmpKbJwryHV/n9FivmufrDxNgWLumNI1B3SNJIc/Nk
-	 ly5Pw4jZKOS2v0Oe+f6tAn50933UAhGnvsoXs1Dvqb+H31jYZpLjAYoIuCxK1SHm9T7AE
-	 /k3oAAK6R1EgAMBcxRwiB4/groTkBwkf0ViaZk05wiJD0xhBo+XRafVZxBLdk9+5uiDkC
-	 N6tvw2bGRQJrTR+XT2MA9moGsb9Com5KMpE27mgWKNRjIxxbNqWuXDesEYOqOqFpaymk2
-	 OcqrUYzX/4dFBJ9ukosAkDXmIi42RQbl7HSHMFtG3xA8xdbpAcYd21a3ip3QP4aJipg==
+	bh=ZFnxYYapFafD4hWfWlqh3HuiRMJRTZ407Q/kSjsR5xQ=;
+	b=MIxS+qJeuNxAuEbHn+KdQbbJTIHHafoO7zlPQ1MMALIpYReGa+cWppmpYl6bNRZ3QgLD
+	 P/SYcrnAc4GGwHX/szsWTfKzDiEoReU/skeSK49+NnbfpHwf6zzCJ5tkyQkemvnkBZqWA
+	 wORuZQdq8r13DpiOCvEWNri2dGTvJ5GlS0Dw81/AC6QylGwkTicOvfZW16cCOsk5tvZV/
+	 XWYNnQLlyAWyFi7WWymodJuCb8ZeG9jLxm9pM0DD1kel689pm6Vhy71XnyhQHfJM0OrDx
+	 /Ll76Ow4garerMzfMCR/B6aT/zaUQ762AzCGT88u5bqJjzqhbsNIFl2ZGHIapw0SUQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzKJFw4B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM7cNE5U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4CD606A31D;
-	Sat, 12 Dec 2026 00:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B45606A31A;
+	Sat, 12 Dec 2026 00:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzKJFw4B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13011F01562;
-	Sat, 12 Dec 2026 00:50:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM7cNE5U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2DC11F01562;
+	Sat, 12 Dec 2026 00:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036625;
-	bh=r1tNtVn30DUwGh5xFZtUJcbEIiOILHF1v7naK2Mbnlg=;
+	s=k20260515; t=1797036801;
+	bh=ZFnxYYapFafD4hWfWlqh3HuiRMJRTZ407Q/kSjsR5xQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=AzKJFw4BOXHGjohD56iFcE1kOjVIdEkFF12rXzud5UAnPv3lPYIzIAjd6hkJLBXrx
-	 KpTIr6qH0tvB0xl7oo47iO57QzDiB93VvrtJNtsIhN4mcRRajNg2/FuPExIiDuE0x/
-	 l5behpXE0TNLmCe4A7I+QqQ3sj5vrIIQp5KyU9GTHfMMv7y5gFW9FqDu9XpgrogxjB
-	 Wa5DFqdhxEqH2xjKh/e1D69YxYe++BYay9vnvDXsjv6afAMaXTzzvIEVh/yh7KLnrW
-	 4xJG6Gkh63aDHgKMM9Prp0hwpQXxzO8zcpO7lKdAgyVRoLIyjmcZMlwy0K0HqreB0E
-	 WXJqUnGNdBfCA==
-Date: Sat, 12 Dec 2026 00:50:20 +0000
+	b=OM7cNE5UXK6veId0NphHvPNGHrgDmM8mn+Hippl5Zr7YYVPyXDUOAgh9gVTcqoeXG
+	 YBCZ/zNUtInMVQr7qgLGRLf7QRppqNxRenK7jDFWqEYuIuTuhcPRljarXJEpqpwABF
+	 ayBsoJoy9XghAVZjq12mqzB+d5788mBzJqsFNXh2EgCV701i33//RXiawuGux5GWW2
+	 MAps5pZwYTIhKO55CuQ2LCvfanj2csFfEVp0WjXsJRUybl4IhiVT7EaZdfSO8hMGVA
+	 Kz79TkTWwcdMzltdVt1TGh6eGhZ67nsYlGu22lN/wH8nA5vNRlBoVYXwJeT/jrLFys
+	 VhIW61lmXIKgQ==
+Date: Sat, 12 Dec 2026 00:53:15 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
  linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: magnetometer: hmc5843: fix out-of-bounds read of
- sampling_frequency
-Message-ID: <20261212005020.214e101e@jic23-hlaptop>
-In-Reply-To: <20261211202737.72111-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202737.72111-1-ayushkumar2.0ds@gmail.com>
+Subject: Re: [PATCH] iio: light: tsl2583: load the defaults before
+ registering
+Message-ID: <20261212005315.5a60e8f6@jic23-hlaptop>
+In-Reply-To: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
+References: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,65 +63,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 01:57:37 +0530
+On Sat, 12 Dec 2026 01:57:30 +0530
 Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
 
-> hmc5843_read_raw() reads CONFIG_REG_A and shifts it right by
-> HMC5843_RATE_OFFSET to index regval_to_samp_freq[], without masking
-> the rate field (HMC5843_RATE_MASK, bits 4:2) first, so bits 7:5 of the
-> register stay in the index. On HMC5883L and HMC5983 bits 6:5 set the
-> number of samples averaged, and on HMC5983 bit 7 enables temperature
-> compensation. With any of them set, for example by firmware before the
-> driver probed, the index is 8 or more, past the end of the table, and
-> sysfs reports whatever follows it. A rate field of 7, which HMC5843 and
-> HMC5883L do not use, also reads one row past their 7-row tables.
+> tsl2583_probe() enables runtime PM and registers the IIO device before
+> it loads the default settings. Registering the device resumes its
+> parent, the I2C client, so the chip is first powered on with the
+> zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
+> of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
+> Userspace can also read and write the settings in that window.
 > 
-> The table is reached through a pointer in struct hmc5843_chip_info, so
-> UBSAN does not see the access.
+> Load the defaults before enabling runtime PM and registering the
+> device.
 > 
-> Mask the rate field, and return -EINVAL for a rate the table does not
-> describe.
+> Found by comparing the driver's bus traffic at probe with the settings
+> it reports.
 > 
-> Found by running the driver's unmodified source on Linux and, as a
-> user-space process, on another OS against the same random register
-> contents, and comparing the two: the values read past the table
-> differed.
-> 
-> Tested on Linux 6.8 with a simulated chip, with and without the fix:
-> with bits 7:5 of CONFIG_REG_A set, sampling_frequency read values such
-> as -1461469528.020621, and now reads the 10 Hz the driver set at probe.
-> Not tested on hardware.
+> Tested on Linux 6.8 with the driver bound to a simulated chip, with and
+> without the fix; not tested on hardware.
 > 
 > The patch was written with the help of an AI coding assistant (Claude),
 > which also found the bug with a test harness that runs the driver's
 > own source against simulated chips.
 
-this is way too much info. Testing and LLM bit below the ---
-and generally cut the description down to why it can be out of bounds.
+This one looks good to me.  
 
-More relevant perhaps is this is the second fix for this bug this week and
-I've just review the other one.
+Move the testing and AI stuff below the ---
+
+Useful info for now to understand a bit about how you found it etc, but
+not useful in the git log long term.#
+
+Thanks,
+Jonathan
+
 
 > 
-> Fixes: f326a5250611 ("staging:iio:hmc5843: Added regmap support")
+> Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
 > Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 > ---
->  drivers/iio/magnetometer/hmc5843_core.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+>  drivers/iio/light/tsl2583.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/iio/magnetometer/hmc5843_core.c b/drivers/iio/magnetometer/hmc5843_core.c
-> index fc16ebd31..537ef25ba 100644
-> --- a/drivers/iio/magnetometer/hmc5843_core.c
-> +++ b/drivers/iio/magnetometer/hmc5843_core.c
-> @@ -384,7 +384,9 @@ static int hmc5843_read_raw(struct iio_dev *indio_dev,
->  		ret = regmap_read(data->regmap, HMC5843_CONFIG_REG_A, &rval);
->  		if (ret < 0)
->  			return ret;
-> -		rval >>= HMC5843_RATE_OFFSET;
-> +		rval = (rval & HMC5843_RATE_MASK) >> HMC5843_RATE_OFFSET;
-> +		if (rval >= data->variant->n_regval_to_samp_freq)
-> +			return -EINVAL;
->  		*val = data->variant->regval_to_samp_freq[rval][0];
->  		*val2 = data->variant->regval_to_samp_freq[rval][1];
->  		return IIO_VAL_INT_PLUS_MICRO;
+> diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
+> index 2d041b753..564d75ff2 100644
+> --- a/drivers/iio/light/tsl2583.c
+> +++ b/drivers/iio/light/tsl2583.c
+> @@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
+>  	indio_dev->modes = INDIO_DIRECT_MODE;
+>  	indio_dev->name = chip->client->name;
+>  
+> +	/* Load up the V2 defaults (these are hard coded defaults for now) */
+> +	tsl2583_defaults(chip);
+> +
+>  	pm_runtime_enable(&clientp->dev);
+>  	pm_runtime_set_autosuspend_delay(&clientp->dev,
+>  					 TSL2583_POWER_OFF_DELAY_MS);
+> @@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
+>  		return ret;
+>  	}
+>  
+> -	/* Load up the V2 defaults (these are hard coded defaults for now) */
+> -	tsl2583_defaults(chip);
+> -
+>  	dev_info(&clientp->dev, "Light sensor found.\n");
+>  
+>  	return 0;
 
