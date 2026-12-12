@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036802;
-	b=NYZaOb5sZ02s+hMtKJk+EqI9IHuUS8CLmyh4u5mrbw7jNpYlzeTbl5OCtbb21KPo0tW9
-	 H8jF64WUSni08Tbtv8DzbvWG9VhTxtgH+xsg+jnppfycgnR2oqNapwRZBP7kRPNOO3OlD
-	 5dYjyul27eSRJH8RFSwRVNi8/mLnBM0C+9PT0GGxtVL29bH0iTgCzcx2JSWbtmSOghhGo
-	 q41lfdAjTT4IsVHjyP87dsKeGiM9I0Oz6kFPKSbdY6tXu3wRYdkq1uGy7EftTISp7227C
-	 EAZQfROlbBstzK5e9iwE8CNNut+ANmeAsQGqAv1gJ42m3f2PVcYFAOzdoZkLENjyglg==
+	t=1797037134;
+	b=EXeR9i8JJDgRdntTuKZ4Szit5wSpTWUY3L24OH4h9iH1P65CTPzM/lrKCV4UXfsZKDuu
+	 yyOZIUjIsMTaIsHCvKHplmxDpDwDQj7KIQSm60QCQyjjjoW3jXPfq3FEmGAeUaL3Am5Ow
+	 fdZpXXcLXZkQcdrg8hx3E4wU1XTEz0GvHGPGcN6coJzsOhBLtwWO82ptFvTH7LKTrVdkO
+	 gQVcg4Gcmma3XMbSdX0dFyzKIlfE6PaBr8tY2etZ6XmkI+S91dIE/38um+hcQcr5755Ya
+	 3bGp1Es6NPjco1F0vpiHoQfjr58GaE4AB6hQljiFLu0PsYsn+ex+RqcvDWL0VaR7q0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037134;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZFnxYYapFafD4hWfWlqh3HuiRMJRTZ407Q/kSjsR5xQ=;
-	b=MIxS+qJeuNxAuEbHn+KdQbbJTIHHafoO7zlPQ1MMALIpYReGa+cWppmpYl6bNRZ3QgLD
-	 P/SYcrnAc4GGwHX/szsWTfKzDiEoReU/skeSK49+NnbfpHwf6zzCJ5tkyQkemvnkBZqWA
-	 wORuZQdq8r13DpiOCvEWNri2dGTvJ5GlS0Dw81/AC6QylGwkTicOvfZW16cCOsk5tvZV/
-	 XWYNnQLlyAWyFi7WWymodJuCb8ZeG9jLxm9pM0DD1kel689pm6Vhy71XnyhQHfJM0OrDx
-	 /Ll76Ow4garerMzfMCR/B6aT/zaUQ762AzCGT88u5bqJjzqhbsNIFl2ZGHIapw0SUQQ==
+	bh=xnQNjr/CfHRpc8VJUngKJXMWDhpNBBG4MJ/mIVL+fKo=;
+	b=oL2eiO705qftKVGuaujdx8mbL2zJQkYmyPWT9DnSIR9H/UO51re099i6iVklB8T4p/zY
+	 tHVxw6S1JZhB125H4fCPaB8RrkHeY8mUoPF3ERuJNuCTMpWIulTEA0rEzg7X6sE+oI/ZY
+	 XMFv/Bpj4YZ64PbiLtaIJKYvuihcs1/vL/qXjmGloZeKTVaopcD4CA/YZGwpk3an7jNYc
+	 QRW507/XhmKkMzV+kF03vwjY5Nz5Z27KEDavlDPhE6pPYezvbXuxdx+1Nba8fMM4OaFvG
+	 Ofs1bSi6CkYgKzllACoXfIkQwoNBHJH/0LdaG7n5K88LfwaHldNFxIZd64kc2KueOqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM7cNE5U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPXNESu8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B45606A31A;
-	Sat, 12 Dec 2026 00:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24CD606A32D;
+	Sat, 12 Dec 2026 00:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OM7cNE5U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2DC11F01562;
-	Sat, 12 Dec 2026 00:53:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPXNESu8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B631F00936;
+	Sat, 12 Dec 2026 00:58:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036801;
-	bh=ZFnxYYapFafD4hWfWlqh3HuiRMJRTZ407Q/kSjsR5xQ=;
+	s=k20260515; t=1797037133;
+	bh=xnQNjr/CfHRpc8VJUngKJXMWDhpNBBG4MJ/mIVL+fKo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OM7cNE5UXK6veId0NphHvPNGHrgDmM8mn+Hippl5Zr7YYVPyXDUOAgh9gVTcqoeXG
-	 YBCZ/zNUtInMVQr7qgLGRLf7QRppqNxRenK7jDFWqEYuIuTuhcPRljarXJEpqpwABF
-	 ayBsoJoy9XghAVZjq12mqzB+d5788mBzJqsFNXh2EgCV701i33//RXiawuGux5GWW2
-	 MAps5pZwYTIhKO55CuQ2LCvfanj2csFfEVp0WjXsJRUybl4IhiVT7EaZdfSO8hMGVA
-	 Kz79TkTWwcdMzltdVt1TGh6eGhZ67nsYlGu22lN/wH8nA5vNRlBoVYXwJeT/jrLFys
-	 VhIW61lmXIKgQ==
-Date: Sat, 12 Dec 2026 00:53:15 +0000
+	b=PPXNESu888eNl9Gs19JxkSI2veR+CEX9a+o5bYiYSpbLd0gc6QSI2nPPl2gRANFIv
+	 VNLe2AtcGEl9y2b4oNA+nYCRJZMaUf7CZ4qlMjimKX6daEEspxyhOncdQtrZtLaoXs
+	 gSIiDKzjQSetfwvLxkXwShOqFy6HdXQllsxsWvcVE4wWh3wrEhwcT26Qr6fcp3QI/L
+	 Uvzuh9xpiKhJ8/uh//njK3lM92ImihIGQgiT8XHQz5ajpQAPo+RMReBAwznmmbXMS+
+	 5VEQLpy8h3QZ8gder22gN01qeLAE3r4JEm7AK2HWkdPejlt3s8ybU/khS8pQikaLHG
+	 ZrxUTY5/+asHQ==
+Date: Sat, 12 Dec 2026 00:58:47 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: light: tsl2583: load the defaults before
- registering
-Message-ID: <20261212005315.5a60e8f6@jic23-hlaptop>
-In-Reply-To: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202731.72090-1-ayushkumar2.0ds@gmail.com>
+To: AYUSH KUMAR <ayushkumar2.0ds@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, dlechner@baylibre.com,
+ nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable
+ at unbind
+Message-ID: <20261212005847.5fd812f2@jic23-hlaptop>
+In-Reply-To: <CANGTaSqdL3LzN1og7YuaSBt5AsofMSHF6GkAqg0PmaFEFvyK0g@mail.gmail.com>
+References: <20261211202724.72070-1-ayushkumar2.0ds@gmail.com>
+	<axxsep5o05LiSv3S@ashevche-desk.local>
+	<CANGTaSqdL3LzN1og7YuaSBt5AsofMSHF6GkAqg0PmaFEFvyK0g@mail.gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,69 +66,56 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 01:57:30 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+On Sat, 12 Dec 2026 05:26:03 +0530
+AYUSH KUMAR <ayushkumar2.0ds@gmail.com> wrote:
 
-> tsl2583_probe() enables runtime PM and registers the IIO device before
-> it loads the default settings. Registering the device resumes its
-> parent, the I2C client, so the chip is first powered on with the
-> zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
-> of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
-> Userspace can also read and write the settings in that window.
+> Resending as plain text, the earlier copy did not reach the lists.
+> Sorry for the duplicate.
 > 
-> Load the defaults before enabling runtime PM and registering the
-> device.
+> On Sat, Dec 12, 2026 at 03:04 AM, Andy Shevchenko wrote:
+> > Same issue with the commit message.  
 > 
-> Found by comparing the driver's bus traffic at probe with the settings
-> it reports.
+> Will fix in v2.
 > 
-> Tested on Linux 6.8 with the driver bound to a simulated chip, with and
-> without the fix; not tested on hardware.
+> > Hmm... First of all, why wasn't this a devm_pm_runtime_set_active_enabled() call?  
 > 
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
+> The driver predates that helper. I can switch to it, but on its own it
+> does not fix this: its actions only disable runtime PM and mark the
+> device suspended, so the actions registered before it still run with
+> vdd already off.
+> 
+> > Okay, but why can't we simply check in ads1100_reg_disable() that we already
+> > suspended and ignore that?  
+> 
+> I looked at that, but I could not find a check that works on both paths.
+> pm_runtime_status_suspended() is also true before pm_runtime_set_active(),
+> so if ads1100_setup() fails in probe, vdd would stay enabled.
+> pm_runtime_suspended() is false once runtime PM is disabled, which has
+> already happened by the time ads1100_reg_disable() runs at unbind. And
+> ads1100_disable_continuous() would still write to a powered-down chip.
+> 
+> > Second point is to move setup after PM runtime establishment and wrap it in
+> > runtime PM get/put calls.  
+> 
+> I can restructure probe that way, but as far as I can see vdd would
+> still be disabled both by runtime suspend and by the devm action, so the
+> device still has to be resumed before runtime PM is torn down at unbind,
+> which is what this patch does. If you and Jonathan prefer the
+> restructured probe, I will do that in v2.
 
-This one looks good to me.  
 
-Move the testing and AI stuff below the ---
+It is annoyingly hard to safely find out if we 'were' runtime suspended
+in the exit path. All sorts of horrible ordering problems show up.
+End result is that drivers often do their own checks on whether they are
+suspended or not so they can elide doing it again on remove.
 
-Useful info for now to understand a bit about how you found it etc, but
-not useful in the git log long term.#
+So for the runtime pm something along the lines of what Andy suggested, but
+in the runtime_resume / suspend callbacks just keep track of state then
+you can skip the turn off of the regulator on exit if it is already off.
 
-Thanks,
+That avoids the power up approach you have and ends up a similar level
+of complexity.
+
 Jonathan
 
-
-> 
-> Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-> ---
->  drivers/iio/light/tsl2583.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
-> index 2d041b753..564d75ff2 100644
-> --- a/drivers/iio/light/tsl2583.c
-> +++ b/drivers/iio/light/tsl2583.c
-> @@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
->  	indio_dev->modes = INDIO_DIRECT_MODE;
->  	indio_dev->name = chip->client->name;
->  
-> +	/* Load up the V2 defaults (these are hard coded defaults for now) */
-> +	tsl2583_defaults(chip);
-> +
->  	pm_runtime_enable(&clientp->dev);
->  	pm_runtime_set_autosuspend_delay(&clientp->dev,
->  					 TSL2583_POWER_OFF_DELAY_MS);
-> @@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
->  		return ret;
->  	}
->  
-> -	/* Load up the V2 defaults (these are hard coded defaults for now) */
-> -	tsl2583_defaults(chip);
-> -
->  	dev_info(&clientp->dev, "Light sensor found.\n");
->  
->  	return 0;
 
