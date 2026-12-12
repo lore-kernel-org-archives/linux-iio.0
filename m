@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797114858;
-	b=m5Py7L7Z5fbnCxQO2gCt7rYnGSi8Pjeart++wogaGUw0OJBuP01cDKom9I9ziiP5MeKo
-	 S0WWdCMZc8tZyNFXXWtvzaNm4lIU7olzAYBzDt9+EB4TExhmQQ/QMPGECDc64D+APUGoA
-	 ap6FiyrXHXRUGV+EpmeAevI4hXAC440DORoaTNCCERo35n/s1pJVZHTjUKBe0s4TihcVP
-	 lBplRjG8TPYlb/IHCYi571yJH51tjoHfEQS72kyDtqzFdNUhSLyPuL8JTjmvJHpKTa+oZ
-	 dQwtut7R9g6LOXp33eMuEEW4+K54m1vy5KbEe9gpnrZB17dU1t4S2BBe1qQSlqqOsrA==
+	t=1797115156;
+	b=y23zqQUebz69Aje0COu1H5GuTP1fiBiHtRrKGbkfVilCvIfyo4CTRYxeq2+GnWyF0GXK
+	 1DWsvFiP70jWjoqB2BFGtxunMNGT0qj55rncRAeH+NNtJhkaCTlttg8lvEKgtFKBqq8Fi
+	 sQuqNEGt5W/EqTRVg+oSPLNo3rUlD/rLGe4mZPQ8syek0v+8udVW6T9HWBZ54WObf693q
+	 673J7R5+VWnW01OlXiLnG7n/cyPB4EtKyZAEeUie5LSkWPhPVdPMkfco/xcbPLyaAtEfG
+	 jVvczZxMLCFuwerFOH0clxTuhPM78Qsya8W0wtqE1Zlx0IoDybta3dTvv4XRxEbde7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797114858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115156;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tmuuj271WaqnbZnyVkMI03PdqDMnBzwxcgU7Fn2TUac=;
-	b=TB5hTmm7tVR05xSGz/aHlySxwm+dU+BY2En0G7O0niQC6G40KHa6qz0ic367z0lHUss1
-	 PBnKR3Wqh9kQi+dC1JRO44O90LlZteVNKvB0qy641RYT4OSkqALXhD/ZSlpkFLyPvImBY
-	 LBUPdMX2v0c7Y7spGyBragmph7SsYkKSp3vYbHAFWC/f4e3+fvYhCLg341rf1OcBxx7h5
-	 MxIrhfROSrH0fFTO7JE6Rsen2i31WQig8lfNeAANDbMuKyfegRH0K57FauMNWkVMzq7Fl
-	 HbSg6Zc42MgcHWtUbuOMDag8wFenc8+zkVZial1XzTunSXL4Xak9w/aPCa4uCIW+ijQ==
+	bh=VBiwgmV8TsEBt5/MUAtc22yopBRWKSNvI8fDV9kLwoM=;
+	b=LNF7mj5NfbrdAAfyqvRZfqkDuSH1X0BxgoslHp/HJ5TZ9Vyw30pn//izXkD1ktBAUIQz
+	 +nmyvvmGLF69eupIqJABr1cNCNedgzR/NaCLsAbZcC5Z0fYL2BNWRmiSjPzYpFoBU+aCe
+	 5/me0slayLImAaJRZfF0VutioiEF1s0bcFhQt7OhXcu6WBL7h5nuvSCbzvYoLllkOak8E
+	 csKS1XHlxFcxRq1YRp3r+IDFTJjBtUAWhR9afRAig3qe2R0p5VU4KepT9XRGj8qq3YtY+
+	 JEa71aBrkaK/8sn4Hb7aFOmb+rlaLod/5bipAvXRhj8xmT0JXaMq7/AaXS8vWjamHfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz6TuiYR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEXmH32C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93FF606A325;
-	Sat, 12 Dec 2026 22:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8923606A31A;
+	Sat, 12 Dec 2026 22:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz6TuiYR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC411F00936;
-	Sat, 12 Dec 2026 22:34:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEXmH32C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC5CB1F00936;
+	Sat, 12 Dec 2026 22:39:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797114858;
-	bh=tmuuj271WaqnbZnyVkMI03PdqDMnBzwxcgU7Fn2TUac=;
+	s=k20260515; t=1797115156;
+	bh=VBiwgmV8TsEBt5/MUAtc22yopBRWKSNvI8fDV9kLwoM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Gz6TuiYRcjwi+YoHtp9DEBKkk9TJk3jQMasA8E8LEjnjPy0eYcJXxvzKMPaMh2hCI
-	 FJiKrGLkUSETPh7HmdUnAe8IIKXdztKRLHJ5DdL06sccQLq8im6dxB/OglBD1bmInh
-	 X1CGRwP587pkxrd1xgDgLE9zp3ccTg3i5sB9WdXlyjgk/L77CkJySWIY99BTj2MtzN
-	 doSV4Q6Onu+P+sycLO6eIggAxvhazsaBsUXb9c8libcjtYtUn4Z4bIKOJya7E/j7nq
-	 AWP+Xzd4Tgay8V93EIHvp8bgvUOdjOltMEpmWUFVzLpbnnrWdobmZrERpY3YYBkj8M
-	 AfhGjeLRZ9h2g==
-Date: Sat, 12 Dec 2026 22:34:11 +0000
+	b=OEXmH32C+RbOoCQFVCFuvEfHklL8bcRTwrMW3r6iEFqp2vBkPQlePs86j5DbByb2u
+	 ayiFo7DQh1n8BPbDoFHricZ6/f4xq9hsUNbkhxfY3AhwScHWAk9MJDSfEcXNwTshJC
+	 Uu2D1WX8IVRDH7lULw9Ya1PI9Zq1BjtFSiLnSasO0YUAAkPMU+xF4xJamgjWQKX7e5
+	 Aj47dopgj3y0t4DboQA95i5FTwhHLss+MhhcVO3ORA2ELoYTm+tQT5uPJWXnu0OPxD
+	 WMQB3zx3Xtyl3X47KFuSzU5v0KM4PiAEYKfytNua2Km3vMoNG8O5ldH4TLuGFjhBpS
+	 zdO7Aw0cGYyog==
+Date: Sat, 12 Dec 2026 22:39:12 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
  linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iio: light: tsl2583: load the defaults before
- registering
-Message-ID: <20261212223411.77e676e4@jic23-hlaptop>
-In-Reply-To: <20261212163144.98636-1-ayushkumar2.0ds@gmail.com>
-References: <20261212163144.98636-1-ayushkumar2.0ds@gmail.com>
+Subject: Re: [PATCH v2 0/2] iio: temperature: fix out-of-bounds reads of
+ sampling_frequency
+Message-ID: <20261212223912.1fed5d79@jic23-hlaptop>
+In-Reply-To: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
+References: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,74 +64,54 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 22:01:44 +0530
+On Sat, 12 Dec 2026 22:00:48 +0530
 Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
 
-> tsl2583_probe() enables runtime PM and registers the IIO device before
-> it loads the default settings. Registering the device resumes its
-> parent, the I2C client, so the chip is first powered on with the
-> zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
-> of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
-> Userspace can also read and write the settings in that window.
+> tmp006 and tmp007 index their sampling frequency tables with a rate
+> field read from the chip, without checking it against the table. A
+> chip left at a rate the table does not describe, for example by
+> firmware before the driver probed, makes a read of sampling_frequency
+> return memory past the end of the table. Each patch returns -EINVAL for
+> such a rate.
 > 
-> Load the defaults before enabling runtime PM and registering the
-> device.
+> Found by a test harness that runs each driver's unmodified source
+> against simulated chips with random register contents, with UBSAN
+> enabled. Tested on Linux 6.8 with each driver bound to a simulated
+> chip, with and without its fix: without it UBSAN reports the index out
+> of range, with it the file fails with -EINVAL and UBSAN is quiet. Not
+> tested on hardware.
 > 
-> Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+> The patches, and the harness that found the bugs, were written with
+> the help of an AI coding assistant (Claude).
 
-Applied to the fixes-togreg branch of iio.git. Note I'll be rebasing
-this on rc1 before sending a pull request.
+These sit in the fuzzy ground between hardening against the unexpected
+and actual bugs.  The first one does seem to be a bug we might see and
+I can't be bothered to split these up, so applied to the fixes-togreg
+branch of iio.git and marked for stable.
+
+I'm running through these quicker than normal because I'll be rebasing
+in a few weeks time anyway and will be travelling with an unknown amount
+of time to look at IIO stuff for next few weeks - so trying to clear the
+decks as much as possible!
 
 Thanks,
 
 Jonathan
 
-> ---
+
 > 
-> Notes:
->     Found by comparing the driver's bus traffic at probe with the settings
->     it reports, in a test harness that runs the driver's own source against
->     simulated chips.
->     
->     Tested on Linux 6.8 with the driver bound to a simulated chip, with and
->     without the fix: the first power-on writes ATIME 0xff without it and
->     0xdb with it. Not tested on hardware.
->     
->     The patch, and the harness that found the bug, were written with the
->     help of an AI coding assistant (Claude).
->     
->     Changes in v2:
->     - Moved the notes on how the bug was found and tested below the ---
->       line (Andy, Jonathan).
->     
->     v1: https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/
+> Changes in v2:
+> - Moved the notes on how the bugs were found and tested out of the
+>   commit messages, into this letter (Andy, Jonathan).
 > 
->  drivers/iio/light/tsl2583.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+> v1: https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/
 > 
-> diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
-> index 2d041b753..564d75ff2 100644
-> --- a/drivers/iio/light/tsl2583.c
-> +++ b/drivers/iio/light/tsl2583.c
-> @@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
->  	indio_dev->modes = INDIO_DIRECT_MODE;
->  	indio_dev->name = chip->client->name;
->  
-> +	/* Load up the V2 defaults (these are hard coded defaults for now) */
-> +	tsl2583_defaults(chip);
-> +
->  	pm_runtime_enable(&clientp->dev);
->  	pm_runtime_set_autosuspend_delay(&clientp->dev,
->  					 TSL2583_POWER_OFF_DELAY_MS);
-> @@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
->  		return ret;
->  	}
->  
-> -	/* Load up the V2 defaults (these are hard coded defaults for now) */
-> -	tsl2583_defaults(chip);
-> -
->  	dev_info(&clientp->dev, "Light sensor found.\n");
->  
->  	return 0;
+> Ayush Kumar (2):
+>   iio: temperature: tmp006: fix out-of-bounds read of sampling_frequency
+>   iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
+> 
+>  drivers/iio/temperature/tmp006.c | 2 ++
+>  drivers/iio/temperature/tmp007.c | 2 ++
+>  2 files changed, 4 insertions(+)
+> 
 
