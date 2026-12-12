@@ -1,69 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797040922;
-	b=IBD8q2/jpoFAw9aRMYpzt2RZuccJLkkL+0h2AuiFPqYyHZljF0FxsUD3MheBbcbcOloP
-	 CAcyYcFLw/hjzTn/AXeia81Bgqyve5h27R2PZMBUV8q0cIoZ40dQnFVHzZdBsinzVb8TT
-	 mFhGhSt1hhLUuunKNrJ5YGKQ7j2uy2ZKAKCmPKr5rmSB6W+8owmdUQvcysSZ3426grzee
-	 PnznH67ro9DPd24y+XzNNSNAQcRLfAp4HnZddVBhVEOTesX3/E5Qf243FfTIcTE4BbrWK
-	 7SKKSCmxYXxpWPVB3x9kN/UcoKm0uJwkMiAFzvL1OHdILldPxo95mAUFNdsH/FkmRFA==
+	t=1797041275;
+	b=e8CHYfJNE8laKZiQPe00gxQ8xaqJ3nQPJsJL+kxHQ8R4LdxAvz5xD843BZl1LiKlZkrL
+	 v7rC90JwH6tup0K+ObPz9EdQh4VIc2jyqzfWxpfqzqQbtWhLJgAsbjQaGfruVsW4mlNvr
+	 jBom01Wet5EGNQkoNiwiN+zzN7YfeJYP8P6q5M5qFGPrD8WFclrpNQCme6g6YcOE4tb4U
+	 q9evGJcmjBm0a7ueAGy7rg5rfpV3ubyPFcxi7andbCMXq67SMd2UJe+LnlfOATbIYEZJb
+	 bB34CDrgjaRUII5OSkqCfi9KX8s6A6H9oxHREdMJLjRCEmdJZfes/gHAisLTbBUh/SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797040922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797041275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FTzZiWnlooFXHbWHhuYdAubiAL2GNO9XunOgoXz1YnI=;
-	b=gGnnwPbByUniLO21fQ0UC2ck9KV6A/128q7QUAz8nszHyEaYxJXmY9vuoDpSMzdio1q/
-	 Wy9pKWabBcnEnpmBwo7RfiFRAG+Ob+6rc0ojaIq9OIJErkwTY7MdMJOawnHdTB0TQllTP
-	 NR6nhcPh9wpQqs/lghEObBvBpISNLjhw+ToEn+VkYx4XuBIdH08k3rj2hhDo+ufbNdV6u
-	 OhNQirS/n3nwRsBTPn7Z72P+xKZVjsV0B6JsLGLS2IGJMZnJvl2vc5SE6B3zHhQQN8d9f
-	 Ayz9P5iuVakZvwOGf4MHnsOBkCDBLS2anEgFtO9Uwj0Bba6vyc9z7QHQGXcmH0nVFvA==
+	bh=xtcXlhuYgNXQp5TkCho9qttHIZi5+r4TkkMf50dDRvQ=;
+	b=YGUYE2/Q7T6/tcmDZA3YBb2D1kDT4IXI1hPt4LtgyJRaMmq+ogrbSiQ5eBcBPTnTYWpb
+	 RYknu+njKHmr5Bcx0C4XJZqkuEn2uWOJT69gWxKorBjnCOKHoLz+cFz0fZDLuZUqegtdy
+	 cLkpjdceoRACpmxlG6Y4sDviEoTD3XhjJO0mg2JOnodQ0iQBJFWGzqP4Iw8O8C3E+vU5B
+	 CR+OLcsaOFzc+c4DoaXfLeWOCWs+MTNju99v7g9PXguYGWGErSklSmtHsyBpxtEStYM40
+	 zLIXsiUh4Bp2mn15Dfdj/66cYCEeSMB8vWUTbp1Y+GkH2RvqIaqq6WeQu8+IR6xdrcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0jVMKs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNoNDxjT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BC8606A31A;
-	Sat, 12 Dec 2026 02:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABE1606A31A;
+	Sat, 12 Dec 2026 02:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0jVMKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF9361F01562;
-	Sat, 12 Dec 2026 02:01:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNoNDxjT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85BC1F00936;
+	Sat, 12 Dec 2026 02:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797040922;
-	bh=FTzZiWnlooFXHbWHhuYdAubiAL2GNO9XunOgoXz1YnI=;
+	s=k20260515; t=1797041275;
+	bh=xtcXlhuYgNXQp5TkCho9qttHIZi5+r4TkkMf50dDRvQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FX0jVMKsSztQXpO/SuKy9vibvF5nX2FNZwerDkOa5xGL4/rcb7yN6rqPKB+S4Nu2y
-	 UxS1dNkwGr9POwA0wsIIwfApT9p7ZpLkJUbPSxcUSDFJcqZb9MRxxDnh1blaRwpdrT
-	 zb8srDR9JxAvei/ADcoKRJSeclXQneUaEnqpPQLBwQdwYj6uWoJdw7E62bX9ajhwYT
-	 tsxDrrZRh82s9dB9xLe9nE4T7phcHYajemufefIu39QaZV1C441ZutcdhcDO9pbQZJ
-	 hn1TcqIa7f+fjdA/WmLK5nZOoqLPbBPBgASBW+9869G9+1EbWM7x856V1MjCbHv551
-	 MGAfMMuAXFTsQ==
-Date: Sat, 12 Dec 2026 02:01:52 +0000
+	b=jNoNDxjTZehuwNL+X1ZXOd58uG4zpk6UWrdB/ekteuJRwl/qTv0xQcQYAj3pYcNDw
+	 P6P1S4nGSUo/ip12nqXQCHBH805TTjnm51TGEhY8zADYAsiZtRcUUI2+LctJEBXUIu
+	 a13CG1M4bI47hcOD2K6x7bdWfkSY6WWLgs/fEcsx9A0LkXMwV+RpTuu3RWPBERvGdT
+	 QxCLkmL5Fy/urbCMrtI2SOWrYQcSsw1yYGiRH8Tn8sf6taCTf3S3ILhNB2rg4G14Mt
+	 V3ApuXXATh3xXEVEfC+GlvGBsygYI3qsJtaHZtvhXVagQBnZCVF1czdMxS5gMeCDxc
+	 IrHzFYnx97hWQ==
+Date: Sat, 12 Dec 2026 02:07:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, "Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= (The Capable
- Hub)" <u.kleine-koenig@baylibre.com>, Adrian Fluturel
- <fluturel.adrian@gmail.com>, Andy Shevchenko <andy@kernel.org>, Anshul
- Dalal <anshulusr@gmail.com>, Antoniu Miclaus <antoniu.miclaus@analog.com>,
- Archana Patni <archana.patni@intel.com>, Carlos Song <carlos.song@nxp.com>,
- Cosmin Tanislav <cosmin.tanislav@analog.com>, David Lechner
- <dlechner@baylibre.com>, Frank Li <Frank.Li@nxp.com>, Jiri Kosina
- <jikos@kernel.org>, Jyoti Bhayana <jbhayana@google.com>, Kent Gustavsson
- <kent@minoris.se>, Linus Walleij <linusw@kernel.org>,
- linux-iio@vger.kernel.org, linux-input@vger.kernel.org, linux@analog.com,
- Marcelo Schmitt <marcelo.schmitt@analog.com>, Marcus Folkesson
- <marcus.folkesson@gmail.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, Nikhil Gautam <nikhilgtr@gmail.com>, Sanjay
- Chitroda <sanjayembeddedse@gmail.com>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, Yasin Lee <yasin.lee.x@gmail.com>
-Subject: Re: [PATCH 00/12] iio: Fix firmware, DMA, and HID sensor bounds
- issues (batch 2)
-Message-ID: <20261212020152.301ef4a9@jic23-hlaptop>
-In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
-References: <20261211153035.4095032-1-lee@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Aurelien Jarno <aurelien@aurel32.net>, Maxwell Doose
+ <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>,
+ 3514767322@qq.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
+Message-ID: <20261212020748.03ab4fac@jic23-hlaptop>
+In-Reply-To: <fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
+References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
+	<20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
+	<bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
+	<DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc>
+	<axw6CzCO2yZ2tQWD@aurel32.net>
+	<fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -77,20 +68,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 15:29:14 +0000
-Lee Jones <lee@kernel.org> wrote:
+On Fri, 11 Dec 2026 10:28:24 -0800
+Guenter Roeck <linux@roeck-us.net> wrote:
 
-> These issues were reported by Sashiko.
+> On 12/11/26 09:59, Aurelien Jarno wrote:
+> ...
+> >>>> +static int pcf8591_read_raw(struct iio_dev *indio_dev,
+> >>>> +			    const struct iio_chan_spec *chan, int *val,
+> >>>> +			    int *val2, long mask)
+> >>>> +{
+> >>>> +	struct pcf8591_state *st = iio_priv(indio_dev);
+> >>>> +	int ret;
+> >>>> +
+> >>>> +	switch (mask) {
+> >>>> +	case IIO_CHAN_INFO_RAW:  
+> >>>
+> >>> Wrap the case with brackets, as guard() needs a scope for it to work.
+> >>>  
 > 
-> This second IIO batch fixes twelve firmware-parsing, DMA-buffer,
-> HID sensor bounds, and driver lifecycle bugs across IIO drivers.
+> Maybe use scoped_guard() instead ?
+
++	case IIO_CHAN_INFO_RAW:
++		if (chan->output) {
++			guard(mutex)(&st->lock);
++			*val = st->aout;
++			return IIO_VAL_INT;
++		}
+
+Which has scope via the {} around the guard.
+
+
 > 
-I've left 3,9,10 as waiting for reviews for now as in drivers
-that tend to get reviews.
-
-In general I'm being fairly aggressive at clearing out small
-fixes when well presented (which yours always are) mostly because
-otherwise the pile gets too high to keep track of!
-
-Jonathan
+> Guenter
+> 
+> 
 
