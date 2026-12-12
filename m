@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037134;
-	b=EXeR9i8JJDgRdntTuKZ4Szit5wSpTWUY3L24OH4h9iH1P65CTPzM/lrKCV4UXfsZKDuu
-	 yyOZIUjIsMTaIsHCvKHplmxDpDwDQj7KIQSm60QCQyjjjoW3jXPfq3FEmGAeUaL3Am5Ow
-	 fdZpXXcLXZkQcdrg8hx3E4wU1XTEz0GvHGPGcN6coJzsOhBLtwWO82ptFvTH7LKTrVdkO
-	 gQVcg4Gcmma3XMbSdX0dFyzKIlfE6PaBr8tY2etZ6XmkI+S91dIE/38um+hcQcr5755Ya
-	 3bGp1Es6NPjco1F0vpiHoQfjr58GaE4AB6hQljiFLu0PsYsn+ex+RqcvDWL0VaR7q0Q==
+	t=1797037314;
+	b=APDPTai/P1tZtdeTDYJvX5v5bRjBf+VWs3EHrOGWpj5MLN4jA1FiYzQCEZk8gEccmtRg
+	 AFMOFtdOp2eVWG2mJhwv1qm6PTUYBiT9lHK69gqCQJKT8ouEeinZa4eA9YlbXdDwfLOAj
+	 k4zxA+jLJV41vdBFcKqwCaONlr+eocg9r5ZzzK27aFpBYaNENMJY6ZZdRw+kJWaP5V3I0
+	 jtNNYAhp53fwvo6DeeyvlnMRwmoNavclCaRDyaGOMgxaUnYWaUvoFYgJiL4TS5NvizEqi
+	 /VdTjH5HrWhqgWZ+930gz0CdKIHu/9qwzCibAIBxshqotTFBqQPnvce05XjZuHICYyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037314;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xnQNjr/CfHRpc8VJUngKJXMWDhpNBBG4MJ/mIVL+fKo=;
-	b=oL2eiO705qftKVGuaujdx8mbL2zJQkYmyPWT9DnSIR9H/UO51re099i6iVklB8T4p/zY
-	 tHVxw6S1JZhB125H4fCPaB8RrkHeY8mUoPF3ERuJNuCTMpWIulTEA0rEzg7X6sE+oI/ZY
-	 XMFv/Bpj4YZ64PbiLtaIJKYvuihcs1/vL/qXjmGloZeKTVaopcD4CA/YZGwpk3an7jNYc
-	 QRW507/XhmKkMzV+kF03vwjY5Nz5Z27KEDavlDPhE6pPYezvbXuxdx+1Nba8fMM4OaFvG
-	 Ofs1bSi6CkYgKzllACoXfIkQwoNBHJH/0LdaG7n5K88LfwaHldNFxIZd64kc2KueOqA==
+	bh=03Pv60wRjUgW9G/rPAqWZtUYNcTFOSJBK37HEWplslo=;
+	b=avEF4IdYlV7Dd26j9t5wHIgUkzJdb9hR5O5GRLDWibXbM17dGVOPwc078yzIvxMV5JoE
+	 vfEiEEt5ZNNtyIpdlqsJjWM1B5XB43ghDIxlPkD4bKR4AVp4+h/JpcAMWJwp4JBqnlDLk
+	 DGHwlDyrwrV68m5I4RzM5Eg0ZIvnoIKotSmQXhweEVIChYmsgJ6US9YrENV4646oGG6Sq
+	 ZnGW+GncNqlLBqHnI/F+XNuQZErIdAqSsUhAKgllbLSjAInAZjNpoEZDfje9lT+JB4ENf
+	 SjeNPd6Fj5pkiJiPosGswMtW78k/zbndedJM8TWB0zQTKHNas1f0haTs94X0j8SQNbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPXNESu8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yu0YiBGQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24CD606A32D;
-	Sat, 12 Dec 2026 00:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB6C606A31A;
+	Sat, 12 Dec 2026 01:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPXNESu8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B631F00936;
-	Sat, 12 Dec 2026 00:58:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yu0YiBGQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5F41F01565;
+	Sat, 12 Dec 2026 01:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797037133;
-	bh=xnQNjr/CfHRpc8VJUngKJXMWDhpNBBG4MJ/mIVL+fKo=;
+	s=k20260515; t=1797037313;
+	bh=03Pv60wRjUgW9G/rPAqWZtUYNcTFOSJBK37HEWplslo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PPXNESu888eNl9Gs19JxkSI2veR+CEX9a+o5bYiYSpbLd0gc6QSI2nPPl2gRANFIv
-	 VNLe2AtcGEl9y2b4oNA+nYCRJZMaUf7CZ4qlMjimKX6daEEspxyhOncdQtrZtLaoXs
-	 gSIiDKzjQSetfwvLxkXwShOqFy6HdXQllsxsWvcVE4wWh3wrEhwcT26Qr6fcp3QI/L
-	 Uvzuh9xpiKhJ8/uh//njK3lM92ImihIGQgiT8XHQz5ajpQAPo+RMReBAwznmmbXMS+
-	 5VEQLpy8h3QZ8gder22gN01qeLAE3r4JEm7AK2HWkdPejlt3s8ybU/khS8pQikaLHG
-	 ZrxUTY5/+asHQ==
-Date: Sat, 12 Dec 2026 00:58:47 +0000
+	b=Yu0YiBGQJiHMyDgJA1wmP3qv4LmNNHwb8Ib+JQnXOH9AEXdr9kU0NFkf0gYd1MmB4
+	 yxyQgo1z4orS40hFwhKS8lZQk2B5zy6ptQq7VSbSoRmTHySiCQdiFyxi8PaSR1W8eK
+	 Pl6C05+Z7+8oJmqbUO/Lrl167hZ45ccRlZhZ300umjYd5Jf/NUjILGl4hjeSCaauqj
+	 iWpuMXJoicOnC2X7O1fcZUox5z5jKOBsl0nIwzqLt7TQlCUWsmH85vEf4QvnyLOSkN
+	 n5nD7JgEBYpZG4eo7SxC6foPWcFD98u+H77j+AN+zoAKIR+QQVviK9/x5rH6Y5QNaO
+	 yLYdglvRRgb3w==
+Date: Sat, 12 Dec 2026 01:01:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: AYUSH KUMAR <ayushkumar2.0ds@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, dlechner@baylibre.com,
- nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable
- at unbind
-Message-ID: <20261212005847.5fd812f2@jic23-hlaptop>
-In-Reply-To: <CANGTaSqdL3LzN1og7YuaSBt5AsofMSHF6GkAqg0PmaFEFvyK0g@mail.gmail.com>
-References: <20261211202724.72070-1-ayushkumar2.0ds@gmail.com>
-	<axxsep5o05LiSv3S@ashevche-desk.local>
-	<CANGTaSqdL3LzN1og7YuaSBt5AsofMSHF6GkAqg0PmaFEFvyK0g@mail.gmail.com>
+To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] iio: temperature: tmp006: fix out-of-bounds read of
+ sampling_frequency
+Message-ID: <20261212010148.21fbd2f5@jic23-hlaptop>
+In-Reply-To: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
+References: <20261211202328.70660-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,56 +63,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 05:26:03 +0530
-AYUSH KUMAR <ayushkumar2.0ds@gmail.com> wrote:
+On Sat, 12 Dec 2026 01:53:26 +0530
+Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
 
-> Resending as plain text, the earlier copy did not reach the lists.
-> Sorry for the duplicate.
+> tmp006_read_raw() takes the conversion-rate field CR (bits 11:9 of the
+> configuration register, which probe reads from the chip) and uses it to
+> index tmp006_freqs[], a table of five rows. The field is three bits
+> wide, and the datasheet (SBOS518E, section 8.3.3) names CR settings 101,
+> 110 and 111 as low-power modes, so a chip left in one of them, for
+> example by firmware before the driver probed, sends a read of
+> sampling_frequency past the end of the table:
 > 
-> On Sat, Dec 12, 2026 at 03:04 AM, Andy Shevchenko wrote:
-> > Same issue with the commit message.  
+>   UBSAN: array-index-out-of-bounds in drivers/iio/temperature/tmp006.c:114:22
+>   index 7 is out of range for type 'int [5][2]'
 > 
-> Will fix in v2.
+> and sysfs reports whatever follows the table.
 > 
-> > Hmm... First of all, why wasn't this a devm_pm_runtime_set_active_enabled() call?  
+> Return -EINVAL for a rate the table does not describe.
 > 
-> The driver predates that helper. I can switch to it, but on its own it
-> does not fix this: its actions only disable runtime PM and mark the
-> device suspended, so the actions registered before it still run with
-> vdd already off.
+> Found by running the driver against random register contents with
+> UBSAN enabled.
 > 
-> > Okay, but why can't we simply check in ads1100_reg_disable() that we already
-> > suspended and ignore that?  
+> Tested on Linux 6.8 with a simulated chip, with and without the fix: the
+> file now fails with -EINVAL and UBSAN stays quiet. Not tested on hardware.
 > 
-> I looked at that, but I could not find a check that works on both paths.
-> pm_runtime_status_suspended() is also true before pm_runtime_set_active(),
-> so if ads1100_setup() fails in probe, vdd would stay enabled.
-> pm_runtime_suspended() is false once runtime PM is disabled, which has
-> already happened by the time ads1100_reg_disable() runs at unbind. And
-> ads1100_disable_continuous() would still write to a powered-down chip.
+> The patch was written with the help of an AI coding assistant (Claude),
+> which also found the bug with a test harness that runs the driver's
+> own source against simulated chips.
 > 
-> > Second point is to move setup after PM runtime establishment and wrap it in
-> > runtime PM get/put calls.  
-> 
-> I can restructure probe that way, but as far as I can see vdd would
-> still be disabled both by runtime suspend and by the devm action, so the
-> device still has to be resumed before runtime PM is torn down at unbind,
-> which is what this patch does. If you and Jonathan prefer the
-> restructured probe, I will do that in v2.
-
-
-It is annoyingly hard to safely find out if we 'were' runtime suspended
-in the exit path. All sorts of horrible ordering problems show up.
-End result is that drivers often do their own checks on whether they are
-suspended or not so they can elide doing it again on remove.
-
-So for the runtime pm something along the lines of what Andy suggested, but
-in the runtime_resume / suspend callbacks just keep track of state then
-you can skip the turn off of the regulator on exit if it is already off.
-
-That avoids the power up approach you have and ends up a similar level
-of complexity.
+> Fixes: e5a639421821 ("iio: Add tmp006 IR temperature sensor")
+> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Other than the commit message stuff, these look correct to me.
+Thanks,
 
 Jonathan
-
-
