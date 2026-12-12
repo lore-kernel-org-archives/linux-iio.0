@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115156;
-	b=y23zqQUebz69Aje0COu1H5GuTP1fiBiHtRrKGbkfVilCvIfyo4CTRYxeq2+GnWyF0GXK
-	 1DWsvFiP70jWjoqB2BFGtxunMNGT0qj55rncRAeH+NNtJhkaCTlttg8lvEKgtFKBqq8Fi
-	 sQuqNEGt5W/EqTRVg+oSPLNo3rUlD/rLGe4mZPQ8syek0v+8udVW6T9HWBZ54WObf693q
-	 673J7R5+VWnW01OlXiLnG7n/cyPB4EtKyZAEeUie5LSkWPhPVdPMkfco/xcbPLyaAtEfG
-	 jVvczZxMLCFuwerFOH0clxTuhPM78Qsya8W0wtqE1Zlx0IoDybta3dTvv4XRxEbde7Q==
+	t=1797115434;
+	b=5rSn4oxX+2bK41s8cQhX2Be/PqCRAblIBfOFKl37Jkto/WrMAzMR1nLFlv8kxTtbvI+p
+	 nN3ahePoZ1tluIdR6oT/lCocpA6Jw5LlW7swQb8tj/CUQN0YNm7UmguYUt4tD11R7IAlV
+	 ela+1HmDyV6Wd4s8EWjDGX7ufaQe6LLaulA2EJhgPOOPcNRygXXjPlNLLfLU+Du4eAxqs
+	 tSNfTAQH085zfFxSSRD/JHjlyJGpVjTZyAq91oGTMsFhOop/L1NdtHwNqddyrXA5PkvAh
+	 8bvsOvSHrds9lKrJJhwKpj8rwMLLj09OGBYjIEnV5dRlKy7F1aw4IxEOhVFRWTpCiMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115434;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VBiwgmV8TsEBt5/MUAtc22yopBRWKSNvI8fDV9kLwoM=;
-	b=LNF7mj5NfbrdAAfyqvRZfqkDuSH1X0BxgoslHp/HJ5TZ9Vyw30pn//izXkD1ktBAUIQz
-	 +nmyvvmGLF69eupIqJABr1cNCNedgzR/NaCLsAbZcC5Z0fYL2BNWRmiSjPzYpFoBU+aCe
-	 5/me0slayLImAaJRZfF0VutioiEF1s0bcFhQt7OhXcu6WBL7h5nuvSCbzvYoLllkOak8E
-	 csKS1XHlxFcxRq1YRp3r+IDFTJjBtUAWhR9afRAig3qe2R0p5VU4KepT9XRGj8qq3YtY+
-	 JEa71aBrkaK/8sn4Hb7aFOmb+rlaLod/5bipAvXRhj8xmT0JXaMq7/AaXS8vWjamHfA==
+	bh=obNAXeHZp8hgAuexrNQDBHByWNlxjpvkCplA9DzT/8Q=;
+	b=Pa6wuFXW4IyZ+GpRkxRFM45uA7m0uq3Vzu5aq9oGLpwXugUdNCZT5U8TbyE4tEcCuxez
+	 OroiC/RWL28Uk6v1He62LFXeiSTz7Kic2wfXDHCzmBmYqvUgHxSkphnrSm+zJwUALXDf9
+	 LhxhBCI8j+Es0vKJUSDg3Ms+78jgxQACYHHsRFw6laH3waAnZxY3VefkTdGWArV+1wzaD
+	 PO6ZkkoOYzi0d2fDNN+hW+TfT6tE1+4YZZlCPC8E6k85I5SWMXaUM0tqMCfCkdbVro6Z7
+	 W1PVNDYo2sX8ZbVHJywTEP56iFkbBydSfOZpy33fzJFgWYH17J32gHLKZzdSGf+spJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEXmH32C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGieE26X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8923606A31A;
-	Sat, 12 Dec 2026 22:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA111606A31A
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 22:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEXmH32C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC5CB1F00936;
-	Sat, 12 Dec 2026 22:39:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGieE26X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7171F00936;
+	Sat, 12 Dec 2026 22:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115156;
-	bh=VBiwgmV8TsEBt5/MUAtc22yopBRWKSNvI8fDV9kLwoM=;
+	s=k20260515; t=1797115434;
+	bh=obNAXeHZp8hgAuexrNQDBHByWNlxjpvkCplA9DzT/8Q=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OEXmH32C+RbOoCQFVCFuvEfHklL8bcRTwrMW3r6iEFqp2vBkPQlePs86j5DbByb2u
-	 ayiFo7DQh1n8BPbDoFHricZ6/f4xq9hsUNbkhxfY3AhwScHWAk9MJDSfEcXNwTshJC
-	 Uu2D1WX8IVRDH7lULw9Ya1PI9Zq1BjtFSiLnSasO0YUAAkPMU+xF4xJamgjWQKX7e5
-	 Aj47dopgj3y0t4DboQA95i5FTwhHLss+MhhcVO3ORA2ELoYTm+tQT5uPJWXnu0OPxD
-	 WMQB3zx3Xtyl3X47KFuSzU5v0KM4PiAEYKfytNua2Km3vMoNG8O5ldH4TLuGFjhBpS
-	 zdO7Aw0cGYyog==
-Date: Sat, 12 Dec 2026 22:39:12 +0000
+	b=AGieE26X87bO84rFqEFeomLQav2/D8f8C3OMQq56feLe/SBHcTCyEkFf3ughW5fLR
+	 /I/CDGf5fG6nE7HuGlVOxNlTOR8vYYk0d8EjJ/gOtVUkgLb4Jmzd+eem1dnfCWyFe+
+	 q01mlP38z8NF/FJVyZmaol+dwZ9T2sqPDlWhfaVZrJjBXqfdXs+8UtJEeLexQL9/Tl
+	 OgpBtXexH7rjmpTo9Hu31tG7wwjtq+ygQjU7F0tbVdo+v6BhUrzCXvUqG8619RtI6W
+	 9kEn942oVMhXpm0fLivC/zjfRoopXl8KOqQ6+GXxfv+7AjHsBaGmXhuyFHd4pzWWWW
+	 l/PyA/gxd6VNQ==
+Date: Sat, 12 Dec 2026 22:43:50 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iio: temperature: fix out-of-bounds reads of
- sampling_frequency
-Message-ID: <20261212223912.1fed5d79@jic23-hlaptop>
-In-Reply-To: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
-References: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: peda@lysator.liu.se, linux-iio@vger.kernel.org, dlechner@baylibre.com,
+ nuno.sa@analog.com, andy@kernel.org, liambeguin@gmail.com
+Subject: Re: [PATCH v2] iio: afe: rescale: Fix offsets for negative
+ fixed-point scales
+Message-ID: <20261212224350.30c6afde@jic23-hlaptop>
+In-Reply-To: <CAMrKeeFGzOZnVgH6EvrBSFUgwcjNE6RYBHc2SCjAs=Sct2o9dA@mail.gmail.com>
+References: <CAMrKeeFGzOZnVgH6EvrBSFUgwcjNE6RYBHc2SCjAs=Sct2o9dA@mail.gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,54 +63,147 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 22:00:48 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+On Sun, 13 Dec 2026 00:28:15 +0900
+Carson White <carsonwhite060@gmail.com> wrote:
 
-> tmp006 and tmp007 index their sampling frequency tables with a rate
-> field read from the chip, without checking it against the table. A
-> chip left at a rate the table does not describe, for example by
-> firmware before the driver probed, makes a read of sampling_frequency
-> return memory past the end of the table. Each patch returns -EINVAL for
-> such a rate.
+> From: carson white <carsonwhite060@gmail.com>
 > 
-> Found by a test harness that runs each driver's unmodified source
-> against simulated chips with random register contents, with UBSAN
-> enabled. Tested on Linux 6.8 with each driver bound to a simulated
-> chip, with and without its fix: without it UBSAN reports the index out
-> of range, with it the file fails with -EINVAL and UBSAN is quiet. Not
-> tested on hardware.
+> For IIO_VAL_INT_PLUS_MICRO and IIO_VAL_INT_PLUS_NANO, a negative
+> integer part sets the sign of the entire scale. For example,
+> iio_str_to_fixpoint() encodes -1.5 as (-1, 500000) in micro units.
 > 
-> The patches, and the harness that found the bugs, were written with
-> the help of an AI coding assistant (Claude).
+> rescale_process_offset() adds the positive fraction to the negative
+> integer part, so it divides by -0.5. With a rescaler offset of 6 and
+> a source offset of 1, this gives -11 instead of 1 + 6 / -1.5 = -3.
+> 
+> Negate a positive fractional part when the integer part is negative.
+> Leave the fraction unchanged when the integer part is zero, since
+> the fraction then carries its own sign.
+> 
+> Test -1.5 in both formats and -0.5 in nano units.
+> 
+> Fixes: a29c3283653b ("iio: afe: rescale: add offset support")
 
-These sit in the fuzzy ground between hardening against the unexpected
-and actual bugs.  The first one does seem to be a bug we might see and
-I can't be bothered to split these up, so applied to the fixes-togreg
-branch of iio.git and marked for stable.
+Hi Carson,
 
-I'm running through these quicker than normal because I'll be rebasing
-in a few weeks time anyway and will be travelling with an unknown amount
-of time to look at IIO stuff for next few weeks - so trying to clear the
-decks as much as possible!
+As Andy hints at, this is not a valid patch that I can apply.
 
-Thanks,
+Also, whilst negative scales can occur, they aren't that common.
+Is this a bug you've hit, or the result of some analysis of the
+code?  That changes how quickly I might merge a fix.
+
+Please keep tests and code changes in separate patches.
+Whether people choose to backport additional tests is up to them
+but good to not require them to do so.
 
 Jonathan
 
-
+> ---
+> Changes in v2
+> - Replace the invalid nano input with (-1, 500000000) and add a
+>   separate check for (0, -500000000). Thanks to Andy Shevchenko
+>   for pointing out the invalid input.
+> - Avoid abs() altogether. Only a positive fraction is negated,
+>   so there is no risk of negating the minimum signed value.
 > 
-> Changes in v2:
-> - Moved the notes on how the bugs were found and tested out of the
->   commit messages, into this letter (Andy, Jonathan).
+> Coevon helped trace the read callback. Codex assisted with analysis,
+> the fix, tests and commit message.
 > 
-> v1: https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/
+> An isolated Clang harness ran the offset path with a stub source
+> channel. Both new -1.5 cases failed before the fix and all 13 offset
+> cases passed afterwards. No in-kernel KUnit or hardware test was run.
 > 
-> Ayush Kumar (2):
->   iio: temperature: tmp006: fix out-of-bounds read of sampling_frequency
->   iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
+> v1: https://lore.kernel.org/r/CAMrKeeF+cvYPNNA39pzpyam1OrRjo=B02eQ3YNssqy4LpHJ5Pw@mail.gmail.com
 > 
->  drivers/iio/temperature/tmp006.c | 2 ++
->  drivers/iio/temperature/tmp007.c | 2 ++
->  2 files changed, 4 insertions(+)
+>  drivers/iio/afe/iio-rescale.c       | 18 ++++++++++--------
+>  drivers/iio/test/iio-test-rescale.c | 27 +++++++++++++++++++++++++++
+>  2 files changed, 37 insertions(+), 8 deletions(-)
 > 
+> diff --git a/drivers/iio/afe/iio-rescale.c b/drivers/iio/afe/iio-rescale.c
+> index c01292a15a29..b1b9a8a64c57 100644
+> --- a/drivers/iio/afe/iio-rescale.c
+> +++ b/drivers/iio/afe/iio-rescale.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/module.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/property.h>
+> +#include <linux/units.h>
+> 
+>  #include <linux/iio/afe/rescale.h>
+>  #include <linux/iio/consumer.h>
+> @@ -112,7 +113,7 @@ int rescale_process_offset(struct rescale
+> *rescale, int scale_type,
+>                            int scale, int scale2, int schan_off,
+>                            int *val, int *val2)
+>  {
+> -       s64 tmp, tmp2;
+> +       s64 tmp, mult;
+> 
+>         switch (scale_type) {
+>         case IIO_VAL_FRACTIONAL:
+> @@ -127,14 +128,15 @@ int rescale_process_offset(struct rescale
+> *rescale, int scale_type,
+>                 *val = div_s64(tmp, scale) + schan_off;
+>                 return IIO_VAL_INT;
+>         case IIO_VAL_INT_PLUS_NANO:
+> -               tmp = (s64)rescale->offset * 1000000000LL;
+> -               tmp2 = ((s64)scale * 1000000000LL) + scale2;
+> -               *val = div64_s64(tmp, tmp2) + schan_off;
+> -               return IIO_VAL_INT;
+>         case IIO_VAL_INT_PLUS_MICRO:
+> -               tmp = (s64)rescale->offset * 1000000LL;
+> -               tmp2 = ((s64)scale * 1000000LL) + scale2;
+> -               *val = div64_s64(tmp, tmp2) + schan_off;
+> +               mult = scale_type == IIO_VAL_INT_PLUS_NANO ? NANO : MICRO;
+> +
+> +               /* The integer part carries the sign unless it is zero. */
+> +               if (scale < 0 && scale2 > 0)
+> +                       scale2 = -scale2;
+> +
+> +               tmp = scale * mult + scale2;
+> +               *val = div64_s64(rescale->offset * mult, tmp) + schan_off;
+>                 return IIO_VAL_INT;
+>         default:
+>                 return -EOPNOTSUPP;
+> diff --git a/drivers/iio/test/iio-test-rescale.c
+> b/drivers/iio/test/iio-test-rescale.c
+> index de4a09f432c0..9f75ec87ad44 100644
+> --- a/drivers/iio/test/iio-test-rescale.c
+> +++ b/drivers/iio/test/iio-test-rescale.c
+> @@ -571,6 +571,33 @@ static const struct rescale_tc_data offset_cases[] = {
+>                 .schan_off = 14,
+>                 .expected_off = "-78", /* -78.50185091745313 */
+>         },
+> +       {
+> +               .name = "IIO_VAL_INT_PLUS_MICRO, scale = -1.5",
+> +               .offset = 6,
+> +               .schan_scale_type = IIO_VAL_INT_PLUS_MICRO,
+> +               .schan_val = -1,
+> +               .schan_val2 = 500000,
+> +               .schan_off = 1,
+> +               .expected_off = "-3",
+> +       },
+> +       {
+> +               .name = "IIO_VAL_INT_PLUS_NANO, scale = -1.5",
+> +               .offset = 6,
+> +               .schan_scale_type = IIO_VAL_INT_PLUS_NANO,
+> +               .schan_val = -1,
+> +               .schan_val2 = 500000000,
+> +               .schan_off = 1,
+> +               .expected_off = "-3",
+> +       },
+> +       {
+> +               .name = "IIO_VAL_INT_PLUS_NANO, scale = -0.5",
+> +               .offset = 6,
+> +               .schan_scale_type = IIO_VAL_INT_PLUS_NANO,
+> +               .schan_val = 0,
+> +               .schan_val2 = -500000000,
+> +               .schan_off = 1,
+> +               .expected_off = "-11",
+> +       },
+>  };
+> 
+>  static void case_to_desc(const struct rescale_tc_data *t, char *desc)
+> 
+> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 
