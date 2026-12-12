@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066846;
-	b=JPLK5yl206dVe0Lsfb+Z0V6Tq93mazIWf75qiiPNMR/jGjBrriuhwkzdEB26YgotIdX+
-	 WqzrDtGHcrbuprA/SFjm0vtAC1CNlz41o4gOo0VycHbKMyiBKxxbWhMEPvT19sEqCGvCX
-	 TBTTawNEH8BFakPKZNE+m2pALaMPEXd/FAAP++XOobXIVFgOBNhmntpNA519a0Uxu9VA2
-	 eCnMY33stXh2ErlX4AKLi0EFfFda20j7xgieSVD2lpSdOLh+71TPCJVmkSlB9Up98jXQw
-	 0LwsL/ejXibv/FRCgqm95UmAz41eXZ5ctjaXZbuRjH/v6O4Zdsc+eLcMCML9eGDobww==
+	t=1797066845;
+	b=LurtZN454Lz05cezW7yf2UKQqU+LAPtLbYCKUjYdawjA4kX02GWm+Eo356T2QD2WaDDe
+	 N+X+BViR5LEEhUvn9s0AUhVziDo/NmSOyI/a0lx0Yig7NBo7BF0sxSUZhB5pWSHEaMd4F
+	 LghEFARnLB4cwexnLBUVowGUq5BslReQ8O725NhtP3REtcEP8hRCI/qIYcf7yJIwtu8sA
+	 d8vMI6cnXNT7JNruTrxq0pZe515mJw3npsuhXU7FbFB6c7sydTNhpYQjKy8QiW/QZyHjo
+	 iI3RiZRCY0Ka34wCuyzYpg5AqhToHojYAqWkirh1esf6CmSH5AVqMLy6z7RIOasMS1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066845;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=mdbVDOZp4kpfTQroOVJ5/cL2RgaBRK3Iy8otYs7l088=;
-	b=JFbfKPsRAPT9NuSOJjj/rOQQVoUqiuLAchF97Y34ERghHdRsv8lUE6B8ENIfcmA5Zp7I
-	 A0zToGFsmOUsfowkbj/WOZsqU2bl2c8eZv3LE/NRtbtfVf5OFSRjdkcz5Ur44v8w0ciA5
-	 l9quKqjaHYMUtHL9s/9fcAQhHKJa9RbS+KlvfXeKsMjuhcOHa5ddw9V3cxVJSIqbuHxwG
-	 5cKIcW7pPzrlBxbzWFfJOQWavGqi/Yx98UiarT+JPQE+pDxeQZ2KugTVozHlCJudr1LTJ
-	 iVwZ2kfKudrPxaKMg6dnwoEuh90yjsL53taXS3fDtTkrgHGHT3fNe/z4ycgG4+SZq8g==
+	bh=+ADovtZtUwvkn9RsFIb48dt6SJVKs7CeOvM0R7ChQ2c=;
+	b=j01i0kS06J3xdfYbGa1YZd3EnwQPsQPGVKsX5uOaWgTMStDOdV6xR/sICDhqOCb7l/rA
+	 cXV8NkArQ9f2jtiGW5tgoKJV5LhnoY7t6g8NGoGRw3OKrR/4dim3gv4uwsFE+PxrTw8Pe
+	 3KJoozx+kIe0ogdHXkGA/jxd2gH4wM22Y5alKnQ52Icu6hI7fRchqY9sSk66cKwanKOyS
+	 /CPmnGRXxXJhY2ermmutEawqELjR9jFlZGfEDhk3eQIkY8bA7/C3CM3vQgvpPkVYfEXHL
+	 /RdVlwH6LkSjR7SnblNXFj6c02tBe4qhm8op6ix8DdjLZYvn7EgULMF7cpyafCAKUxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BJ0nhC3W;
-	arc=none smtp.remote-ip=160.236.52.176
-Received: from mail-m16023652176.xmail.ntesmail.com (mail-m16023652176.xmail.ntesmail.com [160.236.52.176])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IGxBpVGy;
+	arc=none smtp.remote-ip=103.209.128.229
+Received: from mail-m128229.netease.com (mail-m128229.netease.com [103.209.128.229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF508606A680;
-	Sat, 12 Dec 2026 09:14:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF508606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4406A606A686;
+	Sat, 12 Dec 2026 09:14:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4406A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BJ0nhC3W
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IGxBpVGy
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad694db;
-	Sat, 12 Dec 2026 17:13:52 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad6686e;
+	Sat, 12 Dec 2026 17:13:53 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -61,9 +61,9 @@ Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
 	linux-kernel@vger.kernel.org,
 	mfd@lists.linux.dev,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 2/5] mfd: Add Rockchip PWMv4 core driver
-Date: Sat, 12 Dec 2026 17:13:29 +0800
-Message-Id: <20261212091332.2885891-3-damon.ding@rock-chips.com>
+Subject: [PATCH v8 3/5] pwm: rockchip: Add support for PWMv4
+Date: Sat, 12 Dec 2026 17:13:30 +0800
+Message-Id: <20261212091332.2885891-4-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261212091332.2885891-1-damon.ding@rock-chips.com>
 References: <20261212091332.2885891-1-damon.ding@rock-chips.com>
@@ -77,25 +77,24 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26987ba1403a8kunm3354a2ce2596a1
+X-HM-Tid: 0aa26987beb503a8kunm3354a2ce2596ab
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGkpOVk0fQ0ofQh5MGE5CGVYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUhPVkpKTElIGU4dH0MdQlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=BJ0nhC3W1sk40QYtpCPO7akUUD0M35qfAn73XWGzPfns4549S8pUQVHbgVckU2+a8iWVHBUSYItMumJ820lqwjZQWuW+oWn+tUjwfOXO7OZkmXbLO5fUzy83rLwVANMNOpBCdJBWWTq7Cose0TI9dWoJWlnYt8OwdIBzGxe5vAA=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=mdbVDOZp4kpfTQroOVJ5/cL2RgaBRK3Iy8otYs7l088=;
+	b=IGxBpVGymePEWotqb1sTnFko21ImT6yNPqz31B/QpYD4a0wUC3QxUfC1p+ADeJ6mWBQSYP7WVHEJ4R1GoKtxWxfDgjHeItagyNC/SmdK788iW2279snto+yW4cyr9eVw4aDn2/VePBFn+vxO4bfkI4PiD1zLseCUokIlUcCJrJY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=+ADovtZtUwvkn9RsFIb48dt6SJVKs7CeOvM0R7ChQ2c=;
 	h=date:mime-version:subject:message-id:from;
 
-The PWMv4 hardware exposes several functions (PWM generation, capture,
-...) that share the same register range, clocks and interrupt, while
-their drivers live in different subsystems. Add a core driver owning
-these shared resources, which registers the function device selected
-by the "rockchip,pwm-mode" property of the channel node.
+The Rockchip RK3576 brings with it a new PWM IP, in downstream code
+referred to as "v4". This new IP is different enough from the previous
+Rockchip IP that it warrants its own set of driver data.
 
-The working clock source is selected statically from the
-"rockchip,clk-src" property.
+Merge its support into the existing pwm-rockchip driver. The PWMv4
+generation function is driven through the PWM core's waveform API. The
+shared regmap and clocks are obtained from the PWMv4 core device.
 
 Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
@@ -104,436 +103,557 @@ Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 ---
 
 Changes in v6:
-- Replace the runtime MFD cell based feature arbitration with a static
-  device-tree selection: the core owns the shared resources and
-  populates real function child devices.
-- Select the working clock source statically from "rockchip,clk-src"
-  property instead of allowing it to be switched at runtime.
-- Provide a regmap to the function drivers and drop readl()/writel()
-  wrappers.
-- Register the clock mux with devm_clk_hw_register_mux_parent_hws() and
-  obtain the consumer clock with devm_clk_hw_get_clk(), removing the
-  manual unregister path.
-- Use dev_err_probe() on the clock mux prepare failure, drop the
-  redundant ioremap error message, and acquire the clocks in a loop.
-- Rename the instance data to "ddata" and name the header and Kconfig
-  symbol after PWMv4 (rockchip-pwm-v4.h, MFD_ROCKCHIP_PWM_V4).
-- Condense the shared register header to short Rockchip-style
-  definitions.
-- Refuse to probe if more than one function child is enabled, since the
-  hardware mode is shared between functions.
-- Enable the bus clock around the clock mux registration, since the
-  common clock core reads the current parent from the controller's
-  CLK_CTRL register while registering the mux.
+- Merge the PWMv4 support into the existing pwm-rockchip driver instead
+  of adding a separate pwm-rockchip-v4 driver.
+- Drive PWMv4 through the waveform API, keeping the legacy revisions on
+  their apply/get_state callbacks and selecting the ops per compatible.
+- Bind to the "rockchip,rk3576-pwm-output" function child and use the
+  parent's regmap and clocks instead of mapping registers directly.
+- Drop the manual pclk enable/disable around register accesses; the
+  parent's regmap gates pclk for each access.
+- Remove the PWMv4 debug prints and include the shared
+  rockchip-pwm-v4.h header.
+- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
+  the period/duty/offset constraints.
+- Enable the functional clock and take the rate lock before writing the
+  registers, and disable the clock after the writes.
+- Wait one full PWM period before disabling the functional clock, so the
+  output settles at the inactive polarity (as done downstream).
+- Latch the parameter registers with the CTRL_UPDATE strobe before
+  setting PWM_EN/PWM_CLK_EN.
 
 Changes in v7:
-- Bind to the "rockchip,pwm-mode" property of the channel node instead
-  of populating function child devices, following the single-node
-  binding rework; modes without a driver yet are rejected with
-  -EOPNOTSUPP.
-- Select REGMAP_MMIO, as the core uses the regmap MMIO API. (Sashiko)
-- Require both enable bits in rockchip_pwm_v4_is_enabled(). (Sashiko)
-- Program the clock source through the regmap instead of registering a
-  regmap-unaware clock mux over the controller registers, and use the
-  selected clock directly. (Sashiko)
-- Drop the rockchip_pwm_v4_from_dev() helper; the function drivers use
-  dev_get_drvdata() directly. (Sashiko)
+- Bind to the "rockchip-pwm-v4-output" MFD cell instead of an OF
+  compatible, following the single-node binding rework. (Conor)
+- Select REGMAP, as the driver uses the regmap API. (Sashiko)
+- Zero the duty offset when the duty rounds to zero, avoiding offset
+  equal to period. (Sashiko)
+- Use DIV64_U64_ROUND_UP() for the unit conversions and the disable
+  delay, as DIV_ROUND_UP_ULL() truncates its divisor to 32 bits.
+  (Sashiko)
+- Keep the clock and rate-exclusivity accounting balanced via
+  pc->rate_exclusive when firmware left the channel enabled in another
+  mode. (Sashiko)
+- Compute the disable delay before updating the registers. (Sashiko)
+- Read the registers into locals before storing them into the packed
+  waveform struct. (Sashiko)
 
 Changes in v8:
-- Select MFD_CORE, as the probe registers the function device through
-  the MFD cell helpers. (Sashiko)
-- Save the clock source selector written at probe and restore it on
-  resume. (Sashiko)
-- Drop the redundant dev_err_probe() after platform_get_irq(), which
-  already reports the error. (Sashiko)
+- Inherit the parent OF node before registering the PWM chip, so device
+  tree consumers can resolve the provider. (Sashiko)
+- Round sub-tick periods up to the smallest representable period and
+  report the rounding to the PWM core. (Sashiko)
+- Cap the disable settle wait at 100 ms, so a very low frequency cannot
+  stall the PWM subsystem, and avoid truncating the delay on 32-bit
+  builds. (Sashiko)
+- Only report the channel as enabled in continuous mode from
+  read_waveform(), and clamp the read back period/duty/offset values to
+  a valid waveform. (Sashiko)
+- Add the COMMON_CLK dependency, as the driver uses the exclusive rate
+  API. (Sashiko)
 ---
- MAINTAINERS                         |   2 +
- drivers/mfd/Kconfig                 |  17 +++
- drivers/mfd/Makefile                |   1 +
- drivers/mfd/rockchip-pwm-v4.c       | 183 ++++++++++++++++++++++++++++
- include/linux/mfd/rockchip-pwm-v4.h | 129 ++++++++++++++++++++
- 5 files changed, 332 insertions(+)
- create mode 100644 drivers/mfd/rockchip-pwm-v4.c
- create mode 100644 include/linux/mfd/rockchip-pwm-v4.h
+ drivers/pwm/Kconfig        |   2 +
+ drivers/pwm/pwm-rockchip.c | 378 ++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 377 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 48c06a37069a..4fb199892c6f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24357,7 +24357,9 @@ L:	linux-iio@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml
- F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-+F:	drivers/mfd/rockchip-pwm-v4.c
- F:	drivers/pwm/pwm-rockchip.c
-+F:	include/linux/mfd/rockchip-pwm-v4.h
- 
- ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
- M:	Daniel Golle <daniel@makrotopia.org>
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c155f0..520562e7e763 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1433,6 +1433,23 @@ config MFD_RN5T618
- 	  additional drivers must be enabled in order to use the
- 	  functionality of the device.
- 
-+config MFD_ROCKCHIP_PWM_V4
-+	tristate "Rockchip PWMv4 multi-function core"
-+	depends on ARCH_ROCKCHIP || COMPILE_TEST
-+	depends on OF
-+	depends on HAS_IOMEM
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+index 729776086879..2d4fbd47b291 100644
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -633,6 +633,8 @@ config PWM_ROCKCHIP
+ 	tristate "Rockchip PWM support"
+ 	depends on ARCH_ROCKCHIP || COMPILE_TEST
+ 	depends on HAS_IOMEM
 +	depends on COMMON_CLK
-+	select MFD_CORE
-+	select REGMAP_MMIO
-+	help
-+	  Core driver for the multi-function PWMv4 hardware block. It owns
-+	  the shared registers, clocks and interrupt, and registers the
-+	  individual function devices whose drivers live in their respective
-+	  subsystems.
-+
-+	  Only one function can be active per channel at a time; the function
-+	  is selected statically in the device tree.
-+
- config MFD_SEC_CORE
- 	tristate
- 	select MFD_CORE
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9ce9..a67f9ec9404b 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -235,6 +235,7 @@ obj-$(CONFIG_MFD_RK8XX)		+= rk8xx-core.o
- obj-$(CONFIG_MFD_RK8XX_I2C)	+= rk8xx-i2c.o
- obj-$(CONFIG_MFD_RK8XX_SPI)	+= rk8xx-spi.o
- obj-$(CONFIG_MFD_RN5T618)	+= rn5t618.o
-+obj-$(CONFIG_MFD_ROCKCHIP_PWM_V4)	+= rockchip-pwm-v4.o
- sec-core-objs			:= sec-common.o sec-irq.o
- obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
- obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
-diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
-new file mode 100644
-index 000000000000..889fc67ffd69
---- /dev/null
-+++ b/drivers/mfd/rockchip-pwm-v4.c
-@@ -0,0 +1,183 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Copyright (c) 2025 Collabora Ltd.
-+ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
-+ *
-+ * Core driver for Rockchip's PWMv4 hardware block.
-+ *
-+ * This hardware exposes several functions (PWM output, capture, ...) that
-+ * share the same register range, clocks and interrupt. The core driver owns
-+ * these shared resources and registers the function device selected by the
-+ * device tree.
-+ *
-+ * Only one function can be active on a channel at a time; the function is
-+ * selected statically through the "rockchip,pwm-mode" property, which
-+ * defaults to PWM output.
-+ *
-+ * Authors:
-+ *     Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-+ *     Damon Ding <damon.ding@rock-chips.com>
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/clk.h>
-+#include <linux/mfd/core.h>
++	select REGMAP
+ 	help
+ 	  Generic PWM framework driver for the PWM controller found on
+ 	  Rockchip SoCs.
+diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
+index 050ca8aad0ca..7c943ba15f2b 100644
+--- a/drivers/pwm/pwm-rockchip.c
++++ b/drivers/pwm/pwm-rockchip.c
+@@ -7,14 +7,17 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/io.h>
+ #include <linux/limits.h>
+ #include <linux/math64.h>
 +#include <linux/mfd/rockchip-pwm-v4.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/pwm.h>
 +#include <linux/regmap.h>
-+#include <linux/string.h>
-+
-+static const struct regmap_config rockchip_pwm_v4_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = PWMV4_REG_BLOCK_SIZE - 4,
+ #include <linux/time.h>
+ 
+ #define PWM_CTRL_TIMER_EN	(1 << 0)
+@@ -36,6 +39,9 @@ struct rockchip_pwm_chip {
+ 	struct clk *pclk;
+ 	const struct rockchip_pwm_data *data;
+ 	void __iomem *base;
++	/* Only used on PWMv4 and later */
++	struct rockchip_pwm_v4 *v4;
++	bool rate_exclusive;
+ };
+ 
+ struct rockchip_pwm_regs {
+@@ -51,6 +57,14 @@ struct rockchip_pwm_data {
+ 	bool supports_polarity;
+ 	bool supports_lock;
+ 	u32 enable_conf;
++	const struct pwm_ops *ops;
 +};
 +
-+static const struct mfd_cell rockchip_pwm_v4_output_cell =
-+	MFD_CELL_NAME("rockchip-pwm-v4-output");
-+
-+static const struct mfd_cell rockchip_pwm_v4_capture_cell =
-+	MFD_CELL_NAME("rockchip-pwm-v4-capture");
-+
-+static const struct {
-+	const char *mode;
-+	const struct mfd_cell *cell;
-+} rockchip_pwm_v4_functions[] = {
-+	{ "pwm", &rockchip_pwm_v4_output_cell },
-+	{ "capture", &rockchip_pwm_v4_capture_cell },
-+	{ "freq-meter", NULL },
-+	{ "ab-counter", NULL },
-+	{ "ir-tx", NULL },
-+	{ "ir-rx", NULL },
-+};
-+
-+static int rockchip_pwm_v4_set_clk_src(struct rockchip_pwm_v4 *ddata)
++struct __packed rockchip_pwm_v4_wf {
++	u32 period;
++	u32 duty;
++	u32 offset;
++	unsigned long rate;
+ };
+ 
+ static inline struct rockchip_pwm_chip *to_rockchip_pwm_chip(struct pwm_chip *chip)
+@@ -236,6 +250,278 @@ static const struct pwm_ops rockchip_pwm_ops = {
+ 	.apply = rockchip_pwm_apply,
+ };
+ 
++/**
++ * rockchip_pwm_v4_ns_to_ticks - convert nanoseconds to hardware ticks
++ * @rate: clock rate of the PWM clock, as per clk_get_rate
++ *        Assumed to be <= 1GHz for overflow considerations
++ * @in_val: parameter in nanoseconds to convert
++ *
++ * Returns the rounded value, saturating at U32_MAX if too large
++ */
++static u32 rockchip_pwm_v4_ns_to_ticks(unsigned long rate, u64 in_val)
 +{
-+	struct device *dev = ddata->dev;
-+	const char *src;
++	u64 tmp;
 +
-+	if (device_property_read_string(dev, "rockchip,clk-src", &src))
-+		src = "pwm";
++	tmp = mul_u64_u64_div_u64(rate, in_val, NSEC_PER_SEC);
++	if (tmp > U32_MAX)
++		tmp = U32_MAX;
 +
-+	if (!strcmp(src, "pwm")) {
-+		ddata->core = ddata->pwm_clk;
-+		ddata->clk_ctrl = PWMV4_CLK_SRC(PWMV4_CLK_SRC_PLL);
-+	} else if (!strcmp(src, "osc")) {
-+		ddata->core = ddata->osc_clk;
-+		ddata->clk_ctrl = PWMV4_CLK_SRC(PWMV4_CLK_SRC_CRYSTAL);
-+	} else if (!strcmp(src, "rc")) {
-+		ddata->core = ddata->rc_clk;
-+		ddata->clk_ctrl = PWMV4_CLK_SRC(PWMV4_CLK_SRC_RC);
++	return tmp;
++}
++
++/**
++ * rockchip_pwm_v4_round_params - convert PWM parameters to hardware
++ * @rate: PWM clock rate to do the calculations at
++ * @wf: pointer to the generic &struct pwm_waveform input parameters
++ * @wfhw: pointer to the hardware-specific &struct rockchip_pwm_v4_wf output
++ *        parameters that the results will be stored in
++ *
++ * Convert nanosecond-based duty/period/offset parameters to the PWM hardware's
++ * native rounded representation in number of cycles at clock rate @rate.
++ * Should any of the input parameters be out of range for the hardware, the
++ * corresponding output parameter is the maximum permissible value for said
++ * parameter with considerations to the others.
++ */
++static void rockchip_pwm_v4_round_params(unsigned long rate, const struct pwm_waveform *wf,
++					 struct rockchip_pwm_v4_wf *wfhw)
++{
++	wfhw->period = rockchip_pwm_v4_ns_to_ticks(rate, wf->period_length_ns);
++
++	wfhw->duty = rockchip_pwm_v4_ns_to_ticks(rate, wf->duty_length_ns);
++	if (wfhw->duty > wfhw->period)
++		wfhw->duty = wfhw->period;
++
++	wfhw->offset = rockchip_pwm_v4_ns_to_ticks(rate, wf->duty_offset_ns);
++	if (!wfhw->duty)
++		wfhw->offset = 0;
++	else if (wfhw->offset > wfhw->period - wfhw->duty)
++		wfhw->offset = wfhw->period - wfhw->duty;
++}
++
++static int rockchip_pwm_v4_round_wf_tohw(struct pwm_chip *chip, struct pwm_device *pwm,
++					 const struct pwm_waveform *wf, void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	unsigned long rate;
++	int ret = 0;
++
++	if (wf->period_length_ns > 0) {
++		rate = clk_get_rate(v4->core);
++
++		/*
++		 * It's unlikely this code path is ever taken, as current
++		 * hardware does not expose a clock that comes anywhere close
++		 * to 1GHz. However, in order to avoid even a theoretical
++		 * overflow in parameter rounding, error out if this ever
++		 * happens to be the case.
++		 */
++		if (!rate || rate > NSEC_PER_SEC)
++			return -EINVAL;
++
++		rockchip_pwm_v4_round_params(rate, wf, wfhw);
++
++		wfhw->rate = rate;
++
++		/*
++		 * Periods shorter than a single clock cycle are rounded up to
++		 * the smallest representable period; report the rounding to
++		 * the PWM core.
++		 */
++		if (!wfhw->period) {
++			wfhw->period = 1;
++			wfhw->duty = 0;
++			wfhw->offset = 0;
++			ret = 1;
++		}
 +	} else {
-+		return dev_err_probe(dev, -EINVAL, "invalid 'rockchip,clk-src' value '%s'\n", src);
++		wfhw->period = 0;
++		wfhw->duty = 0;
++		wfhw->offset = 0;
++		wfhw->rate = 0;
 +	}
 +
-+	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
++	return ret;
++}
++
++static int rockchip_pwm_v4_round_wf_fromhw(struct pwm_chip *chip, struct pwm_device *pwm,
++					   const void *_wfhw, struct pwm_waveform *wf)
++{
++	const struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	unsigned long rate = wfhw->rate;
++
++	if (rate) {
++		wf->period_length_ns = DIV64_U64_ROUND_UP((u64)wfhw->period * NSEC_PER_SEC, rate);
++		wf->duty_length_ns = DIV64_U64_ROUND_UP((u64)wfhw->duty * NSEC_PER_SEC, rate);
++		wf->duty_offset_ns = DIV64_U64_ROUND_UP((u64)wfhw->offset * NSEC_PER_SEC, rate);
++	} else {
++		wf->period_length_ns = 0;
++		wf->duty_length_ns = 0;
++		wf->duty_offset_ns = 0;
++	}
 +
 +	return 0;
 +}
 +
-+static int rockchip_pwm_v4_resume(struct device *dev)
++static int rockchip_pwm_v4_read_wf(struct pwm_chip *chip, struct pwm_device *pwm,
++				   void *_wfhw)
 +{
-+	struct rockchip_pwm_v4 *ddata = dev_get_drvdata(dev);
-+
-+	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(rockchip_pwm_v4_pm_ops, NULL, rockchip_pwm_v4_resume);
-+
-+static int rockchip_pwm_v4_probe(struct platform_device *pdev)
-+{
-+	static const char * const clk_names[] = { "pclk", "pwm", "osc", "rc" };
-+	struct device *dev = &pdev->dev;
-+	struct rockchip_pwm_v4 *ddata;
-+	struct clk **clks[ARRAY_SIZE(clk_names)];
-+	const struct mfd_cell *cell = NULL;
-+	const char *mode;
-+	int i;
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	u32 val;
++	u32 ctrl;
 +	int ret;
 +
-+	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
-+	if (!ddata)
-+		return -ENOMEM;
++	ret = regmap_read(v4->map, PWMV4_REG_PERIOD, &val);
++	if (ret)
++		return ret;
++	wfhw->period = val;
 +
-+	ddata->dev = dev;
++	ret = regmap_read(v4->map, PWMV4_REG_DUTY, &val);
++	if (ret)
++		return ret;
++	wfhw->duty = val;
 +
-+	if (device_property_read_string(dev, "rockchip,pwm-mode", &mode))
-+		mode = "pwm";
++	ret = regmap_read(v4->map, PWMV4_REG_OFFSET, &val);
++	if (ret)
++		return ret;
++	wfhw->offset = val;
 +
-+	for (i = 0; i < ARRAY_SIZE(rockchip_pwm_v4_functions); i++) {
-+		if (!strcmp(mode, rockchip_pwm_v4_functions[i].mode)) {
-+			cell = rockchip_pwm_v4_functions[i].cell;
-+			break;
-+		}
-+	}
-+
-+	if (i == ARRAY_SIZE(rockchip_pwm_v4_functions))
-+		return dev_err_probe(dev, -EINVAL,
-+				     "invalid 'rockchip,pwm-mode' value '%s'\n", mode);
-+
-+	if (!cell)
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "function '%s' is not supported yet\n", mode);
-+
-+	ddata->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(ddata->base))
-+		return PTR_ERR(ddata->base);
-+
-+	ddata->map = devm_regmap_init_mmio_clk(dev, "pclk", ddata->base,
-+					       &rockchip_pwm_v4_regmap_config);
-+	if (IS_ERR(ddata->map))
-+		return dev_err_probe(dev, PTR_ERR(ddata->map), "failed to init regmap\n");
-+
-+	clks[0] = &ddata->pclk;
-+	clks[1] = &ddata->pwm_clk;
-+	clks[2] = &ddata->osc_clk;
-+	clks[3] = &ddata->rc_clk;
-+	for (i = 0; i < ARRAY_SIZE(clk_names); i++) {
-+		*clks[i] = devm_clk_get_prepared(dev, clk_names[i]);
-+		if (IS_ERR(*clks[i]))
-+			return dev_err_probe(dev, PTR_ERR(*clks[i]),
-+					     "couldn't get and prepare '%s' clock\n", clk_names[i]);
-+	}
-+
-+	ddata->irq = platform_get_irq(pdev, 0);
-+	if (ddata->irq < 0)
-+		return ddata->irq;
-+
-+	ret = rockchip_pwm_v4_set_clk_src(ddata);
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &val);
 +	if (ret)
 +		return ret;
 +
-+	platform_set_drvdata(pdev, ddata);
++	ret = regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
++	if (ret)
++		return ret;
 +
-+	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, cell, 1, NULL, 0, NULL);
++	if (rockchip_pwm_v4_is_enabled(val) &&
++	    (ctrl & PWMV4_MODE_MASK) == PWMV4_MODE_CONT) {
++		if (wfhw->duty > wfhw->period)
++			wfhw->duty = wfhw->period;
++		if (!wfhw->duty)
++			wfhw->offset = 0;
++		else if (wfhw->offset > wfhw->period - wfhw->duty)
++			wfhw->offset = wfhw->period - wfhw->duty;
++
++		wfhw->rate = clk_get_rate(v4->core);
++	} else {
++		wfhw->rate = 0;
++	}
++
++	return 0;
 +}
 +
-+static const struct of_device_id rockchip_pwm_v4_of_match[] = {
-+	{ .compatible = "rockchip,rk3576-pwm" },
++static int rockchip_pwm_v4_write_wf(struct pwm_chip *chip, struct pwm_device *pwm,
++				    const void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	const struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	u64 delay_us = 0;
++	unsigned long rate;
++	bool was_enabled;
++	u32 period;
++	u32 enable;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &enable);
++	if (ret)
++		return ret;
++
++	was_enabled = rockchip_pwm_v4_is_enabled(enable);
++
++	if (!wfhw->rate && was_enabled) {
++		ret = regmap_read(v4->map, PWMV4_REG_PERIOD, &period);
++		if (ret)
++			return ret;
++
++		rate = clk_get_rate(v4->core);
++		if (period && rate)
++			delay_us = DIV64_U64_ROUND_UP((u64)period * USEC_PER_SEC, rate);
++	}
++
++	if (wfhw->rate && !pc->rate_exclusive) {
++		ret = clk_enable(v4->core);
++		if (ret)
++			return ret;
++
++		ret = clk_set_rate_exclusive(v4->core, wfhw->rate);
++		if (ret) {
++			clk_disable(v4->core);
++			return ret;
++		}
++
++		pc->rate_exclusive = true;
++	}
++
++	if (wfhw->rate)
++		enable = FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, PWMV4_EN_BOTH_MASK);
++	else
++		enable = FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, 0);
++
++	if (wfhw->rate) {
++		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
++		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
++		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
++	}
++	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
++	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
++	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
++
++	if (!wfhw->rate && was_enabled) {
++		/*
++		 * In continuous mode, disabling only takes effect at the end
++		 * of the current period. Wait for it before gating the clock,
++		 * so the output settles at the configured inactive polarity.
++		 * Cap the wait so a very low frequency cannot stall the PWM
++		 * subsystem for minutes.
++		 */
++		delay_us = min(delay_us, 100000ULL);
++		if (delay_us)
++			fsleep(delay_us);
++
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(v4->core);
++			clk_disable(v4->core);
++			pc->rate_exclusive = false;
++		}
++	}
++
++	return 0;
++}
++
++static const struct pwm_ops rockchip_pwm_v4_ops = {
++	.sizeof_wfhw = sizeof(struct rockchip_pwm_v4_wf),
++	.round_waveform_tohw = rockchip_pwm_v4_round_wf_tohw,
++	.round_waveform_fromhw = rockchip_pwm_v4_round_wf_fromhw,
++	.read_waveform = rockchip_pwm_v4_read_wf,
++	.write_waveform = rockchip_pwm_v4_write_wf,
++};
++
++static int rockchip_pwm_v4_on_and_continuous(struct rockchip_pwm_chip *pc, bool *running)
++{
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	u32 enable;
++	u32 ctrl;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &enable);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
++	if (ret)
++		return ret;
++
++	*running = rockchip_pwm_v4_is_enabled(enable) &&
++		   (ctrl & PWMV4_MODE_MASK) == PWMV4_MODE_CONT;
++
++	return 0;
++}
++
+ static const struct rockchip_pwm_data pwm_data_v1 = {
+ 	.regs = {
+ 		.duty = 0x04,
+@@ -247,6 +533,7 @@ static const struct rockchip_pwm_data pwm_data_v1 = {
+ 	.supports_polarity = false,
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_CTRL_OUTPUT_EN | PWM_CTRL_TIMER_EN,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_v2 = {
+@@ -261,6 +548,7 @@ static const struct rockchip_pwm_data pwm_data_v2 = {
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_vop = {
+@@ -275,6 +563,7 @@ static const struct rockchip_pwm_data pwm_data_vop = {
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_v3 = {
+@@ -289,6 +578,11 @@ static const struct rockchip_pwm_data pwm_data_v3 = {
+ 	.supports_lock = true,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
++};
++
++static const struct rockchip_pwm_data pwm_data_v4 = {
++	.ops = &rockchip_pwm_v4_ops,
+ };
+ 
+ static const struct of_device_id rockchip_pwm_dt_ids[] = {
+@@ -300,10 +594,67 @@ static const struct of_device_id rockchip_pwm_dt_ids[] = {
+ };
+ MODULE_DEVICE_TABLE(of, rockchip_pwm_dt_ids);
+ 
++static const struct platform_device_id rockchip_pwm_driver_ids[] = {
++	{ .name = "rockchip-pwm-v4-output", .driver_data = (kernel_ulong_t)&pwm_data_v4 },
 +	{ /* sentinel */ }
 +};
-+MODULE_DEVICE_TABLE(of, rockchip_pwm_v4_of_match);
++MODULE_DEVICE_TABLE(platform, rockchip_pwm_driver_ids);
 +
-+static struct platform_driver rockchip_pwm_v4_driver = {
-+	.probe = rockchip_pwm_v4_probe,
-+	.driver = {
-+		.name = "rockchip-pwm-v4",
-+		.of_match_table = rockchip_pwm_v4_of_match,
-+		.pm = &rockchip_pwm_v4_pm_ops,
-+	},
-+};
-+module_platform_driver(rockchip_pwm_v4_driver);
-+
-+MODULE_AUTHOR("Nicolas Frattaroli <nicolas.frattaroli@collabora.com>");
-+MODULE_AUTHOR("Damon Ding <damon.ding@rock-chips.com>");
-+MODULE_DESCRIPTION("Rockchip PWMv4 Core Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/mfd/rockchip-pwm-v4.h b/include/linux/mfd/rockchip-pwm-v4.h
-new file mode 100644
-index 000000000000..d3addbf75449
---- /dev/null
-+++ b/include/linux/mfd/rockchip-pwm-v4.h
-@@ -0,0 +1,129 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * Copyright (c) 2025 Collabora Ltd.
-+ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
-+ *
-+ * Definitions shared by the core driver and the function drivers of
-+ * Rockchip's PWMv4 hardware block.
-+ *
-+ * Authors:
-+ *     Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-+ *     Damon Ding <damon.ding@rock-chips.com>
-+ */
-+
-+#ifndef __LINUX_MFD_ROCKCHIP_PWM_V4_H__
-+#define __LINUX_MFD_ROCKCHIP_PWM_V4_H__
-+
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/compiler.h>
-+#include <linux/device.h>
-+#include <linux/hw_bitfield.h>
-+#include <linux/regmap.h>
-+#include <linux/types.h>
-+
-+#define PWMV4_REG_BLOCK_SIZE		0x1000
-+
-+#define PWMV4_REG_VERSION		0x000
-+#define PWMV4_REG_ENABLE		0x004
-+#define PWMV4_REG_CLK_CTRL		0x008
-+#define PWMV4_REG_CTRL			0x00c
-+#define PWMV4_REG_PERIOD		0x010
-+#define PWMV4_REG_DUTY			0x014
-+#define PWMV4_REG_OFFSET		0x018
-+#define PWMV4_REG_RPT			0x01c
-+#define PWMV4_REG_FILTER_CTRL		0x020
-+#define PWMV4_REG_CNT			0x024
-+#define PWMV4_REG_ENABLE_DELAY		0x028
-+#define PWMV4_REG_HPC			0x02c
-+#define PWMV4_REG_LPC			0x030
-+#define PWMV4_REG_BIPHASIC_CNT_CTRL0	0x040
-+#define PWMV4_REG_BIPHASIC_CNT_CTRL1	0x044
-+#define PWMV4_REG_BIPHASIC_CNT_TIMER	0x048
-+#define PWMV4_REG_BIPHASIC_CNT_RES	0x04c
-+#define PWMV4_REG_BIPHASIC_CNT_RES_S	0x050
-+#define PWMV4_REG_INTSTS		0x070
-+#define PWMV4_REG_INT_EN		0x074
-+#define PWMV4_REG_INT_MASK		0x078
-+
-+/* ENABLE */
-+#define PWMV4_CHN_CNT_RD_EN(v)		FIELD_PREP_WM16(BIT(5), (v))
-+#define PWMV4_GLOBAL_CTRL_EN(v)		FIELD_PREP_WM16(BIT(4), (v))
-+#define PWMV4_FORCE_CLK_EN(v)		FIELD_PREP_WM16(BIT(3), (v))
-+#define PWMV4_CTRL_UPDATE_EN		FIELD_PREP_WM16(BIT(2), 1)
-+#define PWMV4_EN_MASK			BIT(1)
-+#define PWMV4_EN(v)			FIELD_PREP_WM16(PWMV4_EN_MASK, (v))
-+#define PWMV4_CLK_EN_MASK		BIT(0)
-+#define PWMV4_CLK_EN(v)			FIELD_PREP_WM16(PWMV4_CLK_EN_MASK, (v))
-+#define PWMV4_EN_BOTH_MASK		(PWMV4_EN_MASK | PWMV4_CLK_EN_MASK)
-+
-+/* CLK_CTRL */
-+#define PWMV4_CLK_GLOBAL(v)		FIELD_PREP_WM16(BIT(15), (v))
-+#define PWMV4_CLK_SRC_PLL		0x0U
-+#define PWMV4_CLK_SRC_CRYSTAL		0x1U
-+#define PWMV4_CLK_SRC_RC		0x2U
-+#define PWMV4_CLK_SRC(v)		FIELD_PREP_WM16(GENMASK(14, 13), (v))
-+#define PWMV4_CLK_SCALE_F(v)		FIELD_PREP_WM16(GENMASK(12, 4), (v))
-+#define PWMV4_CLK_PRESCALE_F(v)		FIELD_PREP_WM16(GENMASK(2, 0), (v))
-+
-+/* CTRL */
-+#define PWMV4_CTRL_IN_SEL(v)		FIELD_PREP_WM16(GENMASK(8, 6), (v))
-+#define PWMV4_CTRL_UNALIGNED(v)		FIELD_PREP_WM16(BIT(5), (v))
-+#define PWMV4_LEFT_ALIGNED		0x0U
-+#define PWMV4_CENTRE_ALIGNED		0x1U
-+#define PWMV4_CTRL_OUT_MODE(v)		FIELD_PREP_WM16(BIT(4), (v))
-+#define PWMV4_POLARITY_N		0x0U
-+#define PWMV4_POLARITY_P		0x1U
-+#define PWMV4_INACTIVE_POL(v)		FIELD_PREP_WM16(BIT(3), (v))
-+#define PWMV4_DUTY_POL(v)		FIELD_PREP_WM16(BIT(2), (v))
-+#define PWMV4_MODE_ONESHOT		0x0U
-+#define PWMV4_MODE_CONT			0x1U
-+#define PWMV4_MODE_CAPTURE		0x2U
-+#define PWMV4_MODE_MASK			GENMASK(1, 0)
-+#define PWMV4_MODE(v)			FIELD_PREP_WM16(PWMV4_MODE_MASK, (v))
-+#define PWMV4_CTRL_COM_FLAGS		(PWMV4_INACTIVE_POL(PWMV4_POLARITY_N) |	\
-+					 PWMV4_DUTY_POL(PWMV4_POLARITY_P) |	\
-+					 PWMV4_CTRL_OUT_MODE(PWMV4_LEFT_ALIGNED) | \
-+					 PWMV4_CTRL_UNALIGNED(true))
-+#define PWMV4_CTRL_CONT_FLAGS		(PWMV4_MODE(PWMV4_MODE_CONT) | PWMV4_CTRL_COM_FLAGS)
-+#define PWMV4_CTRL_CAP_FLAGS		(PWMV4_MODE(PWMV4_MODE_CAPTURE) | PWMV4_CTRL_COM_FLAGS)
-+
-+/* INTSTS / INT_EN */
-+#define PWMV4_INT_LPC			BIT(0)
-+#define PWMV4_INT_HPC			BIT(1)
-+#define PWMV4_INT_LPC_W(v)		FIELD_PREP_WM16(PWMV4_INT_LPC, ((v) ? 1 : 0))
-+#define PWMV4_INT_HPC_W(v)		FIELD_PREP_WM16(PWMV4_INT_HPC, ((v) ? 1 : 0))
-+#define PWMV4_CAPTURE_INT_MASK		(PWMV4_INT_LPC | PWMV4_INT_HPC)
-+
-+/**
-+ * struct rockchip_pwm_v4 - shared state of a single PWMv4 channel
-+ * @dev: the core platform device
-+ * @base: pointer to the MMIO registers
-+ * @map: regmap for the function drivers to access the registers
-+ * @pwm_clk: the PLL-derived clock a PWM signal may be derived from
-+ * @osc_clk: the crystal oscillator clock a PWM signal may be derived from
-+ * @rc_clk: the RC oscillator clock a PWM signal may be derived from
-+ * @pclk: the APB bus clock needed for MMIO register access
-+ * @core: the working clock selected from @pwm_clk, @osc_clk and @rc_clk
-+ * @clk_ctrl: the CLK_CTRL value written at probe, restored after suspend
-+ * @irq: the shared interrupt of this channel
-+ */
-+struct rockchip_pwm_v4 {
-+	struct device *dev;
-+	void __iomem *base;
-+	struct regmap *map;
-+	struct clk *pwm_clk;
-+	struct clk *osc_clk;
-+	struct clk *rc_clk;
-+	struct clk *pclk;
-+	struct clk *core;
-+	u32 clk_ctrl;
-+	int irq;
-+};
-+
-+static inline __pure bool rockchip_pwm_v4_is_enabled(unsigned int val)
++static int rockchip_pwm_probe_v4(struct platform_device *pdev,
++				 struct pwm_chip *chip)
 +{
-+	return (val & PWMV4_EN_BOTH_MASK) == PWMV4_EN_BOTH_MASK;
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = dev_get_drvdata(pdev->dev.parent);
++	struct device *dev = &pdev->dev;
++	bool running;
++	int ret;
++
++	if (!v4)
++		return dev_err_probe(dev, -ENODEV, "missing parent PWMv4 core data\n");
++
++	pc->v4 = v4;
++
++	ret = rockchip_pwm_v4_on_and_continuous(pc, &running);
++	if (ret)
++		return ret;
++
++	if (running) {
++		ret = clk_enable(v4->core);
++		if (ret)
++			return ret;
++
++		ret = clk_rate_exclusive_get(v4->core);
++		if (ret) {
++			clk_disable(v4->core);
++			return ret;
++		}
++
++		pc->rate_exclusive = true;
++	}
++
++	platform_set_drvdata(pdev, chip);
++
++	device_set_of_node_from_dev(dev, dev->parent);
++
++	ret = pwmchip_add(chip);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "pwmchip_add() failed\n");
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(v4->core);
++			clk_disable(v4->core);
++			pc->rate_exclusive = false;
++		}
++		return ret;
++	}
++
++	return 0;
 +}
 +
-+#endif /* __LINUX_MFD_ROCKCHIP_PWM_V4_H__ */
+ static int rockchip_pwm_probe(struct platform_device *pdev)
+ {
+ 	struct pwm_chip *chip;
+ 	struct rockchip_pwm_chip *pc;
++	const struct platform_device_id *id;
+ 	u32 enable_conf, ctrl;
+ 	bool enabled;
+ 	int ret, count;
+@@ -313,6 +664,19 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
+ 		return PTR_ERR(chip);
+ 	pc = to_rockchip_pwm_chip(chip);
+ 
++	pc->data = device_get_match_data(&pdev->dev);
++	if (!pc->data) {
++		id = platform_get_device_id(pdev);
++		if (!id)
++			return -ENODEV;
++
++		pc->data = (const void *)id->driver_data;
++	}
++	chip->ops = pc->data->ops;
++
++	if (chip->ops == &rockchip_pwm_v4_ops)
++		return rockchip_pwm_probe_v4(pdev, chip);
++
+ 	pc->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(pc->base))
+ 		return PTR_ERR(pc->base);
+@@ -347,9 +711,6 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, chip);
+ 
+-	pc->data = device_get_match_data(&pdev->dev);
+-	chip->ops = &rockchip_pwm_ops;
+-
+ 	enable_conf = pc->data->enable_conf;
+ 	ctrl = readl_relaxed(pc->base + pc->data->regs.ctrl);
+ 	enabled = (ctrl & enable_conf) == enable_conf;
+@@ -383,6 +744,16 @@ static void rockchip_pwm_remove(struct platform_device *pdev)
+ 
+ 	pwmchip_remove(chip);
+ 
++	if (chip->ops == &rockchip_pwm_v4_ops) {
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(pc->v4->core);
++			clk_disable(pc->v4->core);
++			pc->rate_exclusive = false;
++		}
++
++		return;
++	}
++
+ 	clk_unprepare(pc->pclk);
+ 	clk_unprepare(pc->clk);
+ }
+@@ -394,6 +765,7 @@ static struct platform_driver rockchip_pwm_driver = {
+ 	},
+ 	.probe = rockchip_pwm_probe,
+ 	.remove = rockchip_pwm_remove,
++	.id_table = rockchip_pwm_driver_ids,
+ };
+ module_platform_driver(rockchip_pwm_driver);
+ 
 -- 
 2.34.1
 
