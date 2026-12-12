@@ -1,96 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093161;
-	b=L9z+6mRvyI2rd9MdI2cyRlB0x5fPsFahOz1PXiAHgEkD8aCS9tmIO41zif3YpvK/xhdL
-	 FqTICJwxvFNkvwXK5B7e5y+zpL2o46LZs/AVWFwzuh9ePyt4xh+yPtF1M2JRSYDDqQNYQ
-	 OGkAlaLykOhpvm77rXJI/xlWFd9aAt88FjosEIKbciEX+wyG4xhljE8BJl3Zmb6+GSc3A
-	 ETk7FRd+iuKhewcmLw4pMoJF3NLu2A418QWg0T/CMevhcGhluQzEUQFO+BP5WDm4x/MN2
-	 5Vq+rMetzwr8n8IAsfVUdV9iZrIw9PZq2NfcEssD55yUzH6wvonKcfOY+UlPDSwH7mA==
+	t=1797109712;
+	b=ShcHfndna/XV/AOzRNKxNvNqVqkJPMSyTKxOpnEIdnxzaA+tYeRx/2P3epmv4/oTlZW6
+	 JvmvEZnWg+5ry9pNS7dHEBt0iORkijYtKnjoBzkgi6ePCpBwvh7CTE1XgZO/VFnqB9Wup
+	 hG4mDUXpjhycHx8ZhTjStj/htXr3hO6g9SHLvY8xaNLc/1tDEb4R/JbzSjElo4nV9oVWn
+	 rRpw+FrYCmWAe0D6sxClBjNX7N8hKxslvUs3pR6RjyyjCsmMjaU99zmFj2jH3Hw6VCK2S
+	 jrE15Obyatbw4KiK1bdoVF3iBlsQS6ER7owJQaLa+wL3uOz1AXvAAOr8WnTadmOKhEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eckNpMbcLZMIfopwX6aCDsGLttJzhwFgv7AbPa+9D+0=;
-	b=sYyTe2llklU0t23IfCuDYGIzThzcAiVMRTPwMNDt2HllPYh0W+2TJxUk4DY47ggohiJy
-	 LBp4AYQdvOFBDV6PQJx3KMKLhzL7J1zpJX+5jrZn63sH8YAKJJBulMcy/TudkI126o624
-	 oeXPUC3DJHzxQEl3GUuyPTpWDHxIpJJiUbSnFpVqtTeeGGpKV3LuHSSa6jORtM17N5Qdj
-	 EnubLSnXC3pNeeNl3yQazM/sxL+QcqB6YqpUqHp7dmi2I6fu4Eo21u3ymbgQKGTx8kj8p
-	 gopH9D9LoI9xG1i08fuvAvMQzDLL2eyXWTRNx0nyHTnGP8m1FnCim5ZN46RN0/K2Ifg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797109712;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=tqwRruveUtErniV19U8wmlrfTsSleINX15dOSDqf9cQ=;
+	b=guwOkR/UArsfkvyFZ+Sh+QBF7cJupCKycoIwsb7KN3a9kDlyIZ9yE+g/r9sVE/N3cJFF
+	 XmetlV3nypiI5R/f+UqgO0aw8oVw3s9aJmm0TB2H0zYA9P0wOa/0t7ogq3ukG2r1y4gU4
+	 oaHdxmRUv8lvNjXCtDgniAw+22AGdOm4TaR4lFqHTQ6eV4TIwmsuw+C7VqMz2t5LHsN7z
+	 GuVeQGDXMb3rER5FK39bG1XNVo7/ykf1EjattzHp8r3Y8jANBYJaP9GtmWs9/fHXMswJP
+	 QEgfzqaWBdP/Sk3hMPHbdLbW3rC7k9ZA5h3dM6Fu7gMZ3RntqWG8bLUiry+qD1F4l3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ExsW7Z;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZdl1E0c;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA81606A31A
-	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 16:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA81606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9D6606A31D;
+	Sat, 12 Dec 2026 21:08:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ExsW7Z
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-389f893ae43so65147eec.3
-        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 08:32:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZdl1E0c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797093160; x=1797697960; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eckNpMbcLZMIfopwX6aCDsGLttJzhwFgv7AbPa+9D+0=;
-        b=l5ExsW7ZbHhjdqfjQBSnZ/m42g/76pM4mMTORmOcM2fFeClquo0fGzIyxmNdUGJJ2C
-         IqFn46f27Gurm1YdAYAB7d897JSln6Uu1OSeg59Jpq3S+NduFn3lKdgp7W72gg85zf9a
-         z7BNdPt/sePCQkMHFsac4xd9URpTmgDgYp90XWMgDUL1an8cFH0Tfec2NNrDOGMNezfW
-         K30AICmufdbKv4tTgUC95sDOH+uGYLvPvSCbzwi03g7OXdFAxpJUc3U5OOh4VugYGuuW
-         3C7SU28siXNvXFig2dWo8FgVSIXDp03Ta7NhA0se6gcJN4eopJTRcxPjDu10l2mADhVv
-         NK4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093160; x=1797697960;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eckNpMbcLZMIfopwX6aCDsGLttJzhwFgv7AbPa+9D+0=;
-        b=kVBSvqJpgrTmiUeEqRoEwAk0ucjDa8QuP3s54/ibjSTvYj83F+ibtndrz/IpainPiN
-         7pxf6BeUC2AhUuelcocwuRfFkNJ7Qwv3aUyfP8EFO8X5DBTwQd5rHZXNtXRDn/iueY77
-         LHDCmlvcdVVaqPlFtJ+w3JAc83o+Uramhxx8W26AggWbJFS7Gf9R/27gv7VdSXBVOOQJ
-         sJOPzi7dBcMB7gQxm/MEJpr3yyL/OOiGIIgjBgbXpDTXBfYSlXQku/CoIBO6S650Djzx
-         z0owtiRqbYofB8R2S3G0Aak205UtC3S6KSk74qW7J68G9nLCOmp28th+ro9YFyEk69cf
-         xL7Q==
-X-Forwarded-Encrypted: i=1; AL+hErG8EmoYf6uqs1ivZBZRH7R3rPqdfWIdkdG5GmYNeZqhX+P3P5etNtcR1Yeu7pCaNt5MBX5TPWHMUMo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8O/JwQ/xiTghqQD7t5B/YX+rSM0KxFAEtax1JgG+Qsv6NJYav6
-	0E/PHXlH6Vysk0FhO8UkesKGi27B+s41MK2BGwPe/yuQaA6+tmkdaYMI
-X-Gm-Gg: AZFdTZeloIAuI7EPcF7uhZvmz6vhJpHlaLt1PcRgpd7rneQEt8dIOa0xWNCqnCgQVM1
-	GuihUjX9WLiU7J0jDKOJnTsBeB8BLtqTfU+RZA7hj0oQr8kBY9j1POOTwA/jBqGSM9tHnY12TZm
-	VVqBmZ9gFvTHdtUrXgN+q7YWRgBfErFVal+TneaXq3MNVyf3il3aaZaLMb5snWW7D7+44vQ/AhC
-	qc/ouEAzETi+EvLrMfxFZjVzG9U5Q8wl8N8z8rrLKFN1rPMa6N3VqDuZfunfLkHhNogBZ2/lGKC
-	Esb+DTp99Av1a6BdnBShOA2WgRrmC+7d28LfxRuL5TH2ZDBWjG31ptTwpXgJUQq5/5xksCpB2eQ
-	/Vox2nq2jLoRXRs19qPPmB38PArz4gZrINHxRYONNTqN5ZPjgLmxpYaT1e7JbRbxwrd56hQHkOp
-	jpskkpseFK2qZfhT+z6vFl1fKq5w/34FI8O2sUBwYdYA5J5nGAEVDOb9M2vEhp++HlgJmdWknii
-	MJVTPPY1LxcsuGKBXNSpQrSLhT7FRRpgMVg5bZZWwoq2eBMBhT1GNaXiSxxi5TZOIxwhtPIuyFf
-	OuvodabzrNW+lGlhtaGCN3Fw90fBlGp4L6y2+rHQzAs7IFAvGMMpdO737L0XG5FAoIe//i79GDh
-	HHu23/fJm08YKXWyZD+AaZN2hgnDb/vXF921KNfd0e5cpePoNV6IvKNzI+PpojNnCv8s6URyKC5
-	cwM5f1VdY=
-X-Received: by 2002:a05:701a:cc0c:10b0:1b5:d170:5b5a with SMTP id a92af1059eb24-1b61aa14067mr5489603c88.2.1797093159345;
-        Sat, 12 Dec 2026 08:32:39 -0800 (PST)
-Received: from localhost.localdomain ([2409:40c4:28:50e6:2c29:34:4d10:561f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm8271454c88.2.2026.12.12.08.32.35
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 08:32:39 -0800 (PST)
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Subject: [PATCH v2] iio: light: tsl2583: load the defaults before registering
-Date: Sat, 12 Dec 2026 22:01:44 +0530
-Message-ID: <20261212163144.98636-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: git-send-email 2.55.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797109707; x=1828645707;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tqwRruveUtErniV19U8wmlrfTsSleINX15dOSDqf9cQ=;
+  b=eZdl1E0cR5WnnIwZA9MQM/eM+Dr7Q6GSUZlEubyYaAz4TSehrTf2zI4u
+   19B7O/1WkiDlXBCVoEEuJnF9AUyBsDehVBFoqKn5h9/UFbWlUjz2XRLTs
+   dg/4lGxq3I/3lUDyUVg0CGMS7F+VCSNZm5IATCDusbmKGKVRlPir2BTVf
+   n/Jw/5jnP2bRTW66WwdlX8vzbaoOBu3eByTIFIVOU80I0Tys+LtE4IjrI
+   /7tSl6kcCxQnfHuMJzm8ftvN05U2eq9PgweT6K/TIIBVNJQSdyX/afDZz
+   yK7qu5jvPOL8D0Yj8RvJMTEJyXRsMvxtf77owk4ihrcV4zOTEY1Bf/SdM
+   w==;
+X-CSE-ConnectionGUID: KhazaLFbQuGAbdHe8qUflQ==
+X-CSE-MsgGUID: vv1kS+dXTN6gex8NfvGlgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6171537"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6171537"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:08:27 -0800
+X-CSE-ConnectionGUID: YKkVOnxfQJ6lKSobKYVlzw==
+X-CSE-MsgGUID: 3BxZ4y+MSLSrpxhSqpvZPQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="17850282"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:08:24 -0800
+Date: Sat, 12 Dec 2026 23:08:21 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ashmit Kumar <work.ashmitkumar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
+ buffers in SPI transfers
+Message-ID: <ax23xaxI3gyR3EDr@ashevche-desk.local>
+References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -100,67 +85,30 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-tsl2583_probe() enables runtime PM and registers the IIO device before
-it loads the default settings. Registering the device resumes its
-parent, the I2C client, so the chip is first powered on with the
-zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
-of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
-Userspace can also read and write the settings in that window.
+On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
+> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+> controllers may perform DMA directly on spi_write() buffers, passing stack
+> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+> when CONFIG_VMAP_STACK is enabled.
+> 
+> Replace both spi_write() calls with spi_write_then_read(), which uses an
+> internal DMA-safe bounce buffer.
 
-Load the defaults before enabling runtime PM and registering the
-device.
+But is it just about memory? The new call is asynchronous, right? It doesn't
+fill the buffer while sending data.
 
-Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
----
+Alternatively we can guarantee the buffer to be from a heap, then no problem
+with spi_write(), right?
 
-Notes:
-    Found by comparing the driver's bus traffic at probe with the settings
-    it reports, in a test harness that runs the driver's own source against
-    simulated chips.
-    
-    Tested on Linux 6.8 with the driver bound to a simulated chip, with and
-    without the fix: the first power-on writes ATIME 0xff without it and
-    0xdb with it. Not tested on hardware.
-    
-    The patch, and the harness that found the bug, were written with the
-    help of an AI coding assistant (Claude).
-    
-    Changes in v2:
-    - Moved the notes on how the bug was found and tested below the ---
-      line (Andy, Jonathan).
-    
-    v1: https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/
-
- drivers/iio/light/tsl2583.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
-index 2d041b753..564d75ff2 100644
---- a/drivers/iio/light/tsl2583.c
-+++ b/drivers/iio/light/tsl2583.c
-@@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 	indio_dev->name = chip->client->name;
- 
-+	/* Load up the V2 defaults (these are hard coded defaults for now) */
-+	tsl2583_defaults(chip);
-+
- 	pm_runtime_enable(&clientp->dev);
- 	pm_runtime_set_autosuspend_delay(&clientp->dev,
- 					 TSL2583_POWER_OFF_DELAY_MS);
-@@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
- 		return ret;
- 	}
- 
--	/* Load up the V2 defaults (these are hard coded defaults for now) */
--	tsl2583_defaults(chip);
--
- 	dev_info(&clientp->dev, "Light sensor found.\n");
- 
- 	return 0;
 -- 
-2.55.0
+With Best Regards,
+Andy Shevchenko
+
 
