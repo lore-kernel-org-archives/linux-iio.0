@@ -1,81 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109712;
-	b=ShcHfndna/XV/AOzRNKxNvNqVqkJPMSyTKxOpnEIdnxzaA+tYeRx/2P3epmv4/oTlZW6
-	 JvmvEZnWg+5ry9pNS7dHEBt0iORkijYtKnjoBzkgi6ePCpBwvh7CTE1XgZO/VFnqB9Wup
-	 hG4mDUXpjhycHx8ZhTjStj/htXr3hO6g9SHLvY8xaNLc/1tDEb4R/JbzSjElo4nV9oVWn
-	 rRpw+FrYCmWAe0D6sxClBjNX7N8hKxslvUs3pR6RjyyjCsmMjaU99zmFj2jH3Hw6VCK2S
-	 jrE15Obyatbw4KiK1bdoVF3iBlsQS6ER7owJQaLa+wL3uOz1AXvAAOr8WnTadmOKhEw==
+	t=1797110226;
+	b=xXdFk5fkQQcF5rl9r5GA28MwATFNgi0ToKrT/IgorfEC4+CeRFWe7p50G3A+LXZDdbYJ
+	 ETE1yoW8dwH0ikdwZe6tBC7sfTAQheh6FpNeShmDRimniXd7wFUY/wr23zbQgd/DMnpiX
+	 BjWr4n8gDeOGC8PmmYlAPKp/qoHtSaVXk7gNcw+Z094FrfekcKJmymkQtzlZlkOv+cAwd
+	 4/sVK0WO3FaCZawLP2Q9HU68OCki53BsbSB50AOMzIgVAvhybjpL06jW6WxMjEXaXUZXM
+	 NHXyRlyZJgzJd6scSLtgDDd302k1gujnIGHirAKHWmDBDQLnYx8fghk3exPdef/0nzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797110226;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=tqwRruveUtErniV19U8wmlrfTsSleINX15dOSDqf9cQ=;
-	b=guwOkR/UArsfkvyFZ+Sh+QBF7cJupCKycoIwsb7KN3a9kDlyIZ9yE+g/r9sVE/N3cJFF
-	 XmetlV3nypiI5R/f+UqgO0aw8oVw3s9aJmm0TB2H0zYA9P0wOa/0t7ogq3ukG2r1y4gU4
-	 oaHdxmRUv8lvNjXCtDgniAw+22AGdOm4TaR4lFqHTQ6eV4TIwmsuw+C7VqMz2t5LHsN7z
-	 GuVeQGDXMb3rER5FK39bG1XNVo7/ykf1EjattzHp8r3Y8jANBYJaP9GtmWs9/fHXMswJP
-	 QEgfzqaWBdP/Sk3hMPHbdLbW3rC7k9ZA5h3dM6Fu7gMZ3RntqWG8bLUiry+qD1F4l3w==
+	bh=YjzjJJKkL1/AoPVJUvUsspd1hvWIj9pcUqJzF/DzhsA=;
+	b=LSl2libSNmtYszc2SNHRcRHANtaS3ynOmS0hf14UBLg1c8cVIpmAAz3++lejyWdTtGds
+	 cMtcXgO/T0K66L8iy/GCBcDEIbASLRf7/V9JYq+foXzH1LDPl1RFYpEpaJtDjIEL+GlZQ
+	 MmxgjU2gvzJvgyNP01UNrmd25BU0vp1vJNcwmiAycY6r04eiv+u3cORzc87e260wzAAyO
+	 y/IJi4Xd8V4yesn2K2yRt3wNY/uH/QJtXbIAGCCFQM/0VPbiduZjqNUofo/fkK0oHFn9J
+	 Nn7b/5d4dLJ5eLRuqzEpVt+T76WrUPViDsjZTLF68FxrsRCgr9/u2REV49md4hbopnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZdl1E0c;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mXFJSHw9;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9D6606A31D;
-	Sat, 12 Dec 2026 21:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9D6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E5F606A31A;
+	Sat, 12 Dec 2026 21:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E5F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZdl1E0c
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mXFJSHw9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797109707; x=1828645707;
+  t=1797110226; x=1828646226;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=tqwRruveUtErniV19U8wmlrfTsSleINX15dOSDqf9cQ=;
-  b=eZdl1E0cR5WnnIwZA9MQM/eM+Dr7Q6GSUZlEubyYaAz4TSehrTf2zI4u
-   19B7O/1WkiDlXBCVoEEuJnF9AUyBsDehVBFoqKn5h9/UFbWlUjz2XRLTs
-   dg/4lGxq3I/3lUDyUVg0CGMS7F+VCSNZm5IATCDusbmKGKVRlPir2BTVf
-   n/Jw/5jnP2bRTW66WwdlX8vzbaoOBu3eByTIFIVOU80I0Tys+LtE4IjrI
-   /7tSl6kcCxQnfHuMJzm8ftvN05U2eq9PgweT6K/TIIBVNJQSdyX/afDZz
-   yK7qu5jvPOL8D0Yj8RvJMTEJyXRsMvxtf77owk4ihrcV4zOTEY1Bf/SdM
-   w==;
-X-CSE-ConnectionGUID: KhazaLFbQuGAbdHe8qUflQ==
-X-CSE-MsgGUID: vv1kS+dXTN6gex8NfvGlgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6171537"
+  bh=YjzjJJKkL1/AoPVJUvUsspd1hvWIj9pcUqJzF/DzhsA=;
+  b=mXFJSHw918zIe8W87bT7ZktM1v0OWnrwmgVlLd9kI01oFOvjHG8p73Yi
+   R5Xs5dewuBUDhhwShIPdG4DjbCTnIpq446+zM2k2wbvjvvqYlHH+msSw0
+   u6EQYpbsXEqRc9NOHrbqAbbPgmjTcylQDuYpOXy4wvSqRywbR4iBHyhtb
+   P/Kav/FKXJkV/9AQNbn9QF+kMt6+FOGP6FJk4ymoeat0yKXYAoViU8r60
+   b7eUR+fwPYpYD7GZ6cuJk9PQCN0oMwRFT3S0eoej3c8eYzTYNdn1BtMdS
+   i0EfkBhftiblVyNp+oJOawHDwCC/mmHfylR/fGXZUvu8HnwYOlOwPRik6
+   g==;
+X-CSE-ConnectionGUID: 5t9/lLmLREOuRuseP3JmpQ==
+X-CSE-MsgGUID: II7cVGxkTLGwebsS6jEsBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6158206"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6171537"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:08:27 -0800
-X-CSE-ConnectionGUID: YKkVOnxfQJ6lKSobKYVlzw==
-X-CSE-MsgGUID: 3BxZ4y+MSLSrpxhSqpvZPQ==
+   d="scan'208";a="6158206"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:17:05 -0800
+X-CSE-ConnectionGUID: EialUTq9QMegGuFAI4AwoA==
+X-CSE-MsgGUID: eD/jtcztSLqKeFNphbvdIQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="17850282"
+   d="scan'208";a="7721257"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:08:24 -0800
-Date: Sat, 12 Dec 2026 23:08:21 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:17:03 -0800
+Date: Sat, 12 Dec 2026 23:17:00 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
- buffers in SPI transfers
-Message-ID: <ax23xaxI3gyR3EDr@ashevche-desk.local>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: haibo.chen@nxp.com, linux-iio@vger.kernel.org, jic23@kernel.org,
+	dlechner@baylibre.com, linux-kernel@vger.kernel.org,
+	nuno.sa@analog.com, andy@kernel.org, stable@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
+ request_irq()
+Message-ID: <ax25zFWR51d5siGJ@ashevche-desk.local>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,25 +84,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+In-Reply-To: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
-> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> controllers may perform DMA directly on spi_write() buffers, passing stack
-> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> when CONFIG_VMAP_STACK is enabled.
+On Sat, Dec 12, 2026 at 09:53:55PM +0800, Yuanfu Xie wrote:
+> vf610_adc_probe() calls devm_request_irq() at
+> drivers/iio/adc/vf610_adc.c:849 and only calls
+> init_completion(&info->completion) at :880.  The interrupt is requested
+> without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+> the action and starts the line inside the call; vf610_adc_isr() can
+> therefore run as soon as devm_request_irq() returns, before the completion
+> exists.  The window is longer than a handful of instructions: it spans
+> devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+> regulator_enable() at :863, devm_add_action_or_reset() at :867,
+> regulator_get_voltage() at :871 and the device-property reads at :873 and
+> :876.  The clock and regulator calls take mutexes and can sleep; the devm
+> calls allocate with GFP_KERNEL.
 > 
-> Replace both spi_write() calls with spi_write_then_read(), which uses an
-> internal DMA-safe bounce buffer.
+> info lives in the private area of devm_iio_device_alloc(), which is
+> kzalloc()ed, so until init_completion() runs info->completion is all
+> zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+> is false (currentmode is still zero at this point), the else branch calls
+> complete() on that zeroed completion.  complete() takes x->wait.lock and
+> calls swake_up_locked(); with task_list.next zero, list_empty() reports
+> the list as non-empty and list_first_entry() yields NULL -
+> offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+> try_to_wake_up() then reads.
+> 
+> With lockdep the zeroed spinlock is reported first as "trying to register
+> non-static key", followed by:
+> 
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+>   Call Trace:
+>   <IRQ>
+>   kasan_report+0x96/0xd0
+>   complete+0x5f/0xe0
+>   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   ...
+>   </IRQ>
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> Without debug options the same read faults: 0xfffffffffffffff8 is a
+> canonical address with no mapping, and on x86 the Oops in interrupt
+> context becomes a panic.
+> 
+> Move init_completion() to just before devm_request_irq(), so the
+> completion is usable before the handler can run.  init_completion() reads
+> no probe state and fails never, so the error paths between the two old
+> positions are unaffected.
+> 
+> An interrupt that arrives after init_completion() but before the
+> calibration starts can complete the completion early, and the calibration
+> wait would then consume that stale completion and stop waiting before
+> calibration finishes.  Reinitialize the completion in
+> vf610_adc_calibration() before enabling the calibration interrupt.
 
-But is it just about memory? The new call is asynchronous, right? It doesn't
-fill the buffer while sending data.
-
-Alternatively we can guarantee the buffer to be from a heap, then no problem
-with spi_write(), right?
+The commit message is way too big. Have you read my previous reply to you?
 
 -- 
 With Best Regards,
