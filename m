@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073593;
-	b=34RdgxFFo0SekN8kXtQL3bMi4gOcRW5w378T6Oz5OMk0WOC+y6SyI9u538tPw1Z+yOSN
-	 dPwtUydUD0kk/RUn1XuLbbpJFb6muetsZKnix6zeM6s/IIIcOqFQp6AJmKtsy5HVAOeK+
-	 uWYaBzx1uQAgqrpKsqdSzwi91rzPuetEI+oJQocq93ONmtUfg9NU7/kfnLr323aKPmFeW
-	 fGzQXQWeMcYQlnx0JNuBzL/SGSkloUdMD/GV27vHPi2mMWUPQavE5LfAWpnZ3X0XFCnTA
-	 uvqStP7CxEwB/MNtUSyDC+IvjDB/95QrdgyOK98b7HS2VegOFQto7VZAQGHoX2RE2+g==
+	t=1797074351;
+	b=qDOi1USmiuNZcM+N7YcS7dVSqxTgIsAsXfk6DsAoe6YeSltb/4gRLg9clBdT54PK8B7q
+	 Lbys+jVOaXt6ICE6YtseDxgYkXBltc/ZkR3JmwRoyZL63q7C8VJfckeo4ZsGhVH0lkpYk
+	 Y/kmlX4fg2vHibZJMRCtrn/DFY13eHHehln1ebkka96GTaDQ4oVeI6cOPFX6h9ZecFsw0
+	 CF+pOo5CBG/TfW3uFBKvn6OYYeHLHDMSA5HKdCo5jSEEy1DoK52vAjQIF9qETyvO3O9qy
+	 X3/927VjPOhnVgMsb3ePQUmtuPTs34YNwwGVZ5dQwp2ys0R45jIJqxKlIw5TVym77Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074351;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=JnmE3SBPFc8MHhOyVAsxPzXyADPGGGTD3YD0lZ9Xmi0=;
-	b=3NaWEI0daTwNS6kYqiIOajwtiJ94JLg+vs7KXFjc+pA+R5wzTvR+5h1o7yKElpjg3599
-	 aLu4HRqdHlMVh/GsiE5ib1tJnRRprOwAKVo63102Q7om3iEbvUljSFrbOr5QerkNstRuV
-	 qRAqlHYGM03akpqUSCFa1+VBIfe3ae5i4uFUuoJUeqHP0Ivz7bZ1dPA5j5TIfP1h7/Xtw
-	 xFNfKayf/WX2EIFtRZgioaunrDv27wfVvOZCmAirGHa+nS4BzmgpklIlVCOLRpY837Lmc
-	 6PLf5ijxdmXwpqp4DOL3XvDY+FPo2gYVN7vx4AWRr22ywkyXUvSmhy8REO5tSQhe4kA==
+	bh=dJWecob1AZFjEMcEfOwWzSYU9ugNZdAo1C0cA6aBiF8=;
+	b=CrNPuefNpmUb9BxyQsSXwa4BjFjltrF53g+B8galfqLrAiMxU+soA2vKHzUEdNhRcATO
+	 YK2abqZyVAwKra7evQtktAkouqvbzLEe+WZPMNgfIRL80mNJcswugCrre3QT5OEC+dUDw
+	 LBoQUx1e8WOJem08mV4wJQbx/QICkkxt2Gj4Gmcjq0ZyZGe6wopKUXGQer4YHwJJEjiTZ
+	 6bN4LnVpchnh0bEqvZKFwIRBuiT8m3TwxX391FUDVgDr3ut443cPgiCwaHniMWQkFscZC
+	 Fpgo0iNKtqb/0NuBohSGMiPE1u/ewfuqHkjDWRHFnm+dRGTNz4SMb/dUvYX6VaNeFvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KAw2kvi/";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fmz0xhDg;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CC8606A31A
-	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 11:06:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CC8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829A2606A31A
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 11:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829A2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KAw2kvi/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fmz0xhDg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797073594; x=1828609594;
+  t=1797074351; x=1828610351;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=JnmE3SBPFc8MHhOyVAsxPzXyADPGGGTD3YD0lZ9Xmi0=;
-  b=KAw2kvi/2gJEOJU1elwmP9GoFMzAmBedZHm85mZh57d8pOk8r5ljwixo
-   UD4Mip3NLrHW7K38mJw2RweT4qCeEF0OxA184rx9OZQJHm7+CdW+ZGeoU
-   w7cPikGhZJ8k8ahKHNfgrfyFkRRDmJkwfkfElLV6Ynld53lkUYCqcbHqg
-   XBD91ZJqXSjgItxiXpXVV586+jjBMN/3SyEPwaz5eUMBOcEvPv6J4em5q
-   +jH7oyqbguq9262c1B9NkbjgTIpiT3a9FBnqyAIjUPgMlov9QdRiatwh3
-   1kkoan0HDQyLyuuwTt4cE4I2sxNOxatHB7/vK/PUHEFQKwtx91UWnTTMd
-   w==;
-X-CSE-ConnectionGUID: UT0AQBYFS4KhP4fStjESww==
-X-CSE-MsgGUID: mSOuayvuStyM7fjRQZu12A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5957210"
+  bh=dJWecob1AZFjEMcEfOwWzSYU9ugNZdAo1C0cA6aBiF8=;
+  b=fmz0xhDgp8KuGzhMAIZF487LOEovfGNjqdp+qmpESwVbNIoQg0kmOPp1
+   P9eaHnkjncm3BgFbBKE7l2/LwQRYEGPAlPJm2E9psrylpRd0x5jBs0Ngy
+   c9u+18xC2/3HXpr/9OmGLTFtZ0gQm9gCih2INz6ocSf1BlQNaMK39fLGz
+   gRCP2tNIt10Fh+ELQpnNXLwEJQ6q1gpXTfobjXCrs3/KvUE8lcFZUSSo8
+   dXf6X7bzLl8AvPwSwFGcLYybwqnvY87bsmgLM1DjUZBmKAoDLDvepUVj9
+   9WK9kfEVIRE5ZLfhDFcGa77QMKxq+s/H7VkEuo5KiJJTKsUGXJlcZPX7T
+   Q==;
+X-CSE-ConnectionGUID: nCiuFwjhTOu90sBGYXpfsw==
+X-CSE-MsgGUID: zwnFVdsIQ12SFjub3RMlQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6080062"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="5957210"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:06:33 -0800
-X-CSE-ConnectionGUID: RSRBpVcoTe6LM9rChsnpdw==
-X-CSE-MsgGUID: KW7pUO17RBSnpvuoNGNLRQ==
+   d="scan'208";a="6080062"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:19:10 -0800
+X-CSE-ConnectionGUID: goeUd8eTSGy8jfTBUjGuOA==
+X-CSE-MsgGUID: 8RnrxU7qT56a6xWJSRCz9Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16291350"
+   d="scan'208";a="7606225"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:06:31 -0800
-Date: Sat, 12 Dec 2026 13:06:28 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:19:08 -0800
+Date: Sat, 12 Dec 2026 13:19:05 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	Kevin Tsai <ktsai@capellamicro.com>,
+To: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
+Cc: Matteo Martelli <matteomartelli3@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	Andy Shevchenko <andy@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v3 0/3] iio: light: cm3232: fix power-down, locking and
- calibscale validation
-Message-ID: <ax0qtN97gsyHFd-_@ashevche-desk.local>
-References: <20261212100252.119056-1-vineet789thakran@gmail.com>
+	Victor Duicu <victor.duicu@microchip.com>
+Subject: Re: [PATCH v3] iio: adc: pac1921: Reject negative fractional shunt
+ resistance
+Message-ID: <ax0tqahWSC1V16i9@ashevche-desk.local>
+References: <20261209235109.34360-1-andrescgoncalves@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,30 +85,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212100252.119056-1-vineet789thakran@gmail.com>
+In-Reply-To: <20261209235109.34360-1-andrescgoncalves@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 12, 2026 at 10:02:49AM +0000, Vineet Thakran wrote:
-> This series fixes three bugs in the cm3232 ambient light sensor driver,
-> all present since the driver was added:
+On Wed, Dec 09, 2026 at 08:51:09PM -0300, Andre Sciarra Goncalves wrote:
+> pac1921_write_shunt_resistor() already rejects values with a negative
+> integer part. It still accepts values with a zero integer part and a
+> negative fractional part, such as -0.120 ohms. This results in
+> negative current and power scales.
 > 
-> 1. cm3232_remove() shuts the sensor down before unregistering the IIO
->    device, so sysfs accesses in between can read a shut-down sensor or
->    turn it back on. Also, a probe failure after the sensor was turned
->    on leaves it powered on.
-> 2. Nothing serializes the read-modify-write of the cached command
->    register (and calibscale) between read_raw(), write_raw(), suspend
->    and resume.
-> 3. in_illuminance_calibscale accepts zero, negative and fractional
->    values, which give meaningless lux readings.
+> The scale calculation (pac1921_calc_scale()) uses the shunt resistance
+> in micro-ohms as an int divisor, so the value must be greater than zero
+> and fit in an int. Keep returning -EINVAL for zero. Store the computed
+> resistance in an s64 and return -ERANGE for negative values or values
+> above INT_MAX.
 > 
-> Patch 2 uses guard() and devm_mutex_init(), so older stable trees will
-> need a manual backport of it.
+> Tested in x86_64 QEMU with i2c-stub. Zero is rejected with EINVAL,
+> while -1, -0.120 and 2147.483648 ohms are rejected with ERANGE.
+> The rejected writes leave the shunt and scales unchanged.
+> Values of 0.000001, 0.120 and 2147.483647 ohms are accepted.
 
-The series LGTM,
+Yep, now it looks good enough, thanks!
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-but see a nit-pick against patch 1.
 
 -- 
 With Best Regards,
