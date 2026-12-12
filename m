@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091053;
-	b=Cwgy/ms9ywjUSvxjemS7VHYDZ3/yxGjoqkKKvyPfpIvkzsRDxwoMoY7f02ke7CxvQQQa
-	 +/jM2YqwDFwcB3Cfw8a2KutJQMUDmdr3OB3HETIsStEK7nVnvUAh6z20xeWLDJ+sF7ui+
-	 1Wu1HkCJ+JPsXxCeayAGG138BrVEEscbbmwMiE9EBNoqb1ZExZs/R/lvrlRyqPe0z2yWU
-	 Lac7OoT/nSvtNKG14trz9+rFeutmKw1tVYmH1EZNvcKIr1vRkvB2wFRDR3WYHHt+TjPHh
-	 Kr0gFMKlwGK2ncSi/VL36KUoBq2qug0I9hQ4PTBFp4HueMrUIktZEC3NIGDTrOmHtJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091053;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:In-Reply-To:Subject:From:To:X-Mailer:
-	 References;
-	bh=X4o6W06VbsA0/8LPaagzmPDDjGWkQpgObSqMuR9CspM=;
-	b=fWH55+SIoCMLEckhOdpXx578S+2btWqLPHn622NqJpU8R+EzXvPc8KONmz0vYTj/Pfaq
-	 bEP5F1CdYQcr7UuiAqrIaqFl8e0GOofKE6Q2fqb8yE3SEgBNbznpsypN6z16rrQnX4SfR
-	 pN7vjtYORLPJOp44tA+zySggyTOCY3cJs2ssIV1wkN13r6VAUg4LrZmX+acwriSlShktq
-	 awBYSeaDMCb/lWwprCCUrBuckyB+ZOhMBgBDH6aI9vpyVXI5Ysdd7r0DaGrXYm9jeYW3f
-	 unFndjIks+5X+9hEylJDjzUriCxNOh1VUMgVbV/00mRSjoXXlrDAbeZuzVUBpH+oz/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maxwelld.cc;
-	spf=pass smtp.mailfrom=maxwelld.cc;
-	dkim=pass header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=ndlZSxvt;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=QIEjNPsW;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797091547;
+	b=h9MSB8JACwG/L3qZEumvRGukObq+eSufBqFOLhVjNZskU0iTnI2roQkAucS2NGN5Zf+k
+	 YGyn9Dwov4NVO8X+ZxLPXLrFQ92fhYQDAztldfX2MhaZYMdgltkMl0nK3c4g3RTmLJdVp
+	 BU7+vIoiBCsl6XhB4bLJV+Wuyb9b6Pvc1gcN/Z7WJpAAwY4zEg+NezdQPRlsvMYB7KIg1
+	 n+BG8G5asrjrFzGCyWSQsLnnrVf7m+93ik/9qeD0/oNufJFYodGKcsz6kwvSWQZ0/F7sV
+	 ROtE2+KCYPnu9j43ELDF6ru5j+MOaHpFHfvUq37s0nFwy++OKmTWmnm2wFqVbbzsajQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/wkfLTnLjGBQwg3NoRTmJhCYd/lg9xOi2vq+Or+dIIg=;
+	b=MLusTy1bME+68wYweTFLoBz/4mbnP2gFUI/I2y73uCR79oPQ8wJu/EpLggIdqwcYNqbR
+	 8Y1hqcg3+Ac0DeE3fsbt9M/y1kFBRjO2KK4fanuGqeO8RQqZl63OnVjZBPrwYQmNLfJ51
+	 v27ZLteML5vuKFU9upogffoe1jnvtGN7njHXXq5c8Eegx3RlmWA8/b7BmqF1Q682D2XxI
+	 uywtcsVZ4wQ/HuT3vkvhY9RrfXXbB0jWAvZ140dy4Ic1U+OylWHv8blbOx5/dFa56+ujo
+	 phvmydYjhCP70d1NLhBizREyd8sEPJvvTdDRkcUtxd9SjaZi7nAgy4U5qU+oPC48esg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm4w4rFd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE70C606A31A
-	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 15:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE70C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maxwelld.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maxwelld.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F75606A325
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 16:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79F75606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=ndlZSxvt;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=QIEjNPsW
-DKIM-Signature: a=rsa-sha256; b=ndlZSxvtsCbFA91RFhMTXRAHzAQPhKDED7K7R2HDDrSFFC3LfC9jxvWjTosOV5x2uy3vpIdnY9QFKcw1aMuwJ9Hhr4zoDQ85vH56Us4lIEtkkO+N7cAS+XymOjpCJ0OpyD2a26NLRtrl1qfuw0oUw7GoPsD24DSGfRGAKaRRNUashiMK5kDApDHTJklZn2+nTqWLjYmXxtCaMWtYXhmBAMSHrz0esN7ulqrV6PdbCZit3VjlQwAdoXtc4YQ4cGCqmDy62GbzzLMculJTUS1qlGLXiHERqCBHpJCfH6IfMVzW0cEXPPa/42owwxt8REol6kUG7Dd61rapndaGxMBTmw==; s=purelymail2; d=maxwelld.cc; v=1; bh=HYdKfZLF6ra2mOiKOMWn7TsuSLSlDAqDBmZFZU4/+po=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=QIEjNPsWerln723xloXWCeDlHX/JcHfZc3gD53rK8t1B88heDDbhr94sCx1Bqn1F2Ot9LoAqhLns3yNCngdErO1QFlkeWB3tLmKPO1kEI5D8yfx23hlIakNd/8N7vgcDCNjeD98WEp6CHkqaDEbZgAtR/i4+akvY9qhbqUQ8+XlyDW1T3hw0pZWkwe1aeoawyTIlCs371jXGj+qLgCQZUp+JldHmCa0Q0mca2hWoT2wpmDn/Gw/fWmzJg/qVwfcaoybx1jMjNFsckjQI4Csi4W5L2zIGNfD3lWkeSWBgBjiBLem9PaHNSGM4BLJ/pxE+4vBpye/PIC3yGQQp9l/r0Q==; s=purelymail2; d=purelymail.com; v=1; bh=HYdKfZLF6ra2mOiKOMWn7TsuSLSlDAqDBmZFZU4/+po=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1013395:40550:null:purelymail
-X-Pm-Original-To: linux-iio@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1735301466;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 12 Dec 2026 15:57:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm4w4rFd
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7d2f53aa93eso108658137.0
+        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 08:05:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797091546; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ad04ZwJlA63AE6PkwF8OKsa5j0j0sXqztrU+skB0PrHK1XhLdEhduJ/05KBbv0MjxW
+         gnqm/ufb8y1L+QjPuve5KoLvOvog8FM4yOXifyrcQnU2UJobelM2glspMcn/rT9dnIz7
+         WIu84TOF3d1PngjFPHrzznnhI5IBG8gzEq5LQPT3i7ZXVdUX6XAnZ7tET33hcmssq404
+         3NIa+PQScruKTMWdy9DsGMxgWly6roFzCxYmxC22qgEbreOrXFgx54GLDpVAxaE/8Zb3
+         uYkCGn7LbDN0hl0YrYpHS+I2MFDCvoeYGcztytF/peclQhWc5y5dNHVjuQgV86HcWTwn
+         bwkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/wkfLTnLjGBQwg3NoRTmJhCYd/lg9xOi2vq+Or+dIIg=;
+        fh=MZ3GfVbcEc8gwDIjgIdldiMcFKAwYczyTA2yfqkBmWY=;
+        b=O1XhwjA/9iAESntoe4ffaAs04JJ/eLKKAdyXg3JWjT4+avM4XWU1l2VI62ey1ohqBw
+         +DRIISuefyV2GLmi+MJEXsLLwQV/fWHev6F017d9z7hkKQ5DBGTTrpIsow/fOJxehHCf
+         9jJennHqGRcpkhmGthXW1KcgsEnerrRjqoeX0L/pYzLcH6BGECpKDHwCp0C+QJLtLywm
+         y6L7A2V5DkaQ+/g6Kpci8W2+0hRzjf43bWqQnGTbfY2IGlvFsW7SSCFrhUUroUz1ClrE
+         OoRwTANoDy6vllHLGGw96bdpGE218pllQhJgoThMW/K3xKsf0ZWJroN7spiSuiwv519C
+         RFCg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797091546; x=1797696346; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/wkfLTnLjGBQwg3NoRTmJhCYd/lg9xOi2vq+Or+dIIg=;
+        b=nm4w4rFdOPu6I+FRXokwi9Y5wUJmlOlcQsXqrWq/JsUP4LXpbrSN3fxWOxpFWjkeHJ
+         cDrPJ+y1YSM64fwqHFokgcSqZE4Q6QAaMQDcikvLjqaj6VgAn7QjnQ7wol/Zchhvk7wY
+         yiUwQQFy7hebVSuzz+vg03veS7zKnq2T72YXOjZinMeGtYt4R9jlzzUT2EWQkymvCX9o
+         D/pYWe10i1VsqNkbCt5QJKcj91DIQNu3T9GThjarKzjoP03PpX/oL56N6BAC52M/lbYc
+         xWMLzKJSxgg2v9rTA2G5z0cZmRlnvB1ASwNlCikxo/YMXexNNQK2Cm6SgU5m1n6BRSmY
+         VB/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797091546; x=1797696346;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/wkfLTnLjGBQwg3NoRTmJhCYd/lg9xOi2vq+Or+dIIg=;
+        b=Zzmzvmi7Qj8Tj0p5HENbAW4pxAyuxqfBlzsWSpUrPzeqQlxR7s54yJnzFauWZBJVT2
+         TnZcrOJUnw9T3ZNBQnbmf+lpKChV/2uqBIsa28NeKNaIfdOJNUbo6yzWBIO+pWV6moCo
+         MTUPe7EuhVKO3uf3/54S/vZDFPPAzXWBDqz82qLyl/HydcadyK+zrBcFH7EQrnz4LKs+
+         PyJ7o8d8gElV0oIeaPdlwMF7Ye+LuBOioFNjHxu2pNizlvU0NL1lDgZ2fda9bafdzXjU
+         w6J+aB9V3OjvY0regUsBIF/bMj/+G1oob0QYzo5P8y1/D05yRN3cqNZnhPFg1pHpeSEN
+         9UcA==
+X-Forwarded-Encrypted: i=1; AL+hErFDskrFHubqfTXlj3tCyDkVW8fsVCeIfuqhHqp0OTnDomyqH/qba23SELwrprCnZ4X/XSHxDm2EJ4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5AZcaPFesO7hYo/GGgMGvVts+pZytkM6/oW6eybTU0Zbgg6Ei
+	lajSFrS/BlrIcr4f8aQBlUnfnnLoFPtd1SxfEH3Agjpm4t98UdZHKGXf0I1tXQNX4ukWI1HnQ0F
+	FtbGKdC8XtFFbodNFK7K8NI6V+WS79l8=
+X-Gm-Gg: AZFdTZctOOd8CoojXI5qGmOOmuQCaveg0I/uHYr11sjRBfO6hApMPCmxMJnPvrpH4OY
+	RulC1alzeTLpz+OtzcGzKRwoYctyFtKSKNHcCp6TH3X9pmkFTJ6X7liNHNxj1aI8+usWwnKFx8m
+	cjoddPyIeVT4TiSu3aD2NX6JC9Z0YQ/sOyc5UWnw2E33YkhXGgH2i/Vq8G7MH7X16lCYS87K0SV
+	GKEeVYfFnvpfwLS5URHQ/jZcGGdYXe+WhuSe/j6/LNCO16au5qcX4+iqM19tUSj+8iconMP1A7r
+	UeOA9fJ9BIVeD5aEITt0UhHKKwMxP9/8Gwj200ZYKcKHC5j44f9kbdsLAZMQ5KbrdylViuJUzRx
+	L18ZEy2WTF7qZp4ITX63TCA4FsjNLZcyUo74VVhRQTg+wl+JjdLUgTJqyqHYV3krrIRHGlqyND0
+	eiPXLBYOv3XUStUl91I8haUCGNYMM7I3ju09INl3oEyCnN9J5KwptZP+bsNIFWcnwqlALNFnCsM
+	coURezFF0invJlnXnmNRYinNJkD
+X-Received: by 2002:a05:6102:1645:b0:7db:1f42:1139 with SMTP id
+ ada2fe7eead31-7db87261e6amr1321110137.2.1797091546232; Sat, 12 Dec 2026
+ 08:05:46 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -52,181 +105,110 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261211202724.72070-1-ayushkumar2.0ds@gmail.com>
+ <axxsep5o05LiSv3S@ashevche-desk.local> <CANGTaSqdL3LzN1og7YuaSBt5AsofMSHF6GkAqg0PmaFEFvyK0g@mail.gmail.com>
+ <ax0nMf1CNgd6V0ac@ashevche-desk.local>
+In-Reply-To: <ax0nMf1CNgd6V0ac@ashevche-desk.local>
+From: AYUSH KUMAR <ayushkumar2.0ds@gmail.com>
+Date: Sat, 12 Dec 2026 21:35:35 +0530
+X-Gm-Features: Aa3M54pXZ8piZcXiSL2IjYqjRazsWoyapHnq60dvEj70yMAaCtCy-IPmmusmW-g
+Message-ID: <CANGTaSpWKmiL18KVu06uP0=-oESBhj-CsMv0svxc7JaFf68wOw@mail.gmail.com>
+Subject: Re: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable at unbind
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com, 
+	andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 09:57:20 -0600
-Message-Id: <DNIVLUZ8KNLU.1124Q1XO25EJX@maxwelld.cc>
-Cc: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>, "Guenter
- Roeck" <linux@roeck-us.net>, "Aurelien Jarno" <aurelien@aurel32.net>,
- "Maxwell Doose" <maxwell@maxwelld.cc>, "Joshua Crofts" <crofts@kernel.org>
-In-Reply-To: <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
-Subject: Re: [PATCH v3 2/3] iio: adc: add NXP PCF8591 driver
-From: "Maxwell Doose" <maxwell@maxwelld.cc>
-To: <3514767322@qq.com>, "Miao Tianzhong via B4 Relay"
- <devnull+3514767322.qq.com@kernel.org>, "Jonathan Cameron"
- <jic23@kernel.org>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
- <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
 
-On Sat Dec 12, 2026 at 9:24 AM CST
-Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
+On Sat, Dec 12, 2026 at 04:21 PM, Andy Shevchenko wrote:
+> I didn't get this. Are you telling that pm_runtime_disable() calls
+> _suspend/_resume hooks?
 
-> From: Miao Tianzhong <3514767322@qq.com>
+Not pm_runtime_disable() itself. The action that devm_pm_runtime_enable()
+adds, pm_runtime_disable_action(), first calls
+pm_runtime_dont_use_autosuspend(). With autosuspend turned off,
+update_autosuspend() calls rpm_idle(), which suspends the device at once
+if it is active. A dump_stack() in ads1100_runtime_suspend(), unbinding
+right after a read, shows (abridged):
+
+  ads1100_runtime_suspend
+  rpm_suspend
+  rpm_idle
+  update_autosuspend
+  pm_runtime_disable_action
+  ...
+  device_release_driver
+
+So vdd is already off when ads1100_reg_disable() runs, whether or not
+the device had autosuspended.
+
+> You may avoid that as I said by moving setup to be after PM, in that case=
+ PM is
+> still enabled and only what you need to check if the device is suspended
+> already or not.
+
+That works too: with setup after runtime PM and a
+pm_runtime_status_suspended() check in ads1100_reg_disable(), neither
+unbind nor a failed setup warns. For v2 I will follow Jonathan's
+suggestion, a flag kept by the runtime PM callbacks, which leaves probe
+as it is.
+
+On Sat, Dec 12, 2026 at 4:21=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
 >
-> The PCF8591 is currently supported by the hwmon driver, although it is
-> an A/D converter with a single D/A output. Add an IIO driver for it, so
-> that the support can move to the IIO subsystem.
+> On Sat, Dec 12, 2026 at 05:26:03AM +0530, AYUSH KUMAR wrote:
+> > Resending as plain text, the earlier copy did not reach the lists.
+> > Sorry for the duplicate.
+> >
+> > On Sat, Dec 12, 2026 at 03:04 AM, Andy Shevchenko wrote:
+> > > Same issue with the commit message.
+> >
+> > Will fix in v2.
+> >
+> > > Hmm... First of all, why wasn't this a devm_pm_runtime_set_active_ena=
+bled() call?
+> >
+> > The driver predates that helper. I can switch to it, but on its own it
+> > does not fix this: its actions only disable runtime PM and mark the
+> > device suspended, so the actions registered before it still run with
+> > vdd already off.
+> >
+> > > Okay, but why can't we simply check in ads1100_reg_disable() that we =
+already
+> > > suspended and ignore that?
+> >
+> > I looked at that, but I could not find a check that works on both paths=
+.
+> > pm_runtime_status_suspended() is also true before pm_runtime_set_active=
+(),
+> > so if ads1100_setup() fails in probe, vdd would stay enabled.
+> > pm_runtime_suspended() is false once runtime PM is disabled, which has
+> > already happened by the time ads1100_reg_disable() runs at unbind. And
+> > ads1100_disable_continuous() would still write to a powered-down chip.
 >
-> The driver is based on the old hwmon driver, which is referenced in the
-> file header together with its copyright.
+> You may avoid that as I said by moving setup to be after PM, in that case=
+ PM is
+> still enabled and only what you need to check if the device is suspended
+> already or not.
 >
-> The driver exposes all input configurations as channels: the four
-> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
-> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
-> voltage channel; its powerdown state is available as an attribute.
+> > > Second point is to move setup after PM runtime establishment and wrap=
+ it in
+> > > runtime PM get/put calls.
+> >
+> > I can restructure probe that way, but as far as I can see vdd would
+> > still be disabled both by runtime suspend and by the devm action, so th=
+e
+> > device still has to be resumed before runtime PM is torn down at unbind=
+,
+> > which is what this patch does. If you and Jonathan prefer the
+> > restructured probe, I will do that in v2.
 >
-> The reference voltage is taken from vref-supply; if it is not available
-> (for example when the device is instantiated from sysfs), only raw
-> values are exposed. The optional vdd-supply is enabled when present.
+> I didn't get this. Are you telling that pm_runtime_disable() calls
+> _suspend/_resume hooks?
 >
-> The module is named pcf8591-adc so that it does not conflict with the
-> existing hwmon module, which is marked as deprecated in a following
-> patch.
+> --
+> With Best Regards,
+> Andy Shevchenko
 >
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
-> ---
->  drivers/iio/adc/Kconfig       |  10 ++
->  drivers/iio/adc/Makefile      |   1 +
->  drivers/iio/adc/pcf8591-adc.c | 358 ++++++++++++++++++++++++++++++++++++=
-++++++
->  3 files changed, 369 insertions(+)
 >
-
-Sashiko has some comments so I'll put them in here.
-
-...
-
-> +
-> +static const struct iio_info pcf8591_info =3D {
-> +	.read_raw =3D pcf8591_read_raw,
-> +	.write_raw =3D pcf8591_write_raw,
-> +};
-> +
-
-"Does omitting .fwnode_xlate in pcf8591_info mismatch the channel numbering
-documented in Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml?
-Without a custom .fwnode_xlate, __fwnode_iio_simple_xlate() indexes
-indio_dev->channels[] directly with the single io-channels cell, placing
-the differential inputs at 4 to 7 and the DAC output at 8.
-Commit "dt-bindings: iio: adc: add NXP PCF8591" instead documents AIN0 to
-AIN3 as channels 0 to 3 and the analog output as output channel 0.  As a
-result, a DT consumer requesting io-channels =3D <&pcf8591 0> always gets
-AIN0, and the analog output is only reachable at undocumented index 8."
-
-> +static int pcf8591_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev =3D &client->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct pcf8591_state *st;
-> +	int ret;
-> +
-> +	if (!i2c_check_functionality(client->adapter,
-> +				     I2C_FUNC_SMBUS_BYTE |
-> +				     I2C_FUNC_SMBUS_BYTE_DATA))
-> +		return -EOPNOTSUPP;
-> +
-> +	indio_dev =3D devm_iio_device_alloc(dev, sizeof(*st));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	st =3D iio_priv(indio_dev);
-> +	st->client =3D client;
-> +
-> +	ret =3D devm_mutex_init(dev, &st->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_regulator_get_enable_optional(dev, "vdd");
-> +	if (ret < 0 && ret !=3D -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
-> +
-
-"Should pcf8591_probe() also request and enable the optional clocks
-property from Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml?
-On boards where EXT is tied high and OSC is driven by a
-software-controlled clock, the external oscillator clock is never enabled
-(and may be gated off by clk_disable_unused()), preventing A/D
-conversions and D/A auto-refresh from working.
-Calling devm_clk_get_optional_enabled(dev, NULL) before chip init would
-keep the clock enabled and honor -EPROBE_DEFER from the clock provider."
-
-Also since this is a combined ADC/DAC shouldn't it go in iio/addac? On
-top of that we still need a MAINTAINERS entry for this.
-
-Thanks,
-Max
-
-
-
-> +	ret =3D devm_regulator_get_enable_read_voltage(dev, "vref");
-> +	if (ret < 0 && ret !=3D -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
-> +
-> +	if (ret >=3D 0) {
-> +		st->vref_mv =3D ret / (MICRO / MILLI);
-> +		if (!st->vref_mv)
-> +			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
-> +		indio_dev->channels =3D pcf8591_channels_with_scale;
-> +		indio_dev->num_channels =3D ARRAY_SIZE(pcf8591_channels_with_scale);
-> +	} else {
-> +		indio_dev->channels =3D pcf8591_channels;
-> +		indio_dev->num_channels =3D ARRAY_SIZE(pcf8591_channels);
-> +	}
-> +
-> +	indio_dev->name =3D "pcf8591";
-> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
-> +	indio_dev->info =3D &pcf8591_info;
-> +
-> +	/*
-> +	 * Enable the analog output with an initial value of 0 and select
-> +	 * single-ended channel 0.
-> +	 */
-> +	st->control =3D PCF8591_CONTROL_AOEF | PCF8591_MUX(PCF8591_AIP_4_SINGLE=
-, 0);
-> +	st->aout =3D 0;
-> +
-> +	ret =3D i2c_smbus_write_byte_data(client, st->control, st->aout);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to initialize chip\n");
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-> +
-> +static const struct of_device_id pcf8591_of_match[] =3D {
-> +	{ .compatible =3D "nxp,pcf8591" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, pcf8591_of_match);
-> +
-> +static const struct i2c_device_id pcf8591_id[] =3D {
-> +	{ .name =3D "pcf8591" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, pcf8591_id);
-> +
-> +static struct i2c_driver pcf8591_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "pcf8591-adc",
-> +		.of_match_table =3D pcf8591_of_match,
-> +	},
-> +	.probe =3D pcf8591_probe,
-> +	.id_table =3D pcf8591_id,
-> +};
-> +module_i2c_driver(pcf8591_driver);
-> +
-> +MODULE_AUTHOR("Miao Tianzhong <3514767322@qq.com>");
-> +MODULE_DESCRIPTION("NXP PCF8591 8-bit ADC/DAC IIO driver");
-> +MODULE_LICENSE("GPL");
-
