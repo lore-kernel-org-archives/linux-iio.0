@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038471;
-	b=qiShATM/Ip7lm+8zCas1oh2g7nS2LJp5Tcv9rBlTs6Giz7OywNh0j2tPNHFW9YOZ/YML
-	 ECC7ECyWWp0+aX8lO1oVLykxrgu2BeCgRtj1jmBd4+44ZMxp+TfTECHZn8ipAOccXgBmv
-	 2mdF8CbE5IlgHugjQPfIuvyqAINLDKgpI6whrWunQWKpZcPnT9QyWOFpMlMOVVG84+JxJ
-	 X81g8sAIUmm97XMRSUJNnw4Jejcpc3sDhrG6Bi6jXFzpjbmXh0lczIcdH1BoXfOUtFn/H
-	 YxzX7luSwnU3plLmhB5vjBTuf19WwM1KMHHrNxjb+y+6CUww/Q3Fb4+oqmVlrKPIWkA==
+	t=1797038601;
+	b=p95QpieZeCFTuvBm0vyBaZgpddkmMPccpionv68imRxoZ3J3Zu4w53ahIqR/vYn6Iyy+
+	 tYTrYFArIU8ut+Fxn+vn/hLQqnstEj5w5XYv4tETQnluXgQ7Yig2o323zYJ+BYXSL6pVt
+	 QLReOp0zgsNSqKUxZauicARioyVbjD+fuzq23/abluO0aFueK2aHAFfpeqbl27UYRcLKB
+	 p0n3FiZD1ZQ3+WCs2UN+aluXdd1zf95h+zB0i8yd7Ksh63G0IYTvFwuDnt3njmbuxAkUN
+	 7q8Qg8F6SZvbgvGGko6edbZkS/JeomXcRns9b+8OcghSy0n3JIZ35FojG8IZG39KkaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038601;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/jP6v3oj7+bAdDySp+QWc4VSDCXN2MYG72IWLDMfKdQ=;
-	b=2tBqZzzyztvOEkKwGkpMVvIegO9zEw/hRX/2ouA/Fr7CL0tAlAg+hB+X7AQ7Cnl68xL5
-	 9bRecnd/V3ez7dDaPA8SxrguSFJe/meeFCuCYuK62ErxdRUqufaC9p1dvC2+w6a/dg0wb
-	 UtzF3JRbr5lulccGpZfmPgGt8j2yXZmFv/zpBuMXpBgIOayRVkFiGAXI7xRJF4v85FELu
-	 e2qTMaHJonM27JoFinNYXT9E4mhgEjxfYTuCiVuVNhLKzgEI0mf1nV5ieG/T3Lm66IcXn
-	 bwRkfBC16KNd13IKIBHKg7glnVCd5S81HdFh6zZhvwmZqiQZnUkFwPSu2TnzW7AofuA==
+	bh=rPAIh0RnNubiLXNQU4wWEWTJZoWJJTflFaMJw7a4iVU=;
+	b=DoHL7l+t7cv5RcFYW7KJgphmOqYCydVxRh2Qrb92MwUC4b+u06eeflyrZv6dNZPy/BuM
+	 ZQiOkiPrRyAZMySIEuRsAPLeCE3B0zRUxY9FzK5OBMNLOmBHRRKzrjiZUQME+UtQ2ug9i
+	 Ca/80r9m/Xi7sgC4Oz4FGtA86M21vw7kCkAJC2GIGzuQou8oUYDXy075v+iuEZG9TooHu
+	 HLJATLY8AIrTKejajrAzPoFiqID4I5+nni3Lbymp4Qbi1nUmW+b/ou2nI2o5KFpBFhziz
+	 nebljQKs2bMb/GnNIN6CU8aCvuLK210gnkh1kxIWdIvgph/++IFZ+pEr3wrxftikjIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGPTtGEi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYwuG+3f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D98606A31A;
-	Sat, 12 Dec 2026 01:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38955606A31A;
+	Sat, 12 Dec 2026 01:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGPTtGEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275591F00936;
-	Sat, 12 Dec 2026 01:21:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYwuG+3f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FE3B1F01562;
+	Sat, 12 Dec 2026 01:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797038471;
-	bh=/jP6v3oj7+bAdDySp+QWc4VSDCXN2MYG72IWLDMfKdQ=;
+	s=k20260515; t=1797038600;
+	bh=rPAIh0RnNubiLXNQU4wWEWTJZoWJJTflFaMJw7a4iVU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=WGPTtGEihs8sYN9AyYub2JfNKSp/qjzojISiwNQKFNDW5nlazUx5eEBzCcQ8deAGG
-	 yRMFCJitpiH9Mq2xQajssdIFTdBpW0h7nlv7BojLOfUgqa4GMd7f8RB8+2aIVpDD0L
-	 51gUNx4J5ly+M9eKvtbKO/rtLli62VOyFsTgyw7YTxtkVqXXrVEZQKUjessf+/c+Qg
-	 ZD7tO3Sn2VSgXyQkUc/4FAlA7t7bIlX+YLTiR2STiskOprnfP987Oi13PpI05vxtR5
-	 Rzr0LKRwXKB3wNs6yOQqWwaIEe8jSSzSrIUJcQRUWMVYv05n63RNHltGBKfF42sbDs
-	 uOObwdaaTiGrw==
-Date: Sat, 12 Dec 2026 01:21:03 +0000
+	b=CYwuG+3fGLeZYxB9PR0hI72uvG5JE3ltbrVoVtmeN9N9YxhXI/5kNkhy8uonunZcZ
+	 r5+bCHzwjlPyEixq6G2UOjJ5bF6fBn4jbdHmmLiTjiw1ZqB2zx1q0YWFCOEZg10BhW
+	 k+hu5wzNqKfaXAxn9kKlUC4pkHWmBHxmha4Mfs7UURRqJNZj0glA3fI4Kaj52RIhmH
+	 ET1bbL4LfXNJ9KPWHXzLsGg524zn1sUduy6nfqOhNy9bnvrkB2aEiQLRLifoXj4pMa
+	 jzoSYOSnjLgF8LsJGQs1VmqzizA6fcQWAOI82iIHo1cSGkFO1VPdjV7GGnXaJmAyX7
+	 mF7MBrGyQBZuA==
+Date: Sat, 12 Dec 2026 01:23:15 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
  =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Pan Chuang <panchuang@vivo.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] iio: light: opt4060: init completion before IRQ request
-Message-ID: <20261212012103.547354cf@jic23-hlaptop>
-In-Reply-To: <20261211192729.2254076-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192729.2254076-1-yuanfuxie@stu.pku.edu.cn>
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: light: vl6180: init completion before requesting
+ IRQ
+Message-ID: <20261212012315.45cb0715@jic23-hlaptop>
+In-Reply-To: <20261211192534.2248271-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211192534.2248271-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,95 +64,98 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 03:27:28 +0800
+On Sat, 12 Dec 2026 03:25:33 +0800
 Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-> opt4060_setup_trigger() registers the threaded interrupt handler with
-> devm_request_threaded_irq() at drivers/iio/light/opt4060.c:1204 and only
-> then calls init_completion(&chip->completion) at :1210.  The handler can
-> run before devm_request_threaded_irq() returns: __setup_irq() links it
-> into desc->action (kernel/irq/manage.c:1796, v7.3 :1789) and starts the
-> line (:1773, v7.3 :1766) while the request call is still in progress.
-Too much.  All we care about here is that the handler might be called.
+> vl6180_probe() calls devm_request_threaded_irq() at
+> drivers/iio/light/vl6180.c:719 and only initializes data->completion at
+> :726.  The handler is live already when that call returns: the driver
+> passes IRQF_ONESHOT without IRQF_NO_AUTOEN, so __setup_irq() runs
+> irq_startup() and the interrupt is enabled before
+> devm_request_threaded_irq() returns.
 > 
-> opt4060_irq_thread() reads the interrupt status register and, when the
-> CONV_READY bit is set, calls complete(&chip->completion) at :1154
-> unconditionally.  chip lives in the iio_dev allocated by
-> devm_iio_device_alloc(), i.e. zeroed memory, so the completion is still
-> all zeroes at that point: wait.task_list is {NULL, NULL} and the wait
-> lock has never been initialized.  complete() locks x->wait.lock and
-> swake_up_locked() (kernel/sched/swait.c:26-30) sees list_empty() false on
-> {NULL, NULL}, so list_first_entry() produces an entry at NULL minus the
-> task_list offset and the following read of curr->task loads
-> 0xfffffffffffffff8.
-Too much on the failure case.  Just say uninitialized completion is used.
-
+> vl6180_threaded_irq() runs from the IRQ thread in that window.  It takes
+> the else branch of iio_buffer_enabled(indio_dev), which reads the zeroed
+> currentmode during probe, and calls complete(&data->completion).  The
+> completion comes from a zeroed allocation by devm_iio_device_alloc(), so
+> wait.task_list.next is NULL.  list_empty() compares that next pointer
+> with the head, sees the list as not empty, and list_first_entry() turns
+> the NULL into 0xfffffffffffffff8, which swake_up_locked() dereferences:
 > 
-> A CONV_READY interrupt delivered in that window reaches the completion
-> before it is initialized; the fault happens in the IRQ thread, which then
-> exits.
+>  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>  Read of size 8 at addr fffffffffffffff8 by task irq/26-vl6180/83
+>  Call Trace:
+>   <TASK>
+>   complete+0x5f/0xe0
+>   vl6180_threaded_irq+0x5d/0x70 [vl6180_bundle]
+>   irq_thread_fn+0x45/0xb0
+>   irq_thread+0x28f/0x4b0
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
 > 
-> Move init_completion() before devm_request_threaded_irq() so the handler
-> always finds the completion initialized.  The failure path is
-> unchanged: init_completion() cannot fail, and a failed request still
-> just returns.
+> A kernel without KASAN faults on the same address, so the IRQ thread is
+> lost either way.  On a lockdep kernel the zeroed wait.lock is also
+> reported as a non-static key just before that.
+> 
+> Move init_completion() into the client->irq block ahead of
+> devm_request_threaded_irq(), so the handler always finds an initialized
+> completion.  init_completion() cannot fail and allocates nothing, so no
+> probe failure path changes; a complete() that arrives before the first
+> measurement only sets done, which vl6180_measure() clears with
+> reinit_completion().
+> 
+> Fixes: 3a545861716b ("iio: light: vl6180: Added Interrupt support for single shot access")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-So the question that all leads me to is: Is this a real path that a correctly
-functioning device can hit?  The key steps are:
-1. Interrupt occurs.  Is there a source other than spurious ones?
-2. That CONV_READY bit being set.  How does that happen on a functioning
-   device?  Looks like before we enable the interrupt there is a write to 0xA
-   and I think that bit is cleared if that happens.
+Similar comments to the opt4060 patch on commit message.
 
-There may well be a path to get there via stale values from a previous driver
-in firmware or similar. That path is what matters for whether this is a fix
-or just good driver hygiene (which needs a different description!)
+This one looks to be easier to hit on a spurious interrupt.
+Good to know if there is any other path that gets us there and have
+that in the commit message.
+
+Thanks,
 
 Jonathan
 
 
-> 
-> Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/iio/light/opt4060.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> opt4060 module built from the unmodified v7.3 source and probed through a
-> virtual I2C adapter whose client IRQ is an irq_sim line.  A kretprobe held
-> probe 3 s at the return of devm_request_threaded_irq() while a kernel
-> thread raised CONV_READY every 10 ms: the unmodified module reported "BUG:
-> KASAN: out-of-bounds in complete+0x5f/0xe0", Read of size 8 at
-> fffffffffffffff8, with opt4060_irq_thread+0x1ea/0x2e0 [opt4060] in the
-> stack, in four consecutive runs with the final stimulus script.  With this
-> patch applied the same test produced no report in 2/2 runs and the
-> interrupt counter kept rising across the window.  checkpatch --strict is
-> clean.  The two mutexes initialized at :1212 and :1216 are not reached from
-> the handler on this path, so they are left where they are.
+> Tested on 7.4.0-rc6 (292ac9b693fa) in QEMU, with the driver built from
+> unmodified source as an out-of-tree module named vl6180_bundle (KASAN,
+> lockdep, DEBUG_SPINLOCK), and the window after devm_request_threaded_irq()
+> widened to 1500 ms by a kretprobe.  Before: 3/3 runs produced the report
+> above, with the same signature in all three.  After: 2/2 runs fired the
+> handler 14 and 15 times inside the same window, produced no report, and the
+> guest shut down normally.  checkpatch --strict is clean.
 > 
 > A reproducer is available privately on request.
 > 
-> diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
-> index 8253a6a8bee4..09cc95c0349c 100644
-> --- a/drivers/iio/light/opt4060.c
-> +++ b/drivers/iio/light/opt4060.c
-> @@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger()
->  	if (!name)
->  		return -ENOMEM;
+>  drivers/iio/light/vl6180.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
+> index aef8a5333442..219345866a9a 100644
+> --- a/drivers/iio/light/vl6180.c
+> +++ b/drivers/iio/light/vl6180.c
+> @@ -716,6 +716,8 @@ static int vl6180_probe(struct i2c_client *client)
+>  		return ret;
 >  
-> +	init_completion(&chip->completion);
+>  	if (client->irq) {
+> +		init_completion(&data->completion);
 > +
->  	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
->  					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
->  					name, idev);
->  	if (ret)
->  		return ret;
+>  		ret = devm_request_threaded_irq(&client->dev, client->irq,
+>  						NULL, vl6180_threaded_irq,
+>  						IRQF_ONESHOT,
+> @@ -723,8 +725,6 @@ static int vl6180_probe(struct i2c_client *client)
+>  		if (ret)
+>  			return ret;
 >  
-> -	init_completion(&chip->completion);
+> -		init_completion(&data->completion);
 > -
->  	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
->  	if (ret)
->  		return ret;
+>  		data->trig = devm_iio_trigger_alloc(&client->dev, "%s-dev%d",
+>  						indio_dev->name, iio_device_id(indio_dev));
+>  		if (!data->trig)
 
