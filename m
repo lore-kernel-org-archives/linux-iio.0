@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039205;
-	b=f4czmNKe4P2d+iF2qmlxhlVscHnLMkgPtjmITbDEGoqpejHkb7/ImT4C6HmQxdXKcUAz
-	 FBALddLSc1bCr7IRXCv60vwD51XDYi4OGb/XeE/+L59TBZyO9DJjPbVyukayFxNOT7O6N
-	 PFgb74GQ3jzGpFE0tYqx0nvjt2S+ZKNDYoKFp/jRB1+9HnHd9c19jIYjBF4H/LvntKUHe
-	 B5YFsIQWAEEBTOLE2i1m0dL4gi7ZojYG8XZRk6J3hn+3P4864ZLnFU1l1uBK1KAwLSTcU
-	 nwbvqlJFf6VsJv6sHDzUElZqFkIHGGVvTb4WJIYIAElV/c8JMFFVWrZA9CJc33XlCeg==
+	t=1797039350;
+	b=nReUs2cPxPLMo/Q/+5DhCX3+nVImZbe+1gPE6TOR2AbGlz19luU23FpujyxbpDCR0UlY
+	 oXd2GRTWjiqDLygFFwkPfeqjUwSROBNADY4G4zhFnQlQTjtb7L9ZgZ+vKcYlyXB6oSkBv
+	 1LGRI+1/Y1ksbg19r1dxdBOKhInAHXG/NCPWCGfjUBwM+QivfDpR/sZKEh7jF5MJZGz4H
+	 R8j22zpnzhrbqZcyG6vEp8NGrurbMRHsW1dci05CgYfiZJZsCiVko/eeVAOcrFq/8LFu8
+	 5NiDa0Rsn2YTtKmEIqgPw7TtaHSh56yYIpc56uyT/BrXxbrYEFHF3boVon4VZeGUwKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039350;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QoCyn9SmxyJZVimfuRJU17lHE1X5fJdBDqBjj+xKvMM=;
-	b=si1DuDIasOloWGFWkQsfpy6HP4oYb2RgRcjoAdA4tY9tdum+EEwK+mmx+tA9+cjjEPsd
-	 u1crsf5tE9neTM0HEqOCpDsfcqs6pb5fwJFxO0VCBfgutQYR87y3yBs/AI9kPGshlbcL4
-	 4mq8CwJ6IMQPp1zp74Ux/32uD4z12E53AIyjrTM2SIPTXqOxkSU5syYCH3Jzf6i+XOco5
-	 bJ/yV/OLm82JVrp2BEawdxYV4qNtF94P/RVAcSiAIYaNXHTJnfIXR2O5W2dOBYk3pInnF
-	 7wNvVZ+EtzPSZS0KL9RRsSXZq01PWYnVV1qjumTX7gTLU/7JXiSOvlrGpc6edxFtKFw==
+	bh=Ttp+giSpg26mcuK0UkUSQ/d8gI+dPSc6fIiFM2HG8ws=;
+	b=2vdLGkcRIz+Phur1qAAgbLrITNou3dkOyCaV27W5TlMwExtfLVnCo6zqTmzvy3+Lzzrz
+	 S8e6s35lQOqdUWz6lA5+OUR1hyTeKiCFX9zGtOm8rLkSTim86dXgvmWVvEt7y+jHzgxPL
+	 Wzo6agSCa9VD38dH/gEt6O8X3fQ6zy65XSH8WgWqg0lC2RwcOpwVAAM1KXIdQbZcEUfbz
+	 fC6TJohQibgwcMnDp7yyG9MldMtsx2iuNmH4qHk/NKQ9eJ99Yb+tt2xXwub9lmi5jHYlu
+	 nbMDTpUWiZaPlSeK56idLYmhwgWFxHXbwT4SzylVUkI4bp1jtDqtM16qp6Mnv3bT09w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvJrPJlh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5EYrqI2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D86606A325;
-	Sat, 12 Dec 2026 01:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC72606A31D;
+	Sat, 12 Dec 2026 01:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvJrPJlh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D481F01562;
-	Sat, 12 Dec 2026 01:33:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5EYrqI2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6192C1F01562;
+	Sat, 12 Dec 2026 01:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039204;
-	bh=QoCyn9SmxyJZVimfuRJU17lHE1X5fJdBDqBjj+xKvMM=;
+	s=k20260515; t=1797039349;
+	bh=Ttp+giSpg26mcuK0UkUSQ/d8gI+dPSc6fIiFM2HG8ws=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gvJrPJlhCrBwsee+5AMN5+AKLYofuSAiBc5j2OM95gNdPyBl/qTT6d8YROyE2M3dH
-	 galMHLPCwGnpiDTtzSIPJL+3d71WymY6JME5+aRS2pBTaK/agWZxmaRf4HoL11WmDX
-	 O2filGlfPDo0F6tksXmqzQn5XVSXFB7sWtR0dP6LOOgG1A2G7kUTjs3UG7bJP7kdGL
-	 E9rmG07GVIWyAUFo61qTSvVhp22Ev5LSiwoz38dlUBc4NeptYEFmnxyF+FVxuRzfSV
-	 V7AtFW2oqfZGlOqC79hH9toxZ2tANru+kkgleS6dcOK3xqcgwLS99lqljTZt4Ohssu
-	 cy4nwBj12O4dw==
-Date: Sat, 12 Dec 2026 01:33:18 +0000
+	b=O5EYrqI2SiP9/P8EbC+sPFYIPBwCfFv+8SwgQBVZF2q2yBPGSMY1G8NZkn5dIXqap
+	 KuE8dkgw/mEvHwrHuaaoaPL3NO+I7J1cWdsQ2IOQb9hJYLoq7z7HoE2nFwCNjK4ybi
+	 8r/ub53CyKBC3fwkCJfAbhA/0t5WbxiZem4K/mKo2KC7h4GX6DK3QJuTg0GgMmmigN
+	 dih1at4BDHsOZusYywvrGI51j1c3OaoMbyCQDP0WFJuBxqPisuft0z2JBl/ym10fpq
+	 YNbDj2BMikx7vFDuE+PWjq6OWFFs3x/+YTBwJ6dVHSglDU6hxxhrTVDXMdPgYqzzjk
+	 0X097WBAT95XA==
+Date: Sat, 12 Dec 2026 01:35:45 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, linux-iio@vger.kernel.org, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: humidity: hts221: set up the trigger before
- requesting the IRQ
-Message-ID: <20261212013318.6e9a0b6f@jic23-hlaptop>
-In-Reply-To: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: andy@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, Shan Rizvi
+ <shan@rizvi.nu>
+Subject: Re: [PATCH] iio: hid-sensors: Limit the poll interval when powering
+ on
+Message-ID: <20261212013545.57b5a28c@jic23-hlaptop>
+In-Reply-To: <20261211185810.1284103-1-srinivas.pandruvada@linux.intel.com>
+References: <20261211185810.1284103-1-srinivas.pandruvada@linux.intel.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,114 +64,93 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 03:23:23 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+On Fri, 11 Dec 2026 10:58:10 -0800
+Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com> wrote:
 
-> hts221_allocate_trigger() requests the threaded interrupt before it
-> allocates and registers the IIO trigger that the handler polls:
-> devm_request_threaded_irq() is called first and hw->trig is assigned by
-> devm_iio_trigger_alloc() only after that.  The interrupt is live as soon
-> as request_threaded_irq() returns, because __setup_irq() calls
-> irq_startup() for every action that does not pass IRQF_NO_AUTOEN, and
-> this driver passes irq_type | IRQF_ONESHOT.
+> When a sensor is powered on, _hid_sensor_power_state() waits for twice
+> the poll interval read from the sensor, so that the first sample is
+> available. On some platforms the poll interval is not initialized and
+> has a very large value. This results in a very long sleep in
+> msleep_interruptible(), and the user space process reading the sensor
+> appears to hang.
 > 
-> hts221_trigger_handler_thread() returns early only when the H_DA bit is
-> clear in the status register; otherwise it calls
-> iio_trigger_poll_nested(hw->trig).  hw comes from devm_iio_device_alloc()
-> and is zeroed, so a data-ready interrupt that arrives in the window before
-> the trigger is allocated runs the handler with hw->trig == NULL, and the
-> atomic_read() of trig->use_count in iio_trigger_poll_nested() dereferences
-> NULL + offsetof(struct iio_trigger, use_count).
+> Raw sample reads time out after 5 seconds in
+> sensor_hub_input_attr_get_raw_value(), so there is no point in waiting
+> longer than that. When the poll interval is more than 2 seconds, set
+> the poll interval to 2 seconds, which limits the wait to 4 seconds.
 > 
-> Allocate and register the trigger before requesting the interrupt, so the
-> handler always finds it.  iio_trigger_get() now runs only after both the
-> registration and the interrupt request have succeeded, so the reference is
-> never taken for a trigger that failed to register.  The failure paths keep
-
-The way that is handled is changing so that particular issue will go
-away in a cleaner fashion.  I really didn't like the complex ordering
-constraints to avoid leaking that reference, so fixed it properly.
-This driver wasn't fixed in initial set because we can do better.
-In practice it has an immutable trigger (always the same one)
-so the following makes that change.
-
-https://lore.kernel.org/all/20261130-messing-immutable3323-v1-9-f44aa3082603@oss.qualcomm.com/
-
-
-> working: both objects are devm-managed and released by devres if a later
-> step fails, and the interrupt is only requested once the trigger exists.
-
-Similar to other patches, cut this down but also talk about whether this
-path can be reached with a correctly functioning device.
-
+> Also when reading the poll interval fails, hid_sensor_read_poll_value()
+> returns -EINVAL, which is passed to msleep_interruptible() as a huge
+> unsigned value. Don't wait in this case.
 > 
-> Fixes: e4a70e3e7d84 ("iio: humidity: add support to hts221 rh/temp combo device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 2b89635e9a9e ("iio: hid_sensor_hub: Common PM functions")
+> Reported-by: Shan Rizvi <shan@rizvi.nu>
+> Closes: https://lore.kernel.org/all/179591783777.39.15448655394533903125@rizvi.nu/
+> Tested-by: Shan Rizvi <shan@rizvi.nu>
+> Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Applied to the fixes-togreg branch of iio.git.
+
+Note that I don't plan to do another pull request until rc1 is available and I can
+rebase on that
+
+Thanks,
+
+Jonathan
+
+
+
 > ---
->  drivers/iio/humidity/hts221_buffer.c | 18 ++++++++++--------
->  1 file changed, 10 insertions(+), 8 deletions(-)
+>  .../common/hid-sensors/hid-sensor-trigger.c   | 32 ++++++++++++++++++-
+>  1 file changed, 31 insertions(+), 1 deletion(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) built with
-> CONFIG_KASAN and CONFIG_PROVE_LOCKING, with the hts221, hts221_i2c and
-> regmap-i2c modules built from the unmodified v7.3 sources.  A stub I2C
-> adapter and an irq_sim interrupt drive the unmodified driver: the stub
-> answers the chip ID, calibration and configuration reads and raises the
-> data-ready interrupt, while a kretprobe holds request_threaded_irq() for
-> 1500 ms after it returns so the interrupt is delivered inside the window.
-> Without this patch KASAN reported four times out of four runs:
-> 
->  BUG: KASAN: null-ptr-deref in iio_trigger_poll_nested+0x29/0x1d0
->  Read of size 4 at addr 00000000000004f8 by task irq/26-hts221/83
->   iio_trigger_poll_nested+0x29/0x1d0
->   hts221_trigger_handler_thread+0xe8/0x110 [hts221]
-> 
-> 0x4f8 is offsetof(struct iio_trigger, use_count).  With this patch
-> applied the same test produced no report in one run, with the interrupt
-> delivered inside the same window.  The file compiles without warnings
-> with W=1 and with the default flags, and checkpatch --strict reports
-> nothing.  The patch was applied to master b3b75d4f18c4 with git am; the
-> file is identical on master and in v7.3, and it was not run on master.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/iio/humidity/hts221_buffer.c b/drivers/iio/humidity/hts221_buffer.c
-> index df12c7a25b2e..cfc26d145912 100644
-> --- a/drivers/iio/humidity/hts221_buffer.c
-> +++ b/drivers/iio/humidity/hts221_buffer.c
-> @@ -118,13 +118,6 @@ int hts221_allocate_trigger(struct iio_dev *iio_dev)
->  	if (err < 0)
->  		return err;
+> diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
+> index 60808e2430ca..33d38ea7b308 100644
+> --- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
+> +++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
+> @@ -82,6 +82,36 @@ static const struct iio_dev_attr *hid_sensor_fifo_attributes[] = {
+>  	NULL,
+>  };
 >  
-> -	err = devm_request_threaded_irq(hw->dev, hw->irq, NULL,
-> -					hts221_trigger_handler_thread,
-> -					irq_type | IRQF_ONESHOT,
-> -					hw->name, hw);
-> -	if (err)
-> -		return err;
-> -
->  	hw->trig = devm_iio_trigger_alloc(hw->dev, "%s-trigger",
->  					  iio_dev->name);
->  	if (!hw->trig)
-> @@ -134,10 +127,19 @@ int hts221_allocate_trigger(struct iio_dev *iio_dev)
->  	hw->trig->ops = &hts221_trigger_ops;
->  
->  	err = devm_iio_trigger_register(hw->dev, hw->trig);
-> +	if (err)
-> +		return err;
+> +/*
+> + * Raw sample reads time out after 5 seconds, and the power on path waits for
+> + * twice the poll interval. Limit the poll interval, so that the wait is within
+> + * the timeout.
+> + */
+> +#define HID_SENSOR_MAX_POLL_INTERVAL_MS	2000
 > +
-> +	err = devm_request_threaded_irq(hw->dev, hw->irq, NULL,
-> +					hts221_trigger_handler_thread,
-> +					irq_type | IRQF_ONESHOT,
-> +					hw->name, hw);
-> +	if (err)
-> +		return err;
+> +static s32 hid_sensor_limit_poll_value(struct hid_sensor_common *st)
+> +{
+> +	s32 poll_value, value;
+> +
+> +	poll_value = hid_sensor_read_poll_value(st);
+> +	if (poll_value < 0)
+> +		return 0;
+> +
+> +	if (poll_value <= HID_SENSOR_MAX_POLL_INTERVAL_MS)
+> +		return poll_value;
+> +
+> +	if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
+> +		value = HID_SENSOR_MAX_POLL_INTERVAL_MS / MSEC_PER_SEC;
+> +	else
+> +		value = HID_SENSOR_MAX_POLL_INTERVAL_MS;
+> +
+> +	if (!sensor_hub_set_feature(st->hsdev, st->poll.report_id,
+> +				    st->poll.index, sizeof(value), &value))
+> +		st->poll_interval = value;
+> +
+> +	return HID_SENSOR_MAX_POLL_INTERVAL_MS;
+> +}
+> +
+>  static int _hid_sensor_power_state(struct hid_sensor_common *st, bool state)
+>  {
+>  	int state_val;
+> @@ -103,7 +133,7 @@ static int _hid_sensor_power_state(struct hid_sensor_common *st, bool state)
+>  			st->report_state.index,
+>  			HID_USAGE_SENSOR_PROP_REPORTING_STATE_ALL_EVENTS_ENUM);
 >  
->  	iio_dev->trig = iio_trigger_get(hw->trig);
+> -		poll_value = hid_sensor_read_poll_value(st);
+> +		poll_value = hid_sensor_limit_poll_value(st);
+>  	} else {
+>  		int val;
 >  
-> -	return err;
-> +	return 0;
->  }
->  
->  static int hts221_buffer_preenable(struct iio_dev *iio_dev)
 
