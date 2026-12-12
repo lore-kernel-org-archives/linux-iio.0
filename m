@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093105;
-	b=hff2QEn1xaXe/kNJrQRSFLrmrYs15EVA24X/TwhqKkDePcoWTZb/m+tM89k8YApPHopz
-	 ve+JBHJoCMsoTx67mtVzpnVEDgOndz2Ad7tFZTELgk7ENOSLbExRPB72OTa++0WwbOGc/
-	 RF5Z+aS6fU1lxws2VltTfN/blpyXIIxoxePFvrWEwATFHfIlXfL6OuNF/Iv0ZZN3FTend
-	 64ED3iar2ouQTXtvybrPpZotj8F2Af+jUQO4ONajVJTQh9bkpxDzpBm8mive6ef7yw4Gw
-	 MCIzn7lpP+oIuK/nHJetQ8/zWzSGIZB8PYYe56TTNeYGkef2KP8qaUG4wSW1k9cGqDQ==
+	t=1797093161;
+	b=L9z+6mRvyI2rd9MdI2cyRlB0x5fPsFahOz1PXiAHgEkD8aCS9tmIO41zif3YpvK/xhdL
+	 FqTICJwxvFNkvwXK5B7e5y+zpL2o46LZs/AVWFwzuh9ePyt4xh+yPtF1M2JRSYDDqQNYQ
+	 OGkAlaLykOhpvm77rXJI/xlWFd9aAt88FjosEIKbciEX+wyG4xhljE8BJl3Zmb6+GSc3A
+	 ETk7FRd+iuKhewcmLw4pMoJF3NLu2A418QWg0T/CMevhcGhluQzEUQFO+BP5WDm4x/MN2
+	 5Vq+rMetzwr8n8IAsfVUdV9iZrIw9PZq2NfcEssD55yUzH6wvonKcfOY+UlPDSwH7mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Y76qNS5cViBVcTCFRINte3jlSvGO43M6mvwitJkhG0=;
-	b=V+pP6+thDbR1YqZTEo7YxRofh+1Q+fD8tZeyqNqkHlBX0vR0G0fM1bBjKpmzinAnHFBW
-	 GVf8n8sfVVwNq8KZ6152l9bkzLkXK6J+V5cZ2VIC2PcCMKYoUeQXoS/XDl923q0/+Fg/y
-	 U4sbmAfFhiPohBkc+4GjqVcSC8XqzW+QLdAYItDcLAHSHCqOGKjjolebXaZ665TYibPOz
-	 1NsE74RQpv30UMP3V1PwwN2+zONxtv4RqYD09mrpmIznXEKZq1c71pft1QwdujRpX5+xW
-	 cFWt3mqUMNETwtAFbtw1Hr8GLZg0R77F9zJORPNZKLNwOp52/pCL+Nb+MS0giinD/YA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eckNpMbcLZMIfopwX6aCDsGLttJzhwFgv7AbPa+9D+0=;
+	b=sYyTe2llklU0t23IfCuDYGIzThzcAiVMRTPwMNDt2HllPYh0W+2TJxUk4DY47ggohiJy
+	 LBp4AYQdvOFBDV6PQJx3KMKLhzL7J1zpJX+5jrZn63sH8YAKJJBulMcy/TudkI126o624
+	 oeXPUC3DJHzxQEl3GUuyPTpWDHxIpJJiUbSnFpVqtTeeGGpKV3LuHSSa6jORtM17N5Qdj
+	 EnubLSnXC3pNeeNl3yQazM/sxL+QcqB6YqpUqHp7dmi2I6fu4Eo21u3ymbgQKGTx8kj8p
+	 gopH9D9LoI9xG1i08fuvAvMQzDLL2eyXWTRNx0nyHTnGP8m1FnCim5ZN46RN0/K2Ifg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8FHeKgz;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ExsW7Z;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79F3606A31A
-	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 16:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79F3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA81606A31A
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 16:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA81606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8FHeKgz
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3873d290514so120933eec.1
-        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 08:31:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ExsW7Z
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-389f893ae43so65147eec.3
+        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 08:32:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797093104; x=1797697904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9Y76qNS5cViBVcTCFRINte3jlSvGO43M6mvwitJkhG0=;
-        b=K8FHeKgzzX+a4gU2sGUgav6qMJVPu9PHo739Q9amJ4aC3mD2buUKCHywtW1dspa1aI
-         S6LBo6COvcm1UKjt8dLbSTKGeMrzBQP88e+nS9pkzbmE5M+z0Nm+JbG4ue2V6CCVPiiv
-         +veu1624hZjZiFfIs8y9e71MKk8muozf8qGSushvFfbacSb8gBZrZcQc35WDLTuEM0qj
-         FTJ2Yaqxjdt44sTBxiAtQV/6mHXDayaSuQwcTgCbAj+sj8E19gnQ82BnPsi74Er8qrAD
-         I58i1dFwr+NElNebhxvd2FhJFNCJtZHvDHqBUZckW229FW3Zp/FHbG3WJuaTMOSYQnNa
-         meLA==
+        d=gmail.com; s=20260707; t=1797093160; x=1797697960; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eckNpMbcLZMIfopwX6aCDsGLttJzhwFgv7AbPa+9D+0=;
+        b=l5ExsW7ZbHhjdqfjQBSnZ/m42g/76pM4mMTORmOcM2fFeClquo0fGzIyxmNdUGJJ2C
+         IqFn46f27Gurm1YdAYAB7d897JSln6Uu1OSeg59Jpq3S+NduFn3lKdgp7W72gg85zf9a
+         z7BNdPt/sePCQkMHFsac4xd9URpTmgDgYp90XWMgDUL1an8cFH0Tfec2NNrDOGMNezfW
+         K30AICmufdbKv4tTgUC95sDOH+uGYLvPvSCbzwi03g7OXdFAxpJUc3U5OOh4VugYGuuW
+         3C7SU28siXNvXFig2dWo8FgVSIXDp03Ta7NhA0se6gcJN4eopJTRcxPjDu10l2mADhVv
+         NK4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093104; x=1797697904;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Y76qNS5cViBVcTCFRINte3jlSvGO43M6mvwitJkhG0=;
-        b=nUpCyJIjUiTz9F+VPXVzYR6ozTpSB//vKVDkWkI5mxO7ahsEILiOVFLzM5VZR0im7E
-         2v12GxkrFQ6/b0S804IyN1BflQLQixAUMvpRla0JRHObfKAys7/JUWmv3bKM+JmDk1Ct
-         GoysC5oKUBCylLH2DSZUW1xyEsi+z/US1r8IBdoaLJFA18HIXk99nbmQ+9Z2B1pMAZYQ
-         v2q8BkIkthCKfbrzEx/zKoPShrbZ7Bf2YAZHzc6c/sgVD/qO1t1JIJPmIOy/YGU9KTm0
-         nE//16mDkzCz6ka+6UKnqrOYd8w8W7TAicuffNkpvsRKTtTQPO8PErJJOao91Ga5X+Ld
-         LINg==
-X-Forwarded-Encrypted: i=1; AL+hErFsERZ7/1nKD1jlzlIWkonI283G73Eeq4pipqFny4NwuzHOs0S7Cb3ESWYh3jJJJxDQ79ts1D1+9qU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWvA5l+Dih6opCBq+YzxdhKAS/xuD3RpJ3WA1V6IYh6wPieYB2
-	yiDNOqTQcSyYuC1xuBx+fv5zg/msy09IJ4JuDo4xVIEWY4t0oED5wfXF
-X-Gm-Gg: AZFdTZehbgagdG3HSG/MvnijatM+SP/k8POLSgpQnQIJDY0Yh3drXg9ZgCBn408XdTJ
-	BXHs6UfAy3isGZwA33FNAqCum8H5kWipWPuhaUuGX0J7RWruwEEYeO7uOc/wYO/ZEahpqkJji/6
-	Z93LLACeXW1JcmTN4yK//0AhTGX/DXEgA9wD4bPApUu3iwKVGLKH9xEQHU1eS9rJdYsdTbxqf6B
-	YN0N5g5mVBzZTSftExCfwM0Mx681TA2EuEJJmGa1V/+gedPVUtH5u+9QQxOgmLAGuyC6p96dfgU
-	FtYi7pV0cnx3F0coanDAmOoVPM9UYa4v2ncev6gXZFvlgh7RjaJpoArYrEpzp9ucK/txO/Vxjwx
-	fnpY34INGHHy+O8k/TjnooGxS0vV3H3+FykRnBrNrP/tUcVXDNtptpQgLi8N0QFinoC45uP/oHS
-	5AUAT1b9o/afp58R5Ki7YfMSWqgALjsvRu/7LVNn8xUlxR9XPDf6W+Amp10LQ5puUW1fqWcKl51
-	vFsdM8r9clxaHosG4pGE6KAfBA5KE5QQc8pUIqrUDrmUoFHQF9CsTaQ+p7UZxNO4Stw44wxvlEA
-	ko0eq2f6hbAaOjFuvvj/PbXo93fLn9e6miyEPibW84eDiPAJXs3yGiq223t1iAdKd+jsTLGxja0
-	eUGGCgLRC9RLawTRA0Q64MzzDHTQ6SsOXpTOLA/YMXmYMxVlSfYilpSZyO7U0VQRUrKY2ynaHul
-	Y8YEbOudY=
-X-Received: by 2002:a05:693c:87d6:10b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389f480adc5mr3040705eec.2.1797093103762;
-        Sat, 12 Dec 2026 08:31:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797093160; x=1797697960;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eckNpMbcLZMIfopwX6aCDsGLttJzhwFgv7AbPa+9D+0=;
+        b=kVBSvqJpgrTmiUeEqRoEwAk0ucjDa8QuP3s54/ibjSTvYj83F+ibtndrz/IpainPiN
+         7pxf6BeUC2AhUuelcocwuRfFkNJ7Qwv3aUyfP8EFO8X5DBTwQd5rHZXNtXRDn/iueY77
+         LHDCmlvcdVVaqPlFtJ+w3JAc83o+Uramhxx8W26AggWbJFS7Gf9R/27gv7VdSXBVOOQJ
+         sJOPzi7dBcMB7gQxm/MEJpr3yyL/OOiGIIgjBgbXpDTXBfYSlXQku/CoIBO6S650Djzx
+         z0owtiRqbYofB8R2S3G0Aak205UtC3S6KSk74qW7J68G9nLCOmp28th+ro9YFyEk69cf
+         xL7Q==
+X-Forwarded-Encrypted: i=1; AL+hErG8EmoYf6uqs1ivZBZRH7R3rPqdfWIdkdG5GmYNeZqhX+P3P5etNtcR1Yeu7pCaNt5MBX5TPWHMUMo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8O/JwQ/xiTghqQD7t5B/YX+rSM0KxFAEtax1JgG+Qsv6NJYav6
+	0E/PHXlH6Vysk0FhO8UkesKGi27B+s41MK2BGwPe/yuQaA6+tmkdaYMI
+X-Gm-Gg: AZFdTZeloIAuI7EPcF7uhZvmz6vhJpHlaLt1PcRgpd7rneQEt8dIOa0xWNCqnCgQVM1
+	GuihUjX9WLiU7J0jDKOJnTsBeB8BLtqTfU+RZA7hj0oQr8kBY9j1POOTwA/jBqGSM9tHnY12TZm
+	VVqBmZ9gFvTHdtUrXgN+q7YWRgBfErFVal+TneaXq3MNVyf3il3aaZaLMb5snWW7D7+44vQ/AhC
+	qc/ouEAzETi+EvLrMfxFZjVzG9U5Q8wl8N8z8rrLKFN1rPMa6N3VqDuZfunfLkHhNogBZ2/lGKC
+	Esb+DTp99Av1a6BdnBShOA2WgRrmC+7d28LfxRuL5TH2ZDBWjG31ptTwpXgJUQq5/5xksCpB2eQ
+	/Vox2nq2jLoRXRs19qPPmB38PArz4gZrINHxRYONNTqN5ZPjgLmxpYaT1e7JbRbxwrd56hQHkOp
+	jpskkpseFK2qZfhT+z6vFl1fKq5w/34FI8O2sUBwYdYA5J5nGAEVDOb9M2vEhp++HlgJmdWknii
+	MJVTPPY1LxcsuGKBXNSpQrSLhT7FRRpgMVg5bZZWwoq2eBMBhT1GNaXiSxxi5TZOIxwhtPIuyFf
+	OuvodabzrNW+lGlhtaGCN3Fw90fBlGp4L6y2+rHQzAs7IFAvGMMpdO737L0XG5FAoIe//i79GDh
+	HHu23/fJm08YKXWyZD+AaZN2hgnDb/vXF921KNfd0e5cpePoNV6IvKNzI+PpojNnCv8s6URyKC5
+	cwM5f1VdY=
+X-Received: by 2002:a05:701a:cc0c:10b0:1b5:d170:5b5a with SMTP id a92af1059eb24-1b61aa14067mr5489603c88.2.1797093159345;
+        Sat, 12 Dec 2026 08:32:39 -0800 (PST)
 Received: from localhost.localdomain ([2409:40c4:28:50e6:2c29:34:4d10:561f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm8558267eec.5.2026.12.12.08.31.40
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm8271454c88.2.2026.12.12.08.32.35
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 08:31:43 -0800 (PST)
+        Sat, 12 Dec 2026 08:32:39 -0800 (PST)
 From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -88,12 +87,10 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Subject: [PATCH v2 2/2] iio: temperature: tmp007: fix out-of-bounds read of sampling_frequency
-Date: Sat, 12 Dec 2026 22:00:50 +0530
-Message-ID: <20261212163050.98529-3-ayushkumar2.0ds@gmail.com>
+Subject: [PATCH v2] iio: light: tsl2583: load the defaults before registering
+Date: Sat, 12 Dec 2026 22:01:44 +0530
+Message-ID: <20261212163144.98636-1-ayushkumar2.0ds@gmail.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
-References: <20261212163050.98529-1-ayushkumar2.0ds@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -105,33 +102,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tmp007_read_raw() takes the conversion-rate field (bits 11:9 of the
-configuration register, which probe reads from the chip) and uses it to
-index tmp007_avgs[], a table of five rows. The field is three bits wide,
-so a chip that holds 5, 6 or 7 there sends a read of sampling_frequency
-past the end of the table, and sysfs reports whatever follows it.
+tsl2583_probe() enables runtime PM and registers the IIO device before
+it loads the default settings. Registering the device resumes its
+parent, the I2C client, so the chip is first powered on with the
+zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
+of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
+Userspace can also read and write the settings in that window.
 
-Return -EINVAL for a rate the table does not describe.
+Load the defaults before enabling runtime PM and registering the
+device.
 
-Fixes: 948b707df8d2 ("iio:temperature: Add support for TI TMP007 sensor")
+Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
 Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 ---
- drivers/iio/temperature/tmp007.c | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/iio/temperature/tmp007.c b/drivers/iio/temperature/tmp007.c
-index 4e743424f..32a399875 100644
---- a/drivers/iio/temperature/tmp007.c
-+++ b/drivers/iio/temperature/tmp007.c
-@@ -133,6 +133,8 @@ static int tmp007_read_raw(struct iio_dev *indio_dev,
- 	case IIO_CHAN_INFO_SAMP_FREQ:
- 		conv_rate = (data->config & TMP007_CONFIG_CR_MASK)
- 				>> TMP007_CONFIG_CR_SHIFT;
-+		if (conv_rate >= ARRAY_SIZE(tmp007_avgs))
-+			return -EINVAL;
- 		*val = tmp007_avgs[conv_rate][0];
- 		*val2 = tmp007_avgs[conv_rate][1];
+Notes:
+    Found by comparing the driver's bus traffic at probe with the settings
+    it reports, in a test harness that runs the driver's own source against
+    simulated chips.
+    
+    Tested on Linux 6.8 with the driver bound to a simulated chip, with and
+    without the fix: the first power-on writes ATIME 0xff without it and
+    0xdb with it. Not tested on hardware.
+    
+    The patch, and the harness that found the bug, were written with the
+    help of an AI coding assistant (Claude).
+    
+    Changes in v2:
+    - Moved the notes on how the bug was found and tested below the ---
+      line (Andy, Jonathan).
+    
+    v1: https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/
+
+ drivers/iio/light/tsl2583.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
+index 2d041b753..564d75ff2 100644
+--- a/drivers/iio/light/tsl2583.c
++++ b/drivers/iio/light/tsl2583.c
+@@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->name = chip->client->name;
  
++	/* Load up the V2 defaults (these are hard coded defaults for now) */
++	tsl2583_defaults(chip);
++
+ 	pm_runtime_enable(&clientp->dev);
+ 	pm_runtime_set_autosuspend_delay(&clientp->dev,
+ 					 TSL2583_POWER_OFF_DELAY_MS);
+@@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
+ 		return ret;
+ 	}
+ 
+-	/* Load up the V2 defaults (these are hard coded defaults for now) */
+-	tsl2583_defaults(chip);
+-
+ 	dev_info(&clientp->dev, "Light sensor found.\n");
+ 
+ 	return 0;
 -- 
 2.55.0
 
