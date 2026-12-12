@@ -1,78 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797082015;
-	b=hT7ULuXa/VSHMyD87HnLy09AaUw6MryFnonLe5W5ypVyW0Ilb/hFY1vb/L9FsXpyJWu/
-	 LRwn5LtFXwwrL8zvaXpGKPOWy6BQz2SwaJffbdsWRa8sg4ao2PUxO35JjM5WAiC9UM2TH
-	 PXcQWL/PxgnGFL9r4SIGVHaRdsahjzZeXFg5eaegHD6QG6twWccBMoh1D1TmmAU28ZR2c
-	 8hr9/UFlEwdg0RledGt5qtcUoP8mjtkpqbyTnEknj8owo1VZ15VLOMSfZH3OWae81b7GE
-	 kOym7+XMafNKEdJxHRn/puR+v7kg2ID4uxtx2sldqmYfnW/7fUMFqIxWT8Vr7VjcmAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082015;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Tw6EbI51U3MVVK0xs4q+emwCYzwTdUElPExd4B/KArM=;
-	b=3xBEiSLH+yhjQlFE2D/HmGjzPmeZrqfTeirhVNwxH7jbGL5QHVg5lHyNIalVmE/JpABr
-	 0BCuWKAyT9OIBr7zg1qOg0KnXZ89htKg33OQ6WOCZ62TOY1KoPpixKJKQMEboKbSsNXI3
-	 FhDt/tYiyiW5qMV9+j2/b9redP1wr3+TcTJ/y6IN5yuvE/Js9fDyowFDNeKHn6Xneyxfq
-	 qxE1L486SvLA/OQUuWo0qyf+O4+Xrs/VrWdF7kw31TiZWArb0X4OSMwLOcqkVoDfnirXk
-	 TyqjmJ9j+VDvu/VrNkBvgod1d9rgVSK8pk2SQM8nSbqFlxN/XCCLefQ2ERzOSE6vEvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xifm5Fpv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECB9606A32C;
-	Sat, 12 Dec 2026 13:26:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xifm5Fpv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797082015;
-	b=2tRMsL33vnGSy48cxW+SBoTeYKzEfvxgHZrXDKjTYKn6gscrBwY5AVk9OfGPyFkw3ZU7
-	 Nj96UAYHSUfvsYYWXpKSfQ/AKzWWl3wLuAs6Kd9dx9fiWsE4JFBxdHujR4S0fubJuiNZ7
-	 Vm/DhrRsC8IcbFPUwF6DMYBhdKGbIcVAIb19qcjerk8KkcHe6v9KkqwgnermYOS9n228f
-	 ZxQC0IWba7LiVFbk6+J3n1MeftNQ5oKfc4HcUeTa5Io1SRU8p9OQMEMwd4dnaiMmIQcYZ
-	 fJnK7dFlO52E6vw8u7jN7+d1rs3SkMSwce1CuBHcbE3ROrxauWnIDyZNpzHS7ERNYDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797082015;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Tw6EbI51U3MVVK0xs4q+emwCYzwTdUElPExd4B/KArM=;
-	b=WefEWB5iQd0CdWrronf1+9fcZR2NMi9wIjsrscTihCfofUw1zH1qV/fm/KCiru3LpSnQ
-	 RnIZKHNS9NehLzZ9UozC6JDFS/Io0y1I52E4ABu/glIZpBX52AFxZIefbc1oQRBUJ4wee
-	 1eXf+yiRw81yclaC6Jprtf0hN4WA+GiFRSe+hNlrquzUTZHA+QHo+MBQxtxzbHLEhMrH/
-	 jfI1fvr4h7ONo16Ef+/oQVbv8/L0LF2DFet0OxMolHU1vvYHMtSitU6O77i4+8o31rmg6
-	 NIwULXltuyhW5u/KGvXhA7UVfimPeaAxhLC5s/pmyzNqTobf88TNj0Rthz7eFrqFc3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797083639;
+	b=nAttt4eORUerahLWHfAYRD1lIGPpQgqQoS6UvuzBICWixfFrbxKTXkb80PJ7DF5amY8O
+	 N1cPv+WobO0FpHn81feactZKIlOypZrG8FzpdZsrHNFKkUYqGnkVi5Z0dzfcAs/pj5W9m
+	 GVfHQVApV21zdN9/ka2XrVbAXCq32nqJq7FUybsDCMWLsFisPgSgKnfLQ7bTFluAdLQov
+	 POVTF1ZG5vZ5jAJjB6aCzwJ4+rG9/ioHeTi5WzyBi+6vM/VJEu6IrCjE+9i0OM9+Ez8rq
+	 2GcBFZyxyJslpNrBLwO6EQI0SqUjlOADNST8QR8zVi++d7A7FuR3ArK+PMILQ/hWUEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083639;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
+	b=01vgOUAS8Oe3Pru7ysCW37r4NjmA3SawdAsktC/BodqRDW2DR8LJkzhN77OHPit3cDC9
+	 y9i8JhwZj4FUru1y/IFliEA+N+O8lALPGJPwC/tdq+PrbWsS2Ifh0GDCZqX+CJjNjc5cr
+	 FYFtk5Ki2m66xWTNGOnpFzasxNpRPZ6FYr9dZOAebkkUaVFwKNRWIRRm9oFRUx2ySGIsd
+	 bXzBb7hhSGTZF0NS5nafm3fZlerw00W+0h7TBpPylMuPJSmxEFP8xTDBU5OERXtBpEr5d
+	 5XwOWFNumJ7wunzxxeJOKNLHDJrFLiDfj4SpevoWwpmFiC/jnubV2hvpKVSgaS51N+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C1B081F01562;
-	Sat, 12 Dec 2026 13:26:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082015;
-	bh=Tw6EbI51U3MVVK0xs4q+emwCYzwTdUElPExd4B/KArM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Xifm5Fpv0bQoT+NCff0Kkaz9py8JKB//flnRZyxeA7NgxI55KI5ZEAKJrA2eFKkVU
-	 y/8y8xlysb5YR68fXSgN06e0P2fBaXA3OIM2his0BP7HBeNQxzGwsI/7ekieGhEj2x
-	 60iMyH+UN9vHsbcgfZYAYHyjM0QLzkwZg2icnqFffiX89WR11k50xZozoQEPAfj7JM
-	 w1YS70bIfjr54IibBV4v2nDk0hYmPhRFTw4xaGzT0x6vLCI9999WDFzSpeU9R+6bPH
-	 T9tUqLi7KKEkAKam11ecvXeSWimfVZu1MwZrcNRoa3Tp9EA5tQoblQbh9XgH2NLnl5
-	 w9LkU9rzCGjdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4ABB052E86;
-	Sat, 12 Dec 2026 13:26:54 +0000 (UTC)
-From: NanamiKite via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Sat, 12 Dec 2026 21:26:35 +0800
-Subject: [PATCH v2 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA328606A32D;
+	Sat, 12 Dec 2026 13:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA328606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe69df;
+	Sat, 12 Dec 2026 21:53:54 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:55 +0800
+Subject: [PATCH v2] iio: adc: vf610: initialize completion before
+ request_irq()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,137 +51,146 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-qmi8658-v2-v2-1-05e7dc8d1a7d@yosoro.hk>
-References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
-In-Reply-To: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, NanamiKite <nanami@yosoro.hk>
-Cc: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082011; l=2813;
- i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=kUSlLuYYSwcX7zjz/bphzUZU8GMei6q1S6UflJOcPQA=;
- b=nXQhVsjp1aQRiAwzq2U2A/vJv4JrrK6cQCjpjlg72d0F6EQkPajUTxB1mRQvsBx/eYmYHIsns
- 7FHqlyyijjbAxFLImHFivx3K/XUZYMlG7el+QNiHULwTdVSdUsQ+JDm
-X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
- pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
-X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
- auth_id=1742
-X-Original-From: NanamiKite <nanami@yosoro.hk>
-Reply-To: nanami@yosoro.hk
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAPJRHWsC/z3MQQqDMBCF4avIrJvgTILErnqP4iLVWIdClMQER
+ bx7Uxdd/o/Hd0B0gV2Ee3VAcJkjz74E3SroJ+vfTvBQGqimBglJvNAYkUn01jZK18qOLUJ5L8G
+ NvF3Ssys9cVznsF9wxt/6N2qlW0WSjNEaUaDYk/Vj2tg94prk8knSDUn2HrrzPL+Fju4fowAAA
+ A==
+In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+To: haibo.chen@nxp.com, linux-iio@vger.kernel.org, jic23@kernel.org
+Cc: dlechner@baylibre.com, linux-kernel@vger.kernel.org, nuno.sa@analog.com, 
+ andy@kernel.org, stable@vger.kernel.org, imx@lists.linux.dev
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a881b1703a1kunme9fe067711e15b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGB0fVkNKSEwdGUNKHUhKQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=clSUwyw+D2luuxBtN1JQNyyrEGIE4AcsfwfScPGlXtlbRRz8cdE5uGc0bS8B7lRKhbWtngxWBxx4/kW3aLADp5I8Y2WUUHmx5Fy88NF55y7fr3dbnrIveiQ6QPxlkXVf93n5HbjENtsphSL2GUXkzA91QStlA0gCpKSLKSIMvQo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
+	h=date:mime-version:subject:message-id:from;
 
-From: NanamiKite <nanami@yosoro.hk>
+vf610_adc_probe() calls devm_request_irq() at
+drivers/iio/adc/vf610_adc.c:849 and only calls
+init_completion(&info->completion) at :880.  The interrupt is requested
+without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+the action and starts the line inside the call; vf610_adc_isr() can
+therefore run as soon as devm_request_irq() returns, before the completion
+exists.  The window is longer than a handful of instructions: it spans
+devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+regulator_enable() at :863, devm_add_action_or_reset() at :867,
+regulator_get_voltage() at :871 and the device-property reads at :873 and
+:876.  The clock and regulator calls take mutexes and can sleep; the devm
+calls allocate with GFP_KERNEL.
 
-Add DT binding documentation for the QST QMI8658C 6-axis IMU over I2C.
+info lives in the private area of devm_iio_device_alloc(), which is
+kzalloc()ed, so until init_completion() runs info->completion is all
+zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+is false (currentmode is still zero at this point), the else branch calls
+complete() on that zeroed completion.  complete() takes x->wait.lock and
+calls swake_up_locked(); with task_list.next zero, list_empty() reports
+the list as non-empty and list_first_entry() yields NULL -
+offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+try_to_wake_up() then reads.
 
-Signed-off-by: NanamiKite <nanami@yosoro.hk>
+With lockdep the zeroed spinlock is reported first as "trying to register
+non-static key", followed by:
+
+  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+  Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+  Call Trace:
+  <IRQ>
+  kasan_report+0x96/0xd0
+  complete+0x5f/0xe0
+  vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  ...
+  </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+Without debug options the same read faults: 0xfffffffffffffff8 is a
+canonical address with no mapping, and on x86 the Oops in interrupt
+context becomes a panic.
+
+Move init_completion() to just before devm_request_irq(), so the
+completion is usable before the handler can run.  init_completion() reads
+no probe state and fails never, so the error paths between the two old
+positions are unaffected.
+
+An interrupt that arrives after init_completion() but before the
+calibration starts can complete the completion early, and the calibration
+wait would then consume that stale completion and stop waiting before
+calibration finishes.  Reinitialize the completion in
+vf610_adc_calibration() before enabling the calibration interrupt.
+
+Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- .../bindings/iio/imu/qstcorp,qmi8658c.yaml         | 71 ++++++++++++++++++++++
- MAINTAINERS                                        |  5 ++
- 2 files changed, 76 insertions(+)
+Changes in v2:
+- Reinitialize the completion in vf610_adc_calibration() before enabling
+  the calibration interrupt, so an interrupt delivered between
+  init_completion() in probe and the calibration wait cannot satisfy the
+  wait early.
 
-diff --git a/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-new file mode 100644
-index 000000000..69d4c5e0c
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-@@ -0,0 +1,71 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/imu/qstcorp,qmi8658c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: QST QMI8658C 6-Axis Inertial Measurement Unit
-+
-+maintainers:
-+  - NanamiKite <nanami@yosoro.hk>
-+
-+description:
-+  QST QMI8658C is a 6-axis inertial measurement unit integrating a 3-axis
-+  accelerometer, a 3-axis gyroscope, and an internal temperature sensor,
-+  connected via an I2C bus.
-+  https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf
-+
-+properties:
-+  compatible:
-+    const: qstcorp,qmi8658c
-+
-+  reg:
-+    maxItems: 1
-+
-+  vdd-supply: true
-+  vddio-supply: true
-+
-+  interrupts:
-+    minItems: 1
-+    maxItems: 2
-+
-+  interrupt-names:
-+    minItems: 1
-+    maxItems: 2
-+    items:
-+      enum:
-+        - int1
-+        - int2
-+
-+  mount-matrix: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - vddio-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        imu@6a {
-+            compatible = "qstcorp,qmi8658c";
-+            reg = <0x6a>;
-+            vdd-supply = <&vdd_3v3>;
-+            vddio-supply = <&vddio_1v8>;
-+            interrupt-parent = <&gpio0>;
-+            interrupts = <4 IRQ_TYPE_EDGE_RISING>;
-+            interrupt-names = "int1";
-+            mount-matrix = "1", "0", "0",
-+                           "0", "1", "0",
-+                           "0", "0", "1";
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ee1adff49..99edbd648 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23143,6 +23143,11 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc6308.yaml
- F:	drivers/iio/magnetometer/qmc6308.c
+Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
+
+Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
+lockdep, with vf610_adc built from the kernel tree source, a stub platform
+device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
+devm_request_threaded_irq() so the IRQ fires inside the window: the
+unmodified driver produced the zeroed-completion report in 6/6 runs; with
+the v1 patch the same run completed with no report in 3/3 runs. v2
+compile-tested with default and W=1; v2 runtime negative control was not rerun.
+
+A reproducer is available privately on request.
+---
+ drivers/iio/adc/vf610_adc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
+index bcbeb482e714..ce22e00df244 100644
+--- a/drivers/iio/adc/vf610_adc.c
++++ b/drivers/iio/adc/vf610_adc.c
+@@ -302,6 +302,8 @@ static void vf610_adc_calibration(struct vf610_adc *info)
+ 	if (!info->adc_feature.calibration)
+ 		return;
  
-+QST QMI8658C 6-AXIS IMU DRIVER
-+M:	NanamiKite <nanami@yosoro.hk>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
++	reinit_completion(&info->completion);
 +
- QT1010 MEDIA DRIVER
- L:	linux-media@vger.kernel.org
- S:	Orphan
+ 	/* enable calibration interrupt */
+ 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
+ 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
+@@ -846,6 +848,8 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
+ 
++	init_completion(&info->completion);
++
+ 	ret = devm_request_irq(info->dev, irq,
+ 				vf610_adc_isr, 0,
+ 				dev_name(&pdev->dev), indio_dev);
+@@ -877,8 +881,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+-	init_completion(&info->completion);
+-
+ 	indio_dev->name = dev_name(&pdev->dev);
+ 	indio_dev->info = &vf610_adc_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
 
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b188-v2-caa63403af91
+
+Best regards,
 -- 
-2.56.1
-
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
