@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797040163;
-	b=YRXQ8eyw7vrc5I7H96SJiNNRr4+7mSq9WAXpn2OaRderklI+8qrZnKfmwTcvt3lkHJwI
-	 B8qK4V4HliJRuehYwErmiJWMJBymUO+BLQxAeXfrKF1RP4ztF+NSYawgnhyu+lfFk6bhL
-	 awSqyxara1M87tifG7tii90qcDv7ep5z0X6wp14Dl7d2w7sJe7ceeLI3CwDgR9vNHWeoY
-	 /sGOtA8QcWvfvQUEIp58a1nvb1E8Uz4oi8sGJBkj+osPKsmdUIpPMBD9yBR4at3pMBGlQ
-	 E6ZTkKpTogzsSb41tQpoaG3SRXg/HZONF8/Kr6M+gsk1MhjJHby5gahde38X/o/sdUw==
+	t=1797040806;
+	b=yTe2bm1cTmKo4zLFsZ8WtmYnGn6TeeO/xyanAuHnNHpxp4dcZ4ZwUpsF/nNQDziUyozY
+	 gToFKzx2eAZ04DrgDOC5p/2Fmuly5+4ya6cBmPTLuoZGnNO5/yAx0dAXwxkahaHPxTMgA
+	 CYQF49Lnju44yzOGpF9oZHfO9i0XbFO0mhZtoIYkWCpDJTb0quU2IVl0Z2tca2xMmGJnp
+	 IwAsrq9pkM27Ct3wLEyACUJnLPk1D+DD37rW/zuTq51KrclFLcZG5nPYE/Zw0ZWrXa6Kn
+	 G8oJJp6JWyn5lWXv32hfAMqZilHJNTnqt/Bg16KiJAWtN7QDa2PeO/qZspOa1LKwEkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797040163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797040806;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hHFeQ0dUkQnOc3v8W6u9r8LWK6swRmKFwbe8m5THnbo=;
-	b=VkWpIz25gCVKZ1MyZEMFXFmxtJHS13A/lI7mC39/LjkUEscMwXdnTRF8msbRt5s+PyQw
-	 ht+e8R4/JBRfnWCWy3dj/hh5n/5jQk1PX2vFAcbHFlBZ+/Vt0JDrG+zwLeXrEucevk3Yd
-	 STJ84sUgRlfVygkvYOIaOqyVnLDTRMFGN/yUNbCqm2LS1o03rE5Wl+8e7wGi7eiEd1i+G
-	 1Pa7BM+T6w0HoiMwoRI7ZGd/XcVxS5GoBgc9mxaItrpwm3VYrJeEW6vamjLBCDooZ0w55
-	 0G7xvWCsVh2/7X+72JfvtfRJdqsEJpe5jB6J0xNWP8uToMWiYj0V4g9Wb8VVxsFoQrQ==
+	bh=jptyNfaFu8zaNZ/CgSVE+2k5WnrVOMxy2S7nvYw03zU=;
+	b=JBBRr2ECZmeAh0To13XM4YvWUYJlURhdNlL1bTU/nPY5mzTpmXT4bs6qkK6nWWx2WRpQ
+	 ewT0X6XrrTb5fr73w6BOpy+BoWnye45jNefZfoKBrLMoIOnL7ueNpMVdJcI/VZ1MxDdDK
+	 F2nNTfdOHHIBbiUCOOQcpsXZT3pTZmHayzyLJ5AeWppSPMiZ2KsZQ0cCqU3cJk1d/UKyw
+	 2tIo1mMrF3BcBJh/BcCqLCBvbMLl7WbjWhSAJzQUQh27s+MDsDXqYIILspYhAcNbWS03N
+	 uOIVnOsel7i1LPKliG+PYVdPzL+GCeSdvylZCJ2Y9oT/xfwMCNgNuck7CrdNtXp7Cmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRTsecKc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E11Cx2DX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABE8606A31A;
-	Sat, 12 Dec 2026 01:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA0A606A32D;
+	Sat, 12 Dec 2026 02:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRTsecKc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7D01F00936;
-	Sat, 12 Dec 2026 01:49:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E11Cx2DX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 437721F00936;
+	Sat, 12 Dec 2026 02:00:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797040162;
-	bh=hHFeQ0dUkQnOc3v8W6u9r8LWK6swRmKFwbe8m5THnbo=;
+	s=k20260515; t=1797040806;
+	bh=jptyNfaFu8zaNZ/CgSVE+2k5WnrVOMxy2S7nvYw03zU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IRTsecKcAhTMFlr7puHVhH+QKjbYM+By/EWZ0txPWBJy6fPpiK82qqbKDkm8fOgVU
-	 P7AQIAZ3KTwr6/t9ApVTeZ05aCZ06QdAadhI3wIN7aVjzipFTb4TQAwC8C5lkW7mVb
-	 9dEUULY7O/P8/aoxAZoafCd0iKqRqKSc5GnEfZ65vaq+zVSL9drO/Bdzj5hICP/x0x
-	 jDCo7+ma7+ZwZnHoLncZ169s4GuGKz36Oh/g5BYcWn6YfNvp2wvUbdfjQjCWfvSepw
-	 OW6G4zP6gn8cNOLx+8bTwlnhqXlNVtQBbVGoGw98Z+nShJLK0bTIirQiD9/AwKUJNW
-	 IVkdZjsYe0yRA==
-Date: Sat, 12 Dec 2026 01:49:19 +0000
+	b=E11Cx2DXbd1RYz1qkIwa9v4XuJQC9AQzSjEXE243g+i9SNQAxRXfNAWHUJwHM6Ttt
+	 Bs7ErHtKTuxx5tS+1W7JlU3HzyU3XxfP0FTGjuMZ1StSdtOGdPCQ81HLW1qpZYnB5q
+	 eEn3MrjIAQ3K/U7vFynF5mdU0tLGq71Wm74SzJTtqVE5lUSsxW20aY63FBmpcacCss
+	 YU4PP4KwPQE8coVADx63cuSZaB1zJaEYcxp6qE29f1Dqlq2Gaxzo7msBjMJaSV27qU
+	 rzb04wyaL66/YLciGk6dZFTXUC/QGwOOLmcxsLqeFWtk8aXzxhUgqjdTGI95OSKZ83
+	 auNB5A3CWPHfQ==
+Date: Sat, 12 Dec 2026 01:59:57 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Lee Jones <lee@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Sanjay Chitroda <sanjayembeddedse@gmail.com>,
- linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 11/12] iio: gyro: hid-sensor-gyro-3d: Validate raw_len
- before reading samples
-Message-ID: <20261212014919.5ebeb6d0@jic23-hlaptop>
-In-Reply-To: <20261211153035.4095032-12-lee@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Srinivas
+ Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 05/12] iio: accel: kxcjk-1013: Request IRQ after trigger
+ setup and free before teardown
+Message-ID: <20261212015957.6fd4efeb@jic23-hlaptop>
+In-Reply-To: <20261211153035.4095032-6-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
-	<20261211153035.4095032-12-lee@kernel.org>
+	<20261211153035.4095032-6-lee@kernel.org>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,83 +67,109 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 15:29:25 +0000
+On Fri, 11 Dec 2026 15:29:19 +0000
 Lee Jones <lee@kernel.org> wrote:
 
-> gyro_3d_capture_sample() unconditionally dereferences raw_data as u32
-> or s64 without checking raw_len, causing out-of-bounds reads on short
-> HID reports.
+> kxcjk1013_probe() requests the threaded IRQ before allocating and
+> registering data->dready_trig and data->motion_trig, and
+> kxcjk1013_remove() unregisters both triggers before devres frees the
+> IRQ.  An interrupt arriving during probe or removal can invoke
+> kxcjk1013_data_rdy_trig_poll() with NULL or unregistered triggers.
+
+Why is that a problem?  There is no way to actually get to
+the triggers as they are gated on data->dready_trigger_on/motion_trigger_on.
+
+Removal flow always disabled triggers as part of the unwind of
+the iio_device_registration.
+
+So unless I'm missing something, false positive.
+
 > 
-> Handle 1-, 2-, and >= 4-byte angular velocity fields (returning -EINVAL
-> on unsupported lengths), and require raw_len >= sizeof(s64) for timestamps.
+> Move devm_request_threaded_irq() after both iio_trigger_register()
+> calls and call devm_free_irq() before unregistering the triggers on
+> both probe unwind and removal.
+
+The devm_free_irq() rings alarm bells as indicates that ordering
+is still bad.  This a nasty mix of devm and non devm and now
+you've move the interrupt you have to play games to paper over the
+ordering mess
+	
+Do we need the triggers registered, or just allocated to avoid a crash.
+
+
+
 > 
-> Fixes: c5bdbef704ba ("iio: hid-sensors: Added Gyroscope 3D")
-> Closes: https://sashiko.dev/#/bug/linux-ef1197d9-893b-4f37-b000-9abb089ea4fd
+> Fixes: b4b491c0832e ("iio: accel: kxcjk-1013: Support thresholds")
+> Closes: https://sashiko.dev/#/bug/linux-87db300a-618a-4162-8977-4f5113b7a342
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  drivers/iio/gyro/hid-sensor-gyro-3d.c | 29 ++++++++++++++++++++++-----
->  1 file changed, 24 insertions(+), 5 deletions(-)
+>  drivers/iio/accel/kxcjk-1013.c | 26 ++++++++++++++++----------
+>  1 file changed, 16 insertions(+), 10 deletions(-)
 > 
-> diff --git a/drivers/iio/gyro/hid-sensor-gyro-3d.c b/drivers/iio/gyro/hid-sensor-gyro-3d.c
-> index 6c1437578221..b6a77150a020 100644
-> --- a/drivers/iio/gyro/hid-sensor-gyro-3d.c
-> +++ b/drivers/iio/gyro/hid-sensor-gyro-3d.c
-> @@ -8,6 +8,7 @@
->  #include <linux/platform_device.h>
->  #include <linux/module.h>
->  #include <linux/slab.h>
-> +#include <linux/unaligned.h>
->  #include <linux/hid-sensor-hub.h>
->  #include <linux/iio/iio.h>
->  #include <linux/iio/buffer.h>
-> @@ -206,18 +207,36 @@ static int gyro_3d_capture_sample(struct hid_sensor_hub_device *hsdev,
->  	switch (usage_id) {
->  	case HID_USAGE_SENSOR_ANGL_VELOCITY_X_AXIS:
->  	case HID_USAGE_SENSOR_ANGL_VELOCITY_Y_AXIS:
-> -	case HID_USAGE_SENSOR_ANGL_VELOCITY_Z_AXIS:
-> +	case HID_USAGE_SENSOR_ANGL_VELOCITY_Z_AXIS: {
-> +		u32 sample_data;
+> diff --git a/drivers/iio/accel/kxcjk-1013.c b/drivers/iio/accel/kxcjk-1013.c
+> index 0f49f5a2bd78..e6eeabc7f99b 100644
+> --- a/drivers/iio/accel/kxcjk-1013.c
+> +++ b/drivers/iio/accel/kxcjk-1013.c
+> @@ -1455,15 +1455,6 @@ static int kxcjk1013_probe(struct i2c_client *client)
+>  	indio_dev->info = &kxcjk1013_iio_info;
+>  
+>  	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500) {
+> -		ret = devm_request_threaded_irq(&client->dev, client->irq,
+> -						kxcjk1013_data_rdy_trig_poll,
+> -						kxcjk1013_event_handler,
+> -						IRQF_TRIGGER_RISING,
+> -						"kxcjk1013_event",
+> -						indio_dev);
+> -		if (ret)
+> -			goto err_poweroff;
+> -
+>  		data->dready_trig = devm_iio_trigger_alloc(&client->dev,
+>  							   "%s-dev%d",
+>  							   indio_dev->name,
+> @@ -1497,6 +1488,15 @@ static int kxcjk1013_probe(struct i2c_client *client)
+>  			data->motion_trig = NULL;
+>  			goto err_trigger_unregister;
+>  		}
 > +
-> +		switch (raw_len) {
-> +		case 1:
-> +			sample_data = *(u8 *)raw_data;
-> +			break;
-> +		case 2:
-> +			sample_data = get_unaligned_le16(raw_data);
-> +			break;
-> +		default:
-Similar to patch 12 comment. 
-		case 4:
-
-		default:
-			return -EIVNAL;
-seems more consistent to me.
-
-> +			if (raw_len < sizeof(u32))
-> +				return -EINVAL;
-> +			sample_data = get_unaligned_le32(raw_data);
-> +			break;
-> +		}
->  		offset = usage_id - HID_USAGE_SENSOR_ANGL_VELOCITY_X_AXIS;
->  		gyro_state->scan.gyro_val[CHANNEL_SCAN_INDEX_X + offset] =
-> -				*(u32 *)raw_data;
-> +			sample_data;
->  		ret = 0;
-> -	break;
-> +		break;
-> +	}
->  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-> +		if (raw_len < sizeof(s64))
-> +			return -EINVAL;
->  		gyro_state->timestamp =
->  			hid_sensor_convert_timestamp(&gyro_state->common_attributes,
-> -						     *(s64 *)raw_data);
-> +						     get_unaligned_le64(raw_data));
->  		ret = 0;
-> -	break;
-> +		break;
->  	default:
->  		break;
+> +		ret = devm_request_threaded_irq(&client->dev, client->irq,
+> +						kxcjk1013_data_rdy_trig_poll,
+> +						kxcjk1013_event_handler,
+> +						IRQF_TRIGGER_RISING,
+> +						"kxcjk1013_event",
+> +						indio_dev);
+> +		if (ret)
+> +			goto err_trigger_unregister;
 >  	}
+>  
+>  	ret = iio_triggered_buffer_setup(indio_dev,
+> @@ -1505,7 +1505,7 @@ static int kxcjk1013_probe(struct i2c_client *client)
+>  					 &kxcjk1013_buffer_setup_ops);
+>  	if (ret < 0) {
+>  		dev_err(&client->dev, "iio triggered buffer setup failed\n");
+> -		goto err_trigger_unregister;
+> +		goto err_irq_free;
+>  	}
+>  
+>  	ret = pm_runtime_set_active(&client->dev);
+> @@ -1529,6 +1529,9 @@ static int kxcjk1013_probe(struct i2c_client *client)
+>  	pm_runtime_disable(&client->dev);
+>  err_buffer_cleanup:
+>  	iio_triggered_buffer_cleanup(indio_dev);
+> +err_irq_free:
+> +	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500)
+> +		devm_free_irq(&client->dev, client->irq, indio_dev);
+>  err_trigger_unregister:
+>  	if (data->dready_trig)
+>  		iio_trigger_unregister(data->dready_trig);
+> @@ -1550,6 +1553,9 @@ static void kxcjk1013_remove(struct i2c_client *client)
+>  	pm_runtime_disable(&client->dev);
+>  	pm_runtime_set_suspended(&client->dev);
+>  
+> +	if (client->irq > 0 && data->info->acpi_type != ACPI_SMO8500)
+> +		devm_free_irq(&client->dev, client->irq, indio_dev);
+> +
+>  	iio_triggered_buffer_cleanup(indio_dev);
+>  	if (data->dready_trig) {
+>  		iio_trigger_unregister(data->dready_trig);
 
