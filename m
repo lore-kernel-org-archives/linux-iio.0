@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118641;
-	b=MShsd/9FCYgdl86eFd2l9VXYgracMtDKLmdevdgEAfO6bIdfeKUSmGji/jnqjg8pMS3o
-	 EoMNp0WjpGwRRw3/jOPfQE1BFuYL9GcuiZ9K/OtI1zTeqKNpgcTRXybsggqVa2rlF61pN
-	 qacVXr84vmgDSOBVpnbxZZUhqf+4LLp415TngIuawC8RSK++meZO12jFw2a3lUmzNCPfk
-	 hgQRNJraVX9crvqDNSOSZtr76aq02cRNgBKzQXu2jZldUC2dRVRUhIJEGhMKHG0bXpB4B
-	 PYLGG6DoPIZw3a+SvKVVAM0QbayQi65k5nRsopvKmuDeJYFNujIuQ2kvAF3TRU1cY+w==
+	t=1797119121;
+	b=KEI9kTuHtofsu2So4t6OT500uFZOlLNFCn35qx4gc/YLAlu8hrsMhyDl896fwOAtc6/k
+	 hlo9du0Y/yHtjP7to+KTq5tP2cHVHtDCimeUb/+GQImDsYB9X0QF5DN6eEMiG95kfyGYy
+	 0NJzc3gpbaZBvqWVSAGC1ZugmXnyve5X7bOiOE4Tpy7prFfOtN9ewjDwd7qwB8Xm5pND2
+	 D31oXQvrYxJB89W2qEDoAJWH/Ed+/E38OzinwBd5mY9DNEb1zrmMnv7PF6ObzCmfDjdtC
+	 FL08rSNe+QQ3yr8pEfXTUzUxAHxucqeFyNETvPj432klayshZg/6aJDbhR3WENPR0tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119121;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CYzuEyaaEeDYySDbG/b0UWwFUqYxU2lZZ9b7WRKieh4=;
-	b=LMurp3bG9QZTBVcdar+1g+TjBZdjKl76z7cuJxZ+rrTYyrMFJVXg9aWOneaYfA9ZzMm7
-	 BrLzU0YTUbIB/txuFwwhc3bziiHDbGGezRx8u0udYgIyNS4INOt6z5sRYWrwrPiBQLzpG
-	 Zk2Wrhm6iGjr2wIQ4pqD4wkh0f9orQEWWiaR021d8F7jpyEOCq8CXzCTMzLiAknmZQ/fa
-	 jcU7ZwXDNPztJ0/dnHyc/DWF+YGoQJwHKzn2AthpebBTTxz7R2KuAt6clFOFyT5wgdsGV
-	 m+fLRx0ZxjRGESrYlrd9dFpL4SlXrNH50MVIXwxOJSz08GeU7tEaxuzPMAWJnKmCNyw==
+	bh=jr+pfjCtXl3ZlhRrJFEkLKLo7W5xlqKXL3ry0vVarYA=;
+	b=WjYlO5bPAQrk52FFBANVh0hPpdljdnd0Oy9pArotnvRr63/FeNyxp5PzaF32je+xu+Ah
+	 DBmcvv91KpVA/CObDaYDYbZjI76zK8h/Lh/FMC3pvaVos23i5na1Oy4zO/MA6I2o2Vngt
+	 +qciUl9V4JJG5Z5TvJZypR3q0wQ7ChYjMjMW5MVr2mKB2R40xqttv4r8X1SMxhpqiNRlH
+	 7l3cA3BXvqxBajw+rMahybprYOypX1YWnxWcP2i3jHN3e7O/Ou8uqT/JF3Z6dyJM9bm6z
+	 gYiXCsBnevFHnPg6rRsia2gr5VgP45k44bKYzn3SZeG8vjK1t1ljefghux4ax0qX4ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMSCrPlN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsdBVw90;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2016606A31A;
-	Sat, 12 Dec 2026 23:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5E5606A31D
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 23:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMSCrPlN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18DF01F00936;
-	Sat, 12 Dec 2026 23:37:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsdBVw90
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06731F00936;
+	Sat, 12 Dec 2026 23:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118641;
-	bh=CYzuEyaaEeDYySDbG/b0UWwFUqYxU2lZZ9b7WRKieh4=;
+	s=k20260515; t=1797119121;
+	bh=jr+pfjCtXl3ZlhRrJFEkLKLo7W5xlqKXL3ry0vVarYA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lMSCrPlN/An6+irDFt652tIjSeqdC3aI8bphyInFW3fpvfsqyGJF7GLhor+w1SfEl
-	 5qetGCnHguNxG6NppyUqVXHgQEi8Zs6fU9ZStgSZu5vXKEhpKEtqG2YxNsVQ3/ElgF
-	 7CUFnPMjMnbr4bv4qY32kxPPapeE/B8CJD+KrOJWpC6azsCPs5HJFyPImN3TwPypZx
-	 Z95xOUd0EiUkFNdfiO2qEVQ5MhT6I16IUcUU2TjZbuaMq2sMFQqhQEGJEADUCda+XS
-	 Cb3u9nmxdBk+H+Ybr+sCGZXrCamEHoZhNHWTtiZM7qVfeL63MVmTGInCN1F2/h4+cI
-	 Np0TZOV4jHy0w==
-Date: Sat, 12 Dec 2026 23:37:16 +0000
+	b=NsdBVw90FXoUDM/O40cpVe4/C3pMvWrW9mn9Tb+T9An7ck3RE0PEVxq6U9Zq9gWFb
+	 /tLhwjGfgNwaqNVWlB/5F2XY42CKEgZCrtquegAz6FoHBW5mJBVJXMK+H1or0P9qdl
+	 hTIKj6wfWrF6ihP3jVRLWXNtEI/HUHYH2huwlP/p8ZKi7F0DcECN7dq0YPDxNngW/N
+	 rmf/h0yZq5QyZMK3kqfLvNCp9/jzNi2KKG6K+GtkG060mt7XCFjgoWQrEvyeNr3zlQ
+	 l9jwdAjH1FU+rOMIeqEsjY765DjGmNS8ib/5CIC8AKpHEDZWrWbLGcg6rSLMhB1jZ5
+	 vLkb3Y4cHCvQg==
+Date: Sat, 12 Dec 2026 23:45:14 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: NanamiKite via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Cc: nanami@yosoro.hk, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?=
- <u.kleine-koenig@baylibre.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
-Message-ID: <20261212233716.3220ab41@jic23-hlaptop>
-In-Reply-To: <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
-References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
-	<20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Vineet Thakran <vineet789thakran@gmail.com>, linux-iio@vger.kernel.org,
+ Kevin Tsai <ktsai@capellamicro.com>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v3 0/3] iio: light: cm3232: fix power-down, locking and
+ calibscale validation
+Message-ID: <20261212234514.494517a4@jic23-hlaptop>
+In-Reply-To: <ax0qtN97gsyHFd-_@ashevche-desk.local>
+References: <20261212100252.119056-1-vineet789thakran@gmail.com>
+	<ax0qtN97gsyHFd-_@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,141 +66,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 21:26:36 +0800
-NanamiKite via B4 Relay <devnull+nanami.yosoro.hk@kernel.org> wrote:
+On Sat, 12 Dec 2026 13:06:28 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> From: NanamiKite <nanami@yosoro.hk>
+> On Sat, Dec 12, 2026 at 10:02:49AM +0000, Vineet Thakran wrote:
+> > This series fixes three bugs in the cm3232 ambient light sensor driver,
+> > all present since the driver was added:
+> > 
+> > 1. cm3232_remove() shuts the sensor down before unregistering the IIO
+> >    device, so sysfs accesses in between can read a shut-down sensor or
+> >    turn it back on. Also, a probe failure after the sensor was turned
+> >    on leaves it powered on.
+> > 2. Nothing serializes the read-modify-write of the cached command
+> >    register (and calibscale) between read_raw(), write_raw(), suspend
+> >    and resume.
+> > 3. in_illuminance_calibscale accepts zero, negative and fractional
+> >    values, which give meaningless lux readings.
+> > 
+> > Patch 2 uses guard() and devm_mutex_init(), so older stable trees will
+> > need a manual backport of it.  
 > 
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU [1], supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-> with scale, shared 6DOF ODR configuration, and mount-matrix.
-> 
-> None of the existing drivers under drivers/iio/imu/ or the QST
-> magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
-> QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
-> CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
-> 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-> encodings).
+> The series LGTM,
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> but see a nit-pick against patch 1.
+Tweaked and applied to the fixes-togreg branch of iio.git.
 
-Entirely agree with Siratul that this is only needed in the cover letter.
-It's about convincing us why you are going this way now rather than something
-we need to keep in the git tree itself.
-
-> 
-> This initial submission covers I2C direct-mode reads with both sensors
-> enabled while bound; hardware FIFO buffering and runtime PM are left for
-> follow-up patches.
-> 
-> Link: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf # [1] datasheet
-Datasheet: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf
-
-would be better and is extensively used in some subsystems including IIO.
-
-> Signed-off-by: NanamiKite <nanami@yosoro.hk>
-https://sashiko.dev/#/patchset/20261212-qmi8658-v2-v2-0-05e7dc8d1a7d%40yosoro.hk
-
-The first one looks valid. I'm less convinced on the second.
-
-Just a couple of other things inline.
-Thanks
+Hmm. Getting quite a lot of stuff queued. Maybe I'll have
+enough time tot sneak in another fixes series pull request
+pre merge window.  Lets see how it (+ Jet lag in second half
+of week) goes.
 
 Jonathan
 
-> diff --git a/drivers/iio/imu/qmi8658.c b/drivers/iio/imu/qmi8658.c
-> new file mode 100644
-> index 000000000..e7ad4a2e7
-> --- /dev/null
-> +++ b/drivers/iio/imu/qmi8658.c
-
-> +
-> +#define QMI8658_REG_WHO_AM_I		0x00
-> +#define QMI8658_REG_REVISION_ID		0x01
-> +#define QMI8658_REG_CTRL1		0x02
-> +#define QMI8658_REG_CTRL2		0x03
-> +#define QMI8658_REG_CTRL3		0x04
-> +#define QMI8658_REG_CTRL5		0x06
-> +#define QMI8658_REG_CTRL7		0x08
-> +#define QMI8658_REG_CTRL8		0x09
-> +#define QMI8658_REG_CTRL9		0x0a
-> +#define QMI8658_REG_STATUSINT		0x2d
-> +#define QMI8658_REG_STATUS0		0x2e
-> +#define QMI8658_REG_TEMP_L		0x33
-> +#define QMI8658_REG_AX_L		0x35
-> +#define QMI8658_REG_AY_L		0x37
-> +#define QMI8658_REG_AZ_L		0x39
-> +#define QMI8658_REG_GX_L		0x3b
-> +#define QMI8658_REG_GY_L		0x3d
-> +#define QMI8658_REG_GZ_L		0x3f
-> +#define QMI8658_REG_GZ_H		0x40
-> +#define QMI8658_REG_RESET		0x60
-> +
-> +#define QMI8658_CTRL1_ADDR_AI		BIT(6)
-> +#define QMI8658_CTRL1_SENSOR_DISABLE	BIT(0)
-This isn't too bad as not that many fields defined, but in general
-I prefer when we group register address define and the fields within
-it.  Tends to make things more scalable and ensure sensible name 
-relationships between register and content.  Spacing tweaks can
-help.  E.g.
-
-#define QMI8658_REG_CTRL2		0x03
-#define   QMI8658_CTRL2_ACCEL_FS_MASK	GENMASK(6, 4)
-#define   QMI8658_CTRL2_ACCEL_ODR_MASK	GENMASK(3, 0)
-
-If the fields have named values as well, us 4 spaces
-as prefix for those and put them next the mask.
-
-> +
-> +#define QMI8658_CTRL2_ACCEL_FS_MASK	GENMASK(6, 4)
-> +#define QMI8658_CTRL2_ACCEL_ODR_MASK	GENMASK(3, 0)
-> +
-> +#define QMI8658_CTRL3_GYRO_FS_MASK	GENMASK(6, 4)
-> +#define QMI8658_CTRL3_GYRO_ODR_MASK	GENMASK(3, 0)
-> +
-> +#define QMI8658_CTRL7_GYRO_EN		BIT(1)
-> +#define QMI8658_CTRL7_ACCEL_EN		BIT(0)
-> +
-> +#define QMI8658_STATUS0_GDA		BIT(1)
-> +#define QMI8658_STATUS0_ADA		BIT(0)
-> +#define QMI8658_STATUS0_DATA_READY	(QMI8658_STATUS0_ADA | QMI8658_STATUS0_GDA)
-> +
-> +#define QMI8658_WHO_AM_I_VAL		0x05
-> +#define QMI8658_RESET_CMD		0xb0
-> +
-
-
-> +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int val2)
-> +{
-> +	unsigned int odr_field;
-> +	u8 ctrl[2];
-> +	int idx, ret;
-> +
-> +	idx = qmi8658_find_table_idx(qmi8658_samp_freqs,
-> +				     ARRAY_SIZE(qmi8658_samp_freqs),
-> +				     val, val2);
-> +	if (idx < 0)
-> +		return idx;
-> +
-> +	odr_field = QMI8658_ODR_6DOF_MIN_REG - idx;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ctrl[0] = FIELD_PREP(QMI8658_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-> +		  FIELD_PREP(QMI8658_CTRL2_ACCEL_ODR_MASK, odr_field);
-> +	ctrl[1] = FIELD_PREP(QMI8658_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-> +		  FIELD_PREP(QMI8658_CTRL3_GYRO_ODR_MASK, odr_field);
-
-I might just have missed it, but if not I'd like to see some comment somewhere
-to mention that the ODRs are kept in sync and why.
-
-> +
-> +	ret = regmap_bulk_write(data->regmap, QMI8658_REG_CTRL2,
-> +				ctrl, ARRAY_SIZE(ctrl));
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->odr_idx = idx;
-> +
-> +	return 0;
-> +}
-
+> 
 
