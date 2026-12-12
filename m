@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076930;
-	b=0QG1Pk+7+EmuHe43BDRQJb4BFDfhEOj9SMajbY9bSkNIGMeLSxgrl1B3gXrAvhlXP8aa
-	 ZFdU8OCcZ7ewN9jcZ08Qw7qhv0CzmAFFzjDSy0YKKDM44/7rQzVIxhOtKEcO80WccI6PW
-	 bvOHzvnGY1XbRyoDC7UlklJ/J65CV82uWUMqWPpQZv1MueTHULjnqLOcHivxaQXSVUSCC
-	 dG8WcaOvm2R+JtDQza2AlVJfn51YCnTp5QKRC+Kwdao2ECaX28XH+0M+gSS6dqYNF5wUn
-	 1lI30ioqp25qJJLgJEfXDcCmhohUamf2901UbGYO9ttUjCOugoZp8p8BdIScg53t/ng==
+	t=1797080363;
+	b=v6la+hB6Dmu/NRMVkXAruydhyWPtfP+92lOoQiuQKKhakL6T9iqIfK6KQTakGNUCpyof
+	 2tpE/nElF0UoC1EoITnZlHrHQJ79GFh3dj+ub3YdHS+2B0XbWmp8XFyl+7yFbxhlujaTt
+	 x/yJuHt8mJV12WFmTGCBAKeTTgrqr7TwTaxoM9Jhxmlx5kJiwgYVMDNB3SEp0RIVb1h2m
+	 C+jhQINH3MrUbqfvStsr9Uu3StOYk6pM1Rt8xcsETnDUWkKHA2SWQHePNoRRRoz7ASZqg
+	 fYaIyaJvjJvEkgAr7ByDogCtftWGMn1rXON1j55ups4JKRS+gVV6HV+BbIOBtaBVnjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
-	b=u+OUr9wYpYHHa3vVhfwWzsh8r4ZNlrCJHfeTWg/bOrMDY0NJ82QKd7CuzrBRiOw1aWv1
-	 u4oje5PlJtDY1j47ycFok+4Ol9Gtppws3Fds+r9YDVgW64H0z5Rjz0Xo1I0MNWHcluRSR
-	 6vT/UD7i+k/Wh8uyxc2NBNtjIsVFQLfcMJkc/4I2S+K3a0NVbyJSVSKpgUYgEArsFH8Hk
-	 0Li4YST9Zd8yEHUXgJiPMvgoyygTchXNguZjfF5LRHRWl9Y5dm66+rqvxrlhNMWpCrKF/
-	 ec8uXOz7TYXdmqHksq4LQMM23qMO5qhR5nsyxYnT8hDFTaX0yr8Non50jl0EjK/tqEg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=YWpGUJnSqv1jaz3O6UnYWUoYtnagVVg7Fpj4tVQpy48=;
+	b=OlzH8xkpl2WZzIpiU4cEyHH615pMEDaqw84cFIS5AECPGI/JGv99x+DwP7lq3kdzHpzd
+	 I5N38MmpPtoXLpWAiuwUwpznNZj7YgyYg5vDME0k8wxmVh1AQjYHCdYdDkvXd0vxBeJ4a
+	 SSg9Xk6J4ryPwwSfqsSvzPUdEdHEkqfKYKdqpTrPAIDFvrH/hxTfCtg8Cy+tHTnQGzhru
+	 WusjwooNtSPPstxr4aVJAr6HIjhAjUpJOVtRryoGyUOII17c4V7X7bj9OOz8hRZ0iJLag
+	 KWIZKnzvoe2YXxDOc4oeUnHuHsWejQwahVzhE1Zzbq61AEREPTyUERNPbmdBkgg7sHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6Jodbrg;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNTawLsp;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5F7606A325
-	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 12:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5F7606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72866606A31A
+	for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 12:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72866606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6Jodbrg
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0621eec70so17419425ad.2
-        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 04:02:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNTawLsp
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc36889656so1879585e9.0
+        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 04:59:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797076929; x=1797681729; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
-        b=m6JodbrguC19W6RgNs79B81AU3wkoDbJHIeq+jzCx6Psc1PDegG+AAteFdCvyrBA7M
-         UBNBzSaVYnZx4GrTuAvfRZYq4nyd4lsEQ617unmSrTUSqnIEBsbQDYLg7NS8QzgR+rAm
-         cdtXe1E06qNx+cF130Cz3mXMnFKop6QfgT+N2Sp2eCo61tgSnhtIXfRiZ4mU3ASIW/Rk
-         6E9u+pW+w9QudQ2Svmc5SRN0NqMK3OtFyDBlYw0XDYshq7wt7Di61afrQTUN3PEZ3W5D
-         y54IAilYTT+IvAfBqCmForDQVQpeTsBStoCbW0qHyNbnk/3bB6K70pemv+YmzrVRZwGz
-         b36Q==
+        d=gmail.com; s=20260707; t=1797080362; x=1797685162; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YWpGUJnSqv1jaz3O6UnYWUoYtnagVVg7Fpj4tVQpy48=;
+        b=rNTawLspwh4/QyMLSZR08iuMBD0hC7TYHF6Qdz/t9Va3RyYHqSQyRQVqU/BBkrgbGP
+         JWel4GlgibsHlbLLpjTXXid6pSGdb+4A99W2MbVNDBkZA+R7gBr52C5g9D5Bke2LXe6c
+         ZByzXcgTmSOGXT+BxGstJuaIbRtkVWdZX/GCKFwuDQ2H8ELbxxK64dW96oou5eQdHC9Y
+         4gSlEzZ+H/mQY6GqirsSeYIsoyoLcGMmoCVkitVDfwsyVwt1fjqRzsw9QBu7Yq3oWI2h
+         4kysvcVVjHsx/+2U5swaCEEQN8UPybaVWdFCH+o5sHl0zQoxWGIB/TtaVbufVK5Vs1l8
+         dkzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797076929; x=1797681729;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
-        b=2KC017w+EchoE5E9aU5nvI0k+P0eUW80DjlmgtM2QzsHZI4hT7WiwkGTRZTmAOSgA4
-         RWtkHcK8RohS0gYHiwl95waHv5AQfu7NgAtZsywJlULr8aCeS45WMyiP68mtQm0YpLmF
-         NRt9R8C12vAveoh8LUOALjtAiTsJZc7QBqjExRCbNdKZRjtR6SV26t/JBOw0RduHvOy6
-         LDlcxH/0utA0zRz2V66uTBo04ieEXf03q+JovlUIq3SrL6fTOS55cKNaxZ3oAP/mo3eC
-         nAUdgLlPzimCvDXfQSGvQ6gQvHuezAgcF55XL4Q1QuXKJz9eLom//3KbMe246DVLCyDT
-         51zw==
-X-Forwarded-Encrypted: i=1; AL+hErFauQ0xQoRmvXK3UQiA4HQVvviNiKA8skSfbH9oAnEi7ZSO22nlkJtI7jhEiYkLQSGUbePXTccFgqw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsPTanDE+R/upmc6NqIfy6z0HGhp4TwvrDewwQhkUgS9t7W50W
-	5k3l7q4XShDkk/lBmX43we/fum9OxOKDLB1aIFsY92iVvrJ+Rm4VHnr0
-X-Gm-Gg: AZFdTZclp0ZgM8On4qDs2BdKg34ZCdI0gm5mo7PfVY3j7F3pH8uz49cQYUrLNltWnbf
-	66TlRHH4JiW4kSWLsVZ5nYt3KoudkRi3F67aXYAsNBa0nUxxybiTIeevlelp6JG+evrDU/+fyVB
-	wuHsagAMiVc3VK0qtap6iVQxDwCZe5QwwxhvyDmDPV3u/OhxF4TU277EVWjiAEDOuXND7ZV4tvT
-	BZLu5rNX7p1V6Vc43dVniW81FIHkKM8QXMo63n8JDloR3Cv5i4n9ZLJr3vad5RIsTzrjxyOfse3
-	MW4jfV6XxiqNxy8EPabe/2Av+EY8TGt6WHYa3+BY49uK1V9CSiMcyG5mOsDr0an6wmvxotR0sMx
-	iC7Qlbdn0FNZcP1hfe50OdCQ7UjQUvkVe6cMO8Ue+r01buZiUq67D53EqDX2utPo80yCCyOtcSy
-	OMUHlyjqGTdDYz/8fpghBb89mq1LNBmlxnpZp3WJNpAEqQ9GcnISZG/Ldog7VSm1an83Oe4TGu1
-	fwFCoq6+oQ5lctZDxmchff/gm+bwOMjkgVX4p8whd4+BmmB0v++zu71EfJrWBxrE7fMYlZTE7g5
-	GIFESripTkhccOASpq0hARiCMwXhZ0SnXtZUpZKB62qagD93iG9M/rVn0c7QwiTYYaZGNA==
-X-Received: by 2002:a17:902:cec4:b0:2ea:192a:13b8 with SMTP id d9443c01a7336-2f49f529827mr12827245ad.20.1797076928729;
-        Sat, 12 Dec 2026 04:02:08 -0800 (PST)
-Received: from Vicious.localdomain ([103.37.82.147])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078e42sm1922175ad.22.2026.12.12.04.02.03
+        d=1e100.net; s=20260707; t=1797080362; x=1797685162;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YWpGUJnSqv1jaz3O6UnYWUoYtnagVVg7Fpj4tVQpy48=;
+        b=bTlIz9HS4ZnWoHVxKyCzCLuXq+H5LhQxJA1zy1P+BJa083wE72aUj0/kx9/WgVkaSz
+         UbTqEAnjuI2nOgIakk4wFXs/6Xx/E8MFdXBu/MsGqyMmBq6VMhB80Z/IC/m3nEeCsQUW
+         6fCiC1affs/JSnsClLZ2mGX/QWQRnFnXyvi2vWJu5VofOWsMBVfcGqOBodaoV6h3NugK
+         SaS9F2WEnOVGfLO26r+juzJxMhth1d3hJZmchKf3cNPnZo9uhaPRIFfROb5ELH1rWb4Z
+         GaJtXwUNgRXaqLywUsJ4kWDQQ2bItCFx4aVc+TnCOVQJ9jqD6cSqzjoWQNjOf9UuWjjH
+         tvUg==
+X-Forwarded-Encrypted: i=1; AL+hErEk67clCXEKMPwMK7qcbkr+se9j3gR1teJzy5Ptc35ToH5XYYLTEMAHb7az0M9iF+WjWxvCIHOxq4Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/C4TFdsfhrjZZVe5zyTsMHkmP5lCb1IS8UhabuyumrnD0k2O2N
+	IT8kKXp7SVte0hq6VSO4EyCxidQFVEFHBhT0vftGWs5H/890R6+/N3gO
+X-Gm-Gg: AZFdTZcwP9Nvg0PqXW+Vnj/Ee12UaBnSrkAOQ3dvjjU4+h2fQenPtqoE/MQDUIvk4Vd
+	cE5nVOIQ0dOu52aAP/d4mYLDWoRwlT2yDvOB5GYS5MPxKCL41QhpBhzDNjO4RJFdjdMyaCviP3R
+	SEBOiFMUA3S4fAx410mTqhsStJvUOLGf7rNzXCBnDET4M1zTFNDUqPnfUnUmwB6Sg4FnDxB69/n
+	yyBScJeKl5aLbLNjCo25mznalsebQrjKJ7/z/CtJ/wVB28xUsK9PbejN9vCM4NKnKH4BIADtv/5
+	0ue0920nYfLKAd5VmApP+IPa/dHmCGTY2Q1N6Fx4JKPkUI/hkn39Pt+Q680xF3AMT4S9LAJX+so
+	LKWZKQjWTNgn4uLTWQT2XwpZwO5g7xk0EgKg2XxzvlIZG82k8jjeUvznKDxqqVaN8o4mXko3o/l
+	xZzb1uBsCM8AA0azF+vhdBXMtn5vSbI2A11FciIBpjHoWMDdyxUQgvplXHWzVksHOea3iBbfaTN
+	LLg43UlohIi2PM/9TIEdZ1NXaOBRcHtx4/sP4a8V/JGNGUDViBBIZAeyNTRmJtqHXXmlVVyGPvs
+	VX5CmGTnZCQHxo4xrTn+gP1bRaLLW5SnHTT9YWuDR2M4A8m1yWwVGql/WajXaQdZvBq6LXVnnOG
+	FDFrBzTNstvZlb+IzoqvmHKfiiR39q98VSDk8P3l2/c61yrdMmPTnPZ5VcWM1Tzvo6e/mjjhSwh
+	UsNU2JOQ0D/MKjgQ==
+X-Received: by 2002:a05:600c:34c9:b0:4bc:2406:bfc3 with SMTP id 5b1f17b1804b1-4bc36876bcamr19250655e9.8.1797080361806;
+        Sat, 12 Dec 2026 04:59:21 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm13579611f8f.55.2026.12.12.04.59.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:02:08 -0800 (PST)
-From: Ashmit Kumar <work.ashmitkumar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
+        Sat, 12 Dec 2026 04:59:21 -0800 (PST)
+Date: Sat, 12 Dec 2026 15:59:17 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Ashmit Kumar <work.ashmitkumar@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Ashmit Kumar <work.ashmitkumar@gmail.com>
-Subject: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
-Date: Sat, 12 Dec 2026 12:01:43 +0000
-Message-ID: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
+ buffers in SPI transfers
+Message-ID: <ax1FJUgJaZDjTYu7@stanley.mountain>
+References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,44 +106,64 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
 
-In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-controllers may perform DMA directly on spi_write() buffers, passing stack
-memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-when CONFIG_VMAP_STACK is enabled.
+Let's add Mark to the Cc list.
 
-Replace both spi_write() calls with spi_write_then_read(), which uses an
-internal DMA-safe bounce buffer.
+On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
+> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+> controllers may perform DMA directly on spi_write() buffers, passing stack
+> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+> when CONFIG_VMAP_STACK is enabled.
+> 
+> Replace both spi_write() calls with spi_write_then_read(), which uses an
+> internal DMA-safe bounce buffer.
+> 
+> Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+> ---
 
-Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
----
- drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The problem is that spi_write() needs the "buf" argument to DMA-safe
+memory.  Claude suggests that "there is already a helper function
+spi_write_then_read() which uses a bounce buffers and that the usual
+upstream response is to move callers to it rather than add a new one."
+There are some examples of people doing this such as commit abf221d2f51b
+("gpio: max7301: fix driver for use with CONFIG_VMAP_STACK").  I suspect
+that new vibe coded drivers are doing this for sure.
 
-diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-index 459dd7416b1d..92836075e2c7 100644
---- a/drivers/staging/iio/addac/adt7316-spi.c
-+++ b/drivers/staging/iio/addac/adt7316-spi.c
-@@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
- 	cmd[0] = ADT7316_SPI_CMD_WRITE;
- 	cmd[1] = reg;
- 
--	ret = spi_write(spi_dev, cmd, 2);
-+	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
- 	if (ret < 0) {
- 		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
- 		return ret;
-@@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
- 	for (i = 0; i < count; i++)
- 		buf[i + 2] = data[i];
- 
--	ret = spi_write(spi_dev, buf, count + 2);
-+	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
- 	if (ret < 0) {
- 		dev_err(&spi_dev->dev, "SPI write error\n");
- 		return ret;
--- 
-2.43.0
+I don't like doing the unnecessary read.  So probably we should add a
+bounce buffer version of spi_write() like spi_write_bounce()?
 
+regards,
+dan carpenter
+
+>  drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
+> index 459dd7416b1d..92836075e2c7 100644
+> --- a/drivers/staging/iio/addac/adt7316-spi.c
+> +++ b/drivers/staging/iio/addac/adt7316-spi.c
+> @@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
+>  	cmd[0] = ADT7316_SPI_CMD_WRITE;
+>  	cmd[1] = reg;
+>  
+> -	ret = spi_write(spi_dev, cmd, 2);
+> +	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
+>  	if (ret < 0) {
+>  		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
+>  		return ret;
+> @@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
+>  	for (i = 0; i < count; i++)
+>  		buf[i + 2] = data[i];
+>  
+> -	ret = spi_write(spi_dev, buf, count + 2);
+> +	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
+>  	if (ret < 0) {
+>  		dev_err(&spi_dev->dev, "SPI write error\n");
+>  		return ret;
+> -- 
+> 2.43.0
+> 
