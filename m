@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041543;
-	b=rf60ttnlwxlsE+LwKIST9Q6eTewzp/l+Up4/9+dqo8lcVSjqox7EK5ijsregkf1z3MD/
-	 bR4RCwDN6IcBbNJuynGqF+4GmEdqaVsD93LuYcOzkVkovm5W49IGGjskLE4pIgOKX4c/Z
-	 l8G4TCDznT4k4BQxgCCiib39GYH0eK30EPC44Cmp4NvEsGJTK6wrjJPbQ8r6KTIbU5vJY
-	 GVWIep4qHdLfMefjuiZQ9xqBns55/IgZids1OHSuYLMvuQ3PZ1x3fgPIluR36T0Gt8hrZ
-	 2Tp+uVHTZLKQrDOzBBkC4/lkNgY0QjSb0q2Qs6z7o/ODoUojsiwpcnxO4nT+hQTLhPg==
+	t=1797047298;
+	b=VD12IjBpbJf5cMN9R4vjZ+gvsEGS8zu/yMyA5D32QczEj7CBvBmu/VuwTR3Q3lFDpvIj
+	 xzHkiBSbHRbrCs6Y+YY5GwLObDEgxGH5IpGH46gMftDuDPH8rDSKo9hegk4YnckkkQsGr
+	 0A9CD0ukIGrUrXFjhjSoslRu46pfa5BEnTfzIiLw0Rpuxjy5iOaBhCczIHz6wmFynH0S+
+	 h44vhyWbmgZQ4YyBAbMX/DU9ufl3acGifav0y2XUqrvgoJmBURLaFPfWvdSozOp/mW8YL
+	 nKfdDIxF5gbH+/pKUikSzcKTKglJypOAf/T6df20wBGsAv40TRmbAt58dleE/pOWK5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041543;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qvLJP14s8g120DkEV2KIgmaIAhzeNYcu3DkHyCA78Y4=;
-	b=VeeZaMlAIikly/oZZsLpQKgROwBGLzrkrCdgktQuj0BI9usbU0ogvCLbhej7spvnRKQL
-	 cdUsy4Mjjz5bjYAeW6yUBc0PGPdpHhbhnwLPGTxoKNET/LfvJ0K6CHg00hbZeAdxvKuoo
-	 TaTHUhkZLQMnDpB47Bg794ru0xW68xo1qFBP2atKYCIjW+krUZXJu8BU8/vXAYtfjtyDQ
-	 VrdVlOyaxRptXvv8FLaLkKIDqmbcyb1ltMn6IzBH2wf/0GWUoqlkOPC2a829CGqeJEh2i
-	 TKMe3G3uP+Ur3drMVfbsuT128HVfIB0r+y8mBbVlzVrWDaUzPFdG4fFi54EutiyjgWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047298;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=YcMrB9a1t8tBoTtKc/7T2W+J++GEv7tfgYljUqOI12M=;
+	b=WIHrdY/R7sFOwrC/9ztEek5pL4EmS4NBCgP6Z3iOGuylV9iKW3s3hiJoi7CrBVNBQLci
+	 p6AdXpGXHKIreCiTNcoIHIcCNmISl+YitsCBY8viRsJsjsc32zqE9fjNgCaKcFr3QESi9
+	 CF0vpu2rP7a1uw9LbCnMTBLwh6FZwNzA3YTXMoKvzkGAapHEC5cNMWfu1mHGtT7/Aw+/3
+	 ikalcnw9OBFCKveavBWYtuZ9BkOlwgro3I/4jKPcl7VKjz1W0O6WqemJwJdSgdfaD4msn
+	 ucoLrFq83Sx8WShBIBebcDGzp0nnvB2lDbUthSWdlGyfN0WkZp9+NODTSTupVx27GhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKp+lOjo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CU6raKky;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E7A606A31A;
-	Sat, 12 Dec 2026 02:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8FE606A31A;
+	Sat, 12 Dec 2026 03:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B8FE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKp+lOjo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296791F01562;
-	Sat, 12 Dec 2026 02:12:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797041542;
-	bh=qvLJP14s8g120DkEV2KIgmaIAhzeNYcu3DkHyCA78Y4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gKp+lOjoZLdrVh8HAABRpG65hIIaU+BZrECrwYw1PXZZHI/g71PIDRGY73G3g09dy
-	 tknSb4FTlYOJIFI5u68c5zzRWCUln3boPdvel8p1J+3bw8C2Ma5eySlG8LJz6rDvOc
-	 uWckQU/8C/Ev5N4hYfNLcZUOeV7hj8/PN2K1WZPrJsb/qukjzisLo3b5BrI1NkglvZ
-	 Qx6EoV8vEtx1zsl68+rGKCbHjuYegdWaZlprXyYEnuxBqzPqn669GqLN2c6hXkbvlY
-	 +SxarBNyKo/e1FXOAinIwwJedTAmmH3Oa/2NEuFvMq+uZ/S+5NghfWGIWqc5l7KxeJ
-	 WvVCkUqElFulA==
-Date: Sat, 12 Dec 2026 02:12:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Cc: 3514767322@qq.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, Aurelien
- Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
- Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: add NXP PCF8591
-Message-ID: <20261212021216.7fa1ffba@jic23-hlaptop>
-In-Reply-To: <20261211-iio-pcf8591-v1-v2-1-803462724b7a@qq.com>
-References: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
-	<20261211-iio-pcf8591-v1-v2-1-803462724b7a@qq.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CU6raKky
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9761a7;
+	Sat, 12 Dec 2026 11:48:13 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: adc: berlin2-adc: init waitqueue before requesting IRQs
+Date: Sat, 12 Dec 2026 11:48:10 +0800
+Message-ID: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -62,57 +57,95 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2685d942903a1kunm6ce2e0a51008db
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRpJVkpKSUhCThhPQh5CSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=CU6raKkyorikunwQ2YnZOh/2L9MmFXwSWLcf8cnEfLWo7Ilqgk/Th74rknpc0hTTy/Q86FmEqRCtonIfQ+OM1IpalY1a0kc+zPkT/hzHPsQiueHodS4Wd1wDigLUa/lCartlQpzSW3fkXxtPsMAH724oSZGsNtTV73eFU/gpKU4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=YcMrB9a1t8tBoTtKc/7T2W+J++GEv7tfgYljUqOI12M=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 11 Dec 2026 23:21:56 +0800
-Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
+berlin2_adc_probe() requests the ADC and temperature-sensor handlers at
+drivers/iio/adc/berlin2-adc.c:319 and :324 but initializes priv->wq only
+at :329.  __setup_irq() publishes the new action with *old_ptr = new at
+kernel/irq/manage.c:1796 and releases desc->lock and request_mutex before
+it returns (kernel/irq/manage.c:1814 and :1816), so the ADC handler can run
+as soon as the request at :319 returns, with probe still anywhere between
+:319 and :329, including the remaining steps up to the second request at
+:324.
 
-> From: Miao Tianzhong <3514767322@qq.com>
-> 
-> Add a devicetree binding for the NXP PCF8591 8-bit A/D and D/A
-> converter. VDD and VREF are required by the hardware, so describe them
-> as required supplies. The optional external clock input and the IIO
+priv comes from the zeroed allocation in iio_device_alloc()
+(drivers/iio/industrialio-core.c:1755), so during that window
+wq.head.next is NULL and wq.lock has no lockdep class.  If the handler
+sees DATA_RDY set, berlin2_adc_irq() calls wake_up_interruptible() at
+:254, __wake_up_common() (kernel/sched/wait.c:97) walks wq.head at :105
+and dereferences the NULL list entry.  With lockdep enabled the zeroed
+spinlock is reported first as "trying to register non-static key"
+(kernel/locking/lockdep.c:1024); the dereference itself is reported as
+a null-ptr-deref in __wake_up_common().
 
-Bindings shouldn't refer to linux specific parts (even though the
-directory name includes IIO!) io channel cells matches the term
-of the binding property.
+The report from a KASAN and lockdep kernel with an unmodified module:
 
-> channel cells are documented as well.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+ BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
+ Read of size 8 at addr 0000000000000000 by task repro/90
+ Call Trace:
+  __wake_up_common+0x5f/0x140
+  __wake_up+0x36/0x60
+  berlin2_adc_irq+0x14d/0x160 [berlin2_adc]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ RIP: 0010:__wake_up_common+0x5f/0x140
+ CR2: 0000000000000000
 
-One trivial thing inline. Looks good otherwise.
+Move init_waitqueue_head() to just after iio_priv(), before the
+interrupts are requested.  It only writes priv->wq, needs nothing that is
+set up later in probe, and allocates no resource, so no error path
+changes.
 
-Might be worth documenting how the channel mapping via io-channel works
-given 4 input 1 output that could go in either order.
+Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/iio/adc/berlin2-adc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> ---
->  .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   | 59 ++++++++++++++++++++++
->  1 file changed, 59 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-> new file mode 100644
-> index 000000000000..d7aa44361800
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-> @@ -0,0 +1,59 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/adc/nxp,pcf8591.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: NXP PCF8591 8-bit A/D and D/A converter
-> +
-> +maintainers:
-> +  - Miao Tianzhong <3514767322@qq.com>
-> +
-> +description: |
-Drop the | as no formatting to preserve.
+Tested on a 7.4-rc6 kernel with KASAN and lockdep in QEMU, with the
+berlin2-adc module built from unmodified source and the probe held for
+1000 ms right after the first devm_request_irq() (the ADC handler at
+:319) returned, while an ADC interrupt was raised on the other CPU: the
+"trying to register non-static key" report and the null-ptr-deref in
+__wake_up_common() appeared in 3/3 runs.  With this change applied the
+same test gave no report in 1/1 run and probe completed.  The system used
+lacks a Berlin2 SoC, so the syscon regmap, the two interrupts and the
+interrupt source come from a test module; only the environment is
+replaced.  checkpatch --strict reports no style problems (the sign-off
+is added before sending), and the change applies to master
+b3b75d4f18c4.
 
-> +  The PCF8591 is an 8-bit A/D and D/A converter with four analog inputs and
-> +  one analog output, controlled over I2C. The analog inputs can be used as
-> +  single-ended or differential inputs.
-> +
+A reproducer is available privately on request.
 
+diff --git a/drivers/iio/adc/berlin2-adc.c b/drivers/iio/adc/berlin2-adc.c
+index a67edf0bddaa..8a2531a652bb 100644
+--- a/drivers/iio/adc/berlin2-adc.c
++++ b/drivers/iio/adc/berlin2-adc.c
+@@ -302,6 +302,7 @@ static int berlin2_adc_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	priv = iio_priv(indio_dev);
++	init_waitqueue_head(&priv->wq);
+ 
+ 	priv->regmap = syscon_node_to_regmap(parent_np);
+ 	of_node_put(parent_np);
+@@ -326,7 +327,6 @@ static int berlin2_adc_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	init_waitqueue_head(&priv->wq);
+ 	mutex_init(&priv->lock);
+ 
+ 	indio_dev->name = dev_name(&pdev->dev);
