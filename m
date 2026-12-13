@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188575;
-	b=jqAC5duiPrfqe4yQwShqad0SMV3Y5p2XeeK2avtmOAkA+TGPd92tJQ4jvVBCpJbAKOVv
-	 ZKFeISErQACg4Xv3PcBQhKiXIql9EplPge5pb6w8T3iIkrf/xt5w4dmaLPanec4AsJSvr
-	 TL+LbW6h2gwhpowMsEMoSqysGEMRLAHX8YoSUzI+VR4Jgdf7AR8JaMuiy0nEuxrZUCspx
-	 HKfC0XGjs/bmjvUsry6hqm/w7P03H3UCd+59gMJ/w7aC2uNeYsWYfoKL8+dXSHfyzTrR8
-	 jYC4B4GApgLdXhfyTnSu/mxdJMoMwT4Ep71mlkZWPgRbDdriMLVbM7CAU7omfagQsjA==
+	t=1797188756;
+	b=HtuO9EicrjiuNXZ6iKPFfzhYN8c5V32zz4nEd1MEmK5j12ndjtG9NNSyhPWMi+KqILxk
+	 6Y/JLIaN0Eb7v05qqsAzRUIfw5weGPpoK7UQhiWCDCptA7RCWJ2T2oHYa1b7+NXn1u3h4
+	 pAqTHU/CaeYc/pI9LRlKuYa6fggzOl3b+re/i0RrhjTs3bz5OnPgMMkq2ivq9ArTq3KQ2
+	 zzovUXCGFTNCatuH+kHUyFkRle3gvwDem/2AEtYkDIBDWbA9dl3uq3fWRjTetJaGUyzhu
+	 5qBCrcC7aHlNKHcLQkPatoP6uuqj5PIst3DQvQUuIr2r1mLCRGUrnWbJlqZi/uv+YsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188756;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NjxQigj5BdzBcbll6XfhwLpa+YZSViwv+OJjKRdvyfA=;
-	b=BzhaA8XWqIxxSXxdg08XyX0ZbhO+P1uVc3IKmN2dOdwduTp63+r8lGNhQAwaRuRN32uh
-	 3TS0Npm5GBiBicpKnq2NL2cgaYgo3CgbVHssALJdmHxkdpFv6+9vQWv6eT4weeoILU8QE
-	 EG3SBDZmvoo5hfX4IZs6jwf4WE/6/6gv8S1UdVc2T7R6qkTbdQ7/z1BHWE+aUGd7wyEZ0
-	 LOE7YObAImb0DMvkrS2pujdMtoHiLp+pTUrYRw+Dcm0DWRqd4nvYpOiIajX3Npy3MhjMQ
-	 OV49T3I76LqlN20KjgCIwar/UUgqat0N14hwi4kNubDBQ7Vl86kFLMfn93zf6h7YRmQ==
+	bh=QNkprMep6xHc1fg5NV7LSS05n9R7O2Ae5bFfZOM/Zxg=;
+	b=wTZRO2bjOvo7eanfOcLz7Hs3Vu2lZmw76ZcZ1FheI0DF7/23mOiTHu5ZIUzf9mRU8pvS
+	 +s6sUp31EBBo6q8TNNIMprX2geX9ncH/tWShqbjYEDdYd5UgekTEi66CCOeNTn1Jp2GyR
+	 ycf0bCaLRbE9H2KiKgE57aQq5fyAoF0PkeuLqcLv6Kf8G7+XFMNnZUPK5NJFMebboRn6E
+	 DZ/fg+7g/uxWJoiKtaGVsPLRtxCmVTOPVCQxk2eJjyv2b1gdjL2z9qF+idtX0SJYjNG0C
+	 FYgKGCInfrPqqlYTWKhIFQx+UsxPhmvZRcdWv+t2y2tVZAi/jzBhGuSNJTEbg8ChPTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvor2DJO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W10LdMWC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E804606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 19:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BF1606A31D;
+	Sun, 13 Dec 2026 19:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvor2DJO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FC11F00936;
-	Sun, 13 Dec 2026 19:02:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W10LdMWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 626F71F00936;
+	Sun, 13 Dec 2026 19:05:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797188575;
-	bh=NjxQigj5BdzBcbll6XfhwLpa+YZSViwv+OJjKRdvyfA=;
+	s=k20260515; t=1797188756;
+	bh=QNkprMep6xHc1fg5NV7LSS05n9R7O2Ae5bFfZOM/Zxg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Qvor2DJOdhLknDrrR8k8RUGbR6c+6YKWakvFztYubzRz7JZs9qN8VG5A1xGyDiJ8N
-	 KMMS99uU3A97qQEmCEk3TRaBQIRIkNPVcb3fDqxIkQFbfzrSND/5g6MOUq9I6DGgUL
-	 wx3DK9xPFI6drDqhoN8ex1bKKlwfug2nc2VqVH9GSW/4vi/vIDeyGue/86KhtcvRi8
-	 7Tm8mm1EmctyWB69jNV9loohHwU9DHgfiOojr1J2RToA2aMMi2iilhDauqwylOvOfn
-	 hIyi/xaksRgICaCWF1OP4sytp5KInf3ZpZwifS7679K0APpuXdwQNarMD7JLEIcI/G
-	 AiR/D2DjdYadg==
-Date: Sun, 13 Dec 2026 19:02:49 +0000
+	b=W10LdMWC8l1wbbQ1cLMR6vCQ9tKfeVmmL5PvkuHQBc4orGGh+X7RI6zXOzGm24gao
+	 P+DOvoiZ/f+B95MiEJWl1byH5Oe22WncktvYsz+Gnr83hca5xn+P3eqBaj0hQN67bR
+	 t/1pS8Rtm2/eGLu25JPz7TuKT3PfIxOJp3+HNtFUvOcdCObKE0Qc+A+1aGkGkC2gFw
+	 SDKG4WJsE0YIhXactm1cNvVo6kLAlqgL91huae2kPBHm94hO0VEBPqzgeI7g1evDbz
+	 ioZC9CtA3UR+8Yr4pB4NjH44CspsIzkfYWnT0UaPX7B2j+756axBsJQnxvD/1rJ0k9
+	 f+EhOOPEyFwjQ==
+Date: Sun, 13 Dec 2026 19:05:51 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: Re: [PATCH v2] iio: light: tsl4531: Use local dev and
- dev_err_probe() in probe
-Message-ID: <20261213190249.2d1faedc@jic23-hlaptop>
-In-Reply-To: <20261210155940.83224-1-vineet789thakran@gmail.com>
-References: <20261210155940.83224-1-vineet789thakran@gmail.com>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v2 00/18] iio: adc: ad4170-4: Fixes and
+ AD4171-8/AD4190-8/AD4195-8 support
+Message-ID: <20261213190551.57d5aa87@jic23-hlaptop>
+In-Reply-To: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
+References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,19 +70,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 15:59:40 +0000
-Vineet Thakran <vineet789thakran@gmail.com> wrote:
+On Thu, 10 Dec 2026 16:52:12 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-> tsl4531_probe() already has a local struct device pointer. Use it for
-> the remaining &client->dev uses in the function too.
-> 
-> While at it, use dev_err_probe() in the tsl4531_check_id() error path,
-> which is the only error message in probe().
-> 
-> Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-Applied.
+> This series fixes several issues in the existing AD4170-4 driver and
+> binding. The series also adds support for the eight differential input
+> AD4171-8, AD4190-8 and AD4195-8.
+Check the bug sashiko is reporting.
+https://sashiko.dev/#/patchset/20261210-ad419x-release-v2-0-f51041539ebe%40analog.com
 
-Thanks,
-Jonathan
+If it is wrong, then just reply to say that here.
 
+Note you can do this ahead of me asking by taking a look
+to see what is there.  Saves everyone a little time!
+
+J
