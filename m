@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173243;
-	b=nicgZd8Jxc3ElKb+3EwJeONIg3j3Uu29b7Ft7HFRb05Y+chsfHAvE8HIWS5lPNN3qsl3
-	 TJRvJqiBFMgzJuBYmWTRBuflZjJr8aiozYebf95aKDqMJLWTT6nbMKE4En6J/pzfXQJNo
-	 t++OTW2RTL2ONWatHU4eFXbCewPYUyDoeFRwjUYuE3VNfZo+69uQTif9oEJcmhdy5kp1e
-	 jOaKV6r0Qz2KnJjPjZKGoQ9ZVSJdbR/dcNHYPYxEdRxI502NsEy3owgDqLJlpFfs2WzIm
-	 zIL2Tsf+h9aqo4Xgi3lWxAfq2zpABJ0bXNw5UpkoFc1dW1sNguUBa1MFX0y+jNDGbUw==
+	t=1797174623;
+	b=CyebdZPwmdzGo4awAXfPvIeqgbGv6VJXWO86xXSo1RPU5bygve28cIwajszqsXzC5lEp
+	 CDbC7qoZVcNabjwPVpDzWtasl3wALxyhUDnLja4n6istBLZKCA9OXZ+0P4j8/rVUpDBeX
+	 LpL9ziZebUvjX9PgVEVaKVA+mLBhsQ5gVm8W/nMyg5wtRCbljzT7l6pvaV9M+HT3jTVAu
+	 KukOdfCY9GgP5c0C0OwNcyX2Ya46fmCwceAetDSJ2eQp5dSuKwMMhKx0lcgQ3I6lAR2TT
+	 9IxQMpWYNnHj9lANa8mBI+3LTS02ipEh0HMCHxdSBSdItQl8Uscx6Ahb9xzKN7CKUJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173243;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=eBA2U3V0ji3ilklVCEeSZXjSPUrfFSOzQEyiVAhC3Fg=;
-	b=g4OvLCrNiWO183L0PiJI5HDdm7vZn4i9n8+UUJDSwAMoW/gDM5n0eMs2mvztnC9Nbl3S
-	 FwlZkkou2dYyRfebGU8xYkXTkcJ2fdmLsYwlJe2O0Vd+ARVXt0bffZ9+O3URbuYU1h17/
-	 bt03wPwi933ZFDc1ViCNyqwYIbNMZBDaaxhHR+5JMxjAhREzQGKxXKnDTW2Vg0HZ020kR
-	 Prs3d2rWPVzoBBDwSpUhLJDcsuJl3RnndD/U1aSdVJBYIxyg2scYIn80vtv9aSwRTRrLN
-	 pf/p9QxjjDBT+hXColeK2wojKb0+DbtsdYhsskovRn7h6veyn7epLmqGTEpQAQJ9okg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174623;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=9nSccjcdEjrbW9jtRb7dXgLZhTUj+W+lgL5xMj84XFo=;
+	b=pz6h1dr0gmkdhn2IcpqJn9q7IOYHjTMeZuYDdkpp8UlZOH+vXjGr0WJsU9DP2nLHFv7m
+	 3bHExUGPJP6Ky4VRfLduRhqljWJuRoccIvTWo2h16nEYd/O/8y+a1LWqR5RRXPhq9Vwra
+	 y4LuAwyJLx10351MQ/KJqeDHtG7zgTE5ZyUD/J8hqvv6tMTAungpQ8vVi+evD6rvj81Zh
+	 NuqEEvpVcHyQOqIDng4nvYnBbyy5V+EouIKTCWvsInn8BbEDf59sZcRMC1fiuxXBgGmSy
+	 tgCvg6c0jyAE5gwBIEBZr6VDpPYqy9B1Ijxb9Cy9TsDw80ojVPk0bGtA7Pc9+fWYQag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h0PomJVq;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OzH6owE0;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A9C606A329;
-	Sun, 13 Dec 2026 14:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A9C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47305606A327
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 15:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47305606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h0PomJVq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797173243; x=1828709243;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=eBA2U3V0ji3ilklVCEeSZXjSPUrfFSOzQEyiVAhC3Fg=;
-  b=h0PomJVqH/s4Tme7NHHbmO6BpTAbPWg2tTuZzldA2c0aQFrkNv9Cdj6G
-   uFhEfnu8s39kmn/O9C3/5aXy0RpRyaWwnflIqit+mcIVh9O7CdJvqwkLE
-   JEAmkIbfeU0Zu3M5PCwJGoqk9jZRo/v7vP12GvU6RMIPvnNnDFLiPO/JV
-   KFCTcXLiuOee5iOzfNTZ2p9C4V/h6zZuOW5BwDpdkNrok+PeIqR2xrCWL
-   k3ESV4wO9+iJ+akSJxif79LUMheJXMY/GbEtMGsX9RPCqr8wZiW20myB0
-   cMYAyi5kjuSVXIq41s47Dn+COrr428q7wrdPJoHu7rkTIqpMnihWJgl9+
-   w==;
-X-CSE-ConnectionGUID: EghiEGJDRCSIOAVsj4t5qg==
-X-CSE-MsgGUID: 1LSpxnYZS86NoVV46OtZ2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6122639"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6122639"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:47:22 -0800
-X-CSE-ConnectionGUID: YkOTMp+5QP2VsSGZqKQYwg==
-X-CSE-MsgGUID: ESBdgZAhR6CferrwFFTQqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16276560"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:47:20 -0800
-Date: Sun, 13 Dec 2026 16:47:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, linux-iio@vger.kernel.org,
-	petre.rodan@subdimension.ro, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data
- fails
-Message-ID: <ax6v9o5r07vpwgLa@ashevche-desk.local>
-References: <20261213104937.232440-1-vineet789thakran@gmail.com>
- <ax6EIT5BAMpcIOEl@ashevche-desk.local>
- <20261213121926.420249-1-vineet789thakran@gmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OzH6owE0
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id ccctxC7wqOOJnclDMxoC67; Sun, 13 Dec 2026 15:10:16 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id clDLxFCayDPUgclDLxW5eH; Sun, 13 Dec 2026 15:10:15 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1eb557
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=xMuVnn1iFIHWjrb05jwA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=9nSccjcdEjrbW9jtRb7dXgLZhTUj+W+lgL5xMj84XFo=; b=OzH6owE0zJmZ89VEtbbbOx6vsk
+	6p78GYWPRvXl/xbZVHM4EcZLAQd660kyQNG45Jt3OXQbst0F4oK6X36jccg4p0KnxPMJ1GhzciKz9
+	rkOAz+XJGipF1Qkr0xxhnunQYzgi1G80Xt1d7xFQFDIxQrsBN/JqoTKG8ijzNxBbcl4FlUOy0IK2B
+	lvgFQgHx+dJGoPX6xdTAnonhI2XWkPV1V/yhAZVwvwulkCUaOHvrFL86ASHuL42wah4JnLRQFdnbr
+	io2HvD/thNBAAiot2oogh2LoHFAZaIQZWILwrlpaa4jcgtaV3H1La1eyjZ7r0fbuipxQ0GXIUBPh1
+	TPcR3XBw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51094 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xclDL-000000036EQ-12md;
+	Sun, 13 Dec 2026 20:40:15 +0530
+Date: Sun, 13 Dec 2026 07:10:14 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Miao Tianzhong <3514767322@qq.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org
+Subject: Re: SHT15: move to IIO or keep in hwmon?
+Message-ID: <8d8857ec-ca45-4fe3-a18b-f47ef83a80d9@roeck-us.net>
+References: <tencent_AFC2E4FF51249F80FD1CBBD4CC3C55EFEB09@qq.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,57 +83,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213121926.420249-1-vineet789thakran@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <tencent_AFC2E4FF51249F80FD1CBBD4CC3C55EFEB09@qq.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xclDL-000000036EQ-12md
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:51094
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJENtvit7rfH7zTUg0rf/82t8X5MGH2vmPF45dATXJKnya9t0hZnlFRGbJifDY08IdMY0imvQCm/45vSFZoTSrojg+brxMeDPAu8FFVlSFhitY8O4RlY
+ FydxwROZktcX04yBa17LbVr8mrvhCJdeV6y9qbj0IhBBQYtuYw1rIPyrl63iHNRRCC0IP2B+JUWQcVVh2uuTgztfuYXHPkOwNDgKTiPH3dCGFxfL/u8SRYLB
 
-On Sun, Dec 13, 2026 at 12:19:26PM +0000, Vineet Thakran wrote:
-> On Sun, Dec 13, 2026 at 11:40:17AM +0000, Andy Shevchenko wrote:
-> > > Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
-> >
-> > Are you sure? Which HW did you test this on?
+On Sun, Dec 13, 2026 at 10:32:02PM +0800, Miao Tianzhong wrote:
+> Hi Jonathan,
 > 
-> I don't have BMA220 hardware. The patch is compile-tested only, as
-> the notes below the --- say.
+> I am planning to refresh a couple of older sensor drivers and would like
+> to ask about the preferred subsystem for the Sensirion SHT15
+> (drivers/hwmon/sht15.c).
 > 
-> I chose the Fixes tag from the diff of 5c27f1332282. Before that
-> commit, a failed read jumped to a label in front of
-> iio_trigger_notify_done():
-> 
-> 	if (ret < 0)
-> 		goto err;
-> 
-> 	iio_push_to_buffers_with_ts(...);
-> err:
-> 	mutex_unlock(&data->lock);
-> 	iio_trigger_notify_done(indio_dev->trig);
-> 
-> 	return IRQ_HANDLED;
-> 
-> The conversion replaced the goto with "return IRQ_NONE", which skips
-> iio_trigger_notify_done().
+> The temperature-only drivers (e.g. DS1621, LM77) clearly belong in
+> hwmon, so I plan to keep them there. For the SHT15 I am less sure: the
+> chip provides both temperature and humidity, and hwmon has no humidity
+> class, so the driver exposes humidity through custom attributes. The
+> device is connected via a bit-banged two-wire interface (GPIO), not I2C.
 
-Yes, and why do you think it's a wrong behaviour?
-(Note, I do not know the right answer to this Q.)
+Please do not make up reasons for moving drivers to iio. From
+include/linux/hwmon.h:
 
-> > >     This is the same bug as the vl6180 one fixed in
-> > >     https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
-> >
-> > Really?! I see the crucial difference.
-> 
-> vl6180 returned IRQ_HANDLED on that path, while bma220 returns
-> IRQ_NONE. If that is the difference you mean, as far as I can see the
-> return value does not change the trigger state: only
-> iio_trigger_notify_done() decrements use_count, and
-> iio_trigger_poll_nested() does nothing while use_count is non-zero. So
-> I expect capture to stop in both cases. I may be missing something,
-> though. Could you tell me which difference you mean?
+enum hwmon_humidity_attributes {
+        hwmon_humidity_enable,
+        hwmon_humidity_input,
+        hwmon_humidity_label,
+        hwmon_humidity_min,
+        hwmon_humidity_min_hyst,
+        hwmon_humidity_max,
+        hwmon_humidity_max_hyst,
+        hwmon_humidity_alarm,
+        hwmon_humidity_fault,
+        hwmon_humidity_rated_min,
+        hwmon_humidity_rated_max,
+        hwmon_humidity_min_alarm,
+        hwmon_humidity_max_alarm,
+};
 
-Yes, the difference is in the returned code. And this has to be investigated
-using the IIO core behaviour and HW behaviour in this case.
+If you have a preference for iio, or dislike hwmon, please just say so.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Guenter
