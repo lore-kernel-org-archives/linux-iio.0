@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188407;
-	b=5U5SpVoW1Fm/BtCt4giDUxa7Z9pwhu+KLkJTZR+pl4tfXlMJeXM2qyQUiogMfJwkZnef
-	 XeBQtVZyN1ExmmwfSVx/4VwS75XkF3QJl2MEZMeeedYMlOuxqMnh/6yKWShVIqibjRZQ8
-	 jZskePD10Vpdzr6OYOAbNxjhg2xC3g1erWTIWT3KMKXo6nWehXma3ICsR44Zf4vYRidSg
-	 v4UlVmBUXvFUz7Wz0PdFBAkOczl0ZK68fjFUsCNrr7rfD4ggIIETDdXlzSuoUlr0g82i6
-	 p1nKG2yV3YfGqQ7JHhGQmn5owLgh9G9uZjYDzvmxgXT08cORKFhS2uae92c8iyUa1EQ==
+	t=1797188575;
+	b=jqAC5duiPrfqe4yQwShqad0SMV3Y5p2XeeK2avtmOAkA+TGPd92tJQ4jvVBCpJbAKOVv
+	 ZKFeISErQACg4Xv3PcBQhKiXIql9EplPge5pb6w8T3iIkrf/xt5w4dmaLPanec4AsJSvr
+	 TL+LbW6h2gwhpowMsEMoSqysGEMRLAHX8YoSUzI+VR4Jgdf7AR8JaMuiy0nEuxrZUCspx
+	 HKfC0XGjs/bmjvUsry6hqm/w7P03H3UCd+59gMJ/w7aC2uNeYsWYfoKL8+dXSHfyzTrR8
+	 jYC4B4GApgLdXhfyTnSu/mxdJMoMwT4Ep71mlkZWPgRbDdriMLVbM7CAU7omfagQsjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188575;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fd17SGU4jCMpnslgu4aepbsiI1PpKEyTPUAqz0j7wMk=;
-	b=YTh1MP7Tr4ijb/36VbFw86FZoibzilfsMfKpsl/H6iV1f/J56Qj70zfS/N3wKJTO4V2a
-	 tJ+DUdkM49U2AaxP2JZ1yTYeE5wkue9zr3S5Kyby+6Q8c0mde0/Tg2YmemTiHHf1PgZc/
-	 COf35aOaHcs953lSET2LXjsDEIaqNykaw9aPmk5LxnfJ6H/kNw5EHbSlzMS9cd4aTLhgQ
-	 Xb/Krdv4pVUfhL+yWGwIRm0rnZoKDSFHDFO9qOZuvOASxa1LUTzTb23H1AYjR6AhCIfDH
-	 QVQkJulTxvPub30dA4uguDMWpvhyEV40pQFlTg+3GraOOoGLKNnLw9Z6Ocirz0OWUAw==
+	bh=NjxQigj5BdzBcbll6XfhwLpa+YZSViwv+OJjKRdvyfA=;
+	b=BzhaA8XWqIxxSXxdg08XyX0ZbhO+P1uVc3IKmN2dOdwduTp63+r8lGNhQAwaRuRN32uh
+	 3TS0Npm5GBiBicpKnq2NL2cgaYgo3CgbVHssALJdmHxkdpFv6+9vQWv6eT4weeoILU8QE
+	 EG3SBDZmvoo5hfX4IZs6jwf4WE/6/6gv8S1UdVc2T7R6qkTbdQ7/z1BHWE+aUGd7wyEZ0
+	 LOE7YObAImb0DMvkrS2pujdMtoHiLp+pTUrYRw+Dcm0DWRqd4nvYpOiIajX3Npy3MhjMQ
+	 OV49T3I76LqlN20KjgCIwar/UUgqat0N14hwi4kNubDBQ7Vl86kFLMfn93zf6h7YRmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UX4HNRMV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvor2DJO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77FC606A331;
-	Sun, 13 Dec 2026 19:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E804606A31D
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 19:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UX4HNRMV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5C71F00936;
-	Sun, 13 Dec 2026 19:00:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvor2DJO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FC11F00936;
+	Sun, 13 Dec 2026 19:02:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797188406;
-	bh=fd17SGU4jCMpnslgu4aepbsiI1PpKEyTPUAqz0j7wMk=;
+	s=k20260515; t=1797188575;
+	bh=NjxQigj5BdzBcbll6XfhwLpa+YZSViwv+OJjKRdvyfA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UX4HNRMV/k4SbuPMMlM2N4XJgGyyo3QYAFhhHim+22TpuMvkRZnQ2vtj2arWSnzNT
-	 UMqx9CVK7nnIVVbPsLhGabL0uvPDUbkrj5H65z2dL0Tp6v57NF6dRA2jsMPvX8OXXA
-	 WR8m8b0xnUQjkAEjJTgdCPo+rDSZgSdbNsEND0qTjT12VvPmU/ujytmxBwlz9l8mFM
-	 HevngoaaAKcA1776FMGBD+NzV0Jl0Xp/kiu+Lxc+wOCLrdPGq9U3W20SCHrnyLyb48
-	 SgnkfTD22U6lMDoBXDgoO0q1UqNImjZFwYqoZ8xo83yV6yspYE43QVFmrn8VxR6D9C
-	 NEWfBsh0PSe6w==
-Date: Sun, 13 Dec 2026 19:00:01 +0000
+	b=Qvor2DJOdhLknDrrR8k8RUGbR6c+6YKWakvFztYubzRz7JZs9qN8VG5A1xGyDiJ8N
+	 KMMS99uU3A97qQEmCEk3TRaBQIRIkNPVcb3fDqxIkQFbfzrSND/5g6MOUq9I6DGgUL
+	 wx3DK9xPFI6drDqhoN8ex1bKKlwfug2nc2VqVH9GSW/4vi/vIDeyGue/86KhtcvRi8
+	 7Tm8mm1EmctyWB69jNV9loohHwU9DHgfiOojr1J2RToA2aMMi2iilhDauqwylOvOfn
+	 hIyi/xaksRgICaCWF1OP4sytp5KInf3ZpZwifS7679K0APpuXdwQNarMD7JLEIcI/G
+	 AiR/D2DjdYadg==
+Date: Sun, 13 Dec 2026 19:02:49 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261213190001.19e397b4@jic23-hlaptop>
-In-Reply-To: <20261210184910.14167-5-ardox@axos-project.com>
-References: <20261210184910.14167-1-ardox@axos-project.com>
-	<20261210184910.14167-5-ardox@axos-project.com>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: Re: [PATCH v2] iio: light: tsl4531: Use local dev and
+ dev_err_probe() in probe
+Message-ID: <20261213190249.2d1faedc@jic23-hlaptop>
+In-Reply-To: <20261210155940.83224-1-vineet789thakran@gmail.com>
+References: <20261210155940.83224-1-vineet789thakran@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,104 +64,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 19:49:10 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+On Thu, 10 Dec 2026 15:59:40 +0000
+Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
-> On some HID Human Presence Detection (HPD) sensors (such as the
-> Shinetech ASUS HPD sensor), the low presence distance threshold
-> feature defaults to 0 on cold boot and after system resume, preventing
-> presence state transitions from firing.
+> tsl4531_probe() already has a local struct device pointer. Use it for
+> the remaining &client->dev uses in the function too.
 > 
-> Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> resume; if unset or out of range, initialize it to a sensible default
-> (1200 mm, clamped to the device's reported min/max feature bounds and
-> converted to the attribute's HID linear unit exponent).
+> While at it, use dev_err_probe() in the tsl4531_check_id() error path,
+> which is the only error message in probe().
 > 
+> Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Applied.
 
-What is the impact of it not being set?  Can userspace turn it on later
-for example?  I'm not entirely clear why a kernel fix is the right choice.
-
-> Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
-
-Just a few questions around runtime PM from me.
-
-This will need review from those more familiar with the HID
-sensors stuff than I am.
-
+Thanks,
 Jonathan
-
-> ---
->  drivers/iio/light/hid-sensor-prox.c | 224 +++++++++++++++++++++++++++-
->  1 file changed, 222 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
-> index 5b7af46f5..6f237784b 100644
-> --- a/drivers/iio/light/hid-sensor-prox.c
-> +++ b/drivers/iio/light/hid-sensor-prox.c
-
-
->  
-> +static int __maybe_unused hid_prox_suspend(struct device *dev)
-> +{
-> +	if (!hid_sensor_pm_ops.suspend)
-> +		return 0;
-> +
-> +	return hid_sensor_pm_ops.suspend(dev);
-> +}
-> +
-> +static int __maybe_unused hid_prox_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct prox_state *prox_state = iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &prox_state->threshold_lock)
-> +		prox_state->threshold_configured = false;
-> +
-> +	if (!hid_sensor_pm_ops.resume) {
-> +		prox_ensure_presence_threshold(prox_state, false);
-> +		return 0;
-> +	}
-> +
-> +	ret = hid_sensor_pm_ops.resume(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	prox_ensure_presence_threshold(prox_state, false);
-> +
-> +	return 0;
-> +}
-> +
-> +static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
-> +{
-> +	if (!hid_sensor_pm_ops.runtime_suspend)
-> +		return 0;
-> +
-> +	return hid_sensor_pm_ops.runtime_suspend(dev);
-
-Should this be using the pm_runtime_force_suspend() helper to avoid bothering
-to suspend the already suspended?
-
-> +}
-> +
-> +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct prox_state *prox_state = iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	if (!hid_sensor_pm_ops.runtime_resume)
-> +		return 0;
-> +
-> +	ret = hid_sensor_pm_ops.runtime_resume(dev);
-
-Similar to above. There are helpers for this corner.
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	prox_ensure_presence_threshold(prox_state, true);
-> +
-> +	return 0;
-> +}
 
