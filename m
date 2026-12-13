@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193786;
-	b=Y0UE/V2gqkAJbj1gG80AWDf5I/UnI4/Q2KvrrKeNqhLxqtZpMJVxnX+ypX4P5rOF5m1v
-	 1NlKVGD9Fqh2WuRxJFAsiziJlU9+Yf4pAVyj7HZpqMs3gSp0IvbwCZ0yjkvOdboJsAyyx
-	 oUdbQgdYg1q7V+JcIoMHHX0Kq9eBEXMTR3E2Ka8ORHkGvNrZSZb8Zl1dV8ClQnvcWF/wC
-	 2fh4MfJVs9keRF5XPGrCEaBj/wXQa2MfCWH2nIE/BNvVotkS17HWkzycjkEWpkt4jZqyy
-	 GxoWHhJXDSHLUentta5DghDSRnrYkJhycSCOG3sL3d3/Ot1uRJyxPInBaQivea+bDOw==
+	t=1797194528;
+	b=rVGEwAcMdD+vkI8wlk4Ys9oFVJWdyPLBuo7Pvj9u3ffbuPwHUl52JwRtVomAA8A5DuIG
+	 Jsf1q0tUW5cimNommP+CU23qeTHouLqxGeAYsSjcEpoYH7yuF3/ceXvfJ7VQ6Fz6oAOv9
+	 I9kPBiUqqsvJbXo/m3F305OpZNCqz0JHs8cUm8F4m+OpKNCovOfYTWMcv+oJiZlEtppIl
+	 +SfO0d4jZdGNLA3gmKXqjsJw7gA2y3NDqPitODjFJTZGsWhYgU0RXUP/eSWI33MlmwHQx
+	 UMMlsHlzCkSmIDhdL6L+4B3NbjDBJ08n6GSypCyRzDE63zMynQ9PjqUBKSxL2yPRyUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194528;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pikamvMC948E3Q0dArDW/TW/Em0HK/67Q4ahbThtO9A=;
-	b=GZ5WpJUNLev0F2XLFNMlpFyGmmz8zwK/OC3lYSW+0cTp3P+vZv2eDiUM78EfptrY02zZ
-	 1B4a6OoCP5vHKoYzf9dqM/bTVIwM+LMaCIsMm6ZllJFpqjLlO3KqVnCLTNjOHu9Cxa1g2
-	 h7Rd9itpkLIZHQU7lv7H525wsqUs4nqDai7SSKeewT4MKNt5zr0skoeWQIX/M7YFwJI5K
-	 RIurMLDrFE739P5BPBUnjV3ejmEXMTcyB9NEUMOhAjQXHHlWeDTWk1+ug6o6FWCIywvt2
-	 LHZYLLJcn3uZx4RAlUcoQjnSHZJi1Ifb1bsrsi9P6fKz81nIQW+tU6zvVeMf4IR3ueQ==
+	bh=iqARHmvNGl9g/EW0kWxq+QRAZMVy2Ko2ti20lNg0r/w=;
+	b=p6qG5tNpliL5AmRAvZpXM5MBBXGDX5GdAmEnhPnXiHCILusTqwbRn/upYD/6ene2DF4T
+	 djvibBNzXY29G/U6Nc6DAPTGeYruIpB7cp+BulybWQZmi2NSn+3n8fB9EWjbslNGsVZX6
+	 fmkn+RyksTEvSnuoL7hs2AZn8NgojXX51oKRH3g2XPUNi33+e5Q+ucqcR39RJufFVSFGB
+	 WGLVnY81lsM+z5/yhg5mlW8JtmBk1Lu7LSPp0KplX9naflVqMASkrIIU0vNgirOxXfnbh
+	 LEWr2dWLk53/j2E1TzxBurwB07TACnwduOWDCU8p1/iKngfVuX5ZukJsjo3acwN9p/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa7WxQMG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTomuGNw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A42606A31D;
-	Sun, 13 Dec 2026 20:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC1E606A31D
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 20:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa7WxQMG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D366F1F00936;
-	Sun, 13 Dec 2026 20:29:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTomuGNw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310821F00936;
+	Sun, 13 Dec 2026 20:42:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193786;
-	bh=pikamvMC948E3Q0dArDW/TW/Em0HK/67Q4ahbThtO9A=;
+	s=k20260515; t=1797194528;
+	bh=iqARHmvNGl9g/EW0kWxq+QRAZMVy2Ko2ti20lNg0r/w=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wa7WxQMGy8KjbNqFZtJirmrJypUqdEn/MhLDmWeTYnBDDdav6TFMMo9prVY6G0SrL
-	 hr18cijPa6FLiUYvcgDJHmQl9SM4bhOc5QDVCtGetStJFZjPVRnuxBtJu3DHqSICsq
-	 bP4iJf6lwv8TDRDjl5rwrdbi4FHr9Bl7kjxmtpd0OXDUpfIjpf5ASmJ+DACCmTasp6
-	 2P5I6+woEaUyL2yKXe5Pbsf0CiZrcvzCmww0n5NEgHLoU3mhhWiUlaZFmeiC97NV8i
-	 URjPJyc9QtuvgQ2jVCqZfxyJnZuIZ/WgniF0HIU5owwV2L7LI1/6bNaYHzNbyJgNRy
-	 732m4OR5raFgQ==
-Date: Sun, 13 Dec 2026 20:29:10 +0000
+	b=WTomuGNwQ5A24Dp5orVHrG+ONy0umEG9tPPmkz3pBYH+kqkntXZVpAEmAp+dKNnK/
+	 YHxz0A/REz2P02RI9fREx39tzt2fDcHun9AT3LO61c8Mk8lScOHnPSN2AAItTxzGP0
+	 6hadw4ungDBcPfZJRujnoR9UZwUJkABeTatMurY6DxVFaBLbmhYAmXB658U6Kc9xjh
+	 CKW7s+wxNCRsYHk0z4jMnhENwMXW8f0yzUp9xwDQVaKiVHXxxdfqJpAV4V5RMCI3TH
+	 /RQB2vc7XI7QN7MQboJfeyKbtSSf8guH0gYfBQAt5/rmYSQ7tr8lNBY8fMF62b6JcM
+	 VLJMwsF7J+12g==
+Date: Sun, 13 Dec 2026 20:41:15 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Cc: shyckless@gmail.com, sozdayvek@gmail.com, dlechner@baylibre.com,
- andy@kernel.org, nuno.sa@analog.com, linux-kernel@vger.kernel.org,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH 0/2] iio: light: Disable runtime PM if
- iio_device_register() fails
-Message-ID: <20261213202910.1d6dc4ae@jic23-hlaptop>
-In-Reply-To: <20261210-iio-light-rpm-v1-0-db850400d4e0@gmail.com>
-References: <20261210-iio-light-rpm-v1-0-db850400d4e0@gmail.com>
+To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <dlechner@baylibre.com>,
+ <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>, <andy@kernel.org>,
+ <joshua.crofts1@gmail.com>, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 1/2] iio: temperature: max30210: drop stale STATUS
+ flags before enabling a source
+Message-ID: <20261213204115.03a8ee58@jic23-hlaptop>
+In-Reply-To: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
+References: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,43 +64,155 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 12:42:39 +0000
-Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
+On Thu, 10 Dec 2026 18:50:20 +0800
+John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
 
-> isl29028 and us5182d enable runtime PM and then register the IIO
-> device. If the registration fails, probe returns with runtime PM still
-> enabled, which can cause an unbalanced pm_runtime_enable() warning or
-> make a subsequent probe fail. Both patches disable it again, like the
-> remove() callbacks do.
+> STATUS latches the A_FULL, TEMP_HI and TEMP_LO flags whether or not the
+> matching source is enabled in INT_EN, and is cleared on read. A flag
+> that was latched while its source was masked stays set, a stale A_FULL
+> even survives a FIFO flush, and is then serviced together with the next
+> real interrupt. That can push a spurious threshold event right after a
+> threshold event is enabled, or make max30210_fifo_read() read a full
+> watermark from an almost empty FIFO.
 > 
-> Stepan Ionichev previously proposed converting these drivers to
-> devm_pm_runtime_enable() to fix the same probe error paths [1][2].
-> Jonathan asked for more work there to avoid mixing devm and goto based
-> cleanup, and there has been no new version since. This series keeps the existing manual runtime PM
-> management and only adds the missing cleanup on registration failure.
+> Move the STATUS handling of the interrupt handler into a helper that
+> drops the flags of sources which are not enabled in INT_EN and services
+> the others. Use it in postenable() before the autonomous conversion is
+> started and in write_event_config() before a threshold event is enabled,
+> so a stale flag is cleared before its source is enabled.
 > 
-> [1] https://lore.kernel.org/all/184ef63b17643278dde6b9c15a9d6d1defd9d7c1.1780050609.git.sozdayvek@gmail.com/
-> [2] https://lore.kernel.org/all/ba9abb34df8a0b16015817c44bd4a22d53d2c065.1780051096.git.sozdayvek@gmail.com/
+> postenable() used to skip the STATUS read when a threshold event was
+> already armed, so that it could not swallow a pending TEMP_HI/TEMP_LO
+> flag. The helper pushes those events instead, so the read is now always
+> done.
 > 
-> Found with a static analysis tool and checked by hand. Compile tested
-> on x86_64 (W=1); I don't have the hardware.
+> Take st->lock in the interrupt handler so that the STATUS handling of
+> the handler, postenable() and write_event_config() cannot interleave.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20261125025425.1176-1-johnerasmusmari.geronimo%40analog.com
+> Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+> Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Both applied to the fixes-togreg-for-7.5 branch of iio.git that I just dragged
+forward to be on char-misc/char-misc-next.
 
-Longer term I'd like someone to take a look at whether a full devm conversion
-is sensible, but it is a bit fiddly in both these drivers, so let's
-take this now. Applied to the fixes-togreg branch of iio.git.
-Thanks,
 
-Jonathan
-
-> 
 > ---
-> Suyuan Wang (2):
->       iio: light: isl29028: Disable runtime PM if iio_device_register() fails
->       iio: light: us5182d: Disable runtime PM if iio_device_register() fails
+> Changes in v2 (v1: https://lore.kernel.org/all/20261207072449.840-1-johnerasmusmari.geronimo@analog.com/):
+> - Credit sashiko with Reported-by/Closes tags instead of a sentence (Andy).
+> - Let max30210_service_status() return irqreturn_t again, as the original
+>   interrupt handler did, so the handler is a plain return of the helper and
+>   the diff is smaller (Andy). The callers that only want to drop stale
+>   flags ignore the value; a failed read is logged and the register writes
+>   that follow report a dead bus.
+> - Not changed: lockdep_assert_held() stays as in max30210_autoconv_get()
+>   and _put(); __must_hold() would need the state pointer as a parameter
+>   while the helper gets it from iio_priv().
 > 
->  drivers/iio/light/isl29028.c | 1 +
->  drivers/iio/light/us5182d.c  | 5 ++++-
->  2 files changed, 5 insertions(+), 1 deletion(-)
+> Follow-up to the MAX30210 series, now in the togreg branch of iio.git.
+> Applies on top of togreg (3d5fc6629ce1).
 > 
+> Tested on a real MAX30210 (Raspberry Pi 4, 6.12 based vendor kernel, no
+> KASAN or lockdep); this version is only build-tested against mainline.
+> A test that latches a stale TEMP_LO or A_FULL flag while its source is
+> masked and then arms the event or starts the FIFO fails on the applied
+> driver (a spurious threshold event, or a FIFO read of a full watermark
+> logging "Invalid data") and passes with this patch. Also run with this
+> patch: the FIFO stream with a fresh first sample, the watermark clamp,
+> threshold events in both directions, 50 buffer enable/disable cycles,
+> the buffer enabled with events already armed and the other way round,
+> 20 and 60 rmmod/insmod cycles with interrupts firing, 20 s of toggling
+> events, thresholds, sampling frequency and the buffer together, and 15
+> removals under that load.
+>  drivers/iio/temperature/max30210.c | 39 +++++++++++++++++++++---------
+>  1 file changed, 27 insertions(+), 12 deletions(-)
 > 
+> diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
+> index 5f704bf9a8480..aa4b8ecc1e980 100644
+> --- a/drivers/iio/temperature/max30210.c
+> +++ b/drivers/iio/temperature/max30210.c
+> @@ -228,20 +228,27 @@ static void max30210_fifo_read(struct iio_dev *indio_dev)
+>  	}
+>  }
+>  
+> -static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
+> +/*
+> + * Read and clear STATUS and service the flags that are enabled in INT_EN.
+> + * Flags of sources that are not enabled are dropped: STATUS latches them
+> + * whether or not they are enabled, so reading it before enabling a source
+> + * discards a stale flag. Read errors are only logged here; the callers that
+> + * enable a source go on to write the device and report a dead bus there.
+> + */
+> +static irqreturn_t max30210_service_status(struct iio_dev *indio_dev)
+>  {
+> -	struct iio_dev *indio_dev = dev_id;
+>  	struct max30210_state *st = iio_priv(indio_dev);
+>  	unsigned int status, enabled;
+>  	int ret;
+>  
+> +	lockdep_assert_held(&st->lock);
+> +
+>  	ret = regmap_read(st->regmap, MAX30210_STATUS_REG, &status);
+>  	if (ret) {
+>  		dev_err_ratelimited(&indio_dev->dev, "Status read failed\n");
+>  		return IRQ_NONE;
+>  	}
+>  
+> -	/* STATUS flags are set whether or not they are enabled in INT_EN. */
+>  	ret = regmap_read(st->regmap, MAX30210_INT_EN_REG, &enabled);
+>  	if (ret) {
+>  		dev_err_ratelimited(&indio_dev->dev, "Interrupt enable read failed\n");
+> @@ -274,6 +281,16 @@ static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
+> +{
+> +	struct iio_dev *indio_dev = dev_id;
+> +	struct max30210_state *st = iio_priv(indio_dev);
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	return max30210_service_status(indio_dev);
+> +}
+> +
+>  static int max30210_reg_access(struct iio_dev *indio_dev, unsigned int reg,
+>  			       unsigned int writeval, unsigned int *readval)
+>  {
+> @@ -397,6 +414,9 @@ static int max30210_write_event_config(struct iio_dev *indio_dev,
+>  	 * of whether the FIFO buffer is also enabled.
+>  	 */
+>  	if (state) {
+> +		/* Drop a flag latched while this event was masked. */
+> +		max30210_service_status(indio_dev);
+> +
+>  		ret = max30210_autoconv_get(st);
+>  		if (ret)
+>  			return ret;
+> @@ -606,21 +626,16 @@ static int max30210_buffer_preenable(struct iio_dev *indio_dev)
+>  static int max30210_buffer_postenable(struct iio_dev *indio_dev)
+>  {
+>  	struct max30210_state *st = iio_priv(indio_dev);
+> -	unsigned int status;
+>  	int ret;
+>  
+>  	guard(mutex)(&st->lock);
+>  
+>  	/*
+> -	 * Clear a stale A_FULL so it cannot fire on the flushed FIFO. With
+> -	 * no autoconv user no threshold event is armed, so STATUS holds
+> -	 * nothing worth keeping; otherwise leave it for the IRQ handler.
+> +	 * Clear a stale A_FULL so it cannot fire on the flushed FIFO. A_FULL
+> +	 * is still masked here; pending threshold flags of armed events are
+> +	 * pushed as events instead of being lost.
+>  	 */
+> -	if (!st->autoconv_users) {
+> -		ret = regmap_read(st->regmap, MAX30210_STATUS_REG, &status);
+> -		if (ret)
+> -			return ret;
+> -	}
+> +	max30210_service_status(indio_dev);
+>  
+>  	ret = max30210_autoconv_get(st);
+>  	if (ret)
 
