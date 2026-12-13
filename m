@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180646;
-	b=BrE71WwmuBNMHsfRe7t3GsXL1qPrGHS1K7I53wBFgSDJ9e88ffXjUGTrl1XHtAjwNYvn
-	 uIjrGiUzDEUJq7QMp8xxrD03IAIKmAXUdk4NPEsGAAIQeGO+E1OJl/PP3A4wzFL/Bk36E
-	 vVv/o/P12pgaP4KF0ei6PJY1JcSYxWP5/bSfZjRC0L/5/suikKuvjWFy3ufewdlLcvFgi
-	 7DeTVVq63OtqoZVyFuYo+5aij2W16ws0/GCD5Kjy4gciIlnJpUCuX3GlkMFZVlK2TPg1J
-	 IuPw9COEsjB7w1X3RRnj1iUulM5rE36jV6dWiOmZ3pnDRsP5MSc4Rac/Pz7L+P/e90g==
+	t=1797180647;
+	b=ZeLq15hYbg/spWfes5q6U9MW3YWgXNVHNwZyKtTU9TZ5hvwMwMrkzDMmbPTEnTxES7iB
+	 MwhOf6TYPIQsYOcMAOurTChj5lgV7ZqqXpFoooyshwklk40MlIT6uQyMkH3pprmYvaZ/f
+	 iAxLVukQSymOgC61fhbWdEnJ+OHm+xVSvF6xVi5FlDacPsfGCecrs5VjIX44U+H0byp5X
+	 C5CAb6LYlW9Nw8hbkfZSePKepkBX4bM+wxPltOZTJG/eyRdM39RHKUgTs++y+ZYB1UT3D
+	 Vu3v8CHjxtze9samBOB8UJKnoc3j4Wdfbj6p+uq5ut+iDZByqVTT8OOcvI+X2XzndQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180646;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=sRjNiLYyA3YW6BS10pOgNF4fLLtWGzWyGEsogSC1KIo=;
-	b=fGli7TUdYzHumZLrvCVEbi1Pil9o0PnBMO3WPD5GKZUIEqgZPtZtHYSl2yeI8UBhz9Pa
-	 qT1stWhj48uhE/VLSKHkga+Kiu2skfSLDmW0WMq/swmkyXHq9H0scwFCBH9ko9vJmPBjR
-	 mgadHf64q48S78qx1YyZ2Qyc6pUMsiGd+G9yvn3N2EJuPOgCrzZkHUbBF6c5qmFMfcLK7
-	 NPgpp1xDKptTACXjZQJKJD8b3UyXjKgW82D6hV/LNAtDbuWtajg8Gqu5PHoguCTr/U3lm
-	 7RCRMslb+hCOYHTNaTWQxxe/Ejpu0dlM21SKArnjRLBGkLCxCQ2CMJYFRntr9yygnRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180647;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KWPDFqBWwUr7s2HdiLN2la4i8u3Z9dmaBrUnkIpAfrs=;
+	b=Lhiq0Ux6jEABaIttJiCfHxPBR19NC+62Cm5W5WyTvnNzi3OwjMmfJbNh5avAbWUMATx8
+	 VWWsF+hSuHjhEBbOEWn1JbLRAXs+SgFaHsq46Xpk5elofJSu35cp3GNlQ9cnMF4v+Nt5R
+	 sQgLvAi5HjZ/KKNSt51vuvhMGFi8cIpaTOKZiDuXC64/bondJGwpUJogEdyS61lKKwY7Z
+	 vxB9uuDrWVi7TH/ZwkwROiOiqSLTgRu548br8gUNFlwzBF7K1pR7fF07BB1L0xHPHUux7
+	 sgMAUBKWc6dhJRzouTGPnvP/OSOe+g7h7Wmx5KE6mVYMJm8GBY23RUPOR99VopCBi1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4cY567t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2I+aXHD;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC215606A31D;
-	Sun, 13 Dec 2026 16:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CD960A2619;
+	Sun, 13 Dec 2026 16:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4cY567t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2I+aXHD
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180646;
-	b=QqYFPzYARo3c0obEpDNN1CnuInqZ76ga4WHLM+KzZuEn3yvFAPoMTDy0I+RJ2GJyw0cM
-	 YsTe/mzR4wKCo0vSQbOfC9VSJRBNlK7A1ttS/tmAjIYAV0+7G8Miplw6YB4ccpElLWTrl
-	 d7hmFiMjGlJUFZGsYky9d/vASbvC/fJGvziJ1LdZChCFWn2OPzc5h51VLLla8JZOXv7S9
-	 6AieRtWwgK+wWJWk2Kmnek0uTKGTP1vmkUCmfaI/+nDVv+9q7PAL5JG7QyCTWUsrWCFl5
-	 aVcCi2dijjxn0GzTV6OLnjY9131xa/QIGFTlGiOQaZpPEMwdVPQysyZkz7tbil7yYeg==
+	t=1797180647;
+	b=WO2Kertg4BTs8dhW7Z0T60CFdczT4GN7Fo6bxhyupVkhYll2rH66bhoPdX9CGsI2WqFn
+	 GB2y0wjSJ91Bm8gMvn9FRMI6V4OtFe2IMKfCtPSx2NS3YedtY8diayhVl0v2v3OCpcINa
+	 McV/vicUI5ENhz1weW95BOvvF4qu/DPFlblTs3MkBc3p2xAS3d4Nyo8VcPe8/3i+t2E9H
+	 IXe1f8TKy59zsEh8OiZW9o4zr66cxzsu6OnHa8ZXC5Br/cuvHuROF8EFgGv9W4L6k/JFn
+	 oPrELUysCgxx+/0WVOnzLilxesDS+cK7dFdKrOnxAg176bXPn313lvWdZIPSoP3blMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180646;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=sRjNiLYyA3YW6BS10pOgNF4fLLtWGzWyGEsogSC1KIo=;
-	b=2x6tRZIXaqiHwiBMdeW5B1scA04ydWyvfFzi7Q2qL1bSwDUj/yHEuwy1TAvJRhL0mfd0
-	 30H8ch3VJC34bwbzJ2vzYPopVLGuJh8fzHRZgAOwkb+UsHvZ6tIyZmEraw9bnu/eSeYmg
-	 PxeGPVCAk845NnlRlJa1/572qCMGVLCISrqPctENjzccBm+db5eu2CEQS/t0eaTMLv0hg
-	 N6zrwgrWPitSoj4eRweySLm3u2DRegqVKjriDNjJZo18fzpSXuYnzkmkrx/EnttDBGFl1
-	 rECnkUvr3KoZbMAg/Mo2g3QujR3TvdlfyjuiZxln4cir5S3RSzfgyF4uvDL6n0X4ogA==
+	c=relaxed/relaxed; t=1797180647;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KWPDFqBWwUr7s2HdiLN2la4i8u3Z9dmaBrUnkIpAfrs=;
+	b=Qg0sO9cAFQQyA/zhSnqeO5IlQyQMtO3B+Z9HW+ojCXeY6En2ebSGcS1bVLY+lm6ZulO+
+	 0/Gq5YRymLgpBjkEg+fxGurRoInojhThVy0rw1gLk6eYYcSywlWgs1S3XHTFkSke9WRIL
+	 LFbaSDg9IH/nmGkAeNIn9CfkwFLUiMNFHcNsjepocxugQVJNoaP3seCi+zw+hsgdIuztc
+	 wmwexhArEqnTDl9Q94GhtlN8CoMmIOCANiTMJbl1oYky/cuZpWXxkTabD7mYwTi3A4Cy/
+	 mB5PdYKwHf9cwl/Enh1b55ObAcXZA2mbJUIKICUj5lgh6FoODXdzCSrJkkIvNsRKxSg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7890C1F01805;
-	Sun, 13 Dec 2026 16:50:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 063E61F0157A;
+	Sun, 13 Dec 2026 16:50:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180646;
-	bh=sRjNiLYyA3YW6BS10pOgNF4fLLtWGzWyGEsogSC1KIo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Q4cY567tF5oRFujNhko26aX04Txh49PPoSChbVT3GSje4zdQEr9E1nePRDEqg+Vda
-	 QwP1x5521eXqXiM9k+u1kAKdOTJPvE3zB0QVt1y7MHFVcUmiHpV6DnK+oeUFFzyU5h
-	 WQ3nf5sLjdt5tftrnDdOjXjJZaUtYFbSE/rvD+0XEbBTS+Gji8RfI7mRTEKE9Z+DEA
-	 tK7vhgmyXr79L3BLEHLWrGPN4lah4l7nyL855CjnKpWXQ3sue9N1NoHp5xt819iMte
-	 D7IbvutaqGNXhd6lQpnzkoKBDYWuz2/pAM2mauiVHNM30pXKGQ6fXM/gD4b2xRaJki
-	 a3OP5tifFm5xQ==
+	s=k20260515; t=1797180647;
+	bh=KWPDFqBWwUr7s2HdiLN2la4i8u3Z9dmaBrUnkIpAfrs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=E2I+aXHDXyzYHb6mQe5dAHhwEBlDoj2x8u5TiCj1CP0W08voaC/B+NKWH6KHI8QXz
+	 5PKU5znLIuABuaZB7JP8/JmHn352RLmYJLU57asBAmwVkj5DePmgLf4EdrsTQm+Cj/
+	 z5o5pNYvGWbp9dLr54zlza3rAsrUeSM/Ha0zs2Ka+O4zJMeNCj+iKDfgZ+7PDkW4CE
+	 jURSTRcgmunfpRv8U6uQ7Qi3i1A9HiDB7Qn/LG5S5f4qkqdqyzzlhn6LI2NQoalSaB
+	 7YWV6F6g5/KTy466AgOvACmS0nIz9Igx2u4r40DTI5kGXWlDCn+czIITZPdTyNM+eO
+	 qYSqFJhhd+p1w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ED79853596;
-	Sun, 13 Dec 2026 16:50:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 53BCE535A8;
+	Sun, 13 Dec 2026 16:50:44 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH v2 0/5] iio: adc: mt6359-auxadc: VIN, temperature and
- descriptor fixes
-Date: Sun, 13 Dec 2026 22:20:42 +0530
-Message-Id: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
+Date: Sun, 13 Dec 2026 22:20:44 +0530
+Subject: [PATCH v2 2/5] iio: adc: mt6359-auxadc: Fix the MT6363 VIN input
+ select register
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CMBBEf4Xs2RraaqOe/A/Doe4utiZS0gKBE
- P7dFu8eX+bNzAqJo+cEt2qFyJNPPnQZ1KECdLZ7sfCUGVStjFRSC1t0YcfZEorWzxmoZYt0Pl0
- MacjFPvIe5N6j+XEan2/GoSwVw/k0hLjsr5Ms3t+DSYpaaINEjPIqSd8X60I4YvhAs23bF9tgZ
- 4XGAAAA
-X-Change-ID: 20261213-aries-auxadc-fixes-dfeacd5486d3
+Message-Id: <20261213-aries-auxadc-fixes-v2-2-ff69f02bb14d@yahoo.com>
+References: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
+In-Reply-To: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -103,57 +99,49 @@ Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
  Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180642; l=1928;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180642; l=1070;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=yZJTN6n82+0binMWGKiJ1XdiUwiasG17M8+RvkViXKY=;
- b=a1NLM6G8fa2L9E2+FHX0J2r3Oa9ovMfbZUPgwpE0SFhB9yhRTgUgn+U+2OxOBZ+0XywxZvMSz
- jXmXCBqjRzPA+FP4xKaEPniwKYNxpUlW3G5f/sUmzVt7PUqVG89EM9e
+ bh=hU2bb3Jie1LzibKyokjCdJWCYKMwA8U2GLo02Zo3lDs=;
+ b=Oy3qqdrOBBdnTxZe3EgZy3zX2P+48y5Pl9fEnSLVAMzzZmruIYGhSNPcKX3s42U/ZzM0h9OCH
+ 4kKuMg5PMYvBeFGvVvtecClDeJJCBI2aIfNo6HfhS64myKuuA2EfWzC
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Fixes for the MT6357, MT6363 and MT6373 AUXADC support, found while
-reading the board NTCs of the OnePlus Pad (MediaTek MT6983):
-- the MT6357 dcxo_v channel has no descriptor, so reading it writes to
-  register index 0 and a scale read divides by zero;
-- the VIN input select register is missing from the MT6363 and MT6373
-  register tables, so reading a VIN channel indexes past them;
-- the VIN result is read from the wrong register;
-- the MT6373 buck temperatures are read at the MT6363 offsets;
-- the VIN pull-up stays connected when a conversion fails.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
+The VIN channels select their input in PMIC_AUXADC_SDMADC_CON0, which is
+missing from the register table of the MT6363 and MT6373. The table ends
+before that index, so reading a VIN channel reads the register address
+from past the end of the array, and writes the input select and pull-up
+to whatever register that happens to be.
 
+Add the register.
+
+Fixes: d6f49313272b ("iio: adc: mt6359: Add support for MediaTek MT6363 PMIC AUXADC")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Changes in v2:
-- New patch 1/5: reject channels without a descriptor (Sashiko).
-- 2/5: the commit message describes the out of bounds read (Sashiko).
-- 5/5: keep the pull-up result in its own variable instead of reusing
-  adc_stop_err, and check the conversion error first, then the pull-up
-  one, after the block (Andy). Add a Fixes tag.
-- Link to v1: https://patch.msgid.link/20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com
+ drivers/iio/adc/mt6359-auxadc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-Venkat Yadlapati (5):
-      iio: adc: mt6359-auxadc: Reject channels without a descriptor
-      iio: adc: mt6359-auxadc: Fix the MT6363 VIN input select register
-      iio: adc: mt6359-auxadc: Fix the MT6363 and MT6373 VIN result register
-      iio: adc: mt6359-auxadc: Fix the MT6373 buck temperature registers
-      iio: adc: mt6359-auxadc: Disconnect the VIN pull-up on errors
+diff --git a/drivers/iio/adc/mt6359-auxadc.c b/drivers/iio/adc/mt6359-auxadc.c
+index 180159f3ce52..d15f78d7645f 100644
+--- a/drivers/iio/adc/mt6359-auxadc.c
++++ b/drivers/iio/adc/mt6359-auxadc.c
+@@ -408,6 +408,7 @@ static const u16 mt6363_auxadc_regs[] = {
+ 	[PMIC_AUXADC_RQST1]	= 0x1109,
+ 	[PMIC_AUXADC_RQST3]	= 0x110c,
+ 	[PMIC_AUXADC_ADC0]	= 0x1088,
++	[PMIC_AUXADC_SDMADC_CON0] = 0x11c4,
+ 	[PMIC_AUXADC_IMP0]	= 0x1208,
+ 	[PMIC_AUXADC_IMP1]	= 0x1209,
+ };
 
- drivers/iio/adc/mt6359-auxadc.c | 55 ++++++++++++++++++++++-------------------
- 1 file changed, 30 insertions(+), 25 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-auxadc-fixes-dfeacd5486d3
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
