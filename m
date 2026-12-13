@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190203;
-	b=gn/qHko4jFwq6KyE190DlGv7dBnq6XWQEiln+Nu5xQ8ojcQL86DuaRajOP5y2bahuJ0M
-	 mT92UAtEEw8SHxBGUuaXCB2Yq+kcBkLTqkzWSIX3+5Ke/eYxoMdDXgX31V68qxpccDRWF
-	 F4wXFGyp7fpzix3M/LHvFqvDNNvhf3n2mQKxmspS6NeHN6XAB3r2esITB7W/E7INiihUB
-	 W8A0SI0kJC+tG0XvfZRU6gWKlbHTpiaSCn6VhhtATz48uYqs0AmGe3fXPytsngjZ+xoNv
-	 NIBv2b+GuOrzfIMTaW2SPYWRX+U7Q1HwW+Y5dbfoeF2a8+xvj9Hnk5J/Hiic3BHr5Gg==
+	t=1797191197;
+	b=d+hZ5eaXxGhyPO+LZDnydVzs4TU9PIv0c2zEk2yLhpOubFx1ZadWk60nojErDNwMjjUs
+	 poP7+iiO/Y6jCoLIgJOLiwiIaqliA89MzXxUbhFxNZ3MiBS69KME928n1i1I3qfBZgNQT
+	 YtuBKa1315vhd0GdpOpZZ0/+lt1vfQE3lErrVbtKahlNg1GLyo/V5+LqkHfz9wFkVJZMe
+	 iTsvXc41junP1Xq+868aVmEM5f28XisMOeWr+l2xVYev0HPSh+6tr78bmbW/3XUQkhTr2
+	 Rh34ANPbMbNFOZJ21s4pMRJspOiIocg8L4+PTIRLw0dQyt2MlIITNBzlCmH/ZRyylsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191197;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OdGm5RhyTq4NCCIBqAzh0sWXFsPiA2B6hO7D2lKY7V8=;
-	b=p+0DBYVzzy7d+/LQzjp7TfDaB+yscnfpNOHvRGydPzYk4qzVEZ3T27/ZvDUdTfr+SyyT
-	 7c64s1msLQ+DZJR37uvWiu9yRuc6r6pt4rFJBaJrqHaDcIxMp4yT+up9egehuTNVkeOcK
-	 ENE62+KgPsP6tAzzQgXSFysHj+IlmjLzzGAtIdQMI7o/Me0iCQQM/5keWGEENzuNJczkx
-	 aRse5CikbWvrOvNJVg/lQ8DR4b62JRTS+/SGxZCI48dMEklRdJmmAVmRmmmXmke7uy7yH
-	 MDRZp4t6I3eoYgE8TL2A89IgOGM7IweN/+vjkG+ucWnOfrtaF41tyS9ksPaqeMBSWpg==
+	bh=efcSSxbJZFQigKvG9pia5FWfWmpXB473hTgJThiYcJk=;
+	b=OljBPi+0MR4ryVoPtVCMkAWdk3SmKjX9HUKFsOgUYgr1BTlIMx0K+PEpU1DBSUlVvWf5
+	 tGRWwEbytW9p0nFosh2FX37ohs0ZLUJMo7Z8lqqZaKnAMIKdIDnFv8WT0aheCWzarplCE
+	 bdKBRGPQ6+jnUq0nA9J/qYn1/7TsKTrd7xzF8nhUTVULiz1vXyDRLrJkbyth/ScuP1d1S
+	 HloqrA7AlQKqrMPBXpr9Aj79uLNqbR8/gDjYIrtGd1dUQKt4E5Hl5kimKcrBnaZco04FY
+	 CU3bWqXtuIa6mg1uh9S7Hq21dQggEpClVfGcMtaQHxa8eEhOcl2SqXE6Sohhqer2iBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fduUn8I6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhAcryrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4EEC606A31D;
-	Sun, 13 Dec 2026 19:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FDE606A327;
+	Sun, 13 Dec 2026 19:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fduUn8I6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08F211F00936;
-	Sun, 13 Dec 2026 19:30:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhAcryrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1AF81F01562;
+	Sun, 13 Dec 2026 19:46:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797190203;
-	bh=OdGm5RhyTq4NCCIBqAzh0sWXFsPiA2B6hO7D2lKY7V8=;
+	s=k20260515; t=1797191197;
+	bh=efcSSxbJZFQigKvG9pia5FWfWmpXB473hTgJThiYcJk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fduUn8I6qaoJNL4si+AnrSgXOYDcNcX4NAKUX3f+Jg5bgvHM6FgMSTOmaB9ffUKfu
-	 VOsVrrHnd0WclHRVXv4gcutcQw/WH8pwOlob3owIfGJNVO0e6mItuDLjEVpwr6c9o6
-	 fz6KD5LSSVZwzUa+E/IIDxW+SXbKbramhZniWvJCfE1QyUr0f05fjrkRACfPAbFHx9
-	 Qowp82T1ZEf5/H1yJbcZum8vX5cddgFc16wbahhaBmrBFPIHawE+YOC3SHPbns4frA
-	 A24YKKIC2fMuAbz9CpLU7dy6hCbTC9BxWp3Eu/1I9RjXXpDxKpGxc0DhIvNaI7Gv/l
-	 4xG3S796Me7kQ==
-Date: Sun, 13 Dec 2026 19:29:55 +0000
+	b=mhAcryrIRR9L2K3Z6cA76N3qSxXmcUX4tc0GGFiOd4pxbDGZvubG6Xw7ZfUU7DxWl
+	 1xE14JPvZghu3+Ch9EbtiW254Is9kLlziMA97M+Xk5iYjJyOuSi8WiQvlSxRU6gmg7
+	 TUdcVyXJ483S6Hpxhcb887WNtYkBTkMPfSbNmWrmWrv7Y92kJzi7QFNySs461fkJIK
+	 RO6gFfuLmnK0yx4HD+SIgJchuHdO5fRQBbBgYrUslot4tx/nmVCWJZmTdGq3xZUomz
+	 ioyYijmeJJXDaGPsDgfgxw81pfRpTIqat12R3/qi2VbOYQMWcKxZTfJAndVRmpbJAj
+	 KWQjKtNnObn8A==
+Date: Sun, 13 Dec 2026 19:46:32 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v2 18/18] iio: adc: ad4170-4: Add support for AD4171-8,
- AD4190-8 and AD4195-8
-Message-ID: <20261213192955.10fe7432@jic23-hlaptop>
-In-Reply-To: <20261210-ad419x-release-v2-18-f51041539ebe@analog.com>
-References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
-	<20261210-ad419x-release-v2-18-f51041539ebe@analog.com>
+To: Ariana Lazar <ariana.lazar@microchip.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-hwmon@vger.kernel.org>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Marius Cristea
+ <marius.cristea@microchip.com>
+Subject: Re: [PATCH v6 4/4] iio: adc: add support for PAC1711
+Message-ID: <20261213194632.50c06b92@jic23-hlaptop>
+In-Reply-To: <20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+	<20261210-pac1711-v6-4-2be708c1376d@microchip.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,176 +69,169 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 16:52:30 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+On Thu, 10 Dec 2026 16:34:08 +0200
+Ariana Lazar <ariana.lazar@microchip.com> wrote:
 
-> The AD4171-8, AD4190-8, and AD4195-8 are eight differential input members
-> of the AD4170 family. They expose analog inputs AIN0 to AIN15 plus a
-> dedicated AINCOM pin. The AD4190-8 and AD4195-8 have no integrated DAC and
-> share the AD4190-4 sinc5 FS range and clock divider, while the AD4171-8
-> keeps the AD4170-4 feature set, so its maximum output data rate is
-> 500 kSPS.
+> This is the iio driver for Microchip PAC1711, PAC1721, PAC1811 and
+> PAC1821 single-channel power monitors with accumulator. The PAC1711 and
+> PAC1721 devices use 12-bit resolution for voltage and current measurements
+> and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
+> resolution and use 32 bits for power calculations. The 56-bit accumulator
+> register accumulates power (energy) or current (Coulomb counter).
 > 
-> Move the remaining per-device difference, the analog pin count, into
-> chip_info so input validation adapts at runtime. That also lifts the
-> adi,vbias-pins count limit to the nine analog input pins the four input
-> devices actually have.
+> PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
+> PAC1721 and PAC1821.
+https://sashiko.dev/#/patchset/20261210-pac1711-v6-0-2be708c1376d%40microchip.com
+Has quite a bit to say on this one.  I wasn't entirely convinced by some
+of the points, but I didn't look into them in much detail.
 
-Whilst it is fairly small, I generally prefer to see noop refactor
-patch first that adds the flexibility + sets all existing devices to
-whatever was the only supported value before.  Then a second patch
-just adding the new device support.  The reformatting of the Kconfig
-could be split as well though that's a much more minor thing.
+Other than that I only spotted a few minor things to add to Andy's more
+thorough review.
 
-One minor comment on why that particularly helps inline.
+> diff --git a/drivers/iio/adc/pac1711.c b/drivers/iio/adc/pac1711.c
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..162432724ff4af5c5e421dcee777f8005286281c
+> --- /dev/null
+> +++ b/drivers/iio/adc/pac1711.c
 
-> 
-> AINCOM (input number 16) can be the positive or negative input of a
-> channel on these parts. Accept it during channel input validation, and
-> track its use separately from pins_fn[], which only tracks the regular
-> analog input pins, so that AINCOM follows the same rules as those pins
-> when shared between channel inputs and excitation current outputs.
-> 
-> CURRENT_SOURCEn I_OUT_PIN accepts the same set of inputs, so excitation
-> pin validation follows the analog pin count as well and accepts AINCOM
-> where it exists.
-> 
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-> ---
->  drivers/iio/adc/Kconfig    | 10 ++++--
->  drivers/iio/adc/ad4170-4.c | 90 ++++++++++++++++++++++++++++++++++++++--------
->  2 files changed, 84 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> index 82e2eb652e16..8721a5383d14 100644
-> --- a/drivers/iio/adc/Kconfig
-> +++ b/drivers/iio/adc/Kconfig
-> @@ -149,8 +149,14 @@ config AD4170_4
->  	depends on COMMON_CLK
->  	depends on GPIOLIB
->  	help
-> -	  Say yes here to build support for Analog Devices AD4170-4 SPI analog
-> -	  to digital converters (ADC).
-> +	  This driver supports the following Analog Devices SPI ADCs.
+> +static int pac1711_read_regs(struct pac1711_chip_info *info)
+> +{
+> +	struct i2c_client *client = info->client;
+> +	struct device *dev = &client->dev;
+> +	u8 *offset_reg_data_p;
+> +	int ret;
 > +
-> +	    - AD4170-4
-> +	    - AD4171-8
-> +	    - AD4190-4
-> +	    - AD4190-8
-> +	    - AD4195-4
-> +	    - AD4195-8
->  
->  	  To compile this driver as a module, choose M here: the module will be
->  	  called ad4170-4.
-> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-> index aea4e74b9e53..96e4aff8d9b5 100644
-> --- a/drivers/iio/adc/ad4170-4.c
-> +++ b/drivers/iio/adc/ad4170-4.c
-> @@ -139,6 +139,7 @@
->  
->  /* AD4170_CHAN_MAP_REG constants */
->  #define AD4170_CHAN_MAP_AIN(x)			(x)
-> +#define AD4170_CHAN_MAP_AINCOM			16
->  #define AD4170_CHAN_MAP_TEMP_SENSOR		17
->  #define AD4170_CHAN_MAP_AVDD_AVSS_P		18
->  #define AD4170_CHAN_MAP_AVDD_AVSS_N		18
-> @@ -184,11 +185,10 @@
->  
->  /* Device properties and auxiliary constants */
->  
-> -#define AD4170_NUM_ANALOG_PINS				9
->  #define AD4170_NUM_GPIO_PINS				4
->  #define AD4170_MAX_ADC_CHANNELS				16
->  #define AD4170_MAX_IIO_CHANNELS				(AD4170_MAX_ADC_CHANNELS + 1)
-> -#define AD4170_MAX_ANALOG_PINS				8
-> +#define AD4170_MAX_ANALOG_PINS				16
->  #define AD4170_MAX_SETUPS				8
->  #define AD4170_INVALID_SETUP				9
->  #define AD4170_SPI_INST_PHASE_LEN			2
-> @@ -363,8 +363,10 @@ struct ad4170_chip_info {
->  	const char *name;
->  	const unsigned int *sinc5_filt_fs_tbl;
->  	unsigned int sinc5_filt_fs_tbl_size;
-> +	unsigned int num_analog_pins;
->  	unsigned int clock_div;
->  	unsigned int num_current_src;
-> +	bool has_aincom;
->  	bool has_gpio_ac_excitation;
->  };
->  
-> @@ -372,15 +374,28 @@ static const struct ad4170_chip_info ad4170_chip_info = {
->  	.name = "ad4170-4",
->  	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
->  	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
-> +	.num_analog_pins = 9,
->  	.clock_div = 1,
->  	.num_current_src = 4,
->  	.has_gpio_ac_excitation = true,
->  };
->  
-> +static const struct ad4170_chip_info ad4171_8_chip_info = {
-> +	.name = "ad4171-8",
-> +	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
-> +	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
-> +	.num_analog_pins = 16,
-> +	.clock_div = 1,
-> +	.num_current_src = 4,
-> +	.has_aincom = true,
-> +	.has_gpio_ac_excitation = true,
-> +};
+> +	ret = i2c_smbus_read_word_swapped(client, PAC1711_CTRL_LAT_REG_ADDR);
+> +	if (ret < 0) {
+> +		dev_err(dev, "cannot read latched control register\n");
+> +		return ret;
+> +	}
 > +
->  static const struct ad4170_chip_info ad4190_chip_info = {
->  	.name = "ad4190-4",
->  	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
->  	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
-> +	.num_analog_pins = 9,
->  	.clock_div = 2,
->  	.num_current_src = 2,
->  };
-> @@ -389,8 +404,29 @@ static const struct ad4170_chip_info ad4195_chip_info = {
->  	.name = "ad4195-4",
->  	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
->  	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
-> +	.num_analog_pins = 9,
-> +	.clock_div = 2,
-> +	.num_current_src = 2,
-> +};
+> +	info->chip_reg_data.ctrl_lat_reg = ret;
 > +
-> +static const struct ad4170_chip_info ad4190_8_chip_info = {
-> +	.name = "ad4190-8",
-> +	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
-> +	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
-> +	.num_analog_pins = 16,
-> +	.clock_div = 2,
-> +	.num_current_src = 2,
-> +	.has_aincom = true,
-> +};
+> +	ret = i2c_smbus_read_i2c_block_data(client, PAC1711_ACC_COUNT_REG_ADDR,
+> +					    PAC1711_MEAS_REG_SNAPSHOT_LEN,
+> +					    info->chip_reg_data.meas_regs);
+> +	if (ret < 0)
+> +		return ret;
 > +
-> +static const struct ad4170_chip_info ad4195_8_chip_info = {
-> +	.name = "ad4195-8",
-> +	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
-> +	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
-> +	.num_analog_pins = 16,
->  	.clock_div = 2,
->  	.num_current_src = 2,
+> +	if (ret != PAC1711_MEAS_REG_SNAPSHOT_LEN) {
+> +		dev_err(dev, "cannot read measurement registers\n");
+> +		return -EIO;
+> +	}
+> +
+> +	offset_reg_data_p = &info->chip_reg_data.meas_regs[PAC1711_ACC_REG_LEN];
+> +
+> +	ret = pac1711_update_acc(info, offset_reg_data_p);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	offset_reg_data_p += PAC1711_VACC_REG_LEN;
+> +
+> +	/* VBUS */
 
-One reason for splitting the noop part and new stuff is avoiding
-confusing diff like this!
+The variable names make these obvious. Are the comments useful?
 
-> +	.has_aincom = true,
->  };
->  
->  /*
-> @@ -458,7 +494,8 @@ struct ad4170_state {
->  	struct iio_trigger *trig;
->  	struct clk_hw int_clk_hw;
->  	unsigned int clock_ctrl;
-> -	unsigned int pins_fn[AD4170_NUM_ANALOG_PINS];
-> +	unsigned int pins_fn[AD4170_MAX_ANALOG_PINS];
-> +	unsigned int aincom_fn;
->  	int gpio_fn[AD4170_NUM_GPIO_PINS];
->  	unsigned int cur_src_pins[AD4170_NUM_CURRENT_SRC];
->  	struct gpio_chip gpiochip;
+> +	info->chip_reg_data.vbus = get_unaligned_be16(offset_reg_data_p);
+> +
+> +	if (info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR)
+> +		info->chip_reg_data.vbus = sign_extend32(info->chip_reg_data.vbus, 15);
+> +
+> +	offset_reg_data_p += PAC1711_VBUS_SENSE_REG_LEN;
+> +
+> +	/* VSENSE */
+> +	info->chip_reg_data.vsense = get_unaligned_be16(offset_reg_data_p);
+> +
+> +	if (info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR)
+> +		info->chip_reg_data.vsense = sign_extend32(info->chip_reg_data.vsense, 15);
+> +
+> +	/* Skip VBUS_AVG and VSENSE_AVG registers */
+This one seems much more useful than the others.
+> +	offset_reg_data_p += PAC1711_VBUS_SENSE_REG_LEN * 3;
+> +
+> +	/* VPOWER */
+> +	info->chip_reg_data.vpower = get_unaligned_be32(offset_reg_data_p);
+> +
+> +	if (info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR ||
+> +	    info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR)
+> +		info->chip_reg_data.vpower = sign_extend64(info->chip_reg_data.vpower, 31);
+> +
+> +	/* Register data retrieval timestamp */
+> +	info->chip_reg_data.jiffies_tstamp = jiffies;
+> +	info->snapshot_is_read = true;
+> +
+> +	return 0;
+> +}
 
-> 
+> +
+> +static int pac1711_reg_snapshot(struct pac1711_chip_info *info, bool *refreshed)
+> +{
+> +	u32 sample_rate;
+> +	int ret;
+> +
+> +	if (refreshed)
+> +		*refreshed = false;
+
+This seems more painful than just adding a throwaway variable at the
+one call site that passes NULL.
+
+> +
+> +	if (!time_after(jiffies, info->chip_reg_data.jiffies_tstamp +
+> +					msecs_to_jiffies(PAC1711_MIN_POLLING_TIME_MS)))
+> +		return 0;
+> +
+> +	sample_rate = pac1711_samp_rate_map_tbl[info->sample_rate_idx];
+> +	ret = pac1711_send_refresh(info, pac1711_compute_wait_time_us(sample_rate));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = pac1711_read_regs(info);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (refreshed)
+> +		*refreshed = true;
+> +
+> +	return 0;
+> +}
+
+
+> +static ssize_t pac1711_write_shunt_resistor(struct iio_dev *indio_dev, uintptr_t private,
+> +					    const struct iio_chan_spec *ch, const char *buf,
+> +					    size_t len)
+
+I can't really remember why we concluded it made sense on any of
+the previous drivers to allow shunt resistor to be written.
+Why does it make sense here given it 'should' be a fixed property
+of the board and coming from firmware?
+
+> +{
+> +	struct pac1711_chip_info *info = iio_priv(indio_dev);
+> +	int ret, val, val_fract;
+> +	u64 sh_val_uohm;
+> +
+> +	ret = iio_str_to_fixpoint(buf, MICRO / 10, &val, &val_fract);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (val < 0 || val_fract < 0)
+> +		return -EINVAL;
+> +
+> +	sh_val_uohm = (u64)val * MICRO + val_fract;
+> +	if (!sh_val_uohm || sh_val_uohm > INT_MAX)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&info->lock);
+> +
+> +	if (info->shunt == sh_val_uohm)
+> +		return len;
+> +
+> +	info->shunt = sh_val_uohm;
+> +
+> +	return len;
+> +}
+
+
+
+
 
