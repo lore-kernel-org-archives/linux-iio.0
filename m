@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797158490;
-	b=vmkFYqevXwFm2HGAfFH8bAKk7dgljPaRPNoLe+n5jzbDgAZWLcrwQ1hd/z/wPdQHw2hk
-	 kLLxLtEDUB0Ypw84cSn5SppFLVi5U2N4b7JYtP0aNd7HM09dfz+ViU2apcriiU9nG6dqO
-	 czK2Xt6UpFgegxBZx7ASyNVQB65Ocs62FEqnFO29zU5/p0Dybuj7rziY/K/FgbB6DmKYF
-	 bKkeEYSTHoARAVlpASSHbKnYwyRbfS4oDdb+EWriNwf05GvQCnrq/5++26Ctvp0EmNqFL
-	 vvMNsy7nz1VKz+90SWX7YMikTqY+l1SCRuTzFcnExGN1SPBPKlC+/vwBi4jZO6fgDgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797158490;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=qbQcwkXzOdfPiZ2raSibAmUE+/LZa+iGvLm2VK6yQC4=;
-	b=gIqlWSBJPwmAwM3a0JLlvoVeLw0H0wJt34oybcEj7HZqzRReCfCh0qvn45bUKuBOl3Po
-	 z1kMLrLbj1rm3eldMix6Spj8jGkpbL/bzasoBUBZzzLJ1z4hsVYYLpN6Z6oqKl+s4iZoK
-	 bAGCfRbIMZsagGSutMzsp5TU4ZeOrcR4rkECt6roC5axuqN/Je0Uu9I6XPkA8TLSe3ECe
-	 mfBcV/DxYgKwiOibGDwNgIhG8Ut5Jle2rooYmyFpPVsh0asMdTsjKOCQAYLJG3EPrzch1
-	 N/jLp/tKzCesKYyk7HbVdOm57fAxTyQck6K76VOsVLCOU+2EVF5EJhMTlCOqtiexD1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XICkh7S0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C91E606A31D;
-	Sun, 13 Dec 2026 10:41:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XICkh7S0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797158489;
-	b=06b19fia9Ef2CAKatAYE//KebDxjF7aGD7lg6Z9Vg121jWmZwJMpog4ehWz1cA7bzeKZ
-	 xviif9sOL0Gq44VpOMu6dDuSWPaGoprrvS+lVDEX05AGGNstQBS2usTr5urT5O0maSzl4
-	 eI1Lm8TfufASDxyOb5pywp/svRpEzWSLJNHgpgAPItzUV04AalST+LhOa1d6BIACKnTcS
-	 gp7IlTLBmcJSwMA6oOdjLKChjg7Axe/AsXpEbF6P8Ag0r+WVRaAyRJKZOkYIZg82WI9pA
-	 qcjAOjxJdA4a0A4r77N3B3sabGV47ptcUE2h5ifd58auza/1o1tUcV6LoC4zhcanF8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797158489;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qbQcwkXzOdfPiZ2raSibAmUE+/LZa+iGvLm2VK6yQC4=;
-	b=e31lex/gTIkHBg2uDKr5PgGFUjYi+uzuwMFLJTttZboBfmgRPq1RgxaC2bey30CqDXd3
-	 eLcS/GuI5Sc37pK3YeWc5Tgb9cq0BTsbrnYB+h1xDKQLk0NX3kmbCflY2VyPqCr9Q3hIN
-	 LW+impYnQuSbn+Rv0VsRlRvlgDoxnXE+P2885Hg/eJNU2n6C39K/O1fockRuQsahD9Kwb
-	 UE+n+L78Rc53cyWX9R5/fAjANXspAmuX19bjCI9Fy5MFFmR4palIQIFjR5bAwCvMxHRWG
-	 OX3utYLpz3Ds2gAf81WTi5f+eE8F7+rP0AGOfM7KsHOQmSoUqXNsCcch0QcLWmAeGYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797159011;
+	b=ftVnsOWoLbAl7iqg9IjC4rLjC+nLTP5xZpwlXTfHVz04jnJai9wFGK+TvfjEaD+stmB0
+	 YvWeOVfD+Xlr4vn+aLIiY6f6tBQr6rBmawh6EbA3PaR5ETn+UwM1IlIGOYxG3dv4bh6G7
+	 SJGMP9raQ7zVgLgTprubuttenx/zOXBancNLCT5pZaj0fdXLEoooUAji7HoPQqAIlhb1n
+	 AhiDi8Sh2AWD8GaAvpYhVxQaToUyR9WOYwuX8L9OJDlzzhVk93aKCFd8rdHdwWvdCkRir
+	 TXDF0p7VisO6qoFO/uQrt1gwYmrXlcTNbXiqNGLUNjCxN2M/7mRiQseb8OK9Qnp7i9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F/Od22aOUpUmEr3eh7UQofj7IdNVqFde08wmM8tjFwc=;
+	b=bJ4XYN3Lh5sJH/heT5ypTZmpn05mc6ow4qwN5NQwMPesZ4cKla+LuwxvlMbr6uGa96Ci
+	 DsNLXLAJ6qJuIZBURZbWPzLdezXRQLPjLnvD25fhnCfo2zuw3As8F7evyOhMSxloeQhAq
+	 S84sxa8vJCElyPklBL96jNlNk5wZRZofIKd872FGzU2u+inkL65GWA9JI7OFUBCFPi6Ms
+	 thMSCoD0QrVeV0PUstg+oGmHUBkmi/OUJ7/kuMKUp8asksvyLlot1ZsEoDO+42RTFUIU2
+	 1C82Wmx5Bx0gHIohTZp0fSRhjjMU0yK2AsOdnWQ/mZspX7qARXeW9CziEvFnPtBE4aQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pzZRmv0c;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 544331F00936;
-	Sun, 13 Dec 2026 10:41:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158489;
-	bh=qbQcwkXzOdfPiZ2raSibAmUE+/LZa+iGvLm2VK6yQC4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XICkh7S0+cPGpI2DBd9EGhK4GZIfABcLCM2KmenLZoq2aMcXlO3jB6EYW0oG12zY8
-	 JILzk+79bY3V+JOg6RLZ7WH6MfPZ2tqozdu0acQzmP5LtH7ml88zWNlat2umnfuiJa
-	 qfq5mtbcFqJF9pt8a+1THGcJhtOz6+DHzZCRRlVHRCuf3IBztc+sVYX2fpUDVbEXQr
-	 juZXvaisaa/M8uRUaiQ0iBbCd3v0wJkHb/iiETQqcvteUV3xPCBxAjDxnk3rCEfY10
-	 BLhB46FtdgB1362cxJMCyegZjDV2aUiftpHQ27pzvj/GbkdHCMmbES8IH3wFbPtaNG
-	 XHvP0WaP0jWtg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DAC265343F;
-	Sun, 13 Dec 2026 10:41:28 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 10:41:28 +0000
-Subject: [PATCH] iio: light: apds9960: Disable runtime PM on probe failure
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA82F606A31D
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 10:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA82F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pzZRmv0c
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf36e63so3598181eec.0
+        for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 02:50:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797159010; x=1797763810; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F/Od22aOUpUmEr3eh7UQofj7IdNVqFde08wmM8tjFwc=;
+        b=pzZRmv0c3ArOcb4B4V8Hpsz3QqiKTgV5sTHr9Gpzc1Q/ZoH4W+7XZfjCJ8TR+NYO/q
+         HSAqP7JqhzKwKAH9nBSO0sFzkaZp7E2T781nN/SEv5tNujioK30DixLjq836QwyW+seY
+         GG+Zn4Uv2XJN9E/N2N5oEt5XLQM+pedK4kaZ0ThSZ6zLulIVyAQAI/9jf17EiyKM6Z/A
+         rKYFwG/ZOPvjXGyWwZy0mLtB8SSGNwRUpx9cPyFQFeKjrc1qwWPy/QVzlD90dZniocTl
+         +k7ivB3WUQLo2pzg0Jj+l4PwSvMt30Fy4vDOmJdN45eH30mllj6pvPgkA5S2uRuMaEQH
+         rXqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797159010; x=1797763810;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F/Od22aOUpUmEr3eh7UQofj7IdNVqFde08wmM8tjFwc=;
+        b=1vQeaM/ibkigbbdfeZeTxPxPr2nQVDPo3NE/PpGyTfBGdCo4i1Jv1wpQyfbPdZZCEi
+         wfMqOFl6kTWrZirWoYLXHB2aB1yYAuRoZoBx/yTiYXzTcuFUQPOCH8QDDxatW/PMPhEM
+         nAvD3GAmD87cUmKWJkUjNdXNh6FmLLC2Hhebyiq2uhYDRK80ayuxU8VqTEEkl9OmisvR
+         H6T5u0UQsukp5BV7R4642ldGZRCU3tVRGmNh3VhOAdwREqO/U5pb3aHTZT+fU5txnzAC
+         5rI9mn9kQhj4+nnkUYNdN8hUZ0uUoaH07uSWavwwzYnFAJU4H6/HfO5MaPBh2SF640Q1
+         iL1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHTSeAF3VVHQAS0w0YqMChPf+Ro3VCbJsq2sv/QgSR9oZSJolxHj3Nn+My1jZZBaEqFFLtjXRQ15XI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA1tVO/xrAZFpSkuH2q5vjt+1RtFG2KNtORXUApWySYN8/42kZ
+	veCPVGKdy+IAnE8H5v3GqmnoWh6bxIyp2k8OxWo99Irz2eOc5wLi4xtN
+X-Gm-Gg: AZFdTZdMcxEbOQ57A6pw3kO5JDEYnbiN3Ani7UYMX/ZkLQsL+PYo0vNxwDpknjxI1gK
+	29hbq4Ssz+WjZHsXfkR92fGYIFOYwaaplmA9Nf/ZcmHarq1A7tAo1kIi+KU42PXOjKAa4FGH+Yr
+	IKm5NtleGu48/yZy8DL4TVK9tG896EyMZ0dI8kGjfHdngcA5Z5Hq5hW4jfIfDgjpVfjbvm7SMFh
+	S+FYkIVA6Cf+RaiAisCKEfwDNfFvWLpqIVXxiGF1Ht5ilhEskwCPjzpu5fOsqiZOpEuWMLPAl5Y
+	5EWBEsaY5tp3RN/wryIjjq2ApASI3fzSW1ovnNUdbpFSagA3Vl56oCLlZ+TvJw60l2rMVqWywv0
+	KVs9xM6URRPenqfQKnEMqlu0RL60xM+1UCJT2OsB7kRpb+FMY8+HCTwNmUhoaoBkgdx8bU4Hi7Q
+	1iRm4nOWs0+aa3ObUob2NGblfjw//zpPaFlTKZ4Ldt30OSFIVasQ70fj6OQLmGNYX8vcsRzAAKo
+	0BscfIkqkjMGy0JgQDp67DZbXLrug3oXLCkub8L7vxU77WFtQBKl4Dkxd0p+nFiZGyon6REfS3F
+	AeKi21gzjjeNWxziX5zbyipq/LMNORTg6TUVC2es
+X-Received: by 2002:a05:7300:730e:b0:386:1920:ea0c with SMTP id 5a478bee46e88-389fc97e275mr3560865eec.37.1797159009664;
+        Sun, 13 Dec 2026 02:50:09 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aaae1sm20241365eec.10.2026.12.13.02.50.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:50:09 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	petre.rodan@subdimension.ro,
+	Vineet Thakran <vineet789thakran@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: accel: bma220: notify trigger when reading data fails
+Date: Sun, 13 Dec 2026 10:49:37 +0000
+Message-ID: <20261213104937.232440-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,96 +99,51 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-apds9960-v1-1-969115b7febf@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFd2HmsC/yXMQQ5AMBCF4avIrDXRCsJVxGK0g7FAOoikcXfF8
- kv+9wIIeSaBJgng6WThdYnQaQJ2wmUkxS4aTGZKbXSucHNS12WmEPPC2cFWDguI+eZp4Ou7arv
- fcvQz2f3dw30/2KBAbGwAAAA=
-X-Change-ID: 20261213-apds9960-aa35dcfc7da5
-To: jic23@kernel.org
-Cc: sozdayvek@gmail.com, nuno.sa@analog.com, dlechner@baylibre.com, 
- linux-kernel@vger.kernel.org, andy@kernel.org, linux-iio@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797158487; l=2608;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=YLUqz3GFcFWeBU2EPJpGF8TZJrqlLcQnoPaKggijH5A=;
- b=N83uBH4UMjW02cRjnRREgwDdPTq0G71B95OA/J6fvLtA1UNn4OfaM8qiXgKOe0QC+3lEepcsH
- 2min1V43ZNWA3z/2veD8ixhoJXpic7HQ3IOWqMwh23KGk0mGHJhftIl
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+If regmap_bulk_read() fails, bma220_trigger_handler() returns IRQ_NONE
+without calling iio_trigger_notify_done(). The trigger's use_count then
+never drops back to zero, so iio_trigger_poll() and
+iio_trigger_poll_nested() ignore every later trigger event, and buffered
+capture stops after a single failed bus read.
 
-apds9960_probe() enables runtime PM and takes a usage reference in
-apds9960_power_on(). If a later step fails, for example because there
-is no valid IRQ, the error path only calls pm_runtime_put_autosuspend().
-Runtime PM stays enabled for a device that has no driver.
+Skip pushing the sample on error, but still notify the trigger and
+return IRQ_HANDLED, as the handler did before the conversion to regmap.
 
-If the probe is tried again, pm_runtime_set_active() returns -EAGAIN
-because runtime PM is still enabled. The error path then drops a usage
-reference that this probe never took:
-
-  apds9960 0-0039: no valid irq defined
-  apds9960 0-0039: probe with driver apds9960 failed with error -22
-  apds9960 0-0039: Runtime PM usage count underflow!
-  apds9960 0-0039: probe with driver apds9960 failed with error -11
-
-Undo the runtime PM setup in the error path and power the chip off, as
-apds9960_remove() does. Return directly if pm_runtime_set_active()
-fails, because there is nothing to undo at that point.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: aff268cd532e ("iio: light: add APDS9960 ALS + promixity driver")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
-Tested in QEMU with i2c-stub and no IRQ, binding the driver three times.
-Before the patch, the second and third probe fail with -11 as shown
-above. With the patch, every probe fails with -22 and there is no
-underflow message. I don't have the hardware.
 
-Stepan Ionichev sent a devm version of this fix in May [1]. The review
-asked not to mix devm with the goto cleanup, so this patch unwinds by
-hand.
+Notes:
+    This is the same bug as the vl6180 one fixed in
+    https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
+    
+    Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
+    BMA220 hardware.
 
-[1] https://lore.kernel.org/linux-iio/abf95e4e9a43c08ce429578ea067155ff5178d73.1780051096.git.sozdayvek@gmail.com/
----
- drivers/iio/light/apds9960.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/iio/accel/bma220_core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
-index f7d8b1b60eb2..c1edfa252e20 100644
---- a/drivers/iio/light/apds9960.c
-+++ b/drivers/iio/light/apds9960.c
-@@ -1088,7 +1088,7 @@ static int apds9960_probe(struct i2c_client *client)
+diff --git a/drivers/iio/accel/bma220_core.c b/drivers/iio/accel/bma220_core.c
+index 23eff578158c..f1855643d6ab 100644
+--- a/drivers/iio/accel/bma220_core.c
++++ b/drivers/iio/accel/bma220_core.c
+@@ -235,10 +235,11 @@ static irqreturn_t bma220_trigger_handler(int irq, void *p)
+ 			       &data->scan.chans,
+ 			       sizeof(data->scan.chans));
+ 	if (ret < 0)
+-		return IRQ_NONE;
++		goto done;
  
- 	ret = pm_runtime_set_active(&client->dev);
- 	if (ret)
--		goto error_power_down;
-+		return ret;
+ 	iio_push_to_buffers_with_ts(indio_dev, &data->scan, sizeof(data->scan),
+ 				    iio_get_time_ns(indio_dev));
++done:
+ 	iio_trigger_notify_done(indio_dev->trig);
  
- 	pm_runtime_enable(&client->dev);
- 	pm_runtime_set_autosuspend_delay(&client->dev, 5000);
-@@ -1126,7 +1126,10 @@ static int apds9960_probe(struct i2c_client *client)
- 	return 0;
- 
- error_power_down:
--	pm_runtime_put_autosuspend(&client->dev);
-+	pm_runtime_disable(&client->dev);
-+	pm_runtime_set_suspended(&client->dev);
-+	pm_runtime_put_noidle(&client->dev);
-+	apds9960_set_powermode(data, 0);
- 
- 	return ret;
- }
+ 	return IRQ_HANDLED;
 
-
-
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.43.0
 
