@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797164392;
-	b=jvb8izp0tt07cSJvwZRDoRvekhy94qQBKNqWUGNYOkeI3AFzJfHTqEhQ1xb3MNKO0dub
-	 dLspT5SzQqjoT2Oa59REJW9asD8WTxFjV+VhH9/mXaSn9PT+0VvsDpfqgir4b5Sbg/+ax
-	 uyrmpmFGqPZHkjueuJxSpbYu71zM4uWkGO3y0w2K3Hviv8nr/06LkHnKEBHZkIvypJTlI
-	 gqcXdXBneHkDIPMd6CTE4Kho0ue6p5nJ+T0esMO0azjZrxJvfYrffuaZex5k4ZQ+0obyl
-	 5cjqTLCvqjf2P0iXJ2iwFu8d6ps0yFjX4T22ZYzVVH9+Q0AM3ML1VkEPqUN6+GymgqQ==
+	t=1797169194;
+	b=bEciiBzuePpyQOPUh9So2QeT0QcYWEczDa1edIN+/miXjxEToz+mPKvgeSVZEkJ0PjFw
+	 5rBoJkgGc5QERFT+zp5uEIpVTtMSFnVZ+tGktTBmECDpWyYZDSN0yApTa+C3qIEmtmCAf
+	 RAFnaADCr2u95iKGMFd5vBEEpaGQquuro/7YH7ugA/EXRoZZNoo0b4CaeveqB5aH/pUg+
+	 q3S/IsPah84UVUPz0sDz5IjNMjaz+9N8NlgT/WEnMFf7XNtBw3iKckHdSU288Mfu/g9er
+	 GS5QsFwcdK9QXa5uue+UkIBd5cJvbIIqBXlPixqdBzZMjw77gNbS+cQgmtDD4AGUmtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2CoR10T6pmPy3NlfdDa+lkCMYufW4Xc5X0So87ixZgM=;
-	b=gof6H3uM6IGlIh+p8BfsZUMGQPpQaQZnIeSGo80usFp86kjrd8ZRv0vYW5ZocbYj79y+
-	 Ba/HVO5ASIwIcSu7gLf951wMTqmRhbFYpR5Emmo961akGOjGC1QwsnU7i9IaVOUrmaQxj
-	 tWhMVGoXBJLXf87x1J03C0qJRluc0rezBo69zXVrHWGftCxYQpT+YjAa8veOfHIEY4ggS
-	 MKkjQFicxEeGzv9bvWUF6idnqhRrlG/510tjQh0OOXMMya1dI2VNZoJCNyeU9Dy0wt9NO
-	 PqEbY+9n8/LEx/W0zoJvQdi9aUjwX9uYUj2/GA/4AVyc2n2qHBGKEe3O3TVp0nO9BeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169194;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=kOMmsTKQ2sws2ZC5UscKKS17uag3bJJtr7vETOdts8Y=;
+	b=rCgQ9Vx8m77pEGdsieMpX+G7yFPlEal8iQCG2vM3eBTboCNONN3gozV3Itr74bAIwAwb
+	 Hnb6QxNBjmYX7OtvC19OejM7eeabaZiEOSS8GE7eegw3DtFD6Rk6oU2KufCTZfwEX8peW
+	 RfvG6a/4TYI0wPJppm3l2ml3XL1GpbSCJ++vftmi4Kne+5pvg//cQCV85VSPn4FbJwrTW
+	 iIl5UC66WAPQ8DLMDlA/UKpZz6PqdD9avyJ2Okcg3XofPntrICKKbJxwdjy3NCV4+CovK
+	 /oktTgar60DAs6kcklmCpro95/i/qGPYmNNpI3pchfuAK6prTYF4AjiJLT8GXmTArsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvwG6fd+;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gf99b3Yr;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFDC606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 12:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFDC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DAF606A329;
+	Sun, 13 Dec 2026 13:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61DAF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvwG6fd+
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf36e63so3663386eec.0
-        for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 04:19:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gf99b3Yr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797164391; x=1797769191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2CoR10T6pmPy3NlfdDa+lkCMYufW4Xc5X0So87ixZgM=;
-        b=DvwG6fd+zgfahmtp/LUwCX4KQkvD1ZPJjOO2fK5+V99wuSUAzTbtenqA77yBUdXdRC
-         e6HcjX1iN3buEV3kQ342Eoc5wrbJqtv6b+i2ysD3t8rifKHU6mlfJeVRMmvXgJEIBv7D
-         N99OmmIHhYiuaFj2d2qDtDManCYfKTRX4CEFSs1kICANkoUwO1OeW1u8ycNSBRiIueCZ
-         FdMiz+xUdZP0meQ3hz+4utK9x3nentJ7lvEoFjb6W5rO66g54SPeGl+DQ8q2OqvIgLqG
-         la1NCullYI67QR1xHv3PBoxrINhL+EkVSOjJ9kiXGnQHVoEvFD1j1oJB63SF7ERfnN0i
-         ubLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797164391; x=1797769191;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2CoR10T6pmPy3NlfdDa+lkCMYufW4Xc5X0So87ixZgM=;
-        b=HecgU9hUMPlctMT+Haj24CbO/WlA6UEXF8jBbLu2Gk6Q7LLH1tTW+zffMb8PVcKAa+
-         Ff6AsdSHtyTN+S3V0yrWphhsW4TEp0kYjH0kqqEbJI3qPBNVQNgvw65+sEj8B1CVlWiy
-         g1hIJOLh1okOqCY68FH5H6RvQy3Jb+N070F314XkY/YnyLZzcmnVrMfhmXtyk8HBJibd
-         VGUnX9SVvHSX6Q+Ae0r9T4N03/0UilMTkWmcdvajSCjZ0W8d3EGN92QTUeAGR93DjRkj
-         HorL8HagL9yFNueX6nVQMcOd1clwQOlS40rfdLUIIWOMoGcbT1gX+Ig/CLksQ+tFo243
-         3o/w==
-X-Forwarded-Encrypted: i=1; AL+hErHBZAZstK0lwH0R4t8VdAxjOP3zWRb4bs7gU4Mn+ShDYnYQDF3+mFs8p9tmrwdghgL7s+QUx9DdJU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHGbHSrCxFxGGko5eQpzBaOse9iiVTL+SMKJ+efUIQXH+54PE2
-	xOo6LaAr5JXU4oYFfNnVaP6xe/sWyW7mNVbuD+gYrTu7e0GLWwGH2lB1
-X-Gm-Gg: AZFdTZc6z2ZB3qnylIQO8h6Jg1K4UjYXu0qSAGg8J/EQzZq+6woHXywv9875R49kmoU
-	H24cfrNouWvA0vO/zCnE02fll3FajyVSqXdHUA6xSuXYxLzyCrUGNU2a0yr/3mYS+h+5LfWJV3f
-	KrGRNrJTrVpwK8vRLTSnvQ737pILQ8wcScG7bObl/1iwrOh0eI8hm5CdI1yWH1t3rg6xYS779gn
-	9OKd985IbuDb8JJYGDetrjF5iKdW5QSuHO36xq1nwXmMGpVwq51d7bkDf2xX99aQRi2SXdZ95uA
-	CfcYarB4K1jsi+PIfDnDilu06uB7YAgdLa8wqdZX50tFNmlBwJzigdSUoFKNvPwNN3ZJmaThJ0Q
-	Q3FcAyZyvQ5ysTKomJSY/bNuUpksyNk0XxF6VHGxLy1yhrnt0GpvnklG6oPm8mlq7Qb4mgqUDJZ
-	eNdLim5qePEEBHn9ISp0FBePY6Yx3OiQQisuVSmYTThj1G9xp+feobYEHeb7OSq+9uz3IOGheaL
-	tmWSRMAGo5+n7qXYmX01c62+7HTqtcni1uR7pAA6GK+yNEq6LiktZhu0HxHQ0NIIwA2+6hQ0spV
-	U5wJzLN+TJwWb2QnQqcXRDRztGE1mCSe+D24F/i1tOM=
-X-Received: by 2002:a05:7300:3b0c:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-389fc90eb09mr3843854eec.6.1797164391111;
-        Sun, 13 Dec 2026 04:19:51 -0800 (PST)
-Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm19441944eec.3.2026.12.13.04.19.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:19:49 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: jic23@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	petre.rodan@subdimension.ro,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data fails
-Date: Sun, 13 Dec 2026 12:19:26 +0000
-Message-ID: <20261213121926.420249-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ax6EIT5BAMpcIOEl@ashevche-desk.local>
-References: <20261213104937.232440-1-vineet789thakran@gmail.com> <ax6EIT5BAMpcIOEl@ashevche-desk.local>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797169194; x=1828705194;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=kOMmsTKQ2sws2ZC5UscKKS17uag3bJJtr7vETOdts8Y=;
+  b=gf99b3Yr8AF+onVgg9cT+Bh8Kge4jydVRATZpEPFaH2FiPYcgOhTd9el
+   jvmtOPOZGpwWF7H5H3hey6oTXgpuZgdvpn6bNuRpIvBWQTgUqy2jTeaaj
+   qIDj911N8ayySbcog2+/GgS6UAkrBYLAFFdaVp/zDVHjUmvvAziCuvHsD
+   LuyCh/cS20MWlcNuTpIZ4vwxX6Ir8QZ0VZtrjW3ruZ1ILEDzpfRnBnamn
+   1HUrD7l/kXIHZL5uL3AewLEpRHpQQmOM3DSjLLXbPAvFdfAO3v4iSv3WM
+   aJQ9z+en2tSz9lgWjEaMlPdGORB+4NtlWV31q6cgBCmt8cF5UJstnIFhy
+   Q==;
+X-CSE-ConnectionGUID: DpVD3ufBRNSHqJYz+Ee8Qw==
+X-CSE-MsgGUID: 61WAtPKNQH6TC+Unt9RgRA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6099528"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6099528"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:39:53 -0800
+X-CSE-ConnectionGUID: ph5pa1vDTmaUPp7j4CJnPA==
+X-CSE-MsgGUID: 0GOgra7LRquK+O0FxDbRpg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16566008"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:39:51 -0800
+Date: Sun, 13 Dec 2026 15:39:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Ivan Mikhaylov <fr0st61te@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] iio: proximity: vcnl3020: reject invalid threshold
+ values
+Message-ID: <ax6gJIY6ZLWr54Ts@ashevche-desk.local>
+References: <20261213002750.224928-1-kapoorarnav43@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,45 +83,39 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213002750.224928-1-kapoorarnav43@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 11:40:17AM +0000, Andy Shevchenko wrote:
-> > Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
->
-> Are you sure? Which HW did you test this on?
+On Sun, Dec 13, 2026 at 05:57:47AM +0530, Arnav Kapoor wrote:
+> vcnl3020_write_event() passes the threshold straight to cpu_to_be16(),
+> which keeps only the low 16 bits. Writing 65536 sets the threshold to
+> 0, 70000 sets it to 4464 and -1 sets it to 65535, and the write still
+> succeeds. The truncation is the same on 32-bit and 64-bit.
+> 
+> It also ignores val2, so a fractional write such as 100.5 is stored as
+> 100 and -0.5 is taken as 0, although the threshold is read back as an
+> integer.
+> 
+> Return -EINVAL for values outside the 16-bit range of the threshold
+> registers and for fractional values.
 
-I don't have BMA220 hardware. The patch is compile-tested only, as
-the notes below the --- say.
+...
 
-I chose the Fixes tag from the diff of 5c27f1332282. Before that
-commit, a failed read jumped to a label in front of
-iio_trigger_notify_done():
+>  #include <linux/delay.h>
+>  #include <linux/regmap.h>
+>  #include <linux/interrupt.h>
+> +#include <linux/limits.h>
 
-	if (ret < 0)
-		goto err;
+Even if the headers are a mess, try to put in order to some extent rather than
+adding more chaos. Exempli gratia in the above case (and visible context) the
+new header should definitely go before regmap.h to make the longest ordered
+chain (even if it sparse).
 
-	iio_push_to_buffers_with_ts(...);
-err:
-	mutex_unlock(&data->lock);
-	iio_trigger_notify_done(indio_dev->trig);
+-- 
+With Best Regards,
+Andy Shevchenko
 
-	return IRQ_HANDLED;
 
-The conversion replaced the goto with "return IRQ_NONE", which skips
-iio_trigger_notify_done().
-
-> >     This is the same bug as the vl6180 one fixed in
-> >     https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
->
-> Really?! I see the crucial difference.
-
-vl6180 returned IRQ_HANDLED on that path, while bma220 returns
-IRQ_NONE. If that is the difference you mean, as far as I can see the
-return value does not change the trigger state: only
-iio_trigger_notify_done() decrements use_count, and
-iio_trigger_poll_nested() does nothing while use_count is non-zero. So
-I expect capture to stop in both cases. I may be missing something,
-though. Could you tell me which difference you mean?
-
---
-Vineet
