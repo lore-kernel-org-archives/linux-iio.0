@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134026;
-	b=IRf5mdX6EIodVp27KlsP0vyUDEWAHt0BxQvyVglLJv7gDXB4EkPuqyIF42BzAwc7sEmn
-	 Tux09X0QfapzpOzo8AbaG268qNF1dz6jE5G6j79oCboYP7kJ2PEjoEVH0ZnaScKW6s2iT
-	 k75ngJN3u2JfKfLphALqU/y7A2Ir7fgDFiGB6YiwvmIDEWYfUZWhetBnW+NcG7njD4DWT
-	 s797cJGiC3gujseLcfNuAERGY/EudgcXSA8FGDQ0s5mwItUBJg7ITXxfJsayyWQT0NJ/2
-	 kIcgJsiaHyN0S/YtSknJkhGz30s19mAP0JnTb6GEDiKsSTyIJ9p3ZWukzcqu+6jzFUg==
+	t=1797135190;
+	b=sc8GbtQ5Wqyj2HDCJtmaP9xVP+401mBnZ/It1qnEZGFJz8kTU0b35uTq6I8BtjkR4u+z
+	 dQ4Vu588sEZzV4YFQw2op9aqmoorUjN9Ldv078/CZlc7k14jQu9ZoeQXC8ql6pGbmbmcM
+	 Ayk9Cu7EJiciXWb8n7qrUzW+yutA0ZV5m6o8Ep9oZa7NmLiItpmKQAoSUxZtKn5fm4/7V
+	 OIc9MGz3m99sGV6ANnh18WhBU252M3uCcp+JysoyzDIcc4ngc1y3eRpzqJRCVP9eeoN/Z
+	 nUi8XoPDPN8zUhEt5Q7WyeiKGz7DACURU8tlksevSyMOdRi8MMx0miZIOV8typGECZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135190;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4it/Hag+vG/3HtfPkX6QoslGMjoLSdhXzcQOc4p6w58=;
-	b=BAZX1M2nzct04BZTjxSKVQimtcv9b0SIrWv1og2sZESDUVWjjQRoxn7idRgkModZB7Jt
-	 s8lysa17tKXQOWFhRD1abTSMoUgz2XEDOGBzUTXzOXkxNT1EqC7/TIKE9H//DawKiyRvt
-	 BVs7YU3zlthMOTROcdPXk29YwrbRFhBuQsPwvU1QG0s0iZBT+h/aIpOcf4a6WkVs583hO
-	 QuuRNRZS8yPKqqIj6d0V9Jj0rLBz2Y4FN5X1QWPLgty6b0g3Ci5TAtK0HEsWCtSU6zIOq
-	 af7xwSCIraCS/lDCuGfFSZWcPBY7ngw2NbYjVwvRTkysjIRnEYW3LvfqvuymZmoL2Ug==
+	bh=gcCCEAYWZb9Wl+qLCH5j+Ty4rV5ywtkdeV62LT5D+Ig=;
+	b=b9MBuFvNObb4FvxdLA8xcs5GiwHQR94q5MmriYH+yFrmTf0ZZTvMT7YMteZoWe6Hga1M
+	 cRJfMEKvj8jVLkqUPlMIPXH3+2W5QSe64KuVRvpk2EXahJgFvxBX0MNK2XRYvkYbriBz6
+	 lM/LlRD3Cr4One+LU+/1K+UBcvIcuM80r0cePWP86cl4zF7PSZJVNJQdRqoQ5XYRo+QrH
+	 aZ4RKYXs5p5S/MOufNnkNeiBkwuyk3Yp/9FpysUW+ktVIO1/Weg1fEtiFLjG+ywy/towN
+	 e+aott55HtsN56KB5uMTAxiUHQabb/jY9BPkVqpaIv3coUne3Qe9TwSJ1TKURB/vV5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLS3ZJfv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLEIUHwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C98606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 03:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E639F606A31D
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 04:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLS3ZJfv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157771F01562;
-	Sun, 13 Dec 2026 03:53:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLEIUHwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3121F00936;
+	Sun, 13 Dec 2026 04:13:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797134026;
-	bh=4it/Hag+vG/3HtfPkX6QoslGMjoLSdhXzcQOc4p6w58=;
+	s=k20260515; t=1797135189;
+	bh=gcCCEAYWZb9Wl+qLCH5j+Ty4rV5ywtkdeV62LT5D+Ig=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FLS3ZJfvw55kirJ67ue6I+g76V/Bi1jWDQA3/PSMtdoY2m7Pq/U+JrMZxexOITxQZ
-	 q/Ce+f+Yt4jOjQrrCRmOk3tlpMFlU69g7w3siagZ9ZQx/qDqKhSQ3utYdG999nTMS1
-	 0JKNYbT4bcwaSDRrXAJfzlgvOVPRdT9UgyQmi1PzpKjKVfhOHbKxAqVM/wro5a62PT
-	 l1fG2/CTU1f0WivEjy1bsSbwNDf4TO2ax1HsLk3O3OR829J53Tw0jsTJ2ZvTckx3Cz
-	 TKDn0GdDra/FwMYLeWjyTyFJfEvN+3M7FbHWsoGmQzY1wXAv2CSbOxTkgHzQLW2Yvr
-	 cjsIv2JdBE46Q==
-Date: Sun, 13 Dec 2026 03:53:43 +0000
+	b=KLEIUHwNAR7ap0zYmo442ZgCzVRAgq80o8/Tav0RYIisF4JgKtOVCJBgMRDZknwg1
+	 McMRiVzPz4crADo4ftJOQE1+RaR96fqWhLhqerekvjh3kAkErFX4a37cHx2dugKbpO
+	 7jqTFVF+4aLGMMEB8IoMDYDm4bWA0HBwRBSDnPiG4XgsrnP0aWgMavVszjonTflgY/
+	 HkYTmNX0NahmT5/K+YS7k9KPon3H4Am3lqfcdWrNsHcG6Kcfvtlx0piXpxU6DZcu9A
+	 Kto3YFsAllQsjeI7jB7hOfFebYsqDxR7sccAbZ5WRqQFDRUgfH/SRGKiVBZOrNPe4f
+	 AHXIYKO2hAcCw==
+Date: Sun, 13 Dec 2026 04:13:03 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: "David Lechner (TI)" <dlechner@baylibre.com>
-Cc: Kurt Borja <kuurtb@gmail.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, Chris Hall <c-hall@ti.com>, Patrick Edwards
- <pedwards@ti.com>
-Subject: Re: [PATCH] iio: adc: ti-ads1018: fix data-ready trigger setup
-Message-ID: <20261213035343.19a7f3a4@jic23-hlaptop>
-In-Reply-To: <20261210-ti-ads1018-drdy-setup-v1-1-02c64639ca73@baylibre.com>
-References: <20261210-ti-ads1018-drdy-setup-v1-1-02c64639ca73@baylibre.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: "David Lechner (TI)" <dlechner@baylibre.com>, Kurt Borja
+ <kuurtb@gmail.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, Chris Hall
+ <c-hall@ti.com>, Patrick Edwards <pedwards@ti.com>
+Subject: Re: [PATCH] iio: adc: ti-ads1018: only set MUX for voltage channels
+Message-ID: <20261213041303.0a254b2f@jic23-hlaptop>
+In-Reply-To: <a22f1583-01ae-432c-af2b-0202bcd22431@kernel.org>
+References: <20261210-ti-ads1018-temp-mux-v1-1-54f6bbcef070@baylibre.com>
+	<a22f1583-01ae-432c-af2b-0202bcd22431@kernel.org>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,116 +65,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 16:59:18 -0600
-"David Lechner (TI)" <dlechner@baylibre.com> wrote:
+On Fri, 11 Dec 2026 10:35:26 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-> Fix the data-ready trigger for devicetrees that give only one of
-> interrupts and drdy-gpios.
+> On 11-Dec-26 0:01, David Lechner (TI) wrote:
+> > Leave the MUX field at 0 when reading the temperature sensor.
+> > 
+> > The MUX field was set from the scan index, which is 8 for the temperature
+> > channel and does not fit in the 3-bit field. FIELD_PREP() masked it to 0,
+> > so the chip got a valid value, but only by accident. TS_MODE selects the
+> > temperature sensor instead of the input mux, so set one or the other in a
+> > helper shared by single-shot and buffered reads.
+> > 
+> > Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
+> > ---  
 > 
-> The interrupt handler reads drdy-gpios to tell a real data-ready signal
-> from edges caused by SPI data on the shared DOUT/DRDY line. With only
-> interrupts, gpiod_get_value() returns 0, so the handler ignored every
-> interrupt and the trigger was registered but never fired. Only set up
-> the trigger when drdy-gpios is present.
+> LGTM.
 > 
-> With only drdy-gpios, the IRQ comes from gpiod_to_irq() and nothing set
-> its trigger type. Request it on the edge where drdy-gpios becomes active
-> (falling edge for the usual active-low DOUT/DRDY). And if the GPIO has
-> no IRQ, skip the trigger instead of failing probe, since direct reads
-> still work.
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> 
+Applied to the testing branch of iio.git.
 
-I'm lost. What is aim of this?  Prevent corner case that fails but
-appears to work, or enable a case that was accidentally broken?
+Thanks,
 
-First sentence should tell us what 'fix' means here.
-
-> 
-> Fixes: bf0bba486b5b ("iio: adc: Add ti-ads1018 driver")
-> Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
-
-https://sashiko.dev/#/patchset/20261210-ti-ads1018-drdy-setup-v1-1-02c64639ca73%40baylibre.com
-wasn't happy but I disagree with necessity to care about the corner
-cases it refers to.
-
-> ---
->  drivers/iio/adc/ti-ads1018.c | 36 ++++++++++++++++++++++++++----------
->  1 file changed, 26 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ti-ads1018.c b/drivers/iio/adc/ti-ads1018.c
-> index 8f2d03eee77b6..3bc4af9ae83a1 100644
-> --- a/drivers/iio/adc/ti-ads1018.c
-> +++ b/drivers/iio/adc/ti-ads1018.c
-> @@ -577,28 +577,44 @@ static irqreturn_t ads1018_trigger_handler(int irq, void *p)
->  static int ads1018_trigger_setup(struct iio_dev *indio_dev)
->  {
->  	struct ads1018 *ads1018 = iio_priv(indio_dev);
-> +	unsigned long irq_flags = IRQF_NO_AUTOEN;
->  	struct spi_device *spi = ads1018->spi;
->  	struct device *dev = &spi->dev;
->  	const char *con_id = "drdy";
-> -	int ret;
-> +	int irq, ret;
->  
->  	ads1018->drdy_gpiod = devm_gpiod_get_optional(dev, con_id, GPIOD_IN);
->  	if (IS_ERR(ads1018->drdy_gpiod))
->  		return dev_err_probe(dev, PTR_ERR(ads1018->drdy_gpiod),
->  				     "Failed to get %s GPIO.\n", con_id);
->  
-> +	if (!ads1018->drdy_gpiod) {
-> +		if (spi->irq > 0)
-> +			dev_warn(dev,
-> +				 "Ignoring interrupt without %s-gpios, data-ready trigger disabled\n",
-> +				 con_id);
-> +		return 0;
-> +	}
-> +
->  	/* First try to get IRQ from SPI core, then from GPIO */
-> -	if (spi->irq > 0)
-> -		ads1018->drdy_irq = spi->irq;
-> -	else if (ads1018->drdy_gpiod)
-> -		ads1018->drdy_irq = gpiod_to_irq(ads1018->drdy_gpiod);
-> -	if (ads1018->drdy_irq < 0)
-> -		return dev_err_probe(dev, ads1018->drdy_irq,
-> -				     "Failed to get IRQ from %s GPIO.\n", con_id);
-> +	if (spi->irq > 0) {
-> +		irq = spi->irq;
-> +	} else {
-> +		irq = gpiod_to_irq(ads1018->drdy_gpiod);
-> +		irq_flags |= gpiod_is_active_low(ads1018->drdy_gpiod) ?
-> +			     IRQF_TRIGGER_FALLING : IRQF_TRIGGER_RISING;
-> +	}
->  
->  	/* An IRQ line is only an optional requirement for the IIO trigger */
-> -	if (ads1018->drdy_irq == 0)
-> +	if (irq == 0 || irq == -ENXIO) {
-> +		dev_warn(dev, "No IRQ for %s GPIO, data-ready trigger disabled\n",
-> +			 con_id);
->  		return 0;
-> +	}
-> +	if (irq < 0)
-> +		return dev_err_probe(dev, irq, "Failed to get %s IRQ\n", con_id);
-> +
-> +	ads1018->drdy_irq = irq;
->  
->  	ads1018->indio_trig = devm_iio_trigger_alloc(dev, "%s-dev%d-%s",
->  						     indio_dev->name,
-> @@ -619,7 +635,7 @@ static int ads1018_trigger_setup(struct iio_dev *indio_dev)
->  	 * to keep it disabled until we actually request data.
->  	 */
->  	return devm_request_irq(dev, ads1018->drdy_irq, ads1018_irq_handler,
-> -				IRQF_NO_AUTOEN, ads1018->chip_info->name, ads1018);
-> +				irq_flags, ads1018->chip_info->name, ads1018);
->  }
->  
->  static int ads1018_spi_probe(struct spi_device *spi)
-> 
-> ---
-> base-commit: 3d5fc6629ce1a906615410a86a5410d2722693ec
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git togreg
-> change-id: 20261210-ti-ads1018-drdy-setup-03744d8dcf89
-> 
-> Best regards,
-> --  
-> David Lechner (TI) <dlechner@baylibre.com>
-> 
+Jonathan
 
