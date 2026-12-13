@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194528;
-	b=rVGEwAcMdD+vkI8wlk4Ys9oFVJWdyPLBuo7Pvj9u3ffbuPwHUl52JwRtVomAA8A5DuIG
-	 Jsf1q0tUW5cimNommP+CU23qeTHouLqxGeAYsSjcEpoYH7yuF3/ceXvfJ7VQ6Fz6oAOv9
-	 I9kPBiUqqsvJbXo/m3F305OpZNCqz0JHs8cUm8F4m+OpKNCovOfYTWMcv+oJiZlEtppIl
-	 +SfO0d4jZdGNLA3gmKXqjsJw7gA2y3NDqPitODjFJTZGsWhYgU0RXUP/eSWI33MlmwHQx
-	 UMMlsHlzCkSmIDhdL6L+4B3NbjDBJ08n6GSypCyRzDE63zMynQ9PjqUBKSxL2yPRyUA==
+	t=1797198060;
+	b=MuvP4LujUYprPbFRwSdj3DMzxEbzZULzvEC92U2s4CoJ3JDkVZL+geJKtdRmeFph/oFv
+	 frbMeF8KB0QPJLiqjQW6aolljYVB8XuJYKpDqYO4IxFe0Om2BD6LIUNsl5YQdBfCv8NeK
+	 3jVQan5XigCKqpAeJkorxSMZ97o3J/5EaTLvP49ekDHjfB7z87pDqaoJ7HZqSoYrwiU9q
+	 QZGx1Zpnn4ShuumchG21TX91fsP2yNiiaxspsL24iOYPQZMjNzZCNiEeQwUiWhzvXN6x/
+	 gtTSeWP0SZUZ0ECgDr/pkhEb6jWojgnS5ANFKXnaPaM12vANymPeHsnSHUkOxOmB1MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194528;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iqARHmvNGl9g/EW0kWxq+QRAZMVy2Ko2ti20lNg0r/w=;
-	b=p6qG5tNpliL5AmRAvZpXM5MBBXGDX5GdAmEnhPnXiHCILusTqwbRn/upYD/6ene2DF4T
-	 djvibBNzXY29G/U6Nc6DAPTGeYruIpB7cp+BulybWQZmi2NSn+3n8fB9EWjbslNGsVZX6
-	 fmkn+RyksTEvSnuoL7hs2AZn8NgojXX51oKRH3g2XPUNi33+e5Q+ucqcR39RJufFVSFGB
-	 WGLVnY81lsM+z5/yhg5mlW8JtmBk1Lu7LSPp0KplX9naflVqMASkrIIU0vNgirOxXfnbh
-	 LEWr2dWLk53/j2E1TzxBurwB07TACnwduOWDCU8p1/iKngfVuX5ZukJsjo3acwN9p/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198060;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=huNKSBLlx/WjgmDPIUheAWf2xWamZKIIk9xOs0jEMoU=;
+	b=t/BlzdqE0WI9/OME7AvbNb8/jeUZlUcuczepCAYeA3UEbiSU8OptHLAlnNAr6OwglYp4
+	 mDWM6lJUbBCEZWmy0tcr4suwFUODk+rEyakGWY+z+F4S4eTCMO8DMf19xHVZ6sXAGkVjD
+	 ODco9JxTmMKCEWcSczAQ2rXxodzv4gDEUnwbX/zwokC0RnMSAcRDjkg5E/Q7c0067wVRo
+	 Ql4XTeAr7bImNeOgZY7prBibiuINOB+E3cTxxF/t+aIVZ+ird12hdz0wPfcfx6//03vm2
+	 i3styNnVO037v/w/nBpx5FNQvMgIzgpc1gheUIzzRsz+rLSNO0T5OER5snSW5r3rdqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTomuGNw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhbAAcwl;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC1E606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 20:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38724606A32C
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 21:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38724606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTomuGNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310821F00936;
-	Sun, 13 Dec 2026 20:42:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194528;
-	bh=iqARHmvNGl9g/EW0kWxq+QRAZMVy2Ko2ti20lNg0r/w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=WTomuGNwQ5A24Dp5orVHrG+ONy0umEG9tPPmkz3pBYH+kqkntXZVpAEmAp+dKNnK/
-	 YHxz0A/REz2P02RI9fREx39tzt2fDcHun9AT3LO61c8Mk8lScOHnPSN2AAItTxzGP0
-	 6hadw4ungDBcPfZJRujnoR9UZwUJkABeTatMurY6DxVFaBLbmhYAmXB658U6Kc9xjh
-	 CKW7s+wxNCRsYHk0z4jMnhENwMXW8f0yzUp9xwDQVaKiVHXxxdfqJpAV4V5RMCI3TH
-	 /RQB2vc7XI7QN7MQboJfeyKbtSSf8guH0gYfBQAt5/rmYSQ7tr8lNBY8fMF62b6JcM
-	 VLJMwsF7J+12g==
-Date: Sun, 13 Dec 2026 20:41:15 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <dlechner@baylibre.com>,
- <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>, <andy@kernel.org>,
- <joshua.crofts1@gmail.com>, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 1/2] iio: temperature: max30210: drop stale STATUS
- flags before enabling a source
-Message-ID: <20261213204115.03a8ee58@jic23-hlaptop>
-In-Reply-To: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
-References: <20261210105021.426-1-johnerasmusmari.geronimo@analog.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhbAAcwl
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso3931913a12.0
+        for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 13:40:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797198057; x=1797802857; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=huNKSBLlx/WjgmDPIUheAWf2xWamZKIIk9xOs0jEMoU=;
+        b=LhbAAcwlXB0FRWIkJ3bXkpmME18CTCXMb8XphpSrogCyrvzi+XMhEuxTeCv8Xcxwgt
+         MpmJBiVEQ1oo99BHun23Xgh/ktoguJ5SO+nDQxLCGrEUHvKOggptVPOnprq8RLHylRMz
+         GYv7Kb9u/PccoCSp48+Ih3Nla2nKmqpkCU0h52/eba4UbLROtkmj92QUqdtQu35yZ5ZX
+         LySpZR0uDTGCLaSbdKD+EmJYLKmBYsbapMxrQWgPsxsNSNMvT010QbOu/rUdD+ra6IeU
+         DxTj8YBwGyMjqp7T9Ayp7ltsQLbBL+2wwRbjpUuYfYlte1qtunr7IxNvrC9v9mvRoin/
+         aZLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797198057; x=1797802857;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=huNKSBLlx/WjgmDPIUheAWf2xWamZKIIk9xOs0jEMoU=;
+        b=pf8H47zxVq4ah6NS4k5cGpSXIOlxOBWQ0IAPliUZUHt0Zs2f+V8z+Nmewh1iyhNN62
+         ek83iJ+6MyIflMUnaA7U19u5r8oloZva7fUuIvlnRh9P+gsLphmZz/xdjW757tLxBu7N
+         uPAinuztHjuAXYT3iLgjx1voUggiOnEZQYNtnWDevw5wRHI87d7YVJBukYvKdIcEYjuM
+         uuocO+HU5XeiS5eqrUTEJFutQuZTQuN7FnIey7d5zOy46mr2HmaED2VJfVtKLr/khwUP
+         14zKJmlXSwJMmi9iInqcn9n8hwkqSjso3ymN4uMy419MhU5kUU80tjjHEfOsQbiFlUH7
+         dzrw==
+X-Gm-Message-State: AB4q+uGX4I0wtrKPIKRlg43/t0uLvCNK9PIm+4mcNs3PhibNfh2I+2cU
+	/g9+qdjhVqEqpDioCDiWmXkUa5+sxSY5eJ9Pmpkg7Okq27cINrfu3qmj
+X-Gm-Gg: AZFdTZf2G+4PussAO1SFO/jzGQSFMk79KXbEjt1a3S9/8NkF7Rwfxfnr+ksW10XB7Gv
+	Q6qJ/KNhwpMkrmtODrfQ6I7ApoiN4IwJkgoFiTLJaWHz/PO7aYVFf1X9gAVuRu5Ia8PPG++ZNG+
+	zkyUE355xDmkOzkGT/basFV4ir+oRpJUR9mKErhQy7JZRDs6/IAt51UdLpjAXZRj37yL2Uanl1T
+	mttbYH3lhERi0bJIFTZZ1B7qQByrJbfN/871GO52PrLkQDcgtgiG9IuJlCBHRITZd05YvtdvTqR
+	gccfPpthcsMvR1PwzHfH2aU4knOXCiT9fI4et7y+RTV84Ka1alniPwD7qSkaaGIi84DDmzZSxyQ
+	TmeDsFefgGrX56cxMb5B9RlbymaZVmf/rbxQfiLrTroa/yHFfRb2RBXE4+396rhQtkoFObA/jCg
+	clWkLfZV56ngJQDE/zyTrEThEG8+edaGq3Yvdq6KfJ9p1K6ExYjIG2sF1zrVr/Wl1qvpCznuOVe
+	gjYCR7J+4JHILKY8lpPZQB3dsDAvllJFNAnDEWFijPINo0POr+pD85/dektzazR9PjL2k4Mo/Ei
+	DRBvMx9U2NIw11Met5EAZpTlfrrXjE+uIA==
+X-Received: by 2002:a17:906:1014:10b0:c51:5589:31dd with SMTP id a640c23a62f3a-c55e9746305mr200552966b.22.1797198056291;
+        Sun, 13 Dec 2026 13:40:56 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d04b794sm1386445a12.8.2026.12.13.13.40.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:40:54 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Subject: [PATCH v5 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy
+ XCover5)
+Date: Mon, 14 Dec 2026 00:40:49 +0300
+Message-Id: <20261214-isg5320a-v5-0-de5c0b012d65@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,158 +91,136 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OSw6DMAxEr4KyblASSICueo+KhQEDrvhUCaBWi
+ Ls3wKJ496SZ51mZQ0vo2D1YmcWFHI2DB30LWNnC0CCnyjNTQhkpleLkGh0pAdwgygwqACME8/G
+ 3xZo+h+qZn+zm4oXltPf3RG3Hnk+tRbgoZSKTyF8oUx1lqeGST1BR187O73k0PVAXlmO/C1py0
+ 2i/x9gl3h+dEiX0f9cSc8EhK4pUJ1EpTHxx5Nu2/QBSqZZ68wAAAA==
+X-Change-ID: 20261122-isg5320a-6ee19adaa600
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-On Thu, 10 Dec 2026 18:50:20 +0800
-John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
+This series adds an IIO driver and its DT binding for the Imagis
+ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
+Samsung Galaxy XCover5 (SM-G525F, Exynos850).
 
-> STATUS latches the A_FULL, TEMP_HI and TEMP_LO flags whether or not the
-> matching source is enabled in INT_EN, and is cleared on read. A flag
-> that was latched while its source was masked stays set, a stale A_FULL
-> even survives a FIFO flush, and is then serviced together with the next
-> real interrupt. That can push a spurious threshold event right after a
-> threshold event is enabled, or make max30210_fifo_read() read a full
-> watermark from an almost empty FIFO.
-> 
-> Move the STATUS handling of the interrupt handler into a helper that
-> drops the flags of sources which are not enabled in INT_EN and services
-> the others. Use it in postenable() before the autonomous conversion is
-> started and in write_event_config() before a threshold event is enabled,
-> so a stale flag is cleared before its source is enabled.
-> 
-> postenable() used to skip the STATUS read when a threshold event was
-> already armed, so that it could not swallow a pending TEMP_HI/TEMP_LO
-> flag. The helper pushes those events instead, so the read is now always
-> done.
-> 
-> Take st->lock in the interrupt handler so that the STATUS handling of
-> the handler, postenable() and write_event_config() cannot interleave.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/patchset/20261125025425.1176-1-johnerasmusmari.geronimo%40analog.com
-> Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
-> Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Both applied to the fixes-togreg-for-7.5 branch of iio.git that I just dragged
-forward to be on char-misc/char-misc-next.
+Andy asked on v1 why this is a brand new driver: mainline has no driver
+for this chip or its register map. The two Imagis drivers in the tree,
+drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
+and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
+devices, and the SAR drivers in drivers/iio/proximity are for chips
+from other vendors (Semtech, Awinic, TYHX).
 
+v4 reworks the driver along the v3 reviews from Jonathan Cameron and
+Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
+addressed, and fixes the two Sashiko AI findings on v3:
 
-> ---
-> Changes in v2 (v1: https://lore.kernel.org/all/20261207072449.840-1-johnerasmusmari.geronimo@analog.com/):
-> - Credit sashiko with Reported-by/Closes tags instead of a sentence (Andy).
-> - Let max30210_service_status() return irqreturn_t again, as the original
->   interrupt handler did, so the handler is a plain return of the helper and
->   the diff is smaller (Andy). The callers that only want to drop stale
->   flags ignore the value; a failed read is logged and the register writes
->   that follow report a dead bus.
-> - Not changed: lockdep_assert_held() stays as in max30210_autoconv_get()
->   and _put(); __must_hold() would need the state pointer as a parameter
->   while the helper gets it from iio_priv().
-> 
-> Follow-up to the MAX30210 series, now in the togreg branch of iio.git.
-> Applies on top of togreg (3d5fc6629ce1).
-> 
-> Tested on a real MAX30210 (Raspberry Pi 4, 6.12 based vendor kernel, no
-> KASAN or lockdep); this version is only build-tested against mainline.
-> A test that latches a stale TEMP_LO or A_FULL flag while its source is
-> masked and then arms the event or starts the FIFO fails on the applied
-> driver (a spurious threshold event, or a FIFO read of a full watermark
-> logging "Invalid data") and passes with this patch. Also run with this
-> patch: the FIFO stream with a fresh first sample, the watermark clamp,
-> threshold events in both directions, 50 buffer enable/disable cycles,
-> the buffer enabled with events already armed and the other way round,
-> 20 and 60 rmmod/insmod cycles with interrupts firing, 20 s of toggling
-> events, thresholds, sampling frequency and the buffer together, and 15
-> removals under that load.
->  drivers/iio/temperature/max30210.c | 39 +++++++++++++++++++++---------
->  1 file changed, 27 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
-> index 5f704bf9a8480..aa4b8ecc1e980 100644
-> --- a/drivers/iio/temperature/max30210.c
-> +++ b/drivers/iio/temperature/max30210.c
-> @@ -228,20 +228,27 @@ static void max30210_fifo_read(struct iio_dev *indio_dev)
->  	}
->  }
->  
-> -static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
-> +/*
-> + * Read and clear STATUS and service the flags that are enabled in INT_EN.
-> + * Flags of sources that are not enabled are dropped: STATUS latches them
-> + * whether or not they are enabled, so reading it before enabling a source
-> + * discards a stale flag. Read errors are only logged here; the callers that
-> + * enable a source go on to write the device and report a dead bus there.
-> + */
-> +static irqreturn_t max30210_service_status(struct iio_dev *indio_dev)
->  {
-> -	struct iio_dev *indio_dev = dev_id;
->  	struct max30210_state *st = iio_priv(indio_dev);
->  	unsigned int status, enabled;
->  	int ret;
->  
-> +	lockdep_assert_held(&st->lock);
-> +
->  	ret = regmap_read(st->regmap, MAX30210_STATUS_REG, &status);
->  	if (ret) {
->  		dev_err_ratelimited(&indio_dev->dev, "Status read failed\n");
->  		return IRQ_NONE;
->  	}
->  
-> -	/* STATUS flags are set whether or not they are enabled in INT_EN. */
->  	ret = regmap_read(st->regmap, MAX30210_INT_EN_REG, &enabled);
->  	if (ret) {
->  		dev_err_ratelimited(&indio_dev->dev, "Interrupt enable read failed\n");
-> @@ -274,6 +281,16 @@ static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
->  	return IRQ_HANDLED;
->  }
->  
-> +static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
-> +{
-> +	struct iio_dev *indio_dev = dev_id;
-> +	struct max30210_state *st = iio_priv(indio_dev);
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	return max30210_service_status(indio_dev);
-> +}
-> +
->  static int max30210_reg_access(struct iio_dev *indio_dev, unsigned int reg,
->  			       unsigned int writeval, unsigned int *readval)
->  {
-> @@ -397,6 +414,9 @@ static int max30210_write_event_config(struct iio_dev *indio_dev,
->  	 * of whether the FIFO buffer is also enabled.
->  	 */
->  	if (state) {
-> +		/* Drop a flag latched while this event was masked. */
-> +		max30210_service_status(indio_dev);
-> +
->  		ret = max30210_autoconv_get(st);
->  		if (ret)
->  			return ret;
-> @@ -606,21 +626,16 @@ static int max30210_buffer_preenable(struct iio_dev *indio_dev)
->  static int max30210_buffer_postenable(struct iio_dev *indio_dev)
->  {
->  	struct max30210_state *st = iio_priv(indio_dev);
-> -	unsigned int status;
->  	int ret;
->  
->  	guard(mutex)(&st->lock);
->  
->  	/*
-> -	 * Clear a stale A_FULL so it cannot fire on the flushed FIFO. With
-> -	 * no autoconv user no threshold event is armed, so STATUS holds
-> -	 * nothing worth keeping; otherwise leave it for the IRQ handler.
-> +	 * Clear a stale A_FULL so it cannot fire on the flushed FIFO. A_FULL
-> +	 * is still masked here; pending threshold flags of armed events are
-> +	 * pushed as events instead of being lost.
->  	 */
-> -	if (!st->autoconv_users) {
-> -		ret = regmap_read(st->regmap, MAX30210_STATUS_REG, &status);
-> -		if (ret)
-> -			return ret;
-> -	}
-> +	max30210_service_status(indio_dev);
->  
->  	ret = max30210_autoconv_get(st);
->  	if (ret)
+- Reads much less like a vendor driver: the per-line vendor references,
+  the init-table read-back check, the CHIPID read and the dev_info()
+  noise are gone, constant write sequences use regmap_multi_reg_write(),
+  and the 16-bit registers use get_unaligned_be16().
+- The init table was checked against the values read back after a soft
+  reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
+  The other 27 are next to a register that the table changes and stay,
+  because the register layout is not documented.
+- The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
+  v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
+  instead of the _optional variant and always applies the power-on
+  delay.
+- Power management is simpler: no disable_irq(), no wakeup support for
+  now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
+  no shutdown(), and the chip is put back to sleep if probe fails after
+  starting it.
+
+Per-patch details are below each patch's "---" line.
+
+v3: https://lore.kernel.org/r/20261117173333.1853986-1-tadilhusrev@gmail.com
+
+Tested on one Samsung Galaxy XCover5 (SM-G525F, Exynos850) as a module
+on a v7.4-rc3 based tree (7.4.0-rc3-00023-gdcb8b91fb779+), this exact
+code for probe/bind, runtime suspend/resume, raw reads and threshold
+events: with the thresholds at 300 (rising) / 150 (falling), gripping
+the lower-left of the back swung in_proximity0_raw from a ~4 baseline
+to ~13000 and back, and iio_event_monitor reported the matching
+proximity threshold rising-on-grip and falling-on-release events, the
+chip's GPIO interrupt count tracking them one for one. The chip can
+occasionally need a calibration retry at resume, which the driver
+handles; it stayed calibrated through the grip run. The runtime-PM-only
+behaviour across a system-sleep (s2idle) cycle was checked on the
+device with grip events enabled: the chip is left as it is and keeps
+its interrupt armed over suspend/resume, and runtime PM resyncs on
+resume. Deep (mem/S3) suspend was not tested.
+
+Build-tested on arm64 with W=1 (no warnings); dt_binding_check passes
+for the binding. checkpatch.pl --strict reports one warning on each
+patch, the reminder to check MAINTAINERS for the new file.
+
+Based on v7.4-rc1.
+
+Tool usage
+----------
+This series was developed during XCover5 mainline bring-up with the
+help of an AI coding assistant (Claude Code, Anthropic), which drafted
+the IIO driver from the Samsung vendor driver's register map, reworked
+it for v4 along the reviews, and drafted these changelogs. I reviewed
+every line and take full responsibility for the contribution. Review
+comments are welcome and I will answer them myself.
+
+---
+Changes in v5:
+- PM: runtime PM only. Replace DEFINE_RUNTIME_DEV_PM_OPS() (which also
+  put the chip to sleep on system suspend) with a dev_pm_ops that has
+  RUNTIME_PM_OPS() alone, so system sleep leaves the chip as it is, as
+  the vendor does, and an enabled grip event can still wake the system.
+- probe: reject a missing or zero IRQ (client->irq <= 0) before
+  powering and calibrating the chip, so a device instantiated through
+  the i2c_device_id table cannot pass irq 0 to
+  devm_request_threaded_irq().
+- read_irq_status(): read IRQSRC first so acknowledging the interrupt
+  (releasing the INT line) is not gated on anything else, and drop the
+  unrelated sample read; read_raw() reads the sample on demand.
+- events_off(): on an IRQFUNC-disable error keep ev_enabled and the
+  runtime PM reference so a retry is not short-circuited, and
+  synchronize_irq() before dropping the reference so a handler latched
+  just before the disable cannot run against an autosuspended chip.
+- events_off_action() (unbind): always drop the runtime PM reference,
+  even if the disable write fails, so it stays balanced.
+- initialize()/read_sample(): use __be16 buffers with be16_to_cpu()
+  instead of u8 buffers with get_unaligned_be16(); drop
+  <linux/unaligned.h>.
+- mode_normal(): scope the retry counter to the for loop.
+- Add a MAINTAINERS entry for the driver and its binding.
+- binding: collect Krzysztof Kozlowski's Reviewed-by (v4 1/2); the
+  binding is otherwise unchanged from v4.
+- Link to v4: https://patch.msgid.link/20261205-isg5320a-v4-0-a9bb8573c064@gmail.com
+
+---
+Adil Hüsrev Tepe (2):
+      dt-bindings: iio: proximity: add Imagis ISG5320A
+      iio: proximity: add Imagis ISG5320A SAR sensor driver
+
+ .../bindings/iio/proximity/imagis,isg5320a.yaml    |  54 ++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/proximity/Kconfig                      |  11 +
+ drivers/iio/proximity/Makefile                     |   1 +
+ drivers/iio/proximity/isg5320a.c                   | 791 +++++++++++++++++++++
+ 5 files changed, 864 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261122-isg5320a-6ee19adaa600
+
+Best regards,
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
 
