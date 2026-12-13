@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150089;
-	b=EOkrTTDY5gimKWQ8V0aYcTuNUPczTUWx84QEEDtc5G4aJHRYtkMehT8e9M9p5XtTIunI
-	 F+ebuoOfx4v3TgDFU8eimSbnHUMxawdSoY7VEL2iE4Za6i+7MQLWb0wynzZBDGdXB+yWG
-	 q50XXKaEXK3CYaAuDI2gzIY2R1zOXLl/AbVXryqCkWP0DqHG1dOkLQi5XQT9nNAUeAO4K
-	 qAWRKkk57tMs4JNFndE9T3FaPySVuY3fFYDlByRoUuxuCMAJHpR2ZTE5FhCG7swFlo6S2
-	 xSg5g+3/QuLaw8nzOAsdmswPj9vz9ngDcIcPcegMM1A3ZdvOXUvyLnbPuNqyGNwI/Dg==
+	t=1797150093;
+	b=vDFTwZL5AbtzC/wx/gIPCFLpQtGGDwaaJSP/q7tSKb+5ze0iq1Ie9V3Ot3Fywz7so54F
+	 EIxKua7ao6AOAkMdlpRk+fXWXBjULqMlksJYzDpPctLRwfH3zC750vYAZyfn+DXfVkgge
+	 +c9kB1GA5hmtK3tlZOjHaILptub+CWHxr0aWtvi9FoA5X2pYu2jSF7n4kXpTMy9ikD/VB
+	 Tog8auYZZn4x/IrqckF/60j7XLp2eEUTEKpUo/lRQReGt+78B/8l13zX9zBc0/JMipEg/
+	 HiGyxCUjH8GxRPaPhg6wM1BU9zu2Sjv5t1tBbXVsdhSnRQ+c7kLA3e5LB/+EEE2xFPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150093;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=KP4J3vbSKPFV2Zkabf+gEi55rC3mPSHCbcBQlda9sJI=;
-	b=XnGIORxp3rSgu1PRR814T5UkR5ak2mIxjJIbaOuZyRNsiXnaE6KVVXjbtb8PavuOUMnm
-	 ZQWvX6YXuNWCcQZM+u2Uu+EOlc0tiPLkdbb7NAhsbJ2QWQy8hYdNbbVd+agby6gVxqzMH
-	 sW2bIQ1k3Hp8KtA/Ovm24Yg8Ooy0IuoFjdKztDb2pY56owfkc7V9VRTlGC71XtZdTQ0j8
-	 WshejJEgWScRrEmGsh24xlLONcjHzNZZq6lcqAN6rm5bFA95wAX+7sxWU1D7xI+K0bQvU
-	 U2wi0mZHL9C/Blkk6C6iZHmLSFZ2XvxSdHsi8pqq7SPTNZgnAO2Z+3PfDC4ZbSWrvKg==
+	bh=PspE0RgB1XZjphBpDKjk7X8aTfEcZM040b6ReY66918=;
+	b=edNwgsLvReBI94lddc5368Q7/4wRPkDKn1/4TS+w0C8C+hgVM4+Wwwk1t2EHPLEv9p1h
+	 hvus1i6sAgVaf1DxOjziyrCjAgoGNH05HUGk38PfnG7aVgKVw3XkX85Ccs8cI9GB9m3MF
+	 PLx8VXyygLsb/Tn2k1bmelYKtMSzilLTCxHQwEIcbfvVdIWNA6FHe9utszox/xiDIbOyW
+	 qGEBQsKCUbph1XWi4Xn0gckWIzSPXDc1jIUSMdy3LRDCgwJPeoKheiyWNR7sXOEyIKXkP
+	 Hv3eP4XSOv6l0t5vP2yVoIzbCwYIw0dc4KNRnhOachD+0IVt5P12nH+MBmlaa+GGqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VyhLEvgT;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B5BAFBTJ;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE95606A33F;
-	Sun, 13 Dec 2026 08:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE95606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735E4606A327;
+	Sun, 13 Dec 2026 08:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 735E4606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VyhLEvgT
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B5BAFBTJ
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842b0c;
-	Sun, 13 Dec 2026 16:21:18 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b8430ec;
+	Sun, 13 Dec 2026 16:21:29 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:19 +0800
-Subject: [PATCH v2] iio: filter: admv8818: init lock before clk notifier
- registration
+Date: Sun, 13 Dec 2026 16:21:30 +0800
+Subject: [PATCH v2] iio: adc: berlin2-adc: initialize wait queue and lock
+ before IRQs
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,62 +51,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b120-v2-v2-1-b40f351b05fc@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAH5VHmsC/zXMQQqDMBCF4avIrJuQGWtou/IexYXVSR0KURIji
- nj3pkKX3+Px7xA5CEd4FDsEXiTK6DPoUkA3tP7NSvpsIEMWCUm9kIxaSDH3XDp7tXfuIL+nwE7
- Ws/RssgeJ8xi2M7zgb/03DFJlsdKYecNSodpS611ahes4Jz19kuY+6c5DcxzHF8uM88ajAAAA
-To: antoniu.miclaus@analog.com
-Cc: nuno.sa@analog.com, Michael.Hennerich@analog.com, jic23@kernel.org, 
- dlechner@baylibre.com, andy@kernel.org, linux@analog.com, 
- linux-iio@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261213-b185-v2-v2-1-b433a0ded4a2@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAIlVHmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3SRDC1PdMiNdAwsj8xQzoyQTM0szJaDqgqLUtMwKsEnRsbW1APm
+ NashZAAAA
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>
+Cc: Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7df75b03a1kunm07f62d0414afbe
+X-HM-Tid: 0aa26e7e222303a1kunm6fb6e1ea14aff9
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDShlJVh8dSE0ZH0oeHR5KTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHU5MVk4eGk9PSU5IHRgYHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=VyhLEvgTKRHlWzYKpL8s933iyAtIlfbhtYlIMU22PoqIys7GXwT7PEGmA99DOlb/JAoDi6Xf9Fr0Z452mD3sA1mAg1uTpZXzoceRggetcv4xQzxtfh+gytTteN7mrw46nGqjGOETPAPvSncMhRNoeKE+IY25co+2CEAlfw3d3uE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=KP4J3vbSKPFV2Zkabf+gEi55rC3mPSHCbcBQlda9sJI=;
+	b=B5BAFBTJ+CIBxMcTYSLV1C6+8jHHoUsioNL5Bc+iEjXje3eNsZMw9yFNcnWFb27eewA5UtzQROR4u7KBT2KQSv6H5NNQFW4MV44TdAaxCyqClbScs123tS2FTZM8U/mvC8ChU7Gj7vhiUwS+0LzQ+2Vh1r5/eYMYge6WN7I2a2c=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PspE0RgB1XZjphBpDKjk7X8aTfEcZM040b6ReY66918=;
 	h=date:mime-version:subject:message-id:from;
 
-clk_notifier_register() can run the rate-change callback before
-mutex_init(&st->lock), and the callback takes that mutex.  Initialize
-the mutex first.
+The wait queue and mutex are initialized after both IRQs are requested,
+so a spurious interrupt can use them uninitialized.  Move both
+initializations next to the private data setup.
 
-Fixes: f34fe888ad05 ("iio:filter:admv8818: add support for ADMV8818")
+Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Initialize the driver mutex before registering the clock notifier.
+Initialize the wait queue and mutex before requesting the ADC IRQs.
 ---
- drivers/iio/filter/admv8818.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/iio/adc/berlin2-adc.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/filter/admv8818.c b/drivers/iio/filter/admv8818.c
-index b88689e60cc8..b29ffdc64fff 100644
---- a/drivers/iio/filter/admv8818.c
-+++ b/drivers/iio/filter/admv8818.c
-@@ -771,12 +771,12 @@ static int admv8818_probe(struct spi_device *spi)
+diff --git a/drivers/iio/adc/berlin2-adc.c b/drivers/iio/adc/berlin2-adc.c
+index a67edf0bddaa..cd7d1a8030f9 100644
+--- a/drivers/iio/adc/berlin2-adc.c
++++ b/drivers/iio/adc/berlin2-adc.c
+@@ -302,6 +302,8 @@ static int berlin2_adc_probe(struct platform_device *pdev)
+ 	}
  
- 	st->spi = spi;
+ 	priv = iio_priv(indio_dev);
++	init_waitqueue_head(&priv->wq);
++	mutex_init(&priv->lock);
  
-+	mutex_init(&st->lock);
-+
- 	ret = admv8818_clk_setup(st);
+ 	priv->regmap = syscon_node_to_regmap(parent_np);
+ 	of_node_put(parent_np);
+@@ -326,9 +328,6 @@ static int berlin2_adc_probe(struct platform_device *pdev)
  	if (ret)
  		return ret;
  
--	mutex_init(&st->lock);
+-	init_waitqueue_head(&priv->wq);
+-	mutex_init(&priv->lock);
 -
- 	ret = admv8818_read_properties(st);
- 	if (ret)
- 		return ret;
+ 	indio_dev->name = dev_name(&pdev->dev);
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->info = &berlin2_adc_info;
 
 ---
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b120-v2-eede3f6469ec
+change-id: 20261213-b185-v2-0827d62b4696
 
 Best regards,
 -- 
