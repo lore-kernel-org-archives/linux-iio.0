@@ -1,71 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172276;
-	b=OoBadXbk3UWG3LrjBzomvXw6guwfy0z1166ejy/+60S9x+IaMZ9VuBZagTY/mxx/VUVn
-	 TrVLOFoRV0mkIfPYDXHJXWebOxyGLBSjxPsR7TujY9kbO9MTftasupJmhWCdjwkDdjWJf
-	 nzWGwCE5EvtXHSUKz8yRy1ENFpDJ/N60yaIWhOSfmWtc79qvpaTiqp5hWZwmFzzoa1g5n
-	 hxoljF/7lnfwJNTtdQ5TjGoNkMLstuKl8BBpZFr+7YKFS19AGHl8ByEi69vSCB4HQUzM0
-	 /nrhQ0Eb0v0fvodHzzpPIN7SXlBLLFZ7SI2l3mNHUaVfuWojZwHkT3x6h4PAhYD0TcA==
+	t=1797172844;
+	b=igPWtNM5s4N6gUtT1pr/FYY8JMwEPe93p9ZGnNBJSUT/uNqRfni4q9xQbnYrmP+lobaF
+	 1xov+RrtazepfBhbJUfKwJfgy5CVyFBlzbObG5R8nvJAVl07UxBGV2GtUfP2UCn6F5io/
+	 UDW7yebz1Ne3mNlYJ5jHEsFSmegXqBuyHCZwtx2kWgwasxcdBMGHwW3Fot7xEBjcS2yPR
+	 QwWPhdpSkzhpMa4eZC2jZwWFMtLCDj1ep56WOIVY8IOMLkFzQm8Indg2mZMhSidPQhXIy
+	 rw8j/Ny0EIK8GRSRHksrLV0NgJW4poAB0jXF8UxRBMBtI6IFNAiXJqJMbJMbJ1Og2cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172276;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:X-Mailer:Content-Type:Content-Transfer-Encoding;
-	bh=FWUmGMcEnSItC/tRg3JIXxzaVSJqy7GogT9ytdjQfIU=;
-	b=kRA+xml0WohfGVLqPio726EE/vDjY2YBaF6H+tjCfFSGXo427mFO5K8na9w4T/ybmKG5
-	 LC/C+9iO+ujyCkHz0YzXcOnixxWczEI+6Tj1+3WTMTehs8/iIrlMuWcU08ekLOKVkobY5
-	 siqZlx3sNkJlNRJTbaiGW5An9sPJticP04IjXwAcApUAOvwxkcJdoHo3/DqGdGb3L3ysj
-	 6/iMUhPzZ6biKRnKAUm7C+Daw4QJVJoevUHK886UcNLUS4cYPCMgoa6jVgXRpBOW7Iq4W
-	 MTPalCkRBK5o5zdW5wtSht4KVK+ZhBC04L7HKYrJSFZ8AwRoRu56unNs+HQw7r5G7Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=i+u4Og28k7fjxQMv6aVfKg8yAPvYMDo2UhmBE1Evmgg=;
+	b=Qo/vIYmdv2A9WKy2hzY8lNbgOyb+sFaxSx5+OTKaeDECN9yYOSzvLw36bBIDA8QP/0te
+	 OYzc9T4dmViHWYfFbblh0mNlzXl/Uam7vMcGRp5KovIYau5Pd1aJ33Oxrn/jcx+CF24tg
+	 vIcUs/I0X509/ZhR7U/mq9WyH9J3xl4tWXFecxroXOjOJ3y1yxx6YtHAfZX/luuVTgJi4
+	 yMehYzTxGs6/g/k2oMPJHDzLo+HA18W+tEA7siGsi8gWZL40CUKs/JgRA7nXCPB/VLq4p
+	 A4WwIxvJK1JlPFJNdN1T/fCgle4kyYuI35orKlivvQUpVGHkOmRHFXQuhuFdmpW8fag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gybNUi4U;
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l5vYpR68;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5320606A31D;
-	Sun, 13 Dec 2026 14:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5320606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14649606A31D
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 14:40:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14649606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gybNUi4U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797172271; bh=FWUmGMcEnSItC/tRg3JIXxzaVSJqy7GogT9ytdjQfIU=;
-	h=From:To:Cc:Subject:Date;
-	b=gybNUi4U0U9DrxnnFTI2Iio54R8jcQKDa6kFxThsrAC7byKJkdax1cPVyiUkZwJuV
-	 JD1/USj5cBvb3CQUPo18AMSgP9CWzl212IYywvXsKk7uoEngfnUQ4n6I3ll2G/YzES
-	 Wwf1MFtzk0TN5J1l/K2+iMRSYfzeKV7W/dRrqO80=
-Received: from archlinux.localdomain ([115.205.249.148])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 7C91A443; Sun, 13 Dec 2026 22:31:09 +0800
-X-QQ-mid: xmsmtpt1797172269tpkov8ee2
-Message-ID: <tencent_AFC2E4FF51249F80FD1CBBD4CC3C55EFEB09@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJgumYPsf1iRSTC2ldgI7YUOPhO7tGDJ1Ptdo904R6nRUOaA+88h
-	 pu6qqmuzRonJ9S4z4IEN7iOdjRngDSMnh393F5KYIxg6Td2QCU2aSX3vbKOvGswZMNJ6bwDEsfwG
-	 149Sa0+I7uf0G/IyAw89MW27CYh0g4q1/S3pjsdqgHopAZB8SVyHGj7orcPlhSqr4QqqRUYpclHr
-	 sRIlyHagNOp87MIBOSJqLMZZhGopc5FEon3PvrdQ4Q+fqUT3vZvj30/R8Ojt71TPaXLFAh4Fh94y
-	 L2aen46ztTr1LThYEiuRn5HCC7PllYqc3SpRuVinXtL+d+K+/z4dJc8GU6EJnbZbjz+l/ZxhQbWE
-	 2PW9U8QAr9D+/Mqk1O0gU+avcWTw+c3Vob2hELGUzTKItFOI1xSF4G/1GJPKpKIlpirzq09IGWtF
-	 uFhT7MmL4W2PiFeTLMprzCUQiB0cMt4KWeT/AkwZUkMQ/9gU5d3Qg9CknKaOCWFeylgO7nYnyHD1
-	 Tp+1ZZpvInr2mtqEE6YPBDAdVyiCr8apTHG9/XzRG/Ru9rFx+IPaOPyITLxokmmOw2CcOdDFLn5I
-	 S1+Pe9PcQ2assAVTenKFU0aQzexzhGzIZ/HGvmjxVaE64rau01xdBJ0yH+YECOmCMao1avapW0Pr
-	 YrNr8RU7kP1vAq2TfEEPsKN4WqbiiNoAxydLW9HPx4bmNnQjzjI6/0xyhS5Uf3VvNNkoPdLrda5i
-	 2yjubN8uuxcHO1HOoeVy8la4cVJgLc+1FsoOX1q7v8FusFpOLIemQ03O+IoqrPWS5yi5R/89z263
-	 7QhRk+bnqnXA2MtfGGfpGt0jzSCqohy9VBHCucy09B9qSYZjpC42ZMbHJepOUzItKA/bgrasZ5/1
-	 k7zenhKX8rZ+c8v5ttTI+8Nc49ZuZ7fj6f19PmA5r5vCYjnTjVLrDmWLPmEqOQOvjyOXyr/J4+e2
-	 JxnlSn0mA+Qero6y/19A192YcIHh8VR8DZ3x/X7hXkUxMN8SKIVEGsexTBP4PS12Qsc7VldV8+Pg
-	 t+EalqQJUi47aaxHQ5nW/8Z/zB0z78FhE4GGynPcUJ8keyAX10
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Miao Tianzhong <3514767322@qq.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-hwmon@vger.kernel.org,
- Guenter Roeck <linux@roeck-us.net>, Miao Tianzhong <3514767322@qq.com>
-Subject: SHT15: move to IIO or keep in hwmon?
-Date: Sun, 13 Dec 2026 22:32:02 +0800
-X-OQ-MSGID: <179717232246.241.6745231885757948032@qq.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l5vYpR68
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797172843; x=1828708843;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=i+u4Og28k7fjxQMv6aVfKg8yAPvYMDo2UhmBE1Evmgg=;
+  b=l5vYpR68ZnoyXoLwySPr268/h1smzaMjjy/wEipI30InhLMCakYBpsVp
+   flBIb2JW/hwn8iGASN/DtiHiffAW4HUZDhqAcOEfmsJ1rB+VR6vOi4Lbs
+   jyNQH61ZkLp3iYSshzSx6HdcGMkL09C+7oM4rCtzBq2wql9eeWnShEZ6h
+   I+UdmVGVutd6gOB2AIEuLGMVqNS/A9ED5a3P2c6zu3cAyA64PKaeJXuQ9
+   36sptVgCvOsXuPRYXcUaSxxiHGCGgMgTj7RTmLq3jl+QoCXjKr2qBJzpl
+   fLNgxkk/l05HcMOJ3oKV8jeOxQag/be634vKKR7A40bIE03AbSOxdsUSb
+   w==;
+X-CSE-ConnectionGUID: tiu2hztbRi6eoWuOUiiLGw==
+X-CSE-MsgGUID: qH0rGNQaTd6V7Kgc0kUd5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6127922"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6127922"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:40:43 -0800
+X-CSE-ConnectionGUID: fnFZbjbFSuKbtpUg0Y4JNA==
+X-CSE-MsgGUID: DMmkrfM/QRupaGgipQ+j8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18095193"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:40:40 -0800
+Date: Sun, 13 Dec 2026 16:40:38 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: peda@lysator.liu.se, jic23@kernel.org, linux-iio@vger.kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+	liambeguin@gmail.com
+Subject: Re: [PATCH v4 1/2] iio: afe: rescale: Fix offsets for negative
+ fixed-point scales
+Message-ID: <ax6uZraueIzpExQS@ashevche-desk.local>
+References: <20261213041557.180-1-carsonwhite060@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -75,29 +80,65 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: send_mail.py
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213041557.180-1-carsonwhite060@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Jonathan,
+On Sun, Dec 13, 2026 at 01:15:56PM +0900, Carson White wrote:
+> For IIO_VAL_INT_PLUS_MICRO and IIO_VAL_INT_PLUS_NANO, a negative
+> integer part sets the sign of the entire scale. For example,
+> iio_str_to_fixpoint() encodes -1.5 as (-1, 500000) in micro units.
+> 
+> rescale_process_offset() adds the positive fraction to the negative
+> integer part and ends up dividing by -0.5. With a rescaler offset of
+> 6 and a source offset of 1, the reported offset is then -11 instead
+> of 1 + 6 / -1.5 = -3.
+> 
+> Use a common divisor calculation for both formats. Negate a positive
+> fraction when the integer part is negative. When the integer part is
+> zero, keep the sign of the fraction so that -0.5 still works.
+> 
+> Reject a positive integer part paired with a negative fraction.
+> This is an invalid encoding and subtracting the fraction would
+> silently produce an offset for a different scale.
 
-I am planning to refresh a couple of older sensor drivers and would like
-to ask about the preferred subsystem for the Sensirion SHT15
-(drivers/hwmon/sht15.c).
+...
 
-The temperature-only drivers (e.g. DS1621, LM77) clearly belong in
-hwmon, so I plan to keep them there. For the SHT15 I am less sure: the
-chip provides both temperature and humidity, and hwmon has no humidity
-class, so the driver exposes humidity through custom attributes. The
-device is connected via a bit-banged two-wire interface (GPIO), not I2C.
+>  	case IIO_VAL_INT_PLUS_NANO:
+> -		tmp = (s64)rescale->offset * 1000000000LL;
+> -		tmp2 = ((s64)scale * 1000000000LL) + scale2;
+> -		*val = div64_s64(tmp, tmp2) + schan_off;
+> -		return IIO_VAL_INT;
+>  	case IIO_VAL_INT_PLUS_MICRO:
+> -		tmp = (s64)rescale->offset * 1000000LL;
+> -		tmp2 = ((s64)scale * 1000000LL) + scale2;
+> -		*val = div64_s64(tmp, tmp2) + schan_off;
 
-Under the current subsystem split, would you prefer a refreshed SHT15
-driver to move to IIO (drivers/iio/humidity/) with a proper DT binding,
-or should it stay in hwmon and be converted to the modern hwmon API?
+Why do you united these two? I think they make sense to be separated (in order
+of better maintenance and readability).
 
-I can do either; I would just like to avoid a rewrite in the wrong
-direction. If IIO is preferred, I would send it as a separate series.
+> +		if (scale > 0 && scale2 < 0)
+> +			return -EINVAL;
 
-Thanks,
-Miao Tianzhong
+As I replied earlier (and you have to wait at least 24h from the last reply
+before sending a new version) this needs an email to start a discussion first
+to understand if we need to do anything, and if we do, what exactly the
+approach would be.
+
+> +		mult = scale_type == IIO_VAL_INT_PLUS_NANO ? NANO : MICRO;
+> +
+> +		/* The integer part carries the sign unless it is zero. */
+> +		if (scale < 0 && scale2 > 0)
+> +			scale2 = -scale2;
+> +
+> +		tmp = scale * mult + scale2;
+> +		*val = div64_s64(rescale->offset * mult, tmp) + schan_off;
+
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
