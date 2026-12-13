@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191302;
-	b=B/C0Ei6TwyQLCAYvbf11bPb1KsBIENLAdFlBp4BdQDkk3qvE+dyxAqk4buioj7LNp1Sq
-	 RBF2cceTHKar660rdVYms/XVxwUPDEvwr2C5ADWzwrPd+ApvAZY7tcK3Fb5jAWXZxOi6p
-	 Uv+4LJBU6YGsv8ZG40YOVKpnMICIPXUj/KqI2PAbxInmKu49z7cZA/7ABaGJRAum+kD4D
-	 7qbLXoMRz7hpMSFKxbnP8mn89E1Lv2q+i5U0VvpGIWZ64b5xw2btVbxswFwX9P/3i1Uzp
-	 kszj6Ac148o8lX8lvD/ET5Mi02//PQ2w0xi1WM+CBWkWYh43T00IQc8RHi+HQTl07yw==
+	t=1797191580;
+	b=FnZhQYnLPn97ryBErQ5N1yI0jtKI5OyQnXFtWVbYi3KtECucb0eUO7GAXsLPftYJLAGZ
+	 iON7GCtZccrVSuswPTPGwj9/ak5lXP5bGJ/zrZqYHf+sqBiTtMLOywyKdw0S/2Uk5VIIG
+	 WdY0Hp8F31sfXQzfvNa899ISq6kO/egMbrdibd5zdwQMgxpeMN+zt/Gk7Uap08ZeT/dJB
+	 UGZoP6S0L3qCGVv2r37CN2pT7cmvfBHa8anyyHsLLpdKMaVz2OprbacoI+4eXrjacQSUw
+	 Q0vRypV+T5OdXi2mg5HiCPM9u5Mq6C2CWmqnrl2Vvs/m/dSaMxwY2tzCg9AJJEJK8Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191580;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6M21k3zUSCHBYmUAVm3hKBIiFcNpjZe4wPbcexVOJng=;
-	b=gDMqevz3hMFWS+k1ewMlj560DRQQ3HT2kE7SycRTxxL+v3yB0zCpN4dVCIWNjXZfS5Xt
-	 W1ecOFVy3a6aqae3mLEcRvkJeBrZa91x9HhDoYJZMdiIFrdJj8vaQXRLlDPWYYPpGk9U1
-	 1snt0j5yRk8bYWO9ozGBvIxZDnDWy0Dw88A83Ifa0uewFisMBNHG7NcYikvOGQtiCFewD
-	 i+m0/cFZ0H5kMXqGdgvIB307/yQLvAkKzqI6fIhrGfTPRkyBRtOxY8aUr4cImoGiymv9Y
-	 SNA+czd3bmpXnv6k4W9eTxdlJYwVfIGiONHBACcoKl5kBv9IQEDeb1hHcAweK22K+iQ==
+	bh=8yDQ5zz2pNuD/Pub/VDFBa3pqpqqzSEUneDLMI4Y9n4=;
+	b=z0z+QOwNecgIAIy2j9UuGCPI5KUkUGCYiKGZjV7GkcXB+N0p14PuU/E8rYlIUO9nGvjZ
+	 S96Rwo3cXJoPbMdFf7v/AVBxfs7GnXpLyK0gwCfJOtWqF6/p16VxbwYvevmtcexpqlGuI
+	 nXSA/T8xYq2ssONPSahutPx1E2G2PiKmc8aJcnQTx8MuDn9SU9OU/BH2qUgHTcxwwHC8G
+	 uGroC7KeBfhjRxMezfdbAp7zcCDNNs0cBlgRwFSx6SaUHnK9uajOBIG4J2wMRaGnCK1WC
+	 rHZ3RDVQjnyq7Xb+VQmH/6W3+dz2SuLT2i2WHTbrVkdpNnplJfNjLqm+N/WwXQOK+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLgTizLe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAuhyRLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D40606A31D;
-	Sun, 13 Dec 2026 19:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C727606A31D;
+	Sun, 13 Dec 2026 19:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLgTizLe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97861F00936;
-	Sun, 13 Dec 2026 19:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAuhyRLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC5A1F01562;
+	Sun, 13 Dec 2026 19:52:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191302;
-	bh=6M21k3zUSCHBYmUAVm3hKBIiFcNpjZe4wPbcexVOJng=;
+	s=k20260515; t=1797191579;
+	bh=8yDQ5zz2pNuD/Pub/VDFBa3pqpqqzSEUneDLMI4Y9n4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kLgTizLeQyqo8wg+DbyCE4bSuE/c6ae9mRIAEfCmDb7ZQDbKKxh9TVn1K9tNRs1ny
-	 Ys8I2LJX6Um0TjgC5p1H7MMB/yZGT3qdM3FoQw/zMiIhpfBShR5rNcZpj33ASbTZ/F
-	 Yq9l3hd38nIEk2Pk3BSYLOtqFCmb+D9YdgTx/kq2OzSxiUtV42jRpK3JhEZECgfEmj
-	 ygRM5qylDoxbQ1czr9PkQNpZYQfMLkGCPDtdeOFW1CZkwgMcKbn0GwE6yphjldyeek
-	 BiJxzXJqpiNwHTfQ9lrnOmLzvnQ/HXBTxVL8kqIwegToqiaqvTuj2bNGx3XQ1K231E
-	 xFHBl25xbmhQQ==
-Date: Sun, 13 Dec 2026 19:48:10 +0000
+	b=EAuhyRLzv9LOKiKr8gH3FrghjRKtKy72d6NF17j4S3JilXzYLKnFz/hXWcSFU6yKU
+	 4v7I/9okt2yg0wJzPd1IWJCKwL2VjwpibL88rdGNx7sqm5hYe2H/yIBG0jZjMVU85t
+	 C01mYQg9/HwM++qkgRJ/7OvWq7bDmAJFP4TOBZYoQ2j03pJlkXa7F9GpF2N6F6hzkC
+	 KvN1k+2gw6VgpFrF+KNp9b1gMy+gLng9eF9b6Sv5xHVcDrCWSo6XHEGEg2chVQLNI1
+	 q/Q8fvC5IftjhTNTsOtL36kU8QuSPBO/Hvrnk3hASjm9K4jr2cOSE/9wObVMBxEYB0
+	 xTz8q1cUkQ0wA==
+Date: Sun, 13 Dec 2026 19:51:30 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ariana Lazar <ariana.lazar@microchip.com>
-Cc: Guenter Roeck <linux@roeck-us.net>, David Lechner
+To: Jaakko Koivisto <jmatko@utu.fi>
+Cc: Andreas Klinger <ak@it-klinger.de>, David Lechner
  <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-hwmon@vger.kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Marius Cristea
- <marius.cristea@microchip.com>
-Subject: Re: [PATCH v6 3/4] dt-bindings: iio: adc: add support for PAC1711
-Message-ID: <20261213194810.721e9108@jic23-hlaptop>
-In-Reply-To: <20261210-pac1711-v6-3-2be708c1376d@microchip.com>
-References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
-	<20261210-pac1711-v6-3-2be708c1376d@microchip.com>
+ Shevchenko <andy@kernel.org>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v3 1/6] iio: chemical: sgp40: Do not convert I2C errors
+ to EIO
+Message-ID: <20261213195130.33112e97@jic23-hlaptop>
+In-Reply-To: <20261210133756.1122466-2-jmatko@utu.fi>
+References: <20261210133756.1122466-1-jmatko@utu.fi>
+	<20261210133756.1122466-2-jmatko@utu.fi>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -69,57 +66,46 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 16:34:07 +0200
-Ariana Lazar <ariana.lazar@microchip.com> wrote:
+On Thu, 10 Dec 2026 15:37:51 +0200
+Jaakko Koivisto <jmatko@utu.fi> wrote:
 
-> This is the device tree schema for Microchip PAC1711, PAC1721, PAC1811 and
-> PAC1821 single-channel power monitor with accumulator. The PAC1711 and
-> PAC1721 devices use 12-bit resolution for voltage and current measurements
-> and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
-> resolution and use 32 bits for power calculations. The 56-bit accumulator
-> register accumulates power (energy) or current (Coulomb counter).
+> Any negative error returned by i2c_master_send() in
+> sgp40_measure_resistance_raw() was caught by the
+> branch guarding against short sends, and the error
+> was subsequently replaced with -EIO.
+If we end up going around again for other reasons, please wrap
+this to 75 chars.  A bit less is fine if you want to follow a different
+convention (some use 72) but nor 55ish!
 > 
-> PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
-> PAC1721 and PAC1821.
+> Check for any negative errors first and propagate
+> the error without conversion.
 > 
-> The accumulation-source property aims to specify what kind of hardware is
-> intended to be used/available for the user. There are two main cases here:
-> - the user wants to measure also the current/power consumed before the
-> driver insertion (e.g. from the boot to user control) and if this is a
-> runtime setting, the hardware accumulator will be reset by the default
-> configuration the driver starts with.
-> - the driver does not know what type of hardware it's dealing with. In
-> case the part is monitoring the charge/discharge current it does not
-> make sense in user-space to change the accumulator to calculate energy.
-> Same if the hardware is intended to calculate energy it does not make
-> sense in user-space to change to Coulomb counter. Changing the setting
-> from one mode to another will reset the hardware accumulator inside the
-> chip.
-> 
-> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Fixes: 1081b9d97152 ("iio: chemical: Add driver support for sgp40")
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 3a19da74d00c9dfb48e900df71a86d4686d3ec2c..ebba9b0b3f834576b422b96283f9a3cc79405c3a 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17889,6 +17889,12 @@ F:	Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
->  F:	drivers/nvmem/microchip-otpc.c
->  F:	include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
+Wrong error codes aren't generally fixes.  They are useability
+improvements. So drop this.
+
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> Signed-off-by: Jaakko Koivisto <jmatko@utu.fi>
+> ---
+> Tested by forcing i2c clock to ground, and checking the resulting
+> ETIMEDOUT and EREMOTEIO were now correctly communicated to userspace
+> instead of converting to EIO.
+> 
+>  drivers/iio/chemical/sgp40.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
+> index b2b5e32a9eb2..3a239fb6847f 100644
+> --- a/drivers/iio/chemical/sgp40.c
+> +++ b/drivers/iio/chemical/sgp40.c
+> @@ -187,6 +187,8 @@ static int sgp40_measure_resistance_raw(struct sgp40_data *data, u16 *resistance
+>  	mutex_unlock(&data->lock);
 >  
-> +MICROCHIP PAC1711 POWER/CURRENT MONITOR DRIVER
-> +M:	Ariana Lazar <ariana.lazar@microchip.com>
-> +L:	linux-iio@vger.kernel.org
-
-We are dropping the L entrees across the tree. The top level IIO one will
-provide that assuming anyone is using standard scripts or generally awake
-if they are gathering addresses by hand.
-
-> +S:	Supported
-> +F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
-> +
->  MICROCHIP PAC1921 POWER/CURRENT MONITOR DRIVER
->  M:	Matteo Martelli <matteomartelli3@gmail.com>
->  L:	linux-iio@vger.kernel.org
-> 
+>  	ret = i2c_master_send(client, (const char *)&tg, sizeof(tg));
+> +	if (ret < 0)
+> +		return ret;
+>  	if (ret != sizeof(tg)) {
+>  		dev_warn(data->dev, "i2c_master_send ret: %d sizeof: %zu\n", ret, sizeof(tg));
+>  		return -EIO;
 
