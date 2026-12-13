@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204755;
-	b=vWz53HBcRBCMKNA2AN1GeS3seP7stZr158FoZ5Uky/1j2UAqzUhpaEA9YNaG3B6Vp62e
-	 3wRsFPhUNrlrMFJQraPGcjeOHGVE2vb2/p3el4toYx7BNmJ/3TV9Z6pg7QhKzYdgVLZa8
-	 jO312IPh2wziVGIDKvJ2KAOcCxr8OWuWijnTvi0phkyMc1CviC/liKC4ET7morYA51BPS
-	 VTYAf+NR/P+OnSMo1eOsj2JJ64RUAgt0DKEhJx48LYVzQozggXRWcWMSbXmlVPZqmzpav
-	 J2M50bn8d1AlxrX67b5zSV1n2fLbFRvDz/KyAJo/RPTMzukgDjvkkD7J2Cc/Q8rG7IA==
+	t=1797204830;
+	b=cVxGEpcd7A9B3nOrrv1vh0QILhzk+orjgAsfskZlJ/718F/gadFDAvAi0ElXM/ISmNcK
+	 nSvkcfsq5keeARoI5qOp1k4ioSh2P8JTG/PrjwTmClB+egQAD/25q/tgagz2+HlQQYQ2S
+	 PLXV6oOAScmDua6blp1mZbkscq2hA7hZxMo2zxFkX2IpF6kvJgi6kFgIXRKfYB0Vz727Q
+	 pMSRM5wP7yCAmD+vw2J7+6TW3hxusQwF438khXn++4tSiAE/M4tlvPvg2otkfSJzDdBVz
+	 gKUzrrXrGiEywRw2VRf00cM1rjblI3X0S1xhsRiUYK4TJqouTtUsAj3281sMAUVEyCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204830;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Uc5cv8Nu0vulCxPIVHGkSAfeFSzK4EVFG4noo3kNUYs=;
-	b=Xfrh9cfbG7sNqexC6osckgRxR212gWRrqX1OdwSBVNcy26eVMk7St3GPf6lAQmIZRG+n
-	 c37mzi+5sDyO3KuiLW47v/GvpYnIU7a4t3f68LOyboUOmTygaUAgvztdkwcJor+bS/aMa
-	 +VJSziezpDeX23Vsdx8ePpciv28Rc78KORcC3PaRpKtfgErNrLyt6gYSnvIs8+W3A9CfP
-	 9ASz5T/tshO3169CMq5Sr9anxgJohm+t5Mykj4J4I2gyPYPhIYl9zx23L9xendxJ9npb7
-	 Pg/zxS1JQQxhGMypcS7lCfcid/XH+fVIx9wcQPtmA1nZHNlj9J0z74XXjduOrZQdXxw==
+	bh=RM4mCCLVzwpj+WbWcyUOuZKlmXY6ZO+zOPMHHow50cw=;
+	b=f8mKNu5T/oatJQJ1tE/gBj7gaIXUOVn2L4K9H2DJMxzgvOz6h0gYSrM6hkvVeaI8Fq1T
+	 BGmxuXYWAdd7VXCmkuaAUy60paTMNq+r8u14wdsG8JI5b4ypIqDCEefEwxEgJ0RXSttK2
+	 r/6gZTWDcnCZPy4mcDOkWs5XORT9E9m3tRIaF01JhlCCVy10RB9qGWjykSand4D1PmP5w
+	 xm/oDMnXoRS4pHzrVTimaoAUbRMu4E853UzHLgXR0JuorZKlDcqnfQLxH4fErhUSk1XW/
+	 /LEfwJUZFYJbGbVGIKm6c2CwwFO7OZXzXTyNWkrjshIolK3bHBr3JyzSu1/4/lJjJ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzbSg8VY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYAtY+SL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FA1606A31D;
-	Sun, 13 Dec 2026 23:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84725606A31D;
+	Sun, 13 Dec 2026 23:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzbSg8VY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21BC41F00936;
-	Sun, 13 Dec 2026 23:32:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYAtY+SL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B0161F00936;
+	Sun, 13 Dec 2026 23:33:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204755;
-	bh=Uc5cv8Nu0vulCxPIVHGkSAfeFSzK4EVFG4noo3kNUYs=;
+	s=k20260515; t=1797204830;
+	bh=RM4mCCLVzwpj+WbWcyUOuZKlmXY6ZO+zOPMHHow50cw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mzbSg8VYdLMPRtLsvAY+ZHJrCtS8AoCqkpegFwK5qLwPwvjbcEWwksDGACwHpoENY
-	 C9erkfvZGrAd4OroJaLK9NmMWRg40Abjfg530zivIfHDCe0EAdf8nl1K5VeYHtwdMT
-	 JeXsKudWJ3jKcUQUD7hvhtAPFwp6ow7DsjZMlmvpNClDMgwPDlnAJE7ilpcUq31SJU
-	 tZA93nC1TttDc2ebgmlH49h+noYtMKzZtDLarmtgCl95KeheK9ODugvkjizvYCht4i
-	 Iw7VyZlMa0utDvIpLf8uy9dlo6bJOa7twftPpYZfzikO40kvK8AEjYUae8YUf1NVjT
-	 6dvBS1WzKn/DQ==
-Date: Sun, 13 Dec 2026 23:32:26 +0000
+	b=iYAtY+SLnmLEYhoHTWsOZrutxqTbcfzTE7iOubQiCUl5VTgZhwKXUDgMEZrjo46QN
+	 YLy9EN5LYMkiewxk8tI+OWVdTKedXtkfeBJomyjqaWIlou2aKztWx3gSkizSx+7aWO
+	 lBX+neh2xA0N6LUtebBkiJzJl4G7sqkduP223076R3YTPVbzERwMJRSd3lOSRrj+gC
+	 FfjT06gTVyBuvRaPaqcl/ovmiX9w7QO/Xt3yPDYY5fG1zKO4QpEvsvQoQt06VP/ix1
+	 IjJLGl4h1A740g4AcIE/X7Hx2XoAQfkLhbDFtycV4E/vvDmTfnr45BHNtCpASbAvdT
+	 qF4kH6H5Ts9wA==
+Date: Sun, 13 Dec 2026 23:33:42 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -48,13 +48,13 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v4 2/2] iio: proximity: add Imagis ISG5320A SAR sensor
- driver
-Message-ID: <20261213233226.61bf353d@jic23-hlaptop>
-In-Reply-To: <20261213214843.2830338-2-tadilhusrev@gmail.com>
-References: <20261206234409.0ac7d635@jic23-hlaptop>
-	<20261213214843.2830338-2-tadilhusrev@gmail.com>
+ phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>, Krzysztof
+ Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v5 1/2] dt-bindings: iio: proximity: add Imagis ISG5320A
+Message-ID: <20261213233342.098bbd88@jic23-hlaptop>
+In-Reply-To: <20261214-isg5320a-v5-1-de5c0b012d65@gmail.com>
+References: <20261214-isg5320a-v5-0-de5c0b012d65@gmail.com>
+	<20261214-isg5320a-v5-1-de5c0b012d65@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,68 +68,97 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 14 Dec 2026 00:48:44 +0300
+On Mon, 14 Dec 2026 00:40:50 +0300
 Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
 
-> On Sun, 6 Dec 2026 23:44:09 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
+> Add a binding for the Imagis ISG5320A capacitive SAR/grip proximity
+> sensor (I2C), as fitted on the Samsung Galaxy XCover5.
 >=20
-> Thanks for the review. v5 is out; what it picks up from your comments,
-> and what is still open, below.
-
-The comment about still open rather suggests that we aren't
-really ready to move on to v5.  We are at point in the cycle where
-nothing new is going upstream anyway until 7.6 and merge window for that
-is about 3 months away. So plenty of time to discuss any feedback
-before moving on.
-
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> ---
+> v4:
+> - vdd-supply is now required; the chip does not work unpowered. On the
+>   XCover5 it is a PMIC LDO.
+> - Krzysztof's Reviewed-by on v3 is dropped because of this change.
+> - The example uses IRQ_TYPE_EDGE_FALLING: the chip pulls INT low on an
+>   event and releases it when IRQSRC is read, and the vendor kernel
+>   requests the interrupt as a falling edge.
+> - The example no longer sets wakeup-source. The property stays allowed
+>   as hardware description (the vendor kernel uses the INT line as a
+>   wake-up interrupt); the driver has no wakeup support yet.
+> - Drop the sentence about the phone from the description (Sashiko AI
+>   on v1).
+> ---
+>  .../bindings/iio/proximity/imagis,isg5320a.yaml    | 54 ++++++++++++++++=
+++++++
+>  1 file changed, 54 insertions(+)
 >=20
-> Still open (I did not want to hold v5 on these; planned for the next
-> revision unless you would rather I respin):
->=20
-> > For some of the corners of error handling it may not be worth trying
-> > to paper over them. If we have to reset the device to recover that is
-> > fine. =20
->=20
-> Agreed in principle. Could you point me at the corners you have in
-> mind? Most error paths already just propagate the regmap error; the
-> chip is re-run through reset + initialize + mode_normal on the next
-> bring-up, so "reset to recover" is the existing model. I am happy to
-> drop any handling that only papers over a transient bus error.
+> diff --git a/Documentation/devicetree/bindings/iio/proximity/imagis,isg53=
+20a.yaml b/Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.=
+yaml
+> new file mode 100644
+> index 00000000000..4671557ba58
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.yaml
+> @@ -0,0 +1,54 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/proximity/imagis,isg5320a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Imagis ISG5320A SAR proximity (grip) sensor
+> +
+> +maintainers:
+> +  - Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> +
+> +description:
+> +  Imagis ISG5320A capacitive SAR/grip proximity sensor, connected over I=
+2C.
+> +
+> +properties:
+> +  compatible:
+> +    const: imagis,isg5320a
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: active-low data-ready / proximity interrupt
+Active low would normally imply a level interrupt yet...
+> +
+> +  vdd-supply: true
+> +
+> +  wakeup-source: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - vdd-supply
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        proximity@28 {
+> +            compatible =3D "imagis,isg5320a";
+> +            reg =3D <0x28>;
+> +            interrupt-parent =3D <&gpa2>;
+> +            interrupts =3D <0 IRQ_TYPE_EDGE_FALLING>;
+The example has it as an edge one.
 
-I think that was a reference to stuff that sashiko tends to focus
-on where it points out a sequence leaves us out of sync or similar.
-
+> +            vdd-supply =3D <&grip_vdd>;
+> +        };
+> +    };
+> +...
 >=20
-> > I'd be tempted to use the __must_held() marking for the function
-> > rather than runtime checks for this. =20
->=20
-> read_irq_status() still uses lockdep_assert_held() in v5. I can switch
-> it to __must_hold(&data->lock) if you prefer the static annotation over
-> the runtime check; I kept the runtime check for now so the lock-not-held
-> case is caught without sparse.
-
-What's the purpose of having the marking? These flows are not complex
-so it seems unlikely we are going to get obscure bugs slipping in. For
-me that means the lockdep markings bring limited extra value.
-
->=20
-> > Not sure I like the getting two references part of this ...
-> > Go back to old style manual handling of the pm state for this one.
-> > That may also mean manual unlocking depending on how you do it. =20
->=20
-> Not reworked in v5. I will switch events_on()/events_off() to manual
-> pm_runtime_get_sync()/put handling (with manual unlock) in the next
-> revision rather than the PM_RUNTIME_ACQUIRE_AUTOSUSPEND() +
-> pm_runtime_get_noresume() pair, so there is a single explicit reference.
-
-Given you plan to make that change I'd have much preferred you did
-so before sending a new version out.
-
-Thanks,
-
-Jonathan
->=20
-> Thanks again,
-> Adil
 
