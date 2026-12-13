@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132284;
-	b=fOWVsuGKJ5XPIdSR0xoyMtHtjUJ1itAj+XNBjinqJ4dOxpDBR1Fdto9CPzhPWfqWqg/g
-	 IcinyVFPFsOLUAnfr4p+dS91UGiLm6MToDh/0EatVO6foJhTCmccomO3qD7qSpiVGKwBQ
-	 FRghQje+C+6G7kHpXhpm0BJDPoCUVq6/3at4rIPnyQmHis4R9NDYbg25tPmF4rSdcKHA+
-	 7SEsOPoHoca5dFM7+u8rzkEyxGeRREpxqvJ4X18yiSzX+bUKxpXQExthwtKcgC7YqoSK1
-	 hQuRazKS26LJ0qrazKSVou/BFy0e8aZpMzJS23lbV822r6RkaUssA3vEMbLNBonOVdA==
+	t=1797132495;
+	b=xl98ACUGwAZGYjQ66gYk1/+2sD6XB8vmQI1NSBg9D+5ueZU52SmcMxUZycCkXpyYQapo
+	 vzRAk3D+ZgHYHBV8I1TtVwoQtvPoBebb1cQz7+Vs8u2YofUWEicPG6pfKoioM7LVcBwcH
+	 pduDA+V2kNjyhaCl2BQ2Rm7+2knlBppbf1ldl1e6Iq9VT9HVNICZE6JgnfzwH/Vqx6NOn
+	 4ksOWDogerXk07aCvaSR8/DFSDhvODN1HfTagloYlTRlKPbBVwWs+zjNs7HRMzzZ2jbmh
+	 0dZL/gm+aqjAX7diEjbYoEuiXXRyl1MjHU7RP2SCbOrpx66EKy55c3qIcv5zfX2tKaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132495;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=p3rhRs/1K9Hktjr87fXYuCkaJMk4wBrOmwfKB4v1Le0=;
-	b=tkzD0C7F+GAgku22Ooap746najPqxNC2+FUeM6N+EtO4vakEM/6+3Y+05gbCSrdqj9et
-	 A8qU68ZjgPPtSVUnHqqMuExYI9hjALzB78Onr2tV/oQzAsq8I4IPt5Ih3TS8nQc08/XZY
-	 aD2eMt9P+xoDCS4ho/ILP2I8VhWwqKPtEJebVAJ9kQBgfb5dCTHa/l067kv4dNz0Zzd3A
-	 g6Dj3VIr2jE0j133V05RzMuByPqGDRH7EVOAC2hKE+TDWG51rtI7x7DfApzVqaPMNhlBS
-	 Gpvo1mEksCKP29m7Yg03rJDIi/DaBw9pi93gYxAFCsf70+mBEIyoB9fbdX04JiNpW/w==
+	bh=FL3s0iYPm6/zzijpYoZJw78pKjj2N3rlqN/re8VraoA=;
+	b=YJ8AmSjDugHPZJYr3QBlD8jwAXF2GQKolmFCCVbaf2Hq8vP8XKSLO8jae/ELD91xGLbX
+	 izmE1KOkKlcRXHWqXT7BAnd/YArsX7HplvdCL2fHNTywBIld0vGdRnHIhvnQCyN4llGBY
+	 xV5XU4gfJHw99PdEHcD43OtweihC9p+5j5Qjk6PypOE99MS7CYsxbXUxrKP7Tm/8AnDUd
+	 eG//+lp5F21Brpw++RxovcqCUDCUXRxzBl6fvLy2gNFvJU57um+eEr/zx4EsQHplD2faT
+	 OdCvJpTD+05Hyu3GBncVyxkOi7AT4ukTsnv9+pEobMOjlaPsXjBFdVxckS07Ybta/pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6SCF29R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T71wG/dC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43921606A31D;
-	Sun, 13 Dec 2026 03:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3906D606A31D;
+	Sun, 13 Dec 2026 03:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6SCF29R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60061F00936;
-	Sun, 13 Dec 2026 03:24:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T71wG/dC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0877A1F01568;
+	Sun, 13 Dec 2026 03:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797132284;
-	bh=p3rhRs/1K9Hktjr87fXYuCkaJMk4wBrOmwfKB4v1Le0=;
+	s=k20260515; t=1797132495;
+	bh=FL3s0iYPm6/zzijpYoZJw78pKjj2N3rlqN/re8VraoA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=P6SCF29Rk7atkmzGf47r8W3SJ41FpWgrjXy/lleZb0DgdEUOz32EOogunjBmYrOuu
-	 cC7PUoO5hePRG2ObhPcpEUhbYCs6i1YshFu32iG+T+dkVhQBsCDvihSX4dQ7mH6cnx
-	 R8PU7PZW9vpGxWUhzd+fcS7tSLAO/MVA6k5xb75AI7UvCUSdI9I7aiQYmc3XmMO4VG
-	 yKy4w59FEFaaed86DPNr1effCN/KiZjX8Od2n06d78vzma1EE3Wu2K4uYjpdp09kgp
-	 YhGg2soCfrv1aj0ZXiqlkmDDHB/0z14aIL2+c9NxRSkZskyll3+1crb8NbK4gduGZl
-	 ILqgZXA25kINQ==
-Date: Sun, 13 Dec 2026 03:24:40 +0000
+	b=T71wG/dC6maiTkQRymE8xisx565qLZTspX2M/TJnI7I+dHj4ZeV/yaERIs6moXEI3
+	 T3UQCFcbh9kMknNI38hVfSIBCuATI+BEUHj7di93vkYqRArbd5pCnufaQB2AH8pHEi
+	 sQDyrqli3cYA5qXfIbvIz7BjStlcztZmxrWtb6IKw0VL76wrqXwQ9v5wK4PEQhnesb
+	 Y+vqGjyrJojQ9YK+qgIrBAw5ZgNBhBClJEnfZttTKhdMbQm4P0W27plvF9FmuJ8eDK
+	 4KRlp0CDAIKerOyuQ4B/1K0zFIo4yFF9XEIkTGPwkwzJFXxrGWSiF32e6x2R5z5pja
+	 RrWMDMI3pOHpg==
+Date: Sun, 13 Dec 2026 03:28:09 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Archit Anant <architanant5@gmail.com>
 Cc: dlechner@baylibre.com, andy@kernel.org, nuno.sa@analog.com,
  u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
  linux-kernel@vger.kernel.org, joshua.crofts1@gmail.com
-Subject: Re: [PATCH v7 10/11] iio: adc: ti-ads1015: inline
- ads1015_set_conv_mode()
-Message-ID: <20261213032440.0d66ec2f@jic23-hlaptop>
-In-Reply-To: <20261211060715.22557-11-architanant5@gmail.com>
+Subject: Re: [PATCH v7 00/11] iio: adc: ti-ads1015: modernize resource
+ management and driver setup.
+Message-ID: <20261213032809.074f0880@jic23-hlaptop>
+In-Reply-To: <20261211060715.22557-1-architanant5@gmail.com>
 References: <20261211060715.22557-1-architanant5@gmail.com>
-	<20261211060715.22557-11-architanant5@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,130 +64,57 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 11:37:14 +0530
+On Fri, 11 Dec 2026 11:37:04 +0530
 Archit Anant <architanant5@gmail.com> wrote:
 
-> The ads1015_set_conv_mode() helper function is a single-line wrapper
-> around regmap_update_bits().
-> 
-> Since the function is simple and only called during initialization and
-> power management state transitions, the wrapper is unnecessary. Remove
-> it and inline the regmap_update_bits() logic directly at the call sites
-> to improve code readability and traceabilty.
-Rather than churn these lines I'd have been tempted to use FIELD_PREP()
-directly for the things changed in this patch.  Doing that with small
-note that remainder will be converted separately is fine.
+> This series modernizes the ti-ads1015 driver by updating its runtime PM
+> handling, error handling, resource management, and register bitfield
+> operations.
+Some subtle comments from sashiko on this one. Take a look
+https://sashiko.dev/#/patchset/20261211060715.22557-1-architanant5%40gmail.com
 
+I'd be tempted to follow it's advice on the runtime PM bit.
 > 
-> Where applicable, introduce a local 'map' pointer to keep the
-> inlined function calls concise.
+> This series builds on top of Stepan Ionichev's devm error path fix [1] and:
 > 
-> Suggested-by: Jonathan Cameron <jic23@kernel.org>
-> Signed-off-by: Archit Anant <architanant5@gmail.com>
+> - Replaces SET_RUNTIME_PM_OPS() with DEFINE_RUNTIME_DEV_PM_OPS().
+> - Sorts the driver headers alphabetically.
+> - Returns -ENODATA when match data is missing.
+> - Uses a local device pointer in probe.
+> - Converts suitable error paths to dev_err_probe().
+> - Drops unnecessary '< 0' error checks for functions returning 0 or an
+> error.
+> - Converts mutex initialization to devm_mutex_init().
+> - Transitions runtime PM setup to devm_pm_runtime_set_active_enabled().
+> - Removes the unnecessary ads1015_set_power_state() helper and uses
+> runtime PM helpers directly at the call sites.
+> - Inlines the redundant ads1015_set_conv_mode() helper.
+> - Replaces custom shift macros with FIELD_PREP()/FIELD_GET().
+> 
+> [1] https://lore.kernel.org/all/20260529183708.17819-1-sozdayvek@gmail.com/
+> 
 > ---
->  drivers/iio/adc/ti-ads1015.c | 39 +++++++++++++++++++-----------------
->  1 file changed, 21 insertions(+), 18 deletions(-)
 > 
-> diff --git a/drivers/iio/adc/ti-ads1015.c b/drivers/iio/adc/ti-ads1015.c
-> index ba5593887a445..fd9897d81da10 100644
-> --- a/drivers/iio/adc/ti-ads1015.c
-> +++ b/drivers/iio/adc/ti-ads1015.c
-> @@ -929,21 +929,16 @@ static void ads1015_get_channels_config(struct i2c_client *client)
->  	}
->  }
->  
-> -static int ads1015_set_conv_mode(struct ads1015_data *data, int mode)
-> -{
-> -	return regmap_update_bits(data->regmap, ADS1015_CFG_REG,
-> -				  ADS1015_CFG_MOD_MASK,
-> -				  mode << ADS1015_CFG_MOD_SHIFT);
-> -}
-> -
->  static void ads1015_power_down(void *p)
->  {
->  	struct ads1015_data *data = p;
-> +	struct regmap *map = data->regmap;
->  	int ret;
->  
-> -	ret = ads1015_set_conv_mode(data, ADS1015_SINGLESHOT);
-> +	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-> +				 ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
->  	if (ret)
-> -		dev_warn(regmap_get_device(data->regmap),
-> +		dev_warn(regmap_get_device(map),
->  			 "Failed to power down (%pe)\n", ERR_PTR(ret));
->  }
->  
-> @@ -953,6 +948,7 @@ static int ads1015_probe(struct i2c_client *client)
->  	struct device *dev = &client->dev;
->  	struct iio_dev *indio_dev;
->  	struct ads1015_data *data;
-> +	struct regmap *map;
->  	int ret;
->  	int i;
->  
-> @@ -1001,13 +997,15 @@ static int ads1015_probe(struct i2c_client *client)
->  				indio_dev->channels[i].datasheet_name;
->  	}
->  
-> -	data->regmap = devm_regmap_init_i2c(client, chip->has_comparator ?
-> -					    &ads1015_regmap_config :
-> -					    &tla2024_regmap_config);
-> -	if (IS_ERR(data->regmap))
-> -		return dev_err_probe(dev, PTR_ERR(data->regmap),
-> +	map = devm_regmap_init_i2c(client, chip->has_comparator ?
-> +				   &ads1015_regmap_config :
-> +				   &tla2024_regmap_config);
-> +	if (IS_ERR(map))
-> +		return dev_err_probe(dev, PTR_ERR(map),
->  				     "Failed to allocate register map\n");
->  
-> +	data->regmap = map;
-> +
->  	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
->  					      ads1015_trigger_handler,
->  					      &ads1015_buffer_setup_ops);
-> @@ -1038,7 +1036,7 @@ static int ads1015_probe(struct i2c_client *client)
->  			return -EINVAL;
->  		}
->  
-> -		ret = regmap_update_bits(data->regmap, ADS1015_CFG_REG,
-> +		ret = regmap_update_bits(map, ADS1015_CFG_REG,
->  					cfg_comp_mask, cfg_comp);
->  		if (ret)
->  			return ret;
-> @@ -1051,7 +1049,8 @@ static int ads1015_probe(struct i2c_client *client)
->  			return ret;
->  	}
->  
-> -	ret = ads1015_set_conv_mode(data, ADS1015_CONTINUOUS);
-> +	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-> +				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
->  	if (ret)
->  		return ret;
->  
-> @@ -1074,17 +1073,21 @@ static int ads1015_runtime_suspend(struct device *dev)
->  {
->  	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
->  	struct ads1015_data *data = iio_priv(indio_dev);
-> +	struct regmap *map = data->regmap;
->  
-> -	return ads1015_set_conv_mode(data, ADS1015_SINGLESHOT);
-> +	return regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-> +				  ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
->  }
->  
->  static int ads1015_runtime_resume(struct device *dev)
->  {
->  	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
->  	struct ads1015_data *data = iio_priv(indio_dev);
-> +	struct regmap *map = data->regmap;
->  	int ret;
->  
-> -	ret = ads1015_set_conv_mode(data, ADS1015_CONTINUOUS);
-> +	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-> +				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
->  	if (!ret)
->  		data->conv_invalid = true;
->  
+> Changes in v7:
+> - Incorporated review feedback from v6 into the existing patches.
+> 
+> Changes in v6:
+> https://lore.kernel.org/linux-iio/20261109165139.30803-1-architanant5@gmail.com/
+> 
+> Archit Anant (11):
+>   iio: adc: ti-ads1015: use DEFINE_RUNTIME_DEV_PM_OPS()
+>   iio: adc: ti-ads1015: Sort headers alphabetically
+>   iio: adc: ti-ads1015: use local device pointer in probe
+>   iio: adc: ti-ads1015: return -ENODATA when match data is missing
+>   iio: adc: ti-ads1015: use dev_err_probe() for error handling
+>   iio: adc: ti-ads1015: Remove ads1015_set_power_state()
+>   iio: adc: ti-ads1015: drop unneeded < 0 error checks
+>   iio: adc: ti-ads1015: use devm_mutex_init()
+>   iio: adc: ti-ads1015: use managed runtime PM setup
+>   iio: adc: ti-ads1015: inline ads1015_set_conv_mode()
+>   iio: adc: ti-ads1015: Replace custom shift macros with FIELD_PREP/GET
+> 
+>  drivers/iio/adc/ti-ads1015.c | 229 ++++++++++++++++-------------------
+>  1 file changed, 107 insertions(+), 122 deletions(-)
+> 
 
