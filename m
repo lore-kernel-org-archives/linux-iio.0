@@ -1,87 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181759;
-	b=yzHPdPzSB42/tAPjkMN6mZDYwrfdmZyoArHt3rk3aahZ5fv5rSvvk2M8qfu7av8P2ZpY
-	 6bPSn7sV4gv/0WxnHU1BjDWeyr3zweMc8jFKUZfdLc8D9sV+EDhsxSW1LR/cq+fhoFwRV
-	 WsyH1dSmtWK7pR3q0D5f7lxbOiBnHNU7VHFxdubdCyeo1QN0gDeuD7V37uDo2StH+Tzzx
-	 VsD3VlpB6AiYHeKNnIPbEx9Q9zw0vtUt7VG9vdfACO3Z9CJ/uPk/8S5iQEOUdVKpLQv1o
-	 CWjdVxzdCHYmLrEtqSSYkt1/qeKqRPDYTFu+FV6k2AnLQvAX5eo3B/UivbmSCV4HnJw==
+	t=1797181793;
+	b=umsBVML8DY7orQuq+qxWNbFlvWewUG71BJ8SNNPxMXCGGsyvaGp8VfocwgRLrisINDPd
+	 V5gojgFC3yx3mLlJs8z08ATgGsA0CpEuWp1KOYN98Nf5ddA/MDAdlD4xvXAnBeLH1cOeU
+	 i2XQMt2NOaoxw2L1UfxSpMqL8Vgx8eczW7a4830iBCNc7Innpd1G8KZlwzMJA8axr77fR
+	 ioCWG65GjoJ4t39XwGOADbEb0VOR3V/84INFqVu2L6HX3nE+7iJQXkKq37gMzmRQSVydo
+	 8bcfF/OhlXgNc8TZGzuKJjE4u+oOBC6zpYlfzL5bwyFXOWBdNTa+iqsKN/PAeKdjG2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181793;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3dBhXQ3wHNCNEa/hQ39e6KhG56gp3vdYHWBm6e7b8ok=;
-	b=hczFCumWZp8r6A2kl3q/WyEJVHQhbONHPdiUdBHmoTOYzxu+UJljzy6MQ4D9XXsBCaw7
-	 L9UEXxzBpPOfSiJ3xzmXKoiBeMcmmJ5ZevXUYxM/PtHMZX0OXJ5/OXzYfp0QhS0amlemD
-	 304FpTBd6VE2vkHgeYTnXcy007tRTvSA/r3KZZtGExHjNt1yVqXAW2+LY1gXkOAmfhESv
-	 p/F0DY5lxSb/ZY0ngDggaNLo1eCg0r2eNM3zuY9HdMH14LYdpm8bs8pfKFABze20xR3ir
-	 nkb+QXjwIcYXY/Vq4jE+7ZNUR0e+g1QjhPvm3BUZ5qMo9VhpbW4Tw8rkgb/Kmy4pzrA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=5+/h9v+lpqa3nNtd5Ya6M2Fcz0zIByH2eZ7nxmucX40=;
+	b=mkOcLb/01X3UvPFPQ80HNpH4XeMWyhSzTyloJvj1/6OZUwvfvd5MospHMvRnCMMqoMKZ
+	 5e+ohxEaSQG8Dhh0RZepJdclSKRkBnDUMWb3fQyO50UogZn3m/nyYxzUv3uuddnhX0wpw
+	 ALX8QFReZj33o0vypn0nKXYLqL67rhrfcGQoAkAWCBJlKr7GuWQagZ+B2rkl0PRHNbj6r
+	 uoJHiFX62CyW6q8UWsWxCI2SnQYJ+LNor02RluCRkPpVvLrdZDXdoLztLyH/FkaRABidj
+	 5nLOsYA5uf3vo0DUvenztACbc+7isPFV2wmjRrPUWNqLGBCR4/lt7fT0cSQjCR+6mkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34o0k6i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVHAZEZl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D56606A31D;
-	Sun, 13 Dec 2026 17:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3812A606A31D;
+	Sun, 13 Dec 2026 17:09:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34o0k6i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB3D1F00936;
-	Sun, 13 Dec 2026 17:09:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVHAZEZl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F8A1F01563;
+	Sun, 13 Dec 2026 17:09:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181758;
-	bh=3dBhXQ3wHNCNEa/hQ39e6KhG56gp3vdYHWBm6e7b8ok=;
-	h=From:To:Cc:Subject:Date;
-	b=m34o0k6i+uzrjTNAilBQTGnkrWQDffiMe4I13KmfpGkzAPXMV0r1YJEgyznzvOVb5
-	 k1WRBPxa5AP6TMvOhLIBQE0wAYqsIB1TAwUWCsIZQPOb/8C5kDYCEkQwl7eSBwJpVB
-	 V0R+yzjvII2EPAHCd/jcC/pzSy+kQz9ae9BAW2gcVQS8VNlQ1Z1LZgFlyz4ANRO+bl
-	 Chp+q72cHNYXhqAUTri4nvSmRZ6W4O7OTzIqJMYY6UZVo2i69mA/7kKDXUp+D6KVgn
-	 nk2t7FfayJglIZmegVOQGkMRHWjAkz+ZqBZUqfQA9IaCov80+n7FsgMk4+ZBMId7s6
-	 CroHyFYWgHDjw==
+	s=k20260515; t=1797181793;
+	bh=5+/h9v+lpqa3nNtd5Ya6M2Fcz0zIByH2eZ7nxmucX40=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IVHAZEZlzcngC54OI+DojxiWJsS2RoZ/43mOLVQPYclm0vicoyOlDYsNhf3Hlm9Lp
+	 25ntH66kxzPpNldW0YyNtoQHpCFbfJrOkfZi9MPlK04hmvFIjGSuL4FIkv15JrMwQp
+	 BEBCTOq/pPutE65pA0AhqktX8M21MEym9EhbDxHtwyw1ai1I3I+uWCLamrxTzWJmYe
+	 aWWOYhYI3585IBcfpWTQqaDzwy1WJ+6YVfVEzf4pgiPXYS0dJ9ir/8WQwekRdg9yCv
+	 OyKe28OtBkvF6zC8C5TH3ef8a7P2jcBMKL/DPMNO2l83+FyjTSTRSbKUSC90Rjbocr
+	 m+50Bk+8LLa7Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	bpf@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
-	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
-	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
-	"He, Bo" <bo.he@intel.com>,
-	"K. Y. Srinivasan" <kys@microsoft.com>,
-	"Zhang, Jun" <jun.zhang@intel.com>,
-	Andreas Gal <gal@cs.uni-magdeburg.de>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Bastien Nocera <hadess@hadess.net>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Charles Wang <charles.goodix@gmail.com>,
-	Dexuan Cui <decui@microsoft.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Jiangshan Yi <yijiangshan@kylinos.cn>,
 	Jiri Kosina <jikos@kernel.org>,
 	Jonathan Cameron <jic23@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Lopez Casado <nlopezcasad@logitech.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	message to <vojtech@ucw.cz>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Michael Haboustak <mike-@cinci.rr.com>,
-	Pan Chuang <panchuang@vivo.com>,
-	Rishi Gupta <gupt21@gmail.com>,
-	Roderick Colenbrander <roderick.colenbrander@sony.com>,
 	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Stefan Achatz <erazor_de@users.sourceforge.net>,
-	Vojtech Pavlik <vojtech@suse.cz>,
-	Wei Liu <wei.liu@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>
-Subject: [PATCH v3 0/9] HID: Fix locking, lifetime, and packet validation bugs
-Date: Sun, 13 Dec 2026 17:08:08 +0000
-Message-ID: <20261213170910.3500930-1-lee@kernel.org>
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read teardown under data->lock
+Date: Sun, 13 Dec 2026 17:08:12 +0000
+Message-ID: <20261213170910.3500930-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213170910.3500930-1-lee@kernel.org>
+References: <20261213170910.3500930-1-lee@kernel.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -91,96 +66,122 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+sensor_hub_input_attr_read_values() and
+sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
+data->lock, sleep in wait_for_completion_interruptible_timeout(), and
+then clear hsdev->pending.status and consume or free
+hsdev->pending.raw_data without acquiring data->lock.  When a wait is
+interrupted by a signal or times out while sensor_hub_raw_event() holds
+the same spinlock, sensor_hub_raw_event() can memcpy() into the
+caller's popped stack buffer in sensor_hub_input_attr_read_values() or
+race with kfree() and leak kmemdup() allocations in
+sensor_hub_input_attr_get_raw_value().
 
-This series addresses nine Critical and High severity reports across HID
-core and HID drivers, rebased onto linux-next.  The fixes cover
-driver_input_lock protection in hid_check_keys_pressed() and
-HID_KEYS_PRESSED cleanup in usbhid, rxbuf/raw_event synchronisation in
-mcp2221 and logitech-hidpp, synchronous read teardown in hid-sensor-hub,
-USB device resolution in roccat-pyra, VMBus packet bounds validation in
-hid-hyperv, SPI package size validation in hid-goodix-spi, raw report
-descriptor locking in hid-debug, and DualSense output worker teardown in
-hid-playstation.
+Hold data->lock when clearing hsdev->pending.status and detaching
+hsdev->pending.raw_data in both helpers, and clear
+hsdev->pending.status in sensor_hub_raw_event() when completing the
+request so only the first matching report is consumed.
+
+Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+Fixes: f784fcea4506 ("HID: sensor-hub: Add sensor_hub_input_attr_read_values() for multi-byte reads")
+Closes: https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v2 => v3:
- - Rebase onto latest linux-next
- - Drop hid-wacom mode-change patch (requires deeper locking rework to
-   avoid racing hidraw_disconnect() without driver_input_lock)
- - hid-core (patch 1): return -EBUSY on down_trylock() contention, leave
-   HID_KEYS_PRESSED unchanged on -EBUSY in hid_irq_in(), and clear
-   HID_KEYS_PRESSED on usbhid_close() / usbhid_stop()
- - hid-hyperv (patch 6): log rate-limited errors (pr_err_ratelimited())
-   when packet or report bounds checks fail per Michael Kelley (smoke
-   tested on Hyper-V); drop Hamza Mahfooz's v1 Reviewed-by following the
-   code change
+ - Rebase onto latest linux-next (no functional change)
 
-v1 => v2:
- - Rebase onto latest linux-next and fold v1 review tags
+ drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-Cc: "Barnabás Pőcze" <pobrn@protonmail.com>
-Cc: "Benoît Sevens" <bsevens@google.com>
-Cc: "Filipe Laíns" <lains@riseup.net>
-Cc: "He, Bo" <bo.he@intel.com>
-Cc: "K. Y. Srinivasan" <kys@microsoft.com>
-Cc: "Zhang, Jun" <jun.zhang@intel.com>
-Cc: Andreas Gal <gal@cs.uni-magdeburg.de>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Bastien Nocera <hadess@hadess.net>
-Cc: Benjamin Tissoires <bentiss@kernel.org>
-Cc: bpf@vger.kernel.org
-Cc: Charles Wang <charles.goodix@gmail.com>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Jiangshan Yi <yijiangshan@kylinos.cn>
-Cc: Jiri Kosina <jikos@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-hyperv@vger.kernel.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-iio@vger.kernel.org
-Cc: linux-input@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
-Cc: Lopez Casado <nlopezcasad@logitech.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>
-Cc: message to <vojtech@ucw.cz>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>
-Cc: Michael Haboustak <mike-@cinci.rr.com>
-Cc: Pan Chuang <panchuang@vivo.com>
-Cc: Rishi Gupta <gupt21@gmail.com>
-Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Stefan Achatz <erazor_de@users.sourceforge.net>
-Cc: Vojtech Pavlik <vojtech@suse.cz>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Zhang Lixu <lixu.zhang@intel.com>
-
-Lee Jones (9):
-  HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
-  HID: mcp2221: Synchronise rxbuf access against raw_event callback
-  HID: logitech-hidpp: Synchronise send_receive_buf against raw events
-  HID: sensor-hub: Serialise synchronous read teardown under data->lock
-  HID: roccat: pyra: Resolve USB device from parent in actual_profile
-  HID: hyperv: Validate VMBus packet and payload bounds on receive
-  HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
-  HID: debug: Hold driver_input_lock while dumping raw report descriptor
-  HID: playstation: Cancel DualSense output worker on create failure
-
- drivers/hid/hid-core.c           | 16 ++++++---
- drivers/hid/hid-debug.c          | 12 ++++---
- drivers/hid/hid-goodix-spi.c     | 34 +++++++++++++------
- drivers/hid/hid-hyperv.c         | 21 ++++++++++++
- drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
- drivers/hid/hid-mcp2221.c        | 47 ++++++++++++++------------
- drivers/hid/hid-playstation.c    |  1 +
- drivers/hid/hid-roccat-pyra.c    |  9 +++--
- drivers/hid/hid-sensor-hub.c     | 29 ++++++++++++----
- drivers/hid/usbhid/hid-core.c    |  7 ++--
- 10 files changed, 162 insertions(+), 72 deletions(-)
-
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index 9b91b957d912..da89e7bc7b8b 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
+ 	long cycles;
+ 	int ret;
+ 
++	if (flag == SENSOR_HUB_SYNC && (!buffer || !buffer_size))
++		return -EINVAL;
++
+ 	report = sensor_hub_report(report_id, hsdev->hdev, HID_INPUT_REPORT);
+ 	if (!report)
+ 		return -EINVAL;
+@@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
+ 		else if (cycles < 0)
+ 			ret = cycles;
+ 
++		spin_lock_irqsave(&data->lock, flags);
+ 		hsdev->pending.status = false;
++		hsdev->pending.raw_data = NULL;
++		spin_unlock_irqrestore(&data->lock, flags);
+ 	}
+ 	mutex_unlock(hsdev->mutex_ptr);
+ 
+@@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
+ 	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
+ 	mutex_unlock(&data->mutex);
+ 	if (flag == SENSOR_HUB_SYNC) {
++		u8 *raw_data;
++
+ 		wait_for_completion_interruptible_timeout(
+ 						&hsdev->pending.ready, HZ*5);
+-		switch (hsdev->pending.raw_size) {
++		spin_lock_irqsave(&data->lock, flags);
++		raw_data = hsdev->pending.raw_data;
++		switch (raw_data ? hsdev->pending.raw_size : 0) {
+ 		case 1:
+ 			if (is_signed)
+-				ret_val = *(s8 *)hsdev->pending.raw_data;
++				ret_val = *(s8 *)raw_data;
+ 			else
+-				ret_val = *(u8 *)hsdev->pending.raw_data;
++				ret_val = *(u8 *)raw_data;
+ 			break;
+ 		case 2:
+ 			if (is_signed)
+-				ret_val = *(s16 *)hsdev->pending.raw_data;
++				ret_val = *(s16 *)raw_data;
+ 			else
+-				ret_val = *(u16 *)hsdev->pending.raw_data;
++				ret_val = *(u16 *)raw_data;
+ 			break;
+ 		case 4:
+-			ret_val = *(u32 *)hsdev->pending.raw_data;
++			ret_val = *(u32 *)raw_data;
+ 			break;
+ 		default:
+ 			ret_val = 0;
+ 		}
+-		kfree(hsdev->pending.raw_data);
++		hsdev->pending.raw_data = NULL;
++		hsdev->pending.raw_size = 0;
+ 		hsdev->pending.status = false;
++		spin_unlock_irqrestore(&data->lock, flags);
++		kfree(raw_data);
+ 	}
+ 	mutex_unlock(hsdev->mutex_ptr);
+ 
+@@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 					hsdev->pending.index += copy_size;
+ 					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
+ 						hsdev->pending.raw_size = hsdev->pending.index;
++						hsdev->pending.status = false;
+ 						complete(&hsdev->pending.ready);
+ 					}
+ 				}
+@@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 					hsdev->pending.raw_size = sz;
+ 				else
+ 					hsdev->pending.raw_size = 0;
++				hsdev->pending.status = false;
+ 				complete(&hsdev->pending.ready);
+ 			}
+ 		}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
