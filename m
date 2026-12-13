@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162742;
-	b=a42F9gXwxshyFYR/VT3VFStwpgEq0VBgSq1sCfbQ+u3aKPTUs3VBMPMtfdaf1DwyTnp7
-	 Nt7Ln5qPoF42n10OcoMxFVpjK3udmFmKBbhVLZOXiLHBoOCUbTi8EErYduRrTSLrXnhVP
-	 Ey9H8lYP4EURJLgIRqJagQyljPn5VgT1hxG08znzUBYS8X2YdAfEAwmqH/YBqgr1lrBo7
-	 d2pvO81ajJOECiQgyMEXVpA7N2lgP+jXVOKarOzpc5V3/0WNJhtaIeJ9SoZ0PjTGBqJ3Q
-	 teeaTTZRWHRumFhAYbSrSBt3YlmAB/W1ZhGOJpB8xLff+lx3YbeEj4/10sUpIEYijHw==
+	t=1797164392;
+	b=jvb8izp0tt07cSJvwZRDoRvekhy94qQBKNqWUGNYOkeI3AFzJfHTqEhQ1xb3MNKO0dub
+	 dLspT5SzQqjoT2Oa59REJW9asD8WTxFjV+VhH9/mXaSn9PT+0VvsDpfqgir4b5Sbg/+ax
+	 uyrmpmFGqPZHkjueuJxSpbYu71zM4uWkGO3y0w2K3Hviv8nr/06LkHnKEBHZkIvypJTlI
+	 gqcXdXBneHkDIPMd6CTE4Kho0ue6p5nJ+T0esMO0azjZrxJvfYrffuaZex5k4ZQ+0obyl
+	 5cjqTLCvqjf2P0iXJ2iwFu8d6ps0yFjX4T22ZYzVVH9+Q0AM3ML1VkEPqUN6+GymgqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162742;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
-	b=SPXBw5InFLHaM2lcYeB7hEG9PMu76bBmbdhFsOEWnkHMetG/uFoh5DektnfryamSkHfS
-	 1ULOEDSk9pLGKq16pa9NCl55KoGvlWrZ+el0HokkS/ZercAOtrPAqjLUYTZizSQqa/qcQ
-	 rE6yYU1qDYhew8sXRuOokY7LYYbq0wYyB3QYa0h+h4mtVjqsw8Bt22zE0FAxesO1kWbSp
-	 B5rJ4ohRCNh3Trx1MT5eOp0vtuh7qktTcObRUqZZ1qlcOt/sZTYYmb/RkEwJf33yyfzwn
-	 r/nVnYI/zeXfUGLSumfRmgLDCYd8xYITfXtoTd3wX8NNiRdGGg8/394uP5C8OD1QU4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2CoR10T6pmPy3NlfdDa+lkCMYufW4Xc5X0So87ixZgM=;
+	b=gof6H3uM6IGlIh+p8BfsZUMGQPpQaQZnIeSGo80usFp86kjrd8ZRv0vYW5ZocbYj79y+
+	 Ba/HVO5ASIwIcSu7gLf951wMTqmRhbFYpR5Emmo961akGOjGC1QwsnU7i9IaVOUrmaQxj
+	 tWhMVGoXBJLXf87x1J03C0qJRluc0rezBo69zXVrHWGftCxYQpT+YjAa8veOfHIEY4ggS
+	 MKkjQFicxEeGzv9bvWUF6idnqhRrlG/510tjQh0OOXMMya1dI2VNZoJCNyeU9Dy0wt9NO
+	 PqEbY+9n8/LEx/W0zoJvQdi9aUjwX9uYUj2/GA/4AVyc2n2qHBGKEe3O3TVp0nO9BeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvwG6fd+;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C0D606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 11:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C0D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFDC606A31D
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 12:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFDC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zTHv+3LU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797162739; x=1797421939;
-	bh=Ej/RD6BbLFX+vIdFh5W03VHXrvjV4Jtg/Vj3Q64zCww=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=zTHv+3LUvvOSepcmkpDKuKbW3Xm7pCYijabPO6adjaWk3qsxnBsiOnTaBs0YMlw2q
-	 HAuIABSmhjjWMOVTo3YMV5Q0xdLGVZGlY9A6N7HzFU5ILs84CZmiw35bBFtMWpWwfE
-	 mxzTnZSbWm3CYJyo6OOgEjA1VMmrLnArTEHWi2igz2ard3utarpOHlLqX/l0gbM7aC
-	 5CN3H399zbytQWOKK2xwzATuUHGMDD8zHOBlRBYQFDR4rbZhoLIXWU2zLF4VSutJMA
-	 QU+NwkMcHkVZWyORr+m4G5tGslLaSa5/6dwUI+jICXOaogSZVekIr6ccJwwjv40a56
-	 LL+AM7DBK601g==
-Date: Sun, 13 Dec 2026 11:52:13 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 11/11] usb: typec: tcpci: Add MediaTek MT6375 driver
-Message-ID: <N2RpiPqbcNrJKTTljHv8_9FgeisZFpuMkHlUr3RqG3VUpr1kes5V4nPeeYo5FbE_3V3I_14jsr_0lN2CtLhi1RSEjeBsmpqsIM1h5DIiPSs=@protonmail.com>
-In-Reply-To: <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com> <20261213-aries-mt6375-v1-11-ec9d2d66f980@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5a2896280eb74e07cd5bbb19adf6c2b546b5d03c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvwG6fd+
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf36e63so3663386eec.0
+        for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 04:19:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797164391; x=1797769191; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2CoR10T6pmPy3NlfdDa+lkCMYufW4Xc5X0So87ixZgM=;
+        b=DvwG6fd+zgfahmtp/LUwCX4KQkvD1ZPJjOO2fK5+V99wuSUAzTbtenqA77yBUdXdRC
+         e6HcjX1iN3buEV3kQ342Eoc5wrbJqtv6b+i2ysD3t8rifKHU6mlfJeVRMmvXgJEIBv7D
+         N99OmmIHhYiuaFj2d2qDtDManCYfKTRX4CEFSs1kICANkoUwO1OeW1u8ycNSBRiIueCZ
+         FdMiz+xUdZP0meQ3hz+4utK9x3nentJ7lvEoFjb6W5rO66g54SPeGl+DQ8q2OqvIgLqG
+         la1NCullYI67QR1xHv3PBoxrINhL+EkVSOjJ9kiXGnQHVoEvFD1j1oJB63SF7ERfnN0i
+         ubLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797164391; x=1797769191;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2CoR10T6pmPy3NlfdDa+lkCMYufW4Xc5X0So87ixZgM=;
+        b=HecgU9hUMPlctMT+Haj24CbO/WlA6UEXF8jBbLu2Gk6Q7LLH1tTW+zffMb8PVcKAa+
+         Ff6AsdSHtyTN+S3V0yrWphhsW4TEp0kYjH0kqqEbJI3qPBNVQNgvw65+sEj8B1CVlWiy
+         g1hIJOLh1okOqCY68FH5H6RvQy3Jb+N070F314XkY/YnyLZzcmnVrMfhmXtyk8HBJibd
+         VGUnX9SVvHSX6Q+Ae0r9T4N03/0UilMTkWmcdvajSCjZ0W8d3EGN92QTUeAGR93DjRkj
+         HorL8HagL9yFNueX6nVQMcOd1clwQOlS40rfdLUIIWOMoGcbT1gX+Ig/CLksQ+tFo243
+         3o/w==
+X-Forwarded-Encrypted: i=1; AL+hErHBZAZstK0lwH0R4t8VdAxjOP3zWRb4bs7gU4Mn+ShDYnYQDF3+mFs8p9tmrwdghgL7s+QUx9DdJU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHGbHSrCxFxGGko5eQpzBaOse9iiVTL+SMKJ+efUIQXH+54PE2
+	xOo6LaAr5JXU4oYFfNnVaP6xe/sWyW7mNVbuD+gYrTu7e0GLWwGH2lB1
+X-Gm-Gg: AZFdTZc6z2ZB3qnylIQO8h6Jg1K4UjYXu0qSAGg8J/EQzZq+6woHXywv9875R49kmoU
+	H24cfrNouWvA0vO/zCnE02fll3FajyVSqXdHUA6xSuXYxLzyCrUGNU2a0yr/3mYS+h+5LfWJV3f
+	KrGRNrJTrVpwK8vRLTSnvQ737pILQ8wcScG7bObl/1iwrOh0eI8hm5CdI1yWH1t3rg6xYS779gn
+	9OKd985IbuDb8JJYGDetrjF5iKdW5QSuHO36xq1nwXmMGpVwq51d7bkDf2xX99aQRi2SXdZ95uA
+	CfcYarB4K1jsi+PIfDnDilu06uB7YAgdLa8wqdZX50tFNmlBwJzigdSUoFKNvPwNN3ZJmaThJ0Q
+	Q3FcAyZyvQ5ysTKomJSY/bNuUpksyNk0XxF6VHGxLy1yhrnt0GpvnklG6oPm8mlq7Qb4mgqUDJZ
+	eNdLim5qePEEBHn9ISp0FBePY6Yx3OiQQisuVSmYTThj1G9xp+feobYEHeb7OSq+9uz3IOGheaL
+	tmWSRMAGo5+n7qXYmX01c62+7HTqtcni1uR7pAA6GK+yNEq6LiktZhu0HxHQ0NIIwA2+6hQ0spV
+	U5wJzLN+TJwWb2QnQqcXRDRztGE1mCSe+D24F/i1tOM=
+X-Received: by 2002:a05:7300:3b0c:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-389fc90eb09mr3843854eec.6.1797164391111;
+        Sun, 13 Dec 2026 04:19:51 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm19441944eec.3.2026.12.13.04.19.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:19:49 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: jic23@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	petre.rodan@subdimension.ro,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data fails
+Date: Sun, 13 Dec 2026 12:19:26 +0000
+Message-ID: <20261213121926.420249-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ax6EIT5BAMpcIOEl@ashevche-desk.local>
+References: <20261213104937.232440-1-vineet789thakran@gmail.com> <ax6EIT5BAMpcIOEl@ashevche-desk.local>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,47 +102,45 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sunday, December 13th, 2026 at 10:38 AM, Venkat Yadlapati via B4 Relay <=
-devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+On Sun, Dec 13, 2026 at 11:40:17AM +0000, Andy Shevchenko wrote:
+> > Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+>
+> Are you sure? Which HW did you test this on?
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> Add a driver for the TCPCI compliant USB Type-C port controller of the
-> MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
-> register setup of the MediaTek downstream driver.
->=20
-> It also implements the BC1.2 detection of TCPM with the detector of the
-> MT6375, during which the USB2 PHY hands it the data lines.
->=20
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+I don't have BMA220 hardware. The patch is compile-tested only, as
+the notes below the --- say.
 
-...
+I chose the Fixes tag from the diff of 5c27f1332282. Before that
+commit, a failed read jumped to a label in front of
+iio_trigger_notify_done():
 
-> +=09/*
-> +=09 * Not "vbus": i2c-mt65xx looks up a "vbus" bus supply, and the regul=
-ator
-> +=09 * core also searches its child nodes, which would make the I2C bus w=
-ait
-> +=09 * for the regulator behind itself.
-> +=09 */
-> +=09priv->vbus =3D devm_regulator_get_optional(dev, "otg-vbus");
-> +=09if (IS_ERR(priv->vbus)) {
-> +=09=09if (PTR_ERR(priv->vbus) !=3D -ENODEV)
-> +=09=09=09return dev_err_probe(dev, PTR_ERR(priv->vbus),
-> +=09=09=09=09=09     "Failed to get the OTG regulator\n");
-> +=09} else {
-> +=09=09priv->tcpci_data.set_vbus =3D mt6375_tcpc_set_vbus;
-> +=09}
+	if (ret < 0)
+		goto err;
 
-This is i2c driver bug, not something you should work around here.
+	iio_push_to_buffers_with_ts(...);
+err:
+	mutex_unlock(&data->lock);
+	iio_trigger_notify_done(indio_dev->trig);
 
-You can apply my patch [1] to fix this behavior.
+	return IRQ_HANDLED;
 
-[1] https://lore.kernel.org/linux-mediatek/20261121-6768-i2c-v1-1-98d51691f=
-d8d@protonmail.com/
+The conversion replaced the goto with "return IRQ_NONE", which skips
+iio_trigger_notify_done().
 
-Best regards,
-Roman
+> >     This is the same bug as the vl6180 one fixed in
+> >     https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
+>
+> Really?! I see the crucial difference.
+
+vl6180 returned IRQ_HANDLED on that path, while bma220 returns
+IRQ_NONE. If that is the difference you mean, as far as I can see the
+return value does not change the trigger state: only
+iio_trigger_notify_done() decrements use_count, and
+iio_trigger_poll_nested() does nothing while use_count is non-zero. So
+I expect capture to stop in both cases. I may be missing something,
+though. Could you tell me which difference you mean?
+
+--
+Vineet
