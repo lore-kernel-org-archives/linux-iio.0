@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161908;
-	b=jtHOlqN2s29dSVsQodmqoYZwKdpfRLH0Qn2jRUB8S4NEyPgX4Pu7/NqJb7CJx2LV5cau
-	 l+Z4iecwAXVp8WuJKKgUlEFQqntcYCXl9yE73Qhdmh87xLm3cewL19J+9U1sM8M7anIZd
-	 /aW71yfxoHi7fZPmnDzI1/aWyps1ifJnNi5CFVeRiYq6+k/fZDuN7ketObSvE+NZ8Eczp
-	 GCVwxw9SmH7eipOU06TCH/ybvamfyNpQKJY9VkjDs6jODsd4IZkfqLmUndKdrv8b9Drfs
-	 ZStAqW5StPgLPuEE+vwJX5gEUmcLdwsf1vOzXwSLnFUDKlmOSTxSP+H8q/5KbplFJQA==
+	t=1797162022;
+	b=wsSp9UepxiOO8keh4k+dSmnDZmCdgsPMOaOcWuQx4W6/UoWzgZHBHxSL35QpP7u6v5/p
+	 oQaImDYaftBaVccJNPvBJy1mP6gcR0LOP9A2Zvz+29SjyoAHrkqxIUa94HQM4VyhHta5k
+	 bCciJy4/RizDMldlCuoCUpnR61qVZT4hpW+OptevYdiNORj80IBpYMSwMRUyxZ3RB1pPO
+	 AllJt3/WCz1XJ9WhfWVUJqyCkBGpT4I9MvGQO1CropS0a1TthsTsT75OYI9RuwNHxEdcB
+	 Q5JCLtwUuQ/B1MH8bkhJoz53SMfmlrloSAkGtYp9eFLH4cX1Buzqb7zXdptdiKb8XGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162022;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=tt/HYKXX+Cxqpb4foSriihAhVK0wAri7VaWCc9OmNQQ=;
-	b=YGpOUjJvbf7n4hcCRwcjp7MgJ2AGsSV2G9MAyQQKOCtdX3/2KA0nyqNN6VDyxRD/XMcH
-	 WIxdUdAZgUYb2Oxezzgg3j6LYIL45nf7b7TAPF5SoxryYbkZpJnVZCjcAlcRdTSBYPztb
-	 nqmqmUsA9MznO5UnDVt7EcGKvNT2reRuZmSKJVHgvKyaVlJfwmLWVSUgKwG2Vh7LFzmgy
-	 5tf+hrolFcYTHFHo0BJpZ9ca5L2Hjy0mT6K2c+iWoscJzRP7LQNwysiLDocwv7KPNeW7Y
-	 gqsTHOzIK1/1c8eq20Pqwhk0oqzL3i7Hg+f+6BAvawuR2XqDbOtrrZI9K6WlJYUSBJw==
+	bh=VfcFlG3I5VG9XWDkCRCB2Drgyx3lmGyGe7RxI9ysqHw=;
+	b=18Ipa2EU9aNHXbYooIltSk8Asy2J+jG+N6OGsUKUyYWKxhOxyK9Lsn67aMCSEcF0cy19
+	 9N+21pdd7+f8a4EQYB2L0mdYRvYZGkSk0YMy5OgDoiszNJBC3NVS79qd5kNMEnQC3w16n
+	 YD6/qkpsyoXsYn8E4pAMhghIYg+EucThP4Gp7cPC06w4TqQ4lcCjLE+XEHtGxh/9owJW3
+	 VrfiT0bK0MQKG+EPGJPMzKatofqHJotyoA3tIJkkSqiF9DO+SM/X4vb0OJggM768QhbU3
+	 mtJfRv+LNTYvJXFGJ8A+hPD6IHfAt8+hydqAVDUcDnffisXR4HHLqXUpQu0+FoZFfZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLHUxVIx;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CewjnbD5;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483DC606A32E
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 11:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483DC606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EC1606A31D;
+	Sun, 13 Dec 2026 11:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26EC1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLHUxVIx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CewjnbD5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797161908; x=1828697908;
+  t=1797162022; x=1828698022;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=gPMxXAOjETJc08wrZ9QuFVCAhxyvszT3VbOglogRtdA=;
-  b=SLHUxVIxOFZWmh1ltKrdg21Ly5NpVFJtiHdRIW+M1Y2B9e1otumij5Nv
-   3erINabaSriLs+uBGERXcpuQQ3TGLcAxrQ3fJtdFiIe1tl87+78pkSaYL
-   QzNh6SwZ536FUFJDEtUlSNfxoBjDauufflp8wtXDCfo6vHlQEc43RfjPv
-   7oJD6ka36U56jZ+tOOZrp72z1FDJXa5ivwQf3NRymA6llV+DznDo5QtSB
-   sjB65L4fGO/xZ2hsEqwp7ehsp/rrQGlyDh3Mc+KDFArhtZIKR1kjOLwu5
-   1CeiimDUJ3iKjeEfpPwXnUCtXoTNNvQzQNE8dixX0ADct0Mg4/iU5vEIX
-   w==;
-X-CSE-ConnectionGUID: S8ydTZ5lRn6LcFaQ1mbq+w==
-X-CSE-MsgGUID: bAesM7t0SHyVUp+qDiLFoA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="540768"
+  bh=VfcFlG3I5VG9XWDkCRCB2Drgyx3lmGyGe7RxI9ysqHw=;
+  b=CewjnbD5QebGDzgHEv41TFiRRhVRaPKHbcTmwzWKRwfIjxdqPkGyVy+T
+   IrjC5o4BU8h78lFP1Wu4lHSbbwwo9dtVk5Fthtq3zf3V6u7RRX5HRK67X
+   X/bNG1530qdwD1aZcQN+UPhRUj0nH5qhiLaq120CKqNaS6vLBcihYzW1a
+   eHuXeDTqsMIPt7qy31zOyOvSFoacn/UO+M1Iyp2SmCcgPDuJgHHCMocyX
+   hKv9aaDf5U3wNh5TiJ+p0l3kJiMnzNjNl9We1zGAiMC98SpjbtKG5PxSU
+   +ipIJGqgO/7aGqR/fmKWBxNlE9HfzHOaM4L+/+QPCB6O8IGt+zquhe5kC
+   g==;
+X-CSE-ConnectionGUID: e6QsKfCwRlih5c46vJPauw==
+X-CSE-MsgGUID: k2K/pOXRRMOm1HL8LMqErA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6100335"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="540768"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:38:27 -0800
-X-CSE-ConnectionGUID: sYFT0IUyTg6kcJz+Gas4yQ==
-X-CSE-MsgGUID: M8nuY9AqRPGxOA9IUbtAlw==
+   d="scan'208";a="6100335"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:40:21 -0800
+X-CSE-ConnectionGUID: G0xE9ZAfQs60r/vTtv+OIg==
+X-CSE-MsgGUID: UdxiPzN/TAmc6iJZlPO7FA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="18068115"
+   d="scan'208";a="16814465"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:38:25 -0800
-Date: Sun, 13 Dec 2026 13:38:23 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:40:19 -0800
+Date: Sun, 13 Dec 2026 13:40:17 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Carson White <carsonwhite060@gmail.com>
-Cc: peda@lysator.liu.se, jic23@kernel.org, linux-iio@vger.kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
-	liambeguin@gmail.com
-Subject: Re: [PATCH v4 1/2] iio: afe: rescale: Fix offsets for negative
- fixed-point scales
-Message-ID: <ax6Dr3WhEAjhF0oJ@ashevche-desk.local>
-References: <20261213041557.180-1-carsonwhite060@gmail.com>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, linux-iio@vger.kernel.org,
+	petre.rodan@subdimension.ro, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data
+ fails
+Message-ID: <ax6EIT5BAMpcIOEl@ashevche-desk.local>
+References: <20261213104937.232440-1-vineet789thakran@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,16 +82,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213041557.180-1-carsonwhite060@gmail.com>
+In-Reply-To: <20261213104937.232440-1-vineet789thakran@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 01:15:56PM +0900, Carson White wrote:
-> For IIO_VAL_INT_PLUS_MICRO and IIO_VAL_INT_PLUS_NANO, a negative
-> integer part sets the sign of the entire scale. For example,
-> iio_str_to_fixpoint() encodes -1.5 as (-1, 500000) in micro units.
+On Sun, Dec 13, 2026 at 10:49:37AM +0000, Vineet Thakran wrote:
+> If regmap_bulk_read() fails, bma220_trigger_handler() returns IRQ_NONE
+> without calling iio_trigger_notify_done(). The trigger's use_count then
+> never drops back to zero, so iio_trigger_poll() and
+> iio_trigger_poll_nested() ignore every later trigger event, and buffered
+> capture stops after a single failed bus read.
+> 
+> Skip pushing the sample on error, but still notify the trigger and
+> return IRQ_HANDLED, as the handler did before the conversion to regmap.
 
-There is no cover letter.
+> Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+
+Are you sure? Which HW did you test this on?
+
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+> ---
+> 
+> Notes:
+>     This is the same bug as the vl6180 one fixed in
+>     https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
+
+Really?! I see the crucial difference.
+
+>     Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
+>     BMA220 hardware.
 
 -- 
 With Best Regards,
