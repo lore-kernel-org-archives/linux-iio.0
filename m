@@ -1,97 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135385;
-	b=2olgw1ECStS1oD01PMKBE3CvTPk+O9g8OS68MB+ZwHSlpS/IuJgd4f5RYSiz+Fco7nUK
-	 pfACS9lgN2G8gO7o8GBb+da4XmmzXPpmKdo5aLT8DROL/2k6zAPUx70MOUCt1YSL7j9OT
-	 +ymwAKwkzw7CRtxVA14Aqec6DXdpRqO5YiSnpaz7Q4vCmqhiRj0JNSbJO35v6o3a/xboI
-	 xXYUv442bwwewEZZGsQPQqmewLRh2cpswOFHLKTulZApeCCUe9Ch8OQK8lnHvSWfEbiQe
-	 hCqK1lTBDQp5pY77Y+hw1Mm7JFeUN6mfusEmv1bLppwkQwSglsp5LtV/QDrknRNre5A==
+	t=1797146975;
+	b=nfP71hhBFM4VEPKg/LaON07fdZz9izuX+j8KlCV2LySxrdy9GKtBp3DNua10uadtxjEF
+	 E11YCGiE+PEhiozY27q6bYUiVkZXcLYG/K7O4wHMK8tWVmKAKvqnmkrzI5mEj7ivnjfH7
+	 WPeO4UzmrFGE1P7stEK7RxK+Sa04Q01Q21L6pqrVHmNDDufzXVx6qDR4IxWP7C9bnYkWY
+	 F+g7jXa0Qe13Aecu2ELdvyzIw4Hv/mmRR/Yg+THF9nzRdHWKJDvuwf1WHp55V2LVdVPqX
+	 SAqZ0C3BS5xFlElIFxH/aRD96qZ+P0xjzGeTv6wr7RVzTEsP5HCfh1ZYpR9TkerRP8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dqCZnmfKIOPBGiNvXi48QT3GXNhKQT0SrUWVc1gXK54=;
-	b=YvtZ0gQVmpZCJ1Jkyai9d4H+N+O34FCXB7d8GegttP4RMSCiT+F50FtNmzX9eaAjV1A1
-	 OpTDWT9Bm0YyARByehFy5a/3RURhMjqK/+GDwYP56ua+L9DqzsCyfQCv96wY0aAYkPKZs
-	 kHswbiBVoKkLaWVWwJQCjnwALx0lYi2/7sbdSTk6hYFaMxf4ROEgUA8Yhc19jIkP3W+8i
-	 R9ixTgduvLXZ3TDEXhowvPkClxiXX4qpfbkQDgZkN005A4oGmDhwzwgu9trfR4zF0mQms
-	 hhz0rcpfbht5u0iG5/FINfwc35BKWmSwe1NlkElUdrZD64dAFYu2Vt6JequV6smPtIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797146975;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
+	b=eQE2NfCrAgb+UbTqFODFrowx8W5qspsDdFGQBU87jHdaFw16UzknZ/lmMhGFsSiRc75L
+	 V8XSEupYhQoS+UQD8YJxVrQWyhIUBaFLbp2JIDbSBsDOb6PjEwl/p5gUBAyT8sVwZHPyL
+	 lH16PrwSdPY6ERx3ciIxztpcIKVSlKAl1WIRnIVmyeEsf41EEKJa4VWEgEb/LQlGzeImW
+	 K/YMhYmmKCATMuPVmQr0wdBaUcsZm75qPP5CWlsIdhvYVSzEav3N5tmrt1/dQntekhLEt
+	 T3/UA4JQDe0uAe+I58tP6I5111dzDEz+g1xE2BCdjzNbktcNbwlCp4+AhJKZ92YoSfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEgE2Sh2;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="b/m9+tsZ";
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301FD606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 04:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5669F606A329
+	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 07:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5669F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEgE2Sh2
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386d1859e1cso1774732eec.0
-        for <linux-iio@vger.kernel.org>; Sat, 12 Dec 2026 20:16:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797135384; x=1797740184; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dqCZnmfKIOPBGiNvXi48QT3GXNhKQT0SrUWVc1gXK54=;
-        b=oEgE2Sh2J/XWsSk4q6CthMf0IJENH8zHwpmLFvjUPQyw0WipFaUtMl5CkJ2cK8kHhj
-         69PjC4BItZ43XX7SFe7r6Xb5EPzSfmbQrO29gclRaJ3VgnW9r9FraGK1MRGvtct1eyLy
-         7nIfxMPqmNn3EqsyulZuVK9QLu3HWcwpVCOKwh7e0JAHt83XMVK70gK+8nbAMkW71uPW
-         trew1ykerh3tMYR5as98odTy1Jrh2M7drAQU5X+KXrA5kp853sog8c4ZWOptPV+h+twk
-         /xpAbJ0/9uOu1bIYcLUVTqqBhsxxaMY8uJoJK+pIvePK7xUHxn3Iz/rJSY2QPgfpN3pI
-         XI0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797135384; x=1797740184;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dqCZnmfKIOPBGiNvXi48QT3GXNhKQT0SrUWVc1gXK54=;
-        b=yZ3HD+OQKl6+DZv7Rllmfsw2hAS2T4mEqqc6A0MZ+q70tZyCPqOBSbDFFdOntK/92e
-         OcQp2hmlUXAqqWo1XRejAJNY/WXMd5Itpq61/7DkOPjib/vrKaeL7rb13fC5spdUEkJp
-         xa6b6H/1Je0C0yetAsM0cDrw6UtDNDHeZ20tpGuTiPyi0hcO+6rpkfTj8XwRlWl+f9/l
-         NMojb1vhdlsrSxmUZpLF+N0jrGV5BUIVuvQpJeVgFR5aKUpC0lrg6waSmPEucuVkI/9b
-         Z8hRc8c0hTLPl+ri2J+fKg1GK1PgsRUbVeFd0zzBUQa6C7KiK5QRFshdDvh4ZmycWIU3
-         NXXA==
-X-Gm-Message-State: AB4q+uF8tP/KmpRJ3DbH6kAgBdg7c3n46HrbE79hHQrY92HDZQLNiP9n
-	thKhs7pys15UN5F2jMkr5dgs9j9jdEEYNG6YixVl0JeWmF4CXOmLbvsjarJ+pYScb0s=
-X-Gm-Gg: AZFdTZetKgz2yZHgfzLyHkzZqaHmEaUiPQlp+yDHDPblmK1nJEe3ReLyR+wRbjzkzSi
-	yDqmZYoPwS6KtciCldM/9biNRkDrGnARQ7so6GnRfKqr81jXeUmDXnPd53NYC8iKkkku/cxFbKG
-	vY+/aJ0IvI7Icakm2cOdyympohKiZZwqiTxuA1EysSwx0vRygoBbkwgpxvUzJwsKI4kTA/iTCvV
-	In9SSKMfSTnfwoj+tq8tlb00ovSmGCmHdyFeMcx+5ODWbSXlSyB8VmoOKvmmI8ga5+3IPA0+DBP
-	r9/Wcqmgc8KkHPC+tBZmuHhmPpGb5dpDvPuf0JXEkEUwXsYSjLZwCTXR70X13xvVi6ftMlV92Ew
-	e9o+32hjLOxekfUWpuWplFHGi22DGOFNYlOK1F3qtAKeEfI3icwAV6hxumkORPvE+xC/dhq5SYC
-	QwJYPN/jGJyQOqwv/h153Hy7sbFlkSZbvmqLvMftSp0AK3vfdogZJ1q8d/lEq8ZDJsPQhGMKU1d
-	LOpZYwUZ1XYtg8czT0lveLX8bmhHQyMc0e1vEIXkUb6HgVLCID6FBzBL0FZzeIrwP4a4tHXFSIT
-	l9EpdagK4temXqWkLNxSuMyZ1V7w9rqAy6I5hsnjGwXC/7H6g64XFJCKwGHqoc/qngrLTWDozKP
-	4RzKf/x3888bRs/Z2BfGXUn9JymDkH1t1BdI9ywzYeQCdbO6vYQ==
-X-Received: by 2002:a05:7301:2a02:b0:386:b8a7:a195 with SMTP id 5a478bee46e88-389f4ad3087mr4289447eec.2.1797135384307;
-        Sat, 12 Dec 2026 20:16:24 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([103.76.86.99])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm13445065eec.20.2026.12.12.20.16.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 20:16:23 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: peda@lysator.liu.se,
-	jic23@kernel.org
-Cc: linux-iio@vger.kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	liambeguin@gmail.com
-Subject: [PATCH v4 2/2] iio: test: rescale: Cover negative scales and invalid sign pairs
-Date: Sun, 13 Dec 2026 13:15:57 +0900
-Message-ID: <20261213041557.180-2-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
-In-Reply-To: <20261213041557.180-1-carsonwhite060@gmail.com>
-References: <20261213041557.180-1-carsonwhite060@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=b/m9+tsZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797146970; bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b/m9+tsZrKoRGUVlJQ6A0h8MxYVR32tkRcRhYKWImpyxI0UpQ+g9KbqdzkgUbhyT5
+	 PP7i4LiHmYqFbmejK0dOnFmpCs1XLxEYH2Uh/ancHpPryjutXgrIn6gGh3FCKs+1E1
+	 mFnEwwytkqC0KfXTmH7l+3D+QV6MqY8fgxBacNVI=
+Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 75AAA24E; Sun, 13 Dec 2026 15:29:26 +0800
+X-QQ-mid: xmsmtpt1797146966t0f47y67x
+Message-ID: <tencent_84A3908D2864007945537425302295000005@qq.com>
+X-QQ-XMAILINFO: MQAOa38Yz/8/6VzOka20taOm97X8SzUmpQDN2nNg9wtu7Xg3Jq6ScNGUaKSJdb
+	 BrjlSUZYGOqUDf/BYvW+9yjkg457u6pViGTqjP3j3+JJJDv88UXtffbNfwxvknWVC+PjD3r08H1h
+	 N8N+iYBBKMngQPaSSadxQTsBVIIYImVdYpBszRpc2wwPELRtjq5o5/9jiwV3sLl6Ea7KlydG2x1O
+	 JWYlYZRcx3RJClGvywF6chQAUEkUS7QCoDm47xpFasuGudcKWXuWzpmrzf551H7MT4ge392baSKH
+	 pHUdSWU1ZuRH2MSmggbAFlprUHOBVyd/RTJHdPvY9KBhzsEXQMVNmPh1g3+rgn6p5A7GLKomrMDZ
+	 qrjfmDtjOJvNCbmLERPcdLADSNTl4eAEb2p6d1bgNoC1GG8hyE81B2CFOL/rsEK9gkThATWd+5hy
+	 9cmEBHhQRQgEzAb2AiAS0yr2IzAYabLz8ALfI2UCbZNqUIoCxhHCVX7IOxIZQTJAGueOVjCYMXIW
+	 akxUATp3B8DjQ4Sm288TLxfUtEJMmoCV0/baqmxbgaU7HMFgiziacDOEpewW56WVAVyoqsH1OjMh
+	 CnxjqjI9JwVEEctooL8izE+A6X86X2zUGyVt4Hu6/5+cPXjEljWyHxDyxgXpgmrA8KWUVUN83Jxa
+	 yEp13Wv0cGa2n2ebRt4c7OGvbYRpJ7wZm5dqtijvHUFscDcVjWd9ZDGtaxTAnHHXN2xEard9Pibs
+	 aGmzmj6jD1lKpmPXnJqKUOPAs50viVUoa3SiLNRIbqLzNU/5+pcIxKqnN5fXAD1ORiLFLLjjo8NQ
+	 A3yFKBrf1tTMa+uptkWB6fLUFHMv7bnMBGu+rsPfO6gkZR/lt3W0+49taaCCatPk3J2V5MxUGu3t
+	 MMt9PHHAuC/T9nyERB5LFIUxt9ZHq0vMwdONxejkl5ATcRZbEPvahhXU/Qkn1IanSNb9iQzuzsiV
+	 gTEbmBZJl0lg06tpynQyg/fckg0wpNufQPFEJM/3hDPLSBj/raMcIK18M8O1HeVR397n6KL4kzGl
+	 EPHsFX8dSr+AhsgSez0E8i9qlHZKYOxRBvUosPt8sWnp0VNFrTHIyU3VbzJ1GEncewKfpgESGwmo
+	 mkf2RmnY4/MM3z2xwrsEsPSiwfWVG9tsKJG2oA
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: NanamiKite <nanami@yosoro.hk>
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
+Date: Sun, 13 Dec 2026 15:28:51 +0800
+X-OQ-MSGID: <179714693109.2875179.7185244356747561494@yosoro.hk>
+In-Reply-To: <179709192435.8936.17878739446845630260.b4-review@b4>
+References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
+ <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
+ <179709192435.8936.17878739446845630260.b4-review@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,101 +88,92 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Exercise the offset calculation with a source scale of -1.5 in both
-micro and nano units. Check -0.5 separately to cover a negative
-fraction with a zero integer part.
+Hi Sirat,
 
-Use a separate KUnit test for a positive integer part paired with
-a negative fraction. Expect -EINVAL in both formats.
+On Sat, 12 Dec 2026 22:12:04 +0600, Siratul Islam wrote:
+> > None of the existing drivers under drivers/iio/imu/ or the QST
+> > magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
+> > QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
+> > CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
+> > 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
+> > encodings).
+> >
+> > This initial submission covers I2C direct-mode reads with both sensors
+> > enabled while bound; hardware FIFO buffering and runtime PM are left for
+> > follow-up patches.
+> I thikng the reasoning for a new driver in the cover letter should be
+> enough.
 
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
----
-Changes in v4:
-- Restore tabs and unwrapped diff headers lost in transit in v3.
-- Use git send-email so the second patch follows the first.
-  There are no code or test changes since v3.
+Will drop this paragraph from the commit message in v3 and keep it in
+the cover letter.
 
-Changes in v3:
-- Move the offset tests to their own patch.
-- Keep both -1.5 cases and the -0.5 case. Test the invalid sign
-  combination separately for both precisions.
+> > +#define QMI8658_RESET_DELAY_MS		20
+> Why define this as MS but the following as US?
+> > +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
+> > +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
 
-In QEMU on x86_64 and i386, applying only this test patch to the
-base kernel gives -11 for both -1.5 cases and accepts the invalid
-inputs. With the fix, all 62 iio-rescale KUnit cases pass.
+Will switch to QMI8658_RESET_DELAY_US (20 * USEC_PER_MSEC) and drop the
+multiplication at both fsleep() callsites in v3.
 
-Coevon helped trace the offset path. Codex assisted with the test
-cases, verification and patch description.
+> > +static const struct regmap_range qmi8658_volatile_ranges[] =3D {
+> > +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
+> You sure these are volatile?
+> > +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
+> > +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
+> > +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
+> This too?
+> > +};
 
-v3: https://lore.kernel.org/r/CAMrKeeFnHX7W+qP4YL7C7Nc0Q_uD7sqX1hE6kUWYJyVQ9zgS_w@mail.gmail.com
-v2: https://lore.kernel.org/r/CAMrKeeFGzOZnVgH6EvrBSFUgwcjNE6RYBHc2SCjAs=Sct2o9dA@mail.gmail.com
+Good catch on WHO_AM_I and REVISION_ID: they are fixed read-only IDs,
+so I'll drop that range from qmi8658_volatile_ranges[] in v3.
 
- drivers/iio/test/iio-test-rescale.c | 43 +++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+For QMI8658_REG_RESET (0x60), I think it needs to stay volatile: it is
+in wr_table and triggers a self-clearing soft reset on writing 0xb0
+(Table 27), outside regcache_drop_region(CTRL1, CTRL8). Keeping it
+volatile prevents REGCACHE_MAPLE from caching 0x60 =3D 0xb0 and replaying
+a reset if regcache_sync() is used later (e.g. for PM).
 
-diff --git a/drivers/iio/test/iio-test-rescale.c b/drivers/iio/test/iio-test-rescale.c
-index de4a09f432c0..9e4a24359b8e 100644
---- a/drivers/iio/test/iio-test-rescale.c
-+++ b/drivers/iio/test/iio-test-rescale.c
-@@ -571,6 +571,33 @@ static const struct rescale_tc_data offset_cases[] = {
- 		.schan_off = 14,
- 		.expected_off = "-78", /* -78.50185091745313 */
- 	},
-+	{
-+		.name = "IIO_VAL_INT_PLUS_MICRO, scale = -1.5",
-+		.offset = 6,
-+		.schan_scale_type = IIO_VAL_INT_PLUS_MICRO,
-+		.schan_val = -1,
-+		.schan_val2 = 500000,
-+		.schan_off = 1,
-+		.expected_off = "-3",
-+	},
-+	{
-+		.name = "IIO_VAL_INT_PLUS_NANO, scale = -1.5",
-+		.offset = 6,
-+		.schan_scale_type = IIO_VAL_INT_PLUS_NANO,
-+		.schan_val = -1,
-+		.schan_val2 = 500000000,
-+		.schan_off = 1,
-+		.expected_off = "-3",
-+	},
-+	{
-+		.name = "IIO_VAL_INT_PLUS_NANO, scale = -0.5",
-+		.offset = 6,
-+		.schan_scale_type = IIO_VAL_INT_PLUS_NANO,
-+		.schan_val = 0,
-+		.schan_val2 = -500000000,
-+		.schan_off = 1,
-+		.expected_off = "-11",
-+	},
- };
- 
- static void case_to_desc(const struct rescale_tc_data *t, char *desc)
-@@ -701,9 +728,25 @@ static void iio_rescale_test_offset(struct kunit *test)
- 	KUNIT_EXPECT_STREQ(test, strim(buff_off), t->expected_off);
- }
- 
-+static void iio_rescale_test_invalid_scale_sign(struct kunit *test)
-+{
-+	struct rescale rescale = { .offset = 6 };
-+	int val, val2;
-+	int ret;
-+
-+	ret = rescale_process_offset(&rescale, IIO_VAL_INT_PLUS_MICRO,
-+				     1, -500000, 1, &val, &val2);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+
-+	ret = rescale_process_offset(&rescale, IIO_VAL_INT_PLUS_NANO,
-+				     1, -500000000, 1, &val, &val2);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+}
-+
- static struct kunit_case iio_rescale_test_cases[] = {
- 	KUNIT_CASE_PARAM(iio_rescale_test_scale, iio_rescale_scale_gen_params),
- 	KUNIT_CASE_PARAM(iio_rescale_test_offset, iio_rescale_offset_gen_params),
-+	KUNIT_CASE(iio_rescale_test_invalid_scale_sign),
- 	{ }
- };
- 
+> > +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int=
+ val2)
+> > +{
+> > +	unsigned int odr_field;
+> > +	u8 ctrl[2];
+> > +	int idx, ret;
+> Reverse xmas tree. Or if you like the "int ret" to be the last, declare
+> it separately.
+
+Datasheet Section 16.1 notes that configuration registers (Table 22) do
+not support burst writes, so I'm switching this back to two single-byte
+regmap_write() calls in v3. That drops ctrl[] and restores reverse Xmas
+tree order as well.
+
+> > +static void qmi8658_power_down(void *ctx)
+> > +{
+> > +	struct qmi8658_data *data =3D ctx;
+> > +	struct regmap *map =3D data->regmap;
+> > +
+> > +	regmap_write(map, QMI8658_REG_CTRL7, 0);
+> Could this "0" be more readable as a define or with a comment?
+
+Will add a comment here in v3.
+
+> > +static struct i2c_driver qmi8658_driver =3D {
+> > +	.driver =3D {
+> > +		.name =3D "qmi8658",
+> The part you are adding support for is "QMI8658C". So it should say that
+> here as well as in the filename.
+
+Using "qmi8658" for the filename, Kconfig symbol, and driver name while
+keeping "qmi8658c" for compatible, i2c_device_id, and indio_dev->name
+was intentional: comparing the QMI8658A (13-52-25 Rev A) and QMI8658C
+(13-52-27 Rev A) datasheets, both chips share WHO_AM_I =3D 0x05, the same
+register layout, and the same 28.025..7174.4 Hz 6DOF ODR table,
+differing for 6-axis operation only in gFS =3D 0b111 (+/-2048 dps on
+QMI8658A vs NA on QMI8658C). Keeping the base "qmi8658" name for the
+driver and module seemed cleaner given that overlap, though I'm happy
+to switch to "qmi8658c" if that's preferred.
+
+Thanks,
+NanamiKite
+
