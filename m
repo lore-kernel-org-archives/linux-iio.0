@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.124.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.165.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251587;
-	b=WH28Zp/t+kln8S2bq5Wks3jaU2XqRHPszZhJXZEzc7iLiZzijfXhodmmFcd8WBolxKNI
-	 pCVlBroJrzq5aP2G9++hj691hG6AjVzN1bmrA1yFfoGiEo2biP9PgxiIGL7TvvnLCX1f8
-	 mlsmz6kif8l3FKdC3x+ylRr5t2Bk/oJ+Tf2L3ZYMcpskvPp6unUy01uZOG5/QbbZTqaG9
-	 6cljNcdNfSQ3XkVMK3eqDD0m8AgnOExFkcavkmVjabrVkkrYu6ALLjdaGXA2gX9ys3aR1
-	 bO4JEiF5BRQIHEiWj7Cny4PZISC5IoFBidodJoNiJxHpIUU7AE5dhcJhkXpYHoXU8qA==
+	t=1797251801;
+	b=In+zruMsF5uJ/cCqMU+WcyDu+k1UrpQoQQ1OmNT6WUMEfvO9iS4d/F0RLpdk1I2It0Cx
+	 zk4HlY2M4iBTXtN8J44t6Ph/09H5JKqNWoL5uCF2wjQk6cxyDLSdUF5SZ+UuKWvdas1Pt
+	 QrkPAG+Y+5RhzM0dAxAjjb/GVbb9RDEFJIKH4HtWK4FxWGniQ/duiFM2KZaiGtSoYcN13
+	 Wai8u9Rj8uUMq9QOnreemqu3vp5rLofSMiy/plPfDLbQMaKqH1VHI9+/f5UhGmM/RtqNa
+	 676+YhNHK6EfgWBFf15OA42W1o40cnABqjj/s+yt8y0X9U65ygN6EnySKDONEgvjw+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251801;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
-	b=ioKTUbCuyCkY5TfncaSpju2HZiMTaDMtAIIjgwWd89gzOJyTMawzkN1WfGdsu7rYOuJB
-	 vep2KENMaT/xja57ArgfP7An3QJKbZ5QYTmfpmesd0bJRqhw4V8NLuj2F+5EipBCzmMj2
-	 WfExlwTB+c2exAtZY3AyeLQvbwhVZzaJkGeOcTgNOpITuiWIHvQHOL/R7aocJ0NVgyHZe
-	 Zsvy0AxI2v6mZhP6DNNklUvMELKokew7ZiC4gX19NdtP35jiv/BRndtjgK5JTvcZsQPMT
-	 HtkjM4MFlST+6WJTyMLIttbxrtPzmrvhdr6z8/SxrzWjouqhi10q9v3jkLYVokhAk2g==
+	bh=SLjbvwZTlqO7r3DQmhTwDNNqtJ4OicmZ1G2QCTFV3kY=;
+	b=BHsWVM2AnVkSv/Llt4bzk+lnMrpYOwLlC4zjDisFLoFoTfSm73dUPWjc1f92Ibx9Vy36
+	 gsx4bp0PyT+itbcsUHcamv/JCPkBw1fW9r21AjTqHxvu0HA6SapYBQImR0b23BQQPK9W/
+	 tfFJWb7CKPpEe0Papnf5JlILGf3YtWyb+pXUsgZticNAF/FbkFq7Dbj7yxIjlhId2WAZQ
+	 23fry/U1YFFf+gl56UgULk/Yz8ZWMOUgUDjirVC8MB3913wYh+PFiTxpnO3FBsXhNw48w
+	 WEkCX29Bm5fUtGpRvXqDRdeT0nGeUgd2/vCwWnN3mhbspexXUmf/RtaCRq+pyRORqnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=178.32.124.17
-Received: from 20.mo582.mail-out.ovh.net (20.mo582.mail-out.ovh.net [178.32.124.17])
+	arc=none smtp.remote-ip=87.98.165.38
+Received: from 6.mo560.mail-out.ovh.net (6.mo560.mail-out.ovh.net [87.98.165.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71038606A68A
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71038606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523D4606A692
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 523D4606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.0.178])
-	by mo582.mail-out.ovh.net (Postfix) with ESMTP id 4jp02L6Nl0z5xMw
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-fwrcm (unknown [10.110.178.59])
-	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 6AD32C0DE8;
-	Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.109])
-	by ghost-submission-7ccd8bbbb6-fwrcm with ESMTPSA
-	id XJfsDfrhH2u5KzUA9To6vQ
-	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:32:58 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-109S0032556fe6e-ef57-4769-9449-22775aae72d4,
+Received: from director1.ghost.mail-out.ovh.net (unknown [10.110.0.178])
+	by mo560.mail-out.ovh.net (Postfix) with ESMTP id 4jp06V2SC2zBGV9
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:36:34 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-v6q2x (unknown [10.110.178.32])
+	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id D640CC113D;
+	Mon, 14 Dec 2026 12:36:33 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.107])
+	by ghost-submission-7ccd8bbbb6-v6q2x with ESMTPSA
+	id 4YnXJtHiH2v7QjUAQcvvKw
+	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:36:33 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-107S00176fa34bb-92fd-4c82-8ed6-b571a2063e55,
                     EC41BADA061CB7C1022A73FD914CFC8E104BB868) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:185.13.180.223
 From: Adrian Arjoca <ardox@axos-project.com>
@@ -53,12 +53,12 @@ Cc: ardox@axos-project.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 3/4] iio: light: hid-sensor-prox: Validate logical bounds and handle signedness
-Date: Mon, 14 Dec 2026 13:32:49 +0100
-Message-ID: <20261214123249.48423-1-ardox@axos-project.com>
+Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default low presence threshold
+Date: Mon, 14 Dec 2026 13:36:31 +0100
+Message-ID: <20261214123631.49292-1-ardox@axos-project.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213184806.39863534@jic23-hlaptop>
-References: <20261213184806.39863534@jic23-hlaptop>
+In-Reply-To: <20261213190001.19e397b4@jic23-hlaptop>
+References: <20261213190001.19e397b4@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -69,68 +69,75 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 16283327406006790741
+x-ovh-tracer-id: 16344125999178050133
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTGIV01KA/tcuqXMsTq+DM7ZhmSaBWP125RWQmbWSu5j1m2wBDqXVxvHo8496zJwwjhfkc2g16JU7ozXonQof3OvXDFFWsGqW1+SV84JkeWt+ssEnCLJZEd3Act84h3OVHRomJtau2GC9viNmDM7MLvEYLp/VVYs7QJHFYut6NSF/aauhjO6UAO017Q+51h0aR9f9/qP42hpZSIB1Ozwc+OlM0aeo4s+ZpGKoB2aszVUzx9rs0kIJhd1oLi/CcufRD1w3ISZxnd9yvFQqgyPsWd0CGQeeOYVW4iYrrBIaUr/CqyeRh8AnLvtQk/6+bxz4YpB6DoyKcfKqm8cMh2AjFA7BycSa+ckk7gce9BHpraolW86ffgXB8cIRRdUD/CizmFwz3wkFSVgUSE1+a5g0nz8stGhRLbQe4ZC0oCMroyS064uVaxzvjNekfvRABroV6ss3cXoGBnOL+yfRc0zmwXhf9mXopXs1FC/fPv/lBo6ITpd7zsY/b/W/AO+515sYIyF90yh/iN4XRUoL2EK9n9Cyf6I6WlthlaYz7nA/yu577pht/1dNVn/V7xAhfMNW6Gc0qrtItZ5205eF0Z2QzqMxjYp9jx2DFwibxZTQEGP1bHzPRAlhGuryLi8NGobBOaVGgxO3nMr3H4BSWgW8SUdYrJMWAXNeVcIeaKE443XmQ
-DKIM-Signature: a=rsa-sha256; bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
+X-VR-SPAMCAUSE: dmFkZTFHPTqL8X8nt41ZiuTsI5+QAhSTp/epa44e5h7qm9BYdno3+bdvotM25KiXMA4AYOL5dqDk2RO/bVUUJ8CDslg+iL3AalDmWLF4VAqk0sOGhFXf89Sd408NhJJ8lkADP4PAf95/ydhQJJd0YqEl0yFJ0pamp8ccq7jF6SQIoabguH9tVtgzosC8vOCMOAEM25WrLxy0t+AtSe6qOw/rEu3Qdv4fi+U2CmSwR+XLuzY+lus3tfiJlpNqN0Q8tWh1he0mhN+9Lb/Epi7Vns5UOFnD+JqohNuBpho2Qp9IVH1I3mWqSOOFpCCZJbzKgi4pex6YWzoeMBR9PNrd5MttETbsDUyayCd2qd5fsemzmBuFWfmj7qsZtj00P4S2hZKqVGhMgABeanrIVU1bqYBXSbQT7fBFi3KbSLfPBKkPlSZUlIkYauTRIzBXE5k9IJE1sq2K7KQfrRMh2s74jrXigQulPBBTWGbjuIhMLx+ITJ2QMqjeZmyeKr2Y6ESi0T5kbk9KRHjk4I2PT9RLUWbLhoNno9acp+sTTR3GoCLtFlyPeIH/NsGXrnRX7E/K9NFDf5H0KIhmmJxi9/Pn1kwdqwFFV6/vnrXvXiDSpq4tdqH/t6BlBPL4SflONyWwcErTpbkqpqI/sn8dqVp+bRZVGE7QcmfTcFfl+c53DMIeg+qOtA
+DKIM-Signature: a=rsa-sha256; bh=SLjbvwZTlqO7r3DQmhTwDNNqtJ4OicmZ1G2QCTFV3kY=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1797251579; v=1;
- b=Nsec63cxJ2TsUnk7xP9r7PNCU7cpBQxpYs9AYx4XQt7WpHpc4Hn+zJYP9HfwX0WKHZWEJ5e2
- 9O2MG+WT0iCLo6AVcEEj+ArsZH7IMrvwlkIYbQXuVORx6Ubc2VRyC6DXORUouOlqqf8e4lCCT8K
- WrAUVkPe2VPBINSQ59rbOv+B+1VoC4WokUWyWB2J2ZZ0STtlyhI4+gc2iTpH4f2SbOwkBMq3/wN
- B+uC0bPrzrQashusIRuaSCCG3Ax0+pM6eVjjRF67Bb4Mtq30Llm1VpBgDCFWh5V/bNEZ17UsShw
- Y7Ea7y7FKXmWRhWEmRvM9QPUMWfnEpgNe+fG9X2JMBHrg==
+ t=1797251794; v=1;
+ b=k1+CuGsu4zX/EKu4mr4nmENe267k/pA87w6htDs8Py9ou1x0YVvsvPc22+Ak4QVjAIDMfrUs
+ xhVpcJ4Hjj2K+a9XZd2MGM8pCjtfQMsy8NUb+CET8hEdGGTrg75XA5CTmGp0nPk3Jef0gm7b7bG
+ caiNreTw9dxWWVUAlYPh+kz11HK44XJVDslI5qVG99ASfjHk3LmqNV2wQMxAJYZCPbHiDJ6i7zy
+ D6W7JCFnKQ+J3nO8oiYgtuhXZbe71LbaFo/WbmVIa0Z3X7906JC3PcPlWfwGAkAVf6f4iCFJTjH
+ 6kVLMYxAlGR6mPpA1E4AdgrOSMKEgFr8rBMXXLuB5PquA==
 
-On Sun, Dec 13, 2026 at 18:48:06 +0000 Jonathan Cameron wrote:
-> > Proximity and human presence sensors can report out-of-range NullState
-> > sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
-> > is uninitialized, and may declare either signed or unsigned logical
-> > ranges.
+On Sun, 13 Dec 2026 19:00:01 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
+
+> > On some HID Human Presence Detection (HPD) sensors (such as the
+> > Shinetech ASUS HPD sensor), the low presence distance threshold
+> > feature defaults to 0 on cold boot and after system resume, preventing
+> > presence state transitions from firing.
+> >
+> > Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
+> > resume; if unset or out of range, initialize it to a sensible default
+> > (1200 mm, clamped to the device's reported min/max feature bounds and
+> > converted to the attribute's HID linear unit exponent).
 >
-> Makes me curious as to what they return if the sensor has full range of
-> the storage. E.g 8 bit or 16 bit?  Do they just not return the maximum
-> value except under this condition?
+> What is the impact of it not being set?  Can userspace turn it on later
+> for example?  I'm not entirely clear why a kernel fix is the right choice.
 
-Per the HID specification, fields with the NullState flag intentionally
-narrow their declared logical range (e.g. 0..1 on an 8-bit field so 0xFF
-is out of range, or 0..65534 on a 16-bit field so 0xFFFF is out of range)
-specifically to leave room for out-of-range null sentinels. If a sensor
-declares the full storage range (0..255 or 0..65535), every possible value
-is within [logical_minimum..logical_maximum], so prox_value_in_range()
-always returns true and leaves the reading untouched.
+Without this threshold set, the firmware leaves it at 0 on cold boot and
+after s2idle resume, which causes presence detection transitions to never
+fire at all (presence stays stuck at 0 regardless of distance).
 
-> > Validate raw readings against [logical_minimum..logical_maximum] in both
-> > prox_read_raw() and prox_capture_sample(), reporting 0 to IIO read_raw
-> > and buffered samples when an out-of-range NullState sentinel is
-> > encountered. Respect attribute signedness and alignment using
-> > get_unaligned_le*(), set the IIO scan_type format accordingly, and add
-> > HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses.
+Currently hid-sensor-prox does not expose
+HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW via IIO sysfs/events, so userspace
+(such as iio-sensor-proxy) has no way to configure it. Initializing a
+sensible non-zero default in the driver makes HPD functional out of the
+box, while still preserving any valid non-zero value already configured by
+firmware or userspace. If exposing it as a configurable IIO attribute is
+also desirable, that could be added on top as a follow-up.
+
+> > +static int __maybe_unused hid_prox_suspend(struct device *dev)
+> > +{
+> > +	if (!hid_sensor_pm_ops.suspend)
+> > +		return 0;
+> > +
+> > +	return hid_sensor_pm_ops.suspend(dev);
+> > +}
 >
-> What does 0 mean if it isn't an out of range thing?  I assume
-> zero distance, so touching the sensor?  Superficially seems like
-> lack of reading maybe wants to represented as a max value (within
-> the expected range) in the buffer.
+> Should this be using the pm_runtime_force_suspend() helper to avoid bothering
+> to suspend the already suspended?
 >
-> IIO generally doesn't carry status meta data because it would require
-> significantly more storage. As such we don't have a great answer for
-> corners like this.
+> > +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
+> > +{
+> > +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+> > +	struct prox_state *prox_state = iio_priv(indio_dev);
+> > +	int ret;
+> > +
+> > +	if (!hid_sensor_pm_ops.runtime_resume)
+> > +		return 0;
+> > +
+> > +	ret = hid_sensor_pm_ops.runtime_resume(dev);
 >
-> We could define a convention for read_raw though of returning
-> -ERANGE to indicate out of range values. That would need documentation
-> and might trip up existing user space.
+> Similar to above. There are helpers for this corner.
 
-Good point. For HID_USAGE_SENSOR_HUMAN_PRESENCE (boolean 0/1) and
-HID_USAGE_SENSOR_HUMAN_ATTENTION, reporting 0 for no target makes sense.
-For HID_USAGE_SENSOR_HUMAN_PROXIMITY (distance), 0 is indeed misleading
-since it implies a target touching the sensor.
-
-Would clamping out-of-range NullState readings to attr->logical_maximum
-for HID_USAGE_SENSOR_HUMAN_PROXIMITY (and 0 for HUMAN_PRESENCE /
-HUMAN_ATTENTION) in both prox_capture_sample() and prox_read_raw() be
-acceptable? That avoids breaking existing userspace with -ERANGE while
-keeping the distance reading semantically consistent ("out of range /
-max distance").
+Makes sense, I'll check how hid_sensor_pm_ops in hid-sensor-trigger.c
+interacts with runtime PM and switch to the standard PM helpers
+(pm_runtime_force_suspend()/pm_runtime_force_resume() or equivalent) in v3
+once we also have feedback from the HID sensor maintainers.
 
 Thanks,
 Adrian
