@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797230645;
-	b=oUphXxnBl1jAN8Irt+cbh8V9Dq0VZuj3hRI79fh2cUbspPc8zXYzpOC/w976s7R/euzG
-	 VC7svELl/2v2URnFf3qTJTUX97NANvQPiGQh+hxa8I0lQ5dv57+yq4BFt2KErgS6no5ic
-	 e6a7fi58b/K2u3etH0auZP+up5KBkHC7hKnB2X6IIbGxvjiXCB9jeMTBDOlpvTeyI1/zs
-	 t3yPhIIpXvMplAxh0KvdfoZsKLNCP0Ms3UzxzMAyF/FRllvkFQYKXfEPcj8OCU59PsVL9
-	 TS4DAu3wIGr/AZYyVtahkeAWEEd2TD0DA/d07dksakn5lrZrEVynkqBZNXiyPWZXuhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230645;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XpD7i3sR7YEQIubCja2MgB0oZR55Sl8Uy50eXhL9l9M=;
-	b=CBwvfZn9WeNu4Jlxyc9wfEJc57Vb9JiS7ZG+bVhj8IWSKGDV/3i0xPWVXhmUQS17RDjJ
-	 bYofoiAK4iiU6vCbJtDXZFWBpiQFn+huVW4HHuwAbT6HK6hs0DeWI259YdoNAPaUxWYg5
-	 nCRyckthw7eOE6hcm1+00l+TBQqVY9FWnK8MBGTTz2r8FoOMh/fgwC4XZXrNBSDhM5V/c
-	 /2RCZjsepdNUMV9MGILqbz9VFu3UCfXO9dH6FssWVDHiCPXOuE+kWUKD7BteJb6NVzXxR
-	 jMfNHjKCDhxtiBOkvuGEKTP8rH17esSH5Y+iy4B6XRepx0rUOXqD7LANTHNu6TeSdAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZeg2eoh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87683606A682
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 06:44:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZeg2eoh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797230645;
-	b=QZJcTdQYqE1f2fUiDM+oMbQj3Khi+CHYQBIE8QJlacJJP53uxjPF+PmOVTxFfXerTsmc
-	 WrYMRs6cneo149ZV+nKf0jbOK7GYFanR6aMOQNXM75Lhdyejm5wM4NvkKFXeLTX0+wOvK
-	 iDDA/strdNyXX8fKxmCQ+IEKZ/bFHAt4BQyBKzVHmFKmR1gfhMa2ujoBKX8U04GdvgIFi
-	 W7Zd4QJ6/3fB2BbqpM+xXdld0iFtcNkWxP3ii9wl43FECtSi2yejd3m49ij8+p6mKfxYM
-	 XaDWBIy13cXFBaPvwioyGzBu2LwV/5cKbQgXB6siKNMtFQlGZrGaIQeL1v8c6Uh+izw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797230645;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XpD7i3sR7YEQIubCja2MgB0oZR55Sl8Uy50eXhL9l9M=;
-	b=Pz/CIdXnzoi+q6Ol4lmalEcOk8leAGgblJA2F4RwRq+nHirP0GBPb1RIC5nkb1vK2p48
-	 C6K0pJWL5qLsiwce9lHMUK/3qpydImMoS15esnuak9WpkrBztQFFyDmMBw9nhdrmx9g5f
-	 n8qJbVf8K3ozhHuc1BcBuhDtIvXSNaKIWxe7J4Gani3apW2MuSPgJS1UT8o391JFUx3Xc
-	 EZBoSXtMGRdo5VashZ6VJWZsEzxszbh/Ve3gUIStrRhNYbBcKQvAKlfDidt5OLdSoezSP
-	 QQXFfEPLDXj3CjfDgXgKdZhtG8zXpUhCaH6bamBnDNfAVWAAh2rrhR6OoVcBZ+IBLLA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797231664;
+	b=VcOmQHG3r/lrOiI8Y6XF3w8V2FP0zGBOo5Y86Vat1ZdwNxr+0Rn6h0M/y/6qqvB7RUUs
+	 g9n/KkUI94vZsOj/N6msQPQrfRjqUHWTt2tOESSdcYFQG9mgqQDYH8AhPOvv8cZ+QzmTh
+	 Wf0/uf4uEtCEyFPmQ0MR8uFuuQkC39pTnTPY+1OwaeXsEBKV0RDgcZnNc3h50wdfAIsMM
+	 PeCvkiBizmZLYWh14d3nZgu9v38kJ62lHXlWrQuSWyjqiumQz3qC8ctugXT4wcowVNGbd
+	 SgXzK4ZwTpchPAIz7eIskcpuOf8GeQQ55xkIaPURz+14h6v4P7/2yQv9KNFPeWeBUJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GlGxXiF83bmaSCm7MJmrBKUaxLZwsFvlVtvRebEq7jg=;
+	b=rIsaOQU/usccBTcszNhqySPu4Kdp8GA3+VKYpsX0uGXo2Jspygf06xZ4ioxlB7y+8DXg
+	 QhmBVQxlPYjXjUAFzxi6h0YBu2vcJIPAbRPJH8b608eqCmk2AZSGqBwXlsSb24/vKzId7
+	 YtxC8zlvjLfYPO5ktk5bOCmRMxAJxd8FEjp98lTVPZJ+HNIDAQMoP9oNYAuiuWO7YYjEO
+	 XfKqkkOdCopEkb9An76W8uZcb4CGtfMNmNzniXU1sMn4WaEWW5UW6azwgCDtPoyN5YF8p
+	 uRgY5qBTRFEbE49a4u4ofk9BJusl28kxdmlqNMxSqrpO2cq3AvCYFuuc+SqddGAkF/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z491H25F;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1AF6A1F01563;
-	Mon, 14 Dec 2026 06:44:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230645;
-	bh=XpD7i3sR7YEQIubCja2MgB0oZR55Sl8Uy50eXhL9l9M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TZeg2eohVs9uTDOGu7NQsPxK94Da8MtSc1PbysrtafheM965Ls7AFoUp5lQpvd8Ta
-	 fUw4JWHR406FwdncUCvHkKSWaQql7X1qk1wy6Uq4wYFRgQfiwhrgRapqFNky4COc8A
-	 BJ6kYq0p91GWkxSkF83xDjYa3epgcyFhVygstflJAhC5pfIF6VjBwsyGXgk89NFJ+L
-	 3Ii3FfWjiqRw9XRd5JY42CuM3Tg1VvvN1k0E0T6cDtDxB5mNQRRH9JbTy/8Yr4B4Sr
-	 VGtn/hmZJfBkliDYPWMXYP0Eo24MoBDYqBoBkOgemg866pwVYifeh/N+2/nj9LAlRq
-	 DUoHyA58LIPCQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FE8D539F1;
-	Mon, 14 Dec 2026 06:44:02 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 14:44:02 +0800
-Subject: [PATCH 2/8] iio: temperature: mlx90614: fix the IIR code written
- on the MLX90615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB418606A327
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 07:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB418606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z491H25F
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so24813175e9.1
+        for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 23:01:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797231662; x=1797836462; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GlGxXiF83bmaSCm7MJmrBKUaxLZwsFvlVtvRebEq7jg=;
+        b=z491H25FXcsI1tdtFfc3gw9+HIPyBZc41rrT6PzgaT7xfSyWSfXKBRHnsPlhTFVA7m
+         RnznxuTlqQ11FUTXkmoCbqS2pPZL66F/wMGimUR+hHjqcAR0uqQEK6YfVp9qR9iUHGh+
+         QKQcc2FO85D9xI4FnW7DeF+DP4RK3mEvlIrpCutw4+sOqA+cr+Di6rqnJQqpk6+0AebY
+         cB3F9WTTY4sI9URkqGfxA9Y7PfW57Ja6PcVW5g45FR6AQzxBfIERiMfSW84gog3TDu/w
+         p5zm1ovAxZ/GuV9BWF+oNnCb9z1NSewg5jMnkKrkyN4xixMwfSFn7bUGZ58Qh2BPgmaD
+         e61A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797231662; x=1797836462;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GlGxXiF83bmaSCm7MJmrBKUaxLZwsFvlVtvRebEq7jg=;
+        b=MuouycQOaWQuzs3QVsgzDsgpglwWy+h3jUGCR03YoVe4dfU5r6DAdXlKynnzii8ZVX
+         Ps2AvmRVThGk//yQoBKrNJjxEH+OWOs/SkZ94jZUX7sOlD1mcP0Tr1OF9TOkNycb5moM
+         4oKnUj1Aor799Si5QM3exX5mWKBMAzAI6RGkZabZNK/MxmAlfHryQydflOYjFGNRXF7u
+         2YB5hbmop2QK8uM50rEYRI2zJZkC46afF5KbQbH0Q5jXn8Cd64c/GgtEhdsVB+wqKzRV
+         nsAkVkME67Zsv7dWcQmyDxVSVtGRg8SMzpoz1Q3VyXPXklYs+Ob8Z4AUTQoh4IleT+oU
+         bf+g==
+X-Forwarded-Encrypted: i=1; AL+hErH99yOxq8EAbaAtj3hOTkDlyXjovIwOiP++QnixUxHJTxe/nzNfP5o6HjqpnYJZw9NQM9Xxqz2Jpbs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kPMgGXrHF6nwVBgUISZctbnan62TfPXzLHGit3lUNqg83dqe4
+	WGrk1QFlTe61comjLyGxsNpRKnv5W8qJrr4y8LvRIm7OxFjhLv9fc1ro
+X-Gm-Gg: AZFdTZc0cvhVub3d+E/0IVtRlQskQ0Xg6yP3iGkGUxVEqOehExBe7Tzu6v5ntqMe91U
+	UQdvs7SEQZdirpk4KA+AiDnbVw1nlMYfe97xuiC4l8dJx1mqgso5QYpBjh7djdwwtmhDtUa3q3x
+	Q4ejc1izx9f9XwmngtRw1QQZvFe6TkW0UDgajp7uJXTxuWtQL6FT3lfbXUoDHvbSUMs2REwWYdS
+	nq+E4sZ0BqylVVQc0jfT4ySs8nGpg7BdSKVMr3zohdsBNgWyhI8xclXAwpXEg+X37D+ty5GzqNu
+	SBWMjYes/abGaPPbIL/4vLiqf+FKBl8tFXI6KH5bQ1iEcqSXLccjcUcvFOuL+d8iPCQAbUQNNta
+	Iw6kjiCtJJxu+kifHMfpgpm21C9F4ihBSv9+xh/PPaw3oQAHVBBujXE6g7fxznytRib2viZVBUg
+	RYZpTDjvXAUEbnSPtnCqhEv4qSuUaRa89BnEvptJuKe3irX6sVKZOmHRvTEbBNhRBeopD1gZEBC
+	vsvCinBBtCg6ngWGib6JahuDKkl/uFyI8c8fjAg655UJnIkwyRpIStFqzj6e9qTa87SO7zoO5bE
+	oSs31pSRv6Ag82/uWWdKZHT9QzopYGER+Zk6phrB9QTYHdt5rBGSIIeRyc8pSEKRpg==
+X-Received: by 2002:a05:600c:3f0c:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bc36784daamr99464705e9.0.1797231662177;
+        Sun, 13 Dec 2026 23:01:02 -0800 (PST)
+Received: from localhost.localdomain ([130.61.107.245])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a3f92aasm245685605e9.2.2026.12.13.23.01.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:01:01 -0800 (PST)
+From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	crofts@kernel.org
+Subject: Re: [PATCH v4 2/2] iio: proximity: add Imagis ISG5320A SAR sensor driver
+Date: Mon, 14 Dec 2026 10:00:59 +0300
+Message-ID: <20261214070059.1261562-1-tadilhusrev@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213233226.61bf353d@jic23-hlaptop>
+References: <20261213233226.61bf353d@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,78 +108,48 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-iio-register-value-checks-v1-2-2b1df35ea10b@gmail.com>
-References: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
-In-Reply-To: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Denis Rastyogin <gerben@altlinux.org>, 
- Nishant Malpani <nish.malpani25@gmail.com>, 
- David Lechner <dlechner@baylibre.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Crt Mori <cmo@melexis.com>, Antoniu Miclaus <antoniu.miclaus@analog.com>, 
- Jagath Jog J <jagathjog1996@gmail.com>, Maoyi Xie <maoyixie.tju@gmail.com>, 
- Marcelo Schmitt <marcelo.schmitt@analog.com>, 
- Marek Vasut <marek.vasut@mailbox.org>, 
- Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, linux@analog.com, 
- linux-iio@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230640; l=1598;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=T9gPfP7onTfIY+RiwzttYu26xyMGl5LSVsC4tbGUdw0=;
- b=AUEPMdiZ+06huDyJfgYek7l0Rf4pzwq3HaQouu9GyEtaLXUfRFazhB9Mac+/99d8SgLlkDBpM
- 2ZIRQMjAZy+D8u2zO9Os/YlKy9on/D/+nR2tnzL4H5NHEV3EHHn+cOE
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+On Sun, 13 Dec 2026 23:32:26 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-On the MLX90615, iir_values[0] holds the rate of IIR code 1, since code
-0 is forbidden. mlx90614_read_raw() reads code c from iir_values[c - 1].
-mlx90614_iir_search() starts its search at index 1 and writes the index
-itself as the code.
+> The comment about still open rather suggests that we aren't
+> really ready to move on to v5. We are at point in the cycle where
+> nothing new is going upstream anyway until 7.6 and merge window for
+> that is about 3 months away. So plenty of time to discuss any feedback
+> before moving on.
 
-Writing 0.5 Hz stores code 1, which is 5 Hz. Writing 5 Hz fails with
--EINVAL, although read_avail lists it. Writing 0 matches the unused
-last element and stores code 7.
+Fair, and understood. I jumped the gun. I'll hold the next respin until
+the open points are actually resolved rather than carrying them forward
+as TODOs in the cover letter.
 
-Compare the value with iir_values[i - iir_valid_offset], as the read
-path does. A write of 0 then fails with -EINVAL, as on the MLX90614.
-The MLX90614 has an offset of 0 and does not change.
+> I think that was a reference to stuff that sashiko tends to focus
+> on where it points out a sequence leaves us out of sync or similar.
 
-Fixes: 7699e975e54a ("iio: mlx90614: Add MLX90615 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-Noticed during an LLM-assisted review of mlx90614_iir_search().
-Reproduced in a userspace harness. Not tested on hardware.
+Understood. I'll let those error paths just propagate the regmap error
+and rely on the reset + initialize + mode_normal bring-up to resync,
+rather than adding compensating code to paper over a transient bus
+failure.
 
-I used an LLM to help write the harness and this patch.
----
- drivers/iio/temperature/mlx90614.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> What's the purpose of having the marking? These flows are not complex
+> so it seems unlikely we are going to get obscure bugs slipping in. For
+> me that means the lockdep markings bring limited extra value.
 
-diff --git a/drivers/iio/temperature/mlx90614.c b/drivers/iio/temperature/mlx90614.c
-index 4f79da1f905e..df7dacc59fde 100644
---- a/drivers/iio/temperature/mlx90614.c
-+++ b/drivers/iio/temperature/mlx90614.c
-@@ -154,7 +154,7 @@ static inline s32 mlx90614_iir_search(const struct i2c_client *client,
- 	for (i = chip_info->iir_valid_offset;
- 	     i < ARRAY_SIZE(chip_info->iir_values);
- 	     i++) {
--		if (value == chip_info->iir_values[i])
-+		if (value == chip_info->iir_values[i - chip_info->iir_valid_offset])
- 			break;
- 	}
- 
+Agreed. I'll drop the lockdep_assert_held() checks in
+isg5320a_read_sample() and isg5320a_read_irq_status(); the locking in
+those two callers is local and obvious.
 
--- 
-2.34.1
+> Given you plan to make that change I'd have much preferred you did
+> so before sending a new version out.
 
+Noted, and sorry for the churn. For v6, events_on()/events_off() will
+take a single manual pm_runtime_resume_and_get() /
+pm_runtime_put_autosuspend() reference (dropping the
+PM_RUNTIME_ACQUIRE_AUTOSUSPEND() + pm_runtime_get_noresume() pair), with
+manual unlock on the error paths. That also lets me enable/disable the
+host IRQ together with the events (IRQF_NO_AUTOEN), which cleans up a
+couple of the Sashiko points at the same time.
 
+Thanks,
+Adil
