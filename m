@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239276;
-	b=sPsl8rAYs/oNo70sBU0UTA6Rm6cbgJp8h3MucpsZYr551EpzVCpVOQkJ/t3aERgbqOid
-	 RzrPBMPD3+A/CjXyDxQNgWQot0gVlttjdz3i/zJE3/BRTvk4yky63BEPOeVXyb0xg8P3N
-	 MVIvp+Z09sI6QKFaHvtp11yGA7CjP4RX+bl1by5S2/jJHjKR9LEFnNy2qYLfo2Qm0+iPp
-	 QjhQNH/2m6x0atjcGxyvk+HPE0ka/SYe9Ke61n5Ngkk/jAXQ2UBoWdCpKnA2kCShuPEuc
-	 jdX8AR8qsetdzAU9opp1agWjmNBbOaJ/Oz8z0LordXh2tOmtEAGwCHphQ49mNrtgEfg==
+	t=1797239277;
+	b=hUJmmKdFwGf1Q2ChHGp4BvYFwZVcxV26QJceaPiiLSkjZAqM4q090kc63vEppTPeSNZL
+	 I/O0lY0SA2sYfi/c2YlehRjfm10xQBft8HQ2SJ1AvD1+FB5oyRdHcqPmHOi4WL+MIYMTK
+	 BWL/57APnJQOORhtJGf307qX13qpcp8dcLtDRalWOUTarMgVBpIcgq/7/sv1DGlgngPzS
+	 qNRRla0acYcHP2yEbgHcQA7Pm8tGwNt3V8kCie3EN+t1gtyzjBuspb0nzY4OwUq+XxvCW
+	 ODYzcoX1jqStWD3Pgf+DJokvN0uUJf50UdWxtS0Xy750jRi9ZovoiLOAjqm6bQUs5uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YRIzM1jHmDF91dlo2XwqZMO27/eLDXPE9WJYstozruQ=;
-	b=3Z4ApnhPE8nNBwlyNkBHVTGsB5/FuXJD+vVU+vJQd1vD7C1/1Gw6USMimUsX/bg4pKXE
-	 +MFdHwMrihk42kT+0UfeGrPcV2UKB71dfiIbBm7h6cVKes+g3lAbjTzyDGsAw1vkKgExr
-	 95t5B+0ZTomTlqfG8qRJ3rVnX9LSojHY/yvsYJqYrO6TMaEc8HfogADt2AWSRmeWUPI+0
-	 FR+np+RyyCumwEADjcXbFQPHo/4Etlrghiqp7UnNcSoUQPw8YupVPusdWLPVFm2yPA9ir
-	 oj14qdiRUW2vDzo4/ginw/kUQtiT0goPKFQH2nQXnGY/wQFrLgPdNAq2EDjIcPxLo9w==
+	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
+	b=tbSy+mxyBhpH3phY9p4DpmFZERx0i3W77ENyht1fCJI3UXYCs65HMv9R4gl++GTaqyDl
+	 LPNVEZN3W5rWy2ckgGp8D7GxTC90rB86ZtjTgMsIUx5h2ryre62q/0ZGPb4Ii5DTQEBcx
+	 xtIjnfyuuqdDlEtIf4t8+eO1S9q5cB0aUxL8jdo63cnzAH45Me2kk8Saa2ycqGidudO37
+	 IbkXodkjt8/BPRbKulBk0LpEN55dAVFdupx3rHt1bPpwIluUVKyh3mEE+wSKXTy5AqH2S
+	 R+mRqnFitbz4Hu2YaJmIlXBwXT4+7ckzB+s9m8j5WqoZmGF2Ehub+ed8gmxQK9/CntQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mdlty7HB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE72606A6AC;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E946E606BF6B;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mdlty7HB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BF6C1F01806;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C54E1F01D62;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=YRIzM1jHmDF91dlo2XwqZMO27/eLDXPE9WJYstozruQ=;
+	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mdlty7HBRz8RgLUkhUWaY4jTLjLcnOglfQj5V9iQBS7WUjwkbDKtwirxe5Hg1KA0p
-	 OZKcUufarG370LNIqQtEqP0181rn/fYwrpRzHur1wtX1PZiZSPlq0OJRuuN/osGvLX
-	 ygvkv4YdN44vlVr7m44UKgamxnZ0QqHL9SNeRI8aBPStf7FxRckTVnpclySh6zcAl3
-	 Mkg13RyKFFCt1hs3UmlpQ8Yfvdb2lAt+gNzdEWA+DiUPa8563z9INecAX+NiI8uXg/
-	 BO9Qnb3/5lFtsONhIe8JJdBK65HUDK+OKz+zxnMsDBXkB1SuBIwZx6qjeNDreet6BB
-	 OBBOAqtwg7q9w==
-Date: Mon, 14 Dec 2026 10:07:53 +0100
+	b=hZknfCl0We4ohQ7oz8A0HeW209orumge94LOoitf08475m7gGRuOx5lqspo5fTRPW
+	 Thp7/vL0nhbrCcaEW9WNLwYmrtrWG0hKUfT0W5jNg8oOraU48gkNJJs771PqjtTnBr
+	 JLwyKIcjJTjMGABAM2SR3HiaPReB41q1cw7SVjggp6QYHtcyS/zu/485MF/AHpN2bf
+	 s/Pi8beHFbONfzvSdMMuDzGuKlbkXELBJ6ggxWQer/KLBubHBGDa9Xvj4e3OBAwb0r
+	 VfP4UoivVrMY24KvLeDyPqhDTOrYOOYfEVOfsKPGlExCW3e3+8DwYRxoEK22xn1+xu
+	 oj/FgC0qLVKMw==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>
-Subject: Re: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
- enable
-Message-ID: <20261214-loyal-augmented-wren-af3fda@quoll>
-References: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: adc: berlin2-adc: init waitqueue before requesting
+ IRQs
+Message-ID: <20261214-elite-fluffy-leopard-f0ac33@quoll>
+References: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,24 +61,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+In-Reply-To: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:34 +0800, Yuanfu Xie wrote:
-> The IRQ is requested before the clock is enabled and before the
-> completion is initialized, so the handler can read the ISR register
-> with the clock off and complete an uninitialized completion.  Move the
-> IRQ request after devm_clk_get_enabled() and init_completion() next to
-> spin_lock_init().
+On Sat, 12 Dec 2026 11:48:10 +0800, Yuanfu Xie wrote:
+> berlin2_adc_probe() requests the ADC and temperature-sensor handlers at
+> drivers/iio/adc/berlin2-adc.c:319 and :324 but initializes priv->wq only
+> at :329.  __setup_irq() publishes the new action with *old_ptr = new at
+> kernel/irq/manage.c:1796 and releases desc->lock and request_mutex before
+> it returns (kernel/irq/manage.c:1814 and :1816), so the ADC handler can run
+> as soon as the request at :319 returns, with probe still anywhere between
+> :319 and :329, including the remaining steps up to the second request at
+> :324.
 > 
-> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
+> priv comes from the zeroed allocation in iio_device_alloc()
+> (drivers/iio/industrialio-core.c:1755), so during that window
+> wq.head.next is NULL and wq.lock has no lockdep class.  If the handler
+> sees DATA_RDY set, berlin2_adc_irq() calls wake_up_interruptible() at
+> :254, __wake_up_common() (kernel/sched/wait.c:97) walks wq.head at :105
+> and dereferences the NULL list entry.  With lockdep enabled the zeroed
+> spinlock is reported first as "trying to register non-static key"
+> (kernel/locking/lockdep.c:1024); the dereference itself is reported as
+> a null-ptr-deref in __wake_up_common().
+> 
+> The report from a KASAN and lockdep kernel with an unmodified module:
+> 
+>  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
+>  Read of size 8 at addr 0000000000000000 by task repro/90
+>  Call Trace:
+>   __wake_up_common+0x5f/0x140
+>   __wake_up+0x36/0x60
+>   berlin2_adc_irq+0x14d/0x160 [berlin2_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  RIP: 0010:__wake_up_common+0x5f/0x140
+>  CR2: 0000000000000000
+> 
+> Move init_waitqueue_head() to just after iio_priv(), before the
+> interrupts are requested.  It only writes priv->wq, needs nothing that is
+> set up later in probe, and allocates no resource, so no error path
+> changes.
+> 
+> Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
-> ---
->  drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
+>  drivers/iio/adc/berlin2-adc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> Tested on a 7.4-rc6 kernel with KASAN and lockdep in QEMU, with the
+> berlin2-adc module built from unmodified source and the probe held for
+> 1000 ms right after the first devm_request_irq() (the ADC handler at
+> :319) returned, while an ADC interrupt was raised on the other CPU: the
+> "trying to register non-static key" report and the null-ptr-deref in
+> __wake_up_common() appeared in 3/3 runs.  With this change applied the
+> same test gave no report in 1/1 run and probe completed.  The system used
+> lacks a Berlin2 SoC, so the syscon regmap, the two interrupts and the
+> interrupt source come from a test module; only the environment is
+> replaced.  checkpatch --strict reports no style problems (the sign-off
+> is added before sending), and the change applies to master
+> b3b75d4f18c4.
+> 
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
