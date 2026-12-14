@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=XPErHn24TLc/toVoLesYNZniqXtnQBEeLzc1cDAsZm/EFseAvq81NkCoMnEcbDaR5DgS
-	 Lcvy/lhKVCr98cADlyiI7hl3oFMviE5KZpsm2t5rAWwrKGnmyK2lh8iqp1lfnLtWnEPdj
-	 PiwLeaY+Si+O4tRnBgxiked8mrkr6/zQuDmqC3Q39k94xduJnFHLjfEG6Tun8ss1/FHZZ
-	 Qb+JLV3gM05LIh8/NFumTHMts/paZY4+i/Xuu0XylGFm8egECFlBiSRgSP/mE1fR7dzrN
-	 Cj54MMoUY8Vu8+z5reK97Yl1xF4gEFFHOyfGvuDOZ+40oZhcXwDKjFz5kxwX2EPRAFA==
+	b=MpWBFYw+XIH3UIg8JG7PHQgbkcV4zAX+9e0kBBAROUiO50v0NjVVzJEjxqSnOmVUUzH7
+	 Ft2RIJYu4Ap835MBPlOHM+JpbwpyuqXSZSnEYjXXuJdp8NywMDvfzIjeXT5j49oiWJuPl
+	 FeLppsAeZCTxjnwpvrtYQX9SO4cnp6AVIxZLA7ZbMw+3RI+KWv3p8AOQjLLbdSDYjXLf8
+	 QKiN0/5GtoyDgKn4+nl6UtnhhXIm7RIle2tjk6DRHMXMnhV8/eAU29GXNntufMWRmlqeq
+	 hoQ5DDSkKYTLC/cy23QPH7xiIs83tUd+n1msY4TBqZqV3QuLfuOzoVoX1X8Gmz6dIJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EoQ/Uhj57WN7fLiDiDzWTcjqVVd7CS5O+DWLRQLatGY=;
-	b=e2gLB8Y6Ybo7NOZj8XsGUjypESEkr7LK+7WZ5vTjTlsBZMWsK883MaiPCQYtsVSbaSMp
-	 hLBM3imHpyhdsSOSHnPDYLb0JhOrvt9dFw3qON5yZUzDFwFXOlj4YpLrqd5siXazEfMyU
-	 MwF60NXuFfnxVfswi0y3RLp391vBAgMpkHKJjgV72Wy05CN8Qxw8MuRvjdkPIZ8aAUYwS
-	 XPw+pKkrVHdxJkf46Qhi3IjjZLB0SJ7vRPM0behctN87UDwLVcBOGPtXCfVs5XrWtTnla
-	 XqW98Vt6uHcrzrJOk+avNjbU4c20spu1XjSunVhkmdmXS96yvBIMMGqcDU5QlIn8q2w==
+	bh=aov1G5ljs40UPiMtxmQwywm8SucpM19HMAGhfOddT0k=;
+	b=sAaqvd8YV0Hz/9gl/XWhJSJlpkI6J0C3cUfJV3yFtuvZ4fs6ESx9e8GYlTl/mE3m2Np3
+	 fJ/GyysKivAMEUbeZw7WnJT/e4CjdjyfaOKbgnnm2W4wz0tr1A8JVKAkVlN3XoqXJeIHD
+	 9LW5HgAzdRQAuQcpgch6gkbcNfNBadKcXNfg6QV5qfwmYy4ibnjAVmD1+e7AOo13iN2Ns
+	 F+eir3pVONnnms3PsbAyAGaeGcepoE3AATKKBmBpyyDH4eXBBG9CVIfK0N/YgVxKQBK5+
+	 7TWo7hDJl8FoXmxwnjp3plK1oiI4WX6L4tPX9XgKz8NFYRL2LG+58v8pYmnbd0TbDmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRqq4voT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZT0xISg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9165606BF6A;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3442A606A6B7;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRqq4voT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2722B1F01823;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZT0xISg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69ED41F01566;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=EoQ/Uhj57WN7fLiDiDzWTcjqVVd7CS5O+DWLRQLatGY=;
+	s=k20260515; t=1797239277;
+	bh=aov1G5ljs40UPiMtxmQwywm8SucpM19HMAGhfOddT0k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nRqq4voTDv6mTtqMJv40UTrTj2aMpi5b674Lqd82FxnRnO1sFD1Dd82pno61p7Ixj
-	 NoXwmYO3/O/8IR8dnPMeft+T9dvHQdCC8VpdydbBYgD7O04c53xARlNkhxxxBH0ujf
-	 NEibE7fasQspNAgfTXtq4Jlhc0G6FJik/1v4gdabdVwEJAa1Ww1SydBeJmVb/dTJ3T
-	 FYPoRE27rMTQNdfpZE74xjWyOgVtjwSgjQ4JtQrIDk50iduJkqbQOzMdEYojxIftjz
-	 klYq5lXsfw0OagVCVG3qJwukdYIiKOyrWuQDob2I643mU57p0gaVsaEMrmnUlLTZCp
-	 h4SksepETCn9g==
+	b=YZT0xISgTiIvobIqFwlgAarD/UrmWTUUdm0ewFMFc4wpHlzi86SEbUIjpKcqr3LDD
+	 oAbPlK8YrBX16rOW/QWpHC/lOzPQWJmOsFs+YALZYUChSNRaw9tTng0bUkphBLIfR3
+	 udALOk6vk4LW7rXB4VT5ubDKusTD+yF4d4njCGth6t0EIiwz8yiRZMxk2rF7q31Hz5
+	 TswiZlItnPYl05D09fx2anO5wO5x7ix8rnlG+eCzU5fR1DJ+IAa+gb7cB9y86Ox1mf
+	 DNG/yu6IXYXdYo4I/ox1E+n8xNSKAi1wahvHyq817fPsrB1uyjA+59zTQHOGOS0v2S
+	 CwfS+9z/BOxWQ==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, linux-iio@vger.kernel.org, 
-	Andy Shevchenko <andy@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	linux-kernel@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Daniel Lezcano <daniel.lezcano@linaro.org>
-Subject: Re: [PATCH] iio: adc: nxp-sar-adc: init completion before
+Cc: imx@lists.linux.dev, nuno.sa@analog.com, haibo.chen@nxp.com, 
+	stable@vger.kernel.org, dlechner@baylibre.com, linux-kernel@vger.kernel.org, 
+	linux-iio@vger.kernel.org, andy@kernel.org, jic23@kernel.org
+Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
  request_irq()
-Message-ID: <20261214-lumpy-pretty-millipede-867ecc@quoll>
-References: <20261212034917.2884217-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-venerable-jacamar-of-thunder-c1ca3d@quoll>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,75 +61,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034917.2884217-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:49:16 +0800, Yuanfu Xie wrote:
-> nxp_sar_adc_probe() requests the interrupt before it initializes the
-> completion that the hardirq handler signals: devm_request_irq() is at
-> drivers/iio/adc/nxp-sar-adc.c:931 and
-> init_completion(&info->completion) at :943.  The request does not pass
-> IRQF_NO_AUTOEN, so __setup_irq() calls irq_startup()
-> (kernel/irq/manage.c:1773) before devm_request_irq() returns, and the
-> line stays enabled from then on.  Until :943 the handler can run with
-> the completion still zeroed; the window includes devm_clk_get_enabled()
-> at :936 and platform_set_drvdata() at :941.
-> info comes from devm_iio_device_alloc(), which allocates from kzalloc(),
-> so the completion is all zero while the handler runs.
+On Sat, 12 Dec 2026 21:53:55 +0800, Yuanfu Xie wrote:
+> vf610_adc_probe() calls devm_request_irq() at
+> drivers/iio/adc/vf610_adc.c:849 and only calls
+> init_completion(&info->completion) at :880.  The interrupt is requested
+> without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+> the action and starts the line inside the call; vf610_adc_isr() can
+> therefore run as soon as devm_request_irq() returns, before the completion
+> exists.  The window is longer than a handful of instructions: it spans
+> devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+> regulator_enable() at :863, devm_add_action_or_reset() at :867,
+> regulator_get_voltage() at :871 and the device-property reads at :873 and
+> :876.  The clock and regulator calls take mutexes and can sleep; the devm
+> calls allocate with GFP_KERNEL.
 > 
-> The handler reads NXP_SAR_ADC_ISR and, when the ECH bit is set and no
-> buffer is enabled, calls nxp_sar_adc_isr_read_raw().  That reads CEOCFR0
-> and CDR, and if both report a finished conversion it calls
-> complete(&info->completion) (:374) on the zeroed object.  On a kernel
-> with lockdep and KASAN (lockdep first reports "trying to register
-> non-static key" from the same complete()):
+> info lives in the private area of devm_iio_device_alloc(), which is
+> kzalloc()ed, so until init_completion() runs info->completion is all
+> zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+> is false (currentmode is still zero at this point), the else branch calls
+> complete() on that zeroed completion.  complete() takes x->wait.lock and
+> calls swake_up_locked(); with task_list.next zero, list_empty() reports
+> the list as non-empty and list_first_entry() yields NULL -
+> offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+> try_to_wake_up() then reads.
 > 
->    INFO: trying to register non-static key.
->     complete+0x22/0xe0
->     nxp_sar_adc_isr+0x1ab/0x270 [nxp_sar_adc]
->     __handle_irq_event_percpu+0x115/0x430
->     handle_simple_irq+0xdf/0x100
->    BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->    Read of size 8 at addr fffffffffffffff8 by task repro/82
+> With lockdep the zeroed spinlock is reported first as "trying to register
+> non-static key", followed by:
 > 
-> complete_with_flags() (kernel/sched/completion.c:21-30) takes the zeroed
-> lock and calls swake_up_locked() (kernel/sched/swait.c:22-31).  On a
-> kernel without lockdep or KASAN the lock is acquired, list_empty()
-> (include/linux/list.h:417-420) treats the NULL next pointer as
-> non-empty, list_first_entry() produces fffffffffffffff8, and
-> try_to_wake_up(curr->task) reads that address.  The resulting page fault
-> in hardirq context is an oops.  The EOC/VALID state that makes
-> nxp_sar_adc_read_data() succeed is non-reset state that can be left by
-> the bootloader or a previous user of the ADC; the probe has not
-> initialized or calibrated the block yet.
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+>   Call Trace:
+>   <IRQ>
+>   kasan_report+0x96/0xd0
+>   complete+0x5f/0xe0
+>   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   ...
+>   </IRQ>
+>   Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> Initialize the completion before the interrupt is requested, so the
-> handler always finds it initialized.  init_completion() only writes
-> memory and cannot fail, so no error path changes.
+> Without debug options the same read faults: 0xfffffffffffffff8 is a
+> canonical address with no mapping, and on x86 the Oops in interrupt
+> context becomes a panic.
 > 
-> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
+> Move init_completion() to just before devm_request_irq(), so the
+> completion is usable before the handler can run.  init_completion() reads
+> no probe state and fails never, so the error paths between the two old
+> positions are unaffected.
+> 
+> An interrupt that arrives after init_completion() but before the
+> calibration starts can complete the completion early, and the calibration
+> wait would then consume that stale completion and stop waiting before
+> calibration finishes.  Reinitialize the completion in
+> vf610_adc_calibration() before enabling the calibration interrupt.
+> 
+> Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/iio/adc/nxp-sar-adc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> Changes in v2:
+> - Reinitialize the completion in vf610_adc_calibration() before enabling
+>   the calibration interrupt, so an interrupt delivered between
+>   init_completion() in probe and the calibration wait cannot satisfy the
+>   wait early.
 > 
-> Tested on Linux 7.4-rc6 with KASAN and lockdep, with the module built
-> from the v7.3 source of this file; it differs from 7.4-rc6 only in one
-> unrelated DMA line.  Expressing the S32G2 ADC on x86_64 needs a test
-> module that registers the platform device, its clock and a virtual IRQ,
-> presets ISR/CEOCFR0/CDR0, and raises the interrupt from another CPU
-> while a kretprobe on devm_request_threaded_irq holds the probe
-> for 1000 ms between devm_request_irq() and init_completion(): the
-> report above appeared in 3/3 runs.  With this
-> patch applied the same run gave no report in 1/1.  The module was built
-> out of tree against that kernel; with the patch applied the object also
-> builds with no new warnings against a v7.3 tree, with default options and
-> with W=1.  checkpatch --strict is clean apart from the expected missing
-> Signed-off-by before signing, and the patch applies to master
-> b3b75d4f18c4, where the order is unchanged.
+> Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
+> lockdep, with vf610_adc built from the kernel tree source, a stub platform
+> device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
+> devm_request_threaded_irq() so the IRQ fires inside the window: the
+> unmodified driver produced the zeroed-completion report in 6/6 runs; with
+> the v1 patch the same run completed with no report in 3/3 runs. v2
+> compile-tested with default and W=1; v2 runtime negative control was not rerun.
 > 
 > A reproducer is available privately on request.
+> ---
+>  drivers/iio/adc/vf610_adc.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
