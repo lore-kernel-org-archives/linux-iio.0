@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275730;
-	b=dng9j3R+anwFS1C/tVYUFnbYdY2hJE7UF0EeG/UCkHcq19pKhwegTSl0tWpve39nB7mg
-	 cqMUkVRKg96kKb/l/by0uBsvVWFhrfJoGa23p9mHAfM9+IFDKjFd9lTKmplNYaswZdeWx
-	 oZvTdejfHz7kSb9NPu3gjZiLKWJA6Tg3I9WANwJgL4x551mE0w9DhJileY3cA1df+LDW2
-	 XcZiMnDK8E4bSu/QkL9WwKnE7zEGomB5YTBehk/giRx/Yu2UwsIPp3gdYVODVvCbAvvsj
-	 7z45me9Ls7jbbw0FYVmIeHxgHYpy/v/F+G0OlP9+iucmh4gdpEHFICmTfxfULph+kzQ==
+	t=1797279031;
+	b=YnvD30HatFXOajqy2h3vL4UoyvmpmjQ0RFD3MQ/aLFfKhmkKGkJp8zd0KEqHmQeLbwFv
+	 ZLIgDWr91dHLAlzxifEVqbsK4B31Is5Gwxl8Vl7WYnH5pE/mU7VGOTGWZyc7TMNTKDAX9
+	 uNWyN96svMNZnTNDEavXarSVMOLTxw1mLhWefvZ+TQjrBK6B1cQwwopvUI6+LvPd5DUt4
+	 /V5s8nHm5fHBlxPeulS1qQ6x5ofZJZ7OyCfBpuryarc581+EpDWLT4zHXVWeiYO0qFhBb
+	 qTfz0oyOSQOeqs2efXJsLGLqh3aE9hiKCYhBGU3zu0JrBwkFpuvPhvxxTP2sTeD/akA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275730;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=RU/7uEoVPFMxRfDZ/jSaHiRGGLzSe8vQMMTTyWr6p9I=;
-	b=4SlgQ72cwHikbHlkU8j5INIljXF1aMePHLu30FE0/GQqGLoy/CwRi2J8ndNrltV5u9wE
-	 2aLPEHvUNHXWMW1G0aMTvMZUNnj281BvYIv1vai2/3e8V3U0ySFwubzV8XnAg6TL8Hvx5
-	 N1u8Fz4EzOY24RgjooM1zVAB8ottGbKEBAmEnaR/kQNU3+HFqUpH6hmyVC141vtQFFTUU
-	 KQyqBuaydxmjEAe/dB7DNIYR1iYSWmoHJQ+EpUmC1lqli8kUkxmQIdJb/Jw44VxDIDIMF
-	 e9vMCwB3/9ROAa76aSlsLWUOUg8/vBzYIJObvN/yoyqjLTEJAyLXhAYvb43ePXXWwMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279031;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=nPbuvSiKdFAevceC8Au2l76mtnrRy/NklB0j8tP3TTA=;
+	b=kG2PtXUqMPguBx9/t+7HmrBvMrVzjfd7nlZm8X5xbWkBVhDGdK5TsDUg0qGgoEYp5wfW
+	 Ie+pDQQFBzJZ/UVKsDKEkUnE9Qx06U9iWFf3nQY1/0QVJaNtymgxS5RoecYrq44e0oRpU
+	 khb3oUrUVd6q/3pguICoovtuFNWzpdAKJ+1RBF/WhtpoVGfHlHAE/DsGWDBWgSzL09/uG
+	 BLRa5meVCb7NWcdmQSAhvKn8ZiNp2MrGxrNMZ7Nc9A9+bhUOw7B4JdnJMcM3VzfGWMt49
+	 kRgXFSlq6707Gq+rYu8i7KjLrCVkONzdlbkUwkN07YtE3gi/HE6vUqyEKScd5hq6L3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="PJrO0/Qt";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hecAeVnP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0B3606A31F
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 19:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0B3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD32606A31D;
+	Mon, 14 Dec 2026 20:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJrO0/Qt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275729; x=1828811729;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=rh5vKuDVgEuF1k4Pv9EH8dXzCjL6YEve3zg/0/XkedY=;
-  b=PJrO0/QtM6GPxE3VIjV0eW1fVgG4uJScDBISEdqOxs11YwvaXz799L0g
-   0qsWD2gL8oCcz201ATGRAcRqC51PyIvGTdzGXoKIXjVXlz19AhswZCI8e
-   6CvFCHG8c61PdwEW6tMSIqkzUYzmBb09OJ62cxwDvloQGGOqMMHmRxo7w
-   G1DudE1ANRuVwslM+1gisru/mn467B7NdZTPw2CQsaAh48os5BiDZcIoi
-   eIkg458ipphW04by+mmdx7SjGzHMBn9vS7Z+4sxFT4NymX7zQTWMcpWXr
-   TWRhYodfrR26mLIY158SuOVmfBxJzHnLJowbr8aVTWoxnvs9KqONYEVbv
-   A==;
-X-CSE-ConnectionGUID: VTJCYiVCTGGdJ2q2Nipaiw==
-X-CSE-MsgGUID: HlcFHRLpS7mO8hZlCKQo6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="134465"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="134465"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:15:28 -0800
-X-CSE-ConnectionGUID: 5RDuVQi2SAOWFkDwlFPgJg==
-X-CSE-MsgGUID: 0adEBxhyRAO/ggwYhMbyJg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="8248706"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:15:26 -0800
-Date: Mon, 14 Dec 2026 21:15:23 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v4 8/8] staging: iio: impedance-analyzer: ad5933: use
- masks for settling cycles
-Message-ID: <ayBAS9Rj6qJfRpqe@ashevche-desk.local>
-References: <20261214145256.196744-1-punnaysharma805@gmail.com>
- <20261214145256.196744-9-punnaysharma805@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hecAeVnP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6C61F00936;
+	Mon, 14 Dec 2026 20:10:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797279031;
+	bh=nPbuvSiKdFAevceC8Au2l76mtnrRy/NklB0j8tP3TTA=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=hecAeVnP1a5PzxpXNTD/isN3JaTFaNtVgpGqrIT7yja5hW54UdG7U4o2RiY+Gx7k5
+	 X8x8rOrFdngNkmaXC/I69vYU2Na1tPrEKU3dsfYyY8XB3upHa45zeMa0roMBU0dhev
+	 vwSopeyv8ZovuijSnZADvAQTuffFkWXv/+HOnTHBRVJA7bhROtckMyJYOqbP4ntJZ8
+	 1Bp/XIhcg6Y/S7Af9qstXqy9gFKxB8kqdlozud24HT3BdkOLG4KMOan2tWoMZfMgPB
+	 dEDlM+DipPSi+YrCQVmxcmhFQI2FZazlIFm3FnlT4CJpWzTEjgr2KomxOk0fLcT94X
+	 /j5XUdS5wZ6kA==
+Date: Mon, 14 Dec 2026 21:10:28 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Lee Jones <lee@kernel.org>
+cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+    =?ISO-8859-2?Q?Barnab=E1s_P=F5cze?= <pobrn@protonmail.com>, 
+    =?ISO-8859-15?Q?Beno=EEt_Sevens?= <bsevens@google.com>, 
+    =?ISO-8859-15?Q?Filipe_La=EDns?= <lains@riseup.net>, 
+    "He, Bo" <bo.he@intel.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
+    "Zhang, Jun" <jun.zhang@intel.com>, vojtech@ucw.cz, 
+    Andreas Gal <gal@cs.uni-magdeburg.de>, 
+    Andy Shevchenko <andriy.shevchenko@intel.com>, 
+    Bastien Nocera <hadess@hadess.net>, 
+    Benjamin Tissoires <bentiss@kernel.org>, 
+    Charles Wang <charles.goodix@gmail.com>, Dexuan Cui <decui@microsoft.com>, 
+    Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Haiyang Zhang <haiyangz@microsoft.com>, 
+    Jason Gerecke <jason.gerecke@wacom.com>, 
+    Jiangshan Yi <yijiangshan@kylinos.cn>, Jonathan Cameron <jic23@kernel.org>, 
+    linux-hyperv@vger.kernel.org, linux-i2c@vger.kernel.org, 
+    linux-iio@vger.kernel.org, linux-input@vger.kernel.org, 
+    Lopez Casado <nlopezcasad@logitech.com>, 
+    Marcel Holtmann <marcel@holtmann.org>, 
+    Michael Bommarito <michael.bommarito@gmail.com>, 
+    Michael Haboustak <mike-@cinci.rr.com>, Ping Cheng <ping.cheng@wacom.com>, 
+    Rishi Gupta <gupt21@gmail.com>, 
+    Roderick Colenbrander <roderick.colenbrander@sony.com>, 
+    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+    Stefan Achatz <erazor_de@users.sourceforge.net>, 
+    Vojtech Pavlik <vojtech@suse.cz>, Wei Liu <wei.liu@kernel.org>, 
+    Zhang Lixu <lixu.zhang@intel.com>
+Subject: Re: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds
+ bugs
+In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
+Message-ID: <6no0r010-5794-467p-n4r9-08p1459q8o75@xreary.bet>
+References: <20261210201714.3623433-1-lee@kernel.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,97 +83,19 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214145256.196744-9-punnaysharma805@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Dec 14, 2026 at 08:22:56PM +0530, Punnay Sharma wrote:
-> ad5933_store() builds the settling cycles register value in three
-> branches, with a shift by 9 and plain numbers like 511 and 1023.
+On Thu, 10 Dec 2026, Lee Jones wrote:
+
+> These issues were reported by Sashiko.
 > 
-> Add masks for the two fields and AD5933_SETTLING_CYCLES_MAX for 511,
-> with the register layout from the datasheet in a comment above them.
-> Pick the multiplier with one fls() call instead of the three branches,
-> and build the value with FIELD_PREP(). No functional change.
+> Resending v2 after two weeks on the list, rebased cleanly onto
+> linux-next with all previously collected Reviewed-by and Tested-by tags
+> preserved.
 
-...
-
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-
->  #include <linux/bits.h>
-
-Now this one can be dropped, it's guaranteed by bitops.h.
-
->  #include <linux/cleanup.h>
->  #include <linux/clk.h>
-
-...
-
-> +/*
-> + * AD5933_REG_SETTLING_CYCLES Bits
-> + * D15 to D11: don't care
-> + * D10 to D9:  multiplier minus one: 00 x1 (default), 01 x2, 10 reserved, 11 x4
-> + * D8 to D0:   number of settling time cycles
-> + */
-> +#define AD5933_SETTLING_CYCLES_MSK	GENMASK(8, 0)
-> +#define AD5933_SETTLING_MUL_MSK		GENMASK(10, 9)
-> +#define AD5933_SETTLING_CYCLES_MAX	511
-
-I would suggest to move 511 to the comment, and use here the (BIT(9) - 1)
-form that gives a hint why this limit has exactly this value — bit field
-limit in HW.
-
-...
-
->  	case AD5933_OUT_SETTLING_CYCLES:
-> -		val = clamp(val, 0, 0x7FC);
-> -
-> -		/* 2x, 4x handling, see datasheet */
-> -		if (val > 1023) {
-> -			cycles = round_down(val, 4);
-> -			val = (val >> 2) | (3 << 9);
-> -		} else if (val > 511) {
-> -			cycles = round_down(val, 2);
-> -			val = (val >> 1) | BIT(9);
-> -		} else {
-> -			cycles = val;
-> -		}
-> +		val = clamp(val, 0, AD5933_SETTLING_CYCLES_MAX * 4);
-
-I think the 2047 which is actually
-
-AD5933_SETTLING_MUL_MSK	| AD5933_SETTLING_CYCLES_MSK
-
-is okay, which gives me a thought that all this magic is only due to
-the reserved value of 0b10 in multiplier part.
-
-> +		/* Use the smallest multiplier that fits the count field */
-> +		shift = fls(val / (AD5933_SETTLING_CYCLES_MAX + 1));
-> +		cycles = round_down(val, BIT(shift));
-
-So, it means that the whole magic can be simplified.
-
-> +		val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, BIT(shift) - 1) |
-> +		      FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val >> shift);
-
-		/* Get the order of the value in terms of multiplier */
-		mul = FIELD_GET(AD5933_SETTLING_MUL_MSK, val) + 1;
-		/* Round it up to the closest power-of-two as required by HW */
-		mul = roundup_pow_of_two(mul);
-		/* Rebuild value using calculated multiplier */
-		val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, mul) |
-		      FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val / mul);
-
-Of course there are variants to get rid of division, but I don't think that
-optimisation worth it, this is not a hot-path AFAIU and generated code most
-likely will be worse with all that micro-optimisation in place.
+Now in hid.git#for-7.4/upstream-fixes, thanks.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Jiri Kosina
+SUSE Labs
 
