@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243438;
-	b=SYXelrhW76avqzOeWSVHrd7pxh9Xd0LZ1pvGYhVxBfu6ZhAErWAxk1en/J5oS8gKc4cz
-	 kD3GHV5O1/V1a1RZBJQstdpHx2RYxn1vwOm95UEbIzNirnYXqyF1OnRDr9P5oPfblXTEY
-	 7tDLcMRFpCIFooG774Syb7TuEXxZsA79zhRDrGQvG+PksipefcFoHRGJF21+YYRw7HDiq
-	 Misv1caZZOaypqefhwojXBabaDXoHIcA66Mau2ymmNJBQIAu/kBhdM8D7tN5auiu/0Nwj
-	 JfZ6gtt+XFG0HuDpbjq8w1r6VqlOPe/2YYme3h0n6WsMlI8geRh30SiNbZveHMs0+0w==
+	t=1797245066;
+	b=GyQtnEfAinvF1kxkrnBiXGZ91TIIip+ft13l8G8PIS10F0FvSaJ4WpQ/Vf05DuQxkYoG
+	 kgX99h/wIjR/5slPTcTsgWEqpyGMuA/ZlwOeDxIhvw3LILnYa4MLUH5YEpHNj2k/h55a+
+	 q7Q9zYzqffKFvoZ11MR3KyVT7wUSWwVvEN+JUG4pjnSp2BZCB5AipgMe0vITISP4RZQiU
+	 LKP2PHzIIjAazW8RUoCLRX7bnWqiSY92cGnz5DDTB1oe2C2WtXXB4D52Jd9zXF3LpwXU8
+	 1acMj6kwfyq3YDfqVKM6tPWyP1z7wpYFqrIX3omSLiqZD8Rk5tFVNu9HMtzztH8zrsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245066;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=cf5p9IjjTI9ZgAX5S0SHG2vfcLyOtLVAehzydxVATYg=;
-	b=WlF82ohwy7y2ft7+cglbsNaqSEqbeDifG/rc2ztR4AoaW7iEVImAIqliArnzYfddI2IU
-	 Ye3IJhO+62ge6SwhaLSgE79j8zbbCuQQCkApyW+7mkE7yNXbf2tuJzLIHIztuQw1dAHMH
-	 RBIGbx/5RZZlHUuPdNyGxwtFFd6PxP8tMCHi2ahC2+S3YhacjMYM/KZgH02n8YUEFWCLS
-	 dvPviJhrBPct+PSrdKuZsVhTfqDOz6MVRjukPDdwklgbSQ+tIQeLv2J4BuQQ8HKGBXUe/
-	 4dTHO0PReNK89Pcluqqn/wi4kw2HWq7CaFDOYLMIFyh9DfV7imLchZApGPUt5VtHy8A==
+	bh=p4KPuI8xBKQkTGU8QOB1VHK5D96Kv5ffEoWXalptxVg=;
+	b=J76E7XsbzF4eIsKfnPCPUFvAvRIcY+uBuRsnqgwkjZqqU7vZVtLa67RMICGOsjoBmsKk
+	 OrMVrD6ijletVwMj9hxQKjovnbdxUIpQEn1x+PtF8sBZJq41ne8xHpxJX30nKVzpshM0I
+	 laTuqMpG3hvmhl5keG55Xj8+DTaubU2XjqSeGqcYGshx0dcSznJ0/m5beiHztUI6axJHH
+	 Jg5VencDg7A7QEEKYEQWF+uxs/ypMpUN/GVAUffckn1MCLSBid8hf3ixjbTQCnv4GGTz7
+	 uAROf+Zk1SZ4O10qjNW/YDFTFVOZYvuo8cy51ZkBcJRGwQg0g8Vg7Xx8iqZgxhzDD5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUk5Iox6;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C26606A31D;
-	Mon, 14 Dec 2026 10:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C26606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3792606A31D;
+	Mon, 14 Dec 2026 10:44:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3792606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUk5Iox6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797243438; x=1828779438;
+  t=1797245066; x=1828781066;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=taDeyK6e4wSq4cj4jU4H7bmYtynZLAGDo3fuerLRySE=;
-  b=jzVpRlXCrklaggpUbmDvUKiI3AMYJv7yEMqtAsb7n2hcljVA47CGtBtb
-   6p0d+UlXA+AzWVCBpFoCrBE+Ya/XqebS75qD90IB53AvKSdiW2l8a0bbR
-   1QWxaRvhzkMvrtn3L2smhMpYl888Xg+GLMP46UX7LAx0EgTO5P2xbF0Gb
-   PITNq1y8JaWF0clajkX+J6iqyHnWNau9WAwBr0fIutvUE69a2gz5i7Qgo
-   5mKiNCNAXOoksaAqKBPt3OluqWxmUxhi+4UXU6rtlosCnYcffCS/1Q45E
-   TKYIrLAvskw9Bud6hw9jWfUlys4OTjgvzKD0VlEC+O44QPN2eFJ+2FThA
+  bh=p4KPuI8xBKQkTGU8QOB1VHK5D96Kv5ffEoWXalptxVg=;
+  b=FUk5Iox61RU4kMaq/eqUSymKt3A7hgOVIuFTyR4+k0Xe363Jxksp9r/6
+   ZEANOApCvsTS+9/s/v2obKBNPu3UQpYuvnI2M6CRdcdtn1zFU+qH4o8N7
+   AiqnY641MTYBUsCXrBjEOFuijedswIsWkdA14QGjIHq+LP92cp/H9b/CR
+   vYZvOX61C3aq/Cx3cQUeVSl7cdNF6G6sr2E+289931tu2buX1UuZZVmo9
+   y+USFOJYlCLgQhXKEEVlIbhGGQjvMjFPjoonbMoBwSflJPkp7KxdAPdjh
+   vQeagzO3iSsZ9EoODBo8MrDTR6TCvpS8fF7UMMk8PoL/K2LBpRmGEkCSj
    w==;
-X-CSE-ConnectionGUID: j9NPhophQpe8+vXPI74dBg==
-X-CSE-MsgGUID: 9qvhm0TFRFuMI77qtMTlFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="574587"
+X-CSE-ConnectionGUID: VhCXYva8QReuZgyGjHTu/A==
+X-CSE-MsgGUID: tVToOdSzRdWdYRolJKrpDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6179093"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="574587"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:18 -0800
-X-CSE-ConnectionGUID: SHIR0CsNQECEseWGqT5OTg==
-X-CSE-MsgGUID: jZdklle/Tc+nzz2IdFEVYw==
+   d="scan'208";a="6179093"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:44:25 -0800
+X-CSE-ConnectionGUID: a8CQSxroQveT7nScxI9RVA==
+X-CSE-MsgGUID: x+p1yGdJTI+lbEKojV+6dQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18569509"
+   d="scan'208";a="17060386"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:15 -0800
-Date: Mon, 14 Dec 2026 12:17:12 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:44:22 -0800
+Date: Mon, 14 Dec 2026 12:44:19 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Lee Jones <lee@kernel.org>
+To: venkat.yadlapati@yahoo.com
 Cc: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Carlos Song <carlos.song@nxp.com>,
-	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	=?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
 	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
- for I3C transfers
-Message-ID: <ax_CKEgVoC4Ytgfq@ashevche-desk.local>
-References: <20261213155700.3055130-1-lee@kernel.org>
- <20261213155700.3055130-2-lee@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 5/5] iio: adc: mt6359-auxadc: Disconnect the VIN
+ pull-up on errors
+Message-ID: <ax_Ig2Hp0V7mCj9b@ashevche-desk.local>
+References: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
+ <20261213-aries-auxadc-fixes-v2-5-ff69f02bb14d@yahoo.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,44 +90,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213155700.3055130-2-lee@kernel.org>
+In-Reply-To: <20261213-aries-auxadc-fixes-v2-5-ff69f02bb14d@yahoo.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 03:56:33PM +0000, Lee Jones wrote:
-> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
-> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
-> violates DMA mapping requirements for I3C controllers that use DMA.
+On Sun, Dec 13, 2026 at 10:20:47PM +0530, Venkat Yadlapati via B4 Relay wrote:
 > 
-> Move all three transfer buffers to the end of struct mmc5633_data with
-> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
-> transfers are strictly sequential under data->mutex), and read the
-> measurement result out of data->buf while still holding data->mutex.
+> When a VIN conversion fails, the pull-up stays connected to the input,
+> loading what is connected to it. Disconnect it in all cases.
 
 ...
 
->  	case IIO_CHAN_INFO_RAW:
->  		scoped_guard(mutex, &data->mutex) {
+> -	/* If any sampling error occurred, the retrieved value is invalid */
 
-Use guard()() instead. (You will need to make the scope for the whole case with that.)
+So, this comment is still valid even if you move the code down, right?
 
-> -			ret = mmc5633_read_measurement(data, chan->address, buf, MMC5633_ALL_SIZE);
-> +			ret = mmc5633_read_measurement(data, chan->address,
-> +						       data->buf,
-> +						       sizeof(data->buf));
->  			if (ret < 0)
->  				return ret;
-> -		}
+> -	if (ret)
+> -		return ret;
+> -
+> -	/* ...and deactivate the ADC GPIO if previously done */
+> +	/* Disconnect the pull-up even if the ADC did not complete. */
+>  	if (desc->ext_sel_idx >= 0) {
+>  		ext_sel = FIELD_PREP(MT6363_EXT_PURES_MASK, MT6363_PULLUP_RES_OPEN);
 >  
-> -		ret = mmc5633_get_raw(data, chan->address, buf, val);
-> -		if (ret < 0)
+> -		ret = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
+> -					 MT6363_EXT_PURES_MASK, ext_sel);
+> -		if (ret)
 > -			return ret;
-> +			ret = mmc5633_get_raw(data, chan->address, data->buf,
-> +					      val);
-> +			if (ret < 0)
-> +				return ret;
-> +		}
->  		return IIO_VAL_INT;
+> +		pullup_err = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
+> +						MT6363_EXT_PURES_MASK, ext_sel);
+>  	}
+>  
+> +	if (ret)
+> +		return ret;
+
+Now the below piece needs a comment as well. In particular, how, if ever, the
+caller can distinguish error codes from above failure and pull-up restoration
+failure? And how is it supposed to recover (if ever) from the ambiguous states?
+
+> +	if (pullup_err)
+> +		return pullup_err;
 
 -- 
 With Best Regards,
