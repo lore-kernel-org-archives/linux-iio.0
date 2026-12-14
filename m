@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280216;
-	b=znqMTbETFaA7vyTDMQ+7G//KwcIJIegRbjGnNxwXaFLUA1kVrtsxTqvRi11Ma64G5bfV
-	 KM0LDsbvhrd4+JZyKjyvLg4N5TXtvfHc2+SvDQquMKV8uBIgipm8RFFaWegld6hoZ/X3R
-	 +MAaExXzqhWoHFrgOh2WuFmOdthACsCyAnzFMT/6fL9cnYCRAfx7r0ziNur/Me4ToVf3C
-	 rbRO37NK7m6z6BsWUkoMBdNVxZGdYccai/3L6kz9B4CqzAxj8DXxYm0JJyalfY9k2FZLR
-	 6HSSWbsCRazvehPSIhNPHdpogM0W9rJhkVDt/BU3cUn+SF8osbI9sOxEM6rT1DlLC0w==
+	t=1797280408;
+	b=rozJEUTfdaFeXnQ2k9luf12lavT/tPVTOXUi+lReggY/jpA/SAJdu2hoYLPCduTyqhzZ
+	 Hbqfx2XDLypv0UyOXBSs0P3hDbsDfva1HwDgMIgtx+RQ13P0p9hFU13hSs5WsLONjNoLM
+	 /2bWoytVVcIn+5dgfVRh0nhHKG5hDTwvz5+GjqITA4BhTz0WlBDoPlnv51bnnJKKCQ4rn
+	 3Mc8GFMDjmDJ98fIswJq+CblIU/bB+8ErB0uMezY9Ra3GDwyck8JOHjPbQKvt1wVBs52C
+	 w2pIhAYcWaBg2X7l9FJgUSHGWjC1o4IRsKQVSfkALK8mku3xMbc71XEhuuqEPmadpEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280216;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=PcjXwu+kGS6g4XjYNdgdQ5yXOTlQ3bfFLEEYv8A/9jU=;
-	b=V2EECHqqYDkddZi2pO/9dcBNqqdGnuH4wsTylD0jFoxErk7v9abQO0w6Ezfe3puujMfr
-	 oJLyX4YPpEYnOy3En0VID2Ox6KFOcVp2Wgrtz5omDNiSdhIZKys9XPYJpfWNfbA/RdrQE
-	 40hL58KvSoZnZhtGOMZdKeaN288UrogtYB75+qVZJ3zMYfxktviMl7q6Yc3P19Bbk50YO
-	 hVHT6jqktHqc7hLDe9usCGRJEYtwdJwF9alfghhvUTiyv6L+n/Q+oH9ct6BUC29IkM7km
-	 FSETOhLFqYpz4e88LbWx6pFdCGpgWtl1/nPQ4ksxOSNsEpoq6hhkyTWfRKvxb69N72w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280408;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mPayMDIsu3jPdfgZum/G9kuIPA8zs8/40ghdw03SGpc=;
+	b=NqFm4DdhzG3Sgm7VOtSLG9lVVbrMTBXsCQ2o3GSGSM8mCnxX4HOoOUE4B5Ehodu1JDwH
+	 tQSiQASjFVQ0XqGpazGlvwuo0hBwtA7Qw6p5mhOyJia5nfKpNSOt67c+ggszLn8iA9rTN
+	 u1v+mhZyO/mS8LPwrkHO9MuJLUGLAv2GlR5mrRkloNEHTwDQC2oVY/TFsTJFAxcS4dg+W
+	 rNG0oSHy+vXtkWpHS3lqtvU0pSafDoiN3g9YVOPuqCDhi26QrU8hXaaoKv+sg46/SvZdI
+	 L0Xj8MSdzb96u5XXaYZq4X2iIrvH7l8+El7XESjsCgVO3c2KJxIT+muRaj/CdUkvYXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Uiz0U3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Jf1if79g;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFC1606A334;
-	Mon, 14 Dec 2026 20:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B33606A32C
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 20:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B33606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Uiz0U3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D301F01564;
-	Mon, 14 Dec 2026 20:30:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280216;
-	bh=PcjXwu+kGS6g4XjYNdgdQ5yXOTlQ3bfFLEEYv8A/9jU=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=B0Uiz0U3IrKw3pkeQ2n3l+9/0YrpCnDSO/CAV+zG1sDP9PZ6AcEVP6Z+h/k/Kc6CA
-	 7ea40iWX6TGGKDwVzPwrWp1cDGTeISgI+ImGUKqQTA0/eXXbOWcDJ6n3ArnhfwlEiF
-	 KDEijwGhukqpOMI7Y0fYdQ85SkQD7gxgq8ppz8ceLjHv626E57/XzV0BRP0+1lAHFL
-	 uzCyz1TX3kOBBoyuYGC1v1wgotZkVeVPIFsyqmaxYCXijZdVk9jq/VNV46zCHxJlhk
-	 xg7jgg/hfe4IGdBc5oCBRxPzxsE20hwzWkwogPK+5DUyDFUuSwNSfnjnpQsAgdJSAK
-	 oM9UV3YLVmrlA==
-Date: Mon, 14 Dec 2026 21:30:13 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Ayaan Mirza Baig <ayaanmirzabaig85@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
-    Jonathan Cameron <jic23@kernel.org>, Zhang Lixu <lixu.zhang@intel.com>, 
-    Zheng Shuhao <viennaoffh@gmail.com>, 
-    Arnav Kapoor <kapoorarnav43@gmail.com>, Lee Jones <lee@kernel.org>, 
-    Heiko Stuebner <heiko@sntech.de>, linux-input@vger.kernel.org, 
-    linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    syzbot+fb951970a334aaff00ba@syzkaller.appspotmail.com
-Subject: Re: [PATCH v4] HID: hid-sensor-hub: avoid lock inversion in
- sensor_hub_remove()
-In-Reply-To: <20261123145505.1295929-1-ayaanmirzabaig85@gmail.com>
-Message-ID: <4nq17r77-q619-5683-s281-56o4ps6q6362@xreary.bet>
-References: <20261123145505.1295929-1-ayaanmirzabaig85@gmail.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Jf1if79g
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a358881793so12170f8f.0
+        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:33:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797280406; x=1797885206; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mPayMDIsu3jPdfgZum/G9kuIPA8zs8/40ghdw03SGpc=;
+        b=Jf1if79gYhwFK3P0BBubo2pP6Xfych3iF8PW9hq4mRfym1SLeUQQFU83fmBa46GHUZ
+         yCNiCfhgldQwJzZ53pJf/Tbo8TxNFITBD/z7uUGFi6rVhF+3FunzlK3OMZsRxDCoM1Yc
+         zdipr9JyQvJNXzQ1VTFP8OHbJ6Q0ID6pm3FFZB9Sit3mW88SMaT/8em/IGif3F2axflx
+         6hSG24ay946Xf7LVIRIcfyM4y8tJXLo/rwizUqP7wKumQhy7SrpWKsbE3ha8gIrotmDe
+         BCIDw0E6oqn1/ud7FlpktDxc1eN9uuR9gUp1+DTk3eG8InKAfQef/QHfUWy5vetgPp6P
+         0rIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797280406; x=1797885206;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mPayMDIsu3jPdfgZum/G9kuIPA8zs8/40ghdw03SGpc=;
+        b=OScnaHhVDRECb6Bx0UUmru70oO9NNCIyJTjNEsCE3LeAv8vBQjpj1OxTxsCethBFzr
+         Eg+vhkMA93iTOWek/1dThr3W7aS8Q2WLTIySaejgb/NdUbjcnq1WEPbcFeNv0mp5CoLz
+         /YzrIaUshhRClQ2YsglH65BlkXcn6hQmGWYIzSR/BHCpqefUWbRIrmtpech5tcdvcn74
+         kgMsPGIx1o0IXLAhlUioFxM0nGbA69OYzzk/t68x83a7/gIxRJZUIA6aJTipdw6ojbgq
+         aRpHF86h50Ajwp659ifPkd5zgKy+FP/rov8V9cK3K3g5jIxGoL4t2j4mnqGTnuTh0e0i
+         xHqA==
+X-Forwarded-Encrypted: i=1; AL+hErHmiC29dwRRudFf4N+8DZUgp1kXrR3HmqUIp2UFl4HpyDC7Lmb7s+y2XCilz4n2Aqe+qwXJBmObTL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIdk3B3ip2rODaQwVc6ZD/WylBVdh7fia53/pbIHtpQrciv3Q7
+	x784q6oeGNTR8RIB+d8n4m666pCHt+QyXc0AL/y3aVVMv3jX8zXuKGG1hN5WkuY73mk=
+X-Gm-Gg: AZFdTZcwg2Fv647D7MSBO4Bsm6KZc2dhwLyS60AB3ZRbpQsTX5Gb1UFZEpOIU4LyaTx
+	/48+XW85UT+oTDnzUAjBobayUiNVpOtccG4V6fNfHYQ2Nuc41NAvslepEvV1bkjebOe7jZRuIx7
+	qyDR+6UeZBSnEGRVqL+Djzod8G7CvO4FfH27UKvk7OBN6ycDYnipGn2XDgScjIISsz38mwak2Xa
+	AvM72QumI3Q0WQPJXINzQEukEJvNdlO+prUhkbZrhEc5tumZLHjT2aEgWw5W6JH49a8ie9/DuEH
+	qWD1+RfMYZowWow4rfyuY/CC96rTxj2ueSwaVo9QITvbnSa6uqDL5ZDAy7I9JWc/pPOlZOqz26t
+	iNekPlwKFDe/7Gj+FvIiZF7SJDEeF+/CKr1bMkgsJsKVJxrRFsEFjwfQMBpDpuQocb+0R+GgOuB
+	NDPNcMNGysNaJMd0VpTBUjRVp/oJzyr3nEnE/UosFS0aVaqjUo3MeQUDeQZJGWA/O928kqyZWIg
+	0pQp30DXxGy+lKKB1nrs/l6Va+gXm5iKe58424+58NKPF6xi1LJY0LyiTqbmJO9fTxkorz13VjZ
+	x3Y73pCTx/ajuyMjylnCb6mpjWn9V5a65bINEKb+6nwZRV3Zk6rxaas=
+X-Received: by 2002:a5d:5d04:0:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4e4e62ee3d3mr14340965f8f.49.1797280405993;
+        Mon, 14 Dec 2026 12:33:25 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90478808esm235895f8f.45.2026.12.14.12.33.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:33:25 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:33:23 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
+Message-ID: <ayBSESG6r7Yk4n3y@monoceros>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,33 +107,55 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vvgclze7rhwsdya7"
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
 
-On Mon, 23 Nov 2026, Ayaan Mirza Baig wrote:
 
-> In sensor_hub_remove(), spin_lock_irqsave(&data->lock, flags) is held
-> while calling device_for_each_child(), which iterates child devices via
-> klist_next() and acquires the driver core's &k->k_lock.
-> 
-> Because &data->lock is acquired in softirq context by
-> sensor_hub_raw_event() while &k->k_lock is acquired elsewhere with
-> softirqs enabled, nesting &k->k_lock under &data->lock triggers a
-> SOFTIRQ-safe -> SOFTIRQ-unsafe lockdep warning and risks an ABBA
-> deadlock between process context and softirq context.
-> 
-> Move spin_lock_irqsave()/spin_unlock_irqrestore() into
-> sensor_hub_finalize_pending_fn() and pass data through
-> device_for_each_child(), so &data->lock is only held while inspecting
-> and completing each child's pending state after klist_next() releases
-> &k->k_lock.
-> 
-> Reported-by: syzbot+fb951970a334aaff00ba@syzkaller.appspotmail.com
-> Closes: https://lore.kernel.org/all/6afddf21.a11fe2ad.1b4426.0003.GAE@google.com/T/
-> Signed-off-by: Ayaan Mirza Baig <ayaanmirzabaig85@gmail.com>
+--vvgclze7rhwsdya7
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
+MIME-Version: 1.0
 
-Applied, thanks.
+Hello,
 
--- 
-Jiri Kosina
-SUSE Labs
+On Sun, Dec 13, 2026 at 10:20:56PM +0530, Venkat Yadlapati via B4 Relay wrote:
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/mod_devicetable.h>
 
+Please don't' include <linux/mod_devicetable.h>. of_device_id is already
+defined via <linux/i2c.h> and <linux/mod_devicetable.h> pulls in several
+more *_device_id that you don't use and that thus create unneeded build
+dependencies.
+
+Same for patch 6 (with <linux/platform_device.h> instead of <linux/i2c.h>).
+
+Best regards
+Uwe
+
+--vvgclze7rhwsdya7
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgUpAACgkQj4D7WH0S
+/k7/mAf/UmEYa9vNIk8qJ8D7gnmxxO8CA+7bIfXVMtqcbCtwZRp5LFYTRNtv52yr
+UL54y7aDeU66D0r1TbHDLNUQiQGIVaNI/njCqH1/zQLAWbwfATFHGZp4khl/773C
+Xtd/S0zsiua/EdeqA8b2fb1gxF+kfa3hM3W84l/zFIsbS7p6nG/4nHizZVT92PuP
+ZnaJkMxnjaYBZhsgdnKbpeO/2VVa5AVjSHvEZWHsAhntejD8Z5yIgS8e5NnW/7rD
+FdYBFpMMFXrIl1igena+/2Fw88dTMVrt1weYsIpAQhw/awpNeFdzYEuiUdZ/Xydh
+CBxLI8lOh4bVo7rs13swO6iVZXme/g==
+=UJ5+
+-----END PGP SIGNATURE-----
+
+--vvgclze7rhwsdya7--
