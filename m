@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797268724;
-	b=pCWuzPkXBZO3GPwjtABycJtvksxVXqWI2R8bmX1cmVHUUqmkS4xkw1O6nRYrQINlMri1
-	 YUHWQk8yknpJdhhupOrQ6NS7EeUz6TseGeqW1F4fq6e7aP7DIG+mKopFPVxuRe/jRGGJf
-	 Ls2os77gH3lVrQXOyc7szoCavx/O336zU4JTCdBh2wyHAPOpkDB7GzAGB/uuqLge/Uypd
-	 Isa875kCnFV4YQK/G77o+VjpqyUXpvozzDfjColawHYZckS3j/9NwMM/QbSWr+q7+J1op
-	 jV8h4nO/FoNmsqoQsSJ8NHBI4yb8q/KVs/LMk+CKVrrbxnGCPfcySxfumYUETTaub+A==
+	b=TlkUbnQxhTHIMdI4dxd9OA3EMO5ndGtdjH4cBYkbC8d/7P7XgVgG8Pp2y6QPjFXpG0pE
+	 fxiJ6r217U1+XvSNaSCQKH+BeeQG+qY2j2K77jFjUXlJCLjuZJ6LxgFXCJcjhDpPxK8l2
+	 0srEPPex2oYYqMLzuBI7dbYn/Jp69q2F5DCZvzaSqRJoQnxiWWv9wm+ULPtqRQBZ3ZF8m
+	 NqfrH9u033/Wn3+u6D1RZ59K37qhMYRFIeTB2OSK+5aw/3dzpa7uQ/zo7mUGY47quig9j
+	 IkFuXbRz0/yWeLHhlxBlpJfQg2+tq8BBN+KpZ5s7KrncIpHPfCAd35G8TmviK5qnfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797268724;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=3zYvtPSZxZlP2yXIaHt/FKbxH405EaWjScpexhB2XOk=;
-	b=ipz2lEyR/u7sM+BiJ8bTzJ5miA6+kFAvMordGPKUIVX+jV45lS1b1HnVJnJ0IiPl4Qni
-	 NKdJUTgzwKmzLmuJ+X/q4Q/18WwRvfZd3oe0/RMiZzT2GpBjGWP1Gc6CwZM8CvhEJWLnj
-	 BL+52t4V2LOBeBmSieMVpuB+6kAbh3rdSuKUF6XFZmH9gRtn1N0nfgac48I28Nc6rYSrl
-	 ntXhjRHOq+92ChQA2T1ZAp35Vl0fVeUsMkl3eZRlAzGqRR/Iy3zXGlepU5nrk7MSbLwIp
-	 ThosVMnvJdvxLfEpEJQqpqmhEP9Wya4jC5IXF+0ikj6iYF80SbClWUgQ8GvErU0iLPQ==
+	bh=IqqAepxaEhe2iuy2gkJF3ZkLGz2SZ6875TMG3P+Eks0=;
+	b=yx78UH3CJUOlV4BHm9SVEJ4Wa23ey322Azsaj88FBDLW5GyBjt4Eel9539f0SDAXX7eo
+	 RX3VAMFI8G5ljvy5wRUvAJ9HVEvKGL7iohhCVth4kKSmq5PXtrO9BnkGSdYQ60R5YYkCt
+	 SP5O8voNJXHEZHqqwhi+oAJq4ItZ0SpupkJbmBw5W6CWDtq0gNiRMIHnsDU/tU+RV62o+
+	 KUqVDqFwPIijl/04WW46m4C88HNjnegqJr/vQKsPAM/7C1WdNSpBH6/ri/lbnEaqZN1GH
+	 EUxjHWE6wc1GA9ds0BA4BPS9YaAScwTjaSBD2LtAyDqVp4XmPWFHen0Ytb9zPUjCH+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HC6ZbcAW;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BLyelBaC;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69212606A689
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 17:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69212606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82402606A329
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 17:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82402606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HC6ZbcAW
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71bec1453ddso3907769eaf.1
-        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 09:18:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BLyelBaC
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86288992de5so185249a34.1
+        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 09:18:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797268722; x=1797873522; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3zYvtPSZxZlP2yXIaHt/FKbxH405EaWjScpexhB2XOk=;
-        b=HC6ZbcAWxTlOylqszsKdVUnRTCywf9g6Xa8NJ4YSox6x3CH4rFGW4nd/48suGzXH06
-         ZFn3xmK99w3L/rJ0uYvp2AII/nHkVAVWpB9rWm7VWCYvXkPZhOgdXRxceXk/QunMGRFm
-         wuXR5Eh3i1eyD9XIOrGs4RohgMQvhPGOogx68/jQhdQJTfXoBHTzuPV9ATxRDmRCBA6E
-         n0ZyDiUpO9iDqrZZx569Z3Ru4iznznZr9aIDOZ5Lazw260tI5Sspquu1/n1hUeWejuz6
-         hEtU7uSj7WcY7CqPKacmsR8Ut81YLeHRtgTebQfjEQmC2XusAMWo9zyAnM8C39kSpigL
-         lEDQ==
+        d=baylibre.com; s=google; t=1797268723; x=1797873523; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IqqAepxaEhe2iuy2gkJF3ZkLGz2SZ6875TMG3P+Eks0=;
+        b=BLyelBaCMGUO5C+bA1kuDNlWg41DWmVjCM0Yqvq/eu4Fa7fgcLFsx1xvRVxx3PUnLd
+         FcCaSiYW9EFbk7nzt62ncF3/onnRX91lN0Z3o2Ka0v1ObcfbtkRe3Qs+JMLd9G1V79DL
+         4W5E+eqp6XZDGY9Yjtj3Az1CDKFvSRCh5id46NwwWgg/ZI87U9eegHgMSRKdW3FQtlfZ
+         a279rNWuxjm0SnOifj8PNsKpFrzJzX1jgVAzDR4oKzZKi8sN49AuMob2BPgt5nqxC908
+         En8IS8H6OksV6Waf7cfTrh0BNZ29Lhl3/eEMCAetXrTt5KMK5HWHZzxEdQx9obyLbL6l
+         p8gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268722; x=1797873522;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3zYvtPSZxZlP2yXIaHt/FKbxH405EaWjScpexhB2XOk=;
-        b=nDIEmx8Aicdop/ExAX6ilI06kWF/TG84YYl8/FJKxAR9seNfLNLRsPVQBv6O3x6zo4
-         moLpiafNDGaubr10/hUZmC9wrYzk0IfBnWg2LhDQQ7qJKHWtXJmSLOLU3D6dCYn15aJj
-         IQUVPkzeNKa0bqmOOTPHNRQKIoO9QRQBvSMkeuTEYd0WpmgO6JqndlipU+AaEMB0dlsR
-         U8HOvdo4GD17DwSiMuMkAWScIw+SEzd2T08aiGgLEtvBLAX9WdbtuXOE3LAJytVD8aNv
-         wkHzgAK57+Q5OHb4ZjFdml196YPCOqpAKSmaQYdrArdX4o+Z1IqlYaL6Ndk77th8mhrF
-         GGNg==
-X-Gm-Message-State: APuU4Z+rS/UC+nRkZHekZNWgONy8/benZyQS6BEZKmsr9unJrQJ9XF/3
-	ixIaIMCjNQfbdH8/EU++jndYi7XPI/12XE2qYX3p3gGyjXc3wa3ocjTge4eDx8dcHXkFDRLIzR+
-	Lwn/J
-X-Gm-Gg: AZFdTZdhw/+MCKxdm9Bh+Pyyb4qVzfIxOSA+42/akoLOQ4G86CjO4Wr0T0NcFo16SA7
-	4fsF28MWLLXu3/+s1LAt1T8WNJjKWNzwSUAyOjoxCXeab0E4lh//I9E7FtaaYjwCyKcEzSIMjh8
-	wRULDuWwSRhzla+70D+5gIvr2Uvy5YRkEpN6qdNMDNT2gfjhbkdd6JOLJeg0K0bcPypxz23ES36
-	mc92cSRcM6YOCoh6Al1RykFmHjseiCyYnsp7GulMCbISqckY0q900ay85x0g3an+09ZW4H2B6sH
-	sCY5tudbOCA+mwaWVAooV1i23zyg2lzORWw/S+O7jJgPneVl0dWCvzW7lPE37Lom83ANPDtqG5C
-	SIF3xcXtqU1aVfCt5qmbDL2jW35Qac7gcFua5MxpVHzsXJVigHSgmUInhz/ZY8v47UvnjzDtvrI
-	1h7q3FFl0EQy4WbPBlLu8K7/t2CzLLi/F2ui1aVgoglG7w5Q2264zXaVKwL2sZZu1ZiOwiHhsrq
-	KrVBgIhBCu5Sv+JGDpZqJ9zgz7hUd00VJrh+3XOL2uFK/r02yQ2O350/V86k7IEW72s4IErP7Gh
-	OhCDkxkiWZ98uBQ4MiUbZLcik8eysTLqvepylibpxng9/9cV6ge+laI=
-X-Received: by 2002:a05:6820:209:b0:716:e855:4ff2 with SMTP id 006d021491bc7-71c623b2c13mr6814103eaf.49.1797268722370;
-        Mon, 14 Dec 2026 09:18:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797268723; x=1797873523;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IqqAepxaEhe2iuy2gkJF3ZkLGz2SZ6875TMG3P+Eks0=;
+        b=wLuzIQSkGZjZIR9mGcgIgMlMJkWCvsKdWIIgg/UZJNHa9UQWXVyKnmSCaD2UmSxR/l
+         Yza61+IAW75duJHDfYLYxOVlOka+JaUd8NJJUYBSr9LXYaKm737ukBkQ1wSfqj20WsiA
+         5Pn8zUiBzCkCKG/fZ38CN2AcA4eVKTIURTZApV+RB6WKgbr0ZA98nV6xO+Jnn/VRJud3
+         UAD1Oe/nVpvGgMmVZTVtEah4uVAekYGpQUwXBjfwWIow9SaQcyrFAMTLnbbUYKa/e/md
+         r6SVT9jUTlV9PX9lFe4brQAFAVYSf2qP2csufCjPzdhK1PsFip2MFr+m89xfHhN35eKL
+         XSHw==
+X-Gm-Message-State: APuU4Z/hMOenp5p5Mp7KIyp5u+SMjqFYJ+mBitRC8EOL6JiswmXLcQ0L
+	EOQ5kWOdvgH5R59lFpLryW4RhLOK2i7c2eJtEQfvbkXAK/c3EAGMYqoh7mD5R4O/4AY=
+X-Gm-Gg: AZFdTZcSNc5zHl0GC0wm4aDtjIBDaNufpt8C4pBweH6GFAfpB6j3j3zlsQluf6fQ0zn
+	iKfm2etDEF1GLrHQDjkjcMcXdO3pL6GsbFgH4/mQRHZvn+GuigD6V+CwYHCvDogrjZUaGv/shAV
+	jP0BqlTD9ep+JxhcZ2fx0U+E49UVLZeOX8sQvhmhohaYkofMm/wnbnwvFTA6sU6USXjJS7Zd8O2
+	bdX+wCwLAuLYhLh6GJ7HkL5NfU5k/fmr4vBj5Ngc0/RSlauGlByInKOtdrmco/4PF+5eV4bD+La
+	bXV+plXi4I5XQYrsj3tytxjbc6QXSr6KWVdxrUKZ3VwT1bEb6JoW2bokVSjorKR0biexdLZKSNn
+	c3SVvPdJr8Y3PeuepELM0oQGm+jhennwwelgT6tJhwzsig5qLOaNDysu3hFkRhYGuau2hGUHvyj
+	89UOmN90Z5Kb3CDjLzZJXRg7B4c3ikHRwzzlJCA9JhDPEMbOEa49uxTCDGVhdhX8KYUGvbCogyV
+	0pxIsflfgEOBGH4q87AleVmbGo2jJKqh80hdpnH4LkrR9T2GV7qB7kq4GR5m4D6MiVk2AL1nbjD
+	VS34v3a1+QFQ+gdpwF/52R9sdKy1YYBmi0BgnX/ThorOXKr7Mk+FZm0=
+X-Received: by 2002:a05:6830:3102:b0:864:4cf7:f4f2 with SMTP id 46e09a7af769-864ae803387mr432064a34.25.1797268723368;
+        Mon, 14 Dec 2026 09:18:43 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:300e:26ab:7b88:ccd9])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd67b79sm6348642a34.17.2026.12.14.09.18.41
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd67b79sm6348642a34.17.2026.12.14.09.18.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:18:41 -0800 (PST)
+        Mon, 14 Dec 2026 09:18:42 -0800 (PST)
 From: "David Lechner (TI)" <dlechner@baylibre.com>
-Subject: [PATCH v2 0/2] iio: adc: ti-ads1018: allow reading attributes
- while buffering
-Date: Mon, 14 Dec 2026 11:18:16 -0600
-Message-Id: <20261214-ti-ads1018-attrs-while-buffering-v2-0-6be7052d51d9@baylibre.com>
+Date: Mon, 14 Dec 2026 11:18:17 -0600
+Subject: [PATCH v2 1/2] iio: adc: ti-ads1018: add a lock for chan_data
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,11 +93,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOQQ6CMBBFr0K6dkynRCCuvIdh0dIpjEEwbUEJ4
- e4WPIHLl/y891cRyDMFcc1W4WnmwOOQQJ0y0XR6aAnYJhZKqgIVSogM2gaUWIGO0Qd4d9wTmMm
- 5ZBpaQONkfpGVNTIXSfPy5PhzJO71j8NkHtTE3bsvOg5x9MvxYcZ990duRkDQ0lWltFgWrrgZv
- fRsPJ2b8Snqbdu+TMlq8+UAAAA=
-X-Change-ID: 20261210-ti-ads1018-attrs-while-buffering-1bf03508db03
+Message-Id: <20261214-ti-ads1018-attrs-while-buffering-v2-1-6be7052d51d9@baylibre.com>
+References: <20261214-ti-ads1018-attrs-while-buffering-v2-0-6be7052d51d9@baylibre.com>
+In-Reply-To: <20261214-ti-ads1018-attrs-while-buffering-v2-0-6be7052d51d9@baylibre.com>
 To: Kurt Borja <kuurtb@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>
@@ -108,43 +104,136 @@ Cc: linux-iio@vger.kernel.org, Chris Hall <c-hall@ti.com>,
  "David Lechner (TI)" <dlechner@baylibre.com>, 
  Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1173; i=dlechner@baylibre.com;
- h=from:subject:message-id; bh=OFMvZLh3h4sFNXrsWYwndkow3lZsDr06EiLCWFDoEvQ=;
- b=kA0DAAoBwswgAf8Bj8AByyZiAGsgJOKhscIjLXJwd6JUOCtmDl3lj+WKSMNQcueR+emszAq6a
- YkBMwQAAQoAHRYhBOwY2Z5iDoPWnNhomMLMIAH/AY/ABQJrICTiAAoJEMLMIAH/AY/AI38H/1Ao
- xYyRhUgd99TPu3qQgrVzNiOeUJluM0U6oa5vSp+ntY7x8zI6jT9moTKWm0KqPj0+E93md21UyzH
- UapVJLlgAT0Oxo+lzkvzGbZ2gx0QL5yad2YdgmYTE/eAMELZirvhPb0wNYQwTwize8bO430bqjs
- WFSppZ5owau0Ta1Bw/uYTGsOJvJdPnpOQX6ivW0BH62xwEdZT2WhfTvvoaFPeVpsMOqoLbR+NB6
- HhVoeH2QLKyWpFgpW4qbqHmLpspB0g+YHCOXaqMzVOtvkL7IUZyWMW/1oht8oWeNz810c1joO11
- thXnxBANVk/PLAxKja+OL4fNkxqJ+5oPEzuBq3M=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3981; i=dlechner@baylibre.com;
+ h=from:subject:message-id; bh=VpY3Bbmm2ZXvTlG0pimAOth7XOmI91rKM7fVz/xrj6w=;
+ b=owEBbQGS/pANAwAKAcLMIAH/AY/AAcsmYgBrICTnysdNZYA4Oa/+RMYEQNFzd5UWRwoYY+41d
+ 0k8nl3kvuKJATMEAAEKAB0WIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCayAk5wAKCRDCzCAB/wGP
+ wLeQB/0Wpi+dOUYfCT6R7TRELNFUnComa5uBY+nAa8VwiU+7kbMTeJt1ySy1dO2zsxEg0im+V+9
+ 1kNSqZcNaoNC3IueG8Nhw6l4fXBzn1ZiAphx7GUYLd7vnfJLEwOhhAqBRe2+NwicnVrj9zkzmaJ
+ ilKdsDgkAa7P2u8olmsEFRMxfElwYFXI7w04CIXXKMxS0JDywrA8qjuZ1mm1e7GKA04x7w2qYlO
+ OR5J2YVjqG7h7wojjrnm+T6xV1F50JqBWRjWkTnoVofMq6XZT3VwyRkMm7Heox7RqvBaTxp+x6c
+ KRciMu3beLX/Fu63imvonLt51X90i38QOthlrYEk3rlFgTFe
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 
-Make it possible to read scale and sampling_frequency while buffered
-capture is enabled. The first patch adds a driver lock for the cached
-per-channel settings, which were only protected by the direct mode claim
-until now. The second patch then only claims direct mode for raw reads.
+Add a mutex to protect chan_data instead of relying on the lock taken
+by iio_device_claim_direct().
+
+This is in preparation for reading scale and sampling_frequency without
+claiming direct mode.
 
 Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
 ---
-Changes in v2:
-- New patch to add a mutex to protect chan_data, since reads of scale
-  and sampling_frequency no longer claim direct mode.
-- Link to v1: https://patch.msgid.link/20261210-ti-ads1018-attrs-while-buffering-v1-1-a0f870d176f6@baylibre.com
+ drivers/iio/adc/ti-ads1018.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
----
-David Lechner (TI) (2):
-      iio: adc: ti-ads1018: add a lock for chan_data
-      iio: adc: ti-ads1018: allow reading attributes while buffering
+diff --git a/drivers/iio/adc/ti-ads1018.c b/drivers/iio/adc/ti-ads1018.c
+index 8f2d03eee77b6..9b6ece25270bd 100644
+--- a/drivers/iio/adc/ti-ads1018.c
++++ b/drivers/iio/adc/ti-ads1018.c
+@@ -13,6 +13,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/math.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/spi/spi.h>
+ #include <linux/types.h>
+ #include <linux/units.h>
+@@ -89,6 +90,8 @@ struct ads1018 {
+ 	struct gpio_desc *drdy_gpiod;
+ 	int drdy_irq;
+ 
++	/* Protects chan_data */
++	struct mutex lock;
+ 	struct ads1018_chan_data chan_data[ADS1018_CHANNELS_MAX];
+ 	const struct ads1018_chip_info *chip_info;
+ 
+@@ -249,7 +252,6 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
+ {
+ 	u8 max_drate_mode = ads1018->chip_info->num_data_rate_mode_to_hz - 1;
+ 	u32 drate = ads1018->chip_info->data_rate_mode_to_hz[max_drate_mode];
+-	u8 pga_mode = ads1018->chan_data[chan->scan_index].pga_mode;
+ 	struct spi_transfer xfer[2] = {
+ 		{
+ 			.tx_buf = ads1018->tx_buf,
+@@ -265,9 +267,14 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
+ 			.len = sizeof(ads1018->rx_buf[0]),
+ 		},
+ 	};
++	u8 pga_mode;
+ 	u16 cfg;
+ 	int ret;
+ 
++	mutex_lock(&ads1018->lock);
++	pga_mode = ads1018->chan_data[chan->scan_index].pga_mode;
++	mutex_unlock(&ads1018->lock);
++
+ 	cfg = ADS1018_CFG_VALID | ADS1018_CFG_OS_TRIG;
+ 	cfg |= FIELD_PREP(ADS1018_CFG_MUX_MASK, chan->scan_index);
+ 	cfg |= FIELD_PREP(ADS1018_CFG_PGA_MASK, pga_mode);
+@@ -313,7 +320,9 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
+ 	case IIO_CHAN_INFO_SCALE:
+ 		switch (chan->type) {
+ 		case IIO_VOLTAGE:
++			mutex_lock(&ads1018->lock);
+ 			pga_mode = ads1018->chan_data[addr].pga_mode;
++			mutex_unlock(&ads1018->lock);
+ 			*val = chip_info->pga_mode_to_gain[pga_mode][0];
+ 			*val2 = chip_info->pga_mode_to_gain[pga_mode][1];
+ 			return IIO_VAL_INT_PLUS_NANO;
+@@ -328,7 +337,9 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
+ 		}
+ 
+ 	case IIO_CHAN_INFO_SAMP_FREQ:
++		mutex_lock(&ads1018->lock);
+ 		drate_mode = ads1018->chan_data[addr].data_rate_mode;
++		mutex_unlock(&ads1018->lock);
+ 		*val = chip_info->data_rate_mode_to_hz[drate_mode];
+ 		return IIO_VAL_INT;
+ 
+@@ -394,7 +405,9 @@ ads1018_write_raw_direct_mode(struct iio_dev *indio_dev,
+ 		if (i == ADS1018_NUM_PGA_MODES)
+ 			return -EINVAL;
+ 
++		mutex_lock(&ads1018->lock);
+ 		ads1018->chan_data[chan->scan_index].pga_mode = i;
++		mutex_unlock(&ads1018->lock);
+ 		return 0;
+ 
+ 	case IIO_CHAN_INFO_SAMP_FREQ:
+@@ -405,7 +418,9 @@ ads1018_write_raw_direct_mode(struct iio_dev *indio_dev,
+ 		if (i == info->num_data_rate_mode_to_hz)
+ 			return -EINVAL;
+ 
++		mutex_lock(&ads1018->lock);
+ 		ads1018->chan_data[chan->scan_index].data_rate_mode = i;
++		mutex_unlock(&ads1018->lock);
+ 		return 0;
+ 
+ 	default:
+@@ -491,8 +506,10 @@ static int ads1018_buffer_preenable(struct iio_dev *indio_dev)
+ 
+ 	addr = find_first_bit(indio_dev->active_scan_mask,
+ 			      iio_get_masklength(indio_dev));
++	mutex_lock(&ads1018->lock);
+ 	pga = ads1018->chan_data[addr].pga_mode;
+ 	drate = ads1018->chan_data[addr].data_rate_mode;
++	mutex_unlock(&ads1018->lock);
+ 
+ 	cfg = ADS1018_CFG_VALID;
+ 	cfg |= FIELD_PREP(ADS1018_CFG_MUX_MASK, addr);
+@@ -642,6 +659,10 @@ static int ads1018_spi_probe(struct spi_device *spi)
+ 	ads1018->spi = spi;
+ 	ads1018->chip_info = info;
+ 
++	ret = devm_mutex_init(dev, &ads1018->lock);
++	if (ret)
++		return ret;
++
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->name = info->name;
+ 	indio_dev->info = &ads1018_iio_info;
 
- drivers/iio/adc/ti-ads1018.c | 71 ++++++++++++++++++++++++++++----------------
- 1 file changed, 46 insertions(+), 25 deletions(-)
----
-base-commit: 3d5fc6629ce1a906615410a86a5410d2722693ec
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git togreg
-change-id: 20261210-ti-ads1018-attrs-while-buffering-1bf03508db03
-
-Best regards,
---  
-David Lechner (TI) <dlechner@baylibre.com>
+-- 
+2.53.0
 
