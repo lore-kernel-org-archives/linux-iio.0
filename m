@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797230645;
-	b=3wmw9RVZtY1oPa4YHfYaATHi5RrPBHgpQCDZ5GynanPAwZF+fwdY6EEt+UiCSwU+ny3h
-	 xz4z2TnbytF6I600j6ggxlrqWRDBTEjHMzC50s4ADYJIBCVeTGtN+S74BgKHTIvH4DUAC
-	 xW2FGY+Lj9bgR5mZi93jyLF0TeWz3PQmdarI67lCLVcPmY71rS1Mk4T3Yjo5dv4RfcctG
-	 fOxR8XGXPXButE5yYi0UrBppedY2GqQTiaA9Cmg2OfYuR+UdRJ86ZkGlTM7+yOxNcep0Y
-	 hsXFSkDDs58OXbKdtIIBRoFWD6mkjQEEmIvZ8zFATSOhhWFkvW2L4JywPdrMdpBFLIA==
+	t=1797230643;
+	b=yTr+zseJ3DezOjMtUyy8MweFJ//klBmzjDp1+vGsob4zsu+XzoyuwvUUEBYEqFbpa9tx
+	 hQdCY3hqBokgnJZhA7YvmYA9rpVUBy921eEP4U1O41UwkBlCq/NOSzk4cmQ8DIJwtjHuM
+	 dz5iaXpaKY5wqnXdb/1nmKeWqGTkLQv0tBTFP5WdrXskxiRPpVGN5xDD2uQaoq5ilHW0U
+	 o4FFniNvPSTmV8mVzvwileOjN855btzu+U9QYhMXpOE5bjAcWYop66wLxKiaJR4kmp6rM
+	 dY1NzDbsS3AU9PJrS3V2uoZ6FuZYXtStpTaBkYsJR+cM17bug+VUPr4fpf4Rub1J5lQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230645;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nPSpdjQkjIPNk6ClTJl0O8vRTKGtr8rJRsUxdTg+U1o=;
-	b=td43UakQzs8ykOZIlEe4QNUKeVG/Tkym/tGiT5uyEYKVy6Hjmfok/T5RHk/v8jZsy2de
-	 vp9x4IjnstOg3tATXwPv0RZ5Uz8VIxgxfEwC7cM1tseJU1RC1zDPLlEXSHjigKdrcfwEz
-	 pRp31M9ZvqfVw5qb7Q88hv35ue6AK/PfcMy2f+uYNUCEuAdcfdy2iqwQISUimbljNl5wg
-	 SXOlq2x1Ch9IXutyalgHVBxZYU4FtsF8SYXAL6Eg8cW7PQrvKH+E7MsJRRZfXkLUWYJJX
-	 cBRobdztiJC3ZzRZxP+7+PEUVXlxSHZRWx9XzE6MHsbltpZUIBKQEpqS4egjioVPlew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230643;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=33MzhGM0D7+dNXEXt9t1sD39EsQx4mgvd3craH/bajE=;
+	b=EvTo6yGCHsmYRqXN5q4kw9wgZyQJZpgbdc6/545LL0zZ/mpoBGtAfHB15tcWtPXnsoNg
+	 DjbZKJps7HQ3K9Vn/PDF8GGAfgOZXCAHMMKv+20/F77sJhDYZN3JNpTGnTmR/GVizd+jC
+	 MoIOT6FdSdlZaLezKW66Al6qr9WSmbGX2XWPjEs7mTHT/gi2EzCYjal8VnWWQt9XnOsub
+	 rUG1JWjv+VT2ud0tTSO/M5fbvWtQfgmpYrei6/+tE3mqg+VhtU0QbWG8iO0YHfWi4wWV/
+	 reEZ/+qQE5YTwKUbHw7Y9c6S5eE80yoFXRM0uWybNr72wuJ9hrVIaZDsXbRmyOaNuGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkIH3zbj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b3aw/6Qt";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA72A606A339
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 06:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971E9606A31D
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 06:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkIH3zbj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3aw/6Qt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797230645;
-	b=xhgtLqso2SatfMbYrNyexF8mFPFQOFBiQhUl5GmfWAR8lSX4q6cArBr5ygBuAiX7w7UH
-	 W/VA7t+gpb4bY36vfFr9IH8Q+D9Nofl+3BoFSHhVe+NSiXFLfyi5uagQ+eMBg+ZTgnHLr
-	 1IvP25POGWhLEw6op3lPttotU07DK4wbYmoo0UOBYfiAFYWV3bbhpUH3x0CNfE40JOHlF
-	 eS+cqj5jvhZRe52sthHlfOUGAbzsoLSju0uKAcoc2nD54n16JhaBkf1geI1nkEixzZv8n
-	 Xvk4s1/kx5aZvHCwpRRfE5534Y627zMOHA0kHKifspcEwre35GnHiajQUGtNPxVvvnw==
+	t=1797230643;
+	b=2MQwU11XDb6I89SJoZY9vYThEw0YUxHkvqWcneCH2z71sojGEAlHt786Bf+LKABb6nAB
+	 pMVvEnCJo+Su9Px0GH217iCjuXJ69L+6SAmXQlS0nMSCsKuIF75k8FBAoH+Fokgr5g7XX
+	 33xziFO/8LFSbo57ZXNjVD7O0qIJc0eNp0cu2tv7zXcJOXvs4ze+wmzJFNnGYf+uAnbBU
+	 iD1xVWU9K7MXqNGlCarfAUkp66JTw84WZ/oUMHHsYb70nK5KOY4vVf1zdmyPLhDqWwsPS
+	 OSsEiyH6od4x04WqYipaVqQj/srK2P0BKYxICaK6YjSO3XcwJwAj6hLXhBm3oGl7dtA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797230645;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nPSpdjQkjIPNk6ClTJl0O8vRTKGtr8rJRsUxdTg+U1o=;
-	b=2v+mjry54KAtrYbf3T2Vlrx7u9DMpBXGZ6d+FFQqJuVCZ/lFOTPpPkuWPk3FHJJaLIon
-	 eAwJC0TmG5dv2CoGotyfxPN8J+bQ+iEjjPzYwItuTx3ibkCOT2xBdV0hK2UIB0CwaV1HB
-	 ZXalKVRCwmPcqY1cpwkBkn01N3BP8PYEHrIOvdQvfTlEvYEenQ2edi7a+C1U3tY23ecpI
-	 FIiSXJYLyN6GB/w0B6ADdeWhtW6AQahDKjqFh5gLsSdNd+D62Sw7FEhiyj41Ul+ofAC+7
-	 rfRvGVErfVzHBAnKHLL2VrJNJNuT1doYWDwTz2+5gU+bvY+HMoFfLnwLd8P1c5639lA==
+	c=relaxed/relaxed; t=1797230643;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=33MzhGM0D7+dNXEXt9t1sD39EsQx4mgvd3craH/bajE=;
+	b=sEGd3wXO4kTH4Untaw/eE0dh4Z0UxzYisBf4rbJzjQ7F0RBzLhgevia6/FlI9BrISFo2
+	 eBEvQYC62m52QBv/kkt4j4+NTsW39DpsWLRIfhj9CKiHBX1RU1CQgWPPxdTAG71OxZcS2
+	 FhLc2luVJrPrF+FBm9JoPjbPCB6p5fZnR5Ojh4FA871upTX7mYSVgDVnFFd4ZaMbjwkOG
+	 687nK9ThEYw9dm2iZjlwNisS4ttgsk++xXmo0yF+smMqdUZcgXUFOSPR9ZmCIy/bUBtnY
+	 8yZ7p4L83Gn57ZXHJB42F0SifvOEVcF7lI+0Zj98UagRIGsXrNQQX//S4a7uIavqefg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E4361F01567;
-	Mon, 14 Dec 2026 06:44:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AE6381F00936;
+	Mon, 14 Dec 2026 06:44:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230645;
-	bh=nPSpdjQkjIPNk6ClTJl0O8vRTKGtr8rJRsUxdTg+U1o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KkIH3zbj3UTNutDaCdhIdTBS+DaxdnNBvvcjYXvQLZdJt+R9QYLVMQcT5HxuN7S9N
-	 v9+gxEP8W/aDDhQGnXqbgcAm4w7x4nFFnFw2tJykeWUa2ehXzXp8N1r9rXmxEJSX+d
-	 0KbMnMNWUqRdWk1Lyq+ug2gxrc2IS1By+ELC6oNziNRmExnZ2Dek7j/RZrlTGhK4cN
-	 Od/cNZp0e7JVMrBfqacKmpRADTRuuo9s12QAQhua9kJ5XvgMNsAhhJ8c2MOZUj9UeV
-	 y75OPvq0Mb7Za0l3PI1Hm+37v6XnH74hIkgnhuzx+Z8qpzGVV3PXnmxtQNvCq6Gwtu
-	 3GvU5/UHwv02g==
+	s=k20260515; t=1797230643;
+	bh=33MzhGM0D7+dNXEXt9t1sD39EsQx4mgvd3craH/bajE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=b3aw/6QtQtoYJyBmGb1lU1LrDoga+lDClChYb8w6KNqKe3gt32ftbOE65gS+4OrdY
+	 5jZjJJM6x1H93mJEp20cTmxHZBLou4MZddGWn+oS1uRm2naITwEIQY2/aAgMhDHtnF
+	 UXmRH78YWQ0KElbbE4CKcM4HD27dmx/obJoh0jK/+0jVgf7qh/nFA9Q/a+xJQE8GXC
+	 gVy0r8kgsVPkzfEgc8dMiZfp9BSymIpTEsHin2481WD/PTpMKywZ6pwtMMtqGvRbX/
+	 18lIatjrboVBjiX87drfju1y9N0rmEuSkO72r9Fpqf5v98DnN4hnSfYS4VDoVKvDLN
+	 YEAXfD7kPVlVA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D138053A07;
-	Mon, 14 Dec 2026 06:44:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2E743539DD;
+	Mon, 14 Dec 2026 06:44:02 +0000 (UTC)
 From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 14:44:08 +0800
-Subject: [PATCH 8/8] iio: magnetometer: yamaha-yas530: handle unknown
- YAS530 versions
+Subject: [PATCH 0/8] iio: two fixes and more checks of register values
+Date: Mon, 14 Dec 2026 14:44:00 +0800
+Message-Id: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,9 +84,11 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-iio-register-value-checks-v1-8-2b1df35ea10b@gmail.com>
-References: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
-In-Reply-To: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADCQH2sC/3WMQQrCMBBFr1Jm7YCJIsWriItkOmlGpZWZthRK7
+ 26ia5fv8/7bwFiFDa7NBsqLmIxDAXdogHIYekbpCoM/+ovzzqPIiMq92MSKS3jNjJSZnoYUuti
+ G5NtzOkH5v5WTrN/27f5jm+ODaarBasRgjFHDQLlO/9NVhH3/AK6/7leuAAAA
+X-Change-ID: 20261212-iio-register-value-checks-cadb8af284f3
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>, Denis Rastyogin <gerben@altlinux.org>, 
@@ -100,61 +102,54 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, linux@analog.com, 
  linux-iio@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230640; l=1540;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230640; l=1784;
  i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=F97j2M6bnKf5T8auP2LU1BBZkclY9pypndq1YOPINbw=;
- b=oXTwYhRuYG5wZ6rcp7aYN6PPqE0EWevvsdqjVvlYWclE/VXqb2YdGd4xx+OnwCPYAzwLje8sM
- LVx/7CWbElPD6kYG/ZsSD+M5Q8Z0mA53CXtApp4xh3zGf/yKuyD9LuB
+ bh=Bq8corXzAKgt6RYSp+/0KOsrR9YT+wzzIhL6ytFaO3E=;
+ b=pqkmxQDoJe19cm5R0DQogV3WF1VTuLm2FhdtCnNyW1m4r8dgQZlDtJFdr63BS8z8pUv8y+X+O
+ IdD4P2Jy4HZBVKGVNFbu12ku+mrgDU7YC4v9U6T1GXpsKF/h1Co5/2k
 X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
  pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
 X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
  auth_id=1755
 X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
 Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Patches 1 and 2 are fixes. Patch 1 fixes the objtool warning that the
+kernel test robot reported for the bmi323 patch of [1]. Patch 2 fixes
+the IIR code that mlx90614 writes for the MLX90615. Each can be applied
+on its own.
 
-yas530_get_calibration_data() takes the YAS530 version from two bits.
-yas5xx_probe() prints version_names[version], and that array has two
-entries. Version 2 or 3 reads past it into other fields of the chip
-info. Version 2 prints a garbage name. On a 64-bit kernel, version 3
-takes two integer fields as the string pointer.
+The other patches add the same kind of hardening check as the two
+earlier series [1] [2].
 
-The measurement code already uses the version B coefficient for any
-version other than A. Warn about an unknown version and keep the
-version B settings.
+[1] https://lore.kernel.org/linux-iio/20261123135554.2983499-1-maoyixie.tju@gmail.com/
+[2] https://lore.kernel.org/linux-iio/20261130122853.2473023-1-maoyixie.tju@gmail.com/
 
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under ASan and UBSan. Not tested on
-hardware.
+Maoyi Xie (8):
+      iio: imu: bmi323: check the sensor type in bmi323_read_raw()
+      iio: temperature: mlx90614: fix the IIR code written on the MLX90615
+      iio: temperature: mlx90614: check the IIR code in mlx90614_read_raw()
+      iio: accel: adxl372: check the FIFO count in adxl372_trigger_handler()
+      iio: imu: inv_icm42600: clamp the FIFO count to the buffer size
+      iio: imu: adis16475: check FILT_CTRL in adis16475_get_filter()
+      iio: gyro: adxrs290: check the HPF index in adxrs290_read_raw()
+      iio: magnetometer: yamaha-yas530: handle unknown YAS530 versions
 
-I used an LLM to help write the harness and this patch.
+ drivers/iio/accel/adxl372.c                        | 4 ++++
+ drivers/iio/gyro/adxrs290.c                        | 3 +++
+ drivers/iio/imu/adis16475.c                        | 7 +++++--
+ drivers/iio/imu/bmi323/bmi323_core.c               | 9 ++++++---
+ drivers/iio/imu/inv_icm42600/inv_icm42600_buffer.c | 3 ++-
+ drivers/iio/magnetometer/yamaha-yas530.c           | 6 ++++++
+ drivers/iio/temperature/mlx90614.c                 | 8 +++++---
+ 7 files changed, 31 insertions(+), 9 deletions(-)
 ---
- drivers/iio/magnetometer/yamaha-yas530.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+change-id: 20261212-iio-register-value-checks-cadb8af284f3
 
-diff --git a/drivers/iio/magnetometer/yamaha-yas530.c b/drivers/iio/magnetometer/yamaha-yas530.c
-index f9afe9a59464..a69504d9120d 100644
---- a/drivers/iio/magnetometer/yamaha-yas530.c
-+++ b/drivers/iio/magnetometer/yamaha-yas530.c
-@@ -838,6 +838,12 @@ static int yas530_get_calibration_data(struct yas5xx *yas5xx)
- 
- 	/* Extract version */
- 	yas5xx->version = data[15] & GENMASK(1, 0);
-+	if (yas5xx->version > YAS530_VERSION_B) {
-+		dev_warn(yas5xx->dev,
-+			 "unknown YAS530 version %u, using version B\n",
-+			 yas5xx->version);
-+		yas5xx->version = YAS530_VERSION_B;
-+	}
- 
- 	/* Extract the calibration from the bitfield */
- 	c->Cx = data[0] * 6 - 768;
-
+Best regards,
 -- 
-2.34.1
+Maoyi Xie <maoyixie.tju@gmail.com>
 
 
