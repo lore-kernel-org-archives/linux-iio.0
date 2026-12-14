@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=kJtwtaAbVu+yb+effKnSDvflM/drvG9yiho46PQDx/Kzz9CG85iL199ZXjPPpCFnsxdV
-	 NV4/O3c6BSx9/x+cnTvBBwjhG6DasBUveI1Gk8Rf1bScnxfyK864xP4PaM9mUcgHqjycO
-	 nee5TYEQXE/ASRswE/m2320D7I0XP7M40PaO5M+uV9685ipApjzp392OP7PGtx5GylXJE
-	 EepV4JM51WvTuVC1qGjZm7hvNWj0T2IiVRjfCnUFkr4IlvcwhvfBccEaZyXm4sibZ8D/u
-	 CKmTVnrLcrM9pPtQrsJOezKHQ/9IsQTJ7TARqfGFviBPGpYuK8Wts1tBiGENImcuxyA==
+	t=1797239284;
+	b=kcIogHbDBJZv2K1DovS3P9kbHdetY3ni0P/ZZkwQxqV30RdT6xoGACczdX5hchUVcgoR
+	 TI7jrivTagSSlckBi5dUKJC/s3MlqjLQyFZ8NK0XnBjJ7MdeD6a9fjwSdzkKYG4zNaGRq
+	 qBFlKOpERhT0XwvKyrb5/MzFVcM/Glrou1VvkPEIBwjZ31bhUOLD0ylqWd0LH726YXpJK
+	 ATaFPfOeSYX8riKRdVzNjxj/FjY2uaikHRo9UTsZwNiv9mCmCb+9m1heS0YW72tiNOUFg
+	 10+XD2qCvjAwWIbn7zogJAvLfjOdC3GvaLqQw8UsoACV0jl7K5pREfmN0bV5Sdjz6eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wpItuZTo53bSQStXlH8KxjrQsXo6mmEG7Hmdpuux6vU=;
-	b=JsQMVzuELP/0+N91IFgzIPxLTo81JzqrsXt49DX/jEtau6kg9jLhiYxACUFVQby9tx7J
-	 qk4hbNssTdILAqdfjlZjXyYdCDcEINOQlYSYJh+5J4UZH3Z9sy1dqObrtYuadSJlrunHY
-	 JQ2Mepi9sXbwfTbPGKfvO6vQIN68+Uwdn61KUgoej6XWm2z3GjnO5ov9RGo18JPOowxZO
-	 Tl9mAveeKgGHbwRRFvBqSaXJJF6ZQXo/WzRFOCH3T3LzrTbIbmGB66g9vTo9GafNrs4G1
-	 D863QWtStH2YFjTDS8dX7glN5bn/Fo+o6uBEyUADPQagVSz3bmv6J+wavqXtVdLVniw==
+	bh=ouDkjL+6z4n+mJ0QEDZnnzL6KiPC0Xq0bCZ2Lb32NDI=;
+	b=rrFz6u0ogmc9P8oTPUSIau0gzlI2dHrUT93pHbAMkR02p5E/lceHfGJpsK2u5hNe4Y0S
+	 BwTytz2EnIKZXBu7pHf4c0aIjFHYpSnZDAyQIymHlJRDvT4Q0Sm5vBtUd7ZfFSeFvsBBP
+	 OGES1826DLlLJ+M7zPji86EAo1RCpCs7z/LnttkYuXNwf1TM94u77W0OQPMBLXSlgWDg0
+	 VmgMSL+K2c+VJodwJt82OlAz8DDwrdBnbhNBC6JV3xfPFQh655n8MQkHP988ar2dX3h4O
+	 PUIf1G2aJCKQCdVcyJGAOjnGjSHtEvNsApyhanQ2FdyXX+20YqyrLvEA7JtDbkh2vPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WP8exruO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/jMZPrS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCA66074053;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WP8exruO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4543B1F0180F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8146073957;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/jMZPrS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840F11F0282E;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=wpItuZTo53bSQStXlH8KxjrQsXo6mmEG7Hmdpuux6vU=;
+	bh=ouDkjL+6z4n+mJ0QEDZnnzL6KiPC0Xq0bCZ2Lb32NDI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WP8exruOXlPRKPXiBV7MdBW5JUqqpqR9w5B/TOxm3jrFa0fNppkHTV86SVQcl8APW
-	 SKbXGfLJc2sGLjrNsVhUVP2AdDNz/oJx9JtMussLdQRf0tp4z+8YUlwn/36fk9OMSW
-	 bonE2zRqCvkcJ3U7SmsmvmfdE3tbXGT4nLQoplJE5V7tJgjkyAeQOSUdMPsvjjiEVP
-	 fPDH8Kf6EECYr8W8u/hBBdfXUc9tCR2wIxjCllXPF9YGmvxFDVLd3mlyl+/HCvpXKG
-	 H7qRnJX+JgScOa9jGck+IFbSlmM9FaGoOfU4TSR9rkK5nO9og3dlfl2aV657+myQlB
-	 JRZMFeSol7hQg==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=m/jMZPrSMOft3BPgWQjmPyYrHQxcQz0zYw6qEJRX67xsoo9W281m6cEbv+ktjbOCg
+	 /t9RS6vV5aHlYTilu3dBjvK30VNa+GWPB8qtUSO/DtbPUAvNkv39MzkiWLDt5O5Aby
+	 CXCgdNNqRf1G70YEo+AnbXRBB111HCKvYKlwIyZkUoa3xI0RnDUDrdbMVCgTrJHIY1
+	 wcCh/85cCG9OLGBydSyMdSlL6oD7dETv4/TCbGUqQIq9VC52X58Inb/eKMrk5bxoEb
+	 EncaMD8rk8BADyI7nR9j0WqoJT1t/RPt/GmPNQ/MrKsbJI/HAzVvfIgMgzL2nWc5k5
+	 twLzcvXV+QJtw==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: David Lechner <dlechner@baylibre.com>, stable@vger.kernel.org, 
-	linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	linux-kernel@vger.kernel.org, Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH] iio: humidity: hts221: set up the trigger before
- requesting the IRQ
-Message-ID: <20261214-favorite-prehistoric-hedgehog-06e3ee@quoll>
-References: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Andy Shevchenko <andy@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, linux-iio@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>
+Subject: Re: [PATCH] iio: pressure: dlhl60d: initialize completion before IRQ
+Message-ID: <20261214-flawless-archetypal-bettong-feae18@quoll>
+References: <20261212035003.2884907-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,63 +59,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212035003.2884907-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:23:23 +0800, Yuanfu Xie wrote:
-> hts221_allocate_trigger() requests the threaded interrupt before it
-> allocates and registers the IIO trigger that the handler polls:
-> devm_request_threaded_irq() is called first and hw->trig is assigned by
-> devm_iio_trigger_alloc() only after that.  The interrupt is live as soon
-> as request_threaded_irq() returns, because __setup_irq() calls
-> irq_startup() for every action that does not pass IRQF_NO_AUTOEN, and
-> this driver passes irq_type | IRQF_ONESHOT.
+On Sat, 12 Dec 2026 11:50:02 +0800, Yuanfu Xie wrote:
+> dlh_probe() requests the interrupt before it initializes the completion
+> that the handler completes:
 > 
-> hts221_trigger_handler_thread() returns early only when the H_DA bit is
-> clear in the status register; otherwise it calls
-> iio_trigger_poll_nested(hw->trig).  hw comes from devm_iio_device_alloc()
-> and is zeroed, so a data-ready interrupt that arrives in the window before
-> the trigger is allocated runs the handler with hw->trig == NULL, and the
-> atomic_read() of trig->use_count in iio_trigger_poll_nested() dereferences
-> NULL + offsetof(struct iio_trigger, use_count).
+> 	if (client->irq > 0) {
+> 		ret = devm_request_irq(&client->dev, client->irq, dlh_interrupt,
+> 				       IRQF_TRIGGER_RISING | IRQF_NO_THREAD,
+> 				       st->info->name, indio_dev);
+> 		...
+> 		st->use_interrupt = true;
+> 		init_completion(&st->completion);
+> 	}
 > 
-> Allocate and register the trigger before requesting the interrupt, so the
-> handler always finds it.  iio_trigger_get() now runs only after both the
-> registration and the interrupt request have succeeded, so the reference is
-> never taken for a trigger that failed to register.  The failure paths keep
-> working: both objects are devm-managed and released by devres if a later
-> step fails, and the interrupt is only requested once the trigger exists.
+> The action is installed and the line started inside devm_request_irq(),
+> before it returns: the driver passes no IRQF_NO_AUTOEN, so __setup_irq()
+> calls irq_startup() when irq_settings_can_autoenable() allows it.  st
+> comes from the zeroed allocation of devm_iio_device_alloc(), so
+> st->completion is still all zero while probe sits between the request
+> and init_completion().
 > 
-> Fixes: e4a70e3e7d84 ("iio: humidity: add support to hts221 rh/temp combo device")
+> dlh_interrupt() calls complete(&st->completion) unconditionally.
+> list_empty() on the zeroed task_list compares NULL with &task_list and
+> reports the list as non-empty, so swake_up_locked() takes the first
+> entry of the empty list and reads curr->task from NULL - 8:
+> 
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task sh/85
+>   Call Trace:
+>     <TASK>
+>     dump_stack_lvl+0x68/0xa0
+>     print_report+0xcb/0x5f0
+>     kasan_report+0x96/0xd0
+>     complete+0x5f/0xe0
+>     dlh_interrupt+0x29/0x40 [dlhl60d]
+>     __handle_irq_event_percpu+0x115/0x430
+>     handle_irq_event+0x59/0xc0
+>     handle_simple_irq+0xdf/0x100
+>     handle_irq_desc+0x60/0x80
+>     generic_handle_irq_safe+0x4c/0x60
+>     fire_write+0x47/0x60 [dlh_stub]
+>     ...
+>     </TASK>
+> 
+> The <TASK> and the generic_handle_irq_safe() frames are the test injection
+> path; from a real hard IRQ the same read panics.
+> 
+> The sensor is already powered when the driver binds, for example after a
+> module reload or when the EOC line is asserted at probe time, so an edge
+> can arrive in that window.
+> 
+> Initialize the completion before the interrupt line is requested.  It
+> only touches st->completion, which is already allocated, and it needs no
+> undo on the error paths.
+> 
+> Fixes: ac78c6aa4a5d ("iio: pressure: Add driver for DLH pressure sensors")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/iio/humidity/hts221_buffer.c | 18 ++++++++++--------
->  1 file changed, 10 insertions(+), 8 deletions(-)
+>  drivers/iio/pressure/dlhl60d.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) built with
-> CONFIG_KASAN and CONFIG_PROVE_LOCKING, with the hts221, hts221_i2c and
-> regmap-i2c modules built from the unmodified v7.3 sources.  A stub I2C
-> adapter and an irq_sim interrupt drive the unmodified driver: the stub
-> answers the chip ID, calibration and configuration reads and raises the
-> data-ready interrupt, while a kretprobe holds request_threaded_irq() for
-> 1500 ms after it returns so the interrupt is delivered inside the window.
-> Without this patch KASAN reported four times out of four runs:
-> 
->  BUG: KASAN: null-ptr-deref in iio_trigger_poll_nested+0x29/0x1d0
->  Read of size 4 at addr 00000000000004f8 by task irq/26-hts221/83
->   iio_trigger_poll_nested+0x29/0x1d0
->   hts221_trigger_handler_thread+0xe8/0x110 [hts221]
-> 
-> 0x4f8 is offsetof(struct iio_trigger, use_count).  With this patch
-> applied the same test produced no report in one run, with the interrupt
-> delivered inside the same window.  The file compiles without warnings
-> with W=1 and with the default flags, and checkpatch --strict reports
-> nothing.  The patch was applied to master b3b75d4f18c4 with git am; the
-> file is identical on master and in v7.3, and it was not run on master.
+> Tested in a QEMU guest on Linux 7.4.0-rc6 (292ac9b693fa) with KASAN and
+> lockdep, with dlhl60d built unmodified: a test module provides a virtual
+> I2C adapter and interrupt line, and a kretprobe holds
+> devm_request_threaded_irq() for 1500 ms so that an interrupt injected in
+> that window reaches dlh_interrupt() before init_completion() runs.  The
+> report above was produced in 4/4 runs.  With this change applied the same
+> test produced no report in 2/2 runs and the guest reached power down.
+> That kernel is built without CONFIG_IIO_TRIGGER and
+> CONFIG_IIO_TRIGGERED_BUFFER, so the test also built the two missing IIO
+> core files from the same tree into a helper module; the driver under test
+> is byte-identical to the tree.  The driver builds with no new warnings
+> with W=1 and with the default flags, before and after the change.  On
+> master b3b75d4f18c4 the patch applies cleanly and checkpatch --strict is
+> clean.
 > 
 > A reproducer is available privately on request.
-> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
