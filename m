@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279339;
-	b=TWEIyxXh99UNcvuQyymn9uxUfl1G47qlaOAuCq+6s7mMO3VuzsKIexUWB6OgFRIN1IjU
-	 h73eaa5ToU78Vd9b8oAJDTkxNwJAz76crODjlJ3E1ZHb2bs6mcJGvnYC0B78KDwtgb2/w
-	 k0e0Gk4qyXt5inQObAzRX/K0G14n9ymUqLoqqqpN+rAAkzFpeh+60gwaFw0oVEc+QLfPR
-	 3vYFDnp2hye4t0fqAfUZ4aJafrk04fr41wb9/+rdWRblfu0Q4ZxEiSXDJ1bAGoAhYrRkg
-	 dDn7dMhhXNZ+hXONkGA9882evabhnBcWZVFJGRo5AZ2DdwSY5Xe4in699ewXXtxtN4g==
+	t=1797280216;
+	b=znqMTbETFaA7vyTDMQ+7G//KwcIJIegRbjGnNxwXaFLUA1kVrtsxTqvRi11Ma64G5bfV
+	 KM0LDsbvhrd4+JZyKjyvLg4N5TXtvfHc2+SvDQquMKV8uBIgipm8RFFaWegld6hoZ/X3R
+	 +MAaExXzqhWoHFrgOh2WuFmOdthACsCyAnzFMT/6fL9cnYCRAfx7r0ziNur/Me4ToVf3C
+	 rbRO37NK7m6z6BsWUkoMBdNVxZGdYccai/3L6kz9B4CqzAxj8DXxYm0JJyalfY9k2FZLR
+	 6HSSWbsCRazvehPSIhNPHdpogM0W9rJhkVDt/BU3cUn+SF8osbI9sOxEM6rT1DlLC0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279339;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=pw/kpF0WR4L9WsQgxlLJO0LvFyNxa4fYvlCAk290GTo=;
-	b=c7HvP6pp3JyBbWd9Yhrae1pK7Q/I1lPIE8d/ClVw1jB33sG5Eh8TOF8S1NxxrfZ7u/JC
-	 cRrNySmLWvF3Yl37Qfcs0S3dsTZAi4fvB0OnL069bkBVpTBmbkDz7D/PzqRVgS00YS53x
-	 6hwPlRj+gWUnqrfkEBPlj5j8qWvtpLIHduauFZWuvs8wlH0fq7hmBIiKV615HNYXOvfcs
-	 6I/RUmhihTI/BqLaw5+M/LOTvYzSfduoPzHmT2+RTiOL/ueQq67RBePu8NsEna2TqIddq
-	 4X2le9zautzR0q4MgihGHoa8SXID5hfLxyx8xnx6beTzV84EWbBfpxxwVx0yOWx/Z0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280216;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=PcjXwu+kGS6g4XjYNdgdQ5yXOTlQ3bfFLEEYv8A/9jU=;
+	b=V2EECHqqYDkddZi2pO/9dcBNqqdGnuH4wsTylD0jFoxErk7v9abQO0w6Ezfe3puujMfr
+	 oJLyX4YPpEYnOy3En0VID2Ox6KFOcVp2Wgrtz5omDNiSdhIZKys9XPYJpfWNfbA/RdrQE
+	 40hL58KvSoZnZhtGOMZdKeaN288UrogtYB75+qVZJ3zMYfxktviMl7q6Yc3P19Bbk50YO
+	 hVHT6jqktHqc7hLDe9usCGRJEYtwdJwF9alfghhvUTiyv6L+n/Q+oH9ct6BUC29IkM7km
+	 FSETOhLFqYpz4e88LbWx6pFdCGpgWtl1/nPQ4ksxOSNsEpoq6hhkyTWfRKvxb69N72w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo6qi3Lo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Uiz0U3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178C6606A31D;
-	Mon, 14 Dec 2026 20:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFC1606A334;
+	Mon, 14 Dec 2026 20:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo6qi3Lo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8781F00936;
-	Mon, 14 Dec 2026 20:15:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Uiz0U3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D301F01564;
+	Mon, 14 Dec 2026 20:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279338;
-	bh=pw/kpF0WR4L9WsQgxlLJO0LvFyNxa4fYvlCAk290GTo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bo6qi3LoXwAKXuyJP2TDz3AuVqLp9nk+SCQQG5WmQdJuO2DkEPZ6dkstCzw7nwl5r
-	 Jri1939EEO4n1fAVjIoiLu7Cei20o25gdtNDrzxGL8mG3bNXzqiqfcc/jZ9zoiBzm9
-	 40dlLThMWGkgOqpuvu+qYgOJtqAO7sg90Wwdb5Xc4rTvXwWDg5hRxhh6FbAElyQHiU
-	 gn8Xa5lOtm3IIbBQElrb0Hdx8gm8tlQmOYjy23uAL+fibRnMeh6lRa7PApywaGh3Fc
-	 pQpl+EU8urg7yns/DDE4hObhtEc1IKWWKi1JudxeS2VxXACq/8iIRh9wtQzxUvHaxu
-	 pk52sdfmCIrkw==
-From: William Breathitt Gray <wbg@kernel.org>
-To: contectforbusiness@proton.me
-Cc: William Breathitt Gray <wbg@kernel.org>,
-	"ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>,
-	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] counter: intel-qep: reject non-memory BAR 0 in probe
-Date: Mon, 14 Dec 2026 15:15:29 -0500
-Message-ID: <20261214201530.364551-1-wbg@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8oFXYsSVzQsW55G_cQk82UdHJMMjSisJhYI5SsJkSk6K7I87rzc1K3zFvCpG9ntnP2sVWruczWzovF1WxnjLTwFSm0dac2lF20GWIEEclgM=@proton.me>
-References: 
+	s=k20260515; t=1797280216;
+	bh=PcjXwu+kGS6g4XjYNdgdQ5yXOTlQ3bfFLEEYv8A/9jU=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=B0Uiz0U3IrKw3pkeQ2n3l+9/0YrpCnDSO/CAV+zG1sDP9PZ6AcEVP6Z+h/k/Kc6CA
+	 7ea40iWX6TGGKDwVzPwrWp1cDGTeISgI+ImGUKqQTA0/eXXbOWcDJ6n3ArnhfwlEiF
+	 KDEijwGhukqpOMI7Y0fYdQ85SkQD7gxgq8ppz8ceLjHv626E57/XzV0BRP0+1lAHFL
+	 uzCyz1TX3kOBBoyuYGC1v1wgotZkVeVPIFsyqmaxYCXijZdVk9jq/VNV46zCHxJlhk
+	 xg7jgg/hfe4IGdBc5oCBRxPzxsE20hwzWkwogPK+5DUyDFUuSwNSfnjnpQsAgdJSAK
+	 oM9UV3YLVmrlA==
+Date: Mon, 14 Dec 2026 21:30:13 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Ayaan Mirza Baig <ayaanmirzabaig85@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, 
+    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+    Jonathan Cameron <jic23@kernel.org>, Zhang Lixu <lixu.zhang@intel.com>, 
+    Zheng Shuhao <viennaoffh@gmail.com>, 
+    Arnav Kapoor <kapoorarnav43@gmail.com>, Lee Jones <lee@kernel.org>, 
+    Heiko Stuebner <heiko@sntech.de>, linux-input@vger.kernel.org, 
+    linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+    syzbot+fb951970a334aaff00ba@syzkaller.appspotmail.com
+Subject: Re: [PATCH v4] HID: hid-sensor-hub: avoid lock inversion in
+ sensor_hub_remove()
+In-Reply-To: <20261123145505.1295929-1-ayaanmirzabaig85@gmail.com>
+Message-ID: <4nq17r77-q619-5683-s281-56o4ps6q6362@xreary.bet>
+References: <20261123145505.1295929-1-ayaanmirzabaig85@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,27 +64,33 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1001; i=wbg@kernel.org; h=from:subject; bh=aaAMfKqReYO/gGq8OmJX3Oqz63O5cAmv7iYefRkCi4U=; b=kA0DAAoWtUhWyr4SIysByyZiAGsgTkah7QqQwLZjmFLvqiS4mOqR5dZT0IJFXfO3OzekSlu49 oh1BAAWCgAdFiEEjTfN3eDSJSj46J+2tUhWyr4SIysFAmsgTkYACgkQtUhWyr4SIytixAD8CFI8 it68FwTz8COYIzyz9acOX9nmaBg/xzODefHFhKkA/2BHAauMpLEAVNRkKCrpZKCh7ikbCwi41Q2 Vzc2ETFcH
-X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Dec 14, 2026 at 01:27:58PM +0000, contectforbusiness@proton.me wrote:
-> intel_qep_probe() maps BAR 0 with pcim_iomap_region(pci, 0, ...)and then unconditionally calls intel_qep_init(), whose first
-> access is a readl() of QEPCON (offset 0x00) on the resulting
-> cookie. If BAR 0 is an I/O-port BAR, pci_iomap() returns a port
-> cookie rather than an MMIO mapping, and readl() dereferences
-> that tiny cookie instead of issuing port I/O, faulting in
-> probe.
+On Mon, 23 Nov 2026, Ayaan Mirza Baig wrote:
+
+> In sensor_hub_remove(), spin_lock_irqsave(&data->lock, flags) is held
+> while calling device_for_each_child(), which iterates child devices via
+> klist_next() and acquires the driver core's &k->k_lock.
 > 
-> Normal PCI ID matching never binds this driver to such a
-> device, but driver_override can force it: probe ignores the
-> device id, so the dummy override id does not stop it.
+> Because &data->lock is acquired in softirq context by
+> sensor_hub_raw_event() while &k->k_lock is acquired elsewhere with
+> softirqs enabled, nesting &k->k_lock under &data->lock triggers a
+> SOFTIRQ-safe -> SOFTIRQ-unsafe lockdep warning and risks an ABBA
+> deadlock between process context and softirq context.
+> 
+> Move spin_lock_irqsave()/spin_unlock_irqrestore() into
+> sensor_hub_finalize_pending_fn() and pass data through
+> device_for_each_child(), so &data->lock is only held while inspecting
+> and completing each child's pending state after klist_next() releases
+> &k->k_lock.
+> 
+> Reported-by: syzbot+fb951970a334aaff00ba@syzkaller.appspotmail.com
+> Closes: https://lore.kernel.org/all/6afddf21.a11fe2ad.1b4426.0003.GAE@google.com/T/
+> Signed-off-by: Ayaan Mirza Baig <ayaanmirzabaig85@gmail.com>
 
-Driver overriding is disabled in the latest driver-core branch.[^1] The
-intel-eqep driver does not explicitly allow untainted driver_override,
-so this patch no longer appears necessary with the upcoming driver-core
-changes.
+Applied, thanks.
 
-William Breathitt Gray
+-- 
+Jiri Kosina
+SUSE Labs
 
-[^1]: https://lore.kernel.org/all/cover.1796376468.git.u.kleine-koenig@baylibre.com/
