@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.124.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249391;
-	b=uPiZlEa207k7xZJDyDnmWHMETTQgTf70tOkqkXJwcLB07/cOsyVMo15rTSZNwE8GuzQ9
-	 2oTYU+ZbnZ6PCv3DiMJY0Dmrobf9jnO4PhUYqzoI06DdAazCve7WGfJf+DrFFkM0O7xxh
-	 /XIRRCIvYoOg+JKU+O3CaICgS7/kOY6OewsTT2tv8Wm3ksLVUmPdYD3rEswrM+VCA6Hv6
-	 u7TroVXjLLLhqMvbmIOhuOovxzWhTYzP2c5hwr9JSIzEkTEPXepmH87cJzHjXczHvpJ7Q
-	 oECp33LX2pY/j234JMZAe+68zIYPiaZhNf0CyLFHlG9efx7hQ4iOpcbAcco2W2n0QIw==
+	t=1797251587;
+	b=WH28Zp/t+kln8S2bq5Wks3jaU2XqRHPszZhJXZEzc7iLiZzijfXhodmmFcd8WBolxKNI
+	 pCVlBroJrzq5aP2G9++hj691hG6AjVzN1bmrA1yFfoGiEo2biP9PgxiIGL7TvvnLCX1f8
+	 mlsmz6kif8l3FKdC3x+ylRr5t2Bk/oJ+Tf2L3ZYMcpskvPp6unUy01uZOG5/QbbZTqaG9
+	 6cljNcdNfSQ3XkVMK3eqDD0m8AgnOExFkcavkmVjabrVkkrYu6ALLjdaGXA2gX9ys3aR1
+	 bO4JEiF5BRQIHEiWj7Cny4PZISC5IoFBidodJoNiJxHpIUU7AE5dhcJhkXpYHoXU8qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249391;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=CaMtrOzsGAxbs1cI6hjAtadOMa7GFkXilDQflHwMe6k=;
-	b=QYFfgs+ea9xOgKgpjapWkd8YFSrLd39f0vZlOJ9J1jML1x/aD9t0O4vvk4su8nNnXCy6
-	 Y4chnF26sodb8w9aIF728xor6QDymCkxw/fWGVXQ1iz3rkmWU/DYpruydDEa//F/3r+NP
-	 Qm5kvnNe9utFAMCbFrncU8BAYrfw9JWnoWZiJBN13H04eulILxRgoW/YkbccDNuBx60/n
-	 3rH9IIszM5tlkOwhlqRmKed83YYUF0CzDLvRANsxGg4i+dEh/ljUkVx/qLnE9Bg/+qrPR
-	 xtmOMR/EbQANMwE760bfzYpewrlQkO0iSQ70V9USzT5McFmd2V8u6ir5Tb6rSADIbVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251587;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
+	b=ioKTUbCuyCkY5TfncaSpju2HZiMTaDMtAIIjgwWd89gzOJyTMawzkN1WfGdsu7rYOuJB
+	 vep2KENMaT/xja57ArgfP7An3QJKbZ5QYTmfpmesd0bJRqhw4V8NLuj2F+5EipBCzmMj2
+	 WfExlwTB+c2exAtZY3AyeLQvbwhVZzaJkGeOcTgNOpITuiWIHvQHOL/R7aocJ0NVgyHZe
+	 Zsvy0AxI2v6mZhP6DNNklUvMELKokew7ZiC4gX19NdtP35jiv/BRndtjgK5JTvcZsQPMT
+	 HtkjM4MFlST+6WJTyMLIttbxrtPzmrvhdr6z8/SxrzWjouqhi10q9v3jkLYVokhAk2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1uOqtqT;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=178.32.124.17
+Received: from 20.mo582.mail-out.ovh.net (20.mo582.mail-out.ovh.net [178.32.124.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BBA606A32D
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 11:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39BBA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1uOqtqT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797249391; x=1828785391;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CaMtrOzsGAxbs1cI6hjAtadOMa7GFkXilDQflHwMe6k=;
-  b=E1uOqtqTrclI3Z5XHd/lRPowRL6Wmg8Tfn9Zlh8PkcG3A/FjtJosidNq
-   KC2mBdTOALatDjLlWVa7SUleeD9NDba0LJCqWJqI6qJjCm8YhCNxaU+mb
-   6sm6AVZX5UJqqDgDuGH/F2/Q1cEMfS49z23Lzg3kMorGtta/B3QW1fc9H
-   aY7rfgdj91Uuju9vEi9mKbUkUkm4sU9K/RtH32v2vFPUldB1gNLFp1BTb
-   doPm1g9NDmsaHeWrKcmT/mwgsbcb+OVhko/zZrjPudRubXqRZQHYv0JBi
-   c6QiLf333TYwvM63ohJGNWmSFLus6WKwImVbosTw+t4gkdC9xD1rq9dhi
-   g==;
-X-CSE-ConnectionGUID: fW/Y2UtGTzaHjrneqnJSpQ==
-X-CSE-MsgGUID: langsN8hSzOrAx1EhUOspA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6285541"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6285541"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:50:09 -0800
-X-CSE-ConnectionGUID: u84tg5O0QP+AHmcxxC4Ejg==
-X-CSE-MsgGUID: 56Otq/9CQTOyBvaYntCbcA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="17220969"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:50:06 -0800
-Date: Mon, 14 Dec 2026 13:50:04 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v3 6/6] staging: iio: impedance-analyzer: ad5933: use
- masks for settling cycles
-Message-ID: <ax_X7EP1jDMtvI5S@ashevche-desk.local>
-References: <20261209122901.168754-1-punnaysharma805@gmail.com>
- <20261209122901.168754-7-punnaysharma805@gmail.com>
- <axqyf9R0H-YKdk3L@ashevche-desk.local>
- <CANw-i3n7hwaz-f=XEND_SzP0PATX2qQkKRRKEcpxJJ8c_wY0ww@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71038606A68A
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:33:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71038606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.0.178])
+	by mo582.mail-out.ovh.net (Postfix) with ESMTP id 4jp02L6Nl0z5xMw
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-fwrcm (unknown [10.110.178.59])
+	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 6AD32C0DE8;
+	Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.109])
+	by ghost-submission-7ccd8bbbb6-fwrcm with ESMTPSA
+	id XJfsDfrhH2u5KzUA9To6vQ
+	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:32:58 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-109S0032556fe6e-ef57-4769-9449-22775aae72d4,
+                    EC41BADA061CB7C1022A73FD914CFC8E104BB868) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:185.13.180.223
+From: Adrian Arjoca <ardox@axos-project.com>
+To: jic23@kernel.org
+Cc: ardox@axos-project.com,
+	bentiss@kernel.org,
+	jikos@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	srinivas.pandruvada@linux.intel.com
+Subject: Re: [PATCH v2 3/4] iio: light: hid-sensor-prox: Validate logical bounds and handle signedness
+Date: Mon, 14 Dec 2026 13:32:49 +0100
+Message-ID: <20261214123249.48423-1-ardox@axos-project.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213184806.39863534@jic23-hlaptop>
+References: <20261213184806.39863534@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,47 +68,69 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CANw-i3n7hwaz-f=XEND_SzP0PATX2qQkKRRKEcpxJJ8c_wY0ww@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 16283327406006790741
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTGIV01KA/tcuqXMsTq+DM7ZhmSaBWP125RWQmbWSu5j1m2wBDqXVxvHo8496zJwwjhfkc2g16JU7ozXonQof3OvXDFFWsGqW1+SV84JkeWt+ssEnCLJZEd3Act84h3OVHRomJtau2GC9viNmDM7MLvEYLp/VVYs7QJHFYut6NSF/aauhjO6UAO017Q+51h0aR9f9/qP42hpZSIB1Ozwc+OlM0aeo4s+ZpGKoB2aszVUzx9rs0kIJhd1oLi/CcufRD1w3ISZxnd9yvFQqgyPsWd0CGQeeOYVW4iYrrBIaUr/CqyeRh8AnLvtQk/6+bxz4YpB6DoyKcfKqm8cMh2AjFA7BycSa+ckk7gce9BHpraolW86ffgXB8cIRRdUD/CizmFwz3wkFSVgUSE1+a5g0nz8stGhRLbQe4ZC0oCMroyS064uVaxzvjNekfvRABroV6ss3cXoGBnOL+yfRc0zmwXhf9mXopXs1FC/fPv/lBo6ITpd7zsY/b/W/AO+515sYIyF90yh/iN4XRUoL2EK9n9Cyf6I6WlthlaYz7nA/yu577pht/1dNVn/V7xAhfMNW6Gc0qrtItZ5205eF0Z2QzqMxjYp9jx2DFwibxZTQEGP1bHzPRAlhGuryLi8NGobBOaVGgxO3nMr3H4BSWgW8SUdYrJMWAXNeVcIeaKE443XmQ
+DKIM-Signature: a=rsa-sha256; bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1797251579; v=1;
+ b=Nsec63cxJ2TsUnk7xP9r7PNCU7cpBQxpYs9AYx4XQt7WpHpc4Hn+zJYP9HfwX0WKHZWEJ5e2
+ 9O2MG+WT0iCLo6AVcEEj+ArsZH7IMrvwlkIYbQXuVORx6Ubc2VRyC6DXORUouOlqqf8e4lCCT8K
+ WrAUVkPe2VPBINSQ59rbOv+B+1VoC4WokUWyWB2J2ZZ0STtlyhI4+gc2iTpH4f2SbOwkBMq3/wN
+ B+uC0bPrzrQashusIRuaSCCG3Ax0+pM6eVjjRF67Bb4Mtq30Llm1VpBgDCFWh5V/bNEZ17UsShw
+ Y7Ea7y7FKXmWRhWEmRvM9QPUMWfnEpgNe+fG9X2JMBHrg==
 
-On Mon, Dec 14, 2026 at 12:48:53PM +0530, Punnay Sharma wrote:
-> On Thu, Dec 10, 2026 at 04:09:03PM +0200, Andy Shevchenko wrote:
-> > div = BIT(val / 511) gives you divider exactly what is written above.
-> >
-> > If I'm not mistaken, all collapsed to simply
-> >
-> >         cycles = round_down(val, div);
-> >         val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, div - 1) |
-> >               FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val >> div);
-> 
-> I checked this against v3 for every input and it doesn't match yet.
-> val >> div shifts by 1, 2 or 4 instead of 0, 1 or 2.
+On Sun, Dec 13, 2026 at 18:48:06 +0000 Jonathan Cameron wrote:
+> > Proximity and human presence sensors can report out-of-range NullState
+> > sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
+> > is uninitialized, and may declare either signed or unsigned logical
+> > ranges.
+>
+> Makes me curious as to what they return if the sensor has full range of
+> the storage. E.g 8 bit or 16 bit?  Do they just not return the maximum
+> value except under this condition?
 
-This is easy to fix, it's missed ilog2() call.
+Per the HID specification, fields with the NullState flag intentionally
+narrow their declared logical range (e.g. 0..1 on an 8-bit field so 0xFF
+is out of range, or 0..65534 on a 16-bit field so 0xFFFF is out of range)
+specifically to leave room for out-of-range null sentinels. If a sensor
+declares the full storage range (0..255 or 0..65535), every possible value
+is within [logical_minimum..logical_maximum], so prox_value_in_range()
+always returns true and leaves the reading untouched.
 
-> And val / 511 rounds down, so 511 gets x2 and 1022 gets x4, where v3 uses x1 and x2.
-> From 1533 up, div is 8 or 16, which doesn't fit the 2-bit field.
+> > Validate raw readings against [logical_minimum..logical_maximum] in both
+> > prox_read_raw() and prox_capture_sample(), reporting 0 to IIO read_raw
+> > and buffered samples when an out-of-range NullState sentinel is
+> > encountered. Respect attribute signedness and alignment using
+> > get_unaligned_le*(), set the IIO scan_type format accordingly, and add
+> > HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses.
+>
+> What does 0 mean if it isn't an out of range thing?  I assume
+> zero distance, so touching the sensor?  Superficially seems like
+> lack of reading maybe wants to represented as a max value (within
+> the expected range) in the buffer.
+>
+> IIO generally doesn't carry status meta data because it would require
+> significantly more storage. As such we don't have a great answer for
+> corners like this.
+>
+> We could define a convention for read_raw though of returning
+> -ERANGE to indicate out of range values. That would need documentation
+> and might trip up existing user space.
 
-So, just add one somewhere?
+Good point. For HID_USAGE_SENSOR_HUMAN_PRESENCE (boolean 0/1) and
+HID_USAGE_SENSOR_HUMAN_ATTENTION, reporting 0 for no target makes sense.
+For HID_USAGE_SENSOR_HUMAN_PROXIMITY (distance), 0 is indeed misleading
+since it implies a target touching the sensor.
 
-> Rounding up fixes it. This matches v3 for all inputs:
-> 
->         shift = order_base_2(DIV_ROUND_UP(val, AD5933_SETTLING_CYCLES_MAX));
->         cycles = round_down(val, BIT(shift));
->         val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, BIT(shift) - 1) |
->               FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val >> shift);
-> 
-> Do you think this is OK?
+Would clamping out-of-range NullState readings to attr->logical_maximum
+for HID_USAGE_SENSOR_HUMAN_PROXIMITY (and 0 for HUMAN_PRESENCE /
+HUMAN_ATTENTION) in both prox_capture_sample() and prox_read_raw() be
+acceptable? That avoids breaking existing userspace with -ERANGE while
+keeping the distance reading semantically consistent ("out of range /
+max distance").
 
-Almost, try to avoid using specialized wrappers like order_base_2.
-It's designed for memory management. What we use are the primitives
-like fls*()/ilog2(). Also see above.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Adrian
