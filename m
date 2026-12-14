@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221372;
-	b=wiFbD3KYAJ/LQI/rnthN22v3R8JHwhiNFv/KEN2lljrGJjxUtMR0mcRo9iZm2TqZ6qQg
-	 fHFB4TygWyu5H+DC40FXl0Ue2UDIe0yuglmloam/8yxNIYWdPoGBoTxMitHn7Zie7pVHy
-	 mGL5ijoyJin8aSzja54H7RniuN4W+ta5lTS+geO7JBZ+5fDJzdjnYhKU1bwd2yuWl9wP/
-	 OlzIZZQPWHnyhSjEWTPW7/fq5Gl3P7/lGWYN20tHba6yDm4OcIabasROLbntfOaCOgHWV
-	 h+8qHKKoCk7ozULavAYF/VRh/mn7JbdsF7931CCLSjew0fiT8htKDYke0pZtOVrMzzg==
+	t=1797221514;
+	b=p5qXLujbLw2WWPdvnbxttzyYcpKxQjse0ql4EVtIRjjW4wTLiFkrW8m66rhNcZkvnfUo
+	 1KpuLx87WtDdMP4uJmZYjWb/NKoO6ln8LvhdWAKNXS6TemA/QLq21oVtTvO6SdcnFJQfC
+	 cSMKyLyJCA4xgQZwjixbyHnl3idRGZm/AFjigmqB6oLVEqCq7qodXHEg+h//Z7c67E4Mo
+	 KJAN+UxCNSnUocByU9hu5HBo5uP8G2Tdq6zIuFbbs8fr6RDwgxqt1cADQ8v8LBefpfGvJ
+	 VDy/1LGVNXdSYAQDFhyoQr8CCGBFcki36cVZ5Mz07TkcpvlrzZtA/3v5i/W7/KjR9zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221514;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7PIykMAZanAwklSmp2owx4CwFFhOiP8KAOKLBJk/gM4=;
-	b=mG8G445112GrduyY1LhurqyPJP4pM+hA5uaYdzjlk2rIT0a3v2GD+Z8cOGXpzhDLREBc
-	 JVNs73M4tH5ev+TYvZUW2Gp04Wj9Bo2Qs5WqInhFS0Cl7XTGi8WD5cuZsfqmw2bkE/sWx
-	 Z3UmyGTXg83azYknwINc/3KLRx8NHoRjOhWjH+9NnleUz88VtKIMVvuvZtK1k71+AMTZA
-	 eqPAVPbaJ0eK8XFBUJqZL+wpHIZG+b23VutbskHwsoN7qZ2o7tWVihGrcXqkl3HU9XPEh
-	 jV/Bfpm5pLVgScHsNPFS5inRuvl4H+3mnL5mu+NSZbAVmm1ln7FSwIPuQ3kMUUkc0Zw==
+	bh=uUIYqaXlhYYib/o0iL5IOriTXyQgFsysY7HPIsR497s=;
+	b=iE6gyY3VgSh1tnd5glC9mBB1IeeS5dWqvoOvlR5xxVofN8MaeKC5TAqwC290Ary8kSbo
+	 AAP13/B5kQ4KPSWR4tdIr1KFYW9W8gTrEaAkcWdcXFNKDinhrFM0iuNsN8RQ+/f9Qik2+
+	 tblqSMkD/h+bzk2p1jHUHlodSI1hbJYcnRUv+wlpgRpHzgn/ERQeJDEVqAxmnFL3dP5C2
+	 mE+h29TmgZfMEXgMU1jRt0N/wMFYBS9dso1KOfYaOqur9e/guAfHxLufrqVEy8+V8N8fG
+	 1bmSqXo6n77wPjUeOdGkYG9yZvm18VXR/ezeKhSnUPv+2UN8ufPIq6p89mXsRec53Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2DN2O2C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjEOq8B9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B771606A31D;
-	Mon, 14 Dec 2026 04:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C307606A31D;
+	Mon, 14 Dec 2026 04:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2DN2O2C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69BDF1F00936;
-	Mon, 14 Dec 2026 04:09:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjEOq8B9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465621F01563;
+	Mon, 14 Dec 2026 04:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797221371;
-	bh=7PIykMAZanAwklSmp2owx4CwFFhOiP8KAOKLBJk/gM4=;
+	s=k20260515; t=1797221514;
+	bh=uUIYqaXlhYYib/o0iL5IOriTXyQgFsysY7HPIsR497s=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=o2DN2O2C6hylt07uHwyvphNPtX0BXGQPcumw60dh5zBwcDWjJL2eJeeuQPjk7Ez3a
-	 M1HyVS3G7XCSrFbIknf8e/4csqsaze7rUnvgv4DV6o/C521u/tzLQdaRtbhQ3Ld5Qy
-	 AmFyHFhYvNtzfjY1v1FsrbSkOkMg5NEgSlavoYD0kl8R9woNDLdYjz1LCvRS9SdtX9
-	 Syua1tFJAUbzXqWryYAupVFkbg2RhhtpLooFThkshbCSz8WYUZvIKJ3bxMHzf3uCk9
-	 3yKx5aRyj71uBgY2eEGzgcLszgUF08kDJ0clIMRVxuLCrJ/U4ykBEL7h0e6WX0vCEr
-	 K8/1pDXMeuR9Q==
-Date: Mon, 14 Dec 2026 04:09:25 +0000
+	b=HjEOq8B9lSiZyETadZ3zV0tcL65/Bl8QhwjitKqi8EF20kzcKw848KVwaXsgGbjfM
+	 7n6e3I74X3U3OsmozSwcD7r2qh52d0MXRtp6+4bbHJKOwS512Ta+oLbsbDZF6fcYUH
+	 zG0ZDGpiV6zbjgjYpi7J2hAf/OySnh7SNfDTMIpeZa+1FXFz4ulTJn2YXfPraEuyam
+	 6Gsff3UKsk/7kHo1Nhe8IEZXouMGtQC+2PPQ/+/Z6b0xddshyq+f4XCadYRKWimc56
+	 U1zu1gN2BVwJH7hJcPEIqRTS2UWS+vsRduPMgosJevlEjcQuUNvGRnfLNnwf9K/hm6
+	 AjQsMALeAbDng==
+Date: Mon, 14 Dec 2026 04:11:46 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Rodrigo Alencar via B4 Relay
  <devnull+rodrigo.alencar.analog.com@kernel.org>
@@ -54,7 +54,7 @@ Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Randy Dunlap <rdunlap@infradead.org>
 Subject: Re: [PATCH 01/11] dt-bindings: iio: frequency: add adi,admv1355
-Message-ID: <20261214040925.76a2ee13@jic23-hlaptop>
+Message-ID: <20261214041146.48b5f226@jic23-hlaptop>
 In-Reply-To: <20261207-admv1355-driver-v1-1-4d025b50725c@analog.com>
 References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 	<20261207-admv1355-driver-v1-1-4d025b50725c@analog.com>
@@ -71,31 +71,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
+> +  clocks:
+> +    description:
+> +      LO input clock. The clock rate must represent the actual frequency at
+> +      the LO input pin. If the clock source is divided before reaching the
+> +      device, the divider should be modeled with a fixed-factor-clock node.
+> +      When absent, the LO input is driven by a source that is not described
+> +      as a clock, and its frequency is provided by other means.
+Other means?  How?
 
-
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index d748974b429f..f3b41fd3ec0b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1926,6 +1926,13 @@ W:	https://ez.analog.com/linux-software-drivers
->  F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1014.yaml
->  F:	drivers/iio/frequency/admv1014.c
->  
-> +ANALOG DEVICES INC ADMV1355 DRIVER
-> +M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
-> +L:	linux-iio@vger.kernel.org
-
-Drop the list.  These are going away in individual entrees just
-as soon as I pick up the patch from the list.  Let us not introduce more
-to clean up.
-
-> +S:	Supported
-> +W:	https://ez.analog.com/linux-software-drivers
-> +F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+> +    maxItems: 1
 > +
->  ANALOG DEVICES INC ADMV8818 DRIVER
->  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
->  L:	linux-iio@vger.kernel.org
-> 
-
+> +  clock-names:
+> +    items:
+> +      - const: lo-input
