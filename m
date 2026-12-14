@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236883;
-	b=CjMGE2c85BMD68oNP8c9U26BFbs4V/hBg2fWldD14Jo+eERZU1h6wAM6jqrqlc97coW/
-	 kW0v7J7XNBRUhG5p2DhNZ3yHxOdd/iABrP3Nh7bYT65NFHQjsV/61egrKgKRZ2AIgj30e
-	 AFDfsBXUw0tQ5J9dZ1EAiKnVxMLj4R+x6V5pl1n+GTB5VfDTXQHItUrBPGR+kajfwfIKL
-	 Ku7PbBW3lBUchsJtXolMUfviFYTk5MbUnMStW7EBNgjxbc7J6U3lM7pmBi4Pako19qXdY
-	 r32eFFTwCtisbbRbyiyfGwvyKkf21hajw6T7b1pD37RmQDE2Pvzzev+nN0k0secNAYw==
+	t=1797239273;
+	b=Wm5jqDnYVDDqZirQVpmKitz0dIAa6MP3y61TAL/CQhclT9anEWmUHIe1EotjwkRtQgbW
+	 SQ3HNJsQnjBu6aZgCCnjDa6YDt5frlYxUXW/GYSwaQDzXu4iN7+ir+JaQ3Qng58Oa4iWX
+	 AhfOT8W7o4l4d5dh/EsSxx4lrOZn82UdOyggGTR0t4i+BG987Ax2ZYxaMDCquiHSuhQuP
+	 MUj72CP2cNykIXtkaMEzlc3v0t/RhF2fOgRW68nsrZdbZt6ekyGg+BnInk2VQk8NmvduT
+	 3DOLC+csD2a3z8IDyCPl3xSBLfrq+fwEBDwAEV0MfS35ZHgGy1AjKL1oGN/1y+ZPDHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236883;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nzV/kh1IgKgkrpni8iKsC4RvzZaCIBCs/p0xOV6Ni5k=;
-	b=jpTAEbezc3a5sQ7Zw5BAQDahdoCOsmQr/Rxu30yrVe3/FIUgxIsCV0bGH8Lgzw77oy64
-	 P/9vzyUgawa30RHY0lya1PVBbt/FyLTqwwS25/kFhEaarYKT+1YBniddZ0ydXiZWxtQp8
-	 KU5XRmnBrwmFzF7VjKakA9oRFFqhBMuO3mofiw2/MFGcBv7Zz6rAWTd3IVrRN4T2tq5mn
-	 GyQ89+LHmFvva24v+kB1HTe4Y2+CfS/dlcjtfpSygDSaNgXmAZxACvzTQ334dLNgQ/FWk
-	 s4k1SOMpksJY5hx5HXyCvmAOyh00n35rSZf3PRx+xwdS/n57+v9r5Y5o29KYZKScPdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=115BiFZ83Rj1DaRnOH6Q6V6izzM1GYqVA3tWA3SMRf8=;
+	b=iwMrnT+F8sGKEByxQ0F+XgY+2T3VXzwxUPzDOoXTRliey9SyRYD2k7EmUEaujtb/acdY
+	 J85LvaUaZSgHBF8NldT3FqYQJ3d2vkJbq0lEQu1ocZORx/7GarGrqKllLMqcGjmESP/ny
+	 geipYQmEg3c0O7Mk9SNXyVPbmWqP3TnTmACoaEXXoRxpX+zcgl5grRtVrhhLDo89MKgJY
+	 SHwNMWyv00umcvLFBupQZ6TaTGJcEd7SjNcOqR2/DEY3qcmdELYNQi2Muyk6TxqegdcD6
+	 Wi45JdwDXmowy1A4IYiZT6NSp4LA/kMobq5a4JBdJH7gwEdfVPVXbJBq2xwxTbSTtow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=swNXp41m;
-	arc=none smtp.remote-ip=91.218.175.216
-Received: from mta0.migadu.com (out-216.mta0.migadu.com [91.218.175.216])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEkt1Y8y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D87606A31D
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 08:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C08360A3809;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=swNXp41m
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oS8hf9DMMWAIlpy/i5hsAXWrPpbk8CAPDxBEXbRLFKE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236881; v=1; x=1797841681;
- b=swNXp41mPEKzfTEkSDeIArlfMPYTWFV0P2BNt5SZy2UnZc9/Us//fO/v0IHsAE5uSD8yAxkp
- l4gDNjjKdAp6idC+uZbqxeq3hZGvc5oblUHvmstQWZILVVZ+K8n/54wCJcJRHlSvBuPFVsE3X47
- lcOKnwO7TElz6j0tgDajaNhg=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce9481106faeeb11;
-	Mon, 14 Dec 2026 08:28:01 +0000
-X-Mizu-Trace-ID: ce9481106faeeb11
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEkt1Y8y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992A31F01564;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239273;
+	bh=115BiFZ83Rj1DaRnOH6Q6V6izzM1GYqVA3tWA3SMRf8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oEkt1Y8yXra+iot3vre//PESJ2toxBkbLQU2ljt/N8cuR/qsFBNWRaDvBZre6DdDU
+	 34C9g9Mn2sVkngX1/aKwbnyPUzxyiIiV+o0RMOSSIMTAUHh9rAR+YNPTOLK8VEG+i3
+	 vGTwbioZK3W9sN0mANbrPt8F3B6W3CkWDE1qtPPCHkdZ3G48QXj33TyAEy+gUSQ7Ru
+	 T4DWcUVw2fXwFTHVq38Ro8eYDU3WVU+gT7z7ht5Sb+ba5UYvkAnUaaHrutKIoZs0zw
+	 5oiHf9KszEBcqTJamqtBmR3TDoLDzHxSAg2DhzObY0DyZEuLJTsZITpuD3AoHG9t+t
+	 iYf0mnzhf+z1w==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, linux-iio@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Haibo Chen <haibo.chen@nxp.com>, 
+	Andy Shevchenko <andy@kernel.org>, imx@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] iio: adc: vf610: fix completion initialization and
+ calibration race
+Message-ID: <20261214-upbeat-spicy-hamster-1188f8@quoll>
+References: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,65 +60,56 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] iio: accel: add a driver for the Bosch BMA530 and
- BMA580
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Haipeng Lin <jimmie.lin@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <179723614277.1816.13837966147431726003.b4-review@b4>
-References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
- <20261213-b4-bma530-v1-2-4fc743693cef@gmail.com>
- <179723614277.1816.13837966147431726003.b4-review@b4>
-Date: Mon, 14 Dec 2026 14:27:55 +0600
-Message-Id: <179723687568.15002.9963691466804287467.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797236877; l=1085;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=oS8hf9DMMWAIlpy/i5hsAXWrPpbk8CAPDxBEXbRLFKE=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QJV++5gc1BUmGQThPqAXqmWsEaS8N4RzYyYBdTu4OUDIEPab0cz7LmC2qg+FctRrgdjfVKDbc6F
- xLpgALZvzggU=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
 
-On 2026-12-14 14:15:42+06:00, Siratul Islam wrote:
-> > Add a basic I2C driver for the BMA5 family of accelerometers with raw
-> > acceleration and temperature read on demand with selectable range and
-> > output data rate in continuous mode, and a mount matrix.
-> > 
-> > Feature engine and FIFO are not implemented and left unused.
-> > 
-> > Add MAINTAINERS entry for the driver and dt binding.
+
+On Sun, 13 Dec 2026 16:21:36 +0800, Yuanfu Xie wrote:
+> vf610_adc_probe() requests the interrupt before init_completion(), and
+> vf610_adc_calibration() reinitializes the completion without quiescing
+> the interrupt, so a stale interrupt can complete the calibration wait
+> early.  Initialize the completion before request_irq(), and disable the
+> interrupt, clear pending status and synchronize_irq() before
+> reinitializing it.
 > 
-> Remove it from this commit
-By it I meant the binding entry**
+> Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Initialize the completion before request_irq() and quiesce the interrupt before reinitializing it for calibration.
+> ---
+>  drivers/iio/adc/vf610_adc.c | 16 ++++++++++++++--
+>  1 file changed, 14 insertions(+), 2 deletions(-)
 > 
-> > Register layout based on datasheets.
-> > +	switch (val) {
-> > +	case BMA530_CHIP_ID_XT2575:
-> > +	case BMA530_CHIP_ID:
-> > +		indio_dev->name = "bma530";
-> > +		break;
-> > +	case BMA580_CHIP_ID:
-> > +		indio_dev->name = "bma580";
-> > +		break;
-> > +	default:
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "unexpected chip ID 0x%02x\n", val);
-> 
-> Don't fail here. Since the register mapping is the same, we don't need
-> to confirm which one it is. Just continue with a dev_info().
-> Or you cant just use client->name.
-Sorry for the typo. I meant you can just use client->name.
-> 
+
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
+
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
 
 
