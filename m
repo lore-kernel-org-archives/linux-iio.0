@@ -1,64 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.165.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251801;
-	b=In+zruMsF5uJ/cCqMU+WcyDu+k1UrpQoQQ1OmNT6WUMEfvO9iS4d/F0RLpdk1I2It0Cx
-	 zk4HlY2M4iBTXtN8J44t6Ph/09H5JKqNWoL5uCF2wjQk6cxyDLSdUF5SZ+UuKWvdas1Pt
-	 QrkPAG+Y+5RhzM0dAxAjjb/GVbb9RDEFJIKH4HtWK4FxWGniQ/duiFM2KZaiGtSoYcN13
-	 Wai8u9Rj8uUMq9QOnreemqu3vp5rLofSMiy/plPfDLbQMaKqH1VHI9+/f5UhGmM/RtqNa
-	 676+YhNHK6EfgWBFf15OA42W1o40cnABqjj/s+yt8y0X9U65ygN6EnySKDONEgvjw+w==
+	t=1797252337;
+	b=vTQtMcZ73amAPOQvapr/FrCpOm4qMNzvOg4HEv5X+xHQdAeiTxTyvSwjkR4933wfP97u
+	 UapoMRC+hR4WvimleE6T9cGFFfEn/UQp9EToen1TdaZHKdQmDsgwa5QbhEVAjg2eKAklF
+	 gLr5Tt/IsxVr0DkItJKpIhqkghVvpIFFxMNVIqPIX1LOay7PVoi47fGJtXNkh+DIuwkDB
+	 /VWuVtLpNTjQ+KiZafIrVl8bG4GoyVmz+vPNAf72Uzg1zrq3G7kQ4xdVnft2TAIQfziss
+	 xGg8fqlXl4WNOeHX2iZaw4GIpun+1YVCdFwlfsHItVLL8KLM9JChS/As1ZYp+18LmIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251801;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=SLjbvwZTlqO7r3DQmhTwDNNqtJ4OicmZ1G2QCTFV3kY=;
-	b=BHsWVM2AnVkSv/Llt4bzk+lnMrpYOwLlC4zjDisFLoFoTfSm73dUPWjc1f92Ibx9Vy36
-	 gsx4bp0PyT+itbcsUHcamv/JCPkBw1fW9r21AjTqHxvu0HA6SapYBQImR0b23BQQPK9W/
-	 tfFJWb7CKPpEe0Papnf5JlILGf3YtWyb+pXUsgZticNAF/FbkFq7Dbj7yxIjlhId2WAZQ
-	 23fry/U1YFFf+gl56UgULk/Yz8ZWMOUgUDjirVC8MB3913wYh+PFiTxpnO3FBsXhNw48w
-	 WEkCX29Bm5fUtGpRvXqDRdeT0nGeUgd2/vCwWnN3mhbspexXUmf/RtaCRq+pyRORqnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Qmr1KGarrlH97AOuzr8LJhM8sDh6N8tL5q+vW3l1ikM=;
+	b=0EyYLHWSqbTQDxSoJMTNmEXscylGrx6EtZb4jz6peaJ5DuSgIEgQolWf+cYbR9ko81J4
+	 SXQdQA1YhSPtjLC2+6Ulcf+bkK7WVapRvRSkTwlylvgIYiGB2I254RVIORLJZITac+KNK
+	 yhxI5W5/YzZPoEDlGGiPr/z8ybtI7hHS48Ug/7FaTVrj57bzeY4FLpE/bZO7dskBekJJA
+	 9HE7XyfXdl7ONahmXavBjFCC/uJf/fbQgsNdpI6X9CSSEK+Fl/1LmMMOHbJUemg3G2uQS
+	 xOH/TFdUERD8kn2Vm7c0XLYZz0WDZTc38PGR9ATc8sDYRV3s1DqOddlCKb43xs5A83g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=87.98.165.38
-Received: from 6.mo560.mail-out.ovh.net (6.mo560.mail-out.ovh.net [87.98.165.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U0FpaTYY;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523D4606A692
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 523D4606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director1.ghost.mail-out.ovh.net (unknown [10.110.0.178])
-	by mo560.mail-out.ovh.net (Postfix) with ESMTP id 4jp06V2SC2zBGV9
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:36:34 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-v6q2x (unknown [10.110.178.32])
-	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id D640CC113D;
-	Mon, 14 Dec 2026 12:36:33 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.107])
-	by ghost-submission-7ccd8bbbb6-v6q2x with ESMTPSA
-	id 4YnXJtHiH2v7QjUAQcvvKw
-	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:36:33 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-107S00176fa34bb-92fd-4c82-8ed6-b571a2063e55,
-                    EC41BADA061CB7C1022A73FD914CFC8E104BB868) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:185.13.180.223
-From: Adrian Arjoca <ardox@axos-project.com>
-To: jic23@kernel.org
-Cc: ardox@axos-project.com,
-	bentiss@kernel.org,
-	jikos@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default low presence threshold
-Date: Mon, 14 Dec 2026 13:36:31 +0100
-Message-ID: <20261214123631.49292-1-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213190001.19e397b4@jic23-hlaptop>
-References: <20261213190001.19e397b4@jic23-hlaptop>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE58F606A329
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 12:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE58F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U0FpaTYY
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so1489636a12.1
+        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 04:45:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797252336; x=1797857136; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qmr1KGarrlH97AOuzr8LJhM8sDh6N8tL5q+vW3l1ikM=;
+        b=U0FpaTYYRsLWkumVOVn/a9B5ipxQLh/Q/NTDBu5Iza/5rzWHEDhLX44uQMb0rOIv1F
+         9B9wdxAxxIi5kZbV5FG+0GcjwI7ZQWnxq8vTPVP4K/TGSRITVlA11ItXeWd6afH5UBX+
+         o1CED10Gk4rCG+3rAFMitNUhLuRbW5f5XuUyZHxpcch+tOmeiDIw8lIgdJHSSV5mfNF+
+         BYQ4KOBqg8x9RmBAec57CUHTr9ofLnukGGbW7KXaiBtIo3IsN2Ziqdc4dS7W4DsUzvUh
+         Y0UincSFqnq/ZvB5AZZcvxIAsOD2NBMUyExgP8/gtmJH9GZlmG+GjYsVGfQ6lPa1TjsR
+         hnMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797252336; x=1797857136;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Qmr1KGarrlH97AOuzr8LJhM8sDh6N8tL5q+vW3l1ikM=;
+        b=A6OJp8kB9k/bmqgXeMgmkCVwsCWAswdest20SqJOKHELmDAAx7tnG/bSk/qGqAz7KR
+         ZxMnFRrbbDCBILlMIV4FVFRMiok21ORtWjhTecbFciHupvdilkJWdDejVN7o+Xn809BF
+         5SI7zA2qOdUnSSl1P4pyX06iYIMZUq4icTbExGp+i6ySWWONQGuhAe8ev+P+tVMzAxVB
+         T0i3HG4qUddQ4nvuaW24O3kTHqJ9wrXMGcLQqlYSIbGZKlh0T0cbxIfxbsZFzo2fydvc
+         mAtCpqcRaFhEDQgEbQp2fN/ib4NZTum++iKWtz1DGNgNSkHWvkeEzH2k4AJlpSB4Nogg
+         n9Kw==
+X-Gm-Message-State: APuU4Z+gnGWS8sxmhpW562MSLSf/5uLJGlyfItB1g1yM31c8ic20lV27
+	zr+hpySXDTIoENBzXPI/vr65Q6/7RIxUfOsBFPeu+Km/5ZaGVO21Iz0=
+X-Gm-Gg: AZFdTZdf86fu4+uJRi7GR03G15PUSSg1qOMI/3PYBd+kLEGSbzYRFTKf/4mjegwb1Cq
+	T3tQIQlh3qxnmDB3lQnvFolWrYvNVE1pQMSQufR6Tx16fsVJaZ5wbWaDNwLsXqAhdNjFoiwmTIc
+	xZirjuP2tQyDg0gBlsA0+qGY6ETcHW8fQqiaed/p7kJClqCeVaqqjJ3o0OvPZJWfPD5T66G40eu
+	elS+1wPb/t2ADMcSYUg++0GSEDYqhnPG+JOXomf7k4MfF5LNN7zaERsZWMI3lYzSA/hV5nViLCN
+	utFYfS1ASdMHNJTiiaZPvMcQbYDm1+3QPF013AoELEZOaL6dz0u5RjQNC/pKElRkVdvxlwwZnhX
+	HH1xtw3D31Tn4C5nCiAzO4YiAPsknBXzGHrrc/srCwiWcUNJxXueu9lF6XWm06LJylvx4qCfBXp
+	eDZTuQGdli39acA9bXKKcVvoDP/hDE1TfVzA2vnwfGMKPSF2DwjJs7VFjGOIJJ8Rs9JzfJ5hgQh
+	ZZR1nz1+9Phw3gVIn41er9B0j0AdoI1qY6Cbh9hNhd2O35KL6qSZo6eY+hU0BF5K2nP8Zl36aZK
+	NcKPL1ReEj1INchjmKzH5Xo3MJrYLWLnp9cab2ImT8xB5sXxdLG/CvMP5GcAUcEuCMszL/cfFw=
+	=
+X-Received: by 2002:a05:6a21:3b8b:b0:3f8:63f6:c8a0 with SMTP id adf61e73a8af0-42341c17a88mr5371622637.52.1797252335938;
+        Mon, 14 Dec 2026 04:45:35 -0800 (PST)
+Received: from [192.168.1.45] ([101.0.63.108])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbf4c06sm3716662a12.27.2026.12.14.04.45.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 04:45:35 -0800 (PST)
+Message-ID: <6adbcb1a-e014-4324-95bd-2ce2957acfa9@gmail.com>
+Date: Mon, 14 Dec 2026 18:15:31 +0530
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -68,76 +91,92 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 16344125999178050133
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTFHPTqL8X8nt41ZiuTsI5+QAhSTp/epa44e5h7qm9BYdno3+bdvotM25KiXMA4AYOL5dqDk2RO/bVUUJ8CDslg+iL3AalDmWLF4VAqk0sOGhFXf89Sd408NhJJ8lkADP4PAf95/ydhQJJd0YqEl0yFJ0pamp8ccq7jF6SQIoabguH9tVtgzosC8vOCMOAEM25WrLxy0t+AtSe6qOw/rEu3Qdv4fi+U2CmSwR+XLuzY+lus3tfiJlpNqN0Q8tWh1he0mhN+9Lb/Epi7Vns5UOFnD+JqohNuBpho2Qp9IVH1I3mWqSOOFpCCZJbzKgi4pex6YWzoeMBR9PNrd5MttETbsDUyayCd2qd5fsemzmBuFWfmj7qsZtj00P4S2hZKqVGhMgABeanrIVU1bqYBXSbQT7fBFi3KbSLfPBKkPlSZUlIkYauTRIzBXE5k9IJE1sq2K7KQfrRMh2s74jrXigQulPBBTWGbjuIhMLx+ITJ2QMqjeZmyeKr2Y6ESi0T5kbk9KRHjk4I2PT9RLUWbLhoNno9acp+sTTR3GoCLtFlyPeIH/NsGXrnRX7E/K9NFDf5H0KIhmmJxi9/Pn1kwdqwFFV6/vnrXvXiDSpq4tdqH/t6BlBPL4SflONyWwcErTpbkqpqI/sn8dqVp+bRZVGE7QcmfTcFfl+c53DMIeg+qOtA
-DKIM-Signature: a=rsa-sha256; bh=SLjbvwZTlqO7r3DQmhTwDNNqtJ4OicmZ1G2QCTFV3kY=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1797251794; v=1;
- b=k1+CuGsu4zX/EKu4mr4nmENe267k/pA87w6htDs8Py9ou1x0YVvsvPc22+Ak4QVjAIDMfrUs
- xhVpcJ4Hjj2K+a9XZd2MGM8pCjtfQMsy8NUb+CET8hEdGGTrg75XA5CTmGp0nPk3Jef0gm7b7bG
- caiNreTw9dxWWVUAlYPh+kz11HK44XJVDslI5qVG99ASfjHk3LmqNV2wQMxAJYZCPbHiDJ6i7zy
- D6W7JCFnKQ+J3nO8oiYgtuhXZbe71LbaFo/WbmVIa0Z3X7906JC3PcPlWfwGAkAVf6f4iCFJTjH
- 6kVLMYxAlGR6mPpA1E4AdgrOSMKEgFr8rBMXXLuB5PquA==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7] iio: chemical: ccs811: Make sampling frequency
+ configurable
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org
+References: <20261214113251.15956-1-nikhilgtr@gmail.com>
+ <ax_Y-ab6ei0-GvbJ@ashevche-desk.local>
+Content-Language: en-US
+From: Nikhil Gautam <nikhilgtr@gmail.com>
+In-Reply-To: <ax_Y-ab6ei0-GvbJ@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 19:00:01 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
 
-> > On some HID Human Presence Detection (HPD) sensors (such as the
-> > Shinetech ASUS HPD sensor), the low presence distance threshold
-> > feature defaults to 0 on cold boot and after system resume, preventing
-> > presence state transitions from firing.
-> >
-> > Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> > resume; if unset or out of range, initialize it to a sensible default
-> > (1200 mm, clamped to the device's reported min/max feature bounds and
-> > converted to the attribute's HID linear unit exponent).
+
+On 14-12-2026 05:24 pm, Andy Shevchenko wrote:
+> On Mon, Dec 14, 2026 at 05:02:51PM +0530, Nikhil Gautam wrote:
+>> Allow userspace to configure the CCS811 IAQ measurement rate through
+>> the IIO sampling_frequency attribute.
+>>
+. . .
+
+Hi Andy,
+
+Thanks for the review.
+
+> ...
 >
-> What is the impact of it not being set?  Can userspace turn it on later
-> for example?  I'm not entirely clear why a kernel fix is the right choice.
+>> -static int ccs811_setup(struct i2c_client *client)
+>> +static int ccs811_setup(struct ccs811_data *data)
+>>   {
+>>   	int ret;
+>>   
+>> -	ret = ccs811_start_sensor_application(client);
+>> +	ret = ccs811_start_sensor_application(data->client);
+>>   	if (ret < 0)
+>>   		return ret;
+>>   
+>> -	return i2c_smbus_write_byte_data(client, CCS811_MEAS_MODE,
+>> -					 CCS811_MODE_IAQ_1SEC);
+>> +	ret = i2c_smbus_write_byte_data(data->client, CCS811_MEAS_MODE,
+>> +					CCS811_MODE_IAQ_1SEC);
+>> +	if (ret < 0)
+> Why ' < 0' here?
 
-Without this threshold set, the firmware leaves it at 0 on cold boot and
-after s2idle resume, which causes presence detection transitions to never
-fire at all (presence stays stuck at 0 regardless of distance).
+i2c_smbus_write_byte_data() returns 0 on success and a negative error 
+code on failure.
+Therefore, checking ret < 0 is sufficient to detect errors and follows 
+the usual convention
+and move forward for storing mode_idx.
 
-Currently hid-sensor-prox does not expose
-HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW via IIO sysfs/events, so userspace
-(such as iio-sensor-proxy) has no way to configure it. Initializing a
-sensible non-zero default in the driver makes HPD functional out of the
-box, while still preserving any valid non-zero value already configured by
-firmware or userspace. If exposing it as a configurable IIO attribute is
-also desirable, that could be added on top as a follow-up.
-
-> > +static int __maybe_unused hid_prox_suspend(struct device *dev)
-> > +{
-> > +	if (!hid_sensor_pm_ops.suspend)
-> > +		return 0;
-> > +
-> > +	return hid_sensor_pm_ops.suspend(dev);
-> > +}
+>> +		return ret;
+>> +
+>> +	data->mode_idx = CCS811_MODE_IAQ_1SEC_IDX;
+>> +
+>> +	return 0;
+>>   }
+> ...
 >
-> Should this be using the pm_runtime_force_suspend() helper to avoid bothering
-> to suspend the already suspended?
->
-> > +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> > +{
-> > +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> > +	struct prox_state *prox_state = iio_priv(indio_dev);
-> > +	int ret;
-> > +
-> > +	if (!hid_sensor_pm_ops.runtime_resume)
-> > +		return 0;
-> > +
-> > +	ret = hid_sensor_pm_ops.runtime_resume(dev);
->
-> Similar to above. There are helpers for this corner.
+>>   static int ccs811_get_measurement(struct ccs811_data *data)
+>>   {
+>> -	int ret, tries = 11;
+>> +	unsigned int period_ms = ccs811_meas_period_ms[data->mode_idx];
+>> +	int ret, tries = period_ms / 100 + 1;
+> Instead of + 1 the correct approach is to use do {} while which will guarantee
+> a cycle even on tries be 0. Also, why is 'tries' kept signed? And why on the
+> same line with semantically different variable?
 
-Makes sense, I'll check how hid_sensor_pm_ops in hid-sensor-trigger.c
-interacts with runtime PM and switch to the standard PM helpers
-(pm_runtime_force_suspend()/pm_runtime_force_resume() or equivalent) in v3
-once we also have feedback from the HID sensor maintainers.
+I will move the conversion to do-while, as suggested.
+I will also update the variable declarations to use an unsigned type for 
+tries and keep variables
+with different purposes declared separately.
 
-Thanks,
-Adrian
+>>   	ccs811_set_wakeup(data, true);
+>>   
+>> -	/* Maximum waiting time: 1s, as measurements are made every second */
+>> +	/* Wait for up to one measurement period of the selected drive mode */
+>>   	while (tries-- > 0) {
+>>   		ret = i2c_smbus_read_byte_data(data->client, CCS811_STATUS);
+>>   		if (ret < 0)
+>>   	return ret;
+>>   }
+> I think you wanna first to convert to do {} while () in a separate patch.
+
+I will do it in the same patch in next version.
+
+Best regards,
+Nikhil
