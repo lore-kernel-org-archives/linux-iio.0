@@ -1,68 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208339;
-	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
-	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
-	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
-	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
-	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
+	t=1797209926;
+	b=CKooOtlxtkfiZiMRGDkX2sRTWqtbj9bt4jWSTr4iTcYZ9RHXoAwSK9FGMwg2j0EwJN0J
+	 pA+RvTYoqjtzas3+uBcZHHsAzhsL1ZIoF+vtO3VGKgr4nVmrRLsUzOSSDkEwyuzvXXozW
+	 A+n34CxDc9m/7L/J+cMFnNgXhrScFyRD97J3QthJizChn50dsBp5KucAD++Lke/i7nMjF
+	 k5OKZfhvqu0dFV6vAm2kn8rwN9bWkUZSsH35WNRkdxn2UTthjuXtRVyILsXVsoBAaovu+
+	 gbP4RLKa67HecKZsjwD2HRLvQta2rvOgG9bUlAlhGwGBsuNVOuuuYmUvC3w5KLGdFnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209926;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
-	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
-	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
-	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
-	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
+	bh=FxmGtQ04D67cyfvl946C1Cy9rL83coCQqZS6YX9jDv4=;
+	b=jkivtjVRaPaQasfUHRMXjC20ogY2nro08Zw0KnnR+Y0ezwTUnyi9cLfmSYM1BdGGdyb0
+	 TOv1JDFicz7gljBIUVbWA3H7I1n9p4eJfEPt0GOJujgi0mx4XpulG9ourQW3Aj3jcrV0n
+	 /j1oY/sRi+8d3XrTZ1CzS0O7uPM432mqZllzRP6Y73ca+VFWdMbsqI/JXG1QRWq0A0UAF
+	 OqGsI0dPoI0UkaLvwMOTWlqqsgWGqLaRvI9v0tRbETZXCUB70gT0JLdN2/At2WRDum3Vn
+	 oC0m4UubdKEAnu0R/y4Z9Cub89xvFcZzRCP81tJeu9LWcKbJtSGVDxwhrXPVgdlBF4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbRqOHcv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
-	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD1F606A31D;
+	Mon, 14 Dec 2026 00:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
-	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbRqOHcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5CB1F00936;
+	Mon, 14 Dec 2026 00:58:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208338;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	s=k20260515; t=1797209926;
+	bh=FxmGtQ04D67cyfvl946C1Cy9rL83coCQqZS6YX9jDv4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
-	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
-	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
-	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
-	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
-	 w7HIvybT6CeTw==
-Date: Mon, 14 Dec 2026 00:32:09 +0000
+	b=MbRqOHcvSC6bW/AO3Oct5oQsILvHfjefNgRUVCXp1c3zsuWbzleJ4h69yKcc4Y9Wt
+	 t6ED6G0136LpMf7haQnaDonfxhZLR6IyXj9qcy7rA23EJMyqG0GHfNLQbhZ7IX4y1x
+	 uvUHZTeGoAe3LrGwSTUotp7frrqMFUFeWHv6xzeED9r+lbVjR9FNzFKD3ICPfQAv1w
+	 DfMUWgHKwAL6e0UZJ8u3S+ZlhRLpSdognuizhJOoE5+NSqhJ25S2Hmb9+vw1o0SnJ9
+	 N63HMmwZRYYCNsJ2DrNjzweEFTXlH+2tQ9lc/RP7fd1XBZUYtlIrRFEErqjflPPRiM
+	 YMSEKRHj/5cTw==
+Date: Mon, 14 Dec 2026 00:58:40 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Venkat Yadlapati via B4 Relay
  <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
+Cc: venkat.yadlapati@yahoo.com, Jassi Brar <jassisinghbrar@gmail.com>, Rob
  Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
  Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
-Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
-In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
-	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jjian
+ Zhou <Jjian.Zhou@mediatek.com>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 3/6] soc: mediatek: Add the MT6983 tinysys SCP driver
+Message-ID: <20261214005840.7e591309@jic23-hlaptop>
+In-Reply-To: <20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+	<20261213-aries-scp-v1-3-c971ecd4f07f@yahoo.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -76,199 +71,443 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 22:20:57 +0530
+On Sun, 13 Dec 2026 14:04:55 +0530
 Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
 > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
-> the charger input, battery and system voltages, the input and battery
-> currents, the USB Type-C pin voltages, the battery NTC and the die
-> temperature.
+> Add a driver for the System Companion Processor of the MT6983 (Dimensity
+> 9000). Its firmware is installed by the bootloader: release the core,
+> and provide the IPI service of the firmware, over its mailboxes and
+> shared SRAM, to the drivers of the child nodes.
 > 
-> The scales are the ones of the MediaTek downstream driver.
-
-Ideally have a Link tag for that downstream driver source if it
-is somewhere you an point at.
-
+> The SCP must be told to stay awake while the AP accesses it, through a
+> request in infracfg that it acknowledges.
 > 
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+A few small comments inline.
 
-Just a few comments. In general this seems to be in a good state.
+Thanks,
 
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+Jonathan
+
+> diff --git a/drivers/soc/mediatek/mtk-tinysys-scp.c b/drivers/soc/mediatek/mtk-tinysys-scp.c
 > new file mode 100644
-> index 000000000000..732a75518998
+> index 000000000000..655072d869c8
 > --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
-> @@ -0,0 +1,313 @@
+> +++ b/drivers/soc/mediatek/mtk-tinysys-scp.c
+> @@ -0,0 +1,502 @@
 > +// SPDX-License-Identifier: GPL-2.0-only
 > +/*
-> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
-> + * Type-C pins, die temperature), battery thermistor and reference voltages.
+> + * MediaTek Tinysys SCP driver.
+> + *
+> + * On these SoCs the bootloader (LK) loads the SCP firmware into a secure
+> + * carve-out; the kernel only asks the secure monitor to release the core from
+> + * reset.  Communication uses the tinysys mailboxes (mtk-vcp-mailbox): every
+> + * mailbox carries a fixed set of "pins", each with its own interrupt bit and
+> + * slot range, laid out by a table that must match the firmware.
 > + */
+
 > +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device.h>
-> +#include <linux/errno.h>
-> +#include <linux/fwnode.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/mod_devicetable.h>
+> +static const struct scp_pin_desc mt6983_scp_send[] = {
+> +	{ 0, 0, 9 }, { 14, 0, 1 }, { 15, 0, 2 }, { 16, 0, 1 },
+> +	{ 17, 1, 6 }, { 18, 1, 2 },
+> +	{ 4, 2, 1 }, { 5, 2, 2 }, { 6, 2, 1 }, { 33, 2, 16 },
+> +	{ 3, 3, 2 }, { 37, 3, 1 }, { 26, 3, 9 }, { 35, 3, 2 },
+> +	{ 29, 4, 16 }, { 31, 4, 7 },
+> +};
+> +
+> +static const struct scp_pin_desc mt6983_scp_recv[] = {
+> +	{ 1, 0, 2 }, { 2, 0, 26 }, { 36, 0, 1 }, { 15, 0, 1, 1 },
+> +	{ 20, 1, 10 }, { 21, 1, 6 }, { 22, 1, 1 },
+> +	{ 5, 2, 1, 1 }, { 8, 2, 10 }, { 34, 2, 16 },
+> +	{ 7, 3, 2 }, { 38, 3, 1 }, { 28, 3, 5 }, { 27, 3, 2 },
+> +	{ 35, 3, 4, 1 }, { 30, 4, 2 }, { 32, 4, 7 },
 
-The platform_device header should contain includes that mean we don't
-need this.  If we do there are more specific includes now and this
-file is going away.
+Why these particular line breaks?
+If nothing special pad things to 4 per line with various elements
+aligned. IF there is meaning then add comments etc to say why.
 
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/regmap.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
 
-> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
-> +			       unsigned int request, int *val)
+> +};
+
+> +/*
+> + * Pins of one mailbox are numbered send pins first, then receive pins.  With
+> + * 64-bit slots each pin takes DIV_ROUND_UP(size, 2) interrupt bits/slots.
+> + */
+> +static void scp_setup_pins(struct mtk_tinysys_scp *scp)
 > +{
-> +	unsigned int msb;
-> +	__le16 raw;
+> +	const struct mtk_tinysys_scp_data *d = scp->data;
+> +	unsigned int mbox, i, idx;
+> +
+> +	for (mbox = 0; mbox < d->num_mbox; mbox++) {
+
+as below. I'll stop commenting on this (notd I'm review backwards).
+
+> +		idx = 0;
+
+		unsigned int idx = 0;
+Makes scope obvious.
+
+> +		for (i = 0; i < d->num_send; i++) {
+Even here I'd declare in the loop declaration to make it
+clear the scope is local.
+> +			if (d->send[i].mbox != mbox)
+> +				continue;
+> +			scp->send[i].desc = &d->send[i];
+> +			scp->send[i].index = idx;
+> +			scp->send[i].offset = idx * 2;
+> +			idx += DIV_ROUND_UP(d->send[i].size, 2);
+> +		}
+> +		for (i = 0; i < d->num_recv; i++) {
+> +			if (d->recv[i].mbox != mbox)
+> +				continue;
+> +			scp->recv[i].desc = &d->recv[i];
+> +			scp->recv[i].index = idx;
+> +			scp->recv[i].offset = idx * 2;
+> +			idx += DIV_ROUND_UP(d->recv[i].size, 2);
+> +		}
+> +		WARN_ON(idx > 32);
+> +	}
+> +}
+> +
+> +static struct scp_pin *scp_find_send(struct mtk_tinysys_scp *scp,
+> +				     unsigned int id)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < scp->data->num_send; i++)
+
+	as below.
+
+> +		if (scp->send[i].desc->id == id)
+> +			return &scp->send[i];
+> +	return NULL;
+> +}
+> +
+> +static struct scp_pin *scp_find_recv(struct mtk_tinysys_scp *scp,
+> +				     unsigned int id)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < scp->data->num_recv; i++)
+
+	for (unsigned int i = 0; ...
+
+> +		if (scp->recv[i].desc->id == id && !scp->recv[i].desc->resp)
+> +			return &scp->recv[i];
+> +	return NULL;
+> +}
+
+> +int mtk_tinysys_scp_ipi_send(struct mtk_tinysys_scp *scp, unsigned int id,
+> +			     const void *data, unsigned int len)
+> +{
+> +	struct scp_pin *pin = scp_find_send(scp, id);
+> +	u32 buf[MTK_VCP_MBOX_SLOT_MAX_SIZE / 4] = {};
+> +	struct mtk_ipi_info info;
+> +	struct scp_mbox *mb;
 > +	int ret;
 > +
-> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
-> +	if (ret)
-> +		return ret;
+> +	if (!pin)
+> +		return -ENOENT;
+> +	if (len > pin->desc->size * SCP_SLOT_SIZE)
+> +		return -EMSGSIZE;
+> +	if (!READ_ONCE(scp->ready))
+> +		return -ENODEV;
 > +
-> +	fsleep(1000);
-> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
-> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
-> +{
-> +	unsigned int addr, regval;
-> +	__be16 be_val;
-> +	int ret, err;
-> +
-> +	guard(mutex)(&adc->lock);
-> +
-> +	if (chan == MT6375_ADC_BATON)
-Seems like a switch statement might be more natural way of expressing
-the various paths in here.
+> +	memcpy(buf, data, len);
+> +	info.msg = buf;
+> +	/* mtk-vcp-mailbox copies @len 32-bit words */
+> +	info.len = pin->desc->size;
+> +	info.id = id;
+> +	info.index = pin->index;
+> +	info.slot_ofs = pin->offset * SCP_SLOT_SIZE;
 
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
-> +					   MT6375_BATON_REQUEST, val);
+Minor but this leave irq_status undefined which seems unwise if not
+a bug as such. I'd do
+	info = (struct mtk_ipi_info) {
+		.msg = buf,
+		.len = pin->desc->size,
+		.id = id,
+		index = pin->index,
+		slot_offs = pin->offset * SCP_SLOT_SIZE,
+	};
+
+as then anything else is celeared adn in general it is more readable.
+
 > +
-> +	if (chan == MT6375_ADC_BIF_VREF)
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
-> +					   MT6375_VREF_REQUEST, val);
+> +	mb = &scp->mbox[pin->desc->mbox];
+> +	mutex_lock(&mb->lock);
+> +	scp_awake(scp, true);
+
+Might be worth DEFINE_GUARD() for that then use guard
+for the mutex_lock as well.
+
+> +	ret = mbox_send_message(mb->chan, &info);
+> +	scp_awake(scp, false);
+> +	mutex_unlock(&mb->lock);
 > +
-> +	if (chan == MT6375_ADC_VBATMON) {
-> +		/* The battery voltage monitor runs on its own, not one-shot */
-> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				      MT6375_VBATMON_EN_MASK);
-> +		if (ret)
-> +			return ret;
-> +		fsleep(2 * MT6375_ADC_CONV_US);
-> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
-> +				      &be_val, sizeof(be_val));
-> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +					MT6375_VBATMON_EN_MASK);
-> +		if (ret || err)
-> +			return ret ?: err;
-> +	} else {
-> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					 MT6375_ONESHOT_MASK,
-> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
+> +	return ret < 0 ? ret : 0;
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_send);
 > +
-> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					       regval,
-> +					       !(regval & MT6375_ONESHOT_MASK),
-> +					       MT6375_ADC_POLL_US,
-> +					       MT6375_ADC_TIMEOUT_US);
-> +		if (ret)
-> +			return ret;
+> +unsigned int mtk_tinysys_scp_ipi_size(struct mtk_tinysys_scp *scp,
+> +				      unsigned int id)
+> +{
+> +	struct scp_pin *pin = scp_find_send(scp, id);
+I'd split declaration and assignment so the assignment is paired
+with the check.
+
+	struct scp_pin *pin
+
+	pin = ...
+	if (!pin)
+		pin = ..
+
 > +
-> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
-> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
-> +		if (ret)
-> +			return ret;
+> +	if (!pin)
+> +		pin = scp_find_recv(scp, id);
+> +	return pin ? pin->desc->size * SCP_SLOT_SIZE : 0;
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_size);
+> +
+> +int mtk_tinysys_scp_ipi_register(struct mtk_tinysys_scp *scp, unsigned int id,
+> +				 mtk_tinysys_scp_ipi_handler_t fn, void *priv)
+> +{
+> +	if (id >= MTK_SCP_IPI_COUNT || !scp_find_recv(scp, id))
+> +		return -ENOENT;
+> +
+> +	mutex_lock(&scp->handler_lock);
+	guard() perhaps. Minor gain on this one.
+
+
+> +	scp->handler[id].fn = fn;
+> +	scp->handler[id].priv = priv;
+> +	mutex_unlock(&scp->handler_lock);
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_ipi_register);
+
+> +int mtk_tinysys_scp_register_notifier(struct mtk_tinysys_scp *scp,
+> +				      struct notifier_block *nb)
+> +{
+> +	int ret;
+> +
+> +	mutex_lock(&scp->notifier_lock);
+
+guard()
+
+> +	ret = blocking_notifier_chain_register(&scp->notifier, nb);
+> +	if (!ret && READ_ONCE(scp->ready))
+
+	if (ret)
+		return ret;
+
+	if (READ_ONCE())
+		nb->notifier_call();
+/* Perhaps say why */
+
+	return 0;
+
+
+> +		nb->notifier_call(nb, MTK_SCP_EVENT_READY, NULL);
+> +	mutex_unlock(&scp->notifier_lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_register_notifier);
+
+> +struct mtk_tinysys_scp *mtk_tinysys_scp_get(struct device *dev)
+> +{
+> +	struct mtk_tinysys_scp *scp = NULL;
+> +	struct platform_device *pdev;
+> +	struct device_node *np;
+> +
+> +	np = of_parse_phandle(dev->of_node, "mediatek,scp", 0);
+> +	if (!np)
+> +		np = of_node_get(dev->parent ? dev->parent->of_node : NULL);
+> +	if (!np)
+> +		return ERR_PTR(-ENODEV);
+> +
+> +	pdev = of_find_device_by_node(np);
+> +	of_node_put(np);
+> +	if (!pdev)
+> +		return ERR_PTR(-EPROBE_DEFER);
+> +
+> +	scp = platform_get_drvdata(pdev);
+> +	put_device(&pdev->dev);
+> +	return scp ?: ERR_PTR(-EPROBE_DEFER);
+> +}
+> +EXPORT_SYMBOL_GPL(mtk_tinysys_scp_get);
+> +
+> +static void scp_ready_work(struct work_struct *work)
+> +{
+> +	struct mtk_tinysys_scp *scp =
+> +		container_of(work, struct mtk_tinysys_scp, ready_work);
+> +
+> +	mutex_lock(&scp->notifier_lock);
+> +	blocking_notifier_call_chain(&scp->notifier, MTK_SCP_EVENT_READY, NULL);
+> +	mutex_unlock(&scp->notifier_lock);
+
+Could use guard() here but small gain only.
+
+> +}
+
+> +
+> +static void scp_mbox_rx(struct mbox_client *cl, void *mssg)
+> +{
+> +	struct scp_mbox *mb = container_of(cl, struct scp_mbox, cl);
+> +	struct mtk_tinysys_scp *scp = mb->scp;
+> +	struct mtk_ipi_info *info = mssg;
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < scp->data->num_recv; i++) {
+> +		struct scp_pin *pin = &scp->recv[i];
+> +		unsigned int id = pin->desc->id;
+> +		const struct scp_ipi_handler *h = &scp->handler[id];
+> +
+> +		if (pin->desc->mbox != mb->id || pin->desc->resp ||
+> +		    !(info->irq_status & BIT(pin->index)))
+> +			continue;
+> +
+> +		mutex_lock(&scp->handler_lock);
+
+		guard(mutex)(...)
+
+perhaps though not a huge gain here.
+
+
++		if (h->fn)
+> +			h->fn(h->priv, (u8 *)info->msg + pin->offset * SCP_SLOT_SIZE,
+> +			      pin->desc->size * SCP_SLOT_SIZE);
+> +		else
+> +			dev_dbg(scp->dev, "mbox%u: unhandled ipi %u\n",
+> +				mb->id, id);
+> +		mutex_unlock(&scp->handler_lock);
 > +	}
-> +
-> +	*val = be16_to_cpu(be_val);
-> +	return IIO_VAL_INT;
 > +}
 
-
 > +
-> +static void mt6375_adc_disable(void *data)
+> +static void scp_release_channels(void *data)
 > +{
-> +	struct mt6375_adc *adc = data;
+> +	struct mtk_tinysys_scp *scp = data;
+> +	unsigned int i;
 > +
-> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
+> +	for (i = 0; i < scp->data->num_mbox; i++)
+> +		if (!IS_ERR_OR_NULL(scp->mbox[i].chan))
+> +			mbox_free_channel(scp->mbox[i].chan);
+> +	cancel_work_sync(&scp->ready_work);
+
+See below. I'd break this up into each element a separate cleanup
+as then it is more obvious what is coming from where.
+
 > +}
 > +
-> +static int mt6375_adc_probe(struct platform_device *pdev)
+> +static int mtk_tinysys_scp_probe(struct platform_device *pdev)
 > +{
 > +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct mt6375_adc *adc;
+> +	struct mtk_tinysys_scp *scp;
+> +	struct clk *clk;
+> +	unsigned int i;
 > +	int ret;
 > +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
-> +	if (!indio_dev)
+> +	scp = devm_kzalloc(dev, sizeof(*scp), GFP_KERNEL);
+
+The whole kernel tree has now moved to.
+
+	scp = devm_kzalloc_obj();
+
+> +	if (!scp)
 > +		return -ENOMEM;
 > +
-> +	adc = iio_priv(indio_dev);
-> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
-> +	if (!adc->regmap)
-> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
+> +	scp->dev = dev;
+> +	scp->data = of_device_get_match_data(dev);
+> +	mutex_init(&scp->handler_lock);
+> +	mutex_init(&scp->awake_lock);
+> +	mutex_init(&scp->notifier_lock);
+Whilst the gain is minor, I'd use
+	ret = devm_mutex_init();
+	if (ret)
+		return ret;
+for these.  Enables a small amount of locking debug. Limited
+gain but simple to do so why not.
+
+> +	BLOCKING_INIT_NOTIFIER_HEAD(&scp->notifier);
+> +	INIT_WORK(&scp->ready_work, scp_ready_work);
 > +
-> +	ret = devm_mutex_init(dev, &adc->lock);
-> +	if (ret)
-> +		return ret;
+> +	clk = devm_clk_get_optional_enabled(dev, NULL);
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk), "SCP clock\n");
 > +
-> +	/* Enable the ADC with only one-shot conversions */
-> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
-> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
+> +	scp->core0 = devm_platform_ioremap_resource_byname(pdev, "core0");
+> +	if (IS_ERR(scp->core0))
+> +		return PTR_ERR(scp->core0);
 > +
-> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
-> +			       &(__le16){ 0 }, sizeof(__le16));
-> +	if (ret)
-> +		return ret;
+> +	scp->infracfg = syscon_regmap_lookup_by_phandle(dev->of_node,
+> +							"mediatek,infracfg");
+> +	if (IS_ERR(scp->infracfg)) {
+> +		dev_warn(dev, "no infracfg, no awake handshake\n");
+> +		scp->infracfg = NULL;
+> +	}
 > +
-> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
-This only seems to undo the effect of the first of the two calls above.
-Would it make more sense a few lines up, so immediately after that?
+> +	scp->send = devm_kcalloc(dev, scp->data->num_send, sizeof(*scp->send),
+> +				 GFP_KERNEL);
+
+devm_kzalloc_objs() probably appropriate hre.
+
+> +	scp->recv = devm_kcalloc(dev, scp->data->num_recv, sizeof(*scp->recv),
+> +				 GFP_KERNEL);
+> +	if (!scp->send || !scp->recv)
+> +		return -ENOMEM;
+> +	scp_setup_pins(scp);
+> +
+> +	ret = devm_add_action_or_reset(dev, scp_release_channels, scp);
+I would avoid registering cleanup ahead of where you actually set things
+up. Fairly sure the _or_reset() on this one is pointless with it here.
+
+I would split it up, and register the mbox cleanup separately for
+each channel. Or propose devm_mbox_request_channel() 
+
+Then have separate code to do the cancel_work_sync. That should have
+an explanation of why it is needed and why at a specific point in the
+unwind flow.
+
 
 > +	if (ret)
 > +		return ret;
 > +
-> +	indio_dev->name = "mt6375-adc";
-> +	indio_dev->info = &mt6375_adc_info;
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->channels = mt6375_adc_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
+> +	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_READY_1,
+> +				     scp_handle_ready, scp);
+> +	mtk_tinysys_scp_ipi_register(scp, MTK_SCP_IPI_IN_SCP_ERROR_INFO_1,
+> +				     scp_handle_error, scp);
 > +
-> +	return devm_iio_device_register(dev, indio_dev);
+> +	for (i = 0; i < scp->data->num_mbox; i++) {
+
+For modern kernel code it is fine to do
+
+	for (unsigned int i = 0; 
+to make the scope explicit.
+
+> +		struct scp_mbox *mb = &scp->mbox[i];
+> +
+> +		mb->scp = scp;
+> +		mb->id = i;
+> +		mutex_init(&mb->lock);
+> +		mb->cl.dev = dev;
+> +		mb->cl.rx_callback = scp_mbox_rx;
+> +		mb->cl.tx_block = true;
+> +		mb->cl.tx_tout = 100;
+> +		mb->chan = mbox_request_channel(&mb->cl, i);
+> +		if (IS_ERR(mb->chan))
+> +			return dev_err_probe(dev, PTR_ERR(mb->chan), "mbox%u\n", i);
+> +	}
+> +
+> +	platform_set_drvdata(pdev, scp);
+> +
+> +	ret = scp_boot(scp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_of_platform_populate(dev);
 > +}
 
 
