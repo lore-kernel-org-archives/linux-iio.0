@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=MpWBFYw+XIH3UIg8JG7PHQgbkcV4zAX+9e0kBBAROUiO50v0NjVVzJEjxqSnOmVUUzH7
-	 Ft2RIJYu4Ap835MBPlOHM+JpbwpyuqXSZSnEYjXXuJdp8NywMDvfzIjeXT5j49oiWJuPl
-	 FeLppsAeZCTxjnwpvrtYQX9SO4cnp6AVIxZLA7ZbMw+3RI+KWv3p8AOQjLLbdSDYjXLf8
-	 QKiN0/5GtoyDgKn4+nl6UtnhhXIm7RIle2tjk6DRHMXMnhV8/eAU29GXNntufMWRmlqeq
-	 hoQ5DDSkKYTLC/cy23QPH7xiIs83tUd+n1msY4TBqZqV3QuLfuOzoVoX1X8Gmz6dIJA==
+	b=j+JvgIGEwwnRqJR4iOqSpQoCCKWz7NdU2G0seDRU33xNn1v6lTBK1CUrWtRedBJ3st1l
+	 JB0fmkBzTXBFHqgsrDSzrh0oiQ6VK3YP/NJ/SZCt5hGfYDn8ipzW/nN8pNA9jnKGgYb7h
+	 e3EANY/z0H8v9TK3POCb2VnhdgmE/7ACAOKrAo/GEK0B4nDirvnAI2slMu8T2abYGiOMX
+	 2CGsNzZRogwSdrUKA8+z3Ixxm8acEtSKRgFh/8+GjKmg0+9oi61CoBfmMZHMtZzp+KMso
+	 6VspzkHbteT/HGcIsxhscPWvs9HZfdHqeM++pUD5zPp+TnbsDuwR8hQqlk3ZDdvXhFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aov1G5ljs40UPiMtxmQwywm8SucpM19HMAGhfOddT0k=;
-	b=sAaqvd8YV0Hz/9gl/XWhJSJlpkI6J0C3cUfJV3yFtuvZ4fs6ESx9e8GYlTl/mE3m2Np3
-	 fJ/GyysKivAMEUbeZw7WnJT/e4CjdjyfaOKbgnnm2W4wz0tr1A8JVKAkVlN3XoqXJeIHD
-	 9LW5HgAzdRQAuQcpgch6gkbcNfNBadKcXNfg6QV5qfwmYy4ibnjAVmD1+e7AOo13iN2Ns
-	 F+eir3pVONnnms3PsbAyAGaeGcepoE3AATKKBmBpyyDH4eXBBG9CVIfK0N/YgVxKQBK5+
-	 7TWo7hDJl8FoXmxwnjp3plK1oiI4WX6L4tPX9XgKz8NFYRL2LG+58v8pYmnbd0TbDmA==
+	bh=VlGzd+UKn6+tB/d7Wt4/bPf+EqEIgM74JxU/hrwJyiI=;
+	b=H/cUA59xKsXX6RmNgp3SLdW2E6x7LAbogWHp6s9cReTWwAjrb4JBewzMpr3vs8Fs2pSr
+	 1UqvUoRwvi/IlNMWBQky9nJ8v+ukj597tiyGTO62g0afUKOon8hqqn43jG4GAOwRD2fGs
+	 2HYT3+dXoY2k2tQgHPBPdolNtZYMB5TWU1xh1RzYR8eyZWlqfV56QT98PvaRDtG4y7n1D
+	 7FomnzDr/IQhGW63BswqNk5jzTrXvJaQvwD/mINNrogezQLl1OcQP4ug8SqXRhcQwx7nh
+	 YC6/TIFW4vmsI1Wvq0RKZT2fSh2hjPIa+YKmFMprV7KmSEUh9UQwQVCE0+u/RQW+9Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZT0xISg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbjrD0qe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3442A606A6B7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CC8606C820;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZT0xISg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69ED41F01566;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbjrD0qe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831A11F01574;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=aov1G5ljs40UPiMtxmQwywm8SucpM19HMAGhfOddT0k=;
+	bh=VlGzd+UKn6+tB/d7Wt4/bPf+EqEIgM74JxU/hrwJyiI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YZT0xISgTiIvobIqFwlgAarD/UrmWTUUdm0ewFMFc4wpHlzi86SEbUIjpKcqr3LDD
-	 oAbPlK8YrBX16rOW/QWpHC/lOzPQWJmOsFs+YALZYUChSNRaw9tTng0bUkphBLIfR3
-	 udALOk6vk4LW7rXB4VT5ubDKusTD+yF4d4njCGth6t0EIiwz8yiRZMxk2rF7q31Hz5
-	 TswiZlItnPYl05D09fx2anO5wO5x7ix8rnlG+eCzU5fR1DJ+IAa+gb7cB9y86Ox1mf
-	 DNG/yu6IXYXdYo4I/ox1E+n8xNSKAi1wahvHyq817fPsrB1uyjA+59zTQHOGOS0v2S
-	 CwfS+9z/BOxWQ==
+	b=NbjrD0qe4M8la59YZSp/HOPZTO7WuSxprO/cUbfW8fmLc4FTm4nRARYOcQKq3KWYG
+	 kcyON62UBqvKswRdn6I4NW+XKw7K8yqriUhwrOZKBR5mgKzQQR4wKIJlhTPRjUTQzq
+	 aNwkUvjCcByVDb7NK9i83tJSlUQeGayya8DmotztF0ReMBVN7oUyvGiTkYJNyAsbPR
+	 /aeyiO4QWMm+jphKdgxm8U5dioA80O1YzdMFBLCHRafGGuvv3L7h53rR5k9tIhm0hW
+	 jT3PHom52Nwe+lhQ+o6nnaK8JJIBRKmV+0wXeSIlrw1IGlWPx/g+o1OnXQwJwIr3bh
+	 GnUyfDZR48QSQ==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: imx@lists.linux.dev, nuno.sa@analog.com, haibo.chen@nxp.com, 
-	stable@vger.kernel.org, dlechner@baylibre.com, linux-kernel@vger.kernel.org, 
-	linux-iio@vger.kernel.org, andy@kernel.org, jic23@kernel.org
-Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
+Cc: linux-iio@vger.kernel.org, imx@lists.linux.dev, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
+	Haibo Chen <haibo.chen@nxp.com>
+Subject: Re: [PATCH] iio: adc: vf610: initialize completion before
  request_irq()
-Message-ID: <20261214-venerable-jacamar-of-thunder-c1ca3d@quoll>
+Message-ID: <20261214-inscrutable-annoying-wrasse-7a7937@quoll>
 References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,10 +62,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
+In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 21:53:55 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 11:49:31 +0800, Yuanfu Xie wrote:
 > vf610_adc_probe() calls devm_request_irq() at
 > drivers/iio/adc/vf610_adc.c:849 and only calls
 > init_completion(&info->completion) at :880.  The interrupt is requested
@@ -114,36 +115,28 @@ On Sat, 12 Dec 2026 21:53:55 +0800, Yuanfu Xie wrote:
 > no probe state and fails never, so the error paths between the two old
 > positions are unaffected.
 > 
-> An interrupt that arrives after init_completion() but before the
-> calibration starts can complete the completion early, and the calibration
-> wait would then consume that stale completion and stop waiting before
-> calibration finishes.  Reinitialize the completion in
-> vf610_adc_calibration() before enabling the calibration interrupt.
-> 
 > Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Reinitialize the completion in vf610_adc_calibration() before enabling
->   the calibration interrupt, so an interrupt delivered between
->   init_completion() in probe and the calibration wait cannot satisfy the
->   wait early.
 > 
-> Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
-> lockdep, with vf610_adc built from the kernel tree source, a stub platform
-> device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
-> devm_request_threaded_irq() so the IRQ fires inside the window: the
-> unmodified driver produced the zeroed-completion report in 6/6 runs; with
-> the v1 patch the same run completed with no report in 3/3 runs. v2
-> compile-tested with default and W=1; v2 runtime negative control was not rerun.
+> Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
+> with vf610_adc built from the kernel tree source.  QEMU has no Vybrid ADC,
+> so a stub platform device provides the fsl,vf610-adc device, a fake
+> register page in which HS.COCO0 reads as set, and a virtual IRQ; a
+> kretprobe holds probe for 1000 ms right after devm_request_threaded_irq()
+> returns, and the IRQ fires from CPU 1 in that window.  Unmodified driver:
+> the report above in 6/6 runs.  With this patch applied, the same run gives
+> no report in 3/3 runs (the window is opened the same way, the IRQ fires,
+> and the probe completes).  Runs without the widener were not tried.  The
+> driver object builds with no new warnings on v7.3 and on 7.4-rc6, with
+> and without W=1, before and after the patch;
+> checkpatch --strict is clean, and the patch applies to master b3b75d4f18c4.
 > 
 > A reproducer is available privately on request.
-> ---
->  drivers/iio/adc/vf610_adc.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+>  drivers/iio/adc/vf610_adc.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
