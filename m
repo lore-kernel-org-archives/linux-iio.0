@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797207496;
-	b=Bh/9lQ93BPnNSfQlaienZf70D/bgafaxzSpmijiTwcN3Y/eI/DWk5SCgKpVR7Y4acjeP
-	 FosmWRRZwF2j9DQeHm4d5++T9pw408Pg+QDuQH4P5+3L/TycbSk0g7K5Ydlznzg3AKmkv
-	 n6KuOB4LZ65rFonkvxmXEEWkaGD3za43L0ZjgBpiXz3Bv9eIhyb1D9UyXQgY79uPG/ybo
-	 yD2/36ifIJ5gi3kW5/zmAS6yjwf/c/WEP6y6UmhBwJftvrCjyprNwjZLqzOi3bjkc9j4+
-	 P65GmWMB+RmRtDaNN8iGNlHaaIBW47D+rF+izlkIqX/IJwRfVF4oCUy5Mo2msAyip1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797207496;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JddzJahZsdbODNchQ2c0IOZKgG3BlUVqu2pWHoU9Pno=;
-	b=S94kce5+SfpPFNk8uemTiHQ9MM8iN44VdyIyF/mjbg9bGgY50GX04sUUCQJiyMj+d1RQ
-	 aESNMMQHlos4apYEBgVT6qpBMF0RCX+XNLZ+icMUnZrjyKl9fiHbALhnYMiv4I7KG1B7q
-	 +Zeh0r2u9P+Y7Hor6GyUiq2nkgLLFoHcERkquhu+4aBA/UbQYWg3SWqXvqxZrotlBMq2e
-	 ZREVq6Q2f7Vwc1zU2vYV5nifdb7S4t/ooThuodyukjbY4nHUiUAuUpiVuGS3aYIYvb38E
-	 SwqlCVa8Bm5DshSQLPM62+gUgm2qG+bXDuwmXohGQpSqVZUh8WLGaNkUbu7s0g3Fu5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eKk3k/ER";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797207601;
+	b=bOZdMrxITKro745oNHXWDZw/a7ExRQCWxCXBISy4WTwxs69GlXh0OeNPjtj0spPq3P/k
+	 oo1pDks1bI/1YYuJkOtnbQRAdH4zRkO9Ee5aIthWEMVrIaNWYRpy8fz30nCj0Bs3kbnsz
+	 vjZ9mS1ZLtsUO/dTO7lhFfWSMxcLGQJqzFzJOvNhXqVc8bYlC+ZSFIKXJ21Sd743oCsQp
+	 QMsVxRUwMwZVbGmRtotAg9nFgcsY+9RUJ3xbyKf9a/MyVz7U6wWD8pBEJvE8UQdv42P7Z
+	 6Px2gw6ej3as5X0DnVqgagaipWVq1CMI8C9ZWCzps8/qqdufbqloKYSxK25opA3IEsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797207601;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=R5u7wOyXUUheNXjjIlg/nNdhbq7nRLikw3W9SUoikgw=;
+	b=ej0gctRYa5J4582XjdG7JxT/tuY/gAOsVZzugCtuGnWI0EKR+D58z9QbXy+DazKZDvDT
+	 YJ5yAa05HU+5a1HDS8Q5XU9LGSLAEios9d8K2qTSCtHQX5ygdTGCuq+mVgl5Ky3s84Awi
+	 R5WYxGxZgfPz3JP3KYKeg2G4FZJX0xD5x3IjZcaIjhWTG2J6lKgZlLQRrTVPj+AHx0mXi
+	 yr2jatcqR5SdV2OC6S0JtWRSLsVrjc07fwtqPnzzQt8BgX6u+ObfiZOtjY0+63WfXo59n
+	 Ou7CpLYVzdTmKn9ikd5UQZhWP/HWtseyG0r2uavae8s7X4EmSg9Dj8D5FFKQdaMKdIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDtOzz84;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72203606A31D;
-	Mon, 14 Dec 2026 00:18:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC124606A31D
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 00:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKk3k/ER
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EEE1F00936;
-	Mon, 14 Dec 2026 00:18:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDtOzz84
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797207601;
+	b=miXWmLbDyIWhpD9gCt/7odDNq0gk8I+4in5T6Krfr1H+5HNvOOhKZlOLunu+g0dvNKbQ
+	 9b+9us8CGNEu4+YBZnZ13US6lxHCcanC2vgBWhhxWhDKfOS2Y5pjztjCR0GBWL95+ZDVc
+	 yE7R+giwDi9etSc+W4KglIjYZQRolcjT7vqzRFB/96agIYN/c7NLK5bkiNdFvsbcYDJUh
+	 nQoMOgv2MFqxGvkCMBXfcsFam9AcEyq3mYh0V7vjJG3jugcG9DLmwx3SU56YBgI2S8SRu
+	 O4WenIGZQnANMUwFxp0PqPxgeyNTdFGZlqODjdMo3rsYL7QpG9KRI7Im6FYU8+9EhjA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797207601;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=R5u7wOyXUUheNXjjIlg/nNdhbq7nRLikw3W9SUoikgw=;
+	b=RgHTIIpQRl37lWXmPx3atyMTi6MsERxn6cgMveAkfYHRIdA21+deC8DjIsK4VLTv/FI/
+	 UO/vUxcnLV6QxnYioI2LXuYPHrb6UD7JqnJ/9nrRhR3Xz/en5N5MqLm7GbfdTy2hWzNQA
+	 vooMU/GYhfhxz++W0inNIficZZkbqfXrnO29yKpm2jlJ1Zfn08mZXwsZAk7nocjKpbVzF
+	 J2+U023kwuuX3BJ/lU92aV2LFqPrGkiVI5q4qKp6YY2sCwS1IPWj0OgqY58F4FUyP7wvw
+	 Rrzpze4LNQSVAeH6u5ilUEr1AR/9Kp92a0Vf91BgbIYTLoUCQdu4mWXP67cn1udQ7vQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CA5B51F00936;
+	Mon, 14 Dec 2026 00:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797207496;
-	bh=JddzJahZsdbODNchQ2c0IOZKgG3BlUVqu2pWHoU9Pno=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eKk3k/ERqpc1zORmPBthG/yqMGeGy0teFc1W+1lb8OEDnRqA9MLmFKl7T73C1C771
-	 UdsnONwtgtWlnzXdnI6UQncGtHsNxxIPkf0XA0FwLJcDwavrNJHCkFnVHlxFbqqGft
-	 GSoREPktXBxo3KxJ4MIV8B44Rrbr2BCBinCmj+VNeLNx1xiBjgrFuek5g29o3SBxaB
-	 qFnXlskP52sfS8LlAczJ50xnGRn/7OcGdMckvbi/6rX6CGfhP1km7QPcWr0GTjM3E5
-	 v+At+MtK+xZc70zIwKLh1nprK+5zPBLiBPSCahLDTuiF+FOstJvo7Iu2Kh2vzSYXNJ
-	 b4vBbLXbNjPuQ==
-Date: Mon, 14 Dec 2026 00:18:07 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Venkat Yadlapati via B4 Relay
- <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Cc: venkat.yadlapati@yahoo.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
- <angelogioacchino.delregno@collabora.com>, "=?UTF-8?B?TsOtY29sYXM=?= F. R.
- A. Prado" <nfraprado@collabora.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 5/5] iio: adc: mt6359-auxadc: Disconnect the VIN
- pull-up on errors
-Message-ID: <20261214001807.1fa42feb@jic23-hlaptop>
-In-Reply-To: <20261213-aries-auxadc-fixes-v2-5-ff69f02bb14d@yahoo.com>
-References: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
-	<20261213-aries-auxadc-fixes-v2-5-ff69f02bb14d@yahoo.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797207601;
+	bh=R5u7wOyXUUheNXjjIlg/nNdhbq7nRLikw3W9SUoikgw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=TDtOzz84ewJ4x0yOrHEp2Q1Ax6dr/smQUmT2AE+D6Pg1aaR6tJyYnnSvcamMPnzOM
+	 7o9+mmuhAMLS77h6kihSWv9++Z/4ayjE/hTsGTiGSWuI9e11/ajXhMtigfvCWT4PMl
+	 btXuBo+Yvnsxj6YgTm+gElF6fMTIL5DtFZg8y1oyW77KxLsokUr25kEJMqdJfUB050
+	 LO881hf/eS4VDKZREFOYftHPIfxPbdH1IgeIMDEp8WVSl2Z5WjqcSO0MVMWJ31QN5V
+	 LIj6rTmH23Ju66kEluJbJXt9oMXyemtNHhpt0AsE62xkB8v9leLenwKkOyCjju6IQ8
+	 Hj1bQgS7M6trw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 20D334F70E;
+	Mon, 14 Dec 2026 00:20:00 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Subject: [PATCH v2 0/2] iio: temperature: mlx9063x: Reject zero emissivity
+Date: Sun, 13 Dec 2026 18:19:59 -0600
+Message-Id: <20261213-kbug-l2491-v2-0-2f19634095d2@illinois.edu>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -67,74 +83,65 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC82H2sC/22NwQ6CMBBEf4Xs2ZruSlQ8+R+GAy0rrBJqWiAa0
+ n+3xauZ00tm3qwQ2AsHuBQreF4kiBsT0K4A2zdjx0raxECajkh4UE8zd2qgskJFrA2WzUlbrCA
+ NXp7v8t5kt/rHYTYPtlM25EYvYXL+s70tmHt/xQuqlJLYsjkbw3iVYZDRSdhzO0MdY/wCcbsBK
+ LkAAAA=
+X-Change-ID: 20261213-kbug-l2491-2e0b14a70c19
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Crt Mori <cmo@melexis.com>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797207599; l=1361;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=eZV6DNt5ZHqFp4zhp5r9F4WJrSVamX/osDSlE5BCp2U=;
+ b=DEl94b5EeKSh4mhfrGN/27+y7SrVXPJi7rH56MhmTyQNuRMIMiGfmf6QdlLfeAEQH5+QDjxTH
+ Lgp/MAMR0/mDLwD4Bj7AmjEt1YF1uaq9gmxNQ8nL5cQhbdHOmU8vbuU
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 
-On Sun, 13 Dec 2026 22:20:47 +0530
-Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+mlx90632 and mlx90635 accept emissivity values below 0.001, which are
+stored as 0, and the next object temperature read then divides by a
+value proportional to the emissivity. Patch 1 fixes mlx90632, patch 2
+the same check in mlx90635.
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> When a VIN conversion fails, the pull-up stays connected to the input,
-> loading what is connected to it. Disconnect it in all cases.
+Changes in v2:
+- Reword the code comment (Jonathan)
+- Add the mlx90635 fix as patch 2 instead of a separate patch (Jonathan)
+- v1 of patch 2: https://lore.kernel.org/all/20261213-kbug-l2491b-v1-1-648cc6fcc0c0@illinois.edu/
+- v1: https://lore.kernel.org/all/20261213-kbug-l2491-v1-1-142eceb8bbe1@illinois.edu/
 
-Is this expected to occur remotely often? I.e. does it happen in practice or
-is this a theoretical fix only?
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-> 
-> Fixes: d6f49313272b ("iio: adc: mt6359: Add support for MediaTek MT6363 PMIC AUXADC")
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  drivers/iio/adc/mt6359-auxadc.c | 19 +++++++++----------
->  1 file changed, 9 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/mt6359-auxadc.c b/drivers/iio/adc/mt6359-auxadc.c
-> index a0f02a1acf8e..2a86b91121bd 100644
-> --- a/drivers/iio/adc/mt6359-auxadc.c
-> +++ b/drivers/iio/adc/mt6359-auxadc.c
-> @@ -702,7 +702,7 @@ static int mt6359_auxadc_read_adc(struct mt6359_auxadc *adc_dev,
->  	const struct mtk_pmic_auxadc_info *cinfo = adc_dev->chip_info;
->  	const struct mtk_pmic_auxadc_chan *desc = &cinfo->desc[chan->scan_index];
->  	struct regmap *regmap = adc_dev->regmap;
-> -	int ret, adc_stop_err;
-> +	int ret, adc_stop_err, pullup_err = 0;
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/iio/temperature/mlx90632.o drivers/iio/temperature/mlx90635.o;
+  no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
 
-Trivial style thing: Mixing declarations with assignments with ones that don't
-assign all on one line is not that easy to read. I'd either use a new line
-with just the pullup_err one or just set it below instead.
+---
+Weidong Wang (2):
+      iio: temperature: mlx90632: Reject zero emissivity
+      iio: temperature: mlx90635: Reject zero emissivity
 
->  	u8 ext_sel;
->  	u32 val;
->  
-> @@ -736,20 +736,19 @@ static int mt6359_auxadc_read_adc(struct mt6359_auxadc *adc_dev,
->  		adc_dev->timed_out = true;
->  	}
->  
-> -	/* If any sampling error occurred, the retrieved value is invalid */
-> -	if (ret)
-> -		return ret;
-> -
-> -	/* ...and deactivate the ADC GPIO if previously done */
-> +	/* Disconnect the pull-up even if the ADC did not complete. */
->  	if (desc->ext_sel_idx >= 0) {
->  		ext_sel = FIELD_PREP(MT6363_EXT_PURES_MASK, MT6363_PULLUP_RES_OPEN);
->  
-> -		ret = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> -					 MT6363_EXT_PURES_MASK, ext_sel);
-> -		if (ret)
-> -			return ret;
-> +		pullup_err = regmap_update_bits(regmap, cinfo->regs[desc->ext_sel_idx],
-> +						MT6363_EXT_PURES_MASK, ext_sel);
->  	}
+ drivers/iio/temperature/mlx90632.c | 4 ++--
+ drivers/iio/temperature/mlx90635.c | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+---
+base-commit: 440601bacbd62b066707d2ed517be311be9874d0
+change-id: 20261213-kbug-l2491-2e0b14a70c19
 
->  
-> +	if (ret)
-> +		return ret;
-> +	if (pullup_err)
-> +		return pullup_err;
-> +
->  	/* Everything went fine, give back the ADC reading */
->  	*out = val & GENMASK(chan->scan_type.realbits - 1, 0);
->  	return 0;
-> 
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
