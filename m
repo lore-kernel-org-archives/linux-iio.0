@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214451;
-	b=iBPk9JeqfLwvzBGbVFfiimo0GC7W9S2bywBrpvE/dZDwU4UG1rb+ntTTQxUmS0c0uPuk
-	 ImzabqMwF30U+a5qoBgQ3FiYdZ/gCFMV7jXrswnltc8MSV4X6xLZy0UQfu3sVBwd0wcWf
-	 ss3AbtjjvVuwwf4FvRY2ykt5kMnmnBCKQYSCCbBAYOmPPP07JcaUfCQF+Xm3HlhRmep2Y
-	 nDLjpAoLlu885DMcSBccahg2BBWlKYf7gA3KRQgYRHxUkqebN7L2azE+zh4JQHeWfmdIb
-	 /jyPvyAi8+fBouJ3jX3qzI+0sMR1O+/FLSA00f5czUp/rlcgsMSZxH7zNJN7Nd1kLgQ==
+	t=1797217035;
+	b=0SOex3jeKLBIdCcFtT0TaTN0CEvPLjceNG55FLswy0kfS3BU84jLYUNqhSYBGaXN+J3I
+	 lTPbNPcHCrr5Py7zEsYZYf46ve5JAgMWvDhlcQzEdvUwp574n5CReuvE6afTqTuQe2svl
+	 o93+5JrfGa0nc00T5rJs65r08M4k89/JYWv0V657cDDkL2zAtvu5mVW3JB09ypfxih867
+	 E6ObVVrO0ixTyADUGthgzkYox0UYvJtK4ZQCZRSCcu0WBt/iOmM6OWJvkDXGJgsWr+obI
+	 Q7qSvSaz58GDV3QM/De4u6JlN4lErg7374cTNF9vVt2qARc4MEDLoc9ldJ72RUXWY7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214451;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=U7r6MqtF7NPeIZ/MkNTPLbKAtFYVkEsvzvTrc8UNegI=;
-	b=myh6vw8uy8uVT8YwSOK0M0jsSiWtT+WmowzE3PGK9OFEMKlSFLYVIUZX67eugw54NOu/
-	 pjZBq/XFja7DpT9sNP55hrMRoWqZDh+PIrEffXkNp8ZbuOxH5uXdMNqbnrK3NDWDSpZDi
-	 aHjKzptPzD5Z2ktJRyqbvXmdAsZ7Wi0fC5738JPQsgvsTQqu5WlyhrxRDlp5qsKkRctkd
-	 ekYdlYdOCgyuE+CNkWvO/Hh7Of3HtFiIQItkKFjL+5wyjLwMxH4FvbHsE03LWS2tmSruJ
-	 GEC4nc6Dpb+I1xZ/u1YVmBtJ8bBjE3Dvp7jT2n7fnY8ilht9ZBbESH+CPAZO8OO0X0g==
+	bh=uumSyVYRBZmwUGlAEK1d/lRG1u6ZgYrOLuhJ8j7VhzU=;
+	b=KJ45wwYjc14t5P7nIlN1J1iCtkWfv5xhpJTyhUVHLi6FE2N0UtthgBCkDLMHeZ47Ls6S
+	 tIeHkMqlkn8jcBamq0z5UNLZaOKAMtlCbuy/wB568Vz0nxF0r+bmkO2Vl44Pm9dD/VtTP
+	 e1NmPQv7Z3BStoiRdTORQorefkkrkEI1RMt4oaT8t24MRV3FZA7U61JKnwFTqBKlnqGy/
+	 bi9vj2OPf91xFtdaD0rSK0i053nLsLgyaz4rVUWVO2shV+AvvYRfuohh7Zi8zeGJ22ZRR
+	 DQ4MhTctlZCyrK/4IY3xpT39Bc5LsmKIyPa0cJ/hLu4fkB1epCOr/HdQ2w1vxHgDHug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoS0LIpR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnx4nHO1;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD80606A31D
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 02:14:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0F5606A327
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 02:57:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A0F5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoS0LIpR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192951F00936;
-	Mon, 14 Dec 2026 02:14:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797214450;
-	bh=U7r6MqtF7NPeIZ/MkNTPLbKAtFYVkEsvzvTrc8UNegI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=AoS0LIpRScCssZ/frI3gTmh6zpkp9WCqxDXFkbk2iM3MuNbxX6ZG0xBCHzk2VrMmO
-	 k2mQo6qBj7O9JIxhCDegeD2czh2ANtO4c7CWKDx12WbfpzFLrjPQYjBOSmsfr3UKYE
-	 WG7xVjli7EJVp6bXU13FGs628MhOVH9DwbhM5ya5PAOTun7fS3iYqqqVqL1RDcxraG
-	 kc1K1jSJ+Fs80urKO8RgzYke36EJHnXdY9LZvR0ByDWJc9XgauiZr9Vj+aut/7SoiT
-	 9VHGcHdu6KvrJHCFDGBPuCNf88SPyE/+OWETUn3SDYlNbrK2dpwUdYEo9JlyKDMuuX
-	 zNUh6CIoXu2nA==
-Date: Mon, 14 Dec 2026 02:14:03 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: David Lechner <dlechner@baylibre.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Kurt Borja
- <kuurtb@gmail.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ti-ads1018: use sampling_frequency for direct
- reads
-Message-ID: <20261214021403.1648d353@jic23-hlaptop>
-In-Reply-To: <08ed6ce5-073c-4f89-8585-43cda6b27ae7@baylibre.com>
-References: <20261209-ti-ads1018-single-shot-samp-freq-v1-1-807334b481d8@baylibre.com>
-	<axq2iOPjhGTMc17q@ashevche-desk.local>
-	<08ed6ce5-073c-4f89-8585-43cda6b27ae7@baylibre.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hnx4nHO1
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0621eec70so26791755ad.2
+        for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 18:57:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797217034; x=1797821834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uumSyVYRBZmwUGlAEK1d/lRG1u6ZgYrOLuhJ8j7VhzU=;
+        b=hnx4nHO1qHyk4ZXp1fi0TKGxPaOVEe3xPUKLCSnxQj718iLNWVIxj8V2yOg+I0dLI2
+         aM/JPsLSuxn/bVkCACs4sK0Cke8flQcWYoGf+qPOhu0mthIWVqJKGH64BILPGwlmAaJ+
+         avSjs+Z1BWhlxDWEQ3PYEcK2bcn59uNDxe4eZZorTylb4xf12+sj9YU/T6YmslYs364d
+         crCnK9n225R2CM8F9Za6w2XWQKfmfO/3Yw/N3nxSzjBuYUm6WjuhoTm3B2pmb7f/QKDW
+         hkE/1XzHVtgzhZs8Zr8Qj4g7eLrhK54BWrWBZOy3l6Y+TX15/TCRlRrrfT9f19V+b+iZ
+         hw2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797217034; x=1797821834;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uumSyVYRBZmwUGlAEK1d/lRG1u6ZgYrOLuhJ8j7VhzU=;
+        b=iYDclgbs7mGvVlxfa3okZC+ggte2KpBuiu46lRJ5sX9gdwE0MVuSI34mLxQTNfzuep
+         lMsw4gjHt9NjBqR5dQN4HOTFD/sUZjjmGFObEEyqEUV2+jQUdxGpgpG8cxL/3/jlgibi
+         kfuw/aBTBjf9jrFSKBLjTT+BoE6pMPPsIiN1F4GRzGh3Y2GZpzFmOolCfRT5Ugp2UNJs
+         tSjH0FpLgeCispHBHNA6t6ByQ3r6w6mGcaJmFO9qXEflsxMkl0eUNEF8s9+1JVSVG53T
+         ds1faleb+JEzjh2eQ4EkOCBdcTMIT4WdzR5qD06ejs79clGFKwfsX+Z66Sd0zXk6lc75
+         mqqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqvT5mhiAIIVLoCMMWvONRdYp7Q874jtIsewCE8ZGe87Sd5bm/RixQX32V4Jz2HgFRNUCdXCdPioo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETAud0Dxuvvj/b+P4O1pr0Nyy2HAwGTcvzEuGNknMhJQOVjmTh
+	zqErpcaSz3fNOq5wPD2Sy5umX0SjUX1nsdvNq9BFfsg0rMh9kc607XPZnsfoxQ==
+X-Gm-Gg: AZFdTZf/XKYBpT5+sjLr7VXl8XA74SV0/J0uw6IzGhEU2D/YC88e+fm9WUXr0IZcKke
+	8sJ0WXpgXJzrTdvRKSaTq+BtO/4luomWOu1zbhqqp5Guhw7RorYMFIBFljyh0XQRXIvjst7JFSg
+	dQ70k0g/ELrP+EoNcZhes8igW73bDUA0ZLeWaDMs9ajJf7uwDWqYMsBaEmG49oUWOBrNTXETOgr
+	zFMqmoLqjLvlwzSeXlXfN/hqb50rjqIB1Rd8hTyWHYMbVvtsVDXQdRsJrgQzjTXp/QcTyKyrY3u
+	LkRY3iWFYwfxJBusGozfG/YUXHlD0NlCUcXAW9ypDnhzaS4nFFC+G3f7xvIRi6oKHxZ4bWtqQx+
+	4dGMZxHJJIbWOr9MqKDwQ7KBtIcrn4a/YhGgCEHh7jyqdZ1uZuP2SQA5NgIJu8SOGvS/WoJ9Q9r
+	JEtzmF/74TdcJc1VroqgToGV2Gpi38903Bvm3rUjZz/Y6fuDqHdyBOT2wJYr6UMcIlLBojsRxqF
+	pfyIWxK8bHNhnMqb16MGj3FCezGdNrQVJ4hHr/Hw3GHRV7eVCGXjEc5hyTJPuYAua0SQIzc3F17
+	ZgYyN8yhm13kTwAR88iYyXuuf45HC9x1GvzEfTm62GTOrLRnQ++CDlegrs6nhYYKM2jO0YWELKu
+	Qb/2dsZWYVbP2QLI=
+X-Received: by 2002:a17:903:2d0:b0:2f0:4f8d:376d with SMTP id d9443c01a7336-2f49f559147mr42469555ad.37.1797217033760;
+        Sun, 13 Dec 2026 18:57:13 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c320sm27625905ad.64.2026.12.13.18.57.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:57:13 -0800 (PST)
+From: Chi-Wen Weng <cwweng.linux@gmail.com>
+To: jic23@kernel.org
+Cc: andy@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	benato.denis96@gmail.com,
+	siratul.islam@linux.dev,
+	linux-iio@vger.kernel.org,
+	cwweng@nuvoton.com,
+	cwweng.linux@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v3] iio: trigger: Zero-initialize the pollfunc
+Date: Mon, 14 Dec 2026 10:57:07 +0800
+Message-Id: <20261214025707.2593757-1-cwweng.linux@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -63,43 +102,54 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 15:29:38 -0600
-David Lechner <dlechner@baylibre.com> wrote:
+From: Chi-Wen Weng <cwweng@nuvoton.com>
 
-> On 12/10/26 8:26 AM, Andy Shevchenko wrote:
-> > On Wed, Dec 09, 2026 at 03:23:55PM -0600, David Lechner (TI) wrote:  
-> >> Use the data rate of the channel for single-shot conversions.
-> >>
-> >> Previously, direct reads of in_*_raw always converted at the fastest data
-> >> rate of the chip and ignored the per-channel sampling_frequency attribute,
-> >> which only took effect for buffered reads.
-> >>
-> >> On these delta-sigma ADCs the data rate sets how much the modulator output
-> >> is averaged, so ignoring it makes direct reads noisier than requested. On
-> >> an ADS1118 using the +/-0.256 V range with both inputs tied to GND and
-> >> sampling_frequency at the default 128 SPS, direct reads had 24.0 uVrms of
-> >> noise. With this change, they have 3.9 uVrms, the same as a buffered
-> >> capture at 128 SPS.
-> >>
-> >> The conversion delay was the delay of the first SPI transfer, in
-> >> microseconds. At 8 and 16 SPS the delay is 142858 and 71429 us, which
-> >> does not fit in the u16 value field of struct spi_delay and would wrap to
-> >> a much shorter delay. This could be made to work by chaining several
-> >> delays, but that would make the code more complex. Instead, split the
-> >> operation into a config write and a data read with fsleep() in between.
-> >>
-> >> On ADS1118, direct reads at the default 128 SPS now take about 9 ms
-> >> instead of about 1.3 ms. Setting sampling_frequency to the maximum
-> >> restores the old speed.  
-> > 
-> > Can we use spi_write_then_read()?
-> >   
-> 
-> No, we need a time delay between the write and the read.
-> 
-> 
-Applied to the temporary fixes branch I'm using until the merge
-window.
+The suspend and resume triggering helpers check whether pf->irq
+is positive before operating on the associated IRQ.
+
+However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
+the pollfunc is first attached to a trigger. Calling these helpers
+before the first attachment may therefore operate on an invalid
+or unrelated IRQ.
+
+Use kzalloc_obj() to zero-initialize the pollfunc. This also avoids
+potential exposure of uninitialized data if a driver uses
+pf->timestamp without setting it first.
+
+Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
+Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
+Suggested-by: Jonathan Cameron <jic23@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
+---
+Changes in v3:
+- Use kzalloc_obj() instead of explicitly initializing pf->irq (Jonathan).
+- Update the subject and commit message accordingly.
+
+Changes in v2:
+- Remove the blank line before Signed-off-by (Andy).
+
+v2: https://lore.kernel.org/all/20261211000816.2455201-1-cwweng.linux@gmail.com/
+v1: https://lore.kernel.org/all/20261210114936.2437932-1-cwweng.linux@gmail.com/
+
+ drivers/iio/industrialio-trigger.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
+index 1078ffa8e06a..797fd8fb9a5f 100644
+--- a/drivers/iio/industrialio-trigger.c
++++ b/drivers/iio/industrialio-trigger.c
+@@ -372,7 +372,7 @@ struct iio_poll_func
+ 	va_list vargs;
+ 	struct iio_poll_func *pf;
+ 
+-	pf = kmalloc_obj(*pf);
++	pf = kzalloc_obj(*pf);
+ 	if (!pf)
+ 		return NULL;
+ 	va_start(vargs, fmt);
+-- 
+2.25.1
+
