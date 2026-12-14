@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248402;
-	b=ORVAo3/NUVKvTeCdbFsrlDsoVIKtvywVFn1bwF1z3beR0h712zb3VxkpJAI2fgOgeaSy
-	 Er1kepwZh/DFuZRtkUOoLdAlEnfMvqaNLJDmslPzJ0nMH7muaPmhSdpHQ6u8dLZ3vjp8H
-	 97jcaMQLLvc7BCIN836Jjv4tRgHwLEg2DA6IkCA8vr5f5OEU2K70TqFQmGCXWArDBkr6X
-	 Iwoq2/tqlsmPJ+h24ckXxk5UiB6hdIuroh1cPBn2973H9Ux1CmTiRKoYanYbqVbOvHChC
-	 yk9u29HJx44FVmLoS5Fsvo4FDJ2wPmg3IGNxNYYHqY50pnzt4NK9G2Nj1IQ2s92W8BQ==
+	t=1797248922;
+	b=pMu0DhFT+SxoTXiAQsVzjMVNhdWq+vNP/EePzdYxbNYLNPaeatyTuJ6l1CEvHsSl3T/R
+	 swawff+DttVJXkSmqTPzm33mtKfYiRReENRxvWOG2nMNHlrRpaOkOTNXRbKREmz3qHPY4
+	 1sDQzOAcKM97FB3CoIY6vAMcck7K9V5vDB3mpPU5YBZEdTLFZzt0kAQKRW3s38M8EjkTn
+	 V1J7AtDR7vpMpSgooXXBol92u7grv1C1FMJqD9/nUrwxu7fAJstz3Rrsb/dEzKgjBz6F0
+	 Tv0//DdvE1KEEKOp3Fy57brVEjTdpF1UbCsYNGXRD1/gMa3j8WofYYLaXctq5N9LimA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248402;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=AnlGF1j3X2mWWlAWEotYAhQbAaElZy3W+rTQyVDU7J4=;
-	b=Fx7eol9KuiVxPyYhotEAevTY5D/AAHJJhDWwBt+TZ2t3QI4ilD7rdoo5rtxKaP7FfhPS
-	 04+DkJmg2doauThkbUm58GniB3kPgEDnx9nxeU0zMi/k7/Bv9fSG+nMxY1lPxLbvNsLH1
-	 qIe7DiXC93P/qVDHgKAShZCOI5onzEr03AR/hlWBqwJYXOvimvWM99AboG6UY9LVTVSB4
-	 tkqlG4Ap6ILmgrrRskyPpqdUo68opSWZROXAdy5lDoF2GI73I+u8vTJ2PdIR8IDx5DX0d
-	 Nyw/3xQ2DLuSvU2IA32s2K7ieh5++isXKQY75LHKQgbsDCy7J92X2tdFEGqjh4jafqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248922;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Imk7IW50kAr2AkTCN/xzsIftxYEa3RnUtPBStrrlaZ4=;
+	b=TTElDuOkxRviVeAh6/4HPucuLSxM5sMkLuJpo9ANzWywXcIz54Pylz7karI5QYtOWjAe
+	 ZW4+iLkJIAGcviCinViuEzkOQW87CMVeASOJMipHevHVWdGQbfhxswEmAWGncFnD7DpbA
+	 ChjIRldgxe85MS6DwSgP806X4V6Xj2uGD6Ud7OoVrB8PABGExsboqWbztEkQnyGO8Cp2m
+	 iLNKe7qkS5U6QuHZ3eFPg2tHEmmgDGD/Hr5Qn/wquEpqkygzc6U1ssTF4lbdl7C5rmC6Q
+	 XVOARE3XYOgkAPsChU/ZTGk+X1fvbx2vGE4XPPVFT/lIIiDTNZkazu1FuwyHLsyrzlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZB2TN4w6;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9eBGj4j;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A0C606A31D
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 11:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A0C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB47606A327
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 11:48:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DB47606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZB2TN4w6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797248402; x=1828784402;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wy5V7nQE58nQFQIOAx22pEfIonU5icyMcBWQqoFcpTw=;
-  b=ZB2TN4w67ul6kXE3WD/gUJJoTGZbHcruhfNEB8Qa392JmvujG3ujSvIo
-   18nIccmGEasslBpkx/1Evaq0TZv9Wi454qtZjDN0/YXQnAp9PPHYTJYSm
-   q4Z5tCnL0DpP9oQG/AX8zIRwmAvxswcYgZed54B8tE08nML5PU9vSt8sX
-   a+N3DrhyxLPAU6JwHFlCSCNlch1x1nTLQtOr8os7zt1GqoWw1VXtpRZVf
-   t/ZA37NWH69sr2UkpVaivmyEBJ4mFl2rRb5VVHq/RQd5Av8XLgT9vQQBa
-   wEMJUbQTdD73yXJLYXkrR/8GqkV/FfeejmTIYVm8M1o8Vv3j/umIOASiV
-   Q==;
-X-CSE-ConnectionGUID: aZ5FWRDfQviBoIJsN6Ylzg==
-X-CSE-MsgGUID: t/Qz2G5HT8mdGrgoZhyJnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="578803"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="578803"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:40:01 -0800
-X-CSE-ConnectionGUID: rLpyArJhTLKaB9UBt4TMPQ==
-X-CSE-MsgGUID: 94eszxGyTtOoP8If8Tcyig==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="8123579"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:39:58 -0800
-Date: Mon, 14 Dec 2026 13:39:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: maoyixie.tju@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Denis Rastyogin <gerben@altlinux.org>,
-	Nishant Malpani <nish.malpani25@gmail.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Crt Mori <cmo@melexis.com>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	Jagath Jog J <jagathjog1996@gmail.com>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Marek Vasut <marek.vasut@mailbox.org>,
-	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
-	linux@analog.com, linux-iio@vger.kernel.org
-Subject: Re: [PATCH 2/8] iio: temperature: mlx90614: fix the IIR code written
- on the MLX90615
-Message-ID: <ax_Vi26L3Pfklpyb@ashevche-desk.local>
-References: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
- <20261214-iio-register-value-checks-v1-2-2b1df35ea10b@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9eBGj4j
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f046b0adc0so19071435ad.1
+        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 03:48:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797248921; x=1797853721; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Imk7IW50kAr2AkTCN/xzsIftxYEa3RnUtPBStrrlaZ4=;
+        b=R9eBGj4jBs1dqrjYCAmIgFUJJnlmR/qhRt2Aw/Mz9x+Sn8lL8I5SnV/NGfBaJXxpX3
+         R2vTAXV8DywBUZShQX5wULfjqa/U1i+xiUPVZa9fHr8FXaGd+c7rg8yCkoNda93b4jTL
+         Lhip2FC1BI9+8pQ5UkN0o9jkvtuTkcnt/gnuc4h3rG3oE7CCLgQy9Q7PSyBWKtHbu5c+
+         8uryxe12Ju3fi/B3xB/mnV2sJh/DWk/TmPSWJAxceSsN9RG4COeW0jLKS0RG+OIrhueA
+         W/iqKY7dQMooweH6I+gJRLR0+nAKlw+BXC56cyKE0P+lfzO5T6xY/74zymgbeINSAkFX
+         8Lcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797248921; x=1797853721;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Imk7IW50kAr2AkTCN/xzsIftxYEa3RnUtPBStrrlaZ4=;
+        b=eKV2sPwbNq6OYbuqHvNyUH0QtopU1/+NCB3WbujWx8l8dy7jOHcOj0iLnZz8mSstcG
+         hRIPwLM3D+HyEit1hnSWCFfzFMplV/yjzHXbc8pINzr8uY1vQnv4/t/3qiRUpkoXJ0PP
+         W9CuHXN6JfofgQakrMFazANFuc8H/CAhcLCtcesMNkyb0kKIcjSOzSsJ62iTEQ2grgWM
+         aINDUwK4nPwJuo5D+H1eLZwYDZKEUEyb9XpGW1CceNNGysKOl04dVkGU+QOrVcPZwTz4
+         q3Mo2VyZsfrm/m+FXy9/0Hs3xFpWWeGrQaMt45Ptdw5PRLo1LWfSwqQHwSREKHuPABx2
+         gGMQ==
+X-Gm-Message-State: AB4q+uGUNDf0vuhrUazVG6A6bWJw0S8ZZjl3fJe+G50TXvl1kKOkWc4m
+	aogLsh4UZWcgJdfeZcj5Pp9SqgXK86rh7B8y2fLcDYeC3OyIHb7rU3gQXpnWM4E=
+X-Gm-Gg: AZFdTZfSyzB749FmfDdMwGEnYI4NdF7I8MVivGdAA2bzJGjI7LSwEj5gW15G9+DZv5Q
+	H/gBjfXD0hhj726+woz5zH4+W2RfdWhbfEtiIaF2M3ARYsM/EL/IV95fpgq+rXEdGcWp5Vof9Fh
+	bwd4AgrDZsi1Tc1WlExFBnt7iELmUYypl85GcWi5foiNhXQMC+nIneUbEyAuJCAPWeNAmArYNyl
+	pykB/mLqj4BUpi1lWwKeeL2Y165++yv8yFSbGFDCarXxUIEIwkz2vSqOgLVZP66gYqR1TfWbJna
+	eGTmXQ1SIrI/A2uBR6PEMZFUTz51UVo5GlHmHAg+Lz2f9hrOPZW/wLYogxtYui5vpQX8Ca2peUs
+	4bIXYN2VC/HzHm0DTcSBUmoRRQX+5dZk/bxzMoo42h7hG8k45T2tdyJPcK/eDWr2coEr4GaaCrW
+	XgrBk5lAQ8RVIFeLfWQ7ucJy4FkvNqANM1F16MVxWxekGWL+HGwPfhzGnKqoITW0k7hotlGTOnj
+	6oh+cxVIGyaiCZbyGjfaCkI6M0ISh1iZW2d1Hvtc2m02XqSbLxBbRid5DavLFQDzdENdUP33I/1
+	i6S/+DbjiPEM0Aqx5zrtYdtCj4JiKqb/IWN5A13FUA4twFQEirf/6W81Qq7NTuq7t5Xs
+X-Received: by 2002:a17:90b:4b8f:b0:3a5:c08:4c41 with SMTP id 98e67ed59e1d1-3b8e071cc76mr4573642a91.50.1797248921399;
+        Mon, 14 Dec 2026 03:48:41 -0800 (PST)
+Received: from localhost.localdomain ([101.0.63.177])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea89b082bbsm3099230b3a.29.2026.12.14.03.48.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:48:40 -0800 (PST)
+From: Nikhil Gautam <nikhilgtr@gmail.com>
+To: linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	jic23@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	andriy.shevchenko@intel.com,
+	Nikhil Gautam <nikhilgtr@gmail.com>
+Subject: [PATCH] iio: chemical: ccs811: Restrict data-ready trigger to own device
+Date: Mon, 14 Dec 2026 17:18:29 +0530
+Message-Id: <20261214114829.20358-1-nikhilgtr@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -92,34 +97,40 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-iio-register-value-checks-v1-2-2b1df35ea10b@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 02:44:02PM +0800, Maoyi Xie via B4 Relay wrote:
-> 
-> On the MLX90615, iir_values[0] holds the rate of IIR code 1, since code
-> 0 is forbidden. mlx90614_read_raw() reads code c from iir_values[c - 1].
-> mlx90614_iir_search() starts its search at index 1 and writes the index
-> itself as the code.
-> 
-> Writing 0.5 Hz stores code 1, which is 5 Hz. Writing 5 Hz fails with
-> -EINVAL, although read_avail lists it. Writing 0 matches the unused
-> last element and stores code 7.
-> 
-> Compare the value with iir_values[i - iir_valid_offset], as the read
-> path does. A write of 0 then fails with -EINVAL, as on the MLX90614.
-> The MLX90614 has an offset of 0 and does not change.
+The CCS811 data-ready trigger is driven by the sensor's nINT line, and
+its set_trigger_state() callback reprograms the MEAS_MODE register of
+the sensor. Nothing prevents another IIO device from attaching to this
+trigger, in which case set_trigger_state() is called without the
+CCS811 device being in buffered mode, so the MEAS_MODE read-modify-write
+is not serialised against direct mode accesses of the CCS811 itself.
 
-Have you browsed linux-iio@ mailing list archive for any preliminary work
-(for all of your patches in the series)? Because this rings a bell that
-the case was already discussed in the past, but I have a weak memory of
-it, so please double check.
+The data-ready interrupt is also only useful to the CCS811, as nINT is
+only released when ALG_RESULT_DATA is read, which is done by the CCS811
+trigger handler.
 
+Set .validate_device to iio_trigger_validate_own_device so that only the
+CCS811 IIO device can use its data-ready trigger.
+
+Fixes: f1f065d7ac30 ("iio: chemical: ccs811: Add support for data ready trigger")
+Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
+---
+ drivers/iio/chemical/ccs811.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/iio/chemical/ccs811.c b/drivers/iio/chemical/ccs811.c
+index c6e367ac3517..9c3799304a8b 100644
+--- a/drivers/iio/chemical/ccs811.c
++++ b/drivers/iio/chemical/ccs811.c
+@@ -461,6 +461,7 @@ static int ccs811_set_trigger_state(struct iio_trigger *trig,
+ 
+ static const struct iio_trigger_ops ccs811_trigger_ops = {
+ 	.set_trigger_state = ccs811_set_trigger_state,
++	.validate_device = iio_trigger_validate_own_device,
+ };
+ 
+ static irqreturn_t ccs811_trigger_handler(int irq, void *p)
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.39.5
 
