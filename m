@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218610;
-	b=A2zMDV5b75VzjcVihAFnU/h4iEO0mekK/KKY8oWPgkBCC0eMXFSXxCSBFVo499LQ2mPP
-	 Zpi7+WSSB2HNS03N1i5lWHC6O9HX7FPOpJHIoGkJBr29QMm5nBcR824WulxlUVv/krvN1
-	 NEGhBqK9vv5D+kMV7NK67Wetf16Ehme/NY6374UZ/p14qdf6OG2EMOJDOhNEv0cjS+s/b
-	 j6krPnWFArfqjL32m0lzycWPNNa+ZknMstT4oQ3ht+JxSs/fRKH6Tot6M2vxVmM0UI/lH
-	 ntN/UmuuWkeZhnd9tXhHRSe68o6i+AmtgexVRRbxKYa0183FxQ6wYMsMvakmVQ4tGHQ==
+	t=1797218744;
+	b=IL2i8NI0LASt9GeOMswOh5i3j6boyIgkA/MoM0Moqn2//HlRZtaM/1si4CgxeQVk6J+L
+	 ATz59o4pXytgMWSBYBF/gh/O1btlKumbvpD5yQ7S8hbI8LDhqCfgOedHjH7q0QOZsGJyV
+	 qMIaqA/cwxBfj5Ko/uNJTgw81iCvBhVv4LsiS+lVmlb/2YzN9z3XBZsULlzyQFqoJcAZ9
+	 e0hliZCMO3XQWKvpQILLBexnjLxZPcEhFAKFroeYhnhZPa03FJ9wwwFUyvsYUkSGQCdIc
+	 4d61BaGUqJG0SoZpRtoulCIjc0NYdf1S0uPC/yVNGWnP8wjR9ztpeBrhV9jUcoX6YDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218744;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=t9qhVm0Bnxx6wbHmA6xbikke/uUWmesUHEWSGCn2rIQ=;
-	b=ZZjCxfwzoMoty/VNz2jgagQ5DuTFF+YOyejksXHfQ9ZkdBg6tm0d/mkKv+FeJER5hqmk
-	 cWmtYZ4k1NHV0CBgimH06B+1DNaVHDBoM5NgazuU+7djE3NpJPM3owJ4MVMBl9QfF5y/N
-	 D31v9+A/hsv0YIIOj+t0Fql8XjUhk6l0SKSdvUlAA/xbDSaiH7LjNtQLsRKT3je2I25GP
-	 j7MqMqBe9ZLUruQ/j6oNTFl8gMjj0J30ls+aSucZvAjS1gZbgLWVQhkIotdcizveeUveK
-	 7yBWzt7d3oy7gN7c4jBjiIxySFenwu1Sl/WtFTOAmwP2umQJqKpKsw/3F2LI7zERjAA==
+	bh=Mwy+liscgkK2khY1fx/YJO977tN5jciVK3Xz0lpU6Wg=;
+	b=b5kp5bZqNxzCQpnA+u7BFliQNS9mrdwEQRb9fkLLm9T9HRoaRIXeqzaORJrjFNY2Nm0C
+	 iKOKlrUQSc2p8dSRneelHef2hyKiMG0Fq6oUz/KI2PxagKSUBapbiV+uMJF5CBWMQBbFS
+	 xC0H5QkePxR1VYQSJidWM+3dyvvt30dzBQpaS/K13/IxIV1sboWzJ9jOnySxCAVDhIloO
+	 /xXr0KZSQ2PB86frOuZE7LfKzSex7PkDijrCCarBQsy0q5h+NJx8ZTaEPzPTi+CnPsJh3
+	 RuzRkyEAXeF70HsOEmf5kKySq2LR/e2+kx9vMcu7vhbr6SJkoLl1KibBKFHS0SuXtMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEBCrTNA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFYFo1ct;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC63B606A31D
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 03:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7833606A31D;
+	Mon, 14 Dec 2026 03:25:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEBCrTNA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E611F00936;
-	Mon, 14 Dec 2026 03:23:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFYFo1ct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BB91F00936;
+	Mon, 14 Dec 2026 03:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797218610;
-	bh=t9qhVm0Bnxx6wbHmA6xbikke/uUWmesUHEWSGCn2rIQ=;
+	s=k20260515; t=1797218744;
+	bh=Mwy+liscgkK2khY1fx/YJO977tN5jciVK3Xz0lpU6Wg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bEBCrTNARJVODLOHzpCZDkiSoXnCSbcM/YCS79ct7no1VvejbWni3Y0+LQzSpKduR
-	 rtgiU1Lg4sJTXGzHsEOXeoFNAiGnv14H79Mj2q8OWuVDey+A5+hCg2zrwpFSY6wEzA
-	 LIer5mDYXHARHFnzmE2l2sZqcRJBTTnsyq0fViAXgJ7f6cggmpYmvByBKl3WoP78/t
-	 l7AKgEd3PwHwgsVzO+7khE9APfLA7gzOJFGvuFjZtxLx+HaEklZ09lplQHa3Qnh1JZ
-	 oixUY1EG6aa3nSbCyM85ole17N1X0UvSkq1vNjFb2ioTne66fZH44CoxW2CkrbGTan
-	 FhzZC8E/STDJQ==
-Date: Mon, 14 Dec 2026 03:23:23 +0000
+	b=SFYFo1ct9dL0ayRmcEacoFyZ5k6JmzOznz7Zpo6ZC4lenQHGApvuK3y4sEVmWiroX
+	 cvsdsvRCVcUtGfI+wPd9IZ2U2sO2M3OFm3BfP0RGJFjm4wGcJ/dLXnuJbGTQUeMaKF
+	 5XniaoCyHJKwWiBdvgtK9yGMOOAGJrM6brDynanUoVwAry6bMV++rbHvzGSxQtQ8Sw
+	 2iSBf4pQ8qjLr4HYv4Kp4v/O7Y1h6zjuJ+CcXDfP44AKGWCIil0c02ndQ/ZYY1m6nZ
+	 w9lkXwu5Cjp0cBOA/p9Kz/1iW4ufAbe4TJSjw3RXcWvioU+fY5koI7wYmtGv2kSeGX
+	 o1B9u1Ynk1b/Q==
+Date: Mon, 14 Dec 2026 03:25:39 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, nuno.sa@analog.com,
- Michael.Hennerich@analog.com, eblanc@baylibre.com, dlechner@baylibre.com,
- andy@kernel.org, linux@analog.com
-Subject: Re: [PATCH] iio: adc: ad4030: Add support for AD4032-24
-Message-ID: <20261214032323.7d8a37e9@jic23-hlaptop>
-In-Reply-To: <20261209025523.80747-1-me@jakkapong.dev>
-References: <20261209025523.80747-1-me@jakkapong.dev>
+To: Shehryar Ahmad <shehryar.amd@gmail.com>
+Cc: radu.sabau@analog.com, Antoniu.Miclaus@analog.com,
+ Dragos.Bogdan@analog.com, Michael.Hennerich@analog.com, Nuno.Sa@analog.com,
+ Robert.Budai@analog.com, andy@kernel.org, dlechner@baylibre.com,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: imu: adis_buffer: fix buffer ordering for IIO
+ core demultiplexing
+Message-ID: <20261214032539.0699f798@jic23-hlaptop>
+In-Reply-To: <20261208173601.40035-1-shehryar.amd@gmail.com>
+References: <20261208173601.40035-1-shehryar.amd@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -60,97 +63,56 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed,  9 Dec 2026 09:55:23 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
+On Tue,  8 Dec 2026 22:35:16 +0500
+Shehryar Ahmad <shehryar.amd@gmail.com> wrote:
 
-> The AD4032-24 is the 500 kSPS version of the 2 MSPS AD4030-24. The
-> binding and Documentation/iio/ad4030.rst already list it.
-> 
-> Add it to the driver, with its chip grade, a 2000 ns conversion cycle
-> time and a maximum sampling frequency of 500 kHz.
-> 
-> Datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/ad4030-24-4032-24.pdf
-> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
-> ---
-> 
-> Notes:
->     The chip grade, cycle time and maximum rate were checked against
->     datasheet Rev. B. Build-tested (W=1, C=1) only; I do not have the
->     hardware.
-I'm nervous about taking patches like this.  Sure it is common to
-support a superset of what people have to hand for testing but that
-is normally the original author who is hopefully very familiar with
-the datasheets for the family.
+> Fix adis_update_scan_mode() to iterate in scan_index order. The adis
+> library constructs the SPI transaction in channel array order, while the
+> IIO core demultiplexes the buffer in scan_index order, causing data to
+> land in the wrong slots.
+>=20
+> Signed-off-by: Shehryar Ahmad <shehryar.amd@gmail.com>
+> Fixes: aacff892cbd5 ("staging:iio:adis: Preallocate transfer message")
+> Cc: stable@vger.kernel.org
+> Tested-by: Radu Sabau <radu.sabau@analog.com>
+> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
+Applied to the fixes-togreg-for-7.5 branch that I'm using to queue stuff
+up during this period just before the merge window.
 
-As such I'm going to leave this one until Esteban or one of the Analog
-Devices folk has time to take a look.
+Thanks,
 
 Jonathan
 
->     
->     AI assistance: Claude analysed the problem, checked the datasheet
->     with my confirmation, wrote the commit message, and a local Qwen
->     model applied the edit.
-> 
->  drivers/iio/adc/ad4030.c | 21 +++++++++++++++++++++
->  1 file changed, 21 insertions(+)
-> 
-> diff --git a/drivers/iio/adc/ad4030.c b/drivers/iio/adc/ad4030.c
-> index d619501290831..beebddacfb336 100644
-> --- a/drivers/iio/adc/ad4030.c
-> +++ b/drivers/iio/adc/ad4030.c
-> @@ -44,6 +44,7 @@
->  #define AD4030_REG_PRODUCT_ID_H				0x05
->  #define AD4030_REG_CHIP_GRADE				0x06
->  #define     AD4030_REG_CHIP_GRADE_AD4030_24_GRADE	0x10
-> +#define     AD4030_REG_CHIP_GRADE_AD4032_24_GRADE	0x12
->  #define     AD4030_REG_CHIP_GRADE_AD4630_16_GRADE	0x03
->  #define     AD4030_REG_CHIP_GRADE_AD4630_24_GRADE	0x00
->  #define     AD4030_REG_CHIP_GRADE_AD4632_16_GRADE	0x05
-> @@ -1646,6 +1647,24 @@ static const struct ad4030_chip_info ad4030_24_chip_info = {
->  	.max_sample_rate_hz = 2 * HZ_PER_MHZ,
->  };
->  
-> +static const struct ad4030_chip_info ad4032_24_chip_info = {
-> +	.name = "ad4032-24",
-> +	.available_masks = ad4030_channel_masks,
-> +	.channels = {
-> +		AD4030_CHAN_DIFF(0, ad4030_24_scan_types),
-> +		AD4030_CHAN_CMO(1, 0),
-> +		IIO_CHAN_SOFT_TIMESTAMP(2),
-> +	},
-> +	.offload_channels = {
-> +		AD4030_OFFLOAD_CHAN_DIFF(0, ad4030_24_offload_scan_types),
-> +	},
-> +	.grade = AD4030_REG_CHIP_GRADE_AD4032_24_GRADE,
-> +	.precision_bits = 24,
-> +	.num_voltage_inputs = 1,
-> +	.tcyc_ns = AD4632_TCYC_ADJUSTED_NS,
-> +	.max_sample_rate_hz = 500 * HZ_PER_KHZ,
-> +};
-> +
->  static const struct ad4030_chip_info ad4630_16_chip_info = {
->  	.name = "ad4630-16",
->  	.available_masks = ad4630_channel_masks,
-> @@ -1770,6 +1789,7 @@ static const struct ad4030_chip_info adaq4224_chip_info = {
->  
->  static const struct spi_device_id ad4030_id_table[] = {
->  	{ .name = "ad4030-24", .driver_data = (kernel_ulong_t)&ad4030_24_chip_info },
-> +	{ .name = "ad4032-24", .driver_data = (kernel_ulong_t)&ad4032_24_chip_info },
->  	{ .name = "ad4630-16", .driver_data = (kernel_ulong_t)&ad4630_16_chip_info },
->  	{ .name = "ad4630-24", .driver_data = (kernel_ulong_t)&ad4630_24_chip_info },
->  	{ .name = "ad4632-16", .driver_data = (kernel_ulong_t)&ad4632_16_chip_info },
-> @@ -1782,6 +1802,7 @@ MODULE_DEVICE_TABLE(spi, ad4030_id_table);
->  
->  static const struct of_device_id ad4030_of_match[] = {
->  	{ .compatible = "adi,ad4030-24", .data = &ad4030_24_chip_info },
-> +	{ .compatible = "adi,ad4032-24", .data = &ad4032_24_chip_info },
->  	{ .compatible = "adi,ad4630-16", .data = &ad4630_16_chip_info },
->  	{ .compatible = "adi,ad4630-24", .data = &ad4630_24_chip_info },
->  	{ .compatible = "adi,ad4632-16", .data = &ad4632_16_chip_info },
-> 
-> base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+> ---
+> Addressing v1 at [1].
+> Added fixes tag, and tags from RFC.
+>=20
+> Link: https://lore.kernel.org/all/20261124213118.63979-1-shehryar.amd@gma=
+il.com/ #[1]
+>=20
+>  drivers/iio/imu/adis_buffer.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/iio/imu/adis_buffer.c b/drivers/iio/imu/adis_buffer.c
+> index 9d317b627eb..5a3d054ed5b 100644
+> --- a/drivers/iio/imu/adis_buffer.c
+> +++ b/drivers/iio/imu/adis_buffer.c
+> @@ -112,10 +112,10 @@ int adis_update_scan_mode(struct iio_dev *indio_dev,
+>  		spi_message_add_tail(&adis->xfer[j], &adis->msg);
+>  	}
+> =20
+> -	chan =3D indio_dev->channels;
+> -	for (i =3D 0; i < indio_dev->num_channels; i++, chan++) {
+> -		if (!test_bit(chan->scan_index, scan_mask))
+> -			continue;
+> +	iio_for_each_active_channel(indio_dev, i) {
+> +		chan =3D iio_find_channel_from_si(indio_dev, i);
+> +		if (!chan)
+> +			return -EINVAL;
+>  		if (chan->scan_type.storagebits =3D=3D 32)
+>  			*tx++ =3D cpu_to_be16((chan->address + 2) << 8);
+>  		*tx++ =3D cpu_to_be16(chan->address << 8);
 
