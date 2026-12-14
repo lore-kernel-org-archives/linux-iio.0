@@ -1,92 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245274;
-	b=a5wQ2Nn7R1d/RyWbgq0Vcr67Bc5od9QJdT0095Q7F+k2LLIodPT8+5L8kQcI45YPaw0H
-	 +TNasN+o/qNZIrWHCvsTIjbiPAciYlMKTRmKOMTLRg74yjFyxKxJSEtM176R+r9aJuSW7
-	 POD8DEPsLel/6pZfCpUjFG3hyFNYGqn4tUCGvYzrZ/rqPheNBUbt/Aytyy7LCIUdWXQWs
-	 LremhwN64qb8iP+D+/5/1ozgvsmnHnWnmsLo75gB4cdlhS8GV+ImaPDudU1TAuN0QaAut
-	 5+vBMQN8hM/Hctt6Nbp4GhcD9ICGbpgC4Gh2StPP+AnI53XPEqJBFIrYynLNPPeQzuw==
+	t=1797246008;
+	b=UIW6qovWggOn24ohSdBWk5s3tRh73BBc8VNpE0H+B0lRCgkJVuuDephso+ISZiwpG2RI
+	 L4FlmPTUqzC7GkJsg/6b3ruqGpZbFRggtFPqW8lpb9uPvKV6sx2rSPHApBBVt2Y4YcQLn
+	 CHf7+JX+UhJrIMu4fXygrkgQdmJ+jV55TYAKErvJGfyC6BkxEPq0CuKofx/QbHR2UPTWY
+	 yDh4h0o9j4vydc0WHHG8Ds4SMvSN45SZ3afrnHS2bNHBMmxTMyqq9JNZj3TdNgsiJBP6C
+	 r1GVfzaH8TrrsGe6C0UJW5Zki+xXHbWev7Ftcx+RcZOc/wGYL3iE42jveYWE9nmw3rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246008;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=29Ziq0TfQ28iPaWJizRU3ZxUl9oJUZ3uwhMmg/yev4U=;
-	b=ytqO17Egi4FsLm0Dhk4DoOHFS9b2QNBTiEICQ+tjijjGz6PBj3Ry/MU5my79giWEFQd6
-	 ZdSOlRIQuDpEmdSnmJ8yCwH/DRwvtkn5cOwaNhZh1n52sb1ZNnIhXqe1oBd4dhuX2pXIX
-	 WA80eRzssYIYdb0jpVX5IhAP3WugXmlqsniSGYyY0Xxnl41Y40DjfiYkmGIU5FKDpuZob
-	 iPJ4+OAaFpMfxgVMQEMGG5xIZ2HwOimkjfzr/+o37Kg5w+5lV89X5z56PohvebKqNtdkB
-	 K6iy+jfbEPIQ7SPjmziDcJZ2TgYYe8rvAsDBs7XeAvZloAwp5ZRnarVll5ucnceHV2g==
+	bh=Fpaev3ljg2NEO9XGxzq7Dn3VEzivGjxUNTfoQB6tmuk=;
+	b=sOvUQ960K7w2UoBNhNMNROZztsp+V9AOcdNIctKaNbJCG16ddchEKrax/Xef2WufgTV/
+	 wuE0gJ+tToZaLa5bWwgJrxyKcDybGes/LGC5lrQ0uysSjIgHr7z3mV+qWTbIB/ovOnEst
+	 2sIGLl0+TghZQCR5+1V8k7GpkM/6Bn2JzL8XFK768kTazPKWnEHhwBycw/62zUdgvqls8
+	 1yW7UHt3gcdvCcYdLNL0FTYGNl+MJGeo84NOMhI5CzTtwdQTR29BWMNWeNLIXTlYRe7hl
+	 fRJfF1NpFXKQljiizR++beSnF4ZJp2DxEFEkfTWM3hkcMGO4gk+tYJv1qoRao/JSmSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZZdTydKr;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OKfwZpHq;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BC6606A32F;
-	Mon, 14 Dec 2026 10:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BC6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FB3606A32E
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 11:00:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FB3606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZZdTydKr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OKfwZpHq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797245273; x=1828781273;
+  t=1797246008; x=1828782008;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=29Ziq0TfQ28iPaWJizRU3ZxUl9oJUZ3uwhMmg/yev4U=;
-  b=ZZdTydKrHMO+OfkwPvbibZJylxcZGDpTFQfqLEl96lTjKY0IpBxXjjW9
-   FdpKBTwzvZyCqd38H1aGbYdx6Y+UBv8WvV4kDCG1NaV+DaxTkfo07hWAQ
-   BYYjyZg5W5aBjnn7jt7orTvmoxFba91q3jYop9/OdgbF/SNEflHRCXS1H
-   Htg8wTrinq6ncdaoriu9C8yXqSNF1izkuaDbZGBBFDoV6XPlHYXUChoVc
-   7pUd5K+wRTBMKeQaJ58szpvrzrq0dD8j4HEBrUCpPnRpVa8lJwV2K93H8
-   +0eNZTD2A/PR2rk8tXAYCKdiKQShFjNWABnltLIh7w9Ilj+S9FrhXWs/C
+  bh=Fpaev3ljg2NEO9XGxzq7Dn3VEzivGjxUNTfoQB6tmuk=;
+  b=OKfwZpHqPsU5peQy3wj1g+Zmafc8QDm932VYbORMrtvXKdLox3DaPzyV
+   moKjV2IPpTyr0NOcp0pEl9MnF6bbfVkZZ12+Fwxw6UtZIqCGMYb73uzrs
+   2ft9Z+5lcm0n03o4iCJJ1ET8IQhn4r7fFXtgRqlo9+FnXizRYo703VmLp
+   WZRyZpDUsDd2fqxrQLFlvMt8fxX1fK/mLjABfr8/8DqzHGViwGgCZaEDu
+   wt5n8dyii7R5n3RRDdBzbujjtL+jkVQdyYpQbKUmBT2KX0XRRugdgSV96
+   MVpycnAdEUnUu90r9CoJ3XBuQTekShRv0T3bekqm9fE/sgv5ph7WcZRRL
    w==;
-X-CSE-ConnectionGUID: y5TW7kjvQyq+QhNI0q+lzA==
-X-CSE-MsgGUID: iqAZozCrQ82E3LB3Ze/AwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6272956"
+X-CSE-ConnectionGUID: KoCh4oaHSFCaAV4A2qvfzw==
+X-CSE-MsgGUID: wxuEHKKoT9GGd0Cwa9oIxA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6281298"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6272956"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:47:52 -0800
-X-CSE-ConnectionGUID: WYhQkYvcR1Ch4SV6cephkA==
-X-CSE-MsgGUID: 2eE02kCBQAOIYngzSgh1mQ==
+   d="scan'208";a="6281298"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:00:05 -0800
+X-CSE-ConnectionGUID: jaT7DMnaSIKXF+XlB4zBRg==
+X-CSE-MsgGUID: XP5GqZxUTFSgerdtHnzvfA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16519812"
+   d="scan'208";a="16362153"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:47:47 -0800
-Date: Mon, 14 Dec 2026 12:47:44 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:00:04 -0800
+Date: Mon, 14 Dec 2026 13:00:01 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+To: weidongw@illinois.edu
+Cc: Jonathan Cameron <jic23@kernel.org>, Crt Mori <cmo@melexis.com>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 00/12] Add the MediaTek MT6375 subPMIC
-Message-ID: <ax_JUGQk1zLVn8lR@ashevche-desk.local>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] iio: temperature: mlx90632: Reject zero emissivity
+Message-ID: <ax_MMTXyH7moDhJL@ashevche-desk.local>
+References: <20261213-kbug-l2491-v2-0-2f19634095d2@illinois.edu>
+ <20261213-kbug-l2491-v2-1-2f19634095d2@illinois.edu>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -98,73 +83,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+In-Reply-To: <20261213-kbug-l2491-v2-1-2f19634095d2@illinois.edu>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 10:20:51PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> The MT6375 is the charger and USB Type-C companion PMIC of MediaTek
-> MT6983 boards such as the OnePlus Pad: buck charger, fuel gauge, ADC and
-> TCPC with BC1.2 detection. Add bindings and drivers for them, the BC1.2
-> detection submode of the MediaTek XS-PHY that the TCPC uses, and let
-> TCPM run BC1.2 detection through the port controller.
+On Sun, Dec 13, 2026 at 06:20:00PM -0600, Weidong Wang via B4 Relay wrote:
 > 
-> On the OnePlus Pad the TCPC sits on an I2C bus whose controller has a
-> vbus-supply child property for the connector. It needs Roman's patch
-> "i2c: mediatek: fix probe when vbus supply exists in subnode":
-> https://lore.kernel.org/r/20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com
+> mlx90632_write_raw() accepts emissivity values below 0.001, which are
+> stored as 0. The object temperature calculation then divides by a
+> value proportional to the emissivity, so the next object temperature
+> read triggers a divide by zero and an oops.
 > 
-> Tested on the OnePlus Pad: charging from a PC (SDP, 500 mA) and from a
-> wall charger (DCP, 1.5 A), the battery level and status, OTG host and
-> gadget mode.
-> 
-> I used an LLM-based coding assistant to help write and split these
-> patches. I reviewed every change and tested them on the OnePlus Pad.
+> Reject emissivity values that would be stored as 0.
 
-> ---
-> Changes in v2:
-> - mfd: drop the OF dependency, only the of_device_id table is needed;
->   mod_devicetable.h instead of of.h, and include what is used (Andy).
+> Found by a static analysis tool.
 
-No, this is wrong. You are not supposed to include mod_devicetable.h.
-The respective bus header should bring it to you.
+Can be moved to the cover letter.
 
-> - mfd: terminator, wrapping and error message fixes in the read and
->   write paths, irq_base 0, interrupts acked before they are unmasked
->   (Andy, Sashiko).
-> - mfd: no regmap cache, with a comment why: most registers the function
->   drivers use are volatile (Type-C alert and status, ADC results, gauge
->   counters, interrupt status), and the few control registers are rarely
->   written, so a cache would mostly be a long volatile list over the six
->   banks (Andy). I can switch to a maple cache with a volatile table if
->   that is preferred.
+...
 
-This is up to you and others, I'm fine with the comment.
+>  	case IIO_CHAN_INFO_CALIBEMISSIVITY:
+> -		/* Confirm we are within 0 and 1.0 */
+> +		/* Confirm we are within 0.001 and 1.0 */
+>  		if (val < 0 || val2 < 0 || val > 1 ||
+> -		    (val == 1 && val2 != 0))
+> +		    (val == 1 && val2 != 0) || (val == 0 && val2 < 1000))
+>  			return -EINVAL;
+>  		data->emissivity = val * 1000 + val2 / 1000;
+>  		return 0;
 
-> - adc: includes fixed (array_size.h, device.h, dev_printk.h, errno.h,
->   mod_devicetable.h, types.h; fwnode.h instead of the unused
+What about rewriting the whole thing like this?
 
-See about mod_devicetable.h above.
+		/* Accept only positive values */
+		if (val < 0 || val2 < 0)
+			return -EINVAL;
 
->   property.h), MILLI, Kconfig text (Andy).
-> - adc: the VBAT monitor is read through its own enable bit and report
->   register instead of a one-shot conversion, and timeouts are returned
->   for all other channels. The ignored timeout came from the downstream
->   driver, where it returned stale results after a real timeout (Andy).
-> - charger: OTG boost and online state under a lock, limits from the
->   monitored battery at registration, AICR updates from TCPM (Sashiko).
-> - gauge: battery data set before registration, optional shunt resistor
->   with a 1.0 default, thermistor properties renamed
->   mediatek,thermistor-*-ohms, status refreshed when the charger input
->   changes (Sashiko, testing).
-> - tcpci: VBUS from the connector vbus-supply; the workaround for the I2C
->   controller taking that regulator is dropped in favour of Roman's I2C
->   fix (see the dependency above) (Roman).
-> - tcpci: ALERT_MASK cleared until the interrupt is requested and on
->   remove (Sashiko).
-> - tcpm: BC1.2 result applied once PD is done or found absent.
-> - New 9/12: "phy: mediatek: xsphy: Add a BC1.2 detection submode",
->   moved here from the MT6983 USB series (Sashiko).
+		/* Confirm we are within 0.001 and 1.0 */
+		if (val > 1 || (val == 1 && val2 != 0) || (val == 0 && val2 < 1000))
+			return -ERANGE;
+
+		data->emissivity = val * 1000 + val2 / 1000;
+		return 0;
+
+Note the error code for the range check.
 
 -- 
 With Best Regards,
