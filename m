@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206345;
-	b=MMMaf6bO9i3XbkP8PbsdH4KQy1Eu39+GUKHJlLslmV2xygZFvE56ZpfVTpwPmOEpUtJC
-	 pPONJwo0AS2rQ4njNn4YESv/KCWutbgTSYAif06Xrxipju7kXCXUYu65EFRWjxHgww2P7
-	 z+I7rNOsG5u0qV8CmeruAsSjBnx8vG7ybirl7LtWwIWdCWn3mm+EX9ub7fpKxbsuPKYdO
-	 j4vvAUYda4NvEm10hCasQEmwR9AQLsO1VIs0Nqh9sKs4lRyM/4StaTd0EzVudA309WgxH
-	 2ISxNW7O2JM7zcYF+l+EKX37gMzwPF95P+a8mlS6MPTWwO/Lp8QsBF01A7jYfFbtyHg==
+	t=1797206572;
+	b=gCWCi8aagdBfI+ZeUqH0ITalk5+T20owSx3sJ8jUEAHvazO+khJ3DewzCyTQuw1eBjRF
+	 i7rNvGSRLLaqKR7p6Jvik4e4SPn/xh7aRb4lL09HYwu/EDzaSSGngell18sT/kqP34aY5
+	 NJHeRocvzUOyxVjNlWAidL84zWfhaMe7KJ6WrzHl3oUQlrl4kUUo6nYMpISlKXjravYE5
+	 V1SCXXgCYa4RfMC0O2ASAgXqKEj7mx30gPhT8wLFqAme1c/5SSAqbptaJOxNAwkKGTYJ+
+	 4rc6WpaS0dBsJLgFTaxDHDFZUsfIWXnueuZryf6R5hqi1u1yaoSQ7qxHP0/ysNcO88A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206572;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UIf7++Guu32GWK6m8ZPsTMTqVONPxyqKbyAq+UWNUo0=;
-	b=aEmloGST2oJMxMGNfw2/VQmF6wcLMfwqwTC3D5IRRfYefPQenKkJ0u0dlzNbJMUxoUA+
-	 ZyDUfvnka+gldS83dgjcy3Ur+TV+7jGbYiSeHbAPhfS1yLOaWV5jMSBD0oBH+vd/GWFvo
-	 AZb/z69kWugCpYuDri5JuUvFv19jI3cERVPixVzqP+F3Gyg0Lk5l/Ulmg4Ttx/mvBRIvX
-	 h1DSdN/1rYcRSEc0iRcAfHr57vJicbTM4BPz+0hqV/DNAw30rvSz6GXnVOxP7w6RagO+m
-	 xQTh0F8EJNBVHasDwf3PfisgIyqz+YCrs4bV+DiP/aX8TQ30bs+x3OkQtZGkNle37Pw==
+	bh=LZGcgMzsmq4zpvJyIuNiBFqxuDK/U5H0T61Oc/Lb3mk=;
+	b=fwJ0BP5Ar93kcHZlmDt5jT8NNl/Y+Pz350b2KkvBtekbzrs2+/bFq6IzJcEoirvWLJeX
+	 W27jVvF+rDNCxj8/9C0UBIjhjM0pqcr0VqT/ayyoA+Mwxhh2CDiy1LdeMQO9nZTZ5HErz
+	 15IveJyi6FyEuIuO7Nb5UNibbsvvji2M/DZe0yLFy0tC7+QdRH1a3vyaG30jgmEaZ3v8i
+	 cuTKT4xSY9oBpdnlv2jPpJS5FahmqdFNBJbJ0pIaTyI6CWgZIMzEO4g064IqmnXxM99EN
+	 jI0dnMMkOhRZhyaVBwFs5UgEHi5dGNovnVLHeKlSr0Zn/1vXccdrJP9nSPpQRBTHmTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkaTxPoA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YU7spOrG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB897606A31D
-	for <linux-iio@vger.kernel.org>; Sun, 13 Dec 2026 23:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0967D606A329;
+	Mon, 14 Dec 2026 00:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkaTxPoA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DC21F00936;
-	Sun, 13 Dec 2026 23:59:03 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YU7spOrG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196271F00936;
+	Mon, 14 Dec 2026 00:02:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206345;
-	bh=UIf7++Guu32GWK6m8ZPsTMTqVONPxyqKbyAq+UWNUo0=;
+	s=k20260515; t=1797206571;
+	bh=LZGcgMzsmq4zpvJyIuNiBFqxuDK/U5H0T61Oc/Lb3mk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KkaTxPoAg2jQFUa+SvTkcS1oLz7I5jErwehRMrYVinx1npxXtO8aizfAazGY7sd7X
-	 bAf1KhyDDkSYl//vjmapobddOAVbtbrSb8njmRewATCYjkAO0lHL73lWbg+Frfv91n
-	 akYWh5Q6hD6llf7jnmMHWHyuCIIV3dTIg5ysS+1vDinl1s8Xyu0wvKA6/FA0zsv6+d
-	 gqicg64JLrFjlNMnVyfrUqaL+1oMEQgwEuBeKW2dtW9kqkhp2V4dKlZm/wfSju9UJL
-	 ShoPA7x6mQ1uN78RnEh/emhNyru1Yi3E3zi6Hr4ibuAAX7STOZMuwY25e0vb3N9qkX
-	 4y2wrGKgit13g==
-Date: Sun, 13 Dec 2026 23:58:59 +0000
+	b=YU7spOrG/2es19AbgRIWBmP403PDfSjPSA/872IlsxBLl3LpNEBUzERZctnUHGh/P
+	 I1IaYoCXzEsT/Vn11SQuvkyfO9Kx1EJpC1AJs51t0Q1tEyygWEQ/lrXyb0zf2vE4CC
+	 eLFUwEVcUhGe9mPWUZL+jzPh8i/CgpydRALMSr6cd6xliYnOoWUnpj+Jt5LRfbhKBT
+	 O5XCws4pPK4o9JU2eSHO2BpBDQQmR+xKrs6qUP/Vek8/+KmQWFzPU3odR5BZaA6d4V
+	 2uQR4A0kXYqaUl3mVteL65IwzfV8U/T0F6qv0Wi+xDMvazeuTAPJuq1WxAUxE495sW
+	 2Sb9hlG/YUJEg==
+Date: Mon, 14 Dec 2026 00:02:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Cc: weidongw@illinois.edu, Crt Mori <cmo@melexis.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: temperature: mlx90635: Reject zero emissivity
-Message-ID: <20261213235859.55ced9c8@jic23-hlaptop>
-In-Reply-To: <20261213-kbug-l2491b-v1-1-648cc6fcc0c0@illinois.edu>
-References: <20261213-kbug-l2491b-v1-1-648cc6fcc0c0@illinois.edu>
+To: Venkat Yadlapati via B4 Relay
+ <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Cc: venkat.yadlapati@yahoo.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+ <angelogioacchino.delregno@collabora.com>, "=?UTF-8?B?TsOtY29sYXM=?= F. R.
+ A. Prado" <nfraprado@collabora.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 0/5] iio: adc: mt6359-auxadc: VIN, temperature and
+ descriptor fixes
+Message-ID: <20261214000244.6d92a802@jic23-hlaptop>
+In-Reply-To: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
+References: <20261213-aries-auxadc-fixes-v2-0-ff69f02bb14d@yahoo.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,64 +69,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 17:49:44 -0600
-Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org> wrote:
+On Sun, 13 Dec 2026 22:20:42 +0530
+Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-> From: Weidong Wang <weidongw@illinois.edu>
+> Fixes for the MT6357, MT6363 and MT6373 AUXADC support, found while
+> reading the board NTCs of the OnePlus Pad (MediaTek MT6983):
+> - the MT6357 dcxo_v channel has no descriptor, so reading it writes to
+>   register index 0 and a scale read divides by zero;
+> - the VIN input select register is missing from the MT6363 and MT6373
+>   register tables, so reading a VIN channel indexes past them;
+> - the VIN result is read from the wrong register;
+> - the MT6373 buck temperatures are read at the MT6363 offsets;
+> - the VIN pull-up stays connected when a conversion fails.
 > 
-> mlx90635_write_raw() accepts emissivity values below 0.001, which are
-> stored as 0. The object temperature calculation then divides by a value
-> proportional to the emissivity, so the next object temperature read
-> triggers a divide by zero and an oops.
+> I used an LLM-based coding assistant to help write and split these
+> patches. I reviewed every change and tested them on the OnePlus Pad.
 > 
-> Reject emissivity values that would be stored as 0.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: a1d1ba5e1c28 ("iio: temperature: mlx90635 MLX90635 IR Temperature sensor")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-Same comment as previous.
-
-Given these are two very similar drivers and the fix is for the same bug
-they would have been better as a mini series where I could easily have
-commented just once.
-
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/iio/temperature/mlx90635.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/iio/temperature/mlx90635.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/temperature/mlx90635.c b/drivers/iio/temperature/mlx90635.c
-> index 48c760c980f3..1d693bea2cf3 100644
-> --- a/drivers/iio/temperature/mlx90635.c
-> +++ b/drivers/iio/temperature/mlx90635.c
-> @@ -765,9 +765,9 @@ static int mlx90635_write_raw(struct iio_dev *indio_dev,
->  
->  	switch (mask) {
->  	case IIO_CHAN_INFO_CALIBEMISSIVITY:
-> -		/* Confirm we are within 0 and 1.0 */
-> +		/* Confirm we are within 0.001 and 1.0, zero is used as divisor */
->  		if (val < 0 || val2 < 0 || val > 1 ||
-> -		    (val == 1 && val2 != 0))
-> +		    (val == 1 && val2 != 0) || (val == 0 && val2 < 1000))
->  			return -EINVAL;
->  		data->emissivity = val * 1000 + val2 / 1000;
->  		return 0;
+Hi Venkat,
+
+Enthusiasm is good but please slow down.  Depending on complexity
+of the set, convention is to only post a second version after at
+least 48 hours for simple stuff, and a week for more complex.
+
+That lets you gather multiple reviews and handle them all at once
+(along with sashiko feedback).
+
+Jonathan
+
+> Changes in v2:
+> - New patch 1/5: reject channels without a descriptor (Sashiko).
+> - 2/5: the commit message describes the out of bounds read (Sashiko).
+> - 5/5: keep the pull-up result in its own variable instead of reusing
+>   adc_stop_err, and check the conversion error first, then the pull-up
+>   one, after the block (Andy). Add a Fixes tag.
+> - Link to v1: https://patch.msgid.link/20261213-aries-auxadc-fixes-v1-0-36cddec191d3@yahoo.com
 > 
 > ---
-> base-commit: 440601bacbd62b066707d2ed517be311be9874d0
-> change-id: 20261213-kbug-l2491b-fddadd34cdbc
+> Venkat Yadlapati (5):
+>       iio: adc: mt6359-auxadc: Reject channels without a descriptor
+>       iio: adc: mt6359-auxadc: Fix the MT6363 VIN input select register
+>       iio: adc: mt6359-auxadc: Fix the MT6363 and MT6373 VIN result register
+>       iio: adc: mt6359-auxadc: Fix the MT6373 buck temperature registers
+>       iio: adc: mt6359-auxadc: Disconnect the VIN pull-up on errors
+> 
+>  drivers/iio/adc/mt6359-auxadc.c | 55 ++++++++++++++++++++++-------------------
+>  1 file changed, 30 insertions(+), 25 deletions(-)
+> ---
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> change-id: 20261213-aries-auxadc-fixes-dfeacd5486d3
 > 
 > Best regards,
 > --  
-> Weidong Wang <weidongw@illinois.edu>
+> Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
 > 
 
