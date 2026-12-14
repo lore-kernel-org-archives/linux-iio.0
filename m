@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268724;
-	b=TlkUbnQxhTHIMdI4dxd9OA3EMO5ndGtdjH4cBYkbC8d/7P7XgVgG8Pp2y6QPjFXpG0pE
-	 fxiJ6r217U1+XvSNaSCQKH+BeeQG+qY2j2K77jFjUXlJCLjuZJ6LxgFXCJcjhDpPxK8l2
-	 0srEPPex2oYYqMLzuBI7dbYn/Jp69q2F5DCZvzaSqRJoQnxiWWv9wm+ULPtqRQBZ3ZF8m
-	 NqfrH9u033/Wn3+u6D1RZ59K37qhMYRFIeTB2OSK+5aw/3dzpa7uQ/zo7mUGY47quig9j
-	 IkFuXbRz0/yWeLHhlxBlpJfQg2+tq8BBN+KpZ5s7KrncIpHPfCAd35G8TmviK5qnfkg==
+	t=1797268725;
+	b=RSpQCsjkLkkLUTwt7gebApyaLTHcjeGgsoI2tCMvWxji6LB7P2ercu2jO/VeluJ3Nxe2
+	 2JExUneK3RLAnv7hbCTQ5PxGdmdEaHE9Ka7KyQBgOVayGVsaxrBKmI4sddnxCgIZvpt45
+	 fLptKyEA61AhnBtqfnpK29AlOPEyKtAwlC2iijwhHYxERBi/edDqZbTc51kIMC7RBFuyW
+	 jh2R+VS3ZH3R4yuMxsB262j4g+GuXzdGd6nYne+2XIOuATdUwaV2Kk+6PgTTpzcAzYnXS
+	 uBhDDK/LNYw8W4FlxE3tpV5e31g2LcrU+Ce7pfP0GuMmvJDrJlhjAfRRaA9HnEZkbEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268725;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=IqqAepxaEhe2iuy2gkJF3ZkLGz2SZ6875TMG3P+Eks0=;
-	b=yx78UH3CJUOlV4BHm9SVEJ4Wa23ey322Azsaj88FBDLW5GyBjt4Eel9539f0SDAXX7eo
-	 RX3VAMFI8G5ljvy5wRUvAJ9HVEvKGL7iohhCVth4kKSmq5PXtrO9BnkGSdYQ60R5YYkCt
-	 SP5O8voNJXHEZHqqwhi+oAJq4ItZ0SpupkJbmBw5W6CWDtq0gNiRMIHnsDU/tU+RV62o+
-	 KUqVDqFwPIijl/04WW46m4C88HNjnegqJr/vQKsPAM/7C1WdNSpBH6/ri/lbnEaqZN1GH
-	 EUxjHWE6wc1GA9ds0BA4BPS9YaAScwTjaSBD2LtAyDqVp4XmPWFHen0Ytb9zPUjCH+g==
+	bh=G6e89tub1iUz1k8kOQd4ZymYgdu04hTwnPHQ9yfSFzI=;
+	b=bXROZl1GP83xHTqPF7fMcLrsrC2ikY8MM01HH2O2quS9Vaa4hcZ/ANNzyhvD8SMECVn3
+	 7EPtP9l9/qwFoIf/F1u6yH0VXfWYAwXN44VYldKglJPok2ennW0ZWdP5ssmk+kks6DViZ
+	 xoAF/XGC/tzIDHlQoahUxDyzO0w3LU8kV9LnWEyOqdqTYpkcOXoVjYviZu0pHBye/V41+
+	 9CfGQL5cq96PlmHPheEvlVYi/XLwBHWfi32WOrCtcBdiKXhsURwtCXohL1Yx/Iea9vo2V
+	 E+lyUicrO6TJmWM49tLe41uPUb2tGeuc+ghkbXZZR04jx8tRQY0IwtXVM7jqoW5ofuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BLyelBaC;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DkwtqbcK;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82402606A329
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 17:18:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82402606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CEC606A31D
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 17:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75CEC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BLyelBaC
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86288992de5so185249a34.1
-        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 09:18:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DkwtqbcK
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-862df509ccbso2060445a34.2
+        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 09:18:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797268723; x=1797873523; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797268724; x=1797873524; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IqqAepxaEhe2iuy2gkJF3ZkLGz2SZ6875TMG3P+Eks0=;
-        b=BLyelBaCMGUO5C+bA1kuDNlWg41DWmVjCM0Yqvq/eu4Fa7fgcLFsx1xvRVxx3PUnLd
-         FcCaSiYW9EFbk7nzt62ncF3/onnRX91lN0Z3o2Ka0v1ObcfbtkRe3Qs+JMLd9G1V79DL
-         4W5E+eqp6XZDGY9Yjtj3Az1CDKFvSRCh5id46NwwWgg/ZI87U9eegHgMSRKdW3FQtlfZ
-         a279rNWuxjm0SnOifj8PNsKpFrzJzX1jgVAzDR4oKzZKi8sN49AuMob2BPgt5nqxC908
-         En8IS8H6OksV6Waf7cfTrh0BNZ29Lhl3/eEMCAetXrTt5KMK5HWHZzxEdQx9obyLbL6l
-         p8gw==
+        bh=G6e89tub1iUz1k8kOQd4ZymYgdu04hTwnPHQ9yfSFzI=;
+        b=DkwtqbcKvQivO/VryAGCi47ML7tbzI7z3mvlR+b4ZNY+Mkuc155IRI9yUuYKU2Ogkg
+         yoqzpCbAYI7fKiPtta9944B6Cun5aRT0hF2sh+LiT1utofALhFHnHb11jBdeL+iSJw/h
+         vskV0eQJk8BMgPCZ9zwt7xi4KWL7wXb+kyJg3w1lgHzj+uszc8lpTHNaJTiPLLsnHv9x
+         rfHnQeFFaT7St2uBzt8CEce7mPZqBQlFST/CuRt4ZRJ3MhxWh/LrjZw6c8V7IvPp5QNb
+         VBIiiHFIAHHEGZoeF1HRokmcbKvdp8GiL0B6BKkkaBVc2Q4gXiKO26lJorADqMyhLuZA
+         wx/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268723; x=1797873523;
+        d=1e100.net; s=20260707; t=1797268724; x=1797873524;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IqqAepxaEhe2iuy2gkJF3ZkLGz2SZ6875TMG3P+Eks0=;
-        b=wLuzIQSkGZjZIR9mGcgIgMlMJkWCvsKdWIIgg/UZJNHa9UQWXVyKnmSCaD2UmSxR/l
-         Yza61+IAW75duJHDfYLYxOVlOka+JaUd8NJJUYBSr9LXYaKm737ukBkQ1wSfqj20WsiA
-         5Pn8zUiBzCkCKG/fZ38CN2AcA4eVKTIURTZApV+RB6WKgbr0ZA98nV6xO+Jnn/VRJud3
-         UAD1Oe/nVpvGgMmVZTVtEah4uVAekYGpQUwXBjfwWIow9SaQcyrFAMTLnbbUYKa/e/md
-         r6SVT9jUTlV9PX9lFe4brQAFAVYSf2qP2csufCjPzdhK1PsFip2MFr+m89xfHhN35eKL
-         XSHw==
-X-Gm-Message-State: APuU4Z/hMOenp5p5Mp7KIyp5u+SMjqFYJ+mBitRC8EOL6JiswmXLcQ0L
-	EOQ5kWOdvgH5R59lFpLryW4RhLOK2i7c2eJtEQfvbkXAK/c3EAGMYqoh7mD5R4O/4AY=
-X-Gm-Gg: AZFdTZcSNc5zHl0GC0wm4aDtjIBDaNufpt8C4pBweH6GFAfpB6j3j3zlsQluf6fQ0zn
-	iKfm2etDEF1GLrHQDjkjcMcXdO3pL6GsbFgH4/mQRHZvn+GuigD6V+CwYHCvDogrjZUaGv/shAV
-	jP0BqlTD9ep+JxhcZ2fx0U+E49UVLZeOX8sQvhmhohaYkofMm/wnbnwvFTA6sU6USXjJS7Zd8O2
-	bdX+wCwLAuLYhLh6GJ7HkL5NfU5k/fmr4vBj5Ngc0/RSlauGlByInKOtdrmco/4PF+5eV4bD+La
-	bXV+plXi4I5XQYrsj3tytxjbc6QXSr6KWVdxrUKZ3VwT1bEb6JoW2bokVSjorKR0biexdLZKSNn
-	c3SVvPdJr8Y3PeuepELM0oQGm+jhennwwelgT6tJhwzsig5qLOaNDysu3hFkRhYGuau2hGUHvyj
-	89UOmN90Z5Kb3CDjLzZJXRg7B4c3ikHRwzzlJCA9JhDPEMbOEa49uxTCDGVhdhX8KYUGvbCogyV
-	0pxIsflfgEOBGH4q87AleVmbGo2jJKqh80hdpnH4LkrR9T2GV7qB7kq4GR5m4D6MiVk2AL1nbjD
-	VS34v3a1+QFQ+gdpwF/52R9sdKy1YYBmi0BgnX/ThorOXKr7Mk+FZm0=
-X-Received: by 2002:a05:6830:3102:b0:864:4cf7:f4f2 with SMTP id 46e09a7af769-864ae803387mr432064a34.25.1797268723368;
-        Mon, 14 Dec 2026 09:18:43 -0800 (PST)
+        bh=G6e89tub1iUz1k8kOQd4ZymYgdu04hTwnPHQ9yfSFzI=;
+        b=pNgFd5gmchJkQdhibs78rVsMoNALARLmfKW5GeDrIsFQp27oOcqS62LLwcyySjN4G3
+         Fi8isTDe9NtB0eBU1GOrIvdqo2jc6WtxZhQ9FqYDQ4iu8OPL2TCYNybpbFL+acc0+6zu
+         fJHA5uP1qq7iLexSOBAKtpygxWwOrUXVDtjISppAX78dc/A6IouCEDjlsv59NzNB9Usk
+         Cc5i/WCjxks5AN0utD/DhLuJ1sZmcDwT5WfIQFmx2eUFmSN19ZhK8ot8hH4f43/Pvu4n
+         IEc8cv3AQ+WXUobAmTjXm5vjPT+qGRzM3SQ8gY5HEWsIN6+tHykiwWogjvpSwjvgpJM2
+         sdBw==
+X-Gm-Message-State: APuU4Z9giJVmAoLlW3+MvLCryRya52eBZbC/dgx7Ab5jBnkjRPMIS8Js
+	yMLC7mkwQuJYCgmmDD8z2wAwcQszRErpdBKjdsPlKn0NvfE6ba4d6Ff1xWrxBVtnJqI=
+X-Gm-Gg: AZFdTZcI4shf9C/j75zW2KUtTsDWMsFkDyzn0M6owdkJlu5qthzwq9ZHovyCuCwoAtZ
+	oM8CvZ+Eno02SPd58dHHCkkapxU8pltounoKiZ+9MrYQcKFp5Z9aL6421vazZd+ion7YkCRadJz
+	cKRyJk59JZmAzo0US5PnanILL9SyJsR/vtY/9nprmJHruM7hy1b+gJfGuxunS/b3Xm+RgnhMPoT
+	TkXkQRtE9W1u6aFuoIL1eOneSdqKHCTBKrRpIb4uel652MIM+lJYQ1dzmoUyMOabEeZqU6YfJVs
+	GGMK/AYDKBukGpWsLUdsJYutPjHSCTOnPy6EuH9nzPWeVAy34E+ZeebUaW+VkwEzTZr1gSaiXHt
+	l5iGEje2NvCScPpMT/d47LHNcNxV8/qwcXs/kdjR8OW6lMnar/hlmS/GSyyFEiBkGqo1NoLQJy3
+	5qASDCSCKzX4Qm3jRA8SY+CGxvIzZcPJ8AgumWaFMPTsBvbSfAKVg0kb3vMy6QLp2fpv3HKN8Du
+	ayE7V/2voMBwIQqw9cOVwf6sp+K3XCmrfIj44GUv0LFWfpaCjsf2ken4ESpTZ7ErCPtinFWbAQW
+	HWt7VjWoYceeaR2OHWH2casPY6s0AVr9123gqMmjH6nUByUpRTkn/+Q=
+X-Received: by 2002:a05:6830:2e04:b0:864:52bf:5810 with SMTP id 46e09a7af769-8646f756bcfmr8424337a34.21.1797268724361;
+        Mon, 14 Dec 2026 09:18:44 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:300e:26ab:7b88:ccd9])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd67b79sm6348642a34.17.2026.12.14.09.18.42
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd67b79sm6348642a34.17.2026.12.14.09.18.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:18:42 -0800 (PST)
+        Mon, 14 Dec 2026 09:18:43 -0800 (PST)
 From: "David Lechner (TI)" <dlechner@baylibre.com>
-Date: Mon, 14 Dec 2026 11:18:17 -0600
-Subject: [PATCH v2 1/2] iio: adc: ti-ads1018: add a lock for chan_data
+Date: Mon, 14 Dec 2026 11:18:18 -0600
+Subject: [PATCH v2 2/2] iio: adc: ti-ads1018: allow reading attributes
+ while buffering
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-ti-ads1018-attrs-while-buffering-v2-1-6be7052d51d9@baylibre.com>
+Message-Id: <20261214-ti-ads1018-attrs-while-buffering-v2-2-6be7052d51d9@baylibre.com>
 References: <20261214-ti-ads1018-attrs-while-buffering-v2-0-6be7052d51d9@baylibre.com>
 In-Reply-To: <20261214-ti-ads1018-attrs-while-buffering-v2-0-6be7052d51d9@baylibre.com>
 To: Kurt Borja <kuurtb@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
@@ -104,135 +105,106 @@ Cc: linux-iio@vger.kernel.org, Chris Hall <c-hall@ti.com>,
  "David Lechner (TI)" <dlechner@baylibre.com>, 
  Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3981; i=dlechner@baylibre.com;
- h=from:subject:message-id; bh=VpY3Bbmm2ZXvTlG0pimAOth7XOmI91rKM7fVz/xrj6w=;
- b=owEBbQGS/pANAwAKAcLMIAH/AY/AAcsmYgBrICTnysdNZYA4Oa/+RMYEQNFzd5UWRwoYY+41d
- 0k8nl3kvuKJATMEAAEKAB0WIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCayAk5wAKCRDCzCAB/wGP
- wLeQB/0Wpi+dOUYfCT6R7TRELNFUnComa5uBY+nAa8VwiU+7kbMTeJt1ySy1dO2zsxEg0im+V+9
- 1kNSqZcNaoNC3IueG8Nhw6l4fXBzn1ZiAphx7GUYLd7vnfJLEwOhhAqBRe2+NwicnVrj9zkzmaJ
- ilKdsDgkAa7P2u8olmsEFRMxfElwYFXI7w04CIXXKMxS0JDywrA8qjuZ1mm1e7GKA04x7w2qYlO
- OR5J2YVjqG7h7wojjrnm+T6xV1F50JqBWRjWkTnoVofMq6XZT3VwyRkMm7Heox7RqvBaTxp+x6c
- KRciMu3beLX/Fu63imvonLt51X90i38QOthlrYEk3rlFgTFe
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2699; i=dlechner@baylibre.com;
+ h=from:subject:message-id; bh=x9wTpAnfRLEO0lLYvpQMzLtBcBQ7QpmrrRzTl9jaeUU=;
+ b=owEBbQGS/pANAwAKAcLMIAH/AY/AAcsmYgBrICTsqGOXClC3QnLuB1UgmOkcdYcQBHrH0yuts
+ Ys0duy1lw2JATMEAAEKAB0WIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCayAk7AAKCRDCzCAB/wGP
+ wI0uB/401XHIgpE/8pJx8q1kJH2qdmZ/4NZFNhvtqOw9eupQmeVc9oq8JGSksGhirvqhGQdtcsT
+ xU0qwEdgpkCeRy/X0R5ss9wB2VdRjbnwSNMGyKfLYt3ysauFicuVYXnfzbwLfFGulDe+a6kBYFU
+ BHkv4lJfaDIGsjJpHx9vtKpVtQZFwdyAl5uj8otwPQ9lwAY/8NpR2kVGGRR1p0PiXkm9OGnXv6F
+ k8a2HDOWx1jmD0Tos2LHp40xVBCBPu1/PVB4Rb51pGTcubAePlPbTH63QCqK6nR16Im0R79DN7Z
+ BMvu5B60S8ASghY7J43eYw96wRzRC3QvMvQ7I66bd07fk6ab
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 
-Add a mutex to protect chan_data instead of relying on the lock taken
-by iio_device_claim_direct().
+Only claim direct mode for reading in_*_raw.
 
-This is in preparation for reading scale and sampling_frequency without
-claiming direct mode.
+Previously, ads1018_read_raw() claimed direct mode for every attribute,
+so reading scale or sampling_frequency returned -EBUSY while the buffer
+was enabled. These attributes only read cached values and do not touch
+the hardware.
 
 Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
 ---
- drivers/iio/adc/ti-ads1018.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ drivers/iio/adc/ti-ads1018.c | 48 ++++++++++++++++++++++----------------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/iio/adc/ti-ads1018.c b/drivers/iio/adc/ti-ads1018.c
-index 8f2d03eee77b6..9b6ece25270bd 100644
+index 9b6ece25270bd..2bdf71b32dcfe 100644
 --- a/drivers/iio/adc/ti-ads1018.c
 +++ b/drivers/iio/adc/ti-ads1018.c
-@@ -13,6 +13,7 @@
- #include <linux/interrupt.h>
- #include <linux/math.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/spi/spi.h>
- #include <linux/types.h>
- #include <linux/units.h>
-@@ -89,6 +90,8 @@ struct ads1018 {
- 	struct gpio_desc *drdy_gpiod;
- 	int drdy_irq;
+@@ -296,26 +296,40 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
  
-+	/* Protects chan_data */
-+	struct mutex lock;
- 	struct ads1018_chan_data chan_data[ADS1018_CHANNELS_MAX];
- 	const struct ads1018_chip_info *chip_info;
- 
-@@ -249,7 +252,6 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
- {
- 	u8 max_drate_mode = ads1018->chip_info->num_data_rate_mode_to_hz - 1;
- 	u32 drate = ads1018->chip_info->data_rate_mode_to_hz[max_drate_mode];
--	u8 pga_mode = ads1018->chan_data[chan->scan_index].pga_mode;
- 	struct spi_transfer xfer[2] = {
- 		{
- 			.tx_buf = ads1018->tx_buf,
-@@ -265,9 +267,14 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
- 			.len = sizeof(ads1018->rx_buf[0]),
- 		},
- 	};
-+	u8 pga_mode;
- 	u16 cfg;
- 	int ret;
- 
-+	mutex_lock(&ads1018->lock);
-+	pga_mode = ads1018->chan_data[chan->scan_index].pga_mode;
-+	mutex_unlock(&ads1018->lock);
+ static int
+ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
+-			     struct iio_chan_spec const *chan, int *val, int *val2,
+-			     long mask)
++			     struct iio_chan_spec const *chan, int *val)
++{
++	struct ads1018 *ads1018 = iio_priv(indio_dev);
++	u16 cnv;
++	int ret;
 +
- 	cfg = ADS1018_CFG_VALID | ADS1018_CFG_OS_TRIG;
- 	cfg |= FIELD_PREP(ADS1018_CFG_MUX_MASK, chan->scan_index);
- 	cfg |= FIELD_PREP(ADS1018_CFG_PGA_MASK, pga_mode);
-@@ -313,7 +320,9 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
- 	case IIO_CHAN_INFO_SCALE:
- 		switch (chan->type) {
- 		case IIO_VOLTAGE:
-+			mutex_lock(&ads1018->lock);
- 			pga_mode = ads1018->chan_data[addr].pga_mode;
-+			mutex_unlock(&ads1018->lock);
- 			*val = chip_info->pga_mode_to_gain[pga_mode][0];
- 			*val2 = chip_info->pga_mode_to_gain[pga_mode][1];
- 			return IIO_VAL_INT_PLUS_NANO;
-@@ -328,7 +337,9 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
- 		}
- 
- 	case IIO_CHAN_INFO_SAMP_FREQ:
-+		mutex_lock(&ads1018->lock);
- 		drate_mode = ads1018->chan_data[addr].data_rate_mode;
-+		mutex_unlock(&ads1018->lock);
- 		*val = chip_info->data_rate_mode_to_hz[drate_mode];
- 		return IIO_VAL_INT;
- 
-@@ -394,7 +405,9 @@ ads1018_write_raw_direct_mode(struct iio_dev *indio_dev,
- 		if (i == ADS1018_NUM_PGA_MODES)
- 			return -EINVAL;
- 
-+		mutex_lock(&ads1018->lock);
- 		ads1018->chan_data[chan->scan_index].pga_mode = i;
-+		mutex_unlock(&ads1018->lock);
- 		return 0;
- 
- 	case IIO_CHAN_INFO_SAMP_FREQ:
-@@ -405,7 +418,9 @@ ads1018_write_raw_direct_mode(struct iio_dev *indio_dev,
- 		if (i == info->num_data_rate_mode_to_hz)
- 			return -EINVAL;
- 
-+		mutex_lock(&ads1018->lock);
- 		ads1018->chan_data[chan->scan_index].data_rate_mode = i;
-+		mutex_unlock(&ads1018->lock);
- 		return 0;
- 
- 	default:
-@@ -491,8 +506,10 @@ static int ads1018_buffer_preenable(struct iio_dev *indio_dev)
- 
- 	addr = find_first_bit(indio_dev->active_scan_mask,
- 			      iio_get_masklength(indio_dev));
-+	mutex_lock(&ads1018->lock);
- 	pga = ads1018->chan_data[addr].pga_mode;
- 	drate = ads1018->chan_data[addr].data_rate_mode;
-+	mutex_unlock(&ads1018->lock);
- 
- 	cfg = ADS1018_CFG_VALID;
- 	cfg |= FIELD_PREP(ADS1018_CFG_MUX_MASK, addr);
-@@ -642,6 +659,10 @@ static int ads1018_spi_probe(struct spi_device *spi)
- 	ads1018->spi = spi;
- 	ads1018->chip_info = info;
- 
-+	ret = devm_mutex_init(dev, &ads1018->lock);
++	ret = ads1018_single_shot(ads1018, chan, &cnv);
 +	if (ret)
 +		return ret;
 +
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 	indio_dev->name = info->name;
- 	indio_dev->info = &ads1018_iio_info;
++	cnv >>= chan->scan_type.shift;
++	*val = sign_extend32(cnv, chan->scan_type.realbits - 1);
++
++	return IIO_VAL_INT;
++}
++
++static int
++ads1018_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
++		 int *val, int *val2, long mask)
+ {
+ 	struct ads1018 *ads1018 = iio_priv(indio_dev);
+ 	const struct ads1018_chip_info *chip_info = ads1018->chip_info;
+ 	u8 addr = chan->scan_index;
+ 	u8 pga_mode, drate_mode;
+-	u16 cnv;
+ 	int ret;
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW:
+-		ret = ads1018_single_shot(ads1018, chan, &cnv);
+-		if (ret)
+-			return ret;
+-
+-		cnv >>= chan->scan_type.shift;
+-		*val = sign_extend32(cnv, chan->scan_type.realbits - 1);
++		if (!iio_device_claim_direct(indio_dev))
++			return -EBUSY;
++		ret = ads1018_read_raw_direct_mode(indio_dev, chan, val);
++		iio_device_release_direct(indio_dev);
+ 
+-		return IIO_VAL_INT;
++		return ret;
+ 
+ 	case IIO_CHAN_INFO_SCALE:
+ 		switch (chan->type) {
+@@ -348,20 +362,6 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
+ 	}
+ }
+ 
+-static int
+-ads1018_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
+-		 int *val, int *val2, long mask)
+-{
+-	int ret;
+-
+-	if (!iio_device_claim_direct(indio_dev))
+-		return -EBUSY;
+-	ret = ads1018_read_raw_direct_mode(indio_dev, chan, val, val2, mask);
+-	iio_device_release_direct(indio_dev);
+-
+-	return ret;
+-}
+-
+ static int
+ ads1018_read_avail(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
+ 		   const int **vals, int *type, int *length, long mask)
 
 -- 
 2.53.0
