@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797288668;
-	b=vlPPR/wFSf4pWyHpMFxvX/IaSwM2+KuZoCG3vKGGPqsoqmU289B00uz69LwPV+LkXuoP
-	 6lAid3SCO0lV3lspHwal0BpDw3kHQDBXfEYVMCXiS2IXnlckMa9+57xhmoRqk0Q00SFHE
-	 n8n4udBLeH/XSBGy8cwl7XmuAHWY7KIcEhbqgjsQSexlmOahkMS+ENQXIiTC2uRr2DThi
-	 9W7SuKvX196qoCgbgpM/mNPdGZUKsQYjIkogk9YWts7rjgGrLuOjCoWoPsATCIizTS+sl
-	 AJMURxyIn2YItup4wskRsGgmTrhOgB93SP3PSAaucvHyQluGPcb/HmQ+iU2fQYuLNNA==
+	b=PksJMEpKWFlpF9QxnwxI8SDjFSD7SZmffqlujQZMC4DsPCdpvvHMgZ8LpL83fUVdiXSt
+	 qeAfmjJe5q5lmIKwBHz/uuXZvk/dxdUKAz0gC3L3cn+t8Ok3R1XorP6rt/zzX3mmWB7Ki
+	 5Hle4PHB7ueTgtQekMRRrd4R12e6IaG+OGRbSyL1sZnVTGmJlqjiYfEku+xQdAMToy6Fg
+	 ZiR9T2eXv4XduF754T2V2QTWfnCNgla1/HACJdY+am9cFup9XGvrxB8806c9qJ7j2sw43
+	 jwY5lvadpC5BpB3VKA60w0EKAfFMOhs08vZVubddzoTs784ollUalz5KzOD9ZkotD+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797288668;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=35daDXXrqaXs9RoLM6GkezEPPhsOPeNT5cchE2FQlEA=;
-	b=wMbhONYlvqHMnQPniu38B/3QecO4Nh9nAG4nzf+5aRL+jSEf2xpyuQi95SxQz/J+CC4R
-	 O6IGZgxOfB0ru82d5rR8NLgR59d6djhiaWt41HB0iQNvnpDoB1Q+02y/8jKpPw8tF+dbl
-	 XmPWiUibZEdCWc95c5lxn0ZCLwLFrXTA3MZmMPdyaWvRR5Pp7GYTBKSpPXa6WjB7xf9F7
-	 FYbgSW9S0f9sKn9fcwpk3l0ibpJ9f/sSSKCK0OlKbafAhpGznJguy2+Kx/3sW87ieWpyy
-	 +Evjlik37PQv4dFaZ1h1Y4xt+lPRsrAnHtCx3ZASYu1zRV4THXbYE85i9k/3n25Wo+g==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LRZMCdJwWV9jFJxepK/y1JTXgYxuosGwsSk85Al1ZJA=;
+	b=NvD1vgadsdeCRTqhGMZeRM+CqM61L16f83FowNh2t4rfDzKtlsD84K4TISED5lJGpg5h
+	 S1zHqVL1paiP4v4wwN4Nb1O8+wKaIW5Gn9u4xVR54T6xb9joH/bhpOJn5/sLe9COD9RIT
+	 EtnXSND3WoEaMVpvbKSSYTlNTRYLl30LWIG/4HPkCI9+qw2ZsmH1JxbcTM2j2PoG8WjrW
+	 mWJMGqT8i0nLmfavx91+kElFJoFF5JsoqhAKZ21/QHy8dNP8gqyjzYTK5ts+sRHly1TD2
+	 6MwrrA/v5rH8H0lLj4HLtpr9ovGMGoCPHK0zxr5YFkWIaI9hudU+agGE1STakcfF7qg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eenmNJEz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd+MPRu7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DFF606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E4F606A31F;
 	Mon, 14 Dec 2026 22:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eenmNJEz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd+MPRu7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797288668;
-	b=rU24E1L2T1Jcr//wyFH1oCL+dGPs3JTboupTzCz/G/IbFAFhFXOzPOPiU9Enm7GKb+GC
-	 Y0ddRhzybI7MU9mlbSibCUcPidh7sIZviIoDevgM7IAvtZ50cNX6NLbcQxtabPkStOiWv
-	 76LVCC0ydv4EiSBZC1FiB461ihsnM/tzQ0OerdiFbpQE7nvVEKyBIJb9upWdHT5qTWnU/
-	 B4QjrNNCIKwDBXZTLNDqv+QXgo9lP1njStvPFjAqubViiy05o1eK7dU9Al7xNIqn1Znwt
-	 ILioi9PFl8zewj0GIJAzmWQTOzAESKRfDMxsW4PKKwXuhCgSXzpPzT9OxSWSEkyvAAA==
+	b=K+bQd1AgkSF9MIbP0Ua3sG4mzY7f+ah0oMwwTeXC/J6mI6hZMM+3WdRhSOLYE6XiMmMI
+	 +R+HillKz3pfsGX6ZKeT0J7Tg2qDJ0539CE8w4WNCLoKnNj+kjhnKuSUDYV2YebkicgC8
+	 9ElrxEo8sQP7OJIBmek6otES7Vtmv2W69Hv/VMrjnbunIiOfZLdWts8Ny70sb1gldFfsB
+	 JINlkcYZj7UG1E2EIPCRZC0tK8IZGBpmqMsRyM86vB/uTNLANhL48z6GQAIod413tAsto
+	 WXcHsaaPA6DsQf18EJRyYtydlxv59Ce8puT7c3hTGU3U14QT+u9iEmHRVahhWOROsmg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797288668;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=35daDXXrqaXs9RoLM6GkezEPPhsOPeNT5cchE2FQlEA=;
-	b=mQKSJO24kzZudW9QUmsnaA9wmnkOAN7YoPgrV0wyS/447cqsuGMjgOErTphn55SqYL2K
-	 U553Bwr/qdT6qYASTMwD2xBuCKajpfiiQoIDgKgSYQOH7NeR0wuzgX7+ennnf+y/3L5yG
-	 FAGnm/UI89I8c0SzxDTsm2qwmv6BN9vQptCYDlwZZ8Hnai8Avq9FOHA+GLIDyvrsInvrR
-	 fXfOBJZsuGbmwbO9PdZmXe4ZKP/QuvXMOcS5p9b5EbWyZFXiDJXDomhHuQHHDBAYRiBjw
-	 RDaTKbOtHfcN2pfCIAX61OrpgaIXNdG9RX8uA7mKOgE7jgfPTt7DP3fcP/HarGbWjbQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LRZMCdJwWV9jFJxepK/y1JTXgYxuosGwsSk85Al1ZJA=;
+	b=fFS/p1ucHUVFEREnnHZsmwn+epZ93XkeNZT/LAF215l6ENfryRF3elzeI6iGj63FlAz5
+	 4l11ffws2h+UNH7CYOQqfkPc0oeDVsNsw2Q2rLg12Pe0RrEmaybg35XRkr2D7Y/zw6rHy
+	 yL4qWSjFgmuTcihC5U2fstzwEnU0AKNevX4Bun+f38vq0VhEUnqR8yBw47GVvdskHNQih
+	 RsZHeDNR0eoEDNqXYTLlmgPdGH+5wUdF/vStmtMJUF4qDghxLcBDFwaLCWLjLizngO+OY
+	 UfgchQUoHtOuId/mGthCLGfFYHPA/xnDMU9fKkwj9G+xYjzIsj9bdkL+fDouxQDkw3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF2E91F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id DC4C41F01564;
 	Mon, 14 Dec 2026 22:51:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797288668;
-	bh=35daDXXrqaXs9RoLM6GkezEPPhsOPeNT5cchE2FQlEA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=eenmNJEzHiKAbXWczYI4C7oB8gAk4v985Zl9Na2qQUykyINrODoMiIL1tDENw5Tl3
-	 IVEcaH2bmxy0pTEb5bgcmiDQegnzIDEVkAfpntCj1kydNEba4aizSmYNrR853jUll2
-	 45Fj3EhEj3GwgbFREw4tM5auy0XSNEYLLPE/rI3hVrnl7SFTc4pFUqfOhgzqiJ0G2l
-	 F/vg7/ZocCHTDXTof7UCs0Y4o3ZXMnfb201DEtrZOK0WvUzDAINUM8ZovV7yWQSAED
-	 +PocqHOJdsxYK81WaAtLKUhGXgeDrvjnvRRxqj7JIVtrJzXHgcDjL8WcZGscFSRoVz
-	 gu6t1Vh6zASTw==
+	bh=LRZMCdJwWV9jFJxepK/y1JTXgYxuosGwsSk85Al1ZJA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Dd+MPRu7N7DTOr+3gMVbBzll7CtieM1iuOVQrPeRM2pLPUswm5b5HJLsolnfdGoNy
+	 /oO8LTubgc37t+hVu7TszYrad35bzK8qoqpXg+jcFaAlQbeaQy6GF6WOCiUdFo4xiv
+	 RP1QBF+YxaLL1ZfPbB26wITdxUaqxrc+n9tvpuDv38+L5liq8Ji+E3r3hjReBGtEPn
+	 8y+/XcPsGODGIqorDSgHnDlSNE31+lsYGjKiCWTLlOO0GUMEASVjj0NTEZVfCs4dlj
+	 AfIPFORvOv1FRVYECprlE155amX1p4lYq9VZdzZCzRvDAjRfiIMKoh+s2RCf5LFhoB
+	 L2qlJ9919LI1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 21EA953D92;
+	by lkml.kernel.org (Postfix) with ESMTP id 6AD9C53D9E;
 	Mon, 14 Dec 2026 22:51:07 +0000 (UTC)
 From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Subject: [PATCH 0/2] iio: accel: st_accel: Fix the LIS2DS12
-Date: Tue, 15 Dec 2026 01:50:58 +0300
-Message-Id: <20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com>
+Date: Tue, 15 Dec 2026 01:50:59 +0300
+Subject: [PATCH 1/2] iio: accel: st_accel: Fix register reads over SPI on
+ the LIS2DS12
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g2YFB3oVaQLzaQ1IlYmKgXx7
- o7t8i3+38E1mTo8ih2Sbub2mTLoVoD07fRWtJgNXHJNTBX6gq2Ijjiac3RijPdAzCFUIgy5m5O
- +7Pt7Ns+/fe0GleUawXGcSDq2ynUAAAA=
-X-Change-ID: 20261215-st-accel-lis2ds12-d37122775cc2
+Message-Id: <20261215-st-accel-lis2ds12-v1-1-103b50e633f1@gmail.com>
+References: <20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com>
+In-Reply-To: <20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -97,71 +95,55 @@ Cc: Kaustabh Chakraborty <kauschluss@disroot.org>,
  linux-iio@vger.kernel.org, stable@vger.kernel.org, 
  Karp Arabachyan <karpacho8@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288666; l=2438;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288666; l=1313;
  i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=pSpYImQPey/38bntUwxK9HnUbKysLQ9wzs+NeCWPiHI=;
- b=GUb1yPj1mxf9etSTMm0849wn57zAGn4OSg2sIB+pMlp5y5jurHNbwMr2nH9xK3TbtZ3Z87LpB
- ws52y+wApzLDFwYLHtn6bnvLIvzbwyvI4MYdFajVSrz/HI1R87dU/+o
+ bh=SyHYYD7eBrNKq34eJkDh4hlIM/NmNDW3pamBeQfGUww=;
+ b=+p/50RS9ckkbAIfmwi4TAavmz0Ni/SynNUUXP8gHCeTa3Lo1qa8RLIL6Zpa5cAiCiejWzx5kE
+ DOO3+Q6pa3GDwuRA22avO26MuSbwzsxIJFOPnZI4dWDqG20UCIrb2OM
 X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
  pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
 X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
  auth_id=1881
 X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
 Reply-To: karpacho8@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The LIS2DS12 support added in v6.11 does not work over SPI and reports
-a wrong scale over any bus. Found on a Samsung Galaxy A13 (SM-A137F),
-which has the LIS2DS12 on a bit-banged SPI bus (spi-gpio, mode 3):
+From: Karp Arabachyan <karpacho8@gmail.com>
 
-1. The entry sets multi_read_bit, which this chip does not have, so
-   every SPI read addresses the wrong register: "WhoAmI mismatch
-   (0xff)" at probe, and every channel reads -1.
+The LIS2DS12 entry sets multi_read_bit, so st_sensors_spi sets bits 7
+and 6 in every SPI read command. The LIS2DS12 command byte is the R/W
+bit followed by a 7-bit register address, with no auto-increment bit,
+so bit 6 selects another register: a read of WHO_AM_I (0x0f) reads
+0x4f, which does not exist, the chip does not drive SDO and the driver
+reads 0xff. Probe warns "WhoAmI mismatch (0xff)" and every channel
+reads -1.
 
-2. The entry writes the default axis enable bits, which on this chip
-   are FS0, HF_ODR and BDU in CTRL1: the range becomes +-16 g while
-   the driver reports the +-2 g scale.
+Clear multi_read_bit. Multi-byte reads still auto-increment, through
+CTRL2.IF_ADD_INC, which is set at reset.
 
-With both, CTRL1 keeps FS = 00 and the phone lying flat reads z =
-16424 counts, 9.82 m/s^2 at the reported scale of 0.000598 (before
-the second patch: 1960 counts, 1.17 m/s^2, with CTRL1 = 0x07).
-
-On spi-gpio the very first transfer was also lost, for a reason in
-spi-gpio itself (SCK is not at its idle level when CS first goes
-active); that fix will be sent separately to the SPI list.
-
-Tested over SPI only. Over I2C the first patch changes nothing: the
-datasheet takes only the 7 low bits of the I2C sub-address as the
-register address, and auto-increment comes from IF_ADD_INC on both
-buses.
-
-Datasheet: https://www.st.com/resource/en/datasheet/lis2ds12.pdf
-(SPI protocol in 6.2, I2C sub-address in 6.1.1, CTRL1 in 8.9)
-
-These were tested on v7.3 with our tree for the phone; the series is
-rebased onto next-20261214, where it builds without new warnings with
-W=1 (arm64) and passes checkpatch --strict.
-
-How these patches were made: the fixes come from my port of Linux to
-this phone, whose code Claude (an AI coding assistant by Anthropic)
-and I write together. I decided what to fix and how, and tested the
-fixes on the phone. The versions posted here are Claude's work: Claude
-brought them to upstream standards, rebased them onto linux-next,
-checked the facts against the LIS2DS12 datasheet and wrote these
-messages. I have read the code and I am responsible for them.
-
+Fixes: f168a6db111b ("iio: accel: st_accel: add support for LIS2DS12")
+Cc: stable@vger.kernel.org
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
 ---
-Karp Arabachyan (2):
-      iio: accel: st_accel: Fix register reads over SPI on the LIS2DS12
-      iio: accel: st_accel: Don't write axis enable bits on the LIS2DS12
+ drivers/iio/accel/st_accel_core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- drivers/iio/accel/st_accel_core.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-st-accel-lis2ds12-d37122775cc2
+diff --git a/drivers/iio/accel/st_accel_core.c b/drivers/iio/accel/st_accel_core.c
+index 1a9447c81..2d9809b7c 100644
+--- a/drivers/iio/accel/st_accel_core.c
++++ b/drivers/iio/accel/st_accel_core.c
+@@ -1073,7 +1073,8 @@ static const struct st_sensor_settings st_accel_sensors_settings[] = {
+ 			.addr = 0x21,
+ 			.value = BIT(0),
+ 		},
+-		.multi_read_bit = true,
++		/* Address auto-increment is CTRL2.IF_ADD_INC, set at reset */
++		.multi_read_bit = false,
+ 		.bootime = 2,
+ 	},
+ 	{
 
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
+-- 
+2.53.0
 
 
