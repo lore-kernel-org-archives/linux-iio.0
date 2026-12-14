@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282069;
-	b=RcSIeEm32I4Fdb5vBGE3U2lqnYoHvY6Q0L62q1tJfpYcsnXwdmP6DVEwkwDFjZ5orADk
-	 3/dNk+qQwVsIH3CdIuhUHDSsM31Blrzlz69kYhAHSLdQkM4D+iBnBKMTbRMV8Xbw+r968
-	 EBOFlhDfQV2iOg7u5iB8/pUP2Tx3hNJUiHHJ/iEvwu6WHbGSkUzRMbiS7+iZyXFYcZBx3
-	 m3H6gCFCjCr+gksfAwQbLKKmZKHNktBfwAAyuMc/YYukx59Dp6F0cUZ6omfdmwmwHi3Eu
-	 kSRnYCu/nwbAZ+aIcMW/iFFOttHLho+45s2GVagbZAeKNUsbK1H37uvQxb4XVVyL2Dg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
-	b=5HQ4v6uw6ffAb1nSByPxFlWID6z0DHj7URsBsimhDYe6M0+dhq8RSPq/b/7bASk1Pm6P
-	 gD52ibg8/VTJY9Fj2rcK7DGuS3cQUbcEddXGyY7IFQxjT5sJ41U0e/a7mj+5+gG1j7DJt
-	 gh6hjiXXBQA9TzIQ9P4BZx5LrfGAOFSXipRW/uYBGChNrEf4UMOvLtw2bTsGhNuyGYqXX
-	 GMxyyX6Gpba5GUJR2phwo0EDfvr+CHyQhMCQTgPDyWvNpdLPpTuFrpgXlSrdmUSINTk2E
-	 aPr8VKVo3hSwjppqgPxTPQd3pG1hqzHMWm8xOcgmfcSFE708SHuL2zxO++sw7h9atzw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+7wfMX+;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797288669;
+	b=KWawBuMqfbx+FI29oFVsHtVZI/IDLLheBsxvvZQd1wH/5hvPAqcLA9cFSBxBEHK3Pw+k
+	 JTLOXBzMaHIoGOyLalXjQFx+cjI5kh7gqcHDYuMeEEavjkHotXA94E1vI7wXZ2A7jRxrQ
+	 sPM049SNUZL82EtYziLqVQCeNxP+Ad4SiEGvReqNb7tylrtxr/b2afgqSRf0JXO6PMSt9
+	 H+FLqQRtuJpJDBpRMZtDVzjNk2YTq/BS3jU/oWHIQIzlGST97gKJjSXN5iMChd0PD34H0
+	 T13qYRHZZwgheVWIVhU4ti4qKOnFiE6bc0OxNYcxYgLv4PL0Zwx6erxCvOIRnhOBfHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288669;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OylYbOnLfHK2qwMNJ9I7gbDvWys0eQBBOxbJ3kObiT8=;
+	b=km9tS71AZMq5yrwA/39Vbs+6wGQ3WoyjVntVwoqBZ9w1eTmBPpRtO42eYFDIG0stRseV
+	 KrnJ6PVHIUcLJpAAqt44AAA+wbtmAtB66sZn072UQeShpy+gtByGzyTJDzmORZ3+YYFgc
+	 X9N6+dciiFJwHvOfR70phbiQPtZGKQbrOjfYENiujac6KMMDMGihytsfuifGi1W1BN9uV
+	 lyxGT+Gcj5UVzHzhFuh9UmwJ4OLY34uFamXYpP+4qdOn8kQBT0kmgjI5iBIBXcxsyHWMc
+	 d/QhXQ6mwwcFi4l03hgFll+9Jm2Wlb1xERigxVE9z6FvIMCd1AoYbsxVj/TyPYpdESg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+9HwVaC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E277B606A324;
+	Mon, 14 Dec 2026 22:51:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+9HwVaC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797288668;
+	b=BlC5PySrcye28N6qbivekx4HbZ6RCW4I5pTUFOTcNcui28Q3cybnlcXOopSdmKXXO5XY
+	 OattQypXsjkfrVSn+ADJvP60LEOp+kxsCrQPwNOLxFl5P+kxo5dtfn9+rDIOTZqxzK8X1
+	 iAvuSVmX27uwwweHLDTLnzSAEtvukrcQKYJjpBxeWrdHdTtSD54Y37nOnlORaQ2sDv9/U
+	 HC/ILBVlfd23tGarvaM8UHxd1xbrpSwMSsNrl6MwQ+gBeIGm/IfxLwbpd60TRJkUBDPfc
+	 kZSt1d6TxG3r6N0W08ALx1Owt2dXUz/O7L9t8Ifh92Pv0d6D0xZLzvt0iGvf2oI/Q/Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797288668;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OylYbOnLfHK2qwMNJ9I7gbDvWys0eQBBOxbJ3kObiT8=;
+	b=X6a/QSVsn2Ss7kVh20oWzLEzgpoaeoPO/s2gelnMQHiXOxI9nRbgoGS7ZvcCd9y0aZt9
+	 E+3Y0zkXoC50eoWye3RuG3gosEG4CHl9k8bA71ZOoWralEQuQh+t6KssZFKJcNqRixTh5
+	 SzQsLNGBregB7HC9Am/GUPMTdGSyS9ssBAg9LwlgqAfPQJWK0Egd6Ex9bjyWU5+L3OTqd
+	 p9mtKfp2VoydfTvLKOPIf+o8FKqOrvN5tMwFLKj1lb6u+EyB3mkFkLK9b7uQmIIf7VA18
+	 YC7ajiHBE1J4TKH/79jZoiiRdN5AcA3a7sLornjJvzPRbRcVp5750XCDWwIutMkJCBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0306606A324
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 21:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0306606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+7wfMX+
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so499818a91.1
-        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 13:01:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282068; x=1797886868; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
-        b=S+7wfMX+UBaM/PxUjmkO85NK7PiOtZq59ue/OvUF/4m81YpF9bg6hdvLbBEethjEk4
-         TlVlAXBkXKtUfwdG4K5pEHJ4c0A/2WG270T3KUdod52f+HZs3frRhzaRlJQBPfxWQtZx
-         LWgjMetNI3O7NH9nBb3T/2gsI4+5O55hJFuYToFQl2jvVOoD0zTULQ3qRo840QLi8ZCV
-         INsWw2Fjtm9h/8YdVMiXqPXwPaNP0fhmfUuZ8jhRnhalbyqCKdNdZt4pSYi5GFUVsQx/
-         KKEFPmsGWDc2BG6ArGxPPebSfy8nlHZ4dQx+gOrABTgQ7a1ywJWfV8WuK7Xcyx1jNT3K
-         dJHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282068; x=1797886868;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
-        b=vyx6K50bZX4qWS5f9wib49nIz0vg24cUqyLNthnNo/JshE5Wt+Bk1r4bvMowci7pqm
-         rg6Tlv75GFT74ZNM00SM2MJOpQkEuAACX/egqKVM41qlks5dbrVEDAQrTvdFkNLrUB4j
-         FtXxwKhhecgPWJY1EZf/8CgYBnBI6cGjdTF22TxSHslY6CYuiqMmFOfePg2RA8ZIWokI
-         Swd65pEuStu/NRy7OPbKdrHKvwAtacHAs7QX/9ufswb7XsoNe0ux/lMrr2EgfCtBCaoW
-         p+zHkQa9CYAkebtkLp/KOUc6jMljxZAAQF9RTzbCflNyvhIjRqTB9vVPtm3Q/BFGGlVV
-         e0Cw==
-X-Forwarded-Encrypted: i=1; AL+hErE8B6al3e4uTxzu2CtUB68fodYNJwD2Tx5VX2l4k4HbdNeIJf5O0zYY1Oi8LfNsA7192GOik3c7vNY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuB1C58Z3FlfcGqYaTTBIYWN3I1OwokpVmq3MZLfNfNjykuCvd
-	sb4YiMorGIEUFi0PiDqKUnHjxMi7WLIHnz/aTwWuZ3AwsewUIQY3L6Oy
-X-Gm-Gg: AZFdTZcA6X2nvAfXQKfS8P1hou/mmUvz3s53NaW7mUI/M3QjHWCL/KJ4VxIfOkU+6y3
-	9BJYISVAFpq0pJkW4wH/IExB1hZGgI1pzGZl4MYaZtaxt8TaQxOpBnpCoN5fR0XkbW5N1v9DO40
-	mv+mSZDjqT2DW+yY9e7VKUBqZGXpgsxur+W9TDW2bFZICIRdHboeHLhbcf908MsTaRcdODqQ7px
-	Rs+BoK+lYYBHjtfRLrnduqDol4s5XbQxhVTYVhOTHraG13w445eASkFeoJ2Ujq5sFwQJ+XKbpa9
-	xybORzQkzpPZlU+ELD63P0i4WE+z5nLNClUnDF0K6qk6iRin/mkh0DvTY0v401idMBDbwrMMO00
-	cNnY17/p/PPcgP8GwyZk/+LWR48ct/72PBG9wrUFu4xBTwpU96O60EdvMBih8AXecRServsQ3c5
-	nZHLzHa39Eo3+MceVhFOKs2ogfrAc6wIAQWOC3RxjPndaQV89NcDkXmG8N7fV/6oewbb30Iabvq
-	q+EtHGZB89hRBW2QKjXlHTkevz1cpeJqTov904yMpbSTUu74OvvGfPHCl1agUalmo15Ap+t3mMj
-	aWf9lveWzTBoAug8oxLSZ5+b6OSYUfj186bQLhAha8sKc6xr3IoM2a3LK6sK+NEAXyK8uw==
-X-Received: by 2002:a17:90b:1a8c:b0:3ac:9669:8461 with SMTP id 98e67ed59e1d1-3b931993455mr116341a91.15.1797282067774;
-        Mon, 14 Dec 2026 13:01:07 -0800 (PST)
-Received: from Vicious.localdomain ([103.37.82.147])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078d56sm54179485ad.13.2026.12.14.13.01.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:01:07 -0800 (PST)
-From: Ashmit Kumar <work.ashmitkumar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Ashmit Kumar <work.ashmitkumar@gmail.com>
-Subject: [PATCH v2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
-Date: Mon, 14 Dec 2026 21:00:39 +0000
-Message-ID: <20261214210039.6309-1-work.ashmitkumar@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1942A1F01565;
+	Mon, 14 Dec 2026 22:51:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797288668;
+	bh=OylYbOnLfHK2qwMNJ9I7gbDvWys0eQBBOxbJ3kObiT8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=P+9HwVaC0ORuuHOVL1SqTamhn1RYvJDEJTRpfwUoTdHTnBiYpWNODbxDufI5k3s9/
+	 D8d36WIG+L+Rzi3/P3yLO1KQEOW6M53CdStO4UIQ7T0kgxtBlrQX2VCHt+KdOthIqE
+	 gA4j8e6KoMMOnPF5JVvm7bmzJwYnStJ5DlrhtFi4IN5n+khqE+Qzh3+JmAn0cbharV
+	 PrSLyhiQX2zwG7Vdon59X3dIVTcY8utMfkeCbzjfIT/TXTccP5dT+2iyv5PKH0rAIj
+	 GP8NHiuaydscnB46np3WaQWzhEWylpYGQznkbzq6G6EJtrE9FBMNW5L8lzB9K+jroL
+	 VRk5Zch7v9Ljw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9BCD353DA2;
+	Mon, 14 Dec 2026 22:51:07 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 01:51:00 +0300
+Subject: [PATCH 2/2] iio: accel: st_accel: Don't write axis enable bits on
+ the LIS2DS12
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -108,207 +83,70 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-st-accel-lis2ds12-v1-2-103b50e633f1@gmail.com>
+References: <20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com>
+In-Reply-To: <20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: Kaustabh Chakraborty <kauschluss@disroot.org>, 
+ linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288666; l=1518;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=bEdslgDLj1skINgzj4Ut6uS6vaZhBv34CiV9WE5YkFw=;
+ b=xME86YVcUOecb4WBEpNcvQz//Dl29BDGfRd9ULQUG2N6et3S2PRJ6OBdIXp/C806S3yHPu9au
+ 6r0NlEkU0xjB+T3HJHtYDl2PWUjy6YIMhiWdY02qasNaRvTcn8QX4M6
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Reply-To: karpacho8@gmail.com
+Content-Transfer-Encoding: 7bit
 
-In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-controllers may perform DMA directly on spi_write() buffers, passing stack
-memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-when CONFIG_VMAP_STACK is enabled.
+From: Karp Arabachyan <karpacho8@gmail.com>
 
-Add a per-device struct adt7316_spi_state allocated via devm_kzalloc()
-with IIO_DMA_MINALIGN-aligned tx_buf and rx_buf buffers, protect buffer
-accesses with a per-device mutex (devm_mutex_init() and guard(mutex)), and
-use spi_write() and spi_sync_transfer() instead of spi_write_then_read()
-to avoid global lock contention.
+The LIS2DS12 entry uses the default axis enable field, bits 2:0 of
+register 0x20. Older ST accelerometers have their X, Y and Z enable
+bits there, but on the LIS2DS12 these bits of CTRL1 are FS0, HF_ODR
+and BDU. st_sensors_init_sensor() sets all three after it has set the
+full scale, which turns the +-2 g range into +-16 g while the driver
+keeps reporting the +-2 g scale: readings are eight times too small,
+1 g reads about 1.2 m/s^2. Buffer enable and disable write the scan
+mask and the full mask there again.
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+The LIS2DS12 has no axis enable bits. Leave enable_axis unset, so
+st_sensors_set_axis_enable() skips the write.
+
+Fixes: f168a6db111b ("iio: accel: st_accel: add support for LIS2DS12")
+Cc: stable@vger.kernel.org
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
 ---
-Changes in v2:
-- Replace spi_write_then_read() with per-device DMA-aligned tx_buf and
-  rx_buf (IIO_DMA_MINALIGN) in a new struct adt7316_spi_state allocated via
-  devm_kzalloc(), using spi_write() and spi_sync_transfer() instead.
-- Add a per-device mutex (devm_mutex_init() and guard(mutex)) to serialize
-  access to the shared transfer buffers.
-- Add Suggested-by tag for Andy Shevchenko.
+ drivers/iio/accel/st_accel_core.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
- drivers/staging/iio/addac/adt7316-spi.c | 88 ++++++++++++++++++-------
- 1 file changed, 64 insertions(+), 24 deletions(-)
+diff --git a/drivers/iio/accel/st_accel_core.c b/drivers/iio/accel/st_accel_core.c
+index 2d9809b7c..2b5adcd15 100644
+--- a/drivers/iio/accel/st_accel_core.c
++++ b/drivers/iio/accel/st_accel_core.c
+@@ -1019,10 +1019,7 @@ static const struct st_sensor_settings st_accel_sensors_settings[] = {
+ 			.mask = 0xf0,
+ 			.value_off = ST_SENSORS_DEFAULT_POWER_OFF_VALUE,
+ 		},
+-		.enable_axis = {
+-			.addr = ST_SENSORS_DEFAULT_AXIS_ADDR,
+-			.mask = ST_SENSORS_DEFAULT_AXIS_MASK,
+-		},
++		/* No axis enable bits: CTRL1[2:0] are FS0, HF_ODR and BDU */
+ 		.fs = {
+ 			.addr = 0x20,
+ 			.mask = 0x0c,
 
-diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-index 459dd7416b1d..815c2834c790 100644
---- a/drivers/staging/iio/addac/adt7316-spi.c
-+++ b/drivers/staging/iio/addac/adt7316-spi.c
-@@ -6,11 +6,15 @@
-  * Copyright 2010 Analog Devices Inc.
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/device.h>
-+#include <linux/iio/iio.h>
-+#include <linux/interrupt.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
--#include <linux/interrupt.h>
-+#include <linux/mutex.h>
- #include <linux/spi/spi.h>
-+#include <linux/string.h>
- 
- #include "adt7316.h"
- 
-@@ -18,60 +22,84 @@
- #define ADT7316_SPI_CMD_READ		0x91
- #define ADT7316_SPI_CMD_WRITE		0x90
- 
-+struct adt7316_spi_state {
-+	struct spi_device *spi;
-+	struct mutex lock; /* serialize SPI transfer buffer access */
-+	/*
-+	 * DMA (thus cache coherency maintenance) requires the
-+	 * transfer buffers to live in their own cache lines.
-+	 */
-+	u8 tx_buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
-+	u8 rx_buf[ADT7316_REG_MAX_ADDR] __aligned(IIO_DMA_MINALIGN);
-+};
-+
- /*
-  * adt7316 register access by SPI
-  */
- 
- static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
- {
--	struct spi_device *spi_dev = client;
--	u8 cmd[2];
-+	struct adt7316_spi_state *st = client;
-+	struct spi_transfer xfers[2] = {
-+		{
-+			.tx_buf = st->tx_buf,
-+			.len = 1,
-+		},
-+		{
-+			.rx_buf = st->rx_buf,
-+		},
-+	};
- 	int ret;
- 
- 	if (count > ADT7316_REG_MAX_ADDR)
- 		count = ADT7316_REG_MAX_ADDR;
- 
--	cmd[0] = ADT7316_SPI_CMD_WRITE;
--	cmd[1] = reg;
-+	guard(mutex)(&st->lock);
- 
--	ret = spi_write(spi_dev, cmd, 2);
-+	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
-+	st->tx_buf[1] = reg;
-+
-+	ret = spi_write(st->spi, st->tx_buf, 2);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
-+		dev_err(&st->spi->dev, "SPI fail to select reg\n");
- 		return ret;
- 	}
- 
--	cmd[0] = ADT7316_SPI_CMD_READ;
-+	st->tx_buf[0] = ADT7316_SPI_CMD_READ;
-+	xfers[1].len = count;
- 
--	ret = spi_write_then_read(spi_dev, cmd, 1, data, count);
-+	ret = spi_sync_transfer(st->spi, xfers, ARRAY_SIZE(xfers));
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI read data error\n");
-+		dev_err(&st->spi->dev, "SPI read data error\n");
- 		return ret;
- 	}
- 
-+	memcpy(data, st->rx_buf, count);
-+
- 	return 0;
- }
- 
- static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
- {
--	struct spi_device *spi_dev = client;
--	u8 buf[ADT7316_REG_MAX_ADDR + 2];
--	int i, ret;
-+	struct adt7316_spi_state *st = client;
-+	int ret;
- 
- 	if (count > ADT7316_REG_MAX_ADDR)
- 		count = ADT7316_REG_MAX_ADDR;
- 
--	buf[0] = ADT7316_SPI_CMD_WRITE;
--	buf[1] = reg;
--	for (i = 0; i < count; i++)
--		buf[i + 2] = data[i];
-+	guard(mutex)(&st->lock);
-+
-+	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
-+	st->tx_buf[1] = reg;
-+	memcpy(&st->tx_buf[2], data, count);
- 
--	ret = spi_write(spi_dev, buf, count + 2);
-+	ret = spi_write(st->spi, st->tx_buf, count + 2);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI write error\n");
-+		dev_err(&st->spi->dev, "SPI write error\n");
- 		return ret;
- 	}
- 
--	return ret;
-+	return 0;
- }
- 
- static int adt7316_spi_read(void *client, u8 reg, u8 *data)
-@@ -90,14 +118,15 @@ static int adt7316_spi_write(void *client, u8 reg, u8 val)
- 
- static int adt7316_spi_probe(struct spi_device *spi_dev)
- {
-+	struct adt7316_spi_state *st;
- 	struct adt7316_bus bus = {
--		.client = spi_dev,
- 		.irq = spi_dev->irq,
- 		.read = adt7316_spi_read,
- 		.write = adt7316_spi_write,
- 		.multi_read = adt7316_spi_multi_read,
- 		.multi_write = adt7316_spi_multi_write,
- 	};
-+	int ret;
- 
- 	/* don't exceed max specified SPI CLK frequency */
- 	if (spi_dev->max_speed_hz > ADT7316_SPI_MAX_FREQ_HZ) {
-@@ -106,6 +135,17 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
- 		return -EINVAL;
- 	}
- 
-+	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
-+	if (!st)
-+		return -ENOMEM;
-+
-+	st->spi = spi_dev;
-+	ret = devm_mutex_init(&spi_dev->dev, &st->lock);
-+	if (ret)
-+		return ret;
-+
-+	bus.client = st;
-+
- 	/*
- 	 * The device powers up in I2C mode. Switching to SPI mode
- 	 * requires sending a sequence of SPI writes as described in
-@@ -118,9 +158,9 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
- 	 *
- 	 * TL;DR: Do not change this!
- 	 */
--	adt7316_spi_write(spi_dev, 0, 0);
--	adt7316_spi_write(spi_dev, 0, 0);
--	adt7316_spi_write(spi_dev, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
- 
- 	return adt7316_probe(&spi_dev->dev, &bus, spi_dev->modalias);
- }
 -- 
-2.43.0
+2.53.0
+
 
