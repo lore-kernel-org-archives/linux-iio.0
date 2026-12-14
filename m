@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239276;
-	b=S9dhUzYyWBLJaDSA4dt5NEaKMvFREwsOg27D6NEmROoATYczHiOWh7tUdHDopluHa7Qw
-	 wsnNI5OHKelWwItqAkqeKwdg5iz0hNUjFWVYKRDWIQGT5V/xStVmP9uZhG2AaUJIC6DZj
-	 I1/RWhTnsGSr+fes9VuKGaRFkSO2F97zcVCCyZBafCztS7/zZttRYM6GPuIRGDONMnqvk
-	 yNk1+OnmXkhDrabSs6I8ot+4t4p8yZjbEnAyCamDszXa1GaT57jQJrXX1QGLPHZWH1HNq
-	 NCPpjHX85vqwyzAHMWnS/Ckq8P7Nw8lOAc+O7f4FPQpjFMCgWIHydROs1wUSY1D/G0Q==
+	t=1797239285;
+	b=kJtwtaAbVu+yb+effKnSDvflM/drvG9yiho46PQDx/Kzz9CG85iL199ZXjPPpCFnsxdV
+	 NV4/O3c6BSx9/x+cnTvBBwjhG6DasBUveI1Gk8Rf1bScnxfyK864xP4PaM9mUcgHqjycO
+	 nee5TYEQXE/ASRswE/m2320D7I0XP7M40PaO5M+uV9685ipApjzp392OP7PGtx5GylXJE
+	 EepV4JM51WvTuVC1qGjZm7hvNWj0T2IiVRjfCnUFkr4IlvcwhvfBccEaZyXm4sibZ8D/u
+	 CKmTVnrLcrM9pPtQrsJOezKHQ/9IsQTJ7TARqfGFviBPGpYuK8Wts1tBiGENImcuxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
-	b=sZRSqdOgNk0NDXYChDY5QM6BhCCaIrNzXU5sPO/8+nxO6jya4yiyfLugvsQb9HLCrllP
-	 e33AtwMeMh2dPXHbyrDqWxg70oMUFiAgBh83suFMgMXdaKBps3UkP8VUyWvsc0N7KSH6b
-	 so3Wjl4thf1sPL/9HuKSjJ3KWlmlKxn9gBmlvheOKPnNfbsJaM1RTBTV/HNDFbZ1M2R5U
-	 M/BmI1+lIYq1SPZKfvDYcmOZs+rwKWhjzdp0te7dKm4GBfcrqKAqDtaRSiSUZ+1gp3s7o
-	 U2u+zDnUoTRPUniNe7jjz/w3P+ccx1Hp1EIqWtZNAO1cZ/XX64XP8P88WWsldVhtIwQ==
+	bh=wpItuZTo53bSQStXlH8KxjrQsXo6mmEG7Hmdpuux6vU=;
+	b=JsQMVzuELP/0+N91IFgzIPxLTo81JzqrsXt49DX/jEtau6kg9jLhiYxACUFVQby9tx7J
+	 qk4hbNssTdILAqdfjlZjXyYdCDcEINOQlYSYJh+5J4UZH3Z9sy1dqObrtYuadSJlrunHY
+	 JQ2Mepi9sXbwfTbPGKfvO6vQIN68+Uwdn61KUgoej6XWm2z3GjnO5ov9RGo18JPOowxZO
+	 Tl9mAveeKgGHbwRRFvBqSaXJJF6ZQXo/WzRFOCH3T3LzrTbIbmGB66g9vTo9GafNrs4G1
+	 D863QWtStH2YFjTDS8dX7glN5bn/Fo+o6uBEyUADPQagVSz3bmv6J+wavqXtVdLVniw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WP8exruO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5425606A6B3;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCA66074053;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1691F01576;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WP8exruO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4543B1F0180F;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
+	s=k20260515; t=1797239284;
+	bh=wpItuZTo53bSQStXlH8KxjrQsXo6mmEG7Hmdpuux6vU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LTYeng55vQPgy0iL57nWtAo7JzLz4KwAyx3rTEiC9MFrpOZpIOJzHt9Zv/VpX+3po
-	 BS7Y+8narrgFki3mbmBZI+XhVon5yHHdlKVxPyNSjpzPOgucWyQaZUV2AftjXXPVs4
-	 Riyly0gXicEvd6E7PkOWYvRfOUviehZfIqv5hax6fpQNQ60VXPzMN66AmYrxOB0HP5
-	 H4IR8qwbPFyoN3ucSXSNdySKwYIXyffXe6ajyN+AE9KFtl3fGsG0e7mwYAWIMlb3OO
-	 llVVhFFql50gaO29Jk1Ilw4ulpyGMaZkNTmRYnCxJnenjwk0cfw2P4DlVjYQhW9/gB
-	 AfTKJTHe+i98Q==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=WP8exruOXlPRKPXiBV7MdBW5JUqqpqR9w5B/TOxm3jrFa0fNppkHTV86SVQcl8APW
+	 SKbXGfLJc2sGLjrNsVhUVP2AdDNz/oJx9JtMussLdQRf0tp4z+8YUlwn/36fk9OMSW
+	 bonE2zRqCvkcJ3U7SmsmvmfdE3tbXGT4nLQoplJE5V7tJgjkyAeQOSUdMPsvjjiEVP
+	 fPDH8Kf6EECYr8W8u/hBBdfXUc9tCR2wIxjCllXPF9YGmvxFDVLd3mlyl+/HCvpXKG
+	 H7qRnJX+JgScOa9jGck+IFbSlmM9FaGoOfU4TSR9rkK5nO9og3dlfl2aV657+myQlB
+	 JRZMFeSol7hQg==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Benjamin Fair <benjaminfair@google.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tomer Maimon <tmaimon77@gmail.com>, Tali Perry <tali.perry1@gmail.com>, linux-kernel@vger.kernel.org, 
-	linux-iio@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Patrick Venture <venture@google.com>, Jonathan Cameron <jic23@kernel.org>, openbmc@lists.ozlabs.org, 
-	stable@vger.kernel.org, Nancy Yuen <yuenn@google.com>, Andy Shevchenko <andy@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>
-Subject: Re: [PATCH] iio: adc: npcm: initialize the wait queue before
+Cc: David Lechner <dlechner@baylibre.com>, stable@vger.kernel.org, 
+	linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	linux-kernel@vger.kernel.org, Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: humidity: hts221: set up the trigger before
  requesting the IRQ
-Message-ID: <20261214-armored-tarantula-of-contentment-fc3779@quoll>
-References: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-favorite-prehistoric-hedgehog-06e3ee@quoll>
+References: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,78 +61,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192324.2244696-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:48:53 +0800, Yuanfu Xie wrote:
-> npcm_adc_probe() registers npcm_adc_isr with devm_request_irq() at
-> drivers/iio/adc/npcm_adc.c:249, but initializes info->wq with
-> init_waitqueue_head() only at :278.  info comes from
-> devm_iio_device_alloc(), which zeroes it, so throughout that window
-> info->wq is an all-zero wait_queue_head.
+On Sat, 12 Dec 2026 03:23:23 +0800, Yuanfu Xie wrote:
+> hts221_allocate_trigger() requests the threaded interrupt before it
+> allocates and registers the IIO trigger that the handler polls:
+> devm_request_threaded_irq() is called first and hw->trig is assigned by
+> devm_iio_trigger_alloc() only after that.  The interrupt is live as soon
+> as request_threaded_irq() returns, because __setup_irq() calls
+> irq_startup() for every action that does not pass IRQF_NO_AUTOEN, and
+> this driver passes irq_type | IRQF_ONESHOT.
 > 
-> The interrupt line is live as soon as devm_request_irq() returns, and the
-> window also contains calls that can sleep (devm_regulator_get_optional(),
-> regulator_enable()).  Before :249 the only access to NPCM_ADCCON is the
-> ioread32() at :240, which computes the sample rate; the first writes are
-> the REFSEL updates at :263/:274, still after the request, and they leave
-> the other bits as they are.  ADC_EN and INT_EN are written only at
-> :281-:284, after :278.  An interrupt from the controller in this window
-> therefore needs the ADC and its interrupt to be enabled already, for
-> instance by firmware or the bootloader.
+> hts221_trigger_handler_thread() returns early only when the H_DA bit is
+> clear in the status register; otherwise it calls
+> iio_trigger_poll_nested(hw->trig).  hw comes from devm_iio_device_alloc()
+> and is zeroed, so a data-ready interrupt that arrives in the window before
+> the trigger is allocated runs the handler with hw->trig == NULL, and the
+> atomic_read() of trig->use_count in iio_trigger_poll_nested() dereferences
+> NULL + offsetof(struct iio_trigger, use_count).
 > 
-> If NPCM_ADCCON_ADC_INT_ST is set in NPCM_ADCCON when npcm_adc_isr() runs
-> there, npcm_adc_isr() takes the branch at :106 and calls
-> wake_up_interruptible(&info->wq) at :108.  __wake_up_common() then walks
-> wq_head->head, whose next pointer is still NULL, and follows the
-> resulting pointer in interrupt context.
+> Allocate and register the trigger before requesting the interrupt, so the
+> handler always finds it.  iio_trigger_get() now runs only after both the
+> registration and the interrupt request have succeeded, so the reference is
+> never taken for a trigger that failed to register.  The failure paths keep
+> working: both objects are devm-managed and released by devres if a later
+> step fails, and the interrupt is only requested once the trigger exists.
 > 
-> A trimmed report from an x86_64 KASAN build, with the unmodified driver
-> and an interrupt injected right after devm_request_irq() returned:
-> 
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
->  Read of size 8 at addr 0000000000000000 by task repro/87
->  CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <IRQ>
->   __wake_up_common+0x5f/0x140
->   __wake_up+0x36/0x60
->   npcm_adc_isr+0x77/0x90 [npcm_adc]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_simple_irq+0xdf/0x100
->   irq_sim_handle_irq+0x165/0x170
->   </IRQ>
->  RIP: 0010:__wake_up_common+0x5f/0x140
->  RBP: 0000000000000000 R08: 0000000000000001 R09: fffffbfff0c48714
->  CR2: 0000000000000000 CR3: 000000000a36f005 CR4: 0000000000770ef0
->  Kernel panic - not syncing: Fatal exception in interrupt
-> 
-> Move init_waitqueue_head() above platform_get_irq(), so the wait queue is
-> usable before the handler can run.  The error paths below that point do
-> not change: init_waitqueue_head() initializes a field of the already
-> allocated info and takes no resource, so no failure exit needs a matching
-> undo.
-> 
-> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
+> Fixes: e4a70e3e7d84 ("iio: humidity: add support to hts221 rh/temp combo device")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/iio/humidity/hts221_buffer.c | 18 ++++++++++--------
+>  1 file changed, 10 insertions(+), 8 deletions(-)
 > 
-> Tested in a QEMU guest on Linux 7.4-rc6 with KASAN and lockdep.  The
-> npcm_adc module was built from the unmodified source; a test module
-> provided the device tree node, the clock and reset providers, an irq_sim
-> interrupt controller and a RAM page as the register block, preset
-> NPCM_ADCCON_ADC_INT_ST, and injected interrupts while a kretprobe held the
-> probe for 1500 ms after devm_request_irq().  The report above appeared in 3/3
-> runs.  With this patch applied, the same injection in the same window and
-> again after the window produced no report and the probe completed, in 2/2
-> runs.  checkpatch --strict is clean.  The patch applies to master
-> b3b75d4f18c4, where the order is unchanged.
+> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) built with
+> CONFIG_KASAN and CONFIG_PROVE_LOCKING, with the hts221, hts221_i2c and
+> regmap-i2c modules built from the unmodified v7.3 sources.  A stub I2C
+> adapter and an irq_sim interrupt drive the unmodified driver: the stub
+> answers the chip ID, calibration and configuration reads and raises the
+> data-ready interrupt, while a kretprobe holds request_threaded_irq() for
+> 1500 ms after it returns so the interrupt is delivered inside the window.
+> Without this patch KASAN reported four times out of four runs:
+> 
+>  BUG: KASAN: null-ptr-deref in iio_trigger_poll_nested+0x29/0x1d0
+>  Read of size 4 at addr 00000000000004f8 by task irq/26-hts221/83
+>   iio_trigger_poll_nested+0x29/0x1d0
+>   hts221_trigger_handler_thread+0xe8/0x110 [hts221]
+> 
+> 0x4f8 is offsetof(struct iio_trigger, use_count).  With this patch
+> applied the same test produced no report in one run, with the interrupt
+> delivered inside the same window.  The file compiles without warnings
+> with W=1 and with the default flags, and checkpatch --strict reports
+> nothing.  The patch was applied to master b3b75d4f18c4 with git am; the
+> file is identical on master and in v7.3, and it was not run on master.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/iio/adc/npcm_adc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
