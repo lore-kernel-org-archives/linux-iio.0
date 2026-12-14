@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213698;
-	b=RSFYzakLLeIaL8UyEot+qJT7e601R8vcAFGaVQdfEAs7ff3UN8FeExFCS140o0N7taAA
-	 R4VFYDT+7FNPq8321wS5DQzSa2QFEGZrrbn8Xa8e2og0ZGsFFMXWcySr1PvpPwbz2T94v
-	 w032VgpUGSrwvT/zXCO9oSeYm2p+cgdjR9CUaiFIM8fAHscB5AxADqt8f08oaRckYRx/7
-	 K9wdQg2nDctzRzw8JPqPOFycCQU9n+HL/2/d3Ub8eHZmAET6NfvB7vQuga4fWp4BttfbT
-	 +ePDAc3ccUPMDxHxoZAoLFj6KY4cCZPMLybvJhGmeZsK43wAjQxJByi3TwYupR+9u0w==
+	t=1797214324;
+	b=K+DEmJx84iqL9uvILbSLXgZHgzSh7/8qJHZ8Nj90JO0JUvjdIH5blQBf8YvIz5AdxU03
+	 9L34kMxgaK8L0HUTqiyBboWr3544VCVlzSg/t8AiE3XEwtIl8nVZhEqDBUdnKBVTUiDqk
+	 fZVWgfnrIlWgqtlm4utiWbiW1kMuVxrneTIPs8Up3H9boRhHPHFZEGHPVuKfrlIOieub2
+	 xAwaxCt837scqaKUBhNXPCrUX871jUYYX/QM/rKueZLWy/rf5mUlsSS3jw31y2AROPOuJ
+	 oW6oy4VLv01ur9D16F7Y77/d70YyrtReyxyMMoFJZTK11eV8VLMX+rgLzI4B4gaC4Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214324;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F8AVu+Korcy2QqoRw34g/qKACbty36rnU8m1WPBuznc=;
-	b=4FKmq7dc5O0+C6y/CyuZkLaTuryC/ZtD1X7oOZofqHPBQBwaxyj3a6HjzIaToXJaa82Y
-	 WYbHsHBAU3WXSGGAK0jsnjoQRZqYRPFgOlTzGjJBOWcDoasv0yJSVbyoxP15kSql4prvN
-	 +hCRg2/fPUjB1CVOPYwwn3MIXZhNWTR8qeyFgAtL75v66aly23WZfyvr9yESxsknr4NEQ
-	 jiWAqCH+QR+Nnl7vXoPXL7Rg/8/whPO5GQ0BpCztjIZ2wMxD+dZ/IyOlb/2in87Pq679P
-	 oPuJySA3c3LccThvRoqRjEbyPAqEKHPOs5WlxcyciB09bKxk/g7HFrDXPFmz/SVzUFQ==
+	bh=uJw7Gwx29AWFa/6kZy64ujzcXtNt8bgxPwknvnQDMYs=;
+	b=iXfCqkCVxjcjAJ3/QrtiPnztuhtyQRPBbwlcypxJg+KqqilOYLrJ2jvGvOl1P40hoWAD
+	 w0HGw5Hcu2mQqg2tWljtOx+ydHH4sFgb8+sMoc4p+JzaPY4SzFHPzhHCokLVe4dgy14pu
+	 Rv09r461derZZG6iYD/jrt4HCmZxrsp2SMvjnymoG+KigJulE4JenuDZKBARqJIPL0fgW
+	 o1hnRypYruauup3KDb4Cexrgtb3vXm/aJKIQXcDa1/wh671HX2PsRUsNkGKwF7cRqJwK6
+	 bxW5n6NcvgvQjSd/UZFHvYUIqMV2ywAReWTB8rB6stFHFuHDWH7TTgsfj+1mMp3x4xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDLM18Ti;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su8IPrsp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E0F606A31D;
-	Mon, 14 Dec 2026 02:01:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE958606A31D
+	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 02:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDLM18Ti
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4397D1F00936;
-	Mon, 14 Dec 2026 02:01:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su8IPrsp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D86C1F00936;
+	Mon, 14 Dec 2026 02:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797213698;
-	bh=F8AVu+Korcy2QqoRw34g/qKACbty36rnU8m1WPBuznc=;
+	s=k20260515; t=1797214324;
+	bh=uJw7Gwx29AWFa/6kZy64ujzcXtNt8bgxPwknvnQDMYs=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BDLM18TiEwaNwseqK6Q073L9lmPtKIACID6ArGdj17q0Xv5ablzq1JQ1h+yHIDCWz
-	 o7c3Qr4tPE3/KhZva+0sVopWRxW6AGOQhmFh5S//9k/df0aEMPA/b4JgUGmGPM4rK6
-	 P/N1EdOesghq9DE0XLUG+88YvLf7Nhdv/ySa+7W9IhymuP9Xa3dMW33vbE1N8npWYr
-	 kk0A4w6hV2Sj2bqV30wd0KFPJR5s6x4oyTLC/shGea7FJhlrScfmmi0A5/IjUgNve2
-	 7SQyVhZMWPHFQQDqonxopFwDtK54IUhzhos1DghjIOnsgjC6mEwYeohh1nF9LC4Quy
-	 1Kp9g7mLIFdNg==
-Date: Mon, 14 Dec 2026 02:01:32 +0000
+	b=Su8IPrsp9Gsi8IjXzjtM83i4XHkjynfSYil+Ol6qNZk39lZkPNg3d09moI+2VfFBO
+	 LA4VWhfZUv4Y6YEvmDsOLRYcYe0ZHGt28BW9LYHpPiqvH584UNsOImM0QJvMG9bJ0+
+	 SHFuifoxsNID7I5WC7/3jU+xNF3XcAvmgPGEtWfA2cYdcJWmRBkph/+6QSP+87aabm
+	 go8Yl4XPARJhi9B3L/x1Kd/nwdAka6ZatJZp5goBdaahcOYB8v6ZuVwnZyTY3bEF5v
+	 Z2Btsl2nzncLCDTazmDuIlDJ3dTUGIIGA7VXxPCRmLblfWAd7TrVr5URR1RtV1cI8I
+	 8TXfLNWjRySOQ==
+Date: Mon, 14 Dec 2026 02:11:57 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] iio: light: gp2ap020a00f: fix the lifetime of the
- scan buffer
-Message-ID: <20261214020132.6c3e315e@jic23-hlaptop>
-In-Reply-To: <20261213105148.236017-2-vineet789thakran@gmail.com>
-References: <20261213105148.236017-1-vineet789thakran@gmail.com>
-	<20261213105148.236017-2-vineet789thakran@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>, Matteo Martelli
+ <matteomartelli3@gmail.com>, linux-iio@vger.kernel.org, Andy Shevchenko
+ <andy@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Victor Duicu
+ <victor.duicu@microchip.com>
+Subject: Re: [PATCH v3] iio: adc: pac1921: Reject negative fractional shunt
+ resistance
+Message-ID: <20261214021157.261b9732@jic23-hlaptop>
+In-Reply-To: <ax0tqahWSC1V16i9@ashevche-desk.local>
+References: <20261209235109.34360-1-andrescgoncalves@gmail.com>
+	<ax0tqahWSC1V16i9@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,43 +67,32 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 10:51:47 +0000
-Vineet Thakran <vineet789thakran@gmail.com> wrote:
+On Sat, 12 Dec 2026 13:19:05 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> The scan buffer used by gp2ap020a00f_trigger_handler() is allocated at
-> the end of the postenable callback and freed at the end of the
-> predisable callback. This has three problems:
+> On Wed, Dec 09, 2026 at 08:51:09PM -0300, Andre Sciarra Goncalves wrote:
+> > pac1921_write_shunt_resistor() already rejects values with a negative
+> > integer part. It still accepts values with a zero integer part and a
+> > negative fractional part, such as -0.120 ohms. This results in
+> > negative current and power scales.
+> > 
+> > The scale calculation (pac1921_calc_scale()) uses the shunt resistance
+> > in micro-ohms as an int divisor, so the value must be greater than zero
+> > and fit in an int. Keep returning -EINVAL for zero. Store the computed
+> > resistance in an s64 and return -ERANGE for negative values or values
+> > above INT_MAX.
+> > 
+> > Tested in x86_64 QEMU with i2c-stub. Zero is rejected with EINVAL,
+> > while -1, -0.120 and 2147.483648 ohms are rejected with ERANGE.
+> > The rejected writes leave the shunt and scales unchanged.
+> > Values of 0.000001, 0.120 and 2147.483647 ohms are accepted.  
 > 
-> - predisable returns early if disabling the trigger mode of a channel
->   fails, so the buffer is leaked, and the next buffer enable allocates
->   a new one.
-> - predisable runs before the IIO core detaches the poll function, so a
->   trigger handler that runs before the detach writes to the freed
->   buffer. The driver does not restrict which trigger is used, so with
->   an hrtimer trigger, for example, the handler can run at any time
->   while the poll function is attached.
-> - postenable runs after the poll function is attached, so a trigger
->   handler that runs before the allocation writes through the pointer
->   left over from the previous buffer disable, which was freed.
+> Yep, now it looks good enough, thanks!
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 > 
-> Allocate the buffer in a preenable callback, which runs before the poll
-> function is attached, and free it in a postdisable callback, which runs
-> after it is detached. The IIO core calls postdisable even if predisable
-> fails, and also if enabling the buffer fails after preenable succeeded,
-> so clear the pointer after freeing it to avoid a double free.
-> 
-> Fixes: bf29fbeaa13d ("iio: gp2ap020a00f: Add a driver for the device")
-> Fixes: a305b0c9edd2 ("iio: light: gp2ap020a00f: fix iio_triggered_buffer_{predisable,postenable} positions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
-Simpler fix. Think about how big that buffer is at maximum.
-Does a runtime allocation make sense here?
+I was a bit on the fence for fix / usability improvement.
 
-Note that scan_bytes is marked for internal use only but due
-to bits of code still needing tidying up we haven't quite got
-to the point where we can enforce that yet.
-
-Jonathan
-
-
+Anyhow, took it as a fix so applied to the temporary fixes
+branch I'm using until upstream catches up with
+char-misc/char-misc-next.
