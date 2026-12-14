@@ -1,87 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262251;
-	b=xPkZ6K2FfCbp0nXBoGf33lt/1X+CZL3MZY8i5/UtNXiFTK9UcQABAfeNtyzoHaYe/Y79
-	 +qCbMWqPkX18liZtk01aZWxIYCE+DBHvuBKlrrd8fOsjWqjSD16BRCthBgAKoCEjbyf3/
-	 WbrHRH0AvlRJD5A+YYIHCgt3EC3CkPD0byy4Ux93ekcmyJ/cvhMv+ZxrE/k3vcu1GjLxL
-	 QRcd9c5gfKxaTqxW5dHTvFrV/cRCQn5UY3CQl4Ys+YWV1KkOkNy5NYavcUY9uLm0yz9A+
-	 S6eyERQS9Kmw/LLZ1JbeDTs2LJbj1GDzm8w4BbRRi0rZyxZ1d4lMU7trP9kLF1slbKQ==
+	t=1797262354;
+	b=1MaMVXDXzUYcTV88S/er32HjYzb6cQjfe+RS13iYL9om+6pev0xtAk60HUBto+z6G3yx
+	 2aJ5vgXP8rnApRUi6bzYtMDB8tVzvAttN87Png0IiQgjt+n+UHqBb+DZWuHst3+FTw3GO
+	 3t2tyyLlwqgYZq+Z7ZAyD9gKRUaktKnavBJ/dbvdXZNgIHIac+GqA7PjMNYgb/qPoPU5j
+	 0xRkA24E6IVOXII0+NjBD4C1StObUrY6hKoU1R6YbliFqVxHbQO9qiXh218lscaw96odC
+	 w8w7+7mAnblkZviMpeGLu/ihr3/uykJbeutpCgvLCB2acamIMgcpbs+KmnFOfd2WQlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262251;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=r7PIx8vXwFrtvD4ykRk/eri1zTs1ozVYtHqLM7SToI4=;
-	b=hIg68mp+vCiw5PMUDiqsNHRx0H+yZYGymOz68J0yLvz05PiQHXh+Wv7lQcASJ7XDOyW/
-	 6M/ABM0SLJFx1GOxnTaErUb/kweaSM/bAqN9XxFas7/ng1NkDnzRsthVbdC82XcDioQve
-	 RTPt4+bYR5qtbs9ajfA632A1zo/flbjKfiRMKbtCZqizkb+mIVJCPZ0R417jc+i+r8FlZ
-	 eOXzI1b1JMTgm7c1nv4IOMwk/3cqXGwgg0trkgPhhEo0XpHbPUOuejpZhXFJzjiGCDYAW
-	 YSrMIAePDbmk0fckiNYwnNEXY6btHp++kuRXGXLA3o+oGY4hQK0LQd25OIiQ5OPHkDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262354;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
+	b=cCqykfTUYMSh6dHEqD1WBrUn9ah992LJzu8QgQ5Xrv3FLw91bzGbtOGQcfr6s2LFOMRq
+	 Ct7Fkd8SFPxB/phu8iZWYCKHOkhNRnRB63QWemtDTSqY9HAwBwC0wjLtQAQkoSJVJ9rMv
+	 b+quIPio6ZijM9fIe3+mE0QzwODjNwGznQylQT7CbmXBZvTdWhEKvev/m2Fodfp9yhXrl
+	 nGW1SLDP0oTbMkE/PgYcHFP/NXBvij5VMDY5Wy4NVXHvizDsBqX04oqtB8ZRRxK339KRG
+	 B/G7UkJ/uuK4+53bVmdshrC9JJwvCEiB93d1fcZOcZC+eAP+YmEZCx6aUBQoAORslCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wH7L53oV;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358D7606A330
-	for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 15:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358D7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBD1606A31D;
+	Mon, 14 Dec 2026 15:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBD1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wH7L53oV
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so2114933b3a.1
-        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 07:30:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797262250; x=1797867050; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r7PIx8vXwFrtvD4ykRk/eri1zTs1ozVYtHqLM7SToI4=;
-        b=wH7L53oVeVgRWEhf+nYNS+RqtPNmUKa8f+SGurrb0UmNFflNDz1SWI2wZkmYpfWDTr
-         hdKa6Rg+cOWyytzz34dp2Bboy6wPQupvp9Exfa48dIBoIxZxCszf4l5Gup7QGiSYF8tx
-         F6+GMBAxayXlsrKH7JVhXDVKbjG0rW4nWkjVb9OiWE75qRE9af6HRkDNIJT0M3qXwMbg
-         0XZOP8vgJh2sRrAl15j/D/G4SZmz6P9EG+KTQsE8Kgh3AD95BODYD85sen0Wg+xmxc6I
-         L7Yd9fJUINfJKv+z7a4amoO+3R0gQN8LazXwUvCLEiqnJe4mfYZhyrE7nGaKCDBo6lLD
-         ESYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262250; x=1797867050;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r7PIx8vXwFrtvD4ykRk/eri1zTs1ozVYtHqLM7SToI4=;
-        b=uDL+bvU+lkedi7GPKjh9bu6Kq5CJamVWK9zCdBOsUVrjz50K/yzlQ7omrx0pJpLp2V
-         AU1lkNlumB+br3UDXrAfs7tL65IYLszSSkWXNfTXmHfLyiWyr2QCSicbY9jK9GcxKph+
-         3dBmeisYFouPQM3lIsqHLUrTtv76AlVmTXMiLLZdKiDoYPUBv5jmjrD2nTUBKj9pEYTL
-         XWXMCaMSoMrari+qYZ6pDsiG3s6AkoEs49G0YUrIGBG9Ca+aUN6TLV7oXThVjws5hrDS
-         oSwJ8b0uJAyrSKMtdeZtF/RSyEo8eEIO3UzgqBAIqsfJ7WX2nL7UHX9sninNrimJ9Db2
-         ZvEA==
-X-Gm-Message-State: AB4q+uFR5fakX8umIedfsUl/eBtSty23x+1p8r6LANzvyOg7KkNpipCi
-	+FXoISGXGoEk6MX1c4Govc793ktV/s9KIaZ2NuH1CUzVf3ZOMwQ4WK0=
-X-Gm-Gg: AZFdTZduDOZoaMDIkF9TTb/iGGJvICwlXjcHHOg7BNp3ozDZIEb4IUiJvaq9roVWPVr
-	g/jN5Uvo4WYeZyR1UuRXIXym3+1Jk2zYixhRg9NO47gAvLprb1YmsHXDZzdGSBn0KVxjQdLzXHU
-	agcjiCGD0qx06HccFpBTag8CTtRqa1GagyLgTO550IDE/z0CzQOLOzopBS5gRKKsN+Sa28d2tDa
-	t7p4NEaRE55MhXscMLx1438LZZe3kC2aYFUQpQcoELP0Mj85N71o5TwoNe7LJQ5JHE/KrZobCEh
-	WuuqIDbkyw6HmhzsPWl9Sf4MfP44HNxn6gCwx26e/tM62+SNu+cE8T3LPtmNR0S3fDdBjxmT/6/
-	o8AaJ1Ta8t4Ux8ZDfyipgQdPBfwsRVrywUoEzG15UuqDu2hQ3neDqwUGxL75dnZ6Xwvynk7DbqM
-	EAYVnW904fVFDx9D9spettYB5QtiTC3R1RaLNSjFM+BRegJw2Yt3VrLkuutnYEexO9tU3e6SVu+
-	nXrFkcUkApf32G9xPx/qugudXQM9TIZxs0sESiC8wrGgYGhY2HuHXDdknZY0pnjKeqNceNTECsa
-	ijPWa3NG8XCi5pYfXARW2p0d8pCV0gAmKK5ymiu4SsgoyP0hbIZRrjC3HnPX4l3xGIhdt6P0Pg=
-	=
-X-Received: by 2002:a17:90a:c88b:b0:3a8:92a3:8baa with SMTP id 98e67ed59e1d1-3b8e9fecd1cmr4740046a91.27.1797262250351;
-        Mon, 14 Dec 2026 07:30:50 -0800 (PST)
-Received: from [192.168.1.45] ([101.0.63.108])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b575bc7sm437324a91.7.2026.12.14.07.30.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:30:49 -0800 (PST)
-Message-ID: <d689a0be-d18d-438a-b67c-c7093a25bfff@gmail.com>
-Date: Mon, 14 Dec 2026 21:00:46 +0530
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797262354; x=1828798354;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
+  b=BxzCiqwOCOeqaxw8tTppRjBm5e1yBCYCNUHno/V0Byd4ypNlAVCL1jyU
+   qNDejq/yGPWuCcvDYYp+XdTNjXrC38haRCGI1w56g+A4OAlT5W/WX97iC
+   mSNVhE23jomqBZysUcf5oOsZt5dZpsTk4kw8onyz1uxFkUe+RfhQwH9ez
+   VDpuvpLA9LOzmSHqMubRaUnnWAz2eh/4Xr/1PAozx8ptjlfzIV4AGQc02
+   e1b5EalXYnynsuTU9Qnqdnq4EnqESs/9+s0x4rKV4XkoQebbSdHtQTNC0
+   XzvhkgqGQwDAOJ7/TjWriFoidVH96I2VAo0dTsAhEN8NXTAPkojC0Fn1d
+   Q==;
+X-CSE-ConnectionGUID: 5SS7OVloTA+a2rt0fYXhpw==
+X-CSE-MsgGUID: cWHnkKeKTfKq6gO8KWE7cQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6204512"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6204512"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:33 -0800
+X-CSE-ConnectionGUID: Qto6DRFnTV6bbd9cHdpnbA==
+X-CSE-MsgGUID: VtknPtyoTLS4NWou2BqIuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="17282520"
+Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.239]) ([10.124.221.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:32 -0800
+Message-ID: <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
+Subject: Re: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read
+ teardown under data->lock
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, Jonathan
+ Cameron <jic23@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, Zhang
+ Lixu	 <lixu.zhang@intel.com>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, 	linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 07:32:31 -0800
+In-Reply-To: <20261213170910.3500930-5-lee@kernel.org>
+References: <20261213170910.3500930-1-lee@kernel.org>
+	 <20261213170910.3500930-5-lee@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -91,68 +87,149 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] iio: chemical: ccs811: Make sampling frequency
- configurable
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org
-References: <20261214113251.15956-1-nikhilgtr@gmail.com>
- <ax_Y-ab6ei0-GvbJ@ashevche-desk.local>
- <6adbcb1a-e014-4324-95bd-2ce2957acfa9@gmail.com>
- <ayAJvfzJOfVQxvku@ashevche-desk.local>
-Content-Language: en-US
-From: Nikhil Gautam <nikhilgtr@gmail.com>
-In-Reply-To: <ayAJvfzJOfVQxvku@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+On Sun, 2026-12-13 at 17:08 +0000, Lee Jones wrote:
+> sensor_hub_input_attr_read_values() and
+> sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
+> data->lock, sleep in wait_for_completion_interruptible_timeout(), and
+> then clear hsdev->pending.status and consume or free
+> hsdev->pending.raw_data without acquiring data->lock.=C2=A0 When a wait i=
+s
+> interrupted by a signal or times out while sensor_hub_raw_event()
+> holds
+> the same spinlock, sensor_hub_raw_event() can memcpy() into the
+> caller's popped stack buffer in sensor_hub_input_attr_read_values()
+> or
+> race with kfree() and leak kmemdup() allocations in
+> sensor_hub_input_attr_get_raw_value().
+>=20
+> Hold data->lock when clearing hsdev->pending.status and detaching
+> hsdev->pending.raw_data in both helpers, and clear
+> hsdev->pending.status in sensor_hub_raw_event() when completing the
+> request so only the first matching report is consumed.
+>=20
+> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+> Fixes: f784fcea4506 ("HID: sensor-hub: Add
+> sensor_hub_input_attr_read_values() for multi-byte reads")
+> Closes:
+> https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
+I already Acked this patch before. I think this is simple rebase.
 
-On 14-12-2026 08:52 pm, Andy Shevchenko wrote:
-> On Mon, Dec 14, 2026 at 06:15:31PM +0530, Nikhil Gautam wrote:
->> On 14-12-2026 05:24 pm, Andy Shevchenko wrote:
->>> On Mon, Dec 14, 2026 at 05:02:51PM +0530, Nikhil Gautam wrote:
-> ...
->
->>>> -static int ccs811_setup(struct i2c_client *client)
->>>> +static int ccs811_setup(struct ccs811_data *data)
->>>>    {
->>>>    	int ret;
->>>> -	ret = ccs811_start_sensor_application(client);
->>>> +	ret = ccs811_start_sensor_application(data->client);
->>>>    	if (ret < 0)
->>>>    		return ret;
->>>> -	return i2c_smbus_write_byte_data(client, CCS811_MEAS_MODE,
->>>> -					 CCS811_MODE_IAQ_1SEC);
->>>> +	ret = i2c_smbus_write_byte_data(data->client, CCS811_MEAS_MODE,
->>>> +					CCS811_MODE_IAQ_1SEC);
->>>> +	if (ret < 0)
->>> Why ' < 0' here?
->> i2c_smbus_write_byte_data() returns 0 on success and a negative error code
->> on failure.
->> Therefore, checking ret < 0 is sufficient to detect errors and follows the
->> usual convention
->> and move forward for storing mode_idx.
-> So, but why do you need to process with positive returns?
-> Are they even possible? Note, when you put something into the code it makes
-> reader to think about it, and here it's exactly the Q reader will ask and (most
-> likely) waste their time.
+Thanks,
+Srinivas
 
-You're right. Positive return values are not expected from 
-i2c_smbus_write_byte_data().
-I will simplify the check to if (ret) to handle the error case and avoid 
-unnecessary checks.
-
-Please let me know if you want anything else to follow
-
->
->>>> +		return ret;
->>>> +
->>>> +	data->mode_idx = CCS811_MODE_IAQ_1SEC_IDX;
->>>> +
->>>> +	return 0;
->>>>    }
-
-Regards,
-Nikhil
+=20
+> ---
+>=20
+> v2 =3D> v3:
+> =C2=A0- Rebase onto latest linux-next (no functional change)
+>=20
+> =C2=A0drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
+> =C2=A01 file changed, 22 insertions(+), 7 deletions(-)
+>=20
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
+> hub.c
+> index 9b91b957d912..da89e7bc7b8b 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0	long cycles;
+> =C2=A0	int ret;
+> =C2=A0
+> +	if (flag =3D=3D SENSOR_HUB_SYNC && (!buffer || !buffer_size))
+> +		return -EINVAL;
+> +
+> =C2=A0	report =3D sensor_hub_report(report_id, hsdev->hdev,
+> HID_INPUT_REPORT);
+> =C2=A0	if (!report)
+> =C2=A0		return -EINVAL;
+> @@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0		else if (cycles < 0)
+> =C2=A0			ret =3D cycles;
+> =C2=A0
+> +		spin_lock_irqsave(&data->lock, flags);
+> =C2=A0		hsdev->pending.status =3D false;
+> +		hsdev->pending.raw_data =3D NULL;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> =C2=A0	}
+> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
+> =C2=A0
+> @@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
+> =C2=A0	mutex_unlock(&data->mutex);
+> =C2=A0	if (flag =3D=3D SENSOR_HUB_SYNC) {
+> +		u8 *raw_data;
+> +
+> =C2=A0		wait_for_completion_interruptible_timeout(
+> =C2=A0						&hsdev-
+> >pending.ready, HZ*5);
+> -		switch (hsdev->pending.raw_size) {
+> +		spin_lock_irqsave(&data->lock, flags);
+> +		raw_data =3D hsdev->pending.raw_data;
+> +		switch (raw_data ? hsdev->pending.raw_size : 0) {
+> =C2=A0		case 1:
+> =C2=A0			if (is_signed)
+> -				ret_val =3D *(s8 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(s8 *)raw_data;
+> =C2=A0			else
+> -				ret_val =3D *(u8 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(u8 *)raw_data;
+> =C2=A0			break;
+> =C2=A0		case 2:
+> =C2=A0			if (is_signed)
+> -				ret_val =3D *(s16 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(s16 *)raw_data;
+> =C2=A0			else
+> -				ret_val =3D *(u16 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(u16 *)raw_data;
+> =C2=A0			break;
+> =C2=A0		case 4:
+> -			ret_val =3D *(u32 *)hsdev->pending.raw_data;
+> +			ret_val =3D *(u32 *)raw_data;
+> =C2=A0			break;
+> =C2=A0		default:
+> =C2=A0			ret_val =3D 0;
+> =C2=A0		}
+> -		kfree(hsdev->pending.raw_data);
+> +		hsdev->pending.raw_data =3D NULL;
+> +		hsdev->pending.raw_size =3D 0;
+> =C2=A0		hsdev->pending.status =3D false;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> +		kfree(raw_data);
+> =C2=A0	}
+> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
+> =C2=A0
+> @@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device
+> *hdev,
+> =C2=A0					hsdev->pending.index +=3D
+> copy_size;
+> =C2=A0					if (hsdev->pending.index >=3D
+> hsdev->pending.max_raw_size) {
+> =C2=A0						hsdev-
+> >pending.raw_size =3D hsdev->pending.index;
+> +						hsdev-
+> >pending.status =3D false;
+> =C2=A0						complete(&hsdev-
+> >pending.ready);
+> =C2=A0					}
+> =C2=A0				}
+> @@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device
+> *hdev,
+> =C2=A0					hsdev->pending.raw_size =3D
+> sz;
+> =C2=A0				else
+> =C2=A0					hsdev->pending.raw_size =3D 0;
+> +				hsdev->pending.status =3D false;
+> =C2=A0				complete(&hsdev->pending.ready);
+> =C2=A0			}
+> =C2=A0		}
