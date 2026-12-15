@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797349473;
-	b=sI5OXmW3yyjd7N45WmKAkwiQ6N7wn2rm28vT1f5FpRn8hV2Q54Cgze5EbgHBPre/vnxj
-	 ANxYxMsKtKM5t5N8sZ5S+FP3iVEYdBXt2Mq7qeLYO3N5ccHqw1EpXxqWCeswoSsmep6j9
-	 fEMc84qPQG6+5ju5O40rbh7WuRLymDdTlAE1T+gTEk8pBj7DGQhou7SbOO8wvOBydiq4t
-	 YZL16kqwkqkdvV/4VwMJJ73ceHxo/VJRzF/mrttl791Y0BdKIH3km9brrCdjMLV15peHK
-	 1H3i0sGFwR6wQ2wnsedvsC52CSu+JFImKWBUpyPK6vlHB/sZ5zKtBJUDo9SHF4Z+62g==
+	b=ExXeURpOTQDQoaTS+FsbKtGpmYT/jTGyTsuPg5+3zRLC3LP8UVPJMq2eKAlDBRNaWEvQ
+	 zfdNAUrtrgU6ED3WOQdpD/xZvasgc9FOXbfoz85VA+pTRF2x+KdIas3MaW+0PxPiLo6U5
+	 /tFpWQExqQDfCrwvAPYUln4KIMTwWXvxMMMLa9GDIrKil9BHJWmDtRf+8C2dm69g+PopK
+	 Kmv60QXzKMcp64+oiOtGBiCPs14fhj8v24S4phHodVqFsN+0Xi/d84O05z8j3LdzndSjW
+	 GhMTUyC/kNOd6fUCd2KDrMrT6boZDrZaHDVd0MtRmALgVs/3aR0PGUwuRWEUQ4mXp/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797349473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7QR4uxRdLOMu+QHIaYntREjWFu8OGBMPIWmZaM078Ok=;
-	b=zPq4VB8hFX9hZaA7tYBKKWdOAYubBDiJol12slzu+iJs6+5VDrxKGcVLCmvdapuK8tzl
-	 MmMHw9NwSQMnS+apGHCABJ0ljELf6DQcyfXU4Dy3PORi4bTJpHof6mxLw9FC7vr3ZHtPA
-	 3TSXjzibNYa1CYmkfgYcTLEweeKcQJLkM5y2ChVo3kwmN54w7JXBCE1bQsZqGoEJiCb2Q
-	 +IAELJdmkH+3RZtU7Q+t7mw0Uqco0aPkdmhsUuVTd1LuzJZ1t8IgXyEX8fPIzvW+4unjr
-	 4bgiPNEY0TNutBF6hmLEijrlTfpnosKAXq3pLVVXfdA9F57RImZ4xVIh0WY3180Rk9A==
+	bh=UNL2W+lDwX7y1vN/H/bGLacEg7GF5Vqm9aeRNRUyzZ8=;
+	b=TsPPr3599zyrXkFZBz2Nq511YKLa21BvmbMlZWmFZWPflbdSN2iVINvHGjmik+IunXOp
+	 GwOYl/kRFkhs849D+6wm1mXGajLDmYuBYLmHDBkDOQzeCQhn9zu451pCC6gYJytFNBXlA
+	 UcG6KsMbW+v1dLy7Q75Ub4f6mU3lghF8SESJMibMYnkUixONU342s90VerW8pnuGxt2hg
+	 H/9/rWtrANO57nlEEyxs/ivz7S19E797VxHSaXP1v9R10Vbe8N2w27JO8JmSOKXkJFhww
+	 Pe0HiUKsQ5W+Gvuoi41JDhINXoM1NuFpTgmJTItlHihDdC6v7xQBuKSzjdL2pla6/mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HLCqIQ9h;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=drE+YMrP;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D82560A3813
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 15:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D82560A3813
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CFF60A2628
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 15:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CFF60A2628
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HLCqIQ9h
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c566b9e2899so28648066b.0
-        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:44:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=drE+YMrP
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c559e9bf774so128804166b.2
+        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:44:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797349471; x=1797954271; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797349470; x=1797954270; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7QR4uxRdLOMu+QHIaYntREjWFu8OGBMPIWmZaM078Ok=;
-        b=HLCqIQ9hxvumZhdgEmaefLxtShgxdYDwM6VAB0WzU/bpWPk7kx+Qo1qASwToBvykb1
-         i2Y/6Hn7R/3VQ71LggE5ye5VxrRD0xAGMzrBdP8RtlrjAZ/MedSzk9QyWXGDbS/X2c1y
-         H6MB2I4OAEsoRmBM2tRjYIj/KaQa10KQ3zksODUMcCmyFw6yQsc44d5/xg6AOID1ylU4
-         og+GcuiTqQEczmsIQJYS/vw5bRdL4nq29TGR8hkQRevEU9JGmbQ52Z/gab11xIShVk16
-         OpzYEeQAiwYEZZ2WsnrDcykRS6upW7e02/GEpvbRx7VyPg1XMdxh8w7SUXaoUL5Y3cxU
-         8YXA==
+        bh=UNL2W+lDwX7y1vN/H/bGLacEg7GF5Vqm9aeRNRUyzZ8=;
+        b=drE+YMrP0jHkebLavZMdmCretn7ws7g4tHixT9jfpuHxDid+hJTdeObaGS2dT3+GdR
+         3gurcecky81kdaPIX1c5/dwdkGIw7yyJyXtO679ef8OOqdYn2pEWiijbH0mcwgAybeZu
+         /inyVW6/qw+Sjgr754iJGDHm+O+w82s287R92unNLKgyvkSyZvbHDw/KCTQWkA3/TnGD
+         HepOfg2CBSnGf3qynrGjcvAX5gXJrvMcZGyyFwIPNn7AIrlOKaYblcQ1zA2VJtxEy2AS
+         HI8/A8cEL8BOJfPfu4sbt089ivaPRbUqXKDa8p7hcL8/8VE4N5/Ymz4tT53C6TufZDfh
+         iodw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349471; x=1797954271;
+        d=1e100.net; s=20260707; t=1797349470; x=1797954270;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7QR4uxRdLOMu+QHIaYntREjWFu8OGBMPIWmZaM078Ok=;
-        b=zbD6Ndjdua4YhJishCAAN3Q4SiHBp0dunuzEvmfAQxns9jDLtOuz9aOMFgsaV5SEFS
-         b+OyiSZP1dohKsP7h8WrDO9BUpSu/OqbmAQwpU8jb2dpXHBbjDrptPU58Z1e/skwKVHX
-         JbmmJhmfEtJFc7y1wydXYwWiPpig/nPMkVMTEvJQnNTKBYA11VZlM/XZ4peD2x6uvPO2
-         FdzzrYWy1hGNDwrY/r1Vcp/rN3CknnNgIqu+RovQTdjn3giZvhd2JO8raicUAscpo1oU
-         gG998jtj3bfsS5ave1ipfRm75czpvZey6Q/rEDBbUIF8tnNxcDnEbIqh/1NXvHLfzN9y
-         Ckew==
-X-Forwarded-Encrypted: i=1; AL+hErFFvOaVhwXWSxCBoZ3E5I4yLRcTHfDCPb25eK97dPODB+pp4kmJlZFCXvqRhACvXX/kMRi18GiUVos=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDMhh1qyCH2nlDlQEqa0dEOae6XoIb9a5O+ENxLxmr/NxJKodG
-	Rquq/30B15Thsd5XEvDLBqeOspyPKathE/v7Bc8AtCqfXQZ2XyogK6+xCIZfqvoV+rg=
-X-Gm-Gg: AZFdTZdL66YXp6UwLe8+nAgDCc2cEwRgSa+c8PlA6vDc9JdXcjmNAoUrCbYA3EdqzjN
-	0j2s/JgqhHM5MWz/hIDbV2imuO7ngCPpCT+oreSuSsYAgE0Xp7dSbPy8NE7CGrUWJp4cJc2G3VL
-	1+jUjLgjiWD5d/lA5+WZ6lEHuhR4hsEHun/lJNyZgJHvpNsFL/NOHPKlSuHoqUqeuo79oLYlWms
-	xSh5nBn8mJByv921kiDXk2RVtvhXP/QkNCsDHYbDvyojqKfu2BBLiQ+pu/Uu/Jt/JVCl85zdXsv
-	7ZirOhl4lHa2daK+HMx5FHGrJELHzWYEa3eTiOcTEQ/QevpxDMket7nrxE6SFy3mDGrCAlXYGYd
-	5Qve3ZFgYtMU7k4gwrGa88Pl3tDa32P9ILVL93xqJKBiqkOOuzZBXEx0TbdtsDAcNF8CgM4EXDb
-	OT2bpVqHSxdE5KZKNVfQHcWt085XJ1J5W9kI8HoU7tSQDgZ/yLQgmNHWB4h1yBL17d+O8O3+KKR
-	Sib/RHr+a4xGucA/Pr1QQ2GTsqInPrDbo4FzRSPKD9xCt0dGe1lvLslyXvdZ0wAruODFE3MAe2N
-	YzRJxaPZVlilHFcuZtN85DVjNVSBilo2cMqktmxozaF0Sve8jIZPUCTY0jbvwjCd5HkBx2UxeO3
-	fm8LNCgd157kXQJMluerqzP4gGkhOWBT7fcKZC+GX
-X-Received: by 2002:a17:906:4796:b0:c52:1b7a:5e5a with SMTP id a640c23a62f3a-c564afe44c2mr236104966b.5.1797349471551;
-        Tue, 15 Dec 2026 07:44:31 -0800 (PST)
+        bh=UNL2W+lDwX7y1vN/H/bGLacEg7GF5Vqm9aeRNRUyzZ8=;
+        b=QD7yESwpny9B5pR4KSiI5oQ+fDXHMmx83UM9quJ+tssjrlZ53hMgGLQ3nS3+GSMq3m
+         /d4we5ekryqR/ga4NbOPwjzqdsB14FA1e2bM69HDTUiOf7mM8N9eGXdUFVp05UWNvBbs
+         X6XS+EAqokv2DILyFoC1/0UmpabLOxqQaQqOx/JvEnrn+sURDcKjftvpOMnpXJ7XNqdQ
+         AkpM/aXtIZ+ul72CMFr2bfPJ9wILRUtqdfGdw/Xayk1jpME9tMxKUucKlEZb7+/+SqPi
+         s2Zl2Sjx4MNIJ5mUuuKbnhe0jDoYj1sy++6QUYU+fwJMioE1cf34xtHCLhGFrfE9Jbs8
+         VQjg==
+X-Forwarded-Encrypted: i=1; AL+hErE/RUTHn5+n5wGU0ZYBBhYfEeIPDCjFTu98Hb4HsIqcdzABv9EX6KAiSgB6GRbRN5Si90LwSHGUqWY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGqSZnlOh/2h78NZgr9mIWFhB79UzZl1e440ok/40xv/sV4Mii
+	1akXAInaaf1es/O0dJkAePLYI9VLc57zmlub09a1kQAw/XJ/xXXoEEKHhFld01tBys0=
+X-Gm-Gg: AZFdTZckzZeMIDc8T9uY8RAQbtZ/gKRk048c5EMs39Jipf9F6/89LBS6QuItkaYBsDV
+	VyNiOYe8syIGJTrhp9x+1xg+1sLv6dtOuEs1M0hRWEuAEjSGyBF22LSotGG8J2Vq3g4SIwmB33V
+	1xoxzVGr4CT/3rIZM6L8sAcFQhWLNX0cfKRlkpyp7NMz4Fjn1B3dAu2cXMWT0CTeTLgpk6GgBnz
+	HRlfllzQIJ6mewMl6DV5AEWINXbRtDiLjtx0Q5ZDdXTMMQufJWQaNin/G+YCLYMsE1EiTsQhPP8
+	G5qG4hbCDV5U1pmOliiXk9k9LnN5g2P8d5B9S7jwwl7wvdUWXKqjulGvAbq+jWgFJ7fIPh39CBQ
+	mxXzvhs4O/NZQPQ8nsTEgI6BEpStSUW5W+uxVqgi4sqy2iy5gO698VnoS5dwF1xEYg++Ue9huFQ
+	Nvam1e+MgPaWcSVuggSHnsgzOQGOUFX+Lb6u5DBeZrU/QPrM2pEx3wUt9tSsU0K0E7WG0t216uf
+	Dd2iLr7HjFAFLbhsuB/xO78LQQT+qV8LL7+agONCRsva7MYBvJjMgYRjIw8EWPNGjdCppfcKIQh
+	F+qfGePUB2S04wn4gZgQPewhPxkWNq9nIbphz4ERKsDk8TtPgSogxYES7O+cOk88DGVvcmye7Qp
+	ugT0iSBjG2CAY8EDXJbf+8nK3/2dZOgLw5HKNJK8=
+X-Received: by 2002:a17:907:72cb:b0:c50:4b7a:de71 with SMTP id a640c23a62f3a-c55f39a414fmr725601766b.28.1797349470223;
+        Tue, 15 Dec 2026 07:44:30 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.30
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:44:31 -0800 (PST)
+        Tue, 15 Dec 2026 07:44:29 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 15:44:21 +0000
-Subject: [PATCH 11/11] arm64: dts: exynos: gs101-raven: add power meter and
- hwmon
+Date: Tue, 15 Dec 2026 15:44:19 +0000
+Subject: [PATCH 09/11] arm64: dts: exynos: gs101-pixel-common: add s2mpg10
+ power hwmon
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-s2mpg1x-odpm-v1-11-4e28d6b77caf@linaro.org>
+Message-Id: <20261215-s2mpg1x-odpm-v1-9-4e28d6b77caf@linaro.org>
 References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 In-Reply-To: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -115,72 +115,66 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 
-Raven uses two board-specific S2MPG11 LDOs for UWB (ldo4s as vdd2_uwb
-and ldo14s as vdd3_uwb) and leaves external sense input VSEN5
-unconnected.
+Expose the primary subsystem and external power meter rails of the
+S2MPG10 through hwmon so standard tools like lm-sensors can read them:
+vdd_mif, vdd_cpucl2, vdd_cpucl1, vdd_cpucl0, vdd_int, vdd_tpu,
+vsys_pwr_modem, and vsys_pwr_rffe.
 
-Label the two UWB LDOs in the S2MPG11 power-monitor node and add
-Raven's iio-hwmon-s2mpg11 node exposing vdd_g3d, vdd2h_mem, vddq_mem,
-vdd_aoc, vdd2l_mem, vdd_aoc_ret, and vsys_pwr_display.
+Add an iio-hwmon node referencing the power and current channels of
+those rails and the voltage channels of the external rails; the fuel
+gauge already exposes battery voltage through hwmon. The power, current
+and voltage of a rail carry the rail's label; lm-sensors shows them with
+their units.
+
+The S2MPG11 external sense rails differ between Oriole and Raven, so
+each board defines its own iio-hwmon-s2mpg11 node.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- arch/arm64/boot/dts/exynos/google/gs101-raven.dts | 38 +++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ .../boot/dts/exynos/google/gs101-pixel-common.dtsi | 30 ++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-index 7c4273796a22..d2ecaeac3e52 100644
---- a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-+++ b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-@@ -13,6 +13,32 @@
- / {
- 	model = "Raven";
- 	compatible = "google,gs101-raven", "google,gs101";
-+
-+	iio-hwmon-s2mpg11 {
+diff --git a/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi
+index e6d6e0c90bb6..775158855fec 100644
+--- a/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi
++++ b/arch/arm64/boot/dts/exynos/google/gs101-pixel-common.dtsi
+@@ -65,6 +65,36 @@ button-vol-up {
+ 		};
+ 	};
+ 
++	iio-hwmon-s2mpg10 {
 +		compatible = "iio-hwmon";
-+		io-channels = /* vdd_g3d */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK2>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK2>,
-+			      /* vdd2h_mem */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK4>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK4>,
-+			      /* vddq_mem */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK5>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK5>,
-+			      /* vdd_aoc */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK9>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK9>,
-+			      /* vdd2l_mem */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK10>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK10>,
-+			      /* vdd_aoc_ret */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_LDO2>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_LDO2>,
-+			      /* vsys_pwr_display */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_EXT1>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_EXT1>,
-+			      <&s2mpg11_meter S2MPG10_METER_VOLTAGE S2MPG10_METER_EXT1>;
-+	};
- };
- 
- &acpm_ipc {
-@@ -47,3 +73,15 @@ &framebuffer0 {
- 
- 	status = "okay";
- };
-+
-+&s2mpg11_meter {
-+	channel@14 {
-+		reg = <S2MPG10_METER_LDO4>;
-+		label = "vdd2_uwb";
++		io-channels = /* vdd_mif */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK1>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK1>,
++			      /* vdd_cpucl2 */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK2>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK2>,
++			      /* vdd_cpucl1 */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK3>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK3>,
++			      /* vdd_cpucl0 */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK4>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK4>,
++			      /* vdd_int */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK5>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK5>,
++			      /* vdd_tpu */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK10>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK10>,
++			      /* vsys_pwr_modem */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_EXT2>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_EXT2>,
++			      <&s2mpg10_meter S2MPG10_METER_VOLTAGE S2MPG10_METER_EXT2>,
++			      /* vsys_pwr_rffe */
++			      <&s2mpg10_meter S2MPG10_METER_POWER S2MPG10_METER_EXT3>,
++			      <&s2mpg10_meter S2MPG10_METER_CURRENT S2MPG10_METER_EXT3>,
++			      <&s2mpg10_meter S2MPG10_METER_VOLTAGE S2MPG10_METER_EXT3>;
 +	};
 +
-+	channel@1e {
-+		reg = <S2MPG10_METER_LDO14>;
-+		label = "vdd3_uwb";
-+	};
-+};
+ 	reboot-mode {
+ 		compatible = "nvmem-reboot-mode";
+ 		nvmem-cells = <&nvmem_reboot_mode>;
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
