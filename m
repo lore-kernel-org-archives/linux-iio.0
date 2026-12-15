@@ -1,146 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797348894;
-	b=ItjLBBd71/qVldcB0lVtrPSh9cYfEGk8rVk8RTq0AvZB89dA92C3cDv0QFD3EFWP3QyC
-	 lAXzxmjirIsefaCeAL3ReBjspqxIfavPojTUCkMndQBv+uB/mVLkkV7/6D1SQO5cFuhJW
-	 Kcb4py3T59hpSLfjwFi8x4fyJX5tGIfWZN8fBTVrR6FkAH3vdHNd7j7B7ZHN8bxLsUH2c
-	 wnuVn65Dkm9viUc0IYxzgRsJ9wE/QX4F9ckZMmcicnW61XjlLVpzl3XyIbCsgXquV3yWO
-	 f7MQcQrpLgAXifrFDi4l8W9hPCS6sgVG0b+pi8d7C76JzJKk7Lqkos4pFXEZlgsflvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348894;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ltLVl4SOOVNNej4KQdmiPZKmn722bgPNUiQD0tFRluQ=;
-	b=A3P1uNIUu7yCG9840jLcqWW4vgldc8IxfXwwxOa6w6klKjaunHnQTc69vESM8/hSG83X
-	 z3+a6fzEmwWVQ2NPyRPLMyrAPBMYuZlbg/A52gA0epGeyNKPT8HPSVwiefLbnezP548XU
-	 iz+k+42Vz33DnAKnfMODvWyALnKpc8eLzGOvtUZznDvpesHtMAk6bLv7DZe5BTDRJoDWg
-	 NU+J49IfKBiRssH4qvfq7vhoSeWlqwacKTlCdCBcNTHHxLwMa+KA1rS5UWoCQFvZ1HmEw
-	 n6J35Vh/qwbpzISe5QyO2V750lmxwViGNsW5q7RWI39MXQGOPljJaXW/lWsz+0oJugQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=I0lPbHzB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.31
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010031.outbound.protection.outlook.com [52.101.229.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797349467;
+	b=pea4UGxY2XmqvQ5CL9a2ZdtcMqIa4ucMb9uYZRxmynLWT4GlxCNYnbSLidd8rKFNi+wa
+	 Xt2Fz8vLlmZCF9zgcMWc8icfPrPrCdPsf4rU/Vb9MRy72znMMMIudbC80ilo11GmtqQZ6
+	 CtQfYUAcw0WFEzBW586gotOwVktjyrT6NSSnR+4VUEbWqkh530S89P9TdatoAuWEPSR5e
+	 aszeM0pZL9uDCjJj8m0hEGCLJ23lHC7cLNhMU27FUzH542FyXIiA0XYnrMA86DnkK7kuG
+	 X4GL+H757y2zQjSl1CQw816strSCCi5U4FtAcolWVFVELl3nri4ewRbYKB3YZg8UeOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349467;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
+	b=3o+sUIB5QBzdC8ZU4Juez/K6tnoVYM6ajIDJm6aMEw8JQLj+uhp6G8jatK7ZxFC1NxkN
+	 JUG+EiXaTfx+czOyjothQ3od5U80zyLTVae+NA3PhHUaUTOtzi+rnECfoQHbqMFUu85eU
+	 6fQKp7Pp36RjhNaYUaGFsSG7FuYYaOOTkQNYt959mJWsEOXkHk6KN7l0eHqDIyAi50BP2
+	 6drJDAOJr8VIWLABMKWOjqvdQoj08YuhGRSIhmNliSjmM/SDDXvtk5f0o8MsRuiQ8T5HO
+	 OUyKzporrM/ZLGRhN97nZzQqVprPgi+SE5l2WdmQD+wtkaikFstiXR2rci8HwsTxmcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xUVb8JXa;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080A9606A31D;
-	Tue, 15 Dec 2026 15:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE243606A321
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 15:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE243606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=I0lPbHzB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YOfd3n9xRavLMbqXcZ05vgEtOwzkfLzoXi1yLaN5KG9vKHw7+/ayrX/4wNiXmrOSdCm9aZFKPIQjf0ieqRZKe+ZTl3Xg27LZEmTUlXAsDN2qBTd40V1Kn6ipQeJg5XSZTrBL4lqxZ1oHUmWwioQkDDWmhSkKaBneXoxnXK100qwQJOG5jbK7lpIGWG3u4EsxQlrZ0AkpfCzggDSlYe9+Cz8yrdohr0Kk+Owy0pipqP7CLxpNIXJmTwKrp6noLEa+8TjjV8N9U1sKmNEMMJ7RAqcETmYI1FvfAHy1MCmIQdfndEBLg/TM93hi9LSY+l2FkF6Thwhkdxgx8fZgOfSjYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ltLVl4SOOVNNej4KQdmiPZKmn722bgPNUiQD0tFRluQ=;
- b=cAvrMtsfdT1R7teEX76D+viGwQvMGb0RxxcIczqMT/sXMiWAtxJVcSmCC1yEP7clI3p3fqzBcp+1nsKDIDwGICjyopO4ze54uJpRNeCYM7pxcgalJPiLQuWHMCErvygM1SQAcsUNOD2SEOCm1I5ZnwxRvrTN8YEHYn/v/S67icmVBxa6KQ/lDHFXzZ0ZMtq9p3Z62iG90KbzDSTI8jdYHfp06JC3i8v46Q+mieSYFI4hz2djddAA17J7GRkqGzu9cRDoNkDBgBlnJqsUzOdV8zQad/9zaYBDt1K/48BNCYACxiDUFgVnZVKpu7GqPtEsY7eLKvyBOwVY/4B5FvbNWA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
- dkim=pass header.d=renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ltLVl4SOOVNNej4KQdmiPZKmn722bgPNUiQD0tFRluQ=;
- b=I0lPbHzBuhFO0GBWaE9/x4P/ZolL3gpxyTKKdavWSatenr943l29ZL0UInhBPz5vaUlzJl6ExeRPhc1MqlB1EhwvMAi7AdQ7JeTj98GanMhFOXpgR+HH7BjNqd0QuuzTcAgWqXXZlUtRHf3EvBjIlIqc0Qeyr+e6abTkJ97MUjQ=
-Received: from OS3PR01MB8667.jpnprd01.prod.outlook.com (2603:1096:604:19b::10)
- by TY7PR01MB13705.jpnprd01.prod.outlook.com (2603:1096:405:1ee::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 15:34:50 +0000
-Received: from OS3PR01MB8667.jpnprd01.prod.outlook.com
- ([fe80::a7ca:1a29:beab:1921]) by OS3PR01MB8667.jpnprd01.prod.outlook.com
- ([fe80::a7ca:1a29:beab:1921%7]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 15:34:42 +0000
-From: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-To: Biju Das <biju.das.jz@bp.renesas.com>, William Breathitt Gray
-	<wbg@kernel.org>
-CC: "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
-Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime PM
- handling
-Thread-Topic: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime PM
- handling
-Thread-Index: AQHdjJ8uMvSYjBYzfkyLYWYFJTbPMbdeMWUAgAAAegA=
-Date: Tue, 15 Dec 2026 15:34:42 +0000
-Message-ID:
- <OS3PR01MB8667098DB7B679AECC993A55855F2@OS3PR01MB8667.jpnprd01.prod.outlook.com>
-References: <20261215141655.768327-1-cosmin-gabriel.tanislav.xa@renesas.com>
- <20261215141655.768327-9-cosmin-gabriel.tanislav.xa@renesas.com>
- <TYYPR01MB660348BDDB8484C28B92B93A865F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-In-Reply-To:
- <TYYPR01MB660348BDDB8484C28B92B93A865F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS3PR01MB8667:EE_|TY7PR01MB13705:EE_
-x-ms-office365-filtering-correlation-id: 612dbf8f-7c18-4d70-30d6-08df5ac0f0bb
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|56012099006|11063799006|4143699003|38070700021|22082099003|18002099003|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261026121527099003|261009223027099003|261026140227099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- ipKIc7L148TNstjKvkuV94k9I9CF1J27hUuaZbq/+9kA87EwgrP7lxHQgodqbIXb2Qx/Ddk0QdkDvrwrc7gSENPW52b1v93qdy943GdTIw4PZIsvKGQOtOVbjU/b5M9GyfYOYjaOBZPDxGx6M9Ka+XJCYHubLfGtmtn+p9oCIyOPqP+IDaJMGZVmLG/a0+nccC63tIuthE0LPl+6HdGqifszeLtYaRQ2YKQGQNHocTzo2U8tIdpqznH/3rVM/nbPIB0NGEN4v72dNUQ4uASGVVorTRi5fGt/+hV1fegQejGqo8TR44hi/gT6VNBWUaxOVc12uAh4jCIDjmNnVsJlSbYgGMztVXs5v7H2PPHnHg0wIXCQ7/PqE83RuszjAqjPD3yNHNaEPjYHJB7cEMzdiJ1dvJtBm3F4pdwp8ID+ig/uduGga8DcfWXWiV7MPeeZ8iqDt/yAym1i+DE+PtuHfufBaxfcemoMNRJxETxgJY45SYFlclp/2pBfCp4Ra1j7v1Uf3My3F4SSXiuEBnKJ0xSxRYAZh2ddU0jD/avBLJwswkkcxVj5EoqLAvGkbmaXGXj6dnRFJET+n053pcc49hOd4wkH66WsVgp8HXPK9oI2bIsXzgURez+rMxGykEKN/U8GiVxOkZRriH3e5hX2sDBwd4VY49GUZZk7tQR9FhkV3RxWkC0C9vE9/9Vn/ppq0JcyuFLzZWdNcqrnloFHER63jLbNX78ck9O6GSNGLAg=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS3PR01MB8667.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(56012099006)(11063799006)(4143699003)(38070700021)(22082099003)(18002099003)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026121527099003)(261009223027099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?aLlZv9v+Zl7CU6Sqi3BQwqJSrPSfndcrV0MIfDIoFYm3OSmzoY0H3xVbXTpM?=
- =?us-ascii?Q?3i8/xbk1rI1vn+VH6FEPPad3eNWe55P28VErGFAFD+idGqxun/FpIizPjkmj?=
- =?us-ascii?Q?MKu3uWO7C10fSCLv9qqEsTbIOf0/5c4NNgPt7k3o8opbj2b1umqo1DWhdAq1?=
- =?us-ascii?Q?XuEiLhgJSeEGA7iZ9LZBl47sHPytdDHRXKXPk0kq2D567cd/tl+QCiqa0cnD?=
- =?us-ascii?Q?tjSf4CxVyLrklcv9xYw+x5oqTndDq6yr5J75DxDU1o2GEYD/oB5LNasPnX3e?=
- =?us-ascii?Q?kHKswbGJJlOGCJSHKrsdiKirfm9DUflDSFaWNCV4RS3nm1LRYSgT4Safgj7P?=
- =?us-ascii?Q?roZ8d85FZ4TLTn+wMzTVRPBuRqAuZZFn/r3EVFFr4El8RAAI9kgX56qZ8OCv?=
- =?us-ascii?Q?XaVfAAy0NUON0ZkhDND0krpNJsUQYFdoDZsqEmIzs4BCKD5zJrZY1NgnvF2K?=
- =?us-ascii?Q?VbS2VqAPGxE4HERnh2ZCjFmeFUjdP2/oz2uOsTK1lT8xPbI9PDg+7qln5jDf?=
- =?us-ascii?Q?iZR0PFpKWbp9BD0yh1qikjQtrF8Adw5IolGuqQcq5QYJgK/jJShbsoh51uHE?=
- =?us-ascii?Q?eyaNTbD1yn2LY0EafkvQ51r8mkcQJNi9MmemEIM2dEdB7JSGOHt0O4BO4lWa?=
- =?us-ascii?Q?DRPEgKecFI6cDqvwRax8k0Cv6/EYPXnkg+SPJh7UcNmRw/n8nlIpPR3j9RnV?=
- =?us-ascii?Q?FxknU+4TMLpwxoDmV6lImvR+kv7z2+zSyE7IejX5+dmXvtp6Ltm7rx2lt7uV?=
- =?us-ascii?Q?X1wYbAckGKkBOynkTeX+uRyyw52hFGlXplPNBr5bIxcbQ1UXgCIMcY2V1J+1?=
- =?us-ascii?Q?2aRtP4cdj8Q8Ck2yod2S0KDmf6LcPxpwMQfUWe2unaU6cVEsdAeAnGsUKIfJ?=
- =?us-ascii?Q?QrRCgo6nW3i6SvucyiYgGZFaqvMda3awJkGjj6tKvNB25nfNQDQgfptmVYsU?=
- =?us-ascii?Q?tPOcOUx5bPoAr8xtuRsEkZp9US8aioYt2V/v1GPxxAWHSnms3ZgFPQe7Ot7N?=
- =?us-ascii?Q?BKfyZyY1kGjE3QCuFYnGxEhErkl8v+THyrCEYcOWXysJr62z5t8WMmwbY/uu?=
- =?us-ascii?Q?DJnqMMqt9nfP0EOIXFQd2ElIrrJ79tahDkEyLl7PecA53to4iRcPJ7bnfGr0?=
- =?us-ascii?Q?My6yInup2XnOsitoKGxw/sBTuJ7QJxm3tOiow1JzY2ThSzeeBCf//UIHYFDv?=
- =?us-ascii?Q?36R6kxluTkyQLLcOqyaws/6kjLmXR9dji15988mKCDIhjaTr6WmtpxaCDQEg?=
- =?us-ascii?Q?kVTimmSJtF1QpX/uyg717K58ZJbaYoHUs8SZcxMe8L7ZzE7odyf4t4lzpv1q?=
- =?us-ascii?Q?onEuC9P/I1VvPsuDrF86cI45TvEfLD0M0gSMIVsECC95x9fpEbFGplwJ55Rj?=
- =?us-ascii?Q?NY35MppdJmCuxSed9hyGIVbWh8vmVdZq4CHpxD9ZAnPQN5d85ADW9v9dyODH?=
- =?us-ascii?Q?zKLwxWOTsFL7cJ6CD+WgFJmyNX9+G4iPKgDo7g7tRtB4PjbcXflAvjtPLhmk?=
- =?us-ascii?Q?iWiNkPP44bpWIwkNzdyQUCqdVRkWyb6hLFmFP+3SXotQqQYs9DyaxwU3Cckz?=
- =?us-ascii?Q?c0caxPq7qDcnGoUi7HhAATgXOX9FNuc4S0df0SVlQBuQRdMsE4p1gvrNQLDH?=
- =?us-ascii?Q?evGFwqpHDvPtHNqzyEcRp8QgNCanUAKZe3yh58QGhPpsQsmGoZsAwjl44Sqh?=
- =?us-ascii?Q?4Q5G6iUeQstxDN8mUT22W58ZMqfZjnXGIVbtVaerQImngN60BKbKdEa1REiM?=
- =?us-ascii?Q?hehL7t7TI5jkMCW3bpdT1UxJzl16cKgMBNGuNu/Zd/b/Nu3q8nFD?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xUVb8JXa
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c525b413cceso167367666b.1
+        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:44:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797349465; x=1797954265; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
+        b=xUVb8JXa88yEFRGs5KIlPPV7bqEcW2JsmKvNhyd9eLEXDOtdiyoIy3stpoT5Lgm3s8
+         HqUMgAnPYdrJ4UOfL3+A/s6AXj5ovtxFG3WPE/ryyuosjLQ2PboItuBe/umkKaB/6uRM
+         CAHPb+WVXgUmGausmBZZa3SqLfPo7MiL1npg4dYu2m/hVlvT7Xmo9IVnoeEWd6K2NJJN
+         A0dDFdkuUp2NA4kRrXBd5liYWAmb9oyn0vFpvWJiMS10CHb3YgQq6YrU8HuNyB7lQCwR
+         ujTbj/mttSwHf6kp92pC//O714PNQ+fnkQ/V3uFB/07skvXyJIHTdvWKwPCv7M3FxIfo
+         hhxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797349465; x=1797954265;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
+        b=UcrFANO87OtMrIVUzhHeAz21s8k7Ropt22wEmTVHB2zxGS8juKUYDQXNFgTOKBLkqJ
+         Kr8oG635F77RVycvyxNpGBrpQz6dOjZ2ld7uFcYfTs+lUYzvtSjE9wsQCYd0wd4ycL/H
+         l0WXtIDtmq6bq2kPOkatj4/tM0aIZSvvUyRYu16yUwNvnBw8r109ehfP9+L7IgbpEyx6
+         LCoeuxHHojoqCTsuUA7joFNjXPz9PXoamozNsq1Bjc2CMhgvBUXT797QysBMs5DcbcZ8
+         Prc6YkxsDNUqlqlGgU5Fv5bxm11IAD4noN0eVe/SuXUOwiWzBRKH94ZAWrTvFOcDkGj8
+         oxwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGznFg1uRkPOOsPU/5/ZC0WdICWruRB7FQ306ectnbhwbzWTdkTCYYEixIh4TFxHg1ZX+WgAw4j5LQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFb9BcM/npaVhG4lW1003JgpwbIVFe3nGb5PCHLVYo4TkBHEQ0q
+	wdeWTCjY4dI/hFfEIxnmkL0zneDvHrn0TzER0Xgu1MBiAZyMaDvlqqIv2yTQb2ecsqI=
+X-Gm-Gg: AZFdTZd2pbMhBVKRjqRivVcJGliHeiI6JS4OwNifoOiQNtOE295h/q7vFfbTjmMhZFl
+	sBICUxETjkJHduISEoobI8Pvr82Q4s8IAn9lyDoASkn5dsR5FW3YrfEm796HF44jBCMx6d3U9AH
+	yW9xp917K0HPodO6CbmApAqRi63gVDqGhAvtibm0cKFjR5CrXuP0Tw3jKXNFTPQox8F0BoKUcWM
+	0TqfU/i/Z3awINJTGTYsInoAAOHY2PG5hdnht12vWH5hnHYmF+JPXmum9a53yZRPdJfuxiiSASr
+	8f8QsT61kCRHMKJm0PGPK7A7kmDuBPtzGfZ2/2uP47nsKhcUAC9Ojd3/rFWfwap2GoCd/PlzjO2
+	m+SEvMsbvY4UT7TeMBrfRUhM4JVqtfZ0KYhp2A4Lnpmvt5WInthgKSwMuoJ3XdBIzikhuQcMWHT
+	mTqpxwt3QyuIZ+iZVDXl/m47sKcQUdzJei3Hyomg25XhrA9yNK6ulTYiH+FT+28LzgjwXDNrGdg
+	5rNwUTDuphRaEDMl09RCK3g7AMspxL4OEYfiqpUKl+yfrLD60l4HtFb7SdPcIfV3Lmz9aLYtqlu
+	pA0PsVcqq12tbO9/bD9omjIVakSSgQj/MykoGp5AvuWNwOrG2Pime7U6WrFnlJmW4Mdkvsi66qQ
+	cXx57Vn1aJF8MiTfb+ilNwWwsYzFj20UEwvkt9vI=
+X-Received: by 2002:a17:906:c103:b0:c55:93b8:9deb with SMTP id a640c23a62f3a-c564b34fd93mr260638666b.20.1797349465045;
+        Tue, 15 Dec 2026 07:44:25 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:44:24 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH 00/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+Date: Tue, 15 Dec 2026 15:44:10 +0000
+Message-Id: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -150,165 +92,131 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB8667.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 612dbf8f-7c18-4d70-30d6-08df5ac0f0bb
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 15:34:42.8828
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 0rd0ut4pifi+nVmdp+JM979ziA7MncNoMZcDEshZd4Es69Sb3Vpky+4Hf6BXtfcp/mZCw+Kq0ePiAo8j7IuSFnVLAMTTYQBY5y0FB5FdOPX2h52CET2aeGDI4Rm2uxSo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB13705
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAEpgIWsC/x2MQQqAMAzAviI9W+gqDvQr4kG0zh7cxgYiiH+3e
+ EwgeaBKUakwNg8UubRqigaubWA9lhgEdTMGJvaOqcPKZw7uxrTlE7kzz56GhXqwJBfZ9f530/y
+ +HziiHLReAAAA
+X-Change-ID: 20261203-s2mpg1x-odpm-232022609a05
+To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
 
-> From: Biju Das <biju.das.jz@bp.renesas.com>
-> Sent: Tuesday, December 15, 2026 5:03 PM
->=20
-> Hi Cosmin,
->=20
+The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
+and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
+measures the power or current of up to eight of its buck converter and
+LDO outputs, and of three external rails sensed across shunt resistors,
+using a multiplexed 12-bit ADC, and accumulates the power samples.
 
-Hi Biju, thank you for the review.
+This series adds DT bindings, an IIO driver, and Pixel DT support for
+the power meters, providing:
+  * single-shot power and current readings for all regulator outputs
+    and the external rails described in DT, the voltage of the external
+    rails, and the battery voltage;
+  * a triggered buffer with up to eight inputs and the accumulated
+    energy of each buffered rail;
+  * hwmon support through iio-hwmon nodes in the Pixel DT.
 
-> > -----Original Message-----
-> > From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-> > Sent: 15 December 2026 14:17
-> > Subject: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime P=
-M handling
-> >
-> > The clock is already managed by the CPG power domain attached to the pa=
-rent device for all
-> > supported SoCs.
-> >
-> > When runtime PM is enabled on the parent device, __device_attach() temp=
-orarily resumes the parent
-> > for the duration of the child's probe and drops the runtime PM referenc=
-e afterwards. Runtime PM
-> > usage by the child device also keeps the parent device active.
-> >
-> > As a result, explicit runtime PM handling in the counter driver is not =
-necessary. Remove it.
-> >
-> > Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-> > Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
-> > ---
-> >
-> > V6:
-> >  * no changes
-> >
-> > V5:
-> >  * adapt to the new unbind patch
-> >
-> > V4:
-> >  * collect Reviewed-by from Biju Das
-> >
-> > V3:
-> >  * no changes
-> >
-> > V2:
-> >  * remove struct rz_mtu3_cnt::clk documentation
-> >  * remove clk.h include
-> >
-> >  drivers/counter/rz-mtu3-cnt.c | 46 +++--------------------------------
-> >  1 file changed, 4 insertions(+), 42 deletions(-)
-> >
-> > diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cn=
-t.c index
-> > 5df777a38a72..2a5e3bf6ceb9 100644
-> > --- a/drivers/counter/rz-mtu3-cnt.c
-> > +++ b/drivers/counter/rz-mtu3-cnt.c
-> > @@ -6,7 +6,6 @@
-> >   */
-> >
-> >  #include <linux/bitfield.h>
-> > -#include <linux/clk.h>
-> >  #include <linux/counter.h>
-> >  #include <linux/mfd/rz-mtu3.h>
-> >  #include <linux/module.h>
-> > @@ -76,7 +75,6 @@
-> >  /**
-> >   * struct rz_mtu3_cnt - MTU3 counter private data
-> >   *
-> > - * @clk: MTU3 module clock
-> >   * @lock: Lock to prevent concurrent access for ceiling and count
-> >   * @ch: HW channels for the counters
-> >   * @count_is_enabled: Enabled state of Counter value channel @@ -84,7 =
-+82,6 @@
-> >   * @mtu_32bit_max: Cache for 32-bit counters
-> >   */
-> >  struct rz_mtu3_cnt {
-> > -	struct clk *clk;
-> >  	struct mutex lock;
-> >  	struct rz_mtu3_channel *ch;
-> >  	bool count_is_enabled[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
-> > @@ -859,34 +856,11 @@ static struct counter_comp rz_mtu3_device_ext[] =
-=3D {
-> >  				 rz_mtu3_ext_input_phase_clock_select_enum),
-> >  };
-> >
-> > -static int rz_mtu3_cnt_pm_runtime_suspend(struct device *dev) -{
-> > -	struct clk *const clk =3D dev_get_drvdata(dev);
-> > -
-> > -	clk_disable_unprepare(clk);
-> > -
-> > -	return 0;
-> > -}
-> > -
-> > -static int rz_mtu3_cnt_pm_runtime_resume(struct device *dev) -{
-> > -	struct clk *const clk =3D dev_get_drvdata(dev);
-> > -
-> > -	clk_prepare_enable(clk);
->=20
-> This never check return value, so any register access during
-> Failure will lead to external abort.
->=20
-> So
->=20
-> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
->=20
+Some behaviour is not covered by the datasheets and was measured on
+oriole and raven; the driver patch has the details:
+  * The PMIC sample clocks are several percent off nominal (between
+    -5.9 % and +7.7 % on the six PMICs of two oriole and one raven), so
+    the energy uses the sample counter and the time between accumulator
+    snapshots instead of the nominal sample period.
+  * External rails read differently when only one external channel is
+    enabled, so all three are enabled whenever one is measured.
+  * The datasheets only give the maximum measurable shunt voltage as at
+    least 30 mV. The driver uses a 32.5 mV full scale, as the downstream
+    driver does; measurements against the battery fuel gauge favour at
+    least that.
 
-This is a commit which we really do not want to reach stable because it
-depends on the runtime PM behavior being enabled in the MFD driver and
-will silently break the driver if applied without the MFD driver
-changes, see 3570928befa8 ("mfd: rz-mtu3: Enable runtime PM") in
-next-20261214.
+lm-sensors shows the power, current and voltage of a rail with the
+rail's label and their units. A sensors.conf can name them differently
+where wanted, e.g.:
 
-I left Fixes: out intentionally to avoid it being picked up by stable.
+  chip "iio_hwmon_s2mpg10-*"
+      label in1    "vsys_pwr_modem voltage"
+      label curr7  "vsys_pwr_modem current"
+      label power7 "vsys_pwr_modem power"
 
-> After this patch, still the driver is still using
-> pm_runtime_get_sync() up to next fixes tag in patch#19.
-> If this API fails, any register access will lead to kernel crash.
->=20
-> Not sure, Maybe move patch#19 to here so that all the fixes patches toget=
-her??
->=20
+Merging and dependencies:
+  * Patch 1 is a fix for an existing MFD commit and is marked for
+    stable. The driver needs it: without it, measurement data can be
+    latched only once.
+  * Patches 2-4 are the DT bindings. The MFD bindings in patches 3 and 4
+    reference the meter binding from patch 2.
+  * Patch 5 adds compatibles to the MFD meter cells. Until the DT has
+    the power-monitor nodes, the MFD core warns once per PMIC that it
+    failed to locate the node; nothing else changes at runtime.
+  * Patches 6 and 7 add the IIO ABI documentation and the driver. The
+    driver includes the binding header from patch 2 and binds through
+    the compatibles from patch 5.
+  * Patches 8-11 describe the meters and hwmon nodes in the Pixel DT and
+    need the binding header from patch 2 to build.
+  One way to merge this: patches 1-7 through the MFD tree with acks from
+  the IIO and DT maintainers (or patches 1-5 through MFD as an immutable
+  branch for IIO), and patches 8-11 through the Samsung SoC tree once
+  the bindings are in linux-next.
 
-If we move pm_runtime_resume_and_get() conversion earlier, we will have
-to adjust it to cover all the runtime PM calls. Then the following
-patches will remove all these additional converted runtime PM calls when
-implementing caching.
+A fix for a NULL pointer dereference in iio_read_channel_label(), found
+while testing unbinding with iio-hwmon, is sent separately [1].
 
-It is less diff churn to only convert it after we've implemented caching
-which removes most of the runtime PM calls.
+Tested on oriole and raven: single-shot and buffered capture, energy
+against the sampled power at 62.5 to 1000 Hz, accumulator overflow
+handling over 20 minutes, device suspend and resume (pm_test=devices)
+with an active buffer, driver unbind and rebind with iio-hwmon
+consumers, KASAN, kmemleak, lockdep.
 
-It is too much code to change for a theoretical failure point.
+Link: https://lore.kernel.org/r/20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org [1]
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+André Draszik (11):
+      mfd: sec: Mark s2mpg1x METER_CTRL2 as volatile
+      dt-bindings: iio: adc: add samsung,s2mpg10-meter
+      dt-bindings: mfd: samsung,s2mpg10-pmic: Add meter
+      dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
+      mfd: sec: Add compatibles to s2mpg1x meter cells
+      iio: ABI: add power, current and energy attributes
+      iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+      arm64: dts: exynos: gs101-pixel-common: add power meters
+      arm64: dts: exynos: gs101-pixel-common: add s2mpg10 power hwmon
+      arm64: dts: exynos: gs101-oriole: add power meter and hwmon
+      arm64: dts: exynos: gs101-raven: add power meter and hwmon
 
-Runtime PM calls for our SoCs end up in the CPG power domain.
+ Documentation/ABI/testing/sysfs-bus-iio            |   15 +
+ .../bindings/iio/adc/samsung,s2mpg10-meter.yaml    |  123 ++
+ .../bindings/mfd/samsung,s2mpg10-pmic.yaml         |   29 +
+ .../bindings/mfd/samsung,s2mpg11-pmic.yaml         |   29 +
+ MAINTAINERS                                        |    3 +
+ arch/arm64/boot/dts/exynos/google/gs101-oriole.dts |   51 +
+ .../boot/dts/exynos/google/gs101-pixel-common.dtsi |  342 ++++
+ arch/arm64/boot/dts/exynos/google/gs101-raven.dts  |   38 +
+ drivers/iio/adc/Kconfig                            |   13 +
+ drivers/iio/adc/Makefile                           |    1 +
+ drivers/iio/adc/s2mpg10-meter.c                    | 1705 ++++++++++++++++++++
+ drivers/mfd/sec-acpm.c                             |   18 +-
+ drivers/mfd/sec-common.c                           |    4 +-
+ .../dt-bindings/iio/adc/samsung,s2mpg10-meter.h    |   74 +
+ 14 files changed, 2439 insertions(+), 6 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261203-s2mpg1x-odpm-232022609a05
 
-For RZ/T2H, the PM domain implementation cannot fail.
-
-For RZ/G2L-based SoCs, it can only fail if
-rzg2l_mod_clock_endisable_helper()'s CLK_MON read doesn't see the clock
-enabled.
-
-If that happens, then there's something wrong with our clock
-implementation and it would affect other drivers too.
-
-Either way, until commit 80dc3ff40fb7 ("PM: clk: Report clock enable
-failures from pm_clk_resume()") in linux-next, runtime PM clock errors
-weren't even reported to the caller.
-
-So this does not need any backporting realistically.
-
-Let me know if this addresses your concerns.
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
 
