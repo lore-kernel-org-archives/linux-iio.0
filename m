@@ -1,100 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797343002;
-	b=v/mcakdst/W3J7bqh8oz8eybMkN0bPnPaDBX13B+/9s6veWSJrgbCflmqtHRf5pmYX18
-	 gQOKsp3vejcK6ZhuasSCeh/qedOQvGWsYP1Wy82JYLYeZ3SL4fALbAFerj8tf4KFNGeT4
-	 1dZY7/IM8BCT5k6yOdL/Fkx4GOoBIOltmO7Z7oibZ2iSpVV3cAj+Os4Qzh6LRDSFO0fHd
-	 DgyTTKSiNmv4tof9sYWP7Ndo/IXExp43wyjhgKLpESxL8DZSEVMAC9EZGI1faNXLmHKQB
-	 LKRyAptRDZkXZvL223QJvPDLIXoaZSfytcn6CvA1/kc5q7L0BbKT//ttzQRTy8Stpzg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343002;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797344031;
+	b=CI4K/GWwSVh2LsEA1iwz6HbpGUzOVzvBViG9hW5GpdHgPAAVvr8ZA2zNW+MbCgFph7lJ
+	 HvaDeWa1Q6vhoKnYxe0Nzian95Lv7Rrq6j/HRMkaDRIbmNz9NxB1n2oHkunRslvinwGy2
+	 a8Lt/F6kXhWXMlIebIhNV3OMgYrrK3/slL43a07GZ/JAiI51/lacAubDbl8pfW3gB5rkm
+	 pTkO1irsxk9NW5eFoOLBbRpOMXWRDCxXOJNFIttawQ2o/igYX3CU2bU9WMlj8o0ek4MxT
+	 vgscRBZ01NgS8GcdBfaCAD6t879sOHdyOzAQh8mX9tf1o2+HHxGBYln+4sSKZEIcvPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uSKJENHnMAC2wpDpssC+QEwVWJWAIy0tpygCT+IccYs=;
-	b=lssAetKCtrKChpkUPXj7qrt9pyaM+ngUGI2Uh2dEja1NFl6V3YSay1CujXUfTZNJReq4
-	 mirxFag2RI28rA/ctY13Cf7X+fgwA3pcVDuGqH3Tx24LeRbnxZmQXmNegXQJ40XId6C0Y
-	 Wgr89SbRnv2ulRZf5+ntkdmPYDuZLd8jPThsfPtFJ3kkMKN/3QfoVuxnhN+350ooxfB1I
-	 xUjR7laaFnEyeLqcLJBOCGUte22rt5rkmeJqf4lOcMTaznqdrn6m/k2Mw2s99dBQEUepA
-	 h7Cs7jkH8Af086g+foqS4zC61KTx44l7Ut1YcSJf452+avsI8VIX1RF9nHhozCdmPsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GX0FJS1B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=c9jc5WYIHxEwHdgYVY9pd451U0uGmC3NByPljna16qY=;
+	b=SaDdsre2zgCr1zHLg153s0QWfU5eAmIB19c0qPfubEyYYYBddljH9vfFr/5hqJg5bym4
+	 1wnzzN8pRyRZIdQnL8cKMt4hFDcXK4MsvfOVyykS1N0WsOZJaTzgYBZVltsBJVaUyTsuh
+	 Rf/6Tk06zZ3rAZfx6/Vw/5patJJHjMAzspcR1/RbIU0ZuosaRs54xanhn3wVZ8lDCaK4w
+	 fHznXbScG+ZNLv8xknp370pZeOjxd1AOlkGtN1fT2vkKbmMyVW0NNJ+A3QB8YjHaig92G
+	 wz9nSASmyRFMd1o2qJNTYt4lI+CBLq0gotqKUbkPCLgn5Ogr3vu4YI0NFjCjqs4dIdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UKYTHJcp;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C467606A31F
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 13:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C467606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4139E606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 14:13:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4139E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GX0FJS1B
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso8236487b3.2
-        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 05:56:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797343001; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nb36nMBWjQHDtcMINg8tthYc4eT75HbI3gMZ6AeZNfM5X2CTLp4blM2PxC3PpHt+P6
-         sNOvh6Jcnh5DeuTLI2b91m5ZI3KudBRHR/qqFHEw9wYMNetCSzYVuYUdnN7f0ahE0CMb
-         AMuJiXWpMJjCTGYDwrNftkYWzpo40VINbELOqUAatgOtDr1x2is5AvNAIqreAmd1uOkM
-         eimJ+cYkh2BzeM5LloLk0f77FKEuRGWWv4cFBNGlG+0PLRX/2Ro3cmXKvUR5sjz4NKYZ
-         h/6vRlnoA0z6PJZbjS807Vqe9ZCIY7Q0rZuVcp2cqiQASbYjYSe/5NurmCKueXMu49Fj
-         20fw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uSKJENHnMAC2wpDpssC+QEwVWJWAIy0tpygCT+IccYs=;
-        fh=rC+2nINIKfFWenbp0p/uhV4MjKXYVUYu6API+y+14gs=;
-        b=hCsyMwk5Lt4pM4w9KfJoScbuOzwCzG0fJOqYGq0GfBhu26mXdjIPxe5dAaq1bVovvY
-         +R7B0KDZtFpGmqFC0GB/GooZikA7W4612/nM4S203HVuipLE84b+CqfmAPDZPxhFYGLz
-         ektDqiRk+3BIfT9gkyIJu/evAKEQclJeeZESua7R3tXShU+nF1/w5L9/PbdV7bb7jMcg
-         JmjmYd5e0e/FV8KFj72xqhEgd3SbxnZnGJyiuoVq0on05bbScnLBAHQW/gCa1ItZX/Fb
-         1d1JOWq0wVd160epOxvSDgN4nIuEdEmNPqgYnSujzNbsdYUbwWWZ7A7GHaEbjoOVQCcz
-         46+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UKYTHJcp
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8654b652497so440886a34.0
+        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 06:13:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343001; x=1797947801; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uSKJENHnMAC2wpDpssC+QEwVWJWAIy0tpygCT+IccYs=;
-        b=GX0FJS1Bztq2untUVEjZqKk2haCqQcUUq/2/HNzIzHe8KXxgGJXfn2TBRPhSLVGotP
-         sMYLctb8QLRnkQKAf0vFaRJ/TFG476khw+l1EdsSBYvDumzdcEkoTMXHPfiWY+t4TBBK
-         Yn+YzPLwAFqgPBhC24iManMamdep+H2mFy7gCJBpzxtrLsi17YyzAAOs8fHBTAgRJaDB
-         mA/i9SM8HCPG/7v64Ju7XySE1IkSnrTSkgcK6ossctN7F3VpYIlOziMWadihl+4NHLwd
-         b/HHAIoxG7/aMWRLGDDo0WFJoyHq0iS98xRzkWMDPTFLLS5XpKLdiZ4gXjtzAov8kvEz
-         RyJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343001; x=1797947801;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=baylibre.com; s=google; t=1797344029; x=1797948829; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uSKJENHnMAC2wpDpssC+QEwVWJWAIy0tpygCT+IccYs=;
-        b=jLByLsf3FUrCAYP82u/oV+QkCO6kvvwG9K571aQq36edV2Djey7keFP0PHlbIUG/XM
-         27XpkQIBZJwsRRB8dOYRaTJpZGpM8SVjAsdeRxVMsOc/sXEU4Iep5FlkmV69IzxjAsrb
-         9g8Mv2h2P8e5crH3R5iruaogCd4iPiqLjsvIwOnF+FTP93j5tJ+YywHVvDLLp2qZgYVy
-         u+Xpep6995PnYVleGKuLoZVUS2WI2KiI5ey4dimJrqfmwu/F6h6UJrdlOShpx+84c5jH
-         0943vp+EdmwkAl9HY1HqqGt91cMKZIxtKS3oPJKizcNfL6RW9X/yEkVXuxvdYW3BotwE
-         +2Xg==
-X-Forwarded-Encrypted: i=1; AL+hErFyhNlc7xQ89g7/M9AQ7c+DhOMouMRX+p2/IH8iFzXGVeOq2g8vo6SS3PEQ8Gd2UH7Jgnxa/EZEVBI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpf/UbD35fKzNP5hewTpSqHYnfjuDk/FvfmISJICkn1mH+/JvE
-	tS8xfl+GRdXyWE4G/r1chapEXoY9VUL3U31JL6YzoMvCNLBRw8bi4G3zOyuGaarjV6bl6qmoePT
-	/ybPnDFICXYseOiAm0dDTayNlXjGn2y8=
-X-Gm-Gg: AZFdTZdAB1FzuPvFeNQa9KwGDPS310IU0uwDZX8IRUHgPAwM+O8CSOO2xRoByLvcXSj
-	5NMt/+fWtlGn//AntNoyOPvo1fuQ7ZjyEiuOfOTyCXyKpd8MbCLqwoqK93z8PzAUIp2u64hTi7m
-	DDNzrfCWyX4SPYA0MvUiT077HJQQJfdkYMhBgwz//rPPbDz7ft1DIHoLS0gWoJFzD/FM7WRz79M
-	fwxo6IFWjdgHSbHAa+D9q531c7qkgpb+V7hIVmeI5cY+FasEWkgo2QGX8bsB6vy0BgM9aRmyqW7
-	ZYaWBvHq/8u7wvqyuxGGlfCAzIrCFL0tFXmO9EPYe+YPoeVtLzsCH1TSnNl3o+YUa74hUtMv91m
-	UgdX4owDQ4vz/HRiSCyTRvPYUUSMixvdyO6/7C33PSQ+XlaWU97FQviC0YQ==
-X-Received: by 2002:a05:690c:447:b0:8b4:e51a:c4f7 with SMTP id
- 00721157ae682-8b7a5552495mr9251847b3.60.1797343001062; Tue, 15 Dec 2026
- 05:56:41 -0800 (PST)
+        bh=c9jc5WYIHxEwHdgYVY9pd451U0uGmC3NByPljna16qY=;
+        b=UKYTHJcp8NskssswxY9/R3jd1vNpMhTgkIqrb2g8PyN5Kx83VEldvRdGAUEFzWTS+u
+         y+f/gsV9B+NxljR5ItqSUt6nQFY07yJUy0VmJTTMLhu0/jI25jvs2cdO8GGcyggJat0u
+         CZpnoUBvJwTg6QMS68C0+r3l9KcPIrYmLwar91dTDOw2Uj/4P5z6BURrNuqQQHobT1xE
+         FQ8FkYqRGzCsWmmXkJmVrdoOgfDNjEXT9Nr6Yf+U6xz0VQm2e2W4IAJEgth/ZHFYzCAJ
+         aIQEqvZGfGqd2V1FjiZpoGiF2WvCGnQp9WQezPDaMot/yNsURG30cUgTeX1j7rqXQTPS
+         eS8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344029; x=1797948829;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c9jc5WYIHxEwHdgYVY9pd451U0uGmC3NByPljna16qY=;
+        b=QXDJ5Rq5n5ibleqhRwagHzEIRvqbyyiYdMWvFMmc7kFNvvZ2XFxv6yi/BiUhBy1P1k
+         QOy5K+A5xrcxaaZTRGtD88zsxhW7NPJ8ExEiwtd9F8jSdopZzsQ2wEku0CMWhhhTGidQ
+         n9mbnBQ2n13au9h/CQGXvmBGoh5TjKZPX8DBE5I9PUiaP0zvn4qMcsymOr7D1MBXvueg
+         vwDmyAxc+ZFDDO/UjHjJB46JSI4Dg8MC/S9syqJoPvtl7Xbui6iwvZW74CeeyMi+WJFr
+         8kqsk8WKYFXDmg8TSHF2SdED1y7bNGBe4HE3vM7Ng56rPfKyhxkAcr2WKUdwCRrSBMUG
+         Brag==
+X-Gm-Message-State: APuU4Z/12jizu+knR4TmZLF8djKZxdqLqbILkoXj7eTAwHKSfIbpaHXn
+	WQnzzthaxaNfNZ2g1QtMJwreErsVOG5uWsL7O3xjCcZ6jAi3qvA4PQe2ATSAmVrU0yo=
+X-Gm-Gg: AZFdTZfRH4up97HjCdUCSlJFDtPz0fagpmf27wCniKttlmkn+WSzxHs5k1H+IvKSz6Q
+	+77mQUJIluWX66Uj6ViTYxza5t1z9lyX7d7DbyIUL5lgEHTWCKchYWQjAZ1UH5uuD4tuSIvcP2C
+	b9mMytzT8zhEgWVv0rreBGAOnDqo+sen0NTrAQZyy73bssuNHQv0mfMa2wnzSlf6C5DHuuXgi0s
+	3MviYZSlKNgmkc+KcWGsksKTOkA5UbYUikk08TLl/X4RNSB+mP0DQ9n5YLgvl16rEBaj44iLras
+	Zf3ZB07hOCpWmgJSWbWXbsdhoRGkTt9AB4YZkZeVk7Mv3uRzqV1QSS//ma9fErJSOP199AKAbmJ
+	zXyyFGUBuvD15+DM337CtyTVzTb5LN8E5RO/2IjzEfxPT5SyCPKuV9dphQhWeiCC9kpGWsfGG3q
+	nbT3iB3rh5+r6WIn7TN2F67o3MMeyOtyepLsn7xuq+eSM33dPHlOkrEBub9Tm5eJSrbmoTMR4pp
+	nbq5JsTYCzD44IerRU8sGUJNIFwCo67rQSQWbOv/YmEbjiTjPhJsr6lucgGP8beyBvVyMP9Tmr7
+	1s0AbPw6GNtn6n8XtSQ0fu+emAc8ea4stOdMZc3ARKEYBvUaSNTIjR4KGPW8l9g+c0/t/zMHXqx
+	pp/jvoTqwa5SI5dsI3BtbnjifRZd+wVGgWnVtRqLfa5Ay5w==
+X-Received: by 2002:a05:6820:a65b:10b0:6da:29e4:35a6 with SMTP id 006d021491bc7-71dfa1ed05amr1286766eaf.52.1797344028907;
+        Tue, 15 Dec 2026 06:13:48 -0800 (PST)
+Received: from ?IPV6:2600:8803:e7e4:500:aace:f8aa:bd9a:c085? ([2600:8803:e7e4:500:aace:f8aa:bd9a:c085])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa29b71esm1703805eaf.8.2026.12.15.06.13.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 06:13:48 -0800 (PST)
+Message-ID: <cfc9f528-9080-488c-8750-c95bb181cd71@baylibre.com>
+Date: Tue, 15 Dec 2026 08:13:47 -0600
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,60 +91,162 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
- <20261215130347.3369-1-work.ashmitkumar@gmail.com> <ayFCjVtUqUwAv2_a@ashevche-desk.local>
-In-Reply-To: <ayFCjVtUqUwAv2_a@ashevche-desk.local>
-From: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Date: Tue, 15 Dec 2026 19:26:29 +0530
-X-Gm-Features: Aa3M54qLSCbEY8Dd1nKgWgHgvEWw7S97RMVb4CwapoK2rxlcmHxA6b47vnyAx8s
-Message-ID: <CAPDQrT_EOyO1YrhV__qQs8Ht0dQBJO+UASe=GRFQeuxNrWX7cA@mail.gmail.com>
-Subject: Re: [PATCH v3 0/2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe
- SPI transfers
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Michael Hennerich <Michael.Hennerich@analog.com>, Andy Shevchenko <andy@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Dan Carpenter <error27@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, linux@analog.com, linux-iio@vger.kernel.org, 
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] iio: adc: ti-ads1018: add a lock for chan_data
+To: Kurt Borja <kuurtb@gmail.com>, Jonathan Cameron <jic23@kernel.org>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org, Chris Hall <c-hall@ti.com>,
+ Patrick Edwards <pedwards@ti.com>
+References: <20261214-ti-ads1018-attrs-while-buffering-v2-0-6be7052d51d9@baylibre.com>
+ <20261214-ti-ads1018-attrs-while-buffering-v2-1-6be7052d51d9@baylibre.com>
+ <DNKVYBODNDST.12BL3VOTLM161@gmail.com>
+Content-Language: en-US
+From: David Lechner <dlechner@baylibre.com>
+In-Reply-To: <DNKVYBODNDST.12BL3VOTLM161@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Andy,
+On 12/14/26 6:38 PM, Kurt Borja wrote:
+> On Mon Dec 14, 2026 at 2:18 PM -03, David Lechner (TI) wrote:
+>> Add a mutex to protect chan_data instead of relying on the lock taken
+>> by iio_device_claim_direct().
+>>
+>> This is in preparation for reading scale and sampling_frequency without
+>> claiming direct mode.
+>>
+>> Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
+>> ---
+>>  drivers/iio/adc/ti-ads1018.c | 23 ++++++++++++++++++++++-
+>>  1 file changed, 22 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/iio/adc/ti-ads1018.c b/drivers/iio/adc/ti-ads1018.c
+>> index 8f2d03eee77b6..9b6ece25270bd 100644
+>> --- a/drivers/iio/adc/ti-ads1018.c
+>> +++ b/drivers/iio/adc/ti-ads1018.c
+>> @@ -13,6 +13,7 @@
+>>  #include <linux/interrupt.h>
+>>  #include <linux/math.h>
+>>  #include <linux/module.h>
+>> +#include <linux/mutex.h>
+>>  #include <linux/spi/spi.h>
+>>  #include <linux/types.h>
+>>  #include <linux/units.h>
+>> @@ -89,6 +90,8 @@ struct ads1018 {
+>>  	struct gpio_desc *drdy_gpiod;
+>>  	int drdy_irq;
+>>  
+>> +	/* Protects chan_data */
+>> +	struct mutex lock;
+>>  	struct ads1018_chan_data chan_data[ADS1018_CHANNELS_MAX];
+>>  	const struct ads1018_chip_info *chip_info;
+>>  
+>> @@ -249,7 +252,6 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
+>>  {
+>>  	u8 max_drate_mode = ads1018->chip_info->num_data_rate_mode_to_hz - 1;
+>>  	u32 drate = ads1018->chip_info->data_rate_mode_to_hz[max_drate_mode];
+>> -	u8 pga_mode = ads1018->chan_data[chan->scan_index].pga_mode;
+> 
+> This will conflict with the sampling frequency patch [1]. Wouldn't it be
+> better to have a single series for all of these improvements?
 
-I checked adt7316-i2c.c, adt7316-spi.c, and all chip->bus callers in
-adt7316.c:
+Oops. The mutex was added in v2 so I wasn't thinking about the other patches
+anymore. We can let this sit until the others have landed and then I can
+rebase.
 
-- adt7316.c only uses single-byte bus.read and bus.write (multi_read
-  and multi_write are never called).
-- I2C uses standard 8-bit reg / 8-bit val SMBus transfers, so
-  regmap_init_i2c() fits cleanly.
-- SPI doesn't fit standard regmap_init_spi() directly because writes
-  prefix 0x90 ([0x90, reg, val]) and reads do a separate [0x90, reg]
-  write before [0x91] + read (plus the 3x probe writes to switch from
-  I2C to SPI mode). So SPI would need a custom regmap_bus with
-  reg_read/reg_write callbacks and a DMA-safe buffer, though regmap's
-  own lock would still replace the mutex and struct adt7316_bus.
+> 
+>>  	struct spi_transfer xfer[2] = {
+>>  		{
+>>  			.tx_buf = ads1018->tx_buf,
+>> @@ -265,9 +267,14 @@ static int ads1018_single_shot(struct ads1018 *ads1018,
+>>  			.len = sizeof(ads1018->rx_buf[0]),
+>>  		},
+>>  	};
+>> +	u8 pga_mode;
+>>  	u16 cfg;
+>>  	int ret;
+>>  
+>> +	mutex_lock(&ads1018->lock);
+>> +	pga_mode = ads1018->chan_data[chan->scan_index].pga_mode;
+>> +	mutex_unlock(&ads1018->lock);
+> 
+> The change introduced in [1] will also need mutex protection.
+> 
+>> +
+>>  	cfg = ADS1018_CFG_VALID | ADS1018_CFG_OS_TRIG;
+>>  	cfg |= FIELD_PREP(ADS1018_CFG_MUX_MASK, chan->scan_index);
+>>  	cfg |= FIELD_PREP(ADS1018_CFG_PGA_MASK, pga_mode);
+>> @@ -313,7 +320,9 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
+>>  	case IIO_CHAN_INFO_SCALE:
+>>  		switch (chan->type) {
+>>  		case IIO_VOLTAGE:
+>> +			mutex_lock(&ads1018->lock);
+>>  			pga_mode = ads1018->chan_data[addr].pga_mode;
+>> +			mutex_unlock(&ads1018->lock);
+>>  			*val = chip_info->pga_mode_to_gain[pga_mode][0];
+>>  			*val2 = chip_info->pga_mode_to_gain[pga_mode][1];
+>>  			return IIO_VAL_INT_PLUS_NANO;
+>> @@ -328,7 +337,9 @@ ads1018_read_raw_direct_mode(struct iio_dev *indio_dev,
+>>  		}
+>>  
+>>  	case IIO_CHAN_INFO_SAMP_FREQ:
+>> +		mutex_lock(&ads1018->lock);
+>>  		drate_mode = ads1018->chan_data[addr].data_rate_mode;
+>> +		mutex_unlock(&ads1018->lock);
+>>  		*val = chip_info->data_rate_mode_to_hz[drate_mode];
+>>  		return IIO_VAL_INT;
+>>  
+>> @@ -394,7 +405,9 @@ ads1018_write_raw_direct_mode(struct iio_dev *indio_dev,
+>>  		if (i == ADS1018_NUM_PGA_MODES)
+>>  			return -EINVAL;
+>>  
+>> +		mutex_lock(&ads1018->lock);
+>>  		ads1018->chan_data[chan->scan_index].pga_mode = i;
+>> +		mutex_unlock(&ads1018->lock);
+>>  		return 0;
+>>  
+>>  	case IIO_CHAN_INFO_SAMP_FREQ:
+>> @@ -405,7 +418,9 @@ ads1018_write_raw_direct_mode(struct iio_dev *indio_dev,
+>>  		if (i == info->num_data_rate_mode_to_hz)
+>>  			return -EINVAL;
+>>  
+>> +		mutex_lock(&ads1018->lock);
+>>  		ads1018->chan_data[chan->scan_index].data_rate_mode = i;
+>> +		mutex_unlock(&ads1018->lock);
+>>  		return 0;
+>>  
+>>  	default:
+>> @@ -491,8 +506,10 @@ static int ads1018_buffer_preenable(struct iio_dev *indio_dev)
+>>  
+>>  	addr = find_first_bit(indio_dev->active_scan_mask,
+>>  			      iio_get_masklength(indio_dev));
+>> +	mutex_lock(&ads1018->lock);
+>>  	pga = ads1018->chan_data[addr].pga_mode;
+>>  	drate = ads1018->chan_data[addr].data_rate_mode;
+>> +	mutex_unlock(&ads1018->lock);
+>>  
+>>  	cfg = ADS1018_CFG_VALID;
+>>  	cfg |= FIELD_PREP(ADS1018_CFG_MUX_MASK, addr);
+>> @@ -642,6 +659,10 @@ static int ads1018_spi_probe(struct spi_device *spi)
+>>  	ads1018->spi = spi;
+>>  	ads1018->chip_info = info;
+>>  
+>> +	ret = devm_mutex_init(dev, &ads1018->lock);
+>> +	if (ret)
+>> +		return ret;
+> 
+> I think chan_data initialization below should also be protected.
 
-Would you prefer I fix the stack-DMA bug first in v4 and then send
-regmap conversion as a follow-up, or replace this series with a regmap
-conversion?
+We usually don't do locking in the probe function since there is no
+possibility of concurrent use yet. The sysfs attributes are not created
+until after the initialization is done.
 
-regards,
-Ashmit
+> 
+>> +
+>>  	indio_dev->modes = INDIO_DIRECT_MODE;
+>>  	indio_dev->name = info->name;
+>>  	indio_dev->info = &ads1018_iio_info;
+> 
+> [1] https://lore.kernel.org/linux-iio/20261209-ti-ads1018-single-shot-samp-freq-v1-1-807334b481d8@baylibre.com/
+> 
 
-On Tue, Dec 15, 2026 at 7:07=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
->
-> On Tue, Dec 15, 2026 at 01:03:44PM +0000, Ashmit Kumar wrote:
-> > This 2-patch v3 series fixes DMA-unsafe stack-allocated SPI buffers in
-> > adt7316-spi.c and removes the remaining spi_write_then_read() call in
-> > favor of a per-device DMA-safe buffer.
->
-> Can the driver be converted to use regmap APIs (SPI and I2C)?
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
