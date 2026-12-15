@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321119;
-	b=A9N0HGcl3A1wXlOk6Wp2PS8W4sdqKR00q/5s/A3xrFEls1XQ5q+tk97744UUG2rvJ4ON
-	 9rtPIi/z3w+iG73AqSPZuWkb+nFxIjMF+9T9L8Mc1OR2QFOU+vF3rkJQH6N2mSVIsl22B
-	 5APBM0HSJhOuaAfwwL/jUAtSPCwSE1tcP1IWPdn+8NiYnpVLjWQWUxRzK6thHwP1IrdtV
-	 FesaqbVWQr7v4LaDt71hEMkFQ5oUK1Qxcwx1DQEA6Mz336DgcT1r+PWucc31k7mJZPywE
-	 AfiFBpw3S9pM0Rnx96AlPFmooLRJUWDDUjCnGQOz/uqeYJ0PxajGrk0q9DErg8TuL5w==
+	t=1797324525;
+	b=XbIbeNT33YsTd5b4HfCFccgGFEZ3L4Yrpf8uLmyZnfBm8tr7Kev4hbfj3dwKHotJustm
+	 1bLSGpKxaAWs8aKu8CZB4nNhb0Q+SdtDbB/r4Zv3ZvzInePDmKoIbqPNMjfAmq/pLzYNn
+	 HDxJ618f/pXL02bbFO5cxYjYqK2YWD+iJLS7VMVLCHwDIg6a/EXXFlZf0BBar5NPK598V
+	 75b1zM5kswBt+sn9cVDmni96V0hKyYFDwFIxbRXJLM86HvGru1D7b0MZTDGKki4sxeOCy
+	 3EXlcqiFXPYSclBY3AQGqmuAyxpjBif5g/r90ix+NKvlB16jLeDcpGZboE1o8sTpmLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321119;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=S/GMwiBMhp/Dc5XbaXYnjcCJiC+Z2QqTga0x/4PzHnU=;
-	b=uR84dJRaXUo16rhiObryJlnIu97vlt864xG0KGzVsq/juKLcjLXk4MiH8/8L/Fwkq4XP
-	 LasX7EraKyPRHN21cqKC1vFi6co5TOqMl1YwKDUM1Pap/ViMdDlXO7MWv2r7JWEOD7xht
-	 na0elKlaSeyFO9hzENjTFFHX9ypzuah9/ReDUGibIam+JN8da8scyj2AtDVcJGVQS70ij
-	 J+mO/cBeHKiULD4HEh1nnVLpXU03sBiT/CmIQXO8rQltDhnH50fwuXf2bObXNgoRW2ePo
-	 wwId6/8HURgdym/e+IiSZcmD0mtnYaTR7AYhvls+qfJHzc+d9kMMgnFjMMTqXNi4LrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324525;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qE0B3cT3NqQs56TjQ95lY9Fz8JU16LtkMLy8AsScymo=;
+	b=QWys4F8L9H8QprL5cCIQ7VD6hd+vxNNnOJxgJTEkcqOYT+FSBSqPT+Cz82MgPYDCAWXi
+	 sEAnJ6i5E7bkPHZ7Dskax8HOaknKVjz2eely5nix7pYdyCvGQnpKjFwgxsTGIuoCetAUO
+	 ++WMDRnY6Mu2jTSvpOmkcGVQ1XFdFV+0uS+AOsOHfXwZxI3vdPOrfrJ2tsazW/xN33CMv
+	 5yfbYzGuuU4GUC/7REwoD7it5Bx3ko36aHJbKinc6j6yipFOyKZv0988PTD8JobO5ml/H
+	 UQm3hr5AcyolutCJ5rmgiJaaHRG6MD1ZRq/yoT0IS5auByLMgGUh+UhtZys+5VWmkDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QW3LQW/1";
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5Ekyh1x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F47606A31F
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F47606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3769606A332;
+	Tue, 15 Dec 2026 08:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QW3LQW/1
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so331930f8f.1
-        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 23:51:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797321118; x=1797925918; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S/GMwiBMhp/Dc5XbaXYnjcCJiC+Z2QqTga0x/4PzHnU=;
-        b=QW3LQW/1l88l/782pwMdehx6Vka9SZSY2bgjtOCZ4KDi6aexd4mwZ2dlqeQaQKMQyf
-         jfJuFo8BVNWenK7KPixKthQjZxlpbvreMkzarDRifJOeja9B9WOq1zx1TkF62HjbMjgu
-         48L7pKUqEKMVcuH+Fnmy/D4xkFwsz2w7vQv7/p6dCT8hsMSPdu9e3j5gwmHquI31TIaX
-         mo3hnPEgRNwtH0LHSycbniIlsxC4zprHbK53WdEps67rSkmNqerrZsJoCUqtBgF3yEpp
-         LEbKtM2KaT9MjbgNUueau0di1Pk6U7X3iQDz3y6b1Hn77Lb53cqOkieOt4vrvxBZwUll
-         e8Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797321118; x=1797925918;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=S/GMwiBMhp/Dc5XbaXYnjcCJiC+Z2QqTga0x/4PzHnU=;
-        b=IgQqTI+LAwVjDs4PXMeUYeIqapgc13F1QWfySFiE3OiFQpdij3oVrPvaP8qZD4UP1A
-         tS1j/1cXtDL2Y4oHt2hIUrAg8Hp0TWhjAPCjNg/SRK0zjo1kAwq8ucyaFYNH+dNBIPkM
-         v6DwxA8dEIoaLKUeGgRv0teh8az2cV8rfMhvOoOMBPHA6V2QUBY8NvIQ8viZzBZfi9xo
-         A4ZcTqY/rZAeAFtgbxQy5F3XB/uKE1lmw4ac6qajR9IO7tI+QlxM1bDhr+7/2aeR9ANr
-         +cJqWpTv9n6sRdLp9QyGVAJxXaW2V2+AmYKad/mb6HdGPgG/1/256TAeRuRhEsCTG/9A
-         kJww==
-X-Forwarded-Encrypted: i=1; AL+hErFBjOJSb+SjYU0arrRLheMoW+QKZ6CInKRUPPdp5y7tpG6C4+T2ilACVL1BoodG+ukC1DJJJsfVJmY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJFDvmqzTSyfBt/neC9tx2m2EBRK3WnpkCPnEvHjRt/MOGAE4K
-	g8j1NoxaHB2yCvVYfxIC1r4txC6bROUeRM50ZTO4jQPjxr0qB2rcHWsS
-X-Gm-Gg: AZFdTZfngqBJKmdcC8weN0sQtEDNOVq4Ec3eWGk7vVGCMczeb8ozyJZ59anbvPycYcy
-	ZfTarKR8BM7nSqRrcJbCJWl64Bz68NkYJn5tJ1MQNjvuG5InQibG6ezxkGWKsxby2dQapV9LmgA
-	5H6hOmdACNiHBun6KtT9SeGKQxGnwR8Vr3Pj8OqUGtnYWSh0ESrS5EAXOoIZjtbNqoRrUPPIZ7u
-	UYE/rufXW5gySWs1jraV00Rb/dh4O542QLZ9rREV7KgJX3zVCuLXUxMLsii1Is5+mbRxv8y0Flk
-	AzI6BMTj30gyd1AQVoMomH4jE1qy9QG0iH3hH7oDnLTqdlWRkzZC2fqjVZBtDq3q8B5sTgxQxS4
-	9xJx4aqJ4KZnEe96AAMUzms9BXFIMHIeaKbnsECDH84eGHVRJqkp1/dNSXYEjlt7Yz7+8sXGyIE
-	Rk0kQhW7zP/m7p0awoquXqko3ij5U/PabJIwo6uTmDozhe21LKtwsd9pNfFXi82YxBv6LUMM+Qn
-	8rrkLbIHJDVaJpFalP2+WcAe+FpPXyMWJJqDZnaIskQiaXjdy8tUYCh9sTMFtXg8q3jPHBfaumr
-	K0AV8eA/Dees5Fv4XqefA6MvUwJ4wSyVAsaAzvhokGBhLH8R1r//LJr1vuWhtgU5OnoUEr2tG9Z
-	M3VGe39/LpqLVA8hTTU3jYqIXjW7n4gd2CtL/6MYtN5/IL0jbfwMDTxnKJHTGaJ5UVbb+o5XOGJ
-	1o957QfIUq1PBsEvAmRhMKgRwzVeRYAkU+uJQ=
-X-Received: by 2002:a05:6000:2002:b0:4d1:90cd:c422 with SMTP id ffacd0b85a97d-4e557100a8bmr14768384f8f.3.1797321117652;
-        Mon, 14 Dec 2026 23:51:57 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b17sm1896334f8f.10.2026.12.14.23.51.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:51:56 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:51:51 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: thedirtypanda001@gmail.com
-Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: iio: adt7316: rename CamelCase show and store
- functions
-Message-ID: <ayDxlz-ZGSVHN0lu@stanley.mountain>
-References: <20261215-kernel-fix-camel-case-show-iio-adt7316-v1-1-3bb2b4096f7c@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5Ekyh1x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9831F01564;
+	Tue, 15 Dec 2026 08:48:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797324525;
+	bh=qE0B3cT3NqQs56TjQ95lY9Fz8JU16LtkMLy8AsScymo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F5Ekyh1xCjhD/ogmNLXT32bix3Bgs3VQbCBuvIs7X0Jg+IAlRjyly0X5WhwnvO4h1
+	 JiJibT05K5ZAuo4zFMT1Z9KloUrRRD7M6VMI27FpzDaChNCHScmjRA2WRALLaPbrHQ
+	 n/LuQ7fVGEnkztGLwIDyIdXarrTZHq8RQax9WRpnj7lAvMcM+QMiNCKWcpiXTtyQA/
+	 EePuzRYSlw1F464vfeFAWTx3/xcGO1Glxg6mUQ4r8Kz0BxoDEHKfsdnHGa+NAWP1yq
+	 5RrIlWX43v33N426QQL/4qYkmYs6/noc6mg4GKqe1nUZlPnVAgQkmk6N/yXquRhEWa
+	 YiIGZDm9ul/xA==
+Message-ID: <a63b21f8-e42a-4240-8632-7fad3ad97d4b@kernel.org>
+Date: Tue, 15 Dec 2026 09:48:39 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -105,23 +51,50 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215-kernel-fix-camel-case-show-iio-adt7316-v1-1-3bb2b4096f7c@gmail.com>
+Subject: Re: [PATCH] iio: pressure: rohm-bm1390: Fix temperature reads
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+ Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <95d8349bc0f3bfc5c07eaeeb20b16e4b759e9e02.1797318760.git.mazziesaccount@gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <95d8349bc0f3bfc5c07eaeeb20b16e4b759e9e02.1797318760.git.mazziesaccount@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 08:42:02AM +0100, Jessica Höck via B4 Relay wrote:
-> From: Jessica Höck <thedirtypanda001@gmail.com>
+On 15-Dec-26 8:15, Matti Vaittinen wrote:
+> From: Matti Vaittinen <mazziesaccount@gmail.com>
 > 
-> Rename the internal sysfs show and store callback functions from
-> CamelCase to snake_case to comply with the Linux kernel coding style and
-> fix checkpatch.pl CamelCase checks. Keep the sysfs attribute names
-> unchanged to preserve the existing userspace ABI.
+> The BM1390 data-sheet says that the temperature value is a signed two's
+> complement in the two consecutive 8-bit registers. This is also what the
+> scan-info in driver shows.
+> 
+> The single-shot raw-read treats the register value as __be16, which is
+> unsigned. This is then byte-swapped to host endianess (if needed), and
+> stored to an int. Storing the unsigned __be16 to a signed int does not
+> do sign extension because __be16 is unsigned, resulting negative
+> temperature values to be returned as large positive values.
+> 
+> This problem is present only for raw_reads of negative temperatures.
+> Buffered reads store data to 16-bit buffer, and correctly mark it
+> signed for the user-space to handle. Also, all positive temperatures
+> from single-shot reads are correctly returned.
+> 
+> Fix the raw-reads of negative temperatures by casting the 16-bit
+> unsigned data to signed before it gets assigned to int.
+> 
+> Fixes: 81ca5979b6ed ("iio: pressure: Support ROHM BU1390")
+> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+> 
+> ---
 
-This has been discussed before on the list.  CamelCase when you
-capitalize the first letter of a WordLikeThis, but here we are
-capitalizing it because of other grammar rules.  It's not related
-to CamelCase.
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-regards,
-dan carpenter
+-- 
+Kind regards,
+Joshua Crofts
+
