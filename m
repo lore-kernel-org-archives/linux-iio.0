@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318684;
-	b=fh89/SxO/TgRLDC+oFjWH9m7ZuN3OPlH05dvNkF65FUKR2SUpNkIoPHzT4QhE42D8t9c
-	 0A4vKPefNG32ztzVwfK7A7K+ghlRLnDW8WZ9R3gwIRboqNNGayeJzK6BW114sptqqTjcA
-	 dV+qEjkU5VsHF3zMMSZXLKyZ+MFUnVNv+bdbZjlCH4+7kNCX6LIjun11yuexa5iXzuF9y
-	 Mjl5PwiNu96pghXyrZJDGBOBWI07G52AFf5rCCzRjLZe+TqcXYdJi6JHg/x47RxCgpBB+
-	 uwFyRcYY3tbig5hfYtrrKGKTjLrg5Y/O6/MJ35Z6r9ADQfyKAGA8oVKQ6DKYY/YBT5Q==
+	t=1797318937;
+	b=Xf9cgRK4jOimq8NA2O9u4feskwm1P7pYJEV/HqaIHx/MXQaDdbY0DgT6hLbRdxil0dze
+	 HP3k43A3n/i/BCNFseOC+KqY9ncUCUFRRLIaw+doxRANqIB9jQTA9GJuiswOQjmjSzRry
+	 jLGk7LFLjwApHP9GzNA824XW6MefsBLxslbSfAGWA3LrQ3+PjGKEljpBSHtQS+2LkCjxl
+	 rlitjAa3cuzoG3U3yWvMmwubT+oQYsDuinqRxhUVZ5aR6V0ICs4Y6E07fOTObzeklb7cR
+	 FgSNqqMxS0yKTIDokUgJcDpT6BQq1Za7lJAXibmfO9D6BEXg9YCiEsZsDv/64JzMf6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318937;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:MIME-Version:Content-Type:Content-Disposition;
-	bh=YPYKpNzezIuewOko4dJGOqPw2FZFx6XTQwzoZTx7Er4=;
-	b=Fcn+nF13aaTAMd42sva7Za36+/fnGXHWJXcV5UJBe6dh2Zdwa+IqAjKA1oKircbPKLUc
-	 NsnrdklHfgKEYU5qd5GIVzv0xN2PNgLbsmeVutZofrHTE09k1eHs0nC0FntLPGw+6oCLk
-	 S38z0QbkdQr00aWYhBF4A+t0vw+ovsvgacHiRnEiJJ5AedGxcc25Nwflo+v9AP9WJfjXX
-	 VgXa0KLYAdgJI8EZMn7WRO7y7TENFFCizcltWM+n9Xf01GVFBjGrrXWZNbQvkbKEuWRwQ
-	 luxzAWZQRyyQGG76mzupSd83beIwtTgz+JX/qxnitEBmVmJuNIj+uhTVQ/vJIjN9TGQ==
+	bh=Rwu3tVVuwKb9ISEGCAOjdC9cYPLVxXyLI1IN3xeTiVA=;
+	b=ZTdqMw15Lh7LC3/mkB/ii1ZVoa4JUsr3p2MXDv9HAguNSSJnToHjVRNBX+BZKzHeAVUA
+	 xh0GBsB9JYkNrFhTMaH9fVs8cqc1/bqYNaHRgRJbgY7wGyhg50pEJW4QB+OoDfbYIpfsP
+	 fEemhqmfS04FjEiFb5bayK1z463OFKP9IWQWkDtaF8RX83CMdqcuhTDaTiJjAJZId6vu1
+	 POqY9xIgJveWwmjS22m2qo1QhE9ztrKZoPqyLScVaq3kL6p3Rgh+XGMy6S/BdUogj1Y1s
+	 UTf9+sLSV1Che6wu01GFuctGL+E0bv+pqi8sy2RTgwi8QGbOo+tnaAOzqMcj6A011rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BSXGbQU6;
-	arc=none smtp.remote-ip=91.218.175.246
-Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k0VJ3Ckr;
+	arc=none smtp.remote-ip=91.218.175.51
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCB606A321
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13FCB606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44276606A31D
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:15:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44276606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BSXGbQU6
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k0VJ3Ckr
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZtfBSjOvVi2ki0fUDvRsw9jkrhVimly0/cqek/FwhSg=;
+DKIM-Signature: a=rsa-sha256; bh=6ASOxCHpr2WgGVmVuGXOLjNLiPd0BNmI3uct6ztp1io=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797318681; v=1; x=1797923481;
- b=BSXGbQU6j2vSLY6x6qa6K4psdq0Rq6rfqDXh0qd9B5sCm7cACWmBzVWs10VjUBznPzporZvL
- dOivqZF+LPpSEQKlDJ8Q3vX0rxd6kdPs9YagTfqobJ9be5IH83Ahay5oWrIUmVq16y0dOZJ6ACD
- tUjQOX3dP1QjPaFVeW3b7Syo=
+ t=1797318935; v=1; x=1797923735;
+ b=k0VJ3CkrXeIF7NLyUGux+x72HSGn4azL1gZiYV3izCcXVdCQMJAih95Upru0itr54ioJvNTt
+ W0KdNI22mT2zLi3L2UImBU8ic6XewCdfJgeMJzQzHYkl1SP/dvAGEGEIN5Cr+1j60NUKS2uA6Og
+ 443H648gNqkPLV61sTH1DsHo=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 09f5559106c4e289;
-	Tue, 15 Dec 2026 07:11:20 +0000
-X-Mizu-Trace-ID: 09f5559106c4e289
+Received: by mta12.migadu.com with ESMTPS id afd84e4beffced5a;
+	Tue, 15 Dec 2026 07:15:31 +0000
+X-Mizu-Trace-ID: afd84e4beffced5a
 X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 09:11:08 +0200
+Date: Tue, 15 Dec 2026 09:15:29 +0200
 From: Matti Vaittinen <matti.vaittinen@linux.dev>
 To: Matti Vaittinen <mazziesaccount@gmail.com>,
 	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
 	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] documentation: iio: Add temperature scale
-Message-ID: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
+Subject: [PATCH] iio: pressure: rohm-bm1390: Fix temperature reads
+Message-ID: <95d8349bc0f3bfc5c07eaeeb20b16e4b759e9e02.1797318760.git.mazziesaccount@gmail.com>
 Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -69,77 +70,79 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tdQKM61/MMTbZ4UL"
+	protocol="application/pgp-signature"; boundary="aRfmMMuC9h95sC5b"
 Content-Disposition: inline
 
---tdQKM61/MMTbZ4UL
+--aRfmMMuC9h95sC5b
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 =46rom: Matti Vaittinen <mazziesaccount@gmail.com>
 
-While drafting some IIO guide, I noticed the scaling file for raw
-temperature values is not listed. This was a bit confusing and for a
-second I was thinking that I may have misunderstood something. It is
-reasonable to assume, that while I am unique, there may be others who
-are somewhat similar, and can thus end up having that second of
-confusion as well.
+The BM1390 data-sheet says that the temperature value is a signed two's
+complement in the two consecutive 8-bit registers. This is also what the
+scan-info in driver shows.
 
-Prevent accumulating more confusing seconds and add the missing
-temperature scale file to the list of documented files.
+The single-shot raw-read treats the register value as __be16, which is
+unsigned. This is then byte-swapped to host endianess (if needed), and
+stored to an int. Storing the unsigned __be16 to a signed int does not
+do sign extension because __be16 is unsigned, resulting negative
+temperature values to be returned as large positive values.
 
-Ps.
-I still have a nagging feeling that maybe there is a reason for omitting
-this file, and maybe I missed something. So second of confusion has
-already become a good minute of feeling unsure!
+This problem is present only for raw_reads of negative temperatures.
+Buffered reads store data to 16-bit buffer, and correctly mark it
+signed for the user-space to handle. Also, all positive temperatures
+=66rom single-shot reads are correctly returned.
 
+Fix the raw-reads of negative temperatures by casting the 16-bit
+unsigned data to signed before it gets assigned to int.
+
+Fixes: 81ca5979b6ed ("iio: pressure: Support ROHM BU1390")
 Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
 
 ---
-I didn't add a Fixes tag as I am not sure if this is really a bug.
-Furthermore, I did no checking to see which kernel version has brought
-the temperature scale file - I just added it to the list where all the
-other scales seem to be. The explanation for this list of files says
-kernel version 2.6.35.
+Problem has not been verified by testing in real hardware. It was
+found while writing some IIO documentation, and only some quick'n dirty
+remove-all-hardware-access-and-hack-the-value type testing was done.
 ---
- Documentation/ABI/testing/sysfs-bus-iio | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/iio/pressure/rohm-bm1390.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/te=
-sting/sysfs-bus-iio
-index 2b6f57041763..35ae56b5741a 100644
---- a/Documentation/ABI/testing/sysfs-bus-iio
-+++ b/Documentation/ABI/testing/sysfs-bus-iio
-@@ -514,6 +514,7 @@ What:		/sys/bus/iio/devices/iio:deviceX/in_rot_from_nor=
-th_magnetic_tilt_comp_sca
- What:		/sys/bus/iio/devices/iio:deviceX/in_rot_from_north_true_tilt_comp_s=
-cale
- What:		/sys/bus/iio/devices/iio:deviceX/in_pressureY_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_pressure_scale
-+What:		/sys/bus/iio/devices/iio:deviceX/in_temp_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_humidityrelative_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_velocity_sqrt(x^2+y^2+z^2)_scale
- What:		/sys/bus/iio/devices/iio:deviceX/in_illuminance_scale
+diff --git a/drivers/iio/pressure/rohm-bm1390.c b/drivers/iio/pressure/rohm=
+-bm1390.c
+index 7a6a16cffb66..2120a8e6aee3 100644
+--- a/drivers/iio/pressure/rohm-bm1390.c
++++ b/drivers/iio/pressure/rohm-bm1390.c
+@@ -217,7 +217,7 @@ static int bm1390_read_temp(struct bm1390_data *data, i=
+nt *temp)
+ 	if (ret)
+ 		return ret;
+=20
+-	*temp =3D be16_to_cpu(temp_raw);
++	*temp =3D (s16)be16_to_cpu(temp_raw);
+=20
+ 	return 0;
+ }
 
 base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 --=20
 2.56.1
 
 
---tdQKM61/MMTbZ4UL
+--aRfmMMuC9h95sC5b
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsg6AgACgkQeFA3/03a
-ocU1LggAyU95RcTFmqsjTCYjY2tL+HGLszbYxw/mzTDTtc6HFlauZ91XPdElOo2e
-WPBjifzuvdaRsCMbO8/qQN2TCh0GqgCzR/CijgUQe2W4HrAWUX3HNC8fduIFp+5v
-FfTOxv9LrpvCMwXOtAir+A18EM2C669YB0FpfbXqbv2BY/p8Z0Z+BONYh8oBi+7n
-JdS8mgxK6qRnm+411F+QAMvsol/ZxJX9Vgse36UPTREfuySDzLC4iptdlN2P/twS
-/W75zAhYhyMJkNekTRMgyMZ4wDXUO1R60cvoIQw/XluxoOHaJeZIxxxzS8S8+XYQ
-3Sw0+qXPWa//jhYnce4+799BRjSBOg==
-=iJST
+iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsg6REACgkQeFA3/03a
+ocVIbwgAyo1peOBWv8gWyd3PCVUS0YgQNdrO6qhnt+/MkNOu+9lzn41/qEtKS9U/
+V69KMebHAgdgpv2ZYA9U7KN7rKof7EyozeKXis5YKVDlTNgmMVIyAAi6tmiTp64r
+4rWvzgiX4lgdDtq4650+9tQT16j++EFyLxgfA03jE1HdIQO3wqE/C1fHAKEIHSZm
+JcQxyl8XwRpm2M1rOnqnnSi3XM3mJ9WTNot9KMN7fMK55Tv3dweDPsU3cMI4/60O
+WlBkm9Qo7TCfsxyVVMASo5qS7vqfcv9+lp0RcUeZ5KzaHv2awiAHHXCozyETkTV7
+0MzN8xESxAobgNUbzEG4NnLFZ39UpQ==
+=WjXU
 -----END PGP SIGNATURE-----
 
---tdQKM61/MMTbZ4UL--
+--aRfmMMuC9h95sC5b--
