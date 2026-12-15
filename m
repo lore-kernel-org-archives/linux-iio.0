@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298622;
-	b=CA3d2S5iq26zqxsQikiZ2kOtYsr9ZOLV4gO1U+JZjxXbjwRQwKHpCsQwmVdyaRQ79qDT
-	 d9x9vBHPdfGOSJgGKFd03s+KvLYfQPLwMnYHMQdY77pfBtjFxxy91rNT75+Qs8bLoPM7t
-	 vzNb7Y9ExkeueMxWjt7N1fgWBNNMOPbsoD118Gyy3+vRTcrHl+JKoz4Ry22eYvYUr6CPa
-	 X5bBk+2V62AQgOVSOnJSYgVJ0DQYg19/PATxHKTa+yqXTsU5PSgJL4spjse4AOCZtTxc/
-	 iS6Jk59rrAu6QKvR9pe4Ua3dIXnGQt8Td1m60+RorFLqVkSWV2nhlGqTLoKJqDu4PcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298622;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797307545;
+	b=KQk4fCS/XgY2gov1+bBNIOJUzbvaB5aPW53kUMW5iGTOi81ZBkWvqEX5R85AVEZ4o8Dk
+	 dyRKT6nN4oNzaGKgMlkiH9eaPzEmj64iorAoopqQZM13sffga4JHCIPS+Y1Sdtl0GVpWa
+	 icZy78VGnliVa2QQeO6m8TDt8jVSfoquaD6tlTWbJBybU9VVFtd3wWjDSbQkEDc2Ll1W1
+	 sHlzrChOPS3LHwOOGEMX16MrWBqB+VnbitQQwM237m4W3y8A6IWPqPs4rZ5qDKQFHNQ/t
+	 XDSz/jhLKwKGShngvoNGWY+0H9thW8AOw0DoYQOOJWbNvhTKbJB4aSF0y7oTN0TpPMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307545;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:Mime-Version:Content-Transfer-Encoding:
-	 X-Mailer:References:In-Reply-To;
-	bh=10t+9IqmWROxvfhbmb3AAWjdVl3hXhU5uQ4BCWjBpN0=;
-	b=5XE7nSXkXbXi7WAAPgQYH7Aa0jh2kfi3Cz8BSXEzRi9rIX98KvyUEbkNrSNhLMzuz/FK
-	 ISQlhkGmSVMpwk6cYN5IcKMcviqLh07jVDpkK3oKGE3zyZcCTgXmv52/U7Vrg6HI1STJF
-	 6yjGT1qJ7/n5aeXsJRfaSyI5k5aJylrCe/OwV4XUtBofsjZJYi5rSxyyE9zssKPzG0k+H
-	 SR4XLrugMPS9uI/n5YmBeOgzMGw8wrBrMSyLpfCbkHjCw36icUaMLaXK0epDAFSvjEI+Y
-	 Q9M/DGmGkpeJKqDOursV82A14KpEC6b5dT5E5/nH8kAF+FdpkzjjZf12aGjHFGqzAWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=M87LQ6+BDGB+j9WqU/iwmb+z7aMt0CDkZuGJIaKGCsM=;
+	b=3jOetL57D0yQz8lBzQSKyf0reUCbW4AVi8J7iAqHzRm7v0HvrBCd/l+FFlYrJnOEHDs/
+	 DemTR/CBQ/9rGXdG4dyn9RtMlEcjK5D1gPHHfSdUnPetZrXXZYXfDxpVKJ2BGvxzWdbrj
+	 4dJryuza3IlPtDvZdCr2tc4Y+ju4tmhNlWFbrYx3pbxz1QWROWhWUpWAQUDFQ9gBrt+tw
+	 sd0S0gIT47ipOXGWbVZiRIkhzTMl6i5n/IqbQhjnuVvRBM07fpEoLx+QMllelSgwJs2WT
+	 7A6vP2aPKD65CWgGhAyDkcyjfQz/MmnRjVE7U65IR+Gsv9CpQmuBvA0XC0b5nBaDauA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7SHYqWc;
-	arc=none smtp.remote-ip=209.85.221.177
-Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5JRWldu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1A0606A31D
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 01:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1A0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA870606A321
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 04:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA870606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7SHYqWc
-Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f02470d653so66137e0c.3
-        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 17:37:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5JRWldu
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so478158f8f.0
+        for <linux-iio@vger.kernel.org>; Mon, 14 Dec 2026 20:05:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797307543; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bW7dWdqBnGDgpbRsRkp99ajNmfUnCKgOTG4gmwVgAqdaSQd1YCXjxP2YiitsBPLFLA
+         P/trdUgADPf3HX24OCfB40HD9p4vbVzapCRaU2CM8L8jjUYTmKRDuLRuEBS5yIqB2PoM
+         /DlBWpx8U8dk8zbo3H0PrwJAY6TYQi/KTwToS7rvTsXRQBjwVWCD9FlmLpFkmDwCB8uA
+         OUuEuDxUqf7krqQwc1p6P2wwwFKnu5pR3wNK/aG/T35mNB5/UgNV8NiA2Cnd0oNOehLC
+         lfRJ0rjVxfARCVEU60qeenbLqIQCw5lzMjlOaJpkwRwQela2fQ7+0igtVZhoyxKA9ISg
+         ByYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=M87LQ6+BDGB+j9WqU/iwmb+z7aMt0CDkZuGJIaKGCsM=;
+        fh=mWHTRfyz3uWoxa10bge9rc7VJbCyu9+VtaPfPWSdvZ0=;
+        b=UmgbIOcXQf+4H1gWw42iZb7YmJRRcwpsdKkZUpTc8isKcX0bUSmzwfwFcLH8R2ahQ7
+         veh+1fbOUnQSxw9l8mqaiIQnoZL3Wim9UDoey/OV8JBMux7OkU7RV63VUUS89uLLRljQ
+         Jy96KGVzB190/wJve2GjGToBHrpzhXBydQNZMj9L20YytAGFJ8IBNJCrsB21ydeHbDEO
+         0QluHvjKDNxfnnbfGz0bBeeNizNiAYQ7oLSF7g2IMRjhEyLDdlG3esnpsGskgwFoZZvX
+         V7jCvpkfMetd+bOi1OI+rsIyUXA8RJeduwN1J5T9b8r6JHgUc/FTU0I6s5mtqa7QrzkF
+         iZiQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797298621; x=1797903421; darn=vger.kernel.org;
-        h=in-reply-to:references:content-transfer-encoding:mime-version:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=10t+9IqmWROxvfhbmb3AAWjdVl3hXhU5uQ4BCWjBpN0=;
-        b=a7SHYqWcwjrLQe7w+ftXxQ2r5Z+PvL6w0ozPJM7/pVaWpkBMQetHpRaNnEvmE0SyXb
-         dywjSiqhkFWNVyEADauWslC8fxr+z99bO+1oa9tBxZBV6T3eHuyawCNJv0ILVp7XD7pX
-         WOvOYX0FgxzWDBvN8mv2TwXYFpknoOzE0gyT4CslSdEG4stpphaCq8+Im8lE9noFcEoe
-         506zF+qQC38RFxcyQyW7acb8U9Uu76Q78J+q55VVS9Q3GzZLSPScatIT/uTuubNen1+v
-         RcZiut5Lh/GkoXZNTofbx+aKKQpTsTixfoONFO9ILbjKyGqXL24OV5GwhrmIPr3c5oIQ
-         cKkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797298621; x=1797903421;
-        h=in-reply-to:references:content-transfer-encoding:mime-version:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797307543; x=1797912343; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=10t+9IqmWROxvfhbmb3AAWjdVl3hXhU5uQ4BCWjBpN0=;
-        b=ts0tMC4dK++ExJ8C0BTVzGcj4JGa3/wlHtku0zUC3HXmvdnw3HvhXsNek/nWwvSm83
-         vx6FtW46kdICrhR8KurKNRRndp8SeNgpmBu0+pLFSxtAgff3VgGbo+iSSDY2p9XQPgKX
-         XpNZJcdEj4I9PFThDKsbgisMJ0Joh+B1dMAei6rW5Q0irmbPosQWxvuyUU4Lf2bJatbV
-         O9uLXF5bdwVj1SO9BfC5rxrrp2D5tm1ld2a+hFTloegFNlu2g6BkzJbB9k3WCO6Rgv9O
-         n3ZNuVv28E12hkHaK9hCfgUH8E6GMADOqrZ4SCrhyJ4Mu58ngHxGKyS+wehSjvOfLZHv
-         eBjw==
-X-Gm-Message-State: AB4q+uHdo4B7X1dcJeqtebS9WC9Cs6IPsSZzdd8eZ4tZTFrIuklmaydC
-	HRUrXFNaOtQE6M62B9khWuNw0B23XVayi8ieZ4qoWDzKObLNbmVY+mgs
-X-Gm-Gg: AZFdTZfDUc7V6Kzf21PYuubDy8L36YlY7ruyTYOhSgBX19OSdV/274TK+ufHXZjTyN7
-	sCoxFt1iqPZsyTLzIJpzhhkzJUs57HI5sBwu8eWSUfGlMH7Ebqba2EOoXeWizbl3p4dCU8r52cY
-	akC+D9ciaAJ0kQEvZZruRzxAP8jEzu1pUnpZq7aD4v53D0R/uPvtE50fT7/6IZDKan8jW5jLUuo
-	fYCwSz91pNejPyUnJHdmxl4wRn4QRigpogjPpkhsShhklkem8Q6bjBaljkTOds10Q6WLMXhqElm
-	/MbWyW9lAu1fuOiyGZo9N/qYrjhhJ855/OzAm3J6huiZaIDekyrhidVeWQoPh0Wt7H8PfCQ985B
-	lOws76Swmahpt39QXXhTy2bWxsjCODjtah0okafN2xx/d7pSKFrxkZFGmSaM2OnALGIWOCkaJDo
-	WsstcMSL7A/ROQ8V2LZ2ndOnCshj9jvd+/Pty6FE22rjD++RcL+hRZNWx/kD2IdYwG17byXVlx4
-	en1fDDssNzy1f7CbwZU7QctGl37JUAMDQghs98JeZf2mvSO/Bel7Ce+8y9pq9jlG/MTOyG2IZ02
-	s5KRD9iJsoNHhI2v3WqLthc=
-X-Received: by 2002:a05:6122:1352:b0:5f0:ef8:8a79 with SMTP id 71dfb90a1353d-5f17fffe343mr3789746e0c.0.1797298620932;
-        Mon, 14 Dec 2026 17:37:00 -0800 (PST)
-Received: from localhost ([2800:bf0:458c:48a:6bb8:e2bf:2c5:d7fa])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a17700c0sm184449e0c.1.2026.12.14.17.36.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 17:37:00 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 22:36:59 -0300
-Message-Id: <DNKX6R6AF20F.1FCKDUIPMBPFD@gmail.com>
-Cc: <linux-iio@vger.kernel.org>, "Chris Hall" <c-hall@ti.com>, "Patrick
- Edwards" <pedwards@ti.com>
-Subject: Re: [PATCH] iio: adc: ti-ads1018: fix data-ready trigger setup
-From: "Kurt Borja" <kuurtb@gmail.com>
-To: "David Lechner (TI)" <dlechner@baylibre.com>, "Kurt Borja"
- <kuurtb@gmail.com>, "Jonathan Cameron" <jic23@kernel.org>,
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, "Andy Shevchenko"
- <andy@kernel.org>
+        bh=M87LQ6+BDGB+j9WqU/iwmb+z7aMt0CDkZuGJIaKGCsM=;
+        b=Z5JRWlduqRFWiawps0eW70LPv7COWmKwDmp/QiBZnthDkSsRP4A6JNBGpQtQ1m1liT
+         AMYJ0UfkUCk/VGul+fYqQlX+m0tndOHhXRHXqADedJh+Z6Pwa7WdSrhkAP0ftFXf4KII
+         KqEj9u3boSBU85+XjVluALibhTbmC156sj6pj67dZdKmNcrzG4qURAVrl7nYvcikPvta
+         9v5G3bJyf5MuG9UrJdZPDo0nQBIy8/LjRY66z92usvbs99Be1NLKsIL4wyIKXRwaM1s8
+         WKNtRo5M90Kxdf3xCWuIxv7D+PRJB62XokPGJrY0sAejPjtlVoV3CCIAwk/gH/eQ75xf
+         S2Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797307543; x=1797912343;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M87LQ6+BDGB+j9WqU/iwmb+z7aMt0CDkZuGJIaKGCsM=;
+        b=RN8DOEX41TsHIosRMHJtsjniRt5KfJgaxmuTIwwcZtwuVcLHb2ukDhqj2GP6Y6L4V9
+         PEkeFM1zxBgz1fVsA41ca5N8AdqwUvEKj0IPcO8GtVGGnYwRoWG+mIZ1c7XkJctc/uwk
+         vKjL3PPlDYwBoRM7RhFtTyfDX7Ij/WHf82T5J5E2ao5SLffCWt8QnkauKbIUDBMQeFYY
+         pNJocsq4qhUb8lOL9XK3UI2MBP542SV52qFZw2T10bd8J+WJh4BUnckJ6STCrXJsePPH
+         kLxKhaUG0WkQCLS24qO5SM+1t79ncabnyTWyetVaocLGuTvdtTzwEAE0PbPN2hUPqH2J
+         TvFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEEoXiAHBxyoXWss8HkUipRA38b/yR8KlEkD/IrsOe4NkC4VWE2X/djNg/YUmgjm6xOsrpS8eOgnao=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFr60OvZe3HOkshjljV//9caMKVKpn5QalmxpOghFJzvp6wjlFo
+	W3dfCdRBhDZa/a1BTiiYjGHitdBZkZnU4sCbNP31B+y5y74Aj2tfdCudge3IQ6lDnqZsiIY6Cxs
+	B1Z5+vf5dnOUSG9ww/+WWzKCrWM7XLAg=
+X-Gm-Gg: AZFdTZeU0bto2PH590+Ci2qzUnpZWbQ0Vwuur7a+H+NzA+/BscKmF4jSdKFBxV5+E72
+	yafw6P6ZBeD+eHwxydJkmve7al9rUBK19IpP1l3uithX11BNosxPerWlrdXNp2zHgbOXvmR0aRA
+	OsUI5p2VOPDmt70mrHYJ4pzLgcQIyN2Hdm34oW8AG4UsYqtoDBXwWyD1sIKgnlsq0oXFVFDw2R5
+	OuKc3QCdzfrwICRrQQ6rn022cRHA4NgGJA9Sg+Ggztq6P2+IqmoosmPxkNk8Xh2rZ8SO8gXSDZb
+	VCt/vmtJye0rdZh6/ManK0W5czvXlhF15Tc5Cc6Pe5OQW/zrazTNwFlxDibn3ebIidK+boXpPVy
+	ibRMBRB+JAS2JUH7MwEKh63qNZGlKDgtRXp5vm7a9uM6Kv7VJf776Pu/hJg==
+X-Received: by 2002:adf:ec08:0:b0:4e0:24a1:6428 with SMTP id
+ ffacd0b85a97d-4e90626bdeamr1319408f8f.26.1797307542938; Mon, 14 Dec 2026
+ 20:05:42 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -97,134 +102,58 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261210-ti-ads1018-drdy-setup-v1-1-02c64639ca73@baylibre.com>
-In-Reply-To: <20261210-ti-ads1018-drdy-setup-v1-1-02c64639ca73@baylibre.com>
+MIME-Version: 1.0
+References: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
+ <20261214-iio-register-value-checks-v1-2-2b1df35ea10b@gmail.com> <ax_Vi26L3Pfklpyb@ashevche-desk.local>
+In-Reply-To: <ax_Vi26L3Pfklpyb@ashevche-desk.local>
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+Date: Tue, 15 Dec 2026 12:05:31 +0800
+X-Gm-Features: Aa3M54oPZNRAcZlOB-RLnGaUViNxKsqY8lpl81tQAwb8x9u-AdviAJ7hkoVqWTA
+Message-ID: <CAHPEe=HAkkLSU_EAf7dxxzm2iHEuYCyKaMKTxsMcjGtf3=bgCA@mail.gmail.com>
+Subject: Re: [PATCH 2/8] iio: temperature: mlx90614: fix the IIR code written
+ on the MLX90615
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Denis Rastyogin <gerben@altlinux.org>, 
+	Nishant Malpani <nish.malpani25@gmail.com>, David Lechner <dlechner@baylibre.com>, 
+	Michael Hennerich <Michael.Hennerich@analog.com>, Crt Mori <cmo@melexis.com>, 
+	Antoniu Miclaus <antoniu.miclaus@analog.com>, Jagath Jog J <jagathjog1996@gmail.com>, 
+	Marcelo Schmitt <marcelo.schmitt@analog.com>, Marek Vasut <marek.vasut@mailbox.org>, 
+	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, linux@analog.com, 
+	linux-iio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu Dec 10, 2026 at 7:59 PM -03, David Lechner (TI) wrote:
-> Fix the data-ready trigger for devicetrees that give only one of
-> interrupts and drdy-gpios.
+Hi Andy,
 
-I think "or" instead of "and" should describe the problem better?
+On Mon, Dec 14, 2026 at 7:40 PM Andy Shevchenko wrote:
+> Have you browsed linux-iio@ mailing list archive for any preliminary work
+> (for all of your patches in the series)? Because this rings a bell that
+> the case was already discussed in the past, but I have a weak memory of
+> it, so please double check.
 
->
-> The interrupt handler reads drdy-gpios to tell a real data-ready signal
-> from edges caused by SPI data on the shared DOUT/DRDY line. With only
-> interrupts, gpiod_get_value() returns 0, so the handler ignored every
-> interrupt and the trigger was registered but never fired. Only set up
-> the trigger when drdy-gpios is present.
->
-> With only drdy-gpios, the IRQ comes from gpiod_to_irq() and nothing set
-> its trigger type. Request it on the edge where drdy-gpios becomes active
-> (falling edge for the usual active-low DOUT/DRDY). And if the GPIO has
-> no IRQ, skip the trigger instead of failing probe, since direct reads
-> still work.
->
-> Fixes: bf0bba486b5b ("iio: adc: Add ti-ads1018 driver")
+Thanks. Before sending I searched lore for earlier patches on each
+driver. For this patch I had also seen Jonathan's 2023 review [1],
+but I did not cite it. I should have. After your note I also searched
+the older review threads for every patch.
 
-I do agree with Jonathan, this commit message is a bit confusing at
-first, but it is indeed a fix. Thanks!
+Jonathan suggested on Marek's v1 that the IIR table hold the register
+code next to each value instead of relying on the index [1]. Marek's
+v2 dropped the 0 entry from the table and added iir_valid_offset. The
+read path subtracts the offset. The write path starts its search at
+the offset but still writes the index. I found no report of this
+since.
 
-> Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
+For 6/8, you asked in 2020 why the invalid entry 7 stays in the
+table [2]. Nuno's v4 removed the entry. But adis16475_get_filter()
+still indexes the table with the 3-bit field, so code 7 reads past
+the end.
 
-Reviewed-by: Kurt Borja <kuurtb@gmail.com>
+1/8 already cites the related bmi323 patch. 5/8 cites the
+inv_icm45600 commit. For 3/8, 4/8, 7/8 and 8/8 I found no earlier
+report or patch.
 
-Just some style nitpicks below:
+[1] https://lore.kernel.org/linux-iio/20230506173330.000d3826@jic23-huawei/
+[2] https://lore.kernel.org/linux-iio/CAHp75VfuWMDR4dUmjsYgeMgNMcVDZKdKVCsZ5p6g0m3TLHi5UA@mail.gmail.com/
 
-> ---
->  drivers/iio/adc/ti-ads1018.c | 36 ++++++++++++++++++++++++++----------
->  1 file changed, 26 insertions(+), 10 deletions(-)
->
-> diff --git a/drivers/iio/adc/ti-ads1018.c b/drivers/iio/adc/ti-ads1018.c
-> index 8f2d03eee77b6..3bc4af9ae83a1 100644
-> --- a/drivers/iio/adc/ti-ads1018.c
-> +++ b/drivers/iio/adc/ti-ads1018.c
-> @@ -577,28 +577,44 @@ static irqreturn_t ads1018_trigger_handler(int irq,=
- void *p)
->  static int ads1018_trigger_setup(struct iio_dev *indio_dev)
->  {
->  	struct ads1018 *ads1018 =3D iio_priv(indio_dev);
-> +	unsigned long irq_flags =3D IRQF_NO_AUTOEN;
->  	struct spi_device *spi =3D ads1018->spi;
->  	struct device *dev =3D &spi->dev;
->  	const char *con_id =3D "drdy";
-> -	int ret;
-> +	int irq, ret;
-> =20
->  	ads1018->drdy_gpiod =3D devm_gpiod_get_optional(dev, con_id, GPIOD_IN);
->  	if (IS_ERR(ads1018->drdy_gpiod))
->  		return dev_err_probe(dev, PTR_ERR(ads1018->drdy_gpiod),
->  				     "Failed to get %s GPIO.\n", con_id);
-> =20
-> +	if (!ads1018->drdy_gpiod) {
-> +		if (spi->irq > 0)
-> +			dev_warn(dev,
-> +				 "Ignoring interrupt without %s-gpios, data-ready trigger disabled\n=
-",
-> +				 con_id);
-> +		return 0;
-> +	}
-> +
->  	/* First try to get IRQ from SPI core, then from GPIO */
-> -	if (spi->irq > 0)
-> -		ads1018->drdy_irq =3D spi->irq;
-> -	else if (ads1018->drdy_gpiod)
-> -		ads1018->drdy_irq =3D gpiod_to_irq(ads1018->drdy_gpiod);
-> -	if (ads1018->drdy_irq < 0)
-> -		return dev_err_probe(dev, ads1018->drdy_irq,
-> -				     "Failed to get IRQ from %s GPIO.\n", con_id);
-> +	if (spi->irq > 0) {
-> +		irq =3D spi->irq;
-> +	} else {
-> +		irq =3D gpiod_to_irq(ads1018->drdy_gpiod);
-> +		irq_flags |=3D gpiod_is_active_low(ads1018->drdy_gpiod) ?
-> +			     IRQF_TRIGGER_FALLING : IRQF_TRIGGER_RISING;
-> +	}
-> =20
->  	/* An IRQ line is only an optional requirement for the IIO trigger */
-> -	if (ads1018->drdy_irq =3D=3D 0)
-> +	if (irq =3D=3D 0 || irq =3D=3D -ENXIO) {
-> +		dev_warn(dev, "No IRQ for %s GPIO, data-ready trigger disabled\n",
-> +			 con_id);
->  		return 0;
-> +	}
-> +	if (irq < 0)
-> +		return dev_err_probe(dev, irq, "Failed to get %s IRQ\n", con_id);
-
-IMO moving this fail conditions under the else branch above makes more
-sense.
-
-> +
-> +	ads1018->drdy_irq =3D irq;
-
-I also don't think an intermediate 'irq' variable is necessary.
-
-> =20
->  	ads1018->indio_trig =3D devm_iio_trigger_alloc(dev, "%s-dev%d-%s",
->  						     indio_dev->name,
-> @@ -619,7 +635,7 @@ static int ads1018_trigger_setup(struct iio_dev *indi=
-o_dev)
->  	 * to keep it disabled until we actually request data.
->  	 */
->  	return devm_request_irq(dev, ads1018->drdy_irq, ads1018_irq_handler,
-> -				IRQF_NO_AUTOEN, ads1018->chip_info->name, ads1018);
-> +				irq_flags, ads1018->chip_info->name, ads1018);
->  }
-> =20
->  static int ads1018_spi_probe(struct spi_device *spi)
->
-> ---
-> base-commit: 3d5fc6629ce1a906615410a86a5410d2722693ec
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git to=
-greg
-> change-id: 20261210-ti-ads1018-drdy-setup-03744d8dcf89
->
-> Best regards,
-> -- =20
-> David Lechner (TI) <dlechner@baylibre.com>
-
---=20
 Thanks,
- ~ Kurt
+Maoyi
