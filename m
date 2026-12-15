@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361982;
-	b=XJoyiifYy8CLWFq045dMJA66HXwHAgYHilhSkTJLwdK7E5/hvCBhDZLfp7GpU1/zWWe5
-	 b5vHLIGeKxXT/NRCsLPvYY44MpsC7YKV1ZTFzrELLRjryVVWxKNSabZazv+pSDt0D42dQ
-	 rAiF0h1ODKUi1pN4N2OY/fi6OLulcegUJMuBwfYGwjfLjIpDZcBZ4uyeEm4sN1O4nF6gp
-	 EcsulwHKZBufNbK5XtHTp/aCLuU4RjrbKdT8MPQtf++zhYJmcy0jA1zXRSDkQATFmeaXK
-	 PvXUcPMu133YkTynEECrHS60DTZbjvvmuxB+XDmowoRdXo+6t0R5DiaWBlANwmxyKUg==
+	t=1797362844;
+	b=vSEamYY6Kgy5NLTKzs6Vc0Dwe3ltm5QsdZdCGaJ5kgxDBLQToEXiA4uWmsqFLavZnIZG
+	 NFy/uCjfK6oW69prENp6Q/AVCRaBSpgIStjzXzToNN5gMbDI9T36vke90eQFP/uTjVqhR
+	 2/bg51AzuiR1j2aViXOl8CjNSIcwq5KLFPKH0GnYidKe3nML+6MbvwRA+d4mPaeffA5Jn
+	 J586teFsQGG15eh8Bcb1f1+3EPIpBcww/7KxGYjLOd1FdmCCMWUr30Vw1YDTT/TBw+GlQ
+	 QxejzHmZ0tZL1syVV3D2F0umJb45YcI2gQU+rQ+mC4+36HKVujpKv2gzJB+VwRLE6OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362844;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zQHhk0jS8g67kZiLjbX656cUwAmIsctWM1A5Qg7lBz8=;
-	b=d8YHIISlMO1uKtTPp7xhkK6j06sXT+tzAEKR95ogxzRBhorlkBxFY5CMklsMTWt33fC8
-	 1+b5makOT/8BSxOuV5fGL1qWqTpd6jdzxQUmO2YJXm1//JcrQopqsyASYM1L9KLIaheNX
-	 P1gsp650I3lRVg9mG1IsCeJBMJbDQs/GhvEf6Zkqqi470FqiaukNKO3mg8p3nZ4A+vWR7
-	 SmUh3Q2Xasm0MCtJJP4dtBjzuRjopDzRcq3BprwQTvv8W1spVNwiqay0TTFbC/qSOddrG
-	 GXg25kcHzZohdOaBlXVLG1dJFioQvc2WX0cSEId6EE5wVYFa9aKZti3q0GFW2PZY7iQ==
+	bh=7dxLy3LzKqlFLEevOIcus1OyjO6jBw97Eb39uulEZHA=;
+	b=c3xLToCFIDsgeXf3VZxuym99PqSNeEDvvKnDZM7P5Gngwni5XJWt1yL/MgI8nkSR+ho5
+	 QmmJQRyXkocHBULUWQXHPTwWkmFiWAJfLXyDRXCwQ7VRSScYrwlxBtYmwfL91elJ2Sl7S
+	 wuJtg2puem5SHqrCo2cza5ZWDlhY8zOty2MAfxEkyta1vEMV/IcomTKxAMhOwt7TowwEH
+	 az3wyjvAAsCLwT0tq/ijFiTz4LsqIRmQ+IXQwGdQlkb0IMAvBpyl/Xyp5C+lcEnKl7zNK
+	 d8bGcERHGstg0QRfgqtDe+u/qJafW4WBdEQbnGkpGi6iWDfWSM+qysxZdMpXuzw/zHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK9inmB8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLS71QKj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD0F606A31D;
-	Tue, 15 Dec 2026 19:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F41606A32C;
+	Tue, 15 Dec 2026 19:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK9inmB8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2671F00936;
-	Tue, 15 Dec 2026 19:12:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLS71QKj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3480C1F00936;
+	Tue, 15 Dec 2026 19:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797361982;
-	bh=zQHhk0jS8g67kZiLjbX656cUwAmIsctWM1A5Qg7lBz8=;
+	s=k20260515; t=1797362844;
+	bh=7dxLy3LzKqlFLEevOIcus1OyjO6jBw97Eb39uulEZHA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PK9inmB8fH8bWY0n4SnTcouFlNgiVb1NaisT4cnSSLSoLDSiVroVa0lW9ybgi9vVW
-	 X5Ys/vkN709zqZgvWuNkGm52Gx/6V9bE90eGGGoGcmsulxOHgOFNj2Fo+HVyEF4SLO
-	 XWRm0cPp9kDW3EzWIFDkhufMc1GG8+d+rTko8L5M+avWt8iUNo8ixubugTiQN8xgpd
-	 zKqXPTIjhFFT5wFrrYv1e3yLufzy/EaCWLWolXsqXFgDY58Mg/6e60Pq2xuq4eQ+v3
-	 Rix+lZyQ/ODoHjgZdSykkcnXtX6zhT5Sroj+S9ZuGgMcQGDSgoyEHMJCZG7pefEsSY
-	 D2fHPK9uIDG7g==
-Date: Tue, 15 Dec 2026 19:12:56 +0000
+	b=YLS71QKjYqEzmpsYxa/SNP+6m2Hir12GesMHk1GkpfTTLx2t/H97CcimkLsp40Wo3
+	 bLWG5d1kNaVzuUXqMscWDiP6n+GDsBbS1bMV0/lHBLPq7DwTPQEGKESaWMO4atKy3/
+	 ZYDftkjY4b0AidtG6YYj1twqlXJuTPYgcNVNnFGXrMVaLQ3ofuGExg2j7OSpIR7CNO
+	 P1UqlKRDwdM1M8hZJO2Lt8k7N+iWjYT0eqxUUKPgIc4hbVG1ozJQexf+EE94WtrotQ
+	 B5LrD8l+XLmY+rGg3sJdOHGXAHHWDaaxcnW2jk/lgCKwxnRyyE796zXuEiY7dz4TS7
+	 G4uEp8HXt6H9g==
+Date: Tue, 15 Dec 2026 19:27:20 +0000
 From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 04/11] dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
-Message-ID: <20261215-luckily-abroad-fca7305636e4@spud>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
- <20261215-s2mpg1x-odpm-v1-4-4e28d6b77caf@linaro.org>
+To: Gerard Marull-Paretas <gerard@teslabs.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: iio: imu: bosch,bmi160: Allow both
+ interrupt pins
+Message-ID: <20261215-gloss-zap-67ae1516dca6@spud>
+References: <20261215123006.81937-1-gerard@teslabs.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -70,26 +60,82 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="poc8NzjJu2KKVWlB"
+	protocol="application/pgp-signature"; boundary="yY2W+K2C8V487IkG"
 Content-Disposition: inline
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-4-4e28d6b77caf@linaro.org>
+In-Reply-To: <20261215123006.81937-1-gerard@teslabs.com>
 
---poc8NzjJu2KKVWlB
+--yY2W+K2C8V487IkG
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Tue, Dec 15, 2026 at 01:30:06PM +0100, Gerard Marull-Paretas wrote:
+> The BMI160 has two interrupt pins, INT1 and INT2, and boards may wire
+> both to the host, e.g. to have the FIFO and the motion interrupts on
+> separate lines. The binding allows only one interrupt, named after the
+> pin it is on.
+>=20
+> Allow up to two interrupts, each named after its pin, as bosch,bmi088
+> does. The Linux driver looks up INT1 first and falls back to INT2, so it
+> keeps working when both are listed.
+>=20
+> This binding is also used by PebbleOS, which is where the need came
+> from.
 
---poc8NzjJu2KKVWlB
+I think the binding here has a problem, in that interrupt-names isn't
+required if interrupts are present, since it cannot figure out which
+interrupt it has without the names..
+
+>=20
+> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+> ---
+>  .../bindings/iio/imu/bosch,bmi160.yaml           | 16 +++++++++-------
+>  1 file changed, 9 insertions(+), 7 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml =
+b/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
+> index 2cf8a0c7eb4c..a4a724a2bd03 100644
+> --- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
+> +++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
+> @@ -26,15 +26,17 @@ properties:
+>      maxItems: 1
+> =20
+>    interrupts:
+> -    maxItems: 1
+> +    minItems: 1
+> +    maxItems: 2
+> =20
+>    interrupt-names:
+> -    enum:
+> -      - INT1
+> -      - INT2
+> -    description: |
+> -      set to "INT1" if INT1 pin should be used as interrupt input, set
+> -      to "INT2" if INT2 pin should be used instead
+> +    description: Specify which interrupt pins are in use.
+> +    items:
+> +      enum:
+> +        - INT1
+> +        - INT2
+> +    minItems: 1
+> +    maxItems: 2
+> =20
+>    drive-open-drain:
+>      type: boolean
+> --=20
+> 2.45.2
+>=20
+>=20
+
+--yY2W+K2C8V487IkG
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGROAAKCRB4tDGHoIJi
-0oqjAP97XGEtR9C92HOh8KEBgWuk6bAjD5WxpkgBNvjhqKEfBQD/RYVyGuQ5hW34
-4esNKyUoLo59G/D1G0aFJINCCVy2vQM=
-=rgkk
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGUmAAKCRB4tDGHoIJi
+0pU2AP0ePXTlIc9WowDYMn83tAKJjnisPbIoUlcMHLmwhLXl+gD/bZAMdmCjeQjo
+kQCUbc6894fjXQRNNbVVGd0HN4DdoQo=
+=+6+9
 -----END PGP SIGNATURE-----
 
---poc8NzjJu2KKVWlB--
+--yY2W+K2C8V487IkG--
