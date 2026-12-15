@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327989;
-	b=FbMpvIMXENOwXvY8LjYPYGEY8z30Ela5eM2bxziCL3uzC8cB3imnxhHKkA7bO3QQqKvw
-	 ZAbg0lwm1vbNrRMScbV4pObADYjygbtsr8wY14QaUsgXs/7iyhqa9nhieltBi2p+sARrQ
-	 PQ/jIJDFDYdo6CBwQYYyGBFRdy73ykRjjOX/56khKglcJpnZf16qVVwhhSJ3OHQ2caaov
-	 4994NO6PUrICpGBsOCCy3sBgiP2E4ZpI8c/2yBrv9HEDE/DxUy+z6dmYU8wUR1k9RjSO2
-	 H7e9yNjTdBioTScksH7nK2/GcGgkmuhvtkRT+ZdBu93JJdhDtdmG2huj8HIAp89extQ==
+	t=1797328648;
+	b=zrF9vMV0AOX8276tnCj9PF7IBe3ZBALFSmhC6O9MBMqm5CgZ3+I7VuSahAOG/mC7O72u
+	 3uRyGKHSnUnygSiLyfIEtpyBV7Ou0a3r0FNJyE2HzvHIiGFZt87CuwTFCFIOCwfKJUIdT
+	 RBs+DURZ3LncUbeKYU5ddpWb6p7F6N0onFMNlNwfW+p2GbR+dVkJoOTwEXX/iGrPmP/Ev
+	 pFDgJ7B5lf5Dfc1DRfI+9znz0HOWI7o4nSTNd/weGb08IXXnwOjkoL34+8Xq+3ievEBeb
+	 2eAmgW3wsSLY0NZX9lBqgv9uoZQp3FEE7zNMdJ9qqRvX8oLcnKvXN50nHQHJIOrLMwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328648;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Mk8hq5C3KBbAcTCyRv2cS0t2d/fgDvRLdm2nubiIbAE=;
-	b=eiC8PrRQXXGmJkJU3gDGVXNqSdvoAMbsU1lMInfz7A6omfAv23IaJE27YpvrDyyWZmsF
-	 D0Fk7YNIcr56P2OCpd/XEAG0GIAwmyRgawE4xKkmUwm+20i82w48b8lEmCsOk1qrRsDEx
-	 iP/32Pdnt9Q8y5apBOooSVmcQEMQyb82UzjvmAZR8tNW/W+Y7VpA9PynMsu6zNkVDg/4s
-	 yJEjN0ea+vHdKQnf0gKF86ypFVRrQ8ZePBrk2OxfJ3dcM3Ulb9s8zi77E3/bH0Y1IHjQV
-	 Tgx6t7v2JoRrxw8afWl/SiaEl55Hrdjr+ekCPVSjQvsuHroPsLeOa2ohG+yDPiTU/pw==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PKCe/dlbKVLH6hPFVkt0x6SXk4Cb91QPCGlUswRvwsU=;
+	b=0WKpA+7OO3pts+cM2sLSp9Gu4WusGh8LEkYsLnKDIYab9xO3Hs+Y3Fa4/FT7H8/ZnYLi
+	 REeawH9kCh+2xwkUyk0D/GOcEivb+ezQ8h1V9mJsXGYK5oS3oo+mG7x/D3F5Kuj7EPpLT
+	 IpmmCVTICO07AR59GtXsHzzTAMdobpG7WQt2hTQDkNc33gIqIHZ+vc5FMhHs79Il/pVTg
+	 eRY5n/P64VmgI/6j0ugTG5OMHlPKGXtxqLpUb9UpHUzfMi5dxYXdmwZ3z0j/FbbOihCw4
+	 UTE0Ua+f5RJd2sSVkhw+p8tMJcXLktousz67yh5GB5UXPijxSFtqicNj0IGWqrR/zJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phROsmS3;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c764v3Uf;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5188606A321
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 09:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5188606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E355606A33D
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 09:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E355606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phROsmS3
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so410247f8f.0
-        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 01:46:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c764v3Uf
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so4634545e9.3
+        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 01:57:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797327987; x=1797932787; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mk8hq5C3KBbAcTCyRv2cS0t2d/fgDvRLdm2nubiIbAE=;
-        b=phROsmS3sjK2tnPtDioFlmr24KyqNb/FrWq686XeJNkx3TFkHbCfQkYXwTVNM/SXci
-         SSs5Wjdb5v2CS+wu6Ow6gSqbieG3qaAVA+iYFw0nh6ig+NAYkHZK1No1CKzCm0eYsTYu
-         jNSc0ODPWjOECZ6TW0jfnMLGfShQbntvCYXGfIaIRElon+OkLGfqnGLVMPvEIJ9GEuK9
-         Pcj8DIONzoVAJGRczdduqB4hxtzxVZdR9/0TvfPyctKWC8PSjBimaORRrkW9lzjBuagq
-         5hbwDkw0Cs+T5ZQzu0SBIfxNoM3ISuJXrn6iXfR1TSc3YAk9d+Yb+wffu/Dq8mtH0oyz
-         1/5w==
+        d=gmail.com; s=20260707; t=1797328647; x=1797933447; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PKCe/dlbKVLH6hPFVkt0x6SXk4Cb91QPCGlUswRvwsU=;
+        b=c764v3Uf2F1Jtq9FIcqtruqfNEciCCzqcRfxZkqFqVuwwKeKnh1W81smPWPEe+bCtX
+         UadqZjS67quM42PegvoZEHC5WZybMVMyhBQJaFoC/FGO8MW7z2BK0A1fiLn9otGlHq6n
+         ckxC/fZVgzKcfeH7H3EuG18H3++++DXJ2obI1Jeo1IGS0c/3vOCkUSSne3aeJ62LzM7u
+         LzaUSKsVLdl0r87OQy6VgdYyUoksZRYs3Lsb25+XEsGJdFdP/Mr3V3qxO7cY37O8Nxxb
+         rrQ41Iu7hfBOiGXAw9UKwXugLTsL/UUoByxcwot/TiT3PK0FX5qILBo34zZ/w8575j2B
+         bd4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797327987; x=1797932787;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Mk8hq5C3KBbAcTCyRv2cS0t2d/fgDvRLdm2nubiIbAE=;
-        b=Yt+cwP9fEKdHGMzRZvFb+1irx+iyVrUlf214hoB8wJyQjFqvNa2SFvs8jbsRWkt+/Z
-         PXiVoam2tzgNGhruuIyOnw1e0jV4Ne2eImPtMLsA/+LKmQe6/Vt8wyyzeYsBv3kE1o3n
-         88xZqColllYyjtSuxxY/0yzBBLLaV+K5cBSrPF4tsKZ8cOLJR33QjHTtyerJtmg54L+J
-         D3KPSMbNTSPBoP2MCU1i0Fv+olC/Mgq6a6/gQZ8KOUGWCBQemvRDpv5Ki6RANmN/27tP
-         PrnCIgX7CPoJeA9d9UA9qO/Ofo4UsUAhP/nfizt60elwcFlHS9zSozfMMvdM6Ynng0KL
-         JA+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHI3BovgJWRTEesImJHswspmfoVLKgMe93ZlO0MAqAz1kyintxDwNjTg2Rvyohl9yedJScLmOaHSp0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcX3MFVo2n0OdGiZxzuwbcmyw4/RoSJIEx6kROqEMCmRyyetRN
-	b6wpzjxIDmgDw3XLXRYau8oEloPzTb9UOjy7kUebzjCLmuRVk2HPpxOz
-X-Gm-Gg: AZFdTZcziVhL4cjjnMy9gmX7OHQ626RexqMNjbGgX4wIUsibPU2b2WJRLZEvn5rnVQp
-	H6E2665rRXdJIK69CdZaSGe6WUXMgD/vxaeKiw58qkCzNZHY/p1OZXlrHL9/WBXs33yru4G2SEu
-	AOHlvqwgv5RCISQDW39ox5PRFhVeeNIoWeKkHhZFxh0mojl5abLb2T3ozEKDfnw279UTt/WB314
-	yy49TwaCJM5hxQvNJThJbSUI8KZjexvyaAaRFpiKyR8TwZ96CSp06Okl3eCl5ck596e3lck8PEn
-	jFQGuu+xd2cNx31Vz02XNjnyYbaX6UNXwqkf/ZzyN0JOuVv0lrX+uPH88THtmykOd6ROfs1mrS6
-	LDnTeN+XAAqIjFZAEIjECGuPrGY0eHMXuyEZoPfIlAEPcbE/Kg+rSR+60zlr7agVh3vC6jJO/aP
-	ZmUNHsTqjizNgtE4mzxbbOom4U8oGDW7p5FxZXWD/awQfFCEZF9L3Q08zJWnVrvSbZiG0vptm3U
-	zYruLiTKJaB8Ap0zV+7XycadJMuk2nYOMAG1jtY7AYjkMGY40Z98cLTeXg48ZJqPeX962nEr89o
-	6SpOy1NDCNdflZ6xMXXPHC3qeCATq4Z111WOEiPAZNjEe8TVasVlPHRFpCNG1gSlLBB9AMmWJLK
-	sB6q1DJtMS3gm1tSsT8y78t63eDdAjxBPsdY9+IC4zeFPQx8DLeQ=
-X-Received: by 2002:a05:6000:420d:b0:4e2:9ee6:1124 with SMTP id ffacd0b85a97d-4e5572ea5a3mr17570505f8f.2.1797327986656;
-        Tue, 15 Dec 2026 01:46:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797328647; x=1797933447;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PKCe/dlbKVLH6hPFVkt0x6SXk4Cb91QPCGlUswRvwsU=;
+        b=Ghoch4mMwpIm/RGRnpoZkQm1iT/2pC7BVte0wP7tuVUQk3n4q7whWcLpBuxvMP8Xst
+         qjG/JnDyk6vvwx0jwQgE09QND4pukR2IQY7xaBbTnBKp5CYOyd26i4r4IIFkVgbysma0
+         eqc89wa0jK4cUUF7AKx6lX9xF1urqDSGb//2T83Jg3gXNEp1/y34cowMXnI0Sq+4dFs6
+         cn/mixa07RP4KqJVOHeYYGKFZ82uEmVE9Uf4sv4av+Dm3Ktp1/MxMpnm/6USxqdm/9sl
+         dHR80BKAEHwIKXvEa75M61NojCPHTDgnWb6WgzuhLh+fAAk2NKdPBaqhAu6WkH8RL7Sv
+         Gtbg==
+X-Forwarded-Encrypted: i=1; AL+hErGtUh2xuzNMZNhiOuS3lphjras72MKCMIM8+i7L2IFKJa4CCD3XJj18KyPcEXVte5Tsakyf4cARlCM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yCR1KubhKqAwWW7xXI7LrmrvuB74buqvTc+REf1xxWnhEB3PX
+	jkei0Z4qnEPxdZxt4TC2sDu2xNUcN7TXpKaRqzqleCOMvH11u0oHUkdC
+X-Gm-Gg: AZFdTZdPJ6nkqTJMrw6ZiCq0IY0KOKf4Js9x4GA6Wugk+EOVrnQWdTjfl8ou8FAnF0z
+	jPZ4M+KFIso7f/8o6R983Y37DoPbAZfqN9aN+HdTSI5PGa12hPYLQHvIoSo+GXgvkgnyRjZsx+o
+	n6MWPQptpk9jnsQTK1oAGv4fUQnoLrltMUfMorTU9UevXJ8MeJujVvS66suBJdrbqqmj+3cLArE
+	/J48RVq7HExzXci8g+JhLNLcmLt0L3c7fJDUDxnQqqeddnf89k/TwuGxhM8XzyTatdFE9sUsOOo
+	XDiyI8Iym7dHj9Ien/tYluezYmnc8ZJDIwXaVSFp7Nz9DfoZR/KdgAwZ2WriSROnp2OCzeYjA6a
+	AFbW4TXolWtv4jdy6XUe0owZNgmldxHdomKo8f539+xouWriOCxFa65lS1kbHeGYJjRx0Hi5BJ3
+	hLSlliHMCdLtMPegNQbE4UCeKP+ZswEQ0wPftJlMe/yNbWVNlkoKJbCNSL2TVKx3SF3lFg/wofi
+	ug9r1BHicoCfOIr/yGSVtrEUIXLCPQ8H0N7qjsEHc/wmhfWgi8xVdMjJ0xdRNKMOCxo8h3xCYda
+	k/Mj7mGoRY0Ix+3J1Lej/S0xsLFPlPQ5wYhXg7LJzTPi2u7BARVEV6oJgWldFIImDlmz28pkXd6
+	8fvHrNAGVTuYDeb1bLIgaAEVCZxODtdZVNyzhnUTsJBPmndJJEbg=
+X-Received: by 2002:a05:600c:858b:b0:4bc:38f2:7015 with SMTP id 5b1f17b1804b1-4bc38f2711fmr116968555e9.4.1797328646758;
+        Tue, 15 Dec 2026 01:57:26 -0800 (PST)
 Received: from RDEALENC-L01.ad.analog.com (24.206.116.103.netskope-rdns.com. [24.206.116.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2462176f8f.15.2026.12.15.01.46.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f1a0c06sm2305533f8f.46.2026.12.15.01.57.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:46:26 -0800 (PST)
+        Tue, 15 Dec 2026 01:57:26 -0800 (PST)
 From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
 X-Google-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-Date: Tue, 15 Dec 2026 09:46:20 +0000
-To: Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Date: Tue, 15 Dec 2026 09:57:16 +0000
+To: Jonathan Cameron <jic23@kernel.org>, 
+	Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
 Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
 	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	linux-doc@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, 
 	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
 	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>
 Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+Message-ID: <ficwz2iu46rb3l24rdzblb65q2rt67yh6ntlaa5mtu6qecnaes@e4llbdsga7yg>
 References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
  <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214183126.d5b222dc3a747a44@analog.com>
+ <20261214042325.3af02a1e@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -107,73 +107,21 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214183126.d5b222dc3a747a44@analog.com>
+In-Reply-To: <20261214042325.3af02a1e@jic23-hlaptop>
 
-On 14/12/26 18:31, Nuno Sá wrote:
-> On Mon, 07 Dec 2026 20:07:14 -0600, Rodrigo Alencar via B4 Relay wrote:
+On 14/12/26 04:23, Jonathan Cameron wrote:
+> On Mon, 07 Dec 2026 20:07:14 -0600
+> Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+> 
 > > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> >
+> > 
 > > Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
 > > wideband microwave upconverter.
 
 ...
 
-> > +static const struct iio_enum admv1355_if_band_enum = {
-> > +	.items = admv1355_bands,
-> > +	.num_items = ARRAY_SIZE(admv1355_bands),
-> > +	.get = admv1355_get_if_band,
-> > +	.set = admv1355_set_if_band,
-> > +};
-> 
-> I think Jonathan already mentioned this. IIUC, input mode is DT. So
-> maybe lets not expose an interface if we can't handle it.
-
-Yes, IF channels are not exposed, setting num_channels in probe makes
-sure of that.
-
-...
-
-> > +static const struct iio_chan_spec_ext_info admv1355_rf_ext_info[] = {
-> > +	IIO_ENUM("band", IIO_SEPARATE, &admv1355_rf_band_enum),
-> > +	IIO_ENUM_AVAILABLE("band", IIO_SEPARATE, &admv1355_rf_band_enum),
-> > +	{ }
-> > +};
-> > +
-> > +static const struct iio_chan_spec_ext_info admv1355_if_complex_ext_info[] = {
-> > +	IIO_ENUM("band", IIO_SEPARATE, &admv1355_if_band_enum),
-> > +	IIO_ENUM_AVAILABLE("band", IIO_SEPARATE, &admv1355_if_band_enum),
-> > +	{ }
-> > +};
-> > +
-> > +static const struct iio_chan_spec_ext_info admv1355_lo_ext_info[] = {
-> > +	IIO_ENUM("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
-> > +	IIO_ENUM_AVAILABLE("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
-> > +	{ }
-> > +};
-> > +
-> > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
-> > +	{
-> > +		.name = "calibphase",
-> 
-> We already have calibbias and caliboffset so maybe this can be supported
-> though the "usual" mechanics? I can see Jonathan wanting at least a
-> second user of it though...
-
-admv1013 also has a calibphase attr, but in a differential channel.
-Then, maybe I could have it documented under:
-
-	Documentation/ABI/testing/sysfs-bus-iio-frequency
- 
-> > +		.shared = IIO_SEPARATE,
-> > +		.read = admv1355_read_calibphase,
-> > +		.write = admv1355_write_calibphase,
-> > +	},
-> > +	{ }
-> > +};
-> > +
 > > +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
 > > +	.type = IIO_ALTVOLTAGE,						\
 > > +	.indexed = 1,							\
@@ -186,27 +134,6 @@ Then, maybe I could have it documented under:
 > > +	.ext_info = admv1355_lo_iq_ext_info,				\
 > > +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
 > > +}
-> 
-> So with this parent relationship we have:
-> 
-> in_altvoltage0 and in_altvoltage0_i|q? If so what does the .parent adds
-> when compared to just defining the channels to be on the same index
-> (being one modified and the others not). Genuine question as I still
-> need to get myself up to speed on the parent work you did and what I
-> mention (yes, it's an hack) is what I have been doing to express the
-> same ABI.
-
-Well, a channel that has a parent can be considered a non-physical sub-channel,
-so they influence its parent channel in different ways (e.g. composition,
-mode or profile related). in_altvoltage0_i|q are separate channels on their
-own, but not exposed externally in the part. Indeed, the modifier with the same index
-helps to create a relation between them. Adding a parent makes that explicit.
-The existance of parent attr may assist userspace tools to create a
-hierarchical/tree representation of the composed channels. The real result is
-ABI reuse, where a sub-channel attribute would influence the parent channel
-behavior.
-
-> 
 > > +
 > > +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
 > > +	.type = IIO_ALTVOLTAGE,						\
@@ -228,6 +155,13 @@ behavior.
 > > +		.channel = 0,
 > > +		.address = ADMV1355_CHAN_RF,
 > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
+> 
+> It's a voltage channel, so why is hardwaregain appropriate rather than
+> scale?
+
+there's no raw value for scale to convert, and the attenuators are configured in dB,
+which changes the RF signal itself, as in hmc425a, ad8366 and admfm2000. 
+ 
 > > +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
 > > +		.ext_info = admv1355_rf_ext_info,
 > > +	},
@@ -238,6 +172,12 @@ behavior.
 > > +		.address = ADMV1355_CHAN_LO,
 > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
 > > +		.ext_info = admv1355_lo_ext_info,
+> 
+> So this is the control if we have no clock?
+
+For frequency, yes. It also configures filter_type and sideband. Other LO control
+can be found in the child channels.
+
 > > +	},
 > > +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
 > > +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
@@ -253,168 +193,6 @@ behavior.
 > > +};
 
 ...
-
-> > +
-> > +static int admv1355_write_lo_rate(struct admv1355_state *st, s64 rate)
-> > +{
-> > +	int ret;
-> > +
-> > +	if (rate < 0 || !admv1355_lo_rate_valid(rate))
-> > +		return -EINVAL;
-> > +
-> > +	guard(mutex)(&st->lock);
-> > +
-> > +	/* With an LO input clock, the frequency follows its rate */
-> > +	if (st->lo_clk)
-> > +		return -EBUSY;
-> 
-> Is this also something we know during probe no? So maybe we can just
-> tweak the mask and don't expose it at all.
-
-the read operation is still exposed, so the attr would not go away.
-
-> > +
-> > +	ret = admv1355_set_lo_filters(st, rate);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	st->lo_rate = rate;
-> > +
-> > +	return 0;
-> > +}
-> 
-> ...
-> 
-> > +
-> > +static int admv1355_probe(struct spi_device *spi)
-> > +{
-> > +	struct device *dev = &spi->dev;
-> > +	struct admv1355_state *st;
-> > +	struct iio_dev *indio_dev;
-> > +	unsigned long rate;
-> > +	struct clk *clk;
-> > +	int ret;
-> > +
-> > +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-> > +	if (!indio_dev)
-> > +		return -ENOMEM;
-> > +
-> > +	st = iio_priv(indio_dev);
-> > +	st->spi = spi;
-> > +	st->half_duplex = spi->mode & SPI_3WIRE ||
-> > +			  spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX;
-> > +
-> > +	ret = admv1355_get_chip_addr(st);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = admv1355_get_input_mode(st);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = devm_mutex_init(dev, &st->lock);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	st->regmap = devm_regmap_init(dev, NULL, st, &admv1355_regmap_config);
-> > +	if (IS_ERR(st->regmap))
-> > +		return dev_err_probe(dev, PTR_ERR(st->regmap),
-> > +				     "failed to init regmap\n");
-> > +
-> > +	/* All logic inputs must stay low until the supplies are stable */
-> > +	st->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-> > +	if (IS_ERR(st->reset_gpio))
-> > +		return dev_err_probe(dev, PTR_ERR(st->reset_gpio),
-> > +				     "failed to get reset GPIO\n");
-> > +
-> 
-> If nothing changed, reset has been the preferred way for the above.
-> 
-> > +	st->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
-> > +	if (IS_ERR(st->enable_gpio))
-> > +		return dev_err_probe(dev, PTR_ERR(st->enable_gpio),
-> > +				     "failed to get enable GPIO\n");
-> > +
-> > +	ret = devm_regulator_bulk_get_enable(dev,
-> > +					     ARRAY_SIZE(admv1355_supply_names),
-> > +					     admv1355_supply_names);
-> > +	if (ret)
-> > +		return dev_err_probe(dev, ret, "failed to enable regulators\n");
-> > +
-> > +	ret = devm_add_action_or_reset(dev, admv1355_power_off, st);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	clk = devm_clk_get_optional_enabled(dev, "lo-input");
-> > +	if (IS_ERR(clk))
-> > +		return dev_err_probe(dev, PTR_ERR(clk),
-> > +				     "failed to get LO input clock\n");
-> > +
-> > +	if (clk) {
-> > +		/* The LO input rates do not fit in an unsigned long */
-> > +		if (!IS_ENABLED(CONFIG_64BIT))
-> > +			return dev_err_probe(dev, -EOPNOTSUPP,
-> > +					     "LO input clock not supported on 32-bit platforms\n");
-> 
-> The above is really annoying. Not sure if the clock folks have any
-> intention of having it fixed (We already proposed options in the past
-> with no feedback). Anyways, we could just make it config dependency. I
-> understand 64bit is only needed if the above clock is used but the above
-> is also not neat.
-> 
-> Bah, up to you.
-> 
-> - Nuno Sá
-
-I agree. Not much to say here. The result from the above is that 32-bit systems
-can still include this driver, which is desirable for my testings.
-
-> > +
-> > +		rate = clk_get_rate(clk);
-> > +		if (!admv1355_lo_rate_valid(rate))
-> > +			return dev_err_probe(dev, -EINVAL,
-> > +					     "LO input rate %lu Hz out of range\n",
-> > +					     rate);
-> > +
-> > +		st->lo_rate = rate;
-> > +		st->lo_clk = true;
-> > +	}
-> > +
-> > +	/* Release reset, then wait for the digital logic to settle (t3) */
-> > +	gpiod_set_value_cansleep(st->reset_gpio, 0);
-> > +	fsleep(1);
-> > +
-> > +	ret = admv1355_setup(st);
-> > +	if (ret)
-> > +		return dev_err_probe(dev, ret, "failed to set up device\n");
-> > +
-> > +	/* The RF circuits are enabled only after the initialization (t16) */
-> > +	gpiod_set_value_cansleep(st->enable_gpio, 1);
-> > +
-> > +	if (clk) {
-> > +		st->nb.notifier_call = admv1355_lo_clk_notifier;
-> > +		ret = devm_clk_notifier_register(dev, clk, &st->nb);
-> > +		if (ret)
-> > +			return dev_err_probe(dev, ret,
-> > +					     "failed to register clock notifier\n");
-> > +	}
-> > +
-> > +	indio_dev->name = "admv1355";
-> > +	indio_dev->info = &admv1355_info;
-> > +	indio_dev->channels = admv1355_channels;
-> > +	/* The baseband input bypasses the IF signal chain */
-> > +	if (st->input_mode == ADMV1355_INPUT_BASEBAND)
-> > +		indio_dev->num_channels = ADMV1355_CHAN_IF_COMPLEX;
-
-here, IF channels are ignored for when input mode is baseband.
-
-> > +	else
-> > +		indio_dev->num_channels = ARRAY_SIZE(admv1355_channels);
-> > +
-> > +	return devm_iio_device_register(dev, indio_dev);
-> > +}
-
-Thanks for review. I would also appreciate comments on the custom ABI!
 
 -- 
 Kind regards,
