@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797288787;
-	b=uScEmiFk74dE1SGiN67ssocowd5QqoOW8Gewj2wHRWy/GKd87s3FNHzOL940/NKqVBfm
-	 YnKVgabjRNiA79KD7ByxTJ0E2zNCwoaBMFTHehr8hsbbWabodRkPYvVQQs+HQwyhTQw/t
-	 qkowoHE6WJiaaf81pRGxfUrwn4RXtE1Cut7M36eA8/5kBVh9j4xzKhyMRY+fsMDfVuU9z
-	 VWDvmVVPvPhPfUNqFjGpjaBQhm7hkeo7Xtz4Cr4gaxMcEKyp4PT3C3f2hxLHHj0Y3UdYd
-	 xyt8FEkH1M2K6haKQmnTj1cSBWNpB+aWjXnZjTmm5kRdoIpfh4/kmA1EJcdHS8FTLgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288787;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+TEo/bc4Xcj3gQcR+XWJw8j9BBw9Tz/bGhmafrbZClY=;
-	b=Hz1wQKhbYa3lmA9nD3yJGud4Fk/Vew8qNC3cLGmm/vtyslhLC/Ck8aGReWU0ZXNwJYSA
-	 3EBYMvXJloO2TTSRAUeX2E3T4Vz3+j8kAvBodkyjQUPZ6opkA8gq4dClCadAcEUlRbsek
-	 gWO0kNJ5Uyoz9s+tU2Aw+Qvs5E1ylfMCf6xsst5tTCQYot2R9OxnVM6r2AhT8e7xFa+LU
-	 xw/U356CNTVhlfWw89rhN0Z00eU5V8Pqiga9zIaFL+YL6tNnkdO1j5tXNwM2P7pVbpjC2
-	 tyIxPdAhMqmSPqcBcBchCe8dMVlbbPhin4sRP9K8zMaeJB79xUFdwN5Aufi12QJ4fsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EX0J8Sbb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797292841;
+	b=T5ROqVjcg2uzUqs1yHDgPZbpGMC24l++uMcsXIHllA/CJ1cAoUOkeVMKzFoZIm0inJ3l
+	 TRXtSj1uvzpCPmcV3FiNn9mMkyWsRDTjiNyKDx7ZaQ0UxEWsPoWD+Ppk9hpajGmk1xNOs
+	 LsIL7fWeUrFUKtMqqH7F3DGxc+xPnqp1wLyOvXET2L/MszsEw2ZxVlwwoIkWn1wO5ypCL
+	 rU1caib5R9dTIOvTtiTFEDZVXZQsC4hzSHfXziNNWAx2BoMY2dXSuW+Tvx9Yc/kr++n3j
+	 kHyHoSHk2soBwvwqZxSzdZkTeBNwhQwxb4m2O5yVeIikOmYSUZyfZ6x3oOWpnCbbZNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292841;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=K2S5WaR4AbCFEAxgZ4rIzgnnzWW1lC/b+48fuN+KcKs=;
+	b=YfsjNNdGgH9hiGY+Q9t1E44Yr+KdJyh3YNj2kTIXqc316reksZ/6Zf90tWyGPmNC+Xhf
+	 0amgiVWRfnkYvWdHLSPa7Z/KuZysBQV2S731NBhiECmMaDCSpwt68h3FbP3WF/Q0jvk9x
+	 S9QjXl7TKwE1rxvZKpDKgsyu3amK7s5653tfZ5uItcO+6JsNsKLnUk/cPTTZTu+zJ5EGQ
+	 Xkf5Cc9pcIfvWzAJczWkovxehhzCMrM3M5U3mcA55tuzYrakxc2T+vjl1PEgR6tAp83ar
+	 7Bb5Zbaq67U8EV2AzpM1fxLu8Erqe9t1vbxupw5dWYmljdNyB5xeak4WdKs1Q4jdOZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMLup+1s;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3413606A31D;
-	Mon, 14 Dec 2026 22:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE48606A31D;
+	Tue, 15 Dec 2026 00:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EX0J8Sbb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797288786;
-	b=vGFTqzEx0ZZUiJc6YnKlKShs8XCIhEbp2qMo946xhgbkz6+shGEHvys8nVUNhM+11XOF
-	 V5kT2iEppzj+qMPQVsK7fMrmOHj+0xW/EMumbsEAdsW1omxV9sIxCS1BhX0ghMlayY/jh
-	 J+jWch831T5Y4tNTYHj3FXn1JHU7wAmVybLCtOIIFsTtZqr6TPAeektaLK/ElHQmLqXR9
-	 dzGGqFuLhfVbN4k1AvvRio9a952N1uN3ZJsxinSXphBdPtO/OvXTSOedIl2ij3PgOmecl
-	 N+u4o2FjRZEAo/L1i+VhHBswZ+R9YMoa5BfKPgyZB6FPQ6eGcTUcN5eJEoTuKAeHBew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797288786;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+TEo/bc4Xcj3gQcR+XWJw8j9BBw9Tz/bGhmafrbZClY=;
-	b=o/09UiQkSQY/ZcyWmvATBohWOOEQ8OcTG4ARb9btwScKy0IfBXASkJLl5ah6Q86aj+zI
-	 9tYGaoKE0yuYG+emxu/FrH0RUMkDvwxE8pWDk73rNu+2QT9No+kBQ/xZVDN9JT7mYzLKd
-	 XXMJrN4/P1GoKOW7Z3O3ZxBNeZoNAnzN4dnNU10PqwnqGX2inU8VTXxYoyHw85/c5t7oI
-	 GjxWAA5BWFaJcIPPo37zbWBWXnfo/J6d5QnI9nza/+tuzTHgBTlOofGkctNo2d03PcsfU
-	 9QUarqa7VaEAOze087L0EI/HrC+H1+1JXx7wiuT6UnHoOsfRSpFj6ACfBuOGolipNiQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2DB3D1F00936;
-	Mon, 14 Dec 2026 22:53:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMLup+1s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C69861F00936;
+	Tue, 15 Dec 2026 00:00:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288786;
-	bh=+TEo/bc4Xcj3gQcR+XWJw8j9BBw9Tz/bGhmafrbZClY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EX0J8Sbb9WzOZZWEb6alc4Ex1HGVvoq2s5soPiqTr/+VcDF7TmnjZAPlQ7vHtRhPB
-	 zL0cbKnuZ8kvQQaEMyBxrtvV+dQQknInFaAZt8M36zcxSfBoJooJPTNaI4tFVldAw+
-	 bGabXoAR1hdRg3NB1WAphiVivCi5kfTpYV73rIWosxi/UpZDoZZasm0O2qvi+QfID2
-	 3UaSrqUXO5mKTGV9TXLW29fCI1vDtRW9o32di7X45smDvuRsZ3eXuhtBgBGyjrZi00
-	 pfzab4hCvPeZNIt6WQI5MpF/avFh5Y++hG6hZjExgW378CxhY4VE1/pUs1y4BO1L94
-	 dag5Uqa1Jz7kA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E94653D9A;
-	Mon, 14 Dec 2026 22:53:05 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 01:53:04 +0300
-Subject: [PATCH] iio: magnetometer: ak8975: Fix the scale of the AK09918
+	s=k20260515; t=1797292841;
+	bh=K2S5WaR4AbCFEAxgZ4rIzgnnzWW1lC/b+48fuN+KcKs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cMLup+1syKBfCehCqB1Oq64k2AoD3LWAnbQVnyI/vV0JeTT/Y4Zkj/iIFkgZhWtl/
+	 rM44xhoBbr8ludEGHgBxotsrb8cfmxIVX87JIKy+sAHeOVL0t+uSB3Y7CTRfankSz0
+	 bif7SRn4E2Ef68QgisgTbeXWAD2oVVW/f42/Guwv9A/f1MN9HL2Jj1wQjn9vgDyEty
+	 RIB6eQ9am/zkb4pLAgekVHMQU45VwtDsLOYWGpLyMqFxM+jwW/xSWKrFeh93F/n/uq
+	 OZ/AFp16BwZIWc0FJcJuoZWcZbqLy9JALytg2j95/kRlw2e+eGXYTruh6Xyo9iES0g
+	 u7/aty/DS34tw==
+Date: Tue, 15 Dec 2026 00:00:35 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>,
+	rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
+	linux-iio@vger.kernel.org, linux@analog.com,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 01/11] dt-bindings: iio: frequency: add adi,admv1355
+Message-ID: <20261214-punch-trimmer-b244d2727a03@spud>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-1-4d025b50725c@analog.com>
+ <20261214041146.48b5f226@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,151 +70,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-ak8975-ak09918-asa-v1-1-5232d95399cc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrA04CUbjVaSLUaftVFDJWBHEu
- xvb1eNbvP8A5Sis0GQHRN5EZZ4SMM+gf9P0YiNDMtjCerRYGhrrUN1ThIC1ISXDDh11vnSeK0j
- HJfJT9l+0ffyt3+7D/XqX4DwvVm/6hnYAAAA=
-X-Change-ID: 20261215-ak8975-ak09918-asa-e313ab6536e7
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
- linux-iio@vger.kernel.org, Danila Tikhonov <danila@mainlining.org>, 
- stable@vger.kernel.org, Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288785; l=4175;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=6o+aDC6fnxMIBwihB2O/tEqa1/ZTwUNw9lInb2O5Zho=;
- b=NS/T7XJHLuu2nNNxg/HaUG3C9gJaOzv5pYMGHYFYN58NIesi091qXZb+nFALJJd/yD3yUeJGt
- iJEaR6E3TekCCJrYjlJujAgmg4Qhfn/LAc5K6OcHx7jdeF+UCDLcKek
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Reply-To: karpacho8@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="OgJhTnpxkiJ/OAip"
+Content-Disposition: inline
+In-Reply-To: <20261214041146.48b5f226@jic23-hlaptop>
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+--OgJhTnpxkiJ/OAip
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The AK09918 is handled like the AK09912, so at probe the driver writes
-the AK09912's fuse ROM access mode (0x1f) to CNTL2 and reads the
-sensitivity adjustment values (ASA) from registers 0x60-0x62. The
-AK09918 datasheet lists neither that mode nor those registers: the
-chip has no fuse ROM, and its sensitivity is fixed at 0.15 uT/LSB. On
-a Samsung Galaxy A13 those registers read 0xff, so the reported scale
-is (255 + 128) / 256 = 1.5 times the true one.
+On Mon, Dec 14, 2026 at 04:11:46AM +0000, Jonathan Cameron wrote:
+> > +  clocks:
+> > +    description:
+> > +      LO input clock. The clock rate must represent the actual frequency at
+> > +      the LO input pin. If the clock source is divided before reaching the
+> > +      device, the divider should be modeled with a fixed-factor-clock node.
 
-Mark the AK09918 as having no fuse ROM, skip the fuse ROM access for
-it and use an ASA of 128, which means no adjustment.
+Also, this stuff about fixed factor etc is not needed, this is how all
+clocks properties must be used - it's not something special here.
 
-Fixes: 89cf93bfb3be ("iio: magnetometer: ak8975: Add AK09118 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
----
-Datasheet: https://www.akm.com/content/dam/documents/products/electronic-compass/ak09918c/ak09918c-en-datasheet.pdf
-(register map in 11.2, CNTL2 modes in 11.3.8)
+> > +      When absent, the LO input is driven by a source that is not described
+> > +      as a clock, and its frequency is provided by other means.
 
-The AK09916 may be in the same position, but I have neither the chip
-nor its datasheet, so this patch leaves it alone.
+> Other means?  How?
 
-Tested on v7.3 on the phone with an earlier version of this change,
-which skipped the fuse ROM by chip type; this version keeps that
-behaviour in a field of ak_def. Rebased onto next-20261214, where it
-builds without new warnings with W=1 (arm64) and passes checkpatch
---strict.
+Now that you point it out, this is rather odd to say..
 
-How this patch was made: the fix comes from my port of Linux to this
-phone, whose code Claude (an AI coding assistant by Anthropic) and I
-write together. I decided what to fix and how, and tested the fix on
-the phone. The version posted here is Claude's work: Claude brought it
-to upstream standards, rebased it onto linux-next, checked the facts
-against the AK09918 datasheet and wrote this message. I have read the
-code and I am responsible for it.
----
- drivers/iio/magnetometer/ak8975.c | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+--OgJhTnpxkiJ/OAip
+Content-Type: application/pgp-signature; name=signature.asc
 
-diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
-index 5e32a61ae..144933eaa 100644
---- a/drivers/iio/magnetometer/ak8975.c
-+++ b/drivers/iio/magnetometer/ak8975.c
-@@ -23,6 +23,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/property.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/string.h>
- #include <linux/time.h>
- #include <linux/types.h>
- #include <linux/wait.h>
-@@ -245,6 +246,7 @@ struct ak_def {
- 	u8 ctrl_masks[MASK_END];
- 	u8 ctrl_modes[MODE_END];
- 	u8 data_regs[3];
-+	bool no_fuse_rom;
- };
- 
- static const struct ak_def ak_def_array[] = {
-@@ -400,6 +402,8 @@ static const struct ak_def ak_def_array[] = {
- 			AK09912_REG_HXL,
- 			AK09912_REG_HYL,
- 			AK09912_REG_HZL},
-+		/* Sensitivity is fixed at 0.15 uT/LSB, there is no ASA */
-+		.no_fuse_rom = true,
- 	}
- };
- 
-@@ -602,10 +606,9 @@ static int ak8975_setup_irq(struct ak8975_data *data)
- }
- 
- /*
-- * Perform some start-of-day setup, including reading the asa calibration
-- * values and caching them.
-+ * Read the sensitivity adjustment values from the fuse ROM.
-  */
--static int ak8975_setup(struct ak8975_data *data)
-+static int ak8975_read_asa(struct ak8975_data *data)
- {
- 	struct i2c_client *client = data->client;
- 	struct device *dev = &client->dev;
-@@ -631,6 +634,28 @@ static int ak8975_setup(struct ak8975_data *data)
- 	if (ret < 0)
- 		return dev_err_probe(dev, ret, "Error in setting power-down mode\n");
- 
-+	return 0;
-+}
-+
-+/*
-+ * Perform some start-of-day setup, including reading the asa calibration
-+ * values and caching them.
-+ */
-+static int ak8975_setup(struct ak8975_data *data)
-+{
-+	struct i2c_client *client = data->client;
-+	struct device *dev = &client->dev;
-+	int ret;
-+
-+	if (data->def->no_fuse_rom) {
-+		/* ASA = 128 means no adjustment in raw_to_gauss() */
-+		memset(data->asa, 128, sizeof(data->asa));
-+	} else {
-+		ret = ak8975_read_asa(data);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (data->eoc_gpiod || client->irq > 0) {
- 		ret = ak8975_setup_irq(data);
- 		if (ret < 0)
+-----BEGIN PGP SIGNATURE-----
 
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-ak8975-ak09918-asa-e313ab6536e7
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCDIwAKCRB4tDGHoIJi
+0jCTAQCzWvG1swCfM//NOlLwJ1dU1Gu9Yui5X0IgToi377aunAEAvR5QSrnDjWYy
++zmyvXQydf/prRWZNB+Pfu6HFlTAFA8=
+=Fl2E
+-----END PGP SIGNATURE-----
 
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
-
-
+--OgJhTnpxkiJ/OAip--
