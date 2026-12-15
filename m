@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356406;
-	b=QwzqhjX/T1F2EDy4X1pftzSP02vaH2N3NWh+ISx/rmrgrKpuSjxB6s5+nLOEXitcZAiO
-	 Oz5dLyU2PwRIrsu+i92J2RoNxuPNjlLaWQyKrstPSF7RHbRKgFsDq+5tyPKS1ukrLBLjK
-	 t3d5oIFVxywoL9aBuWdfKVI8Dvht7EtMlocH0A6x4vOULk3ye9izEmbPqEJU/zFaYBg/y
-	 CJvR0DaNFr7gNg3n+M2lxlvZ0OFstWe8VhLCdMMa2hdURBw3x7fupuy2N/3NqcQJbkUMK
-	 3/FCP7tKqulGbFyj0RIrz+fhT+uB10ngOKXOT1acGgR658G+lvVzN2Hwvql1fWpC05g==
+	t=1797361654;
+	b=gGmPXNBgEOBdsw1ZojBbxOcoqa9O11gtcS3WxONqKXKEx2Vk8WzQkJB7rlsLqWMmn4Jl
+	 3PyTkZE8/DMu6VqHzSk4oX2HG1a3lo6umvezFtnsCF3KfNqyh+hOoiddbDgipdbOCqWl/
+	 QqJoItnPI9AabAKmKLKsxbfDtPz3X6xq9pgv1URBoiP5oCFh7K34bfdT9Q4ZRiH3yGOjz
+	 PgjaZCZ4nvMg6kf57vpE2DCr7K5ICf4HgP7X+4+3YOz8fmsK0n6JBFao6aKafm72olxK0
+	 PzTpNzgR3LdsGBBplguzJkYu5HNaIW+vH66uuRb08NP0c10c5PhpvUHmz4QozltSIHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361654;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EF/dWOi+r5J12FkWNcyKOFZQfzW2kWIEGlS/FEQYTU0=;
-	b=ubqeY5CxecLzVyoykkI/61M1J77PycF//WvfGMGP8hN0LP/FY2IudGUW0/OUNBElWiL3
-	 CVwvHKzQDzuD23TsxSadEyCftSlC8ZY/nd58MCqRIIhbsEGHYDInLdHtMKfaJsRuFTsk3
-	 X7XuNjy+pbidvpQ0/HX73aRgHOi0wvudVoCpqU2nXha0mf7UlVHImxi3wqZ0tAejS9k2l
-	 XDtg0JVTYzfkRTEDFddgLuLNQdkXpmSUdP/LnCV+M+RPso+Ci6at/nLyJ4vkd/t/wO2LB
-	 iXHelKKiYR1OuxikQ9EaDTxw8hrBZK+BD5gGzBh2m9vhzKsZ4AZSXSGP8zehhcI/Brw==
+	bh=Ebzc7cmw1eGeDx5/6oEnd1YTVqGNSjkyAnhyjGFKECo=;
+	b=Dxyqn/6mkaOpmN53G1Fs2eLHHtivjdcK3e5Kh2JuY7nQtvGIcW8ctV4wanKNwrMeesnb
+	 LbmD+zqwygfpZvbMM8pJMLI4YguEUDRN3mp1MeuoBmOu59J/BQ/OfbDI1sNbZTWryKCbg
+	 5yWHXydAmUGVZxeaaRNM9fnT0ppHafdcYbzDFpDYha5JNKSfH5TF7wYiwa8G0pmJ96hmr
+	 PpCT1iUMGEQueYQjjOlfwl0BcL6ZxDwLpMfjITP2pwUUY07DAWonkDAvVx3m5pVt1Rxg4
+	 kfEwrtLQDb+46IuQeutIQh66w8kY9r+1R2WLDivgH/LScjHxat6g4mDo+SJBPN7UW6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oE7T1ocd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh+FrUGo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43182606A31D;
-	Tue, 15 Dec 2026 17:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDB8606A31D;
+	Tue, 15 Dec 2026 19:07:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oE7T1ocd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C2F1F00936;
-	Tue, 15 Dec 2026 17:40:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh+FrUGo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E063D1F00936;
+	Tue, 15 Dec 2026 19:07:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356406;
-	bh=EF/dWOi+r5J12FkWNcyKOFZQfzW2kWIEGlS/FEQYTU0=;
+	s=k20260515; t=1797361653;
+	bh=Ebzc7cmw1eGeDx5/6oEnd1YTVqGNSjkyAnhyjGFKECo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oE7T1ocd1jLGjQVFwYVW6td7KS9XvdYnFl/RVCQhrgNn6+aJ1dlPrDZ9mPopiNwGI
-	 L/dVR6xBz9WpzO23GSqdIa4bdQ/1nbzQt9Fn5vIZQzbZYjtIhr+Pqs2u/DW3fb4b2r
-	 9ykR/soVAUIhhHh4WXvCHVUfT7tu57yshcl9NzMtQ9X9EFkGhZ/z5KLzQOXEAdc3t6
-	 LuME+4XsQJBFAWyWs0t5E0+61Qb2OsRmVnm4GJxNXxvlgDtvpJTWujNKLeySEtIFm+
-	 Ql4RDMesLTAa486TIRZs1AFtzypAVtzFVRqLErqr9GUYI8tf632Wmo1kDCAZohpBFf
-	 bUT5PCKdQ/4Cw==
-Date: Tue, 15 Dec 2026 17:39:59 +0000
+	b=Qh+FrUGoKhUUazX1vNd1i2A0564WANNG/sAD0+aalj3XarFUecl/HIgst/D1rO/gP
+	 5nyQe1tRBqVuCePW8EbaEZul8GoCoGVo9qv8iC7rPURhYSs9+xCU+zino5/Nev6x8O
+	 7VzPg6A0lnOIm23INxgUkchqxJoJGyEat4TLoGE8oxUvOeSEfYyV0FXdcRI9l+HP1U
+	 Hv0U2ApSZBxvs2KHdYyXy82UEudzdMUd2VtA+POJhaOO3pMUxfl43YcY2QCi03aiYB
+	 nwZn4Xbav2/xXJuudVSnCBtaBaQUfWyC86GXV9QSo8+wpoeBKOc/C00IVfvOy0XS/6
+	 j2K6IFhc53w9Q==
+Date: Tue, 15 Dec 2026 19:07:25 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Message-ID: <20261215-tycoon-object-35a3ee149be4@spud>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
- <20261208-friction-crabbing-cd2dc56b2358@spud>
- <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, linux-iio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, linux-sound@vger.kernel.org
+Subject: Re: [PATCH v3 01/12] dt-bindings: iio: adc: add stm32mp2 mdf filter
+Message-ID: <20261215-rely-spout-8eac0cf81e3d@spud>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -80,152 +80,441 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qRGHXyVWpm3a/5M9"
+	protocol="application/pgp-signature"; boundary="3hKOU+PjM2fQ4QBY"
 Content-Disposition: inline
-In-Reply-To: <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-1-62589170d6fd@foss.st.com>
 
---qRGHXyVWpm3a/5M9
+--3hKOU+PjM2fQ4QBY
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 11:37:12AM +0800, Damon Ding wrote:
-> Hi Conor,
+On Tue, Dec 15, 2026 at 06:38:06PM +0100, Olivier Moysan wrote:
+> Add bindings that describes STM32 MDF settings to support
+> digital filtering for Pulse Density Modulation (PDM) microphones
+> and analog sigma delta modulators, on STM32MP2 SoCs.
 >=20
-> On 12/9/2026 3:42 AM, Conor Dooley wrote:
-> > On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
-> >=20
-> > > > > +
-> > > > > +  interrupts:
-> > > > > +    maxItems: 1
-> > > > > +    description: Used by the individual functions to signal even=
-ts.
-> > > > > +
-> > > > > +  "#address-cells":
-> > > > > +    const: 0
-> > > > > +
-> > > > > +  "#size-cells":
-> > > > > +    const: 0
-> > > > > +
-> > > > > +  pwm:
-> > > > > +    type: object
-> > > > > +    allOf:
-> > > > > +      - $ref: /schemas/pwm/pwm.yaml#
-> > > > > +    additionalProperties: false
-> > > > > +    description: PWM generation function.
-> > > > > +
-> > > > > +    properties:
-> > > > > +      compatible:
-> > > > > +        const: rockchip,rk3576-pwm-output
-> > > > > +
-> > > > > +      "#pwm-cells":
-> > > > > +        const: 3
-> > > > > +
-> > > > > +    required:
-> > > > > +      - compatible
-> > > > > +      - "#pwm-cells"
-> > > >=20
-> > > > Why is this not just part of the parent node?
-> > > > There's no conflict of resources, it looks like a convince to probe=
- a
-> > > > driver rather than some actual property of the hardware.
-> > > >=20
-> > > > > +  capture:
-> > > > > +    type: object
-> > > > > +    additionalProperties: false
-> > > > > +    description: PWM capture function, exposed through the count=
-er framework.
-> > > > > +
-> > > > > +    properties:
-> > > > > +      compatible:
-> > > > > +        const: rockchip,rk3576-pwm-capture
-> > > > > +
-> > > > > +    required:
-> > > > > +      - compatible
-> > > >=20
-> > > > Same here, no properties at all so this looks like it exists just to
-> > > > probe a driver conveniently.
-> > > >=20
-> > > > Why can't you drop the child nodes entirely and do your pwm v
-> > > > tach/counter decision based on whether or not there is a #pwm-cells
-> > > > property in the node?
-> > >=20
-> > > Agreed. Will follow your suggestion in v7.
-> > >=20
-> > > I think the boards can use /delete-property/ to make that choice, sin=
-ce
-> > > there are only two functions now.
-> > >=20
-> > > For the future: when we add more functions (say an A/B phase counter =
-or
-> > > IR transmit), would a "rockchip,pwm-mode" property selecting the
-> > > function be acceptable, similar to "atmel,usart-mode" in
-> > > drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
-> > > drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
-> > > function driver based on the mode?
-> >=20
-> > It's going to be hard to add this after the fact though, because what is
-> > the default that no property represents? The current binding brings in
-> > two modes - counter and PWM.
-> >=20
-> > This kind of thing is why we like having bindings complete from their
-> > addition, even if the drivers don't make use of the features.
-> >=20
-> > A/B phase counter sounds more like a counter mode than a PWM mode. IR
-> > transmit on the other hand does seem like a PWM-ish thing, but how does
-> > it actually work? Seems like something that would require more
-> > properties than just a mode in order to use properly, like a carrier
-> > frequency or similar?
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+
+=46rom a quick skim, everything from
+https://lore.kernel.org/all/20261203-acuteness-front-db9dccc3746e@spud/
+still applies here.
+
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
+> ---
+>  .../bindings/iio/adc/st,stm32mp25-mdf.yaml         | 343 +++++++++++++++=
+++++++
+>  include/dt-bindings/clock/st,stm32mp25-mdf.h       |  16 +
+>  2 files changed, 359 insertions(+)
 >=20
-> Let me list all PWMv4 IP functions, all mutually exclusive. This series
-> only implements the first two:
+> diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.y=
+aml b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
+> new file mode 100644
+> index 000000000000..3e1575ba5bc2
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
+> @@ -0,0 +1,343 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/adc/st,stm32mp25-mdf.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: STMicroelectronics STM32 Multi-function Digital Filter (MDF) ADC
+> +
+> +maintainers:
+> +  - Olivier Moysan <olivier.moysan@foss.st.com>
+> +
+> +description: |
+> +  STM32 MDF ADC is a sigma delta analog-to-digital converter dedicated to
+> +  interface external sigma delta modulators to STM32 micro controllers.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - st,stm32mp23-mdf
+> +      - st,stm32mp25-mdf
+> +
+> +  reg:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  "#clock-cells":
+> +    const: 1
+> +    description: |
+> +      Clock ID from dt-bindings/clock/st,stm32mp25-mdf.h. CCK0 and CCK1 =
+can
+> +      operate as MDF clock inputs or outputs. CLK_SITFn identifies the i=
+nternal
+> +      serial clock mux for SITFn, which can select CCK0 or CCK1. The res=
+et
+> +      parent is CCK0.
+> +
+> +  clock-output-names:
+> +    description: |
+> +      CCK0 and CCK1 are optional output clocks, which share the same clo=
+ck frequency,
+> +      but can be gated independently to save power.
+> +    minItems: 1
+> +    uniqueItems: true
+> +    items:
+> +      - enum: [cck0, cck1]
+> +      - const: cck1
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +  ranges: true
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  access-controllers:
+> +    maxItems: 1
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  st,interleave:
+> +    description: |
+> +      Number of interleaved filters, starting from filter 0. For a value=
+ N,
+> +      filters 0 through N - 1 participate in interleaving. Their samples=
+ are
+> +      multiplexed into a single channel and retrieved through the device
+> +      associated with filter 0. Filters 1 through N - 1 must be enabled =
+and
+> +      inherit their configuration from filter 0. If absent, interleaving=
+ is
+> +      disabled.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 2
+> +    maximum: 8
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - ranges
+> +  - clocks
+> +  - "#address-cells"
+> +  - "#size-cells"
+> +
+> +additionalProperties: false
+> +
+> +patternProperties:
+> +  "^sitf@[0-9]+$":
+> +    type: object
+> +    description: |
+> +      Serial interface configuration, managed by the MDF core. Pin contr=
+ol
+> +      states for the serial interface pins belong to the MDF parent node.
+> +
+> +    properties:
+> +      reg:
+> +        description: Specify the SITF serial interface instance
+> +        maxItems: 1
+> +
+> +      st,sitf-mode:
+> +        description: |
+> +          Select serial interface protocol
+> +          - spi: SPI mode
+> +          - lf_spi: low frequency SPI mode for low power applications
+> +        $ref: /schemas/types.yaml#/definitions/string
+> +        enum:
+> +          - spi
+> +          - lf_spi
+> +
+> +    required:
+> +      - reg
+> +      - st,sitf-mode
+> +
+> +    additionalProperties: false
+> +
+> +  "^filter@[0-9]+$":
+> +    type: object
+> +    description: Digital filter path child node
+> +
+> +    properties:
+> +      compatible:
+> +        enum:
+> +          - st,stm32mp25-mdf-dmic
+> +          - st,stm32mp25-mdf-adc
+> +
+> +      reg:
+> +        description: Specify the MDF filter instance
+> +        maxItems: 1
+> +
+> +      interrupts:
+> +        maxItems: 1
+> +
+> +      dmas:
+> +        maxItems: 1
+> +
+> +      dma-names:
+> +        items:
+> +          - const: rx
+> +
+> +      "#io-channel-cells":
+> +        const: 1
+> +
+> +      '#address-cells':
+> +        const: 1
+> +
+> +      '#size-cells':
+> +        const: 0
+> +
+> +      st,cic-mode:
+> +        description: |
+> +          Cascaded-integrator-comb (CIC) filter configuration
+> +          - 0: MCIC & ACIC filters in FastSinc mode
+> +          - [1-3]: MCIC & ACIC filters in Sinc mode order 1 to 3
+> +          - [4-5]: Single CIC filter in Sinc mode order 4 to 5
+> +          For audio purpose it is recommended to use CIC Sinc4 or Sinc5
+> +          This property is mandatory for filter 0 or filters not used in=
+ interleave mode.
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        minimum: 0
+> +        maximum: 5
+> +
+> +      st,delay:
+> +        description: Filter delay in samples
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 127
+> +
+> +      st,rs-filter-bypass:
+> +        description: Bypass RSFLT reshaping filter.
+> +        $ref: /schemas/types.yaml#/definitions/flag
+> +
+> +      st,hpf-filter-cutoff-bp:
+> +        description: |
+> +          High Pass Filter (HPF) cut-off frequency expressed as a fracti=
+on of the PCM sampling rate.
+> +          Cut-off frequency =3D st,hpf-filter-cutoff-bp x Fpcm / 10000.
+> +          If this property is not defined the HPF is disabled.
+> +        enum: [625, 1250, 2500, 9500]
+> +
+> +      st,sync:
+> +        description:
+> +          Synchronize to another filter.
+> +          Must contain the phandle of the filter providing the synchroni=
+zation.
+> +        allOf:
+> +          - $ref: /schemas/types.yaml#/definitions/phandle-array
+> +          - maxItems: 1
+> +
+> +      st,sitf:
+> +        $ref: /schemas/types.yaml#/definitions/phandle-array
+> +        items:
+> +          - items:
+> +              - description: Phandle of the serial interface connected t=
+o the digital filter
+> +              - description: |
+> +                  The phandle's argument selects the bitstream on the fa=
+lling or rising edge
+> +                  of the serial interface clock:
+> +                  - 0: rising edge
+> +                  - 1: falling edge
+> +                enum: [0, 1]
+> +                default: 0
+> +        description:
+> +          Should be phandle/bitstream pair.
+> +
+> +      mdf-dai:
+> +        type: object
+> +        description: Audio interface for the MDF filter
+> +
+> +        properties:
+> +          compatible:
+> +            const: st,stm32mp25-mdf-dai
+> +
+> +          "#sound-dai-cells":
+> +            const: 0
+> +
+> +          io-channels:
+> +            description:
+> +              From common IIO binding. Used to pipe external sigma delta
+> +              modulator or internal ADC output to MDF channel.
+> +
+> +          power-domains:
+> +            maxItems: 1
+> +
+> +          port:
+> +            $ref: /schemas/sound/audio-graph-port.yaml#
+> +            unevaluatedProperties: false
+> +
+> +        required:
+> +          - compatible
+> +          - "#sound-dai-cells"
+> +          - io-channels
+> +
+> +        additionalProperties: false
+> +
+> +    required:
+> +      - compatible
+> +      - reg
+> +      - interrupts
+> +      - dmas
+> +      - dma-names
+> +      - "#io-channel-cells"
+> +      - "#address-cells"
+> +      - "#size-cells"
+> +      - st,sitf
+> +
+> +    patternProperties:
+> +      "^channel@([0-7])$":
+> +        type: object
+> +        $ref: adc.yaml
+> +        description: Represents the external channel which is connected =
+to the MDF.
+> +
+> +        properties:
+> +          reg:
+> +            maximum: 7
+> +
+> +          io-backends:
+> +            description:
+> +              Used to pipe external sigma delta modulator or internal AD=
+C backend to MDF
+> +              channel.
+> +            maxItems: 1
+> +
+> +        required:
+> +          - reg
+> +
+> +        unevaluatedProperties: false
+> +
+> +    allOf:
+> +      - if:
+> +          properties:
+> +            compatible:
+> +              contains:
+> +                const: st,stm32mp25-mdf-adc
+> +
+> +        then:
+> +          patternProperties:
+> +            "^channel@[0-7]$":
+> +              required:
+> +                - io-backends
+> +          properties:
+> +            mdf-dai: false
+> +
+> +    unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/st,stm32mp25-mdf.h>
+> +    #include <dt-bindings/clock/st,stm32mp25-rcc.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    mdf1: filter@504d0000 {
+> +      compatible =3D "st,stm32mp25-mdf";
+> +      ranges =3D <0 0x504d0000 0x1000>;
+> +      reg =3D <0x504d0000 0x8>, <0x504d0ff0 0x10>;
+> +      #address-cells =3D <1>;
+> +      #size-cells =3D <1>;
+> +      clocks =3D <&rcc CK_KER_MDF1>;
+> +      #clock-cells =3D <1>;
+> +      clock-output-names =3D "cck0", "cck1";
+> +      assigned-clocks =3D <&mdf1 STM32_MDF_CLK_SITF5>, <&mdf1 STM32_MDF_=
+CCK0>;
+> +      assigned-clock-parents =3D <&mdf1 STM32_MDF_CCK0>;
+> +      assigned-clock-rates =3D <0>, <2048000>;
+> +
+> +      sitf5: sitf@300 {
+> +        reg =3D <0x300 0x4>;
+> +        st,sitf-mode =3D "spi";
+> +      };
+> +
+> +      filter0: filter@84 {
+> +        compatible =3D "st,stm32mp25-mdf-dmic";
+> +        reg =3D <0x84 0x70>;
+> +        #io-channel-cells =3D <1>;
+> +        interrupts =3D <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
+> +        dmas =3D <&hpdma 63 0x63 0x12 0>;
+> +        dma-names =3D "rx";
+> +        st,cic-mode =3D <5>;
+> +        st,sitf =3D <&sitf5 0>;
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        channel@0 {
+> +          reg =3D <0>;
+> +        };
+> +
+> +        mdf-dai {
+> +          compatible =3D "st,stm32mp25-mdf-dai";
+> +          #sound-dai-cells =3D <0>;
+> +          io-channels =3D <&filter0 0>;
+> +        };
+> +      };
+> +
+> +      filter@104 {
+> +        compatible =3D "st,stm32mp25-mdf-adc";
+> +        reg =3D <0x104 0x70>;
+> +        #io-channel-cells =3D <1>;
+> +        interrupts =3D <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>;
+> +        dmas =3D <&hpdma 64 0x63 0x12 0>;
+> +        dma-names =3D "rx";
+> +        st,cic-mode =3D <2>;
+> +        st,sitf =3D <&sitf5 1>;
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        channel@1 {
+> +          reg =3D <1>;
+> +          settling-time-us =3D <1000>;
+> +          io-backends =3D <&sd_adc1>;
+> +        };
+> +      };
+> +    };
+> +
+> +...
+> diff --git a/include/dt-bindings/clock/st,stm32mp25-mdf.h b/include/dt-bi=
+ndings/clock/st,stm32mp25-mdf.h
+> new file mode 100644
+> index 000000000000..9892266477b0
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/st,stm32mp25-mdf.h
+> @@ -0,0 +1,16 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +#ifndef _DT_BINDINGS_CLOCK_STM32MP25_MDF_H_
+> +#define _DT_BINDINGS_CLOCK_STM32MP25_MDF_H_
+> +
+> +#define STM32_MDF_CCK0		0
+> +#define STM32_MDF_CCK1		1
+> +#define STM32_MDF_CLK_SITF0	2
+> +#define STM32_MDF_CLK_SITF1	3
+> +#define STM32_MDF_CLK_SITF2	4
+> +#define STM32_MDF_CLK_SITF3	5
+> +#define STM32_MDF_CLK_SITF4	6
+> +#define STM32_MDF_CLK_SITF5	7
+> +#define STM32_MDF_CLK_SITF6	8
+> +#define STM32_MDF_CLK_SITF7	9
+> +
+> +#endif /* _DT_BINDINGS_CLOCK_STM32MP25_MDF_H_ */
 >=20
-> 1. PWM TX: standard PWM output
-> 2. Capture: measure pulse durations on input
-> 3. Frequency meter/Counter: measure input signal frequency or count
-> input edges
-> 4. A/B phase counter: quadrature encoder, motor control
-> 5. IR TX: infrared transmit
-> 6. IR RX: infrared receive
+> --=20
+> 2.43.0
 >=20
-> #pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
-> subsystem and are mutually exclusive with capture; a generic counter
-> mode would still need extra properties to differentiate them. IR RX
-> works with the standard `linux,rc-map-name`, while IR TX has no matching
-> standard binding.
->=20
-> So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
-> select the mode up front would be a better fit.
 
-Oh god, I let this get away from me - sorry.
-
-I think doing something about this up front is the right idea, yeah.
-foo,pwm-mode doesn't seem all that far from having different
-compatibles, but we much prefer things to be done that way.
-
-Having a mode for pwm itself feels redundant, so maybe you have
-
-foo,pwm-mode:
-  type: string
-  enum:
-    - pwm
-    - bla
-    - blah
-    - blagh
-  default: pwm
-or just made it mutually exclusive with pwm-cells (in which case my OCD
-objects cos foo,pwm-mode then can't do the thing it is named after!)
-
-
---qRGHXyVWpm3a/5M9
+--3hKOU+PjM2fQ4QBY
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayF7bwAKCRB4tDGHoIJi
-0ii8AP0V08XD8rG0m4btecu9+AchxVZcnhMoZOJAv9aoNwoXngEA/9nDbHyDsJP1
-3S1nk3h1n88i11AgzKT579nlEVBPDQ8=
-=Nt+J
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGP7QAKCRB4tDGHoIJi
+0jBuAP47D57Ilzkl0yIFJZxihgUvxdWGVar8oPNSHElPHW5lcAD9HbQ5eENnjQ+c
+8FnfLTby8eUuhXebhsNL4tyTbTfTLgU=
+=bkGg
 -----END PGP SIGNATURE-----
 
---qRGHXyVWpm3a/5M9--
+--3hKOU+PjM2fQ4QBY--
