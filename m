@@ -1,129 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.5
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797354554;
-	b=uk9R4ncYvDrFKoUWZh7k9nNlDOh5wDD3vdPNP7Q6wcrDK1UjQs7EybCuRl31LAL8ojD9
-	 ZPp9GYVRqKwxaVlWMTyMPGDzGv3ffhKddWqeZAIwVuGgB+un0I5S1SYtYwIw+hnHYOltZ
-	 Q4cIw6aFuq5ZFj10ZqLnuJw5y+4fElGeLujaO4QKa90bePIW+G2khRC/NPp0IArcwH/I7
-	 SJ4BaJ70SO4mOdOvrDeywOv+k96yjG876kwhWUMFF/fI+ccJ19ZxEFmr7MhaQIK6mz0YZ
-	 h8HBFa0IaBihbaQIn3xt1QSLiouMuejsrLMfYWGn6K9qyCHvWDxJWudQ0ieGOEj/wmg==
+	t=1797356317;
+	b=nlqG1Ck76Hn106bh55b6ULtHQHtQVdyuYpwg+Qo+3gZGB6qYaSGX5NPD7CDmypOF0E0w
+	 MnEubKSgWv/cHAqDrUuMVkYvrVJgfTo4yoWvhwIDRkmxZrrrWt5ODfBUWVZJLpTq6RcuL
+	 bFaDPLa2nXqUrca1tEvLJjxciK6uI3K8lbl55SPI2S3aUJPAVjJZwWSiNkxu/y7KEs+2M
+	 6EzIwsG1z2GEM97h1qu8MgeWVgm90qSt/g5A9bh2Xt1uFdVHyAqwVLGV1rpE3m94OgIzM
+	 N4rvTD3Qc7QVaSpJO9/NKpBIY2VeZ4+mDgtMkiRn1bPVPH1ML7zFewbPLIPCIDQvi3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354554;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356317;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mwqCR9H/2gO0su7baw2fj6FgGGQmfPzEhOCkoDddJVc=;
-	b=PRBt6gTgz43TpP4bUzN+iM6SteIQY4IoFAMonE5vq+9hGasjSsuXjri+gtAS8604KC1n
-	 N3wEdfaIi/Fk9VSZb6hguJEZvNF542EYyM9S3oyWmnqgOfiTmkKKxLVmUjMPXjxwfwbxp
-	 01BEXuqR6mX8LxEg9nJOK9p80npvd5wyvbvrRiLGUPJjxSNp+5koyjEMfCwqxXRs09eS5
-	 6WS3X9KYjjSDY4XTcBn+FRz22S2mZs3ZBnDTnjEVQWBgvIyTAhrb+CMXaoO11C/+1xZ4z
-	 APr2MgjY3JsoL0dJIdHainKjqWoND12WySQ8kzBs1bY67me8vYC0ciGtXbRtbxLSiLA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vVs0pbBHsYBlmoQYhHyBHSq4pOkBIhHdWzIzRW0Fcr4=;
+	b=XkVTZXRm/lDOy9jUnaGp3vytjghfTTvatOyMoGVcY12yCuHAuyQzDA86jM1e4OCVqyLh
+	 JqVy/w5pEC9pNH3WX0xM2BtHO22N1r8+OfUXHaKfatCiSuDgXEYWMen6cJkBCa+zAoZ6T
+	 q9/wHhshlzlDLJGrCiQ7O0wnfD+L6RC/gYU8UUXawKtCK446H8bx1B3dUEYGPmB9F1w/w
+	 oiLG9G4hQT/JBmN4RLEkJYP5OMPmcswYBHBBCwUXaBWPWdJ2KlwAw7AOwBiSZRPt525Gk
+	 3WKYO9degNGBJk2cDIV9fpR4lFC+r87+rl82ShphzzLNXb8/PcQAHHLxpO2lc5gIcbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=JA1jGbxJ;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=C9neoSZR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FhE3HuS6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.5
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013005.outbound.protection.outlook.com [40.107.159.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A198606A31D;
-	Tue, 15 Dec 2026 17:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A198606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E185E606A324;
+	Tue, 15 Dec 2026 17:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E185E606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=JA1jGbxJ;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=C9neoSZR
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH1DSD3138864;
-	Tue, 15 Dec 2026 12:09:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=mwqCR9H/2gO0su7baw2fj6FgGGQmfPzEhOCkoDddJVc=; b=JA1jGbx
-	JcWAs1kjFG+iRXTCca6M5x4eagz7CMKXN3uBT/y8ntcUCx0+xDcIjPpPTVoa4Yzj
-	+lWzHA6Sn/eHAFZ5ZbCu7CvkWzC6/w0RXrTWTqT6Zvq+eWORJBv9y/ppHuLWdOJo
-	E/EdeRgP3WW9cif/i9Wdu+Jv7W/Y8zHSV/nTOMpnbHX3n5DgvpSkFdLjFzZUpOcJ
-	MYZZ2GnKbIwVYFAa3z67j0WX8CiGle6ZZsF7S0ZLj29qMYs29Kep3JaiEwN9vN54
-	dXvn52PS8sy/dfFKBDYOWay2YdCMr1snm2VtxGKfBgXp2K/4G4/Vms+cF3cCBHyH
-	yd1ue1nmCkReh5w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=mwqCR
-	9H/2gO0su7baw2fj6FgGGQmfPzEhOCkoDddJVc=; b=C9neoSZRWEvnAMNOHMt8g
-	STSidrGjw/i/qIkifJOMvBzyJBRgTbYOVH39UqsWolqoFY6tMlG3nLXB5+jj+WwT
-	HutI78lvLeZiSxDY8gQpU6UGIuQFv3/79MC9C56Cbfj3Q3nROphGjmj7L6rcE8m+
-	hXBWTeYQM7o1Y0C5fpMDhT2xsDbiJJYoqZTEnpme7ktdBFSQ2Xi4xkZpvY79czIh
-	Dx9N5JnfaieBrj0ydQYiakeMR2E5WaWpGDsc3SLhwj+k3KDiwh55fX2Aw4MfdgZ8
-	1B9yqI8PBt+r/qiFocVJLHA2RT+GFuMT3Ar0DNWOA+jSrXnRS0/MRQJo4Hs1XNQI
-	Q==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010034.outbound.protection.outlook.com [52.101.46.34])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jh42675wa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 12:09:09 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FhE3HuS6
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JjKVZ+SLpA6kjeJG7z8u/p+HPxffJpuQ1og47YuyzlCYPBjtgN8gb8WFmzARvtBWO+zTf8SF4EgOizMOPo5k3bLgXBkQ+JiBtRkF/bDBbFlzP0pwAzWQgEsuWHnDe6qcdd2sMs+byXNVRDg3RETQb/R2rpH+mFimtnX8ZhH44aZLZp/NRVuUFnfgJ/TsWxXFbHaLVi+xsAe8pTOaBGdY90G6JHVm1hn71TD4gVuhDodc2yq+7kljhXV3LLnVl7d5ggOHmI6aoKlAxp9qZ4N6zVlYM51tP0jpDbx+6nYSYxLcUyyzWZ4/RpuShiey+SDIQa6sIkTkij76PE9jz6OSwg==
+ b=yFan+f+VAxEbTvpat7FjLdHg/QSX6b3emAHroMSH/xtVlbL2RO8ZuPrGbcxDTM05nooV8ttNSSN1jU2du4ZchFxqXIWoYpUxi54AtoPBZ3kiAmV6qrBNA4xAsCJNnvPiTw4x8ojIULYHcne1IUl1SgVTZv9qj2bXo4ZqX4vz3R7OnlbdcQY8xG17stMFt8ZCzp+lj5VgtbSL9dvm1HlNc1v60iebfyQ99Evvbd/V/LG9K81VPynGvDW96cDLuFqPulNIjgJTocLXU0R2aQJSrqdX19mZ+JMseStGqPjESbrJyaKvdFDc3o6R1wp5fdqEzUZJ5gSLKYY1wZB8svGo1A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mwqCR9H/2gO0su7baw2fj6FgGGQmfPzEhOCkoDddJVc=;
- b=tUOHqptybhqgMA3d6dtf29CVn76YwYQnsFZWJ99RPwTfbm9CQYu2hwk2/EKV9GmpFP1bF/go8IwtQPLHgPOh+gJe58ljlJcd1pzR2Yu5qJtxc6pv8MQNNi+3ijwE+prSqpx8CQWdVuE6crqV3kIjVoewnWkscfMhajHPkbyNyXUePHSJeTNdQnwEmoMNsgG8yNFPjiMJ2UsbIUQlyBXId7ACSU2fFLOxQd87+NpEfH66AVevV0UBGQr17kCqDgTFtSXAwVKSeExWRXZp7fvad9zZz0Oi+pui7iMBT1gv1vt9gN282LUHClUOLNqewmzIbsoArPR8ae8SPPKu3lNFKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
- by PH0PR03MB6526.namprd03.prod.outlook.com (2603:10b6:510:b6::10) with
+ bh=vVs0pbBHsYBlmoQYhHyBHSq4pOkBIhHdWzIzRW0Fcr4=;
+ b=FvYK6I+OG1ikXnnIUh/PGxjESEesR2UVjLlE94QKb+kmPF7PUxCDqbQ3ZQa7Kv9gwPMZyvUjP2GRixHmUfenv6AQGPA2e88SvV0pL9MXqln+craeRRjowt5itOXyutik/LsEY+d1+FIh8oGBmtXwyUojy7TUMEgR3EK+7NYMpJRJMY16CbCDfR6PeFw3YFK6Rr0tjGfufjgqSr8eNviYg3URsU0X5leA+FMXWq3MhlVAod3uvO/bL0lrNbOkD5NRMfwJZDjBwzqxlBNhXZODqXlmXbHEdrnCrBcZK9MX9QqcvbtjLXyF5CX6zWMM7u4JaxnjyHBnrklf9OhhbMZgkw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vVs0pbBHsYBlmoQYhHyBHSq4pOkBIhHdWzIzRW0Fcr4=;
+ b=FhE3HuS6pWzb3TtZUJt/zt2gJ/CJrhvUem9AcUaJAT8/d35/PW5uVvZnXw154wZgpBVl4T4S7JN6r2D8gSdSJw05uIPUe0XjvFlv7ulaU4Bxes92Pq5+gcKiJHUqsjJW6i7/EU7gdH2vX2MPdxwBkTHzkOJMs65T/4S1kIf8SdY7C/z73zd702wr/0OnZIHU/GdcOv8RuhBghOsNZ53XieoXRUr/rD089QiMOsvqOgKJ/GhvQLWPUGsZTvOB3Mqsd+qewON5Td8pvIL8aFtOZSmGPjpR8vBoqVixy1d7QLBTijoRgwhI/mOVBtCChjQOKmFVPgKf3xjyVB6K0Rc/5g==
+Received: from DB8PR06CA0040.eurprd06.prod.outlook.com (2603:10a6:10:120::14)
+ by AM7PR10MB3621.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:13c::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 15 Dec
- 2026 17:09:05 +0000
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 17:09:05 +0000
-Date: Tue, 15 Dec 2026 17:08:59 +0000
-From: =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-        Conor Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux@analog.com,
-        devicetree@vger.kernel.org, Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v2 06/18] iio: adc: ad4170-4: Fix voltage bias programming and offset
-Message-ID: <20261215170859.1f445e326f937ea0@analog.com>
-In-Reply-To: <20261210-ad419x-release-v2-6-f51041539ebe@analog.com>
-References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
- <20261210-ad419x-release-v2-6-f51041539ebe@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MAD0EPF00000906.ESPP292.PROD.OUTLOOK.COM
- (2603:10b6:140::327) To SJ0PR03MB5469.namprd03.prod.outlook.com
- (2603:10b6:a03:28a::17)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 17:38:30 +0000
+Received: from DU2PEPF00028CFD.eurprd03.prod.outlook.com
+ (2603:10a6:10:120:cafe::6e) by DB8PR06CA0040.outlook.office365.com
+ (2603:10a6:10:120::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 15
+ Dec 2026 17:38:30 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DU2PEPF00028CFD.mail.protection.outlook.com (10.167.242.181) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:30 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 18:40:03 +0100
+Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 18:38:29 +0100
+From: Olivier Moysan <olivier.moysan@foss.st.com>
+Date: Tue, 15 Dec 2026 18:38:08 +0100
+Subject: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -133,219 +104,511 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
+	<jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko
+	<andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Philipp Zabel
+	<p.zabel@pengutronix.de>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, Philipp Stanner
+	<phasta@kernel.org>, Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam
+ Girdwood" <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav
+ Kysela" <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+CC: <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|PH0PR03MB6526:EE_
-X-MS-Office365-Filtering-Correlation-Id: eb147471-803e-42c6-1054-08df5ace1eb8
-X-LD-Processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFD:EE_|AM7PR10MB3621:EE_
+X-MS-Office365-Filtering-Correlation-Id: 40086724-be5c-4ad0-dc07-08df5ad23bbd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
- BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261022115727099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261009220027099003|261009221727099003|261009221227099003|261009223327099003|56012099006|5023799004|11063799006|4143699003|261009223027099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|921020|261026140227099003|10067099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261102130727099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261009223027099003|261009221227099003|6133799003|5023799004|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
- 1wqIvau1SAsy9bZfNjq0CNN3YNlZ51+YMEfqdxZjm6ZhIu91hmbE1nwJh7c+wCl6v8jUDybd0Kr2tx4SdAks2pnFm2O5K4eWhwQZj5JSkAV6HLF90R8fhSd8yTgOZhPpGOICk9YrSbQqqMdvRO7l1SrN0EeTHshAY7W8ZTeP97G1S4hHyh41UDhMtfmmS0si/z2qfN5Odn4z8C416vs3gJBCTzXp4RwQupUWZ9lIZfsn/KehW0DheqFkrhG9RYS9WgzX05gCWzO6WdftUdiNVIoTWv4Jv8w7G9xLyTRuSxRfNbNGlYAUf38GKmCxjA73wHO6ZA69ttg/79fS1xU6DsV756h06dlaHKVV8JdGzUvbztlDxROK3h5mErvgQqYYIUxDSx6XHTFJxoUCe2YekMrvkvJMV8nfvdx9XESld1pm9jbOntAo3tytf8fYfstIGIw6aBqAUgI6eUpwKNKvjRSEUbnvUoWCvMzyshwMfkhDAcwxWHC+h44UJHTFUWfJHGPcTlWyADJ/SfDzd5CuKg95SN40+3gNXzBTpuyfrTIyosdlOTa2kTNTRWJh3gY9xZmnalmNlgINI4GCw52+8jC2yIwDPbnjCF3WDO9XAooqXyIlsV/T6172k4XIkIxtyqMHeU0OnOq3xBRJOUEwLvAk2f4iOb9oCVIyeC/5OGU=
+	8MHFle6pNNra8S/zUn2b+0L823daC//SBKAdsf8JtuBMlmuMINHO78URwHfuWeXuO4gYiP8vEr3NZoYTHZ11GM7l+U+h+bSZbvSu4pEgnPbO/RLJS2oWCisdKIRRKnSOsDoUGLXD2sEMsUyf1Oc7yEjZea3MaUttv+bufqFdzID6ne23dQxrDsUpEKAMg2QR76YNVpvdaoTZtTK2GbLSDVZoG5CE+vYpTsYd9GWEg7eVcDorH3SUJIXK+UfJQzcVhnV7gKjwexX5YubJ47/LdcQeQpOb8DlCSF6Haj2KZ03zUyPb4utObOgwU1JM6Z/R5GGt7gO+UvGD6wCaTRV/2pfEJS83P2Y6qJbDmp9OVtUvWB8XVa4UcsGBfPxDpc4Jcx/3DuPmS1BRE5GcD/UAwTmGa5MSGaqKXn2ixJCIggGds15eLfxNC+qjMpx58tOpE+oPD2uBZZUiILjWGygF7ireNg6++ts0nNuBVbxEScvj3S4DJtms1S7JEN14eaMzU8QSJ1Hq6pErn+KiiTSWDp8F4KcDBs3mbUSBfqz9GvfYbcO8lWUJ5nFJz/W+5KDPzpFMVDl8YPXC7uEkyHGh9dVWoFNlzmP96RFB23mSsPi/h5lwgF2RsCjcEc5kRn6fjvs1qtiMCLra6ZyR0jMqICF7poOBoZhPisr+FNJotIFomm18JuvhP9nPbtlL99RSzm1nR1911BTpbm73ZOWxySmK2DCseDZdULv/zfLCCqN7QIo+ox8Ty2r/CwD9XZ72
 X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261022115727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223327099003)(56012099006)(5023799004)(11063799006)(4143699003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(921020)(261026140227099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261102130727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261009223027099003)(261009221227099003)(6133799003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?N0Yzd2JYU1hFUzZqM3NTUy8vcTJCM0sxbUtkUHJmMEVFMlZWUnUrNXZYaTAy?=
- =?utf-8?B?V05TalZweXlxbVJhTW8zRDg3czVSSkhrY25uRDMra2ZGN1R2QmYvWC9WdUlD?=
- =?utf-8?B?WUpSN2NYdCtYeFk2eFlpbXZOenVWb25FRitUWFphMDIwODVnU3o3d2tYR2s0?=
- =?utf-8?B?eElMeUd5VUQxRmNsUU40TTJ1cUJJVnorMnR3dkdrNktwS1R0TTh1OVBPWlZO?=
- =?utf-8?B?dUZQRUswZWtHbTJGbUdlVmtMUXBJeWg2dzFGOXBDYUw5ZXJicHFLNndBY2l1?=
- =?utf-8?B?R2ZFM3JRWXM3Rk5vZDFpOWkyNnhpRGluVXBNOEp4Z2s1bjlxRCsvYVJvRVhz?=
- =?utf-8?B?VldSbG4xNzVzWXV1ZDVJaDUrN1VrT2lGS2hkK24xTjgyYlZiN05NT29jNUFR?=
- =?utf-8?B?RmM4clJxUEx5Y1ZqcURCNWNwVjIvaEhsR3FvUEZvMWVhRHU0R0tmQUxPdS85?=
- =?utf-8?B?L2NjeWtUTzhEZmRRV09LcFRSSWJmOXJDTE9sSk1sSlBrSHEySk1nNmVxTndT?=
- =?utf-8?B?U2FMd3g0M2VpZ1pBRlMxUmMxY2VzaTRBMUJRci8rUXpJM2xnMXNIaUN6aGVI?=
- =?utf-8?B?LzZaem9QN2NGdkk1TnBkbXJMZzFGV3J2Z3pKU0hxWUo0NUNHRFFST25pN0Np?=
- =?utf-8?B?eUdMa1lUS25rb0QzMUhBdWNCTGJhTXdnR0NMRmdsdml3blByZWp4eEhLbU9o?=
- =?utf-8?B?L01WdGJYYUx4bXVxZzZ1OTNaUUhURXRpMjNGdE1RN0NNeVgvVjloV25yK0hU?=
- =?utf-8?B?QmgvZ2ZibWVMVFNneXhzNjltN3VhTUdXVWpidUlqMEFBL0NlOTYrMXZMZmc3?=
- =?utf-8?B?TmM3OXFWMExvYTB0eUQvVVZIRjdpaWV4RDFIV3RYMFNjV09QVjhXOFNPMDRZ?=
- =?utf-8?B?cmhVaWROdFlSa2xUdWFJaEoybU9IMEloL2RsRjJiS3cwZTM2S3UrODN4Vmov?=
- =?utf-8?B?NTY4Z2xWR0ZSOVU5dkJyT0x0ank5M0JRQ0x3S3ZoOU85dmxvSW8zUEpOeHlX?=
- =?utf-8?B?aWdOemdxbHlQMk1VUTlFN0t5RGdJMDdlRXhacWJYVjZXd0NScWw2eWV6a3d5?=
- =?utf-8?B?YXVTcFdxakVUL1Q2R3JqaG9vVHF0Y2VsTDNCNWE4VCtDSlduMGlGbDJZcm5y?=
- =?utf-8?B?bHRRVkYycWpIUWVuNXMzekNEUkFNUjh5RWQ0RHZOaWl1V1ZLV3QvS3RVM0Ft?=
- =?utf-8?B?L1ZKTzZUd2lmZXY1ZXZjY1JLaUhyUFM2TVlxTCsvS2tReWhhN01BaEt6ZThi?=
- =?utf-8?B?STRhblpTeGpUNzU3V3g3QWMwM1o3citnZHl1REV4OUErTStKMThLYTJQRDBR?=
- =?utf-8?B?YStmRCtIYVM2ZlZ5R0d5YUt3Qys2TzZPR01Uc1NZUWpIRFlidHBJclpsUUNv?=
- =?utf-8?B?NjVxbWNCdHdhcGNJa0RRZjdySkc2cytLRTBWeU9tcTNLck4zYUlwc2xiN1d2?=
- =?utf-8?B?eTRPYWlySXFXWVg4UnlBZzI1ZWU3UUlieDhPYTAwamdiOEpnUlpzQzVDdVlq?=
- =?utf-8?B?SGlxckhEeWdvNm9SbWVKejdmY1lSK2RrM0E2a3c3M2JXdk5tSVhoZWx1U0du?=
- =?utf-8?B?RHdnY1lEbG5OSjYwTjdkNk00eGo5T0V6L3lRcUMvaTZHRW95QytremtqYlJv?=
- =?utf-8?B?ZkFOaWxpZ01JNFg5VWo0RWYrZ2xEbEFiMHF6TTVnR1dvVEVIdVpEOWxEV09R?=
- =?utf-8?B?SlgrRTJ2NnBIdm1IOFM5eDA3ck9pQjN1N043cWJVZ2EzQngyN1dsV09idlor?=
- =?utf-8?B?UDFCbmRvYmd4TWN5QmFYVTdTbXdaOUY0OU1RRnNjdTBEWXBkTTVqaGQ3WDdj?=
- =?utf-8?B?RE5yeTJ4NWZwTFZLVFVoUm41a0orUGNLQy9GMkh1SWNlVVcxZlcwLyt4Uno2?=
- =?utf-8?B?QzFLNmtyMmNHSU9Xc2laK1VRRExxUTdwZkdjeENPRXhVRDYvTGlJbkttbXIw?=
- =?utf-8?B?blpKdElRQWUvbWhtaEhpazdVdlZXWFJpQWlMcUp5ZVhYVTdsVDhiU1BMV2N6?=
- =?utf-8?B?UldKeUpvQmVxWVhHSldCVE5ENVk3L0dIY1hJSHMyL2J0NTBZQzg0RVJJSFND?=
- =?utf-8?B?ajlxbmc3aGJid1RlKzJ3c2xVNUs2VzZsdUNjYVJlbzd2Y2FwYnh0YVRaSktO?=
- =?utf-8?B?TnBrMStDRFRLWkN4VWVUZVlTUU9XK2MwZkVlWHpvZzg3SXo1UFdtbnpzVlhW?=
- =?utf-8?B?VDlBMlRGUndyUzBCKzVEczhjdFVUdGZra2JkN0I1TDZ3eDVQaitpWmVQTkUz?=
- =?utf-8?B?aTVkWXBFNFVTK0phRFpiZXJFTVEycTJ0MUVZcHV4MEpZc0xvaFBvZmwvUm1F?=
- =?utf-8?B?Rks1OXdiZlpENDZ1K0VqTDNMSW5JOWlydmg3d0hVM08yRG15U0N3UT09?=
-X-Exchange-RoutingPolicyChecked:
-	iO8diIyfAonyYCCO/3HD7BsyFMy8bDDZq4eu1OjnWsyWAl0DHdn+V3MaDC04hjB0xGxkTZ9JkUntkBM0T9qDA41JpJu4pNyO7rA8cASH4dAgnLOcDndTcD1vjTlHhIdOF9ZKtg36LAl5rkFrbC6DsqszmwWV+tEKGKeSQoY0JOxqFhdMRtuyeyghKK9weJJ0wSkGKK2kLywemxhocnU8pefCxLmDwkkcetSktEaB9Xt8T7SxeUtrVoCspf9sg7a6HOsuMhdCHiP0RqMpaNMQtxLqQnHeHkPI5ii3lQuy+ukCLvUID7p+FKKM4LV1yQmL8SbApytLTM+iDYQikV5WXw==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb147471-803e-42c6-1054-08df5ace1eb8
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:09:03.6796
+	11qnpW0iPYo015JTo+gDXnb3gjzbH4M4W0Jy7rC2ed1bQ0aPyHyojent9W/DJkFQ5Jnzc4ruY/+6olrgSSdd5mWhcxtW7siJHcHcVb0xYBKT36FCPDRTWT3NHikTKzi2rX/f6FRc9duLSJmMdvcupd8cfi11aD+PiQ5md2Ep1V5H7CL2B42c3n2gbispvRuH5T7X+OSsJxm5a/DqtnuoO8vCAql4XgooNzSumq2NMJt4d29PUpAhTyJBzKDxv26hJz9RTr2ISfTKeg+oNPGmhaU2uvvPLwf0nL7jljMNVtMx/Itp9D+KvbPfCjSj2OXGla1LnP3e9xfhK/AqrtfSlFTwEpoADyzPuSK4K4/04eQHApVBc2Hk0aTozZVJcRf2S3+lhkkAxgTyktWIzwb4A+Rl6kH/YJDzYTX4HnEsnJaDS1vgUsvhey5ETKeDILJN
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:30.1044
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: op+fTAW9exd9vncR1rTCxniS7tf1jYRTcwK/zrNtLyukzDmgfX3mCZ/Y1fXmXCdHg6YRHP5HALBllg1Q3dPYGg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR03MB6526
-X-Proofpoint-ORIG-GUID: U0fubZyxXueiYzfUKVyknXjrPvGOPuhK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX8t4L+VKKZD61
- lqh5UekE+y/EGWpFd7RuZTRmx57lf/zUkvFUUBLk4QGiFMpGhs7+IkTDChw3ymAX++3YO1rhnjC
- izFt/SIOPq02tv85n9I4cncOHhrXfsS14x0HKuYN7HlK78k8roog3vAutBn5IfmAATwTe/tfI4y
- nfvSSPxgtTigbZqk5+VKqpWzayuvbf8T2r26+Ca7weeFK1aJ00lXzoEHHMH+TPK0OT4VOTVQIno
- ZaQsAFkjTrp7zwAKQXETGjfgv5zmvRfcYtcwvBk3g9uuYBcn8z72mPk3t5DjQibNEJD+4WfHQQ3
- CN2SvDwx9Vkr7GDZbibyriF+l1nUl88gdXLX/SdJmIv4iYVUJZAG9peDXMY+/u8kYFL+630Tu3Z
- ZTH5s/I2Gokgu2RDKKA/leuZhZmcMElxsNd8H0MDT0YSNVbtHtgkD+ZSNceQ7A3ai4eFSYHZ+yC
- JVEBruOnysjzKhDpyLQ==
-X-Proofpoint-GUID: U0fubZyxXueiYzfUKVyknXjrPvGOPuhK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX9+SRB73FN3VK
- XQqt9d3FF5mdMkVmOLbem/ZfDyBAVfvulpmBkxmP3BBWYd8mitts9a6IBge9+9Rg8MbRm9Ti8hd
- SSuY+AORHB2UHLerHyGjyHqRU+D1tE8OZDVJO+7eUOY/Cv49KX+p
-X-Authority-Analysis: v=2.4 cv=Jb4pPkKV c=1 sm=1 tr=0 ts=6b217435 cx=c_pps
- a=VZSJMqPseUw/+4g/T0Awdw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22
- a=gAnH3GRIAAAA:8 a=JiL5hw9fIpFWH19WUO0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 adultscore=0 priorityscore=1501 clxscore=1011
- impostorscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150068
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40086724-be5c-4ad0-dc07-08df5ad23bbd
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DU2PEPF00028CFD.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR10MB3621
 
-On Thu, 10 Dec 2026 16:52:18 +0100, Janani Sunil wrote:
-> A bipolar voltage channel with diff-channels = <0 1> measures AIN0
-> relative to AIN1. For a floating source, setting adi,vbias-pins = <1>
-> on the ADC node holds AIN1 at mid-supply and gives the source a DC
-> reference. With AVDD at 5 V and AVSS at 0 V, AIN1 is biased to 2.5 V.
->
-> The adi,vbias-pins are recorded in pins_fn[] when parsing the firmware,
-> but V_BIAS is only written while setting up a thermocouple with
-> excitation properties. The bias is therefore never applied for other
-> channels, each thermocouple write replaces the whole register so a
-> later channel clears the bias of an earlier one, and a write failure is
-> logged and then discarded.
+MDF clock outputs can supply the serial interfaces and their external
+converters. Register CCK0 and CCK1 with the common clock framework so that
+consumers can configure and gate these outputs through the clock API.
 
-Kind of a different issue but given it makes not point to fix it
-separately as the code would still be bogus, fine by me.
+Implement rate selection using the processing and CCK dividers, checking
+the hardware limits and clock accuracy.
 
->
-> VBIAS is (AVDD + AVSS) / 2. The driver stores AVSS as a negative
-> voltage on split supplies, so subtracting it gives half the supply
-> span. With +/-2.5 V supplies, the driver uses 2.5 V for a pin biased
-> at 0 V and calculates an incorrect IIO offset.
->
-> Program V_BIAS once with all the listed pins after parsing them, and
-> fail probe if the write fails. Calculate the bias voltage for the
-> IIO offset using the signed supply midpoint.
->
-> The split-supply offset bug was identified and corrected with Codex.
+Expose helpers for child drivers to retrieve the CCK rate and restore its
+configuration.
 
-Jonathan already spoke about the above so nothing to add.
+Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+---
+ drivers/iio/adc/stm32-mdf-core.c | 334 ++++++++++++++++++++++++++++++++++++++-
+ drivers/iio/adc/stm32-mdf.h      |   5 +
+ 2 files changed, 336 insertions(+), 3 deletions(-)
 
->
-> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-> ---
+diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+index 3a66a86f0aef..766ed5780c40 100644
+--- a/drivers/iio/adc/stm32-mdf-core.c
++++ b/drivers/iio/adc/stm32-mdf-core.c
+@@ -9,18 +9,25 @@
+ #include <linux/bitfield.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
++#include <linux/clk-provider.h>
+ #include <linux/container_of.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
++#include <linux/device-id/of.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
+ #include <linux/export.h>
++#include <linux/gfp_types.h>
+ #include <linux/io.h>
+ #include <linux/list.h>
+-#include <linux/mod_devicetable.h>
++#include <linux/math.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/of_platform.h>
++#include <linux/overflow.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm.h>
+@@ -28,8 +35,8 @@
+ #include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/reset.h>
+-#include <linux/slab.h>
+ #include <linux/spinlock.h>
++#include <linux/string.h>
+ #include <linux/types.h>
+ 
+ #include "stm32-mdf.h"
+@@ -88,6 +95,7 @@ static const struct regmap_config stm32_mdf_regmap_cfg = {
+  * @n_active_ch: number of active channels
+  * @state_lock: serialize channel startup and shutdown
+  * @lock: lock to manage common resources
++ * @cck_freq_actual: actual output cck clocks frequency
+  */
+ struct stm32_mdf_priv {
+ 	struct stm32_mdf mdf;
+@@ -98,12 +106,25 @@ struct stm32_mdf_priv {
+ 	int n_active_ch;
+ 	struct mutex state_lock; /* Protect channel startup and shutdown */
+ 	spinlock_t lock; /* Manage common resources race conditions */
++	unsigned long cck_freq_actual;
+ };
+ 
+ #define STM32_MDF_MAX_CCK 2
+ #define STM32_MDF_MP23_FILTER_NB 4
++#define STM32_MDF_MAX_CCK_RATE 25000000
+ 
+-static struct stm32_mdf_priv *to_stm32_mdf_priv(struct stm32_mdf *mdf)
++struct clk_mdf_cck {
++	struct clk_hw	hw;
++	struct stm32_mdf_priv *priv;
++};
++
++static const struct clk_parent_data clk_cck_parent_data[] = {
++	{ .index = 0 },
++};
++
++#define to_clk_mdf_cck(_hw) container_of(_hw, struct clk_mdf_cck, hw)
++
++static inline struct stm32_mdf_priv *to_stm32_mdf_priv(struct stm32_mdf *mdf)
+ {
+ 	return container_of(mdf, struct stm32_mdf_priv, mdf);
+ }
+@@ -195,6 +216,20 @@ int stm32_mdf_core_trigger(struct stm32_mdf *mdf)
+ }
+ EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_trigger, "stm32-mdf-adc");
+ 
++/**
++ * stm32_mdf_core_get_cck() - Get the configured CCK frequency
++ * @mdf: MDF instance
++ *
++ * Return: The actual CCK frequency, in Hz.
++ */
++unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf)
++{
++	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
++
++	return priv->cck_freq_actual;
++}
++EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_get_cck, "stm32-mdf-adc");
++
+ /**
+  * stm32_mdf_core_lock_kclk_rate() - Prevent changes to the MDF kernel clock rate
+  * @mdf: MDF instance
+@@ -234,6 +269,33 @@ void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf)
+ }
+ EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_unlock_kclk_rate, "stm32-mdf-adc");
+ 
++/**
++ * stm32_mdf_core_restore_cck() - Restore the MDF kernel clock rate
++ * @mdf: MDF instance
++ *
++ * Set the kernel clock to the rate recorded when the MDF core was probed.
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf)
++{
++	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
++	struct device *dev = priv->dev;
++	int ret;
++
++	ret = clk_set_rate(priv->kclk, priv->kclk_rate_hz);
++	if (ret) {
++		dev_err(dev, "Failed to change kernel clock rate from [%lu]Hz to [%lu]Hz: [%d]\n",
++			clk_get_rate(priv->kclk), priv->kclk_rate_hz, ret);
++		return ret;
++	}
++
++	dev_dbg(dev, "MDF kernel clock rate changed to [%lu]Hz.\n", priv->kclk_rate_hz);
++
++	return 0;
++}
++EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_restore_cck, "stm32-mdf-adc");
++
+ /**
+  * stm32_mdf_core_stop_mdf() - Stop an MDF channel
+  * @mdf: MDF instance
+@@ -261,6 +323,265 @@ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf)
+ }
+ EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_stop_mdf, "stm32-mdf-adc");
+ 
++static int stm32_mdf_core_cck_dividers(struct device *dev, unsigned long rate,
++				       unsigned long parent_rate, unsigned long *procdiv,
++				       unsigned int *cckdiv)
++{
++	unsigned long ratio, delta, delta_ppm;
++
++	if (!rate || rate > STM32_MDF_MAX_CCK_RATE || !parent_rate)
++		return -EINVAL;
++
++	ratio = DIV_ROUND_CLOSEST(parent_rate, rate);
++	if (!ratio) {
++		dev_err(dev, "CCK frequency above kernel frequency\n");
++		return -EINVAL;
++	}
++
++	delta = abs(parent_rate - (ratio * rate));
++
++	delta_ppm = div64_ul(1000000ULL * delta, parent_rate);
++	if (delta_ppm > 1000) {
++		/* If frequency deviation is higher than 1000 ppm return error */
++		dev_dbg(dev, "CCK clock deviation [%lu] ppm too large: [%lu] vs [%lu] Hz\n",
++			delta_ppm, DIV_ROUND_CLOSEST(parent_rate, ratio), rate);
++		return -EINVAL;
++	} else if (delta_ppm) {
++		dev_dbg(dev, "CCK clock frequency not accurate: [%lu] ppm deviation\n", delta_ppm);
++	}
++
++	/*
++	 * The total divider ratio must be split between proc divider and cck divider. Try to
++	 * maximize cck divider first, to help fulfilling frequency ratio requirements between fproc
++	 * and fcck.
++	 */
++	*cckdiv = min_t(unsigned long, ratio, MDF_CKG_CCKDIV_MAX);
++	while (ratio % *cckdiv)
++		(*cckdiv)--;
++	*procdiv = ratio / *cckdiv;
++
++	if (*procdiv > MDF_PROCDIV_MAX) {
++		dev_err(dev, "Proc divider out of range: %lu > %lu\n", *procdiv, MDF_PROCDIV_MAX);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int stm32_mdf_core_cck_divider_set_rate(struct stm32_mdf_priv *priv, unsigned long rate,
++					       unsigned long parent_rate)
++{
++	struct device *dev = priv->dev;
++	unsigned long procdiv;
++	unsigned int cckdiv;
++	int ret;
++
++	ret = stm32_mdf_core_cck_dividers(dev, rate, parent_rate, &procdiv, &cckdiv);
++	if (ret)
++		return ret;
++
++	/* Configure CKGCR register */
++	dev_dbg(dev, "Set MDF dividers: CCKDIV [%u], PROCDIV [%lu]\n", cckdiv, procdiv);
++	ret = regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
++				 MDF_CKG_CCKDIV_MASK | MDF_CKG_PROCDIV_MASK,
++				 FIELD_PREP(MDF_CKG_CCKDIV_MASK, cckdiv - 1) |
++				 FIELD_PREP(MDF_CKG_PROCDIV_MASK, procdiv - 1));
++	if (!ret)
++		priv->cck_freq_actual = DIV_ROUND_CLOSEST(parent_rate, procdiv * cckdiv);
++
++	return ret;
++}
++
++static int stm32_mdf_core_cck_set_rate(struct clk_hw *hw, unsigned long rate,
++				       unsigned long parent_rate)
++{
++	struct clk_mdf_cck *clk = to_clk_mdf_cck(hw);
++	struct stm32_mdf_priv *priv = clk->priv;
++
++	return stm32_mdf_core_cck_divider_set_rate(priv, rate, parent_rate);
++}
++
++static int stm32_mdf_core_cck_determine_rate(struct clk_hw *hw, struct clk_rate_request *req)
++{
++	struct clk_mdf_cck *clk = to_clk_mdf_cck(hw);
++	struct stm32_mdf_priv *priv = clk->priv;
++	unsigned long procdiv;
++	unsigned int cckdiv;
++	int ret;
++
++	/* CCF ignores set_rate() errors: validate the requested rate here. */
++	ret = stm32_mdf_core_cck_dividers(priv->dev, req->rate, req->best_parent_rate, &procdiv,
++					  &cckdiv);
++	if (ret)
++		return ret;
++
++	req->rate = DIV_ROUND_CLOSEST(req->best_parent_rate, procdiv * cckdiv);
++	if (req->rate > STM32_MDF_MAX_CCK_RATE)
++		return -EINVAL;
++
++	return 0;
++}
++
++static unsigned long stm32_mdf_core_cck_divider_recalc_rate(struct clk_hw *hw,
++							    unsigned long parent_rate)
++{
++	struct clk_mdf_cck *clk = to_clk_mdf_cck(hw);
++	struct stm32_mdf_priv *priv = clk->priv;
++	unsigned int val;
++	unsigned int ratio;
++	int ret;
++
++	ret = regmap_read(priv->regmap, MDF_CKGCR_REG, &val);
++	if (ret)
++		/* Gives a hint that something is wrong */
++		return 0;
++
++	ratio = (FIELD_GET(MDF_CKG_PROCDIV_MASK, val) + 1) *
++		(FIELD_GET(MDF_CKG_CCKDIV_MASK, val) + 1);
++
++	return DIV_ROUND_CLOSEST_ULL((u64)parent_rate, ratio);
++};
++
++static const struct clk_ops clk_cck_ops = {
++	.recalc_rate = stm32_mdf_core_cck_divider_recalc_rate,
++	.set_rate = stm32_mdf_core_cck_set_rate,
++	.determine_rate = stm32_mdf_core_cck_determine_rate,
++};
++
++static struct clk_mdf_cck clk_cck;
++
++struct clk_cckx_gate {
++	struct clk_hw hw;
++	struct regmap	*map;
++	u32		map_offset;
++	u8		bit_idx;
++	u8		flags;
++};
++
++#define to_clk_cckx_gate(_hw) container_of(_hw, struct clk_cckx_gate, hw)
++
++/*
++ * Regmap accesses enable kclk under the regmap lock. Gate from prepare, as the enable callbacks run
++ * under the CCF enable lock and could deadlock.
++ */
++static int clk_cckx_gate_endisable(struct clk_hw *hw, int enable)
++{
++	struct clk_cckx_gate *gate = to_clk_cckx_gate(hw);
++
++	return regmap_assign_bits(gate->map, gate->map_offset, BIT(gate->bit_idx), enable);
++}
++
++static int clk_cckx_gate_prepare(struct clk_hw *hw)
++{
++	return clk_cckx_gate_endisable(hw, 1);
++}
++
++static void clk_cckx_gate_unprepare(struct clk_hw *hw)
++{
++	clk_cckx_gate_endisable(hw, 0);
++}
++
++static int clk_cckx_gate_is_prepared(struct clk_hw *hw)
++{
++	struct clk_cckx_gate *gate = to_clk_cckx_gate(hw);
++
++	return regmap_test_bits(gate->map, gate->map_offset, BIT(gate->bit_idx)) > 0;
++}
++
++static const struct clk_ops clk_cckx_gate_ops = {
++	.prepare = clk_cckx_gate_prepare,
++	.unprepare = clk_cckx_gate_unprepare,
++	.is_prepared = clk_cckx_gate_is_prepared,
++};
++
++static struct clk_cckx_gate clk_cck0 = {
++	.map_offset = MDF_CKGCR_REG,
++	.bit_idx = 1,
++};
++
++static struct clk_cckx_gate clk_cck1 = {
++	.map_offset = MDF_CKGCR_REG,
++	.bit_idx = 2,
++};
++
++static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
++						  struct stm32_mdf_priv *priv)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *node = dev_of_node(dev);
++	struct clk_hw_onecell_data *clk_data;
++	struct property *prop;
++	const char *clk_name;
++	u32 ckgcr = 0;
++	int index = 0, ret, clk_id;
++	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
++	struct clk_cckx_gate *gate;
++
++	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
++	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
++					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
++	clk_cck1.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_cckx_gate_ops,
++					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
++
++	clk_cck.priv = priv;
++
++	ret = devm_clk_hw_register(dev, &clk_cck.hw);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to register clk_cck");
++
++	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
++	if (!clk_data)
++		return -ENOMEM;
++
++	/*
++	 * Set num to max number of clock. This allows any clocks indice below maximum in
++	 * of_clk_hw_onecell_get, whatever the actual number of providers.
++	 */
++	clk_data->num = STM32_MDF_MAX_CCK;
++
++	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
++		if (index >= STM32_MDF_MAX_CCK) {
++			dev_err(dev, "Too many cck providers defined\n");
++			return -EINVAL;
++		}
++
++		if (!strncmp(clk_name, "cck0", 4)) {
++			clk_id = 0;
++		} else if (!strncmp(clk_name, "cck1", 4)) {
++			clk_id = 1;
++		} else {
++			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
++			return -EINVAL;
++		}
++
++		gate = to_clk_cckx_gate(mdf_hw[clk_id]);
++		gate->map = priv->regmap;
++
++		ret = devm_clk_hw_register(dev, mdf_hw[clk_id]);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to register %s clock provider",
++					     clk_name);
++
++		clk_data->hws[clk_id] = mdf_hw[clk_id];
++
++		/* Configure the CCKx clock as output */
++		ckgcr |= clk_id ? MDF_CKG_CCK1DIR : MDF_CKG_CCK0DIR;
++
++		index++;
++	}
++
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
++	if (ret) {
++		dev_err(dev, "Failed to add %s clock provider: %d\n",
++			clk_name ? clk_name : "", ret);
++		return ret;
++	}
++
++	/* Configure CKGCR register */
++	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
++				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
++}
++
+ static int stm32_mdf_core_reset(struct device *dev)
+ {
+ 	struct reset_control *rst;
+@@ -412,6 +733,13 @@ static int stm32_mdf_core_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	priv->kclk_rate_hz = clk_get_rate(priv->kclk);
++	ret = stm32_mdf_core_register_clock_provider(pdev, priv);
++	if (ret)
++		return ret;
++
++	ret = stm32_mdf_core_configure_interleave(priv);
++	if (ret)
++		return ret;
+ 
+ 	INIT_LIST_HEAD(&priv->mdf.filter_list);
+ 
+diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+index 7e1056ad2d07..f870d9c81169 100644
+--- a/drivers/iio/adc/stm32-mdf.h
++++ b/drivers/iio/adc/stm32-mdf.h
+@@ -177,6 +177,9 @@
+ 
+ #define STM32MP25_MDF_IPIDR_NUMBER 0x00110032
+ 
++#define STM32_MDF_CCK0 "clk_cck0"
++#define STM32_MDF_CCK1 "clk_cck1"
++
+ /*
+  * struct stm32_mdf - STM32 MDF driver common data (for all instances)
+  * @filter_list: pointer to filter interfaces list
+@@ -219,7 +222,9 @@ static inline struct regmap *stm32_mdf_regmap_init(struct device *dev, struct cl
+ int stm32_mdf_core_start_mdf(struct stm32_mdf *mdf);
+ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf);
+ int stm32_mdf_core_trigger(struct stm32_mdf *mdf);
++int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf);
+ int stm32_mdf_core_lock_kclk_rate(struct stm32_mdf *mdf);
+ void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf);
++unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf);
+ 
+ #endif /* _STM32_MDF_H_ */
 
-With the commit message change (for AI):
-
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
-
->  drivers/iio/adc/ad4170-4.c | 32 +++++++++++---------------------
->  1 file changed, 11 insertions(+), 21 deletions(-)
->
-> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-> index 9bad480e69d7..f36d4bc2af29 100644
-> --- a/drivers/iio/adc/ad4170-4.c
-> +++ b/drivers/iio/adc/ad4170-4.c
-> @@ -977,17 +977,11 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
->  	int v_diff;
->  
->  	*ain_voltage = 0;
-> -	/*
-> -	 * The voltage bias (vbias) sets the common-mode voltage of the channel
-> -	 * to (AVDD + AVSS)/2. If provided, AVSS supply provides the magnitude
-> -	 * (absolute value) of the negative voltage supplied to the AVSS pin.
-> -	 * So, we do AVDD - AVSS to compute the DC voltage generated by the bias
-> -	 * voltage generator.
-> -	 */
-> +	/* VBIAS is the midpoint between AVDD and the signed AVSS. */
->  	if (ain_n < AD4170_NUM_ANALOG_PINS &&
->  	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
-> -		int v_diff = st->vrefs_uv[AD4170_AVDD_SUP] - st->vrefs_uv[AD4170_AVSS_SUP];
-> -		*ain_voltage = v_diff / 2;
-> +		*ain_voltage = (st->vrefs_uv[AD4170_AVDD_SUP] +
-> +				st->vrefs_uv[AD4170_AVSS_SUP]) / 2;
->  		return 0;
->  	}
->  
-> @@ -2114,9 +2108,9 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
->  					struct iio_chan_spec *chan,
->  					unsigned int s_type)
->  {
-> -	unsigned int num_exc_pins, reg_val;
-> -	struct device *dev = &st->spi->dev;
->  	u32 pins[2], exc_pins[4], exc_curs[4];
-> +	struct device *dev = &st->spi->dev;
-> +	unsigned int num_exc_pins;
->  	bool ac_excited;
->  	int ret;
->  
-> @@ -2144,15 +2138,6 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
->  
->  	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
->  
-> -	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
-> -		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
-> -		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
-> -			reg_val = BIT(chan->channel2);
-> -			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
-> -			if (ret)
-> -				dev_err_probe(dev, ret, "Failed to set vbias\n");
-> -		}
-> -	}
->  	if (s_type == AD4170_WEIGH_SCALE_SENSOR)
->  		ret = ad4170_setup_bridge(st, child, setup, exc_pins, exc_curs,
->  					  num_exc_pins, ac_excited);
-> @@ -2520,8 +2505,8 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
->  {
->  	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
->  	struct ad4170_state *st = iio_priv(indio_dev);
-> +	unsigned int num_vbias_pins, vbias_mask = 0;
->  	struct device *dev = &st->spi->dev;
-> -	unsigned int num_vbias_pins;
->  	int reg_data, ret;
->  	u32 int_pin_sel;
->  	unsigned int i;
-> @@ -2577,7 +2562,12 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
->  						     vbias_pins[i]);
->  
->  			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
-> +			vbias_mask |= BIT(vbias_pins[i]);
->  		}
-> +
-> +		ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, vbias_mask);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to set vbias\n");
->  	}
->  
->  	ret = ad4170_parse_channels(indio_dev);
->
-> -- 
-> 2.43.0
+-- 
+2.43.0
 
