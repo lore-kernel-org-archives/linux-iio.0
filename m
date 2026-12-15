@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797293774;
-	b=EDWcsI8i6psuxggN2CGM5b1bXpydIPa6dy0q4VZKQVHDfFNg2MXyHKa/0A/hWIKzuKvA
-	 34uv8iJwugACYX370qvUZG+Ud4UYZEL6/dhL3FZb5BDYoK2ANdHF6rztv6CkyXIp0QaXH
-	 +rbaSgIV4Eo6e0fe6WiF4gNofsy3OcyhuX7OL7ImG7ADun3Tf3Bqcjo7+4gnH6ztxGCV8
-	 9cw8HpcQHo4FY10LfaB1CGDoYbL82kzEzeRURsbLwk84Ue0B4SwHDIsWaF+ri602Jq61y
-	 zZnhl6dJsaBYe93FvkDBqnQ4bfkC9L06ASjx88y1e29FPtHaTYs/Tg1aHcUrkKRjkuw==
+	t=1797293773;
+	b=NDnlTKo07uFEvLbHDqIKw+XTaFWLU0/8quQzUc5wMAih3RYnHpQA0zlwTiTok+AaurL+
+	 FwYOxt1f3OS+jQ0DCa0NO6NPwUe2p4JHSjQAuUW+vlIZcyn+YTnYSw5cutTwNM+oMXcGV
+	 4oSW6HZjdVcWaao2tXh7SUDHK/7g/zkZhAx+2FJ+oAq05vl3kBR2pprIS557Gk1oXJXLr
+	 EqPu6uwzA/2mNvjaJ5TUg+eZUhuMBCxnz7u5s6OG+DGy6qGr28W7zK3XH5nIE5SM5ZS44
+	 fkKgRQ1FoV4A7ofpWSAzSFYfheo7iovn9yZ5iIn3ldrrJyGXIFey0WSw5yE2of9QwwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293774;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7zFOxaXGij9D6Zi9LIq4B4sUEdl7chTTZUG4zzzzhvM=;
-	b=KGDwl3rLAsir6eptbAVe7LJ3E3gzcUtSMpYq5JfxHFGsFwVoocF7pAZb1KqAf7R+oqAK
-	 o3F6F/ndp/w8U6Em0fzt5YwJpiDRvPZ8kaf2hb23zZReS8UNXlqlGly6hxDR0r3d6iCQk
-	 J55riRgczdJ1ZqZn4zX72pcjZJz7W2YptcdCNPbOsP2thZK9cHqFYoyZBtuvqkLDp2p8P
-	 9HnXcsRyC3q+rAFqfASzj7GQFcYxtL2zvXrXRm2ea/OpV6UEr3z8gkI7yw7ZCIa6X6BId
-	 l3K+l0Brc561PZ0vhAIaXBCuE3SUslc3C241csnOUURXCtQjU4pVyjYmuvtkdmNXt9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293773;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/ErucPVs7nm/r7ZGi4BDa2b2vCxLP4qH/UUHkErKEAI=;
+	b=ppf60e+SgZUc0XWmZta6ntJ4lLJ4wm9UfEMfzVcgz4S/rlcEM8/6/4JbK6wFkGuZ/VvR
+	 jCRb3t9YPiFaUSvhkzRntHwobCP1DwovflZp4zQPpJ++htNpWvq0Lpo5SGSLmqS0dlkG0
+	 EroTBSkJwGcGLkEhKJQ78gTgWdBNK9XbSHDrOO0IRMiHRbAmfL3YBDg/zrR5Lr1/O9JXi
+	 uq47tNPe6ZuOlcbGbuQexfPzZHOA94evEgmc6Wra2ufcNUVmZv7JVdxUuGBsb22vPSt8U
+	 tNPE0fr3FblmOgGz1s34H5dt4dIE7v7No14US0fCZLrCiP96X3y3ht9GfdJyqGNdw1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQdolikK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RolQlR7h;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37446606A33F;
-	Tue, 15 Dec 2026 00:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB51606A31D;
+	Tue, 15 Dec 2026 00:16:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQdolikK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RolQlR7h
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797293774;
-	b=LvlgWxzVfa7ZlTTYuPRUp5veixVOhTQi7COGDu35B2q/sogcdTDeziqWY5OQHenrGlA+
-	 4mJ0gg/1v/JOZjJZ++7LlSSzo3gQ9CH8fQfZ9b3fRGdjdmKUEbNhKZPXjt8P9sdE1qJji
-	 45nphbkspWwri8rrtSNTtHSetlFOIgMRHJILubP3ZvuXSG3f86DevZA7Jr8JY5DV9KfVy
-	 N/BSRLUeLp7yntj8cNyMQlx3X/YQoZpnoMhNbvB48aPbILskXSOY5yL7Hqk2+nKRh5ReJ
-	 xA/kKC/0L18aRJxxbrnmSv3J2rpxenVQ9xHJCB/w2LYUWw0J7qzx0z/GAGeZ7Fc/ywg==
+	t=1797293772;
+	b=eMXoQ6d2D+aYrYGMALRq9pE/ILMjtsP7JhwGyIrpaHCmX+nOBToO4XMAD6iRZRmOhZxk
+	 5PypwpWsTbxxDwuZCVh9Bw0mIDJ3lJwfe4XbWU5D0kNSxNx0BkX/p6RjJhVRr5b/ZP1dd
+	 8HCobt0MQhjLu/SvLzs0R8lXi0ZPj8lrAzkuVWtpZJUhpUobcBZvs6oHhvY36PY+YC8I6
+	 bwra5TCVrIvSjaA0L6DGgQQLOA83R3va6NWUY2VzSBZ9N/G1U+GZ3erLSnzHvFSmSw4Bh
+	 bz4T9/bPHawTl9eC6R6/iZIm7YRfDzNXviNsY19J5XQFB1em8teJZOTJlTJCMZDwkfA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797293774;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7zFOxaXGij9D6Zi9LIq4B4sUEdl7chTTZUG4zzzzhvM=;
-	b=k22lIIArW3OuWVC05tXYsUENLJyQM1hq2X5bezOiWVSWcynzvu9zV0tAcognNsaV6yV/
-	 BV/T5q1C3UGg4iPIvg79X9rBWyW7959JaWKxJmztLkKRMdGStCOTjJmpT3xG2qqiFDFBc
-	 y0/NkSdlj+XgDp8/KNhgEkuMpFS2ihGDHIDjs7Yul7GQ65EUENcBDMbftPplokLwKaR7i
-	 YlnVU7CjX9jDtc6JgcJ9Bx+ph0bu1qx1chncYRru5jOI1xEq/HEhP3M9VJrYZRq7r+4ol
-	 p/rxIiKAeLWSOIc8HXG3LnnN7a5h0XMFQdejT4bcm9Fr/7Tp28Co9671wZwgXJ7RVXg==
+	c=relaxed/relaxed; t=1797293772;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/ErucPVs7nm/r7ZGi4BDa2b2vCxLP4qH/UUHkErKEAI=;
+	b=NNlQoLb7kBEFf98qy2Id2puVPlrAYQRwMSSNeaDurzqWGmlJtulIdt8Jc6gselG0Y0I/
+	 vGFl7NynczhBkrco2x3/JRE+jjfj1eHX+vwMmkOKkgy+Xe2pFoiewK/IFDddcPWKL0p+X
+	 nXibuz8mObKp7gUWW9jldgTHwp3ShDxXsFYHYSSogq6VngQUaxuyl0FtDYErgsB9nIF+5
+	 1OwYLQSBuQG7JL91ggryeg19zQ1N/Dvd1VyaSrIPFB6qFFkPVfSclGK/MJZonO09bedKn
+	 yQBofcWn6ORUXWuVIMIH1/Q8oZk4jPcXwkjvMzDn4GGuHkgAyuMZjo6KYF+tczKzlAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A7ECD1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 363F51F00936;
 	Tue, 15 Dec 2026 00:16:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293773;
-	bh=7zFOxaXGij9D6Zi9LIq4B4sUEdl7chTTZUG4zzzzhvM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CQdolikKUNi9117h+40f7ZaKgjWAwu3rI7eYgZdMElJcjf+5SR53RGpyIpLpd84h8
-	 ExfIS1rm8R8ggTDVfSbhV/JhOzM2Z7QXsKkBihqteQ9x0HffYaQ7z0BUKsd1bimrpK
-	 YmDKSa5HS3NTxbG0hdDTqHrUpA6MYllLDwTw6iTAgXmA+9EHkN67twrYBn5tkAcjWW
-	 OG9wS1OCE5SU12uGD2L9boj81JlNvO90atDJjB7xJsbXP22NMIOgurIFYXRYbY611r
-	 Xgy2LDtpoPMsLXttu2Zz+Zf0f5K+xz296yzvAKbdATkiGckfZUgkX6pK55K7P3CcLY
-	 doOUzKg47BzeQ==
+	s=k20260515; t=1797293772;
+	bh=/ErucPVs7nm/r7ZGi4BDa2b2vCxLP4qH/UUHkErKEAI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RolQlR7hwM5GBNwuQtpFk3omhvxYKj+vzQiFY0OfFmLnq/yEA4BAVvrKvOMAKDsJb
+	 DuagSxjhjAplp2HvDQI8+XpDa2oGJsGmfh7zwHSeljs9XELIX49Jy+pzyrPgXCQjko
+	 dsVZHJq82wH6cAQZvuOlUQtB8T8wrqlGxMW502erdj9IL2Z4mpJTODUBf8trSxwq6P
+	 DSytPQO1YrklGERaCq9hivFpeVLaVdkDofIyezA6rHLUjyeTnxDoADtFrsNWwBCjXC
+	 422ceIk/2eVG+XuAo4goGf9uF7uFn/uBONW20HAkAvTn+WcR3XsfPhvlc570MDANyc
+	 kM5dU/8Kf2RJw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3303753E45;
-	Tue, 15 Dec 2026 00:16:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7D41053E41;
+	Tue, 15 Dec 2026 00:16:11 +0000 (UTC)
 From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 19:15:51 -0500
-Subject: [PATCH v2 2/2] iio: accel: add a driver for the Bosch BMA530 and
- BMA580
+Subject: [PATCH v2 0/2] iio: accel: Add Bosch BMA530 and BMA580 support
+Date: Mon, 14 Dec 2026 19:15:49 -0500
+Message-Id: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,9 +84,12 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
-References: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
-In-Reply-To: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Nyw6CMBBFf4V0bbUvHrryPwyLaRnKJEJNS4iG8
+ O8W4sLlSe49Z2UJI2Fit2JlERdKFKYM6lQwN8DkkVOXmSmhKqlEw63hdoRSCw5O1aYroSlFw/L
+ +FbGn9+F6tJktJOQ2wuSG3UAULnPwEf0+HijNIX6O7iL3yy8h9V9ikVxw07va6OqqHfZ3PwI9z
+ y6MrN227QuhU+69vwAAAA==
+X-Change-ID: 20261208-b4-bma530-ac274d5a8508
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -96,688 +99,75 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797293771; l=19300;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797293771; l=2557;
  i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=iJ3Mt6iUE26/osOWmXW0ZnSfsuinAeyWUpddkmhuk64=;
- b=vzpWAAZfiRzLpdQvrbcqjpbl6ZxyT/c+ihDlZg97Hx5to87XxOEIjJB20leRZJLA774AZ7Mp3
- 6BuDTurdwH4Bb7aAVpzs7B2b9ErHryLA42L6e8S5xP50BDBt0WOMp1H
+ bh=oBqUPgNDqodlKB8pywS/ELubl60Naa/BqzsY9cJe1zs=;
+ b=i4mKLBY+Q9ef98XSQAUnuvQyYbe9g+367iVHnXU5RO5TFGW2mQvwyx4zqbz20uTHw9cQU92hr
+ xy1+09hcQ/TCdgM64CBovIrOv0tJyvl9L9Cit2Plc2/Hig44Fe+JOYJ
 X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
  pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
 X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
  auth_id=1164
 X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
 Reply-To: jimmie.lin@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+Add a devicetree binding and an I2C IIO driver for Bosch BMA530/BMA580
+accelerometer. The driver currently supports acceleration, temperature,
+a mount matrix, and selectable range and output data rate via direct
+reads.
 
-Add a basic I2C driver for the BMA5 family of accelerometers with raw
-acceleration and temperature read on demand with selectable range and
-output data rate in continuous mode, and a mount matrix.
+I considered implementing BMA5 in one of the other existing drivers but
+none of them seemed a good fit. BMA400 samples are 12-bit and the data
+and configuration registers differ (BMA5 samples are 16-bit).
+BMA5 also suspends through a separate command register.
 
-Feature engine and FIFO are not implemented and left unused.
+BMA088's accelerometer is closest but the data, configuration, and
+power registers are also at different addresses (0x12, 0x40, 0x7c/0x7d).
 
-Add the driver to the MAINTAINERS entry.
+Folding BMA5 into one of the existing drivers would need separate read,
+configuration, and power paths, which wouldn't share much with the
+existing code.
 
-The datasheets specify BMA530 (0xc2) and BMA580 (0xc4) so these IDs are
-recognized by the driver.
+Feature tested on a Motorola Moto Pad 2026 (XT2575) with BMA530 via
+iio-sensor-proxy and screen rotation.
 
-Feature tested on Motorola Moto Pad (2026) XT2575 with BMA530 (0xc0).
-The feature-engine configuration registers of the chip on this device
-accept the BMA530's documented reset values but has ID 0xc0 for an
-unknown reason.
+LLM was used to draft the initial version of the driver which was later
+cross-checked against datasheets, and for testing on-device.
 
-Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 ---
- MAINTAINERS                |   1 +
- drivers/iio/accel/Kconfig  |  11 +
- drivers/iio/accel/Makefile |   1 +
- drivers/iio/accel/bma530.c | 589 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 602 insertions(+)
+Changes in v2:
+- Split MAINTAINERS entry to correct commits (Siratul)
+- Require vdd-supply in dt binding (Siratul)
+- Remove 0xc0 which was only present on the Moto Pad (2026) for
+  an unknown reason. It is no longer required because chip_id read
+  is now a dev_info() instead of dev_err_probe() so the probe fails
+  gracefully. (Siratul)
+- Annotated magic sleep numbers based on datasheet; adds
+  Datasheet: tag into driver file. (Siratul)
+- Placed mutexes in more sensible locations, extract to helpers
+  to avoid deep indentation. (Siratul)
+- Handle resuming by restoring configuration (Sashiko)
+- Assorted style fixes (IWYU, reverse xmas, etc.) (Siratul, Sashiko)
+- Revised cover letter and commit messages. (Andy, Siratul)
+- Link to v1: https://lore.kernel.org/r/20261213-b4-bma530-v1-0-4fc743693cef@gmail.com
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cf03b19a0a71..47941e5e144b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4992,6 +4992,7 @@ M:	Haipeng Lin <jimmie.lin@gmail.com>
- L:	linux-iio@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml
-+F:	drivers/iio/accel/bma530.c
- 
- BOSCH SENSORTEC BMI270 IMU IIO DRIVER
- M:	Alex Lanzano <lanzano.alex@gmail.com>
-diff --git a/drivers/iio/accel/Kconfig b/drivers/iio/accel/Kconfig
-index c6fce69ac470..45a96ab65adf 100644
---- a/drivers/iio/accel/Kconfig
-+++ b/drivers/iio/accel/Kconfig
-@@ -276,6 +276,17 @@ config BMA400_SPI
- 	select REGMAP_SPI
- 	depends on BMA400
- 
-+config BMA530
-+	tristate "Bosch BMA530/BMA580 3-Axis Accelerometer Driver"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Say Y here if you want to build a driver for the Bosch BMA530 and
-+	  BMA580 triaxial acceleration sensors on an I2C bus.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called bma530.
-+
- config BMC150_ACCEL
- 	tristate "Bosch BMC150 Accelerometer Driver"
- 	select IIO_BUFFER
-diff --git a/drivers/iio/accel/Makefile b/drivers/iio/accel/Makefile
-index fa440a859283..49654779ccf7 100644
---- a/drivers/iio/accel/Makefile
-+++ b/drivers/iio/accel/Makefile
-@@ -31,6 +31,7 @@ obj-$(CONFIG_BMA220_SPI) += bma220_spi.o
- obj-$(CONFIG_BMA400) += bma400_core.o
- obj-$(CONFIG_BMA400_I2C) += bma400_i2c.o
- obj-$(CONFIG_BMA400_SPI) += bma400_spi.o
-+obj-$(CONFIG_BMA530) += bma530.o
- obj-$(CONFIG_BMC150_ACCEL) += bmc150-accel-core.o
- obj-$(CONFIG_BMC150_ACCEL_I2C) += bmc150-accel-i2c.o
- obj-$(CONFIG_BMC150_ACCEL_SPI) += bmc150-accel-spi.o
-diff --git a/drivers/iio/accel/bma530.c b/drivers/iio/accel/bma530.c
-new file mode 100644
-index 000000000000..83192ff5f2c8
---- /dev/null
-+++ b/drivers/iio/accel/bma530.c
-@@ -0,0 +1,589 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Bosch BMA530/BMA580 triaxial accelerometers (BMA5 family),
-+ * I2C interface.
-+ *
-+ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-+ *
-+ * Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma530-ds000.pdf
-+ * Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma580-ds000.pdf
-+ *
-+ * This driver uses the accelerometer in the continuous (high performance)
-+ * mode and reads samples on demand.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/pm.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+#include <asm/byteorder.h>
-+
-+#include <linux/iio/iio.h>
-+
-+#define BMA530_REG_CHIP_ID		0x00
-+#define BMA530_REG_HEALTH_STATUS	0x02
-+#define   BMA530_HEALTH_OK		0x0f
-+#define BMA530_REG_CMD_SUSPEND		0x04
-+#define   BMA530_SUSPEND_ENABLE		BIT(0)
-+#define   BMA530_SUSPEND_DISABLE	0x00
-+#define BMA530_REG_CONFIG_STATUS	0x10
-+#define   BMA530_ACC_CONF_ERR		BIT(1)
-+#define BMA530_REG_ACC_DATA_X		0x18
-+#define   BMA530_NUM_AXES		3
-+#define   BMA530_ACC_DATA_INVALID	cpu_to_le16(0x8000)
-+#define BMA530_REG_TEMP_DATA		0x1e
-+#define   BMA530_TEMP_DATA_INVALID	0x80
-+#define BMA530_REG_ACC_CONF_0		0x30
-+#define   BMA530_SENSOR_CTRL_ENABLE	0x0f
-+#define   BMA530_SENSOR_CTRL_DISABLE	0x00
-+#define BMA530_REG_ACC_CONF_1		0x31
-+#define   BMA530_ACC_ODR		GENMASK(3, 0)
-+#define   BMA530_ACC_BWP		GENMASK(6, 4)
-+#define   BMA530_ACC_BWP_NORMAL		2
-+#define   BMA530_POWER_MODE_HPM		BIT(7)
-+#define BMA530_REG_ACC_CONF_2		0x32
-+#define   BMA530_ACC_RANGE		GENMASK(1, 0)
-+#define BMA530_REG_CMD			0x7e
-+
-+#define BMA530_CHIP_ID			0xc2
-+#define BMA580_CHIP_ID			0xc4
-+
-+/* The temperature register reads 0 at 23 degrees Celsius, 1 K/LSB. */
-+#define BMA530_TEMP_OFFSET		23
-+
-+/*
-+ * Wait for a valid sample for up to two periods of the slowest output
-+ * data rate (12.5 Hz) after a configuration change.
-+ */
-+#define BMA530_ACC_DATA_POLL_US		2000
-+#define BMA530_ACC_DATA_TIMEOUT_US	160000
-+
-+#define BMA530_ODR_MIN			3	/* 12.5 Hz (0x3) */
-+#define BMA530_ODR_DEFAULT		6	/* 100 Hz (0x6) */
-+#define BMA530_RANGE_DEFAULT		1	/* +-4 g (0x1) */
-+
-+struct bma530_data {
-+	struct regmap *regmap;
-+	struct iio_mount_matrix orientation;
-+	/* Serialize sample reads and configuration changes. */
-+	struct mutex lock;
-+	/* Last applied ODR and range fields for restoring on resume. */
-+	u8 odr;
-+	u8 range;
-+};
-+
-+/*
-+ * Continuous mode output data rates.
-+ * Indexed by the ODR field minus BMA530_ODR_MIN.
-+ */
-+static const int bma530_odr_table[][2] = {
-+	{ 12, 500000 }, { 25, 0 }, { 50, 0 }, { 100, 0 },
-+	{ 200, 0 }, { 400, 0 }, { 800, 0 },
-+};
-+
-+/*
-+ * m/s^2 per LSB for the +-2, 4, 8 and 16 g ranges:
-+ * samples are 16 bit, scale = range * g / 2^15.
-+ */
-+static const int bma530_scale_table[][2] = {
-+	{ 0, 598550 }, { 0, 1197101 }, { 0, 2394202 }, { 0, 4788403 },
-+};
-+
-+static const struct iio_mount_matrix *
-+bma530_get_mount_matrix(const struct iio_dev *indio_dev,
-+			const struct iio_chan_spec *chan)
-+{
-+	struct bma530_data *data = iio_priv(indio_dev);
-+
-+	return &data->orientation;
-+}
-+
-+static const struct iio_chan_spec_ext_info bma530_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, bma530_get_mount_matrix),
-+	{ }
-+};
-+
-+#define BMA530_ACC_CHANNEL(_axis, _index) {				\
-+	.type = IIO_ACCEL,						\
-+	.modified = 1,							\
-+	.channel2 = IIO_MOD_##_axis,					\
-+	.address = (_index),						\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE) |		\
-+				    BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
-+	.info_mask_shared_by_type_available = BIT(IIO_CHAN_INFO_SCALE) | \
-+					      BIT(IIO_CHAN_INFO_SAMP_FREQ), \
-+	.ext_info = bma530_ext_info,					\
-+}
-+
-+static const struct iio_chan_spec bma530_channels[] = {
-+	BMA530_ACC_CHANNEL(X, 0),
-+	BMA530_ACC_CHANNEL(Y, 1),
-+	BMA530_ACC_CHANNEL(Z, 2),
-+	{
-+		.type = IIO_TEMP,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_OFFSET) |
-+				      BIT(IIO_CHAN_INFO_SCALE),
-+	},
-+};
-+
-+static int bma530_set_enabled(struct bma530_data *data, bool enable)
-+{
-+	return regmap_write(data->regmap, BMA530_REG_ACC_CONF_0,
-+			    enable ? BMA530_SENSOR_CTRL_ENABLE :
-+				     BMA530_SENSOR_CTRL_DISABLE);
-+}
-+
-+static int bma530_set_config(struct bma530_data *data, u8 odr, u8 range)
-+{
-+	unsigned int status;
-+	int ret;
-+
-+	/* The accelerometer must be disabled while it is being configured. */
-+	ret = bma530_set_enabled(data, false);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(data->regmap, BMA530_REG_ACC_CONF_1,
-+			   BMA530_POWER_MODE_HPM |
-+			   FIELD_PREP(BMA530_ACC_BWP, BMA530_ACC_BWP_NORMAL) |
-+			   FIELD_PREP(BMA530_ACC_ODR, odr));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(data->regmap, BMA530_REG_ACC_CONF_2,
-+				 BMA530_ACC_RANGE,
-+				 FIELD_PREP(BMA530_ACC_RANGE, range));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(data->regmap, BMA530_REG_CONFIG_STATUS, &status);
-+	if (ret)
-+		return ret;
-+	if (status & BMA530_ACC_CONF_ERR)
-+		return -EINVAL;
-+
-+	ret = bma530_set_enabled(data, true);
-+	if (ret)
-+		return ret;
-+
-+	data->odr = odr;
-+	data->range = range;
-+
-+	return 0;
-+}
-+
-+static int bma530_get_sleep_state(struct bma530_data *data)
-+{
-+	unsigned int regval;
-+	int ret;
-+
-+	ret = regmap_read(data->regmap, BMA530_REG_CMD_SUSPEND, &regval);
-+	if (ret)
-+		return ret;
-+
-+	return FIELD_GET(BMA530_SUSPEND_ENABLE, regval);
-+}
-+
-+static int bma530_set_sleep_state(struct bma530_data *data, bool state)
-+{
-+	return regmap_write(data->regmap, BMA530_REG_CMD_SUSPEND,
-+			    state ? BMA530_SUSPEND_ENABLE :
-+			    BMA530_SUSPEND_DISABLE);
-+}
-+
-+static int bma530_wake(struct bma530_data *data)
-+{
-+	int ret;
-+
-+	ret = bma530_get_sleep_state(data);
-+	if (ret <= 0)
-+		return ret;
-+
-+	ret = bma530_set_sleep_state(data, false);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Start-up time from suspend to first valid sample
-+	 * (3.15 ms typ, BMA530 Datasheet Table 2)
-+	 */
-+	fsleep(3150);
-+
-+	return 0;
-+}
-+
-+/*
-+ * The first transaction selects the I2C or SPI interface after power-on.
-+ * The result is invalid and is not acknowledged on I2C.
-+ * Discard it and read the chip ID again.
-+ */
-+static int bma530_read_chip_id(struct bma530_data *data, unsigned int *chip_id)
-+{
-+	regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
-+
-+	return regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
-+}
-+
-+static int bma530_read_accel(struct bma530_data *data, unsigned int axis,
-+			     int *val)
-+{
-+	__le16 sample[BMA530_NUM_AXES];
-+	int ret, err;
-+
-+	/*
-+	 * ACC_DATA_0 through ACC_DATA_5 must be read in a single burst.
-+	 * Reads as 0x8000 (ACC_DATA_INVALID) until ready.
-+	 */
-+	ret = read_poll_timeout(regmap_bulk_read, err,
-+				err || sample[axis] != BMA530_ACC_DATA_INVALID,
-+				BMA530_ACC_DATA_POLL_US,
-+				BMA530_ACC_DATA_TIMEOUT_US, false,
-+				data->regmap, BMA530_REG_ACC_DATA_X,
-+				sample, sizeof(sample));
-+	if (ret)
-+		return ret;
-+	if (err)
-+		return err;
-+
-+	*val = sign_extend32(le16_to_cpu(sample[axis]), 15);
-+	return IIO_VAL_INT;
-+}
-+
-+static int bma530_read_temp(struct bma530_data *data, int *val)
-+{
-+	unsigned int regval;
-+	int ret;
-+
-+	ret = regmap_read(data->regmap, BMA530_REG_TEMP_DATA, &regval);
-+	if (ret)
-+		return ret;
-+	if (regval == BMA530_TEMP_DATA_INVALID)
-+		return -EAGAIN;
-+
-+	*val = sign_extend32(regval, 7);
-+	return IIO_VAL_INT;
-+}
-+
-+static int bma530_read_raw(struct iio_dev *indio_dev,
-+			   struct iio_chan_spec const *chan,
-+			   int *val, int *val2, long mask)
-+{
-+	struct bma530_data *data = iio_priv(indio_dev);
-+	unsigned int regval;
-+	int ret;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		if (chan->type == IIO_TEMP)
-+			return bma530_read_temp(data, val);
-+
-+		guard(mutex)(&data->lock);
-+		return bma530_read_accel(data, chan->address, val);
-+	}
-+	case IIO_CHAN_INFO_OFFSET:
-+		*val = BMA530_TEMP_OFFSET;
-+		return IIO_VAL_INT;
-+	case IIO_CHAN_INFO_SCALE:
-+		if (chan->type == IIO_TEMP) {
-+			*val = MILLIDEGREE_PER_DEGREE;
-+			return IIO_VAL_INT;
-+		}
-+		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_2, &regval);
-+		if (ret)
-+			return ret;
-+		regval = FIELD_GET(BMA530_ACC_RANGE, regval);
-+		*val = bma530_scale_table[regval][0];
-+		*val2 = bma530_scale_table[regval][1];
-+		return IIO_VAL_INT_PLUS_NANO;
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_1, &regval);
-+		if (ret)
-+			return ret;
-+		regval = FIELD_GET(BMA530_ACC_ODR, regval);
-+		if (regval < BMA530_ODR_MIN ||
-+		    regval >= BMA530_ODR_MIN + ARRAY_SIZE(bma530_odr_table))
-+			return -EINVAL;
-+		regval -= BMA530_ODR_MIN;
-+		*val = bma530_odr_table[regval][0];
-+		*val2 = bma530_odr_table[regval][1];
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int bma530_read_avail(struct iio_dev *indio_dev,
-+			     struct iio_chan_spec const *chan,
-+			     const int **vals, int *type, int *length,
-+			     long mask)
-+{
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		*vals = (const int *)bma530_scale_table;
-+		*length = ARRAY_SIZE(bma530_scale_table) * 2;
-+		*type = IIO_VAL_INT_PLUS_NANO;
-+		return IIO_AVAIL_LIST;
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		*vals = (const int *)bma530_odr_table;
-+		*length = ARRAY_SIZE(bma530_odr_table) * 2;
-+		*type = IIO_VAL_INT_PLUS_MICRO;
-+		return IIO_AVAIL_LIST;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/* Return the index of { val, val2 } in an IIO_AVAIL_LIST table. */
-+static int bma530_find_avail(const int (*table)[2], size_t len,
-+			     int val, int val2)
-+{
-+	for (unsigned int i = 0; i < len; i++)
-+		if (table[i][0] == val && table[i][1] == val2)
-+			return i;
-+
-+	return -EINVAL;
-+}
-+
-+static int bma530_write_raw(struct iio_dev *indio_dev,
-+			    struct iio_chan_spec const *chan,
-+			    int val, int val2, long mask)
-+{
-+	struct bma530_data *data = iio_priv(indio_dev);
-+	int idx;
-+
-+	if (chan->type != IIO_ACCEL)
-+		return -EINVAL;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE: {
-+		idx = bma530_find_avail(bma530_scale_table,
-+					ARRAY_SIZE(bma530_scale_table),
-+					val, val2);
-+		if (idx < 0)
-+			return idx;
-+
-+		guard(mutex)(&data->lock);
-+		return bma530_set_config(data, data->odr, idx);
-+	}
-+	case IIO_CHAN_INFO_SAMP_FREQ: {
-+		idx = bma530_find_avail(bma530_odr_table,
-+					ARRAY_SIZE(bma530_odr_table),
-+					val, val2);
-+		if (idx < 0)
-+			return idx;
-+
-+		guard(mutex)(&data->lock);
-+		return bma530_set_config(data, idx + BMA530_ODR_MIN,
-+					 data->range);
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int bma530_write_raw_get_fmt(struct iio_dev *indio_dev,
-+				    struct iio_chan_spec const *chan,
-+				    long mask)
-+{
-+	if (chan->type != IIO_ACCEL)
-+		return -EINVAL;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		return IIO_VAL_INT_PLUS_NANO;
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_info bma530_info = {
-+	.read_raw = bma530_read_raw,
-+	.read_avail = bma530_read_avail,
-+	.write_raw = bma530_write_raw,
-+	.write_raw_get_fmt = bma530_write_raw_get_fmt,
-+};
-+
-+static const struct regmap_config bma530_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = BMA530_REG_CMD,
-+};
-+
-+static void bma530_disable(void *data_ptr)
-+{
-+	struct bma530_data *data = data_ptr;
-+	int ret;
-+
-+	ret = bma530_set_sleep_state(data, true);
-+	if (ret)
-+		dev_warn(regmap_get_device(data->regmap),
-+			 "failed to put sensor into suspend (%pe)\n",
-+			 ERR_PTR(ret));
-+}
-+
-+static int bma530_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct iio_dev *indio_dev;
-+	struct bma530_data *data;
-+	unsigned int val;
-+	size_t max_read;
-+	int ret;
-+
-+	/*
-+	 * All three axes must be read in one burst so that they belong to
-+	 * the same sample. Require I2C block reads.
-+	 */
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
-+	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
-+		return dev_err_probe(dev, -EOPNOTSUPP, "burst reads required\n");
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	data = iio_priv(indio_dev);
-+	ret = devm_mutex_init(dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
-+	data->regmap = devm_regmap_init_i2c(client, &bma530_regmap_config);
-+	if (IS_ERR(data->regmap))
-+		return dev_err_probe(dev, PTR_ERR(data->regmap),
-+				     "failed to set up the register map\n");
-+
-+	max_read = regmap_get_raw_read_max(data->regmap);
-+	if (max_read && max_read < BMA530_NUM_AXES * sizeof(__le16))
-+		return dev_err_probe(dev, -EOPNOTSUPP, "short maximum read length\n");
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable VDD\n");
-+
-+	/*
-+	 * Recommended waiting time before the first register access
-+	 * (BMA530 Datasheet Figure 1)
-+	 */
-+	fsleep(3000);
-+
-+	ret = iio_read_mount_matrix(dev, &data->orientation);
-+	if (ret)
-+		return ret;
-+
-+	ret = bma530_read_chip_id(data, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read the chip ID\n");
-+
-+	if (val != BMA530_CHIP_ID && val != BMA580_CHIP_ID)
-+		dev_info(dev, "unknown chip ID 0x%02x\n", val);
-+
-+	ret = bma530_wake(data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to wake sensor\n");
-+
-+	ret = devm_add_action_or_reset(dev, bma530_disable, data);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(data->regmap, BMA530_REG_HEALTH_STATUS, &val);
-+	if (ret)
-+		return ret;
-+	if ((val & BMA530_HEALTH_OK) != BMA530_HEALTH_OK)
-+		dev_warn(dev, "sensor health status 0x%02x\n", val);
-+
-+	ret = bma530_set_config(data, BMA530_ODR_DEFAULT, BMA530_RANGE_DEFAULT);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to configure\n");
-+
-+	indio_dev->name = client->name;
-+	indio_dev->info = &bma530_info;
-+	indio_dev->channels = bma530_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(bma530_channels);
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+
-+	i2c_set_clientdata(client, indio_dev);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static int bma530_suspend(struct device *dev)
-+{
-+	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
-+
-+	guard(mutex)(&data->lock);
-+
-+	return bma530_set_sleep_state(data, true);
-+}
-+
-+static int bma530_resume(struct device *dev)
-+{
-+	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
-+	unsigned int chip_id;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	/*
-+	 * VDD may have been cut while suspended, e.g. across hibernation,
-+	 * which resets the interface selection and the configuration
-+	 * registers.
-+	 */
-+	ret = bma530_read_chip_id(data, &chip_id);
-+	if (ret)
-+		return ret;
-+
-+	ret = bma530_wake(data);
-+	if (ret)
-+		return ret;
-+
-+	return bma530_set_config(data, data->odr, data->range);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(bma530_pm_ops, bma530_suspend, bma530_resume);
-+
-+static const struct i2c_device_id bma530_i2c_ids[] = {
-+	{ .name = "bma530" },
-+	{ .name = "bma580" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, bma530_i2c_ids);
-+
-+static const struct of_device_id bma530_of_match[] = {
-+	{ .compatible = "bosch,bma530" },
-+	{ .compatible = "bosch,bma580" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, bma530_of_match);
-+
-+static struct i2c_driver bma530_driver = {
-+	.driver = {
-+		.name = "bma530",
-+		.of_match_table = bma530_of_match,
-+		.pm = pm_sleep_ptr(&bma530_pm_ops),
-+	},
-+	.probe = bma530_probe,
-+	.id_table = bma530_i2c_ids,
-+};
-+module_i2c_driver(bma530_driver);
-+
-+MODULE_DESCRIPTION("Bosch BMA530/BMA580 triaxial accelerometer driver");
-+MODULE_LICENSE("GPL");
+---
+Haipeng Lin (2):
+      dt-bindings: iio: accel: add the Bosch BMA530 and BMA580
+      iio: accel: add a driver for the Bosch BMA530 and BMA580
 
+ .../bindings/iio/accel/bosch,bma530.yaml           |  66 +++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/accel/Kconfig                          |  11 +
+ drivers/iio/accel/Makefile                         |   1 +
+ drivers/iio/accel/bma530.c                         | 589 +++++++++++++++++++++
+ 5 files changed, 674 insertions(+)
+---
+base-commit: 3d5fc6629ce1a906615410a86a5410d2722693ec
+change-id: 20261208-b4-bma530-ac274d5a8508
+
+Best regards,
 -- 
-2.56.1
+Haipeng Lin <jimmie.lin@gmail.com>
 
 
