@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797349469;
-	b=CVq13rgpxRBuprFHY0N72nWj9IMhYoD/Z7/ax82Q0sr5gfGGThJuWH58sYI3l6d4geNp
-	 hKw8FGdhv6JbkEWSSVS/o01dxOnZxMtqxOyDmKsMNgZMNpmpZPKNxstMxR+v6BvppWdRw
-	 osPwLY0syf/NR2tlAlOPzC5MBd/Y3iPoUV3R2qcH4g3l0KyZfkKKh5xpU0iPudxVEshiI
-	 gb/8T7gmpXDXDvfQnc03QfouVE3cr+SdJnwodk+qxfo+RtAwBT+nHPwnTBd1m3Unigo9Q
-	 9MtukgMrftY8RtuNfyE8xsWae6Fl7KAU/o8IH9jlNt+EeBGLgfPKIoR8KcjOEPJ1MZQ==
+	b=2lHBzLzmnqc0vKuZvUOlXcYXJZhYDayqtATTchDm0HseL0X7ovbT3RzbshhgQ/POX9Ui
+	 96ZECuaB1RZh8h6xIaZYciXkrp5T/5DJJ7moX5pDdVFL4pgBazwOZOUdlLcG1zRoCzCdW
+	 x3OU9cwbDc4nFau5+zTD8xhNxwRGdqxmdrqm52whLC6be0G9gzC9iMaY0PRATyiWiJal2
+	 KuLvtd1iUq5cAnTup8CQP51uur9p6xBZtnvVBLFE2ppHAmxXlAldr73k5E86mtLhBPYlf
+	 HrOX9nWDJkyAyZ2lbVE+lFsH8dxSnS4Pjw1gE36cvQSwU7GcI5ODcE7AKn/mVhpalZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797349469;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=DONRUAyUSZQOmCjXL4nOVzVVliV9n2/8LdPxhLz8Brw=;
-	b=HlP5JVPgx4F+zZB6NfffU5+8uAkRIvB2hwx+Ft2Qu9ioQ7QmGG0Abs5doqABqDmxhFMg
-	 YPj1lJWi+WUuz2gRUkDG/UQqeeyt7DqwHns59umhQCmlOUHqDKgknK4ql5HqugBeU4/np
-	 WnWbYE31Gg1wBHTV63mXWiyzmtzDPbd9z1tubrOBDVO9cdxH64pBbzarsKDOexjqmWtkK
-	 jeukUeFVwHFMCXA5ww4L6lPjDkV5xx+Bh6INxoA9p68O3bkd0WiWRVjAalvUmtymE7tD7
-	 kXwKcIUDS52oQ92wjS0Q8Ze8zRbfpXYXPhS4bgETUeTX3U/3svDKyqHcbPjm/RatYtA==
+	bh=fRLbgZS2uoeK+fkl3z6lII15qrhTmC7ovw6Cnf+hp7E=;
+	b=Q30u0LZWBlSS+nPZPJAhOK8UyEMLtkyrEWAWO8NCeFeEP/q7krsI7ukaKOads6epXSkO
+	 Fz1AZZ1U7lOqPtXUiWH+Cj8rWGL7x6LaYd03oKQs7aH4QWW4aZeMIOLqANyq7/r6Hsmv3
+	 92VuOBandeFRQD0IxyU+zNtBWdZuv0V/1ZDV5+N1RCalp/ax9m6dZd1z5VEuTNL5Jm5zZ
+	 RZX/UP3H/QA4djzDJkYhWswuePydywON3sM+1LzNtFzrVilXqp95Yj+H+uYiiteWBOZI7
+	 67S4qMDAdiIuc8yjfbWDT/O3JEsideWQVFxYStaglT9cXDZtCJQRKmkqa+AbppQIQww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f8iJRejm;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V6YQFlf5;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EF8606A6B0
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 15:44:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85EF8606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DDE606A33C
+	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 15:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7DDE606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f8iJRejm
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c527383d51eso152619666b.0
-        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:44:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V6YQFlf5
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso172054766b.3
+        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 07:44:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797349468; x=1797954268; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797349467; x=1797954267; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DONRUAyUSZQOmCjXL4nOVzVVliV9n2/8LdPxhLz8Brw=;
-        b=f8iJRejmde4pt6FJs2jWx/RlgRmJVxs9eEmZE8qccx6VR+Pq3MmB32pIF8YgO58vY4
-         gYY3RAYpjr0iLv0r+vOpJgaZceP2s26vUp7opdzx1tiQU1RBsoaPns3YV4rcAQBUqn3a
-         0YskpvWQcUb/gh53/7t6PZrpcrrxHUTdkd0+e0INwOnscxT0xm0FqX3+cV4rTCFIQq3m
-         G5GcfUcpw2HnC7jUZ7n60HlurT/l9IcLdhm6k7NB25GKB80uR/PoVaDqT5YK6Lb/GFnu
-         M+VFKpKqswmUTkIAHDT1WVQmg6lGlLyu2hcGf9erjGC2noF7eAq9HkHb4hzOd19EkHWx
-         dXPw==
+        bh=fRLbgZS2uoeK+fkl3z6lII15qrhTmC7ovw6Cnf+hp7E=;
+        b=V6YQFlf5Jg966upkSkiqGfcjGQ9AzkKVvbyYBU0LvFibGbWYua1/aCDZi3Rg1WkC7i
+         SvVku30DlCjxtWSYtW471esMEfQ+RTaqaUfNnPWCvoIEMSzSj/FlclZTarAByUZw0c2K
+         KE7gW4EuZc8iXKDfDsgwuAgUl+nAElvbjZ6bnlqLo7YkMmT2LdyiNnPMNaET2uyBOrz4
+         xXRtH2Drs4yxeWR721D0ZOoHN1vyJ+IyIGSAcxOxngfGO4BxxXmhq6t2KDo5aPTZqbrB
+         6iwbvubeC//0yB9xB52pVwpXCltkRF5MrELad867vMOt6pkZBHhrA6HXIqfGvZXUUYrY
+         eGBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349468; x=1797954268;
+        d=1e100.net; s=20260707; t=1797349467; x=1797954267;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DONRUAyUSZQOmCjXL4nOVzVVliV9n2/8LdPxhLz8Brw=;
-        b=PwRi4kTD644enGCU/u/ZDdvWkLWeVBVOaSBmYJG98AX4w3TJsFJU3tCtQNQTYRJspF
-         I4fFtZRGBW2k6/oYSdviwNSJq6lHy2aRyPsmw5B9tsJrQWLptw9apUfWjfqEdHweYgSL
-         qG+FPhfRa7TCTPx6frTcQ/biCK5/2rZrRV29IHQR5rpazhm6yAE8+4ATmIkpE6G1rO95
-         ZJgUtdZXSZrNx2QUwwcjrhwYYvhKqo6iCXcBU6MEdCMHsYiyZVhhrg0BCBhtFx3/LxIj
-         SDztK6hq4Vj/EQ+ig1hYCB7bm/DUhNrGA2gf/cs6hBp02RSQnIrjlivfgWn7hI14oA3R
-         WX3w==
-X-Forwarded-Encrypted: i=1; AL+hErEG9zL7zVePiFFd0HE2/gIfD79zuSeBPIVHxlbk2eFD6XSDhWtcCvxpIBfj0ZYFIKNK8uyWsi0kFoo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z936r8YFvYJ14N2lc7QS3APCiKkOB0QXYAWNs9FjG2LZRdOFcDY
-	/WalqqrvZH4ngoqvn7A37ZiHsegL5LapQs2FAK70jCrLoUOqmi19q4Rf/YqtXpTlo24=
-X-Gm-Gg: AZFdTZfG5xuSp8EPxjDurCf1oTRiismZUYXA9wGs1p7La41hMgd5YNM8myi1BLeKceY
-	+jEMoAbNen24VJ1X5B6Hc0HAttOyNUNnG5txrK5QVx3oTSUWcNBNb9ULfprZzWLEv0g8sN0fitu
-	Wm6dxEoP0lQgYdoVRw5a5Ti0ENNvoT3fGYXsELaLhXNGXiVvVEFmrOvIsvW7n//d+sxMGXSQCyt
-	1ivBoMbtHxd+wOgp9ZXwdlFSV+Vp9XYyEGuVit3yxcB/QoQjPrExcYyW59BcuzT738wD7RBf2Fd
-	g/DeMMxJ7SDQx6oSMFzwaQmQyielSqAKyEIAQTDK/v3/aYRh6fG/MRkwM5XB0rYgvpw8nTx7X4X
-	utWfhCG6RKAk1nTActEazuwAQCLUSXGwUU2v01pnm/kvi8HMVbO0NgvP0tKPxtE+5C/9EgUMV4j
-	9yj1wYWtlgjDMBNHI3IHJvvybjkVkl7tk0ZbB3/RLn7YLj1QkgSrI94Yj6/x1Vzm//Ub4ijh+TE
-	3r351qX0Eipy8WzwCQKEYqBchbpd+MOMg8qnA2aoKwHJSSQmHCqrt27OvpfAnMT4bU/dsdV/OA+
-	1HNIKqUcXEe04q0Fz5VqJPSsSdvX4rj5wcXlWJmXgysfV0S1y5GiPFClF5fFJVgcBLGySEvPggQ
-	Fb2XjxMXB1JRaveraqPk820ubu9wHBOd2GY/eVjk=
-X-Received: by 2002:a17:907:7813:b0:c51:369a:4263 with SMTP id a640c23a62f3a-c564b36c68amr185150266b.10.1797349467919;
+        bh=fRLbgZS2uoeK+fkl3z6lII15qrhTmC7ovw6Cnf+hp7E=;
+        b=ji3FgPYLxa0ptSXQcYee4k6rW8Wkm9pXwZ0ESJn1uI81uZttT4XpqXDuN1zFG+yflW
+         NZT2szGWjJw9ZnFyO3cxnJxQ6L2SN7/Pu0ee210Mz0oy4d8BNvInu0r0rFgifZ3tVD8C
+         pdZluwznj4vLzMBObHBQRsGv4oPVGmKlfGG81x8DYU9X4meAfVUzxq9YyXFCVqNJYzNh
+         Nv0u8JW/iMSkmYfWsDn5pjf2vbKIW5pzpOSTbZUjm+AAjfySZ7rs594+052C6wXNVxVc
+         I+a8o9nwE1Jf0BzLgP27rUXTbU7fzjwRBi2kvc/AjLdPzJHxi27mBvSN4FDlDpg5vsk4
+         h6TQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZmy5sJkKL2KKIuDbozzisQHF35l//4NghjI56i6DqCXb16jnzQ1FUOgOChgrz1F+YDblTMnSgsU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRpfMY5tBzO9b8bM0iIg8QZkoLtJf7iAHf5XsAojTwsITEPSyW
+	NuA0KA2n2b5spmH/589Cdxrpr8W1BGVRV05iCAmpn+4NqIrvTTZBGZWe855HbB4zuDc=
+X-Gm-Gg: AZFdTZcaN8aNoAywZEbUHrtwraCVUEyJNyvB12qxweJliWmS1n+bati9siEFa+t2kxc
+	zFsAlroukF50/kiB94GJMf6Xs55CEBlpwtqCWHTvmks21pjzopP8BTCcjUV0dp4hwii6RhUE6yO
+	JekzW3m6dkxhf0beUoM39USCXNC24PGW823nfCKMlJwfORrhJaI1pbRZxwJqiOghCENYeLe+5CK
+	6NNVv5vJgs4zyfMoV4uTSqkAhmiAwkBEQjvNyR9qc9CVGrfRokR+sSYjIbC0Z1nYgPm2MXcE6vr
+	iDj7A2dvADT0kvdSXp4quqKaEqZ8ODnoAmqvmgfgGjtEOevbnhQUVAilE69WcEcE4OUo0DxeEyi
+	6EH13wZejSjAyHGUU9fyWvnhfwffQ2mjHGhGg7o+2H6e8UT/npK+reri+gxla8GBrYMRmo8EoPo
+	KhFfMhBxNiAVKDF79TwB3kWzXCMJR3LTmDiXRYq0cMT0RNL0PG686A1lMXe9fuYfd9N0elSD7uU
+	sBlwR7sFOpVYkznoftgfOcUWGLpaWwLhwhd2l0VFM2megur9sGfbxHLPQ8RfVhziaw5uJbDiunZ
+	PNtRKITdnN6gmDorBPSCBfJJCZqVkFuyUsj32jW9zzSX9METtbSdnUJCY4ZiYrVuX/SfxHY32nJ
+	6uUNkfK1NwhZ7AswOzuyHEUryaZHtlcc/i95zh1y7
+X-Received: by 2002:a17:907:3f18:b0:c51:5589:355f with SMTP id a640c23a62f3a-c55f363fa8amr693691966b.5.1797349467393;
         Tue, 15 Dec 2026 07:44:27 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.27
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 15 Dec 2026 07:44:27 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 15:44:15 +0000
-Subject: [PATCH 05/11] mfd: sec: Add compatibles to s2mpg1x meter cells
+Date: Tue, 15 Dec 2026 15:44:14 +0000
+Subject: [PATCH 04/11] dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-s2mpg1x-odpm-v1-5-4e28d6b77caf@linaro.org>
+Message-Id: <20261215-s2mpg1x-odpm-v1-4-4e28d6b77caf@linaro.org>
 References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 In-Reply-To: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -114,40 +114,70 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 
-The meter cells of the S2MPG10 and S2MPG11 are created by name only.
-The resulting platform devices have no firmware node, so a driver can
-not find the measurement channels described in DT.
+The Samsung S2MPG11 PMIC includes a power meter, covered by the
+samsung,s2mpg10-meter binding.
 
-Create the cells with their compatible, so that the MFD core assigns
-the matching DT child node to them.
+Add the power-monitor child node and extend the example.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/mfd/sec-common.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../bindings/mfd/samsung,s2mpg11-pmic.yaml         | 29 ++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index f8525645c730..303ef1884bab 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -43,7 +43,7 @@ static const struct resource s2mpg10_rtc_resources[] = {
- };
+diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml
+index 62cedbbd9d8c..625b01ceaa9f 100644
+--- a/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml
+@@ -25,6 +25,16 @@ properties:
+   interrupts:
+     maxItems: 1
  
- static const struct mfd_cell s2mpg10_devs[] = {
--	MFD_CELL_NAME("s2mpg10-meter"),
-+	MFD_CELL_OF("s2mpg10-meter", NULL, NULL, 0, 0, "samsung,s2mpg10-meter"),
- 	MFD_CELL_NAME("s2mpg10-regulator"),
- 	MFD_CELL_RES("s2mpg10-rtc", s2mpg10_rtc_resources),
- 	MFD_CELL_OF("s2mpg10-clk", NULL, NULL, 0, 0, "samsung,s2mpg10-clk"),
-@@ -51,7 +51,7 @@ static const struct mfd_cell s2mpg10_devs[] = {
- };
++  power-monitor:
++    type: object
++    $ref: /schemas/iio/adc/samsung,s2mpg10-meter.yaml
++    description:
++      Child node describing the power meter.
++
++    properties:
++      compatible:
++        const: samsung,s2mpg11-meter
++
+   regulators:
+     type: object
+     $ref: /schemas/regulator/samsung,s2mpg11-regulator.yaml
+@@ -64,6 +74,7 @@ additionalProperties: false
+ examples:
+   - |
+     #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
+     #include <dt-bindings/interrupt-controller/irq.h>
+     #include <dt-bindings/regulator/samsung,s2mpg10-regulator.h>
  
- static const struct mfd_cell s2mpg11_devs[] = {
--	MFD_CELL_NAME("s2mpg11-meter"),
-+	MFD_CELL_OF("s2mpg11-meter", NULL, NULL, 0, 0, "samsung,s2mpg11-meter"),
- 	MFD_CELL_NAME("s2mpg11-regulator"),
- 	MFD_CELL_OF("s2mpg11-gpio", NULL, NULL, 0, 0, "samsung,s2mpg11-gpio"),
- };
+@@ -77,6 +88,24 @@ examples:
+         vinl1s-supply = <&buck8m>;
+         vinl2s-supply = <&buck6s>;
+ 
++        power-monitor {
++            compatible = "samsung,s2mpg11-meter";
++            #address-cells = <1>;
++            #size-cells = <0>;
++            #io-channel-cells = <2>;
++
++            channel@1 {
++                reg = <S2MPG10_METER_EXT1>;
++                label = "vsys_pwr_display";
++                shunt-resistor-micro-ohms = <10000>;
++            };
++
++            channel@10 {
++                reg = <S2MPG10_METER_BUCKBOOST>;
++                label = "buckboost";
++            };
++        };
++
+         regulators {
+             buckd {
+                 regulator-name = "vcc_ufs";
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
