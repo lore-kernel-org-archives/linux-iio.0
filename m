@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797335921;
-	b=N5Bil4KwxmaPgPbTj3Jic/47Yr2kj6DjwnOoFElxitEReWbEAWEnVq2OtdCWbPhZjlFT
-	 oaZkc6MGMZfFtvItFQeeWwWXpZAaAcLiS2+Kzd6xbliLNWWTxew6c74XR08sSbSDk78FS
-	 24Preuj70M3uOx4Vu+NDfFIwQG5lRMTa4OhVFkWOIykYMIW6QABURuxX5jQVbKL1FwDWk
-	 T5vVHN7sbub5QXwm33uRFV01aypPG/wJbBv5O+8peWAqposB6HCx/LOKwbJ0lfgbunhkN
-	 fBdeeUYtW58+Nadxipp0y8hao/4j9r0ryRZf7YbU9qpgMKFpbgK0D1qPUyP4g+GcKoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sYQ73FiIQ+jeey7RbdXEOqvCO2Dii3GMC4TQrkUw0ck=;
-	b=ZKfE1g4u4ZtGUBiCVfHX8eMaCd1x+3kzw1yDj+tOxHt5afnjkDvtnncwQePKtCNVMrqK
-	 pejZwrDGHXkoHl3xQfWlIxPRyd0z8gF0Eox81lnR4u8Emz2SPW9UvIFWYcgr5NL8Q8p4D
-	 4/unfh9Qk5nlc4icPq8xl9cYyRMGNFr5xRnB4uumMLQIKIhb/gMTyVLbf8n98LPCRmO/v
-	 NH5ZXZpFOAKQu3K0UmK7JeQ/eUE0JXHIzmUxq/a/6a7K8HYyuqNBbo0SMK0HoVAb1Bqk1
-	 /jhkyigAPOaE4+6pgnQWZcF/zh20rF6E8tS6s1PeoqNT8srVAjddvRb9v5/SO3P+zzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPhXgD0L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797336781;
+	b=CgXqiV9ejiRxes/pqeZqaNCXlA0r39fkeAyIXFbOSCLyKra0uXkG9Sqh5jSJNHoeMJjW
+	 XutU2UbtrYJFpq4H6Y2za7eRWtkOFt4kZkYUvbiYUKw7ar2JXQ2Wvx0FUYb5eoWYwJWzA
+	 jDmUzLUGPXozzBXxJre2m1wkSqsQVK9U8OWODWjyj3Q20lnqL7gqh78JTMLeVeu3+3QTO
+	 3GiBwDXp8TridCad9n9SzObPlh3SHwynX8gKX8JSH+6HUPrucw8eDycb5ww6EWXqLM7i9
+	 BJgXVgw/ifhYXXZHMMMzoqPz8ea5XmGABQhxcqPGKO3229oqbmblXrX8JhtL48baRVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336781;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=/9Xq78tuTEvFx+WgWKWdtx9otVKfSpOA40SE+eQ7dPs=;
+	b=aPXhUw9Kg4LjMOUJEHpgqyXStqw/FhjMzW/3lIvFoiDil30qkG+2qkEA+cEW0W/mY/N/
+	 y/iaKiCrc4uO8zPy4EsL6IuczqWaaezfttcce8JVoqJJX/o9FjLm4Qx+hwMDSIDG7tLIQ
+	 goY7ZgYuTJ4Qmv+yMB+oTz9USbWWuKlY5W5dNokTWyapuEqwxqQmFxR5r4+c3bVMIkoEQ
+	 ccSKdOERY3826wg5FrwW0caXNwwincCUjJXR+JfIX+jNgx/4xwpwCbneZ3DhnElZ46bcr
+	 /2LAv8IhtUp+VFn4i7URXvh4Ol4tKe8anQdwaGmcSUU2MnWQ7UfBeRYIKIZHm1lAl0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PEsPeqJq;
+	arc=none smtp.remote-ip=160.236.53.172
+Received: from mail-m16023653172.xmail.ntesmail.com (mail-m16023653172.xmail.ntesmail.com [160.236.53.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F52606A69E
-	for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 11:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58F52606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F042606A322;
+	Tue, 15 Dec 2026 12:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F042606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPhXgD0L
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b76a7ecf59so7032837b3.2
-        for <linux-iio@vger.kernel.org>; Tue, 15 Dec 2026 03:58:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797335920; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jpuJOU8NFM8RHdKSLI9UwFxuLs7qSfBlXzArKL8XFg+rTWyz6ViK8HohzEr8gExA7K
-         cuijcl7IgOC49vRk6vIWy6q1RrKrjeBlAeNzOyu9TYnG9pcgvJUGvlvlaFG0Ss+Q8r0R
-         C81hDDL+7UzUa+0qFDhUqriq3xremVHz7WhwQif3gsjd4FYmRPOcbsZr+9VaK+fwaR0n
-         D+k4pRh+diTp7rXNCv+YVik2OrqImsY3Jg6lD/j4MZBuRsKslu0PPDZGc3Z1YVFG28VY
-         gMNgjBKIgl0L4WaJWbyRU7gXInuk9poMe08eGxbybGEy7Z+ptGsgZkYEUBMtwN4Ui8HN
-         U2lQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sYQ73FiIQ+jeey7RbdXEOqvCO2Dii3GMC4TQrkUw0ck=;
-        fh=PyCAE63bMnsr9UBgqhyUCvlT/ri5uJfS0oSu5ixeddY=;
-        b=ZGJlnrIvu4l4rXszcm8g2JjVQwLo3u9aTknaX70r0qcl5b9NSdFZ9R+V49oig038Xa
-         mi/I1oQ22pgZBZ6a1hPbyxkwOWw/efQdJFkwNPkBWzy7pb5f1ra4mJ1sMIixEPkhKjjf
-         WIB3FDMxXk860KjPByFqfbaEYbamgaDGz3AYBJ2n+4Radb2kboKq6+2h9n478hjouh1w
-         +SCovbh1DE9u2ingVxeQbmRp4NbY2Jn8fDM81YaxY7ieuGo6OzexJ5Zkx4sWuNm8y8JP
-         aL2K5+XE8wG0PnFTpVbtpFAww0LzZq/EuPVkYA63rlN/UeXKRa9Veq7uwjUiwb6v0u7w
-         GByA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797335920; x=1797940720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sYQ73FiIQ+jeey7RbdXEOqvCO2Dii3GMC4TQrkUw0ck=;
-        b=rPhXgD0LqgQ6XY7zfi3mgV8j2/yK1Nb5JJ4+rc3kQPJCFDajoTalAR7FdK1FWe6Enb
-         QIpCmMtBuMp5lmfpSyL1g3LGMIr9mxSCoaS9roaEGLrGKy0MrbVxLdy+4DBaDbvvXl0e
-         n87uLSmlQuTHIp8pdzNoWdnL+76oQz8lm60jAGvoCwpqqQePSEn2bb1zo06qeLxmN7dP
-         T2ZijJh0/BQby3mA91w2Ps3U+XwwNxGcJs2wFJoIc+vhLkP6/dOzRhA2qR1Q+FucPpFf
-         KbwMeIFA46SaPBTOe2Y62eAc56bPkwJQtRZ13sz6ZL7qOaANuWaPV1uz5VJ3mDmy7rwp
-         rf3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797335920; x=1797940720;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sYQ73FiIQ+jeey7RbdXEOqvCO2Dii3GMC4TQrkUw0ck=;
-        b=O3J1qz6OBEa/xwCkfIxK/LtQSa5HSIESuK9FEc3vzK/2OYHkVtE2jr3AaRdtAmlKe3
-         qHqiZQdI5xid15MSJI90wq432kteDT8ww0ZbLDVG6LeEhHSPKzT0avgnAsuHIuTkd8cZ
-         jwcjIspujutjrLJTGHXmBZ0WCGZcNfNsa4AmVZIy/IWYqcIFYcejqdkzx0O5217GFh7g
-         EU3rPCoDCghESxjfU+jExOTqNZnHwg62PsqaFaMu6JUJ5UGMkMP8gRhROpF/z2l/4OHR
-         AZno/qdoDaGoYclwgIA3AtE0KAKIp7GZ5d7Sa3MZv67p5/2odHCDjPdH+IJWuU/sU2Lj
-         hRAg==
-X-Forwarded-Encrypted: i=1; AL+hErHN5D8jDfTgn7S//L0DHkDjgA1T7sTRQFuFSdlIv0BkNgONbwlXobrDtDdFM1EKA49ay01vaiy8nFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMkzmLUnDv2+/31/aRBnASq5gTIV1W4M69F/GL0JqTe60xFwIP
-	82Hcti//QC26VlDXbfw0JLjb//SgvBsADyJvTROtHWBFNn92Ud2OpniRJTvaYn89FSNWYqkX6WM
-	gtu3JT2k17xg2VMraeYEqDuft/e3BlAM=
-X-Gm-Gg: AZFdTZfnsoO7osE74oWxagOXwoo/5zQY7xsbaQNqPffWDYpL+5ENq2zO4w7rTtGDGpN
-	0sRncbIDi66X8H3+iRVO8krPIRf6n81NsBRVx21fIaRjKg6utyZLFt+2uAK5sV9V7igG+RQEPIj
-	WAY1X7umdlUkCN7JZgwpw8FDKig7hz155duBHVy0derNOJJoB+seWtsP6ps14eCh8tTVUQd5dpC
-	rpyhbDfckVItDy/q1QC2AKyE6D3RU/ZKqzW/93wxN8Zawz6P8pyOhmiPxxh9ZvRJPmM7ZMFcdxx
-	fPS/v8+g9bKvprg77bIQN8zKFgbdiitk5IcZtV8Qooxo4otInrewu/J9VFQzeSaTH3XoBEIyIWR
-	9DtNEPAjf3jJBFGbgfVtAOxolLeCgaqgPHg4DbZIeTxzyj3MMKGC17+EE8gtDfOM7SX1H1cjuSO
-	wcVsohfTOpz4YuIQO36Xp+6U35dj6g9JSsyAv/lS9n1HDQm7G3hmF40AKreWCb8zB6UueKqtZ+s
-	M+d2mpghXfVMVzdW6xOHN5v3E3g72kpIpwGD59tqdi3brXwyeh27gNf++LdRQ==
-X-Received: by 2002:a05:690c:e:b0:873:17c9:b054 with SMTP id
- 00721157ae682-8b777501dcbmr37703597b3.21.1797335920345; Tue, 15 Dec 2026
- 03:58:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PEsPeqJq
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71031eb5f;
+	Tue, 15 Dec 2026 20:12:49 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v9 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller
+Date: Tue, 15 Dec 2026 20:12:31 +0800
+Message-Id: <20261215121235.3176738-2-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215121235.3176738-1-damon.ding@rock-chips.com>
+References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -106,35 +76,234 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215114347.137106-1-vaibhav.chahar26@gmail.com>
-In-Reply-To: <20261215114347.137106-1-vaibhav.chahar26@gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Tue, 15 Dec 2026 13:58:04 +0200
-X-Gm-Features: Aa3M54pfBw2apzwd0gXMm8LEmfIbmdLf0bsYoyqm7Qd5aDb4S_TygtUCB3EH324
-Message-ID: <CAHp75VcSN647rBdviFfWFcYuJWjPBU6M1Ug41RsR7byW=+kFjA@mail.gmail.com>
-Subject: Re: [PATCH] iio: adc: mcp3564: Pass new oversampling index into FIELD_PREP()
-To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Cc: Marius Cristea <marius.cristea@microchip.com>, Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2799ea2dd03a8kunm1405f894429a47
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhhJVh1ITkJMTU9OTUodSVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=PEsPeqJqP7ld+p+GSlEYIfHFnHKOXQCtHbwiZdCd6Glrvacyd9HmtzbFb6lUc8D0jbJ+IjC2A+JpXP/n93ZQpyjxPhufPh+UmaIZwgis49hoqJ6QbrAWrnwz9z1B3/6iAxFYyyrF3gLn+PBr6B5YgFMlSYqYlpmT+62Zltozx2A=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=/9Xq78tuTEvFx+WgWKWdtx9otVKfSpOA40SE+eQ7dPs=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, Dec 15, 2026 at 1:44=E2=80=AFPM Vaibhav Chahar
-<vaibhav.chahar26@gmail.com> wrote:
->
-> In mcp3564_write_raw(), the IIO_CHAN_INFO_OVERSAMPLING_RATIO case
-> calculates the new oversampling index in tmp, but passes the old
-> cached value adc->oversampling into FIELD_PREP() when updating
-> MCP3564_CONFIG1_REG. On the next line, adc->oversampling is updated to
-> tmp, leaving the hardware in the previous state.
->
-> Pass tmp instead of adc->oversampling to FIELD_PREP() so the hardware
-> register matches the cached state.
+The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+several new features, and consequently differs in its bindings.
 
-Looks legit to me. FWIW,
-Reviewed-by: Andy Shevchenko <andy@kernel.org>
+The PWMv4 hardware is a multi-function block: PWM generation, capture
+and other functions share the same register range, clocks and
+interrupt. Model the shared resources in the controller node; only one
+function may be active per channel at a time, selected by the
+"rockchip,pwm-mode" property.
 
---=20
-With Best Regards,
-Andy Shevchenko
+The controller can use the "pwm", "osc" or "rc" clock as its working
+clock. And the interrupt is used to signal events of the individual
+functions, such as the end of a capture.
+
+Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+takes over maintainership of the existing pwm-rockchip driver and its
+binding.
+
+Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
+---
+
+Changes in v9:
+- Align the "#pwm-cells" description with the schema: the property is
+  required for the PWM function but not forbidden for the other modes.
+  (Sashiko)
+
+Changes in v8:
+- Simplify the "#pwm-cells" constraint to require it only when the
+  "rockchip,pwm-mode" property is absent or "pwm", instead of
+  forbidding it for the other modes. (Rob)
+- Put pinctrl-0 before pinctrl-names to satisfy dt-check-style.
+  (Sashiko)
+
+Changes in v7:
+- Drop the function child nodes and add "rockchip,pwm-mode" to select
+  the channel function out of the six hardware functions (default PWM
+  generation). "#pwm-cells" is tied to the PWM mode in the schema.
+- Drop the now unnecessary #address-cells and #size-cells properties.
+  (Sashiko)
+- Describe the hardware only and reference pinctrl-consumer.yaml, as
+  the channel node carries the pinctrl of the active function.
+  (Sashiko)
+- Move rockchip,clk-src after the standard properties. (Sashiko)
+- Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+  remaining files to it together with the patches introducing them.
+  (Sashiko)
+- Drop Nicolas from the maintainers of the new binding and the
+  MAINTAINERS entry; he is welcome to be added back if he wants to
+  continue maintaining Rockchip PWM.
+
+Changes in v6:
+- Model the PWMv4 block as a multi-function controller node with
+  function child nodes instead of a single PWM controller node.
+- Add child bindings for the PWM generation and capture functions.
+- Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+  "ROCKCHIP PWM".
+- Describe the clocks as controller working clocks, and select the
+  source statically via "rockchip,clk-src".
+- Drop the Reviewed-by tags, as the binding was substantially reworked.
+---
+ .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 121 ++++++++++++++++++
+ MAINTAINERS                                   |  10 ++
+ 2 files changed, 131 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+
+diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+new file mode 100644
+index 000000000000..559cedbd884e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+@@ -0,0 +1,121 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Rockchip PWMv4 controller
++
++maintainers:
++  - Damon Ding <damon.ding@rock-chips.com>
++
++description: |
++  The Rockchip PWMv4 controller is a multi-function hardware block found on
++  several Rockchip SoCs, such as the RK3576. It supports generating PWM
++  signals, capturing PWM signals and several other functions that share the
++  same register range, clocks and interrupt.
++
++  The node describes the shared resources of a single channel. Only one
++  function may be enabled per channel at a time. The function is selected
++  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
++
++  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
++  The interrupt is used to signal events of the individual functions, such
++  as the end of a capture.
++
++properties:
++  compatible:
++    const: rockchip,rk3576-pwm
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: Working clock of the controller, from a configurable PLL.
++      - description: APB bus clock used for register accesses.
++      - description: 24 MHz crystal oscillator clock, fixed alternative source.
++      - description: 400 kHz RC oscillator clock, fixed alternative source.
++
++  clock-names:
++    items:
++      - const: pwm
++      - const: pclk
++      - const: osc
++      - const: rc
++
++  interrupts:
++    maxItems: 1
++    description: Used by the individual functions to signal events.
++
++  "#pwm-cells":
++    const: 3
++    description:
++      Makes the channel a PWM provider for consumers to reference. It is
++      required when the channel generates PWM output, which is the default
++      function.
++
++  rockchip,clk-src:
++    description: |
++      Select the clock source of the PWM controller. The "pwm" clock comes
++      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
++      RC oscillator.
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [pwm, osc, rc]
++    default: pwm
++
++  rockchip,pwm-mode:
++    description: |
++      Select the function of the channel:
++      - "pwm": PWM signal generation (default)
++      - "capture": measure the durations of high/low levels of an input signal
++      - "freq-meter": measure the frequency of an input signal
++      - "ab-counter": count edges of A/B phase signals
++      - "ir-tx": infrared transmit
++      - "ir-rx": infrared receive
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
++    default: pwm
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++
++allOf:
++  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
++  - if:
++      properties:
++        rockchip,pwm-mode:
++          const: pwm
++    then:
++      required:
++        - "#pwm-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        pwm@2add0000 {
++            compatible = "rockchip,rk3576-pwm";
++            reg = <0x0 0x2add0000 0x0 0x1000>;
++            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++                     <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++            clock-names = "pwm", "pclk", "osc", "rc";
++            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
++            #pwm-cells = <3>;
++            pinctrl-0 = <&pwm1m0_ch0>;
++            pinctrl-names = "default";
++        };
++    };
++
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..48c06a37069a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24349,6 +24349,16 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
+ F:	drivers/media/platform/rockchip/rkisp1
+ F:	include/uapi/linux/rkisp1-config.h
+ 
++ROCKCHIP PWM
++M:	Damon Ding <damon.ding@rock-chips.com>
++L:	linux-rockchip@lists.infradead.org
++L:	linux-pwm@vger.kernel.org
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml
++F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
++F:	drivers/pwm/pwm-rockchip.c
++
+ ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+ M:	Daniel Golle <daniel@makrotopia.org>
+ M:	Aurelien Jarno <aurelien@aurel32.net>
+-- 
+2.34.1
+
