@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363834;
-	b=w+PLyZuwRNLIX9+3eGZ1kMZwysEub6tZdazevt5VNFtRGJ1qFXAk7gia16spRwJSg804
-	 xHRrJ7yS18ljw321EAHIdHzebLt1FOBjmjTIqq/M67vjCl6GqFxo3VxFJO7Yr+wgElBUv
-	 9tD5O+jdzvFQAy5mELF80PEbbAArtbBOhqeCfGdArY6yi6vID8d+a12hwTPzY9fWNptcw
-	 CHbFN2IUXwfzuMa0ptSMC49eSX109Owp+b+N+a81dEeMZOfzrfqbVJ326S+zQ8HjJnOOn
-	 dgsOGJpH/XkBxGYICFPMTqterRqFDuO4/AkBdZSxmMmRPsKR5vWdzGwiqsdYbtkq1xg==
+	t=1797363934;
+	b=JP8q8c+G2vKcs415drE44GPx/GOVsoQ5d/23ZLBVe2IkdKTlS5O4VyDi2WK5Ng+mPpc+
+	 2oXCw7gR1JA1BGJtTGFhEkgQXlNEuuE/z7FJgDBSIk4NbYgxdwUFvREy8dFhqWUrYa4Sz
+	 L8Z1VvC45SivxtSjlbVlHgTOLDdKAfeaq0uciIZmFepu6MrSNj6f7U3y/Xgtcy3uhmTM8
+	 lv1QUxbz5CSx6iK9HbHP/w2vXWQ/xqx5BUMUpgbLlq24iJaOnPXwm6jtQfYYODqYG42w+
+	 oZmbuG9xDSSz7H7Z4ztIb+r0m4yKgfEycehOxVjWbL6dxghg+Wj54HiuXdhHGQV51xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363934;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rDFfal2mPw3Y+jVmUjTlKcDecT5R46YhSAEvMae2LIk=;
-	b=PGcMnW2rXj+oay93/o9xjxbCDaXWnALPmmxoN+tpwqcy/lAkBElxrsBh3p1KMlON6bY7
-	 GU2g3bf4XQx/j90DxEpHPqtr09/VbTka4aAeRHaIZ/WNTVzTm4FBuCE3I6t7aEkuxqc2+
-	 5Yb08hX7ozgL7cXXFd6CAyn2j7WZvNms1/zM+bA9HaO8b6gaYdlz+zfs2432p1FJ6IFlF
-	 vS65cCFygN49rKirptY7iS06h7/QAh6uGRi5ro79mfIhmxR+DObI1CA3N6L2sFTTpZRp0
-	 wuae5RXua+R+MGkl18xIJdPMwq5iKa7vndKfKWWQfhIY2+oZjzZjtC+llHFMeaJEDtw==
+	bh=mluWcsVuXkSfCvjlRlcXE2qktewVnlWYLVfsonfbagg=;
+	b=DxAhPsmFXAzrI5JRD9gKJuw40s7+I1CoEoefEGttel7TrWXeJoXX8w8jm48HtCxgphzK
+	 XTkls6NUm1yZcD8it3ThaGX7cqVDZnKEvuBPbwDFbNGk0Ax5FO+dGbLUMaS0Coak94ZU9
+	 92irFD/JThgybiGOt2aZp5d3MkRR8ISNuI3mfCdWH59SiNM8b6Ve3ArYMD9S3lU0ADRF3
+	 iqZvFCr3qVJclbucRfxB1/xBsIwi1EwpdL4DqK2eUUTwJWb1mbSc5uYsT9y/KWONTu/px
+	 Ttp61da1ZNwkqilNudqPe0R6e2EqC5wHAXIP0xN3P8elEmcFfV/B902k3ygdG4z4cxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAJBMVSs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrC9ef3q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3F7606A31D;
-	Tue, 15 Dec 2026 19:43:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD32606A31D;
+	Tue, 15 Dec 2026 19:45:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAJBMVSs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C0C1F00936;
-	Tue, 15 Dec 2026 19:43:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrC9ef3q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A6E1F00936;
+	Tue, 15 Dec 2026 19:45:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363834;
-	bh=rDFfal2mPw3Y+jVmUjTlKcDecT5R46YhSAEvMae2LIk=;
+	s=k20260515; t=1797363934;
+	bh=mluWcsVuXkSfCvjlRlcXE2qktewVnlWYLVfsonfbagg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=AAJBMVSs9Dq6vK/vXiYFTJGBIjlIW35foZp6FAdBKpJ89STeJv4HtG38dDTdSh756
-	 ak5JMOTFCBbaU4c7Q1zE5asOUTaSvueXeFySDUXpjMbgrdaVulBLI8/8Evu+JwhPE7
-	 hbYz289erAchPMb3poq/mviOrXTW19gTGjr6/q6b90U2jW/7dyBy6/WZOyVe3yuJwa
-	 Fvvp+m9gDMeaS6aXgL/R8I5zCf2QKQ9ozeWS5WWa82hwj25bXhNbn95NypMabi+wiP
-	 rhhIH0rzfJqNNVIdmvWlHr9xWAxqOiLLN4fOgzp5RTI86baQU+Ooh2rWxjYbv2iOLJ
-	 3FlmCMqaawL+g==
-Date: Tue, 15 Dec 2026 19:43:47 +0000
+	b=QrC9ef3q7TwEdWSFTjdWySaglNxqk9ZbdT3OW6MvM5tb2o/bsw0mkExNTPjmFqfdv
+	 yqR30CsKNPPgwSzb45VrAzUX8+kTjn5+0UZDLXLHHlwo0lG4kJASGfAKr5QVPPqUm2
+	 u0ZR/YwgFsTwAfQF4vut6dbQ5obv+aZ+jxZNDheQK4HRuL6sXHBEJgPCsZh86v0VNJ
+	 skUBJrc4uxL/YR8GT+ixwahCA4iw5ykO29LDkljpZW5rboAvFkDl6282XS87j/WC4q
+	 HDmlJNaam44prthAnZWHckft8paxCyPNK0+2xnmCv1XJRaufYa9/sl3Fwojf0fN+h0
+	 GkzmEbI5hsbRw==
+Date: Tue, 15 Dec 2026 19:45:27 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Arnav Kapoor <kapoorarnav43@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
  <andriy.shevchenko@intel.com>, linux-iio@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: proximity: sx9500: fix raw reads after the trigger
- was in use
-Message-ID: <20261215194347.4bc714ba@jic23-hlaptop>
-In-Reply-To: <20261207224129.390760-1-kapoorarnav43@gmail.com>
-References: <20261207224129.390760-1-kapoorarnav43@gmail.com>
+Subject: Re: [PATCH] iio: proximity: aw96103: reject fractional event values
+Message-ID: <20261215194527.140965f1@jic23-hlaptop>
+In-Reply-To: <20261207224205.390948-1-kapoorarnav43@gmail.com>
+References: <20261207224205.390948-1-kapoorarnav43@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,70 +64,54 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue,  8 Dec 2026 04:11:22 +0530
+On Tue,  8 Dec 2026 04:12:01 +0530
 Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
 
-> sx9500_read_proximity() only reinitialises the completion at the end
-> of the read, after it has dropped the mutex, so a complete() that
-> arrives when no read is waiting is consumed by the next read, which
-> then returns old data without waiting for a conversion that includes
-> the channel it just enabled. This happens in two ways:
+> aw96103_write_event_val() ignores val2. The threshold, debounce period
+> and hysteresis are all integers and are read back as IIO_VAL_INT, but
+> the core parses writes as IIO_VAL_INT_PLUS_MICRO, so a write like 1.5
+> is silently stored as 1 and -0.999999 is taken as 0.
 > 
-> - The device trigger has no validate_device(), so another IIO device
->   can use it. While it does, the CONVDONE interrupt stays enabled and
->   the IRQ thread calls complete() for every conversion.
-> - A read interrupted by a signal returns, but a CONVDONE interrupt
->   already raised can still complete the completion after the final
->   reinit_completion().
+> Return -EINVAL when val2 is not zero. The sx9310, sx9324 and sx9360
+> drivers got the same check.
 > 
-> Reinitialise the completion before enabling the CONVDONE interrupt
-> instead, as sx_common_read_proximity() now does for the other Semtech
-> drivers.
-> 
-> Fixes: 59bd0427c01c ("iio: sx9500: optimize power usage")
+> Fixes: 07b241262dca ("iio: proximity: aw96103: Add support for aw96103/aw96105 proximity sensor")
 > Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Applied to the temporary fixes-togreg-for-7.5 branch and marked for stable.
+> ---
+> Same check as the sx93xx fix Jonathan applied, but returning -EINVAL,
+> since he'd rather not see -ERANGE used for this across the tree:
+> https://lore.kernel.org/all/20261206160718.219937-1-kapoorarnav43@gmail.com/
 
-Thanks
+I think it is a bit marginal if this is a fix or a useability improvement.
+So I've queued it for the testing branch of iio.git and dropped the fixes
+tag.
+
+Thanks,
 
 Jonathan
 
-> ---
-> Same problem as the one fixed for sx_common in 1/6 of the series queued 
-> for the next cycle:
-> https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/
 > 
 > Compile-tested only (W=1, checkpatch --strict clean); I don't have
-> SX9500 hardware.
+> AW96103 hardware.
 > 
->  drivers/iio/proximity/sx9500.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
+>  drivers/iio/proximity/aw96103.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
-> diff --git a/drivers/iio/proximity/sx9500.c b/drivers/iio/proximity/sx9500.c
-> index 510def55b47f..a2dc879ccae7 100644
-> --- a/drivers/iio/proximity/sx9500.c
-> +++ b/drivers/iio/proximity/sx9500.c
-> @@ -311,6 +311,12 @@ static int sx9500_read_proximity(struct sx9500_data *data,
->  	if (ret < 0)
->  		goto out;
+> diff --git a/drivers/iio/proximity/aw96103.c b/drivers/iio/proximity/aw96103.c
+> index 2ab92fac9a0e..d6e1d892b313 100644
+> --- a/drivers/iio/proximity/aw96103.c
+> +++ b/drivers/iio/proximity/aw96103.c
+> @@ -396,6 +396,10 @@ static int aw96103_write_event_val(struct iio_dev *indio_dev,
+>  	if (chan->type != IIO_PROXIMITY)
+>  		return -EINVAL;
 >  
-> +	/*
-> +	 * Forget conversions that completed before this read, e.g. while the
-> +	 * trigger was in use, so that we wait for a fresh one.
-> +	 */
-> +	reinit_completion(&data->completion);
+> +	/* All event values are integers */
+> +	if (val2 != 0)
+> +		return -EINVAL;
 > +
->  	ret = sx9500_inc_data_rdy_users(data);
->  	if (ret < 0)
->  		goto out_dec_chan;
-> @@ -349,7 +355,6 @@ static int sx9500_read_proximity(struct sx9500_data *data,
->  	sx9500_dec_chan_users(data, chan->channel);
->  out:
->  	mutex_unlock(&data->mutex);
-> -	reinit_completion(&data->completion);
->  
->  	return ret;
->  }
+>  	switch (info) {
+>  	case IIO_EV_INFO_VALUE:
+>  		return regmap_write(aw96103->regmap,
 > 
 > base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
 
