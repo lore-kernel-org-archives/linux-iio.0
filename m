@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445907;
-	b=0jFBWYYpg1R38EvxozT6bik/QxTsD41PCFO3UGCwPgqsiWC3GeruP8mZFx1B9NGCYs4Y
-	 P5//bHhgEb0tDLIlp5wJmhrVfWhQQ5poeElUq/po42fJ79iQeETNmi0Dw0awfmQrbf0UB
-	 g0SE7TuFAgDaiL5IvQcguEJtoPjwSQkoh7DLlsRw7OW9g1ReO1aZrLbGJ9aimmDNYBnJZ
-	 IkAGY4Lq8Q2cB1br59ngwqVciFOlV116koYSYmF+jWH7Gv3aQ5e4APqRt2I08Xy/FjcyY
-	 u0F3fBygGHjj/DBbO6E+e3orHludL5IKsAIYzHFkcJwDMt074tFtqWnPHnfcRxqdXGw==
+	t=1797448078;
+	b=mC7c97avfHN9z8Ubu+DFOAgBdqXSVoQs6uMrHCbHhJUAp6z0k//MXyAjavwmjmNbPrx6
+	 18UGs3FDguOFLlpOfKockI3QUk8I8pAO5rtuhYXG07ifO9VKkidQ1O6YQYIzmVbAZEhas
+	 HQvcR+dJB9//smHfMzxinlZ+NruBP9nlYbh0NXI3s/J4FnDOnvxutX7NkCX5ST8YWDsph
+	 nYob3wH0WauOBfwnxY9l6CCp/xTNLRxSqWcemQKnOGxJkLjWTK6wYXp98FCH/WRTXMY19
+	 d4jrsKQrXVUgVhQZ/PI/inywK5+bY4qhAHSdLKrrE4CjQMd599+zil3HHQgAGjOWjFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448078;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ATOUTePkcs/+CmiqVhUVN3YbadCMpvF3e/3Z8w9yjLA=;
-	b=28jZ+ZHpezWb9XK/FXGgqVj3QO8Vvbm4v+k0KRUcur3nL8dQM9Qlm3tQ87CL7KXwRZdj
-	 5UEaEGDHMlmHL796j5tpM2ohQBO7P3hFRSHSwiBeI3u2PE6SYJIc6OZ/OgjCj+LMyD5w5
-	 fL/N0TJ0TN6x/y84OceDYSiY4UA7Rt32juga/xG1BQgmXlqtW/aheDQU1PDK1lZEkvCvt
-	 JBetU+aYWsuJLX6qpKbSM0/WEyjYNLzIwlKEhZ8QtxdQwu8Vuo4utsHXyUw5guB2jRtrK
-	 h9KNmSjL2y+6zkb4TRKcWtSQ8ExRo6jleqqtrElraPaWvU8DJsfj1wWSd8yLnugz+bQ==
+	bh=6jrWoar3mY/yxDU5NexpIQFcmIIbW5t7BvJKvCq4r6g=;
+	b=lF2GOTZlYot2hUeDFp4vNFiR0AceeA/uenTcSAKjVedMZLQLr9i5uvKEEUtsi4BV1mxH
+	 6mRSzRiGRZDmMsBJzbZ7ox4Bqa0J2mNJNr2reNIEQr4KE1qMrvBXJF5EqPb4mQzu8A+uM
+	 emCoeY7pzHUnl5EIZ2VkzAoHHMA4FgF+qzI+/pLZp3HaqAXst7Y7uotXnBJXBqg6GkjyB
+	 FgZJe9xsv3fKpWvO5o3Y+eXSdCmUaFTV7f7Chb5Lu6Ak/QU14SVBjVaPl5M6+uWvE/OE/
+	 3/e/zPBO2vQ6rOjykjDvuwIXlqp5tFYHwLr2O7Wo8Xakdvt9d/8ZYXBTmnYx0OxJcAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEC0nX9T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nS2DMOYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0214E606A31D;
-	Wed, 16 Dec 2026 18:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CBC606A31D;
+	Wed, 16 Dec 2026 19:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEC0nX9T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3661F01562;
-	Wed, 16 Dec 2026 18:31:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nS2DMOYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E96CE1F01562;
+	Wed, 16 Dec 2026 19:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445906;
-	bh=ATOUTePkcs/+CmiqVhUVN3YbadCMpvF3e/3Z8w9yjLA=;
+	s=k20260515; t=1797448078;
+	bh=6jrWoar3mY/yxDU5NexpIQFcmIIbW5t7BvJKvCq4r6g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kEC0nX9T2K7iFRqjfk4IAU3vzRspJWqd0IFcWRQoOgUaJKI9HxnTBeY18sb577ytB
-	 PAIuTLFiuaQilnUQmiQ8axuqtVOYgUmrqWI4eEko9VtSZMTorllX1z/pB/wr1lxvDy
-	 jgvTbi2hUnS0hWZLc3ygLtgkS6/s8G/5r31Ib7WJKVymuFe7UtRoC3elha/Nj1fUYm
-	 p/686eRcDU+cYhxyIZ0rvXm6VmNaRxqzz0ZSNzxw6JEmt7Quykgg+rORPODcRf+BH9
-	 QutclxgRjt0gTMp7fDmZ30p7N9xWYlEOfzeA9229fJ5Qg3AuaZtOfHL0qlaBXxehbP
-	 EfVUGtzqhCY6w==
-Date: Wed, 16 Dec 2026 18:31:41 +0000
+	b=nS2DMOYVcFvzvy5N5AH1rpSath57LH1ikfcKMaFW/Knke4aO1lrscQmU4flBzlWAp
+	 YybWuXpX37p1t4s8w0UPf9wbOiocqVXlrNaRG6qhSiGUwHmcnD7+DkkbOkB4JtkU6m
+	 sUG+RefYBusLWm70MIgMdBiEuJLB8oCCgskZ4v/sYAlX9fsJsK/VgbwpJAzPL7yNb0
+	 YNckC75q5O/5YmIEUbOCKPp6V/JQh4trQyh6GL4LJU01juZF3v9HAxLykF1l96a4qI
+	 BpLegUQPnyg1z4LV8VkkpS4u8lmyFxjmjqg4G5zGOFSOFgNVWrLEVV3ea5srE2z4T4
+	 yDsqb9almynsg==
+Date: Wed, 16 Dec 2026 19:07:53 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: biju.das.jz@bp.renesas.com, daniel.lezcano@kernel.org, tglx@kernel.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	geert+renesas@glider.be, magnus.damm@gmail.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
-	cosmin-gabriel.tanislav.xa@renesas.com,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: timer: renesas,rz-mtu3: Document RZ/G3L
- SoC
-Message-ID: <20261216-phonebook-gibberish-b4af0c54fbf2@spud>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-2-ramesh.shanmugasundaram.vt@renesas.com>
+To: Jonathan Santos <jonathan.santos@analog.com>
+Cc: linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+	marcelo.schmitt@analog.com, nuno.sa@analog.com,
+	Michael.Hennerich@analog.com, jic23@kernel.org,
+	dlechner@baylibre.com, andy@kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
+Message-ID: <20261216-capillary-detonator-5cb6f90c6a56@spud>
+References: <cover.1797213543.git.Jonathan.Santos@analog.com>
+ <d486d08820b32588058fd006c5460c1a1a6f639b.1797213543.git.Jonathan.Santos@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,26 +61,26 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="8ZKqtYOz5mNfXWHq"
+	protocol="application/pgp-signature"; boundary="WHxeJPGxTxoBa5d9"
 Content-Disposition: inline
-In-Reply-To: <20261216143034.135345-2-ramesh.shanmugasundaram.vt@renesas.com>
+In-Reply-To: <d486d08820b32588058fd006c5460c1a1a6f639b.1797213543.git.Jonathan.Santos@analog.com>
 
---8ZKqtYOz5mNfXWHq
+--WHxeJPGxTxoBa5d9
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---8ZKqtYOz5mNfXWHq
+--WHxeJPGxTxoBa5d9
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLZDAAKCRB4tDGHoIJi
-0h9kAQC3kDNB05LFEImo3wroknU0OaX0zGrawur/2wgG+lrlbwEArLWezqAndROi
-XVZAomfcm23XCNSJeUK1DrzNHyXicgY=
-=cyrU
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLhiQAKCRB4tDGHoIJi
+0l6AAQDfR+5N6CgNpGgNAS/lOC0HTR2B5o8ouWzGcbFx9ZSeWAD+J2lFkzEqP9e4
+LRgb02O4QUM/Q4G713cVI7mBZOr3lgk=
+=2vaj
 -----END PGP SIGNATURE-----
 
---8ZKqtYOz5mNfXWHq--
+--WHxeJPGxTxoBa5d9--
