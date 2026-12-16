@@ -1,95 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440667;
-	b=VBCyRvEdOyCX8M8pRihIfzmOhay5wk3Cs1ypMqMYbNcAl/xZln0htzXB4/nI3Cp3g6UE
-	 6a1IuwBoQ4qd1SLhAn4pPScRCH9/9/NbuPkkaxyxDMslXzThDMsi5uCh1LorXTJvd2Xqf
-	 YYwHkIKj1NQ1PP3B5QxfXrJTHn29XynIpoIHzOUf+Wq0FAUsnTPD1cvDscz7BOPwShUL/
-	 LRYC97ClyjT2/T7uF97X739V2sl+nFnaaN1hbXvfNTUPPd0kWvicw6G12OcVKAhZkcEL/
-	 GcBhQj1kcO00Vpd3jeNqJJZjv08RdLesdwXaH54qOj0/55s5EvzlppGVT/MhzFsgDAQ==
+	t=1797440762;
+	b=SrKfNJ5DMBuc+KYZIcqzqz9Rdl4V99Edm/FyvqU7OW7+hjYoVK/HbfrGUpv6op/ezUEO
+	 BnWpoISg4RIfr5cX+YHFvWH/RNNDQpa+GjmMOsImZpHUD+BVQ4WU3QPEvm22k2V4YOyK9
+	 /sp2L3Vo9kUb6bmryTdaOpQz6othoDpXsFaMFIBsGNtrDy9W/YGb1+HNyZ4i2IruDbk4P
+	 AcGQ3+8KhKNGCH7+vo0WhVrY7CotKe5XohH9MB0bv0xgzONqPhlxQio+oX6XpgwbI7jlT
+	 Y2r5HtNcB9j57Aoyud/n9NHvqVk+VbDqO3hXRqzJPvMzwedr7WNlJXzpo16quCxw6Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EomV8svlCQPprta5dzZVergNSs8rsLtzdAoulF3Ijvg=;
-	b=0oUByV7rtRvecGHAf+/dV1BsYsXGO3gRsZcca2q5qBCTn8Rn1+xrkHaq9o7CsNYS0cjp
-	 Rjz2z0V+Z2+Sf0qjYYVs7mafsnRY1sZXKIleeqnqHitAgVh9NLbSyfQqYsL+HXx8fBVSH
-	 nXcxEErJOuj7cc2x80cJ1kciOo8LJRScjspxQktYpl0LSBjerPLg+pl+RNUdJLjVD/onI
-	 +Fy9NulnIXidH6dqBdD1vhQLSHReF5mBIyL8O+eMhfgFeLERdMQNzmqtreJIV6P1NDnPa
-	 46wKjxnr+L/dm8wSDRStC+dsVLaS76fEwn1yOr2XUgbhwqli3t9rogx9D7JEfL10Evg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440762;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PUBzQEblvYhBXAqy2ZmFpuKHuUd6GV8gt+kO9Pbop2M=;
+	b=sI+i8/bvu7C0/FC9Fts+2Bj5Ih4mUurXWRB4J5YRfkWK1podOwDacDLt4wL22Qae+wNK
+	 m2CoEQey7J6Lhz76IZlPsx/WyFUXIQJcblGMcItKXxdNXqaxSeIIeLrng4iE6teqWzXqQ
+	 O8KXFnm9tHhySg/J6smnniWtXzTUCQ7ZmU93ToziE/06/qLQwbh71xHDA9IkSVb1kuzZn
+	 qdH4vzC1TxVEYtRwAkTjJ2SgbAPJhwDGv965AQycj6r9I3WtH3ZGexWU1jNI8GmSmwP46
+	 JALk8A+bg0VMuwcDYbeor6+Bk+/cNsB+b2OyaLy+8Ui6s7ZxoAABDSZiT0SlqaPFnwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHAeLGWE;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9oeF7u3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36014606A327
-	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 17:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36014606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB060606A32E;
+	Wed, 16 Dec 2026 17:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHAeLGWE
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b271e573adso1216247b3a.2
-        for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 09:04:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440666; x=1798045466; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EomV8svlCQPprta5dzZVergNSs8rsLtzdAoulF3Ijvg=;
-        b=EHAeLGWESnaw5MfScHAjtMvFDDsjkteSB04171aNfWR/7yciv1tZhEtt0bw1345+59
-         NSJi+Mnbi1/Q5e3Y4K7Cf6magIjnETocD5qJ54fAwxjQjZW3ZkGCjsJlfpE6xNGgFuZn
-         O7JHKLhMl8EnCo5CG3CQj3OZy0RSJ9YFlLdS541fJ9PVAPg7BJwdKOvQEXlix/NWoWb/
-         w5r+oE4J24tK9gRHvpnnViZT1JywtUFXZRwbJXxcIZIbTf9mZHZa5yORxP9imPFJ4A/v
-         SZjuaIeUeoWBkQhQpWx9zUfOL/ZrRgbB8zx2av0XDkz+cETqYbwFEvLQRvgotROVU74H
-         16+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440666; x=1798045466;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EomV8svlCQPprta5dzZVergNSs8rsLtzdAoulF3Ijvg=;
-        b=2G/A+tOcYwDi5P/nKHxcJ9DvAQBYBWshZsul1o/sSVTKFaIW1zXyETeGh16uEii1bh
-         BSsmdRgqBu0Pt3d5TGCEkteJipLpR+rmcm+qKQKyz5uHG1bpCxSXRV2LZzy/NIIhM+Hd
-         Je+yOYNDZk70SDC5PZdoNKM8qkfo6OQ8Bn8YjQvIWTGLCtrU85Wc4wC6iJSHzksaGIT6
-         6URSMmUBhPlpt4GFYTBAlPeyvEEI4KajDyYptmMdZfHK/BcVj3Zdy/OI4PQSp3uWZrL2
-         /4hJEqtlATanOimi4sNE83Pu1eDs1yrabIZ/F5oLUYW0SYhv4zn99B+992JZGw100UpK
-         QOxA==
-X-Forwarded-Encrypted: i=1; AL+hErEuuo4E51vTJTZE93GqwtPC52TAhuhDF+XF+OuTyE7zTRDraxceQUxerZTaVZo+luqCsJ6wA6fUnZo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYtcCaRqENpWNBmpb8cfnxvvsFMZMgaY07GQMVdfBFUCNvM440
-	Ry9FoVcf5wxoesGlLEkN6J4jgw55Vl5y1jDQjIk6gfCUmWucWEEwow2U
-X-Gm-Gg: AZFdTZdVUrZIuK79rbHM5b5SWgnOY2Ke9W/v9ZI8cizOcYATeSyOe+BPuWYbN6D2TeM
-	SkzK0wybUZyD9vJppJ4fONdf/tOCD9XUY9gQm7F7VjfyxgUANNNqiHrN+IhyReO0epUvrauA93+
-	IiJlS8Nf8WuC+ypPxvjtUSFQYwMXWJ9pccVfsNm9dxPyRLiwAj9ErPI7oWPC3LVStx9eVd4bq6h
-	WBNKCp0dr6rCXL6BRjo3CcFtQigFyMnFXNMp9mjkv/Ynp06nG9v3rZANqOcHpAmXhXOs4D/25Pz
-	TQdh8pK+0Zb+JQmEUcJzL0ijiAnBh56NHbxLgiIlB6Rvothd5+Nbt0VtK0Qn6h54m/9yeVkAPGv
-	bBXwdPbnRBI7oquFxBUAB0FqtBwOsb69ozX6XGYkjXWnLYI9o9pRx8y/tEj5EISeE0bqtn7jUEO
-	VjZi60i28onP3gX9P7HCq2arWS/XAXk891+x/V7k2abwexq2/SXoIj26l571NVTGBzsSRT44FLJ
-	/jB3BxKaiZaa0j2o1XttHJLxR/Wb5JCD+Tnr8nERpEus/d5+YgL1Q7LsvFuT+KFsyaZrdbDMHj4
-	tbJXq/nm9uIPGKOx67zCISsPN5TFWqO8BTqhN+ATcu1Q31lPNlBcjbbu0+yMAY9zTCkIywLggB0
-	=
-X-Received: by 2002:a05:6a00:3405:b0:8e9:3c5c:d588 with SMTP id d2e1a72fcca58-8f09f022af4mr2555690b3a.6.1797440666286;
-        Wed, 16 Dec 2026 09:04:26 -0800 (PST)
-Received: from omarchy ([122.186.156.30])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703a0esm6022679b3a.17.2026.12.16.09.04.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:04:25 -0800 (PST)
-From: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-To: Marius Cristea <marius.cristea@microchip.com>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9oeF7u3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798181F01562;
+	Wed, 16 Dec 2026 17:05:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440762;
+	bh=PUBzQEblvYhBXAqy2ZmFpuKHuUd6GV8gt+kO9Pbop2M=;
+	h=From:To:Cc:Subject:Date;
+	b=X9oeF7u3cDrhWjSHJv6LwyVr6Lqzqqyf7IYU6msrzx61CBAQbXj4JuTleXjqPdYoI
+	 vCj26kphVbRim539+n9E2KURHPO2Kpkj1tHy6K7nagsNZ0ttlHPCqBPxjGHM4Ial5/
+	 vw2o4O+REtn1XEgrK1O1WzmcsHqdjBEGpqGRlyAkq/UFc1H3Qqp7Lyyvugn8iqNQDs
+	 v7MN9j9mh3SoDJLp4dCb3e2udrNIAVWxs0sRzvzGieISRCBhc/ihzka3VqclwvzNz2
+	 nkW3WIiB/Kr/u20NEmhCImu/nVdiSppgUWnHNtBU704J5USMPSJZtSa6/nW0Zv78l6
+	 mFR+FzyWZtn8Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
 	Andy Shevchenko <andy@kernel.org>,
+	Archana Patni <archana.patni@intel.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
 	linux-iio@vger.kernel.org,
-	Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Subject: [PATCH] iio: adc: mcp3564: Set .have_vref to true for mcp3461r
-Date: Wed, 16 Dec 2026 22:33:37 +0530
-Message-ID: <20261216170337.202936-1-vaibhav.chahar26@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-input@vger.kernel.org,
+	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Ye Xiang <xiang.ye@intel.com>
+Subject: [PATCH v3 0/3] iio: Fix I3C DMA buffer alignment and HID sensor sample length checks
+Date: Wed, 16 Dec 2026 17:05:33 +0000
+Message-ID: <20261216170556.2647145-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -99,43 +69,61 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In mcp3564_chip_infos_tbl[] for mcp3461r value of .have_vref
-is set to false whereas all *r variants of the chip include
-an internal 2.4V reference and have .have_vref set to true.
+These issues were reported by Sashiko.
 
-For known chips adc->have_vref is set directly from
-MCP3564_RESERVED_C_REG. However in case of unknown chip found
-err = true and mcp3564_config() falls to err branch and sets
-adc->have_vref to adc->chip_info->have_vref, causing probe to
-fail with -ENODEV ("Unknown Vref") when using internal
-reference.
+This v3 updates the three remaining patches from IIO batch 2 following
+review feedback from Andy Shevchenko and Acked-by tags from Srinivas
+Pandruvada.
 
-Correctly set .have_vref to true in mcp3564_chip_infos_tbl[]
-for mcp3461r.
+v2 => v3:
+ - Rebase onto latest linux-next
+ - mmc5633 (patch 1): use guard(mutex) scoped to case IIO_CHAN_INFO_RAW
+   per Andy Shevchenko
+ - hid-sensor-gyro-3d (patch 2): fold Acked-by from Srinivas Pandruvada
+ - hid-sensor-press (patch 3): add missing Fixes tag for the timestamp
+   channel commit and fold Acked-by from Srinivas Pandruvada
 
-Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
-Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
----
-Note: Not hardware tested.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - Drop already-applied patches (hx9023s, ad74413r, mcp4821, mcp3911),
+   confirmed false positive (kxcjk-1013), and patches awaiting driver
+   owners (scmi, hid-sensor-rotation, hid-sensor-accel-3d)
+ - mmc5633: place __aligned(IIO_DMA_MINALIGN) only on the first DMA
+   buffer at the end of struct mmc5633_data per Nuno Sa
+ - hid-sensor-gyro-3d, hid-sensor-press: handle 4-byte samples via an
+   explicit case 4: with default: return -EINVAL, and require
+   raw_len == sizeof(s64) for timestamps per Jonathan Cameron
+ - hid-sensor-gyro-3d: add Fixes tag for the timestamp channel commit
 
- drivers/iio/adc/mcp3564.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Cc: "Nuno Sá" <nuno.sa@analog.com>
+Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>
+Cc: Archana Patni <archana.patni@intel.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: David Lechner <dlechner@baylibre.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Ye Xiang <xiang.ye@intel.com>
 
-diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
-index 494b5d1c13..4ef3a3965e 100644
---- a/drivers/iio/adc/mcp3564.c
-+++ b/drivers/iio/adc/mcp3564.c
-@@ -704,7 +704,7 @@ static const struct mcp3564_chip_info mcp3564_chip_infos_tbl[] = {
- 		.name = "mcp3461r",
- 		.num_channels = 6,
- 		.resolution = 16,
--		.have_vref = false,
-+		.have_vref = true,
- 	},
- 	[mcp3462r] = {
- 		.name = "mcp3462r",
+Lee Jones (3):
+  iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+  iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
+  iio: pressure: hid-sensor-press: Validate raw_len before reading
+    samples
+
+ drivers/iio/gyro/hid-sensor-gyro-3d.c   | 29 ++++++++++++++---
+ drivers/iio/magnetometer/mmc5633.c      | 42 ++++++++++++++-----------
+ drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++--
+ 3 files changed, 66 insertions(+), 25 deletions(-)
+
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
