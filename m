@@ -1,52 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439281;
-	b=GNoXxleWH706ucTSqFYXeuxqk/Gza2/nczPOSkQ5eDRPyjNtAr0N3RZaePjdQAggqbpT
-	 00s1HHbTtkaIcmQu2IoNqc6IX8h9tfo72r0K52+aK/7thIjLplGh81tSikQ4+OXdQHAgQ
-	 Sj9kuMKdUR+2WX5RabgnNTeUVFiaBLhGjxfwEsTBRKQ0nnd+2k4hW0JNvZDgrEtAVqXzL
-	 nY7O4AE3sPg8uDFMQiNy2+IkpDISGt88hfY/g1UCU53Fk/bSza1+P/KxYg7s99xVtopvt
-	 va4zrEzrBFJ8tjsXl2oG2luko4r3J3hd6C1MvwB6Z4F19OWEsYjwjEVlp4O9AH3hqwA==
+	t=1797439889;
+	b=as7sktYfXJPIRVJMuW7+/Z7bhNJ3Y3XL24YdmKONazI1HgExKA3zlFpGuSg3PZdIELI9
+	 xfHUmf7Q/GMwbjCxAQvNdEvQUM0AJIoc70U+NdgA/lC4zq/+tg/PO6VJ6Z4bvPdNRzY3o
+	 HW6Ygd8BF8x5+/5m6AnGhT3loyJA+dAWFgK+bMB83wtmc3LzFKyNlAcABxqbBxHcyD1IB
+	 9U0wosf/elSnu5IThTjTKzB9qDFs9XE1VujieHdYios2BdF4Ly1RLulo5qY1+5y4nOxDU
+	 9ckK8JR+lDcXzW19e2JF8NoBZz2uPB5g2e29ea4lbW0X8iwC6BfFbyMvnLftU9tDkvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439281;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
-	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
-	 In-Reply-To:References;
-	bh=UVR97sU0l/GWrQf2+Yguk7KkLwxc4ivI/ZH6nzAvVSE=;
-	b=R+tca+/iFG5pCb/fCV/TLaErz+HnqK8IayNPO2N+2kiUQCuEVDtekEZLd6au8GDzyYwd
-	 Tl7frStP6DNWqqLnKuHqZyDykOAAzsi0NzKybVkI2v3wTa1hGBbzTzpjRa2L20U9FH584
-	 sQjgVktNv6kGJYTask2m9ccC9Eo5Ir+h8/8BYdOzpo5T/6SWCKReatVhDBvWsa1ag9aDo
-	 t1MRRlf+LBfwghb+lltk4ExbbuserhLj8Gb9qX1MJnsz8/PPOb3yKpprL3fqFRxCAiEVk
-	 N1gLRXg4r2nhrUXewphdhwRlzkAoyh61i72yaqKlpMR35PqzMfOwbDwnrLEQW87cCuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439889;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=ltyS/TgYreCJlIoFbUF+syQC1iYIayVW1SflwyHdzK8=;
+	b=DpvTpPUjMBXVZZ8eVvr0TteiUo801vpP0fSrBICodRa+yex5xgpT8N+7AXlsBZV4SV/9
+	 Z5bD/1lHOLrO/fV3EYFxJDRjspjfQU+a8B/KQAIjipjqhphOlDnmoLDtWDQiHEY6rBHtG
+	 bOtm5cv3XTJLY3PhScIEMEbiZJVQU/C1AjZhdbdBJ8ckjBSwhyxVIe/YhPrRm/HyK9nrC
+	 69SJUkkuyfIQGgHLW/+Uko5OBxfta40V8lJsCRPSpjdotzXPLoqkuTw/fUYJZWgzCRFuv
+	 AC6hHX3ajoTygW9CsaWIur1i2eTuTG0Y7krM87xS3qPdXlwoQbhTGMUYpnnCZbhz9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGjkq8VH;
-	arc=none smtp.remote-ip=91.218.175.8
-Received: from mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=faII4qIb;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CAB606A31D
-	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 16:41:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6768E606A31D
+	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 16:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6768E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGjkq8VH
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UVR97sU0l/GWrQf2+Yguk7KkLwxc4ivI/ZH6nzAvVSE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797439276; v=1; x=1798044076;
- b=XGjkq8VHOW9Coyt86GtclHEkwCdZ3E+goBjumGZAy1RFjiQYOPztcpwgFl0yGCmgz9K6E4Pj
- 7HZIDeXkYxS9KqDmMxqapwYZOmENaiguxqkQUVyPrdzmoVIfuo8o+G5JT273/xZNz4sAnBDrYhq
- MJyHHgki3aUO3ApU5sb+D254=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1dfe680d59430030;
-	Wed, 16 Dec 2026 16:41:16 +0000
-X-Mizu-Trace-ID: 1dfe680d59430030
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=faII4qIb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797439889; x=1828975889;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ltyS/TgYreCJlIoFbUF+syQC1iYIayVW1SflwyHdzK8=;
+  b=faII4qIb6n7CA3f3PMgB0gWupg6nQv9AZJ3vTMRURdmHa2mPogDKiLIr
+   xNpYW116PRbAYW/FSj+5IbwwZ68DWDMS0EpRcoSnc+LDSZChtHkgJIm6j
+   8rAgGaWOImSZcyz2TtAX29srxKIepgqzPgq6juUmizG8Zw9u8sTxhyChk
+   r0+mlE47kO3sA1ARZKWZkp/T+QAeO3x0L79eIpu3o54rHU5Twvr5At3jh
+   d89hKpzLx+D6A04buBO0oRMjFNawbRNSegnMrRldZKNT3PbDbjjSP6S2I
+   oek/LbzH9l0tKXUChOz0ZFn3s/4028EtUsalCX+WljAc47UT5SIgcMteP
+   g==;
+X-CSE-ConnectionGUID: UFlp/78sRsyt2hHtx6fdHA==
+X-CSE-MsgGUID: pNK+uxqaSVKLGiwaWQTzLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6432474"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6432474"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:51:29 -0800
+X-CSE-ConnectionGUID: 8e3cUbzSQXOdpBQblA2jNQ==
+X-CSE-MsgGUID: V7ewFO8nQLuJO/xKibYurA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17565562"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:51:25 -0800
+Date: Wed, 16 Dec 2026 18:51:23 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: radu.sabau@analog.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	linux-iio@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH v3 5/6] iio: imu: adis16607: Add FIFO-based buffered
+ capture
+Message-ID: <ayLBiyAwY_paxtrg@ashevche-desk.local>
+References: <20261216-adis-fifo-v3-0-10f8af60e9f0@analog.com>
+ <20261216-adis-fifo-v3-5-10f8af60e9f0@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,42 +84,118 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:41:11 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-From: "Siratul Islam" <siratul.islam@linux.dev>
-Message-ID: <99e329561fadcb965fa99b200a592ff54d3ef279@linux.dev>
-TLS-Required: No
-Subject: Re: [PATCH RFC 1/4] iio: core: add mount matrix helpers
-To: "Andy Shevchenko" <andriy.shevchenko@intel.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "David Lechner"
- <dlechner@baylibre.com>, "=?utf-8?B?TnVubyBTw6E=?=" <nuno.sa@analog.com>,
- "Andy Shevchenko" <andy@kernel.org>, linux-iio@vger.kernel.org
-In-Reply-To: <ayHoe5XV6sFd3xJq@ashevche-desk.local>
-References: <20261216-rfc-iio-core-mount-matrix-v1-0-6401b319bd8e@linux.dev>
- <20261216-rfc-iio-core-mount-matrix-v1-1-6401b319bd8e@linux.dev>
- <ayHoe5XV6sFd3xJq@ashevche-desk.local>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-adis-fifo-v3-5-10f8af60e9f0@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-December 16, 2026 at 7:25 AM, "Andy Shevchenko" <andriy.shevchenko@intel.=
-com> wrote:
+On Wed, Dec 16, 2026 at 01:08:04PM +0200, Radu Sabau via B4 Relay wrote:
+> 
+> Add buffered capture through the device hardware FIFO.
+> 
+> The device raises one interrupt per watermark, not per sample, so there
+> is nothing to trigger on: fill a kfifo buffer from a threaded interrupt
+> instead, using the adislib kfifo helper.
+> 
+> The interrupt is DEV_NOK, which is asserted for any DIAG_STAT flag, not
+> just FIFO_THR_MET, so the handler checks that bit before popping the
+> FIFO. The device cannot mask DEV_NOK, so the interrupt is masked on the
+> host and only enabled while the buffer is.
 
-
->=20
 ...
->=20
-> >=20
->=20> +EXPORT_SYMBOL_GPL(iio_register_mount_matrix_from_fw);
-> >=20
->=20Is it namespaced? Perhaps it should, if not.
-It's not. The other mount matrix helper functions around it are not names=
-paced either.=20
-Should=20it(or them) be namespaced?
->=20
->=20--=20
->=20With Best Regards,
-> Andy Shevchenko
->
 
---
-Best regards,
-Sirat
+> +static void adis16607_fifo_push_scan(struct iio_dev *indio_dev, s64 timestamp)
+> +{
+> +	struct adis16607 *st = iio_priv(indio_dev);
+> +	const u8 *sample = st->fifo_buf + ADIS16607_FIFO_DATA_CMD_SIZE;
+> +	unsigned int offset = 0;
+
+Avoid assigning variables that may be changed or validated later in the code in
+the definition block.
+
+> +	int bit;
+
+Why signed?
+
+> +	memset(st->data, 0, sizeof(st->data));
+
+Do you need this? Can't you simply zeroing the rest of the buffer after the
+loop? Yes, it might give the whole buffer, but you don't need to copy memory
+twice for the active channels.
+
+> +	iio_for_each_active_channel(indio_dev, bit) {
+> +		unsigned int size = bit == ADIS16607_SCAN_TEMP ? sizeof(s16) :
+> +								  sizeof(s32);
+
+This is unreadable style.
+
+		unsigned int size;
+
+		size = bit == ADIS16607_SCAN_TEMP ? sizeof(s16) : sizeof(s32);
+
+> +		memcpy(&st->data[offset], &sample[adis16607_fifo_offsets[bit]],
+> +		       size);
+
+Single line.
+
+> +		offset += size;
+> +	}
+> +
+> +	iio_push_to_buffers_with_ts(indio_dev, st->data, sizeof(st->data),
+> +				    timestamp);
+
+Single line is okay.
+
+> +}
+
+...
+
+> +static s64 adis16607_sample_period_ns(struct adis16607 *st)
+> +{
+> +	u64 period_ns;
+
+> +	/* clk_freq_mHz is in millihertz, hence the MILLIHZ_PER_HZ factor */
+
+Somehow this comment sounds useless. What's better is to explain what you are
+doing here with a reference to a datasheet.
+
+> +	period_ns = NSEC_PER_SEC;
+> +	period_ns *= MILLIHZ_PER_HZ;
+> +	period_ns *= st->dec + 1;
+> +
+> +	return DIV_ROUND_CLOSEST_ULL(period_ns, st->clk_freq_mHz);
+> +}
+
+...
+
+> +static irqreturn_t adis16607_irq_thread(int irq, void *p)
+
+s/p/indio_dev/ ...
+
+> +{
+> +	struct iio_dev *indio_dev = p;
+
+...and you can get rid of this line.
+
+...
+
+> +static ssize_t hwfifo_watermark_show(struct device *dev,
+> +				     struct device_attribute *attr,
+> +				     char *buf)
+> +{
+> +	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+> +	struct adis16607 *st = iio_priv(indio_dev);
+> +
+> +	return sysfs_emit(buf, "%u\n", READ_ONCE(st->fifo_watermark));
+
+Why READ_ONCE()? What will you gain? Whenever user space get the data it will
+be outdated one anyway.
+
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
