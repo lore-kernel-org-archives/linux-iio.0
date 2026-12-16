@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383133;
-	b=MNV8URbDfqC2A4k0TLrb5WSgLaB1PBs35cZBIEuDepytK4n1b7ce47+lv3awtB+ynnEt
-	 Hv0oo780CEhdPJ+2AjnBm3opZD9hRWaXyly+AvnkXpUJRuReoczc8jPICDLHw2hnkycsK
-	 nX55UIrPP3r88xwTG4aAAUIlZyvgfO4cWmVHeAMe8z8fCzduLXGHmjVO4m9voDQGRUcR/
-	 sagGYrc1SFLlPB8hveclu1NoOXqOdhh89AF2/YNOajFRJ7V1m/xTwRmHrC9WyGf0Y0kco
-	 ihLTuNlug4pHtXkhFtJZqwTPTy4TDQcYOziaHDzLdeAv1qncxmiXtzwZ/fJc54ONJtg==
+	t=1797383584;
+	b=ZuQYlNAGM4AqUGApRr8ycXqgi+E12fFk3t5wNbDXHNjm322R7NQ1tqdBdiWowMr4iXrr
+	 3Ijr2+xDzUAJezDlHP1+89Tj9cfBDVJ3R0WeqPm2tJLnBBo9SpZbBAKEweUMaFBdginYa
+	 StS2eH0K9yFvgNEjjUJW6nOgcI5f+IX38KdLaVs5FfvcNQZ/qv+/RU4RTJCVADD03Kylc
+	 SzDFbRmg2aDrsimBAasTBEFSDmMazVYWy4na0RINk+BmRNepNS4BFjUVlLbHg/zyHIo9w
+	 GykQ/XDQw1SblxO0+/0ffRNNF2+8ZHzkiWSl3CL/4BNr1dEDSOUdb3a1YElJiF7Qrgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383584;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BQqFg9mK1OU/Or+jAQ+STVlG2jwypKJg2iGcIHglQwo=;
-	b=Kj4b26sDQb0HwhBpLLF6ULx/P0y1Gu9HMCvF5Ke1ToANszyqjdxBCSgPeh6PWq5jDE+c
-	 tdMNNTN4ldiPktarG9ZGTPUvkdbNgEgr1UFpPI3PMtrkwJRxu/iG9hHbZnXWndzeSZc1f
-	 y7vZY4LQaieZgbLG4gIZLV/0dC6G897fsCXDQxiptGp25FV8dhfs8m4nJR0ELLaj0NIHh
-	 yupnSY3nn6m5lp+yBxyXJnGHUWjxP7CPNp+TO0dItXEwrqVbZ7zDsnieh6lnJrqu2MDnv
-	 FG/uhgaY1kDNPH9vTPbHLqtarprt/fYDD896p5Uqcy2juHKBBSg3W28ds1Ke/GUX4dA==
+	bh=wb0mkftk34EGGcwUvAMaGyDXPzI3ZCjRIKzAD3iYVFc=;
+	b=eRULtGarGG7n9CMZsqF/dclgxWwJuywqXkALGOcv/hARCAuaSohTrRNibjohqMrhmhUa
+	 95lVKgWxcpD78EukIQ2kDCijVRqGYkYFw57NAwmthN7tc9jnGxekWfNZ+qZnFps66Tjke
+	 c9T6KQP6PwDh6bGHdYW1Cn00VExzJvxuylRdABOp6uNHHpwd8DA+rwKl/TYYEf+pzffnl
+	 SOCKkppDYzADCWEWBfHRqjo3HiDBAYp2nGa6a45XxvSOqFWXl9rPFkgoC3gv9LtZfQNfQ
+	 7xFD/KVCIAjl3f88DvjIr8I+r5gUGcx2BrfQt90E/8eV0FBjMGaOSC1EBtt/qUgz94w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFw6ysHE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4kmGCUv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB8C606A31D
-	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 01:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D70606A33B;
+	Wed, 16 Dec 2026 01:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFw6ysHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDCF1F01566;
-	Wed, 16 Dec 2026 01:05:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4kmGCUv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EABE1F0156B;
+	Wed, 16 Dec 2026 01:13:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797383133;
-	bh=BQqFg9mK1OU/Or+jAQ+STVlG2jwypKJg2iGcIHglQwo=;
+	s=k20260515; t=1797383584;
+	bh=wb0mkftk34EGGcwUvAMaGyDXPzI3ZCjRIKzAD3iYVFc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oFw6ysHEYt3KGZPtfFLdujlFKjCvw7esjVbMozj4CYIeZk0lKMy5Wq8XBnerpNaFT
-	 Pw9y1pZmyRbG4VGlvKnmTZd5ujV+2JSHH6QRpr/IsenNzY+uD74qt/ro50ePeYk+lj
-	 MGOj4Kt9HyiK6Fr31QeQXhGV5O63eKiVBDbeMKc+3R+zVnD4buxN7rT86fnre+acO/
-	 XmsbXw20d10fsLIAkva2nRYqxBekogj/8f3DMHnWma2sP8Qw5jea3MNOmzFP7iJLY5
-	 yAqjrDm4Pbe51EpXfUJbHnD8eioxPOfKeBXc65mu/FIWjZWz6u3LDUyFkr0SAhkEIK
-	 Y+YvcAgubiCnw==
-Date: Wed, 16 Dec 2026 01:05:30 +0000
+	b=j4kmGCUvKo1+3ALo97d3IVkXLQMoFrNkoSgbEL+IUTKjf4utvVo311pKTAh+NJUHH
+	 WVpdfAZy2oGhUaai7rqgsBwmhMDQf9VOVFQjhXG+w0/8q2SR24iTnemP8chVNxSbw/
+	 4tQazH2Ti7RLbD1cTV0R69MZXQk27u/dX8pUhKNHRfF5MLBGAa22PjJKbZ+lUhXJ9T
+	 LMO8UTbWXa5OiE7FBBfWKugNzGzeqYGWz7XB6txCg8IvT7gSc2RfzwW8FOlxezl6WG
+	 yfDMlYyxNCqskXhh9uAWpknOUJHVGo+pc3y2AbYP2Obp9KrxUy14S/mPqB+LFMMtKc
+	 ZdCs6/mYLYWDg==
+Date: Wed, 16 Dec 2026 01:12:59 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: "Kurt Borja" <kuurtb@gmail.com>
-Cc: "David Lechner (TI)" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>,
- <linux-iio@vger.kernel.org>, "Chris Hall" <c-hall@ti.com>, "Patrick
- Edwards" <pedwards@ti.com>
-Subject: Re: [PATCH] iio: adc: ti-ads1018: only set MUX for voltage channels
-Message-ID: <20261216010530.7ba48480@jic23-hlaptop>
-In-Reply-To: <DNKWPVTQF1S7.2OSTZDONIFNZ@gmail.com>
-References: <20261210-ti-ads1018-temp-mux-v1-1-54f6bbcef070@baylibre.com>
-	<DNKWPVTQF1S7.2OSTZDONIFNZ@gmail.com>
+To: Waqar Hameed <waqar.hameed@axis.com>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, <kernel@axis.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, "Andy
+ Shevchenko" <andy@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] iio: proximity: d3323aa: reject negative threshold
+ values
+Message-ID: <20261216011259.503e7e88@jic23-hlaptop>
+In-Reply-To: <pnd4icg13p1.a.out@axis.com>
+References: <20261212214426.20708-1-kapoorarnav43@gmail.com>
+	<20261212223136.24df5308@jic23-hlaptop>
+	<pnd4icg13p1.a.out@axis.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,19 +68,40 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 22:14:57 -0300
-"Kurt Borja" <kuurtb@gmail.com> wrote:
+On Mon, 14 Dec 2026 12:50:34 +0100
+Waqar Hameed <waqar.hameed@axis.com> wrote:
 
-> On Thu Dec 10, 2026 at 8:01 PM -03, David Lechner (TI) wrote:
-> > Leave the MUX field at 0 when reading the temperature sensor.
-> >
-> > The MUX field was set from the scan index, which is 8 for the temperature
-> > channel and does not fit in the 3-bit field. FIELD_PREP() masked it to 0,
-> > so the chip got a valid value, but only by accident. TS_MODE selects the
-> > temperature sensor instead of the input mux, so set one or the other in a
-> > helper shared by single-shot and buffered reads.
-> >
-> > Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>  
+> On Sat, Dec 12, 2026 at 22:31 +0000 Jonathan Cameron <jic23@kernel.org> wrote:
 > 
-> Reviewed-by: Kurt Borja <kuurtb@gmail.com>
-Added. Thanks,
+> > On Sun, 13 Dec 2026 03:14:24 +0530
+> > Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
+> >  
+> >> d3323aa_set_threshold() only checks the upper bound of the threshold.
+> >> A negative value passes the check and is then converted to the u8
+> >> detect_thresh parameter of d3323aa_setup(), so writing -1 sets the
+> >> threshold to 255 and writing -200 sets it to 56. The conversion is the
+> >> same on 32-bit and 64-bit.
+> >> 
+> >> Return -EINVAL for negative values too.
+> >> 
+> >> Fixes: e3d455def515 ("iio: Add driver for Nicera D3-323-AA PIR sensor")
+> >> Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>  
+> > I mostly think of these as improving on user friendliness rather than
+> > really fixing anything.   
+> 
+> Agree!
+> 
+> > With that in mind I'll take these what is currently the very slow
+> > route and apply the to the testing branch of iio.git which will get
+> > rebased on rc1 once available and ultimately go upstream in the 7.6 cycle.
+> >
+> > Applied like that.  
+> 
+> Might therefore be a little too late for this, but for the record:
+> 
+> Reviewed-by: Waqar Hameed <waqar.hameed@axis.com>
+
+At this point the tree is in a state of flux anyway as I'll need to rebase
+on rc1 so happy to add tags.  Done so!
+
+J
