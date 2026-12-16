@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437077;
-	b=4Txz0S+NlKaM3XwIX0T9tYDPo8JmODDi4/KyBoawPQ3l/6iX1UvzjeKZvczGMfbpGKil
-	 EIDWKeEJ1lrhwJelbAOr6Ki3INalgYjFlz1u+eQr4zcF+1wmzKYwLGKlCKMgF/1o1wFVD
-	 encyVBo6a32Ikno+TxPMY7BuAvuWGhLm29l0C528NWHP5Mn75cBWyN4wphS//UfNT0DKO
-	 gxIskP29lUVDciYFzRLLmfI5ge/9srNPD5in3C0rH792qmQPIS9LVUL5BVNz9/b7p+fZH
-	 f8IK4sPKXdTv2dyKImHyMjIps3PrXpeKc7HIMHRIK9L6UBUW80tk7OPVVxZFEnk1L2g==
+	t=1797437514;
+	b=UBh5sxFjMt4gIqsaAFoA2jqLAKPVtPE98pLLw4rJJ7SWEqUsu8YN70658YxATtVzw1Mz
+	 6m2267sF1uD91wWTgSCp4X8NVMvhH3KSuQJmXSzpIL22i4QJ5uwZcXvox/h+vz9NAr0dv
+	 f26/D83XdtEnqAXBe5Z0vaKNo0LNIKdroY2rW951WtDG76R7sIQcEsp1gJHJF6TIIFpqn
+	 3ExWZaXXRT/7wnODHhtB+UV3RJkW09XX1LlqNhzJkrHb8EvxZYBpOrvbSNspiZfCTt8/d
+	 uKS6CAOHcb/R4mIGqxbjiigrxu9P60wTKYZHvE2TxhRbfyRuIZaDqpgZIKLbiZ3AmIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437514;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=bOLFuRVylO0vLT6c1pPB0sR7pV5oAjgKgNU9ho2ZpcI=;
-	b=e4o//5RRhl47LqAvL1APWSoRqiS9Wk8TX2rngSuOYsduHUEC2uFp3+MrX40yyed9wEjV
-	 VpjTpMTAlU8LEgQfOTRmU0dDFfLndI4MiIGPaJ5fWeUPHRLJGJO40QClYJPciohAKcM2T
-	 DYRPsMvy8TACEmbGJN683zBnkrLiS8BrKsaQ8IRdxP5CLQD/7yL3aSNLUmGO3xCauTVJ4
-	 ChSqCt9PWrsqZNyi0TuXvYC6DxlkaAP9uemuy5elHYkx5sUlnzmx69rCIX0HXyQolI5He
-	 4TT21juAXj+46+9rpGmlYNXKsc+IxOwY6BARn3SwnmVQeLTUgqIA/Mpnzz+bdsW0lIQ==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=h4dBKIUgFokhgdrrobABiVeEjezwhRUZi4rZTjkWBnk=;
+	b=N5ig7xbsNmNcajGGDF5MKCpywJM/8Zjk+gAnmIV+yi0gcFO7M8ueBmuMKwRKAYV3adSD
+	 3ZQHAKzFq4pEnVo363VVgTghkhrUIuSFEiCvOWoKa9oi1SwTMNa0igZhtTJ+96dXXrVQE
+	 0hwip3gksuMdkyoxt8utLCg/nKHEzLPv7zwdy7WhbD881/CWNynEux1mbuAMgaePacHtv
+	 xEtOoN8AcpMOOIRR0NM2hDHLYIR0XwbGq2xN9gHmG0GiR6mACd3Xa+Ys7L9uhXXHuJxRy
+	 qDXk+b9mGdbVqa96m/CCtDWfMj4nk9+C/EJ5vloK5rHotjlUZWKXN8l68kmKgkcKi8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TAmvKqP+;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYY5D8bi;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B058E606A31D;
-	Wed, 16 Dec 2026 16:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B058E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FC8606A320
+	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 16:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99FC8606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TAmvKqP+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYY5D8bi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797437076; x=1828973076;
+  t=1797437513; x=1828973513;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=bOLFuRVylO0vLT6c1pPB0sR7pV5oAjgKgNU9ho2ZpcI=;
-  b=TAmvKqP+TZIUUiyRoJGkkmd8Bu36666DUcluyyRptC83v8l6o2mzdC3Q
-   +qVQ6FhHOieMG97gYQs37T/eh4VTvfqWS/9FDWXpLPD1T9GOLA9PqzNdJ
-   LYA9VuN5p36Ew9QsR8MMk8XA1mnfL79A9JNqr70POABjAhZwLy5QjzQ7v
-   JGlE1JSH1m7NRk4kfgWqe+JfJaEVVfIFWeHKA7yU4Emn6yGbHDBYRIh2j
-   J5ZJlpxCGrm5kzLbI+/yBT4/bKQGyqhJIwsFcP7eat1qDYinMGano8yx7
-   UFiYB29JDKHjWMKtiJ+t/40h56ZojAOKlqHlsSF7prJJXwb2+JUqLLdSa
+   mime-version:in-reply-to;
+  bh=h4dBKIUgFokhgdrrobABiVeEjezwhRUZi4rZTjkWBnk=;
+  b=NYY5D8biFP0PQ2m+G2KrlOmVujC6BnqQgkrCusF2hB6DAdTP3wlDW+tv
+   HFZQtMvy0GI57HW2JAwlOFK/hzPVAv7QtfCN2xCIUCF9Yc9+NcEbMj9ih
+   hQ5PMmudTivgE59LlqLpU5qpaEcGBZnyXvFLeAmqC+tsYrspAEWdSDGrg
+   2h3KHaOFPPB/Wl9UIuyJrATLa0nXAxoSyrkhk/ZcrFqC6DH08kwGOtxxc
+   qeIAOt8JW3DCChRsweRKaMFZCtvea8RV1xiQJ4Lhx923Qi+rYeLhkYR+/
+   54M3l3QaRU21Ft0EvlWXTrkz7KOEcG/Wl58h8QSzpO9peMYNWj/rmn6qs
    w==;
-X-CSE-ConnectionGUID: bFg4eZchSA+lWD1snsXRKA==
-X-CSE-MsgGUID: Q8B+xIQHSHqqRgL1hZqhtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6425628"
+X-CSE-ConnectionGUID: PHDG2mU5SwOzRfIeJS2b4A==
+X-CSE-MsgGUID: sK3nzZJGSLKHwXCuxMDU9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6499836"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6425628"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:04:21 -0800
-X-CSE-ConnectionGUID: 6F2/METDQ+aRi2aN5vy+rQ==
-X-CSE-MsgGUID: HnoKP+ohQZOtP7MVODcqHA==
+   d="scan'208";a="6499836"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:11:53 -0800
+X-CSE-ConnectionGUID: TYUS1oAeRhudvOFraTKNeg==
+X-CSE-MsgGUID: XSYMro5RRx2May5meiTYUg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19108929"
+   d="scan'208";a="8905909"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:04:18 -0800
-Date: Wed, 16 Dec 2026 18:04:16 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:11:51 -0800
+Date: Wed, 16 Dec 2026 18:11:48 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
+To: He Xin <hexin@hexin.host>
+Cc: Siratul Islam <siratul.islam@linux.dev>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
- firmware support
-Message-ID: <ayK2gIU8pJSxfbNs@ashevche-desk.local>
-References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
- <ayKCc4tuDE_2JWjg@ashevche-desk.local>
- <ayKDEUYenMyJFyMD@ashevche-desk.local>
- <20261216131321.131d79df4b82c9b4@analog.com>
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH RFC 0/4] iio: add mount matrix helpers to core
+Message-ID: <ayK4RJMUpHk2GVBv@ashevche-desk.local>
+References: <20261216-rfc-iio-core-mount-matrix-v1-0-6401b319bd8e@linux.dev>
+ <ayHptuaj_4fey7r-@ashevche-desk.local>
+ <921f1dee-0575-431b-abb3-72ba271870c5@hexin.host>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -89,43 +83,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216131321.131d79df4b82c9b4@analog.com>
+In-Reply-To: <921f1dee-0575-431b-abb3-72ba271870c5@hexin.host>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 01:13:21PM +0000, Nuno Sá wrote:
-> On Wed, 16 Dec 2026 14:24:49 +0200, Andy Shevchenko wrote:
-> > On Wed, Dec 16, 2026 at 02:22:17PM +0200, Andy Shevchenko wrote:
-> > > On Wed, Dec 16, 2026 at 12:01:43PM +0000, Nuno Sá wrote:
-> > > > The ad7793 driver can still only be configured through platform data,
-> > > > which nothing in tree provides anymore, and it refuses to probe without
-> > > > it. That leaves the driver unusable on any modern system. This series
-> > > > drops the platform data and adds a binding and firmware properties
-> > > > instead.
-> > > > 
-> > > > The ad7266, ad7887 and ad7791 patches from previous revisions were
-> > > > already applied, so only the ad7793 ones are left.
-> > > > 
-> > > > I want to keep the changes to a minimum and not end up with a big
-> > > > refactor.
-> > > > 
-> > > > This series was also prepared with the help of AI tools.
-> > > 
-> > > Wait a bit, really. This series has same issues in the first patch I just
-> > > pointed in the previous round a twenty minutes or so ago.
-> >
-> > Ah, it's even worse, it looks like a dup of
-> > https://lore.kernel.org/linux-iio/20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com/
-> > But there is no nothing to explain why it was sent!
+On Wed, Dec 16, 2026 at 07:19:33PM +0800, He Xin wrote:
 > 
-> I replied on the cover of the other one to disregard it. Connection lost
-> and did not send all the patches.
+> > Yes, this is almost good. We need to think how to get rid of that
+> > ext_info (or minimise it to some boolean flag) to get better approach.
+> 
+> In a separate QEMU prototype I tried a channel flag and had the core
+> create just the sysfs attribute. On a synthetic device the name, mode
+> and contents of in_accel_mount_matrix were unchanged, but
+> iio_read_channel_ext_info(chan, "mount_matrix", buf) returned
+> -EINVAL instead of 28 bytes.
+> 
+> iio-mux and iio-rescale copy the source channel's ext_info array.
+> If we use a flag, could the core populate an ext_info entry at
+> registration and preserve the driver's sharing mode? In my prototype,
+> keeping IIO_MOUNT_MATRIX() with a common getter preserved both sysfs
+> and consumer reads for all four sharing modes.
 
-Oh, I see, bad timing for replies.
-Nevertheless, my comment and tag still stay.
+OK, thanks for give it a try. For now we need to stick with copy'n'paste
+of ext_info then.
+
+> One case for a separate firmware reader [1] is st_lsm6dsx. It reads
+> one matrix per chip before registering several IIO devices. Would it
+> make sense to factor the lookup out of the registration helper so
+> that driver can keep a single firmware read and its shared storage?
+
+But isn't it what current state of affairs does? Or do you mean that
+IIO core should do that?
+
+> [1] https://lore.kernel.org/r/axfCttxe1PJyTLWr@ashevche-desk.local/
 
 -- 
 With Best Regards,
