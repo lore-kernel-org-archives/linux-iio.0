@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383584;
-	b=ZuQYlNAGM4AqUGApRr8ycXqgi+E12fFk3t5wNbDXHNjm322R7NQ1tqdBdiWowMr4iXrr
-	 3Ijr2+xDzUAJezDlHP1+89Tj9cfBDVJ3R0WeqPm2tJLnBBo9SpZbBAKEweUMaFBdginYa
-	 StS2eH0K9yFvgNEjjUJW6nOgcI5f+IX38KdLaVs5FfvcNQZ/qv+/RU4RTJCVADD03Kylc
-	 SzDFbRmg2aDrsimBAasTBEFSDmMazVYWy4na0RINk+BmRNepNS4BFjUVlLbHg/zyHIo9w
-	 GykQ/XDQw1SblxO0+/0ffRNNF2+8ZHzkiWSl3CL/4BNr1dEDSOUdb3a1YElJiF7Qrgg==
+	t=1797384322;
+	b=I2L5ykJdEIL9Bxb9KHtHWvB0ldz8/FNYi7mMaplxdiEuTnjPe0wWG8nnPXLK/JwSMJTS
+	 ex+h+0e+xBv25wQ8Y3zRVSRSNvev1VhXJQmdqXCmgv8sJ+CzvnKfxztkCZJy1FmWbudwZ
+	 uIXICOxbyc2LK7Px4wO5QMbh1D77fqWIxrrbWnFyTYd4i86KWeaS6wNKyRNhkBe9W+o4y
+	 QnhomZkNZqI/HkEarwafSJcfYCrbAfAjeEcTJUI1rM7LBDxvAhUYdSE/+pdKnnbqxEw41
+	 C26DVxvYamj8YMz3sXS5z6lM5VZ5ErIDc7fJgAgy+POdGi1hufe9YRPVMtfHGFMkIkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383584;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wb0mkftk34EGGcwUvAMaGyDXPzI3ZCjRIKzAD3iYVFc=;
-	b=eRULtGarGG7n9CMZsqF/dclgxWwJuywqXkALGOcv/hARCAuaSohTrRNibjohqMrhmhUa
-	 95lVKgWxcpD78EukIQ2kDCijVRqGYkYFw57NAwmthN7tc9jnGxekWfNZ+qZnFps66Tjke
-	 c9T6KQP6PwDh6bGHdYW1Cn00VExzJvxuylRdABOp6uNHHpwd8DA+rwKl/TYYEf+pzffnl
-	 SOCKkppDYzADCWEWBfHRqjo3HiDBAYp2nGa6a45XxvSOqFWXl9rPFkgoC3gv9LtZfQNfQ
-	 7xFD/KVCIAjl3f88DvjIr8I+r5gUGcx2BrfQt90E/8eV0FBjMGaOSC1EBtt/qUgz94w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384322;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=kZuhBuqyarjczkQ+DI4PzXYgBIO6z6xYQKjY0ixmr/k=;
+	b=dNqDej/HqA6MczJvYZQRY6t5cAc58iyeFXKMVkiGwW19bJSXrIa1mOKsb92TuITtCHe+
+	 pSITzeCB35x9aFFMid0U7RIak83vrhSDJZWuBR9MXNGIjOczw7qTfVuAjJNCT5R+8pTWC
+	 sVINp72AY8IHOzOvWIwCfM0V+nFv4+Cp+4u2ifICl3HQ/ZycnDn3srA5JmcFG5TZbKEMe
+	 fjoSN1w+aOVE4RrrhLYUpSTgF6HaBG6/KT87SAF+rHFZn67DIGKTmRTmBbQTMxQ33UW1a
+	 ZBnCpnG39JGwXwZGQeQquct/bkydDI5DBkgDjNwtUEawbfKXV3ZIoigPUlN55O/5z2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4kmGCUv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cAm2smRS;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D70606A33B;
-	Wed, 16 Dec 2026 01:13:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148A5606A31D
+	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 01:25:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4kmGCUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EABE1F0156B;
-	Wed, 16 Dec 2026 01:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797383584;
-	bh=wb0mkftk34EGGcwUvAMaGyDXPzI3ZCjRIKzAD3iYVFc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=j4kmGCUvKo1+3ALo97d3IVkXLQMoFrNkoSgbEL+IUTKjf4utvVo311pKTAh+NJUHH
-	 WVpdfAZy2oGhUaai7rqgsBwmhMDQf9VOVFQjhXG+w0/8q2SR24iTnemP8chVNxSbw/
-	 4tQazH2Ti7RLbD1cTV0R69MZXQk27u/dX8pUhKNHRfF5MLBGAa22PjJKbZ+lUhXJ9T
-	 LMO8UTbWXa5OiE7FBBfWKugNzGzeqYGWz7XB6txCg8IvT7gSc2RfzwW8FOlxezl6WG
-	 yfDMlYyxNCqskXhh9uAWpknOUJHVGo+pc3y2AbYP2Obp9KrxUy14S/mPqB+LFMMtKc
-	 ZdCs6/mYLYWDg==
-Date: Wed, 16 Dec 2026 01:12:59 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Waqar Hameed <waqar.hameed@axis.com>
-Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, <kernel@axis.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, "Andy
- Shevchenko" <andy@kernel.org>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] iio: proximity: d3323aa: reject negative threshold
- values
-Message-ID: <20261216011259.503e7e88@jic23-hlaptop>
-In-Reply-To: <pnd4icg13p1.a.out@axis.com>
-References: <20261212214426.20708-1-kapoorarnav43@gmail.com>
-	<20261212223136.24df5308@jic23-hlaptop>
-	<pnd4icg13p1.a.out@axis.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cAm2smRS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797384320; x=1828920320;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rKrqgVLCwQOsbJNPti9qShDbufz58LuJvDK69fkkfXk=;
+  b=cAm2smRSi1KMR4qKztpWAP86n7A49s7uWjshsvUHQi+4j/zHeKaHWISP
+   L2yPizvStji+EgixkXX61TJZZj8HZQ8MXKPhpOcfrZ9Xy8xlzH7YgLraH
+   I8Tl0KG0voU+QsPwdcxSq/bUVX5nrElLxvJbKjbIMz+3KNpSjjKJemYzV
+   A826l+RyDNybkvJ3FDeqNA1k2hsz+GhrQf6au41LblPOxM2qKkTZvGiBA
+   FKwa2fi3G6c9fJq+7vHHDcKlrIUSzMPfs9T2Kh+6x9eEHS+y4MO2RMoaH
+   yt2DN1Dty2QGQT154ePcBIiSZv5RgNKBt2ENsMiPxRg1rNGBPzaBusPXm
+   w==;
+X-CSE-ConnectionGUID: 97zKGFUYSmW9IewQSNbSCg==
+X-CSE-MsgGUID: wUW4KfVGRBuoxZtPzmRcmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="146956"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="146956"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:25:19 -0800
+X-CSE-ConnectionGUID: iVoFkohMQ4mDo51XL2rlaw==
+X-CSE-MsgGUID: QZPbbelvTVyaeDSEzMAZQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17020354"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:25:17 -0800
+Date: Wed, 16 Dec 2026 03:25:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH RFC 1/4] iio: core: add mount matrix helpers
+Message-ID: <ayHoe5XV6sFd3xJq@ashevche-desk.local>
+References: <20261216-rfc-iio-core-mount-matrix-v1-0-6401b319bd8e@linux.dev>
+ <20261216-rfc-iio-core-mount-matrix-v1-1-6401b319bd8e@linux.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,43 +81,78 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-rfc-iio-core-mount-matrix-v1-1-6401b319bd8e@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, 14 Dec 2026 12:50:34 +0100
-Waqar Hameed <waqar.hameed@axis.com> wrote:
+On Wed, Dec 16, 2026 at 04:14:07AM +0600, Siratul Islam wrote:
+> - Add helpers to core for mount matrix registration
+>   so that drivers don't have to reinvent the same process everytime.
+> - Add struct iio_mount_matrix* to iio_dev_opaque and allocate it for
+>   the drivers internally, only when needed.
 
-> On Sat, Dec 12, 2026 at 22:31 +0000 Jonathan Cameron <jic23@kernel.org> wrote:
-> 
-> > On Sun, 13 Dec 2026 03:14:24 +0530
-> > Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
-> >  
-> >> d3323aa_set_threshold() only checks the upper bound of the threshold.
-> >> A negative value passes the check and is then converted to the u8
-> >> detect_thresh parameter of d3323aa_setup(), so writing -1 sets the
-> >> threshold to 255 and writing -200 sets it to 56. The conversion is the
-> >> same on 32-bit and 64-bit.
-> >> 
-> >> Return -EINVAL for negative values too.
-> >> 
-> >> Fixes: e3d455def515 ("iio: Add driver for Nicera D3-323-AA PIR sensor")
-> >> Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>  
-> > I mostly think of these as improving on user friendliness rather than
-> > really fixing anything.   
-> 
-> Agree!
-> 
-> > With that in mind I'll take these what is currently the very slow
-> > route and apply the to the testing branch of iio.git which will get
-> > rebased on rc1 once available and ultimately go upstream in the 7.6 cycle.
-> >
-> > Applied like that.  
-> 
-> Might therefore be a little too late for this, but for the record:
-> 
-> Reviewed-by: Waqar Hameed <waqar.hameed@axis.com>
+...
 
-At this point the tree is in a state of flux anyway as I'll need to rebase
-on rc1 so happy to add tags.  Done so!
+> +/**
+> + * iio_register_mount_matrix_from_fw() - register firmware provided mount matrix
+> + *
+> + * @dev:		device the mounting matrix is read from
+> + * @indio_dev:		IIO device to associate the mount matrix with
+> + * @acpi_method:	ACPI method name
 
-J
+ * @acpi_method:	(Optional) ACPI method name
+
+> + * Fall back to iio_read_mount_matrix() if @acpi_method is NULL
+> + * or it fails to provide the matrix.
+
+This should be rephrased as this API should be agnostic, so for Device Tree
+case it's not a fallback.
+
+> + * Returns: 0 if success, or a negative error code on failure.
+> + */
+> +int iio_register_mount_matrix_from_fw(struct device *dev, struct iio_dev *indio_dev,
+> +				      char *acpi_method)
+> +{
+> +	struct iio_dev_opaque *dev_opaque = to_iio_dev_opaque(indio_dev);
+> +	struct iio_mount_matrix *matrix;
+> +	int ret;
+> +
+> +	if (dev_opaque->mount_matrix)
+> +		return -EEXIST;
+> +
+> +	matrix = kzalloc_obj(*matrix);
+> +	if (!matrix)
+> +		return -ENOMEM;
+
+> +	if (!acpi_method || !iio_read_acpi_mount_matrix(dev, matrix, acpi_method)) {
+
+NULL-check is embedded in the guts of acpi_get_handle(), so no need to do it
+here.
+
+	if (!iio_read_acpi_mount_matrix(dev, matrix, acpi_method)) {
+
+> +		ret = iio_read_mount_matrix(dev, matrix);
+> +		if (ret) {
+> +			kfree(matrix);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	dev_opaque->mount_matrix = matrix;
+> +
+> +	return 0;
+> +}
+
+...
+
+> +EXPORT_SYMBOL_GPL(iio_register_mount_matrix_from_fw);
+
+Is it namespaced? Perhaps it should, if not.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
