@@ -1,98 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385596;
-	b=BeGax5cvu1vDaruAP0YM0VZBcjK/CMTfkg3mtYE4lUf8h7hU23KA9e5RXFDP0KTCHEwa
-	 9ty5X9qtHg6EuIbB/MvQsKCtMViX4fltWYquYsgLG9fejm/FuGaYCUYGPDEzlzutqw6s3
-	 r26+I1tWU0fwLNdTz27oxrtkeHBi+fb/M5anXk2nm3NnADd3R12Hoc3JAzeJSuZACNF0J
-	 amwktm587zdX9+IYFAaI0UYCvcHyFkHEUooOZ5UBKpokS8Vy2r3T+Dq9C6RlqwJN2SWTo
-	 lUIWQNb8eb0cmWweFl+qu2xiQEUQE8zZ01JxFkifLIbhvaO0cj/jk2WMDVvSF3Ir7Dw==
+	t=1797386843;
+	b=15FfAC9MBmaLTPFJ8cMGURPcVJgaHqqMsA+mK294EUfXyLwgkmPrOub2i3wvgofvhzEZ
+	 pMRuGd5/vcPkcSNvQ+JfAldeExxJRxleILVcqLSMLkFj/gUMh9Mv5l0zci9lSO6uRwee8
+	 BN4uHPAlbhnsRwnXWtvMd3sK6+toAxyspuFzclfXFvgnVmx18jT6EFp7YhT5F94aPO256
+	 xyqgpIpPyMy44AtWpBCCNjua9LVbOK05zjBOv6Gt4ErrBRJj3tTcX02QjAziry6PUdIfs
+	 mEbU8qU4E5z49n6FCBbtZngKo+L4EGS2V5CSpmvewqg81D2l8vtthqOb755AfQjUV9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385596;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OHDw/dJhOg4moloKwF7X2ZhNbKmxImKpSSnqkVHMtpc=;
-	b=y9MkeQDYtWscvl4VPUa5BkR6N3AdPluemkG7t4a5IJvh4ZDoLG5MGGfdTrHg8PmJMUAh
-	 OkKW+uDDe6fLVXhI9i3fkAHP7Zxntl19vWc/9cQmy6i1RYm1gnTzAKPmp84BcUSi4Vn5U
-	 IsN/t0OxiRI2rMfY3IuDVYFAXjysHK96IkDPf9xKrbwr2EdLTtGJEyoSVUwUBQ+sNi95C
-	 dlDLnT7MEVVJ3vu+D9YFchYDi37MZMJMUHZ12qKfWCyau8t1DSBr9GaHbhJ5BviA5M4Hz
-	 nKW7n4YBsQmq70oNw9n7VrawcW8ZFAwWX/hCxEWWSxWL8UL7aTaoo+EQ79uBBOQDRjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386843;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=c2byCLn/9vZ6Zt6FGyZe59EPI3jrLPR5/XM4ZI1WQyk=;
+	b=g6gaAOQAwvBxBnUOAQM+fD6iBcFKiaQZK/DtJHV1BTs5gYzfgia9CPxui9SKQ3FxN5rF
+	 NVy9dT72NyFN7dFe2ADv5rmvPB+gIOITKX45m6/Ytg7isUn7ph7cMc9qJtHiownK2K0jN
+	 e3zteSHN9BBe0rWXmgqNFIjokuEEbpHnoVqc/pZakcLxMg4jAx3YUSdxUKJTG1chzzlTv
+	 VrUUwMFmF77htwRkjOgFrs/23RYvucVdt33ZXZpP5xJvjk8OHj8iH7U1piB0NcA9kswLp
+	 bdokDSe99169lMWBC7JlrTe2Ai7KwEjwkV1dXVQnSeE7YqQszkEnBpnEET+VsRnHwIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=PkTg7zmz;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=PC32UPCi;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YDuQAbKI;
+	arc=none smtp.remote-ip=103.209.128.189
+Received: from mail-m128189.netease.com (mail-m128189.netease.com [103.209.128.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C74F606A336;
-	Wed, 16 Dec 2026 01:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C74F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88788606A31F;
+	Wed, 16 Dec 2026 02:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88788606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=PkTg7zmz;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=PC32UPCi
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1eMRM3354229;
-	Tue, 15 Dec 2026 20:46:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=OHDw/dJhOg4moloKwF7X2ZhNbKmxImKpSSnqkVHMtpc=; b=PkTg7zm
-	z/N/oeUUUmjG/QzK+jLTyeQodY4eHcQgyA5EelqQkwcfeYppoLA9aIiSfOyvC5jz
-	kEnYMsp1sCrU/QHkqAHGcfB+vSjZydKP+rXI7RIlkQIe+Cam6dUhcXibRftNE/af
-	cnvFitdi3jss97SzUQJCD9Jii00D5s9SMs30ggqMCSK5dbgM96P2Vd3wn2w/45RA
-	NujCwZJi4LBpSk2bvxDaW2Vu/m08QMoR/BL5eGsZymmkAiUslwbM3qowXin0RQiZ
-	SzftAu8Ziyje14KFamETr0QfVgS9ioPHjQOPumnO5DuUiq2ZHJ9yWm26lKaWf/C5
-	1IA89Ml+neVLsng==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=OHDw/
-	dJhOg4moloKwF7X2ZhNbKmxImKpSSnqkVHMtpc=; b=PC32UPCiUfKxo95KKYnny
-	vtRb5OoiRlyQXWuF4iaVqTregodR0ywOxzbZiUWD2BMq5HQReuRj2QWcHfWj6Ask
-	Y8xD9K0KT6bWn/CC8cArHaLngW8/hYoDWCK0cEZXphM8UsAbOj/k3O4LRRJZHMRE
-	DEw1HScfKcaGfSBwXX/G5LfWiZiooLUipknN2NWzApjAwfjXh5eygSRvWxaXY59L
-	rsk0BvLb+fp338WEKsmPdlmeCWInxrMqiIC4i+80DJq3+Z435RS06hGV3jZbUYDe
-	q5Q541fNI8aoEN9qtizfdcq7HFeBDaIyMEIFjtNxhasYtxFET//TKaWqDdXRbkuM
-	A==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jk1pfmbb3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 20:46:32 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BG1kVTl000932
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 15 Dec 2026 20:46:31 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 20:46:31 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 15 Dec 2026 20:46:31 -0500
-Received: from JSANTO12-L01.ad.analog.com ([10.66.6.190])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BG1kKra016667;
-	Tue, 15 Dec 2026 20:46:22 -0500
-From: Jonathan Santos <jonathan.santos@analog.com>
-To: <linux-iio@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>
-CC: Jonathan Santos <Jonathan.Santos@analog.com>, <marcelo.schmitt@analog.com>,
-        <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
-        <jic23@kernel.org>, <dlechner@baylibre.com>, <andy@kernel.org>,
-        <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-Subject: [PATCH 2/2] iio: adc: ad4000: Add support for ADAQ7980/88
-Date: Tue, 15 Dec 2026 22:46:13 -0300
-Message-ID: <f24125e5c89a59da42ae00d24007ba77abe0700a.1797213543.git.Jonathan.Santos@analog.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <cover.1797213543.git.Jonathan.Santos@analog.com>
-References: <cover.1797213543.git.Jonathan.Santos@analog.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YDuQAbKI
+Received: from [172.16.12.74] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71138bd93;
+	Wed, 16 Dec 2026 10:07:12 +0800 (GMT+08:00)
+Message-ID: <bb0ff50b-f06e-4143-a072-62819cc2bc72@rock-chips.com>
+Date: Wed, 16 Dec 2026 10:07:11 +0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,127 +48,183 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: 0Dcgue1Ot9ALK5VZZ0X6eycTkucRs6gX
-X-Authority-Analysis: v=2.4 cv=F7fC5ahN c=1 sm=1 tr=0 ts=6b21ed78 cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
- a=TmCkQIsoJBhEnIzKcSkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 0Dcgue1Ot9ALK5VZZ0X6eycTkucRs6gX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAwNiBTYWx0ZWRfX/i1vzlOewCZd
- Zp4ZMKdSegNf8Zbx8RqBkfuqs/hsR/s1nFq1AlA3xnOcnnmXFDECOICOBxDcFAVVemh/Qn/aFs6
- eVji3YOa8kXSjR1co6jhjtq82v8N/+H8Rd8NcL0GEQ9GLKyAIDx4eK2vP3H/6I8uYgj5nc+Ghcq
- wvIMG+mDpbBLQBOGladU1NnabLz743DXWXcPWSXguWwd/+GmN63qzVCWzFQ5qDTGpPDgDo9f47s
- XSdTRwKOtjSzLdtilutVNFQySYPQ26nUjbvEP0xCm4VNNycUzQtWCjvUE54XT7v7od/ofyneIfK
- YnKv95FyqUqxXwVmSFfT/JPv0Dga3+4MLIXoXJVRO3dqRUKb6BdQY7Z+KhvqKAZfkJQ1OBHQlb2
- PSqiOZ3NY94Sa0FDdjg/Pivg9b1KOZ9dEAHvyqRFeA8rrcFyCX44anegVpbDWeZOci/EDkfkq0a
- 5rFacgZZoHF6DVESpGQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAwNiBTYWx0ZWRfX6DzFJq86EGdq
- 8bq2MSashK2hhwH8Tz/05/hJXgx4tvkonydwvPXIzVQCD6WmQriweuHWgEsH1QHsfljmCvG98SV
- qk+pGuaVydSDTo9mtSaPnzpOagavCAnR/RgxSTnCCjE9fxSCVn2W
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0
- lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0 adultscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160006
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+To: Conor Dooley <conor@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+ Amin Gattout <amin.gattout@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Alexey Charkov <alchark@flipper.net>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+ <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+ <20261208-friction-crabbing-cd2dc56b2358@spud>
+ <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+ <20261215-tycoon-object-35a3ee149be4@spud>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261215-tycoon-object-35a3ee149be4@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27c9a88b703a8kunm5f812758479a18
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQx1CHlZKSU4dSEpKQ0
+	9KGEhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUJCSU5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=YDuQAbKIpDxqurKTtc2uX9Y5+z6lfvBNXnEwHPIgc+4YB0qZTVlU/JWmjvkcQOa8mihYCVmmlgLuRWKhxUCF1BKjbNQIlZt4dIVvluc0pfell7DYrDBmJY+lVXgsf6zDfwEm/p3a7adjPAUzBo5DZL2Y8pMAJAN/yz6hsAJMv04=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=c2byCLn/9vZ6Zt6FGyZe59EPI3jrLPR5/XM4ZI1WQyk=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Jonathan Santos <Jonathan.Santos@analog.com>
+Hi Conor,
 
-The ADAQ7980 and ADAQ7988 are 16-bit µModule data acquisition systems
-that integrate a PulSAR ADC with a reference buffer and an LDO regulator.
-Like the single-channel PulSAR devices already supported by this driver,
-they are pseudo-differential, don't have a configuration register and
-don't require any input data from the host, so no new code paths are
-needed for now.
+On 12/16/2026 1:39 AM, Conor Dooley wrote:
+> On Wed, Dec 09, 2026 at 11:37:12AM +0800, Damon Ding wrote:
+>>
+>> On 12/9/2026 3:42 AM, Conor Dooley wrote:
+>>> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
+>>>
+>>>>>> +
+>>>>>> +  interrupts:
+>>>>>> +    maxItems: 1
+>>>>>> +    description: Used by the individual functions to signal events.
+>>>>>> +
+>>>>>> +  "#address-cells":
+>>>>>> +    const: 0
+>>>>>> +
+>>>>>> +  "#size-cells":
+>>>>>> +    const: 0
+>>>>>> +
+>>>>>> +  pwm:
+>>>>>> +    type: object
+>>>>>> +    allOf:
+>>>>>> +      - $ref: /schemas/pwm/pwm.yaml#
+>>>>>> +    additionalProperties: false
+>>>>>> +    description: PWM generation function.
+>>>>>> +
+>>>>>> +    properties:
+>>>>>> +      compatible:
+>>>>>> +        const: rockchip,rk3576-pwm-output
+>>>>>> +
+>>>>>> +      "#pwm-cells":
+>>>>>> +        const: 3
+>>>>>> +
+>>>>>> +    required:
+>>>>>> +      - compatible
+>>>>>> +      - "#pwm-cells"
+>>>>>
+>>>>> Why is this not just part of the parent node?
+>>>>> There's no conflict of resources, it looks like a convince to probe a
+>>>>> driver rather than some actual property of the hardware.
+>>>>>
+>>>>>> +  capture:
+>>>>>> +    type: object
+>>>>>> +    additionalProperties: false
+>>>>>> +    description: PWM capture function, exposed through the counter framework.
+>>>>>> +
+>>>>>> +    properties:
+>>>>>> +      compatible:
+>>>>>> +        const: rockchip,rk3576-pwm-capture
+>>>>>> +
+>>>>>> +    required:
+>>>>>> +      - compatible
+>>>>>
+>>>>> Same here, no properties at all so this looks like it exists just to
+>>>>> probe a driver conveniently.
+>>>>>
+>>>>> Why can't you drop the child nodes entirely and do your pwm v
+>>>>> tach/counter decision based on whether or not there is a #pwm-cells
+>>>>> property in the node?
+>>>>
+>>>> Agreed. Will follow your suggestion in v7.
+>>>>
+>>>> I think the boards can use /delete-property/ to make that choice, since
+>>>> there are only two functions now.
+>>>>
+>>>> For the future: when we add more functions (say an A/B phase counter or
+>>>> IR transmit), would a "rockchip,pwm-mode" property selecting the
+>>>> function be acceptable, similar to "atmel,usart-mode" in
+>>>> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
+>>>> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
+>>>> function driver based on the mode?
+>>>
+>>> It's going to be hard to add this after the fact though, because what is
+>>> the default that no property represents? The current binding brings in
+>>> two modes - counter and PWM.
+>>>
+>>> This kind of thing is why we like having bindings complete from their
+>>> addition, even if the drivers don't make use of the features.
+>>>
+>>> A/B phase counter sounds more like a counter mode than a PWM mode. IR
+>>> transmit on the other hand does seem like a PWM-ish thing, but how does
+>>> it actually work? Seems like something that would require more
+>>> properties than just a mode in order to use properly, like a carrier
+>>> frequency or similar?
+>>
+>> Let me list all PWMv4 IP functions, all mutually exclusive. This series
+>> only implements the first two:
+>>
+>> 1. PWM TX: standard PWM output
+>> 2. Capture: measure pulse durations on input
+>> 3. Frequency meter/Counter: measure input signal frequency or count
+>> input edges
+>> 4. A/B phase counter: quadrature encoder, motor control
+>> 5. IR TX: infrared transmit
+>> 6. IR RX: infrared receive
+>>
+>> #pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
+>> subsystem and are mutually exclusive with capture; a generic counter
+>> mode would still need extra properties to differentiate them. IR RX
+>> works with the standard `linux,rc-map-name`, while IR TX has no matching
+>> standard binding.
+>>
+>> So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
+>> select the mode up front would be a better fit.
+> 
+> Oh god, I let this get away from me - sorry.
+> 
+> I think doing something about this up front is the right idea, yeah.
+> foo,pwm-mode doesn't seem all that far from having different
+> compatibles, but we much prefer things to be done that way.
+> 
+> Having a mode for pwm itself feels redundant, so maybe you have
+> 
+> foo,pwm-mode:
+>    type: string
+>    enum:
+>      - pwm
+>      - bla
+>      - blah
+>      - blagh
+>    default: pwm
+> or just made it mutually exclusive with pwm-cells (in which case my OCD
+> objects cos foo,pwm-mode then can't do the thing it is named after!)
+> 
 
-Add chip info for both parts, describing a 16-bit unsigned
-pseudo-differential channel with maximum sample rates of 1 MSPS for the
-ADAQ7980 and 500 kSPS for the ADAQ7988. Conversion times were set lower
-than the references to guarantee it is inside the datasheet
-specifications.
+Thanks for the feedback. I think the design of the new v9 series [0]
+ended up aligning well with your suggestion: a single node per channel
+with "rockchip,pwm-mode" selecting the function, defaulting to pwm. I'd
+really appreciate any further comments.
 
-Signed-off-by: Jonathan Santos <Jonathan.Santos@analog.com>
----
- drivers/iio/adc/ad4000.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+Best regards,
+Damon
 
-diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
-index a33896b2cf97..28297360958c 100644
---- a/drivers/iio/adc/ad4000.c
-+++ b/drivers/iio/adc/ad4000.c
-@@ -157,12 +157,24 @@ static const struct ad4000_time_spec ad7983_t_spec = {
- 	.t_quiet2_ns = 0,
- };
- 
-+/* ADAQ7980 */
-+static const struct ad4000_time_spec adaq7980_t_spec = {
-+	.t_conv_ns = 550,
-+	.t_quiet2_ns = 0,
-+};
-+
- /* AD7980, AD7982 */
- static const struct ad4000_time_spec ad7980_t_spec = {
- 	.t_conv_ns = 800,
- 	.t_quiet2_ns = 0,
- };
- 
-+/* ADAQ7988 */
-+static const struct ad4000_time_spec adaq7988_t_spec = {
-+	.t_conv_ns = 1000,
-+	.t_quiet2_ns = 0,
-+};
-+
- /* AD7946, AD7686, AD7688, AD7988-5, AD7693 */
- static const struct ad4000_time_spec ad7686_t_spec = {
- 	.t_conv_ns = 1600,
-@@ -486,6 +498,22 @@ static const struct ad4000_chip_info ad7988_5_chip_info = {
- 	.max_rate_hz = 500 * KILO,
- };
- 
-+static const struct ad4000_chip_info adaq7980_chip_info = {
-+	.dev_name = "adaq7980",
-+	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
-+	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
-+	.time_spec = &adaq7980_t_spec,
-+	.max_rate_hz = 1 * MEGA,
-+};
-+
-+static const struct ad4000_chip_info adaq7988_chip_info = {
-+	.dev_name = "adaq7988",
-+	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
-+	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
-+	.time_spec = &adaq7988_t_spec,
-+	.max_rate_hz = 500 * KILO,
-+};
-+
- static const struct spi_offload_config ad4000_offload_config = {
- 	.capability_flags = SPI_OFFLOAD_CAP_TRIGGER |
- 			    SPI_OFFLOAD_CAP_RX_STREAM_DMA,
-@@ -1207,6 +1235,8 @@ static const struct spi_device_id ad4000_id[] = {
- 	{ .name = "ad7984", .driver_data = (kernel_ulong_t)&ad7984_chip_info },
- 	{ .name = "ad7988-1", .driver_data = (kernel_ulong_t)&ad7988_1_chip_info },
- 	{ .name = "ad7988-5", .driver_data = (kernel_ulong_t)&ad7988_5_chip_info },
-+	{ .name = "adaq7980", .driver_data = (kernel_ulong_t)&adaq7980_chip_info },
-+	{ .name = "adaq7988", .driver_data = (kernel_ulong_t)&adaq7988_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad4000_id);
-@@ -1243,6 +1273,8 @@ static const struct of_device_id ad4000_of_match[] = {
- 	{ .compatible = "adi,ad7984", .data = &ad7984_chip_info },
- 	{ .compatible = "adi,ad7988-1", .data = &ad7988_1_chip_info },
- 	{ .compatible = "adi,ad7988-5", .data = &ad7988_5_chip_info },
-+	{ .compatible = "adi,adaq7980", .data = &adaq7980_chip_info },
-+	{ .compatible = "adi,adaq7988", .data = &adaq7988_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, ad4000_of_match);
--- 
-2.34.1
+[0] 
+https://lore.kernel.org/all/20261215121235.3176738-2-damon.ding@rock-chips.com/
 
