@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422764;
-	b=PnXZSSOhKwKEPCWcKA0NjuhGGY4ZQi76nDBSYVGObTxJ0WVmPYSt/oIOwSd/PTEOjAM5
-	 ZRTTG4GmEzWxvXtGOMQrCB+nb2Hp3FndRCXrBSdoKBh5RUFVhJOOKyMmiHRnXNF4YtuYR
-	 Hd8BK7eEHjQKCPoh0y27gLzBx7MMiZsoj7LVbZ3KqStMk7hKrHhFhZ31X1gM1WaR4OwAL
-	 STDgRRBWBN7PTgUgX4ypcR65rWsazfJ5UbUdL4uJ0Gg6Wi9TsR+4/QmzQ8fGfy9wlWzbB
-	 f01OoxFAQh/Sl/DOEnFk42flQShw0gHCZ5xkQ73pkWNfz0IkvIn8KagzcqDKNi7z2nQ==
+	t=1797422897;
+	b=rkxPOE5av6LdTPDPPWAEI8TvjcJshml0lYGfodQXTFXfqf4rfp6KkguOGpjVniR3VBqm
+	 lD5LJoWaeoKQvKUxlVB2qV2MJpu2w3kw3iC0m5iakxQL4sSfPWVJkDyFbVdF23YZT/FAO
+	 pCcvwlbZXNLYvo90vIJFV0OdR0afyAUTCIM+f3wzbthj2zM3Ff0B7yhLIaQtbDon2NoqJ
+	 5GGqWfNvvvAcU/PF3DCPUhYmncsQDN4eyaD4sBqOZr9bwo+0hSKGs1L9aD6Tg4xOV0H3h
+	 ZTuRVW55nzrQud0qsQrj9Sg+1dOtwKFGQ2tVZSEoAEZLITWYJypQBSWFx1Czuyv7JoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422897;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=KsuGSoLUA8mDB7cjZ9Gupy8Jk9TgwtnCa7udtWjb6j4=;
-	b=KSafjwpPahXiYz8nsIVtJbtxBjAI06Anuduhe2xftkqhpPazBQuHrpR/Q9A3RxuveKmk
-	 f5i2NERORghmXEAwnPtHYV3bzFegmkQB8RIZNJBKwydq+l1zQU/SHW+ronuQcoB84KhMP
-	 ulkhAPbT2Ge0DiATOQdxyitYDEpkRn/3WsVzoCKDnPIbv1C/qAP0SEUTCkJY1FUZU6mzu
-	 MjPnHHLk2aObMbGJiDXRxsc1Xym7BuKaG7S7pIRY/6479rADB4ODYPqFmJKTpGshVqDOr
-	 Mfn9OmFTu+NzqR3QhymdHO2i4LPZ/euulG7RP6cmdz+8Jp4NhB1k3m3PxsdVXzsrkKQ==
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=XPF+7UKqaHUqEGiE+rSuYyQEckBQr774e5GXfOk8zHA=;
+	b=S94h9tkCeBblq764jbwFaxaW7X65TM/2x1S2UqTESZ9aG3w5w/l1G+FMUBSJmdtxpAJL
+	 GjL3Q98qbdQMj+rWP3sJE6pW1fuNgc3u7S4yhY6AjQLYhKPJjZpdEZV0YcBLVwWrz/8Mo
+	 mxvkJIyPFsGW6bdvt2epyXYUPmeIPkzM7EfrKfzWPa/gkWhyO6EZnZjIKxPNSKDez+CGe
+	 QkecnfzYT54RJLiy5If1cpudepB7xHiwPG/oRS3GeRJd1K8sBARZAntHZA/VwRq11fTkJ
+	 eMaZPP7pMDq7rS9V29bKAxj8/5C01fmijyNI8dcRSpUirSpSuUKUB5M3GrrZS6IOnwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FZgZiqdZ;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QASuKNS7;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2570F606A31D;
-	Wed, 16 Dec 2026 12:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2570F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA97606A31D
+	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 12:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA97606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FZgZiqdZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797422764; x=1828958764;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=KsuGSoLUA8mDB7cjZ9Gupy8Jk9TgwtnCa7udtWjb6j4=;
-  b=FZgZiqdZ0UYK8424o93+MmQvYks+BErDy1Fkf9w4EGL3ZdMA/JI+PvIR
-   Ln6n74QnHFPJOXYffNyELnWyaW2s6pa025zm0GkggEvjtBIgmgDB8BDke
-   44i7TKEgvSZY7lYZg/6TLcHEv3N1YanjlgitodA53pKftS1A0l93fGrfG
-   Vl0Oq/PPKqxUXZ5QsX8lxlBD9kmizONIXNsqeIXn39o3Ex2QgJdnfjvoa
-   RrHxsGz7ruSAeqbGqmyhqfIr7zuHWG7oDLHpCT6u+rMFfwXn9Q1na+UnA
-   bbg3DO84c+CudAznXgm++P4UTaypmV5I7DSIUSViewmM+HaQlkqL/pCA8
-   w==;
-X-CSE-ConnectionGUID: F7h41vk6Q5KYc0+AsOxCPA==
-X-CSE-MsgGUID: HrHw2V3lT4e7Cg+bv5fugw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6529248"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6529248"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:06:03 -0800
-X-CSE-ConnectionGUID: POALG7BtStiGpm0CfKupIw==
-X-CSE-MsgGUID: /14/At/gSBOdbpDb3+EXfA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17413654"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:06:01 -0800
-Date: Wed, 16 Dec 2026 14:05:58 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 3/9] iio: adc: ad7793: follow IWYU principle for
- includes
-Message-ID: <ayJ-pp9ZbHTpepds@ashevche-desk.local>
-References: <20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com>
- <20261216-iio-adi-legacy-platdata-v3-3-e1f7fe5e40b4@analog.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QASuKNS7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797422897; x=1828958897;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=KSUvaNv3SvNY2m5fwL6k7+ry3mXzA2gZlbga1MF1Ai8=;
+  b=QASuKNS7f76zdsaiS85/OZLyiv/6nHJ0qp3GBXfAbB64hiWpa73zeTzK
+   MxDEHRl3uFdnN14AmQtxyDWSiHo7P0w2Q5shFWcbFTQQBY6Rtuyu8SxUv
+   HEbssLVahhaY2JX7uA95WJEi9eEa4/O1jF7fjhC0szFH6dj6HpT4saDdu
+   puWmg9Q/3kDs1Z8dv1sxwn67MvXESmiLfP5c+Vj6CwnhAHT8tN85P/Hqq
+   yjO+5OJG0UkRoxW01+xTFBBg9nloBDkOOT0W7OlvPifunx3BguHOfHSSA
+   lRb57JZcXrxNPfBvRDUmB/9dhzaaTW02vnXcKm60ep3QrbcpsLh+aO0Eg
+   g==;
+X-CSE-ConnectionGUID: RviBLkgyTb+geK26e6Pn+A==
+X-CSE-MsgGUID: SLT+w9eKQTe3HTtC54krEQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794898800"; 
+   d="scan'208";a="299406535"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:08:16 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Wed, 16 Dec 2026 05:08:15 -0700
+Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 16 Dec 2026 05:08:12 -0700
+From: Varshini Rajendran <varshini.rajendran@microchip.com>
+To: Jonathan Cameron <jic23@kernel.org>
+CC: Varshini Rajendran <varshini.rajendran@microchip.com>, Eugen Hristev
+	<ehristev@kernel.org>, David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko
+	<andy@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, Claudiu Beznea
+	<claudiu.beznea@tuxon.dev>, <linux-iio@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>
+Subject: [PATCH 0/2] iio: adc: at91-sama5d2_adc: buffer fixes for sama7 devices
+Date: Wed, 16 Dec 2026 17:38:04 +0530
+Message-ID: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,26 +83,33 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-3-e1f7fe5e40b4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain
 
-On Wed, Dec 16, 2026 at 11:12:33AM +0000, Nuno Sá wrote:
-> Follow the "include what you use" (IWYU) principle: drop the kernel.h,
-> sched.h, slab.h and err.h headers and the IIO buffer and trigger
-> headers, none of which the driver uses directly, and include the
-> headers that provide what the driver actually uses.
-> 
-> No functional change.
+This series includes several fixes listed below for the IIO device -
+AT91 ADC. This is a series generated as a follow up for the discussion
+in the mail chain [1].
 
-This one is good (but needs to be rebased on modified previous one)
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+- Remove Touch mask activation for unsupported devices
+- Remove temperature for buffer capture
+- Fix the corresponding xlate to get channel number for temperature
+  channel
 
+
+[1] https://lore.kernel.org/lkml/b9f6771b-17ad-4e0c-b7bd-ea8d2d475932@microchip.com/
+
+
+Varshini Rajendran (2):
+  iio: adc: at91-sama5d2_adc: skip the touch mask for unsupported
+    devices
+  iio: adc: at91-sama5d2_adc: do not expose the temperature channel to
+    buffers
+
+ drivers/iio/adc/at91-sama5d2_adc.c | 36 ++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 7 deletions(-)
+
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
