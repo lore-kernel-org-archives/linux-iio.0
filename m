@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454853;
-	b=3gzsNpjD/7aJapzDfxQBWQA5BxpjC1hRYpitg+erJ9RAoWkSIC70/DqwefZA93pgMw7x
-	 lC78fcxS+qLZ9nSsimqhsfy5r9vISC2FUWzyCuOzvtdVh4fsd0b8+6i8qP3OZCduviGwq
-	 A6cIJQcR32MeVHkNXKxJ+sjIa1h8Qm34d8J/vm74p0gwvHZ23cZffWCkcdrB0AxcVU4tD
-	 yaHFJV8SulAwHgkdOIt19NpvylECk5WTvDsbpBHwcyOxzSv0HLRXG96pVBxq/C1NWxUos
-	 OPhTyaQmw5xJKAtdE+/Q1mJYNFwJicAMmbj3xdYC4YbZOIey8CCpnxqk+HFwfGXAuog==
+	t=1797456754;
+	b=RJ8JloMolv13yMIeoBOGQNt/Rf/d2lqUy9mrdzjIrPP2zEBrTOTudTRkcEPUFEGF77uT
+	 wl4U6WlSMK0PV+SCnv29nM8YKWV6sSspweHGiST2nBMq24LrJ+xxUbzIWQoXUBHIYd9mV
+	 7n6AabkIgJ2PiXYIEPBDPyLHurFmwkQkDOyso0ry/WtLrw63wKOygNw9/pDqcmuPXFKU8
+	 237CaAEUfAeHeU7Z6rVdp/LX6EMeicVecJoEPXDJHN8amjp/4qBYPX52VE/NjPoofYlRb
+	 ThwlxFCMs+XRPuE99MPQebL2pQZPXCx+Ow1Dca9KOB9SDASk/N9al0HZ8YYjhAnFRaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454853;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
-	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
-	 In-Reply-To:References;
-	bh=JQy11+Fygj7HiPbTVwJxzjJXtWSiCV6wGNQmRO6fh14=;
-	b=WGExeckeRc/hPA1A4A9chPfQnrW1M+nYvyuCIgAp2obXQu9f5ka+2rUOAUOeNcdsGgH4
-	 wpzuUrcgvFDLcKSt2eE+dMABFkv2N7Ie78s122a6oTXaRLK5tHsuafy4Z21nFxvZN+LKl
-	 4uB81GGAD44/f+R0v+EvHyXFnLHJuB4JIf/KheB2a98KSB63wAsRt8DzchcmbR5elZgHE
-	 9oWME1kpzpKma/HYyhIJ+0JS6UJ8bvkZYNLDj86GGsVmxzrt/2xscFBe42LyE5RW1ttAz
-	 7AWEXo0OmwXhBA+R7UY9tZvlRzgETCp9N93Rm9I9Fb9892yQZYqsfZGKHaM7SI4dIuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456754;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=sBKTcvUHDrq16HZvlACN86tTtHyMLrJsYYCe4OXeTq0=;
+	b=1uRt1UJaWUXdgHVC5ZZVxglKWFPkPD2k9ekBgPkClNo9cFUsaly57fytWUN/emt8s1Xn
+	 oJCVSrs8n4vwAavYJmgRSTSG26xzqKeAFwzRMiraSSBBTV89PkqNdAJJvoExHHdP2WYm7
+	 gpzG9N9bSwgHsey0BvaYI4GGVorcRTIHdveOhzZ0bdJIBx/iq/tK9il3oXYYYgJG25WbM
+	 8J780wbuN9B1be14io9hwpBA5BUmPLVf/luI0aymGf6R5FfRlluMF5CqZNe/FT8aeHbpi
+	 HEeRkns/NAQYRFQMDI2G2Uj2WpOA1gPoejb6+Lq/5aDArwvmrDlJJRoM1qKKxhgdILg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kkGwL098;
-	arc=none smtp.remote-ip=95.215.58.84
-Received: from mta1.migadu.com (out-84.mta1.migadu.com [95.215.58.84])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=acxpfP+y;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE50606A699
-	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 21:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBE50606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3962606A33B
+	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 21:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3962606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kkGwL098
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0k0X4iyovxD9m3jnhVbPpJ269KxGMt7wFuoIkozsV7o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797454850; v=1; x=1798059650;
- b=kkGwL098W9KV3tZk7ZLaqhtdt4hZh/sjlVBNTvTIhVOnd+RyE+hpXYTE8nt1vFTbgrwBt28u
- GhYg3l7WvoS9G9gcvgMN1Jp8jtS+mO+eNI3TNJnbc5xCK1HOgX8ev4kCYbZ3wz2sQJd8999WhsQ
- vZ8/ns/dMTG3lLwA7wt25VjE=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1c201b5ac1b777d9;
-	Wed, 16 Dec 2026 21:00:40 +0000
-X-Mizu-Trace-ID: 1c201b5ac1b777d9
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=acxpfP+y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797456753; x=1828992753;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sBKTcvUHDrq16HZvlACN86tTtHyMLrJsYYCe4OXeTq0=;
+  b=acxpfP+ySOJuuZ+fffqcfnlaHGO5sGh6KFn8ZdsIYmh/aibu0hdJZ6CN
+   4xfP3h8XMcdtEa4SEsxx8STinXXih2fPtOje6fB9wd77F2odKnBUuzaDN
+   R2EC5EHrpOoVkxtuJNss3Ul4XgbKhRUngZlhbShwuI4SaeKPX+AAAqB0j
+   +ToQRiG3BOYi9Q3ShWUwFKhg8ZKfrNQ0eG9MyYArvgYvGUoaAaqV96QSf
+   p7IOdLrhCxkOpV2c6+GozLS0HfawcYZY3ImK/Wm8RVzwTU1dnFDrfxLwa
+   Q69f1hvh7woJ4Nu/41JBhmJrJUhaQIAOqaazEQ9kohe5XCAvd0o7mL/JC
+   Q==;
+X-CSE-ConnectionGUID: +5uvDxpcQveADnrEcDqMbg==
+X-CSE-MsgGUID: T7H2maLgRIq2xsj/7k8d+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6450561"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6450561"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:32:32 -0800
+X-CSE-ConnectionGUID: +dqbJKJQR4OdF3dh/MtOyA==
+X-CSE-MsgGUID: Fqz1RGd0RhiKPPAnyEVC4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19450441"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:32:31 -0800
+Date: Wed, 16 Dec 2026 23:32:28 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: "Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: apds9960: Use modern guard wrappers for
+ locking
+Message-ID: <ayMDbIF1nkjAezWI@ashevche-desk.local>
+References: <20261216190948.526189-1-Pavel.Ponomariov@de.bosch.com>
+ <20261216201224.583289-1-Pavel.Ponomariov@de.bosch.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,60 +82,32 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:00:40 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-From: "Siratul Islam" <siratul.islam@linux.dev>
-Message-ID: <fcdd97cb346ddea9a6b51652251b9ece8dd2b735@linux.dev>
-TLS-Required: No
-Subject: Re: [PATCH RFC 1/4] iio: core: add mount matrix helpers
-To: "Andy Shevchenko" <andriy.shevchenko@intel.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "David Lechner"
- <dlechner@baylibre.com>, "=?utf-8?B?TnVubyBTw6E=?=" <nuno.sa@analog.com>,
- "Andy Shevchenko" <andy@kernel.org>, linux-iio@vger.kernel.org
-In-Reply-To: <ayLW0xAOm4nqRHwI@ashevche-desk.local>
-References: <20261216-rfc-iio-core-mount-matrix-v1-0-6401b319bd8e@linux.dev>
- <20261216-rfc-iio-core-mount-matrix-v1-1-6401b319bd8e@linux.dev>
- <ayHoe5XV6sFd3xJq@ashevche-desk.local>
- <99e329561fadcb965fa99b200a592ff54d3ef279@linux.dev>
- <ayLW0xAOm4nqRHwI@ashevche-desk.local>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216201224.583289-1-Pavel.Ponomariov@de.bosch.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-December 17, 2026 at 12:22 AM, "Andy Shevchenko" <andriy.shevchenko@intel=
-.com> wrote:
+On Wed, Dec 16, 2026 at 09:12:24PM +0100, Ponomariov Pavel (XC-CP/ESD2) wrote:
+> 
+> Apologies, I forgot to include the formal changelog and greeting below the 
+> cut-off marker in the v2 patch email. 
+> 
+> For your convenience during review, here are the changes implemented in this v2:
+> 
+>   - Swapped out nested scoped_guard structures in apds9960_set_it_time and
+>     apds9960_set_pxs_gain for flat guard(mutex) and early returns to simplify
+>     the logic.
+>   - Adjusted whitespace formatting, added missing blank lines after guard
+>     initializers, and corrected comment placements.
+>   - Extended lock modernizations to apds9960_set_calibbias and
+>     apds9960_read_gesture_fifo.
+
+Please, slow down. It still has style issues with the change. Can you
+carefully read what I replied to the first version?
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
->=20
->=20On Wed, Dec 16, 2026 at 04:41:11PM +0000, Siratul Islam wrote:
->=20
->=20>=20
->=20> December 16, 2026 at 7:25 AM, "Andy Shevchenko" <andriy.shevchenko@=
-intel.com> wrote:
-> >=20
->=20...
->=20
->=20>=20
->=20> > +EXPORT_SYMBOL_GPL(iio_register_mount_matrix_from_fw);
-> >  >=20
->=20>  Is it namespaced? Perhaps it should, if not.
-> >  It's not. The other mount matrix helper functions around it are not
-> >  namespaced either. Should it(or them) be namespaced?
-> >=20
->=20Yes, please. We are slowly moving towards namespaced exports as many =
-APIs in
-> IIO already follow.
-I'm a litte unsure about what namespace to use here. industrialio-backend=
- uses "IIO_BACKEND",
-industrialio-gts-helper uses "IIO_GTS_HELPER", similarly "IIO_DMA_BUFFER"=
-, "IIO_DMAENGINE_BUFFER"=20
-etc=20as their filename suggests. But industrialio-core has no namespace =
-export currently so not sure
-which one to use. There's a "IIO_DRIVER" export from the industrialio-adc=
- file. But this file sits with
-adc drivers. So maybe "EXPORT_SYMBOL_NS_GPL(..., "IIO_MOUNT_MATRIX")"? (O=
-ptionally, move all the mount matrix=20
-logic=20to a new file industrialio-mount-matrix.c?)
->=20
->=20--=20
->=20With Best Regards,
-> Andy Shevchenko
->
