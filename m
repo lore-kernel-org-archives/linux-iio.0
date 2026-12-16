@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437514;
-	b=UBh5sxFjMt4gIqsaAFoA2jqLAKPVtPE98pLLw4rJJ7SWEqUsu8YN70658YxATtVzw1Mz
-	 6m2267sF1uD91wWTgSCp4X8NVMvhH3KSuQJmXSzpIL22i4QJ5uwZcXvox/h+vz9NAr0dv
-	 f26/D83XdtEnqAXBe5Z0vaKNo0LNIKdroY2rW951WtDG76R7sIQcEsp1gJHJF6TIIFpqn
-	 3ExWZaXXRT/7wnODHhtB+UV3RJkW09XX1LlqNhzJkrHb8EvxZYBpOrvbSNspiZfCTt8/d
-	 uKS6CAOHcb/R4mIGqxbjiigrxu9P60wTKYZHvE2TxhRbfyRuIZaDqpgZIKLbiZ3AmIA==
+	t=1797437582;
+	b=pJwePwByLp/PJBgdHwIydljjXGM1VkPWFhVYuTIEFiuKTbU0mWa5OTV+eTxZ3i+j87Hw
+	 fU1gndRNjW0VfZ97MqPkXLkbfTAcJwx70qIr3YiZU2jqS2GDuM4Ll0RRxxiKgW9v8iMDU
+	 LzIx5v3n533s47cdN47u8zfrs1CcDhuVcCNED+Hd/MevrL65LqTTrTN/avplW0RvPnuYa
+	 MGlq01WSrDkRGjZ6ssR37KBs5CmLe6fClw1JYAUIbhvV5+ZG9rAUffkwWg5CUExS49vtJ
+	 jHSY0O7lu69I1Z5zyJjXK+Sf5Xz0VP/V4/bj+DGyhGTDlRCt1jAmpUtFcNHXcKdpLLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437582;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=h4dBKIUgFokhgdrrobABiVeEjezwhRUZi4rZTjkWBnk=;
-	b=N5ig7xbsNmNcajGGDF5MKCpywJM/8Zjk+gAnmIV+yi0gcFO7M8ueBmuMKwRKAYV3adSD
-	 3ZQHAKzFq4pEnVo363VVgTghkhrUIuSFEiCvOWoKa9oi1SwTMNa0igZhtTJ+96dXXrVQE
-	 0hwip3gksuMdkyoxt8utLCg/nKHEzLPv7zwdy7WhbD881/CWNynEux1mbuAMgaePacHtv
-	 xEtOoN8AcpMOOIRR0NM2hDHLYIR0XwbGq2xN9gHmG0GiR6mACd3Xa+Ys7L9uhXXHuJxRy
-	 qDXk+b9mGdbVqa96m/CCtDWfMj4nk9+C/EJ5vloK5rHotjlUZWKXN8l68kmKgkcKi8g==
+	bh=gLI8KStUuVM58kDxpHsIvQECqdf8qxkVSYyztjVgwvM=;
+	b=zHQQ3D4btq/+h8qR3z51SG0U5nRff41/jtoU11o9RYlyQ+o6tv7BGAYuvFBCyv8QYAbg
+	 ediIGQfDbs9CXvR8+rzNficmsDw7A89cC5z8WuC6yoUgb0RDd9rYXwcjavOKQgF7Aq6xA
+	 5T/uYU87DGor2DtDERUc5CrN9KmooVTF44OKf72aLFU06V6TWzM9CpO1jTLTG0/nelTRM
+	 GcaZO9AXBMwTknBpSmVNVTZ8f9pZxvLJPgtlf2obZUhAQ79RWzq3YMdylbOoczZBoX0gr
+	 fTL0PGUtu0INrzGOjNg4kkH/znDOFriosn8wbaxxyrfPMIkcbJVLWMIylEUPA5epwNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYY5D8bi;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=noBvKAlC;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FC8606A320
-	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 16:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99FC8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7AF606A322
+	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 16:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA7AF606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYY5D8bi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=noBvKAlC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797437513; x=1828973513;
+  t=1797437582; x=1828973582;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=h4dBKIUgFokhgdrrobABiVeEjezwhRUZi4rZTjkWBnk=;
-  b=NYY5D8biFP0PQ2m+G2KrlOmVujC6BnqQgkrCusF2hB6DAdTP3wlDW+tv
-   HFZQtMvy0GI57HW2JAwlOFK/hzPVAv7QtfCN2xCIUCF9Yc9+NcEbMj9ih
-   hQ5PMmudTivgE59LlqLpU5qpaEcGBZnyXvFLeAmqC+tsYrspAEWdSDGrg
-   2h3KHaOFPPB/Wl9UIuyJrATLa0nXAxoSyrkhk/ZcrFqC6DH08kwGOtxxc
-   qeIAOt8JW3DCChRsweRKaMFZCtvea8RV1xiQJ4Lhx923Qi+rYeLhkYR+/
-   54M3l3QaRU21Ft0EvlWXTrkz7KOEcG/Wl58h8QSzpO9peMYNWj/rmn6qs
-   w==;
-X-CSE-ConnectionGUID: PHDG2mU5SwOzRfIeJS2b4A==
-X-CSE-MsgGUID: sK3nzZJGSLKHwXCuxMDU9A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6499836"
+  bh=gLI8KStUuVM58kDxpHsIvQECqdf8qxkVSYyztjVgwvM=;
+  b=noBvKAlCC7MI5TqJOSb80mCp2YBtkkTRWYE1HXsFZ4vg/pYrhnIZwV8F
+   8F1qvA928Gs1hRBheBa1aztkah3TKhONMOpOmxuOyuUWtzT2FnnCxd2iA
+   FKohd404cqXJnTvIwsBNouc9rP6w10hnF64/ZEibs4nf0ugYEIzzYuiDQ
+   LyTHRYYumt1svlM4HIfocCiCzM5Poa9x2Mq7yIHW93Zw3Pe/sapC7jOtt
+   0kL8e4IDATwymxCAs4CwujQt6ttb0ezBBF2dd8Fz78neiijziv+9Rf1cJ
+   Y9oIgaFJ61+jja1kvGkuX2otesW0Wg00XHSFbcwkLoQp7eXN+4L3GnOA0
+   A==;
+X-CSE-ConnectionGUID: 3DjIneyOS+2sMqZ9+4IFHQ==
+X-CSE-MsgGUID: Jr0ZVh47S3SjvGv3wFyVlg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6420205"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6499836"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:11:53 -0800
-X-CSE-ConnectionGUID: TYUS1oAeRhudvOFraTKNeg==
-X-CSE-MsgGUID: XSYMro5RRx2May5meiTYUg==
+   d="scan'208";a="6420205"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:13:01 -0800
+X-CSE-ConnectionGUID: uiACn/nfQVylXHwKn6nP+g==
+X-CSE-MsgGUID: JN5N/A2ISSa5Me7a+CNlhA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="8905909"
+   d="scan'208";a="17152738"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:11:51 -0800
-Date: Wed, 16 Dec 2026 18:11:48 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:12:58 -0800
+Date: Wed, 16 Dec 2026 18:12:56 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: He Xin <hexin@hexin.host>
-Cc: Siratul Islam <siratul.islam@linux.dev>,
+To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cc: Marius Cristea <marius.cristea@microchip.com>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH RFC 0/4] iio: add mount matrix helpers to core
-Message-ID: <ayK4RJMUpHk2GVBv@ashevche-desk.local>
-References: <20261216-rfc-iio-core-mount-matrix-v1-0-6401b319bd8e@linux.dev>
- <ayHptuaj_4fey7r-@ashevche-desk.local>
- <921f1dee-0575-431b-abb3-72ba271870c5@hexin.host>
+Subject: Re: [PATCH] iio: adc: mcp3564: Fix command byte corruption in
+ mcp3564_write_24bits()
+Message-ID: <ayK4iMizjUNRbORp@ashevche-desk.local>
+References: <20261216111102.116085-1-vaibhav.chahar26@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,39 +84,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <921f1dee-0575-431b-abb3-72ba271870c5@hexin.host>
+In-Reply-To: <20261216111102.116085-1-vaibhav.chahar26@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 07:19:33PM +0800, He Xin wrote:
+On Wed, Dec 16, 2026 at 04:41:02PM +0530, Vaibhav Chahar wrote:
+> In mcp3564_write_24bits(), the 8 bit SPI command byte is placed into
+> bits [31:24].
 > 
-> > Yes, this is almost good. We need to think how to get rid of that
-> > ext_info (or minimise it to some boolean flag) to get better approach.
+> As negative calibration bias in IIO_CHAN_INFO_CALIBBIAS valid range
+> is -8388608 to 8388607 the signed int value is converted to u32 with
+> bits [31:24], sign extended to 0xff. Because of this extension in val,
+> ORing the command byte into bits [31:24] leaves them set to 0xff,
+> corrupting the command byte.
 > 
-> In a separate QEMU prototype I tried a channel flag and had the core
-> create just the sysfs attribute. On a synthetic device the name, mode
-> and contents of in_accel_mount_matrix were unchanged, but
-> iio_read_channel_ext_info(chan, "mount_matrix", buf) returned
-> -EINVAL instead of 28 bytes.
+> mcp3564_cmd_write() returns u8, which is converted to signed int before
+> bitwise left shifting by 24. Due to this if dev_addr is 2 or 3 the bit 7
+> gets shifted into bit 31 which is sign bit causing undefined behaviour.
 > 
-> iio-mux and iio-rescale copy the source channel's ext_info array.
-> If we use a flag, could the core populate an ext_info entry at
-> registration and preserve the driver's sharing mode? In my prototype,
-> keeping IIO_MOUNT_MATRIX() with a common getter preserved both sysfs
-> and consumer reads for all four sharing modes.
+> Mask val with GENMASK(23, 0) to clear [31:24] bits before ORing
+> preventing command byte corruption and use
+> FIELD_PREP(GENMASK(31, 24), ...) so that the command byte is shifted as
+> an unsigned value preventing undefined behaviour.
 
-OK, thanks for give it a try. For now we need to stick with copy'n'paste
-of ext_info then.
+...
 
-> One case for a separate firmware reader [1] is st_lsm6dsx. It reads
-> one matrix per chip before registering several IIO devices. Would it
-> make sense to factor the lookup out of the registration helper so
-> that driver can keep a single firmware read and its shared storage?
+> -	val |= (mcp3564_cmd_write(adc->dev_addr, reg) << 24);
+> +	val = FIELD_PREP(GENMASK(31, 24), mcp3564_cmd_write(adc->dev_addr, reg)) |
+> +			(val & GENMASK(23, 0));
 
-But isn't it what current state of affairs does? Or do you mean that
-IIO core should do that?
 
-> [1] https://lore.kernel.org/r/axfCttxe1PJyTLWr@ashevche-desk.local/
+Wouldn't FIELD_MODIFY() with proper mask be better approach?
 
 -- 
 With Best Regards,
