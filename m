@@ -1,104 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423997;
-	b=G/JPc82pGj5T0sWf+Zv+l7ldf6BQqLRLtfL0o6uxAP5TZgHeOqsIGKlto4EQTpwuSLyG
-	 zXTf03jnvoLDDJsoh7Qu3Qb0QJRrDGJeyTti3KWarxr2b+mxcYQVB/YiNWlUPyWbChY4o
-	 5hH7vL602p8OEmIV/mLktB2/SKXLXLg2vls/umJre+drwmNRPXidOsv/Tb/c3fYeGdoFq
-	 JGO6FK7vLpv8bsxaJwA0ow/5PpHnCKdOD9OdRReGn+RZb6pVthbfAjwXsClV0OT0PWRSq
-	 Ke+CJyvsOBIJdpVs3mENU1pq46uYMIFwFA0gKebM2TxXB6EuTOaEg754lEwX8dXi2VQ==
+	t=1797424137;
+	b=kr4qQeGwsr3JSDw+p7OSBTB2lxNMnJcEQCUWiBng4yetIya9Kujq4/YFXKtT2Ko5qEnK
+	 poF1r0Fi4ck9Fb8xhdc4dhAYydxiu55KPHFSPAog22dSGitMtueJVNg7u+14lfZvNPY9D
+	 TGdej/2rl8uPtwhSb8MHvCkeTkGXeUfPTwSvc8WTbQaAu1fIyUQ+xel6CcibrA3rTeytQ
+	 FymW8RbkFwOdGG89J1DJMAex7GKboDd5wUZCFWTvDdZsXSbNppQ/DG8lUsExuR0T469pH
+	 /ewjMtNKCRvvKLr2RK51+XRtcF2r09so/XkPw7Rd6GLsD90qCDE64lzceeYSG7b7kRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=T1cumo0Z0vsaCMaf/4QVPz6gznHoa5HjKFbCCi9N0yY=;
-	b=VSBEqJi/r+vIYWGoprcVFoDneB+es/0EdUaXNwZXFsf9r5faA/dPQwxPMiBisDjHRGmi
-	 1G+t+ouKIMIeuFRO7gnluAsHGtYXNRl5WflxpLkSOtbyIN4PbdqI1Jb2OzWWrxOeUoJG1
-	 G2m5htlEsBITWa6A2O/tQZIqBeGgRnEmWQQrIGxjRGH9NXx3QSGgOeqX1N1G6clD0wxQK
-	 OCHr1+LzKFNBlHifkaiuqxuVOxRyFgVlwHKh2Ry5lolm4GRnByqTy49ofnj0XKxxypQUf
-	 ncdGic5ZDbqr3jn9mZrWhznxK7Zq9O4l8ISzp1soJcC8rz4XuR4VuOd9pFFf7fG0how==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424137;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=LWDTozoZ2gzPWtzahGBrIdLsyKRA0DZG81ZoHmMe6AI=;
+	b=mlaEtYMv9y1z29yTEbxGcKiI80wk57UB5NIEuivNmOnCVHNq1nbfVLemy9Yz69GRG8y9
+	 PQAUp4BonYCpAZcBl1cWmpZ2kl1juDYuCqXi+vnLce+7zzHaJOrjKWQUOMuYf4ZfjHeYx
+	 lSo4ARPRGwmKthiEszDLGklCQGJdg5zeaqn+ZbzsEX31oylY6yFGTprslbSxIFrjH1Ksn
+	 qhS3eGFGzEOiB5C2BfySruHW5qGhPlDrXvSqcNZJzVcyvdUChT1rTvG7ojc5FV8McORNw
+	 iCW8m9DKTiN3tJqKMm+nT5gdbLysxq2y9AHiHHju0TgVZZhdC6QqkgGBfp9uYz/3sHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCXFoe9O;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jxtqP/gj";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2C5606A68C
-	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 12:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE2C5606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11741606A329;
+	Wed, 16 Dec 2026 12:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11741606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCXFoe9O
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1334065f8f.0
-        for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 04:26:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jxtqP/gj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797423995; x=1798028795; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T1cumo0Z0vsaCMaf/4QVPz6gznHoa5HjKFbCCi9N0yY=;
-        b=DCXFoe9OYvxTRRAn09YLZb9qb58xPOmbasYKpmSFKEL5FZdzoZbTWyAcOiViaZU3cU
-         t61Ej3IgWmdAa9IaWftN+PKQUewhKidgLGMMgq+rHFrfHYyuqwlV3uR1n8T8Dn0lZElS
-         OKk1vnVqJ5T3JcX3fJU58b/gPppD+bh2v6hdh3q2KoaB7v8s17zoN8h4ixEsAC15mP0E
-         8OBFOwS4yS9fWvqxNDWDoZBm3DC286EkTa5GcH0bXHkbv46oMTiSlbGrCKVaDuc3L/Dz
-         yucxGaIx4EiD2TV2duct3QkwCXSigcpRGyk/MBpXgowtCACWDfxkD1kqSBKFaXKtqO+c
-         6sbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797423995; x=1798028795;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T1cumo0Z0vsaCMaf/4QVPz6gznHoa5HjKFbCCi9N0yY=;
-        b=BWDYSLRk+5S8uxbjcdTpWYH+5aMFjAS5+oC0NyFet/B8xxchaBsCMqgmYux20+eE+/
-         rUN1iBempK2gvpWqzPOlvX7m1MBOjViLXz3SgvaOEoS6saZuvD+5DP7IgmNXmagZ/CvH
-         ci7+WHmv2tBSFBivGzeKYzxC1Jpf3x9QIw2nK1KecWVyxS6fp5vSS5yqBfdpLi946JLV
-         P2jQBPEYm2zf2iov3UWsdb5ozBsTNx86HK4Hsnc0UOoW4y36htA7ZINqaw4ypnFrGvPR
-         0PA9TDmvyj+QtuVkpxnlKMT/13umDnvo71uLPqdaV+fjivufKYT5yPbY0N35EUErwYb4
-         fbQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZ3/nEk228ltFMbWGPFrjziwRFg75T9Hy81lNVTPtKN0lEnPdZMx9QUuPTgv0eL8UeG6tfnmGcBkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhOcQDYAG+7AY+UTFVrCmK8TLDmdp16ChgqVej3vYvl0fP7fKq
-	WAe14FvQ2ol5DxKsziUK47RfCrY53hdMegN2AXW1h3G0zEhQXo7TtlQk
-X-Gm-Gg: AZFdTZfyQuk7u9T11vxWwBQnWx2wLUY0s/Mn3rmasaty4VwctO5OnVtEPqk6tkTb2UY
-	X7LLysAXkLNrUEr91RJK6ei/hNJh73RLtbjwgpgBPXswnBohgwERm+VstU33/48m2WDWqXiJViX
-	AEibObM6STq32wStqgRo52xEmz172pKuX0x3u1w0VwF2c8xsEVz/u+EGn/XC08xi0X57mMXN5ee
-	qvk1kJllhxFior07aB0zuHn2ShBLr8vivfy41NkcOr1QBaMGV1lC1eK7x6k1r72wkrDHopSsL2V
-	wDY5jsl2GEQDcUpFo2y6nZk8ixtR+6o3i3NSHgiN8/mhlk3cqllMrtByfM7EAjM0EMWB8RrLqwa
-	rd8ET6ad+qabW3wtQxWYmsMWsN7Pj+ylMFMRUj07Yp0dL/QbtGS6msxFckcbHqL+wm7s+r2/cNA
-	xgG1XJGlFtwxuPW39WZAnU+QesCtklXlu5nNGsae8gImBKrol6c5eicK1dmJAWij75FTAhXbxto
-	675HQ6Wy+R4xHyVTHiIhaGehCkkcR5BZZQ9t7gViDYZ4sRmKe6rIXB3OXPpgGJaC5RH1MPa309z
-	sEL2Tnwwiqm6FhAHZHb25cHYwHA3r0P45zmlGVkVeNvw/1LvsnXWEw8e35/p7hXX8yBNPVHXkA6
-	kKhIl831qIKpxml+J5bBlzrqgunPm0q4Btbg8OHw1i4vLljZVlK/xY/Wkm+3hQjR1L1qufe0FEM
-	q2e8Ca/9hzDcxa8w==
-X-Received: by 2002:a05:6000:178b:b0:4aa:842f:5f78 with SMTP id ffacd0b85a97d-4ea7de5ef81mr3763441f8f.46.1797423995251;
-        Wed, 16 Dec 2026 04:26:35 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm5651567f8f.59.2026.12.16.04.26.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:26:34 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:26:30 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: nihil-sum <pxyforeverlove1314@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797424138; x=1828960138;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LWDTozoZ2gzPWtzahGBrIdLsyKRA0DZG81ZoHmMe6AI=;
+  b=jxtqP/gjGCjTsA/xQBY2vTatGfiBQFBuI4a+TwhTtR627t9UmBknC/xQ
+   zkl1Ny7w1osf1idLUdYbdns59w7hCdUkeWiWlp6buAsnzQkDWRgN4ic18
+   G6rAMVHSBVHaPV4Pz6qrHMaRCMCBc24zxuTwN/fgRDxtEPQEFnll2YOdX
+   szMzSWoDAVM52HeHtBK00TV/TNKbXtkiQ+OPxP9zjaM8FVdr2UEGS4bB/
+   9usCRk9vsoPMjIRYPuh6nuv/ZG3ZOodMrZRPGHAXTk19FNSyFPXWjzfSj
+   lGzEzX8Futic5Zlc/dKGBjO44nW5YL/Kd3JDhqzEWkmSHfk5AlMswuBBR
+   g==;
+X-CSE-ConnectionGUID: M1iSjMT/TD+SqfCWUnEtFA==
+X-CSE-MsgGUID: rasmzfnRSxuV5b7nAdaEpA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6639216"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6639216"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:28:57 -0800
+X-CSE-ConnectionGUID: U072XfnvRDaPMvfAY0YcCw==
+X-CSE-MsgGUID: eoHG6aEhSOGhmHGOE0aPJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17275360"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:28:54 -0800
+Date: Wed, 16 Dec 2026 14:28:52 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Joscha Loos <j.loos@posteo.net>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Jonathan Cameron <jic23@kernel.org>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
 	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Mike Frysinger <vapier@gentoo.org>,
-	Sonic Zhang <sonic.zhang@analog.com>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	nihil-sum <dylanliu050903@protonmail.com>
-Subject: Re: [PATCH v1 2/2] staging: iio: adt7316: protect chip state and bus
- ops with mutex
-Message-ID: <ayKDdhCShSnVmU7_@stanley.mountain>
-References: <20261216111122.166865-1-dylanliu050903@protonmail.com>
- <20261216111122.166865-3-dylanliu050903@protonmail.com>
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: buffer-dma: reset next_dequeue when buffer is
+ enabled
+Message-ID: <ayKEBPAfe88btQHq@ashevche-desk.local>
+References: <20261216091838.1713731-1-j.loos@posteo.net>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -110,68 +84,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216111122.166865-3-dylanliu050903@protonmail.com>
+In-Reply-To: <20261216091838.1713731-1-j.loos@posteo.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 07:11:22PM +0800, nihil-sum wrote:
-> Add struct mutex lock to struct adt7316_chip_info (initialized via
-> devm_mutex_init() in adt7316_probe()) and guard all sysfs callbacks,
-> PM suspend/resume helpers (_adt7316_store_enabled()), and the threaded
-> IRQ handler (adt7316_event_handler()) using guard(mutex)(&chip->lock).
-> 
-> This prevents concurrent read-modify-write races on shadow registers
-> (config1, config2, config3, dac_config, ldac_config, int_mask), torn
-> multi-register LSB/MSB ADC and DAC accesses, and interleaved register
-> pointer transactions on the I2C/SPI bus.
-> 
-> adt7316_event_handler() runs as a threaded IRQ (primary handler is NULL)
-> and no code holding chip->lock waits on or disables the IRQ, so locking
-> in the threaded handler cannot deadlock.
-> 
-> Compile-tested only with make W=1 C=1 drivers/staging/iio/addac/adt7316.o.
-> 
+On Wed, Dec 16, 2026 at 09:18:43AM +0000, Joscha Loos wrote:
+> When a DMA buffer is enabled, queue->fileio.next_dequeue indicates
+> which of the fileio blocks will be read next. The DMA controller on
+> the other side (e.g. an FPGA DMAC), however, always (re-)starts
+> writing into the first allocated block whenever it is reinitialized.
 
-Why are you doing this if you can't test it?
+So, do I understand correctly that this is the limitation of the certain
+DMA engine?
 
-> Signed-off-by: nihil-sum <dylanliu050903@protonmail.com>
-> ---
->  drivers/staging/iio/addac/adt7316.c | 113 ++++++++++++++++++++++++++++
->  1 file changed, 113 insertions(+)
+> If userspace has previously done an odd number of refill() calls on
+> the buffer, queue->fileio.next_dequeue is left pointing at the second
+> block. If the IIO buffer is then destroyed and recreated -- which
+> reinitializes the DMA controller but not queue->fileio, since the
+> queue itself persists -- fileio ends up reading starting from the
+> second block while the DMA controller starts writing into the first
+> one. Userspace then reads stale/incorrect samples with no indication
+> anything went wrong.
+
+Okay, but I can't read it clearly: is it independent issue to the HW beneath?
+If so, drop the mention of the certain DMA engine and phrase the commit message
+in generic terms. In the comment block you may add the details of how the issue
+was found, reproduced, et cetera (which are useful for the history, but not
+so for the commit message).
+
+> Reproduce:
+>  1. Open an IIO buffer, call refill() an odd number of times
+>     (e.g. 5), then close the buffer without an even-numbered refill.
+>  2. Recreate the IIO buffer. This reinitializes the DMA controller,
+>     which starts writing to block 0 again, but queue->fileio.next_dequeue
+>     is still 1 from the previous session.
+>  3. Read from the buffer: fileio returns block 1 first, which the DMA
+>     controller has not yet written for this session -- buffers are
+>     effectively swapped.
 > 
-> diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
-> index 86aeae66f5af..4336af6f46ce 100644
-> --- a/drivers/staging/iio/addac/adt7316.c
-> +++ b/drivers/staging/iio/addac/adt7316.c
-> @@ -17,6 +17,8 @@
->  #include <linux/i2c.h>
->  #include <linux/rtc.h>
->  #include <linux/module.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/mutex.h>
->  
->  #include <linux/iio/iio.h>
->  #include <linux/iio/events.h>
-> @@ -180,6 +182,7 @@
->  struct adt7316_chip_info {
->  	struct adt7316_bus	bus;
->  	struct gpio_desc	*ldac_pin;
-> +	struct mutex		lock;		/* protects chip state and bus */
->  	u16			int_mask;	/* 0x2f */
->  	u8			config1;
->  	u8			config2;
-> @@ -216,6 +219,8 @@ static ssize_t adt7316_show_enabled(struct device *dev,
->  	struct iio_dev *dev_info = dev_to_iio_dev(dev);
->  	struct adt7316_chip_info *chip = iio_priv(dev_info);
->  
-> +	guard(mutex)(&chip->lock);
-> +
->  	return sysfs_emit(buf, "%d\n", !!(chip->config1 & ADT7316_EN));
+> Fix this by resetting queue->fileio.next_dequeue to 0 in
+> iio_dma_buffer_enable(), matching the DMA controller's own behavior
+> of always starting at the first block.
 
-Like if you hit this bug, then you deserve it, right?  "Ooo, look I
-worked really hard and I made the file show 0 instead of 1 depending on
-the timing but now I have changed it and it shows 0 instead of 1
-depending on the timing."  The before and after have exactly the same
-chance of being correct.  What's the motivation for this change?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-regards,
-Dan Carpenter
 
