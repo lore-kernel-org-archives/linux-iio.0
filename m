@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797419286;
-	b=Y07Klqq1Oc+sHP6WiwGmAc7GiF9vX46DeCBDTyaIfAIxt29hFPqb1QsvrHL03DTcslDs
-	 YFoIuNb9w+uV8D4MLSWNPFlf8OGSUYREoNwHioBFb6s8W9b94EOrcZnwgTJnUYKe6IAUu
-	 4TTowIekzA/Z1/NXiVy8JZyJ9FfWWhzeZqoYRgSW0lWcCEXCmMWCWW82Z0NnMDLwNOLur
-	 jCDOZFbjohQVD/5qUg3EyiIoRtmMohI2OrrE6vy6URwHltHPmowGZaw7GvudzLOubNB27
-	 TVTP9nOXD5t7CrsMb/FiSwokUYgtspjSkA0WIC0SZMrI8gnqrHlSbQgLeOKRpez/W5A==
+	b=YtY+I1u3KIWcp0kMTCpRQQ3te1h9N8HZMcyotRL3I7VNIA1V5A/Hid0OIzJ/hETwRSs3
+	 CQ7N5AetxDQO92jzkyMyGzYnVeFm9/zIiCaQLf9gFyBl8ApEq04BPa0dL4HKA6sYw5m23
+	 MoI1cTBcqoKtNqQqRt+2f4Hd9T6eNQbmNXPNKjfpq5NNsP/KG5s3K8wu4li3cmVgfEQyg
+	 tmY7/Fu2v6h0cjok+IZfuBuLGS8djDfBdKZhvslS+TA44uF0wShC858fXd60/FGFtaXvX
+	 5rA4S/VyYhxbK5t1WEQbgN0Glrrhmb8lu1vv6iCoUYAl8OHwh7/rI1zA+vu5LRzGE5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797419286;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uV4OTlibStJv0E2GENOBR3MOxubaQo/kH23VphY4NqU=;
-	b=oQsdPPUBYlpdoPngFB6vkY4sfeu8dCmCaArXBMSj0bvEWuXFogqkTjVOQigm66ptPhdv
-	 lqB8JpymXdWhEzYty4gi1FPe97kRvStEQGfm1ifn3CDWf/ZoE4lYye4b3SEsczLlawYwd
-	 AxE6qZEID7XSKo4ScuWwRMOvS52VVPaI1lAVmTZA4cLjhk/kIk11IKTPsUHkyR9baNkS6
-	 dPRw+OTaLtOem099HWXPWsWXH+TKt4Lzkal7znBV2aem7tkC1K+iBh6C3HM2eIN+/fOW8
-	 R+LLLte8IaygZXQ4PvepRzyopADOh8So3XXzuFGFtrhjnX4LP65YLU5LqeSm2vrKNbw==
+	bh=gxtnON566+nbLQdpp3/UmPYehfcM5ilqBSLGn48xUeU=;
+	b=oKhtGVmT9dgbwg59fNN561LSg4T6LqYsFxeABSR9pat0n40Z1kmUQFOwzVAP3rsu8En2
+	 Mk5dBN81Vjv68h8vkyqSnMAndDKnp8kdUU0ALTnjwx+nYKe1yq4uG/kzbK1p0zccnJd54
+	 laxFEcg6A26S5ZN23MUvhYQlUL30A6WmLKoISfSG/pv7ua9+H7sL5zADdOsoQQb/4LshT
+	 RaZDBajxJW5p+gWmkD9EBgL8xRpBJDpjAiNDztrjyCEzngj6Pc1Hy6qWCPBSM8F9ufOLS
+	 9dGZSrQ3wCk9lfP7TstPl4Awo/Yctst9+MdDchzvIDFSQau0qePrCzbd+n9INzoYSsg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLSbFjxH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4fcxI3x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCCB606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E78606A332
 	for <linux-iio@vger.kernel.org>; Wed, 16 Dec 2026 11:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLSbFjxH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4fcxI3x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797419286;
-	b=0ExBmk42hGk+dzn5CqEaiu5gC5SaO55ieIwKpoZt4EJ550VZIOcBq+WT/yXbLzIVdiRo
-	 l3muPqH1C0Z9mqTiIdtcjfGl2OQ8BwhO/L5bNV81zkQbv3aZ30dItjeb40+I20UFdqmGX
-	 2GFmq46TggK6eC3Xbf88LWILzj9FDse65+Qk5KEyOYq0NzQMcb47oksj0mEnSzOgXPCTj
-	 fo6O/IEXISCUOX/o73L0drxAzqtFcbIYtmHuwcpWZEmSKelMC7nOYSHo6KzEDd0aOZ2B0
-	 3amT1xPMDd9pG2WYS7g1JFdRY+znoeupYnF2ZBluj0rG40QR17IaaVlfKphetm/tzhA==
+	b=0jBf+62SgQukFjuA92vVESYmB7S40ENp/GB988N1cnalgM24w/cB0gZfGNl/lHO4MWWB
+	 4wjuuxQb1yad8yOSXWEEjaIrzuyZj6C3CXNGwJTUe1x8Br1jIMcNbI6XfSXx/kCASG/e+
+	 jqR+YCDkyBufYGFBxDsBBjIc2+0aEchSI8fWal1CNKuL8VC9qlRcSitfecD/hSi5D2iKY
+	 7ex6B1ood0RLo0raiCrg+HB50/tcNGX+jNwwp3slgSDzzjtMQzFQAFj4t0HXXKFV24a19
+	 dLEgZvDv4RDbb3TIZFKTYHNwRTdsdDcbU6jrj5bgabmdO6lF6y6C/Cz8zheJwgqt4aQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797419286;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uV4OTlibStJv0E2GENOBR3MOxubaQo/kH23VphY4NqU=;
-	b=uITkJH7HScV1wKYO2vSxWbrb6QMWobpf8hKSBXLkAa3FE866WRt1qUy0d9Hdf/XKQfuy
-	 8g5r8zSnlFU3gMpe8vtsspafw6GC9ALp9Oij/6OQzdpRnz7oTlHAR9xlzM2sZFnYCxsAN
-	 AeNAP0jbTK7iMuSt5lkH8HtHChJONWkTQJQlR6htxDu6c/nroqym9PkKBR6dQ1cIivcFp
-	 OTxF+k2sO+POJqT16kYktSQi4ElQQSALaRpnKjg6OSIUc7N7nZk7OjVl9U3zPXRgKP3JA
-	 /+rhR/dS3gOyIgz1zI6cfPc/yqk24ZN41yzFYK9zskO5tzcXTF/EDVYhLZeQ/vtn4Ag==
+	bh=gxtnON566+nbLQdpp3/UmPYehfcM5ilqBSLGn48xUeU=;
+	b=JAOJM8c2ZJY8ZB0+hjN54W/FJleKcFdn+Jzb3ljPAUUa2fwp5uXhhnEi1hyziPoM8W+B
+	 IF2fNR8hSIds+rAtnlR4CvMLB3WX/tx6JfX62KO1++K6pRvgg6KcE0ittPzB+b69xECtF
+	 +UFK0GywbHKGVkSxWTsicKHbJ6C/tc8qov4+g/OeugbniwIhZ6Q69CsC5q5elpdYRWcwg
+	 QlqFhOE3LZ03V9rXJGZhy1WNIXlVXnjglBWKIyN/DbfuZ+cKeueL6Q8Zub3fwI0bJ9WVD
+	 dBhJN5yaRt9QJFrfV75omKa4zhvAOPLrbSQMBQvY7K9i9k9n65hBuB6iMcbxBx+TdxA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1CF6A1F01567;
+	by smtp.kernel.org (Postfix) with ESMTPS id B63131F01562;
 	Wed, 16 Dec 2026 11:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797419286;
-	bh=uV4OTlibStJv0E2GENOBR3MOxubaQo/kH23VphY4NqU=;
+	bh=gxtnON566+nbLQdpp3/UmPYehfcM5ilqBSLGn48xUeU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gLSbFjxHVA1h72CeA0jhLX6M9tBhu7qhYjvFFBzVvQBcLnBIasDr6RbAB964l0mXR
-	 L0/wELzCmBT7xOrRQXgbc3Q4KMnHAu0UtFSMYlrE2Cc4r/YnehiTicN4qyFqrmXROw
-	 3jjy5uhTX7itBuHTWtVF/73mt47QnAtmAH8zC/cLEQyZOsKLWerleHj6nMmGJjf65J
-	 2ZnMHipfJIuqzz0iX2PUgDqXfrHz9Ou2DPesEdBJ59x+ieNVW0fM8SwXiTirf1iCEI
-	 PdWN2B1VpfWpbnzZppeJe1a3nkObPLnIfVJf5AQ7FWDvnDcIAUoO4W1lpVwkm+lnO9
-	 WakcPdF+mM4yg==
+	b=U4fcxI3xOjwLT91FjQY9qyLCo7L2PNYEJbsUt4I+zERxzsY9044w6BqTZcMIO8Xt6
+	 8zP5eaKTsAwlePLhbAqnRLdf+MJB2gP2rku3fSwbQC+DjaYyMBZyvKqZOJQoP69qtS
+	 NfHwbelyqSeGU+PrAA0doEYlA0k2YlcEszKskput5Cyew/NAjVzo54eWR657gmfpaR
+	 yKLQNS6UDNvHvDRxm9twuqDrsfpwWDIU+ClqCuQdNM25xi1SAjEchPLZFr4ENs5j/h
+	 RVKQwW9P7fsk9fz2qO0Yn3W9HjhUqnYtGhwhs5bERnT7IGB3Xv0Ivl9EdNfqEY6br8
+	 v7xMSwEhGN5mA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C72A54639;
-	Wed, 16 Dec 2026 11:08:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4236454645;
+	Wed, 16 Dec 2026 11:08:05 +0000 (UTC)
 From: Radu Sabau via B4 Relay <devnull+radu.sabau.analog.com@kernel.org>
-Date: Wed, 16 Dec 2026 13:08:02 +0200
-Subject: [PATCH v3 3/6] iio: imu: adis16475: Use a kfifo buffer for the
- devices with a FIFO
+Date: Wed, 16 Dec 2026 13:08:05 +0200
+Subject: [PATCH v3 6/6] iio: imu: adis16607: Report loss of external sync
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-adis-fifo-v3-3-10f8af60e9f0@analog.com>
+Message-Id: <20261216-adis-fifo-v3-6-10f8af60e9f0@analog.com>
 References: <20261216-adis-fifo-v3-0-10f8af60e9f0@analog.com>
 In-Reply-To: <20261216-adis-fifo-v3-0-10f8af60e9f0@analog.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -95,11 +94,11 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Radu Sabau <radu.sabau@analog.com>
 Cc: linux-iio@vger.kernel.org, linux@analog.com
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797419282; l=10808;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797419282; l=1453;
  i=radu.sabau@analog.com; s=20261001; h=from:subject:message-id;
- bh=faPjMZvP8PgMu/Zu1lzAQXtDiE2afJac36kxoq/s/7Q=;
- b=/sS9yEhmNsB4oieHG4rKFI7OCbo6USMi/r1FTB/dYUooG9xbsZ6Ihc+5/QC7L+qhi9WlZN9Ym
- b2BO2cnlpaFChjev7T1A2T13+2dX4Spq5Y8l8Wka4+oN+7qPPBXYBWt
+ bh=5D39nkoBc5VgqxkYqlX9uMMv9bf3nKI68wEUR6cFj0Y=;
+ b=2Gj5Mv33D5C1eg1sz4TH34hy456pYcR8o+CO8IsNPqmJ2C1lFyNpQZe0q7x8dvmbhHyhaWcco
+ eT4yLBIyblrCgZHhpaOd5v+msaeHaQCjMGujcweJPm0/xdTAVylaFwP
 X-Developer-Key: i=radu.sabau@analog.com; a=ed25519;
  pk=XOZSO/Ut8qfYw7khL8lUF65Pgl+VLihISyS+Iy9jY8c=
 X-Endpoint-Received: by B4 Relay for radu.sabau@analog.com/20261001 with
@@ -110,286 +109,45 @@ Content-Transfer-Encoding: 7bit
 
 From: Radu Sabau <radu.sabau@analog.com>
 
-The ADIS1657x variants read their FIFO from a trigger handler, run from
-iio_trigger_poll() called in the FIFO interrupt thread, so the capture
-depends on the selected trigger.
-
-Switch them to devm_adis_setup_kfifo_buffer(): the FIFO interrupt thread
-reads the FIFO and pushes the samples to a kfifo buffer. The interrupt is
-enabled once the device FIFO is running and disabled before it is
-stopped, which replaces the trigger's set_trigger_state().
-
-trigger/current_trigger is user visible on these devices, so keep it: the
-driver registers the trigger itself, only for these variants through
-ADIS16475_HAS_LEGACY_TRIGGER, so a device added later does not get it.
-The buffer does not use the trigger any more, so writing it has no effect
-and other devices cannot select it. A buffer can now also be enabled
-without selecting one.
-
-The driver now always needs the buffer support, so select IIO_BUFFER and
-IIO_ADIS_LIB_BUFFER without a condition.
+Loss of the external clock or of the sync PLL lock raises DEV_NOK like any
+other DIAG_STAT flag, and the interrupt handler already reads DIAG_STAT.
+Warn about SYNC_LOST and DPLL_UNLOCKED there, rate limited, without
+stopping the capture, since a short loss of the clock can recover.
 
 Signed-off-by: Radu Sabau <radu.sabau@analog.com>
 ---
- drivers/iio/imu/Kconfig     |   3 +-
- drivers/iio/imu/adis16475.c | 102 +++++++++++++++++++++++++++++++++-----------
- 2 files changed, 80 insertions(+), 25 deletions(-)
+ drivers/iio/imu/adis16607.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/iio/imu/Kconfig b/drivers/iio/imu/Kconfig
-index b00acccab061..ad725e75866d 100644
---- a/drivers/iio/imu/Kconfig
-+++ b/drivers/iio/imu/Kconfig
-@@ -33,7 +33,8 @@ config ADIS16475
- 	tristate "Analog Devices ADIS16475 and similar IMU driver"
- 	depends on SPI
- 	select IIO_ADIS_LIB
--	select IIO_ADIS_LIB_BUFFER if IIO_BUFFER
-+	select IIO_ADIS_LIB_BUFFER
-+	select IIO_BUFFER
- 	help
- 	  Say yes here to build support for Analog Devices ADIS16470, ADIS16475,
- 	  ADIS16477, ADIS16465, ADIS16467, ADIS16500, ADIS16501, ADIS16505,
-diff --git a/drivers/iio/imu/adis16475.c b/drivers/iio/imu/adis16475.c
-index 6922ffb48516..d06d2e11afd2 100644
---- a/drivers/iio/imu/adis16475.c
-+++ b/drivers/iio/imu/adis16475.c
-@@ -15,6 +15,7 @@
- #include <linux/iio/iio.h>
- #include <linux/iio/imu/adis.h>
- #include <linux/iio/sysfs.h>
-+#include <linux/iio/trigger.h>
- #include <linux/iio/trigger_consumer.h>
- #include <linux/irq.h>
- #include <linux/lcm.h>
-@@ -116,6 +117,7 @@ struct adis16475_chip_info {
- #define ADIS16475_HAS_BURST_DELTA_DATA	BIT(1)
- #define ADIS16475_HAS_TIMESTAMP32	BIT(2)
- #define ADIS16475_NEEDS_BURST_REQUEST	BIT(3)
-+#define ADIS16475_HAS_LEGACY_TRIGGER	BIT(4)
- 	const long flags;
- 	u32 num_channels;
- 	u32 gyro_max_val;
-@@ -517,9 +519,26 @@ static int adis16475_buffer_postenable(struct iio_dev *indio_dev)
- {
- 	struct adis16475 *st = iio_priv(indio_dev);
- 	struct adis *adis = &st->adis;
-+	int ret;
+diff --git a/drivers/iio/imu/adis16607.c b/drivers/iio/imu/adis16607.c
+index b824ac120183..9c7ec954d450 100644
+--- a/drivers/iio/imu/adis16607.c
++++ b/drivers/iio/imu/adis16607.c
+@@ -84,6 +84,10 @@
+ #define ADIS16607_FIFO_THR_MET_MASK	BIT(0)
+ #define ADIS16607_FIFO_DATA_CMD		0xA9
+ 
++/* DIAG_STAT sync flags */
++#define ADIS16607_DIAG_DPLL_UNLOCKED	BIT(1)
++#define ADIS16607_DIAG_SYNC_LOST	BIT(2)
 +
-+	ret = adis_update_bits(adis, ADIS16475_REG_FIFO_CTRL,
-+			       ADIS16575_FIFO_EN_MASK, (u16)ADIS16575_FIFO_EN(1));
-+	if (ret)
-+		return ret;
-+
-+	enable_irq(adis->spi->irq);
- 
--	return adis_update_bits(adis, ADIS16475_REG_FIFO_CTRL,
--				ADIS16575_FIFO_EN_MASK, (u16)ADIS16575_FIFO_EN(1));
-+	return 0;
-+}
-+
-+static int adis16475_buffer_predisable(struct iio_dev *indio_dev)
-+{
-+	struct adis16475 *st = iio_priv(indio_dev);
-+
-+	/* Not under the adis lock: this waits for the IRQ thread, which takes it */
-+	disable_irq(st->adis.spi->irq);
-+
-+	return 0;
- }
- 
- static int adis16475_buffer_postdisable(struct iio_dev *indio_dev)
-@@ -541,6 +560,7 @@ static int adis16475_buffer_postdisable(struct iio_dev *indio_dev)
- 
- static const struct iio_buffer_setup_ops adis16475_buffer_ops = {
- 	.postenable = adis16475_buffer_postenable,
-+	.predisable = adis16475_buffer_predisable,
- 	.postdisable = adis16475_buffer_postdisable,
- };
- 
-@@ -1336,7 +1356,8 @@ static const struct adis16475_chip_info adis16475_chip_info[] = {
- 		.flags = ADIS16475_HAS_BURST32 |
- 			 ADIS16475_HAS_BURST_DELTA_DATA |
- 			 ADIS16475_NEEDS_BURST_REQUEST |
--			 ADIS16475_HAS_TIMESTAMP32,
-+			 ADIS16475_HAS_TIMESTAMP32 |
-+			 ADIS16475_HAS_LEGACY_TRIGGER,
- 		.adis_data = ADIS16475_DATA(16575, &adis1657x_timeouts,
- 					    ADIS16575_BURST32_DATA_TS32,
- 					    ADIS16575_BURST_MAX_SPEED, true),
-@@ -1359,7 +1380,8 @@ static const struct adis16475_chip_info adis16475_chip_info[] = {
- 		.flags = ADIS16475_HAS_BURST32 |
- 			 ADIS16475_HAS_BURST_DELTA_DATA |
- 			 ADIS16475_NEEDS_BURST_REQUEST |
--			 ADIS16475_HAS_TIMESTAMP32,
-+			 ADIS16475_HAS_TIMESTAMP32 |
-+			 ADIS16475_HAS_LEGACY_TRIGGER,
- 		.adis_data = ADIS16475_DATA(16575, &adis1657x_timeouts,
- 					    ADIS16575_BURST32_DATA_TS32,
- 					    ADIS16575_BURST_MAX_SPEED, true),
-@@ -1382,7 +1404,8 @@ static const struct adis16475_chip_info adis16475_chip_info[] = {
- 		.flags = ADIS16475_HAS_BURST32 |
- 			 ADIS16475_HAS_BURST_DELTA_DATA |
- 			 ADIS16475_NEEDS_BURST_REQUEST |
--			 ADIS16475_HAS_TIMESTAMP32,
-+			 ADIS16475_HAS_TIMESTAMP32 |
-+			 ADIS16475_HAS_LEGACY_TRIGGER,
- 		.adis_data = ADIS16475_DATA(16576, &adis1657x_timeouts,
- 					    ADIS16575_BURST32_DATA_TS32,
- 					    ADIS16575_BURST_MAX_SPEED, true),
-@@ -1405,7 +1428,8 @@ static const struct adis16475_chip_info adis16475_chip_info[] = {
- 		.flags = ADIS16475_HAS_BURST32 |
- 			 ADIS16475_HAS_BURST_DELTA_DATA |
- 			 ADIS16475_NEEDS_BURST_REQUEST |
--			 ADIS16475_HAS_TIMESTAMP32,
-+			 ADIS16475_HAS_TIMESTAMP32 |
-+			 ADIS16475_HAS_LEGACY_TRIGGER,
- 		.adis_data = ADIS16475_DATA(16576, &adis1657x_timeouts,
- 					    ADIS16575_BURST32_DATA_TS32,
- 					    ADIS16575_BURST_MAX_SPEED, true),
-@@ -1428,7 +1452,8 @@ static const struct adis16475_chip_info adis16475_chip_info[] = {
- 		.flags = ADIS16475_HAS_BURST32 |
- 			 ADIS16475_HAS_BURST_DELTA_DATA |
- 			 ADIS16475_NEEDS_BURST_REQUEST |
--			 ADIS16475_HAS_TIMESTAMP32,
-+			 ADIS16475_HAS_TIMESTAMP32 |
-+			 ADIS16475_HAS_LEGACY_TRIGGER,
- 		.adis_data = ADIS16475_DATA(16577, &adis1657x_timeouts,
- 					    ADIS16575_BURST32_DATA_TS32,
- 					    ADIS16575_BURST_MAX_SPEED, true),
-@@ -1451,7 +1476,8 @@ static const struct adis16475_chip_info adis16475_chip_info[] = {
- 		.flags = ADIS16475_HAS_BURST32 |
- 			 ADIS16475_HAS_BURST_DELTA_DATA |
- 			 ADIS16475_NEEDS_BURST_REQUEST |
--			 ADIS16475_HAS_TIMESTAMP32,
-+			 ADIS16475_HAS_TIMESTAMP32 |
-+			 ADIS16475_HAS_LEGACY_TRIGGER,
- 		.adis_data = ADIS16475_DATA(16577, &adis1657x_timeouts,
- 					    ADIS16575_BURST32_DATA_TS32,
- 					    ADIS16575_BURST_MAX_SPEED, true),
-@@ -1708,7 +1734,7 @@ static int adis16575_custom_burst_read(struct iio_dev *indio_dev, u8 burst_req,
- }
- 
- /*
-- * This handler is meant to be used for devices which support burst readings
-+ * This IRQ thread is meant to be used for devices which support burst readings
-  * from FIFO (namely devices from adis1657x family).
-  * In order to pop the FIFO the 0x68 0x00 FIFO pop burst request has to be sent.
-  * If the previous device command was not a FIFO pop burst request, the FIFO pop
-@@ -1721,12 +1747,12 @@ static int adis16575_custom_burst_read(struct iio_dev *indio_dev, u8 burst_req,
-  * different from a 0x68 0x00 or a 0x00 0x00 burst request, the FIFO data popped
-  * previously will be lost.
-  */
--static irqreturn_t adis16475_trigger_handler_with_fifo(int irq, void *p)
-+static irqreturn_t adis16475_fifo_irq_thread(int irq, void *p)
- {
--	struct iio_poll_func *pf = p;
--	struct iio_dev *indio_dev = pf->indio_dev;
-+	struct iio_dev *indio_dev = p;
- 	struct adis16475 *st = iio_priv(indio_dev);
- 	struct adis *adis = &st->adis;
-+	s64 timestamp = iio_get_time_ns(indio_dev);
- 	int ret;
- 	u16 fifo_cnt, i;
- 
-@@ -1736,10 +1762,7 @@ static irqreturn_t adis16475_trigger_handler_with_fifo(int irq, void *p)
+ /* FIFO limits */
+ #define ADIS16607_MAX_FIFO_WM		38
+ #define ADIS16607_FIFO_WORDS_PER_SAMPLE	26
+@@ -397,6 +401,13 @@ static irqreturn_t adis16607_irq_thread(int irq, void *p)
  	if (ret)
- 		goto unlock;
+ 		goto err;
  
--	/*
--	 * If no sample is available, nothing can be read. This can happen if
--	 * a the used trigger has a higher frequency than the selected sample rate.
--	 */
-+	/* If no sample is available, nothing can be read. */
- 	if (!fifo_cnt)
- 		goto unlock;
- 
-@@ -1748,18 +1771,18 @@ static irqreturn_t adis16475_trigger_handler_with_fifo(int irq, void *p)
- 	 * next burst request.
- 	 */
- 	ret = adis16575_custom_burst_read(indio_dev, adis->data->burst_reg_cmd,
--					  pf->timestamp);
-+					  timestamp);
- 	if (ret)
- 		goto unlock;
- 
- 	for (i = 0; i < fifo_cnt - 1; i++) {
--		ret = adis16475_push_single_sample(indio_dev, pf->timestamp);
-+		ret = adis16475_push_single_sample(indio_dev, timestamp);
- 		if (ret)
- 			goto unlock;
- 	}
- 
- 	/* FIFO read without popping */
--	ret = adis16575_custom_burst_read(indio_dev, 0, pf->timestamp);
-+	ret = adis16575_custom_burst_read(indio_dev, 0, timestamp);
- 
- unlock:
- 	/*
-@@ -1767,7 +1790,6 @@ static irqreturn_t adis16475_trigger_handler_with_fifo(int irq, void *p)
- 	 * reading data from registers will impact the FIFO reading.
- 	 */
- 	adis16475_burst32_check(st);
--	iio_trigger_notify_done(indio_dev->trig);
- 
- 	return IRQ_HANDLED;
- }
-@@ -1935,6 +1957,32 @@ static int adis16475_config_irq_pin(struct adis16475 *st)
- 	return 0;
- }
- 
-+static const struct iio_trigger_ops adis16475_legacy_trigger_ops = {
-+	.validate_device = iio_trigger_validate_own_device,
-+};
++	/* Only warn: a short loss of the clock should not stop the capture */
++	if (diag_stat & ADIS16607_DIAG_SYNC_LOST)
++		dev_warn_ratelimited(&st->adis.spi->dev, "external sync lost\n");
 +
-+/*
-+ * The devices which had a FIFO before they got a kfifo buffer registered a
-+ * trigger, and trigger/current_trigger is user visible. Keep it for them. The
-+ * trigger is never used to push samples, so writing it is accepted but has no
-+ * effect. Devices added later do not get it.
-+ */
-+static int adis16475_register_legacy_trigger(struct adis16475 *st,
-+					     struct iio_dev *indio_dev)
-+{
-+	struct device *dev = &st->adis.spi->dev;
++	if (diag_stat & ADIS16607_DIAG_DPLL_UNLOCKED)
++		dev_warn_ratelimited(&st->adis.spi->dev, "sync PLL unlocked\n");
 +
-+	st->adis.trig = devm_iio_trigger_alloc(dev, "%s-dev%d", indio_dev->name,
-+					       iio_device_id(indio_dev));
-+	if (!st->adis.trig)
-+		return -ENOMEM;
-+
-+	st->adis.trig->ops = &adis16475_legacy_trigger_ops;
-+	indio_dev->modes |= INDIO_HARDWARE_TRIGGERED;
-+
-+	return devm_iio_trigger_register(dev, st->adis.trig);
-+}
-+
- static int adis16475_probe(struct spi_device *spi)
- {
- 	struct iio_dev *indio_dev;
-@@ -1978,13 +2026,19 @@ static int adis16475_probe(struct spi_device *spi)
- 		return ret;
+ 	if (!(diag_stat & ADIS16607_FIFO_THR_MET_MASK))
+ 		return IRQ_NONE;
  
- 	if (st->adis.data->has_fifo) {
--		ret = devm_adis_setup_buffer_and_trigger_with_attrs(&st->adis, indio_dev,
--								    adis16475_trigger_handler_with_fifo,
--								    &adis16475_buffer_ops,
--								    adis16475_fifo_attributes);
-+		ret = devm_adis_setup_kfifo_buffer(&st->adis, indio_dev,
-+						   adis16475_fifo_irq_thread,
-+						   &adis16475_buffer_ops,
-+						   adis16475_fifo_attributes);
- 		if (ret)
- 			return ret;
- 
-+		if (st->info->flags & ADIS16475_HAS_LEGACY_TRIGGER) {
-+			ret = adis16475_register_legacy_trigger(st, indio_dev);
-+			if (ret)
-+				return ret;
-+		}
-+
- 		/* Update overflow behavior to always overwrite the oldest sample. */
- 		val = ADIS16575_OVERWRITE_OLDEST;
- 		ret = adis_update_bits(&st->adis, ADIS16475_REG_FIFO_CTRL,
 
 -- 
 2.43.0
