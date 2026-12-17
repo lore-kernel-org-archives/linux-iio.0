@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797546852;
-	b=waxo6F1XKYVm72Wz+s6yz5t6lQdSPOaReP3OHQYQE9j78D4y0P6Dijb0J2jJHxVpuEff
-	 HwGv0uAl1dfnmOE1Ar8+EF0rLk1ScwpjguqV/KI3TBGmG1tYENcfAVGTkY/0Z+zTXOiB6
-	 k2H+5Pp5KfYvImb79vDbhh9uWIVQpJssbtDN2O0E8wIPP/+F4VsLd++nEhIBheflpyclx
-	 WIwawgeWX/1w1d8q7Hu9wwGb+Ak5WJlamk+LPaiYaIF0Sk2gslrlvKulhFR/n9k65Tebq
-	 KND6yF/gQbvhTBJNV2UpJiyLAGr9tuYgRM0El2GreEoGWVMVswnpIwceaXSH/HAFw3w==
+	b=vGC8Q1ovkVOtUM9+7pOngtO3EA2bwK7eK3R86RhUyzzPkTijQTHYLlAOVaoCS2qbMM2Z
+	 eGDojm2Q+jOXMzdHqap6bM3rt0TauVPbHm095Qb8OrWKtYx+7UwrwthEsZhRa3jGWOeXr
+	 nBIvqhM7wgE4WpcMO3QP/pOQa3OarkF51KIYXxF6u2eWat1Bq+cEQzcnUS5ml6Ixh8Jsm
+	 ZNzBXpyjmW9tB+KLD0ia5bDLrfG0a7Vf74h2Ehg1B+p8FoT2lu3iInwtY7PxIu/d8BTBX
+	 zDofez2YyNWRaIXgL74w7me25LHIQH6ePvG03eK9NVui4VzATJulhZPTvJvIrKfs35A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797546852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+9u3z18JBWHTaZdMFV44obS1Wa7EPdee15+E2BN0FXU=;
-	b=pLsrde4PRUbulzvI9V68qN+HU5BRgZkQIlnoJVcRTQCGDMRh9X0Ke+aGI0+w+oZs7n1U
-	 u5sTvrKLdfwsStf9LofbhNK87lmzyT5O2KL/B2DpQrJ7xLYSumE89T+BtJMByqdEhbF/W
-	 Gu+ZL/lPmD3O5m8XcmStedXcGkocM960DVo0SA4zOtBdFvj0F4FbQNTf5BbzCAWh73soy
-	 +62ZHmhq9g5uh+BkDYCUEodIL5LdbQGuHTdwPftQqhNArykoJJcRNJJHKYguqIDIsCYVt
-	 +CGN4u+YciWIOOi6coaml+R3K2nqgrKhpuB5vYYmSWAhdywjLN9EE+WLfluPTEDMlMA==
+	bh=szyXlu+StIt7h5m99zmwHS7wOGRk3v1xyJVPkstoaB0=;
+	b=PHoW/aqPSO8yT46R7z2iXkgzuAJ/mBxQMcFmB6KerwmfRl9uNR8ukW3wCPjlBEYjdH77
+	 PzzNff7i6J05y+VDP9sClh6qGmVWKXyg5Ow9LtjGVd1s1y5mdQeE14iCwrmjTVokKyLvV
+	 auU7YJVo/+lvCiew8kOHRqNEUxW30jsqghryulWs+0rcm/W7ur2ilej/Xd9WAutxcCSvO
+	 FLkV7fe0VV3qtVcmoxk2KVvvNgu8oJIiMJ2YdWbbjJwLt+heoaPNRbtG0DpGdKs6QQ4YS
+	 3oFk4z42sssgMXqnSW7hpwDZIhT0SvRf9cPK+h7eBFtZTBwZzXQZrUL2dt69V9Pvhxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="cEg/YwkG";
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dB7oXPlM;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FA6606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044E1606A6AF
 	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 22:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36FA6606A69F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044E1606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cEg/YwkG
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5552e47aa3so191156266b.3
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dB7oXPlM
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so1672790a12.1
         for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 14:34:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1797546850; x=1798151650; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+9u3z18JBWHTaZdMFV44obS1Wa7EPdee15+E2BN0FXU=;
-        b=cEg/YwkGa9jn9BkHZYVB4wWKSs6eYIW69cOevItbH1UI66GYyP7zLuI0vc3bLyFi7X
-         +m0qfJ09rMWM5LWzxQ+bSZdcwooRno6DgQnVlNbee7cTiZ40uCgC8y1DxNPxla0smPEc
-         k/cUj8IIxViTuODnAux6p8/J2RgGmlamXuQKlo3VbIGhnkzBP0rMNTrTVQAyUkL6l8yL
-         bm/J2zHDIb/3dQ3s7pUiKCV8PgSnwt99avyz6y7mfIbwRnsp35E4tTqgZ93sFAmtD2Nu
-         QbS6wuxW2O/mPnIqoMmEjkWOYU+Y5U93Ysav4AqUnUTRLBoIl/WBQpblq1lRtzD9k+eB
-         cltg==
+        bh=szyXlu+StIt7h5m99zmwHS7wOGRk3v1xyJVPkstoaB0=;
+        b=dB7oXPlMNNzVN2Gyu9Ez45IxRdrSWeM3yG6GGbV2DRNTrDHL+2KXTpbYnSkO5rIx7g
+         RylRQDfOlLL0eewavp3wdrKIpDyYfSWfxOnevlwoy8/aO3Vy3OiqfkwO91AHZUiLcyqD
+         SzqgfIgH2uMx8nrzE0v6ZgEx0NzN9NXIfrVKErsHMluO4Zq5a5NYMRVwTSrKS95O/szT
+         9Q/4O64IIhzbvaIU8nfJmEXQMZBtdBhQs+OvkiQTrInN1kWF5FwU9uyI0tVPQNKZSVEE
+         v4V6EgKA7D2ma583+sZehcMauc6nBlBmYCOnd6eozUuyKMU2B3AeUffjA0b2kBESMBt9
+         T3eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797546850; x=1798151650;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+9u3z18JBWHTaZdMFV44obS1Wa7EPdee15+E2BN0FXU=;
-        b=YCXPFGzJT1vEd+ZAZkj1Yg4WpZFA/KizqS2b3LCmG0rD8WFWLrw25GAiI4HhNL0zJW
-         kbONUTIgnoaFpz5xJ/rzLa+DB0fOy1fWWSIKLx7hn6TVxFU5kja5/GtPmew7/al+s+Cs
-         dcAQYFDczcHS8ZgtHY2nUK+98mQE1v+SH30HMAMPeYFmbnt3EsgiPK+u1xHiX9FTt/Zm
-         xNoPBiu0OT7aVwlkj5NKW6I02oQKyGZKdCnuYdsYY7BIzBxzYAUArwlne37jLcbsQ2Xk
-         hGetrLi5LdUxZLDiksxxvdLd88NAQ6IB2iBYq4AfTj+YGH+mgh4as0M0alHzUegXChfO
-         ZhIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGm9td8oNtBXa+jhHEY6JgjZ1+o6mObQnUSCxCu/XXXikxLQ7+cRl9YwkEFukbAWxA88+2gOkOe3Vg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSsTnCBbd4B7AKqTFPpeRNL2SpegFJL4b26JyzU5Vco7KjSuHq
-	wIKhGbK3srpgsIbejPMaaJWI5j4udxPOaBIhL/ZG8uBTq7Un+xPvL5wMgICkg0rnGQ8=
-X-Gm-Gg: AZFdTZc76yX4S6kqY5tFhhe6xN49go9tpxqvi6KW2qelOnmMFDXsIUjgpE7dQBOUDmx
-	o0oohjLnv2v+Ekzwfx8E+ZtXMPVd9eXa/mLkQJgbedCUGy/7sbotmGH8O6y9dD5Ogcb2U9JKnsu
-	c1WdxfWM8Sg3ucEEZ+7t1q6ipZaWY4Nim8qL00d0Vtlm0SaQED86RvKo2YW1Grrm7+X7M858aUl
-	WGpsjiKGmavz19Q+dmonA+K9XLOykb6W1Ak+MuJKI11UUnN46JsjctS77lFYYccxv2uyBxGoPWQ
-	TotZqMQIMHfDU7u+24I7M6dPkg1abywoycbSCYN/iEJE7/tLE63pkdMt/MaS+3tFInqPHU5M+eb
-	lZuOedouD/QWBq0YpoPOzkm+KlS55wYIr0lEt6daW5AT0Cc61OFKhzvHg/yA5zQjuXkkJRgysqq
-	xbgK/CqVGUCEN8oTRrKxHBxnNtawBpVCOc9v1ffv/WP7xEj0eEQgyDQp3fhH1be4/Z3OPtrYSbf
-	fALeR9+Oo6xtd3T6bX9lqf5AuYAaUED2sAJmIJ+P5j+8QuyFdZCmX0gV8rzWTBNghtCz+KJpVc2
-	csKW/UcB1VD3z5F6/CrPvsHEl5qUIIMx+HsSXVSDR2M6F9BJLKSuasMTChiiu/kxETQD3EeGXKY
-	KzS0PfQPovQ9UoW6aU63ySZIK7THRZeLrt3adBIY=
-X-Received: by 2002:a17:906:4796:b0:c56:9055:25d7 with SMTP id a640c23a62f3a-c56bf84189dmr12718866b.15.1797546849684;
-        Thu, 17 Dec 2026 14:34:09 -0800 (PST)
+        bh=szyXlu+StIt7h5m99zmwHS7wOGRk3v1xyJVPkstoaB0=;
+        b=idsAJyyUHJFyh9vWt/6Mwl9VeSXotjAXyWP44g9dKnaw7wb6jBN1WZ/OIu7lKoaQkc
+         as44cWbzyXyOLQZ+6OWU4g132gc1orsdug+6fDSYKeWxQ+kAuH4xpjnlFxAMnV9nT1+/
+         jNB1Wyk+zwzrMCvNzZq9lZIuq4jIHsbyfP+NurBgtk5i3N1NiCIFElIpd0b0KpTiX3H4
+         OZLo2HBmZVEqYIAtfPM0oNEcg9LvRAjAO0bbehtkqFTVNUOaKR+dopTDzwZO9HX0Fb4M
+         eLzzlPAJVb4iKKJ+oXqoNyTgLadFL+WRSJTrhKdBJ/+B88FuETNeC5iv9OT8OURlI+WG
+         H9wQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZE9F4ONMp2GphiQE71kunyXTJjB1xkuCzdwQcv8rZTngmxwDAkGT9LJe8gN+oBdgSDl7v0BgbBEI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEazK8QI0Qe/jETzbaZSueUqh/mBZCrTM3Ots6UWItzmhiFtypb
+	wtKxqebimqW+Lyeg4V+XCh5LdXYchQmtgr+XVmSa401Mr0s3Qrcg0zqQLQNdDexDWI4=
+X-Gm-Gg: AZFdTZcA5Jj3xajMoHC0KxI6HPQZlvEcGuUg/2VdVK6c6e5aDWWvPo8Z5t9pg33rVVz
+	JhgJ1l44xR3CLspbVL5UZdvbxzQfbz9ZziePhAxJgpqa/0Lnq5r/5QNhR4UcwH92m79MjkUpd/p
+	IeAwBO7P1ogeztxhvgdQcUkxmFGLYBTLMFg5BKUDEda8uOOBu550SwU6FgMAYrcWQLdcYKow5Yw
+	YjKjHp6wLs/mg01oaUgP9L4iDzWpaysc9ABPvYI3JIrhpM2J2HVrJtmqKQR5CNfUqJGH8ZHepuw
+	hjP0IlfvkmSWWno+PyQSho81mzC+9XLU/MlPan6Jl1OE4Lo3era1gSCY52G81BF5PufA8FMgqHr
+	n2VmFyTnGUf/j/0I4EUrQiYiy2HidIL1aymuUENoFJTUO6ti0q15VSGcul9wMqFQh+Hzz1lGIwD
+	ntz/dsJYNhJeLXnPmBr9TunYFso+e16OUmYz9kIuFMIvFHU+BqYu1WeBvDwLvKm+iokTL+FhIiu
+	+E2deu6SxoPKgOhd63DgSN6S/86HHJL2k0dfpCth693s3cpAGdrBCQZqA4RuC72+7mrR/ROzW9F
+	rCYehiUBW91xtSptBK7gK0GYOyayGCeX4hQweb4YnaGJuKwrTkiXFJd0BIklP21w6wKaKHpy+Qr
+	PwsXnvk9FzyorLnwwJAguMjwNqp2E/WTjzHrIC30=
+X-Received: by 2002:a17:907:960b:b0:c55:f461:21f0 with SMTP id a640c23a62f3a-c56a36fb71bmr229088066b.30.1797546850135;
+        Thu, 17 Dec 2026 14:34:10 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.08
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 17 Dec 2026 14:34:09 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Thu, 17 Dec 2026 22:34:05 +0000
-Subject: [PATCH v2 04/18] mfd: sec: Add compatibles to s2mpg1x meter cells
+Date: Thu, 17 Dec 2026 22:34:06 +0000
+Subject: [PATCH v2 05/18] iio: ABI: add power, current, voltage and energy
+ attributes
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-s2mpg1x-odpm-v2-4-662d53412758@linaro.org>
+Message-Id: <20261217-s2mpg1x-odpm-v2-5-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -114,40 +115,92 @@ Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-The meter cells of the S2MPG10 and S2MPG11 are created by name only.
-The resulting platform devices have no firmware node, so a driver cannot
-find the measurement channels described in DT.
+in_powerY_scale, in_energyY_scale, the per-channel
+sampling_frequency_available attributes for current, power and voltage
+channels, the label attributes, and the indexed buffer scan-element
+attributes for current, power and energy channels are missing from the
+ABI documentation:
+* Existing drivers already create the scale and label attributes
+* ad74413r creates in_currentY_sampling_frequency_available
+* rtq6056 and ad4695 create in_voltageY_sampling_frequency_available
+* buffered multi-channel power monitors (such as rtq6056 and
+  cros_ec_pwrmon) create the indexed scan-element attributes.
 
-Create the cells with their compatible, so that the MFD core assigns
-the matching DT child node to them.
+in_powerY_sampling_frequency_available is created by the Samsung
+S2MPG10 power meter driver added later in this series.
+
+Add them next to the entries they belong to.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/mfd/sec-common.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/ABI/testing/sysfs-bus-iio | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index f8525645c730..303ef1884bab 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -43,7 +43,7 @@ static const struct resource s2mpg10_rtc_resources[] = {
- };
+diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/testing/sysfs-bus-iio
+index 83eb616862ea..5af98f25b1b9 100644
+--- a/Documentation/ABI/testing/sysfs-bus-iio
++++ b/Documentation/ABI/testing/sysfs-bus-iio
+@@ -112,8 +112,11 @@ Description:
+ 		a sampling_frequency of 0 is defined to stop sampling.
  
- static const struct mfd_cell s2mpg10_devs[] = {
--	MFD_CELL_NAME("s2mpg10-meter"),
-+	MFD_CELL_OF("s2mpg10-meter", NULL, NULL, 0, 0, "samsung,s2mpg10-meter"),
- 	MFD_CELL_NAME("s2mpg10-regulator"),
- 	MFD_CELL_RES("s2mpg10-rtc", s2mpg10_rtc_resources),
- 	MFD_CELL_OF("s2mpg10-clk", NULL, NULL, 0, 0, "samsung,s2mpg10-clk"),
-@@ -51,7 +51,7 @@ static const struct mfd_cell s2mpg10_devs[] = {
- };
+ What:		/sys/bus/iio/devices/iio:deviceX/sampling_frequency_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_currentY_sampling_frequency_available
+ What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_sampling_frequency_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_powerY_sampling_frequency_available
+ What:		/sys/bus/iio/devices/iio:deviceX/in_proximity_sampling_frequency_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY_sampling_frequency_available
+ What:		/sys/.../iio:deviceX/buffer/sampling_frequency_available
+ What:		/sys/bus/iio/devices/triggerX/sampling_frequency_available
+ KernelVersion:	2.6.35
+@@ -503,6 +506,8 @@ What:		/sys/bus/iio/devices/iio:deviceX/in_accel_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_accel_peak_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_anglvel_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_energy_scale
++What:		/sys/bus/iio/devices/iio:deviceX/in_energyY_scale
++What:		/sys/bus/iio/devices/iio:deviceX/in_powerY_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_distance_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_magn_scale
+ What:		/sys/bus/iio/devices/iio:deviceX/in_magn_x_scale
+@@ -1525,6 +1530,9 @@ What:		/sys/.../iio:deviceX/bufferY/in_pressureY_en
+ What:		/sys/.../iio:deviceX/bufferY/in_pressure_en
+ What:		/sys/.../iio:deviceX/bufferY/in_rot_quaternion_en
+ What:		/sys/.../iio:deviceX/bufferY/in_proximity_en
++What:		/sys/.../iio:deviceX/bufferY/in_currentY_en
++What:		/sys/.../iio:deviceX/bufferY/in_powerY_en
++What:		/sys/.../iio:deviceX/bufferY/in_energyY_en
+ KernelVersion:	5.11
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+@@ -1544,6 +1552,9 @@ What:		/sys/.../iio:deviceX/bufferY/in_pressureY_type
+ What:		/sys/.../iio:deviceX/bufferY/in_pressure_type
+ What:		/sys/.../iio:deviceX/bufferY/in_rot_quaternion_type
+ What:		/sys/.../iio:deviceX/bufferY/in_proximity_type
++What:		/sys/.../iio:deviceX/bufferY/in_currentY_type
++What:		/sys/.../iio:deviceX/bufferY/in_powerY_type
++What:		/sys/.../iio:deviceX/bufferY/in_energyY_type
+ KernelVersion:	5.11
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+@@ -1605,6 +1616,9 @@ What:		/sys/.../iio:deviceX/bufferY/in_pressureY_index
+ What:		/sys/.../iio:deviceX/bufferY/in_pressure_index
+ What:		/sys/.../iio:deviceX/bufferY/in_rot_quaternion_index
+ What:		/sys/.../iio:deviceX/bufferY/in_proximity_index
++What:		/sys/.../iio:deviceX/bufferY/in_currentY_index
++What:		/sys/.../iio:deviceX/bufferY/in_powerY_index
++What:		/sys/.../iio:deviceX/bufferY/in_energyY_index
+ KernelVersion:	5.11
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+@@ -2190,6 +2204,9 @@ Description:
+ 		Raw counter device counters direction for channel Y.
  
- static const struct mfd_cell s2mpg11_devs[] = {
--	MFD_CELL_NAME("s2mpg11-meter"),
-+	MFD_CELL_OF("s2mpg11-meter", NULL, NULL, 0, 0, "samsung,s2mpg11-meter"),
- 	MFD_CELL_NAME("s2mpg11-regulator"),
- 	MFD_CELL_OF("s2mpg11-gpio", NULL, NULL, 0, 0, "samsung,s2mpg11-gpio"),
- };
+ What:		/sys/bus/iio/devices/iio:deviceX/in_altcurrentY_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_currentY_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_energyY_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_powerY_label
+ What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY_label
+ What:		/sys/bus/iio/devices/iio:deviceX/out_altcurrentY_label
+ What:		/sys/bus/iio/devices/iio:deviceX/out_voltageY_label
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
