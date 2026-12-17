@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514364;
-	b=Bq8yqjLQe9LtRqdssYpj9JCyUyp6hpBzsWScl++SRdrJXrVpoSCaSDq7tvt1Nx1/9Z2U
-	 Xz8/lXjs9Fr9Xil8I/OCVqrKndKeOrHUYsZldNS/efZonnkAKameus9y2wZX5W47+0zFI
-	 6l/qnYdfMrs10OogXJoBzb2GeRii9TCe5zcbuPZR0QrHs4Okl3HhKq8OK2E7uMaFoYSZw
-	 L3Rgn8VvCXwxfuUTzEYHIX/bst3lEknzGwdia9e5aRT3Oy4efdLzZB2LBJTnoe+R+6FNY
-	 HFezaxikQU7D7Z7uTyw5efzcdUAMS0hxY06d9XEl/SZHh2j9K0VXI+xepBSUm49/Zgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514364;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eZ6wr9iB27L6D2nj9e2YhhQbSjSeJpJDgKzKw8xCUN8=;
-	b=zIRgF+a9qWGKTiu6jF5ohu7DHju3z1V1IwSFxW+oYEdT2g/BznUwA+r1wr6+tkVG2fnk
-	 wtWt4Sgzrqu2eiJT6GXWLmSUOCCaxc1D/l8y1kRvA2QUmV5Htr1LNnHguDkPHmE0dEFfA
-	 BFfOg5GG8irETgDQ9U/teCAc257AZMr2fO6zLErd5Xc8Tw6Oy1gcjdRjio37gHeqiFU29
-	 Of5PKG3gOox3P9MNlQN9MjWRcNOmhcHuA3PTQ90ApyUN/LzamzLfCclkWNal7UAuAC3HE
-	 dsbpWFlgbXvJ+I5qP0u7pgAaZKEMvez1dcdObV2Yo8ftgh1ypxYOzUgeiOUTUyrYtQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhAa6M0c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992F2606A331;
-	Thu, 17 Dec 2026 13:32:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhAa6M0c
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514364;
-	b=LFB+y88FDR/asBteS2DXaDKmwvdh805xgjCpssMX9WO5NDrhDGTcXhaqM7y0er70rrJf
-	 CIIEYPZjX8jc6h8YBIUTcEbI7wa1+Px8QD9Oetz2mrtIbZQmCO6AJGJlq7N1D5m65XUOe
-	 j9yOtW/Dt8U0OXzWkfNnSzExWcUVztKehOEwQoQxhDlrFONvdJYsLp6TBXn176l7Kse74
-	 zJCdpG1KuJZp/Zxyn/jIVXJbfY1lg7Z/7YDDEWrsGC0MUciy29T+H0Nmm/948eYO5dK1/
-	 u6ybxvxRXsyGhAd8woKQ4ik4EMQphzjy0mAII78/MjTTxFtW6KTKRIMpnZ8JYve744A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514364;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eZ6wr9iB27L6D2nj9e2YhhQbSjSeJpJDgKzKw8xCUN8=;
-	b=DM9n5gp18ytoby/zgRrPBhejSt4m6xgpcK5WTIAfCD+Ikgg7MnuqJxPf2JsSC4k+k0aY
-	 ngK53KksOZmqPJDiNZykjxLowBrn84DsjURfdgkxjAhiFhw3C8al4VBdp43wrtNh0wqCG
-	 FMrYtvUa4/RDLcx9Vp5I31Zyg1gB5NyVou2LfJIwAAnN9GJGZhQJBaqTb1ImfqHuf93KR
-	 vTXsp26OEB/82Fehv2wy0iL9nSbvQRw5/DTwmltSGpox5eBkQSl3xyUlcaCtVvSdzZKkk
-	 lb2Ok/tkgeGNkMUIdFKJlsn0U4RwtVdX8EwISEJOcrGPbCsUTSDORWnWvErZgK/PYDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797515034;
+	b=fVD2xqN/8FikHFv/Urie9j0b3rEDuEpZWyW52Ws9RHwwmA4lvPo77VtsEw5L5E66ATCi
+	 wSnMgL/WAR/EKIBSfieAYpN/kX4FK2Q/lMoeo/RPzAcfZ3duyNv6ba50Z6xmPOatSekxP
+	 gwzCPtumZNarMRhEHpYAYbuoOCVljb+GPeR+iEHUOOKn8Y9PsAPEi9txoBxNT0leIM+Sk
+	 XTCig4dH7glURMTc7BJCo9T8CpaS9c88FoKxhhGhQbHNjxBoAFyLIKl5u6y+9Vz671033
+	 Tb4HEvmvuyAJOXFMyNFLgxYVDFdtGIWZbYHXEoBdxy7hwtMwRxiD1ZFfYoCSeZ6ecng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515034;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ikyzJL4g0Y9m3K4tzBnwYkS6J8g7r5Vi9eh8/3ShkDg=;
+	b=TBzFcK/Su2prQPUFZ1JqaZrh4W+fF27mhG5+LGAmn86O0puSXdSBJcrNieooud8rxTHf
+	 Jywx/C1gJS/qY3CNpUJaUuP/rw44lFldcjxAx80L7SgBiT2R8J6sdrWUYpLbtCPscLcet
+	 LgaU7UoKgOTITVLsgu767axJiAzay5jxZrMM9AbctnE64aJNBM/ZTu30XyOR08LOEPrXt
+	 0Vmd+Y6NJ/Ec8k3JuoUjf9jlv1xla0rZw8bArkjXJKiORqEYluizP7wvrGNlRpV1y5OkH
+	 3EQHUrG5JQKXJGah136sySzj832lFuwbclJre1vpnt/qJD15045EHDkmmlER31zox4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDzdx0xI;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B93221F01565;
-	Thu, 17 Dec 2026 13:32:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514364;
-	bh=eZ6wr9iB27L6D2nj9e2YhhQbSjSeJpJDgKzKw8xCUN8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fhAa6M0cxfPkaNIDybByhcB52M2t54Zan0gyWdbO9ftDCeFX3JVu3+YM2e7m/PjNK
-	 KlYyORHx1Px6d+iK4QiCI+hQyqLdlCVoGbaegMMCVqRufeB+qG+FkZrdHftdJts/6R
-	 mqMmm5Qh/9jN53wrDU0oxrEHRqoY3+4oe9qXVIQYjelcHIwtq/oA4PSNe4vlb3Pjgh
-	 mHMM3n0OIIm6dI2QK7iHzqyMTGJx8Sm2J22BRN4yb2UahXb0bvJ3vH6RFr9chM10pN
-	 EaoTpYjb/mH2Ubpq7Yilgs8gPTjMKWgKmX3pmIZKmxztmPlCBE/MhButpVpzvlHR2M
-	 29T3oj1OTuTXQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B33954CBE;
-	Thu, 17 Dec 2026 13:32:43 +0000 (UTC)
-From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 15:30:59 +0200
-Subject: [PATCH 2/4] dt-bindings: iio: accel: kionix,kx022a: add KX120-1089
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3FB606A32F
+	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 13:43:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C3FB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDzdx0xI
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so393390a91.2
+        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 05:43:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797515033; x=1798119833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ikyzJL4g0Y9m3K4tzBnwYkS6J8g7r5Vi9eh8/3ShkDg=;
+        b=xDzdx0xICeeVqlb7DkMr2qa9CVZsfD2jA8cia9v74B68wyMHPjWM1f1UFDseYns+u9
+         8xeejoZS2qa5CErAtWcwPOAynOrQYpMhJmnWMkeM06QuAD4EeTHXpQzzRwc8xxooxzT/
+         nq9A8TEzvaC8sive+XE3IEEbwVoeiZoMflOdP6T7Q9mNFPLiR3e5JBBpluJznlR5sUgc
+         035LXIyk1MJWfDDIOkPlHOhCu47wB+vbhwk36HhbCt/z84SrRN/s4sXL9Kt2xkJJUf62
+         FdovgPDIfWAF2RqEFgxPEFUvOR1McTBlammw9Xi2pQHcn5e8rKFa0W4YWV8L6jN8KAi2
+         sIAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797515033; x=1798119833;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ikyzJL4g0Y9m3K4tzBnwYkS6J8g7r5Vi9eh8/3ShkDg=;
+        b=Yf8k5l5jn1EWdGHlY+/mkWR0cZxpcj08kmTTEI6SvNQkJLiIxsN3SlWW4m1Hnc2etg
+         YcA0shUpF6hgOVf3lo38U2mchDT1IZu6jTIqGukB7fEoZlbN2FzeMbyH3vW6t+v1QeOG
+         zEB/SkM7N8dTao4Rwzm0lHkUf0H4b5eKVpQSAIqmabPbZJpJqxv6yOSCdUbweRoLbgzz
+         LKDk6HXMxtjoyHi+HGIvDWPKxdrZ3aD1EptXuaab5gL95II4UfjS+d7t6luq+OARy+3i
+         EpKCoqUjT+0P67ghrxKpKoovqGjXD+M+LDrcpRmmiq2qLHRwVwWMEJMuYqW5eUwjcTmD
+         6S8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGywNyrLuRVLQUcohu8iAZGZrevVswu1UU8mwEulsVCK9W4O8XVd47iJVixsdg28mFe3fFW15Jal7w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbtmMKUzAJm/Bw2yV5kGlwR7MuKdnmC/emaxQ3wwR7lvsu8Akc
+	pJ5dMLmvLLiAu9HmvWYOpfSbx4Y+CBLepzVkMjzaFQRg7h0jtrKT6rc7
+X-Gm-Gg: AZFdTZdUQlb2IDXo0r1jRqzOf7QehPWAUsnnisXbCIIjdl96nduuAudr9AyrJiKyi2j
+	PRkGKW6W7d1+qaQcqmH58k5sMHmUPrihJe5nVu3y+7GhEsTISmKxqhdSO4W5HPJpOSRZ1JCfoyy
+	YGa5PzAa9E0kpi1yg/SVCMWUHPmUmjTu+WrZ0W0BGJPrF/bC731Q/KeFM945+VTK8JGDYgSEroX
+	8RrYFVmU1ZzNyEQbe9hCjGh1GY1OLDyy35xHQ+QXZEgxil5APDPhWIK5rAkEMfCuDJWQ1QlXzj+
+	rwGeliii4cnj8m2dqPTzI8u3FOpVwn/UaLGumGnERv+R/Q1mT07Ngonn2LvUjUzTb2ATP8CagcT
+	64lNr2TCklrWsBF8J/P+kMZZUv7Zj5OOJ+T6l6kStiaBHlKMP5R68ZuOsmSbwYKH+ob1xNsgSl7
+	rclFf70spwxct9Agd+UWCnfxfKikQCociJLAUrFCbAaseOJ01hoNokZOd5bjfzz9L9FV86OINiX
+	dLc1uHqpWhuerq3PtL5X2s3matiiu9K3ywal7JjHjNGgSgFzP/q6g3raYeImvGj2aRGDAl26WT+
+	agnhPvJ7ihyJSKdi2rJWDRM+KCYJlJEuj6qEKOQkPWrR+TsGbYIwZZal7dYvfCc=
+X-Received: by 2002:a17:90b:4b0b:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b96fe34cb4mr1474610a91.12.1797515032870;
+        Thu, 17 Dec 2026 05:43:52 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8337sm8659254b3a.21.2026.12.17.05.43.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:43:52 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Petre Rodan <petre.rodan@subdimension.ro>,
+	linux-iio@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data fails
+Date: Thu, 17 Dec 2026 13:43:28 +0000
+Message-ID: <20261217134328.119839-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214015234.31a429e0@jic23-hlaptop>
+References: <20261213104937.232440-1-vineet789thakran@gmail.com> <20261214015234.31a429e0@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,79 +103,33 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-6768-kx022-v1-2-490d0ccd4c57@protonmail.com>
-References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com>
-In-Reply-To: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- Roman Vivchar <rva333@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514361; l=1915;
- i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=NDyzDRpYMNCrX82eK+uRLuC++wR2lwuNuSvGtfyIVsk=;
- b=ipBSTQJkbYMfkW9nsapKZWeeyKgRVNWoYtzafrZXpkkl4HOV9Fkvzqoc7QS0KWkD5nm2aA6dO
- K2E0efarro4DKwZINZbDbL0u1Vbg1I+h5p5HBAtmGoIXTVdp0+O901O
-X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
- pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
-X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
- auth_id=777
-X-Original-From: Roman Vivchar <rva333@protonmail.com>
-Reply-To: rva333@protonmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Roman Vivchar <rva333@protonmail.com>
+On Mon, Dec 14, 2026 at 01:52:34AM +0000, Jonathan Cameron wrote:
+> Some recent discussion (look for a thread with Matti and I)
+> There are advantages to returning IRQ_NONE.
+> We were also discussing more about when iio_trigger_notify_done
+> should be called (the case here falls into that discussion).
+>
+> So I 'almost' agree with your fix, but not completely.
 
-KX120-1089 is an accelerometer supporting +/- 2G, 4G and 8G ranges with
-2048-byte FIFO, found in smartphones such as Realme C3. Add compatible
-string for it.
+Thanks, I have read the bm1390 thread.
 
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
----
- .../devicetree/bindings/iio/accel/kionix,kx022a.yaml          | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Would it work for you if v2 keeps IRQ_NONE for a failed read and only
+adds the missing notify?
 
-diff --git a/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml b/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml
-index 2e2b516c9e5f..76c191cda2d8 100644
---- a/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml
-+++ b/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml
-@@ -4,22 +4,23 @@
- $id: http://devicetree.org/schemas/iio/accel/kionix,kx022a.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: ROHM/Kionix KX022A, KX132/134-1211 and KX132/134ACR-LBZ Accelerometers
-+title: ROHM/Kionix KX022A, KX120-1089, KX132/134-1211 and KX132/134ACR-LBZ Accelerometers
- 
- maintainers:
-   - Matti Vaittinen <mazziesaccount@gmail.com>
- 
- description: |
-   KX022A, KX132ACR-LBZ and KX132-1211 are 3-axis accelerometers supporting
--  +/- 2G, 4G, 8G and 16G ranges. The KX134ACR-LBZ and KX134-1211 support
--  +/- 8G, 16G, 32G and 64G. All the sensors also have variable output
--  data-rates and a hardware-fifo buffering. These accelerometers can be
--  accessed either via I2C or SPI.
-+  +/- 2G, 4G, 8G and 16G ranges. The KX120-1089 supports +/- 2G, 4G and 8G,
-+  while KX134ACR-LBZ and KX134-1211 support +/- 8G, 16G, 32G and 64G. All the
-+  sensors also have variable output data-rates and a hardware-fifo buffering.
-+  These accelerometers can be accessed either via I2C or SPI.
- 
- properties:
-   compatible:
-     enum:
-       - kionix,kx022a
-+      - kionix,kx120-1089
-       - kionix,kx132-1211
-       - kionix,kx134-1211
-       - rohm,kx132acr-lbz
+	if (ret < 0) {
+		iio_trigger_notify_done(indio_dev->trig);
+		return IRQ_NONE;
+	}
 
--- 
-2.56.1
+The handler would then run again on the next trigger, so a single bus
+error no longer stops the capture. If the reads keep failing, the
+spurious interrupt detection gets to see every IRQ_NONE. Today it sees
+only the first one, because the handler is not called again after that.
 
+Or would you prefer to leave this driver alone until your rework moves
+iio_trigger_notify_done() into the core?
 
+Thanks,
+Vineet
