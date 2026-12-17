@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797546860;
-	b=Sro/oXNR4mX8gIuvyDxHom6drK0To43O5+l9wtgSz9rsNXsQ5EmuUPTsaE+voieBVs15
-	 EcZQynoVwMKMiTQcFRm/nkdMrV744JYKLBRvI4CAhz2kT6Dt4PnRc+95F2iVMSMkLliFP
-	 ALFbhdH1uD2VaMIQRSW3wD7kwbN0kFTlUvoQWCVWt1D68KvomHrYu5UqPK1w/zR3q5qa9
-	 2Tz3m5FpCEsWTOMQqftoNSyKuxZQLYDjon6QZKUzCnD3qkpxz/MViNDhMgbwM3rwJvP5d
-	 CnsJbi0ZIkWzlmgPwX4ZFCDW8yF1+9fbTDmqoZPvq6zyzD/UYh3ZVh0NkKcLygS9Lmg==
+	b=EH/mGVXmsRCaOToskHiNia/G7G7CprbzENuWQMEROPs5VPZUVdQBtMGVIHyfU1whhbNI
+	 WSIbaGZF+6Ssy+dc4ovY/RexdGoytmkR1XitU7bfUGy9uhlv7CKRieAP2etlNQCuC6Cbb
+	 TOigA8yqhoF7Uoy/xNKKU8gM7kZ7ZvSn8v8ZAYOgrL3fMZVj7smouLclNV1oMu9zEa2lT
+	 +dMFABkpVaz0kbA8pCdryxiqq/ukngO0hZRblMlNaa4brhd2/nbc3GJPN9Mr3RaBkq03m
+	 LrVVDjOoxca8YfBGfxGLvqwq7cPg9/i7Www5tORdGdPHodJ/Aae8YdTg2SIG8F6yeFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797546860;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=dv/TP/a/ZJIcEw6V+qLXvtsEAxobntDhRSYt4OnG5kU=;
-	b=3EZAOsQV32en5DkJ3ugYmZahdZYO39RV88w1MPRyjaDWzBSq82URRnJaE0GmdjOPQVxo
-	 tDdcDhiyRiKJeUsTAXha2Om1flEWWeplB9X79sVKc2l6ahkyK1gIlGn2vWqEBGxQURUnI
-	 eRP7qawJ1bwu6lDhZKdKlb9U0E+k+r0hDSLrk3Zqw1b4GB84Tbwh6PZ/heJF7YrOj2lRP
-	 TsXe3Vh8GnGneBQ1hPT2MOyPSWmt3ULkGr3r9HcQUDKJGXiRqurproE8DV+jjXbe8l7hh
-	 mVtSowc/6zJyRiN0aI6cMI/fmOle3jFyEW9vXNQwK7+0OGA9vYDROsDu56bbCVyJU0Q==
+	bh=W7dEu2ER4VOzIoDSl45ONsiqZcfAsOsPAuDj0AFdee4=;
+	b=cx90L9E4Cp3i17g9lI5GLJDJF9o9NFk4FoXagb3c4YR/FqnJsXpvTJVqRTqeqajIs6+5
+	 b0uuP1YTDVvIt2pCfhSOsZkye2RkAmYdcl8f/9iZDSmlNfkZZKgUKkkjiguld4OJRvD65
+	 O3LEvUkbiGm0i0onC0bXuuyct9MWGB+0UWrkr8E9DhV+dvZOAgkDUrL+Y0rLSkBGn1Blj
+	 70zD6K/wkUDDFpI1sDMsqDWLnf15thuayK34GPHU1Jn9kYkYoi/HM1rES3ATBzGaAkJR3
+	 rO5RbNT3qCvDqLGbghNGNbXL7uK40Z6+LKJhgBU5CeQetN6LKl8yIbwWrz2n/TkfcUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yDON9+sG;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UkPfmwn5;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79A1606A6AF
-	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 22:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79A1606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F01606A693
+	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 22:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F01606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yDON9+sG
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5198302d38so222961466b.0
-        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 14:34:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UkPfmwn5
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ee895fc8so191436366b.0
+        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 14:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797546857; x=1798151657; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797546859; x=1798151659; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dv/TP/a/ZJIcEw6V+qLXvtsEAxobntDhRSYt4OnG5kU=;
-        b=yDON9+sG+PT6DQXBQCPrhoHQ/OCJ2UMMTJ84bD++PWq198m+S7wx2V4YChajJCrm//
-         E9RPSOLgN0RB89JdMGKeDv84fCFe067vZHJljtjfIvgCUvo6J3/gKO2US0uEoJdm5LKo
-         xMxTSrSX+mI09P01rLuK9W65iP2GiO3edBagaNRGYUExQm5aimKW2elN+upG4Fzi9F8C
-         zIKtEFPjTt31idc4wArn8JIhhadp2mXca8hjk+5j7zdeM+h4FwQmCNHqqUkszfqGZQN8
-         OukYFzzFflEu2CDJI65w1k7gx7D283nWSApLvUQs1FbOHo8oUldj31lIy30z69gKSrvk
-         T5Xw==
+        bh=W7dEu2ER4VOzIoDSl45ONsiqZcfAsOsPAuDj0AFdee4=;
+        b=UkPfmwn5IQl59idhiQbUy1vRan0dUKRegCKcqO7KXrrSfWycqdcyanU64dHSV4otef
+         SLkGdMedUkaQWqF1T4kXVMxozrEADM286XDAS0zgcEp/7V8rBUW3S1Syh//GNOXk9/uU
+         +bzQcGu3tBgVJ2JH96NTLxAjO7D1awIvRg+kym4SD7KfoppVRXgnex1SyXhcnIMXunBe
+         UJghJ6Y3x/St0o1tOxbWHGHlRGhhqPOPztSA2l/8jdy70Qsy+W/wj7ZPILISgjvSdOan
+         yF1q9hxQGEyWRF66dQbBInvPyFLHHng37XisuMA6HJ7m8ng7srSWjcp0pP9n8EM5zg/i
+         aUnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546857; x=1798151657;
+        d=1e100.net; s=20260707; t=1797546859; x=1798151659;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dv/TP/a/ZJIcEw6V+qLXvtsEAxobntDhRSYt4OnG5kU=;
-        b=A/kUtO1WlnaN+nD8ic1lGbgWdBXG6Tj9Hs6jBEgEbxuQhNo2wsLn3T6aS23ZbqvNCg
-         2UKPocaGTYi9FRiAVvFTtEIAHtobWjSqF+ySv+bzlC3h1ecJh0vq/GWD4/N84HlTNPAe
-         EV9dWwAHttF7bBPQCNesFd5A6haAO8sXkEkboUQIOS0oIby1nwt4Hf31dxDxL7H7ddVU
-         RSqlk9X4YBXD5+J+OL9b/8xf6jsg1pq/uC44Jasqg42rh7GCw6MP84rIH9yxt0kqj//Z
-         6bTWVkHx2+15VW/kxYeaNvAr0pYZUzATINK0Sof07vnqPmDB1cLpLfbHU3hiRIej8UC6
-         Eadg==
-X-Forwarded-Encrypted: i=1; AL+hErEm0TpE4atIPEZvyXEyj1mqZ3cpYbUG8G7rKu3SoZP2FxgD9GdEsx/o25DvJF14WFODmVOIJ0zRyTs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvOSwHDQOIrpplCSGhLbV8f4cCeKLUknaILxfC2p5uB+MVkW3L
-	4etWU9U6VaeuW8bxwWVnxyUU/Q41dq8f9VZEyaip/kNdmWsMt/BhzZgR2nNglUd0Zmw=
-X-Gm-Gg: AZFdTZefq5cpn0Pb4KCeJAxaqjVE4zrX8sVdKcGnNlxyuCw+wZvkZ9yUelFKIxeR/z3
-	2D3KdhjH2VUpcWTq9+vivKq0Sadt9bqBvuc4SdVbVMNBQ8l0nqFtClx0UC4c36WgL7kFHr5dRFz
-	s9oqiZHpJzRbQH/dDxE3lKj2L7auWLqQB8fsV3mjS5qyPz4SHMNM3TnuzuSKpnvl+vKyXMPvLjz
-	LgfQVMv3oYO2LKqVcGUJ/eY3N6FQPUdNkk1cLsirPivV2Hr5jZMKmMWiA5drWRhtyUzMFPjgRem
-	620jmS0aXI6IKLfafx+SKM9Curjh777KS8S4ZS0sEreirKzTFVrArsYgLEPzlVZC8Xd/HapQc45
-	XnAH9Vt5J0OkYniAjUbzKPm9mrrTfpoRuGnMmXGnoIe01I4YdmN5pqNyxCbBcgMp9nluoMgKxG5
-	gDO39JTXYq99V+UKIi1TRYJAtQue3i1CnG7sVB7TPMhAs4aZygIL2RlKPeXVNHGXPECFlGSSrSV
-	Vow6UqIotFHXOWk0s0kFjxSNbiEkskYOSMTchBHznCCG9VKBjqyuJGpeDun3jKStbqe/dBXAHms
-	C6j8f9Eq9CHiqU8zinpnb8h5JUbNrW1gaaPU2uVKfceA6ZriQadPBjXV4qbqWvjKDq6GZSFUcVK
-	4sCk04LKMRMG2O7b+fa1muMTEKz0695HC5G8v5zs=
-X-Received: by 2002:a17:907:7906:b0:c55:a19e:e2b8 with SMTP id a640c23a62f3a-c56a3762689mr232303166b.40.1797546857438;
-        Thu, 17 Dec 2026 14:34:17 -0800 (PST)
+        bh=W7dEu2ER4VOzIoDSl45ONsiqZcfAsOsPAuDj0AFdee4=;
+        b=1aPZgv7SwoxYqhUA8J4ka8O4Hh9m2xMAQkd+sfvR8N3bqsFm58ufd9+0a0Hi8TcKWo
+         Y993xPGSWKVdfy8Y9fRBMaZ78/QvxZQ0APs/YIevQgnVfHUmMIvudvhx1wVRBrjnsI8x
+         YqnygM4/n1UgKu7DdVcUBdNSRfFcxOOMyR1uRQJfRu/dLAX1G6YKcDP8/RGI48ecWcZm
+         z4m91UhPY1zjFj7tHtV4d2a3L0RWr6NFXrj2QHsEJDlUqTYsRqX225nYU17oKWP8i5m6
+         soa9Q7981wm7bCMnUF1ZHFmScLZ3FJJq0XQ594M4PsUy+xcLY4An66dMVpgbFnQqUc3V
+         MuSA==
+X-Forwarded-Encrypted: i=1; AL+hErFrNb6fyHyiVbcKsWcgzahyD51QrkqvopByHSwFC6mqP7M+ly+vAss4RsnvDnNVLs/FBjqfhRuPj70=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4n1amc624NtF9WAP6gwffXc25QVzGW9zEtaw127dUO8yMBs4k
+	d7Ng4OaNQR4Tnuf6lCJS8Ld5+Ro+Nn2Mw9RTdFzvkNrdch2ltCRtLPB1Cs+A0iGkYH8=
+X-Gm-Gg: AZFdTZfA/nSOxE189hsFXSyViCk2FxFaB0m55F5h8GyufQSej9cOUFbhvOXwjiSrMfZ
+	lYkkZekEq193CFRaC6dAfW6eHwadRm2JHCdZE7FeV9GfckUSQs3d5wL+8yxkVxqsNS60Yqxn+Py
+	WvKWUf+04UmBNL5TUKYLItGnckshEA41nyRIc5KmdixNH1c+CoPNDJ5HgJbBDv7LDkKRur0hOJ2
+	oeLdJqChmtS5s65o8vEcmSI46UWKo3RmP6zCaj+frM5SUKmlFJKye57KJKl0GF+D/oTJlBmEdla
+	eLojE0OaQQWLpWwxwEY5b9HPAc8sD212DBZENgx3qznV/UkeH/YJJUboqRtyo8Ee43I14co5jRq
+	ih9aDeS6vOY7GNdHUbzP8jlLiMw65aRtWcnbVYOsQrU7mZwCXj2ZJAFAOLkHbw3p2JH4Y1tXBpk
+	b7Pzsmd5tpSZ0uFz1wXC9+eyW/Oz7esvGGUj65oGWc7AnP7VFtJP/2yEkwRRJ6IEkmFGzh8emoc
+	z9paCAwdee6na191GxOImsHfq2pmf7ydRESWUTup5C3dWzzpG25VQTJrqIyUAhzk2FHrIpjshoW
+	JAQWQyuEM8d3EIEL8O2EEm2jB4q9IDIncD/5wXJ1w3F8jlkHgA0iOeFZM+HJibFty355yo4wfcJ
+	nEFko/zxSR2F//pjUsyiXyxd8qRA1Tdsnd6o5aIs=
+X-Received: by 2002:a17:907:3f98:b0:c55:854c:3735 with SMTP id a640c23a62f3a-c56a3583a3bmr230775766b.9.1797546858635;
+        Thu, 17 Dec 2026 14:34:18 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.16
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:34:16 -0800 (PST)
+        Thu, 17 Dec 2026 14:34:17 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Thu, 17 Dec 2026 22:34:13 +0000
-Subject: [PATCH v2 12/18] iio: adc: s2mpg10-meter: add suspend and resume
- support
+Date: Thu, 17 Dec 2026 22:34:14 +0000
+Subject: [PATCH v2 13/18] iio: adc: s2mpg10-meter: add chip info structure
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+Message-Id: <20261217-s2mpg1x-odpm-v2-13-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -115,547 +114,253 @@ Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-Stop the power meter during system suspend if a buffer is active,
-latching the hardware accumulators first since they cannot be read
-while suspended. Energy consumed during suspend is not counted.
-
-On resume, re-enable the meter and wait for settling asynchronously via
-a delayed work so system resume is not stalled. Triggers arriving while
-settling is in progress are skipped via st->running so shared triggers
-and task freezing are not stalled, and the delayed work reschedules
-itself on transient initialization, bus, or latch errors so an active
-buffer does not stall.
-
-For hibernation, restore the DSM trim offset on freeze and poweroff
-(propagating errors) and invalidate the regmap cache before re-running
-hardware initialization on thaw and restore so the offset is not applied
-twice or lost across power loss.
+Move S2MPG10-specific regulator inputs, external rail names, register
+addresses and DSM trim offset into a chip info structure matched via OF
+or platform device ID data, preparing the driver for additional S2MPG
+variants.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/iio/adc/s2mpg10-meter.c | 353 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 324 insertions(+), 29 deletions(-)
+ drivers/iio/adc/s2mpg10-meter.c | 89 +++++++++++++++++++++++++++++------------
+ 1 file changed, 64 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-meter.c
-index 0c4624e4f1cc..0a3fc465315f 100644
+index 0a3fc465315f..b92e9c3ac076 100644
 --- a/drivers/iio/adc/s2mpg10-meter.c
 +++ b/drivers/iio/adc/s2mpg10-meter.c
-@@ -32,6 +32,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/platform_device.h>
-+#include <linux/pm.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
- #include <linux/string.h>
-@@ -177,6 +178,7 @@ struct s2mpg10_meter {
- 	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
- 	unsigned int num_volts;
- 	struct delayed_work refresh_work;
-+	struct delayed_work resume_work;
- 	/*
- 	 * Protects the hardware sequences and all members below.
- 	 * Lock order vs IIO core: info_exist_lock -> mlock -> st->lock.
-@@ -195,9 +197,12 @@ struct s2mpg10_meter {
- 	u64 latch_ns;
- 	bool buffered;
- 	bool running;	/* Written under @lock; read via READ_ONCE() */
-+	bool hw_enabled;
-+	bool needs_hw_init;
- 	bool shutdown;
- 	bool dsm_trim_applied;
- 	u8 dsm_trim_orig;
-+	u8 dsm_trim_adjusted;
- 	u8 int_rate;	/* Written under @lock; read via READ_ONCE() */
- 	u8 ext_rate;	/* Written under @lock; read via READ_ONCE() */
- 	u8 hw_int_rate;
-@@ -400,6 +405,8 @@ static int s2mpg10_meter_stop(struct s2mpg10_meter *st)
+@@ -146,6 +146,19 @@ struct s2mpg10_meter_input {
+ 	u32 power_lsb_pw;
+ };
  
- 	lockdep_assert_held(&st->lock);
- 
-+	st->hw_enabled = false;
-+
- 	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
- 				S2MPG10_METER_CTRL1_METER_EN |
- 				S2MPG10_METER_CTRL1_EXT_METER_EN);
-@@ -418,14 +425,14 @@ static int s2mpg10_meter_stop(struct s2mpg10_meter *st)
- 	return ret;
- }
- 
--static int s2mpg10_meter_start(struct s2mpg10_meter *st,
--			       const struct s2mpg10_meter_slot *slots,
--			       unsigned int num_slots)
-+static int s2mpg10_meter_enable_hw(struct s2mpg10_meter *st,
-+				   const struct s2mpg10_meter_slot *slots,
-+				   unsigned int num_slots,
-+				   unsigned long *settle_us)
- {
- 	const int *int_freq = s2mpg10_meter_int_freqs[st->int_rate];
- 	u8 mux[S2MPG10_METER_NUM_SLOTS] = { };
- 	u8 lpf_mode = 0, ext_en = 0;
--	unsigned long settle_us;
- 	unsigned int ctrl1;
- 	__le16 bucken_le;
- 	u16 bucken = 0;
-@@ -500,21 +507,22 @@ static int s2mpg10_meter_start(struct s2mpg10_meter *st,
- 	 * periods, plus 140 ms after a rate increase. For the external rails,
- 	 * 150 ms + 6 periods cover startup and rate increases.
- 	 */
--	settle_us = S2MPG10_METER_INT_SETTLE_PERIODS *
--		    s2mpg10_meter_period_us(int_freq);
-+	*settle_us = S2MPG10_METER_INT_SETTLE_PERIODS *
-+		     s2mpg10_meter_period_us(int_freq);
- 	if (st->int_rate > st->hw_int_rate)
--		settle_us += S2MPG10_METER_INT_RATE_INC_SETTLE_US;
-+		*settle_us += S2MPG10_METER_INT_RATE_INC_SETTLE_US;
- 	if (ext_en) {
- 		const int *ext_freq = s2mpg10_meter_ext_freqs[st->ext_rate];
- 
--		settle_us = max(settle_us,
--				S2MPG10_METER_EXT_SETTLE_BASE_US +
--				S2MPG10_METER_EXT_SETTLE_PERIODS *
--				s2mpg10_meter_period_us(ext_freq));
-+		*settle_us = max(*settle_us,
-+				 S2MPG10_METER_EXT_SETTLE_BASE_US +
-+				 S2MPG10_METER_EXT_SETTLE_PERIODS *
-+				 s2mpg10_meter_period_us(ext_freq));
- 	}
-+	if (st->int_rate < st->hw_int_rate)
-+		st->hw_int_rate = st->int_rate;
- 
--	fsleep(settle_us);
--	st->hw_int_rate = st->int_rate;
-+	st->hw_enabled = true;
- 	return 0;
- 
- err_stop:
-@@ -522,6 +530,45 @@ static int s2mpg10_meter_start(struct s2mpg10_meter *st,
- 	return ret;
- }
- 
-+static int s2mpg10_meter_start(struct s2mpg10_meter *st,
-+			       const struct s2mpg10_meter_slot *slots,
-+			       unsigned int num_slots)
-+{
-+	unsigned long settle_us;
-+	int ret;
-+
-+	ret = s2mpg10_meter_enable_hw(st, slots, num_slots, &settle_us);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(settle_us);
-+	st->hw_int_rate = st->int_rate;
-+	return 0;
-+}
-+
-+static int s2mpg10_meter_dsm_trim_write(struct s2mpg10_meter *st, u8 val,
-+					u8 rollback)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	ret = regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
-+				 S2MPG10_METER_DSM_TRIM_LOW, val);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
-+				 S2MPG10_METER_DSM_TRIM_HIGH, val);
-+	if (ret) {
-+		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
-+				   S2MPG10_METER_DSM_TRIM_LOW, rollback);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
- {
- 	unsigned int lo, hi;
-@@ -531,6 +578,9 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
- 
- 	lockdep_assert_held(&st->lock);
- 
-+	if (st->dsm_trim_applied)
-+		return 0;
-+
- 	ret = regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
- 	if (ret)
- 		return ret;
-@@ -544,36 +594,32 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
- 	trim = orig;
- 	adjusted = min(trim + S2MPG10_METER_DSM_TRIM_OFFSET_WA, S8_MAX);
- 
--	ret = regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
--				 S2MPG10_METER_DSM_TRIM_LOW, adjusted);
-+	ret = s2mpg10_meter_dsm_trim_write(st, adjusted, orig);
- 	if (ret)
- 		return ret;
- 
--	ret = regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
--				 S2MPG10_METER_DSM_TRIM_HIGH, adjusted);
--	if (ret) {
--		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
--				   S2MPG10_METER_DSM_TRIM_LOW, orig);
--		return ret;
--	}
--
- 	st->dsm_trim_orig = orig;
-+	st->dsm_trim_adjusted = adjusted;
- 	st->dsm_trim_applied = true;
- 	return 0;
- }
- 
--static void s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
-+static int s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
- {
-+	int ret;
-+
- 	lockdep_assert_held(&st->lock);
- 
- 	if (!st->dsm_trim_applied)
--		return;
-+		return 0;
-+
-+	ret = s2mpg10_meter_dsm_trim_write(st, st->dsm_trim_orig,
-+					   st->dsm_trim_adjusted);
-+	if (ret)
-+		return ret;
- 
--	regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
--			   S2MPG10_METER_DSM_TRIM_LOW, st->dsm_trim_orig);
--	regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
--			   S2MPG10_METER_DSM_TRIM_HIGH, st->dsm_trim_orig);
- 	st->dsm_trim_applied = false;
-+	return 0;
- }
- 
- static void s2mpg10_meter_stop_action(void *data)
-@@ -617,6 +663,30 @@ static int s2mpg10_meter_hw_init(struct s2mpg10_meter *st)
- 	return s2mpg10_meter_dsm_trim_init(st);
- }
- 
-+static int s2mpg10_meter_ensure_hw_init(struct s2mpg10_meter *st)
-+{
-+	int max_reg, ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	if (!st->needs_hw_init)
-+		return 0;
-+
-+	max_reg = regmap_get_max_register(st->regmap);
-+	if (max_reg >= 0) {
-+		ret = regcache_drop_region(st->regmap, 0, max_reg);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = s2mpg10_meter_hw_init(st);
-+	if (ret)
-+		return ret;
-+
-+	st->needs_hw_init = false;
-+	return 0;
-+}
-+
- static void s2mpg10_meter_refresh_work(struct work_struct *work)
- {
- 	struct s2mpg10_meter *st = container_of(work, struct s2mpg10_meter,
-@@ -642,6 +712,57 @@ static void s2mpg10_meter_refresh_work(struct work_struct *work)
- 	schedule_delayed_work(&st->refresh_work, delay);
- }
- 
-+static void s2mpg10_meter_resume_work(struct work_struct *work)
-+{
-+	struct s2mpg10_meter *st = container_of(work, struct s2mpg10_meter,
-+						resume_work.work);
-+	unsigned long settle_us;
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->buffered || st->shutdown)
-+		return;
-+
-+	if (!st->hw_enabled) {
-+		ret = s2mpg10_meter_ensure_hw_init(st);
-+		if (!ret)
-+			ret = s2mpg10_meter_enable_hw(st, st->slots,
-+						      st->num_slots,
-+						      &settle_us);
-+		if (ret) {
-+			dev_err_ratelimited(st->dev,
-+					    "failed to restart meter: %d\n",
-+					    ret);
-+			schedule_delayed_work(&st->resume_work, HZ);
-+			return;
-+		}
-+
-+		schedule_delayed_work(&st->resume_work,
-+				      usecs_to_jiffies(settle_us) + 1);
-+		return;
-+	}
-+
-+	if (st->num_energy_slots) {
-+		ret = s2mpg10_meter_latch(st, true);
-+		if (ret) {
-+			s2mpg10_meter_stop(st);
-+			dev_err_ratelimited(st->dev,
-+					    "failed to latch meter on resume: %d\n",
-+					    ret);
-+			schedule_delayed_work(&st->resume_work, HZ);
-+			return;
-+		}
-+	}
-+
-+	st->hw_int_rate = st->int_rate;
-+	WRITE_ONCE(st->running, true);
-+
-+	if (st->num_energy_slots)
-+		schedule_delayed_work(&st->refresh_work,
-+				      s2mpg10_meter_refresh_delay(st));
-+}
-+
- static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
- 				     struct iio_chan_spec const *chan, int *val)
- {
-@@ -659,6 +780,10 @@ static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
- 	if (st->shutdown)
- 		return -ESHUTDOWN;
- 
-+	ret = s2mpg10_meter_ensure_hw_init(st);
-+	if (ret)
-+		return ret;
-+
- 	ret = s2mpg10_meter_start(st, &slot, 1);
- 	if (ret)
- 		return ret;
-@@ -1060,6 +1185,10 @@ static int s2mpg10_meter_postenable(struct iio_dev *indio_dev)
- 	if (st->shutdown)
- 		return -ESHUTDOWN;
- 
-+	ret = s2mpg10_meter_ensure_hw_init(st);
-+	if (ret)
-+		return ret;
-+
- 	ret = s2mpg10_meter_start(st, st->slots, st->num_slots);
- 	if (ret)
- 		return ret;
-@@ -1087,6 +1216,7 @@ static int s2mpg10_meter_predisable(struct iio_dev *indio_dev)
- {
- 	struct s2mpg10_meter *st = iio_priv(indio_dev);
- 
-+	cancel_delayed_work_sync(&st->resume_work);
- 	cancel_delayed_work_sync(&st->refresh_work);
- 
- 	guard(mutex)(&st->lock);
-@@ -1181,6 +1311,10 @@ static irqreturn_t s2mpg10_meter_trigger_handler(int irq, void *p)
- 	struct iio_dev *indio_dev = pf->indio_dev;
- 	struct s2mpg10_meter *st = iio_priv(indio_dev);
- 
-+	/*
-+	 * Skip triggers during asynchronous post-resume settling rather than
-+	 * blocking here and stalling shared triggers or task freezing.
-+	 */
- 	if (READ_ONCE(st->running))
- 		s2mpg10_meter_capture_sample(st, indio_dev);
- 
-@@ -1472,6 +1606,11 @@ static int s2mpg10_meter_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_delayed_work_autocancel(dev, &st->resume_work,
-+					   s2mpg10_meter_resume_work);
-+	if (ret)
-+		return ret;
-+
- 	ret = s2mpg10_meter_build_channels(st, indio_dev);
- 	if (ret)
- 		return ret;
-@@ -1491,6 +1630,151 @@ static int s2mpg10_meter_probe(struct platform_device *pdev)
- 	return devm_iio_device_register(dev, indio_dev);
- }
- 
-+static int s2mpg10_meter_restart_async(struct s2mpg10_meter *st)
-+{
-+	unsigned long settle_us;
-+	int ret;
-+
-+	lockdep_assert_held(&st->lock);
-+
-+	ret = s2mpg10_meter_ensure_hw_init(st);
-+	if (!ret)
-+		ret = s2mpg10_meter_enable_hw(st, st->slots, st->num_slots,
-+					      &settle_us);
-+	if (ret) {
-+		/* Retry until the bus recovers so the buffer does not stall */
-+		schedule_delayed_work(&st->resume_work, HZ);
-+		return ret;
-+	}
-+
-+	schedule_delayed_work(&st->resume_work,
-+			      usecs_to_jiffies(settle_us) + 1);
-+	return 0;
-+}
-+
-+static int s2mpg10_meter_suspend(struct device *dev)
-+{
-+	struct s2mpg10_meter *st = dev_get_drvdata(dev);
-+	int ret, restart_ret;
-+
-+	cancel_delayed_work_sync(&st->resume_work);
-+	cancel_delayed_work_sync(&st->refresh_work);
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->buffered)
-+		return 0;
-+
-+	if (st->running) {
-+		if (st->num_energy_slots) {
-+			ret = s2mpg10_meter_latch(st, false);
-+			if (ret)
-+				dev_warn(dev,
-+					 "failed to latch accumulators on suspend: %d\n",
-+					 ret);
-+		}
-+
-+		WRITE_ONCE(st->running, false);
-+	}
-+
-+	ret = s2mpg10_meter_stop(st);
-+	if (ret) {
-+		/*
-+		 * s2mpg10_meter_stop() may have cleared METER_EN before
-+		 * failing; restart the meter if the bus recovers.
-+		 */
-+		restart_ret = s2mpg10_meter_restart_async(st);
-+		if (restart_ret)
-+			dev_err(dev,
-+				"failed to restart meter after suspend error: %d\n",
-+				restart_ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg10_meter_resume(struct device *dev)
-+{
-+	struct s2mpg10_meter *st = dev_get_drvdata(dev);
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (!st->buffered)
-+		return 0;
-+
-+	ret = s2mpg10_meter_restart_async(st);
-+	if (ret) {
-+		dev_err(dev, "failed to restart meter on resume: %d\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg10_meter_poweroff(struct device *dev)
-+{
-+	struct s2mpg10_meter *st = dev_get_drvdata(dev);
-+	int ret, restart_ret;
-+
-+	ret = s2mpg10_meter_suspend(dev);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	ret = s2mpg10_meter_dsm_trim_restore(st);
-+	if (ret) {
-+		dev_err(dev, "failed to restore DSM trim on poweroff: %d\n",
-+			ret);
-+		if (st->buffered) {
-+			restart_ret = s2mpg10_meter_restart_async(st);
-+			if (restart_ret)
-+				dev_err(dev,
-+					"failed to restart meter after poweroff error: %d\n",
-+					restart_ret);
-+		}
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int s2mpg10_meter_restore(struct device *dev)
-+{
-+	struct s2mpg10_meter *st = dev_get_drvdata(dev);
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	/*
-+	 * The boot kernel or a power-off cycle may have changed or reset the
-+	 * PMIC registers; clear dsm_trim_applied so hw_init() reads fresh.
-+	 */
-+	st->dsm_trim_applied = false;
-+	st->needs_hw_init = true;
-+	ret = s2mpg10_meter_ensure_hw_init(st);
-+	if (ret) {
-+		dev_err(dev, "failed to reinitialize meter on restore: %d\n",
-+			ret);
-+		if (st->buffered)
-+			schedule_delayed_work(&st->resume_work, HZ);
-+		return ret;
-+	}
-+
-+	if (!st->buffered)
-+		return 0;
-+
-+	ret = s2mpg10_meter_restart_async(st);
-+	if (ret) {
-+		dev_err(dev, "failed to restart meter on restore: %d\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static void s2mpg10_meter_shutdown(struct platform_device *pdev)
- {
- 	struct s2mpg10_meter *st = platform_get_drvdata(pdev);
-@@ -1503,9 +1787,19 @@ static void s2mpg10_meter_shutdown(struct platform_device *pdev)
- 		s2mpg10_meter_dsm_trim_restore(st);
- 	}
- 
-+	disable_delayed_work_sync(&st->resume_work);
- 	disable_delayed_work_sync(&st->refresh_work);
- }
- 
-+static const struct dev_pm_ops s2mpg10_meter_pm_ops = {
-+	.suspend = s2mpg10_meter_suspend,
-+	.resume = s2mpg10_meter_resume,
-+	.freeze = s2mpg10_meter_poweroff,
-+	.thaw = s2mpg10_meter_restore,
-+	.poweroff = s2mpg10_meter_poweroff,
-+	.restore = s2mpg10_meter_restore,
++struct s2mpg10_meter_info {
++	const char *name;
++	const struct s2mpg10_meter_input *inputs;
++	unsigned int num_inputs;
++	const char * const *ext_names;
++	u8 reg_acc_mode;
++	u8 reg_lpf_mode;
++	u8 reg_bucken;
++	u8 reg_muxsel;
++	u8 reg_lpf_coeff;
++	u8 dsm_trim_offset;
 +};
 +
+ struct s2mpg10_meter_rail {
+ 	const char *label;
+ 	u64 current_lsb_pa;
+@@ -173,6 +186,7 @@ struct s2mpg10_meter_slot {
+ struct s2mpg10_meter {
+ 	struct device *dev;
+ 	struct regmap *regmap;
++	const struct s2mpg10_meter_info *info;
+ 	struct s2mpg10_meter_rail *rails;
+ 	unsigned int num_rails;
+ 	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
+@@ -289,6 +303,19 @@ static const char * const s2mpg10_meter_ext_names[] = {
+ 	"vsen1", "vsen2", "vsen3",
+ };
+ 
++static const struct s2mpg10_meter_info s2mpg10_meter_info = {
++	.name = "s2mpg10",
++	.inputs = s2mpg10_meter_inputs,
++	.num_inputs = ARRAY_SIZE(s2mpg10_meter_inputs),
++	.ext_names = s2mpg10_meter_ext_names,
++	.reg_acc_mode = S2MPG10_METER_CTRL3,
++	.reg_lpf_mode = S2MPG10_METER_CTRL4,
++	.reg_bucken = S2MPG10_METER_BUCKEN1,
++	.reg_muxsel = S2MPG10_METER_MUXSEL0,
++	.reg_lpf_coeff = S2MPG10_METER_LPF_C0_0,
++	.dsm_trim_offset = S2MPG10_METER_DSM_TRIM_OFFSET_WA,
++};
++
+ static const int s2mpg10_meter_int_freqs[][2] = {
+ 	{ 7, 812500 }, { 15, 625000 }, { 31, 250000 }, { 62, 500000 },
+ 	{ 125, 0 }, { 250, 0 }, { 500, 0 }, { 1000, 0 },
+@@ -417,7 +444,7 @@ static int s2mpg10_meter_stop(struct s2mpg10_meter *st)
+ 	if (!ret)
+ 		ret = r;
+ 
+-	r = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1, zero,
++	r = regmap_bulk_write(st->regmap, st->info->reg_bucken, zero,
+ 			      sizeof(zero));
+ 	if (!ret)
+ 		ret = r;
+@@ -461,17 +488,17 @@ static int s2mpg10_meter_enable_hw(struct s2mpg10_meter *st,
+ 			ext_en = S2MPG10_METER_EXT_CH_ALL;
+ 	}
+ 
+-	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0, mux,
++	ret = regmap_bulk_write(st->regmap, st->info->reg_muxsel, mux,
+ 				sizeof(mux));
+ 	if (ret)
+ 		goto err_stop;
+ 
+-	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL4, lpf_mode);
++	ret = regmap_write(st->regmap, st->info->reg_lpf_mode, lpf_mode);
+ 	if (ret)
+ 		goto err_stop;
+ 
+ 	bucken_le = cpu_to_le16(bucken);
+-	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1,
++	ret = regmap_bulk_write(st->regmap, st->info->reg_bucken,
+ 				&bucken_le, sizeof(bucken_le));
+ 	if (ret)
+ 		goto err_stop;
+@@ -578,7 +605,7 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
+ 
+ 	lockdep_assert_held(&st->lock);
+ 
+-	if (st->dsm_trim_applied)
++	if (!st->info->dsm_trim_offset || st->dsm_trim_applied)
+ 		return 0;
+ 
+ 	ret = regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
+@@ -592,7 +619,7 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
+ 	orig = (hi & S2MPG10_METER_DSM_TRIM_HIGH) |
+ 	       (lo & S2MPG10_METER_DSM_TRIM_LOW);
+ 	trim = orig;
+-	adjusted = min(trim + S2MPG10_METER_DSM_TRIM_OFFSET_WA, S8_MAX);
++	adjusted = min(trim + st->info->dsm_trim_offset, S8_MAX);
+ 
+ 	ret = s2mpg10_meter_dsm_trim_write(st, adjusted, orig);
+ 	if (ret)
+@@ -650,13 +677,13 @@ static int s2mpg10_meter_hw_init(struct s2mpg10_meter *st)
+ 	st->hw_int_rate = FIELD_GET(S2MPG10_METER_CTRL1_INT_SAMP_RATE, val);
+ 
+ 	memset(lpf_coeff, S2MPG10_METER_LPF_C0_BYPASS, sizeof(lpf_coeff));
+-	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_LPF_C0_0,
++	ret = regmap_bulk_write(st->regmap, st->info->reg_lpf_coeff,
+ 				lpf_coeff, sizeof(lpf_coeff));
+ 	if (ret)
+ 		return ret;
+ 
+ 	/* Accumulate power on all slots */
+-	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL3, 0);
++	ret = regmap_write(st->regmap, st->info->reg_acc_mode, 0);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1322,10 +1349,11 @@ static irqreturn_t s2mpg10_meter_trigger_handler(int irq, void *p)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int s2mpg10_meter_find_input_idx(u32 reg)
++static int s2mpg10_meter_find_input_idx(const struct s2mpg10_meter_info *info,
++					u32 reg)
+ {
+-	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
+-		if (s2mpg10_meter_inputs[i].id == reg)
++	for (unsigned int i = 0; i < info->num_inputs; i++) {
++		if (info->inputs[i].id == reg)
+ 			return i;
+ 	}
+ 
+@@ -1360,7 +1388,7 @@ static int s2mpg10_meter_init_ext_rail(struct s2mpg10_meter *st,
+ 	r->id = reg;
+ 	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
+ 	r->slot = -1;
+-	r->label = s2mpg10_meter_ext_names[idx];
++	r->label = st->info->ext_names[idx];
+ 
+ 	return 0;
+ }
+@@ -1372,22 +1400,21 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
+ 	u64 seen_int = 0;
+ 
+ 	st->rails = devm_kzalloc_objs(dev, *st->rails,
+-				      ARRAY_SIZE(s2mpg10_meter_inputs) +
+-				      S2MPG10_METER_NUM_EXT);
++				      st->info->num_inputs + S2MPG10_METER_NUM_EXT);
+ 	if (!st->rails)
+ 		return -ENOMEM;
+ 
+-	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
++	for (unsigned int i = 0; i < st->info->num_inputs; i++) {
+ 		st->rails[i] = (struct s2mpg10_meter_rail) {
+-			.label = s2mpg10_meter_inputs[i].name,
+-			.current_lsb_pa = s2mpg10_meter_inputs[i].current_lsb_pa,
+-			.power_lsb_pw = s2mpg10_meter_inputs[i].power_lsb_pw,
+-			.id = s2mpg10_meter_inputs[i].id,
+-			.muxsel = s2mpg10_meter_inputs[i].muxsel,
++			.label = st->info->inputs[i].name,
++			.current_lsb_pa = st->info->inputs[i].current_lsb_pa,
++			.power_lsb_pw = st->info->inputs[i].power_lsb_pw,
++			.id = st->info->inputs[i].id,
++			.muxsel = st->info->inputs[i].muxsel,
+ 			.slot = -1,
+ 		};
+ 	}
+-	st->num_rails = ARRAY_SIZE(s2mpg10_meter_inputs);
++	st->num_rails = st->info->num_inputs;
+ 
+ 	device_for_each_child_node_scoped(dev, child) {
+ 		struct s2mpg10_meter_rail *r;
+@@ -1413,7 +1440,7 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
+ 			if (ret)
+ 				return ret;
+ 		} else {
+-			int idx = s2mpg10_meter_find_input_idx(reg);
++			int idx = s2mpg10_meter_find_input_idx(st->info, reg);
+ 
+ 			if (idx < 0)
+ 				return dev_err_probe(dev, -EINVAL,
+@@ -1561,12 +1588,23 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+ 
+ static int s2mpg10_meter_probe(struct platform_device *pdev)
+ {
++	const struct s2mpg10_meter_info *info;
+ 	struct device *dev = &pdev->dev;
+ 	struct iio_dev *indio_dev;
+ 	struct s2mpg10_meter *st;
+ 	struct regmap *regmap;
+ 	int ret;
+ 
++	info = device_get_match_data(dev);
++	if (!info) {
++		const struct platform_device_id *id = platform_get_device_id(pdev);
++
++		if (id)
++			info = (const struct s2mpg10_meter_info *)id->driver_data;
++	}
++	if (!info)
++		return -ENODEV;
++
+ 	regmap = dev_get_regmap(dev->parent, "meter");
+ 	if (!regmap)
+ 		return dev_err_probe(dev, -ENODEV,
+@@ -1579,6 +1617,7 @@ static int s2mpg10_meter_probe(struct platform_device *pdev)
+ 	st = iio_priv(indio_dev);
+ 	st->dev = dev;
+ 	st->regmap = regmap;
++	st->info = info;
+ 	st->int_rate = S2MPG10_METER_INT_RATE_DEFAULT;
+ 	st->ext_rate = S2MPG10_METER_EXT_RATE_DEFAULT;
+ 
+@@ -1615,7 +1654,7 @@ static int s2mpg10_meter_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	indio_dev->name = "s2mpg10";
++	indio_dev->name = info->name;
+ 	indio_dev->info = &s2mpg10_meter_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 
+@@ -1801,13 +1840,13 @@ static const struct dev_pm_ops s2mpg10_meter_pm_ops = {
+ };
+ 
  static const struct of_device_id s2mpg10_meter_of_match[] = {
- 	{ .compatible = "samsung,s2mpg10-meter" },
+-	{ .compatible = "samsung,s2mpg10-meter" },
++	{ .compatible = "samsung,s2mpg10-meter", .data = &s2mpg10_meter_info },
  	{ }
-@@ -1522,6 +1816,7 @@ static struct platform_driver s2mpg10_meter_driver = {
- 	.driver = {
- 		.name = "s2mpg10-meter",
- 		.of_match_table = s2mpg10_meter_of_match,
-+		.pm = pm_sleep_ptr(&s2mpg10_meter_pm_ops),
- 	},
- 	.probe = s2mpg10_meter_probe,
- 	.shutdown = s2mpg10_meter_shutdown,
+ };
+ MODULE_DEVICE_TABLE(of, s2mpg10_meter_of_match);
+ 
+ static const struct platform_device_id s2mpg10_meter_id[] = {
+-	{ "s2mpg10-meter" },
++	{ "s2mpg10-meter", (kernel_ulong_t)&s2mpg10_meter_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(platform, s2mpg10_meter_id);
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
