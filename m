@@ -1,98 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530430;
-	b=UHsYGZGST4Silx76g9WHUWmrXzE1VooZHP5pW/nfd/4cnqQfdXck/XJUiJARoxEVbr9v
-	 ki9L5mlieZVe9hX4kRYTgvWvehQP2/rG+XZUHqbrOiYQbD5qxY+4vF8zlYBlPaQdsSJm5
-	 hwU9cEADr4XbJ3SfEEX1jJIxHA7cCBKM7AWjuDcWhmlupK4AR5hg6bfMkauh5ro+vqY5p
-	 OpcpvgoQMNaEPlsODcHp+LcVTMqs2PX4bUEJGCTI9wuOUrYOdZlPgC66PcG8gJOf5rEm+
-	 RDGuBI+NAnhyW8bPFLjJK0A7bvRpTuElSttKdJI1QA/s14oGAQfQ64bkmzuvnJB34AA==
+	t=1797531731;
+	b=ydZI2xz4okoWihlup7NOEyvX22e15rXKhelSWXDCRGf+eEf8lPiQoE/o5vAupkfCckBx
+	 M0nFw/31CI9OoPRsa1Ldbh9b4FZ6qFHxjiIfk9fv1g/5e/Czfd6I3bAgqUV3LRsFZWvek
+	 1W5OlHAGt6lvdJjoHgeZLoc0qgP/L2Wb8My3lXXaWG6XWRapKE+NQTkZlnFABNuI9mvYQ
+	 +EG+DkW93OaUspTgbny95pEWHZq+j9UyTrOkiFfBe/wdeEjAb6JUtoeapf0osfnuqzyAS
+	 Dww4mYS3pkjfsJHVux0lTQFORePuK+nRYfwuuL0GtiLjw+/UuoFX0BjKpMEuxQSwHdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531731;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=s+qY+2biIJdfsPKBTcDImYJNhGEzyab6gpcs1WXsi7Y=;
-	b=xerKu9+g1aSq1kZMUP0Qa/1U9ymJPxO4YGBoA2fo5xJ8KvKBjdwJ6hKr9sb39/LkjekS
-	 p7EWYOujyyeJr9ss1K5Gtiy70W2/ScER4GO0IspQk232NHbIl0cl3NuvvZ8qAOm/v7SJ4
-	 34UAlVTiCaVsmZgPVuXn/JiDb3qZXLxjyrELvzZK5FX5ycjwcuZ4oKO4jQy4Lsc5WxICt
-	 Kj+o1enqUvVh97hgbCaSJge4N0XGiGG+5SK1QOoYUlPtESIl95YHxqctMVQcoDrcADKmD
-	 +PQSfOe0Vujgcx/RdeZzvWdUcxS5TroHnUrhg/XfM3mQXfoDk1STCQ1GvvtDgVtT3uw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=DrxmtzM5rf5TvEq7UumHsfJ5VXOHv1oSQcNo+U5iB6M=;
+	b=aNdwlE8VcEP0WvFZ124GPHuF6zCx4rEFc3hIPzSbf/4mUTYfu7bR9aelNUygSeawP6wp
+	 RdxyvqCKI925jRfBzHAFdbHnelqFi7ax+/Q/f5UgyY4H5r49fVriDy35lDuNn2LKnnEZp
+	 U0sJC5uS9T/jOhY+IZxa4SuKjNhg4mvWA1gwUynj0YS8gwPl5W37GvbZUa+wDAB/SQl8T
+	 /i8MyJqQUw/LyvWTKk8LGbevK05Ps/D3xQbEBY/TMtM3qyHGjqh2GKujgcjoWoWvYzcck
+	 lllM5FygMeGkzOuoI8rj3zeuUqWaQHFAyaXgKUAMgpO+7cyET5B84Ww6kdLcUnn5Xxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ke7vFacd;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ue14WVCt;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D739F606A32D
-	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 18:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D739F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD96606A32C
+	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 18:22:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD96606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ke7vFacd
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so606384a91.3
-        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 10:00:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ue14WVCt
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so747394b3a.1
+        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 10:22:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530429; x=1798135229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s+qY+2biIJdfsPKBTcDImYJNhGEzyab6gpcs1WXsi7Y=;
-        b=ke7vFacd+fW/wapn2ychAGNBWURRbZ+U3i41LpojPJcqeQr6x9/Ou7nM2wmtdFRXcL
-         MGMK13TiiyC3HuAPQf3vs829gvCSE8uFqY/EDXKhXBYfILzLvWWcETwKGuMi/TYnfe2o
-         FZ/gEZaYHtmIVRsguBjNXLPeAyienySUzUIEcY/j20iavUWK2rMdAeLONGwrrz/UTon7
-         YgQEHtStg4kjk2U9cybtdI9fEkxznVIvDFUaSRljDAypxjyOQ59WpjHhv4J+qUwlxyoS
-         yYr6MTBX2SW4YvXpEVuEPivAOF2Ih1f2y0/BU9N3XWghd2bum+oXhGqdcW/BmQ8fP65Z
-         bnpg==
+        d=gmail.com; s=20260707; t=1797531730; x=1798136530; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DrxmtzM5rf5TvEq7UumHsfJ5VXOHv1oSQcNo+U5iB6M=;
+        b=Ue14WVCt7NT20GgSsVtlpJFHHagCXPBZ4S+khdTmO+oFmvDLXErO2Mj5U+7BIorIHd
+         pay9ehu4XIGcnPOYEaI/zvPRV2jalM7YS3cx6bHUG/AaV1DD28y92mGaA1JwP2nMZS6X
+         c+HfSsC92uvxgfDUcYta/2OBEMZlAC6+1js1SYMejLiLCasstkxCfTpHUikc7AP7GFBJ
+         6koq4uF5Oip3k2PC1wkrZgM1jHo470VK/TWbk8Ae/pdVQ1avI0n664PfzqMqnhNss5h2
+         ONDspSlyX8eAUi/7pseKszxvwlxOfUlZZyITdPr3/T2RqHOxPKav+Ixt3o022dJk4w9x
+         UW9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530429; x=1798135229;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s+qY+2biIJdfsPKBTcDImYJNhGEzyab6gpcs1WXsi7Y=;
-        b=s2O1sqjF5tp2FO1XwjykLTvZqUCe29A2RVgvezrzLnZEwbOLBZ7Sj6nbpcbEktJ5Gy
-         nV4LPGUYSF7fIyrAiR2BMiHJRWkveK16Vu+/31G9F9hOqDz44ESfJkVMowpvydRcxGJq
-         xg6SBEg/FCWoSddimGmxtiUkgmZ6pgH1fcz8RhhgzIGd3y3sYs1CbEqDBBl9Gb45GT4H
-         eChImx9E/u/EkM4X0k0IcpITngycDr3utCdz0fntJ1MmDmVHoS8AX5xTDd/cj72u4Mog
-         v6XgkwPFrCSSffKgD7gJ3V6RLR1FikGvHd1YHSAIlgJ4hk5ini9u0Fp2pBTl/qu3Tt3/
-         nAyw==
-X-Forwarded-Encrypted: i=1; AL+hErE5ZhyByWTj0b5aCap52bcOrLnWsDTraISKd5EwBQKJE/T+g4o6NQRQHdkYbW35qkWHl4ReAPRe+H4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdIkFYA0gpY7V61F4qoUDpu+09ety9GDKqocMgKsytoKquCffc
-	HovSnR8/AkP1rh1x8cvQuHqX1sh+0pklqZw+l80EjpNHmRgM4jIlk+Gn
-X-Gm-Gg: AZFdTZfS+RaQa/S1I3qUX6xhEv9/Vpevgb5w3wR1b2DBbq51ZNBLXg5ZdZmcz8Zln/r
-	XbXxcUOFVQSctXdnF2gXlcuD2Y01ljWLLvP7A6TPpcw8jmOqGiXC2DRggMkPOXjCzTs4EkMDX77
-	Tw2ZNa6AxYizUeuw0ZO9lhzdNrFJTyyDxGMMP+89Vh7Upvc/uL8xCYP1hOVsRovtGpva83wF3Yk
-	nTP6tqML1VSVk+55/1pMdKm+ocnCmAhLXSdWPYMMDky5qJZacHxIpheGVq2j7/3kzcta+7zbl0B
-	bi6YIXp1UsQOd90XyPywy1qUnDQzClSdencF+nWmg6r/kSqL1SPitdd0d3hzeUDDTTL3YGn+lRI
-	jYe8ysx2rRg9Pvh3NSqh0zRXtRQp7wCNC0hXBg+zjbSD38JediKsFkXtuEKd1S6v00rNl/fQbyt
-	xH2M0oZCgaycee8ro5waecqdtG2/weGbBhjpOX/oeCTOQPlLr0rhJxzrybpITiw8bqAZW3SkxEp
-	ZNWUMCW8REuo9bk3WRUr7qGTzPWp6oSHEYGkcJshLlQaSHg56wWK6KQwdEBEK8pWJ2LPepHHaHM
-	gZMd8befb8OG/Tp/YZHxFCkch6lltVjnQYdDyqjON1HQ/m8Oc52GzFO0xsKpEF8YChD91BGh02T
-	+H7zEpoc=
-X-Received: by 2002:a17:90b:5251:b0:3ac:b2e6:317d with SMTP id 98e67ed59e1d1-3b96fe7d1d1mr1849251a91.35.1797530428991;
-        Thu, 17 Dec 2026 10:00:28 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm17164448a91.17.2026.12.17.10.00.24
+        d=1e100.net; s=20260707; t=1797531730; x=1798136530;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=DrxmtzM5rf5TvEq7UumHsfJ5VXOHv1oSQcNo+U5iB6M=;
+        b=AYwhZyPz4BXbsBJNTfBlu6zOkGcSCyjcNa5f13HmFoZrOhFMAirb12fU8Z5Q+T63H1
+         IvhyHJDYuk8C3LOxdYJN2Yi1OCrpimfLm5qO36p2dPK8r9NKj1kQ6ShtTuV/WL63DpXB
+         GnHdZxZsan38xDYFVK+6xf9IMi62aEYfO6UDVRAj9d6/N7qpDZjYowp87cKLHTHjAE0n
+         UEDrIuJXNZoiWdhZPiLzs2r/I2FsYGM0VPxtxMTvAoyth4Vu9TqRSBCUrUrBECgF0EKy
+         Hw7iz6u1YJg5RJM+WcgxKgnTHHBX8RhQ+lqyy8/p4QT08zfSC545czyp6eB7wrcP1I55
+         mrWw==
+X-Gm-Message-State: AB4q+uH/pHpwoANzKpjSMzGMqqtrrRrlX80tkP/Nyh9nxPG6ljQ0zhKH
+	SuIh6XJx7vC65eE5rMGWRqwwRWkN+JoFh160swQnVF1DIMEePWWhPa4h
+X-Gm-Gg: AZFdTZevNdoqT1RM7uzZ65ig+9EGY0INeRSHffqo0D5RMhW9smAQc3Y86D0T+z567cR
+	3SnI6yr59VBcVfsHdGKn+gDCxbYVxCCTPoXCYnJKB7bSUzZwIBlh/7oskz3df6cyicwADf7EtLs
+	O5mzcLPNmdzxtp8jsTAWisKWjVrad3gOSOoMKjmDt3u5ZqXNrH8qZonx43x4S0/71QowlNlky7a
+	ntQabHS++FjkTkJssGa0rss/SeJenNBsbCJLDMh4e9sB182Pq6GwAjw0cKJ2uadYHgHJMbVRTXp
+	6gvguMZojfRRTa/zuAOC9wawzSLkBLMhtSJ8E4cLTYAOt4BBGoAn3v1xG2MZYoS3022+v9GOTM+
+	aLqA85Ix3Vo0UQLB07gNpVrJx01MjYWNXQW3S+CqUFq2tthJXkZI0j2fhgTjGkx07w0pNesxK1K
+	s4FfseWVpuc6bnwuYs9vZ6Q/ZLooNOsomK+0+fRIwJ7HbLCWBwr8f9x4ydNMPqBYDLO2xAgCIC0
+	J0OqOUXvnR1u1R+rKD877X6O9IbTmuM/WsbDKiNWjG2kf47R7Pw7Ui6pONcPIPpUDDUPeT+fC5z
+	wW3pnxwmXNHjK9ZhqohnPU2rskuS7Zd2wjKzrhXUIyVOyViHuZIJOx3Vc99WiA==
+X-Received: by 2002:aa7:88c2:0:b0:8e1:21a1:75a2 with SMTP id d2e1a72fcca58-8f213084fdemr1970610b3a.45.1797531730486;
+        Thu, 17 Dec 2026 10:22:10 -0800 (PST)
+Received: from omarchy.local ([122.186.156.30])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm8940051b3a.15.2026.12.17.10.22.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:00:28 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Alisa-Dariana Roman <alisa.roman@analog.com>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH] iio: adc: ad7192: reject sampling frequencies the divider cannot represent
-Date: Thu, 17 Dec 2026 18:00:20 +0000
-Message-ID: <20261217180020.486449-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Thu, 17 Dec 2026 10:22:10 -0800 (PST)
+From: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Date: Thu, 17 Dec 2026 23:50:32 +0530
+Subject: [PATCH v2] iio: adc: mcp3564: Fix command byte corruption in
+ mcp3564_write_24bits()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,69 +91,75 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-mcp3564-fixes-v2-1-aba03dd9fb43@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nz3dzkAmNTMxPdtMyK1GJdczNjA0tDs2SLZCMzJaCegqJUsARQS3Q
+ shF9cmpSVmlwCMkSpthYA/nvMw3EAAAA=
+X-Change-ID: 20261217-mcp3564-fixes-7630916c8c26
+To: Marius Cristea <marius.cristea@microchip.com>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org, Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531727; l=1891;
+ i=vaibhav.chahar26@gmail.com; s=20261130; h=from:subject:message-id;
+ bh=+sUUkP1LZaGLfyGxXFaKwjt4Q9hTPpEC4Cxv2S0AFGc=;
+ b=T/ShUHJx3IrJHzF3aypQbRbpe08A54mKMS7R4STU4pRod1ubCW8TvGbv5jY7l8iXFB2QxmO+I
+ URLnLniGuo9Al+JLu39Vwi8FH8PlzaRsfMe73Rtd0BwNyINtjqe4WuB
+X-Developer-Key: i=vaibhav.chahar26@gmail.com; a=ed25519;
+ pk=46RnObmnPXqC7Gk+vqKgF6SXCr97IKJAgo1wLxQtosk=
 
-__ad7192_write_raw() computes the divider for sampling_frequency as
+In mcp3564_write_24bits(), the 8 bit SPI command byte is placed into
+bits [31:24].
 
-	div = st->fclk / (val * ad7192_get_f_order(st) * 1024);
+As negative calibration bias in IIO_CHAN_INFO_CALIBBIAS valid range
+is -8388608 to 8388607 the signed int value is converted to u32 with
+bits [31:24], sign extended to 0xff. Because of this extension in val,
+ORing the command byte into bits [31:24] leaves them set to 0xff,
+corrupting the command byte.
 
-with val a user supplied int. The product is an int, so a large val makes
-it wrap. For f_order 1, writing 4194304 wraps it to exactly 0 and the
-division by zero oopses; f_order 4 does the same for 1048576. A wrapped
-product that lands in a valid range makes the driver accept a bogus
-frequency instead, for example 4199104 or -4189504 both select a divider
-of 1. Negative values were never rejected either, only 0 was.
+mcp3564_cmd_write() returns u8, which is converted to signed int before
+bitwise left shifting by 24. Due to this if dev_addr is 2 or 3 the bit 7
+gets shifted into bit 31 which is sign bit causing undefined behaviour.
 
-A divider of at least 1 needs val * f_order * 1024 <= fclk, so any val
-above fclk / 1024 is invalid anyway. Reject val <= 0 and val > fclk / 1024
-before multiplying. f_order is at most 19, so the product then stays far
-below INT_MAX and every value that was accepted before without overflow
-gives the same divider as before.
+Use FIELD_MODIFY(GENMASK(31,24), ...) to clear bits [31:24] of val and
+insert the command byte as an unsigned value, preventing both command
+byte corruption and undefined behaviour.
 
-Fixes: a13e831fcaa7 ("staging: iio: ad7192: implement IIO_CHAN_INFO_SAMP_FREQ")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
+Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
 ---
+Changes in v2:
+Use FIELD_MODIFY(GENMASK(31, 24), ...) instead of FIELD_PREP() and
+manual masking. (Andy Shevchenko)
 
-Notes:
-    Compile-tested only (arm64, W=1, no warnings). There is no AD7192 model for
-    QEMU, so the driver itself was not run. The divider arithmetic was checked in a
-    userspace program that uses the driver's types (int val, u32 fclk, int f_order,
-    wrapping signed arithmetic) and runs the old and the new expression for every
-    int val and every f_order the driver can return (1, 3, 4, 5, 10, 11, 18, 19), for
-    fclk = 4915200 (internal clock) and 2457600 / 5120000 (external clock limits):
-    
-      old: 13304 inputs divide by zero per fclk, e.g. val=4194304 at f_order 1 and
-           val=1048576 at f_order 4; 19.6M to 40.9M overflowed or negative inputs
-           accepted as a valid divider, e.g. val=4199104 and val=-4189504
-      new: no input differs from the old result when val * f_order * 1024 does not
-           overflow (4995 / 9988 / 10404 accepted values identical), and no
-           overflowing or negative input is accepted
-    
-    The user-visible write path (sysfs -> iio_write_channel_info -> write_raw) was
-    not exercised.
+Note: Not hardware tested.
+---
+ drivers/iio/adc/mcp3564.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/iio/adc/ad7192.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/iio/adc/ad7192.c b/drivers/iio/adc/ad7192.c
-index 5aa540c10b5f2..db97fcdc8b3d0 100644
---- a/drivers/iio/adc/ad7192.c
-+++ b/drivers/iio/adc/ad7192.c
-@@ -983,7 +983,12 @@ static int __ad7192_write_raw(struct iio_dev *indio_dev,
- 		}
- 		return -EINVAL;
- 	case IIO_CHAN_INFO_SAMP_FREQ:
--		if (!val)
-+		/*
-+		 * A divider of at least 1 needs val * f_order * 1024 <= fclk,
-+		 * so a larger val is invalid. Reject it before multiplying,
-+		 * because the product can wrap to 0 or to a valid-looking value.
-+		 */
-+		if (val <= 0 || val > st->fclk / 1024)
- 			return -EINVAL;
+diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
+index 494b5d1c13..3f6bdf94ef 100644
+--- a/drivers/iio/adc/mcp3564.c
++++ b/drivers/iio/adc/mcp3564.c
+@@ -456,7 +456,7 @@ static int mcp3564_write_24bits(struct mcp3564_state *adc, u8 reg, u32 val)
+ {
+ 	__be32 val_be;
  
- 		div = st->fclk / (val * ad7192_get_f_order(st) * 1024);
--- 
-2.43.0
+-	val |= (mcp3564_cmd_write(adc->dev_addr, reg) << 24);
++	FIELD_MODIFY(GENMASK(31, 24), &val, mcp3564_cmd_write(adc->dev_addr, reg));
+ 	val_be = cpu_to_be32(val);
+ 
+ 	return spi_write_then_read(adc->spi, &val_be, sizeof(val_be), NULL, 0);
+
+---
+base-commit: 440601bacbd62b066707d2ed517be311be9874d0
+change-id: 20261217-mcp3564-fixes-7630916c8c26
+
+Best regards,
+--  
+Vaibhav Chahar <vaibhav.chahar26@gmail.com>
 
