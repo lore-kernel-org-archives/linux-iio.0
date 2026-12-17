@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507007;
-	b=QSpybZsU2THbrz4qF96qGcDNlksyxHJXxNU/LvCl2P++J7ykz0P5Dk8coMSaJFrquzdD
-	 DoEKt/eZJGq6oo09Cy0d2XNWPF47yM6ZyNhG26IoCdyxB58l3dIn9z1G9dZWThowdFjtT
-	 SvXJdoN6Lm5qfmqYyoXYn1Q2yoSbY/Sk9pQp8jSdhmY0d27D359oQatxXv++BXOaoNjwb
-	 0YTcOGMLlPtugrSJfesvduM4dRwal8NlMDBPR/5KwFwXf4kQ08hGNHdRt/0GzuUKIf7NT
-	 yGB4CDgUztxpHsjrLuDqdw/6fnJATuMk8H0hfeuWjXe0Olw1ZUGvxyyhmWVHHkqMhTg==
+	t=1797507063;
+	b=1/L746V3KuUOboyyMj8WCthlB1l3+j/3bSGu3hGyYDuDod7Ka36mpzAN0absfpDnwt0o
+	 ues7JRV3x7H0oxz8ss624Qz+2e6WaN3MvFz77biR79i2t74X+xCE3Unc6f6TsSdhUxifu
+	 gqVkJRfcz62POh5WY1I9UH2jeelHT5dWUhKdJJnNl4894FP5CsmKaO6mFL26ToCNY0iBJ
+	 g75MYwfvQVVUF0HRFCookz830jgmqYSKMJ0YyG6+3xn1YibYCJ1c1MIIpxT85fquV2/OK
+	 AtXaC38kff4LdTwXZUcGVZM5CohZbYSGjF/Af+Aiy58bS668bBFhYkR7O/W6sKPqBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507063;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5MyL0gFVMzTajminIz9Tlok2WUQgwUoQ3OLzCXPXphs=;
-	b=2wjtRFZ59pDjg5BOCVKNRVhAgZsnYC34uHpUzy2O8eqsywFrkuUo2Y7rgVL2pu0eJAxL
-	 FMAmlRDMtPijqXjMnssNesYuwJ9Jo57px0zmricWKtCFiuoK/006kGk2IGKIAYPy57DFv
-	 S9XOu837m058uxNyh5SAfuIl1SzHplBmfNgK3GPap1xp1fLBPSn3gZppETPzpkTKG4iMM
-	 Mlr5p6kjeGFHSonmQ91Mzu3yI3kcjDv2lCNwshJGnk5gH6tRYpaS0gDBiBZQhtSdeof03
-	 Nkq5zcLeQcgL09xHqx8VnbRHueTZskiap8qjJeilKK7oUUIvWw/3WPvITyTr1cKi66g==
+	bh=OV36PMd+KswujpBlLIB8Wj0NnSn8eLIl4MvXPzp1+3A=;
+	b=ekw0oL1bgIMHyXiPXBTmkwdCbEjpx9fBIt3iVgrjoJytqGo2vqWKNdiuQRWmDGtiROrO
+	 jIbCQY3mzhSBCUpTBh5ycMQwFGkyQpVrv1s3iatz5lDKCMDChyBGUDreroKvKlHUC4Gh9
+	 AKc84nsEQcmnkzRGoZRdP0hCochn4PR9/v7AAjr6MCYN0twDIcYUYB77OWO2NXfNtMYCh
+	 qV3RTw8ckaCEwfb+jJU8MHSVNIl14bDtkLuxzRfo6JVdmOeOQeHXqwZ4uW6sVvuyHjKNy
+	 27nAWEKg6oF3MDdQYtv55TX2JJxFxIo0meUvzhMDqNxqAPwu3FOsVnUgE1m+RRqNilw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAjljoPE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Maq2pzdD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224A7606A329;
-	Thu, 17 Dec 2026 11:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76648606A329;
+	Thu, 17 Dec 2026 11:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAjljoPE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572561F00936;
-	Thu, 17 Dec 2026 11:30:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Maq2pzdD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DA071F01564;
+	Thu, 17 Dec 2026 11:31:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507007;
-	bh=5MyL0gFVMzTajminIz9Tlok2WUQgwUoQ3OLzCXPXphs=;
+	s=k20260515; t=1797507063;
+	bh=OV36PMd+KswujpBlLIB8Wj0NnSn8eLIl4MvXPzp1+3A=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gAjljoPEnDbl0RoVy3FYtFqCrdMbz1M35zwox1G0v0fSjcXVRseLi0xzXB0lpXlDN
-	 iKl6dEmOjdU9d5oOyB5KzaqhKnq7BnJrfpf5w8Uf2FXBY+yinjtBG45fN3VNQu+DKj
-	 K7DkXTm0JoXKO/PjNBT9s1zoBRyl4G5ncr0IGP49C3Xg9rFkEgWXN/iQw9P5yINntM
-	 mEJ20MibTikoq3pYDViQmYs14VpBcfNJl5lk1H2aX2FRegiKOCtT7bKrwHDU43Kbck
-	 dL/FCLTuhXHHJpp7/i6meyJrY7lY++58yDGqKyiM1jJCqjd6If4ryuhpJun468EghS
-	 6FMkom4evkoeg==
-Message-ID: <2a7a45c7-b883-4d61-9573-735fc68462c2@kernel.org>
-Date: Thu, 17 Dec 2026 12:30:01 +0100
+	b=Maq2pzdDqfJ1V39TcAq9921arDAE/IS2N8CiDp+yZ6OZnRGB6MbsO8S1A+CslYm6C
+	 XjQYX6r+wuqswwTfNIzpAJOnBLs0yru/tj6zF4sqNmWsIOyNqWYSAEpAXFiGIG8QIy
+	 L+ozgjdV9+rB+TkiZSj96A1cPsdbb9JAFBjTMeGL1wLAnqUjtPBAq2hVFr3eI0u3hO
+	 YeCl/k+X6u0dIEP6fDufEb3tepRDNWtePU3t//redYzzQcAq2Xg/8BZVnESf8wgH8r
+	 cXIXVUOW9kXGW4CDUNxAuAQsWqXq8NXjb3185B/pt4JQo18QQ2g8FYankkl53XDCdh
+	 4Sjg5Yku3SeRw==
+Message-ID: <7bd97278-1ac5-455e-86d8-d611652d6b37@kernel.org>
+Date: Thu, 17 Dec 2026 12:30:58 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,7 +51,8 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 2/9] iio: adc: ad7793: sort includes alphabetically
+Subject: Re: [PATCH v3 3/9] iio: adc: ad7793: follow IWYU principle for
+ includes
 To: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org,
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
 Cc: linux@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
@@ -60,21 +61,25 @@ Cc: linux@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
 References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
- <20261216-iio-adi-legacy-platdata-v3-2-4c998810324f@analog.com>
+ <20261216-iio-adi-legacy-platdata-v3-3-4c998810324f@analog.com>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-2-4c998810324f@analog.com>
+In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-3-4c998810324f@analog.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 On 16-Dec-26 13:01, Nuno Sá wrote:
-> Sort each group of includes alphabetically, so that the following
-> changes can add new ones in the right place.
+> Follow the "include what you use" (IWYU) principle: drop the kernel.h,
+> sched.h, slab.h and err.h headers and the IIO buffer and trigger
+> headers, none of which the driver uses directly, and include the
+> headers that provide what the driver actually uses.
 > 
 > No functional change.
 > 
 > Signed-off-by: Nuno Sá <nuno.sa@analog.com>
 > ---
+
+Good. Another removal of that god-awful header.
 
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
