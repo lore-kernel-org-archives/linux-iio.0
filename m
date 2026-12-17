@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507330;
-	b=gr4iU2s8Iv50CS9DM+o0LhbJXLYL0o7GGDMPP8CVnG/S49dvA5+orG5fiDU+61PfudP7
-	 hP5s0q1zEo7f1X8PyLbCbCTy9MHWAgZ0sUuPXxaWthLLNnbd8pzNAgoax1AALa55Eaw0L
-	 NiALjF0vheQR9FCMsV8a34k54K0T4hyr9GnZ6lr3HMD6kZtPA9Jz5f62CLusmNivKRws7
-	 /urVD9bCkLBurRbsXtyhlKfM/M3hy844dzAmYK0N43/LM+aQ9CzE+tc7ws6NwHfzjYTVk
-	 MhfCm/ldN7E//nJD9uVaVkJnAAR085IPnnX8jLi6LYcN8Deo/iNpOQt9MIB3mgm4JVA==
+	t=1797507432;
+	b=rVQC+xMC/8YbngAdzlZVazkDi6mzLtIKR/nm6qMMA4mYlNgEob20hCJ8VUY8ibw5QoG3
+	 hSuVhJqTaxXbbWZZIwAG/nN6tjB1NZSOtV6syHKjaJPxvan+EXAoZdXuDThhIKR5MTGeW
+	 qH3lCR3jVKa1ZDeUlnJnOp9HyDYB2krzG8kC2IPfBP04mqxFH0QL7aZ2PdOw0y86axsDL
+	 FxEe2bow6XicrljAVqcK9GXnuOkV+kcBotQDLvyl3TIsW7utVb0BtA9yZOu/P8zcqLLO6
+	 rxXbQDAM777hkN45hR9ffa3t+BL8tWad+R6wfq+RUbA0FqcQ/irJkhjYjt4S7b7LoAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507432;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lNT2Yh5jzMdAI0uZC9J3XVbuV1G6wLDdTdIkJPRbKkE=;
-	b=ujVG/eyfakUg2WHLhH9K8Aayr9B9EYMcasGDdoLjrG8qXNosuZ0KvMTeAcGzvzdqd1a2
-	 OAyuxEK5jmNWOBszyvG+aYeS+VAIXnSULCO2dh7ZgDGo7SSyOLDaq7rwuCKpQsAHQ7w/T
-	 fbvPOUSLerejshmkD36P7qWzId6D+ntZA3oAgCR2P3jLuOb733y26Qyt8BT/usckCNtXk
-	 ptCgsQLmoKtruSqegN0DMfAVXHqXwPh6Ueh67K83lxPWHx97OtVUKAJxecJIMNvkCWfRi
-	 lgHAn85OXNZDNhmlN2DcogV1Eg2YortppsISg+X+eyfEJ4lbAS1UbqJzyXhc7XtmH2w==
+	bh=zl+XVlgj08732KqWbSKA6vU2gh9GdasNSvOpR/LZ56Q=;
+	b=CkcqwATIYOz7Tm2l/kDftHWJe+MVHE042olOXqbNtARVQ6yXR22c3O2XmU1V9kH1STxP
+	 64gajeSdfKvbhUUcgB4B7GS6+AH9L8oj5IXc654h1kklE3JIR6x/GvCjK1CZOfqdskSkW
+	 f92ES3cBWE/kWUEHgzw+GBpDsodKPRaLbleFS06b9HXpJ0LUyea4wc/Cuvh8DYk5oLAKW
+	 9tRy+d6FRv6j7k/W+oKaC9EvWxSKMLb3Kr/+NJOasJOSDrpbIPMMag+SVsBjBwHOmEOLA
+	 1UyhSeB/NRCxyOG3KWjlCRfVzrY7LjY8hJh30ZtnPw5QvAZBcdvY/WxIazSBmUCKkbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpfwto9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JefvKU8w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D419B606A329;
-	Thu, 17 Dec 2026 11:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B37606A31D;
+	Thu, 17 Dec 2026 11:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpfwto9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0126D1F01564;
-	Thu, 17 Dec 2026 11:35:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JefvKU8w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BE41F00936;
+	Thu, 17 Dec 2026 11:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507330;
-	bh=lNT2Yh5jzMdAI0uZC9J3XVbuV1G6wLDdTdIkJPRbKkE=;
+	s=k20260515; t=1797507431;
+	bh=zl+XVlgj08732KqWbSKA6vU2gh9GdasNSvOpR/LZ56Q=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fLpfwto9cvCUWLVoT8qwf42S1aIIpmg/xA685uqIUR/NXCApZWLTzUxczBye3xZc/
-	 sd08oqEDY+JqzSGdQIE+x9NrfH7P+Ec/3b+/sOdXqzg6Ofj3osNiBe2ld8Wh/otmkj
-	 7jsTHMGiyikdCgBQbV32guup0OLCMaFsNNuy/kEgq8CUB+19yjt9G45lkqPP+KJDDY
-	 +2Mu9Bv4bd8Egve4yRRvbLVa1qPgPN4sG9quEGpik/1HwmVDt3haXHibPj1XEufznD
-	 Q+xVguV0u94RmPn9vccYpHcfqNE0H3OlvX2mQq8SInr3k3l64C42uUs8q++7Z/ipqx
-	 SQUpASVobPV6w==
-Message-ID: <3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
-Date: Thu, 17 Dec 2026 12:35:26 +0100
+	b=JefvKU8wh2wxKJ64d2kIEwBloIBxn84xsyO5F1shKzXRCuh1KFGSvu1Kn5LHOHHhE
+	 BaTLwLtail4TTRyIRlca8vwKHYK1f23KT6YBXPPj4U8iol5cZg9jeYGpTCGqE3Ybgo
+	 0t9gI91iSOZq7yO4pz2aBpvGd64OdHRoihqEu5qBjQN8SnmFoo5AVgLKGFKAkljw0N
+	 zvHwdyTjCFTVM80wYhmQBguE9YlkZFogdQr35b+801oNbES5YXs4wXQOrD0+Wd0+n+
+	 zbqwXJGR99p/rktUzR8xvkDxaNTBVNGLGCRQ6UqHAQ1iXeP5W1jwzGsFNQGWUZtAvE
+	 vW2uFcpTwyjyA==
+Message-ID: <b480c687-6ee4-42f9-91cb-56d13c195892@kernel.org>
+Date: Thu, 17 Dec 2026 12:37:07 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,40 +51,38 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH] documentation: iio: Add temperature scale
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
+Subject: Re: [PATCH] iio: chemical: ccs811: Restrict data-ready trigger to own
+ device
+To: Nikhil Gautam <nikhilgtr@gmail.com>, linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, jic23@kernel.org, dlechner@baylibre.com,
+ nuno.sa@analog.com, andy@kernel.org, andriy.shevchenko@intel.com
+References: <20261214114829.20358-1-nikhilgtr@gmail.com>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
+In-Reply-To: <20261214114829.20358-1-nikhilgtr@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 15-Dec-26 8:11, Matti Vaittinen wrote:
-> From: Matti Vaittinen <mazziesaccount@gmail.com>
+On 14-Dec-26 12:48, Nikhil Gautam wrote:
+> The CCS811 data-ready trigger is driven by the sensor's nINT line, and
+> its set_trigger_state() callback reprograms the MEAS_MODE register of
+> the sensor. Nothing prevents another IIO device from attaching to this
+> trigger, in which case set_trigger_state() is called without the
+> CCS811 device being in buffered mode, so the MEAS_MODE read-modify-write
+> is not serialised against direct mode accesses of the CCS811 itself.
 > 
-> While drafting some IIO guide, I noticed the scaling file for raw
-> temperature values is not listed. This was a bit confusing and for a
-> second I was thinking that I may have misunderstood something. It is
-> reasonable to assume, that while I am unique, there may be others who
-> are somewhat similar, and can thus end up having that second of
-> confusion as well.
+> The data-ready interrupt is also only useful to the CCS811, as nINT is
+> only released when ALG_RESULT_DATA is read, which is done by the CCS811
+> trigger handler.
 > 
-> Prevent accumulating more confusing seconds and add the missing
-> temperature scale file to the list of documented files.
+> Set .validate_device to iio_trigger_validate_own_device so that only the
+> CCS811 IIO device can use its data-ready trigger.
 > 
-> Ps.
-> I still have a nagging feeling that maybe there is a reason for omitting
-> this file, and maybe I missed something. So second of confusion has
-> already become a good minute of feeling unsure!
+> Fixes: f1f065d7ac30 ("iio: chemical: ccs811: Add support for data ready trigger")
+> Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
+> ---
 
-This should probably go under the ---.
+LGTM.
 
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
