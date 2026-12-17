@@ -1,81 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524647;
-	b=i6ZMylac+3RWbwJ/l96SxDSs6Ouq/89kLv82gKFd+/CJCl1dNMMBn0SnKSThxlaAWmyJ
-	 XCYjPhqmgTTEZrH5S6TYTvRiHUVDLzJJP+NFLggSYnF4/RbFxYIWUptq4BPnBztut7JBf
-	 VUTpRLGfoFzkn1BilzXnqXVKbmx3ApMpSX7hkiBAbYMTEpc1H0QAaPvJD0LEV04iqp6NG
-	 prbn5HhF5mlx6hr416fRICf7k7sZMh20xNwoJtJKywOuvxxvbgdljRXJRG4m9aW0v3xUj
-	 ixqVWq+uJDpuSDqQBrC0U/cl8S5Z+diqG9O4Gk1Wk8GfAqbhQSHy7b7jVD5TSa2QG9Q==
+	t=1797525086;
+	b=0JflBJZXIN4u0lzgYOfYC8CxhFGi82N6LARBm6FmgGZhd4ZDQLYcPJR7hznF3ZR40Kcd
+	 y2CZ55YP2IAWZzdRh+qOLX1YLWCV7r2Qj0+f634E/wzS4CB/ZJzBQ1QDE1BTmwtpP9adF
+	 cgR/OvvjccW5+/NlOUXkMpTFsUz3khrMQYudBmYhTB/CqxSN7UFEm8DYogCmBgmR1ql46
+	 mLUFmmxSUnglg9PQ8NgX1ogXFEj/IDEU+8zN2TeN4IetyyFH2m4FAp9Y+cn4/vrPNy5/i
+	 3DHlI4rw7ZMD3RvA5rJ1tYGCi5Siur2+nw4ioOu4E6+HokawbaGYTQCkGLuYd2wArfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525086;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=A3u0XjvW6ysz/j7wkVisXBeTG1FUDpo4+1/3QXqCaL0=;
-	b=18xrDSjAiYTpbsMt40UsAJEpQ6MF8w6QNGE4u9nCipJdLSV4OUvnp5T9VpdfYOAMr5iC
-	 d5zwI7EybvJ2IXqFyHKqRgh+ZntFmv2sqQZleOzCXMrERIfpGnUAbEOWDk48WxtZwC+Fo
-	 u23WUVcGUxUCcS+1abO8g+RpxEjcpgqLdaV0s44nT3LS3J0ts+zR5WdWdHaSk7Cxc5M/4
-	 zWPYsW+7FGIn+516c6oUt9aCWSS6fFbQQ70jVgRtNBCYT80hVooCHJmAXEaL6oa3F4qHB
-	 rsYLhFAYKnmbug9qzXSYRU0HlaTwe9V9e+SN1rKFWdtA0HbCVoTh0Ki+7SDA1SQfDBQ==
+	bh=cuNcoQ5AFcyVDJquNeIbJzIiAz3Id3UYSOyviI3DIOA=;
+	b=O0n/VmrobkLuPGZ4GWhtHZY1zYIN483kfH49A9DLWd+HkALDq3lQQKtXZX7BIbMhD65I
+	 Zrztyht8EOCk08l/6bo+4bjIyiW4221DuvA6mRreYuK5SIA5fzPHshcNTOLqogLabjgdC
+	 LyBTiZ0Gj723aYbTLnaLw5jBZNUcNknSoNA9SnyM2Xb84B/+XFlYJgKWr0QEYnq4XX7VW
+	 vBogWYfYGLKccmbxmkpZdi6Ev+c9n+uiLx5WpMZLxd4MluJsCpXdmK/NCKDfKeUb582kX
+	 EnaEl0o3MPkiNCe9ZJ2JsMoFDiSE8XA+9ZwbniDPEplTpgoh2LuvGLy8mxSeaiwh7xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMuRGBRx;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fuvjfIpq;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA9D606A31D;
-	Thu, 17 Dec 2026 16:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA9D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FB3606A31D;
+	Thu, 17 Dec 2026 16:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72FB3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMuRGBRx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fuvjfIpq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797524647; x=1829060647;
+  t=1797525086; x=1829061086;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=OGdVGSRhc/AvEnHgOeQrYtNYNO+2R7zLrx1YsUvvqL8=;
-  b=FMuRGBRxQglBe30BrpPLchUq+jsULpYnQB+ThkYah8VcKv2H9ZmsfI68
-   4rpUslexf7pbJd4ACEjoRsmQkPFdVtKxgCbnMvPqWDkuGaEY/yg1p3pj0
-   FdpkBjYBRdDRGXNCOmZidRL7CZTrt4UfZb0Fra1+j3TjsvPiqsM6cXrXG
-   ERLps6C8zvzNe5iyuHPkwQvDlVIH/QormG+Tbi28oa0osx5KZKqW4LHMx
-   v8P8gkJMP9JJONUd9JeJsPhx7ZKoDMrv3VTGL0b9FtzTEph/PG94gBkio
-   Wa01hnm0VGfGV7ctEbFFMwpl5aP5v63fLnvgvmgFACY9u59OzZFJ2PCUX
-   g==;
-X-CSE-ConnectionGUID: XlI4gfY6SzOhrP6/tkK4lg==
-X-CSE-MsgGUID: Jt/O7vrkT4uz5rLd9mZlYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1416589"
+  bh=cuNcoQ5AFcyVDJquNeIbJzIiAz3Id3UYSOyviI3DIOA=;
+  b=fuvjfIpqTrbdQw1RHz5KXrtUaFtE9J79ugcXluKKPnsB8XtmKg5YL8+m
+   5AiIJcEFkMDJ5bMtXhxwnCMmsS7UzWOZq+u7J9PiZ03moyt6cIvefinGY
+   ZIFAHKB0aMNPEVbaYfnxBAZVF2qKksaHZTmBVRcYTjNMiHmLoMEN/4IIs
+   NqLndxaOrWDLvR/BoGzdkPUwBgJWJwK8mTAY0PVaDYy3Ky1hUcmPzSid9
+   FHjT4E5A6Hv5HFUyNzzobFuQWwzFCLo4J+dmuT7WWpdLVRxgcaO3ZkTed
+   VTpXygK7yWDCeKvofnxY8G4QVBeGrHD33fjQQF5ub5dkoPqekvBqdIgVg
+   A==;
+X-CSE-ConnectionGUID: w9qPPHoDQcGNBl/4UAifkQ==
+X-CSE-MsgGUID: VWKJZlZcRx2TnuzQ0tenJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6662727"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1416589"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:24:06 -0800
-X-CSE-ConnectionGUID: H7/T4BpFR7+lOoRNDq2eSg==
-X-CSE-MsgGUID: 5J0mct6bSnCBu3MaLiPq4Q==
+   d="scan'208";a="6662727"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:31:25 -0800
+X-CSE-ConnectionGUID: X9RfZgNuQ7+EV9Sb2RQMJg==
+X-CSE-MsgGUID: C3X42YtRQQG6t5jmqg/SYg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17711827"
+   d="scan'208";a="9246846"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:24:02 -0800
-Date: Thu, 17 Dec 2026 18:24:00 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:31:22 -0800
+Date: Thu, 17 Dec 2026 18:31:19 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <ayQMoO_tAeqsy_HG@ashevche-desk.local>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
- <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+To: Nikhil Gautam <nikhilgtr@gmail.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org
+Subject: Re: [PATCH v8] iio: chemical: ccs811: Make sampling frequency
+ configurable
+Message-ID: <ayQOV-xHRBHwEJxD@ashevche-desk.local>
+References: <20261217122254.13881-1-nikhilgtr@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,167 +82,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+In-Reply-To: <20261217122254.13881-1-nikhilgtr@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
+On Thu, Dec 17, 2026 at 05:52:54PM +0530, Nikhil Gautam wrote:
+> Allow userspace to configure the CCS811 IAQ measurement rate through
+> the IIO sampling_frequency attribute.
 > 
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
+> Support the three IAQ measurement modes with sampling frequencies of
+> 1 Hz, 0.1 Hz, and approximately 0.016667 Hz, corresponding to
+> measurement intervals of 1, 10, and 60 seconds.
+> 
+> The drive mode in MEAS_MODE sets the measurement interval of the whole
+> device. ALG_RESULT_DATA and RAW_DATA are both updated at that interval,
+> so it applies to all four channels, and it also sets the data-ready
+> trigger rate. Hence expose it as the device-wide sampling_frequency and
+> sampling_frequency_available attributes via info_mask_shared_by_all,
+> set on every channel so in-kernel consumers can also query it on any
+> of them.
+> 
+> Preserve unrelated bits in the MEAS_MODE register when updating the
+> drive mode, and cache the selected mode after a successful register
+> write.
+> 
+> Scale the time ccs811_get_measurement() waits for new data with the
+> selected measurement period instead of the hardcoded 1 second, which
+> would otherwise make direct reads fail in the 10 and 60 second modes.
 
 ...
 
-> +CONTEXT_ANALYSIS_acd10.o := y
+> Changes in v8:
+> - Convert the data-ready polling loop in ccs811_get_measurement() to
+>   do {} while (), and drop the + 1 from the tries calculation : Andy
 
-Why?
+I believe I expected to see this in a separate patch.
+But I don't remember if Jonathan expressed his opinion here.
 
-...
+> - Make tries unsigned and declare it on its own line : Andy
 
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
+This may go to the above mentioned patch.
 
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
-
-Move it to a group...
-
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/serdev.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +
-
-...somewhere here.
-
-> +#define ACD10_SERIAL_BAUDRATE		1200
-> +#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
+> - Check i2c_smbus_write_byte_data() results with if (ret) in
+>   ccs811_setup() and ccs811_update_sampling_freq(), as it only returns
+>   0 or a negative error code : Andy
 
 ...
 
-> +struct acd10_state {
-> +	struct serdev_device *serdev;
+>  static int ccs811_get_measurement(struct ccs811_data *data)
+>  {
+> -	int ret, tries = 11;
+> +	unsigned int period_ms = ccs811_meas_period_ms[data->mode_idx];
+> +	unsigned int tries = period_ms / 100;
+> +	int ret;
+
+With that, in the first patch you will end up with
+
+	unsigned int tries = 10;
+	int ret;
+
+And then update only 'tries' in this patch (+ a new variable).
+
+>  	ccs811_set_wakeup(data, true);
+>  
+> -	/* Maximum waiting time: 1s, as measurements are made every second */
+> -	while (tries-- > 0) {
+> +	/* Wait for up to one measurement period of the selected drive mode */
+> +	do {
+>  		ret = i2c_smbus_read_byte_data(data->client, CCS811_STATUS);
+>  		if (ret < 0)
+>  			return ret;
+> @@ -203,7 +291,8 @@ static int ccs811_get_measurement(struct ccs811_data *data)
+>  		if ((ret & CCS811_STATUS_DATA_READY) || tries == 0)
+>  			break;
+>  		msleep(100);
+> -	}
+> +	} while (tries--);
 > +
-> +	/* Lock to acquire during CMD/RESP sequence */
-> +	struct mutex lock;
-> +	struct completion buf_ready;
-> +
-> +	/* Single buffer to hold tx and rx data */
-> +	u8 buf[16];
-> +	u8 buf_idx;
-> +	u8 rx_expected_len;
-> +
-> +	u8 inst_num[10];
+>  	if (!(ret & CCS811_STATUS_DATA_READY))
+>  		return -EIO;
 
-__nonstring
-
-> +};
-
-...
-
-> +static const struct acd10_cmd_info cmd_info[] = {
-> +	[ACD10_CMD_READ_CO2] = {
-> +		.cmd_code = 0x01,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		.rx_frame_len = 9,
-> +	},
-> +
-> +	[ACD10_CMD_CAL] = {
-> +		.cmd_code = 0x03,
-> +		.tx_frame_len = 7,
-> +		.tx_data_len = 2,
-> +		.rx_frame_len = 5,
-> +	},
-> +
-> +	[ACD10_CMD_READ_SWREV] = {
-> +		.cmd_code = 0x1E,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		/*
-> +		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
-
-SW rev
-
-or even
-
-SWREV
-
-(assuming this is the acronym used in the datasheet for this register).
-
-> +		 * However, sensor actually sends only D1-D10 (10 bytes).
-> +		 * Hence, rx_frame_len is 15 and not 16.
-> +		 */
-> +		.rx_frame_len = 15,
-> +	},
-> +
-> +	[ACD10_CMD_READ_INS_NUM] = {
-> +		.cmd_code = 0x1F,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		.rx_frame_len = 15,
-> +	}
-> +};
-
-...
-
-> +	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
-
-Be consistent and do *not* rush. I already commented on previous version which
-is not addressed here. Wait at minimum 24h for the simple changes and a few
-days like for this. I would *not* expect to see any new version before Monday.
-
-...
-
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *acd10 = iio_priv(indio_dev);
-> +	size_t consume;
-> +
-> +	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-
-This requires minmax.h.
-
-> +	for (unsigned int i = 0; i < consume; i++)
-> +		acd10->buf[acd10->buf_idx++] = data[i];
-> +
-> +	acd10->rx_expected_len -= consume;
-> +
-> +	if (acd10->rx_expected_len == 0) {
-> +		acd10->buf_idx = 0;
-> +		complete(&acd10->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-...
-
-> +	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
-
-> +	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
-
-Do we really need this? The below check and error message already enough to
-tell the same information (just needs to be deducted from: driver probed
-successfully, driver didn't spill the below error message).
-
-> +	if (baudrate != ACD10_SERIAL_BAUDRATE)
-> +		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
-> +				     ACD10_SERIAL_BAUDRATE, baudrate);
+>  	return ret;
+>  }
 
 -- 
 With Best Regards,
