@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529021;
-	b=Bzlm5rlcQqwEVIYEuYTjXvfwzXhyrFvLXx+vn/mmTnuN7oMxw+yFHdMfQLZOrRqweSaW
-	 Lf8vFrVaHR7hZnyG7/tNeiXxiOqcSntSSQk3m3xEcLVNHV2d99vbP/dD8wNH+AXFZeUyy
-	 rEiPztmtDU0fN5A7WnxHHWBbPKaBHgs+Iv2E0zXRSk6P9SlreLLUJzUAm6gZOacQEiX9s
-	 PAqFT8i1wG+o5WdO3Cu1qDpWPf6yu6i2FxbFqGj/mILM7IObu21Upgql4xKkKnTw3SJDf
-	 aC7/qm7PdPB4SMS0EP2HNxwhqsPBNxsberdm0/ZYFCAmEhhfMXokvZN7Zv30SZx1oaQ==
+	t=1797529698;
+	b=alZJLVmVMYfG3RaaOIMvpgEJurfmoqEa+hcBoXc0tNDv5+z4kXkG8ByoWVFXolMPrIxg
+	 WC0bR+Qj7esJwjIOvMlIiEwJsWPgHrQqunN3LF3EHb7NTsrq19PiZsqX90i7Dlh5oUIio
+	 DU9Z1KY9Iqf9EDtLrjZUWYR7oaqcsnryWal4HqANY+33IqGuQWMQHSnvqvmCL3+dQsqJ7
+	 RYRO1y4ZpORENvuf04uxxQq8K+38UVXb6pcBNEmOUptZhZIMdcdMJwmwjBSdXslfmwezp
+	 jHYIe/SReTvzxDkXgh0knJ/Dp+6nGK/LnlQx5UsccwVXXe/X7X31cuHQRD6PgRQT8Zg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=IXoHuWa1i94NQHzkgrfQsvckmDsiC4BzexuxTlQvM8s=;
-	b=fShHob0b2GoZUctVWFjQN6iFHzeSF4jpQpxvjCrvU5odFSSylczUKPW0oC884r+ivw+Q
-	 8+q4DyPpkhm+1vqJ8ZprNdUgGAcZLcwY/y5MGdZt7NyYamWtpfo5ZCdyJIe0nANH9FFGn
-	 C4yf/QVhwdb3PIFFFG4QkTbkCybEZaHeoTLzmUHxlXi2arBT0+Z95xSaogrc8auBjhwgt
-	 qH85B/r/as+TInmjRh2voKv1YB19mRB1vb1q1HV7FAzzpuVx+XLRL8BpWmYI4C3JZDv0D
-	 eRMDgiF5U4aNLlQM+A8tVfEWd4mlCxI5BmipRaTHwnLv+cXAQUoKgeG0tuD3cY2BldA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529698;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7OJr2h9rqxI0QqAU/N+PiiECbBoieWIwfy2Yn1rKGRI=;
+	b=3xEZVWpHey+10gOQIjCqwdDT9u/F/vLAhtMjzLjpvY5bUdJ8lI+GsuEo+oDemiqx4Qcd
+	 NyY2yicDB6s8L9RGnMfkTn3ugdfxYGCqC7Snr68PwQ8W0sYuQA6At0AvilcDHBDxUn5+x
+	 BMxeTiacQo6QMM68mtpQUSuZvaT+lKp67/THEZFam+HOclrowazkqkBmu6Iu+DG5iW2AF
+	 UJeo4pkLWvTHpuwNwL5PgAzjcH66DwWrcVnE9xQJPKig2yCj201CoTEk5DciZaMQnkXVz
+	 aXqUxBdZvnrcNqTcsEHww6Ef4qi9LdvsYucEfjBULtI4mF5H7fmRWmm/aCa8xzXnqdg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVYYwB6j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=de.bosch.com;
+	spf=pass smtp.mailfrom=de.bosch.com;
+	dkim=pass header.d=de.bosch.com header.i=@de.bosch.com header.a=rsa-sha256 header.s=selector2 header.b=KEKmNVmN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.52
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011052.outbound.protection.outlook.com [52.101.70.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FC7606A337
-	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 17:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FC7606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D75606A329
+	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 17:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7D75606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=de.bosch.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.bosch.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVYYwB6j
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-86288992de5so635515a34.1
-        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 09:37:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797529020; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n1nCNy9p4wpHJDRgnOf9+Q/5g9F4vYwWMNV53P3spfnKnzlIck/X0l+CGXx6g1PonC
-         DZw+X8hvCO+KqYd3P1g/5WURaRy+zjUFg3GwIyDgI9EfsxL0Cn6hgC4Rd8/PqOmvb2fg
-         4WGeKVqjyXRqRuEuC40sQUBR4lSkidEjTuzjV/NH5c0tM+FBXU9FxVDUM4ZQKigLMwaA
-         wcKdHJI8KMw/FRUT3URxNKw+CH3xADmjU+ya8HKGmE6+Pbw1xyKkwVuKihXNPTXaEjVX
-         06KQy+4srFQP8dsMWfQC1rGWwIGAv/D1mZuM70L5XNrTeCXawrS8gJpRuxtWUPiMyHSo
-         Rp0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=IXoHuWa1i94NQHzkgrfQsvckmDsiC4BzexuxTlQvM8s=;
-        fh=nPnZcqUjQO0TKqMNXk5yd280YCjaN4yjTyNoWput5es=;
-        b=rq7zA9u5yEl/+Su9dGaiCBsTSHIdrthR8fiLYwhdklyny6f5YM7xiMXTPkIrIv038T
-         RP4DFqPHKu5FNriX92Yf48BVJXfo1obbDk9WG9H9At/J6TloNMHvJedH/M2+WjMPSa55
-         6hsZZPbrizah/fCTcvlytz8/wjBzGPuIQAYodVQIPD3TWPSTfrFSA54MSdoowuiED48R
-         p3ik0u7L2CYShKD3/sTWfG7VLmhg8shsmzGaAmnS/aZgVVIiYOgpPgNrwv7v+ToMQk+B
-         rKyYx3nBowz/0qLYqh3Y13TMdYhqXpeJybCjJ0OCalEna0vIICFscQ9I6KPWUGqBvygO
-         47LA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529020; x=1798133820; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IXoHuWa1i94NQHzkgrfQsvckmDsiC4BzexuxTlQvM8s=;
-        b=eVYYwB6jlg9ybFQqZvUECy1Q1V91C9zzhgp2ICxlGK1WBz3qHLm9RJTLZJXh29MKyF
-         VgshiZeVcKkJ0BziJOljVO6W7gSHNJW2yjMOfpCXP35KeOouwV05Iy7yTBoeQtqBLHEr
-         C9/DysTDdRt1tt32ZJxkg+NHUrzOSI8uWvUs45q3nYIGxZDBbIvEHXRI8hls3F3JZ2ev
-         CwMBJRxgCDwXThBwjqCoodLAPDaXUxNemt6Bnn9HpBA36EnQJ03VUnB3O+Qb2wqGG6zL
-         KfxGRVvwF8JTc/KsTAGk9KOmuqBuPgm1ycgpXIckhXF6MgOrv2KpHpzekr9xvjq5DgOa
-         sTZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529020; x=1798133820;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IXoHuWa1i94NQHzkgrfQsvckmDsiC4BzexuxTlQvM8s=;
-        b=lWfO3sWYdUfvNF7cXb0ZS0SAh3NxYxX0QuldZR7TJP3ff6hLBt0HEQ8BEAEZevLTvc
-         w03TwMqEm+UHQnKWGv72Q/oqcAmHeyBcC/i89HtnJa7wKIKewnrb8krTpYuvr8CqQ9pn
-         dhrEu6V7/BIlCMoTu+v0jFos2TfI31kD6G1EDeJL27D9jfdChzeXn/BSa+4wZLZJuSQ/
-         PWmETdXzRMIPcPCzmf81KVSKYsv1ufSuFMi9zYwfYqOo+SivvYyyv3lu1kBFR3P/AUWK
-         /VfqF+5MqwFUnQw1Mn+RUm/KSDIGkzxBXNMC60jMsZmyRO43PVlfYEHR9EuoRB3YDj2D
-         xFYg==
-X-Forwarded-Encrypted: i=1; AL+hErE5swEt57XkXmr4n7is+Mq9konB4Ozjx6vcKtkx9A8u1+J8QLlL5LhstetESH3SdR/201NA1rm7Mqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQDhquPZM1zEcOLFAlwIKIGb642Lkyg5GqLOeZwi+6QnVNVm95
-	K2wxvF9LLcjDW6Q6IZvxhFklwQ3kugd39U+uDEgjgbxS9e8q7GSNJkgFaTsvJiPtvCu3H/tn7NX
-	lrBTWuRI7qSiqfgZACn3I/RKfkNrfSCI=
-X-Gm-Gg: AZFdTZfiQKuQ2JbWQ2A55eoeBz89Ck5+4e3o39fXOv2Z5nNqaDi+/22uJEHXTjTLeUg
-	3+3YLxNKz7l7idp1Ieia2LfkZ9q9/f/h6QfFlY1PW0iZBaw6XHq7rlgiOr4HCFhsCbyu2WzBENc
-	IpC+4oScCIen3p0zeJKg5U7TtuocfyXSZOyMqQ9tm6Dt7VrwLk/QO2C/xKitCzh1rlYetllGqzW
-	Z7RfqEGFXQu/i6YWorBM2X9LHQ8xTTQnchaJ5e03P3zNjpxMkkRUQnxDKRGQjLyl3axZXG1xQDx
-	5GAcMwPDZGBrUHUy2sz+pv6VHmZe26YmEXhliRm5rZ/X3vpJxjvArslzY3aD02U3vB5XGtPXyCo
-	TDgUm89h6KVRXSNCnnYMxes4mMzIag3qNruqXkJrndwsmx5rJR7fPN8smuxVBbmMmBlMLEIlGhR
-	I6yAZMDAHxNQm8AsXsp8QIZFxKxfqJFKFWhz/qS34V3de2EnVyWg/jeDNTB2W6rEU8qw==
-X-Received: by 2002:a05:6830:440c:b0:864:43d2:f8ea with SMTP id
- 46e09a7af769-866304f1b64mr1419069a34.4.1797529019689; Thu, 17 Dec 2026
- 09:36:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=de.bosch.com header.i=@de.bosch.com header.a=rsa-sha256 header.s=selector2 header.b=KEKmNVmN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=R9peZ7p50SkAOq7NfL4D8NivAc2PnJhnMIfZzBEYJxQXD+0vGmfBhC9ZYUlu6htKt2Mf28bBnvHXe3NAC0SnSCE5GBkEteHbhNI0B5lYxXLd2wNS6n+kFf+PBPANObI1OCXwZnLTiB0PmlBnumD6VitgAqKgkbgIbMtMBZrDgDPjSWq4A4cKhYvoXhWSayYBPnfd8P1gR0q3z1EoYRn4GQboVTfbgrWUgA+uwelf//MkGPCovt1xtO+Dw32zHalx1xDQyBzEVTFmSo6r598b0hpNQ7ua3mnZsfXjBYsCSWeRg2BXC0NBuIKAULgZMl4JxkwBQ7ywyyeOzgz9mdwBgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7OJr2h9rqxI0QqAU/N+PiiECbBoieWIwfy2Yn1rKGRI=;
+ b=uvAWmTwc2C3maHdbOkMxIMM9BKCSG29geSarzGJJkeQAMjIy03waQcGJ/tUafv1f+w97G7xNeQv5MtszImWZxGLthGvB3BOfCx2zynGeBDAxQHZurgjFx/jH0JfWjEvPT9/BEXcNkgO51qHTq8fUg3kDLUZRLAkS7/wKp1su2DFMwLwRGXFh9S/1z32GS0OAqFe5CgVnf8g3yXeQ5bd5DmUr0xbZidMcCknB6jC0K0c16dJphDOsW9YLGwEueJTrAVX1PmPkn6EVx5p6BZk4hcDfDwgzjJThw9xS51IwNwNyBItEctkRqe28pdiHwE+SMLp/LPp3GbckBUgD2xSgJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 139.15.153.206) smtp.rcpttodomain=kernel.org smtp.mailfrom=de.bosch.com;
+ dmarc=pass (p=reject sp=none pct=100) action=none header.from=de.bosch.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=de.bosch.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7OJr2h9rqxI0QqAU/N+PiiECbBoieWIwfy2Yn1rKGRI=;
+ b=KEKmNVmNSKRVsmhKzLe1WK+wHKTj3qvVuNax0PzAdd+GsTYILG6/ykXyPdHEYBM3WTFx87CcCu6xPDvNtixgTI9WCblt4Kx6IxcgAcKYWJsc84iXmyeHX+8kT2L0naZE+0mI4cpliyUjWvMIf9H6dbUJJh2rZ1Kh42LmEfZRQ59DSIKbp7qs8pHmhFrDZJmv5c0yvOmKpCcbZhhHrB8ZqFyttsfABRMQIbwrqZioNbesdwXdCfbUbrobqlYeTwXr+FNBuMpcTnMMl1EuSYijCH0q6RYOli84tUd44U1NqhW6IsRUuojR2eNgRVqR/slK6kKYBTIq5MM++SnnV3De+A==
+Received: from PA7P264CA0429.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:37d::9)
+ by GV1PR10MB5820.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:53::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.5; Thu, 17 Dec
+ 2026 17:48:10 +0000
+Received: from ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
+ (2603:10a6:102:37d:cafe::a7) by PA7P264CA0429.outlook.office365.com
+ (2603:10a6:102:37d::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 17:48:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 139.15.153.206) smtp.mailfrom=de.bosch.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=de.bosch.com;
+Received-SPF: Pass (protection.outlook.com: domain of de.bosch.com designates
+ 139.15.153.206 as permitted sender) receiver=protection.outlook.com;
+ client-ip=139.15.153.206; helo=eop.bosch-org.com; pr=C
+Received: from eop.bosch-org.com (139.15.153.206) by
+ ZR1PEPF0000E6B6.mail.protection.outlook.com (10.167.241.69) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 17:48:10 +0000
+Received: from RNGMBX3003.de.bosch.com (10.124.11.208) by eop.bosch-org.com
+ (139.15.153.206) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 18:47:44 +0100
+Received: from SI-C-011FT.fritz.box (10.142.118.75) by smtp.app.bosch.com
+ (10.124.11.208) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 18:47:44 +0100
+From: "Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com>
+To: Jonathan Cameron <jic23@kernel.org>
+CC: David Lechner <dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?=
+	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+	<linux-iio@vger.kernel.org>, "Ponomariov Pavel (XC-CP/ESD2)"
+	<Pavel.Ponomariov@de.bosch.com>
+Subject: [PATCH v3] iio: light: apds9960: Use modern guard wrappers for locking
+Date: Thu, 17 Dec 2026 16:56:32 +0100
+Message-ID: <20261217155632.1972665-1-Pavel.Ponomariov@de.bosch.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayMEp6xhZnJxdUs7@ashevche-desk.local>
+References: <ayMEp6xhZnJxdUs7@ashevche-desk.local>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,38 +113,288 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-b4-iio-htu21-octal-perms-v1-1-db63b0a61968@gmail.com>
-In-Reply-To: <20261217-b4-iio-htu21-octal-perms-v1-1-db63b0a61968@gmail.com>
-From: Vidhu Sarwal <vidhu.linux@gmail.com>
-Date: Thu, 17 Dec 2026 23:06:48 +0530
-X-Gm-Features: Aa3M54rjDidjV3_zOo_t73m3kB41H50Ijf17naBBvSaA8b9lZPcj7D2g0S8huB4
-Message-ID: <CAFqz8LLhPU3Ta1MC6NXybEOQ1bbsWSvwFbD2s4f211NTNPr+6Q@mail.gmail.com>
-Subject: Re: [PATCH] iio: humidity: htu21: use octal permissions
-To: thedirtypanda001@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6B6:EE_|GV1PR10MB5820:EE_
+X-MS-Office365-Filtering-Correlation-Id: 08cccf81-f291-4c3c-a21e-08df5c65ea73
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|376014|36860700016|23010399003|56012099006|5023799004|11063799006|261009223027099003|261009221227099003|6133799003|18002099003|22082099003|261026140227099003|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	2AGN9rdKFaMTXYt78FYLmiHDVgSsaFENdYhtiaLH+o0t0ROMv91SD7zSMiqHx3U//1RAlpTh8c5MnBdTWQONkj0iId5H/kWQrVKot8Fkeb2tcGaOOCaob1rrGTe9RS+vlheBpdRvowysTJdC5+fVyF/ht8queWM5248AYxaQOVEdthlLin5JbjnZnDvZxMNKRGCuLWAi/IURR5H5PFw8oTYyhsybcb1qkdXrVgjIwgTJwrQPzgTSWyfEqZmSu1UKGIRWwbTz5sF7nIG0LIrxO59zqKtVCCC4Pykz7VL1QoyqaO6dJghY7Za/o726tJxBiWH2c0BFqZZ6w8IHxTIUn6JPILlaN+tMFz4u8KaNqCZtJRjw3TlNZLzG+I7rTgLHilf2qKMd1XoE3f16nMjILZFQ5a4AJ+Necgz5ChrHPBAJz+enZeM+eMUZONa+OmRfx0R/+OOwPFU8Yz8gOgUsC3m5NLHyDE7SgvEVhyrWrrPlxeulg40G4i5jxUVemCNzUfqamjW6SenL4GCky8WeXVyCVyOo9XWBPUuer2t3fW2HObpNiZNWFik3KKYiTf3pCJ5cGyx2Q7WMbYw/Ju4+GuyJ4hJ8DHaCKpVRbOJ57dCHSPe91Q9soXedJIslh/uibt2zW6hmoGBPtSax5TDQCLZtRN+002yrK0JjYl72PkYX8pVkHjUxLV6cOC+lyxE7r40aRPfV4lqLFtX1khTqjA==
+X-Forefront-Antispam-Report:
+	CIP:139.15.153.206;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:eop.bosch-org.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(376014)(36860700016)(23010399003)(56012099006)(5023799004)(11063799006)(261009223027099003)(261009221227099003)(6133799003)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Pi4GvGiVKlAG8aHUPCZMD/n3aS37IGQQFHg8buDhppNG71CtuOBFSeXCAt2X9QA00G4Vwm0xptODXAIP7YdkdImPVFP+Nh1RdgB3krgvW6lmGUdhF7PmsnZGD7ugS6i5LFihXsEeIlBr8gmI+4lw48RiDC/+vOz2e0FXstrmk1a6PLEt2cZKdkiY5gWGPy4USG0rtQHxbR5tTq6nG/L0r+3/Qj6f5mhRxlMLKYxdCAHl2zHujt/xev8Vihp77Y3H65mVqeYwbNqj9QQ1peWisZP7PT+LwnW9ze0lokGWjPMDDUb4TBWg8P9d4Mxedrs9D4JCHun7g212R71lw0fLdcr+fPjTPwI+GdHtWeBbhC019bs2T8Tnk/18kWWxVJY+9tpJtSpta0CB2h8FcRG28czDv4Hx+1gWC4R00SrVYYJUee9YpmYqf1hmCwbMr+ci
+X-OriginatorOrg: de.bosch.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 17:48:10.4023
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08cccf81-f291-4c3c-a21e-08df5c65ea73
+X-MS-Exchange-CrossTenant-Id: 0ae51e19-07c8-4e4b-bb6d-648ee58410f4
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0ae51e19-07c8-4e4b-bb6d-648ee58410f4;Ip=[139.15.153.206];Helo=[eop.bosch-org.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB5820
 
-Hi,
+Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
+and scoped_guard() macros. This simplifies the execution pathways, makes
+the code cleaner, and prevents potential resource leaks by ensuring locks
+are automatically released when exiting the scope.
 
-> -static IIO_DEVICE_ATTR(battery_low, S_IRUGO,
-> +static IIO_DEVICE_ATTR(battery_low, 0444,
->         htu21_show_battery_low, NULL, 0);
-> -static IIO_DEVICE_ATTR(heater_enable, S_IRUGO | S_IWUSR,
-> +static IIO_DEVICE_ATTR(heater_enable, 0644,
->         htu21_show_heater, htu21_write_heater, 0);
+Tested on physical ARM hardware with the APDS9960 sensor. The driver
+loaded, probed, and executed cleanly without any locking regressions.
 
-A similar patch was sent in August and invited some comments, please
-have a look:
+Signed-off-by: Ponomariov Pavel (XC-CP/ESD2) <Pavel.Ponomariov@de.bosch.com>
+---
+Changes in v3:
+  - Replace break-loops with early returns in apds9960_set_it_time(),
+    apds9960_set_pxs_gain(), and apds9960_set_als_gain().
+  - Simplify apds9960_set_power_state() by removing redundant ret = 0
+    initialization.
 
-https://lore.kernel.org/linux-iio/20260802012329.9877-1-adinata.softwareengineer@gmail.com/
+ drivers/iio/light/apds9960.c | 128 ++++++++++++++++++-----------------
+ 1 file changed, 65 insertions(+), 63 deletions(-)
 
-TL;DR: Andy suggested using IIO_DEVICE_ATTR_RW(), so battery_low could
-use IIO_DEVICE_ATTR_RO() and heater_enable IIO_DEVICE_ATTR_RW(). The
-callbacks would need renaming to match (battery_low_show(),
-heater_enable_show() and heater_enable_store()). Jonathan also asked
-for the commit message to explain why the change is preferred.
+diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
+index afe520de60e2..fcb90492f2eb 100644
+--- a/drivers/iio/light/apds9960.c
++++ b/drivers/iio/light/apds9960.c
+@@ -345,6 +345,7 @@ static int apds9960_set_calibbias(struct apds9960_data *data,
+ 		return -EINVAL;
+ 
+ 	guard(mutex)(&data->lock);
++
+ 	for (i = 0; i < 2; i++) {
+ 		if (apds9960_offset_regs[chan->channel][i] == 0)
+ 			break;
+@@ -405,87 +406,91 @@ static const struct reg_field apds9960_reg_field_enable_pxs =
+ 
+ static int apds9960_set_it_time(struct apds9960_data *data, int val2)
+ {
+-	int ret = -EINVAL;
++	int ret;
+ 	int idx;
+ 
+ 	for (idx = 0; idx < ARRAY_SIZE(apds9960_int_time); idx++) {
+ 		if (apds9960_int_time[idx][0] == val2) {
+-			mutex_lock(&data->lock);
++			guard(mutex)(&data->lock);
++
+ 			ret = regmap_write(data->regmap, APDS9960_REG_ATIME,
+-						 apds9960_int_time[idx][1]);
+-			if (!ret)
+-				data->als_adc_int_us = val2;
+-			mutex_unlock(&data->lock);
+-			break;
++					   apds9960_int_time[idx][1]);
++			if (ret)
++				return ret;
++
++			data->als_adc_int_us = val2;
++			return 0;
+ 		}
+ 	}
+ 
+-	return ret;
++	return -EINVAL;
+ }
+ 
+ static int apds9960_set_pxs_gain(struct apds9960_data *data, int val)
+ {
+-	int ret = -EINVAL;
++	int ret;
+ 	int idx;
+ 
+ 	for (idx = 0; idx < ARRAY_SIZE(apds9960_pxs_gain_map); idx++) {
+ 		if (apds9960_pxs_gain_map[idx] == val) {
++			guard(mutex)(&data->lock);
++
+ 			/* pxs + gesture gains are mirrored */
+-			mutex_lock(&data->lock);
+ 			ret = regmap_update_bits(data->regmap,
+ 				APDS9960_REG_CONTROL,
+ 				APDS9960_REG_CONTROL_PGAIN_MASK,
+ 				idx << APDS9960_REG_CONTROL_PGAIN_MASK_SHIFT);
+-			if (ret) {
+-				mutex_unlock(&data->lock);
+-				break;
+-			}
++			if (ret)
++				return ret;
+ 
+ 			ret = regmap_update_bits(data->regmap,
+ 				APDS9960_REG_GCONF_2,
+ 				APDS9960_REG_GCONF_2_GGAIN_MASK,
+ 				idx << APDS9960_REG_GCONF_2_GGAIN_MASK_SHIFT);
+-			if (!ret)
+-				data->pxs_gain = idx;
+-			mutex_unlock(&data->lock);
+-			break;
++			if (ret)
++				return ret;
++
++			data->pxs_gain = idx;
++			return 0;
+ 		}
+ 	}
+ 
+-	return ret;
++	return -EINVAL;
+ }
+ 
+ static int apds9960_set_als_gain(struct apds9960_data *data, int val)
+ {
+-	int ret = -EINVAL;
++	int ret;
+ 	int idx;
+ 
+ 	for (idx = 0; idx < ARRAY_SIZE(apds9960_als_gain_map); idx++) {
+ 		if (apds9960_als_gain_map[idx] == val) {
+-			mutex_lock(&data->lock);
++			guard(mutex)(&data->lock);
++
+ 			ret = regmap_update_bits(data->regmap,
+ 					APDS9960_REG_CONTROL,
+ 					APDS9960_REG_CONTROL_AGAIN_MASK, idx);
+-			if (!ret)
+-				data->als_gain = idx;
+-			mutex_unlock(&data->lock);
+-			break;
++			if (ret)
++				return ret;
++
++			data->als_gain = idx;
++			return 0;
+ 		}
+ 	}
+ 
+-	return ret;
++	return -EINVAL;
+ }
+ 
+ #ifdef CONFIG_PM
+ static int apds9960_set_power_state(struct apds9960_data *data, bool on)
+ {
+ 	struct device *dev = &data->client->dev;
+-	int ret = 0;
+ 
+-	mutex_lock(&data->lock);
++	guard(mutex)(&data->lock);
+ 
+ 	if (on) {
+-		int suspended;
++		int ret;
++		bool suspended;
+ 
+ 		suspended = pm_runtime_suspended(dev);
+ 		ret = pm_runtime_get_sync(dev);
+@@ -494,13 +499,10 @@ static int apds9960_set_power_state(struct apds9960_data *data, bool on)
+ 		if (suspended)
+ 			usleep_range(data->als_adc_int_us,
+ 				     APDS9960_MAX_INT_TIME_IN_US);
+-	} else {
+-		ret = pm_runtime_put_autosuspend(dev);
++		return ret;
+ 	}
+ 
+-	mutex_unlock(&data->lock);
+-
+-	return ret;
++	return pm_runtime_put_autosuspend(dev);
+ }
+ #else
+ static int apds9960_set_power_state(struct apds9960_data *data, bool on)
+@@ -544,39 +546,39 @@ static int apds9960_read_raw(struct iio_dev *indio_dev,
+ 		break;
+ 	case IIO_CHAN_INFO_INT_TIME:
+ 		/* RGB + ALS sensors only have integration time */
+-		mutex_lock(&data->lock);
+-		switch (chan->type) {
+-		case IIO_INTENSITY:
+-			*val = 0;
+-			*val2 = data->als_adc_int_us;
+-			ret = IIO_VAL_INT_PLUS_MICRO;
+-			break;
+-		default:
+-			ret = -EINVAL;
++		scoped_guard(mutex, &data->lock) {
++			switch (chan->type) {
++			case IIO_INTENSITY:
++				*val = 0;
++				*val2 = data->als_adc_int_us;
++				ret = IIO_VAL_INT_PLUS_MICRO;
++				break;
++			default:
++				ret = -EINVAL;
++			}
+ 		}
+-		mutex_unlock(&data->lock);
+ 		break;
+ 	case IIO_CHAN_INFO_SCALE:
+-		mutex_lock(&data->lock);
+-		switch (chan->type) {
+-		case IIO_PROXIMITY:
+-			*val = apds9960_pxs_gain_map[data->pxs_gain];
+-			ret = IIO_VAL_INT;
+-			break;
+-		case IIO_INTENSITY:
+-			*val = apds9960_als_gain_map[data->als_gain];
+-			ret = IIO_VAL_INT;
+-			break;
+-		default:
+-			ret = -EINVAL;
++		scoped_guard(mutex, &data->lock) {
++			switch (chan->type) {
++			case IIO_PROXIMITY:
++				*val = apds9960_pxs_gain_map[data->pxs_gain];
++				ret = IIO_VAL_INT;
++				break;
++			case IIO_INTENSITY:
++				*val = apds9960_als_gain_map[data->als_gain];
++				ret = IIO_VAL_INT;
++				break;
++			default:
++				ret = -EINVAL;
++			}
+ 		}
+-		mutex_unlock(&data->lock);
+ 		break;
+ 	case IIO_CHAN_INFO_CALIBBIAS:
+-		mutex_lock(&data->lock);
+-		*val = data->calibbias[chan->channel];
+-		ret = IIO_VAL_INT;
+-		mutex_unlock(&data->lock);
++		scoped_guard(mutex, &data->lock) {
++			*val = data->calibbias[chan->channel];
++			ret = IIO_VAL_INT;
++		}
+ 		break;
+ 	}
+ 
+@@ -813,7 +815,8 @@ static void apds9960_read_gesture_fifo(struct apds9960_data *data)
+ {
+ 	int ret, cnt = 0;
+ 
+-	mutex_lock(&data->lock);
++	guard(mutex)(&data->lock);
++
+ 	data->gesture_mode_running = 1;
+ 
+ 	while (cnt || (cnt = apds9660_fifo_is_empty(data) > 0)) {
+@@ -829,7 +832,6 @@ static void apds9960_read_gesture_fifo(struct apds9960_data *data)
+ 
+ err_read:
+ 	data->gesture_mode_running = 0;
+-	mutex_unlock(&data->lock);
+ }
+ 
+ static irqreturn_t apds9960_interrupt_handler(int irq, void *private)
+-- 
+2.43.0
 
-Thanks,
-Vidhu
