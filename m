@@ -1,71 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612595;
-	b=UJk3pDPeWU0GM+RIXRDlvDKCNsFccx038HRoCtHVPNKxRojpYqOZyHsx2udlgpsRelZA
-	 61GlNz48n2pxZoSWf2HkNJSn+BAKqbbnXRTpmf4nc0sXnJ/873hbOAiZzJAjXUmjbfWbs
-	 Yv7/+yXLKBqUUclMotzmNnGV+HiaE9DLQ9FtQtZ2u/drdE/1mGyUraFyf6WMs+LknVXjK
-	 Vuf6zcIxZL7YAV1hoSRls+QWvhHFsjMU+h3cXzFWUzRGhqRQq7ARBrxyBewsWkFXwVp1f
-	 MXtO5y9ZXohM/oHHjRgBIlUg4ppQb/ojys0+trA1+ddiHoLzJZ+ohx6lS/NdaZygvEQ==
+	t=1797612985;
+	b=IwcZtxy/fM1wdw6XtTYT4Mc64xvrq/fAha848+PQATP/B4c6TVS49wLW+0ULsEGa48MA
+	 Yvz3DS2j6vb9bAfacOW2coVzsfe2h3jzbwf+n0GeOfygvdu2dHkuErrmwMKttdhxetZBI
+	 VapwdtT6rQ1LAW9L2UEcoL1lW0P4QpoNdO16kMMYKb8wIqlrLUvIYIkq2icHEREZG4tFc
+	 DEeNgw2R/3qjcPWp16G45X4kyCXp8cZjmf3OIJXunnkcQ83uFxKT5CMFUB6ZMwzfTmydS
+	 oHAI737sujSy6Z6A5DKB9pYwFutBFovsKapcc1qObBbdtqa3WuCR3dinq5KIlyNOheQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612595;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=PF2wsw8kfE2Jh0fTSuZMn9rslOIU5N3yMxYs/Au0V4g=;
-	b=UnhqofRhtrWol3JSPHwLz/cWbcsT/GsF01Ch48D202CW6AMGwptoU7gadwxcbz+SS6WM
-	 XFT2//q+wTc1ijcRehe7xaP8tDJpjFxLI7jsniIG+ilhkK/nGB4SH31g7Qae4RfCNzE0e
-	 9M4yreW7/MRpNJtBYvQyQ6/FeeaYjJVut0FQ/99+yaUHa/JYr2tFRUIEZ3wc053Jvn+xC
-	 pQoPS5uGZbYiYgA1O2WoL77JQblAxI+b/XiPX8dmfc939BlfX6WxmSstFnuS9hrazvsBP
-	 PBo/p2Hgo1F03d7Q5wtOMuIYE9wlo2qBVWVT1H7aUtqqIvW4dXuNZBaqCtt7Tk5XPsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:Cc:To:
+	 References:Subject:In-Reply-To:From:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hl51Y3EQ9clrzLQNp8I2bl7MVNgRUwLEutaKOif4yJM=;
+	b=ngN3/v1/0Og8lRbqonXwitLL5kPy+soCC5wI3T9864C0yMaY5JrplyylxPlXnnZKaKcN
+	 GE9DYTvwuYXdNTqs7LMHtyS/OIqjZOc1z8iknEkhw2B6AV9x1h8iCyN0iIElfbFYq6eQ/
+	 d4pwOutxWEbzeNGRD8N6cJqulwaZnC4iUSIEeLP+vUg59XuUGXPxjUhM/hvBXoSs/bsQp
+	 PH/I2saOQ9B2SQ59XSg61RpBOvYrUk2uHQcOAg3mmmzM8qAg2a3LS2vGxmFY9mIUX9bVL
+	 lXbihWy/6YI1Hr8gqy9UzHUoweMCnygVsKv7w/1UDUb9ue6D28AfPPk5bYf++0lH2xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="IrvNc/xg";
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRm0W+sw;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722F9606A680
-	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 16:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 722F9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED73606A32D
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 16:56:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED73606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IrvNc/xg
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id eaNIxAcfF4vCDeb9VxhIL3; Fri, 18 Dec 2026 16:49:53 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eb9UxmvbixnYNeb9VxN9zH; Fri, 18 Dec 2026 16:49:53 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b256431
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=z4Ol0WpqZPffjaY-HsUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=PF2wsw8kfE2Jh0fTSuZMn9rslOIU5N3yMxYs/Au0V4g=; b=IrvNc/xgR/cX
-	R5Ok2wNr0b8MReuQixQ7zfhmPB8lhphjpTcq/opbwc16LLc3/Oo7wnI1E3i7zeUsMxivsPJ5gPBJX
-	emEelwgfzFuw1iaYNmigp5epJ+8Ohf2+4Wzc3/EwRvqZlVxFz9fxA70QZNTco320fzSLgA7S8qC7W
-	jvBzvamO2lRRfgqyYibJ/MklmC7Fak8ffe2rsF9fiROJYqg4JFVGqULGR9ZE5TKBJrTaRc2dN5ut1
-	+txiT28chq+S3PBBcx1/XRjQS2n35/6hFNMeI2Nj7hO4rpUngSjpBjRSd4rDWrV2PMC8NpBK5UzLv
-	L8yrtYeP6khtFPmFFBDzSw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33924)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeb9U-00000000ifD-21fJ;
-	Fri, 18 Dec 2026 22:19:52 +0530
-Message-ID: <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
-Date: Fri, 18 Dec 2026 08:49:50 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRm0W+sw
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1561156f8f.0
+        for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 08:56:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797612984; x=1798217784; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:from
+         :in-reply-to:subject:references:to:cc:message-id:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hl51Y3EQ9clrzLQNp8I2bl7MVNgRUwLEutaKOif4yJM=;
+        b=FRm0W+swLtbFd5fqufeBDtkNHUn/FKUk5RWn2ZUKcRmOQHShDtC8F4IcBK9wpUzG36
+         pKBT/X4sxaJNbjGn6IEqVb4euD8XQnHusfRI8WsfnM1IWsFa1wWDpVS+gcz4HFrrqWBd
+         OK23ZhTYaNq81gGwRwj/zQNfBzle2vdAF4tjYuz5SGv35ZpJuPRVt54mhIO0GASH3+yY
+         t8hVPrXdBQLZyjJpwaH80GWP2benXFL/qf5hE9FqMvu5dW3+qDi/bgTF64h5hXzRYC4t
+         cI7PnPclxhu7rtUIldpap+wKt1/eKvkJ14AiZ1u4wA5aK6UB3fu1iAt2UKKQhqL1QZZ9
+         sAAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612984; x=1798217784;
+        h=content-transfer-encoding:content-type:mime-version:from
+         :in-reply-to:subject:references:to:cc:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hl51Y3EQ9clrzLQNp8I2bl7MVNgRUwLEutaKOif4yJM=;
+        b=BKFgSK5+WWPyNGDICGUgMnkt0KCslr+aFlrlMJODtQajQ5mNc6IC7lkTN7/YGhc6h6
+         I2sketUKg1UK+Zwh3DgaO+IXmLJLEvkLkE0F19WeSPTi/L68tCj37HzbSJ7EFzBlgBsS
+         i5ic5jM1KOedwpT/hirwkEu16yMl0PV1ftLy48gfEmZAUdyHlhkgk9eYwBB5Mf7G/B6G
+         iEl7H0mtMKl0k7zXTnVMGT7QoA6OfQfuZ0dzizgYQLIcEWQabVOr3AUYMvxIfUHLKsVj
+         lVfQio8tVMcN/+TVUM5VQeaENhf54pJXB0Dg0JUXmbm5W/xZzBLRAL/3lzWUYkAJ5PjS
+         j20Q==
+X-Gm-Message-State: AB4q+uG8O84VVfTLhpRj0l1Mql5bfXfS5Rldh+dZQ4X4fJKhM+E7h9Ws
+	4fZBX6zS41m50odYLTBBjW3YIbAXKOM2LDX46eV2CJzW4F2OyEsyPT+O7M84w+jzju8=
+X-Gm-Gg: AZFdTZckIqc16lxuz3m1GKmhr9TeO4uSwU5t6GjBwDqIdZx2QmImGd0njS4iPAfS3TC
+	FDctw849cILG0crG9UkOsrGhnqEhTKOeEX+G10E4vYAA36jw5HCwEidN/zOT84/0T51roLGRG/1
+	5B+SluiDYU/gEn5ZFOty+AM1KAUJbtK7vXthEBjWmJvKDMpeBa0FXmMv3Gvriic8jJiiQUik83w
+	UyH0Ccl8cGjosbFOGuuW/OrwiWkX/iHYcYvuJMxov11LDp8c+eX4oxNrU+3kLvIehD37Xfy8ovw
+	uxb4ATGW31UKCdkUQBVG3EDKYMwf5mm/DSiH4YbtYfDxgXqNabxMl2Ptm0bpsweSjUY3DU6pfhC
+	8yW+RWTW3r/cEVk/2oUg+7Dxtzutyf6mS9VRj7/VE0ijxthdG9GbdCEUJL6OhzlpLqLwFGhIrg3
+	V+n/1A/TyjnoJHbhZoLCieFQU7+W226cArufBx1rLJcquU1HG6HcRWBgs/1eucLmKeTB3HBbjp2
+	VmbeQ+Mf155Yt1BNkISQwBiZVmEKm31fBn+AglN3sL8vJqh/wZJ2FSU4vdx90GiAMPL+qKsJAig
+	quBydz3Fi+D6/Q65Jtt5pINMLJdymJnqfC45o5Kb1EcJ9o/d4Q9ppRi1t7zjcECoF/sufW3SEsn
+	QztZ2MNt8kg==
+X-Received: by 2002:a05:6000:4202:b0:4a5:33ad:8721 with SMTP id ffacd0b85a97d-4ec1821b1a9mr10020095f8f.0.1797612983480;
+        Fri, 18 Dec 2026 08:56:23 -0800 (PST)
+Received: from localhost ([167.98.27.226])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecab643c23sm9486739f8f.12.2026.12.18.08.56.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:56:22 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:56:21 +0100
+Message-ID: <6c42e2edeb2bc0a7c2e07d2209e23d10@gmail.com>
+Cc: linux-iio@vger.kernel.org, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner <dlechner@baylibre.com>, Nuno =?iso-8859-1?b?U+E=?= <nuno.sa@analog.com>, Victor Duicu <victor.duicu@microchip.com>, Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
+To: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>, Jonathan Cameron <jic23@kernel.org>
+References: <20261209235109.34360-1-andrescgoncalves@gmail.com>
+Subject: Re: [PATCH v3] iio: adc: pac1921: Reject negative fractional shunt resistance
+In-Reply-To: <20261209235109.34360-1-andrescgoncalves@gmail.com>
+From: Matteo Martelli <matteomartelli3@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -75,114 +96,102 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] hwmon: consumer interface
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Michiel van Beers <michielvanbeers@gmail.com>,
- Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
- Jonathan Cameron <jic23@kernel.org>
-References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeb9U-00000000ifD-21fJ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33924
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEPhx8/Qji5NmxD4o3C4Uc12MPIQrmAaFUZdMrCQu8r2xMOYHtWkeLAH1nkyowfsoC6zTGa4PLv7a4Dyg7XTHREakeQQp9m56YcVQJi6yJUBD5TWgSOa
- w4DBlvsiRMtFfGlAgW49KUuuoTuJXzz/owlUqjBgY+QpM0U4bjgyLKCQwxtZKGBNNT5jTr2b0LSjpti6ZHEdtJU2VH0uW624OuQ8S1ropA+jObELn7Jzsp2+
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Andreas,
 
-On 12/18/26 07:04, Andreas Kemnade wrote:
-> A bunch of patches pops up these days regarding EPD PMICs. These chips
-> usually also provide temperature information to tune the refresh of
-> EPDs.
-> Provide an interface to hwmon now, so everyone can build upon that.
-> That prevents people from creating iio duplicates or thermal zone wraps
-> like described in Documentation/devicetree/bindings/display/repaper.txt
-> To be useful this needs of course #hwmon-sensor-cells added at several
-> places.
+On Wed,  9 Dec 2026 20:51:09 -0300, Andre Sciarra Goncalves <andrescgoncalves@gmail.com> wrote:
+> pac1921_write_shunt_resistor() already rejects values with a negative
+> integer part. It still accepts values with a zero integer part and a
+> negative fractional part, such as -0.120 ohms. This results in
+> negative current and power scales.
+> 
+> The scale calculation (pac1921_calc_scale()) uses the shunt resistance
+> in micro-ohms as an int divisor, so the value must be greater than zero
+> and fit in an int. Keep returning -EINVAL for zero. Store the computed
+> resistance in an s64 and return -ERANGE for negative values or values
+> above INT_MAX.
+> 
+> Tested in x86_64 QEMU with i2c-stub. Zero is rejected with EINVAL,
+> while -1, -0.120 and 2147.483648 ohms are rejected with ERANGE.
+> The rejected writes leave the shunt and scales unchanged.
+> Values of 0.000001, 0.120 and 2147.483647 ohms are accepted.
+> 
+> Fixes: 9fdf1d033316 ("iio: adc: pac1921: Add ACPI support to Microchip pac1921")
+> Signed-off-by: Andre Sciarra Goncalves <andrescgoncalves@gmail.com>
+> ---
+> Changes in v3:
+> - Keep -EINVAL for zero and return -ERANGE for out-of-range values.
+> - Use a single cast when computing the resistance in micro-ohms.
+> - Reorder the declarations, use the uOhm suffix, and update the comments.
+> - Verify the error codes and range boundaries in QEMU with i2c-stub.
+> 
+> I used an AI coding assistant to help identify the issue.
+> I reviewed and tested the fix myself.
+> 
+> v2: https://lore.kernel.org/r/20261208235550.58780-1-andrescgoncalves@gmail.com/
+> v1: https://lore.kernel.org/r/20261206215639.104032-1-andrescgoncalves@gmail.com/
+> 
+>  drivers/iio/adc/pac1921.c | 22 ++++++++++++----------
+>  1 file changed, 12 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/pac1921.c b/drivers/iio/adc/pac1921.c
+> index 730416ba147b..c550d65faa5a 100644
+> --- a/drivers/iio/adc/pac1921.c
+> +++ b/drivers/iio/adc/pac1921.c
+> @@ -792,8 +792,8 @@ static ssize_t pac1921_write_shunt_resistor(struct iio_dev *indio_dev,
+>  					    const char *buf, size_t len)
+>  {
+>  	struct pac1921_priv *priv = iio_priv(indio_dev);
+> -	u32 rshunt_uohm;
+>  	int val, val_fract;
+> +	s64 rshunt_uOhm;
 
-I keep thinking about this. I suspect it won't solve the problem that some
-people just prefer IIO. Those people will come up with other reasons to
-implement IIO drivers. I tried myself with a random driver, just asking an
-AI agent to give me reasons for implementing an IIO driver instead or in
-addition to a hwmon driver, and it gave me lots of compelling sounding
-arguments.
+I would have personally avoided changing the suffix to uOhm. It seems all other
+drivers still uses lower case for these kind of suffixes in variables. Also it
+is inconsistent with the other variable priv->rshunt_uohm of this driver.
 
-I wonder it a better approach might be to finally implement a hwmon->iio bridge,
-similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
-register the driver with the IIO subsystem). I never found the time to do that,
-but now it should be quite straightforward to implement (or, rather, ask some
-AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
-access the data provided by the driver through the existing IIO in-kernel API.
+Beside that the rest of the patch looks good to me. Thanks for the fix!
 
-Would that work for your use case ?
+Acked-by: Matteo Martelli <matteomartelli3@gmail.com>
 
-Copying the IIO subsystem mailing list and maintainer for thoughts/input.
-
-Thanks,
-Guenter
-
+>  	int ret;
+>  
+>  	if (chan->channel != PAC1921_CHAN_CURRENT)
+> @@ -803,20 +803,22 @@ static ssize_t pac1921_write_shunt_resistor(struct iio_dev *indio_dev,
+>  	if (ret)
+>  		return ret;
+>  
+> -	/*
+> -	 * This check validates the shunt is not zero and does not surpass
+> -	 * INT_MAX. The check is done before calculating in order to avoid
+> -	 * val * MICRO overflowing.
+> -	 */
+> -	if ((!val && !val_fract) || val > INT_MAX / MICRO ||
+> -	    (val == INT_MAX / MICRO && val_fract > INT_MAX % MICRO))
+> +	/* This check validates the shunt is not zero */
+> +	if (!val && !val_fract)
+>  		return -EINVAL;
+>  
+> -	rshunt_uohm = val * MICRO + val_fract;
+> +	rshunt_uOhm = (s64)val * MICRO + val_fract;
+> +
+> +	/*
+> +	 * The scale calculation uses the shunt resistance as a positive
+> +	 * integer divisor.
+> +	 */
+> +	if (rshunt_uOhm < 0 || rshunt_uOhm > INT_MAX)
+> +		return -ERANGE;
+>  
+>  	guard(mutex)(&priv->lock);
+>  
+> -	priv->rshunt_uohm = rshunt_uohm;
+> +	priv->rshunt_uohm = rshunt_uOhm;
+>  
+>  	pac1921_calc_current_scales(priv);
+>  
+> 
+> base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
+> -- 
+> 2.56.1
+> 
