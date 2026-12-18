@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630679;
-	b=X/OrIyyA32EM5iwtiJ/J1BLG+7XnCWhx0H3DpcwByZVGrJIRtvsenr9QV/hMHymaJm3Q
-	 VQKPeIstlpdaeWZ5Hfmp8e4wp/lG88RxEi1qhsRzRJOxj9rcuCcEkbvmPoiVyjyMPGw0J
-	 J/KSR5dkmrTmiIDSkKuhBhiPQuRtn3y5B5Egb6AKWe200xNBPXDK9lMyCsU9ADQGXdcHJ
-	 aU5a1yGautaNDM8hxn/TkxMit1/OJfsP+3CqjtMwPjVOn0pDFQT+jPyIlW6K1dWYPx0MQ
-	 aSJyGnikdNZGbLYsjxNQ8dFs3cSeTq34sphXz0rEqfwXG6MmgK3A/8KvaMkirXifnEw==
+	t=1797630896;
+	b=KWix181BdwFxYjhwMGjmhBhGsIBIAppHsd3Ts/u/BLjHRSrighcGzJJa2fPcH2AW63Tz
+	 8G8Bc8G316j+QoxiFz2/LPXTqxZSGz3NVoIMWF3M3veaYwShYD/oewcNKAy+wLz85n5zy
+	 ZXVhGa+1ffleSyHyt/y/wdc0ZeuY1UIV8J+QQTE/gqyDCbpP81B290bRU9dAOD8hVIBhB
+	 C7oQVBG0ACpm7t1b+3xCnIf21QRC/ZKiKVt/noLiX7YMFenHpVM3uSuuGEJPDbOjfZfwV
+	 DZmUCglAaqIAX0vrXJLTfhTwBAu0RMuGObB2Lt3wQrHw68a8re1qzL213A2wIpNzVFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630896;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=LfANcb8c6K/Ul41yu3X1CIIhQ4aNhFLOgjs9s12SEmE=;
-	b=oU2LVZ9RXl8XVopmk36FA/Q5I98F12Fb2NLRbR229HqV6c9Z3uu8Q8tdDsbGTW054S1w
-	 Mi8qBZgy0weEpG6SfqcTS3IYficJdGywXXeBHPyjiWnrn5RHRYpxNtHZroUFFMIQpuBub
-	 52U8PJs/SV4vxmggQjgW/ayTURzfbv8YAizzaH8A77IZgyX3AJjOEykH4FCD3ZMrgSVkW
-	 vZQDqXz5e0DNMi0OBJqNSkk4ELlHasdE+5bdF4xpoxTgCjWqORMf0YxBvaxMTIDU/0BOX
-	 cpxAsIck78rECspdaR3SzgDimnDUKra0C+bhEacC/W1mdu+ry/7Oh8Ud8rh77sJlLSQ==
+	bh=YswADQgdY1LVz6Cu7XwzKJEMx7kEdbEjpsjLICVaa6I=;
+	b=12qzZDJEA+TnkgrcyhPT3q4fmNabO7zFQcEOhYi0RiN/6uz64HPFlQNPq/PKowOuiaYY
+	 hd9t95PFI1bOaxJWguLDde8ZqyQHH56QUPcDR8IG5jV2yKLlK3wuOIn1RxMg0D+xlBI7J
+	 A9SB8QU3XLo1b/v6iFOUeCpNT8IxvuUcG+pE+QusUmbW/zVfeRRW4YpGu73/AvOqFdhch
+	 3KESLlkxFx5tNX/xVlQL6myqAYuwVPZv0JZv9i1kHN2bvCg9WuR+0X7Y2F/i+rr/ZCOOG
+	 l+UOi8lgPYYmtTrhlLLYtIkJauwjSWmli/EzTo3WHeJQUc5bmx1zDZAhbVPUiirGv9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ke4+hJnx;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dEZqRDW9;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FB3606A333;
-	Fri, 18 Dec 2026 21:51:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FB3606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8BF606A32D;
+	Fri, 18 Dec 2026 21:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A8BF606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ke4+hJnx
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dEZqRDW9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797630679; x=1829166679;
+  t=1797630896; x=1829166896;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=LfANcb8c6K/Ul41yu3X1CIIhQ4aNhFLOgjs9s12SEmE=;
-  b=ke4+hJnx9sTF8CsAcwHys+QbLAkHLovhnpCzoX9p0wrUrBrESEWWpUUc
-   5u+lLPY0qOvX7Yw3ngH3mLVx5ue6LUHR5Is/2dECwEBfaNsCcL9cPugd5
-   ylxkAHOZFepTiGynzQJ0BdCFj7NONT0+WsWwCbgqIctQi+1pL6GEDe64o
-   I5/m3Xn/dUp7nhDN4Hri/7E0MOxh6bBsXtLhcgr1nuY3nIjyDyNNewBlV
-   hf7HoG7RhktGx+JHeGiOblTg+bKV5Y/QkY4EjwmrR+inCnM7bhWGielhx
-   ouulGHLE6LkLNoEE/9xgCCSv0kG3DsiBqwSIFKw/PFvvA+OwVD7hW755/
-   w==;
-X-CSE-ConnectionGUID: cXP+Zui2QeS9du9a7+jiOg==
-X-CSE-MsgGUID: R0GIg5rGSNWaby/39bkITA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6686129"
+  bh=YswADQgdY1LVz6Cu7XwzKJEMx7kEdbEjpsjLICVaa6I=;
+  b=dEZqRDW94/idoP4AwUqBOMLkg1t25e4i5OoaGnjptzgyF4O6Ik+eAeh7
+   7XSukOUd5yAePnIrZ2YCnFikbHHSxlWDfEGTbxDVgY3S5vNZNQGXJmHeC
+   T4l328yuEeLFtMjQqwH6EGe6991Z4fCva8XaS9Ahc3m4QtvhPkOLqGHdi
+   MOAV+y4D8pSVWxdUTZz8Jtt9VbBE+tmrNRgbilpG9XK/irgPYnY0+R31C
+   wH0R21XTDNpp7Ab9mq6M8oBsvZOtB4U8QAxPlvUyrG1VXg3EnOKVoJr3X
+   rnyw3kE3L5LflU86nXmpTUM1GX78iajcyXajAGiNimZSIZIQt6D6SDeiq
+   Q==;
+X-CSE-ConnectionGUID: nYlbgYjHS8+OL7i26VAD7Q==
+X-CSE-MsgGUID: +MDcngoNQB+SqnYcLad2Rw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6828343"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6686129"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:51:18 -0800
-X-CSE-ConnectionGUID: ZBamRjI5QLiIXk+Zl73ilA==
-X-CSE-MsgGUID: ua2nXsJPSA+k06OMXdNu7g==
+   d="scan'208";a="6828343"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:54:55 -0800
+X-CSE-ConnectionGUID: 6VW38ThjQoSs6swcO1JB5Q==
+X-CSE-MsgGUID: 4lxIPUmRS+amJT8Mk0B2LA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18214707"
+   d="scan'208";a="18137945"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:51:13 -0800
-Date: Fri, 18 Dec 2026 23:51:10 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:54:53 -0800
+Date: Fri, 18 Dec 2026 23:54:50 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
+To: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 19/21] iio: adc: ad4170-4: List supported devices in
- Kconfig
-Message-ID: <ayWqzhfRVo7zRFFK@ashevche-desk.local>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
- <20261218-ad419x-release-v3-19-8c0cc98464b5@analog.com>
- <ayWqQQwZUn05HbgQ@ashevche-desk.local>
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	=?iso-8859-1?Q?Miqu=E8l?= Raynal <miquel.raynal@bootlin.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: temperature: tmp117: add support for HIGH
+ and LOW alerts
+Message-ID: <ayWrqvXrBs0YTk_v@ashevche-desk.local>
+References: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
+ <20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,18 +91,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayWqQQwZUn05HbgQ@ashevche-desk.local>
+In-Reply-To: <20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 18, 2026 at 11:48:56PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 18, 2026 at 04:10:39PM +0100, Janani Sunil wrote:
+On Fri, Dec 18, 2026 at 03:53:33PM +0100, Thomas Bonnefille wrote:
+> The TMP117/116/119 chips allow the user to set an alert if the
+> temperature reaches a HIGH or LOW limit.
+> 
+> Add support for setting the high and low alert limits.
+> An IIO event is generated when the temperature crosses either limit
+> thanks to an interrupt on the Alert pin.
 
 ...
 
-> Shouldn't Kconfig be updated immediately when support is added?
+> +	return i2c_smbus_write_word_swapped(data->client, reg,
+> +					    clamp_t(int, val, S16_MIN, S16_MAX));
 
-Ah, it's already in tree.
+This is not good, why _t variant is in use? clamp_t() should be very rarely
+used with a good justification (because it kills compile-time type checks).
+Wouldn't simple clamp() just work here?
 
 -- 
 With Best Regards,
