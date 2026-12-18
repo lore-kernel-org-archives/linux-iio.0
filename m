@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591551;
-	b=s23Q8qcs9nAtk6CFCbb6WOHEpe2m5Jpf4qE2e/lgksITwvZSEL6ydvM8pCXWcsvqavLp
-	 4vIyubs7fkPAdtQCo1qWA5KJWFz46jDFyJdejFAcV7HZtd0ZtK99U7rMnYLQCy3+f0a4J
-	 X5nOG5ySafjyGngpLDUN01w1z0yPG2xLQTt+pZ75yhgop8xpyPRa52W+NspP7W++Ry3Wm
-	 ffDkBFg8/2FLs3fkQjJSgRSZaDwgl588FcAGiGyAt2OrxQ2jaCnDmna/2RFmAEq0xbzUe
-	 KunGjs3mID/TXkBVimH9Qw1Fpbd7S7MO8ImbCAJH1+PhEpdnPgeQF/Q18hf2g82G+Uw==
+	t=1797592024;
+	b=WUqWy+ojZ0Yn3+0b703E6ip8xuFLWeDmFni3jXYBJiXCtHInws7XBtm6fY6whLSz/+br
+	 Wccg4W15/XjPEOdsWudHxo3snEuLTCZlzKPo64FZCWsWNClplQERrg7o353Lnc/iN2xtW
+	 uofdpxqVNrifQ5kz+oyyC8w4PtSXjDFjpP+uxrkdEmnhKPew+8KfxCXjyvgfA+IwO+/m3
+	 k38hrtIGzsdh/yymcElf6x0FDBiNjS8+JN6DHioTN6qNThUEKEmDwf60f498ozamIh/BY
+	 F4BYwGLpGHT+26Yy+RBwGhUSJi9LJ6YycRDEssqMy2xriimw3VgQDZdKQFiCB9bX/Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592024;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gB1BRYZbahkuM1rEvQzTfPuHzLi/skbTOfB/sPBiO9c=;
-	b=h3T62jL8dq4yp/aJfB3Qwzdy1xvXh12A36ITP335syXE7u3RA65O64Wi50jaPUt9LjqZ
-	 vQO94omYbnSOmuw8qaMXv+JTgH3c70TbBuGimgjXN/QISbVLA7vRzAxB5lbtKnfvXJdND
-	 BZT2bKD8d1gePATxQfY9gpvGWehxgLmn0rKKudQBR6DLKZ/ca4K89trfkzzcwxCkwL1Ur
-	 oPUbNj97EsA3H7LZFhvMg8aqj3AexVSCoBCle5DJm9YxN0rCIDNDzobjbEt0Gg/T488gQ
-	 AeAYte56yXC91HNBBphz+NbTc4VaPzTMK8+o03wYMb85u+MMc3DIi+BL4bfgAc6jm9w==
+	bh=My+OHFM2KM2J/gLIkI2jqtlP432THmgzkVyC1IpFdEk=;
+	b=NksiaJMeG0DVQJXSR3qMB9ORHzBmBPigym9uI8o2zez7dZmNcHUUPQTobQ9W8yKgvIOB
+	 kdQwppIfhA9nhZMhpWcwNsmy/085tkAcfpifBgT6rVz1tHWdlObkyLwmFnKHh+iGs1Smp
+	 oxr0aBSbOwITIaGC+CrtQeI6QCc57P2cznXNiJaUNORfwI4rftu5Bk2eI2ycVpHVUUolL
+	 zB7JlVGvFHiNyPQlC+Hwn7vS0XReywiWHYWTwKp/ZYSuxFtIVju+GlJFsCz8LttQE8xzR
+	 c6xyiD68K0iawGtpY4dngLCijP5tfBwzZBH2MI0r2mYXKOFZZ0CW3Nc6EOasxlDxbiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EgZII6s9;
-	arc=none smtp.remote-ip=95.215.58.211
-Received: from mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KU1eCNf7;
+	arc=none smtp.remote-ip=91.218.175.116
+Received: from mta0.migadu.com (out-116.mta0.migadu.com [91.218.175.116])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC805606A32D
-	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 10:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC805606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FBA606A32D
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 11:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FBA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EgZII6s9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KU1eCNf7
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YO2qx51s5kfcfz3s1U6SYqkmFAq+E2pJnJMKDNqrCd4=;
+DKIM-Signature: a=rsa-sha256; bh=HOdU6ZeC8YFBLsRkIzLhTg2dN/JRoLjyBhseyrL6jGM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797591546; v=1; x=1798196346;
- b=EgZII6s9umuVl6aYlDlWYWvw7CI/AM2wZd55eEr59zxbkxcUK3vNVN/rklBQCdk6Al4dPf1d
- KEF+Iv7sxus3sdVTaCtliXT+GAhsvkqsCWBOip4RFX47ayrxGx4/rC+CvpNICc2LhLD7/hihwkb
- RMxjTeqR6jtVO6wFeGR/CNvE=
+ t=1797592021; v=1; x=1798196821;
+ b=KU1eCNf7Zl5j1VeT05fafI9qJ9jFr2J5qDqOPBa8BXgIginLVMyzogI9Qg7LoQToX1rf+zV3
+ G81OBcqutmG6VEvbvzSOQqxptqLQsFJW9xuLDJ3jaAFFA+58Vzamiy9n7xXR+q5alA9GjfQ5kwp
+ 7AYzlZ7Q2rXhsoSNQdmkOpiM=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bc60e6c22a6bc666;
-	Fri, 18 Dec 2026 10:59:04 +0000
-X-Mizu-Trace-ID: bc60e6c22a6bc666
+Received: by smtp.migadu.com with ESMTPS id 381956a64d4ce685;
+	Fri, 18 Dec 2026 11:07:01 +0000
+X-Mizu-Trace-ID: 381956a64d4ce685
 X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -58,56 +58,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 0/3] iio: use devm_get_regulator_enable()
+Subject: Re: [PATCH] iio: adc: twl4030-madc: use
+ devm_regulator_get_enable()
 From: Siratul Islam <siratul.islam@linux.dev>
 To: Paul Louvel <paul.louvel@bootlin.com>
 Cc: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Kevin Tsai <ktsai@capellamicro.com>, 
- linux-iio@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-In-Reply-To: <20261218-iio-devm-regulator-get-enable-v1-0-b00a80ef4864@bootlin.com>
-References: <20261218-iio-devm-regulator-get-enable-v1-0-b00a80ef4864@bootlin.com>
-Date: Fri, 18 Dec 2026 16:58:49 +0600
-Message-Id: <179759152957.15393.5983561957314430824.b4-review@b4>
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+In-Reply-To: <20261218-iio-twl4030-madc-regulator-v1-1-22315247ece0@bootlin.com>
+References: <20261218-iio-twl4030-madc-regulator-v1-1-22315247ece0@bootlin.com>
+Date: Fri, 18 Dec 2026 17:06:50 +0600
+Message-Id: <179759201082.18241.9148615723385668735.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797591535; l=995;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797592014; l=430;
  i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=YO2qx51s5kfcfz3s1U6SYqkmFAq+E2pJnJMKDNqrCd4=;
+ bh=HOdU6ZeC8YFBLsRkIzLhTg2dN/JRoLjyBhseyrL6jGM=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
  3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QKdXnwQ2pYDcNF/hNF1ZH5bUDWPMIskDjluFgJjMhAyYo+PrlocGQ31yC//lcT3Zlte6dCmFj41
- 0Y6kSA/4WtQg=
+ QLe3NoZDYsMGK36L4nEoxKKtBo8ErWkbmh9xaB2AaWrHIe1VZez/i/aPyu09eac6QTXJn3sKSkX
+ I1NffPcqCJgs=
 X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
  fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-> This series convert driver that still uses the devm_get_regulator() +
-> regulator_enable() combo.
-A typo in your title devm_regulator_get_enable()*. But the series LGTM.
+> The 3v1 bias regulator only needs to stay enabled for the device
+> lifetime and its handle is not used after probe. Use
+> devm_regulator_get_enable() instead of manually getting, enabling and
+> disabling the supply in the probe and remove paths.
 > 
-> Thanks,
-> 
-> ---
-> Paul Louvel (3):
->       iio: dac: ds4424: use devm_regulator_get_enable()
->       iio: light: cm36651: use devm_regulator_get_enable()
->       iio: light: gp2ap020a00f: use devm_regulator_get_enable()
-> 
->  drivers/iio/dac/ds4424.c         | 30 ++++++++----------------------
->  drivers/iio/light/cm36651.c      | 20 +++++---------------
->  drivers/iio/light/gp2ap020a00f.c | 18 +++++-------------
->  3 files changed, 18 insertions(+), 50 deletions(-)
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261218-iio-devm-regulator-get-enable-68e3b466fbc5
-> 
-> Best regards,
-> --
-> Paul Louvel, Bootlin
-> Embedded Linux and Kernel engineering
-> https://bootlin.com
-
-Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
+> Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
+This could have been part of the series you sent converting those other
+three drivers.
 
 -- 
 Best regards,
