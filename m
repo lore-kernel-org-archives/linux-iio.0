@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546865;
-	b=LQAnultfoVbA4jT4CNt0DeY/sJ/nIQITo8u3+EyK7O55lOX1kejFben6Ub2popyVE4aL
-	 YTZUx3H1o8nO4L3yACIZnGKeG5bsoLytozIvHcOyU5AmojcUhqo6zJ6iHBA2BzKDgiQ3h
-	 w6KIG0NE31DxuSqYZ3FvU3HWbIhtNKqpGYwi7EsPZ9U2uPIkL6mURYXmkodYMVXnMzyoy
-	 yulscFS8b7TD5g+OL0rlmq/cgbEGIQWDPs5BbPskG01oWch07K8mGesTSGEeO9M7pLCRR
-	 63z5rPLslezprHY+WkiiUUn8vcyaw/RTwUHQsRGHyCPA6LxjvdlfDdImbrsUFBGMyWw==
+	t=1797552106;
+	b=Tx7kByMN0nPVukXsZkT/CKSIhgRT2lVAZTh/M5hUFDDpJ4R7094A8FammVX4eBeHUUvD
+	 +k8IVVmjdooFEWOy/rrjJI6kc8aHTBLVezv1ePQCTIFHNKKaGQOI6noK1nnV7PANgasmz
+	 sMx6EnAT5+xMcUZRzrbx1tq3hyokBKqYgh47OAD5NVUEtNC0kIFVX/vd8i3yk/DPQd+NK
+	 G5IXTnZ00Av+5S7PicSV4x4JeuLl3t7UT8tGp26gOSzTU8c8G+q2s5jSB1ctH3LNAdXTT
+	 iZD+cLRl/Bb7SX8vRkSAbdNwHCPVi5WJiwW+i83ugqvFhe4myvCdgFIP/8xLAw70HQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=jNnk75Hm7Wcaz+ZNvre7Ps6y3m5TcE9RcR28XGig0/8=;
-	b=yeMyIbHcg01CrnRDKvqx4cmf+lHAdKYQi9BE8zzEH9qkg+MuWpkDiMX3bmH/DdmZiNEr
-	 aYmKiud0l5zG5GTslUoqcFFG7Pgv/aviayoC0pL9in3zRtDJPvoYEMJ/BGWWOgx7dZFeO
-	 6eMGmWv+CtpDtkyBfRAHu7JkOodamwi2iqwedt0cgmZWGDVJ69W6XD374mIO25sPKah8N
-	 q4SxN3xcsqk0wt3RNbBIePGae54LPUwz6TUWfrN58pUkvugDY5CTioQvk9e74ONSMg3pM
-	 3UJu93CMHfUSt4EJH2YOWTaZrwoMX2E7DFEm2Jnvkb2dLfkybO350seAbx9C02GDhyA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RWdaVAIOhk7r+NiCwuNe74s6qbGygJOItH6NN8r/ZtI=;
+	b=Xz+3uwqRng7WdpxaDCs7t0E4iSUkXA79ll987hW85g/X6NL8AtugIuX8jaKUq9KR8a4j
+	 TlNKEJiQ9v6BuR/7szwtHj+LyNgCWe1b631ZXXPnKUuxTGNx2ilATttGoqAq8gzqt9JjJ
+	 4brwbQIngeGZ8lCRuPZkhn95EcqZCxnW/A9m0wuOYrqVoiCGSiBlkKYe123cK22skXYq5
+	 nqrQ/vyw8Q6PKyYauP+ljMGBdiMioD/zs5+FCryaup1ymwR0Zgm0RVTk36K6x56Y+W0OR
+	 my7BFVkvD+xbj6rNpi4Z6Lokr+hDdwgvZMpt0SIdOHZK/I+J0fSsg9tkMfkNmEoVkNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qxvq3TLX;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UznMdVfS;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA8D60A5BCF
-	for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 22:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA8D60A5BCF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0339606A31D
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 00:01:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0339606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qxvq3TLX
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55abbe80d3so216139266b.3
-        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 14:34:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UznMdVfS
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1484638c88.0
+        for <linux-iio@vger.kernel.org>; Thu, 17 Dec 2026 16:01:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797546863; x=1798151663; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jNnk75Hm7Wcaz+ZNvre7Ps6y3m5TcE9RcR28XGig0/8=;
-        b=Qxvq3TLXzZqgJGUZVz12a7A2noEcjE0Hz3WmDc01KTSOS+sR0icfbYJSY1FjsojdNK
-         37hZie/IzfEIE7LVx6yGsWpzH6YZKDQ3JuT/PrelTG7ZnvFIHtEC50jFG0a0q9cPWIBX
-         74iG0dAeDnsZuljhFs1ewY2IwsQfxlbFnic4Mq2PHb1LQ/SpgMVXESsSeoEuafLaezvC
-         rDVq+O+md4D0w3H2AUX7vXgzzGmjpJ3YayQvONHXfFqKivxSZuMEGWxOKtkkYlsUmT4w
-         InB8hGdsPL01gQ3As4jOkC7QxBnOVZF2jie3dvkClxtHz4nDMGnfxSO0VOq/7wTD0gGY
-         c8Dg==
+        d=gmail.com; s=20260707; t=1797552105; x=1798156905; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RWdaVAIOhk7r+NiCwuNe74s6qbGygJOItH6NN8r/ZtI=;
+        b=UznMdVfSWF1MW5z17M2aWvtZg05yQrJuC7TAqIt1+thiOHWaq3VQIYAVTXTdhEJSb7
+         5D7ccjOcVkyckyJs3m8zZLE1NPf+VdY2UV8ZNeMruexr+dl3gHm+0TktGSj3g8nKsdKD
+         t6HSA6bDnqlNb6XdsjXRUTy1+x5Pf75fMWdvfB0RChNZohlRq+shvtovq43wbyqg6NNS
+         3vTNCan5g4hjb51LadKPuijBs2p5UNrUrcsHPp7Ea/IYQwPpGkcymnMcjc8qNldV0X6+
+         MhdUH3m/xLM8mWVZUUd1u1r8N8N8liemsfeKVxwKgqjtbYqcsWk1KaW/v5iIBHYyesFR
+         3PDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546863; x=1798151663;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jNnk75Hm7Wcaz+ZNvre7Ps6y3m5TcE9RcR28XGig0/8=;
-        b=v8o334P+D972Jre1fj3FlWQI/IklxWGz02VxcwTOSbB5WfmxqCVZGtPdKr7c38Na8f
-         Sv08JE7yOpAIhvxdBJY5XMKVjQw2hLcFriUduatWX+iamc6YbnSnfNkjrEKhGPuFu2AI
-         XSmNXatOiA/d7mBiBZ87wphdBBx3D64FQm6PhG+OUqQEXyyqIJzPi5xva0j0ZkYvnBiS
-         UPCtpGJT2w9tOBu3M7rmHRPm65vaVoGMen6m19YJorOspMjjQ3ww9ONxVDaMaR8zR/TQ
-         luJokdxRNlohyjHgCx89syQRSDS8HayxgrPdcIDMdQhrBtLrLt6ZxEwXhhsYE60kaMJO
-         0xPA==
-X-Forwarded-Encrypted: i=1; AL+hErF7/JKuZDKoCIwLydwil4xz8VsoXfkXfObda3YswkCMgkXWfqh9lLIY/x4WV+3k0xtH8qZIysfePJo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNqtIsCcSmKxof9X0L9T4Feu/8VJiBBbrOVmrSVHFW0RA0tbTD
-	IGxRoZNDPMqMJ9l3CdRJS085LMvxlK8AlnDs4L8HhVh7T5XxGDwu8+QI3jbdABrqTJ4=
-X-Gm-Gg: AZFdTZcMaz/IGSYRe6LIJWmrG0Bphns5b1vunNuxHcHKBlmj+JGA9xitgs4yojh8+1D
-	SBomnqhL2qlwu46lb7OEU4Rr0YDikn4jZwkbdnrhy+izlSiuKEQ5K9kFP+hNLL3b8EDAcoO2bKk
-	FZtfFpR5qJCye2zRzkUF8krOa9lkTUSpwYv0LdY9qYN+KGydFPVuqe39p9OGya4qyPN1TO8YB+d
-	Z2zG0kne3YRjPL107GlkfmfhOrXtUN0seyYxH2e687tJjcqRY8yXsFhyibEHay2k+gCcrFm5O+C
-	euf2r3sFiCkBX//LD8oJIuF79E5YQp6xzbBNzLO25jgrKnHskHklgJXDgljsb7zH23TXOxxN5l2
-	HZPNhPHa/vBlPclnflr+S1I6xYkynLfL7RpJD+uqS30kCAXojMpzRIjHRQofe/EHa5YWRmQs/AZ
-	ZS37T+/HrWq/kiMbUP4kKgTo6vhKpSWTyn1Jm1ucYApu5VgY5FhGhr2pMETTrWDpJR073TOtXGv
-	x9NP+YWXWDO4PgKmtjuvlHo6EpxPYV0K6ZKd6txg8eF8w94GpJx0hjeNoShZLU9m8px568s77JF
-	bUnNKakRxeNT4qmfcfQagat1VqlVc1JNpOI2092pQP4ayxTbrQlBds/Od1kXZjCbYfI4Gi6sVrL
-	sGgUCjXqi/MKMGv5d0f1lKcWZQrYxys9kJ2VY77c=
-X-Received: by 2002:a17:907:c13:b0:c4d:4e5f:b138 with SMTP id a640c23a62f3a-c56a35c7923mr230381766b.20.1797546863372;
-        Thu, 17 Dec 2026 14:34:23 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.22
+        d=1e100.net; s=20260707; t=1797552105; x=1798156905;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RWdaVAIOhk7r+NiCwuNe74s6qbGygJOItH6NN8r/ZtI=;
+        b=Pcq+ag28RtWjHOqp5FH2Q/L518WuGkzVz/3/JeBYR1pV/fi0pzx1gn/FTJh66yeRda
+         9Ovdu2KM1vs8I3fxNpzFLStGPSxWTDBNqAVoko/7DT51TG7FwNxSNi4g3W/Dg7anQ5mx
+         LFWeM9kY6DV4ELz7PSbW1ifGNPBBoSY3ACjGnAm9MrbhTbiM3eT9iF9z+JhU2O6gJ/0G
+         We6tfL2zulGtHe4ppwvElm6j4j5q3jhN5qRvAKjIG5KmZA0n4WbJbRyRRwYzwRI8d4/H
+         VF2pBTDKWmQ3Xq38PIHPkTWGrBl1YgJc+sMaQBxAifKzudeXw9p4IzDvhR8N0w6LeZsz
+         dRGA==
+X-Gm-Message-State: AB4q+uFy7THxIqqybX+x4uGowqwjEzrPf5hdNr9hEnUIx2y84PsgpA8Z
+	1pEvgHpuBE8fJjx0VDH9AjnYCyrHrLthecIiyll5O/Ou37QH5+gKLGu59VtwJR5T
+X-Gm-Gg: AZFdTZeGTmAZXZpsQNtcIM/4cbv0aDJkfgGAsp6TcVbWaHgFG1r+2fWa+QjVp942iBd
+	HumtcTO+ro/1Iu/SjlP3OLfqju0YY2U8T2tfbPFdnQdDWLQnSSYrUGbwYzbVr7k7FCcBjMECBU6
+	M3EqxPEgBS3uM9tE2OF3r+llEtPBPS3SADCE298fI/ClnN6AI9yN/Z9gqMORiBBcA6zO5rYTnSB
+	N9VdLRkGcgF1Iq0S5sVSQ0cdMfu7JoQpvWji/7TsHMWbWGe17A9gQYt8v+bJVMb93QV5mylcHMN
+	cPjCp0hJ8DcYkSon5nBrlpA8EBjjCEa0am4mYpYWyT0WMPlzVrCl9P0zitoyGCr8W/ZGhq/up+m
+	IB68mZ1aEdlJCIdLe8su+ciCU9QEPzfFAh9GUn85VUlxW2jfLkxWosTG3k1DeD59yN2EofbfhI9
+	+brsoQr/VrH+PRNckKP/4wIDW0+3gzxlnZMUxiOpzJswucdtjN7IsmOEC7gboPK0MQw7bIxjqze
+	BSMnDAlRMPAuJ0SHtOl+jYf769JAH+dBgmrQUHNnQ9r6S2jrzxyLvlNZcQez/ViZRuoQh2vGlH1
+	U+4ZwUA1Gi0/+6WKaxtLNLB42je4C2PJUEGz8154fEZpaM/7GnlzTXHJAFv0FcpGsvYLyyTWFaS
+	CMI7CYqP2/XIg5TnGm6H+iPqLo+gYv3qL
+X-Received: by 2002:a05:7023:d204:10b0:1b7:5dfe:be32 with SMTP id a92af1059eb24-1bc0a40d726mr3429063c88.9.1797552104630;
+        Thu, 17 Dec 2026 16:01:44 -0800 (PST)
+Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm6830757c88.15.2026.12.17.16.01.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:34:23 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Thu, 17 Dec 2026 22:34:19 +0000
-Subject: [PATCH v2 18/18] arm64: dts: exynos: gs101-raven: add power meter
- and hwmon
+        Thu, 17 Dec 2026 16:01:44 -0800 (PST)
+From: Qian Xiao <heyheyco@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andrea Collamati <andrea.collamati@gmail.com>,
+	Qian Xiao <heyheyco@gmail.com>
+Subject: [PATCH] iio: dac: mcp4728: Update cached channel data only on success
+Date: Thu, 17 Dec 2026 16:01:42 -0800
+Message-ID: <20261218000142.2516396-1-heyheyco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -93,95 +97,138 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-s2mpg1x-odpm-v2-18-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, kernel-team@android.com, 
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.15.2
 
-Raven uses two board-specific S2MPG11 LDOs for UWB (ldo4s as vdd2_uwb
-and ldo14s as vdd3_uwb) and leaves external sense input VSEN5
-unconnected.
+mcp4728_write_raw() mutates data->chdata[] before
+mcp4728_program_channel_cfg() sends the I2C transfer: IIO_CHAN_INFO_RAW
+assigns dac_value directly, and IIO_CHAN_INFO_SCALE updates ref_mode and
+g_mode via mcp4728_set_scale(). If the I2C transfer fails, the software
+cache retains values that never reached the DAC. Subsequent readbacks
+report the failed value, and powerdown exit, EEPROM store, or a later
+write to the other attribute on the same channel will program that
+uncommitted value into the chip because each Multi-Write frame carries
+all channel fields together.
 
-Label the two UWB LDOs in the S2MPG11 power-monitor node and add
-Raven's iio-hwmon-s2mpg11 node exposing vdd_g3d, vdd2h_mem, vddq_mem,
-vdd_aoc, vdd2l_mem, vdd_aoc_ret, and vsys_pwr_display.
+Pass the target mcp4728_channel_data into mcp4728_program_channel_cfg()
+so mcp4728_write_raw() can stage updates in a local copy and commit the
+modified fields to data->chdata[] only after the I2C write succeeds.
+This matches commit 098a4c37dc88 ("iio: dac: mcp4725: Update the cached
+DAC value only on success").
 
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Fixes: 7b24a034ad90 ("iio: add MCP4728 I2C DAC driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Qian Xiao <heyheyco@gmail.com>
 ---
- arch/arm64/boot/dts/exynos/google/gs101-raven.dts | 38 +++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Compile-tested only (x86_64 defconfig + CONFIG_IIO=y, CONFIG_MCP4728=m,
+W=1, zero warnings). No MCP4728 hardware was available, so this was not
+runtime-tested.
 
-diff --git a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-index 7c4273796a22..d2ecaeac3e52 100644
---- a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-+++ b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-@@ -13,6 +13,32 @@
- / {
- 	model = "Raven";
- 	compatible = "google,gs101-raven", "google,gs101";
-+
-+	iio-hwmon-s2mpg11 {
-+		compatible = "iio-hwmon";
-+		io-channels = /* vdd_g3d */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK2>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK2>,
-+			      /* vdd2h_mem */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK4>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK4>,
-+			      /* vddq_mem */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK5>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK5>,
-+			      /* vdd_aoc */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK9>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK9>,
-+			      /* vdd2l_mem */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_BUCK10>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_BUCK10>,
-+			      /* vdd_aoc_ret */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_LDO2>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_LDO2>,
-+			      /* vsys_pwr_display */
-+			      <&s2mpg11_meter S2MPG10_METER_POWER S2MPG10_METER_EXT1>,
-+			      <&s2mpg11_meter S2MPG10_METER_CURRENT S2MPG10_METER_EXT1>,
-+			      <&s2mpg11_meter S2MPG10_METER_VOLTAGE S2MPG10_METER_EXT1>;
-+	};
+ drivers/iio/dac/mcp4728.c | 45 ++++++++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/iio/dac/mcp4728.c b/drivers/iio/dac/mcp4728.c
+index 1fe184d49fc5..21d33ed40a8d 100644
+--- a/drivers/iio/dac/mcp4728.c
++++ b/drivers/iio/dac/mcp4728.c
+@@ -182,10 +182,9 @@ static const struct attribute_group mcp4728_attribute_group = {
+ 	.attrs = mcp4728_attributes,
  };
  
- &acpm_ipc {
-@@ -47,3 +73,15 @@ &framebuffer0 {
+-static int mcp4728_program_channel_cfg(int channel, struct iio_dev *indio_dev)
++static int mcp4728_program_channel_cfg(struct mcp4728_data *data, int channel,
++				       const struct mcp4728_channel_data *ch)
+ {
+-	struct mcp4728_data *data	= iio_priv(indio_dev);
+-	struct mcp4728_channel_data *ch = &data->chdata[channel];
+ 	u8 outbuf[3];
+ 	int ret;
  
- 	status = "okay";
- };
+@@ -333,7 +332,8 @@ static int mcp4728_find_matching_scale(struct mcp4728_data *data, int val,
+ 	return -EINVAL;
+ }
+ 
+-static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
++static int mcp4728_set_scale(struct mcp4728_data *data,
++			     struct mcp4728_channel_data *ch, int val,
+ 			     int val2)
+ {
+ 	int scale = mcp4728_find_matching_scale(data, val, val2);
+@@ -343,15 +343,15 @@ static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
+ 
+ 	switch (scale) {
+ 	case MCP4728_SCALE_VDD:
+-		data->chdata[channel].ref_mode = MCP4728_VREF_EXTERNAL_VDD;
++		ch->ref_mode = MCP4728_VREF_EXTERNAL_VDD;
+ 		return 0;
+ 	case MCP4728_SCALE_VINT_NO_GAIN:
+-		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
+-		data->chdata[channel].g_mode   = MCP4728_GAIN_X1;
++		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
++		ch->g_mode = MCP4728_GAIN_X1;
+ 		return 0;
+ 	case MCP4728_SCALE_VINT_GAIN_X2:
+-		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
+-		data->chdata[channel].g_mode   = MCP4728_GAIN_X2;
++		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
++		ch->g_mode = MCP4728_GAIN_X2;
+ 		return 0;
+ 	default:
+ 		return -EINVAL;
+@@ -380,20 +380,33 @@ static int mcp4728_write_raw(struct iio_dev *indio_dev,
+ 			     int val2, long mask)
+ {
+ 	struct mcp4728_data *data = iio_priv(indio_dev);
++	struct mcp4728_channel_data ch = data->chdata[chan->channel];
+ 	int ret;
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW:
+ 		if (val < 0 || val > GENMASK(MCP4728_RESOLUTION - 1, 0))
+ 			return -EINVAL;
+-		data->chdata[chan->channel].dac_value = val;
+-		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
 +
-+&s2mpg11_meter {
-+	channel@14 {
-+		reg = <S2MPG10_METER_LDO4>;
-+		label = "vdd2_uwb";
-+	};
++		ch.dac_value = val;
++		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
++		if (ret)
++			return ret;
 +
-+	channel@1e {
-+		reg = <S2MPG10_METER_LDO14>;
-+		label = "vdd3_uwb";
-+	};
-+};
-
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
-
++		data->chdata[chan->channel].dac_value = ch.dac_value;
++		return 0;
+ 	case IIO_CHAN_INFO_SCALE:
+-		ret = mcp4728_set_scale(chan->channel, data, val, val2);
++		ret = mcp4728_set_scale(data, &ch, val, val2);
+ 		if (ret)
+ 			return ret;
+ 
+-		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
++		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
++		if (ret)
++			return ret;
++
++		data->chdata[chan->channel].ref_mode = ch.ref_mode;
++		data->chdata[chan->channel].g_mode = ch.g_mode;
++		return 0;
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -462,7 +475,8 @@ static int mcp4728_suspend(struct device *dev)
+ 	data->powerdown = true;
+ 
+ 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
+-		int err = mcp4728_program_channel_cfg(i, indio_dev);
++		int err = mcp4728_program_channel_cfg(data, i,
++						      &data->chdata[i]);
+ 
+ 		if (err)
+ 			return err;
+@@ -480,7 +494,8 @@ static int mcp4728_resume(struct device *dev)
+ 	data->powerdown = false;
+ 
+ 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
+-		int ret = mcp4728_program_channel_cfg(i, indio_dev);
++		int ret = mcp4728_program_channel_cfg(data, i,
++						      &data->chdata[i]);
+ 
+ 		if (ret)
+ 			err = ret;
