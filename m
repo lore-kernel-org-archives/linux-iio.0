@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620415;
-	b=AQF9+xcARCnA1mn/nzQHtGiHtuS4z0+Hg+8BgvFqZdPnjX3kcwcX4/WVnaqh8OeMmwcQ
-	 xSEkOfK+2LXt7NyvEVLbF5KoB59pUpTOTtTRdZk5Dj25uct6jxRVrcoqBvZOXUEx3pgt/
-	 VjIVCHCKTl22uAiRzi/VySNbrnyfu9GRM5gr/nu5Zh/Wnl3sOK3c6ni6S1HaM+zZoTuNZ
-	 UEiQH0HzffVct7U1CwCO8MpXbDkE4/tm2fyp2KQOhNdI03O7YsY4XtCb1SawAGkP0BtS9
-	 3gZOV4dPW0ybwZJ+1NuFqJleluD+wT+JMHyVWiSyx9Jx5BoooT2ecZCRHcV54dEZqVg==
+	t=1797621329;
+	b=cWMaZxp2ZUaIs1d9d2ROZ1pGGAzdtHRafMfVozCoGmvGE1cqU//lAnEa2aSvDuq4xktX
+	 OL7C4Fzsw650Jz9+3zUqpPAtt9rhdCgVBHL3fnp9U+7K27KxtivRyjZjpcFPfF+i6EjhE
+	 n1vIV1QGpWlqQorVqKVBWHWGW3QbBBz97pESxTt5O7Kj36IaHOVidsFtW5drb1yn0ZkQN
+	 ZFtduEd0aCV47W1Dh/RCkMHCMoiRKEbT8wGv+UQZPp6RjMjRJV+G4viTdqVOtlLZ9rdNP
+	 xUkWi3ytDPbdtGgrQgObWohFBTYiWQLxqlMhcKqR8wMtybpb4TZSlTa5ESu+NTnRwqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621329;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XaqDgo8xeiQoQ+YUN+CM3ynwwaGFk8oX62zZKJmD6eM=;
-	b=U/qR+SUt5aQUXmxNCRWPG9taWEok6/XzqQu+jHuq4EvWA1q/yJ3rxvC2wkB/0iHnUezs
-	 VAwJEK8EgGUFWHLLtIFhuyRBgWzEdSMxliMVmwEAlYBa2w9scoJfyMR3/OKTWeXu2Y4T/
-	 N8ZRemmBgOi7PZ+40n2RGSaDqPgSzxBBgLmIMT+CMb0bKnguO/RlZko7rNxxrLNyrygKV
-	 X0AjJcFfwxU+x6pLmNkym240cRbWLwr4RcUEUMuHveUpvudq/PmwjMhlYLbxVfJ3xEZZu
-	 urZEhZJltmHcyZ1z3CSwaSVc1JNfVSjzPveI/c874bm2fHSIsj27dHCE9P4T3KTyHsg==
+	bh=drLVRi/GsPTWpGd2PbHZ91fImtrvJEYZ6uEtKb2zzVI=;
+	b=0EbqvzaM/00fE98uk+3Ad6iWoa5gfeiCYfXLlQgE2EhVnh8IiLySR1qy4ri68U6e5+Wx
+	 3ibawzKMEaBFlYvDncOBPDyjxsZn+0yYw2X5r590swBNvZXCw8hAp1TcHm1xs5ASpQl/Z
+	 pBd+hSsLQdnhyszeHpaIE9V6NX7XwGOqePfGvlwVvolZBR0h69dS8M7hIjm+P+JDw0GZr
+	 EBR7w79W1JPZ4wXME0uLHty52AZrusn0II8B9xxwGciX0Pcwxmq8ahPxt8PkD3WAPrnA7
+	 e95pPgd+o7EmJQtRcw/TfyxArNBnNl0EJpo2mhWus2fZacN+wRMmnmuR+hOhP9nyNTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ovi/aiId";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=qN1YZdQJ;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D0C606A331;
-	Fri, 18 Dec 2026 19:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD93606A331;
+	Fri, 18 Dec 2026 19:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD93606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ovi/aiId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646AE1F000D9;
-	Fri, 18 Dec 2026 19:00:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620415;
-	bh=XaqDgo8xeiQoQ+YUN+CM3ynwwaGFk8oX62zZKJmD6eM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ovi/aiIdCxlHqpKdD99yY5NAIbz59bQrOO5JK6k1pWyEmj9t65PTcwkFBMFBZRjO0
-	 KWvlOTxOp70Gab9elKvHXFWrLJZbEJYRP4yzSDsA1KyS8t1xX7VMibX7naDpmZTdei
-	 KGlwm1fNvWjE+Kh6gcBT0V9Aq/dO1H4dH8TgCYsHzKHJ3CPQEnQNfgqd3XJLcIpRK8
-	 HXfCsChC9USjeRIT5R+DhiPywRgJ63FRmA82OXDVj1alkXyv5oOjcPKSyUeOmRDFkQ
-	 YwCkiu8UkEUFhVTBuDBi1fg1So8VG4UBK6qb0VoPDDe5Rzl2QKNk6oaAHXTqIDHwET
-	 l6zaQNRIKCFBg==
-Date: Fri, 18 Dec 2026 19:00:08 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iio: adc: ti-ads1100: fix unbalanced regulator
- disable at unbind
-Message-ID: <20261218190008.16f6e01c@jic23-hlaptop>
-In-Reply-To: <20261213033613.14295-1-ayushkumar2.0ds@gmail.com>
-References: <20261213033613.14295-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=qN1YZdQJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=drLVRi/GsPTWpGd2PbHZ91fImtrvJEYZ6uEtKb2zzVI=; t=1797621328; x=1798830928; 
+	b=qN1YZdQJSVfm7j6u8p8bIuKKxR1jBiJY4N/RRMBRjhSJpTphf4EJw0uP9VBNxuDmiYuCZr1BEXy
+	Bq48JaFohEawqkb/acv0DOdMcPQEQFgFAsCHJZC7yvKVFOQku3lXKSlYIOPeAEKIYp8k1MfeuQzYR
+	PWe8XTAj3IxDzKZhYiAwIN3rFC/gDlnPpfeV9Be0uKPW05EoKtX2r/w2TkP+NfcO5sh42wLviX00E
+	AVjvR08+jHVH1zHxDKJXsNPQ1B5TSV0I6n6LWrveFkCfmJuiod3s01nlcDSujF/EVRQKv9eRkIUzv
+	dqfxH1ZYoIvovaIoQfLTHVNUtfb7W5LpsY3Q==;
+Date: Fri, 18 Dec 2026 20:15:25 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Michiel van Beers <michielvanbeers@gmail.com>, Pablo Mazzini
+ <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>, Jonathan Cameron
+ <jic23@kernel.org>
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+Message-ID: <20261218201525.2c627f7e@kemnade.info>
+In-Reply-To: <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+	<987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,135 +68,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 09:06:13 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+On Fri, 18 Dec 2026 08:49:50 -0800
+Guenter Roeck <linux@roeck-us.net> wrote:
 
-> At unbind, the action of devm_pm_runtime_enable() calls
-> pm_runtime_dont_use_autosuspend(), which runtime suspends the device if
-> it is still active, and then disables runtime PM. Either way vdd is off
-
-There is also the path were runtime pm isn't even built and
-all this stuff does nothing at all.  In that case vdd isn't off.
-Code is fine wrt that corner, but the description maybe needs tweaking
-to not be so certain that the power is off.
-
-
-> by the time the actions registered before it run, so
-> ads1100_disable_continuous() writes to a powered-down chip and
-> ads1100_reg_disable() disables vdd a second time:
+> Hi Andreas,
 > 
->   unbalanced disables for regulator-dummy
->   WARNING: ... at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
+> On 12/18/26 07:04, Andreas Kemnade wrote:
+> > A bunch of patches pops up these days regarding EPD PMICs. These chips
+> > usually also provide temperature information to tune the refresh of
+> > EPDs.
+> > Provide an interface to hwmon now, so everyone can build upon that.
+> > That prevents people from creating iio duplicates or thermal zone wraps
+> > like described in Documentation/devicetree/bindings/display/repaper.txt
+> > To be useful this needs of course #hwmon-sensor-cells added at several
+> > places.  
 > 
-> Keep track of vdd in the runtime PM callbacks, and skip both actions
-> when runtime suspend has already done their work.
+> I keep thinking about this. I suspect it won't solve the problem that some
+> people just prefer IIO. Those people will come up with other reasons to
+> implement IIO drivers. I tried myself with a random driver, just asking an
+> AI agent to give me reasons for implementing an IIO driver instead or in
+> addition to a hwmon driver, and it gave me lots of compelling sounding
+> arguments.
 > 
-> Fixes: 541880542f2b ("iio: adc: Add TI ADS1100 and ADS1000")
-> Suggested-by: Jonathan Cameron <jic23@kernel.org>
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-
-https://sashiko.dev/#/patchset/20261213033613.14295-1-ayushkumar2.0ds%40gmail.com
-I'd ignore the corner of regulator_disable failing in suspend
-causing a warning. That's fine if it happens.
-
-The first bit might be true. I didn't check but is only about
-whether the write actually goes anywhere or not.
-
-One other thing inline. 
-
-> ---
+> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+> register the driver with the IIO subsystem). I never found the time to do that,
+> but now it should be quite straightforward to implement (or, rather, ask some
+> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+> access the data provided by the driver through the existing IIO in-kernel API.
 > 
-> Notes:
->     Changes in v2:
->     - Keep track of vdd in the runtime PM callbacks and skip what runtime
->       suspend has already done, instead of resuming the device before
->       runtime PM is disabled at unbind (Jonathan).
->     - Moved the notes on how the bug was found and tested below the ---
->       line (Andy, Jonathan).
->     
->     Tested on Linux 6.8 with the same change to the driver's v6.8 source,
->     bound to a simulated chip: unbound after autosuspend, unbound right
->     after a read (device active), and bound where no chip answers (probe
->     fails in ads1100_setup()). None of them warns "unbalanced disables",
->     and the regulator's user count comes back to where it was; without the
->     change both unbinds warn. Not tested on hardware.
->     
->     Found by a test harness that runs the driver's own source against
->     simulated chips. The patch, and the harness, were written with the
->     help of an AI coding assistant (Claude).
->     
->     v1: https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/
+> Would that work for your use case ?
 > 
->  drivers/iio/adc/ti-ads1100.c | 22 +++++++++++++++++-----
->  1 file changed, 17 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ti-ads1100.c b/drivers/iio/adc/ti-ads1100.c
-> index 9957c4d81..1cddfbd0b 100644
-> --- a/drivers/iio/adc/ti-ads1100.c
-> +++ b/drivers/iio/adc/ti-ads1100.c
-> @@ -79,6 +79,7 @@ struct ads1100_data {
->  	const struct ads1100_config *chip_info;
->  	u8 config;
->  	bool supports_data_rate;
-> +	bool vdd_enabled;
->  };
->  
->  static const struct iio_chan_spec ads1100_channel = {
-> @@ -425,14 +426,22 @@ static int ads1100_setup(struct ads1100_data *data)
->  	return 0;
->  }
->  
-> -static void ads1100_reg_disable(void *reg)
-> +static void ads1100_reg_disable(void *arg)
->  {
-> -	regulator_disable(reg);
-> +	struct ads1100_data *data = arg;
-> +
-> +	/* Runtime suspend may have disabled vdd already */
-> +	if (data->vdd_enabled)
-> +		regulator_disable(data->reg_vdd);
->  }
->  
-> -static void ads1100_disable_continuous(void *data)
-> +static void ads1100_disable_continuous(void *arg)
->  {
-> -	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
-> +	struct ads1100_data *data = arg;
-> +
-> +	/* Runtime suspend has already selected single-shot mode */
-> +	if (data->vdd_enabled)
-> +		ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
+Hmm, it should work. But what should the decision ta add
+HWMON_C_REGISTER_IIO based on?
+Of course, yes TPS65185 / SY7636A / FP9931 should declare it.
+But in the Repaper case it is an ordinary LM75 clone.
 
-If this is idempotent (which I'd expect) just call in unconditionally.
+Or should that bridge just be created because of the presence of the
+#io-channel-cells property or if such a wireup is found.
 
->  }
->  
->  static int ads1100_probe(struct i2c_client *client)
-> @@ -471,8 +480,9 @@ static int ads1100_probe(struct i2c_client *client)
->  	if (ret < 0)
->  		return dev_err_probe(dev, ret,
->  				     "Failed to enable vdd regulator\n");
-> +	data->vdd_enabled = true;
->  
-> -	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data->reg_vdd);
-> +	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data);
->  	if (ret)
->  		return ret;
->  
-> @@ -508,6 +518,7 @@ static int ads1100_runtime_suspend(struct device *dev)
->  
->  	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
->  	regulator_disable(data->reg_vdd);
-> +	data->vdd_enabled = false;
->  
->  	return 0;
->  }
-> @@ -522,6 +533,7 @@ static int ads1100_runtime_resume(struct device *dev)
->  		dev_err(&data->client->dev, "Failed to enable Vdd\n");
->  		return ret;
->  	}
-> +	data->vdd_enabled = true;
->  
->  	/*
->  	 * We'll always change the mode bit in the config register, so there is
+Somehow I would expect to be able to throw in a devicetree against a system,
+and if the drivers are there, I expect to have it working and do not want
+to patch drivers to accept my wireup and not adding flags at random places.
 
+I am also wondering if we can somehow see it as two systems having a
+common base and have an API to just access the common base (polling
+of values).
+
+Regards,
+Andreas
