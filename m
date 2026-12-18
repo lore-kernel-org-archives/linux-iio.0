@@ -1,76 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630203;
-	b=YV8FrFrjySwF01CynmXEUB2oFmtYWxw7bzax8co9HWnnEDNo1UDx1/Tx6lmPyuffGhFp
-	 ekYWs20rJA4+450CNV4464r1CmBrJqfRgPLgAnHnDvVZNh5U4DAwPiPNR+/BSmmCl8wg0
-	 6TYZzIvShH7L5yCPFy/XTgBzNkpYQ3KPRatV22IImR/WfT+dJeVQH0Wuit3L4g7mdufZx
-	 oXZpFKsLUnN/tvU0O+dfeWqe7tsdaWS2EnW9Q2a58TITTw5dLWW+B+9IDAItRbpzwEgNq
-	 KGvCJdPrgbfClunKOFwoIPu1gYSxiHhd+hU+Lg4xeygP+uH5MsTs0Edx4JhytiSQbIQ==
+	t=1797630537;
+	b=z1Ufw+ZrOgkERzOit1gLUohspLLaGN6VTIlg0Q3XYh3nbJZKVcgt4QdiraF/mT7ELnTT
+	 bipQmUxit5nb+Wwo/ZO6sAsBjnjRIJaOo7GyrsHRI0rsvJMhsQOS9fg8n9InnRGimHonW
+	 MYIxiJ/BTcAEjsZagiauoTpS6f2T1fsiIhHd0Vw2DO/XIufqhFAJO5xaZIB4+FDFuVeHJ
+	 ucxegAOFn8EFMENsR+FLcrPtjT1t/zxypq5KuJR5qj9RVqenpPR9lkN5y/DMp7oaapPbY
+	 QEIsJaKpP3xQocF1y6uYnQLz0FzrUxFBLN+HByRajS0Kb6dy0mMbk0lxGM51kCtWRsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630537;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=oPXcE/f58MoksX7c68vRTphpvsSyAWmYtgGiNyj9U40=;
-	b=WXWTN5qpcxpIPLdt3B4i+c0AiZ/8RZQLHbxJ0imRxfp2DQ+JJfmGPwwSQDi0xSIks1xA
-	 6UGim3N4gN5NF4Ow9uOWEysgrbueFRh3iGG/dcXeCs3Jq0YjycAlUWceJepiW/vqC0fLL
-	 t3OpkGq3mKIfflyAXn0CvRCib7UK5enZUXruJLyXlybLYYDvM9b9rGxIrkU1B0cqjdMIJ
-	 SZCbLP/817U9UknXdhd6PA90yGZO6rUWU7zHsVBms6GdaUHwpfE0i3pZo9cAMmj2Ki1rD
-	 ygtww0gF54J/dDAZuq+2ktFDNlgU4BwUFPCZQoXdTZq0MJgxRtaBc+PO5i1r1x4ww7w==
+	bh=F4gpZYtC2EGjOtN562Ei1KX4PqX51jKz35V9nYvWH7E=;
+	b=MHbmbkTjnQVGMJsnWk2AJUOpqBQTtsdOeM715t0X92gWRQS7EaYnMCfWJ9VAGMD0JY2w
+	 0QJTzmgNyiY5+wkjma/bWerBpYiNveD7L3KHxuBluKluaRBDKJhjk8SWa7WQq5l0C+cxS
+	 dS3q0rAEPxLzHqtAudt60Ed+REYk7X7z4H6MvStY+ElNwaj6r77ZsvQxUBaUQG1iabJoA
+	 ZdxYJIqwbpu8o5Y8qcgrvAQYJ4/dFpQgVT2akWie6KfZKXcNO5AmyvgcTnpzhKZBHePb2
+	 XxNnVSOxr+m+yH0rQZorX7rjm1evbXflrYa7iilHu1lGJ7eFKetJ18hP4I/Gf/zdzzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KNPRppzJ;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OrancSS8;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B708606A32D;
-	Fri, 18 Dec 2026 21:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B708606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18B6606A32D;
+	Fri, 18 Dec 2026 21:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D18B6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KNPRppzJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OrancSS8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797630202; x=1829166202;
+  t=1797630537; x=1829166537;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=lfkcj1RNh7xP3f9GJzNqnfO2sxvO72FxPp14voUPm/s=;
-  b=KNPRppzJ1hDSJadDc5hB4wFv0jam//AxB9IyQ8pT+z3TAiRdQ9nxd595
-   tzKnhB+0j76kO+sqRvz8WFEudYajxbhqh5n3dl+Lj1mKRKLg63PD70y0B
-   qTokLtECEOEYMIe9wWIVQJrey+A+/gpL8DWsLoQcLhP9kc1vpS4F4H2NH
-   74zpzjANGHWn3fZ6egzOUlQ52ldgwf1AsbKZ13qlQmKdIjP+278o8E65w
-   TDPBdE4UCf+QAcE3H9NBnX213HSqoLb5+jCkMXAFI82+iAIwfQztbT5Cb
-   lc2Me38umCQtyKOP1XLWeenZiN4PE/aQUdPSew5N+MFv2LrX4hPm2SDX7
+  bh=F4gpZYtC2EGjOtN562Ei1KX4PqX51jKz35V9nYvWH7E=;
+  b=OrancSS8H0GG2gBM1J2Wzo8rM44NNecwSGr2RiD85CZHlAPmGB7bJjo1
+   JCHqTsGs9EIbdBKP6v4VogDZw0zICVjgwc5e3NM6bh83TN8u2wHcislCp
+   NgX6y4tBTpcMI+8FYL5TDJvMAKFKU9TIiKLkh8rxGX6m0ZUaApTWZjSBf
+   6KVOToVBm5+jiI8kL+AUJHH/eAKEc8DrMy0KMbwOWhys8QxSgO1/PKVb5
+   PYkf+dl/QxgUDsHgXFqFy1zZCGrQRUKhU112sigHrsYMmvA5qaaUfn4mG
+   1MdaNbfqQ+CEW+MgsX+U9fAEFEzXG3n78i3a5mEj+amf7WkYSSBS975fH
    w==;
-X-CSE-ConnectionGUID: jevLexjUTeKNI16CbUJdAA==
-X-CSE-MsgGUID: jhOJVwlpRo2+lOAJkxHXFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="876172"
+X-CSE-ConnectionGUID: mJHaNZzPTQ61aCj2b7vmNA==
+X-CSE-MsgGUID: HOeLz0usQ+yuExw81vCYug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6685021"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="876172"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:43:21 -0800
-X-CSE-ConnectionGUID: 29pF2ZNwRUONqWVT3/8NTg==
-X-CSE-MsgGUID: MO+TxW0WTjKlc4DP9wyZYg==
+   d="scan'208";a="6685021"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:48:57 -0800
+X-CSE-ConnectionGUID: vdaGChvVTemA2+98X7WHCQ==
+X-CSE-MsgGUID: MoC0hZPGQJSujXaeLjncRg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="19835493"
+   d="scan'208";a="17891445"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:43:19 -0800
-Date: Fri, 18 Dec 2026 23:43:17 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:48:52 -0800
+Date: Fri, 18 Dec 2026 23:48:49 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] iio: adc: ti-ads1100: fix unbalanced regulator
- disable at unbind
-Message-ID: <ayWo9Z3M_zi_3ghE@ashevche-desk.local>
-References: <20261218193133.34932-1-ayushkumar2.0ds@gmail.com>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 19/21] iio: adc: ad4170-4: List supported devices in
+ Kconfig
+Message-ID: <ayWqQQwZUn05HbgQ@ashevche-desk.local>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+ <20261218-ad419x-release-v3-19-8c0cc98464b5@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,31 +93,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218193133.34932-1-ayushkumar2.0ds@gmail.com>
+In-Reply-To: <20261218-ad419x-release-v3-19-8c0cc98464b5@analog.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 19, 2026 at 01:01:33AM +0530, Ayush Kumar wrote:
-> At unbind, the action of devm_pm_runtime_enable() calls
-> pm_runtime_dont_use_autosuspend(), which runtime suspends the device if
-> it is still active, and then disables runtime PM. When runtime PM is in
-> use, vdd is therefore already off by the time ads1100_reg_disable()
-> runs, and it is disabled a second time:
-> 
->   unbalanced disables for regulator-dummy
->   WARNING: ... at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
-> 
-> Without CONFIG_PM the callbacks never run, vdd is still on at that
-> point, and ads1100_reg_disable() has to turn it off.
-> 
-> Keep track of vdd in the runtime PM callbacks, and only disable it in
-> ads1100_reg_disable() if it is still on.
+On Fri, Dec 18, 2026 at 04:10:39PM +0100, Janani Sunil wrote:
+> List the AD4170-4, AD4190-4 and AD4195-4 on separate lines in the help
+> text so it reflects the devices supported by the driver.
 
 ...
 
-> +	bool vdd_enabled;
+>  	help
+> -	  Say yes here to build support for Analog Devices AD4170-4 SPI analog
+> -	  to digital converters (ADC).
+> +	  This driver supports the following Analog Devices SPI ADCs.
 
-Can we use regulator_is_enabled() instead of this?
+Why not leave the full spelling of ADC? This is a help text for any
+kind of users, not everybody knows or remembers by heard ADC acronym
+(yes, even if we are in ADC folder :-).
+
+> +	    - AD4170-4
+> +	    - AD4190-4
+> +	    - AD4195-4
+>  
+>  	  To compile this driver as a module, choose M here: the module will be
+>  	  called ad4170-4.
+
+...
+
+Shouldn't Kconfig be updated immediately when support is added?
 
 -- 
 With Best Regards,
