@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584296;
-	b=Anw1ruoSMM8/CtfMniQQrtioYC14263rqY8uuzP+CThoics3j0JaTxHsUnb9dcKehVo8
-	 8i7Zdpq5W0e7oAgFbKX8S7RsjP7TL8m20QBp/e2ZGBOiuuEhVwC/4bwvjfNMgvqqW0JEW
-	 V+ICgGHHFJqHkAZnLYi/ArXz+Zj4qvsXlkFeAjmJ/WKlIw93Sivli9sa9ht5hAbTSHDLb
-	 /NQGBpR2/BFMwkwRTvfFldousskktmbIYIvCgM01eP2EyPNek5B7oFUsPvdDzdjw5deWg
-	 3gzzaW8HYzXrQQKXStkrMGEZWApyIcD6vb4G2SGtGIC9xEdQDxVO+Q3yzYO1eR5LqIA==
+	t=1797584297;
+	b=ezXzUY+9MMQKrLDpr5QLz2y5crmbdiLkh0/fa/82pyby+/kFD5SCzqMJTh+FxWDjeFlD
+	 PggUXG1Tr3UpEiCKQcsLuztljqlMu3q6m5bI7tSvSk4NvWJgDLqERlxyHPYHTpwtvi91W
+	 ER0Fy0AGDqZn3yCL2w027KRCPl8hplKZ3IgFtTA1p7KhrvBr63w0dDuoOESHtxxTknDyf
+	 MXNBqelQos/jFQo3HGKMXdIaERnZExsGgmR0xCvED0dd483m3Bi3EhasCdAPZurSY2FxJ
+	 t4WZzLd52fLayAj+dKf4VZm8rCTfT/AG0Y1F+mHFmw/rQjvX+hg0KD+Yrj8k2HePuug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584297;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7tn30DdhhqpPa83WOHE2NJmztsKtQeOM5RxpN0iR0ww=;
-	b=d9s8AtzvhT3oTJ4ZTP2QYl0oTnbLclOTo4TGG8F6T5a70zh2TqaZyaX+wvmbuQisYEZa
-	 P1/3RG1C6XlVjuAoKFqiHzA4WHtAP2vi0JmekCCox5DzaUzQ4Km8BeBxV1w7OlTB5VBfR
-	 TrWohLZ6MP1jrx2rDnRbuPN7E+KXS0h6JcNTszJuWioTvxSuCtc29UfFZGY00uCBdBBYU
-	 8UO5iD4GWKDoQv1WsUUlqRybuzyNISW0jS9SYZjxE8tx6VBNOuW801TFmrr0Fk+1KvdeA
-	 laStoPAmfQFfnDCHLs2kwMeuHMYTuJPTp2AMNHxi9L5rYbR/7iGq4EaWrxhZZ8rJGnQ==
+	bh=tSbF/Ktx8hWes4vWw/Yxvny3KIE5XmitpM5rFlJz6bI=;
+	b=xu7NVF+Q1jYtjnCJ5kXI4hh48/Ow7rUAFEp2Ya4AY+NwciGmjJQ2WIYl+ps8Q3ZfX5fO
+	 Ai+sMbbfdK1oG6+rdiJUoe0cS9h6jzV5KFHywiwynH9HUFtbvCqljWAGWqcemijQirddu
+	 TjIqjygUngL/mPYXjZ1reTbsu40FNrT66Mr7nUccYGA+j+KTo7T3OlYoEjfnJIk3IhEyi
+	 xQXbXdTQBKnIFPuNwS66yVaLRYyzQcHcZAok9ygealsV50YMMcLVQJYqBf+JxQlmKP0TC
+	 nyPwp5CQRSN+1QDmnwnK5chnQTqJAjL4IOn12OmzW9fhDz+UwZCuoMcWrErInTwV68A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yqn6HfWI;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNVmfPvD;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B09606A333
-	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 08:58:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B09606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB23606A32F
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 08:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB23606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yqn6HfWI
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so356281a91.1
-        for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 00:58:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNVmfPvD
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8d1aec63541so698859b3a.3
+        for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 00:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797584295; x=1798189095; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797584296; x=1798189096; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7tn30DdhhqpPa83WOHE2NJmztsKtQeOM5RxpN0iR0ww=;
-        b=Yqn6HfWIvKmU39aNYKdE7vCV3TI/iOPKGZJju+QvEnTGua2TiU0AjVs2QIoqmvM9lV
-         55XOA7E8mBHofwpIbk9CmQG/roEvVrqpcUi2km9Zw7VP6nsB8qisS577HeLXMU/dJtW9
-         PwshqiWcrmoAacEmrgjgMf8UyckIeRhM/vMddhsFil2kqCSQAbmKnzHScphSlNvAKIxM
-         7EnFm+m51yDmCT8K/jPGKgGDP+fEf2StQJP0cOrmKSEcxO2Tchy7xM3UZ6i8BwD/mZYB
-         oth5zMB0tm43ZSlt4/aiRdzOJmZd9hlA8E2htDNsobsQZPPHqoxEtFXWZFhte9LTnMfz
-         JCjw==
+        bh=tSbF/Ktx8hWes4vWw/Yxvny3KIE5XmitpM5rFlJz6bI=;
+        b=TNVmfPvDMrXwTJkEHrDXzk5vtLVK0isbj7lr+B6TJQsZ2i7Eegr/jsB9/j5MVsogq3
+         z/49byjD6gtsKJi4wFI8X68Y7ob0igVD/sjNZP+m4ennkjS0dOXJS8rUuLCjFjzrsht0
+         SHUtoAd13iDQp1/KqOJ4PX3xqUT40aRjKjgPCEIx3azHFAePU1pDyguwjo0cyNtAevj9
+         SHCyQgnaJVOjr947pYN2YFesj4x1yLBE/UAl7W8Gu+0R9708mu47UwjgXRHfxXWnHd6R
+         eXEJ965NNsgLCBVBPKdJJQVEmYAyTg6JvzOdTwaZVC7F3ck7hBcAeel0g4MGYNdO4c5q
+         mfNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584295; x=1798189095;
+        d=1e100.net; s=20260707; t=1797584296; x=1798189096;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7tn30DdhhqpPa83WOHE2NJmztsKtQeOM5RxpN0iR0ww=;
-        b=itJ1yOOF5s71TaoKO+kN3Y77yY4z8woaG3lg1r0W6hgiu4S4f7Y2wXS8dVcPcDdKGc
-         2UwHTofGAHu4I4TBMu5bSVEWVqCB5LQfD5vHKTpIPnI/dF7zek47d+QkQI4mtVr1aiIt
-         x7k9exSKf7CRqHgTpk4Wj1aR3mfkFRknSv6jD+bHcz81Qkdow/kIQp8XtfyTJRxbH6/K
-         Wy1Oi/cU+3D7B3QyCTUIWRQCzle03jrwMQAVeiPJlLNTlnJDf50cE2jAVSHbPLaz3o0a
-         4ihFBwXo7PmKhcsRxBDQK78l8/HQk0Y+judUW1m3Wb76dOce7UtgIW6DxzhKdMlySg4k
-         6aew==
-X-Forwarded-Encrypted: i=1; AL+hErFFwXKiZcOtRK2z3XsIgHhYI+Pb0x2+d4/K7zf5cXye/n8OeoXcM223H3SxDo415+lPcidRc7reNR8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7DJYvdBudikKFjF9J7t1jumyIzVnvMaisGVIxBf/M6y+BNvUN
-	8hmiZtrbn6wTrDy1ZV1TlblpM8M9a1PBubEDHa21zOX+3DGgCmN/XkH3
-X-Gm-Gg: AZFdTZeMzDVDJDMMZdrz/RR0GEAc7XEs4GG8vt5XLiqpQ26QqULDXthZ+N2y1xZBMSx
-	RrGINAiOZLrrWGwIy7lXplcf8mxuWjQkj3ALmcTFgXkYgnu2AWB4N22Sr/4yn01QEqhMIzlS994
-	4VH2hRgE4zeE7240inXD4J8j6G1PpXFWDJ44NBdn/p/oAz2Oi9U1MRCPx6xBH7jbvGMS9d3YkK3
-	UGwNb05ewATKiQ1iPoRtWcF101CnPemCg76KVXNBvUyil3c4vtgGf2OL4KmITptcZWUWZSmdS41
-	xmiEa3VnQFS3bO7xg2KdQQVGcuxaFDQbi8KrEwHJ4dzGrSQ+5fxjxYSDtFfILq6j+r4Ct/QmYnc
-	2fNIDKWgTE33lDEKAS+rLlc5vAdNSpAiSxMCbytLDygZZXAWIMJvs60LHWOi0+s1fKO0NE+6Oc+
-	WZsY9kKtRs1Qi948SkmyndFQ+9vznA4cPUlqZSvEXJMfpXGrGdmP3FHHX37UX0fAOr3CaeaIWZf
-	EiLW19B/Ccm20dLw4AUCKkoHE9r8cRj7OxWQs2rSTFKejO9yZDtIZpfJFosXuVztwEZEtuwDspe
-	wi9yzvQWdRI7/c+BAuqUGso24KETgenslf1lgBs/9jv/flgx2yNmrABxQjoyAabnpY8tDo1EINt
-	2/5xc1bcqfu04KIaJXOo7rcwNbUDTt/UiPtPELuEZ0uO+Yegc82HnKv/KtYCCsEdqZo8HB0HAXw
-	==
-X-Received: by 2002:a17:90b:2ecb:b0:3b0:9bfa:72ac with SMTP id 98e67ed59e1d1-3b97013dd5bmr2633916a91.21.1797584294948;
-        Fri, 18 Dec 2026 00:58:14 -0800 (PST)
+        bh=tSbF/Ktx8hWes4vWw/Yxvny3KIE5XmitpM5rFlJz6bI=;
+        b=VUr4nFB+0XYpLw0bS2z8gihgYlQue8HlApocxyBv9vzDtLq1qzmPWqz0mu9b7zesFp
+         xDRzyGTnpwY+WH0jzV+hPiKEPyML60EeZwkfzdxRMqraeKvrywRdFKsJNIxDOl7AORJo
+         ZuT/X8BF11PXmCSxKrBt9FM4J/GhYxN6owgCQK4/JcrEUOhtRiUb30DzeZ4mzlOViDOg
+         rNH5jLH3ORdiv31L7jfI8uWQrnXDGqQpTHBs3R4NvV6TS8uLsckIeyafNaDfuWYdulhw
+         iuctyuGqE0k+xLtlsj29lq+tpjm/vPlcsZV6CFe6qteOH6HDKbnv+jDqrjciKyw8/eYS
+         o0wQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUO29SxNPSXFptu42X75FQ9KDPuD4ZLhKpgV9LBUU4Tg3JO4qe6bpyCXG4pbJwRxGpHDiL0YRzPEg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGf26DPiG9fT/kEkrVfjDlQ9ggepHRTrbANBT9IuU91yquw+azD
+	jG4REV4ZMsIwBw8Yr6Kl24ZkVxPAXEh5oVh9YZIW7AELZ6CtwfDZJn18
+X-Gm-Gg: AZFdTZc9C1ZrzZASbVMvIHVCpM3RTKEeNgBqp/UV6RcU71s4esO2iCQVVpFAxrSxWEf
+	XhyeSYd2gAin32Zg9+4nA49zBjBt8A5MMvaIFmP8mMYXcStjcWOjPBKop6eX4WexYKlsdsRiR4F
+	yBn1zKwbKMJlsKWJcFQmWMa/cvS4URzv4wTi0hBXxC1MzEWJuJAIil998lozPRPXlBP1XiaA2XS
+	HkTkdl8xAM3Vb9Wni9Ija1Aol5v0fBJExXGSm/p/W3+T+VYmLwTnx26edm2z4vxkSGSzhf3UkaQ
+	WdrJojg7aeJFYdRUn0msOtPss652d/visQJLYVX/4epgtQD6KGyKmBSJsbwb7B07uIz110nM5qP
+	owUq/99N9C3TfdaiZaCP2oFRkZutVbdsd4gaHSyMU4rqwIszVn+rPpwWHWWw6wcHggUExteqJME
+	68uOTNS1Jx4KXLJDrIXR/uoEwKuORo/LgdWLqR1BYCyswqIGB44YTo18si84rfaZBMLNeWysQOI
+	1mC5S+clLeV4aQmz3V9lHmiXugRxM5RSE6T6C623u/5C72Ba+RS0ESjFVJeky60UeEFy5yxrFLs
+	x31JheAcWmURWrwPG8zAGFsZhn2C0A8KPIinZNC7aj6QDgqQlyKmoMoD8rUWyLbyszGkRV9OQCB
+	6FMvjumlLcz3P+aNvWiaVj9TTZOG0M2fpcn5uKcJqMWXgxjcwSI70
+X-Received: by 2002:a17:90b:224a:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b97013dd43mr3865824a91.17.1797584295789;
+        Fri, 18 Dec 2026 00:58:15 -0800 (PST)
 Received: from cfarm136.osuosl.org (cfarm136.osuosl.org. [2605:bc80:3010:104:21e:67ff:fefd:7034])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm20363684a91.17.2026.12.18.00.58.14
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm20363684a91.17.2026.12.18.00.58.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:58:14 -0800 (PST)
+        Fri, 18 Dec 2026 00:58:15 -0800 (PST)
 From: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Date: Fri, 18 Dec 2026 08:57:52 +0000
-Subject: [PATCH v4 2/6] iio: potentiometer: max5481: Group IIO headers
- separately
+Date: Fri, 18 Dec 2026 08:57:53 +0000
+Subject: [PATCH v4 3/6] iio: potentiometer: max5481: Add direct header
+ includes
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-b4-max5481-cleanups-v4-2-ec082fa009c0@gmail.com>
+Message-Id: <20261218-b4-max5481-cleanups-v4-3-ec082fa009c0@gmail.com>
 References: <20261218-b4-max5481-cleanups-v4-0-ec082fa009c0@gmail.com>
 In-Reply-To: <20261218-b4-max5481-cleanups-v4-0-ec082fa009c0@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -104,40 +103,50 @@ To: Jonathan Cameron <jic23@kernel.org>,
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>
 Cc: =?utf-8?q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>, 
- linux-iio@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+ linux-iio@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-Move the IIO subsystem headers to a separate group after the generic
-Linux headers to improve readability.
+Include headers for macros, error codes, integer types, and OF/SPI ID
+structs used directly in this driver, and drop the unused sysfs header.
 
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
 Signed-off-by: Oscar Alejandro Sánchez Lucero <aleszlucero@gmail.com>
 ---
- drivers/iio/potentiometer/max5481.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Added headers by symbol used:
+- array_size.h: ARRAY_SIZE()
+- bits.h: BIT()
+- device-id/of.h: of_device_id
+- device-id/spi.h: spi_device_id
+- errno.h: integer error codes
+- types.h: fixed-width integer types
+---
+ drivers/iio/potentiometer/max5481.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/potentiometer/max5481.c b/drivers/iio/potentiometer/max5481.c
-index 6216347ba..ad105e1de 100644
+index ad105e1de..af4297574 100644
 --- a/drivers/iio/potentiometer/max5481.c
 +++ b/drivers/iio/potentiometer/max5481.c
-@@ -7,14 +7,15 @@
+@@ -7,14 +7,19 @@
   * https://datasheets.maximintegrated.com/en/ds/MAX5481-MAX5484.pdf
   */
  
--#include <linux/iio/iio.h>
--#include <linux/iio/sysfs.h>
++#include <linux/array_size.h>
++#include <linux/bits.h>
  #include <linux/cleanup.h>
++#include <linux/device-id/of.h>
++#include <linux/device-id/spi.h>
++#include <linux/errno.h>
  #include <linux/module.h>
  #include <linux/mutex.h>
  #include <linux/property.h>
  #include <linux/spi/spi.h>
++#include <linux/types.h>
  
-+#include <linux/iio/iio.h>
-+#include <linux/iio/sysfs.h>
-+
+ #include <linux/iio/iio.h>
+-#include <linux/iio/sysfs.h>
+ 
  /* write wiper reg */
  #define MAX5481_WRITE_WIPER (0 << 4)
- /* copy wiper reg to NV reg */
 
 -- 
 2.53.0
