@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618569;
-	b=qm1Bc7b3nFfvb67swlMvAwCAvfiQX/K3PDhY0AY5/FdNblNhbz/Q0k8WTZZgIaEAjghq
-	 AFwdXD51kqNAePJawRj78nuwXAajNRHAyaIgshMR7sHTwADoW+KpBfZPX//+4uoYhW+N8
-	 5e9FRQrYo8OTTclWKw75Yxp3D0+C9fvPZTG8FfJ2fqvIoQvjLt2MQEfezaIisbxQvpPwM
-	 JgSyy3YzNlsjG2YqLwgJ6qPHAOU6XK9YTGLYrnyMoSmAYoL2a5qZ1tEH6T1K/fTOgOr5D
-	 SWhcwUTKdSDbHo36R9erktU6uLA5xu7eH9B9jG10Y7I5oYUs4aG2YKilxFBBG0HjZyw==
+	t=1797618747;
+	b=TEU0rYP5bsWFRGHH7m8lwN0sP+iuqONeaYTmoNmVQ3delBnYJlmR6FDvYve5spUqaUH3
+	 yQvdW/dqSFw2iaUESiKtwM0GzpOfF9w0Ueh6yzrTspmIaoSM3Iye6chDWvSL5QOmMdR7E
+	 9Uopa5brTDTB5LLUEV/tOmvCsPMy+bWvakpgI7BzIhxKrcZlOvL8UyAaDlPmKwNnwbRfq
+	 YaZAscFV62286DBQFUtpS6nHmeQhQ1wEpV2le9J/ycqbm7BQHZvwiD+UaO+9+aG2iwzal
+	 yuPNqi1S7HpPsOJB5Ny4prkmguKo3DPSnHPRctkKBMi7B35nIwCiCp+nWxjYu4hQzvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618747;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f6kd0flaHSMniaRnl5Rnfcp+iYDPnr7zn6LA3P5f+D8=;
-	b=FqGtIRgaKsxW9eztro3LRQ/ZBZMotpUtVlNiAS9wNnqY5TGd+D1zJHpGHM1GYoJKbbTf
-	 26W1mEXaCbWPO8uJoWOhZhl5kpixPVMQ4ve2NFxjtDLC8qMcvW6Je+uDcL1cZ5SKcQCdw
-	 uZWTGnBkcKM1UuuDOUSAoiUkaGUspqtmbhWPPuo8k/Jf+oeQ9io0ST21bMc0E6BhWF4hM
-	 QRxsy3cdhTJvgR7IEeZkU1d2Ep1kouiqbPYWryMrRoUAjkh12aAkR7dtd4afpVgcBqnLj
-	 ftntWyySIBg7OOvEZOiQ+blkhmp6XKubJJml4BklyI1haAJXLmCRUUmgP0Y+QrlXOxw==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
+	b=kqC0wWqz0+tq+NMEVPNqTEvmF3smBj7rlflF2Xma7Gz/EHBYoNG+Q8k4Beat1nve2sdY
+	 KR94zWk0U6EK/r2oqAXI2DSrn4I9GQdAo9JXwSLfjDAKxDCKGpN8L6qF/g5SDVMSBCb7X
+	 FbZb6mTaqIa5yYPTzsGTlUI/lxagAM4+k0KNrROLqxFsJx5ckgZo5g+wZ/wDnrAltnz8Q
+	 SAAt8imzH3x3SYrsJjhjCBqpNNusjEfIOPrzFgMVBMca1OWoVB8DRT3ZjW7efQCyp4FFr
+	 QYYOFJDf7UQbOoUYoEAqg3PCBTv6B2uRztPvo1He1LGprpBFS/BVG8NQQ6fKUhPaYIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiNT+YiU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B7C606A32D;
-	Fri, 18 Dec 2026 18:29:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F945606A338;
+	Fri, 18 Dec 2026 18:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiNT+YiU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F551F000DB;
-	Fri, 18 Dec 2026 18:29:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762F61F000DB;
+	Fri, 18 Dec 2026 18:32:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618568;
-	bh=f6kd0flaHSMniaRnl5Rnfcp+iYDPnr7zn6LA3P5f+D8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RiNT+YiUWpxiTNSmfuCPWcp+6mVPf/CVpfoRZyMGxP13bCIp9kL8/03a7cvDHsrHS
-	 dPDEOCAU8DK8140O1REuqw/tzvCCvbVz5xuqBpXNdmsrg0Z7YkbTU+DqpHq7aeB5Dx
-	 b3+Xn9vvhjBwSJpdnR1OGF5t9aay4iE5fPCaMEMMpStwKy1JkygAf1YYX7/4alI15v
-	 QAkJrh5FK67YAgzIsurddLKVdb5/GB7oLXXPhL+3GERlP8d7nS9QRWVO9Aa13u2fiv
-	 jzlKZeJLAVwYH7Eu2UDxH5jY8B8r/91XuFP0/eg1XFCMq5xWqXLB4BPnaFHhS02+dW
-	 p8IlcfO5KEUFQ==
-Date: Fri, 18 Dec 2026 18:29:23 +0000
-From: Conor Dooley <conor@kernel.org>
-To: nanami@yosoro.hk
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siratul Islam <siratul.islam@linux.dev>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-Message-ID: <20261218-balcony-preachy-ce9fa28677f5@spud>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+	s=k20260515; t=1797618746;
+	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=n+4f1ovOKIQu1x0/h3sB/LWFIU7Gp8I1NbLZu2LLuH7UAzP4VDL6kyKdy+T1WMRoI
+	 9TK3rFC8uYR9jPYNUQZJyJ1i76JuNsF+V59dvbP8ZObHRFdhTixpPdf3iBYlEaQYjN
+	 tu84UIiusGeM5Gcp9H/PY22/n/dqnV5pqlu/JGsCySu6f/pGxHTAAoYznrv8ELsp1k
+	 /RB4tCctosyoVUWjvVie53oZkoR74NHQvF/SgW3BA0NLoFNSnbXSrLfy9yibBaOCUQ
+	 C/Np4wZeFW2dC7Y/+i6JWsfhogfBlYkYNRzb5GyrX8CzBhy4sFo7kFlIkr9OfRg/8O
+	 0nnPruSVXXZnA==
+Date: Fri, 18 Dec 2026 18:32:18 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Pan Chuang <panchuang@vivo.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: opt4060: init completion before IRQ
+ request
+Message-ID: <20261218183218.7eb355be@jic23-hlaptop>
+In-Reply-To: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
+References: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,146 +62,62 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yk2TKGn2oXj1wni3"
-Content-Disposition: inline
-In-Reply-To: <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---yk2TKGn2oXj1wni3
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Sun, 13 Dec 2026 16:21:40 +0800
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-On Fri, Dec 18, 2026 at 01:14:22PM +0800, NanamiKite via B4 Relay wrote:
-> From: NanamiKite <nanami@yosoro.hk>
->=20
-> Add DT binding documentation for the QST QMI8658C 6-axis IMU over I2C.
->=20
-> Signed-off-by: NanamiKite <nanami@yosoro.hk>
+> The threaded handler can run before devm_request_threaded_irq() returns
+> and complete() an uninitialized completion.  Initialize it before
+> requesting the IRQ.
+> 
+> Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
+> Cc: stable@vger.kernel.org
 
-Is this your name?
-The patch seems fine otherwise..
+Have you checked if the driver setting initial register values is sufficient
+to ensure that no interrupt should occur after the request?  I.e. is there
+a path to this other than spurious noise on the interrupt wire or badly
+behaved interrupt controller.
 
-Cheers,
-Conor.
+If not, I'm fine with this change as a reasonable improvement in ordering
+/ hardening of the driver, but not as a fix that would need backporting
+to stable etc.
 
+Jonathan
+
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  .../bindings/iio/imu/qstcorp,qmi8658c.yaml         | 71 ++++++++++++++++=
-++++++
->  MAINTAINERS                                        |  5 ++
->  2 files changed, 76 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.y=
-aml b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-> new file mode 100644
-> index 000000000..69d4c5e0c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-> @@ -0,0 +1,71 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/imu/qstcorp,qmi8658c.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> Initialize the completion before requesting the threaded IRQ.
+> ---
+>  drivers/iio/light/opt4060.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
+> index 8253a6a8bee4..09cc95c0349c 100644
+> --- a/drivers/iio/light/opt4060.c
+> +++ b/drivers/iio/light/opt4060.c
+> @@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger(struct opt4060_chip *chip, struct iio_dev *idev
+>  	if (!name)
+>  		return -ENOMEM;
+>  
+> +	init_completion(&chip->completion);
 > +
-> +title: QST QMI8658C 6-Axis Inertial Measurement Unit
-> +
-> +maintainers:
-> +  - NanamiKite <nanami@yosoro.hk>
-> +
-> +description:
-> +  QST QMI8658C is a 6-axis inertial measurement unit integrating a 3-axis
-> +  accelerometer, a 3-axis gyroscope, and an internal temperature sensor,
-> +  connected via an I2C bus.
-> +  https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datash=
-eet%20Rev%20A%20%281%29.pdf
-> +
-> +properties:
-> +  compatible:
-> +    const: qstcorp,qmi8658c
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  vdd-supply: true
-> +  vddio-supply: true
-> +
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  interrupt-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +    items:
-> +      enum:
-> +        - int1
-> +        - int2
-> +
-> +  mount-matrix: true
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - vdd-supply
-> +  - vddio-supply
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    i2c {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        imu@6a {
-> +            compatible =3D "qstcorp,qmi8658c";
-> +            reg =3D <0x6a>;
-> +            vdd-supply =3D <&vdd_3v3>;
-> +            vddio-supply =3D <&vddio_1v8>;
-> +            interrupt-parent =3D <&gpio0>;
-> +            interrupts =3D <4 IRQ_TYPE_EDGE_RISING>;
-> +            interrupt-names =3D "int1";
-> +            mount-matrix =3D "1", "0", "0",
-> +                           "0", "1", "0",
-> +                           "0", "0", "1";
-> +        };
-> +    };
-> +...
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ee1adff49..99edbd648 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23143,6 +23143,11 @@ S:	Maintained
->  F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc6308.ya=
-ml
->  F:	drivers/iio/magnetometer/qmc6308.c
-> =20
-> +QST QMI8658C 6-AXIS IMU DRIVER
-> +M:	NanamiKite <nanami@yosoro.hk>
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-> +
->  QT1010 MEDIA DRIVER
->  L:	linux-media@vger.kernel.org
->  S:	Orphan
->=20
-> --=20
-> 2.56.1
->=20
->=20
+>  	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
+>  					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+>  					name, idev);
+>  	if (ret)
+>  		return ret;
+>  
+> -	init_completion(&chip->completion);
+> -
+>  	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
+>  	if (ret)
+>  		return ret;
+> 
+> ---
+> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+> change-id: 20261212-b190-v2-14d1125df270
+> 
+> Best regards,
 
---yk2TKGn2oXj1wni3
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV7gwAKCRB4tDGHoIJi
-0mmiAQDXxjrmIHQvEgevCkQaspqakpp/H4G3aVKyxFW7PzGkeAD+MzywsMCyyVOQ
-/NaVcY9A8elF6WEqz5O2lKMIhfjinwU=
-=x7/m
------END PGP SIGNATURE-----
-
---yk2TKGn2oXj1wni3--
