@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635666;
-	b=U5+7L1Zng8Y4c6ucYQ88qymZu3DKBMkMCjsiPJivWgHqs+VTvB5t0mJ6Ky2azlFJoiE7
-	 4lvAA62Y79Y6TOadoB8JkZQoMqfv3pc5T6MWlnUQfqIATAqUyqsWci+yhPzaoX6yurMKJ
-	 G0M25tyImtPIswT6hR6uPhI4ROdWXBE57F8nEXiMU1lDPN8qUDNB7HdbHvwapDufV68J7
-	 A8XdgTX73TvrQygfHY3GKASF9beSaJR3aXBeGzuWwpCW6SOPzbc+JZUC0UfD+kzUW+nl5
-	 ZLLyfy+TMebXNR4ORYNH/StyfIzoLoxTEFlnixKZGiUgcf8QmLl1VScpT+D6Uf5fmAw==
+	t=1797635992;
+	b=gX3u0hYvSvK3/CL3jlXYtCIdtqUKCgELHBaRG4GOdUdafirrcnxNIn4CLBejJ2m7yzZe
+	 dCBBc+OrSetldJyVYXiltySz8Ia8BTx181C0d4ITvQqcnqmblj5UedPQzs2lYUvd7kkdr
+	 sOEuna8YAQdOvg2tz7TnzWIGbTpTPYmyUF2hsI5H57tUi063FFc1XLrb/i8a1UvsE98eK
+	 59oAFFBHKJsAe8h26+yHYFppzWnDeIFOs4Q1izAxr/q2pF9B1Asw1puAs7DjY9Zml4+76
+	 wBMLykGPOIXXuuuycKsh3dH/yCbij35GXMBIXAIIypX7Ht4EogRp6sZSPizTzYhc1Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635992;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=htaBYFW6j/Ez9RDc93lqIleJvrqn9L8AzAa0ZS3MYFM=;
-	b=VBAaeie9dBa4aZ0WSIBt39zlzSsWK+SX64nkvy0Li4QaGypfCcqtd/U6GtEwu0EYh7I/
-	 EtxVTvAkByh6KCvLe31l3vYez5H2U945Arz+eAsrqv/wuqJeZYV1bNwsCrH6/DpWyD7Vi
-	 Z3kAm2awNfIHwvT6qGnqGiCHF63dZmGOSyZLTgpBNuAB2LITrrY94MQDex5fKwsKQ5BHn
-	 uMbWH43GwaYGydhGg9PnE1dt9sK2zFlRvZi97ddxiPCGre6vibEiIZKRcf7JlzazlPrfD
-	 8sv4GyKikXntI+ew47VGz8wAmgOOy3GeiSzNfX71t2/ZZaSIsYzNqRdofo4uwD4rNBQ==
+	bh=Fvmx8VCz4tAwRFNJlFWYJbfDQ8exYxbjsyEAlPiBXNk=;
+	b=kV8/dIzeQBAV5DZtIwdtp6aNxh6gAtfw5fuu28UK1IIfiTSiXXzklquJvI7JdTFOWMU+
+	 3A110rSzXNC41sR75/JEQhT5zNHPkMmTeFYo2DyxZ1sg0SWC97Uw6TabqeBwb1fe8Ldhx
+	 PVmV1G9Nv6aWQ2GHoV6afK0T3ZTJPyh7f9dLYQsXpwkijONJqTF1WWhD8IWqxn9J20UHM
+	 w00mxZjE82uzRDolqK1l/2xQlyQpJpa2O+sZ1qJ/UAHfhuNtoKDI+LkOGaaJKUzkPdY96
+	 xQR1ra/s/oI4vEasd8fulF8BGXZ8Eink/p0IGzALIQSYRTL0ry/8+U6hHd+LZ2i1jpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hgJdM4xG;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NfjckkxQ;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94C5606A32F;
-	Fri, 18 Dec 2026 23:14:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94C5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF19606A32E
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 23:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF19606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hgJdM4xG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NfjckkxQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797635664; x=1829171664;
+  t=1797635992; x=1829171992;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=htaBYFW6j/Ez9RDc93lqIleJvrqn9L8AzAa0ZS3MYFM=;
-  b=hgJdM4xG/Oko/Ymdfy1SuRQBXd3Q+XVQMCRbCEwejltnwE6xCJuwhkAm
-   dWG4pdjNH31taft8HUnBNqzesayN+CAU8wf9PFYD6mO5cyFnN8rounuqY
-   7kj7xghnuqnkYsIwIjJ393KAKdNiMCY+/D1e7TnyHyE0H5TbQ3AF1jDuO
-   923X/ZlpXNrQwXZgRKfsdmkAecnc5i4k12+4ZmyvjTgvk7XN+aHfYxmra
-   sTOJ/s+ka3U8AGL7jN3GLRHSMHbRFyyOI166+uhUhfedhypOZ/bX4qq+B
-   41/+0ZP+PRDKR5yep9P6bv56/31KMPuKFhruDxC/Wz4vB2G3pCp7aT0ic
-   g==;
-X-CSE-ConnectionGUID: 8b/dL0VYSfedQ/v5oc+bQQ==
-X-CSE-MsgGUID: 8twKBGRaTfi5wDKS0qo89w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6850637"
+  bh=Fvmx8VCz4tAwRFNJlFWYJbfDQ8exYxbjsyEAlPiBXNk=;
+  b=NfjckkxQQ0aZo79Kb9ZFKlY70ho6Yrff6wGDEfWKH9GpGweXYvv5aMgt
+   oP/tnTseljzWqWXnsya/zKSDS/SPVVR8gQnTdMVqnsjIjTJdJfs0iKOKX
+   8S+uF8OQLsEGj+vvWf5Va3XEeHQO2hWMHfZ21SJhR9PGlSj6uWpbBlKcr
+   8wr0tnrmr21Kv0Ryskukqj+fj0LcBGn1pBzmsGHzTGO3Z98wmoq8L5Fk8
+   Z230OPh8qPeaXjfP8F6WrC3ajF7N8vXD8e3knANDX1TbDsqYj7iTfFizV
+   W+YgIcy5TcqvNVJN3ekWdKSQ0ZnAndZfYexypaalhWM2h0utqWd+hywYh
+   A==;
+X-CSE-ConnectionGUID: yx7mNmNpS4qN3JBWKDqEnw==
+X-CSE-MsgGUID: fP1AFzdYSKeJ6NuRgxJmhg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6728002"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6850637"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:14:24 -0800
-X-CSE-ConnectionGUID: mD86tbk4SZuVbP1wW3dRmw==
-X-CSE-MsgGUID: jmBhaWN4RUC5MNMSntj9Ng==
+   d="scan'208";a="6728002"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:19:51 -0800
+X-CSE-ConnectionGUID: 08LLRE2oRH22CXlcGYa+eA==
+X-CSE-MsgGUID: Vqa6lIC/Rr2buSjeMMSwQg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18312069"
+   d="scan'208";a="18048147"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:14:22 -0800
-Date: Sat, 19 Dec 2026 01:14:20 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:19:49 -0800
+Date: Sat, 19 Dec 2026 01:19:46 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Paul Louvel <paul.louvel@bootlin.com>
 Cc: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
+	Andy Shevchenko <andy@kernel.org>,
+	Kevin Tsai <ktsai@capellamicro.com>, linux-iio@vger.kernel.org,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH] iio: adc: qcom-pm8xxx-xoadc: use
- devm_regulator_get_enable()
-Message-ID: <ayW-TAKGPnTgzbK_@ashevche-desk.local>
-References: <20261218-iio-qcom-pm8xxx-xoadc-regulator-v1-1-d8f4822662db@bootlin.com>
+Subject: Re: [PATCH 1/3] iio: dac: ds4424: use devm_regulator_get_enable()
+Message-ID: <ayW_krSDc0T4o1um@ashevche-desk.local>
+References: <20261218-iio-devm-regulator-get-enable-v1-0-b00a80ef4864@bootlin.com>
+ <20261218-iio-devm-regulator-get-enable-v1-1-b00a80ef4864@bootlin.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,29 +85,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-iio-qcom-pm8xxx-xoadc-regulator-v1-1-d8f4822662db@bootlin.com>
+In-Reply-To: <20261218-iio-devm-regulator-get-enable-v1-1-b00a80ef4864@bootlin.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 18, 2026 at 10:02:04AM +0100, Paul Louvel wrote:
-> The XOADC reference regulator stays enabled for the device lifetime and
-> the driver never uses its handle after probe. Use the devm helper to get
-> and enable the supply, which also removes the manual disable from the
-> probe error path and remove callback.
+On Fri, Dec 18, 2026 at 10:17:45AM +0100, Paul Louvel wrote:
+> The VCC regulator is only enabled for the device lifetime and the handle
+> is not used after probe. Replace the manual get, enable and disable calls
+> with devm_regulator_get_enable() and drop the error cleanup label.
 
 ...
 
->  static void pm8xxx_xoadc_remove(struct platform_device *pdev)
->  {
->  	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
-> -	struct pm8xxx_xoadc *adc = iio_priv(indio_dev);
->  
->  	iio_device_unregister(indio_dev);
-> -
-> -	regulator_disable(adc->vref);
->  }
+While at it, add at the top of the function
 
-Next logical step seems to get rid of .remove().
+	struct device *dev = &client->dev;
+
+and use in the functions you touched.
 
 -- 
 With Best Regards,
