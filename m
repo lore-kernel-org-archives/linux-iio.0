@@ -1,58 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618747;
-	b=TEU0rYP5bsWFRGHH7m8lwN0sP+iuqONeaYTmoNmVQ3delBnYJlmR6FDvYve5spUqaUH3
-	 yQvdW/dqSFw2iaUESiKtwM0GzpOfF9w0Ueh6yzrTspmIaoSM3Iye6chDWvSL5QOmMdR7E
-	 9Uopa5brTDTB5LLUEV/tOmvCsPMy+bWvakpgI7BzIhxKrcZlOvL8UyAaDlPmKwNnwbRfq
-	 YaZAscFV62286DBQFUtpS6nHmeQhQ1wEpV2le9J/ycqbm7BQHZvwiD+UaO+9+aG2iwzal
-	 yuPNqi1S7HpPsOJB5Ny4prkmguKo3DPSnHPRctkKBMi7B35nIwCiCp+nWxjYu4hQzvw==
+	t=1797618935;
+	b=bPLzz3pFCeGnDalGwLd4/ECRLsMoMOG2IDWK3Qz/87h+4LfihJZFTicgZNc2Yp+7N7AO
+	 khC7Fk9eJz+ViIxcFFEcZmzgCzDoO6M2p+I5p6zkNoniSQKVaFfoCaqqyzg/8aoqljA6C
+	 IFZl7KUXhH+nOWlfHBhr28WZa1to3L9G6o1ae2ii+Pc3vbvg7vTsM7WH1B680O+pLhtNq
+	 IkHNG+5gYvyHbjQhCBERHauI9H9iJZKeAlKmc5fTzEdGkEpwGj73zPFlptApsrrOr1Ikv
+	 KoRi9LyofNGOcYCRHEh8J3zR6O8x7rJZd8ZMJwFklP0w7k7EfiWXAYEUFuNgV5mN/uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618935;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
-	b=kqC0wWqz0+tq+NMEVPNqTEvmF3smBj7rlflF2Xma7Gz/EHBYoNG+Q8k4Beat1nve2sdY
-	 KR94zWk0U6EK/r2oqAXI2DSrn4I9GQdAo9JXwSLfjDAKxDCKGpN8L6qF/g5SDVMSBCb7X
-	 FbZb6mTaqIa5yYPTzsGTlUI/lxagAM4+k0KNrROLqxFsJx5ckgZo5g+wZ/wDnrAltnz8Q
-	 SAAt8imzH3x3SYrsJjhjCBqpNNusjEfIOPrzFgMVBMca1OWoVB8DRT3ZjW7efQCyp4FFr
-	 QYYOFJDf7UQbOoUYoEAqg3PCBTv6B2uRztPvo1He1LGprpBFS/BVG8NQQ6fKUhPaYIw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/CwaPhlutVabBYjaAz1kn9jpV5OzLF+yhAhtBvtvvXo=;
+	b=PVvu43WlgvuMuEgEZ8+015JKIWh7PbEmleMDhpifP8ztwAY3mKAeY+u58VVf8T5HQ4ZZ
+	 3wfCWEc+vv2Q1qvcrzr1C/ylmTyitlLDv8uJPDM0woZfBXaucMysqrQIJB1ybvpzcjlWo
+	 iyJfMrJ2n0FYDpmdSdlqnMZ03t5usc6SPCQ1cC5VIiSRHtEpxxO10CkriMKwm7kIDUD+w
+	 Hg+IMJ5Bg2puM/s9d3c3m1wjDqD3IJj7jgN58l0m0ch7/KmCo8qvRgfrndsXfpPeVYank
+	 COWei4ox/J6BNou+wwuJWTlCvPkS7c8Xj9driaci2WNFsIoaiY+/g5ovn+l+kwqBTGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZxtlt9X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F945606A338;
-	Fri, 18 Dec 2026 18:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD269606A32D;
+	Fri, 18 Dec 2026 18:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762F61F000DB;
-	Fri, 18 Dec 2026 18:32:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZxtlt9X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0C31F000D9;
+	Fri, 18 Dec 2026 18:35:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618746;
-	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=n+4f1ovOKIQu1x0/h3sB/LWFIU7Gp8I1NbLZu2LLuH7UAzP4VDL6kyKdy+T1WMRoI
-	 9TK3rFC8uYR9jPYNUQZJyJ1i76JuNsF+V59dvbP8ZObHRFdhTixpPdf3iBYlEaQYjN
-	 tu84UIiusGeM5Gcp9H/PY22/n/dqnV5pqlu/JGsCySu6f/pGxHTAAoYznrv8ELsp1k
-	 /RB4tCctosyoVUWjvVie53oZkoR74NHQvF/SgW3BA0NLoFNSnbXSrLfy9yibBaOCUQ
-	 C/Np4wZeFW2dC7Y/+i6JWsfhogfBlYkYNRzb5GyrX8CzBhy4sFo7kFlIkr9OfRg/8O
-	 0nnPruSVXXZnA==
-Date: Fri, 18 Dec 2026 18:32:18 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Pan Chuang <panchuang@vivo.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: light: opt4060: init completion before IRQ
- request
-Message-ID: <20261218183218.7eb355be@jic23-hlaptop>
-In-Reply-To: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
-References: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797618935;
+	bh=/CwaPhlutVabBYjaAz1kn9jpV5OzLF+yhAhtBvtvvXo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HZxtlt9XMvtZ2gqG4uA8+n3vA0ZFDZAERF40+PpbGab/wXJ/BgzTwhy61n+hi5+8t
+	 ZCljyYs+y7vdU3QCuI9XDQMaiYyqa66fw0KTxrrDt7Ojuo5+/Ay9giQksh3NpIIz1+
+	 HiH6VJEof4pdXqFISHCrpYuc/Kq/mlu63OF4s48IAWMNqrbrNjc0B8q8up6q0Aw4/N
+	 DqlK8w3gdApxysM2HzF7X5eqKuXTdogmt8zMg2ZUxHJbCnPWUU7QIiYxa82hNVwTOh
+	 9nGANatHoY9lU3E+DrrhT9hCWTfFYnnC1Lw4Hx1nTxhOEGx1LgDOa30mIkC5tcO2cE
+	 2/hKnzgRakWuQ==
+Date: Fri, 18 Dec 2026 18:35:30 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 17/21] dt-bindings: iio: adc: ad4170-4: Add AD4171-8,
+ AD4190-8 and AD4195-8
+Message-ID: <20261218-same-demise-386ace6d20bd@spud>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+ <20261218-ad419x-release-v3-17-8c0cc98464b5@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -62,62 +69,27 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="NESUE9++JiC+14ES"
+Content-Disposition: inline
+In-Reply-To: <20261218-ad419x-release-v3-17-8c0cc98464b5@analog.com>
 
-On Sun, 13 Dec 2026 16:21:40 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+--NESUE9++JiC+14ES
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> The threaded handler can run before devm_request_threaded_irq() returns
-> and complete() an uninitialized completion.  Initialize it before
-> requesting the IRQ.
-> 
-> Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
-> Cc: stable@vger.kernel.org
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Have you checked if the driver setting initial register values is sufficient
-to ensure that no interrupt should occur after the request?  I.e. is there
-a path to this other than spurious noise on the interrupt wire or badly
-behaved interrupt controller.
+--NESUE9++JiC+14ES
+Content-Type: application/pgp-signature; name=signature.asc
 
-If not, I'm fine with this change as a reasonable improvement in ordering
-/ hardening of the driver, but not as a fix that would need backporting
-to stable etc.
+-----BEGIN PGP SIGNATURE-----
 
-Jonathan
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV88gAKCRB4tDGHoIJi
+0mJsAP9GtMC2HZySXGaTveKxaMnGTHGz2XLcXEwLly3P25lhQAD/eavfdDA77q7Q
+uj+0p/ve3cnjDk4Wrc7HrFwP1AGSUQk=
+=VLZD
+-----END PGP SIGNATURE-----
 
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Initialize the completion before requesting the threaded IRQ.
-> ---
->  drivers/iio/light/opt4060.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
-> index 8253a6a8bee4..09cc95c0349c 100644
-> --- a/drivers/iio/light/opt4060.c
-> +++ b/drivers/iio/light/opt4060.c
-> @@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger(struct opt4060_chip *chip, struct iio_dev *idev
->  	if (!name)
->  		return -ENOMEM;
->  
-> +	init_completion(&chip->completion);
-> +
->  	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
->  					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
->  					name, idev);
->  	if (ret)
->  		return ret;
->  
-> -	init_completion(&chip->completion);
-> -
->  	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
->  	if (ret)
->  		return ret;
-> 
-> ---
-> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-> change-id: 20261212-b190-v2-14d1125df270
-> 
-> Best regards,
-
+--NESUE9++JiC+14ES--
