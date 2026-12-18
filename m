@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632963;
-	b=DdvT36QUvJ/4UoaguD6/HO19GQU0MPgflsnbfMye9mm6KE1BLDhObwY5N54KAkxl/7V1
-	 AcVTyG1V1InJ7id/V82++qLWac+KtfdghOhRp+eaHjJNR4WcB1EpZLmbxW8q7w+s9/4Zk
-	 hrqL8UWJxo/a9Bor+rD9dcduKVfKwSw1EvIZGGyit8P/xUSg4hVVhOkkbmmghOpEAr99G
-	 WvcSg22GVfzQUCAjthQRc10utihNsEX6PoM/9xW1IyFueRKfZcBUyQYnQ7fxi8jt01DJv
-	 rLL8ogZ1khjbiXXccUAPDJUf0ppeoPqOpDCuNvXIDBDtpqAS7j63KN9+/nx28GovNQw==
+	t=1797633587;
+	b=axFLBlTh8FYu+mVYwFAxpJ4exZmUGlcs5yN6DXun7j8yde8fXyfcyn4UWwBW1XsNHSeY
+	 T8MCJi4q/UUfSj1TKZnxx0TLsJ7DzM263DNUfBw6J53dLe8hboUQA+uVym2xREQBYfdnP
+	 MC21r3me8Cta8/e7mSH8bNzWVQBSxC15tith4I43CXFhRI35VA/T9dpMBmhAyRctQ/gyh
+	 KZPy/jj5WpytHTHKIShZaGCaGbdePPoM19B7f2HgCiGPOnO36ye+ED2M9hhcPU+2pb+Pc
+	 Es8oslTJJM1mbIT7MlgvUYxK1pLdPQCs9rSWAhxWG0R+L+V6H2E1SI+zxiY3snSUVag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633587;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 Organization;
-	bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
-	b=c1bmbaPhOoi/UMRvsW4yIQlmrJDDMioNuj5+WKlF2zzf78Hev89TYTw5WKxwbuFBtJRn
-	 6ArXwxMtd/RpYnBU18AT4cZmHzkJmeien0HF4YdvtMtW3zHijywOyn/7pdpFcujWNg4L1
-	 UUfw8vl39ARZntFzv2Ya1SLVLMkfn40iQllekWmERqjVWA0xBa1D5aywXsM00kMYH9uap
-	 y9e1dztccH5qZXDhVDaBRM0hIIe+QhgV9B3hLeJAnAsc/IUzGqU6eL2T4Y3nd9M9R97Cv
-	 oP4QnKvpXxvssgQIeeRKwbpG8uRhgFDIMeCRNUHAtVXRQgm2JvJ6tVtXounbdi0VzyQ==
+	bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
+	b=qP56CmEPL/hA4V/T1i/nT/S8LtwLuuYiHSuMpGRDQoOVcdHHYMfPXNjFG2r6D/Q2ut2r
+	 po8RRGSAaIYrLsEEjwy5rtiIshmbNWpYkSoidYCxpiUtXBuIMkkdhXODdJkpgfFQZremK
+	 nxBd5IKlS5ytrQSuS/FIFjokEqcDwzBQll3OMcPqSTAwmPIYDHGYysfNnq0p87UGXIKYj
+	 n7K+LTov5ogjfLkg3ckBfi5NNEQVaR36C7kQqFx12/qxq+mMMajWTNU3tZLuPJcF6OoS5
+	 557h65a6PPGmjh9IynwyRgfPUBqNiBn84kiPR3rC/UKae0DO35I03i899NTpIHuPRgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbDuqe5p;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F62606A32E;
-	Fri, 18 Dec 2026 22:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F62606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D23606A683;
+	Fri, 18 Dec 2026 22:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D23606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbDuqe5p
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797632963; x=1829168963;
+  t=1797633587; x=1829169587;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:content-transfer-encoding:in-reply-to;
-  bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
-  b=RbDuqe5pNGhhNhyU7IvvZuElniOEWOCjzBztcsnf2VI6APOK0+CrXRYA
-   dl4qOUJGpy9CQQMJUiv/udr1frR2wpbm2QAN9zEZvsqdlsctP6UL4oBSh
-   OJij2VjhElrTucsNJ5RuIJPmGYxfYCfHz77kkWexFpkB/2nQFJa1vpFpL
-   EWeCz0Yao2aVvDnHvaSSiIrUHBZEFJG728EbvCxFc6zm8NuuB3Ed6HVXd
-   YIOxDS1k9cjf0uD5LPADKKND6YZZv/MRJxmRKz8IHyvj+Pl288JsO6J5w
-   Ze40PHjQke8C5LiACbynOIFL+AVAL4Hi6UiXcgQytdNEOIgPL3b4VfVEC
-   g==;
-X-CSE-ConnectionGUID: lmBiSYGWRrCqqGn6KRUeyQ==
-X-CSE-MsgGUID: AxSb+b1NQPmc39Bw9cfY0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6818989"
+  bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
+  b=kNMHOywuufhRG81uHgNMyus+ejz44pJO5hvXSwlvLqmGe7yqpjxQ2OG6
+   +wt1MR54r5tIVZ87SB/jz4Q3RjfL344rVxWLqQe3Mx/MJSdp5BSvSwDfF
+   n7WqTlZl7FNQmZGcsGzh2Y8Ujmlw60+HDmmcPkO/RGxITjKiMzqpmINxq
+   42Y6dYn7vgId+DiXNp96jlkHBDULA8fLnoaFm18AkHk5xOW4eLXvYTvQV
+   Wj5/1OGsmd9hsBibHYwijaN7/t642cWYefiF0R6Yfz2nNTB/JNjAEQZrA
+   ZKs1VVghHe6Dig3KS5Gwo4XETTwNMqEsoewCxKfMVod6E3LW2YLYAHo2M
+   w==;
+X-CSE-ConnectionGUID: /C3guRekRmWXYX1d0pxOkQ==
+X-CSE-MsgGUID: KALI+t34SmquEFsKKDBVxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6821690"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6818989"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:16 -0800
-X-CSE-ConnectionGUID: jvsP97W+Qv6BksXfwEbpbA==
-X-CSE-MsgGUID: hLvKXZ9BQLeD2GoAkFUFEA==
+   d="scan'208";a="6821690"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:46 -0800
+X-CSE-ConnectionGUID: yANeGqmERW2R4TB1GH19KA==
+X-CSE-MsgGUID: YQZbLXBKQFODnPv51GloVQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18142815"
+   d="scan'208";a="18386959"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:11 -0800
-Date: Sat, 19 Dec 2026 00:29:04 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:41 -0800
+Date: Sat, 19 Dec 2026 00:39:39 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
 Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
@@ -80,10 +80,11 @@ Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
 	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 06/18] iio: adc: add Samsung S2MPG10 power meter driver
-Message-ID: <ayWzsNSw3ZC36dxa@ashevche-desk.local>
+Subject: Re: [PATCH v2 07/18] iio: adc: s2mpg10-meter: add external shunt
+ channels
+Message-ID: <ayW2K0EplbgpHMwB@ashevche-desk.local>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -96,333 +97,150 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 17, 2026 at 10:34:07PM +0000, André Draszik wrote:
-> Add an initial IIO driver for the Samsung S2MPG10 PMIC power meter.
+On Thu, Dec 17, 2026 at 10:34:08PM +0000, André Draszik wrote:
+> Add support for the three external shunt-sensed rails described in
+> devicetree via channel@[1-3] and shunt-resistor-micro-ohms, exposing
+> their power, current and VSEN_P bus voltage channels.
 > 
-> This initial version supports single-shot power and current readings
-> for all S2MPG10 buck converter and LDO outputs, as well as the battery
-> voltage (VBAT), using slot 0 and stopping the meter while idle.
-> Optional devicetree channel nodes can override rail labels, and
-> fwnode_xlate exposes the channels to in-kernel consumers such as
-> iio-hwmon.
+> The datasheet gives a 5.4 V / 4095 bus-voltage LSB and a maximum shunt
+> voltage of at least 30 mV, without printing the shunt or power LSB. Use
+> a 32.5 mV / 4095 shunt LSB (matching the downstream driver and fuel
+> gauge load-step measurements on Pixel 6/6 Pro) and the measured 3-bit
+> right shift between I*V and the 21-bit power register.
+> 
+> Whenever an external rail is measured, enable all three EXT_CH_EN bits:
+> with only a single bit set, external load steps read 12-13 % lower and
+> idle readings shift upward on Pixel 6/6 Pro.
 
 ...
 
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/build_bug.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-
-> +#include <linux/device-id/of.h>
-
-No, this should come with bus header (platform_device.h in this case).
-
-> +#include <linux/errno.h>
-> +#include <linux/lockdep.h>
-> +#include <linux/math64.h>
-
-> +#include <linux/mfd/samsung/s2mpg10.h>
-
-It's not generic either (since you grouped the rest, makes sense to place it
-after iio but before DT).
-
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/units.h>
-
-> +#include <asm/byteorder.h>
-> +
-> +#include <linux/iio/iio.h>
-> +
-> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
-
-...
-
-> +#define S2MPG10_METER_VBUS_FS_UV		5400000
+>  #define S2MPG10_METER_ADC_MAX			4095
+> +#define S2MPG10_METER_VSHUNT_FS_UV		32500
 
 _uV
 
-...
+>  #define S2MPG10_METER_VBUS_FS_UV		5400000
 
-> +struct s2mpg10_meter {
-> +	struct device *dev;
-> +	struct regmap *regmap;
+_uV
 
-So, are the duplicates? Otherwise add a comment explaining why 'dev' is here.
-
-> +	struct s2mpg10_meter_rail *rails;
-> +	unsigned int num_rails;
-> +	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
-> +	unsigned int num_volts;
-> +	/* Protects hardware register sequences and @shutdown */
-> +	struct mutex lock;
-> +	bool shutdown;
-> +};
+> +#define S2MPG10_METER_EXT_POWER_SHIFT		3
 
 ...
 
-> +static int s2mpg10_meter_start(struct s2mpg10_meter *st,
-> +			       const struct s2mpg10_meter_slot *slots,
-> +			       unsigned int num_slots)
-> +{
-> +	u8 mux[S2MPG10_METER_NUM_SLOTS] = { };
-> +	unsigned int ctrl1;
-> +	__le16 bucken_le;
-> +	u8 lpf_mode = 0;
-> +	u16 bucken = 0;
-> +	int ret;
+>  	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
+> -				S2MPG10_METER_CTRL1_METER_EN);
+> +				S2MPG10_METER_CTRL1_METER_EN |
+> +				S2MPG10_METER_CTRL1_EXT_METER_EN);
 > +
-> +	lockdep_assert_held(&st->lock);
-
-Also use __must_hold(). Entire IIO has it enabled.
-Ditto for other locked functions.
-
-> +	for (unsigned int s = 0; s < num_slots; s++) {
-> +		u8 muxsel = slots[s].muxsel;
-> +
-> +		mux[s] = muxsel;
-> +		if (slots[s].lpf_current)
-> +			lpf_mode |= BIT(s);
-> +
-> +		if (muxsel >= S2MPG10_METER_MUXSEL_BUCK_FIRST &&
-> +		    muxsel <= S2MPG10_METER_MUXSEL_BUCK_LAST)
-> +			bucken |= BIT(muxsel - S2MPG10_METER_MUXSEL_BUCK_FIRST);
-> +	}
-> +
-> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0, mux,
-> +				sizeof(mux));
-
-Wrap on logical borders
-
-	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0,
-				mux, sizeof(mux));
-
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL4, lpf_mode);
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	bucken_le = cpu_to_le16(bucken);
-> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1,
-> +				&bucken_le, sizeof(bucken_le));
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	/* Never write CTRL1 whole: preserve NTC_SAMP_RATE bits */
-> +	ctrl1 = FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE,
-> +			   S2MPG10_METER_INT_RATE_DEFAULT) |
-> +		S2MPG10_METER_CTRL1_METER_EN;
-> +	ret = regmap_update_bits(st->regmap, S2MPG10_METER_CTRL1,
-> +				 S2MPG10_METER_CTRL1_INT_SAMP_RATE |
-> +				 S2MPG10_METER_CTRL1_METER_EN, ctrl1);
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	fsleep(S2MPG10_METER_INT_SETTLE_DEFAULT_US);
-> +	return 0;
-> +
-> +err_stop:
-> +	s2mpg10_meter_stop(st);
-> +	return ret;
-> +}
-
-...
-
-> +static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
-> +				     struct iio_chan_spec const *chan, int *val)
-> +{
-> +	struct s2mpg10_meter_slot slot = {
-> +		.muxsel = chan->type == IIO_VOLTAGE ?
-> +			  st->volts[chan->address].muxsel :
-> +			  st->rails[chan->address].muxsel,
-> +		.lpf_current = chan->type != IIO_POWER,
-
-Not sure if this is anyhow better than plain assignments done separately
-(before calling guard()() below).
-
-> +	};
-> +	u8 buf[S2MPG10_METER_LPF_BYTES];
-> +	int ret, stop_ret;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	if (st->shutdown)
-> +		return -ESHUTDOWN;
-> +
-> +	ret = s2mpg10_meter_start(st, &slot, 1);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
-> +			       buf, sizeof(buf));
+> +	r = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL2,
+> +			      S2MPG10_METER_CTRL2_EXT_CH_EN);
 > +	if (!ret)
-> +		*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
+> +		ret = r;
 > +
-> +	stop_ret = s2mpg10_meter_stop(st);
-> +
-> +	return ret ?: stop_ret;
+>  	r = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1, zero,
+>  			      sizeof(zero));
+> +	if (!ret)
+> +		ret = r;
+>  
+> -	return ret ?: r;
+> +	return ret;
 
-I would refactor this as
-
-	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
-			       buf, sizeof(buf));
-	if (ret) {
-		s2mpg10_meter_stop(st);
-		return ret;
-	}
-
-	*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
-	return s2mpg10_meter_stop(st);
-
-> +}
+Unneeded churn. Prepare the used pattern in the previous patch. Or am I
+mistaken and this code is in tree already like this?
 
 ...
 
-> +static int s2mpg10_meter_read_raw(struct iio_dev *indio_dev,
-> +				  struct iio_chan_spec const *chan,
-> +				  int *val, int *val2, long mask)
 > +{
-> +	struct s2mpg10_meter *st = iio_priv(indio_dev);
-> +	const struct s2mpg10_meter_rail *r;
-> +	u32 rem;
+> +	unsigned int idx = reg - S2MPG10_METER_EXT1;
+> +	u64 num_i, num_p, den;
+> +	u32 shunt;
 > +	int ret;
 > +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW:
-> +		ret = s2mpg10_meter_read_single(st, chan, val);
-> +		return ret ?: IIO_VAL_INT;
+> +	ret = fwnode_property_read_u32(child, "shunt-resistor-micro-ohms",
+> +				       &shunt);
+> +	if (ret || !shunt)
+> +		return dev_err_probe(st->dev, ret ?: -EINVAL,
+> +				     "invalid shunt for channel %#x\n", reg);
 
-Spell if normally.
+> +	num_i = (u64)S2MPG10_METER_VSHUNT_FS_UV * PICO;
 
-> +	case IIO_CHAN_INFO_SCALE:
-> +		switch (chan->type) {
-> +		case IIO_VOLTAGE:
-> +			*val = S2MPG10_METER_VOLTAGE_FS_MV;
-> +			*val2 = S2MPG10_METER_ADC_MAX;
-> +			return IIO_VAL_FRACTIONAL;
-> +		case IIO_POWER:
-> +			r = &st->rails[chan->address];
-> +			*val = div_u64_rem(r->power_lsb_pw, NANO, &rem);
-> +			*val2 = rem;
-> +			return IIO_VAL_INT_PLUS_NANO;
-> +		case IIO_CURRENT:
-> +			r = &st->rails[chan->address];
-> +			*val = div_u64_rem(r->current_lsb_pa, NANO, &rem);
-> +			*val2 = rem;
-> +			return IIO_VAL_INT_PLUS_NANO;
-> +		default:
-> +			return -EINVAL;
-> +		}
-> +	default:
-> +		return -EINVAL;
-> +	}
+You can avoid casting and make these nicer.
+
+	u64 vshunt_uV = S2MPG10_METER_VSHUNT_FS_UV;
+	u64 div = S2MPG10_METER_ADC_MAX; // find a better name
+
+> +	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i,
+> +						    (u64)S2MPG10_METER_ADC_MAX *
+> +						    shunt);
+> +
+> +	num_p = ((u64)S2MPG10_METER_VSHUNT_FS_UV * S2MPG10_METER_VBUS_FS_UV *
+> +		 MICRO) << S2MPG10_METER_EXT_POWER_SHIFT;
+> +	den = (u64)S2MPG10_METER_ADC_MAX * S2MPG10_METER_ADC_MAX * shunt;
+
+	num_i = vshunt_uV * PICO;
+	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i, div * shunt);
+
+	num_p = (vshunt_uV * S2MPG10_METER_VBUS_FS_UV * MICRO) <<
+		S2MPG10_METER_EXT_POWER_SHIFT;
+	den = div * div * shunt;
+
+> +	r->power_lsb_pw = DIV64_U64_ROUND_CLOSEST(num_p, den);
+> +
+> +	r->id = reg;
+> +	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
+> +	r->label = s2mpg10_meter_ext_names[idx];
+> +
+> +	return 0;
 > +}
 
 ...
 
-> +	for (unsigned int i = 0; i < indio_dev->num_channels; i++) {
-> +		const struct iio_chan_spec *chan = &indio_dev->channels[i];
+> -		idx = s2mpg10_meter_find_input_idx(reg);
+> -		if (idx < 0)
+> -			return dev_err_probe(dev, -EINVAL,
+> -					     "invalid input %#x\n", reg);
+> +		if (reg >= S2MPG10_METER_EXT1 &&
+> +		    reg <= S2MPG10_METER_EXT3) {
+> +			unsigned int idx = reg - S2MPG10_METER_EXT1;
 > +
-> +		if (chan->type == type && chan->channel >= 0 &&
-> +		    (u64)chan->channel == iiospec->args[1])
-
-Why casting?
-
-> +			return i;
-> +	}
-> +
-> +	return -EINVAL;
-> +}
-
-...
-
-> +	st->rails = devm_kzalloc_objs(dev, *st->rails,
-> +				      ARRAY_SIZE(s2mpg10_meter_inputs));
-> +	if (!st->rails)
-> +		return -ENOMEM;
-> +
-> +	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
-> +		st->rails[i] = (struct s2mpg10_meter_rail) {
-> +			.label = s2mpg10_meter_inputs[i].name,
-> +			.current_lsb_pa = s2mpg10_meter_inputs[i].current_lsb_pa,
-> +			.power_lsb_pw = s2mpg10_meter_inputs[i].power_lsb_pw,
-> +			.id = s2mpg10_meter_inputs[i].id,
-> +			.muxsel = s2mpg10_meter_inputs[i].muxsel,
-> +		};
-> +	}
-> +	st->num_rails = ARRAY_SIZE(s2mpg10_meter_inputs);
-
-Can you assign this first and
-
-	st->rails = devm_kzalloc_objs(dev, *st->rails, st->num_rails);
-
-?
-
-...
-
-> +	device_for_each_child_node_scoped(dev, child) {
-> +		struct s2mpg10_meter_rail *r;
-> +		int idx, ret;
-> +		u32 reg;
-> +
-> +		ret = fwnode_property_read_u32(child, "reg", &reg);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to read channel reg\n");
-> +
-> +		idx = s2mpg10_meter_find_input_idx(reg);
-> +		if (idx < 0)
-> +			return dev_err_probe(dev, -EINVAL,
-
-I tend to use ECHRNG here.
-
-> +					     "invalid input %#x\n", reg);
-
-> +		if (seen_int & BIT_ULL(idx))
-
-You wanted test_and_set_bit() from bitops.h.
-
-> +			return dev_err_probe(dev, -EINVAL,
-
-EEXIST
-
-> +					     "duplicate channel %#x\n", reg);
-> +		seen_int |= BIT_ULL(idx);
-> +
-> +		r = &st->rails[idx];
-> +		if (fwnode_property_present(child, "label")) {
-> +			ret = fwnode_property_read_string(child, "label",
-> +							  &r->label);
-> +			if (ret)
-> +				return dev_err_probe(dev, ret,
-> +						     "invalid label for channel %#x\n",
+> +			r = &ext[idx];
+> +			if (r->muxsel)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "duplicate channel %#x\n",
 > +						     reg);
+> +
+> +			ret = s2mpg10_meter_init_ext_rail(st, child, r, reg);
+> +			if (ret)
+> +				return ret;
+> +		} else {
+> +			int idx = s2mpg10_meter_find_input_idx(reg);
+> +
+> +			if (idx < 0)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "invalid input %#x\n",
+> +						     reg);
+> +
+> +			if (seen_int & BIT_ULL(idx))
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "duplicate channel %#x\n",
+> +						     reg);
+> +			seen_int |= BIT_ULL(idx);
+>  
+> -		if (seen_int & BIT_ULL(idx))
+> -			return dev_err_probe(dev, -EINVAL,
+> -					     "duplicate channel %#x\n", reg);
+> -		seen_int |= BIT_ULL(idx);
+> +			r = &st->rails[idx];
 > +		}
-> +	}
+>  
+> -		r = &st->rails[idx];
 
-...
-
-> +	st->dev = dev;
-
-So, 'dev' is a dup. You can derive it from regmap.
-
-> +	st->regmap = regmap;
+So the above means that from the start you need to move the body of one of this
+branches to a helper.
 
 -- 
 With Best Regards,
