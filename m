@@ -1,90 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606806;
-	b=wf8ERcAtCprA3byDt9a9XhBfRZOHpxzD7NiLkeYE+7P2pXKsfPvEqy4Uo+ceGZU52idB
-	 kgm/afQx1t9WqixVpbpa0f80FfCsUxJPuJ8Ds14s7HD0LbXqk/l1BOwnFH2f/rCOHCVu2
-	 TPvqkFT31vLFiO4jXH7o6tu/qKx5azhCusqll/ZCdckOeF6bnZdVWVYwJgy432dUw/6nB
-	 Iq1I5NrCHvJWt6hJ+xA2CVPqaHpoEXXk3FL14Eyi3au7/6qu6iC7DpJDgv1fBxBWHKP0d
-	 Gzz0BiVVuLPHth12Y1feeAJAwomNvQMWw0Mol5jz0K9jTbenPZCb+hQwVGynccuzNfw==
+	t=1797606816;
+	b=WI3zc3JgPe15HgKZ6Ny0YV4s4HDUIRSJDigz6wN8ceq6sYZK1jfl259zAS3pijFnIYBt
+	 pbKJ2e1qQGqSpkjx+1rUTju+oLmpyZEhNWdP4tbzZMu7OWu4tUe5jUQWfK5vjVPHCACQb
+	 5hfKNYwmu6YmNlkfLbbkWJK/ctkf5rt0JA1x2j91CjdJ3+Cyh3UfEYSwDlUJTW+MtSwEh
+	 flCI7xQn05M2tXz6fAkSR9zkk/Dahg9cMd+LR1JjKpF1IussUvyzX5Sdd0boYdgMKL7qF
+	 yEwbRXiWT6+pk5Qe/OJSFuvOjI2oulc/CHsG9aPQUB+hXPJPJAPtUCPTiB6bmO8AxEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606816;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Received:Received:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ecy4E+MKaV2bAJTgR6DJYLLppwG34nQyqhXQHXCFmwc=;
-	b=qAdWnOAvNH9MylEiNIvaginGiKUqux7rPygsNbqXiLy4fGbnrV5GHbpaWWPFVNO3gyAP
-	 igvIJTPdAU4OrekSB5AQw2s9TCqHU/iEzKkdoKLyS8bNSv8zaBI0G1YCHpdqlVUP7IOBO
-	 477R8m+sWc0V4e4R70CfQxK8v4mE1kmw+pKyfB47LUzVK1O03JIr5HcJjCEUldO0vq0n3
-	 f8ja0MfPCIxgZSFWggtl8XSjqpybkChrjProi/BsK4TCOHo0e+5d0r27/wLdrMtY4H+tN
-	 gKhv1ToFHtVpExQWqGNZrmPfDrQ7+hTEQ87rxol6nFCoSUZxY6BDzdzBgg7HZEhRH9A==
+	bh=YHs7fkHoWRpHch7k0qgdfmOn522sU/khnE4oX74bdto=;
+	b=2VWXdMWtksWSeXrXncSEVgNSj3lYq0xVMr2YDJeRRO2L2w+CmWe47tTze1VVck7m+odn
+	 39hm5vmpFBDKoU5LWInutKgzFmJT5HFL1CPYoPThpsJS3AOdwGZ+5pSQwMEIn0FopiAVL
+	 Hg7gn/AeFAzODTOea3S01fjQqma5ljWQGoa4ycEuhdU8VpdTNMnrUp/gCLip/M8dn7tQM
+	 VdL+HXgYncOj7PsQRMZdE5H3fly2Kbn0CwTQtyN6nh8/so9RLGC9TqkqBdrsssBDtu9CO
+	 c/zXWZdi7dr5vJcujq0lG3BUyMaUSCPebwKSc00bzDiaoo2BBESoVKpQj9wV40N9gHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ejRwzto2;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Yxk1P88v;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=XEY8pgFH;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=rZNRMnGF;
 	arc=none smtp.remote-ip=148.163.135.77
 Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1FB606A33C;
-	Fri, 18 Dec 2026 15:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1FB606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5BA606B12F;
+	Fri, 18 Dec 2026 15:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5BA606B12F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ejRwzto2;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Yxk1P88v
-Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEfEV21374950;
-	Fri, 18 Dec 2026 10:13:21 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=XEY8pgFH;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=rZNRMnGF
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEfc0K3322535;
+	Fri, 18 Dec 2026 10:13:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=ecy4E+MKaV2bAJTgR6DJYLLppwG34nQyqhXQHXCFmwc=; b=ejRwzto
-	2FonskfkDahYmA1Atf3+l/Tm31YYzCSEbpanMYterZcktTkxwD5O4/19xM01qR3x
-	SGHhVttT7h47fg4xb7yJUzcj8WnAeE0X9Rujt46SNWsaWAJKqSthIM/jUYPJjPcN
-	vMnF1wUf3JZcaq131RuIRKA6RnVn4vcdFHbkO9sZC1EBV8tTmHLmcIp8vtN3jCtC
-	0RSGRAbAYl8dXhg4RWTGUVP2oaGFkdCPOUkAuQdGzmE5ofexBke+t97hPluY9HsF
-	oDoIWJHn1jXvS3LyvdnQAlkomaQTPPoLUlfk+coB+tkXSV/rcVnRSJjLz2maBlFB
-	2eSt+kNrTcxZGNA==
+	DKIM; bh=YHs7fkHoWRpHch7k0qgdfmOn522sU/khnE4oX74bdto=; b=XEY8pgF
+	HMkR8Vutq2vtc1R8GZJaKLRI071E9NSGnMoXVIisGwBV3PxanZ3PV9pzl1wOYtud
+	0Zv+BiNTt2fg3fhH5xBDrt7Rd58lse863oEyfZLaxGQyXhAmgSNjfbgJlGEXjjml
+	4BcpbtQMsPiIWyj61hZyBXUts1oGca67nas+1Hsjb0Es9IU77SAc/f1UBQ70c6Xs
+	g/a/llvRHllyDi4un9nnSJKqYDFP/tuqUNsAa9AdYXfYX3MWThhaDulGfxmASci5
+	M42irwxUEUweje4cSRFv0txf2EU+nc5XnVfZ84Gk5whTKUtlEbA4t6bGZ+nhOkw1
+	yuWpfEJ4BhdfODQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=ecy4E
-	+MKaV2bAJTgR6DJYLLppwG34nQyqhXQHXCFmwc=; b=Yxk1P88v/8IERfqnXquXf
-	LTAkuKM4iGwxsh+2pJB4o0marjMqz+dHA9UJbXSsquLFY9wy/odftvHqh7tvtDDe
-	ZT14hzkjrcI3TcMuQ1ftfNWHf/iO9F78OAN091mJlIztE1Qqyf/I21QrgoPo3+yS
-	IIleepnQUJqEN2YuEfomTYV+7DbVk4JHu6I1GYpisey7DIrEmg/NWJ/WywU6CIxM
-	QijYuENDzoPyTxU59BgNdKpyrmaKIRg86vPFxlH9oh+2kC5A/b3nOt45BhnwdV4N
-	e/295n9IjJqostAoRACUXQpzxgsvlX7FL4DWYac8JATzA0yTpBzH9MXxBip9wvxi
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=YHs7f
+	kHoWRpHch7k0qgdfmOn522sU/khnE4oX74bdto=; b=rZNRMnGFrE+ip5Jc4UbrH
+	Q/g4eTZ9GIIJzIB591Km8FbF3Ai5f5VVpmRQckXNUfKSYKYt8xAhPxP/WSU7x896
+	T0J9USrZgvj+kpjhgxj5F25efFWMvELlsgX87f4r5ZrV/YNdEaKIp/b7LgNcTbma
+	0PIxSlgQnov7xDaI5N0bwUvdVB0EOOQ3BpzYMob1/mDrDdPv3spgfWtR0StiyoEe
+	np48OLKS9Qx9MCqnYelqCG3QNkcRLLPa0eqi4ZEPhcr76o6nTTBCTYrmDUAC/A7o
+	oJlB5MSIs4HOHqY+0YNIy1+Ji16UiY/2STjrCXC9co6a574M5wdvRZ50oJEuX5LG
 	w==
 Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jmetcyme4-1
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jm5pp2gfs-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:13:17 -0500 (EST)
+	Fri, 18 Dec 2026 10:13:31 -0500 (EST)
 Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFDDI8032817
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFDTEj032835
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 10:13:13 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 10:13:13 -0500
+	Fri, 18 Dec 2026 10:13:30 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 10:13:29 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 10:13:28 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 18 Dec 2026 10:13:13 -0500
+ Transport; Fri, 18 Dec 2026 10:13:28 -0500
 Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFCxil011129;
-	Fri, 18 Dec 2026 10:13:01 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFDEW5011135;
+	Fri, 18 Dec 2026 10:13:17 -0500
 From: Janani Sunil <janani.sunil@analog.com>
-Date: Fri, 18 Dec 2026 16:10:30 +0100
-Subject: [PATCH v3 10/21] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
- range on AD4190-4 and AD4195-4
+Date: Fri, 18 Dec 2026 16:10:31 +0100
+Subject: [PATCH v3 11/21] iio: adc: ad4170-4: Fix overflow in sample rate
+ fractional part
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -96,7 +100,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
+Message-ID: <20261218-ad419x-release-v3-11-8c0cc98464b5@analog.com>
 References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
 In-Reply-To: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
 To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
@@ -106,209 +110,89 @@ To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
         Jonathan Cameron <jic23@kernel.org>,
         David Lechner <dlechner@baylibre.com>,
         Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof
- Kozlowski <krzk+dt@kernel.org>,
+        "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>,
-        Ana-Maria
- Cusco <ana-maria.cusco@analog.com>
+        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
 CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <linux@analog.com>,
         <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
         Janani Sunil <janani.sunil@analog.com>,
         Jonathan Cameron <jic23@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=6224;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=2002;
  i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=tpugGHx3H45obLbTUEuXJ8BCS8Obo8TKtvvqV71O1mM=;
- b=AGAzmVLWhCOHkIcqT/hevjynArdfi7i8M0UrxbqACNZeLbfdULc/XAlNHDsJjhRygxyvKBVaX
- UTMnt1t30R5BaJM/8eq59NoRDvVDnsB69MaiHrOuaaKuW0t3aU06TpU
+ bh=cdII2Yqwnx0/adx0ixzAgKqcdI1rEURs82Tk2Zfjuyg=;
+ b=YKMqCfASkqELpc9TFRzzBpNYYrz2QaK+RYOwsCmTpBMneLu75z1R7WjcWF8lCfidINZXzE61s
+ DnX5DoiOWi7Drv+ZuFebXs8zJZZqPp96ZQip9KkLUVgbtN5zWWtEVw5
 X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
  pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX31MTC6wAnp5S
- zwS5CMhfuFj/ZqXmGNVRHU6XBAv5NieTyn7uS0abwKPu1RneU1B5eVJ1pFBIEp94cF7eDYve2bg
- bRlZX7dztZwdulK7gb9xecl7CuxNnxkyQAUmdWQ7hBHY4cmiJfCK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX/n//V+AoIDqP
- 8DydHAsUEFuRWJnOkCQxQZHFmx0oM4YBt6CgONHt/m5QIPVEISRxSq9Vcfh5c/BFhaVOEH5cqee
- clD0ENtyqwYM8BhlE5VjVSgDGJMDqBFfoXjMOFvl/80qc9llM42Rz8vaa8xJZg8LW4VDHkk8L+z
- 26w3exivmmAEOBvJ2UrkxlzBw24GuPRgNhtM/20irTyd0bS8UbroQljfFa0fV8mlJehvrQFdnrF
- 744yvDCuN/wPDTC2GgIoKbipWirS4b/za+uD0v1N+1fJMhVlpwf5lMjvMoO/MzdRTyJ5FFS9ZPS
- LFDcYDOJnD7z6bU+6/JSIPHPI/++EGs1BxdXh3xTwU0OOYS1KJK0MHfSHxq4HLnK2/hBUOcVGFJ
- fPpwcRRv1TSZtCEWdL0C2A+V/JMDKJxf9ZHIJZE1e7/LxjpWBdIroL55jMokAvVxV2t5qknvQrz
- KTreqBKE7CYNYcQV/pA==
-X-Authority-Analysis: v=2.4 cv=JJOuIMKb c=1 sm=1 tr=0 ts=6b254d8d cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX8FkGxfCEl0zu
+ U/v/sbu3LctcZRWcBPg3lyAYRn0BlbcOhXkJj+Y/vuPibElQOLmX6w+CgK2kw2wDhhM7NzsyAep
+ wFw8a5UAAgOcmAsDxVsAg2L4MIE6fM5qTB0du2R5ZcQQpy1VQoAg
+X-Authority-Analysis: v=2.4 cv=BsYIUoX5 c=1 sm=1 tr=0 ts=6b254d9b cx=c_pps
  a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8
- a=5fs51WP0yaJtnFWnWk8A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: E-f60P02hicK5PL1OJhA5kIGJmOnpz6J
-X-Proofpoint-GUID: E-f60P02hicK5PL1OJhA5kIGJmOnpz6J
+ a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
+ a=5RUI1PEf0YgR6Tk9f0kA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: A1eZ-vwl9vHfWpb-c_xLoCzP_Zbu32JR
+X-Proofpoint-ORIG-GUID: A1eZ-vwl9vHfWpb-c_xLoCzP_Zbu32JR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfXxIKNA306CwS/
+ kFpLQ9u6Nzn8BqzKwS1urdvUUfVUfgyvFr/Fu7w6hlhaGQ7Lipia22l6acktsvJExZI3c1xAgTJ
+ vmCroWp9/OhfLa6ey1/xsta0HN15mKNVtJMQa8VwmARFPVVJcO9RgzyLUwivm6SNSKXrRsbGbMW
+ OnDQaHBKPSbhYp8whDuPczkwXYlVKMQDSnK7+dDiHF5shpCpWght1WChjiQb4MZ9S/QICLeV6qH
+ /Sare9gRvP0XJ4DmTKXxDrDO3gzWynHE2soCJNSu3khSdp44sNihvCPqmcjET+5olAXZJLeHsi4
+ CIl/2f5UTc4Trt975qD0uyRqg7MvaB/dyQp01C+Xfro0DQ//8+3YM84slWsTG+3D1aV7LQCAWcu
+ IKl4Bm0uCX6GgjgdVto3KnZejkmwWR+NqK99LHzbcN2izPJabgBuqF5WHEJXfo9dmO7muyi5zFB
+ waZ0/l8uH2neQPZ1DbA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 spamscore=0 adultscore=0 impostorscore=0
- bulkscore=0 clxscore=1015 priorityscore=1501 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 priorityscore=1501 phishscore=0
+ suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
 
-The sinc5 filter of the AD4170-4 accepts FILTER_FS values 1, 2, 4, and
-multiples of 4 up to 256, but on the AD4190-4 and AD4195-4 the lowest
-allowed value is 4. The driver has a single table of sinc5 FILTER_FS
-values, taken from the AD4170-4, so on the AD4190-4 and AD4195-4 it
-builds the two highest sinc5 sample rates out of FILTER_FS 1 and 2,
-which those parts reject. Both rates are listed in
-sampling_frequency_available and either can be written to
-sampling_frequency.
+ad4170_fill_sps_tbl() uses mult_frac() to convert the division
+remainder to millionths of a sample per second. MICRO is 1000000UL,
+so the multiplication takes place in unsigned long. On 32-bit kernels
+the product wraps when the remainder exceeds 4294. With a 16 MHz clock
+and FILTER_FS set to 65532, the driver reports 7.001085 Hz instead of
+7.629860 Hz.
 
-When switching to sinc5, ad4170_set_filter_type() also clamps FILTER_FS
-to a hardcoded minimum of 1 (AD4170_SINC5_MIN_FS). This permits values
-below the minimum of 4 on the AD4190-4 and AD4195-4.
-
-Give the AD4190-4 and AD4195-4 a sinc5 FILTER_FS table starting at 4.
-Use the device's table for sample rate selection and reporting, and use
-its first entry as the lower bound when switching to sinc5.
+Widen the remainder to u64 before multiplying by MICRO and use
+div_u64() to divide by the 32-bit filter divisor.
 
 Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
 Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- drivers/iio/adc/ad4170-4.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ drivers/iio/adc/ad4170-4.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index ffeef7df8d86..7a8009da2b99 100644
+index 7a8009da2b99..7d2b77c904d7 100644
 --- a/drivers/iio/adc/ad4170-4.c
 +++ b/drivers/iio/adc/ad4170-4.c
-@@ -207,7 +207,6 @@
- /* Digital filter properties */
- #define AD4170_SINC3_MIN_FS				4
- #define AD4170_SINC3_MAX_FS				65532
--#define AD4170_SINC5_MIN_FS				1
- #define AD4170_SINC5_MAX_FS				256
- 
- #define AD4170_FILTER_FS_REG_DEFAULT			4
-@@ -337,6 +336,10 @@ static const unsigned int ad4170_sinc5_filt_fs_tbl[] = {
- 	1, 2, 4, 8, 12, 16, 20, 40, 48, 80, 100, 256,
- };
- 
-+static const unsigned int ad4190_sinc5_filt_fs_tbl[] = {
-+	4, 8, 12, 16, 20, 40, 48, 80, 100, 256,
-+};
-+
- static const unsigned int ad4170_iout_pin_tbl[] = {
- 	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(0),
- 	AD4170_CURRENT_SRC_I_OUT_PIN_AIN(1),
-@@ -374,21 +377,29 @@ static const char * const ad4170_sensor_type[] = {
- 
- struct ad4170_chip_info {
- 	const char *name;
-+	const unsigned int *sinc5_filt_fs_tbl;
-+	unsigned int sinc5_filt_fs_tbl_size;
- 	unsigned int clock_div;
- };
- 
- static const struct ad4170_chip_info ad4170_chip_info = {
- 	.name = "ad4170-4",
-+	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
-+	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
- 	.clock_div = 1,
- };
- 
- static const struct ad4170_chip_info ad4190_chip_info = {
- 	.name = "ad4190-4",
-+	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
-+	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
- 	.clock_div = 2,
- };
- 
- static const struct ad4170_chip_info ad4195_chip_info = {
- 	.name = "ad4195-4",
-+	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
-+	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
- 	.clock_div = 2,
- };
- 
-@@ -470,6 +481,7 @@ struct ad4170_state {
- 
- static void ad4170_fill_sps_tbl(struct ad4170_state *st)
- {
-+	const unsigned int *fs_tbl = st->chip->sinc5_filt_fs_tbl;
- 	unsigned int tmp0, tmp1, i;
- 
- 	/*
-@@ -490,10 +502,9 @@ static void ad4170_fill_sps_tbl(struct ad4170_state *st)
- 		st->sps_tbl[AD4170_SINC3][i][1] = tmp1; /* Fractional part */
- 	}
+@@ -492,7 +492,7 @@ static void ad4170_fill_sps_tbl(struct ad4170_state *st)
+ 	for (i = 0; i < ARRAY_SIZE(ad4170_sinc3_filt_fs_tbl); i++) {
+ 		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
+ 				   &tmp1);
+-		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
++		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+ 		/* Fill sinc5+avg filter SPS table */
+ 		st->sps_tbl[AD4170_SINC5_AVG][i][0] = tmp0; /* Integer part */
+ 		st->sps_tbl[AD4170_SINC5_AVG][i][1] = tmp1; /* Fractional part */
+@@ -504,7 +504,7 @@ static void ad4170_fill_sps_tbl(struct ad4170_state *st)
  	/* Sinc5 filter ODR doesn't use all FILTER_FS bits */
--	for (i = 0; i < ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl); i++) {
--		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc5_filt_fs_tbl[i],
--				   &tmp1);
--		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc5_filt_fs_tbl[i]);
-+	for (i = 0; i < st->chip->sinc5_filt_fs_tbl_size; i++) {
-+		tmp0 = div_u64_rem(st->mclk_hz, 32 * fs_tbl[i], &tmp1);
-+		tmp1 = mult_frac(tmp1, MICRO, 32 * fs_tbl[i]);
+ 	for (i = 0; i < st->chip->sinc5_filt_fs_tbl_size; i++) {
+ 		tmp0 = div_u64_rem(st->mclk_hz, 32 * fs_tbl[i], &tmp1);
+-		tmp1 = mult_frac(tmp1, MICRO, 32 * fs_tbl[i]);
++		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * fs_tbl[i]);
  		/* Fill sinc5 filter SPS table */
  		st->sps_tbl[AD4170_SINC5][i][0] = tmp0; /* Integer part */
  		st->sps_tbl[AD4170_SINC5][i][1] = tmp1; /* Fractional part */
-@@ -890,7 +901,7 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
- 					 AD4170_SINC3_MAX_FS);
- 	else
- 		setup->filter_fs = clamp(setup->filter_fs,
--					 AD4170_SINC5_MIN_FS,
-+					 st->chip->sinc5_filt_fs_tbl[0],
- 					 AD4170_SINC5_MAX_FS);
- 
- 	setup->filter &= ~AD4170_FILTER_FILTER_TYPE_MSK;
-@@ -1274,8 +1285,8 @@ static int ad4170_read_raw(struct iio_dev *indio_dev,
- 	struct ad4170_state *st = iio_priv(indio_dev);
- 	struct ad4170_chan_info *chan_info = &st->chan_infos[chan->address];
- 	struct ad4170_setup *setup = &chan_info->setup;
-+	unsigned int pga, fs_idx, fs_size;
- 	enum ad4170_filter_type f_type;
--	unsigned int pga, fs_idx;
- 
- 	if (info == IIO_CHAN_INFO_RAW) {
- 		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-@@ -1327,9 +1338,10 @@ static int ad4170_read_raw(struct iio_dev *indio_dev,
- 			*val2 = st->sps_tbl[f_type][fs_idx][1];
- 			return IIO_VAL_INT_PLUS_MICRO;
- 		case AD4170_SINC5:
-+			fs_size = st->chip->sinc5_filt_fs_tbl_size;
- 			fs_idx = find_closest(setup->filter_fs,
--					      ad4170_sinc5_filt_fs_tbl,
--					      ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl));
-+					      st->chip->sinc5_filt_fs_tbl,
-+					      fs_size);
- 			*val = st->sps_tbl[f_type][fs_idx][0];
- 			*val2 = st->sps_tbl[f_type][fs_idx][1];
- 			return IIO_VAL_INT_PLUS_MICRO;
-@@ -1442,7 +1454,7 @@ static int ad4170_read_avail(struct iio_dev *indio_dev,
- 		case AD4170_SINC5:
- 			/* Read sps_tbl here to ensure in bounds array access */
- 			*vals = (int *)st->sps_tbl[f_type];
--			*length = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl) * 2;
-+			*length = st->chip->sinc5_filt_fs_tbl_size * 2;
- 			return IIO_AVAIL_LIST;
- 		default:
- 			return -EINVAL;
-@@ -1490,7 +1502,7 @@ static int ad4170_set_channel_freq(struct ad4170_state *st,
- 		filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc3_filt_fs_tbl);
- 		break;
- 	case AD4170_SINC5:
--		filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl);
-+		filt_fs_tbl_size = st->chip->sinc5_filt_fs_tbl_size;
- 		break;
- 	}
- 
-@@ -1504,7 +1516,7 @@ static int ad4170_set_channel_freq(struct ad4170_state *st,
- 
- 	guard(mutex)(&st->lock);
- 	if (f_type == AD4170_SINC5)
--		setup->filter_fs = ad4170_sinc5_filt_fs_tbl[i];
-+		setup->filter_fs = st->chip->sinc5_filt_fs_tbl[i];
- 	else
- 		setup->filter_fs = ad4170_sinc3_filt_fs_tbl[i];
- 
 
 -- 
 2.43.0
