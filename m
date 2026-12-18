@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585489;
-	b=Ns0XEstm781YoC2kvsFU/DeX3qAGORr2hMf62nwVyTeXuVrPjNDPEaDwNOlxKwvMkTIc
-	 EfiLWdxc9ZqtJY7irySIiXcvFtndy+qqhMHK9oamgl5V96+pf6R5Hmovzhx46UU2uX1oQ
-	 ITNyVm8o2IuK6bLpE8PXICtlhIc/8fXLG/w8e0OFzTmsB5v5kCq+r2yiVp+Uha9T4LB5s
-	 ukrVrQKzLr2S0g+NdKEc9IS6ONygQ0PXQphcNvLA7E7na0Ims1HOjGKLhct//GAMvTzDz
-	 HOpQ/oUR4E05EYV70edjg6GDYP2POExwR0De4udLj+TiWwa7zMw0Hsub9NUdlhPnQfA==
+	t=1797585491;
+	b=qpcRGmrNljV1daL0llcwEug0S6Z0d7+8DQEPkS854aAwJNzoXkERMMsssRN2CXCHHd5W
+	 AvWzjhYTq9Z3jmXX2AjqbBzJxTU4L7rmDBA2Flle1nECco1ISmb1FHQYoxmwc3+kK9dp3
+	 a7ab33yA98r3qDcf2x4FjqBQ+DurTjSgx1Tp+s1Pkk1mYvNAwBWNeLbfNNB8uZLnDbHyq
+	 eODcwRmA/0dxAbHjilPnMgDme0yZSuQviYh790g0hppPgJmcrpjU7d1Kb/hJv50HZZwOL
+	 9V3p+1//jZVFUli0FaxneQajwZyY9l5hWVjwJR2VNsSeMbtX/Phdvh4KJKNu15zkcoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585491;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=XRIxONgblGCbKbGakozHIKSBWDmABOVU85Mw+f4vKag=;
-	b=FcPlWD3oaOCCgQ7EVjnm0iT+qWcbiIENhOjwapoOvMtuRKDx2lYLOlPePKIfkGPaqAuD
-	 MPdfA1jqBUSEGuly8f6DvBqC2hZY8H3mEqZndzVmgHyPLmchDlJP6t18wUCO6cSRHBO0T
-	 vzWInqWKqECi8EBf7tDqFSnK5eISu8GBmuUahboyCg9XJGctAcPq8azjv3AeIGm8ONG/9
-	 Q/fMKY648A6FCeO+uo80G//LTxGsjt31Ra1CEd2J4YTAtvtgTnAC3Ks+A810AFU8CXMyV
-	 U7Gy1nTncWp+aty9c9mqgSXmZ6yT9Fg6SswxzJRa7WO3OUPGIMwvGgjegO8LqUj8svQ==
+	bh=ZlrOaxiV/SHuz6ic4S8fp0FWyoyFFgWXFqjnuRSKd+Q=;
+	b=J6ZqhPDuqERX36uwmFG749KDjOoT42pDxcBYT0V//bET6vCx9eTdC4GkmszPsfYXCE4O
+	 ak+KCy+aI12J3z7Kt4yq+lgLvRRMdruo8gVKoJQe7xKixFikJDQOlySGEH+tSBFfaKeJS
+	 fpVne85nWly5Er9Bydbd1kLSBQRhfi9sfqhAmB81auEMojivuVk6EX69A2v9CgWhqPxCn
+	 W540mF5Xvl+LrjPC+BAq8a+giZXPy3xfojzbPcjtUPVkf3Natz3WYuRMxKhX2kOxpHsVf
+	 St8Ag8GwSVV3vdDJzIAK//oNKcp6EUNuFsxMbVrXYXnQDxLTuS3tpFdTCqDbk7WnDEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CXhYLr1E;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ze2+gLkP;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB6B606A32D
-	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 09:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB6B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20CB606A32D
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 09:18:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E20CB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CXhYLr1E
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ze2+gLkP
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 67BE11A1B1A;
-	Fri, 18 Dec 2026 09:18:07 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B4DEDC072B8
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 09:18:26 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3CF546054E;
-	Fri, 18 Dec 2026 09:18:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 601D3103C0FA5;
-	Fri, 18 Dec 2026 10:18:05 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C3B066054E;
+	Fri, 18 Dec 2026 09:18:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B364A103C1EAF;
+	Fri, 18 Dec 2026 10:18:06 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797585486; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797585487; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=XRIxONgblGCbKbGakozHIKSBWDmABOVU85Mw+f4vKag=;
-	b=CXhYLr1ExW+njuV/eGguOw9XQLox+T3ibIijASs9DavPT0Vt//eweX8RClRSbopg5HfIDm
-	+XZ+RE+7q7B1bJ3tdSVNMrB+i+8mqXEqWndU2/2LnmldVUFKONKn/iMH1yffZhvxXO6Bl0
-	mmE3nOP0VDcKIKsg7ZlQYNVp5aT5Z5K5puj7peE3LK5KJtOKgbaerQfVwicatNUIIpJ/aj
-	nqsE/qYNyh3bMYULD8W4urSFJmwWV2keS1wZ79kKVEBgYIdUU5v2JEgUZEmoenN1J5uOlq
-	alPHqMFoltLA9vPrqLIHFw805xCaRbGsefwEHQ76Pfmtsner4qQxUcFmlpgqJg==
+	bh=ZlrOaxiV/SHuz6ic4S8fp0FWyoyFFgWXFqjnuRSKd+Q=;
+	b=Ze2+gLkPadN20KZg02rd+RANoznTFAIA4kLA+jUqxii/gTm/B52o9Xp0faJTmEmfSxQzJF
+	bOA11FO681akek8e8lMJzZK7Nn+S4Gqje25eO+VD6PtJVjdEE/V7bjKFkAwdWfAtmIap9Z
+	pxh6bkK/g8gLDMJlj4cXufDU9fIcQBSpzX4z9yq6pk56AjKZJiHnQNKqnBhZK6mqsoMGCr
+	6FMrU7CdmE0kaBtO5Nm+b9ud9s1yFR4yX/c0cvFW+tEvOmxrZJXAF/t6kAr18DMNGwt8+6
+	D8DYBexPrcqTPGD0ofPKNm87p3+b5cJ+WfBeav2AETY7YOHGglB+H2Jp4Q3/7Q==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Fri, 18 Dec 2026 10:17:45 +0100
-Subject: [PATCH 1/3] iio: dac: ds4424: use devm_regulator_get_enable()
+Date: Fri, 18 Dec 2026 10:17:46 +0100
+Subject: [PATCH 2/3] iio: light: cm36651: use devm_regulator_get_enable()
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-iio-devm-regulator-get-enable-v1-1-b00a80ef4864@bootlin.com>
+Message-Id: <20261218-iio-devm-regulator-get-enable-v1-2-b00a80ef4864@bootlin.com>
 References: <20261218-iio-devm-regulator-get-enable-v1-0-b00a80ef4864@bootlin.com>
 In-Reply-To: <20261218-iio-devm-regulator-get-enable-v1-0-b00a80ef4864@bootlin.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -76,98 +76,84 @@ Cc: linux-iio@vger.kernel.org,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Paul Louvel <paul.louvel@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585482; l=2548;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585482; l=2493;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=qSaLGrnE7+J4tURZluiZR6sVbayZ5uhdAgZGDmY8jjs=;
- b=LbaJJsf1AuizSMlD8h3q5M/DrwHWGr7y8ckfeI9BWHE4fvFvw3JeHEYjlwrcbrdCWZSdGnWDN
- XNtAsQG/a2DDEdLdWwlsOR8w/Pzbiu3+yYn3unsGIfFn89qy34I2ky+
+ bh=rRDCeUBi1IenfrGCQ/X4lQmYtus5BW96D5W7K8Rb1gQ=;
+ b=tv+vpmlibIxjLR6u3qrSVLLuRTn9WbO5HYhKqQu5OEc5DJ/euxlpgsij1mqZ31gyCrVB3Zprs
+ V0Mnjx+rnKtD/Ht0PHH24LY/WbiwuedUyscBb8Pzh1m2EQiLd9k3iSt
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-The VCC regulator is only enabled for the device lifetime and the handle
-is not used after probe. Replace the manual get, enable and disable calls
-with devm_regulator_get_enable() and drop the error cleanup label.
+The VLED regulator is only needed while the device is bound and the
+driver does not use its handle after probe. Use
+devm_regulator_get_enable() to manage the supply for the device lifetime
+and remove the explicit disable calls.
 
 Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
 ---
- drivers/iio/dac/ds4424.c | 30 ++++++++----------------------
- 1 file changed, 8 insertions(+), 22 deletions(-)
+ drivers/iio/light/cm36651.c | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/iio/dac/ds4424.c b/drivers/iio/dac/ds4424.c
-index b6430b832cf0..66e8bcf60a0b 100644
---- a/drivers/iio/dac/ds4424.c
-+++ b/drivers/iio/dac/ds4424.c
-@@ -90,7 +90,6 @@ static const struct ds4424_chip_info ds4424_info = {
+diff --git a/drivers/iio/light/cm36651.c b/drivers/iio/light/cm36651.c
+index 6ebd8ce4ca12..7d0931184bdb 100644
+--- a/drivers/iio/light/cm36651.c
++++ b/drivers/iio/light/cm36651.c
+@@ -131,7 +131,6 @@ struct cm36651_data {
+ 	struct i2c_client *ps_client;
+ 	struct i2c_client *ara_client;
+ 	struct mutex lock;
+-	struct regulator *vled_reg;
+ 	unsigned long flags;
+ 	int cs_int_time[CM36651_CS_COLOR_NUM];
+ 	int ps_int_time;
+@@ -631,16 +630,10 @@ static int cm36651_probe(struct i2c_client *client)
  
- struct ds4424_data {
- 	struct regmap *regmap;
--	struct regulator *vcc_reg;
- 	const struct ds4424_chip_info *chip_info;
- 	u32 rfs_ohms[DS4424_MAX_DAC_CHANNELS];
- 	bool has_rfs;
-@@ -341,17 +340,10 @@ static int ds4424_probe(struct i2c_client *client)
- 	indio_dev->name = chip_info->name;
- 	data->chip_info = chip_info;
+ 	cm36651 = iio_priv(indio_dev);
  
--	data->vcc_reg = devm_regulator_get(&client->dev, "vcc");
--	if (IS_ERR(data->vcc_reg))
--		return dev_err_probe(&client->dev, PTR_ERR(data->vcc_reg),
--				     "Failed to get vcc-supply regulator.\n");
+-	cm36651->vled_reg = devm_regulator_get(&client->dev, "vled");
+-	if (IS_ERR(cm36651->vled_reg))
+-		return dev_err_probe(&client->dev, PTR_ERR(cm36651->vled_reg),
+-				     "get regulator vled failed\n");
 -
--	ret = regulator_enable(data->vcc_reg);
--	if (ret < 0) {
--		dev_err(&client->dev,
--				"Unable to enable the regulator.\n");
+-	ret = regulator_enable(cm36651->vled_reg);
+-	if (ret) {
+-		dev_err(&client->dev, "enable regulator vled failed\n");
 -		return ret;
 -	}
-+	ret = devm_regulator_get_enable(&client->dev, "vcc");
++	ret = devm_regulator_get_enable(&client->dev, "vled");
 +	if (ret)
 +		return dev_err_probe(&client->dev, ret,
-+				     "Failed to enable vcc-supply regulator.\n");
++				     "failed to enable regulator vled\n");
  
- 	/*
- 	 * The datasheet does not specify a power-up to I2C ready time.
-@@ -366,11 +358,11 @@ static int ds4424_probe(struct i2c_client *client)
+ 	i2c_set_clientdata(client, indio_dev);
  
- 	ret = ds4424_init_regmap(client, indio_dev);
- 	if (ret)
--		goto fail;
-+		return ret;
- 
- 	ret = ds4424_parse_rfs(client, data, indio_dev);
- 	if (ret)
--		goto fail;
-+		return ret;
- 
- 	if (data->has_rfs)
- 		indio_dev->channels = ds4424_channels_with_scale;
-@@ -381,23 +373,17 @@ static int ds4424_probe(struct i2c_client *client)
- 	if (ret < 0) {
- 		dev_err(&client->dev,
- 				"iio_device_register failed. ret: %d\n", ret);
--		goto fail;
+@@ -650,7 +643,7 @@ static int cm36651_probe(struct i2c_client *client)
+ 	if (IS_ERR(cm36651->ps_client)) {
+ 		dev_err(&client->dev, "%s: new i2c device failed\n", __func__);
+ 		ret = PTR_ERR(cm36651->ps_client);
+-		goto error_disable_reg;
 +		return ret;
  	}
  
--	return ret;
--
--fail:
--	regulator_disable(data->vcc_reg);
--	return ret;
-+	return 0;
+ 	cm36651->ara_client = i2c_new_dummy_device(client->adapter, CM36651_ARA);
+@@ -695,8 +688,6 @@ static int cm36651_probe(struct i2c_client *client)
+ 	i2c_unregister_device(cm36651->ara_client);
+ error_i2c_unregister_ps:
+ 	i2c_unregister_device(cm36651->ps_client);
+-error_disable_reg:
+-	regulator_disable(cm36651->vled_reg);
+ 	return ret;
  }
  
- static void ds4424_remove(struct i2c_client *client)
- {
- 	struct iio_dev *indio_dev = i2c_get_clientdata(client);
--	struct ds4424_data *data = iio_priv(indio_dev);
+@@ -706,7 +697,6 @@ static void cm36651_remove(struct i2c_client *client)
+ 	struct cm36651_data *cm36651 = iio_priv(indio_dev);
  
  	iio_device_unregister(indio_dev);
--	regulator_disable(data->vcc_reg);
- }
- 
- static const struct i2c_device_id ds4424_id[] = {
+-	regulator_disable(cm36651->vled_reg);
+ 	free_irq(client->irq, indio_dev);
+ 	i2c_unregister_device(cm36651->ps_client);
+ 	i2c_unregister_device(cm36651->ara_client);
 
 -- 
 2.56.1
