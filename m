@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618935;
-	b=bPLzz3pFCeGnDalGwLd4/ECRLsMoMOG2IDWK3Qz/87h+4LfihJZFTicgZNc2Yp+7N7AO
-	 khC7Fk9eJz+ViIxcFFEcZmzgCzDoO6M2p+I5p6zkNoniSQKVaFfoCaqqyzg/8aoqljA6C
-	 IFZl7KUXhH+nOWlfHBhr28WZa1to3L9G6o1ae2ii+Pc3vbvg7vTsM7WH1B680O+pLhtNq
-	 IkHNG+5gYvyHbjQhCBERHauI9H9iJZKeAlKmc5fTzEdGkEpwGj73zPFlptApsrrOr1Ikv
-	 KoRi9LyofNGOcYCRHEh8J3zR6O8x7rJZd8ZMJwFklP0w7k7EfiWXAYEUFuNgV5mN/uw==
+	t=1797619111;
+	b=WJ0ns4bKgVmBWqp3iq7F7miaYMkii3Jf2Kt8CyLXpLX/YyvpHbQP0DS2qK3vySU+5eD0
+	 MMh9dTa0/+H7qpi+ZFt3DqmvMEd56x6STf0jAcDBIniB+HxegzonjcTpSiQVqRWO/uC+z
+	 LRmjIq88sjdvSkg+c0ODCQTHaRLZVtjQccoFT/+OtxcEK7h9DdubPcOJYy36fA2KZnGvK
+	 Xo6ciZPJXLRKLyFJtaZyWGzG8TOJPGz5vA6mHbKBMjISAxIh1I8cqfUEZnIhrK0rAHwSC
+	 JGQX3kOatXqcYPrKeQeIB/kp1ELtXzWyKEU7jusfwzMG+rMFeIA68tgOlhumhS559Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619111;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/CwaPhlutVabBYjaAz1kn9jpV5OzLF+yhAhtBvtvvXo=;
-	b=PVvu43WlgvuMuEgEZ8+015JKIWh7PbEmleMDhpifP8ztwAY3mKAeY+u58VVf8T5HQ4ZZ
-	 3wfCWEc+vv2Q1qvcrzr1C/ylmTyitlLDv8uJPDM0woZfBXaucMysqrQIJB1ybvpzcjlWo
-	 iyJfMrJ2n0FYDpmdSdlqnMZ03t5usc6SPCQ1cC5VIiSRHtEpxxO10CkriMKwm7kIDUD+w
-	 Hg+IMJ5Bg2puM/s9d3c3m1wjDqD3IJj7jgN58l0m0ch7/KmCo8qvRgfrndsXfpPeVYank
-	 COWei4ox/J6BNou+wwuJWTlCvPkS7c8Xj9driaci2WNFsIoaiY+/g5ovn+l+kwqBTGQ==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
+	b=jCU8mPGsgz+qpAc+VGusrTOEWaCuEKqGwZrofx5H3NNHMh75suR7oKoLc6l17VQSIncZ
+	 2pf/XjM8IqbkKRcDD0KuGYqWleg7EXxxiCyGzFAVH91/TJ+NnRjsi1JjGsMGT0JjFT4jt
+	 2EzGX820K8e6lqi5fLhiiaKFWPbwkM6hDREJmsiRsftOA/xNsDOwCeGMYewv1vVbwKrr3
+	 DFd0CygrUKht+lvsFt5bd1LW8oQLCB6SmIsfx5gmm4jeLRJKf7wwRhGsO+w9pAhlm2H7f
+	 7jaIE/3+g45+dTnT27O/dHesBtUqnjaEQZK6ZHl9a4cgst3YsEQsgmNoQysWiP50SxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZxtlt9X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD269606A32D;
-	Fri, 18 Dec 2026 18:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6960606A332;
+	Fri, 18 Dec 2026 18:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZxtlt9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0C31F000D9;
-	Fri, 18 Dec 2026 18:35:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0391F000DD;
+	Fri, 18 Dec 2026 18:38:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618935;
-	bh=/CwaPhlutVabBYjaAz1kn9jpV5OzLF+yhAhtBvtvvXo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HZxtlt9XMvtZ2gqG4uA8+n3vA0ZFDZAERF40+PpbGab/wXJ/BgzTwhy61n+hi5+8t
-	 ZCljyYs+y7vdU3QCuI9XDQMaiYyqa66fw0KTxrrDt7Ojuo5+/Ay9giQksh3NpIIz1+
-	 HiH6VJEof4pdXqFISHCrpYuc/Kq/mlu63OF4s48IAWMNqrbrNjc0B8q8up6q0Aw4/N
-	 DqlK8w3gdApxysM2HzF7X5eqKuXTdogmt8zMg2ZUxHJbCnPWUU7QIiYxa82hNVwTOh
-	 9nGANatHoY9lU3E+DrrhT9hCWTfFYnnC1Lw4Hx1nTxhOEGx1LgDOa30mIkC5tcO2cE
-	 2/hKnzgRakWuQ==
-Date: Fri, 18 Dec 2026 18:35:30 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 17/21] dt-bindings: iio: adc: ad4170-4: Add AD4171-8,
- AD4190-8 and AD4195-8
-Message-ID: <20261218-same-demise-386ace6d20bd@spud>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
- <20261218-ad419x-release-v3-17-8c0cc98464b5@analog.com>
+	s=k20260515; t=1797619110;
+	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=OEsUIFWKxo+kZYXsYwFqxu7lA4jevktEz7mxdYE3LaP7fpB3Yf1PWly/axfODpqy1
+	 Xp8EPMzEW85rAIvkDfYTj6Eybt5++1SCA7v9dBRPllCZimfqSMdNNIXkm/vuCxyOic
+	 HMjpscsDX+vhjFCVwCKtYZxNwwfSXi+vPuQQImHGvpx0vYN9bKBEu2xuh8L2M99AAy
+	 HnbHW1EqduxzYRc2rB61p5KvOAe50Nmc1/7eAzdqAZqRZd8doPEDb2Rx7q/96ChPb1
+	 wx5amYf+6hZDKvp9+69b/wK3tWPuQVMWCZ/tmfrJWfHQRVJ0X1rQXhFRjuUaPFJUsU
+	 f9TEhqccIGw4g==
+Date: Fri, 18 Dec 2026 18:38:25 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: st_uvis25: allocate trigger before
+ request_irq
+Message-ID: <20261218183825.09645ace@jic23-hlaptop>
+In-Reply-To: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+References: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -69,27 +61,73 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NESUE9++JiC+14ES"
-Content-Disposition: inline
-In-Reply-To: <20261218-ad419x-release-v3-17-8c0cc98464b5@analog.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---NESUE9++JiC+14ES
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Sun, 13 Dec 2026 16:21:42 +0800
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+> The interrupt thread can run as soon as request_threaded_irq() returns
+> and dereferences hw->trig, which is allocated later.  Allocate the
+> trigger first.
+> 
+> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
---NESUE9++JiC+14ES
-Content-Type: application/pgp-signature; name=signature.asc
+Similar to other patches, have you verified if this is a spurious
+interrupt only case?  The driver does some stuff that looks like it
+might be resetting state before this (sadly I can't find a working link
+to the datasheet).  
 
------BEGIN PGP SIGNATURE-----
+As with the others, I'm fine with tidying this up as an ordering
+improvement / hardening of the driver, but perhaps not as a fix.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV88gAKCRB4tDGHoIJi
-0mJsAP9GtMC2HZySXGaTveKxaMnGTHGz2XLcXEwLly3P25lhQAD/eavfdDA77q7Q
-uj+0p/ve3cnjDk4Wrc7HrFwP1AGSUQk=
-=VLZD
------END PGP SIGNATURE-----
+Jonathan
 
---NESUE9++JiC+14ES--
+
+> ---
+> Allocate the trigger before requesting the IRQ.
+> ---
+>  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/iio/light/st_uvis25_core.c b/drivers/iio/light/st_uvis25_core.c
+> index 94d5261b2663..d9d0ff5d09dc 100644
+> --- a/drivers/iio/light/st_uvis25_core.c
+> +++ b/drivers/iio/light/st_uvis25_core.c
+> @@ -192,13 +192,6 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  	if (err < 0)
+>  		return err;
+>  
+> -	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> -					st_uvis25_trigger_handler_thread,
+> -					irq_type | IRQF_ONESHOT,
+> -					iio_dev->name, hw);
+> -	if (err)
+> -		return err;
+> -
+>  	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
+>  					  iio_dev->name);
+>  	if (!hw->trig)
+> @@ -206,6 +199,13 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  
+>  	iio_trigger_set_drvdata(hw->trig, iio_dev);
+>  
+> +	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> +					st_uvis25_trigger_handler_thread,
+> +					irq_type | IRQF_ONESHOT,
+> +					iio_dev->name, hw);
+> +	if (err)
+> +		return err;
+> +
+>  	return devm_iio_trigger_register(dev, hw->trig);
+>  }
+>  
+> 
+> ---
+> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+> change-id: 20261212-b191-v2-9835ae361537
+> 
+> Best regards,
+
