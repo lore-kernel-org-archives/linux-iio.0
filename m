@@ -1,116 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616490;
-	b=lTPqx2bzmPYJkHltw+SPHojy5EBleb2tFaq7tMfW+nVYA2Wq1Z4uTHxBmiOY3WSrnsTC
-	 i5qcl+HoReko1BScPF5JHbJlrxA3DB4Tvnr11tIWFgAoq0X/K+SCFPUhEwEwZ2XZFsPfT
-	 5HSteOFBnD0rwzT+U5AUC4R2Oj9dWPCNTMVNRPo1yE4D6MKwX4kHal+MHK4l3MNZkFi3L
-	 ktZ4HX2Q9cPIqijjXF87ktChxWv3+83BeA43N0riVZc/TxAmFqP9MS3mwwIIPSWLB+tcF
-	 AEAgPD3uJdVvm+cdwrynpUoWVCf9acbRjgsOZOhA8jPQmkoLoCC/Yzgq5dfhiCaVoyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616490;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
-	b=S2uHaO2RIfwKkgG6owH8YIYOEuZpVZZuBrFIybHsGBEhD2kVTGZ0vQfH4gCJydhnPxap
-	 21hler/dM1agXO69ojrWFmWu0PBVkcujhD/kOUPrMGlEPW1+YZf59EJkDtaY0kiih1n9o
-	 JXs2Y3hNJDtn4SoJmAGzP3a9YLwRLbC4eEv3lMzdvVwKKD9V2CY50s/zqtQ/gaHPTzI5B
-	 JacR5kT/1UQCzhUCssKcUUoC958vK43u+d4fEqoaUrZmXsgOBzRJzs+l1poTvNmXOMinK
-	 BKDohmCXkcv9WinyA3REXGL1rB1/+XjVEv78aYfBKcWvgl6VSTbPEfqTydU4BDvsIYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pDpr4x8k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.50
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011050.outbound.protection.outlook.com [40.107.74.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797616677;
+	b=JmCncbFDXqqm3/g1cBEQQqLYpU4hkdOD5+iON/Q3QMy/1jTFHTloHl+jbDztZvOan+PA
+	 jvokkyso1weUKBxePnSNsKkXtHlnh7GzHdpnBG2b+1A0JLZdoFHsHgxT2yfUlep+h8p3G
+	 /y7AnURpzfBoxJEdxUGnVUMzXBzpQoe5OGh1IKeNI/CwrNLcknP9C5jCGEv4SstxbH4kz
+	 gjbEw/dXfIxlWMoHnzYZz5ZPCrhwJluPnHpfVq6s7Izrl+hNenha3DJeAwF2Y27+vWYmt
+	 /IN5em3CxcSNDltawMGOiqVzG8iMUjoVxmb1OhpOhq9QXeupmGxbvY3tIWWwMZ7EFKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616677;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RavcexE8r6y14o2PYrsXCGHY9Z8OztfxiIZAwAkZ8MA=;
+	b=eOTxODuZflECb3SAgxetVvZOxV30uTVlK5Tb7A1AsvmvbKuZ9NCnBva7Beahz1nbwxbp
+	 EnZt1hIVfb4p/GkxUiI09Q55eANhazVlv1NP9SsYZE/T1hX81HWO9aQH7aAbQTFV7lkNR
+	 qv2SL9h5OAtLm9WeRwzgVVK8NGpInRFNdfwLuLTZM8L5QeUgYFdnb8DAF1VkmhkOORubw
+	 TcBM/R/BXp669uLCYb4Su0m8C4T/4rKfsF0Gx+vemehg0A47VjO/xIK/VKxxB2MM4gnSW
+	 fHBeFnaGD59ozAhdTMCvM1OoQSmbsH2uzaU2GlvMpGJP6bWepNCFTBd0nerrQ2RQfbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTwjf45Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06C0606A32D;
-	Fri, 18 Dec 2026 17:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B568606A32D;
+	Fri, 18 Dec 2026 17:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pDpr4x8k
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wmjhMTZFu27PqUEr55KIyseKTMm3xpwFWANjN0glf3yFVQPxtW+OEj9BFMT6DMwGXp207BWSk/hQcOoCASZznm/X68IBdgcKc55oBKPPzqzuZ6y9kfk0BpPPnYnacGJsreomeXK+68Ia4CgiTSTAlySao58CNO7A+kP2E+qQm5DD3raJinXLigaY7ygyNINkUWDOKMVyVwt0aPvowgTiyEP/naI5tOz2pn3OywB/mSeH/Mtr+X5jK/l8OInomBYsakdg4u1QiKTC9ixzaKKlNKN8lwfDcSOMNw7rvO4cTQlsyCI/V3sOtDRcwVXy4FyJ5g7KaTsLkev84okSaFD91Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
- b=JCvshDvGF3Qs/JlytnXG02EtXDOlw5YPkv1mngdFWMyq2n6Ft5f9gFBvL2rOB+C0hPGYdfl3BimisFBIqFM2xu16b0qLEeSAGU+FB2Sibo8ke00/L8LKznK+4u0PqcosM+uqcx0nfWIsh2xJ4aoodJwoSwLAzGxdFCmVlDKyOfg4BJ1watmNWcSVBBZ+1ZS+4i//HheATmhF+xaSwGlYfI0Pw8+mDh3tKldUJJruQr/6VDdi9Rbuv2AyjvIsL2ZJEYczQ1A+KQDD9uTJzroPOUKxI+HJFO0k7xw2YLJetIua6Q2YthIaTnmkcowHiXI+UmEGvxuAVZYbjW8qTQo8Ew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cMp9u5AUe6EnFc8vAEPecc8/bhVaMolEiWE21M1ZRDQ=;
- b=pDpr4x8kLtDRilLVLabRjyWCFdJOTGxLbaxZ1aFxcasiYu9GWolqnlU/BMv6D5nP0SG2u5hizCUgRWgtZa1M/EBd7JPE4YAQsEU9G2BGFp0bi50UNqxEzggjtMat7VEbdKDK47MXpLJ0DtoOX+IZ64QSqJoSIGjuhO52msJgMR0=
-Received: from OS7PR01CA0010.jpnprd01.prod.outlook.com (2603:1096:604:251::13)
- by TYWPR01MB8364.jpnprd01.prod.outlook.com (2603:1096:400:177::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
- 2026 17:54:45 +0000
-Received: from OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:251:cafe::92) by OS7PR01CA0010.outlook.office365.com
- (2603:1096:604:251::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 17:54:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D20E.mail.protection.outlook.com (10.167.240.37) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Fri, 18 Dec 2026 17:54:45 +0000
-Received: from ramesh-linux-pc.Home (unknown [10.24.8.149])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id AEC95300028C;
-	Sat, 19 Dec 2026 02:54:40 +0900 (JST)
-From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: cosmin-gabriel.tanislav.xa@renesas.com,
-	linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	biju.das.jz@bp.renesas.com,
-	daniel.lezcano@kernel.org,
-	tglx@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	magnus.damm@gmail.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
-Date: Fri, 18 Dec 2026 17:54:39 +0000
-Message-ID: <20261218175439.113285-1-ramesh.shanmugasundaram.vt@renesas.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com> <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com> <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTwjf45Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611161F000DC;
+	Fri, 18 Dec 2026 17:57:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797616676;
+	bh=RavcexE8r6y14o2PYrsXCGHY9Z8OztfxiIZAwAkZ8MA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=gTwjf45QA+Lv1Cbq2iGTsPn+75WuB4Ff8hrtBjowb0EhY7ukMhIcE4G/6wcOt7nLY
+	 BvtCoAYSWFOFZEX/WgwvGcbHMGwqhu42no3WEPOt8Odo6k9XkZsh3Db644xUWDz1YA
+	 5Thpx9EZaKsEUlHGQ22fcMBZ3vtZkRsn4X+xe5mgt6jxHhp52tfuC5eYeul1QeNDix
+	 vzTOarUJ1JfXBmPROIlHC1raorW104K7cHnjtyA8zlQzMxie/H7DCJD99otTbyxYhL
+	 QNxGhL88B6hWfpHX0Ec+gxj68uxtnSnlU3rEH4zjj/sAvnpMiX1vYcq9FtO0vDUzuR
+	 nfVMt0IFl7rug==
+Date: Fri, 18 Dec 2026 17:57:46 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
+ <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261218175746.190cd651@jic23-hlaptop>
+In-Reply-To: <20261216135248.4eb6b42b6b3b4902@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+	<20261214183126.d5b222dc3a747a44@analog.com>
+	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+	<20261215113012.50ff92155b256a65@analog.com>
+	<20261216004707.59454aeb@jic23-hlaptop>
+	<kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+	<20261216131125.5121c628170d304f@analog.com>
+	<20261216135248.4eb6b42b6b3b4902@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -120,59 +74,149 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20E:EE_|TYWPR01MB8364:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 49e165cd-56ad-4b90-978d-08df5d30003d
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|261026121527099003|11063799006|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	OwfLHK/JIeNbG1JgtTKfqXaKiDaZKgWO5MuxO6Ckz8BPgH3N4Lm6g9n1p1DmoQI3jBM6cTB/HqmtS0FNk/DbRq1eeE/zNC6XVXWZIyk33xU/3pzqmrIFfEBthffyrpMBx9qTZtsv6fL2itNc+cZG815fWAv7krRvG3cFNR9GYu5pX+Pdod4IvyFBzOkz694owEpcnV7yoGlAXTi3Gtk+W6HxzkrkY792fjOl+cxyNU/wom8VQuWDRAoE3loyTkATljFXHhId4OfSe2KtI3UQ3zT7E2nKyT0hK8L0RwtdUOxwUsVfQHXsGfqmLlc+WcRFDYZBu55oIr9MkyknPiMVQWp0lb0DWs1APZmqqSWF+o4hxbR4mPO4HPO+kxbAqH4ZgQpHhZ1hvj+v6x4WCtRHtbfJbRxJmTCOqxo+F82pzrN3XRlzIeCUImk6fxV+/UQdSVgjD8V9rHGd2G3+wEnW8+61OYh5yJ33Qp2Bmf+gML8jSI/PX+/Wi2WoVlIWZzzi5R3sAKmFBa05OS+UEJHDlhVI34qFYaAVvGNoOa4cIw/iFfeEmkrT4rEK0uQb3LynPRqNtB8bUWN+12/bhgxurKPdRQjfXDYbRx1jSS4OKSdTaFPBctMwaFtHwpbndEaEr6cPI6sYdOu6sspzoy7cGifijUD+Ng8szrWxxWunfpq8IPwBy/PXGETASdmQlQ3Iv0NtIotMZ74jdYL3I4JDXw==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(261026121527099003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	vbpLVjexsn364pYmwlvmvfQuPIBFPRp0+TsuzNURQFq++ajLbVNMlRsDBg6UmxwzCm2BgMJF5tCrXKZB9+TDCHJ6lVI1TlOY66yh0LdvUH8IQv0eJAsC4dXYCgO5njD4tj6/qsVLvojwkwFr429wrfmHwKRaAHotIFqYsVgNl0H8LG5PiKf2ks1c3f2G8J93ZgUpI3dl9ZWJwb6VCqLjT2/ToIE5BqF2+S8lFjecjUlQ6Sa/juG8n9QTgA4qHQlIdSJ5cBrkGyGBQ/7r/KsRC7xPyt5Yamr74lgxGPNHOi4LF7VqXRNU61myO1TVS3p5heSPS1A86kuS4SVOfKim36cITMNPFtbAxwgQ/Q9eyyKNL5m0oD6nT/PnychHTmY/5ZdAz8hixN6dtfydhlwRtWbD4gC6LHKZ1MsGG2F/AwfM7LFkKS6b5okiarIateP6
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 17:54:45.3111
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 49e165cd-56ad-4b90-978d-08df5d30003d
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB8364
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Geert,
+On Wed, 16 Dec 2026 13:52:48 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-Thanks for the review.
+> On Wed, 16 Dec 2026 13:11:25 +0000, Nuno S=C3=A1 wrote:
+> > On Wed, 16 Dec 2026 09:51:25 +0000, Rodrigo Alencar wrote: =20
+> > > On 16/12/26 00:47, Jonathan Cameron wrote: =20
+> > > >  =20
+> > > > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_=
+ext_info[] =3D {
+> > > > > > > > +	{
+> > > > > > > > +		.name =3D "calibphase",   =20
+> > > > > > >=20
+> > > > > > > We already have calibbias and caliboffset so maybe this can b=
+e supported
+> > > > > > > though the "usual" mechanics? I can see Jonathan wanting at l=
+east a
+> > > > > > > second user of it though...   =20
+> > > > > >
+> > > > > > admv1013 also has a calibphase attr, but in a differential chan=
+nel.
+> > > > > > Then, maybe I could have it documented under:
+> > > > > >
+> > > > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency   =20
+> > > > >=20
+> > > > > Also meant that maybe it's time to move it to a normal channel at=
+tr
+> > > > > mask. Up to Jonathan though. =20
+> > > >=20
+> > > > This one is 'natural' enough that I think that is a good idea.
+> > > > However I think we just ran out of space.
+> > > > So we'd need to add a new set of info_mask_* and the available
+> > > > counter parts.
+> > > >=20
+> > > > I don't have a particularly clean solution for that.
+> > > >=20
+> > > > Can either go u64 for each of them and have to bounce
+> > > > them through bitmap_from_u64() to use the iterators or
+> > > > add more unsigned longs.  I guess the first 32 lasted us
+> > > > quite a while so another 32 bits should take us through
+> > > > a few years.  After that we'll have to just add additional
+> > > > elements and have some.  So my preference is use u64 and
+> > > > have slightly more complex core code and set with BIT_ULL()
+> > > > for the upper bits.
+> > > >=20
+> > > > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> > > > no impact on 64 bit systems.
+> > > >=20
+> > > > Whilst I have been assuming we'd need to do that sooner or later
+> > > > it feels a bit mean to make it Rodrigo's problem. =20
+> > >
+> > > I would not bother. However, read_raw() and write_raw() callbacks use:
+> > >
+> > > 	long mask =20
+> >
+> > Indeed that's a problem. Not the first time we get hit by something like
+> > this. I know it's not very encouraged (new typedefs) but for things like
+> > this I really think having a specific type would make sense. Then we
+> > could change this one place. =20
+>=20
+> Ok, not the same problem in here! long mask is not BIT(mask) :). Still ha=
+ving our
+> own type and helpers to handle masks could still make sense.
 
-On Fri, Dec 18, 2026 at 05:55:59PM +0100, Geert Uytterhoeven wrote:
->> + *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
->> + *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
->> + *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
->> + */
->> +#define PMOD_MTU3		0
->> +
->> +#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
->> +#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
->> +#endif
->
-> GPIO13 routing needs SW_GPIO_PMOD, too.
+It was a mask a very very long time ago which is why it is rather stupidly
+still called mask :(  I should have fixed it then - not sure why I didn't
+given every bit of coding using it changed.   Hindsight is a wonderful
+thing and all that.
 
-You are right. SW_GPIO_PMOD (SW_M2_DIS[4]) enables the level shifter
-for GPIO8, GPIO9, GPIO12 and GPIO13 on PMOD1, so GPIO8 (the PWM output)
-needs it too.
+That was on my long list of things to one day 'fix', but not a priority
+given the churn if we pushed the renaming out to all the call backs rather
+than just changing the definitions.
 
-In v2 I will add an SW_GPIO_PMOD macro, set to 1 by default, require
-it in this check, and document it in renesas-smarc2.dtsi next to the
-other Carrier-II switch macros.
+Jonathan=20
+>=20
+> >
+> > Since your series also touches this, It is the same story with clock ra=
+tes. If
+> > we had it like
+> >
+> > typedef unsigned_long clkrate_hz (name does not matter much)
+> >
+> > Moving unsigned long to long long would be much easier without having to
+> > care with all the providers callbacks.
+> >
+> > Something that would be future proof would be:
+> >
+> > typedef struct {
+> > 	DECLARE_BITMAP(bits, IIO_CHAN_INFO_MAX);
+> > } iio_info_mask_t;
+> >
+> > But bitmap would not go well with how we normally statically define our=
+ masks
+> > (I think it could be done with some nasty/tricky helper macros though).
+> >
+> > But,
+> >
+> > typedef u64 iio_info_mask_t
+> >
+> > could still be reasonable, even more if with time we have
+> > helpers/accessors in core so drivers don't directly mess with it. That
+> > way, it would give us more freedom to change things again if we need
+> > (without having to care with a ton of users - assuming we do things
+> > right of course :)).=20
+> > =20
+> > >
+> > > as parameter. That would be a massive refactoring, unless new callbac=
+ks
+> > > are introduced and the old ones deprecated. Maybe that would require a
+> > > separate patch series. And I suppose it would need to be done careful=
+ly,
+> > > for instance, instead of using val and val2, I would have an "union i=
+io_val"
+> > > to cover multiple formats in a single type, rather than having this i=
+nteger
+> > > breakdown. =20
+> >
+> > I mean, I don't see any other way right? Either we do something
+> > incremental with new callbacks for a new info type (even if "raw" u64)
+> > or just one massive patch converting all users to u64 followed by
+> > Jonathan's suggestion.
+> >
+> > What seems to be clear is that this is something we'll have to handle
+> > sooner or later.
+> >
+> > And FWIW, if we end up in the "big conversion" train, I can help with
+> > some of them.
+> >
+> > - Nuno S=C3=A1
+> > =20
+> > > With all the above, that might be too much for now.
+> > > =20
+> > > >=20
+> > > > Of course, maybe I can't count and we aren't there yet.
+> > > >=20
+> > > > Jonathan
+> > > >  =20
+> > >
+> > > --=20
+> > > Kind regards,
+> > >
+> > > Rodrigo Alencar =20
+>=20
 
-Thanks,
-Ramesh
