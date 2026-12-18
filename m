@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797570877;
-	b=OV1c2ZdKDjcz3OFm/Yuozt8N8nJKPu+GbFf/9D8VaKh06a/VdIWPwGjH1bCayvBhTh/v
-	 R6l3sDaSUINYHtHzTX/PNeVFy7CSZKxdwhizpDD8iKTC7U5snN6UDtoTeqpnkzyRchgw9
-	 yRaNR6AsuCMerS/F5HBNCcCvUJyZ621kC3CHB7CcXO0gt/0i8drUjQol2c9Ukb2uw+prJ
-	 sTnTdyiRScMqH+tMLwq93F+2MniX/flCUncT3GpS1jlxPq7JfmJFkjV9ZMYkDCe6dWiWl
-	 OY2lIXYlaFlbKf1qiPXYjid1t4jSUSdYLBO/DkNB0sYiLyrQxRPAIZibvJT8G9NrWAA==
+	t=1797570876;
+	b=aYsGiPo6otp1zCgsYAn2KkC6P6KaOSzYdhzgT66X3mvZXNqsdYnqC7ApFyqgdZaiPqs/
+	 qhgIIEmOPdo9isPfh1XnYNCwza0XlXf8RgZLriaLPtEIHqRyOaQbWh5Q1CjZRozErWZu5
+	 gGapVZj57XGJa0Qr8j8DWytPHPFxJRiVlpIhAlTRL1hYdTw+H4SiYebk+zrnLEkUh6BR8
+	 vwobNJR7Xj+T8Mc+sVRK8yqySaaKUKC/lXQoJNAyIVPkp/+NgVyPiT5Z9UonIAL1/8JXW
+	 UTkZmHfmlGItpATjJ+cWzXYXDohPNng71FaN1oCsN6Nv1ax3Dw7SxoOv8F7bqN7D0MQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bduVX8/Hty2LDK8S50Oe3FrJDaTx6TZANyH1VAM6LIg=;
-	b=bATFF8zv59ah/MkJEMejDGaRqzI8ZWLnjC78dBN7dPePv9x6VL7lBlbhli+gqFV8ogar
-	 0+XElhOVJCayPbSNVGrlIQ4LAzV0z+WS9SZ+KsLwaWiazCSZMsQcjFChm1Brugw1S/bbh
-	 u4rQaByr97yaUYrL8NRdw/P6awcU9vJoahDUhXKVnyx0Y+oRBBVUMcJdrqi1/eJkQOSg6
-	 1RilQUdzztXYJ4YnMKnKv7KbA95TbrOYJexBz3H7k1ApXL8U317GBOEGY2XuiQl5z1jhL
-	 EsYFpNSAhnQb+qBEXY+ui1+NBLLrnrCz+ooPQpolqffVNDLyVP7v3QZ8rJKT99+rKFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570876;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LIBFJ0JgWidRxgyhuyqJZWIBAQWKcS8dO+kpfULrbwU=;
+	b=xF6DUhluCR7igvohYkykmpsyLp8BH7uXS7NZLZSHgZ4uCZNFG9oQyFuMSrXM5Y4vCQvZ
+	 dhq66L5Xrczh93571ceIzdisnHjpmB4UUS8z4zMrGqQWp6iCCo0r1ebEFJ3IuZdSmjcvt
+	 PjPxTkgntfU7hrkrvDzxeYKIT1jUHDp49GMuTkhahlgw9bZehdigadmRgPmMOPXAASIBF
+	 rJBxodAfb/N8AoHFAUpeLiHmvqoeZ6b7oPHk7DbBhqbPA1VRPSSC9Tq9f1XKQOfDi0aVd
+	 Ux2MVtGtqcsPSlU2Y890czHxI+FvvP1/mIJXWPke9o+xL8HGGzFrBFMqxAfyzHq8JOA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gitPg/ZF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOXHYrSQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA29E606A33B;
-	Fri, 18 Dec 2026 05:14:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCC1606A31D;
+	Fri, 18 Dec 2026 05:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gitPg/ZF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOXHYrSQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797570877;
-	b=cZ0tA2NhOidfpEDKR8OG1jsRtxiwMJnV3M2LEsP4f2tPoxh6upPkkNc+ztDgc4Pifpzp
-	 QBHJwugto25mnNPUvrrBaw/sFVkS7G/bWojYDbK6q/uSiThNHdQ5oyNfU61lz3ggxa9ez
-	 baZ1ru7QD6n6FtEGh+GDT0fnBOKFBVzJxCQYMFyJxtyaba4Fh2SQ+mJF60pDOKg9xqf1Z
-	 srAY8x5TLahM+j4fz2HTJf+RTDY/I9dusBym4tol/ALrH3L0XmkJNOFQhLUpWGquUywhJ
-	 Dv8Ix8ZAROMiwMmiI1nKjVGTVBaDaT/kll6YzJJTlyxV2Idt5BU/rMuCk9uw7KMN+Fg==
+	t=1797570876;
+	b=cGYcTOzknGxeP/97aVPLPoaMbutwBXL2qBqS/dxSHfKcPLnKvxwAFDf02Wn/RTTKpyxw
+	 +mEBKPafiMOIkZ+jY4Xm994aporMxJLIBz+Y22CJMpPOeJYoAxMyDtUlqSAjgWgDuUNLs
+	 JakfKBN60Rif/SmKN5X+4PiDjvl+g+ES57AjLYiT3Bij2xRGPIBdsuBwr4rDoe2yp3NrF
+	 snXYJNrVWq69nG+56AoIEfP319PTqDUUcCYtWCkwTXJWzj4Of4gVfeGNRxPnEeWLBnLpe
+	 xvXGFQFEecRqQaGWzs4nWP8ZivxUnAL0Q/OJ1xewraddNtIWuRhcZAcawBMubXFXFjQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797570877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bduVX8/Hty2LDK8S50Oe3FrJDaTx6TZANyH1VAM6LIg=;
-	b=aL2V9VQl0Sox6Ykf8zBN0+8W1mUOUbD9kLj8BpG/Cd9nOWDzOQ4KbeD9+IKyJVuHhyvD
-	 +5hOOSh9i7MjAo+8l9iEb6uk0ET1Q6nMt+HaDj3jm8YW+OrKAakjwwoBm3gRKOABqS0eh
-	 ihd+hfSSDE0851aNRu9W7UF4+M9UND5Z1ouvYHIStqM7MRMJAFiYn8OJAsN3e9a20B+vB
-	 GWzbisY1Tdbth0utGVluHQ/l2l2+CxXhKIYdvn5YdWI8GlXWgUHj1EAzJwtzmp8ebOj3O
-	 sphah7rjjLYyipc9kKHEjTg8ILEgCITs5hgpZ74i0hdDCt1HCKezG4zev0FVNFSyBtw==
+	c=relaxed/relaxed; t=1797570876;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LIBFJ0JgWidRxgyhuyqJZWIBAQWKcS8dO+kpfULrbwU=;
+	b=QnYhITjxd/eDnziLgzesxsiDSr++VFJ/yfZ2ZyO0dwA93j6NrfI/Kl1LhfiQJz2VSuMO
+	 GITmBddkPItby/6K5NjaUeIdlYaWFQlMraFVq7ZauK9kZ+SZXZqgjqeZ1KdTxVdgl3IxG
+	 q1i/EteCU6zVzZ9lFN6j6+ghIrJQCs/g8boDc76yyouVS8puuRfi6aXlRH7wLVqiRgVYu
+	 NWkQmNl8rmD9QSLMp7Ix2d01pJfFP8/bOqxC4rJZWFfEL5BN6CC/sYg79N6ZonDyTodly
+	 kT5fpgmiDh66NWLIWssM5dhwTBUWxpCshc5yQqo01o2NTiBJ97nyXsJY9gcBl0Kyupg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D8351F000DB;
-	Fri, 18 Dec 2026 05:14:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B70B21F000D9;
+	Fri, 18 Dec 2026 05:14:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570877;
-	bh=bduVX8/Hty2LDK8S50Oe3FrJDaTx6TZANyH1VAM6LIg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gitPg/ZFJs3ibgQMPQgSd3VtZefzyEURFHSyGxMShfmmfIBE+j3o3/hPj8lLoVd/z
-	 Bytk2yM5WO1d9JwwUSBZqsLymor2RJvnifnk8SaqRy+v8HSO3YypMW8vTAJvf8b5SJ
-	 y+BOFk4RHOD+xbV2G5lvGxoGeA4PvTio9K+z6z7XNdsMwJSh26aW/hL9jlaq8ebvcx
-	 3vHxjJTa0ENqf+CXmh34Vm8PWjtqr8MznPgcZqP9Hy/CUgczd0wWb/1+wUiEWDMk5q
-	 aojLek64gc/0sEpSuhxqDorBICsxH2wT7TxhUMPXMefTAiKAJHND6gVr3U1a08DHRj
-	 1eAHkZQUSTlcg==
+	s=k20260515; t=1797570876;
+	bh=LIBFJ0JgWidRxgyhuyqJZWIBAQWKcS8dO+kpfULrbwU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=mOXHYrSQmMZd12DVq5Cq972R0VLYDaSDXrNj3NtDbO861VVC1jcWVjWCpUy69dmaW
+	 gslW/PclUFflDA07zEA1gjJDO7NfHEFildd5BHof3epP4wsnrSrs0n85ZbN6BlprsO
+	 6cb2H5+M6CH1CNUEO41Llv5APH0+rqPMZFoBllpEb4Bur9CFb9v8NftTZBaT059VAn
+	 aq2u5EqVuPtwco72j3rtIn5szG37hKcxoLL82hm6MTOzBJ3/seGkcijBUe4/br0YGO
+	 etPemB0wwGJNFjFKngLl8pTtOfYtKXb2kXzc/fYJ41hwjMB20EW7RsmU/iuDkK9hic
+	 h+OjdggMIVA5Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 922E7495FF;
+	by lkml.kernel.org (Postfix) with ESMTP id 1B4C0495FB;
 	Fri, 18 Dec 2026 05:14:35 +0000 (UTC)
 From: NanamiKite via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Fri, 18 Dec 2026 13:14:23 +0800
-Subject: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
+Subject: [PATCH v3 0/2] iio: imu: Add support for QST QMI8658C
+Date: Fri, 18 Dec 2026 13:14:21 +0800
+Message-Id: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
-In-Reply-To: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23MsQ7CIBAA0F8hNxcD15RWJv/DdKgclYuxVDDEp
+ uHfjZ1d3/B2yD6xz2DFDskXzhwXsKJtBLgwLXcvmcAKQIVGo0b5evJgukEWlDcyM54NtUQOGgF
+ r8jN/juw6NgIC53dM23EX/OnfpqBUUnW+JzeQnnq6bDHHFE/hAWOt9QsYKJYMpAAAAA==
+X-Change-ID: 20261212-qmi8658-v2-bd6f296d3ddc
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -97,751 +100,108 @@ Cc: Siratul Islam <siratul.islam@linux.dev>,
  linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, NanamiKite <nanami@yosoro.hk>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570873; l=22097;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570873; l=4852;
  i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=EQ24CLtggfswkl7nrR9cnumCTCr6Xp8xDKc5mFpl9h4=;
- b=dIoT3+saBO+ntqfU9CyXrQ0Tz5cSp/SxxATAs/yDVwDwsBCGo6dWJqBSLP2K0brTmCJB35K0l
- JKQBXeus+j9A9zAAerMtSZ3S+D9vOdpGw7U9Jg+mWGFvOSVmZ43V0M2
+ bh=Qq4mumRI3ZjCKfDtrW55GmKZGx5tvY7QuOr+Q2qncXY=;
+ b=f5dqpVoalBXFPBrs7lghcTTml7Rzv4LDmVDC1NBo9Bp9umkgh67xl45518WnliWm2Sc6+rgI0
+ +LDqIv9v82OCGnJw9Ez12x62YbQMQZd4grO/FBQMYTjP2p+V2L/5Ijv
 X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
  pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
 X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
  auth_id=1742
 X-Original-From: NanamiKite <nanami@yosoro.hk>
 Reply-To: nanami@yosoro.hk
-Content-Transfer-Encoding: 7bit
 
-From: NanamiKite <nanami@yosoro.hk>
+This series adds Device Tree bindings and an I2C IIO driver for the QST
+QMI8658C 6-axis IMU (3-axis accelerometer, 3-axis gyroscope, and die
+temperature sensor).
 
-Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
-3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-with scale, shared 6DOF ODR configuration, and mount-matrix.
+None of the existing drivers under drivers/iio/imu/ or the QST
+magnetometer drivers (qmc5883l, qmc6308) match this chip: the QMI8658C
+uses the QST/FIS2108 register layout (WHO_AM_I 0x05 at 0x00,
+CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
+0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
+encodings).
 
-This initial submission covers I2C direct-mode reads and keeps both
-sensors enabled while bound; hardware FIFO buffering and runtime PM are
-left for follow-up patches.
+As an initial driver policy to keep the shared 6DOF ODR table, both
+accelerometer and gyroscope remain enabled while the device is bound and
+are read via I2C direct-mode transfers; hardware FIFO buffering and
+runtime PM are left for follow-up patches. Tested on a Raspberry Pi 4B
+over I2C (0x6b, REVISION_ID 0x7b).
 
-Datasheet: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf
-Signed-off-by: NanamiKite <nanami@yosoro.hk>
+Changes in v3:
+- Rename the driver file, Kconfig symbol, symbols, and
+  i2c_driver.driver.name to qmi8658c to match the first supported part
+  (Siratul).
+- Drop REGCACHE_MAPLE and volatile_table/regcache_drop_region() since
+  regcache_sync() is not used in this initial driver, and the driver
+  already tracks active FS/ODR indices in struct qmi8658c_data (Siratul).
+- Add a precious_table for QMI8658C_REG_STATUS0 so regmap debugfs dumps
+  cannot clear readiness bits observed to clear on read, and tighten
+  rd_ranges/wr_ranges (and register defines) to the registers actually
+  used (Jonathan, Sashiko).
+- Accumulate STATUS0 bits (seen |= status) in a single
+  regmap_read_poll_timeout() loop so bits cleared on read are not lost if
+  ADA and GDA assert across different poll iterations (Sashiko).
+- Write CTRL2 and CTRL3 individually via regmap_write() in
+  qmi8658c_set_samp_freq() instead of regmap_bulk_write(), as Datasheet
+  Rev A Section 16.1 forbids burst writes to configuration registers.
+- Document why accelerometer and gyroscope ODRs stay synchronized
+  (Jonathan).
+- Use regmap_update_bits_check() when clearing CTRL1.SensorDisable before
+  soft reset and wait 20 ms (t0 max 15 ms, Section 7.3) when exiting
+  Power-Down, avoiding any extra delay on cold boot.
+- Clean up register macro indentation/grouping, unify
+  QMI8658C_RESET_DELAY_US, document CTRL7 power-down writes, reorder
+  immutable orientation above mutex in struct qmi8658c_data, fix reverse
+  Xmas tree ordering and 80-column formatting, move the dedicated-driver
+  rationale to the cover letter, and switch Link: to Datasheet:
+  (Jonathan, Siratul).
+- Link to v2: https://lore.kernel.org/r/20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk
+
+Changes in v2:
+- Drop the RFC tag and switch to b4 web relay so the series stays in a
+  single thread (Jonathan, Andy).
+- Explain why a dedicated driver is needed rather than extending an
+  existing IMU or QST driver (Andy).
+- dt-bindings: lowercase interrupt-names to int1/int2 (Krzysztof), update
+  datasheet link to Rev A, and drop L: from MAINTAINERS (Jonathan).
+- Expose a single shared sampling_frequency (info_mask_shared_by_all)
+  updating CTRL2 and CTRL3 together to match the untagged FIFO ODR
+  constraint, and inline qmi8658_update_locked() (Jonathan).
+- Align 6DOF ODRs (28.025..7174.4 Hz), gyro full-scale table (max
+  +/-1024 dps), VDDIO-before-VDD power-up order, POR/reset t0 delay
+  (20 ms via fsleep()), and regmap access ranges (excluding reserved
+  0x07) with official Datasheet Rev A.
+- Add REGCACHE_MAPLE with a volatile table, clear CTRL1.SensorDisable
+  before soft reset, and replace the fixed post-enable sleep in
+  chip_init() with a one-shot STATUS0 readiness poll on the first raw
+  read (Sashiko, hardware testing).
+- Clean up IWYU headers (drop mod_devicetable.h and device.h, use
+  asm/byteorder.h), use a named initializer in qmi8658_id[], use
+  sign_extend32() and MILLI, downgrade unexpected WHO_AM_I to dev_info(),
+  drop data->dev, move devm_add_action_or_reset() to probe(), and remove
+  the extra blank line in Makefile (Jonathan, Andy, Uwe).
+- Link to v1: https://lore.kernel.org/linux-iio/tencent_B56B88B0062C57D844D703DB526F00460A09@qq.com/
+- Link to v1 (patches): https://lore.kernel.org/linux-iio/tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com/
+
 ---
- MAINTAINERS                |   1 +
- drivers/iio/imu/Kconfig    |  12 +
- drivers/iio/imu/Makefile   |   1 +
- drivers/iio/imu/qmi8658c.c | 658 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 672 insertions(+)
+NanamiKite (2):
+      dt-bindings: iio: imu: Add QST QMI8658C
+      iio: imu: Add driver for QST QMI8658C
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 99edbd648..5387cf163 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23147,6 +23147,7 @@ QST QMI8658C 6-AXIS IMU DRIVER
- M:	NanamiKite <nanami@yosoro.hk>
- S:	Maintained
- F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-+F:	drivers/iio/imu/qmi8658c.c
- 
- QT1010 MEDIA DRIVER
- L:	linux-media@vger.kernel.org
-diff --git a/drivers/iio/imu/Kconfig b/drivers/iio/imu/Kconfig
-index 8bab4616b..49aa38176 100644
---- a/drivers/iio/imu/Kconfig
-+++ b/drivers/iio/imu/Kconfig
-@@ -113,6 +113,18 @@ source "drivers/iio/imu/inv_icm42607/Kconfig"
- source "drivers/iio/imu/inv_icm45600/Kconfig"
- source "drivers/iio/imu/inv_mpu6050/Kconfig"
- 
-+config QMI8658C
-+	tristate "QST QMI8658C 6-Axis IMU driver"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Say yes here to build support for the QST QMI8658C 6-axis inertial
-+	  measurement unit (3-axis accelerometer, 3-axis gyroscope, and
-+	  on-chip temperature sensor) connected via I2C.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called qmi8658c.
-+
- config SMI240
- 	tristate "Bosch Sensor SMI240 Inertial Measurement Unit"
- 	depends on SPI
-diff --git a/drivers/iio/imu/Makefile b/drivers/iio/imu/Makefile
-index 3268dc237..d60b21a71 100644
---- a/drivers/iio/imu/Makefile
-+++ b/drivers/iio/imu/Makefile
-@@ -31,6 +31,7 @@ obj-y += inv_mpu6050/
- 
- obj-$(CONFIG_KMX61) += kmx61.o
- 
-+obj-$(CONFIG_QMI8658C) += qmi8658c.o
- obj-$(CONFIG_SMI240) += smi240.o
- 
- obj-y += smi330/
-diff --git a/drivers/iio/imu/qmi8658c.c b/drivers/iio/imu/qmi8658c.c
-new file mode 100644
-index 000000000..d897004cd
---- /dev/null
-+++ b/drivers/iio/imu/qmi8658c.c
-@@ -0,0 +1,658 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * QST QMI8658C 6-Axis IMU driver
-+ *
-+ * Copyright (C) 2026 NanamiKite <nanami@yosoro.hk>
-+ *
-+ * Datasheet:
-+ * <https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf>
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device/devres.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/time.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+#include <asm/byteorder.h>
-+
-+#include <linux/iio/iio.h>
-+
-+#define QMI8658C_REG_WHO_AM_I		0x00
-+#define   QMI8658C_WHO_AM_I_VAL		0x05
-+
-+#define QMI8658C_REG_REVISION_ID	0x01
-+
-+#define QMI8658C_REG_CTRL1		0x02
-+#define   QMI8658C_CTRL1_ADDR_AI	BIT(6)
-+#define   QMI8658C_CTRL1_SENSOR_DISABLE	BIT(0)
-+
-+#define QMI8658C_REG_CTRL2		0x03
-+#define   QMI8658C_CTRL2_ACCEL_FS_MASK	GENMASK(6, 4)
-+#define   QMI8658C_CTRL2_ACCEL_ODR_MASK	GENMASK(3, 0)
-+
-+#define QMI8658C_REG_CTRL3		0x04
-+#define   QMI8658C_CTRL3_GYRO_FS_MASK	GENMASK(6, 4)
-+#define   QMI8658C_CTRL3_GYRO_ODR_MASK	GENMASK(3, 0)
-+
-+#define QMI8658C_REG_CTRL7		0x08
-+#define   QMI8658C_CTRL7_GYRO_EN	BIT(1)
-+#define   QMI8658C_CTRL7_ACCEL_EN	BIT(0)
-+
-+#define QMI8658C_REG_STATUS0		0x2e
-+#define   QMI8658C_STATUS0_GDA		BIT(1)
-+#define   QMI8658C_STATUS0_ADA		BIT(0)
-+#define   QMI8658C_STATUS0_DATA_READY	(QMI8658C_STATUS0_ADA |		\
-+					 QMI8658C_STATUS0_GDA)
-+
-+#define QMI8658C_REG_TEMP_L		0x33
-+#define QMI8658C_REG_AX_L		0x35
-+#define QMI8658C_REG_AY_L		0x37
-+#define QMI8658C_REG_AZ_L		0x39
-+#define QMI8658C_REG_GX_L		0x3b
-+#define QMI8658C_REG_GY_L		0x3d
-+#define QMI8658C_REG_GZ_L		0x3f
-+#define QMI8658C_REG_GZ_H		0x40
-+
-+#define QMI8658C_REG_RESET		0x60
-+#define   QMI8658C_RESET_CMD		0xb0
-+
-+#define QMI8658C_RESET_DELAY_US		(20 * USEC_PER_MSEC)
-+#define QMI8658C_READY_POLL_US		(10 * USEC_PER_MSEC)
-+#define QMI8658C_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
-+
-+#define QMI8658C_TEMP_SENSITIVITY	256
-+#define QMI8658C_ODR_6DOF_MIN_REG	8
-+
-+#define QMI8658C_DEFAULT_ACCEL_FS_IDX	0 /* +/-2 g */
-+#define QMI8658C_DEFAULT_GYRO_FS_IDX	4 /* +/-256 dps */
-+#define QMI8658C_DEFAULT_ODR_IDX	3 /* 224.2 Hz */
-+
-+struct qmi8658c_data {
-+	struct regmap *regmap;
-+	struct iio_mount_matrix orientation;
-+	/* Serialize CTRL2/CTRL3 updates, raw reads, and mutable state below */
-+	struct mutex lock;
-+	unsigned int accel_fs_idx;
-+	unsigned int gyro_fs_idx;
-+	unsigned int odr_idx;
-+	bool ready;
-+};
-+
-+/*
-+ * Accelerometer full-scale sensitivity: 16384, 8192, 4096, 2048 LSB/g.
-+ * Values in m/s^2 per LSB (9.80665 / sensitivity) in ascending order.
-+ */
-+static const int qmi8658c_accel_scales[][2] = {
-+	{ 0, 598550 },	/* +/-2 g */
-+	{ 0, 1197101 },	/* +/-4 g */
-+	{ 0, 2394202 },	/* +/-8 g */
-+	{ 0, 4788403 },	/* +/-16 g */
-+};
-+
-+/*
-+ * Gyroscope full-scale sensitivity: 2048 .. 32 LSB/dps.
-+ * Values in rad/s per LSB ((pi / 180) / sensitivity) in ascending order.
-+ */
-+static const int qmi8658c_gyro_scales[][2] = {
-+	{ 0, 8522 },	/* +/-16 dps */
-+	{ 0, 17044 },	/* +/-32 dps */
-+	{ 0, 34088 },	/* +/-64 dps */
-+	{ 0, 68177 },	/* +/-128 dps */
-+	{ 0, 136354 },	/* +/-256 dps */
-+	{ 0, 272708 },	/* +/-512 dps */
-+	{ 0, 545415 },	/* +/-1024 dps */
-+};
-+
-+/*
-+ * 6DOF Output Data Rates (Hz) in ascending order.
-+ * Index i maps to register field (QMI8658C_ODR_6DOF_MIN_REG - i).
-+ */
-+static const int qmi8658c_samp_freqs[][2] = {
-+	{ 28, 25000 },
-+	{ 56, 50000 },
-+	{ 112, 100000 },
-+	{ 224, 200000 },
-+	{ 448, 400000 },
-+	{ 896, 800000 },
-+	{ 1793, 600000 },
-+	{ 3587, 200000 },
-+	{ 7174, 400000 },
-+};
-+
-+static const struct regmap_range qmi8658c_rd_ranges[] = {
-+	regmap_reg_range(QMI8658C_REG_WHO_AM_I, QMI8658C_REG_CTRL3),
-+	regmap_reg_range(QMI8658C_REG_CTRL7, QMI8658C_REG_CTRL7),
-+	regmap_reg_range(QMI8658C_REG_STATUS0, QMI8658C_REG_STATUS0),
-+	regmap_reg_range(QMI8658C_REG_TEMP_L, QMI8658C_REG_GZ_H),
-+};
-+
-+static const struct regmap_access_table qmi8658c_rd_table = {
-+	.yes_ranges = qmi8658c_rd_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(qmi8658c_rd_ranges),
-+};
-+
-+static const struct regmap_range qmi8658c_wr_ranges[] = {
-+	regmap_reg_range(QMI8658C_REG_CTRL1, QMI8658C_REG_CTRL3),
-+	regmap_reg_range(QMI8658C_REG_CTRL7, QMI8658C_REG_CTRL7),
-+	regmap_reg_range(QMI8658C_REG_RESET, QMI8658C_REG_RESET),
-+};
-+
-+static const struct regmap_access_table qmi8658c_wr_table = {
-+	.yes_ranges = qmi8658c_wr_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(qmi8658c_wr_ranges),
-+};
-+
-+static const struct regmap_range qmi8658c_precious_ranges[] = {
-+	regmap_reg_range(QMI8658C_REG_STATUS0, QMI8658C_REG_STATUS0),
-+};
-+
-+static const struct regmap_access_table qmi8658c_precious_table = {
-+	.yes_ranges = qmi8658c_precious_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(qmi8658c_precious_ranges),
-+};
-+
-+static const struct regmap_config qmi8658c_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = QMI8658C_REG_RESET,
-+	.rd_table = &qmi8658c_rd_table,
-+	.wr_table = &qmi8658c_wr_table,
-+	.precious_table = &qmi8658c_precious_table,
-+};
-+
-+static const struct iio_mount_matrix *
-+qmi8658c_get_mount_matrix(const struct iio_dev *indio_dev,
-+			  const struct iio_chan_spec *chan)
-+{
-+	struct qmi8658c_data *data = iio_priv(indio_dev);
-+
-+	return &data->orientation;
-+}
-+
-+static const struct iio_chan_spec_ext_info qmi8658c_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, qmi8658c_get_mount_matrix),
-+	{ }
-+};
-+
-+#define QMI8658C_CHANNEL(_type, _axis, _reg) {				\
-+	.type = _type,							\
-+	.modified = 1,							\
-+	.channel2 = IIO_MOD_##_axis,					\
-+	.address = _reg,						\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
-+	.info_mask_shared_by_type_available = BIT(IIO_CHAN_INFO_SCALE),	\
-+	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
-+	.info_mask_shared_by_all_available =				\
-+		BIT(IIO_CHAN_INFO_SAMP_FREQ),				\
-+	.ext_info = qmi8658c_ext_info,					\
-+}
-+
-+static const struct iio_chan_spec qmi8658c_channels[] = {
-+	QMI8658C_CHANNEL(IIO_ACCEL, X, QMI8658C_REG_AX_L),
-+	QMI8658C_CHANNEL(IIO_ACCEL, Y, QMI8658C_REG_AY_L),
-+	QMI8658C_CHANNEL(IIO_ACCEL, Z, QMI8658C_REG_AZ_L),
-+	QMI8658C_CHANNEL(IIO_ANGL_VEL, X, QMI8658C_REG_GX_L),
-+	QMI8658C_CHANNEL(IIO_ANGL_VEL, Y, QMI8658C_REG_GY_L),
-+	QMI8658C_CHANNEL(IIO_ANGL_VEL, Z, QMI8658C_REG_GZ_L),
-+	{
-+		.type = IIO_TEMP,
-+		.address = QMI8658C_REG_TEMP_L,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE),
-+	},
-+};
-+
-+static int qmi8658c_find_table_idx(const int table[][2], size_t len,
-+				   int val, int val2)
-+{
-+	for (size_t i = 0; i < len; i++) {
-+		if (table[i][0] == val && table[i][1] == val2)
-+			return i;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int qmi8658c_read_raw_val(struct qmi8658c_data *data,
-+				 const struct iio_chan_spec *chan, int *val)
-+{
-+	struct regmap *map = data->regmap;
-+	__le16 raw;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	if (!data->ready) {
-+		unsigned int seen = 0, status;
-+
-+		/*
-+		 * Wait once for both sensors to produce their first sample
-+		 * after probe. Accumulate observed bits across polls because
-+		 * reading STATUS0 was observed on tested silicon to clear
-+		 * asserted bits (unspecified in Table 24).
-+		 */
-+		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
-+					       status,
-+					       ((seen |= status) &
-+						QMI8658C_STATUS0_DATA_READY) ==
-+					       QMI8658C_STATUS0_DATA_READY,
-+					       QMI8658C_READY_POLL_US,
-+					       QMI8658C_READY_TIMEOUT_US);
-+		if (ret)
-+			return ret;
-+
-+		data->ready = true;
-+	}
-+
-+	ret = regmap_bulk_read(map, chan->address, &raw, sizeof(raw));
-+	if (ret)
-+		return ret;
-+
-+	*val = sign_extend32(le16_to_cpu(raw), 15);
-+
-+	return IIO_VAL_INT;
-+}
-+
-+static int qmi8658c_read_raw(struct iio_dev *indio_dev,
-+			     const struct iio_chan_spec *chan,
-+			     int *val, int *val2, long mask)
-+{
-+	struct qmi8658c_data *data = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW:
-+		return qmi8658c_read_raw_val(data, chan, val);
-+	case IIO_CHAN_INFO_SCALE:
-+		switch (chan->type) {
-+		case IIO_ACCEL: {
-+			guard(mutex)(&data->lock);
-+
-+			*val = qmi8658c_accel_scales[data->accel_fs_idx][0];
-+			*val2 = qmi8658c_accel_scales[data->accel_fs_idx][1];
-+
-+			return IIO_VAL_INT_PLUS_NANO;
-+		}
-+		case IIO_ANGL_VEL: {
-+			guard(mutex)(&data->lock);
-+
-+			*val = qmi8658c_gyro_scales[data->gyro_fs_idx][0];
-+			*val2 = qmi8658c_gyro_scales[data->gyro_fs_idx][1];
-+
-+			return IIO_VAL_INT_PLUS_NANO;
-+		}
-+		case IIO_TEMP:
-+			*val = MILLI;
-+			*val2 = QMI8658C_TEMP_SENSITIVITY;
-+
-+			return IIO_VAL_FRACTIONAL;
-+		default:
-+			return -EINVAL;
-+		}
-+	case IIO_CHAN_INFO_SAMP_FREQ: {
-+		guard(mutex)(&data->lock);
-+
-+		*val = qmi8658c_samp_freqs[data->odr_idx][0];
-+		*val2 = qmi8658c_samp_freqs[data->odr_idx][1];
-+
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_set_scale(struct qmi8658c_data *data,
-+			      enum iio_chan_type type, int val, int val2)
-+{
-+	struct regmap *map = data->regmap;
-+	unsigned int odr_field;
-+	unsigned int ctrl;
-+	int idx, ret;
-+
-+	switch (type) {
-+	case IIO_ACCEL: {
-+		idx = qmi8658c_find_table_idx(qmi8658c_accel_scales,
-+					      ARRAY_SIZE(qmi8658c_accel_scales),
-+					      val, val2);
-+		if (idx < 0)
-+			return idx;
-+
-+		guard(mutex)(&data->lock);
-+
-+		odr_field = QMI8658C_ODR_6DOF_MIN_REG - data->odr_idx;
-+		ctrl = FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, idx) |
-+		       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-+		ret = regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-+		if (ret)
-+			return ret;
-+
-+		data->accel_fs_idx = idx;
-+
-+		return 0;
-+	}
-+	case IIO_ANGL_VEL: {
-+		idx = qmi8658c_find_table_idx(qmi8658c_gyro_scales,
-+					      ARRAY_SIZE(qmi8658c_gyro_scales),
-+					      val, val2);
-+		if (idx < 0)
-+			return idx;
-+
-+		guard(mutex)(&data->lock);
-+
-+		odr_field = QMI8658C_ODR_6DOF_MIN_REG - data->odr_idx;
-+		ctrl = FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, idx) |
-+		       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-+		ret = regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-+		if (ret)
-+			return ret;
-+
-+		data->gyro_fs_idx = idx;
-+
-+		return 0;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_set_samp_freq(struct qmi8658c_data *data, int val, int val2)
-+{
-+	struct regmap *map = data->regmap;
-+	unsigned int odr_field;
-+	unsigned int ctrl;
-+	int idx, ret;
-+
-+	idx = qmi8658c_find_table_idx(qmi8658c_samp_freqs,
-+				      ARRAY_SIZE(qmi8658c_samp_freqs),
-+				      val, val2);
-+	if (idx < 0)
-+		return idx;
-+
-+	odr_field = QMI8658C_ODR_6DOF_MIN_REG - idx;
-+
-+	guard(mutex)(&data->lock);
-+
-+	/*
-+	 * Keep accelerometer and gyroscope at the same ODR: in 6DOF mode both
-+	 * sensors derive their rates from the gyroscope clock (Section 5.3),
-+	 * and matching ODRs are required for untagged 6DOF FIFO frames
-+	 * (Section 8.2). Configuration registers do not support burst writes
-+	 * and must be written in single-cycle mode (Section 16.1).
-+	 */
-+	ctrl = FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-+	if (ret)
-+		return ret;
-+
-+	ctrl = FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-+	if (ret)
-+		return ret;
-+
-+	data->odr_idx = idx;
-+
-+	return 0;
-+}
-+
-+static int qmi8658c_write_raw(struct iio_dev *indio_dev,
-+			      const struct iio_chan_spec *chan,
-+			      int val, int val2, long mask)
-+{
-+	struct qmi8658c_data *data = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		return qmi8658c_set_scale(data, chan->type, val, val2);
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		return qmi8658c_set_samp_freq(data, val, val2);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_write_raw_get_fmt(struct iio_dev *indio_dev,
-+				      const struct iio_chan_spec *chan,
-+				      long mask)
-+{
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		return IIO_VAL_INT_PLUS_NANO;
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_read_avail(struct iio_dev *indio_dev,
-+			       const struct iio_chan_spec *chan,
-+			       const int **vals, int *type, int *length,
-+			       long mask)
-+{
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		switch (chan->type) {
-+		case IIO_ACCEL:
-+			*vals = (const int *)qmi8658c_accel_scales;
-+			*type = IIO_VAL_INT_PLUS_NANO;
-+			*length = ARRAY_SIZE(qmi8658c_accel_scales) * 2;
-+			return IIO_AVAIL_LIST;
-+		case IIO_ANGL_VEL:
-+			*vals = (const int *)qmi8658c_gyro_scales;
-+			*type = IIO_VAL_INT_PLUS_NANO;
-+			*length = ARRAY_SIZE(qmi8658c_gyro_scales) * 2;
-+			return IIO_AVAIL_LIST;
-+		default:
-+			return -EINVAL;
-+		}
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		*vals = (const int *)qmi8658c_samp_freqs;
-+		*type = IIO_VAL_INT_PLUS_MICRO;
-+		*length = ARRAY_SIZE(qmi8658c_samp_freqs) * 2;
-+		return IIO_AVAIL_LIST;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_info qmi8658c_info = {
-+	.read_raw = qmi8658c_read_raw,
-+	.write_raw = qmi8658c_write_raw,
-+	.write_raw_get_fmt = qmi8658c_write_raw_get_fmt,
-+	.read_avail = qmi8658c_read_avail,
-+};
-+
-+static void qmi8658c_power_down(void *ctx)
-+{
-+	struct qmi8658c_data *data = ctx;
-+	struct regmap *map = data->regmap;
-+
-+	/*
-+	 * Disable accelerometer and gyroscope (CTRL7 = 0), then disable the
-+	 * internal high-speed oscillator to enter Power-Down mode (Table 31).
-+	 */
-+	regmap_write(map, QMI8658C_REG_CTRL7, 0);
-+	regmap_write(map, QMI8658C_REG_CTRL1, QMI8658C_CTRL1_SENSOR_DISABLE);
-+}
-+
-+static int qmi8658c_chip_init(struct qmi8658c_data *data)
-+{
-+	struct device *dev = regmap_get_device(data->regmap);
-+	struct regmap *map = data->regmap;
-+	unsigned int odr_field;
-+	unsigned int ctrl;
-+	unsigned int val;
-+	bool change;
-+	int ret;
-+
-+	odr_field = QMI8658C_ODR_6DOF_MIN_REG - QMI8658C_DEFAULT_ODR_IDX;
-+
-+	ret = regmap_read(map, QMI8658C_REG_WHO_AM_I, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read WHO_AM_I register\n");
-+
-+	if (val != QMI8658C_WHO_AM_I_VAL)
-+		dev_info(dev, "Unexpected WHO_AM_I value: 0x%02x\n", val);
-+
-+	ret = regmap_read(map, QMI8658C_REG_REVISION_ID, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read REVISION_ID register\n");
-+
-+	dev_dbg(dev, "QMI8658C revision ID: 0x%02x\n", val);
-+
-+	/*
-+	 * Exit Power-Down before soft reset: on tested silicon, a reset
-+	 * written while SensorDisable = 1 stayed pending until SensorDisable
-+	 * was cleared and then wiped CTRL1 back to 0x20. After exiting
-+	 * Power-Down, wait t0 (max 15 ms) before writing RESET (Section 7.3).
-+	 */
-+	ret = regmap_update_bits_check(map, QMI8658C_REG_CTRL1,
-+				       QMI8658C_CTRL1_SENSOR_DISABLE, 0,
-+				       &change);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to clear SensorDisable\n");
-+
-+	if (change)
-+		fsleep(QMI8658C_RESET_DELAY_US);
-+
-+	ret = regmap_write(map, QMI8658C_REG_RESET, QMI8658C_RESET_CMD);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Soft reset failed\n");
-+
-+	/*
-+	 * Soft reset: ~200 us startup (Section 3.3.1) + max 15 ms init
-+	 * (Table 7, Section 7.4).
-+	 */
-+	fsleep(QMI8658C_RESET_DELAY_US);
-+
-+	/* Enable auto-increment and clear default big-endian bit */
-+	ret = regmap_write(map, QMI8658C_REG_CTRL1, QMI8658C_CTRL1_ADDR_AI);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure CTRL1\n");
-+
-+	data->accel_fs_idx = QMI8658C_DEFAULT_ACCEL_FS_IDX;
-+	data->gyro_fs_idx = QMI8658C_DEFAULT_GYRO_FS_IDX;
-+	data->odr_idx = QMI8658C_DEFAULT_ODR_IDX;
-+
-+	ctrl = FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure CTRL2\n");
-+
-+	ctrl = FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure CTRL3\n");
-+
-+	/* Keep accelerometer and gyroscope enabled while bound for 6DOF ODRs */
-+	ret = regmap_write(map, QMI8658C_REG_CTRL7,
-+			   QMI8658C_CTRL7_ACCEL_EN | QMI8658C_CTRL7_GYRO_EN);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable sensors\n");
-+
-+	return 0;
-+}
-+
-+static int qmi8658c_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct qmi8658c_data *data;
-+	struct iio_dev *indio_dev;
-+	struct regmap *map;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	map = devm_regmap_init_i2c(client, &qmi8658c_regmap_config);
-+	if (IS_ERR(map))
-+		return dev_err_probe(dev, PTR_ERR(map), "Failed to initialize regmap\n");
-+
-+	data = iio_priv(indio_dev);
-+	data->regmap = map;
-+
-+	ret = devm_mutex_init(dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = iio_read_mount_matrix(dev, &data->orientation);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read mount matrix\n");
-+
-+	/* Power VDDIO no later than VDD (Section 3.3.3) */
-+	ret = devm_regulator_get_enable(dev, "vddio");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable vddio regulator\n");
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
-+
-+	/*
-+	 * POR: ~200 us startup (Section 3.3.1) + max 15 ms init
-+	 * (Table 7, Section 7.4).
-+	 */
-+	fsleep(QMI8658C_RESET_DELAY_US);
-+
-+	ret = qmi8658c_chip_init(data);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, qmi8658c_power_down, data);
-+	if (ret)
-+		return ret;
-+
-+	indio_dev->name = "qmi8658c";
-+	indio_dev->info = &qmi8658c_info;
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->channels = qmi8658c_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(qmi8658c_channels);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id qmi8658c_of_match[] = {
-+	{ .compatible = "qstcorp,qmi8658c" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, qmi8658c_of_match);
-+
-+static const struct i2c_device_id qmi8658c_id[] = {
-+	{ .name = "qmi8658c" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, qmi8658c_id);
-+
-+static struct i2c_driver qmi8658c_driver = {
-+	.driver = {
-+		.name = "qmi8658c",
-+		.of_match_table = qmi8658c_of_match,
-+	},
-+	.probe = qmi8658c_probe,
-+	.id_table = qmi8658c_id,
-+};
-+module_i2c_driver(qmi8658c_driver);
-+
-+MODULE_AUTHOR("NanamiKite <nanami@yosoro.hk>");
-+MODULE_DESCRIPTION("QST QMI8658C 6-Axis IMU driver");
-+MODULE_LICENSE("GPL");
+ .../bindings/iio/imu/qstcorp,qmi8658c.yaml         |  71 +++
+ MAINTAINERS                                        |   6 +
+ drivers/iio/imu/Kconfig                            |  12 +
+ drivers/iio/imu/Makefile                           |   1 +
+ drivers/iio/imu/qmi8658c.c                         | 658 +++++++++++++++++++++
+ 5 files changed, 748 insertions(+)
+---
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+change-id: 20261212-qmi8658-v2-bd6f296d3ddc
 
+Best regards,
 -- 
-2.56.1
+NanamiKite <nanami@yosoro.hk>
 
 
