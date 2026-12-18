@@ -1,90 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633587;
-	b=axFLBlTh8FYu+mVYwFAxpJ4exZmUGlcs5yN6DXun7j8yde8fXyfcyn4UWwBW1XsNHSeY
-	 T8MCJi4q/UUfSj1TKZnxx0TLsJ7DzM263DNUfBw6J53dLe8hboUQA+uVym2xREQBYfdnP
-	 MC21r3me8Cta8/e7mSH8bNzWVQBSxC15tith4I43CXFhRI35VA/T9dpMBmhAyRctQ/gyh
-	 KZPy/jj5WpytHTHKIShZaGCaGbdePPoM19B7f2HgCiGPOnO36ye+ED2M9hhcPU+2pb+Pc
-	 Es8oslTJJM1mbIT7MlgvUYxK1pLdPQCs9rSWAhxWG0R+L+V6H2E1SI+zxiY3snSUVag==
+	t=1797634113;
+	b=VuTlKFS8u7HyeBnCvI9sSrKg6lcZNsVuxEvrZiSFGgE70AhTPLdio/N6Rv4Y79twcKDE
+	 Mr6p/BGv2Eu3K7YFcMku5fdGmSykOg9qel3aAdZuTnMc0A8LrAWqyoUnYa/9n+/LJrwEX
+	 GvKd0qBMdf33gqKkgfzTH177bhAna8WCEivKnqZkgc3rEBlKFr7MQqMno6DUAsuLuQ/NI
+	 SFwFHbGUPFCyNBBBKhYB40IfdjzC1kGYw9nESCtyYmeQt00bkH7lAG/r80ANSYmafuShI
+	 6hVpD+Ze9ckInZnWFurUd41buHK7GpTw0x4Tmp0u/ra2xNKw5/KIiFOwljG6JG1XAcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634113;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
-	b=qP56CmEPL/hA4V/T1i/nT/S8LtwLuuYiHSuMpGRDQoOVcdHHYMfPXNjFG2r6D/Q2ut2r
-	 po8RRGSAaIYrLsEEjwy5rtiIshmbNWpYkSoidYCxpiUtXBuIMkkdhXODdJkpgfFQZremK
-	 nxBd5IKlS5ytrQSuS/FIFjokEqcDwzBQll3OMcPqSTAwmPIYDHGYysfNnq0p87UGXIKYj
-	 n7K+LTov5ogjfLkg3ckBfi5NNEQVaR36C7kQqFx12/qxq+mMMajWTNU3tZLuPJcF6OoS5
-	 557h65a6PPGmjh9IynwyRgfPUBqNiBn84kiPR3rC/UKae0DO35I03i899NTpIHuPRgg==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=goRTXG2nsVU5/hxCoRim4cXuGZtzmkyCavXOuSXZMRA=;
+	b=g8sawiQXcCoyjP3VZ71v1P4pUOwmL+kvqvM3xTPxgwW397HCbH+ujMuN6Kk3zcynbj8t
+	 IUYSW2Bx2koM40ORVsIZOY2AFX4sMN20LHTn4bow+UoZH3tL/8YdQOROjJPxXpwoGS9oh
+	 ursV9AhVtqtQKp2oqhD3TTcdQUKa49ONPaayYmzx5S3i7uc81GkVGq1GxnSs+6bgd16SO
+	 qbv55QN1ZFj+fdBPcM+PpN7A1/PJN158m9RtWyUEBeh8mMXSZcgsLgwtW7LMN089FGOWg
+	 G40iFQfqzKDlGLXDPD7a8SXGp6fVVEKEITZUYW1EzePKB2Lha5MZiSAVPYwTwEJKLmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UNYFfVhz;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D23606A683;
-	Fri, 18 Dec 2026 22:39:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D23606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E278B606A32D;
+	Fri, 18 Dec 2026 22:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E278B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UNYFfVhz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797633587; x=1829169587;
+  t=1797634113; x=1829170113;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
-  b=kNMHOywuufhRG81uHgNMyus+ejz44pJO5hvXSwlvLqmGe7yqpjxQ2OG6
-   +wt1MR54r5tIVZ87SB/jz4Q3RjfL344rVxWLqQe3Mx/MJSdp5BSvSwDfF
-   n7WqTlZl7FNQmZGcsGzh2Y8Ujmlw60+HDmmcPkO/RGxITjKiMzqpmINxq
-   42Y6dYn7vgId+DiXNp96jlkHBDULA8fLnoaFm18AkHk5xOW4eLXvYTvQV
-   Wj5/1OGsmd9hsBibHYwijaN7/t642cWYefiF0R6Yfz2nNTB/JNjAEQZrA
-   ZKs1VVghHe6Dig3KS5Gwo4XETTwNMqEsoewCxKfMVod6E3LW2YLYAHo2M
-   w==;
-X-CSE-ConnectionGUID: /C3guRekRmWXYX1d0pxOkQ==
-X-CSE-MsgGUID: KALI+t34SmquEFsKKDBVxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6821690"
+   mime-version:in-reply-to;
+  bh=goRTXG2nsVU5/hxCoRim4cXuGZtzmkyCavXOuSXZMRA=;
+  b=UNYFfVhzRX3hQyJZUOgv35h/05Sg/XmlFX4kYqh8i2qLlkKo0Bv3HcIg
+   vobJlRRfDeoQb6YGX/LQPIPZQ/rQ5XBZFoZ2NcpVLm5fqSjYG2CKxx5Vq
+   Rusfb38GNX0HRgpOjOO9nKso8J4AB7E5+/02+1XTBEzZxU5glt0uL22z8
+   HxGbFnp18WBu5WJELX+dh6I51JNP/QM1yMYqwp+/1w/Nb+uVniFjob4eV
+   00/fn58m7wcdvAWj1XEqlAUyUzNJxZimWqsHeZa6Bvq+uv7wl3EHBEet5
+   g46zckTQu84tWkQqyUpK4uMJ03+Ss2A0U6ZDD+6QDn81T2R7gp+GlB4As
+   A==;
+X-CSE-ConnectionGUID: gT5ccYgASjeuYT3ySOkd1Q==
+X-CSE-MsgGUID: uPm+C+5lRUG7eQNPhFdXrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6935604"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6821690"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:46 -0800
-X-CSE-ConnectionGUID: yANeGqmERW2R4TB1GH19KA==
-X-CSE-MsgGUID: YQZbLXBKQFODnPv51GloVQ==
+   d="scan'208";a="6935604"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:48:33 -0800
+X-CSE-ConnectionGUID: srL8fjycQCeOw5fo4jUOOQ==
+X-CSE-MsgGUID: C055C369RnuQCMs3PbweEA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18386959"
+   d="scan'208";a="18176119"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:41 -0800
-Date: Sat, 19 Dec 2026 00:39:39 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:48:29 -0800
+Date: Sat, 19 Dec 2026 00:48:26 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+To: nanami@yosoro.hk
+Cc: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 07/18] iio: adc: s2mpg10-meter: add external shunt
- channels
-Message-ID: <ayW2K0EplbgpHMwB@ashevche-desk.local>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
+	Siratul Islam <siratul.islam@linux.dev>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
+Message-ID: <ayW4OmfHo2NAMdKc@ashevche-desk.local>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,153 +87,142 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
+In-Reply-To: <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 17, 2026 at 10:34:08PM +0000, André Draszik wrote:
-> Add support for the three external shunt-sensed rails described in
-> devicetree via channel@[1-3] and shunt-resistor-micro-ohms, exposing
-> their power, current and VSEN_P bus voltage channels.
+On Fri, Dec 18, 2026 at 01:14:23PM +0800, NanamiKite via B4 Relay wrote:
 > 
-> The datasheet gives a 5.4 V / 4095 bus-voltage LSB and a maximum shunt
-> voltage of at least 30 mV, without printing the shunt or power LSB. Use
-> a 32.5 mV / 4095 shunt LSB (matching the downstream driver and fuel
-> gauge load-step measurements on Pixel 6/6 Pro) and the measured 3-bit
-> right shift between I*V and the 21-bit power register.
+> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
+> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
+> with scale, shared 6DOF ODR configuration, and mount-matrix.
 > 
-> Whenever an external rail is measured, enable all three EXT_CH_EN bits:
-> with only a single bit set, external load steps read 12-13 % lower and
-> idle readings shift upward on Pixel 6/6 Pro.
+> This initial submission covers I2C direct-mode reads and keeps both
+> sensors enabled while bound; hardware FIFO buffering and runtime PM are
+> left for follow-up patches.
 
 ...
 
->  #define S2MPG10_METER_ADC_MAX			4095
-> +#define S2MPG10_METER_VSHUNT_FS_UV		32500
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
 
-_uV
+> +#include <linux/bits.h>
 
->  #define S2MPG10_METER_VBUS_FS_UV		5400000
+No need, it's guaranteed by bitops.h.
 
-_uV
-
-> +#define S2MPG10_METER_EXT_POWER_SHIFT		3
-
-...
-
->  	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
-> -				S2MPG10_METER_CTRL1_METER_EN);
-> +				S2MPG10_METER_CTRL1_METER_EN |
-> +				S2MPG10_METER_CTRL1_EXT_METER_EN);
-> +
-> +	r = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL2,
-> +			      S2MPG10_METER_CTRL2_EXT_CH_EN);
-> +	if (!ret)
-> +		ret = r;
-> +
->  	r = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1, zero,
->  			      sizeof(zero));
-> +	if (!ret)
-> +		ret = r;
->  
-> -	return ret ?: r;
-> +	return ret;
-
-Unneeded churn. Prepare the used pattern in the previous patch. Or am I
-mistaken and this code is in tree already like this?
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device/devres.h>
+> +#include <linux/err.h>
+> +#include <linux/errno.h>
+> +#include <linux/i2c.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/units.h>
 
 ...
 
+> +#define   QMI8658C_STATUS0_DATA_READY	(QMI8658C_STATUS0_ADA |		\
+> +					 QMI8658C_STATUS0_GDA)
+
+Better to read and maintain when written as
+
+#define   QMI8658C_STATUS0_DATA_READY			\
+	  (QMI8658C_STATUS0_ADA | QMI8658C_STATUS0_GDA)
+
+Also you have a specific indentation, is it deliberate?
+
+...
+
+> +struct qmi8658c_data {
+> +	struct regmap *regmap;
+> +	struct iio_mount_matrix orientation;
+
+I hope we will have a series that adds this to IIO core be applied for the next
+cycle before any other driver.
+
+> +	/* Serialize CTRL2/CTRL3 updates, raw reads, and mutable state below */
+> +	struct mutex lock;
+> +	unsigned int accel_fs_idx;
+> +	unsigned int gyro_fs_idx;
+> +	unsigned int odr_idx;
+> +	bool ready;
+> +};
+
+...
+
+> +static const struct regmap_config qmi8658c_regmap_config = {
+> +	.reg_bits = 8,
+> +	.val_bits = 8,
+> +	.max_register = QMI8658C_REG_RESET,
+> +	.rd_table = &qmi8658c_rd_table,
+> +	.wr_table = &qmi8658c_wr_table,
+> +	.precious_table = &qmi8658c_precious_table,
+
+No cache? Why?
+
+> +};
+
+...
+
+> +static int qmi8658c_read_raw_val(struct qmi8658c_data *data,
+> +				 const struct iio_chan_spec *chan, int *val)
 > +{
-> +	unsigned int idx = reg - S2MPG10_METER_EXT1;
-> +	u64 num_i, num_p, den;
-> +	u32 shunt;
+> +	struct regmap *map = data->regmap;
+> +	__le16 raw;
 > +	int ret;
 > +
-> +	ret = fwnode_property_read_u32(child, "shunt-resistor-micro-ohms",
-> +				       &shunt);
-> +	if (ret || !shunt)
-> +		return dev_err_probe(st->dev, ret ?: -EINVAL,
-> +				     "invalid shunt for channel %#x\n", reg);
-
-> +	num_i = (u64)S2MPG10_METER_VSHUNT_FS_UV * PICO;
-
-You can avoid casting and make these nicer.
-
-	u64 vshunt_uV = S2MPG10_METER_VSHUNT_FS_UV;
-	u64 div = S2MPG10_METER_ADC_MAX; // find a better name
-
-> +	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i,
-> +						    (u64)S2MPG10_METER_ADC_MAX *
-> +						    shunt);
+> +	guard(mutex)(&data->lock);
 > +
-> +	num_p = ((u64)S2MPG10_METER_VSHUNT_FS_UV * S2MPG10_METER_VBUS_FS_UV *
-> +		 MICRO) << S2MPG10_METER_EXT_POWER_SHIFT;
-> +	den = (u64)S2MPG10_METER_ADC_MAX * S2MPG10_METER_ADC_MAX * shunt;
-
-	num_i = vshunt_uV * PICO;
-	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i, div * shunt);
-
-	num_p = (vshunt_uV * S2MPG10_METER_VBUS_FS_UV * MICRO) <<
-		S2MPG10_METER_EXT_POWER_SHIFT;
-	den = div * div * shunt;
-
-> +	r->power_lsb_pw = DIV64_U64_ROUND_CLOSEST(num_p, den);
+> +	if (!data->ready) {
+> +		unsigned int seen = 0, status;
 > +
-> +	r->id = reg;
-> +	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
-> +	r->label = s2mpg10_meter_ext_names[idx];
+> +		/*
+> +		 * Wait once for both sensors to produce their first sample
+> +		 * after probe. Accumulate observed bits across polls because
+> +		 * reading STATUS0 was observed on tested silicon to clear
+> +		 * asserted bits (unspecified in Table 24).
+> +		 */
+> +		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
+> +					       status,
+
+> +					       ((seen |= status) &
+> +						QMI8658C_STATUS0_DATA_READY) ==
+> +					       QMI8658C_STATUS0_DATA_READY,
+
+This is hard to read. Better
+
+> +					       QMI8658C_READY_POLL_US,
+> +					       QMI8658C_READY_TIMEOUT_US);
+
+	unsigned int mask = QMI8658C_STATUS0_DATA_READY;
+	...
+		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
+				status, ((seen |= status) & mask) == mask,
+				QMI8658C_READY_POLL_US, QMI8658C_READY_TIMEOUT_US);
+
+> +		if (ret)
+> +			return ret;
 > +
-> +	return 0;
+> +		data->ready = true;
+> +	}
+> +
+> +	ret = regmap_bulk_read(map, chan->address, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val = sign_extend32(le16_to_cpu(raw), 15);
+> +
+> +	return IIO_VAL_INT;
 > +}
-
-...
-
-> -		idx = s2mpg10_meter_find_input_idx(reg);
-> -		if (idx < 0)
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "invalid input %#x\n", reg);
-> +		if (reg >= S2MPG10_METER_EXT1 &&
-> +		    reg <= S2MPG10_METER_EXT3) {
-> +			unsigned int idx = reg - S2MPG10_METER_EXT1;
-> +
-> +			r = &ext[idx];
-> +			if (r->muxsel)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "duplicate channel %#x\n",
-> +						     reg);
-> +
-> +			ret = s2mpg10_meter_init_ext_rail(st, child, r, reg);
-> +			if (ret)
-> +				return ret;
-> +		} else {
-> +			int idx = s2mpg10_meter_find_input_idx(reg);
-> +
-> +			if (idx < 0)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "invalid input %#x\n",
-> +						     reg);
-> +
-> +			if (seen_int & BIT_ULL(idx))
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "duplicate channel %#x\n",
-> +						     reg);
-> +			seen_int |= BIT_ULL(idx);
->  
-> -		if (seen_int & BIT_ULL(idx))
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "duplicate channel %#x\n", reg);
-> -		seen_int |= BIT_ULL(idx);
-> +			r = &st->rails[idx];
-> +		}
->  
-> -		r = &st->rails[idx];
-
-So the above means that from the start you need to move the body of one of this
-branches to a helper.
 
 -- 
 With Best Regards,
