@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593521;
-	b=4/SRe0IKCWRxAtPMdENntVqkK5zvz4TXbGIRXHs44GaUJ6tza5XBSeaHN2gt9FxTd68j
-	 D9TE1AwFre/jADgkDHpM3wA1yhXfTJSp5pSpt9ATbpFIV49WAbPGtSHvMWLroIV33jflG
-	 LZ4bZC3w6xFBTZM7fB8DvxVKqQ3kVhLH77D4wUY6n1ITAi4ecXgyUSwckoJjG0mVwWAxU
-	 5Ge1cCEgBbfV0+Nsb2Gpzjt6OmXxzejCEslvab9ajgoGxrQxqxaAEwcHkNmySYp3vzaME
-	 5iY6xHNgLCFe6+m+nqmT/WtpXjptLYoEVtdSPu2R0L0H+4YNYfMnKxzS6JtgQUYZjsQ==
+	t=1797593537;
+	b=tigZeM0qVX8NnL62XSEK/knGajJD9qXJo2Ipbj6kqK04PUEkGLC4GGrcb9VsS9P5vJHP
+	 5owFNrqVBtAD4KSUd/7hIojYpeHjsppQbe/sY6CXytqNbsrlm83aTObS1wYJhov+8ZaPy
+	 u105PhxGxqA2Q6osw1Papw9Q6yXroh9ZLN0oCDq9oDM091jafGmbxhhrEiv4j1rHlKWdV
+	 jIsnnK4nsqGU+QCVzO29q7SM/nBadIefwFV4kttc/MjTAvhd0ICyFd3jCJ+mmHRCzQjU4
+	 3hJWjm5nB13X7RgLGfjLxQygGrxafEvjqXKX54dRRE/7xKNNOny5E96bRYnheVE50kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593521;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WaBG0ue8o1VoOsPCbKizpZzh6UIPAZnsh+it1xIUo4U=;
-	b=dGvss44bAX+5Ms9z7FeIxPmJdSateMR2uXIkgGLWPjRoqPIjMnSWWm32SS+NdB1EMRIG
-	 HmLdVF3YrhrWkDI/oXrqqUhbY6u1PuCyHFlQY+xHHS9MXXckKcXqeOGhmfWS1sZlM6qxq
-	 jx8bDGYnWRXDml3hzRbiLesr+0YgWTsfD9j5usUZyR9e/EDBs9y9QMHU0RzVOsNsSf6eT
-	 KJ2A9kngp97Uqt+nzCUgGO/yH/atjk6znHd6X4tPMNfsxQu18wuN3F7nfeaEPscLkFF7c
-	 tgtxTrrU4xjSY1IQgetpBsSF76xBjvq5z8opI5btTWNrv7JMKvgVbryVo9qpdYh2ufQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593537;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=OPKQMJf0WUgXPtzex/yOl+K7gX1GyLlXfb3GqsEdPmY=;
+	b=hPrKOyWLCsDDlb1cL4n9mz9wBIEOjq4DhZ80MBJo7YF+b83Na7shEdJ9L09yrVOj3oAH
+	 Fzk6K2QKAwiXdhw3D7NGvKB7GrZ/QO90igQ8m6xg7mCqjcXYgfdyGttInuZVz50RLgIU6
+	 LAuug0xMDFQAOuybrvEf6kaYnvJOpQ80CvImuyeN2OJhRSOJXthN1aQZdjYEDKSCo9UxM
+	 ATL7wyeLFk2fFq4DlMEM4bauUTccK0lRvpHfWE0yj8BCIN73npIHOn0c9i8HtC3qqR9eM
+	 1uuxp/Io/x2jbqahNVy8+VU0CKEB2mAgZOju01zC8jKYvg4kWEyU9tpoHxzYbOcadXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xNmPDQst;
-	arc=none smtp.remote-ip=91.218.175.18
-Received: from mta0.migadu.com (out-18.mta0.migadu.com [91.218.175.18])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="jcqbxg+/";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3018606A682
-	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 11:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3018606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468B9606A32D
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 11:32:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468B9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xNmPDQst
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7iRZebmBOeON6pMq6Kmpnu6rIFfaA+opr18r4o0+TGQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797593518; v=1; x=1798198318;
- b=xNmPDQst2XO9JYKySiPKrKGfzaOMzHLzCEIsDrmFdJz75NcIG0M4vH9puDRf7P67Xk6gbYhw
- 4eS44Vd334UNdiOkY6RZQXwYS57HZ1WxYwTW/4NITPWd2PIPjXaPCTXlml2yIXNgvAHCsuiVgIH
- G/VgBg6Y13YusP9bqohQ7LLs=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c4567c1de11f956e;
-	Fri, 18 Dec 2026 11:31:58 +0000
-X-Mizu-Trace-ID: c4567c1de11f956e
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jcqbxg+/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B45FA4E41A20
+	for <linux-iio@vger.kernel.org>; Fri, 18 Dec 2026 11:32:14 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8980E6054E;
+	Fri, 18 Dec 2026 11:32:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 492CD103C11C9;
+	Fri, 18 Dec 2026 12:32:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797593533; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=OPKQMJf0WUgXPtzex/yOl+K7gX1GyLlXfb3GqsEdPmY=;
+	b=jcqbxg+/0XhZ/jjZFece4YhJNxh2E/k9bxaZZ4A3IZqqNz+qDyqk00CDXIVYqT/VSRwviL
+	PcMMWHQrAs+sNTd4phs032sjnwkusbbg9Nwr8A8JnJL1YvWavmba6IdLlDXsJjpjLDzYXZ
+	L9UDSKHj3emAUckkfB2pzs6AxEwrfFheelwiZWyfErbVUjFQImBE4n7klgmXTrVys6zlAg
+	Nno2Kmc9gJh2skvPo2QIj9LBUTdELOIIMAUF6gjv+lTwGH2ZCiQAlvOo94PpVTDJ9wi9W+
+	LuOPJnHJZfZgmxw24I72ptkMF7qlLzCT/VqaoXEUZ0qsTBg9B9lbQDTUxPekYA==
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,64 +58,41 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 0/2] iio: accel: Add Bosch BMA530 and BMA580 support
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Haipeng Lin <jimmie.lin@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
-References: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
-Date: Fri, 18 Dec 2026 17:31:48 +0600
-Message-Id: <179759350857.19068.15295058434488870589.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797593515; l=1355;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=7iRZebmBOeON6pMq6Kmpnu6rIFfaA+opr18r4o0+TGQ=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QMEEX+vbOGA/6GjwOFSSCpJMbGdQwPcOcMHBjybs7gFInc5mC4trFt29MFMuxL1NgXE/epJ4Us3
- qJ5v4BeVhqQg=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 12:32:07 +0100
+Message-Id: <DNNTQ23P1UYV.2JFRT8JHZP3VV@bootlin.com>
+Cc: "Jonathan Cameron" <jic23@kernel.org>, "David Lechner"
+ <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ "Andy Shevchenko" <andy@kernel.org>, <linux-iio@vger.kernel.org>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH] iio: adc: twl4030-madc: use devm_regulator_get_enable()
+From: "Paul Louvel" <paul.louvel@bootlin.com>
+To: "Siratul Islam" <siratul.islam@linux.dev>, "Paul Louvel"
+ <paul.louvel@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-iio-twl4030-madc-regulator-v1-1-22315247ece0@bootlin.com> <179759201082.18241.9148615723385668735.b4-review@b4>
+In-Reply-To: <179759201082.18241.9148615723385668735.b4-review@b4>
+X-Last-TLS-Session-Version: TLSv1.3
 
-> Add a devicetree binding and an I2C IIO driver for Bosch BMA530/BMA580
-> accelerometer. The driver currently supports acceleration, temperature,
-> a mount matrix, and selectable range and output data rate via direct
-> reads.
-> 
-> I considered implementing BMA5 in one of the other existing drivers but
-> none of them seemed a good fit. BMA400 samples are 12-bit and the data
-> and configuration registers differ (BMA5 samples are 16-bit).
-> BMA5 also suspends through a separate command register.
-> 
-> BMA088's accelerometer is closest but the data, configuration, and
-> power registers are also at different addresses (0x12, 0x40, 0x7c/0x7d).
-> 
-> Folding BMA5 into one of the existing drivers would need separate read,
-> configuration, and power paths, which wouldn't share much with the
-> existing code.
-> 
-> Feature tested on a Motorola Moto Pad 2026 (XT2575) with BMA530 via
-> iio-sensor-proxy and screen rotation.
-> 
-> LLM was used to draft the initial version of the driver which was later
-> cross-checked against datasheets, and for testing on-device.
-You sent v2 too fast. Generally for a big change, or a new driver like
-yours, you should wait about an week before sending a new version. That
-way more reviewers get the time to look at your code and (hopefully)
-provide reviews.
-> 
-...
+Hi,
 
--- 
-Best regards,
-Sirat
+On Fri Dec 18, 2026 at 12:06 PM CET, Siratul Islam wrote:
+>> The 3v1 bias regulator only needs to stay enabled for the device
+>> lifetime and its handle is not used after probe. Use
+>> devm_regulator_get_enable() instead of manually getting, enabling and
+>> disabling the supply in the probe and remove paths.
+>>=20
+>> Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
+> This could have been part of the series you sent converting those other
+> three drivers.
+
+Yes I know, my mistake.
+
+Thanks,
+--=20
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
