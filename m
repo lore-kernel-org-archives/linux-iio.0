@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604994;
-	b=TFCsz/DeprdkJwX82m/MIQwbLsg/8zg8/l+6j2wocMJ6RQok3jt3AlDlgqc/zUr7n9XJ
-	 L14Y0rRROC+SO08/UyrAWpbnw5kI6vvnduyvreOYZ9owzUCMxsZS2q1kLkeUbs5J3iECy
-	 Pb52DQw+CF6P2Wer9CO+ZmO53dytmWmrbKae4ooIWfA8sdUeJ4L7PFmGD1WOhOJl82jSN
-	 ocrE579yj72Yxn+4kOrHHRKpYAXBRVsq6qy8j/AzCpExB9uUZ8p05+/0vD7ZRUkK71+xl
-	 RYmHa1+fsGMyq/LdA9EJoq3gdAm2A1xmrix2IDSGsjgPTbeP4Z2lUyKKlnBuFoXnGJw==
+	t=1797605623;
+	b=c8ZmZ2srPhH5L1Di6TOVBycOI3QO6ySq/3RTNrnj6R3LISbr9aBALrVq0XJNjy3oQhgc
+	 xbPM0AtyEDugVFu2nFZG+TaeIURjqy55MZ2RoXewuzxZPpnmutmEkt5WHkB27OPN5+ILN
+	 Q7CdpFHMBzhQ8dL7GEM5XJml4Hksyi59y8C1mH90qALyAE/VXoL79TUeHs2EwFZC2DxO6
+	 pH/4fCsDkfvaguIWeUqgCVOsB0yYf9pljbqojtackwzBg466Gl8FFoN2lk41LAtEM/QxF
+	 88rGlZ7mEWkpMH7jJUh5BBXCT3kvJH0dXgFcrhZPYosCjP4e8cp7KzxYe0k7KEpczGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604994;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8k7n/ozshZb8ndqwW7+Yv4c9EbrOz/QHFS8m+idpxyg=;
-	b=sn5COaMv59vF9ew+3SSHduc07S+/0luu6b3vCE5xYMauwnIptCY3oQARn71dSkid/+l/
-	 nk9R+j6DmXiisuOPQOfjyUSjXljGGKFphFY4oVdTmoH9d+UriAeTIiR1IZ+jsOwv24rcC
-	 cyeYUUXytv1dc2NNIbHJbDuVDssPscJ9uPsjFkLl7PMe7ypeqHCSjxiXwHPG9yHu6ye+7
-	 1XNmvKZfCWimqOKc2vgq+AO1m3icwUTtnF48NmvU1nLs/MLLTF4VlTheV06SIJ41RJguD
-	 QN0OqSJWscVJ/k4zCJYtv4uevGAucZiA8VRqC1onVnq/iLVxxVI0B+m0Fa+hncTj+5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605623;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=twI/Ezwd+g0a2BrNxWCbNRSQA5I4jbh3UyzPl3dF+28=;
+	b=WpR0ecTujA8Sq2VHDWJYo919/ykC/sMZ8ZTtoOICuxhdIbi8DcI0x6uchSfkpwN5gh2q
+	 1tZG1IxzVUVz36kZEY1p22LHsc0zdsGFYVbAqVgzx0pkNDCIF7+sBhsCJA0D1m+ruEeoC
+	 rkfc7wKgS9FmO84e6wqR/JQMAPfaIfKb48x5uisu8a2G9nv6scFoIvuyjyC9w3Wf3WQtb
+	 arYV+tnvmCU3CLtIWUvtp4n55GSbeUyq4YtAlapRNXxnr9DEX3zbjBN7za3e5ihu8SENV
+	 IMorl0BTjiGUssJsr2iJnYKNT1YcMwB4FmHf7BKxQMiNjK1F7eyg4ZPSQRDBEHApmhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePzI0cy8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L8ci7BTR;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0540606A32D;
-	Fri, 18 Dec 2026 14:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE0B606A32E;
+	Fri, 18 Dec 2026 14:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE0B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePzI0cy8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F5F1F000DB;
-	Fri, 18 Dec 2026 14:43:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797604994;
-	bh=8k7n/ozshZb8ndqwW7+Yv4c9EbrOz/QHFS8m+idpxyg=;
-	h=From:Date:Subject:To:Cc;
-	b=ePzI0cy8dMDXqKrUhMcNKjjNTCni4O40sr9hvel/ybqG7hCUdQsqY94CYuourfG8E
-	 a/l6vRGOXM7iEanCNjx6dWFUsNKs4AlCun57aoskmpAhdtvpd3Z4ppnGcb9gNhgQ9W
-	 GshtwfsVnsxK4I57eFjMMWsgMTVKrw24kItbI7lBk2t4WoD+X1vGjdOr9J9Vk1r3uu
-	 pyrN5epE3G5tClBy6SzFqqRVAdiouE17c4i7C8kkGfIj6G2tEUVvWwQOs4jY66yz/M
-	 tK5PTmwChnI4npuBWMi4phdJKGrG4G7KntYue8JF3jx64nY2wfgnSpRZMaSFuR+aB8
-	 0RbJkW76Bxz9g==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Fri, 18 Dec 2026 15:43:09 +0100
-Subject: [PATCH] iio: proximity: aw96103: fix firmware memory leak on
- allocation failure
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L8ci7BTR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 8D1AFC072BC;
+	Fri, 18 Dec 2026 14:53:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7AAF96044E;
+	Fri, 18 Dec 2026 14:53:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D1401103C10E2;
+	Fri, 18 Dec 2026 15:53:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797605619; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=twI/Ezwd+g0a2BrNxWCbNRSQA5I4jbh3UyzPl3dF+28=;
+	b=L8ci7BTR1rJKcp9b2hGkUV8z03QdrAmaLpOf3xHuxKQK3ez81tz6GbHfFTtsqhGbO2fNPm
+	86DujfOiS2sJzz9JZDdFSmWSbM4Hm/jIiaorIXMaYKcoZ8LUETMoBQWQOmaEMSIwyQqs1j
+	3/hWA/DpOh/TYXi/zURNyMtH6wRVZbC0Io6B39N/ELyH8bZWLHjaAonpKzUSP3XA2Vi+hU
+	1cGEUQOWK2j4+3lu5iikrk4fRhXIxLQC2ABIJkQCeu3A0x7LNm+AAbEVdeVYIH22kylVvD
+	bSP/vy96K7ECz9qM6EvurqehZuOHK/RbNkI7BCO2b+w+bINSIfK9suJh15+xjw==
+From: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Subject: [PATCH v2 0/2] Add interrupt support on TMP117
+Date: Fri, 18 Dec 2026 15:53:31 +0100
+Message-Id: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -55,71 +65,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-aw96103-memleak-fix-v1-1-ace5188c4b0a@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAHxGJWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ML3cRySzNDA2Pd3NTcnNTEbN20zApds5S0xBRjY4Pk5BQTJaDOgqJ
- UoDDY1OhYCL+4NCkrNbkEZJRSbS0AZP2fE3cAAAA=
-X-Change-ID: 20261218-aw96103-memleak-fix-6dfad330ccd4
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQ6CMBAFf4X0bE1boQRP/IfhULZbWSMtaSvRE
+ P5dwKPHSebNW1jCSJjYtVhYxJkSBb+BOhUMBuPvyMluzJRQWjQXwY21PI+TlDX3IZPjyhoJjag
+ 1ViXbZlNER+8jeet+nF79AyHvnd0YKOUQP8fnLHfvyEshqv/8LLngoAGddsbqEto+hPwkf4Yws
+ m5d1y9MQ1QgxAAAAA==
+X-Change-ID: 20260930-add-tmp117-notif-2da1c9076e54
+To: Puranjay Mohan <puranjay@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, shuaijie wang <wangshuaijie@awinic.com>
-Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
- stable@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797604992; l=1656;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=sMOa7RnXqB1KYscb+dKgoVtT8Nmf0O4Hqf8koUHl6k8=;
- b=KsPmU8FT72LjsZJplWsclVIVMLFMwk5b/MIeyGWyP0lbGnygL9Q3PxFxkX5DAiysnRPV+2J3M
- nPvxaE6n32RBWp/bql3A7BYobqR7xrPgrKHCOu8sbgwFNWznUz/K2vj
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Miqu=C3=A8l_Raynal?= <miquel.raynal@bootlin.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Thomas Bonnefille <thomas.bonnefille@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1287;
+ i=thomas.bonnefille@bootlin.com; h=from:subject:message-id;
+ bh=s4BYgLt/XccnHbAtW4yHpXVEZoA3vtuHzWSnAQIiP54=;
+ b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWSrerzNbRc6vdGHVcvqwtdopu+/smbo/G/smzejZa9b0
+ w+Jrxm5HaUsDGJcDLJiiiwX/FNLBBafME5JD5sIM4eVCWQIAxenAExE/zXDH46NV2zVHAXa3oSI
+ zZUw28R7Ku3uIrPghj7vzJqNs6+m2zIydLd+yJ7o1vhTx2Xnv7ATe01ZuHV3rvCaLDPzo3FL/ar
+ 1jAA=
+X-Developer-Key: i=thomas.bonnefille@bootlin.com; a=openpgp;
+ fpr=D04F657410A3C83364675691DCB1F04923B3C43A
+X-Last-TLS-Session-Version: TLSv1.3
 
-If kzalloc() fails in aw96103_cfg_all_loaded(), the function returns
--ENOMEM before calling release_firmware(), leaking the firmware object.
+The TMP117 can, when its temperature gets outside of a window, trigger an
+alert on one of its pins.
+This series adds support for IIO events when the temperature is crossing
+the two limits.
 
-Move release_firmware() to aw96103_cfg_update() so the firmware is
-always released regardless of whether loading succeeds or fails.
-
-Fixes: 07b241262dca ("iio: proximity: aw96103: Add support for aw96103/aw96105 proximity sensor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 ---
- drivers/iio/proximity/aw96103.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iio/proximity/aw96103.c b/drivers/iio/proximity/aw96103.c
-index 2ab92fac9a0e..ca155a69cfe2 100644
---- a/drivers/iio/proximity/aw96103.c
-+++ b/drivers/iio/proximity/aw96103.c
-@@ -585,7 +585,6 @@ static int aw96103_cfg_all_loaded(const struct firmware *cont,
- 
- 	aw_bin->len = cont->size;
- 	memcpy(aw_bin->data, cont->data, cont->size);
--	release_firmware(cont);
- 	ret = aw96103_parsing_bin_file(aw_bin);
- 	if (ret)
- 		return ret;
-@@ -601,10 +600,12 @@ static void aw96103_cfg_update(const struct firmware *fw, void *data)
- 	if (fw && fw->data) {
- 		ret = aw96103_cfg_all_loaded(fw, aw96103);
- 	} else {
--		release_firmware(fw);
- 		dev_warn(aw96103->dev, "No firmware, using the default configuration\n");
- 		ret = -ENOENT;
- 	}
-+
-+	release_firmware(fw);
-+
- 	/*
- 	 * If loading the register configuration file fails,
- 	 * load the default register configuration in the driver to
+Changes in v2:
+- dt-bindings: use a single-line description for the interrupts
+  property.
+- Report and accept the event thresholds in raw device units, to be
+  consistent with the temperature channel. This also removes the
+  64-bit division that broke the build on 32-bit platforms.
+- Fix event threshold code style.
+- Return dev_err_probe() directly and drop the redundant braces.
+- Link to v1: https://patch.msgid.link/20261005-add-tmp117-notif-v1-0-c6cef6fad64c@bootlin.com
 
 ---
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261218-aw96103-memleak-fix-6dfad330ccd4
+Thomas Bonnefille (2):
+      dt-bindings: iio: ti,tmp117: describe interrupts for TMP117
+      iio: temperature: tmp117: add support for HIGH and LOW alerts
+
+ .../bindings/iio/temperature/ti,tmp117.yaml        |   8 ++
+ drivers/iio/temperature/tmp117.c                   | 119 +++++++++++++++++++++
+ 2 files changed, 127 insertions(+)
+---
+base-commit: 551c722f40809618230001baccf219193e22fc5a
+change-id: 20260930-add-tmp117-notif-2da1c9076e54
 
 Best regards,
 --  
-Joshua Crofts <crofts@kernel.org>
+Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 
