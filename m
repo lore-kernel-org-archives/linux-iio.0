@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797675235;
-	b=oVyIzrHy1DuS+K2tUUZmhElhj++De94bWnLnIqlA5JE60wqDhcor/5GaMaK9XfENYAdo
-	 nFucLY8P2C7JUX26/NVvdoshEfkxG2vXrGC2tVl+mMIWW3TTnqrMvE9eSFHn0NmaqQw3j
-	 /AGNvMCneuxyIkyyoVcAIrdBMwQjRL8EUpDeYefAiAIXOrAJzIkFRxA8cWnNXsTWW2xWy
-	 qA8f4JY5d7zQq7M1lOp2d1NoG4oQedi+0m/rW/uVeqEOapvysan1Z1hnKjsKXP5ahhKce
-	 5BKQWfv9FkviWhE86ta6MG1DsmP+YGGiSwW5uuEb7bVttlB9C9t2ZgkfQx6I+/SsH/Q==
+	t=1797684098;
+	b=ergojulZXa0ft1LivlkAlM7TJ02YCnzqBU+4BZ3x2SzkGkhybpHOTIRA8bwymPcXgzxH
+	 YiURe9UOX5nV3/Y3TDP8qA01YSiA8rbhyVtZmyaRBLWWbWES2I9P+8jnjOumVY/b+oibp
+	 K+vBGsxXZjZd+u/+PjYXCKy37riSsUKkbxGm/K8o3gLJh2lElsxf8ar6ZknHWkxBpCcm7
+	 7dk4LLsq/fZHgTFFYzpqqTwBNvlqi4Ton9T4vN1eUfJc4fZaZrKjksElgf09L3wwrOV2n
+	 /Ojzj6usKPjjL7db523+5+tKquCpFgXwwWr51X+CznF+baXNdehEvz9aZ71+Q9NA0rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xrU5BSo9XXeqJMvg8pkASM2XIDBnC25ltKs7+21ZGL4=;
-	b=qWO9OCMQ6SU7BIQgkY8177UDQkkn78/4xRBXfYkKjmXcJFpL1gZNubv1nRfl90xYRXmM
-	 xKzxf3s5DAbcIA0NsK1LoVpUbrSc30jagSQrG875qc92ztI8uOkD1K8cpw7IiJZd4qOTK
-	 CUGMnvVp9vR8N0RoBwRfM8HVJC/hpxNoYtlP83orBM1fJYSGFlXSDxqdYWuxS+FT1XYiW
-	 Oiu8tuBfGoYjbtE6Me8q4GvtFpiXyrItQmi3ZQuehcu/ASjhWP8lp5w8YDbOMIhwGZEF9
-	 M9i2th575CdZk+/MQdn255lpvzPFaCzjMWKWc5nhscuO12hz2VQm9jzviSn9SnnEg1w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=HmkJlYbBM5v5+oo6ADxo1vouBv8NVBmT4pvVrTIdxVM=;
+	b=FFhT4kuVCuvif4RYgMgc9/eYmgtOFi4l8aWSAHYBmyH5+W7LD/Mkxtyk5NqrhHwW7QUM
+	 62TzvA5wvnadmod5hIDpyzp8qaCjApwOcudYxNWi66XqdTZ0ibF9ub9XxVNcWegvkeRoj
+	 /V0LwfuDDYPbWzJSShF05HvQ5dLVBUrJvfp1j8T5CrGp8mzkYGLrdfqyhSsJ1pXR7MJQb
+	 CrYJwpHS+LFLQ+f5mrVYZnqgja0/Ebh2csU2yZ7waxjGcPlUiia5x0IXTWbBVFbg43o8g
+	 7sQ2K/Bq2JdQMrtPTtXJwndh7D4xcsZJqaoWwIcjmI2mALH4Aop/mZTqM88L0LgUNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6rElCve;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBsFm9Zc;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7C8606A32F
-	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 10:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7C8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B22606A32F
+	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 12:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B22606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6rElCve
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-56030093250so40835981cf.2
-        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 02:13:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBsFm9Zc
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd84544573so21270325e9.0
+        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 04:41:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797675234; x=1798280034; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xrU5BSo9XXeqJMvg8pkASM2XIDBnC25ltKs7+21ZGL4=;
-        b=q6rElCve8zajUiC0AclL65Tf+GWKAgJs0ZNT2rdZVQni5NZwmiCAiaefZQWKL5FtW/
-         3Lpygro1aBOtx3jwfeilBIKAZgEBk8iKK3vT5yn8JCw52o0pVRVkitUefUGpTNEWoZS/
-         /rWltgGg61BiL1HZVSdCjcKx5Uoal6mGD3crjMekgu4q755nHEh9PDLtA3RXimo0Tk5s
-         pKWISuvOtTIYfr+PlwZi5fFiff1CVgV4AHKsFDO3d5o5YH+t+vhw99UdYXtq3k4NXaLM
-         kbVtY2xJa9zpNzZ3Ji/Xbf+UgUUYxywsJSb6+S6r9fm0TC049qoTuefIO+jp4wE2WeIW
-         bFOw==
+        d=gmail.com; s=20260707; t=1797684096; x=1798288896; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HmkJlYbBM5v5+oo6ADxo1vouBv8NVBmT4pvVrTIdxVM=;
+        b=BBsFm9ZcWg/0q1oGx25pT9Ynfld2Brq8gra84Kvgv0iSzAedGuMEm9e19u++3hScb1
+         bFzi04TI5JSdjiAH0s+4ArlqDhpv2jpfEfH01vUTyyygkghQ7VYZ06ShmsUHN1Ci6Q9Z
+         G3NZvUo/ZDq5qlRW3kjOEZk2iDZrF8r8GFxlckVssJZy96ms7M8PO1PSxkBTMVK5zkMa
+         jLJ+fGt1YIc5hZZ4Dut/gJNHfDWphnZpz1QTsh9yqjrUX2+isBCgo5BGhOOzGQwbzmsC
+         dbiWM+iwM2i/OxYf41czgdg8XOzS4Jz5HcV5xEWIhEvG/06AhzB0KI2tZIBYoIyzrChO
+         Tbjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797675234; x=1798280034;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xrU5BSo9XXeqJMvg8pkASM2XIDBnC25ltKs7+21ZGL4=;
-        b=yJwyMHep3bLwY/ZqafO9qcuzXAQgmkjD2eiSShxeOt/hY9SUrKVgbnDtYB9zKRrhXb
-         OKbkdb+fl3aoXwaYc5hxo/hyF8gob0epHi7FU63NdG8KpY2sa/DlcLOeEHo7HjVLCzaw
-         l3/Tx1UJ7B3AucrmG7g2eXLbE0RJ/xpCOwgqMTsjhIzmjSl5DvfbvnuEgbBRpzg3aQuP
-         45Z84NOKpZjCuvLm9BOgnwTkyYUta65T4nz8NYypuBI+VIkLSzQkHiW82udNNWfDsAbe
-         v4ixu8bH28rJyaM7jOoOwmN1Rdvgnk64tTMAf9+eY90dcS7Z0rC4H/PdbYFYLQxBy+vj
-         JYHw==
-X-Forwarded-Encrypted: i=1; AL+hErFx6ouNSGIWGr6zlGnI8+f5fZxPnMShE6gFAP9nBJ/TSdj2wf9NbD+qaCss23JcVXraUQKFrEv5P/k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/YnQ1rGhcOlSZ58/yUzjxDXK9FczMZyBgrk/gRyIJTKG94MvR
-	pouDsurc0PmRmzpwyQgL2mOIZ/yyEKv4qzs/FZPm1nWRbKiVArowzIAs
-X-Gm-Gg: AZFdTZftUTL+iTqrjFZpHcpvYveQ66oWZKztHGT7lk3gGZlP+IUxoQU3fm7NiCcVFKm
-	dQmkIhRj1ZLECgKBHmtQ9cs+F1IOabuDqSi06zQXAxpaNawpJ/bQzkipnmQdXWvwj9ZObjWn9mB
-	DD/ddg/Pv/TPpuN4yhTWkCnn74cKnwPs0L7dOkST2GIKEHza14Lutj9iL8KRrccxcj8ylbgZqPb
-	+5U/n7uJF4Hq4U3IKxwLEniPE/Tfv7Ao8wi8HO3eupNxo5m9OVSCVqy73VkJTxrhAPHZJwwYC79
-	HScYNxocbm0QfPfK7CK8/QyupHDtWvl/mRFkCSmA81frJsRznkS52fdLj9CXbigHG6ydO88e9FC
-	F2GT/zdr46HjhWL7DvRzDIrDRSxiBk3jf7ufCkT4NhvhWHCrBH+aYnVv/F6UczhZ5J7Fp6vQpvY
-	e7Y9YU6R+eyNl+Njzad98ywRm3udGYFUilxD+lVQlKObCtSuKYvaOEwLFz089NTUfTxdehpAhSq
-	6d5r8MiezxdYMOOm9Fg9Xbt6C/nhzjgl6Ry6JB7tWY/7g6guOYSL/VfyIpQZRPFjJ0/7ENvNk28
-	ZdaAKo9PjfPy6kpuob9oJET4oY99/Q8bY4fWStXT0hf2vv9qkR38nE1fgZLEsJ5cUCk0NypAFAQ
-	Qs5yEM7STf5pRQeBjKCKa7Q==
-X-Received: by 2002:a05:622a:30b:b0:55c:bc0:63cc with SMTP id d75a77b69052e-5606c38e558mr15542521cf.6.1797675234125;
-        Sat, 19 Dec 2026 02:13:54 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c091:400::4:7657])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a68591fsm12152961cf.27.2026.12.19.02.13.51
+        d=1e100.net; s=20260707; t=1797684096; x=1798288896;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HmkJlYbBM5v5+oo6ADxo1vouBv8NVBmT4pvVrTIdxVM=;
+        b=bvSV+8Xm9QjCGU6iWdZSkjukvEtNg4Z5yHqXRJH2osQ0WfkFvNvO7n1XvQxsgHPaWG
+         0Swz1/qsAFsKo3qKAdS/JLBH85FSN111swDJuYEYoCCUYlWzXQEIOxZHTf2FahkTqPsv
+         gaGO7m8uBM7wYqHl2VQuyroB7qw9sJPE/PSHyZjD01nVWrZR2tltZjXdVlDvC7YtqUjn
+         SQq1nx+Dmg2rb5kuQ9H5cRC1iBQcUiWRYqiM3Z2VSe+pG411oOkKFICDcWUnVyxYrhF7
+         VDJOtWXK7YmilvtCpqrWjfbv+gnlSvR8gKlcz4OQQa2/Vs+sUN99F6vYBfGZVHLcfGn4
+         sd6w==
+X-Gm-Message-State: AB4q+uGnx0hOL7dlPvYDHjEDl9VDTyYm06VSnIAqR0ZANi/5UXlNTGPs
+	lzYr704pMlqviQztCkm2riNDILULrYXDdB4pNIfNJ9Hz1L47SFtSy+/S
+X-Gm-Gg: AZFdTZf9GUNvmfmyg0MqMWVqE7mmMv7emRv9rQ3yZESq58XrjJBAdreENmKQGtaaWCg
+	awLF2EHdZMkDZXNNUmBez8ZKEClcB6sC45Vv6mYxUB9oad/QfIBJLqSaj28uIPZrF3Af2zOq77R
+	aUg3SZ/db3oq5/jxm/p4xVPZ1Afk5iFcoZibfax2pocdEfttgrElzacrVP7E0r+CiH7wwXqKfZ6
+	XAvAhnwaKFoeQJlnX9ACdvW6xBz2z+WkAGysK3quEtjxbw4TCmygOP7UaAai1CJ+iAQrDXslK1J
+	ioGp+jPlbkT6Sma9h17REX9Ad20VLn+bnCHzDlsBixaJNYAqpVJ7ZUj+Vx7vI1WaV+qQGr6U0c8
+	TbXy7PGwASlp+xw93O+/QCXdD4znpBKW4uvDnm69iJQOgw17CxnSx2sn6yvYi5wOnQibuzsFc3s
+	8rbI9XDQRgVdAnHktAo41wzRMvb9PhN8ihBD0d7EAGXsKug+1CRkCG24T54QeRLZ3nneXK3Dkbr
+	jkfit2FyHa910NqabJR1lPpJrcOUSxPWza9vY9TQ9bQsmmpWYi/XmcTRUqHoBNLiq/inMyzENoD
+	tQVSQKlGyCOUECv+hbyal9UVk6U45gUKV2aVamrpFisfA4uz2tMzmSUp73RWlVY5fIdKMYfjTS0
+	2dvFGoyTQuInntlX5OL8mfyY5Mkd9ukT5qJnnv6HAJP5AjI/ZIgXshdajeAKo22yoG4piUAhk+v
+	GeTLs7LJ/oa/NLaZuESVVNoJ5u3iP8HDmy0bGsU4Zb1CzCP8ZXFDlFo9iYvvN1Uw==
+X-Received: by 2002:a05:600c:474c:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdb2555f4cmr26147915e9.19.1797684096275;
+        Sat, 19 Dec 2026 04:41:36 -0800 (PST)
+Received: from istiaq-Laptop-13-AMD-Ryzen-7040Series.. (p200300f0172027007d1ed6704f757003.dip0.t-ipconnect.de. [2003:f0:1720:2700:7d1e:d670:4f75:7003])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm3573622f8f.50.2026.12.19.04.41.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 02:13:53 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org,
-	Jonathan Cameron <jic23@kernel.org>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC/RFT PATCH 0/3] hwmon: (core) Add IIO subsystem registration support (HWMON_C_REGISTER_IIO)
-Date: Sat, 19 Dec 2026 10:11:14 +0000
-Message-ID: <20261219101114.407717-1-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218184630.3957362-1-linux@roeck-us.net>
-References: <20261218184630.3957362-1-linux@roeck-us.net>
+        Sat, 19 Dec 2026 04:41:35 -0800 (PST)
+From: "Md. Istiaq" <istiaqmahbub84@gmail.com>
+To: Javier Carrasco <javier.carrasco.cruz@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rishi Gupta <gupt21@gmail.com>
+Subject: [PATCH] iio: light: veml6030: Mark interrupt status register volatile
+Date: Sat, 19 Dec 2026 13:40:50 +0100
+Message-ID: <20261219124125.40401-1-istiaqmahbub84@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -103,27 +100,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Guenter,
+The driver reads VEML6030_REG_ALS_INT during initialization. Because
+the volatile range ends at VEML6030_REG_WH_DATA, regmap caches the
+first successful status read. The interrupt handler then sees stale
+flags. If the cached value is zero, it returns IRQ_NONE even when a
+threshold is crossed. If a flag was set, it keeps reporting the same
+event on subsequent interrupts.
 
-On Fri, Dec 18, 2026 at 10:46:27AM -0800, Guenter Roeck wrote:
-> The hardware monitoring core supports HWMON_C_REGISTER_TZ to allow drivers
-> using the with-info API to automatically register temperature sensors with
-> the thermal subsystem. This series adds the analogous HWMON_C_REGISTER_IIO
-> flag so hardware monitoring drivers can automatically register supported
-> sensors with the Industrial I/O (IIO) subsystem.
+Extend the volatile range through VEML6030_REG_ALS_INT so the handler
+reads the current threshold flags from the device.
 
-Sorry, I am late to the party. I have a draft of HWMON_C_REGISTER_IIO
-and was waiting for the SY7636A series to land before sending it.
+Fixes: 46e288675404 ("iio: light: veml6030: extend regmap to support caching")
+Cc: stable@vger.kernel.org
+Signed-off-by: Md. Istiaq <istiaqmahbub84@gmail.com>
+---
+Built for arm64 with W=1 and loaded the full driver in QEMU using
+a mock I2C adapter and software-generated interrupts. With an initial
+status of zero, the original driver delivered no events. With the high
+flag initially set, every interrupt produced a rising event. With the
+fix, userspace received rising and falling events for high and low
+flags respectively on both emulated VEML6030 and VEML6035 devices.
+The emulated VEML7700 also probed without an event interface.
 
-It is much smaller (about 100 lines): it only registers the polled
-inputs (temperature, voltage, current, humidity) as processed IIO
-channels. I tested it on a PocketBook (Allwinner B288), where the e-ink
-display driver reads the SY7636A panel temperature through
-io-channels = <&pmic> before each update. That is all my use case
-needs.
+No physical hardware was tested. Each IRQ was injected separately.
+The test does not establish whether reading ALS_INT clears flags on
+silicon or whether an asserted interrupt line retriggers the handler.
 
-I am happy to post it if it is useful, or to test your next version on
-the same hardware.
+A regmap debugfs register dump now reads ALS_INT from the bus. Can
+anyone with hardware confirm whether this consumes a pending event
+and whether ALS_INT should also be marked precious?
 
-Thanks,
-Pablo
+ drivers/iio/light/veml6030.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/iio/light/veml6030.c b/drivers/iio/light/veml6030.c
+index ec9c127e7..e508b6a00 100644
+--- a/drivers/iio/light/veml6030.c
++++ b/drivers/iio/light/veml6030.c
+@@ -370,7 +370,7 @@ static const struct regmap_access_table veml6030_writable_table = {
+ };
+ 
+ static const struct regmap_range veml6030_volatile_ranges[] = {
+-	regmap_reg_range(VEML6030_REG_ALS_DATA, VEML6030_REG_WH_DATA),
++	regmap_reg_range(VEML6030_REG_ALS_DATA, VEML6030_REG_ALS_INT),
+ };
+ 
+ static const struct regmap_access_table veml6030_volatile_table = {
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
