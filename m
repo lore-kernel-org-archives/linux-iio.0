@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698493;
-	b=m7yPMdPYWVI/XDUzv+O/YzJR7bDYX8BvVeqIuDRokZdwgGPh2I5MwLIzvbgIvuKE6ftt
-	 eNjGo6GgVRI5p2W6rvXTMgwJLjyZ8zA8XiO+TsDnm9sIX7MqkGWXxF5ITHMB68v5Jlo1W
-	 b3Px9gLVdVpjAslMrG70VJyWSYuDtELcUu7JN78NRBGwWSdGTnJafGgpBX6RPAv1LqJba
-	 vtmH/ksa5ss5JRF/47tekyVie5SyWxLDtdSsD5mh1eSffvdAtbPF9/cub0fnoHdstKIJg
-	 YwaO/JLf1LGJlFlZZIkDNCAVQZTta89IWAIFR+Fgyii/E6V0yWTi+R5/aTJVnnrD9QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698493;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uOIOcYqVRHgijnHojgH+cGfHz/m4c+uTign4tITv0Bo=;
-	b=Up9lRoz4TeUngQVtkhUwEtDMf5XAsCBMJlkXgGEdFxQDmG7jvyYZG9KnAFFagb5pOhFB
-	 u89AsYxJNAqrCTYdKF9CUDhnTAQfuG0wE+JBscaCbXi+blLC/do8CGC7dgFQtNt1nUDsD
-	 1hLyNqUxQnuPuLtUDRMgo3lwTl0oILhOf1P4l3K9+6yxUmXAk3WW5gAgH57PORpXVJoh/
-	 ArIeI7hnxXELU0qAhG87dLhDSW/I2JIKWttu1k90b0ZMLTE0XKE1mZey33gXrKM/7Q1ev
-	 EOlM+ocEl1/hm38I1bAS6ifjdhCNdiNjtXrAs47YIn0KtUXWcYbf0KJZToZiXxhIHmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0krmHfyi;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797700875;
+	b=NVwI2tjeWJ81BdZeWFByIukMmxvb1Oepjxpijd8YC/b32REO9VrdDI/Ij4LZFMUbHroX
+	 G67d2TVUf2rjUM6HQTRsae7aiF27h9sh3iXyM1dl0rC13xI4bxs8y+q2ErjmhfXdJtB4D
+	 BLPevesI4nLfKPep/vC+MuZe0apkc8VkV7CU466MdUUyAhXmUy1BHCZwQTkgJLjoN8vaA
+	 uWX7Ha6auRI920GuH6UzrODlMi303iWpUUzy/ZWlDH8DK/0qZeg1X3d+QmLGuAcNEqGXk
+	 Z//4O9uoivT9mYS+JTyQcMGzObD7lPahKAqUIH6UCsvKa1ZI8UOcDjBREMYmSNFKqmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700875;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=clCWSnWwhS2PngLQlA46wC96M8stFijjUwRx7nII2Ug=;
+	b=V5lHF7OqOcMWAlGAhJnviyR+CZS3ubqroNMuhRNtz6U7SMrveRW0PJ182LcKc/2jhv+Z
+	 3bMru+mCWBuv2CLo+D/9WFkDiSzv15MJXbxhxWQnj95R2tnbxhVJvy90fdCjhq2WmAsD2
+	 3OTyRAfQVqh+fpfjmOa4gY6T5EjROO6y1HteUA2vv/N4C+6C0AtZmoSvZJbkku/Hxb9Qd
+	 oq6rQzykz2EhuzwHeEP5G4yGBycMp5vw5+mB/mwK+t4DdI2p3RLi916CDwPJ8aN1UuxVA
+	 3CxzSQFUBgkg7ICsISRqgG2fMIiMvdTtQeX1PSAYg0ZqdHz7axqeMlpeteNhrEGhCWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojqlu6NG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F8D606A32F;
+	Sat, 19 Dec 2026 17:21:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojqlu6NG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797700874;
+	b=aWIYvGRknKUwwPKs5ANMbwu4Ex+oevdec5roSlEp0o3S3z0q+V4dbF4L7nLHhBbYZqLV
+	 t0svdVRL0dw/XdaGixQXbI+5rrd1QrdbCXXa3kFezsUDV8pIics9kEM1LV+Wbi38WF9sR
+	 pu7xSXqP4jsut8eVMa5rRnYnwmmtzh0awt9wMZaHoMs0ciekb0V/SQJ6VY2TPdtsOfURg
+	 ag7ZO71UtRbD3yk8VI8tDQd5KFipCNPa0i/PdrgZTZjKzfw47usbWun2/fjwTmWsiXcgo
+	 E7wPEjXMFWVFbN6NEexzAcX7Xg5smdW+/RghCkckgVwwLnsTCQsXxfZM/kcV3eQa6Yg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797700874;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=clCWSnWwhS2PngLQlA46wC96M8stFijjUwRx7nII2Ug=;
+	b=u6Ufn8LWXxDSkIMsRUSivdeUmd1pDdGI2Cxah5Omy+GunDu5hNekHl2Ol8rlR7rl8lhP
+	 +QbVwTTuiqRuDkyDz/C90UUhYiyTrom+4GXyp9QXtef3HVWglsnLW1KOW4Oh2UIzKMoo1
+	 w0cLUw/SG6wZfgP4tuWicD/pSVgt4+xjXF5UzsZRrL4CUWnWE8fHhc84KT8DFKn/EfkpJ
+	 XGyf96ZpfE/nJRWMD58t2gssiAkzfuIdhVnAbqEy5hwO9pBFmB6+mfWgbT1Eff+u3P7Qw
+	 i6IBAoATGuyVGKrUS1AN6Op6t42DzNMutiHp8/97whXNQovaF78bpxBs873r6R1dLUg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95EBA606A32F
-	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 16:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95EBA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0krmHfyi
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so4523766c88.0
-        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 08:41:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698492; x=1798303292; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uOIOcYqVRHgijnHojgH+cGfHz/m4c+uTign4tITv0Bo=;
-        b=0krmHfyirUZjeXGT9BDv/cinyXtAl45XKhcPOBRVXGObTPOExqjY2gsqq7+FkcyBxF
-         JQcIoZ7JVS3L6yUlYC6zaysDkj4xcQKG12IkHdMawlUbUIax4sY/ebepZGEqXNJ4g2lY
-         mmQ/9bDIZqgHmXfDEc/bEVuyUaC/Oq63jVSQMdKhLbjClvtr1CQHxPX/15X362lKvZCJ
-         wfst6092nJ1WXYI68lTHlZ2OgluqG6C2UztMjplVmrsCs9hbEKp+o0EdUDfUcnqAihlr
-         OSPTgUHPaSmUDzorGJe/ItDq2z7p0lzim8dzTt2XimoIb6GPIX+x+ZcI0ESN9iKSJrrX
-         qK8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698492; x=1798303292;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uOIOcYqVRHgijnHojgH+cGfHz/m4c+uTign4tITv0Bo=;
-        b=RP2Z1UeAfY0cIfSug12AiME17OX/krDtAKF01wOZvwTGdYzpAC3Ky4UAvxdCfyHdJL
-         2llBC7N2TOArq+2LsJKD1GBEQXlw4UM+TEtg7meUEwkxwsgMsGNIQCrt41Jwj+aYneOY
-         MY6TsGH/zSZu/yq9Vm4yVIjdfEmpTtSWj9mLzXNmfNN9gwd5NLadncA3fh1rILgcpFGn
-         sJQAKF8eKuG0UxvRaPR4F7ZvThSbv3FV2sBwpUZpwv2/J/WZxFKzr2cxIyikZJWnkeBT
-         6NTNVgp6KySnuK7uS30D85FSDV9P3NUTuoggE42/+i62ugcUIZ25+ARTSSmTW4y/xdOp
-         jadw==
-X-Forwarded-Encrypted: i=1; AL+hErE62UrOX2m5oDjbqGo12oQBcRgSY/Nq4QKus3YNURT1amYImksWCFBYrQFMX1BuLfOoj723dNc8OOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETcRmegD+Mxy5AZvUm/KuKfmJgBRiuY39nSwNOqVFG5zHCL/EW
-	JKvV5alFfsnNX9AePHC4reblVeAvkpzryImHNKwHUIsFD6r/VloUU1A2
-X-Gm-Gg: AZFdTZc8A79LHOU3q79eYwkEIXYWDRaPpvIJMHwtO9yPsV0zASjgUdh7KTClxAgEleE
-	IWIh7UFgcYqMBMbuJllj/Er+oVJzG266PIv7jpnrU2vuV43z3wPw33zDStiyN1BhLOlJbDQB0Pf
-	TZh3OSm6/OPN2apzu++1o6yw0p2782RKVQRtj3R+ZSBfCnKGOaRDXzwJVRPf4O3WTxsou8puzwV
-	X7gjAZ8Wf4SYEw5+Ea60ru8fUlQB2xwDJ66QELYQvxbg/fHHF7Aog2KShLRftoTBNTVZZwyq6OU
-	OsDL3dpNQ8h5IOKv1h57lfSgrQ022XtQSbLD1LF7EEAGoZgOxLx6iU4fi54gw5fwTQl09SkDhTy
-	d/UmxuR/6Ipdl7m38Oe6Pn2HkOz5k5P6ES1Xk50gVwnQOnFSTzJhlSkPehQ2mKnmu05oejhfbla
-	rG/0e7CzxPRi3NVispzYLp6mvWyVMBigVrkPGUxe4DpA4UrsXiCOyLgjiUsUcgDTMYdI1luW6Yc
-	6Kynhcd33MQRg8EDnhNv+QrP9q8Fieh7s3KEQPEb5UqzNmDtLYID1H7+0kUVmow/1u22fuLZcuD
-	K2rplu/XYsBOc3OVYHANSP5n1O/wO4pUDNuq1O01ll0Vbgx+EJLqakhwkX4J5A==
-X-Received: by 2002:a05:693c:2d89:b0:36c:a154:db1d with SMTP id 5a478bee46e88-38a99ff0246mr3002840eec.4.1797698491645;
-        Sat, 19 Dec 2026 08:41:31 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm7425015eec.20.2026.12.19.08.41.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:41:31 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] iio: adc: ad7124: do not divide by a zero or wrapped sampling frequency divisor
-Date: Sat, 19 Dec 2026 16:40:54 +0000
-Message-ID: <20261219164054.155340-3-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219164054.155340-1-vineet789thakran@gmail.com>
-References: <20261219164054.155340-1-vineet789thakran@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 309471F000DA;
+	Sat, 19 Dec 2026 17:21:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797700874;
+	bh=clCWSnWwhS2PngLQlA46wC96M8stFijjUwRx7nII2Ug=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ojqlu6NGusxudJ68p0MeoWi3cERTOiwLuATaxTADdrDaTJC0GKBtxW7bm84jEN4sb
+	 KYQmH/+LhE80hwh8s585fZYB0Rh33Ybc6QBSUv0Hx3ieJEEWmGS00WWh634WtR7DKr
+	 T+h3dBkDdAPu/Bbd1+ZbAK6/JqVMWLxMtKay9P9w6iewM/Wzdw6I38TckIJRJtYqZ1
+	 8+QLSzRNJUgRRZhrHu9s+agOUY58u19BKFsXPbjbr0BBreXWA/DyrklPtbahOPjhNI
+	 8djteNx77pjdeJnAAAjXeANhiLVuyacqSHSvk+Ke9ll/cwqu7nZvqmXz1kg/+T11yY
+	 vjBkPNXwN8K7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B3C2655969;
+	Sat, 19 Dec 2026 17:21:13 +0000 (UTC)
+From: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Date: Sun, 20 Dec 2026 01:20:05 +0800
+Subject: [PATCH v2 1/4] dt-bindings: iio: dac: adi,ad5758: add AD5413
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -103,87 +82,215 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+In-Reply-To: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux@analog.com, 
+ Bruce Tsao <bruce.tsao@analog.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797700872; l=5696;
+ i=bruce.tsao@analog.com; s=20261017; h=from:subject:message-id;
+ bh=rsv+3C0qjLydfufkMtLodWuluM060Ppf6Owe55XAhKw=;
+ b=Zw6vaBzF4h8vYhpEMoeMmlY4Ow/rho5kNUlxQfUY6KY3t5/QclzF6bEvX4FXfFKvWQ+0oGwiy
+ ClWwXvaxVw+Ap6/Iu/o4rSc8jNqIlRziT+fzs3b5wS5ok7LtbdTTscW
+X-Developer-Key: i=bruce.tsao@analog.com; a=ed25519;
+ pk=dT7qI1i91oYvnYmY2ljmdZ0ZQoCZIzrQ8hnsyjuBedg=
+X-Endpoint-Received: by B4 Relay for bruce.tsao@analog.com/20261017 with
+ auth_id=1215
+X-Original-From: Bruce Tsao <bruce.tsao@analog.com>
+Reply-To: bruce.tsao@analog.com
+Content-Transfer-Encoding: 7bit
 
-ad7124_set_channel_odr() turns the requested rate into
-requested_odr * factor + requested_odr_micro * factor / MICRO and divides
-the clock rate by that. write_raw() only rejects the exact 0 / 0 case,
-which leaves two ways to make the divisor 0:
+From: Bruce Tsao <bruce.tsao@analog.com>
 
- - a rate below 1 Hz that is not 0, for example 0.000001. With the
-   default sinc4 filter the factor is 128, so the micro term is
-   128 / 1000000 = 0 and the whole divisor is 0.
- - a large rate. The product is computed in unsigned int, so
-   33554432 * 128 wraps to exactly 0. Other large values wrap to a small
-   divisor and select a bogus rate instead of the fastest one.
+The AD5413 is a single-channel, 14-bit current and voltage output DAC.
+It shares the register map and the SPI protocol of the AD5758, but has
+no dc-to-dc converter, offers a single range per output function
+(+/-10.5 V or 0 mA to 24 mA) and has the SPI CRC enabled after reset.
+Document it in the AD5758 binding instead of in a binding of its own.
 
-Both end in DIV_ROUND_CLOSEST(fclk, 0), a division by zero that a write
-to sysfs can trigger. Architectures that trap on an integer division by
-zero, x86 for one, oops there.
+As adi,dc-dc-mode and the range properties do not apply to the AD5413,
+its output function is selected with adi,ch-func. The property is used
+at the top level, as adi,ad74115 does for its single channel, with the
+CH_FUNC_VOLTAGE_OUTPUT and CH_FUNC_CURRENT_OUTPUT values that
+adi,ad5710r and adi,max22007 use per channel. This follows the
+discussion of v1 [1]; comments from the devicetree maintainers on this
+choice are welcome.
 
-Do the arithmetic in 64 bits so that it cannot wrap, and treat a divisor
-of 0 as 1. That selects the slowest setting for a too-low rate and the
-fastest one for a too-high rate, which is what the clamp to 1..2047
-already does for every other out of range rate.
+Also describe the pins the binding did not cover so far and that both
+devices have: the FAULT output as an interrupt, the LDAC input as a
+GPIO and an external reference on REFIN as a supply. The supplies are
+named after the AVDD1, AVDD2, AVSS and VLOGIC pins; they are required
+for the AD5413 and optional for the AD5758.
 
-Fixes: b2dbba2b9388 ("iio: adc: ad7124: support fractional sampling_frequency")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop [1]
+Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
 ---
+ .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 104 ++++++++++++++++++++-
+ 1 file changed, 100 insertions(+), 4 deletions(-)
 
-Notes:
-    Testing: same setup as patch 1/2 (real driver, fake SPI chip, QEMU arm64,
-    KASAN + UBSAN_DIV_ZERO), writing in_voltage0-voltage1_sampling_frequency:
-    
-      write         before                                after
-      0.000001      UBSAN: division by zero, ad7124.c:367  accepted, reads back
-                    reads back 4800 Hz (fastest)           2.34 Hz (slowest)
-      33554432      UBSAN: division by zero, ad7124.c:367  accepted, 4800 Hz
-      4194304       accepted, 4800 Hz                      same
-      2147483647    UBSAN: division by zero, ad7124.c:367  accepted, 4800 Hz
-      1, 10, 100, 0.5, 2400, 100000, 0.1: read-back identical before and after.
-    
-    arm64 does not trap on an integer division by zero, so UBSAN is the evidence
-    here, not a crash. Not tested on real hardware.
-
- drivers/iio/adc/ad7124.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iio/adc/ad7124.c b/drivers/iio/adc/ad7124.c
-index f4c2119a5f6cb..420455766edb9 100644
---- a/drivers/iio/adc/ad7124.c
-+++ b/drivers/iio/adc/ad7124.c
-@@ -17,6 +17,7 @@
- #include <linux/interrupt.h>
- #include <linux/kernel.h>
- #include <linux/kfifo.h>
-+#include <linux/math64.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/property.h>
-@@ -349,7 +350,8 @@ static u32 ad7124_get_fadc_divisor(struct ad7124_state *st, unsigned int channel
- static void ad7124_set_channel_odr(struct ad7124_state *st, unsigned int channel)
- {
- 	struct ad7124_channel_config *cfg = &st->channels[channel].cfg;
--	unsigned int fclk, factor, divisor, odr_sel_bits;
-+	unsigned int fclk, factor, odr_sel_bits;
-+	u64 divisor;
+diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+index a0f2649129e0..c4c7e5da4f97 100644
+--- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
++++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+@@ -4,20 +4,61 @@
+ $id: http://devicetree.org/schemas/iio/dac/adi,ad5758.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
- 	fclk = ad7124_get_fclk_hz(st);
- 	factor = ad7124_get_fs_factor(st, channel);
-@@ -362,9 +364,10 @@ static void ad7124_set_channel_odr(struct ad7124_state *st, unsigned int channel
- 	 * FS[10:0] are the bits in the filter register
- 	 * FS[10:0] can have a value from 1 to 2047
- 	 */
--	divisor = cfg->requested_odr * factor +
-+	divisor = (u64)cfg->requested_odr * factor +
- 		  cfg->requested_odr_micro * factor / MICRO;
--	odr_sel_bits = clamp(DIV_ROUND_CLOSEST(fclk, divisor), 1, 2047);
-+	divisor = max(divisor, 1);
-+	odr_sel_bits = clamp(DIV64_U64_ROUND_CLOSEST(fclk, divisor), 1, 2047);
+-title: Analog Devices AD5758 DAC
++title: Analog Devices AD5758 and AD5413 DACs
  
- 	st->channels[channel].cfg.odr_sel_bits = odr_sel_bits;
- }
+ maintainers:
+   - Michael Hennerich <Michael.Hennerich@analog.com>
+ 
++description:
++  Single-channel current and voltage output DACs with an SPI interface. The
++  AD5758 is a 16-bit device with an integrated dc-to-dc converter. The AD5413
++  is a 14-bit device without the dc-to-dc converter; its output function is
++  selected with adi,ch-func.
++
+ properties:
+   compatible:
+-    const: adi,ad5758
++    enum:
++      - adi,ad5413
++      - adi,ad5758
+ 
+   reg:
+     maxItems: 1
+ 
+   spi-cpha: true
+ 
++  interrupts:
++    description: FAULT pin, active low.
++    maxItems: 1
++
++  ldac-gpios:
++    description: GPIO connected to the LDAC pin, active low.
++    maxItems: 1
++
++  avdd1-supply:
++    description: Positive analog supply on the AVDD1 pin.
++
++  avdd2-supply:
++    description: Positive low voltage analog supply on the AVDD2 pin.
++
++  avss-supply:
++    description: Negative analog supply on the AVSS pin.
++
++  vlogic-supply:
++    description: Digital supply on the VLOGIC pin.
++
++  refin-supply:
++    description:
++      External 2.5 V reference connected to the REFIN pin. If not present, the
++      internal reference is used, with REFOUT connected to REFIN.
++
++  adi,ch-func:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    enum: [1, 2]
++    description:
++      Channel output function. The values are defined in
++      <dt-bindings/iio/addac/adi,ad74413r.h>. Use CH_FUNC_VOLTAGE_OUTPUT (1)
++      for voltage output or CH_FUNC_CURRENT_OUTPUT (2) for current output.
++
+   adi,dc-dc-mode:
+     $ref: /schemas/types.yaml#/definitions/uint32
+     enum: [1, 2, 3]
+@@ -96,20 +137,49 @@ required:
+   - compatible
+   - reg
+   - spi-cpha
+-  - adi,dc-dc-mode
+ 
+ allOf:
+   - $ref: /schemas/spi/spi-peripheral-props.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: adi,ad5413
++    then:
++      properties:
++        adi,dc-dc-mode: false
++        adi,dc-dc-ilim-microamp: false
++        adi,range-microvolt: false
++        adi,range-microamp: false
++      required:
++        - avdd1-supply
++        - avdd2-supply
++        - avss-supply
++        - vlogic-supply
++        - adi,ch-func
++    else:
++      properties:
++        adi,ch-func: false
++      required:
++        - adi,dc-dc-mode
+   - if:
+       properties:
+         adi,dc-dc-mode:
+           enum: [1, 3]
++      required:
++        - adi,dc-dc-mode
+     then:
+       properties:
+         adi,range-microvolt: false
+       required:
+         - adi,range-microamp
+-    else:
++  - if:
++      properties:
++        adi,dc-dc-mode:
++          const: 2
++      required:
++        - adi,dc-dc-mode
++    then:
+       properties:
+         adi,range-microamp: false
+       required:
+@@ -137,4 +207,30 @@ examples:
+             adi,slew-time-us = <125000>;
+         };
+     };
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/iio/addac/adi,ad74413r.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        dac@0 {
++            compatible = "adi,ad5413";
++            reg = <0>;
++            avdd1-supply = <&avdd1>;
++            avdd2-supply = <&avdd2>;
++            avss-supply = <&avss>;
++            vlogic-supply = <&vlogic>;
++            interrupt-parent = <&gpio>;
++            interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
++            ldac-gpios = <&gpio 24 GPIO_ACTIVE_LOW>;
++            reset-gpios = <&gpio 22 GPIO_ACTIVE_LOW>;
++            spi-cpha;
++            spi-max-frequency = <1000000>;
++            adi,ch-func = <CH_FUNC_VOLTAGE_OUTPUT>;
++            adi,slew-time-us = <125000>;
++        };
++    };
+ ...
+
 -- 
-2.43.0
+2.53.0
+
 
