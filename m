@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698483;
-	b=DARmdfcZ1qgUM08WqydHc++2l7cQBCRdJ6uXy3etZFq48R1Vo+4fSjULIcO0NjLgFZ/G
-	 YVOwLFPTxXv1bTjyFSnVuxZAxriwzEVXKxXnHuvOphROxoEpx4EgabBtgTG/F2Z06GSYm
-	 BmwLRNf5A4E53FEZiwEQEZ+g4AuLohEcRwx3HG3sz+1yTIBZoIf0NpuyCkqd647YMC2h/
-	 hVgAvJfkK7lc9exO1zMjbmw9cvZ1byRo8LbtMOaC1vdX3oSXpOv5Wj5og0CvFgIFwydCP
-	 8AJg8bwTF92NihfJZyXIAunAqBb4pNGPSg/dds+DvOItWVLAeYJzw77bYaQe1iCy64g==
+	t=1797698489;
+	b=d0If2YbQFTCJsOte0fQS0WFn0UBCUa4EU5Lq1hxFKW5WFCnZkAfZHPnjfDUn+l8SjHTa
+	 X9Qn/+UmwyPBT0pSjdcz4+vd7YFMlT+R13vm0TSdif7BOlFwXjO8JMA+c/F3hAtlk8PDe
+	 4mNaYVK0ej8lGkNbDvnJ1a6zqGDHugaMIrCDEis0nIwHw4DaGpfe7UviHqhcN26RAUTq6
+	 uucVKRtyLTVJKu7zUIIjrB/9XfyWLsfRrUNtAJt24/NdxYuunvWlcwloOdwCoZjVBWOox
+	 6crs4h4jVs5tAoDfSUml99U22fXsptM1q7c1+PwU4DcIPgCKfMxwv+zzkfq33aejnGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698489;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IivmnlWNc/8WDh2ekPdc6bpivIdOC0DtIDgmrrx/ds4=;
-	b=sttJNej717b9hpDVzWB8eaS0IlDyJ+zGY8QSfTI25CNkpG0vevmliDaOfKyUZ/L4grIZ
-	 r/7zjQzlUOVgDcvScO/QCxyC/guLi61J2p7TCg3TB/M/gSrMchsEzJVgtx+1BqituviU8
-	 EarjWS3jPe75Rr9Yma+1HI3FbGrmz3PKSwSPBkf7Ef2CVPJFKfRrrbyhi6f7h7aMJMrfF
-	 xEvwPho6kQAdrL6MJKDxUMKkXDUCmupwmWgWpumAwIbNc7glNzmdRB3W7LI79ApnGucla
-	 l0PQF7xiV6MWqecfkw2nLdD7IQTpzCvPzsPiJST5kJHe2m1iaISSMlIx4NmzrJ8Fs7w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Vc+8Q4bxgtvTQrI9QJg9CAhoG3VbGu3DJ5Ky1tXfBmU=;
+	b=EPrgGEU0nFEr2saNOin2gIdqiTvaBeFVgYejGV6w3ZweCE4A+F28T8m8hqSXB+mqnxiG
+	 OCE1KPi6DT6WrW8cQSoi/SXqm/5N/Io6gHxTuQGsQOLe0XuJQCgFAimDq0YlLpy93yAoZ
+	 n4qSoZ0TpHTWPDsi2UUaAD1lnxukVjGB4CAYFDVfW3dLQk12p7rBvmoWYJvsi7VgR1KD3
+	 BxIyKZo70GWUdymUeVE48+/NOFCbaIMOWoq0ak8Qo3Z5GRJQgEJ7J5ieOCqq/qKhPFMdM
+	 q3ppgK/+fCKgwbOecMrDzI+qUQMQmgaBS7kl3wPBwvvAc8t64ws3B097v/W02s4m3Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RuIKJjAp;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5YZJNSY;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21668606A33B
-	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 16:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21668606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26767606A338
+	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 16:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26767606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RuIKJjAp
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so5455183eec.1
-        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 08:41:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5YZJNSY
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so4523687c88.0
+        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 08:41:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698482; x=1798303282; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IivmnlWNc/8WDh2ekPdc6bpivIdOC0DtIDgmrrx/ds4=;
-        b=RuIKJjApYBm7zwae19HUeKctdCoiLKnoNgRQ3HfurJ2PHRDVxsZ8YHGFsoJ+jp59Fu
-         pdXoUHzbaOLmLpPqsrAhNeYCi/+WNK1JutGBn55q2b0OiVBto4KKDS5S6IiDjoUpDubk
-         Mt6Hq32s81X088VxJ1+xeSAKx+d6jYwr7sFu3YxcMQCHhuMFpz3CKKKvjaXe7jQ6HY5N
-         JUZoVjYNZA8PDLKBbX2ULuAbO8AJbtfNk9GWshIKDLvyK1rNlbsWxW6BBOGXO8/Gof4U
-         o1DXTOwZTzy68GIT7en4WmIhR/wIoZ7Xi5IeYWtJ7TZA6Gr0YRaWQjJgQbw01lpO6h0+
-         hHug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698482; x=1798303282;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797698487; x=1798303287; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IivmnlWNc/8WDh2ekPdc6bpivIdOC0DtIDgmrrx/ds4=;
-        b=liHFH/9k8XCOpWPM4GmHiT8uB/YUPoTcepeGsV+bRMwizog3DMqWZY3VCupRv0Pud0
-         i0wSL9Kdfc1k+Q9nAlAR8fz5HHr+1kdutQnmnQrDBFRjmsSQZRh8dR/CWlTpiYVB/sJa
-         jkMKCOczE+Ebmk/dv8zFnGVLxZLO2CypZ9XGFPAJ7MyoEKWphy4APThax6Q13lU7TYMJ
-         lwUK8tblsZRTjozBwLKeMczY43hkQnMuH7ZxHhZunGjh7HU3+EzEddLa4/O1LkKsWKnR
-         6MpGjNvGh2ThKFGegOp05m6rALf6fzh1vkMj8VmiXq66kX1EryAud4Hrm1H/YKsZZBPr
-         UzIw==
-X-Forwarded-Encrypted: i=1; AL+hErG7ewkF9kOH/SD1at+oHO54I7pQ9rohpf46IMY0Iu9HXsVv/OcOu6hBo1HYy30mclyb0rVZSz1H/LM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNsk0CKUDDMcpFlo+BiF/zp7kOXxSFAt6ZamvvElD3IRq2i/cv
-	UQkUCfDS3w6QH/hAOoAB4MJMVRjHkIHyxZEJEU1rGozxcNBuIpibVlsXpvtuDQ==
-X-Gm-Gg: AZFdTZcC+YLCjIFEH/5tTfssstotKuCp+K6CGivYPTyWSI8biCuKSVrXllK49VM6EDw
-	NKnyC/YaFA1vXKwzygESnQ9B9cPEujaOjp+86FDeSvVUL0tGHAjDrPmK5ZjQXp7BUajJgVeIhEo
-	5dzcVhJAsS+X8TgRqUfIeLqvvLuovJMhWGLo47qpha0NmW6b5GylAan+6OqfqVjePq0JWSPoW5y
-	sO7MQMPfLAkGEFK4WAggR9U5om8G2Uu9oUVkBCg8gEL5TmI7I61ou5r1KFIwPJq1mzKAZqZ1yMx
-	NuFYayFLnO4bBCxV8iXzCqv+tloEvWTeIjjYwwWUAuQuh8GZvP4AuMWRRAAZQ3s7191PAnbhDBS
-	OjfHL5KqjZSd71rJmTcxDtOHA75ToVgWsrRapmnJE3Nx7Dt3EGwrTYNh44Q24jpSZz4A/Lq+PGT
-	qvtfVuISh2U1zGbZOTNhHKHwIUiYCu5ML03xRoG2qABR7tq1sCJp5jAOrNnYEqrOvjYoP64zQEW
-	wdgU1gU8EzJsXGLtGwoIF9DKci3ythwzgHlr3Jqbl8zBm0uj6yfRTXkiOmoWrl09HRxPqfx6oVI
-	7JXd6d6BCTUTPMmUFXOEhelYlZNFpAuoccwzQQoHhBamWnMGm9tvJuNInKuO0VU1iUKmI433/Sw
-	V/xvNjFg=
-X-Received: by 2002:a05:7300:8cac:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38a9a371c00mr3248970eec.16.1797698482073;
-        Sat, 19 Dec 2026 08:41:22 -0800 (PST)
+        bh=Vc+8Q4bxgtvTQrI9QJg9CAhoG3VbGu3DJ5Ky1tXfBmU=;
+        b=f5YZJNSYzM5vQN3HXINXtBwTzohikI+Q0pShs2cJc8ahcQ8znNOUehL0U3njA1myTD
+         mMDPWhr/IvP69I0okaXtM2of21dFrs/RBU51b8FvwYaC+Z9AD/POCNgyXEWHk2sDeloK
+         gRQYgGhWwtgF4xy8EeoAaosxwZZCoIfCw0TeceOfJka6G/0ijSB4oKcZZZg4+klSVC5K
+         fxb0l1Xv8Xw0dc0P9syFKhSduFYBz2tMpr4U9snFNcfyWB2Xbw2Tgmapk7hCb8Tu4oUw
+         xXun0Q15R01Yr04qfRA+kUmIYfHDda0Jr3R8iRTUjLg6uRUxDezqvxXZW4CpcBjGTvey
+         1Z8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797698487; x=1798303287;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vc+8Q4bxgtvTQrI9QJg9CAhoG3VbGu3DJ5Ky1tXfBmU=;
+        b=wfHdCQUgqS6r2b2PQVz5Av0S2uvZH+3GFBd6hz1ARZVX4+6/cJGcojx8CFoaAGUFHu
+         KY47r7O+IWNUIuoPZTkKoZXYoJwdbC5O5n+SznDp18C4+OyLnIhUZDK6KLubUc1l1CrZ
+         CQ3pVAT5p5URdxVrp4QtwyBk9XsWkZkoCunR50CAyS5I8mnw2Hp2X65QSUOgljHOvD8Y
+         5vGQaTF0Wbg4ZmF93xr8dgJQ9xJWydKNcQkAMc3vxCFgP7ympD1XpruBA5lV8AQUE2dl
+         IdBmnl25i+yADy2S3QvlJuwVsyB7Gvf/Yfwho64w6QZJoTTP8jTZyADicDF4iAv6Y/AQ
+         CivQ==
+X-Forwarded-Encrypted: i=1; AL+hErElkKo5cCybaVZBZafFbvILNIk3Lr5ifwsCqY1LzoEA5ldGVpQjbqatZmlYJt6IdtgobiVJ7R1eHYo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWA3l/ndd4LXaJQq/OjaLwPtEsXtvKwPktEYUsL9YHW8lFrAhX
+	a4hUoMWIFVA+1iW+7ukjyMAg0waoXVFCoGiVz5Il+2XunoUqGnw2eT5JVPhQSw==
+X-Gm-Gg: AZFdTZcU/XV5li7STTpKd2S/iXPkUFNIjSySF1nAHm+T2PoNk0TkFTejIJV2HRzyxdM
+	qRjBzr0mxfkUJyKXzuDpIMYZNWKFVHAIVlblB0ktGKh0nsGzcysN7FgCO78pohAQ+ckzU0VTM6p
+	72Pzc0GGygo2csZsgDnV3FoTkO+qYHS4xaPsSHk7BAdtTFJ9Hdnu/rZj2pBhNwkQF+7+zdGW9X9
+	nwkbbUH+YFFk3Noji4ou3sf8gV2lIkYNbhVMkoC2+N8kgQolk+KOaKbn60P1553/QN8La8jjAAX
+	kChwtqcDmyUANaaluuPxIq30s8nuA1Ti4MXeXEnYWwP37wgqb2BeNz5njN81WtBmmTgBtamCjJ8
+	hkvLUDJqs5Oq0Bpv7dPRBijvQwGvN13KbnyA2SVQfJIylJxYdHpZqqlFFIJT7iIVpNcJcyJauvN
+	U53M6NbKW75fGw5yveA9cRVHjVoDYPE0ZBrm1v64Hh9nJl43nVkErd36jMgDbWrxkjGekf7FsgO
+	iH2H3ljXcYXK5IxS8FuIhV4RXDMn16UG8MwLHIzNz8tjhKOJ3ac8/g9b/gUR7wppb2I2vnhWYJP
+	ZcZz5Usz0F58Ai/GmODjOQ0RATFKoUkA1Ns+yXJeXIX6wsB4xQuxijiMiLpvmA==
+X-Received: by 2002:a05:7300:b58a:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38a99ff46a9mr3011074eec.2.1797698487132;
+        Sat, 19 Dec 2026 08:41:27 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm7425015eec.20.2026.12.19.08.41.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm7425015eec.20.2026.12.19.08.41.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:41:21 -0800 (PST)
+        Sat, 19 Dec 2026 08:41:26 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -86,11 +86,14 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	Andy Shevchenko <andy@kernel.org>,
 	linux@analog.com,
 	linux-iio@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH 0/2] iio: adc: ad7124: fix divisions by zero in sysfs writes
-Date: Sat, 19 Dec 2026 16:40:52 +0000
-Message-ID: <20261219164054.155340-1-vineet789thakran@gmail.com>
+	Vineet Thakran <vineet789thakran@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] iio: adc: ad7124: reject a zero scale value
+Date: Sat, 19 Dec 2026 16:40:53 +0000
+Message-ID: <20261219164054.155340-2-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219164054.155340-1-vineet789thakran@gmail.com>
+References: <20261219164054.155340-1-vineet789thakran@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,27 +105,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two fixes for the ad7124 driver. Both are divisions by zero that a write to a
-sysfs attribute can trigger:
+Writing 0 or 0.0 to in_voltageX_scale reaches ad7124_write_raw() as
+val = 0, val2 = 0. The IIO_CHAN_INFO_SCALE case only checks val, then
+divides by val2 to compute the gain, so the write divides by zero. A
+negative val2 is not rejected either.
 
- 1/2: writing 0, 0.0 or a negative value to the scale attribute
- 2/2: writing a very small (0.000001) or very large (33554432)
-      sampling_frequency
+A scale is only meaningful when it is positive. Reject val2 <= 0; val
+is already required to be 0. The ad7780 driver, which computes its gain
+the same way, already rejects val2 == 0.
 
-Testing: there is no AD7124 hardware here, so I ran the real driver in QEMU
-(arm64, KASAN + UBSAN_DIV_ZERO) behind a small fake SPI controller that
-emulates the registers the driver uses during probe. The before/after output is
-in the notes of each patch. The fake controller is a test harness only and is
-not part of this series.
+Fixes: b3af341bbd96 ("iio: adc: Add ad7124 support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
 
-Vineet Thakran (2):
-  iio: adc: ad7124: reject a zero scale value
-  iio: adc: ad7124: do not divide by a zero or wrapped sampling
-    frequency divisor
+Notes:
+    Testing: there is no AD7124 here, so I ran the real driver in QEMU (arm64,
+    KASAN + UBSAN_DIV_ZERO) behind a small fake SPI controller that emulates the
+    registers the driver uses during probe. Writes go through sysfs ->
+    iio_write_channel_info -> ad7124_write_raw.
+    
+      write to in_voltage0-voltage1_scale   before                       after
+      0                                     UBSAN: division by zero,     -EINVAL
+                                            ad7124.c:879, write accepted
+      0.0                                   accepted                     -EINVAL
+      -0.000100                             accepted                     -EINVAL
+      0.000598                              accepted                     accepted
+    
+    (UBSAN reports each location once per boot, so only the first bad write shows
+    a report on the unpatched kernel; the others execute the same division.)
+    
+    arm64 does not trap on an integer division by zero, so UBSAN is the evidence
+    here, not a crash. Not tested on real hardware. The fake controller is a test
+    harness and is not part of this series.
 
- drivers/iio/adc/ad7124.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/iio/adc/ad7124.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/iio/adc/ad7124.c b/drivers/iio/adc/ad7124.c
+index c2c1662bd10df..f4c2119a5f6cb 100644
+--- a/drivers/iio/adc/ad7124.c
++++ b/drivers/iio/adc/ad7124.c
+@@ -866,7 +866,7 @@ static int ad7124_write_raw(struct iio_dev *indio_dev,
+ 
+ 		return 0;
+ 	case IIO_CHAN_INFO_SCALE:
+-		if (val != 0)
++		if (val != 0 || val2 <= 0)
+ 			return -EINVAL;
+ 
+ 		if (st->channels[chan->address].cfg.bipolar)
 -- 
 2.43.0
 
