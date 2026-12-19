@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668794;
-	b=niYKY7jVHTKqf8ux1ENKFAAnTgwYAfYDnwA4/TOhVdcmZPcp9a52p46w67zVqx+h1TRZ
-	 Gj/ayY9NUO6arowSUN1o7B9Luqx5uLcOeNUBzA64QeyD6imNm+uj5F83UtoKDpYQTDWT2
-	 NyRb4R56+Z1Ni2YcWsFWs7NDtg2+8wecaBn2E/ESkblh/PeZWOqtz2KbJTwfY9TfdqXfS
-	 o3CRwssApfSFlOMyJOpjOyVbI74c0HjUrrPBHWpUBVBf9eqLOXEPdINboQDhGfssIQFDo
-	 iPasXztor4/8CMCLN4G80C74F6MZO9vWAIkSuSQ23M+FQy/+7XkFuBHbV9KqQ/0ebvA==
+	t=1797668890;
+	b=DHj1Jl5tHX5+dFJzut8I+XpnC3XOR05/dsWwmIdukYAfidlpEv3GLpQy4HyHRGipQr0w
+	 8s3Y9gGbK+OuPkodaqs696VCb+I/iMPidM+BIoKly8B9QYM2WqarrUm0BMenFCFIXpZfI
+	 S1d/51tm7nxKbg/ofxWWQVyVmFE2tXDTHXz21AIQq5Ftvv8fYfdTdcZeJp+ldSmZtjYQQ
+	 o8AfpsUvE7ZdyNrSkPnABSSNldGwq1XKXPDIub1OlnoJdCTgJZ+z2y78elrymI8aKMQpH
+	 cNOr4XP5K1CVtPRWqtimUxwyw+BrgjTAMo5PgqmppgJTFzYjxSmvhZEDWxAYit2/P8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668890;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Jvv9zMj1TBi6h1cWc6tjuDyRbVOM6n4jEh5NUzMJRW0=;
-	b=FIjvM+OI46cUh8dDqBjoh0wqynopbgFF+URiwe9GHolY8sqv1uDunqnTCYqTcPdvFe8y
-	 91mf7hmj8b/FwNaIayQJJFMYGUqDiq6KZDGOHp2DQpa6gyrSaH4ojWWwQjvQotmD+/YXN
-	 OXr47Qs39ClzUk9pHI7jQqZgCYiaXPYn4SJuOdfOjErDmjzd3mgW7i0rnYU5bH39sBTHy
-	 JVyUmZydvl6wPeGkPcwsg1RXuMx67F0LLt7zw8uq3QL2hefjaIYpZZELHHvc6wFutPRDr
-	 9haB26/6knhltLsfWL0pigmB85SLjpHdgLa4YoBBtEHXmEyhpB7dBE1aoIPVrFTfQAA==
+	bh=/jchJzxDqX7845tcpKzvSzJD7xOa+UGZ7WHnCcqS57Q=;
+	b=4J/Cg9/ZUH4stQF8VWv5Phjv0+RARUvlKeO8jYOQvD8eOLRvwSzIf1bCTClzTfT9GSzh
+	 Ep+ZOAHIXVjkdl1mid8oRLQLZOxPyWexm1FYyikmKC4UMgNN1ofyNQAchqjn9WDi76hS1
+	 Tl31HgwqOpGByNH8X0P15XH3We5EkPgOh0AvgV4kcCbjAtTS/aZ5YAC9bkfA+xakXmSlX
+	 HSyamIt7dTGAnK252HxHrahElTh6kaAulSEwXOg2r0bkDijYj2a7HzzVT4mncaXwQ8DCN
+	 L51Cbsakm1ssOBs8859SNDj36NDz0zEYlQPjMBr92ZUGKDUwNx0Tt2tYaqOb+HmMQng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/aOH49u";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQ+EE5VG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A92606A32F
-	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 08:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D4C606A32F
+	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 08:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/aOH49u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FA11F000D9;
-	Sat, 19 Dec 2026 08:26:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQ+EE5VG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27D51F000D9;
+	Sat, 19 Dec 2026 08:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797668793;
-	bh=Jvv9zMj1TBi6h1cWc6tjuDyRbVOM6n4jEh5NUzMJRW0=;
+	s=k20260515; t=1797668890;
+	bh=/jchJzxDqX7845tcpKzvSzJD7xOa+UGZ7WHnCcqS57Q=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=A/aOH49u/iRzBXVABXw2/BipMlCOP09elfGeNyMBdRWsF3CSH9WI3hMW8FgjvQyim
-	 7b9BJ07ZP3BSeziPAdcm/ClxEl7Nom/uqM6vSTvidykKt2l44nP3g50/vXQ/yTxziD
-	 wWl7nXL/JPm7K+BwC3CjCGSZx0iLnfzY2+ZGZdIYKci+lWtZ4bfDNvoBfPWzmInsTl
-	 YKLlx7kQF1rSH4MRYIgenVZcboAwgdznele5OYLWvsVpI0ibYqQoD5rXlVEPg6zbIv
-	 BKYQr7olxswNRpKnw3Xx/sumDrqek6JLmPysTM2jXzNhaYf8/7LdvJgFPEq0KYvZEe
-	 TPAVxkVTKRFfQ==
-Message-ID: <86a374e7-3229-40fd-9bd4-0002e68e5fef@kernel.org>
-Date: Sat, 19 Dec 2026 09:26:28 +0100
+	b=dQ+EE5VG/VAQ2v0T+wZ2ppWmDpcdmjNaogWiHAb6YGmhQGe9o8JeThrF3nDaE2pwo
+	 H3NHzzeNP6ChxUM9JrMJaasXcF1mbizoJ70GGoPrnU0FibnPI52XnPE00GTvDcbPdQ
+	 +PZXxrZmi9TRsHX4DogD0DJ0hs8ucLDwI8puAT9irf4JRaBSPrLg+Z3Tb0+fVfIO3G
+	 pJTgjufj1qCm76ljz2qDNMkMbpMpDGa+Vee66jD3M6MPyGG7s61oupevkNE4+ZyseJ
+	 2EN8Rct1JmYFegLX3AU2yWUy9tNN1xZlez+YjcJCCd7VGl8HwAOSK8qQt8uWaShPHr
+	 e12ofmGNiMcOw==
+Message-ID: <66aad8f8-4781-4a28-9329-1fdd95545716@kernel.org>
+Date: Sat, 19 Dec 2026 09:28:06 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -52,38 +52,40 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] iio: potentiometer: max5481: Add direct header
- includes
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- =?UTF-8?Q?Oscar_Alejandro_S=C3=A1nchez_Lucero?= <aleszlucero@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-References: <20261218-b4-max5481-cleanups-v4-0-ec082fa009c0@gmail.com>
- <20261218-b4-max5481-cleanups-v4-3-ec082fa009c0@gmail.com>
- <ayXDqAgMQ6ZkTNr7@ashevche-desk.local>
+Subject: Re: [PATCH v3] iio: light: apds9960: Use modern guard wrappers for
+ locking
+To: "Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com>,
+ Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org
+References: <ayMEp6xhZnJxdUs7@ashevche-desk.local>
+ <20261217155632.1972665-1-Pavel.Ponomariov@de.bosch.com>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <ayXDqAgMQ6ZkTNr7@ashevche-desk.local>
+In-Reply-To: <20261217155632.1972665-1-Pavel.Ponomariov@de.bosch.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 19/12/2026 00:37, Andy Shevchenko wrote:
-> On Fri, Dec 18, 2026 at 08:57:53AM +0000, Oscar Alejandro Sánchez Lucero wrote:
->> Include headers for macros, error codes, integer types, and OF/SPI ID
->> structs used directly in this driver, and drop the unused sysfs header.
+On 17/12/2026 16:56, Ponomariov Pavel (XC-CP/ESD2) wrote:
+> Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
+> and scoped_guard() macros. This simplifies the execution pathways, makes
+> the code cleaner, and prevents potential resource leaks by ensuring locks
+> are automatically released when exiting the scope.
 > 
-> ...
+> Tested on physical ARM hardware with the APDS9960 sensor. The driver
+> loaded, probed, and executed cleanly without any locking regressions.
 > 
->> +#include <linux/array_size.h>
->> +#include <linux/bits.h>
->>  #include <linux/cleanup.h>
-> 
->> +#include <linux/device-id/of.h>
->> +#include <linux/device-id/spi.h>
-> 
-> No, these two should come with bus header (spi/spi.h in this case).
-Eh, it's a matter of choice really. Uwe recommends both ways.
+> Signed-off-by: Ponomariov Pavel (XC-CP/ESD2) <Pavel.Ponomariov@de.bosch.com>
+> ---
+> Changes in v3:
+>   - Replace break-loops with early returns in apds9960_set_it_time(),
+>     apds9960_set_pxs_gain(), and apds9960_set_als_gain().
+>   - Simplify apds9960_set_power_state() by removing redundant ret = 0
+>     initialization.
+
+Please don't send a new version as a reply to the previous version. It may
+break workflows and tools such as b4.
 
 -- 
 Kind regards,
