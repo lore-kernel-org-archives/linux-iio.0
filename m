@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797672476;
-	b=MxCbiGO0Bcbid0Y1axXbhJOUFXuhBgcJd5cSeAZop6VEYNo4vbjb/aCH/SOhVrkPmdfk
-	 /ir/sdaRzZk9lU4QhwFMRQlDGtNvpGUMxSF8IzGxaH+5rAmGw/MW3sxYHCIRHP4ogwsPf
-	 9tZkXn7oTsk5OYcBnGa33z+FT0RoSowctewx2dRX8BoAp7pyFOoWEKsvwJzOBTlpNpkc6
-	 k5k+7IjsUVwdG0OzxVHP42nae/tAa4gyxBShm/d70+yqjWlhhaw5vFViSPB40LYnwyeGM
-	 CIgiyeXYEveM2DZNXD+0xSzn0lTZ0Joe3aUm8tz7eSYg38ntti4XiWm+7yvHVvs3HtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=aoVem8uafeZxbmLZzZrwSRrPWsMXT62Fl7d5FzhDrxI=;
-	b=2pgS8JBKwaO8OfDWP20HF24RNSvzGlBuTjnYZU2DhO10Xv8RvTe7jSNwXQUyE5sDyXm6
-	 R1gntu8UODMe6RKwv51uAdfeC9IUVDoi1rRWBYCdBigPUfsUCP8du+yZxc9SLISUjw1sG
-	 e/GxHSRj+lqpkHt5FOnuT9n7Y3MOTArggilpSf/IhsTS4zqyoOu4nDK6QPNAJB5Lfn2KB
-	 nhg1y2znfvrwLZVDvIeOVP9zYDkU7MUJtsIMna3AqIEOGwkZ942nlkN7QoUwaPSW+Kp9A
-	 jn3L72ULya3tyfi7cHv4vIRwptzg+suOhULTEzIeDVPnimBAQnQqszbK95++v+fWz0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vf7XfCVR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797673732;
+	b=posqfcfJVAaeCpf0vuJPCYVjcnYNGMI3RORHkrViSbdyhbV40nlft5p0G9erbXmZfUaq
+	 38S+yq/GYr+29foVebiaWE6/x0U1xG6jQP9RkyJkHCdDRW5peu6xnyJ/mWRuoCUGEbt6D
+	 R4hU6gfQV23LLxhAkEjm6bBedi3Y3t9ruqXTkS3t6dCDtE05/3lgm7dT3DsaRnjBwghcd
+	 spIDaCV3lHPCzh295l8aQWowudacylBWoebH5ZWGPpNbJ0DrlREyAk+U3AGqoPICaZpEh
+	 /a1/kFSsY3E5qm1EG3p0C+M7eTZ0r/gbeg3dVpEaMa/TczvRWdMDO/Ta0KICc/BLU4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797673732;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=yp1LzjhlgfIibdiDHwamHeZ0hu5GgBezQTeKSDgb6wU=;
+	b=atWw05LzC2T675ktiCFQEcVtKBXVAeHKbSBENjz3QNLzh8I5fd4CHrJ+19yf9WuLS4lD
+	 09dgk7tr09DJ07N8FFj0F5B2IBZyGiWHH1D9KGegHGk/k4nfak+F6qEc+1ZWL9+6DeKMw
+	 Anv4ERvXnKMwT1NNkl/J7PGoyVfPfiQ8irRHxAvCUCgnjVltEH/moK+Jj8xQMmsMT8/gi
+	 niyr6iYeQD//Ysf0smk2hBBrOGWq12+SjXUscWTyB5bVhf0ZENRB7j7MSTuaryRlOt7AM
+	 QNEFDFqk91SVUvv/pYeKlP2XcFhqJFTU65rEspUpmW3NhtMgVkq7nAUJKhvflK0fHhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nnjjpWaM;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF0C606A32F
-	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 09:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAF0C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66161606A32F
+	for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 09:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66161606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vf7XfCVR
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921df8ee95bso25281396d6.3
-        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 01:27:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797672475; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KTbNMWm2njG/huaz7zkT2vuD2iz3iXysOcLD1cUpioam7N9E/3FpnCQodNryIsZidM
-         LZIVqHsyL9BFkccl6tib9FVtuooc/+UGapfDoLIZyUka3dfvLDR2ruJwLP+7Z/Ddec7D
-         GUv8lWLBvOwpCaAkM5t5bZ+S6j8xEwGKIjzlhPCSCCUqC1S6NNyd9JVpVSl/Kb1xYUdH
-         k5jxVxp8uOpaXtbvGd69kB6wTe1bOOQnIDWnm9aQWxDtv+2zYnTF5mV1Teaif5qGs8Pw
-         PM5OCUHFMNMWN7aH9nt9hCtmgs80INFn8SgGT+hV9d5SqXVcbB9tMQC+bv45ccD70CwE
-         QmMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=aoVem8uafeZxbmLZzZrwSRrPWsMXT62Fl7d5FzhDrxI=;
-        fh=zmSfFvfQ+7aUW7khog9Q2uQA53WOiwlnYmbRTS0P2mo=;
-        b=RyGkFPN0cSSdBE+F1JSkihK7+LjGvCryGxX9LvmKpkTp6o9N/rNx0IpNBDzHrjBuon
-         gufu9ilt3h13kXV+in7Ty8QxQx2RoJr8LR07oIIlqiR3wuKIw9I1nKsOKlXh+PMmuDaU
-         OIHgOmqyzL0sIRY1dHLu7uJD8g+RZWVBA3udzJCNv6/C1EC74vLNEy7uO5y8OL1NBqrf
-         XHmLD+L4ThtQ+iuvKB4vgxxFslDUXRasrfBBVQaMBAJ5dAyuZ5I/7atOKT7Yc2SJOuJC
-         aqwinRJv4OOpKrkd7U9gp8k3uf7xbkHgeflSHchB553EttMo5cgCpoxkxkWejr5DGXN0
-         firw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nnjjpWaM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797672475; x=1798277275; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aoVem8uafeZxbmLZzZrwSRrPWsMXT62Fl7d5FzhDrxI=;
-        b=Vf7XfCVR3nfDQD8goDEmvDity9l390XCPFA+ef7e7iBJ8Q93ehsyXRDY5VWG10eUUM
-         uZkz9qA1u1Q4Nv1Erm3+kSIyh2Onduz5aC3MlkpBg6oaSj4jHvNF2o9d4PWGbQ/vvfg9
-         orMiuJ+sRRMJ43lJ5XFxTTXSWGkLuGFdqk+g/TVE0gyzAUcXTSZrkNOQf70t/+UxPA6x
-         OyMoGHXMmNOn48LINzOEfm6Hsc+kc/rDpQLMCxkoJDEXxjiL5ziutex/7HKOAkPGrWDE
-         GZrwgo8e0NasNJjMT49pa1OMAmcI5exOeaBj+Sh+F37j3aoYQUWHZUKgGgvY5/AgBg7u
-         pHpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797672475; x=1798277275;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=aoVem8uafeZxbmLZzZrwSRrPWsMXT62Fl7d5FzhDrxI=;
-        b=L+O2+Ebu8eh10aPCS+0Nl+ZKRCuxItlpNUSjKQRmyMOGPS6xCRXRBqJKmhr3kMEfX1
-         I8iiK4xVWJCFWzbnRTNAsp8S9B74qMc6KgobEY3uUhQ3ZIAVrvqlxG9VsXpMc/w3EsBl
-         I0GT+rY4sfIYVJaJeUId/vBgEaIrTfZ+Cu71NWp5JVlzjMrv054SSgKKcn1HjtT4jx0+
-         5CYnieunqWsUaipEx2i5R6tOY8ZHcNchytpyoHdJPHZmRP4AuFPkcvEb1Zamr6Xq1f2i
-         loJeltIeR0GTMOXlHqhSdR2kU7J4zHcRn7m0BSdKAOKc1EKfnK2fsDoKOmM2sgClxuLs
-         iZIw==
-X-Gm-Message-State: AB4q+uEbpJyprlpLp2nA6Qdtem46kx3oEOI2Q0ccse1zt7vDzFnSYrd4
-	iMnjCuLJ6l5/WRdN2kUnsJivhn+KwjTigzMq0l/MFtdGRTfURkkEDPPtkLXXVohHCbWQCJHj0Pv
-	DL2pKjFgT6r2Y5u9+3nRs0lwYM1vDdrSnzUIh9+PF3DOz
-X-Gm-Gg: AZFdTZeg4xA5r3my+eKPSbQK5k0drYMGE1sF2qUTjxQjCMkDMV3KSsZGJpB9uCzu2GF
-	BR0WrsYsSV6Rbk1zZ7z+7iXbb7XnmCSQbwiJB8p1B3/HRh7NEJSSRfyvh1kJoNIonp+OT8IL48y
-	aDzc6TfCXP0Zm9BCXXUmnBCUCxdK7fEuxTSprF+/ppyiamyAgEOK26IgzIzcCO9vhIhSNONrSZ6
-	H0PRCG+mB5NTmhHVonvKfdFja458fljUioggg+r2uQAlml4xaUHr3SkO4/ElE8gfDIKl2lkipIV
-	NfTgO9GcSmQmjRI/K0HbzJqR8RYVKXb3AmO1fIE0P2eRnkiXiMaTpkS6152qjE/8mGiE+SyROhw
-	StLPWNpbjxYlJZNZUSY/87jYQim2bkAiss7Prr8FSIbY3A60wk9xXHLELmgffAnfbXibFlY6PX2
-	VE+txvwG6egy+YWxEUg1IbBiV7VkBWfsMbQ9Pk8xC70K1vACt4ArUjuOX/LorlaUn6HK56X13kR
-	ldjaue6h4Yrtg/z0F/3
-X-Received: by 2002:a05:6214:21e6:b0:921:dacb:cc31 with SMTP id
- 6a1803df08f44-9246edad778mr19450286d6.52.1797672475002; Sat, 19 Dec 2026
- 01:27:55 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797673732; x=1829209732;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=yp1LzjhlgfIibdiDHwamHeZ0hu5GgBezQTeKSDgb6wU=;
+  b=nnjjpWaMZlwTULF6lB2gBW3oMDMzwstff0sKD+uLQK3orLaTODVUX+Pk
+   q0SwTLK79RW/aSexYRTIN+BrZa5tytVmovifIpfuHzXIMrUcDXSy75Jat
+   3oTqUZV/kv/xcI+8aKK86pg880vyXpTYT7kJocNsS7XO/MvfSNEXVQrUA
+   OgoscjWbUBTuQZnbZPz9MWjTr48pjuGDM1oXCW15CBXFMdb0xDRLDX4sl
+   /cIvaprHXALWOliAV6b2zLHg9Pct1eqd+s0GiMPzclMYpJRgg1KvPCzAC
+   X8LtHl6X+W0BYby8CuEI+r2WGo8rQmn0iA+h2Xqgpl3icv/jg2WEzikzo
+   g==;
+X-CSE-ConnectionGUID: qCfZeiTnQYmAhUrAYwYQ2w==
+X-CSE-MsgGUID: s3Eg2YfKRpSvyuWZWQqefw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6718041"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6718041"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 01:48:51 -0800
+X-CSE-ConnectionGUID: /IEZjx3jQvunz1f/7XrLrg==
+X-CSE-MsgGUID: DOquwYQRT1qAdwWUWgEp+w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="19880854"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 01:48:44 -0800
+Date: Sat, 19 Dec 2026 11:48:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Oscar Alejandro =?iso-8859-1?Q?S=E1nchez?= Lucero <aleszlucero@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v4 3/6] iio: potentiometer: max5481: Add direct header
+ includes
+Message-ID: <ayZS-gkYOUmDTrdw@ashevche-desk.local>
+References: <20261218-b4-max5481-cleanups-v4-0-ec082fa009c0@gmail.com>
+ <20261218-b4-max5481-cleanups-v4-3-ec082fa009c0@gmail.com>
+ <ayXDqAgMQ6ZkTNr7@ashevche-desk.local>
+ <86a374e7-3229-40fd-9bd4-0002e68e5fef@kernel.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,56 +86,35 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAMrKeeEj5jF7LRTv=pjne-viErJL_P6UPM3avHE1V9bsW1DnVA@mail.gmail.com>
- <20261218185045.408269ab@jic23-hlaptop>
-In-Reply-To: <20261218185045.408269ab@jic23-hlaptop>
-From: Carson White <carsonwhite060@gmail.com>
-Date: Sat, 19 Dec 2026 18:27:43 +0900
-X-Gm-Features: Aa3M54qsQJyUfStzrUxNiG6pPVR8gnzs2j56mKkVDR1L9_DoAYF8cP7SZKuxdA4
-Message-ID: <CAMrKeeF0ef4e5itQZYoheWWC47EOczQ+5Ph9dkCyOby9HJw4fw@mail.gmail.com>
-Subject: Re: [DISCUSSION] iio: afe: rescale: Positive val with negative val2
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, peda@lysator.liu.se, liambeguin@gmail.com, 
-	and.amer@gmail.com, andy@kernel.org, dlechner@baylibre.com, 
-	nuno.sa@analog.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <86a374e7-3229-40fd-9bd4-0002e68e5fef@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Jonathan,
+On Sat, Dec 19, 2026 at 09:26:28AM +0100, Joshua Crofts wrote:
+> On 19/12/2026 00:37, Andy Shevchenko wrote:
+> > On Fri, Dec 18, 2026 at 08:57:53AM +0000, Oscar Alejandro Sánchez Lucero wrote:
 
-On Fri, 18 Dec 2026 18:50:45 +0000, Jonathan Cameron wrote:
-> I'm struggling to think how we'd ever get that combination.
+...
 
-(1, -500000) was a synthetic example. I haven't found a scale
-provider returning val > 0 && val2 < 0.
+> >> +#include <linux/array_size.h>
+> >> +#include <linux/bits.h>
+> >>  #include <linux/cleanup.h>
+> > 
+> >> +#include <linux/device-id/of.h>
+> >> +#include <linux/device-id/spi.h>
+> > 
+> > No, these two should come with bus header (spi/spi.h in this case).
+> Eh, it's a matter of choice really. Uwe recommends both ways.
 
-I did find a case covered by your broader val != 0 && val2 < 0
-check. I traced the path with Coevon and replayed the 48 scale
-vectors from v7.4-rc7's iio-test-rescale.c in a standalone C
-harness. Two produced a negative integer and a negative fraction.
+Hmm... OK, but then it will be really inconsistent all over the kernel.
+At least we should agree on what we require in IIO subsystem for all
+drivers.
 
-For example, with IIO_VAL_FRACTIONAL_LOG2 (1, 1) and a gain of
--8/3, rescale_process_scale() returns IIO_VAL_INT_PLUS_NANO
-(-1, -333333332). The divisor in div_s64_rem() is positive, so
-the quotient and remainder are both negative here. The scale test
-compares formatted values, which hides the difference between
-(-1, -333333332) and (-1, 333333332).
+-- 
+With Best Regards,
+Andy Shevchenko
 
-> That one indeed wants fixing. Probably an artefact of no negative
-> scales.  An alternative might be to just not support negative scales
-> at all?
 
-I'd keep support for negative scales. For example, adxl355_read_raw()
-returns (-110, 497238) in micro units for temperature. I haven't
-reproduced an offset failure on hardware.
-
-I'd keep the offset fix for valid inputs separate. For a follow-up,
-I'd first normalize the pairs rescale produces and test the raw
-components. Then both rescale paths could return -EINVAL for MICRO
-or NANO inputs with val != 0 && val2 < 0, preserving (0, -500000).
-The existing "4 negative" test feeds in (-10, -123456), so I'd
-change it to expect that error.
-
-Does that split sound reasonable?
-
-Thanks,
-Carson White
