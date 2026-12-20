@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797794665;
-	b=v/lB0NuRQgnw46Fp2Sm/A+2ALUicsv0tMMV1/iTQviJwVgBFgM2N/v7r+yWrtn+Scyo0
-	 fSZNMb93vHeoZf68R6S7wWw0BXqS2rLXC6arD5TFdAP8ilKknte6XkyggqlVozNFCIjpP
-	 QRKo748ENZJaino1oZSfORZVoz/+4jLQNgqSAsKd0udyD5ndlaLeY+Q//w5Fn1NSVmROW
-	 wFWAjfkAz1rk+m9Kyy7p3xkSMelYg7YJnn4yKYgOak8uTxQF3+IuBSQIOKFOeLdSWd9TA
-	 VeCFNVWcH2iFJfuHBa6K+m/2JpJFpJc7HUcnurtMWBa0yKMGax9qV7ARf/2X1tfx0Bg==
+	t=1797797608;
+	b=VNS7GNZx6DxUbzqU1uUiQ1JOrdciHDph1SUbi2AeqI7WsoWjRWYiqS4ZfDErJKvOVDm9
+	 TIyvSUpxgSkMV3YDbweGmPBRk3bUE/60W+oMmVJ2rSONoLl/UOt/leBt1T4qQZFzh9G4/
+	 AZEGPIhZ7iEWaIQzoiZw/T0+zHfBoNCVwApWCpNeXwgz8FeC9cqYuNtfEFmMbwfRu4iOJ
+	 WaqWHjPAb6B0wOYhpHERh1pBbmkN9x+Ch836MXSCbgozV1kDsxFYcLb8qOL9B5+bd+3Od
+	 tFYBef3Iu5U9baOipg7UfMqtQB9xJzaSePaWpSr5DTejT+C7vL2iFGn7IKgdiZpe3Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797794665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YCFWOZ713+p7hLraytllEBLZ3hxezsHceZ9adiAsnAg=;
-	b=t1vbb446LNQGJJNzRG3vDhN5NO1jr7nOJFu0gtyhrjA5Tmdq/0RlLqO/CCkJ+Y2jxD8C
-	 Y5DZ/mGt+zyQgp6bDJWjTnTjwfSTm1jsI/1b2UxszPXECZlU0pS2ur4rjyQOrI3mUFKWf
-	 +6JSyDFBVRuPNDTl8+C6Ziux1OlpCZzrNfzlkkVlRhLvs0oYTQN/UsZRi1b8q9dr3f/FN
-	 cIwgJmckNuNWOtA4GPHmqZ5VkotiGfH4bXmBWvEQbCNbKhoYW6LLFyE5xnNhC3r/1iOMp
-	 dauDUutLGgdMXWea6cO35SUDz1UG8RG8f7W1BxsERiuhsFcPUltc7LF0Gw9ZfpFN9ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797608;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1A/EaULkPxM7XOyy5aQYg5WkFsjKGVf7maR/QHO8tDA=;
+	b=tFEDGUYeUnxSQAPIOBkVAcuTtHrakphazlxWo2c0CcSLlSl80yn99BU55B33dmhUWy9G
+	 e4llEQ3qUYRyTu4M/1SkEbSn8wIhO8rHrW6A0kcgKalABuAaWQ4f+OcDmvK60n0alnt78
+	 Az+aRg0AldOpV4rbRz5kjvKGqtmtdHaVxzPfaxYJqjT9ARaMqs3aWmQGnmSvWRZZYhm/d
+	 pY4m3/7yTrF/kdwVYkBgDQC5ZU6vs1iASnjyU6U8Wg4Pt34CTbv0Q8eExNtvBY2hDa8K+
+	 BL5n7E/f0rMTYw2/C8/HZ3yf0T2eK+5K7Ih769rTBtliqB1XqjbsQS8zZK/vTq+kO1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmt7JjgK;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDva8j2W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9AE606A32F
-	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 19:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9AE606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6DB606A31A;
+	Sun, 20 Dec 2026 20:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmt7JjgK
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38abd922fc3so366831eec.0
-        for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 11:24:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797794664; x=1798399464; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YCFWOZ713+p7hLraytllEBLZ3hxezsHceZ9adiAsnAg=;
-        b=hmt7JjgKjVVh7WmfzAZgsdBbSCaMsxVDACNpObqG6aNbsEpGh81mqXdl00qKCBK/rz
-         yaag9L38dp1bVRzfkI3e7T6L3ii182z6o1BtN8yVDZmsV4fUh4YMP08MONr7ZcZnAisN
-         jkPofMui+WmHkJ3xXhs9JZGvuOk1UToG4XhtY2ui7cBqppBB8MW+9NJtGzkyUJqUXXjr
-         w1rVMLz/HRbvuLayKgB8XMXtSrsUjyHzKh9BOqMzKRQp52TBErBKihiA/Xk7kcH5qAXM
-         HywGdrMZSAVn1C0HJNUc6nvgNr/r0Q7jdkcvec52pxOhfHwgl51KTB+pIS1tAuXXB6td
-         e3OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797794664; x=1798399464;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YCFWOZ713+p7hLraytllEBLZ3hxezsHceZ9adiAsnAg=;
-        b=TgvLDLMToy1aDNY+9cAwE/J+n03dZYUAvicoKj6dKZ2b/mShHAm7+a36wP4SM3zTLi
-         PZnsPxaK9SuzT0AToDRKC7jOni6Vq6CcJEwQXHdwF189Mzt54WqIn3wSePc4aD+Syq1S
-         mMO3Nr9GpKxu5roZM1cNkOOzvtd65nZTfSSNrHyZvmkw4NTMyQJgsUFRIV6rxQPNn3WT
-         qdegPnlmXSdl52/ot2EGLTw3dqwbgJjcgzaBqRGmQudoSgAFDXDdlEgSk4UuGIv+QhOQ
-         Mgn+v3ywicjC8uJYtAflqt1WWV51ol0ql6ZiFJpNKZMSpXjEFTawnv5lYTxyDDD6fktV
-         bOWQ==
-X-Gm-Message-State: AB4q+uFArua/XpK6i0o/EzbeJUEZs/FAvzNhwTsjUWsqxPy7j1Cv1kzj
-	nMfUZTus40C9r0j7H4fa2grbQcud5jx1Wrm1i3OubWNjApFvIt5CSRn5
-X-Gm-Gg: AZFdTZc1QikhpLKHPYyceITKDt07zA4W4jeFZjJ9NSGXkpHF2Qd7GGlkVvEmQlrek4E
-	NLttBKROigGQSB+zsD+k7Sl3DgWFgA9WcH8yugviQgcQQ9oW9hAJq4BiNHfU5Goh1F56aLhT25e
-	T0ve0nJ6npNkmrORHqCQZ44QfMsGu0ZBX82yMdVbj8eOxMmGsc1JTXT0n8IpQx/OgIXEQhw+Nrw
-	PXlWEmkPFuGLfhAuZ2EaMrjnLe8tbRT4ZOxkgmSptzXi5SqGU09GbS6eou85oTYHQPnhuAS3dAC
-	pCy/FjmQSZ1bQKwp5zVcAmwrx4iu+0QLuysrQHJzamAmg4FR2ek02tiwJPxvv4Ns+Uw500Ji0Qy
-	Zg32J4ajYAhVwKr3CFZll9N5DDvnMJQJMvL6ZYmoT23Xq14KpJ1m1IGczJU6mfUm+eUItf/+l7S
-	n8bJ++cuplU1tHD2IDaR9s/9WbioUpzthtvFLM29uygrK9jVa4OcDjDCddRnpTACPNLM8KdGkF8
-	JBGxS7k8Arr0C+1Qgm6t+bxLOokGZ0k0FvR0UJXGnIpNYHunQgb4LUXN3EiR1B3+pEtKf2QSISV
-	VwhR9c6O9WAjb6yBPrXnRssQ+7ljmrdGREARiFp+D6SzLAjqy53ckmf/RsPs2nB3f88JaMvXTOM
-	E4GJ4t5IW088ZOjmk7yDJkC5gIA9FZVAH41TvE5CD9GyREofu4Wj6Dag=
-X-Received: by 2002:a05:7300:a14c:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38a9a0d4ac4mr8277935eec.9.1797794664424;
-        Sun, 20 Dec 2026 11:24:24 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a39374bsm17533390eec.25.2026.12.20.11.24.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:24:23 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andrea Collamati <andrea.collamati@gmail.com>,
-	Qian Xiao <heyheyco@gmail.com>
-Subject: [PATCH v3] iio: dac: mcp4728: Update cached channel data only on success
-Date: Sun, 20 Dec 2026 11:24:22 -0800
-Message-ID: <20261220192422.4019683-1-heyheyco@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDva8j2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB481F000D9;
+	Sun, 20 Dec 2026 20:13:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797797608;
+	bh=1A/EaULkPxM7XOyy5aQYg5WkFsjKGVf7maR/QHO8tDA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oDva8j2WWimxTany0egktTbu8WN94VvKMAxNW8EXteCtZQ3bVt7ngZrhMWv9NbAbr
+	 aXdpoc12nOE1UbJml9QiXaPqe24Btq7KIzm+Ho0H4z6p2IoLlOmbEVaSZsy4EqIAA1
+	 yadmumXzWQUNFCuMICNbGoLXGqbbi1uAOJ2jyNnGxY8JoihyDDFtNfXhRs70xWElWL
+	 ysiHL5BzqdU/y260gGvA42ng/lM5hMp4SY2ijotmYvCD6VarfSzK9mfqJWyOC19/J/
+	 ee8IBZkUZ+UN7YfvUpNWEfSdES846uXm0LPIbrPFCkwcPX3zMUcde07/ogL6XMbTxu
+	 aeXHpIsPphDvA==
+Date: Sun, 20 Dec 2026 20:13:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
+ Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
+ Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+ kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 12/18] iio: adc: s2mpg10-meter: add suspend and
+ resume support
+Message-ID: <20261220201316.4ffb06b9@jic23-hlaptop>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+	<20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -97,258 +69,190 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-mcp4728_write_raw() mutates data->chdata[] before
-mcp4728_program_channel_cfg() sends the I2C transfer: IIO_CHAN_INFO_RAW
-assigns dac_value directly, and IIO_CHAN_INFO_SCALE updates ref_mode and
-g_mode via mcp4728_set_scale(). If the I2C transfer fails, the software
-cache retains values that never reached the DAC. Subsequent readbacks
-report the failed value, and powerdown exit, EEPROM store, or a later
-write to the other attribute on the same channel will program that
-uncommitted value into the chip because each Multi-Write frame carries
-all channel fields together.
+On Thu, 17 Dec 2026 22:34:13 +0000
+Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
 
-Pass the target mcp4728_channel_data into mcp4728_program_channel_cfg()
-so mcp4728_write_raw() can stage updates in a local copy and commit the
-modified fields to data->chdata[] only after the I2C write succeeds.
-Add a mutex to struct mcp4728_data to serialize accesses to
-data->chdata[], data->powerdown, and I2C transfers across callbacks so
-concurrent operations cannot race across the snapshot, transfer, and
-cache update. This matches commit 098a4c37dc88 ("iio: dac: mcp4725:
-Update the cached DAC value only on success").
+> Stop the power meter during system suspend if a buffer is active,
+> latching the hardware accumulators first since they cannot be read
+> while suspended. Energy consumed during suspend is not counted.
+>=20
+> On resume, re-enable the meter and wait for settling asynchronously via
+> a delayed work so system resume is not stalled. Triggers arriving while
+> settling is in progress are skipped via st->running so shared triggers
+> and task freezing are not stalled, and the delayed work reschedules
+> itself on transient initialization, bus, or latch errors so an active
+> buffer does not stall.
+>=20
+> For hibernation, restore the DSM trim offset on freeze and poweroff
+> (propagating errors) and invalidate the regmap cache before re-running
+> hardware initialization on thaw and restore so the offset is not applied
+> twice or lost across power loss.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+This ends up rather complex, but seems one or two bits probably belong
+in earlier patches which will help a bit wit that.
 
-Fixes: 7b24a034ad90 ("iio: add MCP4728 I2C DAC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qian Xiao <heyheyco@gmail.com>
----
-Changes in v3:
-- Add a mutex to struct mcp4728_data (initialized via devm_mutex_init())
-  and guard all callbacks accessing data->chdata[], data->powerdown, or
-  the I2C bus (read_raw, write_raw, store_eeprom, get/set_powerdown_mode,
-  read_powerdown, suspend, resume) to prevent concurrent write_raw() and
-  other paths from racing across the snapshot, I2C transfer, and cache
-  update (Jonathan Cameron / Sashiko).
+More generally take a look at the Sashiko feedback.  Not bad for a driver
+of this size and complexity but there are some things in there that
+probably need addressing.
+https://sashiko.dev/#/patchset/20261217-s2mpg1x-odpm-v2-0-662d53412758%40li=
+naro.org
 
-Changes in v2:
-- Wrap mcp4728_set_scale() parameters on logical borders (Andy Shevchenko).
-- Declare err/ret separately from the mcp4728_program_channel_cfg() calls
-  in mcp4728_suspend() and mcp4728_resume() (Andy Shevchenko).
 
-v2: https://lore.kernel.org/linux-iio/20261220072708.3690592-1-heyheyco@gmail.com/
-v1: https://lore.kernel.org/linux-iio/20261218000142.2516396-1-heyheyco@gmail.com/
+> ---
+>  drivers/iio/adc/s2mpg10-meter.c | 353 ++++++++++++++++++++++++++++++++++=
+++----
+>  1 file changed, 324 insertions(+), 29 deletions(-)
+>=20
+> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
+ter.c
+> index 0c4624e4f1cc..0a3fc465315f 100644
+> --- a/drivers/iio/adc/s2mpg10-meter.c
+> +++ b/drivers/iio/adc/s2mpg10-meter.c
 
-Compile-tested only (x86_64 defconfig + CONFIG_IIO=y, CONFIG_MCP4728=m,
-W=1, zero warnings). No MCP4728 hardware was available, so this was not
-runtime-tested.
 
- drivers/iio/dac/mcp4728.c | 75 +++++++++++++++++++++++++++++----------
- 1 file changed, 56 insertions(+), 19 deletions(-)
+> +static int s2mpg10_meter_dsm_trim_write(struct s2mpg10_meter *st, u8 val,
+> +					u8 rollback)
 
-diff --git a/drivers/iio/dac/mcp4728.c b/drivers/iio/dac/mcp4728.c
-index 1fe184d49fc5..12551c535d0d 100644
---- a/drivers/iio/dac/mcp4728.c
-+++ b/drivers/iio/dac/mcp4728.c
-@@ -14,12 +14,14 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/cleanup.h>
- #include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/i2c.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/regulator/consumer.h>
- 
-@@ -83,6 +85,7 @@ enum mcp4728_scale {
- 
- struct mcp4728_data {
- 	struct i2c_client *client;
-+	struct mutex lock; /* protects chdata, powerdown, and I2C transfers */
- 	bool powerdown;
- 	int scales_avail[MCP4728_N_SCALES * 2];
- 	struct mcp4728_channel_data chdata[MCP4728_N_CHANNELS];
-@@ -122,6 +125,8 @@ static ssize_t mcp4728_store_eeprom(struct device *dev,
- 	if (!state)
- 		return 0;
- 
-+	guard(mutex)(&data->lock);
-+
- 	outbuf[0] = FIELD_PREP(MCP4728_CMD_MASK, MCP4728_SW_CMD);
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
-@@ -182,10 +187,9 @@ static const struct attribute_group mcp4728_attribute_group = {
- 	.attrs = mcp4728_attributes,
- };
- 
--static int mcp4728_program_channel_cfg(int channel, struct iio_dev *indio_dev)
-+static int mcp4728_program_channel_cfg(struct mcp4728_data *data, int channel,
-+				       const struct mcp4728_channel_data *ch)
- {
--	struct mcp4728_data *data	= iio_priv(indio_dev);
--	struct mcp4728_channel_data *ch = &data->chdata[channel];
- 	u8 outbuf[3];
- 	int ret;
- 
-@@ -220,6 +224,8 @@ static int mcp4728_get_powerdown_mode(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	return data->chdata[chan->channel].pd_mode;
- }
- 
-@@ -229,6 +235,8 @@ static int mcp4728_set_powerdown_mode(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	data->chdata[chan->channel].pd_mode = mode;
- 
- 	return 0;
-@@ -241,6 +249,8 @@ static ssize_t mcp4728_read_powerdown(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	return sysfs_emit(buf, "%d\n", data->powerdown);
- }
- 
-@@ -333,8 +343,8 @@ static int mcp4728_find_matching_scale(struct mcp4728_data *data, int val,
- 	return -EINVAL;
- }
- 
--static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
--			     int val2)
-+static int mcp4728_set_scale(struct mcp4728_data *data,
-+			     struct mcp4728_channel_data *ch, int val, int val2)
- {
- 	int scale = mcp4728_find_matching_scale(data, val, val2);
- 
-@@ -343,15 +353,15 @@ static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
- 
- 	switch (scale) {
- 	case MCP4728_SCALE_VDD:
--		data->chdata[channel].ref_mode = MCP4728_VREF_EXTERNAL_VDD;
-+		ch->ref_mode = MCP4728_VREF_EXTERNAL_VDD;
- 		return 0;
- 	case MCP4728_SCALE_VINT_NO_GAIN:
--		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
--		data->chdata[channel].g_mode   = MCP4728_GAIN_X1;
-+		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-+		ch->g_mode = MCP4728_GAIN_X1;
- 		return 0;
- 	case MCP4728_SCALE_VINT_GAIN_X2:
--		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
--		data->chdata[channel].g_mode   = MCP4728_GAIN_X2;
-+		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-+		ch->g_mode = MCP4728_GAIN_X2;
- 		return 0;
- 	default:
- 		return -EINVAL;
-@@ -364,6 +374,8 @@ static int mcp4728_read_raw(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		*val = data->chdata[chan->channel].dac_value;
-@@ -380,20 +392,37 @@ static int mcp4728_write_raw(struct iio_dev *indio_dev,
- 			     int val2, long mask)
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
-+	struct mcp4728_channel_data ch;
- 	int ret;
- 
-+	guard(mutex)(&data->lock);
-+
-+	ch = data->chdata[chan->channel];
-+
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		if (val < 0 || val > GENMASK(MCP4728_RESOLUTION - 1, 0))
- 			return -EINVAL;
--		data->chdata[chan->channel].dac_value = val;
--		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-+
-+		ch.dac_value = val;
-+		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-+		if (ret)
-+			return ret;
-+
-+		data->chdata[chan->channel].dac_value = ch.dac_value;
-+		return 0;
- 	case IIO_CHAN_INFO_SCALE:
--		ret = mcp4728_set_scale(chan->channel, data, val, val2);
-+		ret = mcp4728_set_scale(data, &ch, val, val2);
- 		if (ret)
- 			return ret;
- 
--		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-+		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-+		if (ret)
-+			return ret;
-+
-+		data->chdata[chan->channel].ref_mode = ch.ref_mode;
-+		data->chdata[chan->channel].g_mode = ch.g_mode;
-+		return 0;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -458,12 +487,14 @@ static int mcp4728_suspend(struct device *dev)
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 	unsigned int i;
-+	int err;
-+
-+	guard(mutex)(&data->lock);
- 
- 	data->powerdown = true;
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
--		int err = mcp4728_program_channel_cfg(i, indio_dev);
--
-+		err = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
- 		if (err)
- 			return err;
- 	}
-@@ -474,14 +505,16 @@ static int mcp4728_resume(struct device *dev)
- {
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct mcp4728_data *data = iio_priv(indio_dev);
--	int err			  = 0;
- 	unsigned int i;
-+	int err = 0;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
- 
- 	data->powerdown = false;
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
--		int ret = mcp4728_program_channel_cfg(i, indio_dev);
--
-+		ret = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
- 		if (ret)
- 			err = ret;
- 	}
-@@ -537,6 +570,10 @@ static int mcp4728_probe(struct i2c_client *client)
- 	i2c_set_clientdata(client, indio_dev);
- 	data->client = client;
- 
-+	ret = devm_mutex_init(&client->dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_regulator_get_enable_read_voltage(&client->dev, "vdd");
- 	if (ret < 0)
- 		return ret;
+This helper seems useful before this patch, push back to where it
+first becomes useful.
+
+> +{
+> +	int ret;
+> +
+> +	lockdep_assert_held(&st->lock);
+> +
+> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> +				 S2MPG10_METER_DSM_TRIM_LOW, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> +				 S2MPG10_METER_DSM_TRIM_HIGH, val);
+> +	if (ret) {
+> +		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> +				   S2MPG10_METER_DSM_TRIM_LOW, rollback);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
+>  {
+>  	unsigned int lo, hi;
+> @@ -531,6 +578,9 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10=
+_meter *st)
+> =20
+>  	lockdep_assert_held(&st->lock);
+> =20
+> +	if (st->dsm_trim_applied)
+> +		return 0;
+> +
+>  	ret =3D regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
+>  	if (ret)
+>  		return ret;
+> @@ -544,36 +594,32 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg=
+10_meter *st)
+>  	trim =3D orig;
+>  	adjusted =3D min(trim + S2MPG10_METER_DSM_TRIM_OFFSET_WA, S8_MAX);
+> =20
+> -	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -				 S2MPG10_METER_DSM_TRIM_LOW, adjusted);
+> +	ret =3D s2mpg10_meter_dsm_trim_write(st, adjusted, orig);
+
+As below, push back to original patch.
+
+>  	if (ret)
+>  		return ret;
+> =20
+> -	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> -				 S2MPG10_METER_DSM_TRIM_HIGH, adjusted);
+> -	if (ret) {
+> -		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -				   S2MPG10_METER_DSM_TRIM_LOW, orig);
+> -		return ret;
+> -	}
+> -
+>  	st->dsm_trim_orig =3D orig;
+> +	st->dsm_trim_adjusted =3D adjusted;
+>  	st->dsm_trim_applied =3D true;
+>  	return 0;
+>  }
+> =20
+> -static void s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
+> +static int s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
+
+Push this signature change back to original patch to reduce churn.
+It is fine to always return 0 at that point.
+
+>  {
+> +	int ret;
+> +
+>  	lockdep_assert_held(&st->lock);
+> =20
+>  	if (!st->dsm_trim_applied)
+> -		return;
+> +		return 0;
+> +
+> +	ret =3D s2mpg10_meter_dsm_trim_write(st, st->dsm_trim_orig,
+> +					   st->dsm_trim_adjusted);
+> +	if (ret)
+> +		return ret;
+
+This can go back to the earlier patch as well.  No need to justify factoring
+out a helper that you are going to need later in the series.
+
+
+> =20
+> -	regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -			   S2MPG10_METER_DSM_TRIM_LOW, st->dsm_trim_orig);
+> -	regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> -			   S2MPG10_METER_DSM_TRIM_HIGH, st->dsm_trim_orig);
+>  	st->dsm_trim_applied =3D false;
+> +	return 0;
+>  }
+
+
+> +static int s2mpg10_meter_restore(struct device *dev)
+> +{
+> +	struct s2mpg10_meter *st =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	/*
+> +	 * The boot kernel or a power-off cycle may have changed or reset the
+> +	 * PMIC registers; clear dsm_trim_applied so hw_init() reads fresh.
+> +	 */
+> +	st->dsm_trim_applied =3D false;
+> +	st->needs_hw_init =3D true;
+> +	ret =3D s2mpg10_meter_ensure_hw_init(st);
+> +	if (ret) {
+> +		dev_err(dev, "failed to reinitialize meter on restore: %d\n",
+> +			ret);
+> +		if (st->buffered)
+> +			schedule_delayed_work(&st->resume_work, HZ);
+
+Perhaps a comment on why carrying on with this makes sense?
+
+> +		return ret;
+> +	}
+> +
+> +	if (!st->buffered)
+> +		return 0;
+> +
+> +	ret =3D s2mpg10_meter_restart_async(st);
+> +	if (ret) {
+> +		dev_err(dev, "failed to restart meter on restore: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+
+>=20
+
