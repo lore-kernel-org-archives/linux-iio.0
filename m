@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775903;
-	b=M7riney407iSG7pJm9hIRzpKNsQtQg3uiqM0EV8NDGQTx4TvyGBtw0vUzClVqtmeNVDb
-	 Z1EKXYfjl2Ud7Sau5VJLsvXwM0p65sCBB9CedN6W6dLCbpLYXMx+NPU3WXJoJAHwLdBPC
-	 /EES6zwsKqNLLDeqaSLbVmAVPicVKvb+/19U2ZthzxYuI97R8IvrApmQmOHyPxxLr6YKu
-	 pMbVW1QF3+B5l6Ih0iITSCHlwRUnviESzzPlPKe4WG3gpnbO4ohwi7mOqEjQ9TwV4u/az
-	 2PicmsTxMkSqPhpWAqEplDtY4qFYuE70k9qu4cqbIUI1V0Vgb+/JtkJS2YZ4H0oODTA==
+	t=1797776068;
+	b=vm/deTBeBDb/kbApUXb6CsgxFlP2LOy9t1QoD7SsI4VN4bAFMBweaaA4BcoR1y0cITa7
+	 N9Wtk1snE26JqUoYWCvXrYXpJz5yh7UQfyyFXgA5P83RC6h7U/c+/1VkRQeDn0H38f6ht
+	 VDx4TwYVE6IeIBjBm79+jgZ2ML45RuT//0RnAjXO6G0v0keamOACA0vQQYJ7cIG7H5yDe
+	 78+5tanlc8we8PeJMoW3i3joNURzCzespSX+ZsX0IkVK2ncShyEexjzC43u2IIjKBDUIF
+	 zUWx7iWQcGpHa57Cgz/tKOqf37wfJG4GU+IvyoppEXsg0KQnc4WifiiAXmVFtJFareQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775903;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=TcC7Wa97IMBgx38LUwA3+KVSRYuLvYy9/ls/5IyFBPk=;
-	b=GsUDhshgBhSAjCmkSv7bz2sveFtJEjQIlVTq1CD4g77v0Yz0Gq6edKplinuTaCfhC3aI
-	 aXK5/NQq7vUtii5AypdCN415dZXxJir7GSjwSV/ZTKvenPjf7n4qmYpWq8TpETxxw/rD4
-	 eWm44VZn8FF7cec3TiyGxdd6Z91DShFKdQHX42oSu8lc8c74GUZy2II74ZuKVfyjWbvaG
-	 PBvRCgUIyYCukzGDAPcH9Im867Vb1lY8XwLXFApVUnIQrgwp1qAElVKoq4tru54GSUM+8
-	 JkiwZROLAiOtNJRnq3LwSUbMBHnElTT1Gg1ayFCLJcQlXoRupZTGw3ftC8qGRXTQrrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776068;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8mHRv83xfEwpgcnfTVFh8IfLAJbOMc1rDSnSpRn/rOk=;
+	b=K9ErOLyIdcnvCslrl7Z2PlFgKXkaHTY1SfqhVGV6gyVXDBL1AIsZeq3gEm1VMgT+j9fC
+	 j2T35DONxc0VlbYEueR7+FIOhnPtfPPn5YM62iAV5Pb8GiwZ0+DSewTqtW4ZuB3bJMZDC
+	 8OP8bbs6ogvamGpDqP2hyZpbsRZaUleGjMPt9Ju4zk2acTWgCBSjgofwjYyWlRhcxNWe2
+	 cDRULnaIo3MEpKlBQxNqG9lRaR8YcFgWrbJNvdAY8le2gaweyM+rh7PsJHEFrgjHLD/5f
+	 teg3R7HeQhrsuo9J85WBdZQ/ojVtQsvJ7x7U22z44P4qad5i83ays3m8VmwSOsW7aGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=YbZir4cx;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Opeab5cy;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZx2E6sY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B26D606A31A
-	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 14:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B26D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D37606A31A;
+	Sun, 20 Dec 2026 14:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=YbZir4cx;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Opeab5cy
-DKIM-Signature: a=rsa-sha256; b=YbZir4cx6FoH4kkFfRKoSdZerlGVsgAcxCtWIz/aKIbQGm3BKB+fV3FjImFX8Vs96NjX4SBg9LJJN0BVMyy8A0V6fu5rDPmkovo0pVex37ngAo/nET71OxpMZ+pJQoxnY/kuFj6CdiAPx4zxEZYJMG6aw2PlRDf1dRPdxhf1BFmPo5UBmOELk/soaNXiH8UiCqASYM7l24E2Qvg0UIvVjjcr8+ZHcOHT089RTpziQ4fqte6/AlA4qOJmS1bAl/GNEBFCERBvnR2t6zU4V8IWz3vUfiWtJkNzpLS3E9KX4wGj0GTTFJXVVKQQands6bifWLdw6lgU4s4BCms9Y5PLkg==; s=purelymail3; d=jakkapong.dev; v=1; bh=M9l5ALLsV6spnab5YDSsW98j6jSLboe9rwZ9Lp20qMw=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=Opeab5cyn2vg06CYvy8owDfqJ23kgRzAtu6CnlFD9/CgFuc8qbsNcvitRVnfMsu9vMjmgOhpZcPh3gj8w9kZafYvOQUWn5m59fR1X28CKDYXAGh+HWSU90GB9DM1VOAj/tsnEKFji/pqfQv4r+ExS+DyHMLAtA7vKmo7Bn9dsio76YU4kyg58EBsqGa0xiODQ1gPVF2O91LaMG3kEJDXNHe+NT8MZm2bkPYaJrQXMGe2wA5aX3G/TDeVwSfziL3Szjz63Y7XIVBV4LJZbqA8FbSdyo4YhfjTp81i6YnoaQAub5VoNf0ype+XxDqp3QX9tLJt81HFp151uqG7DtwaHQ==; s=purelymail3; d=purelymail.com; v=1; bh=M9l5ALLsV6spnab5YDSsW98j6jSLboe9rwZ9Lp20qMw=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: linux-iio@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 892261486;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 20 Dec 2026 14:11:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZx2E6sY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB001F000D9;
+	Sun, 20 Dec 2026 14:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797776067;
+	bh=8mHRv83xfEwpgcnfTVFh8IfLAJbOMc1rDSnSpRn/rOk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oZx2E6sYWA4gNX92xqJMA+ehJsKJ34n1dguCQ0B0IkFAdZ8pxMdgXISqWuzOaolQt
+	 IY6ceRAeXIYLKoGOlHgOjic49vPGQNkZ9s3yKTQs/H+Q3JyDwFjutGAnLx2g9NU7WL
+	 gQkUT8Fidfvv3C5UvvEluY78mFuvKxsOvVaEsyTRjguE75pRloYzvQnHFzMneMLSwT
+	 NMMkIH+s1PTgC4GAb11AUD4Jb4sMXHflRqT/DfldHkcWfbMowKSVQHOslTVXyz1f/m
+	 xtOMhoRW9fcUBEWFH8nzDVJqTIShQmz4elCzbD1z53ORB8ArV3rNExqNwzwQK4ULPt
+	 yigG+zlMZpDcg==
+Date: Sun, 20 Dec 2026 14:14:17 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Cc: bruce.tsao@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH v2 1/4] dt-bindings: iio: dac: adi,ad5758: add AD5413
+Message-ID: <20261220141417.1f5cf5ad@jic23-hlaptop>
+In-Reply-To: <20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+	<20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -52,98 +64,207 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 20 Dec 2026 21:11:34 +0700
-Message-Id: <DNPMD8DKA3A0.3POMTN4WY5K5J@jakkapong.dev>
-Cc: <linux-iio@vger.kernel.org>, <jorge.marques@analog.com>,
- <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
- <dlechner@baylibre.com>, <andy@kernel.org>, <linux@analog.com>
-Subject: Re: [PATCH] iio: adc: ad4062: Reject non-power-of-two oversampling
- ratios
-From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
-To: "Jonathan Cameron" <jic23@kernel.org>, "Jakkapong Saksrisuwan"
- <me@jakkapong.dev>
-X-Mailer: aerc 0.22.0
-References: <20261220093714.23284-1-me@jakkapong.dev>
- <20261220125319.50970478@jic23-hlaptop>
-In-Reply-To: <20261220125319.50970478@jic23-hlaptop>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun Dec 20, 2026 at 7:53 PM +07, Jonathan Cameron wrote:
-> On Sun, 20 Dec 2026 16:37:14 +0700
-> Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
->
->> AVG_CONFIG register only support the oversampling with the power of 2.
->> Reject values for which is_power_of_2() is false so the driver does
->> not silently program a different averaging ratio.
->>=20
->
-> So what happens today if another value is programmed? What happens at the
-> edge conditions?
->
-As the output is the average of the over-sampled datapoints, the impact
-is not really visible as output, likely rounding differences.
+On Sun, 20 Dec 2026 01:20:05 +0800
+Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
 
-curently it takes the floor of log2 and write that "val - 1" as register
-value. When the value of 3 is used, we get "ilog2(3) - 1" , which is 0.
-From the datasheet 0 equal 2x oversampled.
+> From: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> The AD5413 is a single-channel, 14-bit current and voltage output DAC.
+> It shares the register map and the SPI protocol of the AD5758, but has
+> no dc-to-dc converter, offers a single range per output function
+> (+/-10.5 V or 0 mA to 24 mA) and has the SPI CRC enabled after reset.
+> Document it in the AD5758 binding instead of in a binding of its own.
+> 
+> As adi,dc-dc-mode and the range properties do not apply to the AD5413,
+> its output function is selected with adi,ch-func. The property is used
+> at the top level, as adi,ad74115 does for its single channel, with the
+> CH_FUNC_VOLTAGE_OUTPUT and CH_FUNC_CURRENT_OUTPUT values that
+> adi,ad5710r and adi,max22007 use per channel. This follows the
+> discussion of v1 [1]; comments from the devicetree maintainers on this
+> choice are welcome.
+> 
+> Also describe the pins the binding did not cover so far and that both
+> devices have: the FAULT output as an interrupt, the LDAC input as a
+> GPIO and an external reference on REFIN as a supply. The supplies are
+> named after the AVDD1, AVDD2, AVSS and VLOGIC pins; they are required
+> for the AD5413 and optional for the AD5758.
+> 
+> Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop [1]
+> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
+> ---
+>  .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 104 ++++++++++++++++++++-
+>  1 file changed, 100 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> index a0f2649129e0..c4c7e5da4f97 100644
+> --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> @@ -4,20 +4,61 @@
+>  $id: http://devicetree.org/schemas/iio/dac/adi,ad5758.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+>  
+> -title: Analog Devices AD5758 DAC
+> +title: Analog Devices AD5758 and AD5413 DACs
+>  
+>  maintainers:
+>    - Michael Hennerich <Michael.Hennerich@analog.com>
+>  
+> +description:
+> +  Single-channel current and voltage output DACs with an SPI interface. The
+> +  AD5758 is a 16-bit device with an integrated dc-to-dc converter. The AD5413
+> +  is a 14-bit device without the dc-to-dc converter; its output function is
+> +  selected with adi,ch-func.
+> +
+>  properties:
+>    compatible:
+> -    const: adi,ad5758
+> +    enum:
+> +      - adi,ad5413
+> +      - adi,ad5758
+>  
+>    reg:
+>      maxItems: 1
+>  
+>    spi-cpha: true
+>  
+> +  interrupts:
+> +    description: FAULT pin, active low.
+> +    maxItems: 1
+> +
+> +  ldac-gpios:
+> +    description: GPIO connected to the LDAC pin, active low.
+> +    maxItems: 1
+> +
+> +  avdd1-supply:
+> +    description: Positive analog supply on the AVDD1 pin.
 
-To summarize. When users asked for non supported oversample values, They
-get the highest power of 2 of what they asked.
+The addition of all these supplies made me wonder.  How as the ad5758 powered?
+Answer seems to be that it is an old binding from the text file days and we
+weren't too careful around supplies.
 
-|   asked                  |   oversampled    |
-|    3                     |        2         |
-| 5, 6, 7                  |        4         |
-| 9, 10, 11, 12, 13, 14, 15|        8         |
+If these are actually required for the older part, let us fix that up first
+in a precursor patch.  Given I doubt we have any users in tree I'm fine with
+annoying those out of tree with warnings.  So make them required if they
+are in practice required for that device to work (some might be optional,
+I haven't checked beyond looking at the block diagram in figure 1 of
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad5758.pdf
 
-I can see that this is more permissive, and the change would break any code
-currently asking for non supported values.=20
-
-
->> Datasheet: https://www.analog.com/media/en/technical-documentation/data-=
-sheets/ad4062.pdf
->>=20
-> No blank line here.
->> Fixes: d5284402d28f ("iio: adc: Add support for ad4062")
->
-> Unless something actually breaks (rather than giving slightly unexpected =
-rounding)
-> no fixes tag.
-understood
-
->
-> I'd have been keen to have this protection in the original driver
-> that we merged but now we have had code out there a while, I'm less than
-> certain we want to reject out of range values.  Probably fine to do that
-> for this driver as it provides oversampling_avail and so hopefully only
-> values that match were ever written.  Even so, needs a commit message
-> that talks more specifically about that ABI change.
-Will do.
-Can you confirm if v2 is warranted based on the potential drawback of
-the patch?
-I'll look forward to other comments as well.
-
->>  1 file changed, 1 insertion(+), 1 deletion(-)
->>=20
->> diff --git a/drivers/iio/adc/ad4062.c b/drivers/iio/adc/ad4062.c
->> index 8dadb978d762c..3c69dbe3a6dc4 100644
->> --- a/drivers/iio/adc/ad4062.c
->> +++ b/drivers/iio/adc/ad4062.c
->> @@ -333,7 +333,7 @@ static int ad4062_set_oversampling_ratio(struct ad40=
-62_state *st, int val, int v
->>  	const u32 _min =3D 1;
->>  	int ret;
->> =20
->> -	if (!in_range(val, _min, _max) || val2 !=3D 0)
->> +	if (!in_range(val, _min, _max) || val2 !=3D 0 || !is_power_of_2(val))
->>  		return -EINVAL;
->> =20
->>  	/* 1 disables oversampling */
+That should reduce the rules that you have to apply a bit.
 
 
 
---=20
-Best regards,
-Jakkapong Saksrisuwan
+> +
+> +  avdd2-supply:
+> +    description: Positive low voltage analog supply on the AVDD2 pin.
+> +
+> +  avss-supply:
+> +    description: Negative analog supply on the AVSS pin.
+> +
+> +  vlogic-supply:
+> +    description: Digital supply on the VLOGIC pin.
+> +
+> +  refin-supply:
+> +    description:
+> +      External 2.5 V reference connected to the REFIN pin. If not present, the
+> +      internal reference is used, with REFOUT connected to REFIN.
+> +
+> +  adi,ch-func:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    enum: [1, 2]
+> +    description:
+> +      Channel output function. The values are defined in
+> +      <dt-bindings/iio/addac/adi,ad74413r.h>. Use CH_FUNC_VOLTAGE_OUTPUT (1)
+> +      for voltage output or CH_FUNC_CURRENT_OUTPUT (2) for current output.
+> +
+>    adi,dc-dc-mode:
+>      $ref: /schemas/types.yaml#/definitions/uint32
+>      enum: [1, 2, 3]
+> @@ -96,20 +137,49 @@ required:
+>    - compatible
+>    - reg
+>    - spi-cpha
+> -  - adi,dc-dc-mode
+>  
+>  allOf:
+>    - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: adi,ad5413
+> +    then:
+> +      properties:
+> +        adi,dc-dc-mode: false
+> +        adi,dc-dc-ilim-microamp: false
+> +        adi,range-microvolt: false
+> +        adi,range-microamp: false
+> +      required:
+> +        - avdd1-supply
+> +        - avdd2-supply
+> +        - avss-supply
+> +        - vlogic-supply
+> +        - adi,ch-func
+> +    else:
+> +      properties:
+> +        adi,ch-func: false
+> +      required:
+> +        - adi,dc-dc-mode
+>    - if:
+>        properties:
+>          adi,dc-dc-mode:
+>            enum: [1, 3]
+> +      required:
+> +        - adi,dc-dc-mode
+>      then:
+>        properties:
+>          adi,range-microvolt: false
+>        required:
+>          - adi,range-microamp
+> -    else:
+> +  - if:
+> +      properties:
+> +        adi,dc-dc-mode:
+> +          const: 2
+> +      required:
+> +        - adi,dc-dc-mode
+> +    then:
+>        properties:
+>          adi,range-microamp: false
+>        required:
+> @@ -137,4 +207,30 @@ examples:
+>              adi,slew-time-us = <125000>;
+>          };
+>      };
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/iio/addac/adi,ad74413r.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    spi {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        dac@0 {
+> +            compatible = "adi,ad5413";
+> +            reg = <0>;
+> +            avdd1-supply = <&avdd1>;
+> +            avdd2-supply = <&avdd2>;
+> +            avss-supply = <&avss>;
+> +            vlogic-supply = <&vlogic>;
+> +            interrupt-parent = <&gpio>;
+> +            interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
+> +            ldac-gpios = <&gpio 24 GPIO_ACTIVE_LOW>;
+> +            reset-gpios = <&gpio 22 GPIO_ACTIVE_LOW>;
+> +            spi-cpha;
+> +            spi-max-frequency = <1000000>;
+> +            adi,ch-func = <CH_FUNC_VOLTAGE_OUTPUT>;
+> +            adi,slew-time-us = <125000>;
+> +        };
+> +    };
+>  ...
+> 
 
