@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782021;
-	b=as4dpH3HzGmSrjgJ1yE7CleastDBoPEyrhmUQnHE74ys8jlRuk1HkEAEHvbZi9LEYfpX
-	 9QvOxMQVPmqouUFrBcMxhO4J03SJwKqgtmjJmBPdwgsm9Y3BHk8wXb6H+6V+N4gf09gri
-	 b6dkXvaXpyIf1jUtu9nyTYtY6hFUxMwOJk5pHzNAI+afKNegbpW4GkYS4GWmsy2Rvw2GL
-	 ar7pxArvelb1Ej8TA+zwVJew8O0MmhDXAQJvlUDhu6fDUJHx6tQbGZC0Mun7IAaYF+nbL
-	 oHjCDThmVbDXNqv0MGWdJli+FLEZXYcUAQ5cnhQk0SjL5aDWwbDRXv3jG0h8VLy7rkg==
+	t=1797782102;
+	b=WWKcvftsyoG1R77t2gBAzE7kaU2Ypd5hZIOJRPE9YMEBP77Dc7LOoZ+CorfgD/Vhoueb
+	 RaZgIRLEJnZ8a6sOG782Flt8i5R0Vk7eO3v5BCkBUgtezAp27E0+9XAaWO796nu9OJjbd
+	 zC5/PPADKR0ogwpVkRVSU8dpDyevFpG7J8qZSeEEjHbMAjNRqnmqYlBltemNtdv+ErPQk
+	 oGXNixQGX++SfGrMdlshtUt9WoY2pFQnTBC/SzVrU7w8hhS4lpJHx33tsGrR1o318yzPP
+	 s+mpkpO+ZkLdPmltpbSJpuLbwgOCLKnKPd7YB/3YFUs5vyz9jr2vogsBGPkSo6UE++Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782102;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=a73+I0qj4ZGwRr/qbhLf367+3ZU/xDAcAgP2mvdXyDU=;
-	b=qQ6dJovnYJuRKzFcvTagW3kXOSRnJaqaWdPVUKqcdRtNG/RhzrjEiFSmhKP/ts43dKS3
-	 VgM1/VCOCoNZCuNDN2mDcW68wAd7qEjjY+V+3VHcPrLUnw31x17dTLUpa8TYHSDF/JWHE
-	 aOzg95hDHTCGWosdYfyTfh53Ta/D5/PkfyVV7DAv34wIQdJGK8/7mIE/0RtVT1W7ED1GO
-	 Dz+9FZcLlLZGDZJ3nMRxSBvv3r7gb1gT0unWFn7Nh99sd9VnvN+3qnI/mDViHNKJrWSbK
-	 gjGPqTxhhMoJsfTjcnfGL867jGyBCCDs7wiRiJT3wCpPboZv5W/wRZ0JxN6MIS21U+g==
+	bh=+vDqjO9wCBhZzR1pfT4R/ZUWYL9+056pGvk8n65yHFE=;
+	b=h1wrht2ddv2S3XWqR76AmlPMhnJ8T8spF4tlUTsfnal/KbwwOEIn6d355fJ4XuSP+nDG
+	 8COIPy1ppfTmcRIy8t07dED4lMpoDKqRIBHZ57AXjH4uI3/ZuFjv1QupJtBiFG9gjCfBq
+	 E8BIET8DCpS7HYtKt5hSMRpaYLoe7N54WPgGFbqF98+KW0r+kF2t4xezOHgoV3LLQbyqW
+	 N5wLnIIlq5VA4wg55QmyfvZVFSuATVwmlD0NdL88aajOo5tg7O9UPAPkGYHEgpaGYtk5d
+	 7F37w78EG3PNQfJKujwaiCyKqBjPSYglN8hUr3pdq5hiwVYkIiUMC2aiP4AkjTw1FWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvTnmWbE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMbe636X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FD8606A31A;
-	Sun, 20 Dec 2026 15:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84086606A31A;
+	Sun, 20 Dec 2026 15:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvTnmWbE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B521F000D9;
-	Sun, 20 Dec 2026 15:53:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMbe636X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336831F000D9;
+	Sun, 20 Dec 2026 15:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782021;
-	bh=a73+I0qj4ZGwRr/qbhLf367+3ZU/xDAcAgP2mvdXyDU=;
+	s=k20260515; t=1797782102;
+	bh=+vDqjO9wCBhZzR1pfT4R/ZUWYL9+056pGvk8n65yHFE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XvTnmWbEl6MRgZjosVuqU7qEgvdDDzKAKtaoJeah5u/CSyYSV3GZ2kwQaiPrloRTk
-	 wLCXe/DMlrqr8MaF775W9ag5RW8ajykwteY/XVlOWcEvb7TXySql1MOs5JwFTlnInl
-	 3IZ0fnV9FkAWsJKGqTOn9UZ+4+SQ4XMfv6Wm0ECRIHLOIQcUa1VjNrZ+unLtqsMeeE
-	 2u+mQCon55+UcQbgodiFvCFJWefo6WcVaEzAzc+Y8vEq20t94F2FQR36WfOaHhhWyO
-	 0p5mLiix+RQxb5xB/zub/QeuzuPkb176brXbEPzZzCi4yUsyO0GtkA6JmygGftz0e0
-	 zIF9NvbZzfd/g==
-Date: Sun, 20 Dec 2026 15:53:30 +0000
+	b=eMbe636X1AGWYnsM5tdH7rnjEHph3B3peo9BuOKY9y9fvPqJi6Let0nDBekNSMc45
+	 hxaMSibvXrnmyEj7iwjTGTQnPkPnL6Beeqe3szF6vO3gJOIlxrQFJM2yQTB08kxpf9
+	 otXKoXkuC4GKSnPHr3Bu9jQYsNbysRakmsePe4iZ8SUsPj5JOK5HwyRr+Ou5OkpEjK
+	 BoGK7dHT22s5d/baM6Kgcu+Yn6wcm+RLBJX/Ug5p4OVO8Ssz8Gi0WehCVBy8pB8/Rw
+	 WgasI/uSZz/2htgkZWzGwyM0xxlwMMtXx23zNsDmgBUg5PmDWiIi4M3xgbN5SnpBdK
+	 XWyFMEL+ZKzMg==
+Date: Sun, 20 Dec 2026 15:54:51 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Janani Sunil <janani.sunil@analog.com>
 Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -52,12 +52,12 @@ Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
  <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
  <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
  <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 14/21] iio: adc: ad4170-4: Require equal chopped
- excitation currents
-Message-ID: <20261220155330.1cdf8e61@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-14-8c0cc98464b5@analog.com>
+Subject: Re: [PATCH v3 15/21] iio: adc: ad4170-4: Fix channel count with 15
+ external channels
+Message-ID: <20261220155451.1b5c2b94@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-15-8c0cc98464b5@analog.com>
 References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-14-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-15-8c0cc98464b5@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,19 +71,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 16:10:34 +0100
+On Fri, 18 Dec 2026 16:10:35 +0100
 Janani Sunil <janani.sunil@analog.com> wrote:
 
-> Excitation current chopping periodically swaps the output pins of a
-> pair of current sources, which the datasheets state requires both
-> currents to have the same value. The driver enables chopping without
-> checking the currents, so a pair with an omitted, zero, or different
-> current is accepted and chopped. It also accepts three excitation
-> sources, of which only the first pair can be chopped.
+> ad4170_parse_channels() decides whether to append the temperature
+> channel from the child count already incremented for it. With 15
+> channel nodes the count reaches the 16 channel limit, so the
+> temperature channel is skipped while num_channels still accounts for
+> it. The timestamp lands in slot 15 and the advertised slot 16 is left
+> zeroed, which duplicates scan index 0 and makes probe fail.
 > 
-> Reject current chopping unless it uses two or four excitation sources
-> and both currents of each chopped pair are nonzero and equal.
+> Decide on the temperature channel from the number of channels actually
+> populated and derive num_channels from it.
 > 
-> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
+> Fixes: 03223844b8f2 ("iio: adc: ad4170-4: Add support for internal temperature sensor")
 > Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 Applied.
