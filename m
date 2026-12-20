@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797751633;
-	b=PSOlmyPMwhBlgzd7G8F4FPViEJr6qxVeC5eSdBL26omIIKjktsaISInAXVkzWQJ03rgT
-	 l0Q3iBCF2RwKOolLLMJKwImbC6AYrGS9HRObW6IRAGAznDF1WiWK1/bPnW0kA63D2+NTL
-	 GWrp6qxnhLY09zwtIWwfzoYXtIaA1kCPCbk4v5QyP2zdpbNa+HkgxWTmTNSAXF2nQ6mra
-	 FrA+9yHKwycUH/fQx2tdP5H6FfO+slmKzvfnEi+XDVg9LvGLkpuW17OaxSNPmUeZ5Y8wa
-	 LVUDFh5TbWHiVTCC6o0h0juIFJVowL+fKN/u6KuGH45JC/DLLeZBQDvxMRvH5zcL4Kw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797751633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DEMUtQnwGf0gWH4HIuENU7NyIuz0cznnC6LbMfAJeps=;
-	b=na+G2x5nGrM17q7ukjTradYj/3ifMz01eU9j+4BZyN4VGplrYMr06edXZjLBVCawskl4
-	 p5PY8GEtSMumvymTMkRhuY4CVJaBOqXsi9FQHryhxagZaP+j53tM3lxfqpIq32Rx6eSN4
-	 +UstLDZ+gLR2XDKejJ8bZQaUdQecgdChe5oUIBiewLihkNKL2B+QUrl8fOpcWh9CLP308
-	 erVUiegF4VqmtTUAzOJ52tgGCYvgw3jm4G4GVAwyC0NyTUahXaWKdXIKdx0o7PIKkQMdb
-	 4r7UpPYpwYmRCicMmQT4kG7MXQMKJUcixALe4WMevLAMPmmh62/Yt8I5nChm038Avcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbdYfkjr;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797755441;
+	b=DWPwAFVOnOv3sqWj1NkHpSNs/gI98t3H1381XgndWyj6llmWNf2W3Ayg/GXA43RWke4j
+	 ntCPWc3EvOnXYMkx0krvuYFxciyKBSM00Zsl1nmbA0p5Q2FBYosF2bTr0GpeYhQr96IfM
+	 wSglbZHMSchDvXqGnsxyBYMkdUagmgdA2b+P7aHxXj+jcfvFHs77jpHx8m+p6JYmL+3fX
+	 4Es5mQ4d/lkMjZDAleLRvOkpF49hgNwes4/+MIilALb7gaUWUcpdtmmuL2wJVIEuQMsYP
+	 ccjtUb95YvbpA4xb2igwZTp/ScaiqTZzmz/oVV57EwlUy+lrAl2CaGloRNaPa/32S3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755441;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=YniWVNIRxhcvAV45cGL6YoQ/4tULVpz0q4Ws37k4lSQ=;
+	b=eza5WHuWDTy1CIpT75AcrBhBzAfEV4eW61wrQp7ICxVLdDTmrfIrI7AJlGOWaPRJcUwE
+	 s7Em9dzrb1HjTZ6UmyqE12O4OMzZGMzAdjyEe/K/x8plZuCsPMt1lyXEiCoJixdz7Ozfl
+	 Dver95oLcxdXFwL4R/jo5f33wWsVSZqvcZ1BBAMCxoYQ4eN3gWIDJ5S445oZepOBSxeHm
+	 yuCsbXHXbwR1IVSXPC/B1T52pOnIQ+FwqGL24qUEQQcl8jD7A2mj+XX/QFyGE7g+wS+C4
+	 ymnA9HziggY8RfAgH6vAdWkNIImz+tmgGTXmgE7qlZ2mteYFb96DjE5ErR0EnX6Ibfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH4CCqIw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC67606A31A;
+	Sun, 20 Dec 2026 08:30:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH4CCqIw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797755440;
+	b=gfLX2j8wV3d2bTa30x83sfVAUhC3tzY0paWilnOxs/n5jE1OporpXuWk2gnKPLvb8QOV
+	 yqFyKY1CGnaT/ofiRqeqf2PU4SOZNcz+qBvmytz+9TDJQRovZq5gsS2F/BFRvDemgW+32
+	 i3K+3AvJxZ8TQOfDFsZRJjfJSjvshHYNK99/iEleDa8A3+lLU+gpP4jiyasJ0Ecd6Kbb9
+	 OR4Jl1KJJvJztcAEVPNn6S8BelnIkhQcOVZZp+S+gn8+pQzQYMSgSneGI5cA9rKbLFlLv
+	 J3OsSRR3QuRcA6zrL4KvHWM2KW4FNu9wfo2+lpSSavtajYTgLq7FSB0Qfaq0GQfs1gA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797755440;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YniWVNIRxhcvAV45cGL6YoQ/4tULVpz0q4Ws37k4lSQ=;
+	b=JI1dLI1f/zCg9+w2Cd6CHZyMG7RPhyDYSQEgH+yNQfHHpQ76I6jkRSABQ1XzvyaYJ3eW
+	 ZwpX4N1/ff95m14KCFNEpDr34t2+iDGxQa+Ruo2oikHN8DD6Tqvq2c3N37U46Wi44t9R2
+	 H+fkpjYbK0olppSLFJ0v8RJXj1W3YtXb+Tp+19tUnQ5l3TxUEz96xIcLaNL9w2q70ftYV
+	 eS1VIY2tlaJk/jGnuunbWVypedasBSCCruR5lHgUrpYUctPKIdRWJ6oW5g1zA3qyiZ2w5
+	 gKRXEHKdeckbtFbo24COD1DduauLweKRXwpeAiDiKBl4XMJPSVeu8dCtiwxAU2VZEDg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB75606A31A
-	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 07:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RbdYfkjr
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b546061d58so8281690c88.1
-        for <linux-iio@vger.kernel.org>; Sat, 19 Dec 2026 23:27:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797751631; x=1798356431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DEMUtQnwGf0gWH4HIuENU7NyIuz0cznnC6LbMfAJeps=;
-        b=RbdYfkjrRsd7QagCx8hHXxkKG89rfTJmSxs0yRmSRihOaWwTrFGezwdoJKxRzucaVU
-         gJmy6+U0BUCji9wVCw9zAzrYLryswTJsTXyP2ZSfkppS+jiPmmao+GTN6qOPA19fPkhV
-         HPTrjvjRznebInpHAE9MVIAbarYxq8KgsqKWuR/3eJtEqyXc+fFpv7g7tdJINwyr7dnZ
-         1ZpBq3LmZlRq4tPyrBhWcjAFqAga6w92L9AIk95TOKwy0rYV0i93LsOHJ7MthnXJMB99
-         qBspMkrYINMLGzYLMkAQxERzsEvx8aOTPxv1HIgHJVg54KVFCd7sfB6KhsXyH0kwnW/N
-         BK9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797751631; x=1798356431;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DEMUtQnwGf0gWH4HIuENU7NyIuz0cznnC6LbMfAJeps=;
-        b=fp/vLzZoSC6w5DhfoH0jKOsAoveXBdncrz5E7sXatqc9InFhgXk9RPNDIvfCZy4B1s
-         6oxdpjLexADj0aCvU9vEcyGgxJ23nsqUKgYVBu05a/4QOmRMhmHJl2B3D8+rDTS/eDXa
-         vc1COeLJlN4PQRPMZYblV+Zpc8IMhe9RWDnpyiubtmBpHVzzchS0XsKwFJsdo+/M5L9N
-         SBD4ah/vCEYpRa3CddoBSgIy3AODREE5mlMO6y9ohKYtegNXUyQlXDasSGubVsp+gFSu
-         neVihRTiTjj3JF30uYToOi4sDaATka2JC0KlAccTZ/hTnRb6w0cPgPv17jt9D9VV+Jds
-         oikg==
-X-Gm-Message-State: AB4q+uFHEjE7vC2LduhiTVlJxFtLfDO1yvqUylSDJE6C6DsFAHgGlf55
-	eBr/4dD1JqbrI8ehi9tc6SWA9H6tq1Kyuhr9JLNFKnaowN4LYBb93zU4
-X-Gm-Gg: AZFdTZcbVpIPXxI4EH2AELdwDKiTSHWCuwdL8PJn6G5n6VVLcdJYSZHXozLtFpEOJ43
-	sJR4nD0W0FfBwD9zMsMuvO3tJ9K3QIP9lO+7wK6TWXi5FaqOS9RmWrz9XhXdIjHJrboMhuku/5y
-	2mfvm5ABTASMGLlfFwRdIQoyp7uX0dQWEEdZd1zC5AaF0DXa24/8xJUxhY4N62/5e3GS6BoEULV
-	2X106HENU2RCb+Ur1dHo9t5xtSGwYY+K9Wm7uL4DAW3QUfKvwOg5uLuSShcHyK/GT0TUOJf+ZpX
-	nyFi0511RARjvPkgvjaETkr+9c7Sa24Jcz0ZBBqxr3iUfzhO//qUxpcrKvEfMb5jLC+9PohfkYR
-	DNruUYOoob+lpNlBZHZl+rkm+eNubdbIQcOqh/Xb91z5uIBoVuYcln1+dpd3I3jw8PQpvy80yqq
-	8UxJZ3JUUrU+AP9i2q+aRO4tnXTWr5i1iuVekBsu4tLCV+qjmMIGDrwpbMnFa0J81P0XecVYuVN
-	tr0T0oBxdC/M3MkPFEO+0gW/xZbDG8QmyTmySrKjoih+KZhOAa5aTWXU8c86p/Qyxz7jYO1whQm
-	JKFR5l8CrWBywNex2gnLgIANmgb46nOnmr4NXtXeegaHgPMs6EXS7EhYXRgyED35WcqpbHHNSfq
-	SG/Md0m6K2cdXxzyxsfGtkjYptK/2DBdo
-X-Received: by 2002:a05:7300:578d:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38a9cfd8ff9mr5512414eec.31.1797751631170;
-        Sat, 19 Dec 2026 23:27:11 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm13332278eec.13.2026.12.19.23.27.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 23:27:10 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andrea Collamati <andrea.collamati@gmail.com>,
-	Qian Xiao <heyheyco@gmail.com>
-Subject: [PATCH v2] iio: dac: mcp4728: Update cached channel data only on success
-Date: Sat, 19 Dec 2026 23:27:08 -0800
-Message-ID: <20261220072708.3690592-1-heyheyco@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 45CC61F000DA;
+	Sun, 20 Dec 2026 08:30:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797755440;
+	bh=YniWVNIRxhcvAV45cGL6YoQ/4tULVpz0q4Ws37k4lSQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HH4CCqIwO1bO7W6xwUn0p9IAubC9UFFQjhhv8B5kgw7PiKGDfu7MCJNOzjO4OytR+
+	 zlL89UwIKi88+xrKqihY/d6/QVVJUpLd05P+7/tB9BSBGWVA7LfQhuv76oQz1GGSjJ
+	 fI6WxJpno7VsiiVbGUmysTBvYVb/8K1s9nYCI4N7weBpJQo/CkzBILE+F6r+JZcEL1
+	 z+EC359REjcIW7QO90vt+J3jbz2C81Z0upDAimhHb6yGa3Obp8wepvcZTK/R0RvPwF
+	 8IR3wsiQQxjXEWReHfkShngoLpxK4dyu7VZc5vCOssS2uxTPVqEyViDCCEnvy5n5q6
+	 myldpeS9TJf+Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B788455BA8;
+	Sun, 20 Dec 2026 08:30:39 +0000 (UTC)
+From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
+Subject: [PATCH v4 0/3] iio: adc: add NXP PCF8591 driver
+Date: Sun, 20 Dec 2026 16:30:44 +0800
+Message-Id: <20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -97,159 +83,98 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTQrCMBAF4KuUrI1kpmnauvIe4qJJpzaC/UstS
+ undTSqIIgqzefC+NzNzNFhybBfNbKDJOts2PshNxExdNCfitvSZoUAFCMCtbXlnqizJgU/AQWO
+ WS5NikRDzqBuosrd18HB8ZnfVZzJjWAmN2rqxHe7rxwlC7+e4P8FzUKVJY1KQi33fb017YWF5w
+ v8Wvc1ELBWmKHVafNj43eKXjb2lAgyQUkJK/bLLsjwAwiTArjMBAAA=
+X-Change-ID: 20261211-iio-pcf8591-v1-1b2894c72a5e
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>, 
+ Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Miao Tianzhong <3514767322@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755447; l=3092;
+ i=3514767322@qq.com; s=default; h=from:subject:message-id;
+ bh=8n65iLfaIgtKRJVHEUgSSWmhjYmZSr22s+Ua40jG6QE=;
+ b=CoCEBwrdGNYLIlVTWThVE2ovW2pq5gvoQ9t3DVmBrcIbbVp8kDEX9WjJQ/hkOejc8o1H/AgFz
+ 16DifXynRd0BWTHsclRS1xUjvdsr93uNG31GHYQkof5n5A0V0dJVGcV
+X-Developer-Key: i=3514767322@qq.com; a=ed25519;
+ pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
+X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
+ auth_id=1791
+X-Original-From: Miao Tianzhong <3514767322@qq.com>
+Reply-To: 3514767322@qq.com
 
-mcp4728_write_raw() mutates data->chdata[] before
-mcp4728_program_channel_cfg() sends the I2C transfer: IIO_CHAN_INFO_RAW
-assigns dac_value directly, and IIO_CHAN_INFO_SCALE updates ref_mode and
-g_mode via mcp4728_set_scale(). If the I2C transfer fails, the software
-cache retains values that never reached the DAC. Subsequent readbacks
-report the failed value, and powerdown exit, EEPROM store, or a later
-write to the other attribute on the same channel will program that
-uncommitted value into the chip because each Multi-Write frame carries
-all channel fields together.
+The NXP PCF8591 is an 8-bit A/D and D/A converter with four analog inputs
+(single-ended or differential), one analog output, VDD and VREF supplies,
+and an optional external clock input. It is currently supported by the
+hwmon driver; since it is primarily an A/D converter with a single D/A
+output, this series adds an IIO driver and devicetree binding and marks
+the hwmon driver as deprecated.
 
-Pass the target mcp4728_channel_data into mcp4728_program_channel_cfg()
-so mcp4728_write_raw() can stage updates in a local copy and commit the
-modified fields to data->chdata[] only after the I2C write succeeds.
-This matches commit 098a4c37dc88 ("iio: dac: mcp4725: Update the cached
-DAC value only on success").
+The chip is still used on embedded boards for simple analog sensors
+(thermistors, light sensors, potentiometers); its DAC output is useful
+for setpoints and control signals.
 
-Fixes: 7b24a034ad90 ("iio: add MCP4728 I2C DAC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qian Xiao <heyheyco@gmail.com>
----
+Patch 1 adds the binding, patch 2 the driver, and patch 3 deprecates the
+hwmon driver and makes it depend on PCF8591_ADC = n.
+
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
+PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
+check. Thanks to Aurelien Jarno for confirming the direction.
+
+Changes in v4:
+- The hwmon driver depends on PCF8591_ADC = n, so SENSORS_PCF8591 is also
+  excluded when the IIO driver is built as a module.
+- The binding documents the one-cell channel mapping used by the driver:
+  channels 0-3 single-ended, 4-7 differential, 8 output.
+- The optional external clock input is enabled by the driver.
+- The driver requires vdd-supply and falls back to raw values when
+  vref-supply is not available (e.g. for manually instantiated devices);
+  the binding requires both supplies for devicetree.
+- Link to v3: https://patch.msgid.link/20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com
+
+Changes in v3:
+- The binding uses the #io-channel-cells property name and documents the
+  channel mapping through it.
+- Guenter's Acked-by is on the hwmon deprecation patch.
+- The header keeps only the copyright reference to the original driver.
+- Link to v2: https://patch.msgid.link/20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com
+
 Changes in v2:
-- Wrap mcp4728_set_scale() parameters on logical borders (Andy Shevchenko).
-- Declare err/ret separately from the mcp4728_program_channel_cfg() calls
-  in mcp4728_suspend() and mcp4728_resume() (Andy Shevchenko).
+- The binding describes the supplies, the optional clock and the channel
+  cells.
+- The hwmon deprecation patch was added with the Kconfig dependency.
+- The driver drops unneeded includes, adds a guard() scope, returns
+  -ERANGE for out-of-range DAC values, and keeps only the copyright
+  reference to the original driver.
+- Link to v1: https://patch.msgid.link/20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com
 
-v1: https://lore.kernel.org/linux-iio/20261218000142.2516396-1-heyheyco@gmail.com/
+---
+Miao Tianzhong (3):
+      dt-bindings: iio: adc: add NXP PCF8591
+      iio: adc: add NXP PCF8591 driver
+      hwmon: (pcf8591) deprecate the driver
 
-Compile-tested only (x86_64 defconfig + CONFIG_IIO=y, CONFIG_MCP4728=m,
-W=1, zero warnings). No MCP4728 hardware was available, so this was not
-runtime-tested.
+ .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  63 ++++
+ Documentation/hwmon/pcf8591.rst                    |   6 +
+ drivers/hwmon/Kconfig                              |   8 +-
+ drivers/iio/adc/Kconfig                            |  10 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/pcf8591-adc.c                      | 367 +++++++++++++++++++++
+ 6 files changed, 453 insertions(+), 2 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
 
- drivers/iio/dac/mcp4728.c | 50 ++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 19 deletions(-)
+Best regards,
+--  
+Miao Tianzhong <3514767322@qq.com>
 
-diff --git a/drivers/iio/dac/mcp4728.c b/drivers/iio/dac/mcp4728.c
-index 1fe184d49fc5..8f661aca43f3 100644
---- a/drivers/iio/dac/mcp4728.c
-+++ b/drivers/iio/dac/mcp4728.c
-@@ -182,10 +182,9 @@ static const struct attribute_group mcp4728_attribute_group = {
- 	.attrs = mcp4728_attributes,
- };
- 
--static int mcp4728_program_channel_cfg(int channel, struct iio_dev *indio_dev)
-+static int mcp4728_program_channel_cfg(struct mcp4728_data *data, int channel,
-+				       const struct mcp4728_channel_data *ch)
- {
--	struct mcp4728_data *data	= iio_priv(indio_dev);
--	struct mcp4728_channel_data *ch = &data->chdata[channel];
- 	u8 outbuf[3];
- 	int ret;
- 
-@@ -333,8 +332,8 @@ static int mcp4728_find_matching_scale(struct mcp4728_data *data, int val,
- 	return -EINVAL;
- }
- 
--static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
--			     int val2)
-+static int mcp4728_set_scale(struct mcp4728_data *data,
-+			     struct mcp4728_channel_data *ch, int val, int val2)
- {
- 	int scale = mcp4728_find_matching_scale(data, val, val2);
- 
-@@ -343,15 +342,15 @@ static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
- 
- 	switch (scale) {
- 	case MCP4728_SCALE_VDD:
--		data->chdata[channel].ref_mode = MCP4728_VREF_EXTERNAL_VDD;
-+		ch->ref_mode = MCP4728_VREF_EXTERNAL_VDD;
- 		return 0;
- 	case MCP4728_SCALE_VINT_NO_GAIN:
--		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
--		data->chdata[channel].g_mode   = MCP4728_GAIN_X1;
-+		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-+		ch->g_mode = MCP4728_GAIN_X1;
- 		return 0;
- 	case MCP4728_SCALE_VINT_GAIN_X2:
--		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
--		data->chdata[channel].g_mode   = MCP4728_GAIN_X2;
-+		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-+		ch->g_mode = MCP4728_GAIN_X2;
- 		return 0;
- 	default:
- 		return -EINVAL;
-@@ -380,20 +379,33 @@ static int mcp4728_write_raw(struct iio_dev *indio_dev,
- 			     int val2, long mask)
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
-+	struct mcp4728_channel_data ch = data->chdata[chan->channel];
- 	int ret;
- 
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		if (val < 0 || val > GENMASK(MCP4728_RESOLUTION - 1, 0))
- 			return -EINVAL;
--		data->chdata[chan->channel].dac_value = val;
--		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-+
-+		ch.dac_value = val;
-+		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-+		if (ret)
-+			return ret;
-+
-+		data->chdata[chan->channel].dac_value = ch.dac_value;
-+		return 0;
- 	case IIO_CHAN_INFO_SCALE:
--		ret = mcp4728_set_scale(chan->channel, data, val, val2);
-+		ret = mcp4728_set_scale(data, &ch, val, val2);
-+		if (ret)
-+			return ret;
-+
-+		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
- 		if (ret)
- 			return ret;
- 
--		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-+		data->chdata[chan->channel].ref_mode = ch.ref_mode;
-+		data->chdata[chan->channel].g_mode = ch.g_mode;
-+		return 0;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -458,12 +470,12 @@ static int mcp4728_suspend(struct device *dev)
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 	unsigned int i;
-+	int err;
- 
- 	data->powerdown = true;
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
--		int err = mcp4728_program_channel_cfg(i, indio_dev);
--
-+		err = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
- 		if (err)
- 			return err;
- 	}
-@@ -474,14 +486,14 @@ static int mcp4728_resume(struct device *dev)
- {
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct mcp4728_data *data = iio_priv(indio_dev);
--	int err			  = 0;
- 	unsigned int i;
-+	int err = 0;
-+	int ret;
- 
- 	data->powerdown = false;
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
--		int ret = mcp4728_program_channel_cfg(i, indio_dev);
--
-+		ret = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
- 		if (ret)
- 			err = ret;
- 	}
+
