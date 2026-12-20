@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780264;
-	b=5QHhBnRD3fAxzqG06HQCK8QTlv27Y5x560z1TRMSVSaOLrCHszQX8Exd7bbSgHQMdPO7
-	 G9hH6MdXtkeeM3gVI1Ha16/qPMYuAs+4dt8VcaZYL8D3SwnKpx21rpQkPj4KTPeVXhZ1E
-	 ISAtnOY72SIFF8SdWjf+MZfMRCYxhtkUgw1fpHS7EXi+gAYBX+AguGcrfqHKBxht1iLgr
-	 SZHHwCn/C2xtFdwkgwE/DL3xEb6leAaEBcsK6RMluf4xGQTsbQGXJsmD8pvE4iI47tTj2
-	 t/AQbmumfiAiM/IbtlO61dAdKOjPWACYpTcaRKN70CN2sjaVVkO7oXe4KOaEVAgFioA==
+	t=1797780301;
+	b=l2P2x62l4XSZRsmxHPoMZq5aMHhHfQP5Anklpnb/2YVTSYUHWycBIxVycQRxFSKMSykx
+	 +Nm7+dUP3bsomXvI0OCJFeJF0qiy310xw8xv74iiFcOt7PWECgCHm+Yzs8v9dc+G9j7Cy
+	 5sflSqCPE+eEgF4vscbD/xqf/67qkaCk/pCDxPO0MwK2DuhIsZtGHrN0JClLhNCV1t1Ze
+	 6bH3DVnDmpnEsoVyBW8pPnNcl05oZ2qHM69E78TPg3MevJPI0s03/GLTCYk9uouPCggP5
+	 f0ZpbnIFI5oCGxrc8ADmrYBoeG2Klq8YiqdizbGVVvKufA8JFSsQ/QyK/nTw1okXOCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780264;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TriOyPpNg15wGGjaiEFF+YnSdMpm49haIOe5D75ytNE=;
-	b=g1aAXz3czORhYL9tLhxBsKd1oZci97TMV12Fp8rB4I8y1yeg8J280STnNEHqfij/SXyb
-	 yxtP0WQLvsOk3NjHGDA6qcAx0/gr3/jGgepCZoHmA8YbCROnzpunybYGC+BlzndUAkeM1
-	 s92OW52USzj1NklfjFoDk2pTRdwsXaRFhbLaf6f6dxVuzdNQU3esiBy6zIka/NErR+3NF
-	 pF+81zg18XgFIvh2iFR5WFPDjT/R36zHci3Jw5XiPPFlglydjqKfT9biCvgt8WF7Y1vBZ
-	 ru6cg7xAbL/wsipLq1NAGHJhILsZaYiRDx/sRi1+DwUdFV8xmY5MzOpPAQ0jg1I9Hmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780301;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=28D6vF4eAH2TdJ+Pm5k0dkcev7/tteCI7/Pl61BrdzY=;
+	b=48aZAnT8Md904OXgd/dZasRvZEZpYXJVVFW34XgdHv8i3deTACjiZaUVMk5/G/CEcv38
+	 z0hm+BmB/9vRP9Hsv7XkdRo40wv9nXudPITaSckWDR7OjexkDBWgLOg72leT/AQJtU0sq
+	 ho/vjOH96ozQq6/FKaRuV3c3G1/qXyug/nc01QJLR5z95ujcZhNkFuFGD4Pu9nO+H+/CJ
+	 lerM98bzPAG8d3K/vz8Jh7cUhpETqWv0GsAfGNTT+lxwhkCntjN4ZtxzRk2DT1YDTOCYS
+	 CUK+VH1P6V6+wCce63jGY9IravKAKM2BX0pXjMk0d9+CyPMqVAieBCmbDvRSrp+uJtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VBbBP5if;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (unknown [109.224.244.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZH3e6cM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D3D606A325
-	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 15:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D3D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECFE606A31A;
+	Sun, 20 Dec 2026 15:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VBbBP5if
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797780262; x=1798039462;
-	bh=TriOyPpNg15wGGjaiEFF+YnSdMpm49haIOe5D75ytNE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VBbBP5ifZwy/KLKFenst5QsUdl4114EXSHC6u3C7fUZVZnrvIYZXqaN1vm6WteOFg
-	 fz1B1z3bFuO4zyUR0GpgFNe3OUhSjb0hqQ+F6HVT90XLSxGCZ3GM1yQXDKEcbpsIXd
-	 26vN5C7zGC3/eP4PJ0R6oucJTSoo1D/CowwvafI6Oil66kKL/XH2Yqan+HiWeDY/xE
-	 AKVLSNMiGgRS+IP6tuKojvV4BlQ5ARrc+pJBotsOGkM1higjMJJUWLvQmlAXrhSBFM
-	 3iEr6ZIfOIU6dGV+G83pb/WVev/EPgJlHRQ9khXmWo3Y35ApYaxaLMfhAMyojzv3pR
-	 j0pREi42xbjiw==
-Date: Sun, 20 Dec 2026 15:24:14 +0000
-To: Jonathan Cameron <jic23@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 3/4] iio: adc: mt6577_auxadc: convert driver to modern APIs
-Message-ID: <Biipqfs19eKDlLpQe4s04uCltEVR0mt8w7GH4qoFKiE_2dGoxUWCcOPgPgyD_JKYcphoReUy97Prla6bsQHjrHZmgw0Oy8gsOt27Z-gqDbg=@protonmail.com>
-In-Reply-To: <20261220151525.30f92d68@jic23-hlaptop>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com> <20261219-6768-adc-v1-3-6f05e5eb6d37@protonmail.com> <20261220151525.30f92d68@jic23-hlaptop>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ee7bee1ded15fb135bd093757a4c72a67f099191
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZH3e6cM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC6D51F000D9;
+	Sun, 20 Dec 2026 15:24:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797780301;
+	bh=28D6vF4eAH2TdJ+Pm5k0dkcev7/tteCI7/Pl61BrdzY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SZH3e6cM0S+oeI+VnNeddEki8Yug5zEnVLAshOOah+d8bO/YHRlnQlQCnsbymrON+
+	 zjvgy4MUxGa1KMaWSM/lcELV3zAN9+P3ecdq1D1eQx4hNOj7PiFT/XUIWpgTD8lQZI
+	 l5f4o5vZ9kgkDjFtEilegSl+qlOMrOcvs7LMj+3V4GYbf1VucIMqtqukD7lHCZmM+G
+	 7Swv+z9OFbdvmytlnQ42gU7klE+BLgnEbwrJg5QsXZiaWl7XOk0OuyVj+eHVl1AgyQ
+	 qDWoAoamji/TSBDP9B2M/3Cj94MGUFbgB7c2bJmhVv1fkDhA7zlA25G1/gMD0Wl6vh
+	 gYihsGJ0XLAeA==
+Date: Sun, 20 Dec 2026 15:24:52 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>
+Cc: linux-iio@vger.kernel.org, andy@kernel.org, dlechner@baylibre.com,
+ nuno.sa@analog.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] iio: adc: mcp320x: Add support for MCP3302 and
+ MCP3304
+Message-ID: <20261220152452.3e279dbf@jic23-hlaptop>
+In-Reply-To: <20261219095752.9193-1-me@jakkapong.dev>
+References: <20261219095752.9193-1-me@jakkapong.dev>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,40 +61,55 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Jonathan,
+On Sat, 19 Dec 2026 16:57:49 +0700
+Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
 
-On Sunday, December 20th, 2026 at 5:15 PM, Jonathan Cameron <jic23@kernel.o=
-rg> wrote:
+> Add the MCP3302 and MCP3304, 13-bit differential ADCs, to the mcp320x
+> driver. Build-tested only; not tested on hardware.
 
-> On Sat, 19 Dec 2026 17:04:59 +0200
-> Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wro=
-te:
->=20
-> > From: Roman Vivchar <rva333@protonmail.com>
-> >
-> > This driver already partially uses devm_* APIs, except the mutex, which
-> > is initialized with mutex_init() and never destroyed. Replace it with
-> > devm_mutex_init for additional debugging features. Also replace manual
-> > locking with guard() macro to get rid of goto and return error in-place=
-.
-> > Finally, replace &pdev->dev boilerplate with local 'dev' variable.
-> >
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->=20
-> There seem to be several different types of change in here.
-> Generally for that we would break them up into individual patches with
-> one per type of change.
->
-> Here that would be one for the guard() usage + refactoring that enables
-> and one for the local variable dev.  Fine to role the devm_mutex_init()
-> into that second one to reduce churn.
+I'm always a bit nervous of untested device additions except when
+they are done by someone deeply familiar with the driver and who is
+testing with similar parts.
 
-This driver looks pretty small to split refactoring. If you prefer
-separate patches anyway, I'll split this into (1) guard() and
-(2) devm_mutex_init() + dev variable.
+These seems simple enough that we shouldn't have a problem though.
+So LGTM but I'll leave on list for others to take a look, particularly
+to get tags on the dt-binding.
 
-Best regards,
-Roman
+Thanks,
+
+Jonathan
+
+> 
+> Changes in v3:
+> - group the parts in the Kconfig help and give their resolution and
+>   number of inputs (Andy)
+> - drop the two comments on the MCP3302 and MCP3304 chip info
+>   entries (Jonathan)
+> - let the MCP3304 fall back to microchip,mcp3302 (Krzysztof)
+> 
+> Changes in v2:
+> - add this cover letter (Andy)
+> - convert the Kconfig part list to one per line (Andy)
+> - use get_unaligned_be16() (Jonathan)
+> - explain why no fallback compatible is used (Conor)
+> - describe the parts as differential, not pseudo-differential
+> 
+> v2: https://lore.kernel.org/all/20261208040902.66513-1-me@jakkapong.dev
+> v1: https://lore.kernel.org/all/20261204110214.40106-1-me@jakkapong.dev
+> 
+> Jakkapong Saksrisuwan (3):
+>   dt-bindings: iio: adc: microchip,mcp3201: add MCP3302 and MCP3304
+>   iio: adc: mcp320x: Group supported parts in Kconfig help
+>   iio: adc: mcp320x: Add support for MCP3302 and MCP3304
+> 
+>  .../bindings/iio/adc/microchip,mcp3201.yaml   | 33 +++++++++++--------
+>  drivers/iio/adc/Kconfig                       | 10 +++---
+>  drivers/iio/adc/mcp320x.c                     | 26 +++++++++++++++
+>  3 files changed, 51 insertions(+), 18 deletions(-)
+> 
+> 
+> base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+
