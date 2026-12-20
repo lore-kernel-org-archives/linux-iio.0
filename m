@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806277;
-	b=08aQfxqZc6HyQH33bKlKwFFakImsqj9lyMACrsIIw0a6oKyQPGINJdH6ntrk9H1AcpT0
-	 JC2egCw+gQ9Cwl/YpMkl7wy+OZF8i58l+5nkpTec04dmLvR6kFQHl8/UnueN1njkKQ13d
-	 eeffNiFnfKHr6cS7+tsVJ23uyrHfsqpkw7F+sABM1esk0kD320RiXJYob7V+6T+vxbuPQ
-	 tTT9NfT4OnB+vG5dov6//THDBA/kjMQXi+SOQK0g6qBKedVT3xTA5ZUERRhvtpMyoPjjP
-	 635pYrNfoxBU2yESfDNjKd3wjkw4cQOE/xuRJ29CL27IAG8h0YRdls+BEZ5TIbOMugA==
+	t=1797806278;
+	b=gBZ38RU/GioG5WJA00PNJFWLrHpD2CNhmVsjCjPdBxuoI6QAhXOIGhGf2oxOXhBElizH
+	 FKOLF9th9dCI1WQaoOhEnxARbZaMDCuja5eLnVrKkMHGlzBPJQLdCxPBs5MZfyHIw8OF7
+	 8XLEmIjqnVWM/OBRFLXPxIp2pmjAlx9E9dfNj7xCZiWW/IL/iJ2y1zJL8kDRBsR+EWJ8t
+	 x1S1T6doHfLzcXbzw9i2+RKB2/S7SqToijJsSiZHa80h52TadcwZZJPedRZwVHrFb0N4Y
+	 sdQ5tg1bUvIPsxFYOH0wZFMcJKWvtgg/Dy8lPbo3XV1DSZW/A1r4FJsu6l1kHNRtb6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806278;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=oXjcEjjubA5I98LPGkJlxTaPRe2FvMiUnp6EGnjk79U=;
-	b=Y0w8lT2lNCkOcbz+EghW3bfhvfIsb6Au1CPt2JhfpK2neKGUJwzxzfqmbdKLpRPGCRFd
-	 KLJp2gbpHAYqsgYu8Q8Ct4998ZX7ARIZXImZlWmv3p8xpvqyiOOoTb4C6EZJv8wfuY8QP
-	 mCUuXedsq8P7Ft6eBNg/HcC1/HupJsJm721kGSFfMmWLmdEznH8aWTHTYMtWI17PWoJeM
-	 QeJCoIgcPzX576WY+e6d5mlancf/B74tZwOQpIkvDF4CEJQVMoFhfU449jVViNPWT7l3R
-	 DpWko8ly1uFv01Y7KhWVjLD07eLdsbPUNquoaemfCP3+quagYjjtsAY72BwxFGW3zMg==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p3BbvAWh/mTP0q1PiiRkT2q24M4TP0iEqxmScLCgzVY=;
+	b=v/WoP6XZmYVSOHOuY5Oc/Q0ZQxxRfhDxNg0gxe4uFcMh12rc6jboPCS7EH1Ge5nV/x1z
+	 qbnjk7BW0RdRfVSS6thRezUtoPsAwD5LqFfnfBsQI5/IU8IG1Qb8Ce7z1QUMwm59WWUNF
+	 stu+VPhgdJx0g1tZ39qfz/qIlkF3JQ+oS05Sq9GFdfBIOpTxWI1XEBKj3+0N8iZGDKkKy
+	 TPWDE5iDUPJZR60OdYfSj1jwkxBXKdWc4IRSvfuesiA2a+ldi9okLkJxFDeoj237jQ/pY
+	 XSbPThvjr4auoV06ub+DYwUuUfLv6OLaomFEKKW7yFGM9JVjX1Dx2J8RhxSHaYOOC4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tuxtab.com;
 	spf=pass smtp.mailfrom=tuxtab.com;
-	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=UPzmf1QM;
+	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=bRiazE7q;
 	arc=none smtp.remote-ip=51.195.150.36
 Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C39AA606A332;
-	Sun, 20 Dec 2026 22:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C39AA606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688AA606A69D;
+	Sun, 20 Dec 2026 22:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 688AA606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=UPzmf1QM
+	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=bRiazE7q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
-	s=2016050301; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	s=2016050301; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
+	:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=oXjcEjjubA5I98LPGkJlxTaPRe2FvMiUnp6EGnjk79U=; b=UPzmf1QMxt3v6FF8CC1PkZWp7v
-	KIFf3c17qxQX9NOgh0zjq5RGb2gPx2RBGSbVL/K5JEx6lRZrR/8tBX3zmh6ds5SeExNjF0x9ZMHCC
-	0xgo69G7FO+mZc4UZcYN41tejHV8r/01WN1MNrzRiVog2tC2aWWxb2KD0QyNjcFeGM4w=;
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=p3BbvAWh/mTP0q1PiiRkT2q24M4TP0iEqxmScLCgzVY=; b=bRiazE7qUmG1wMJVusv3P8iUZ5
+	60d9meKgZJrXBAkBh+TLGMQP51i4djHMMXk0LklphdNlx6JGegCDJIYdwj5PWK61bi0dGhH/uz/U+
+	rhN0lYf6JkbY0CXI6+ZVwPIulrJ4O+tMIu3OMw7PQxxObcxf/V2FGu1MsMEQeLPuOgFk=;
 Received: from [2a00:23c8:5aa4:901::1f6] (helo=desktop.lan)
 	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3 (FreeBSD))
 	(envelope-from <dieselnutjob@tuxtab.com>)
-	id 1xfPXD-000000008ed-1keJ;
+	id 1xfPXD-000000008ed-3hw9;
 	Sun, 20 Dec 2026 22:37:43 +0000
 From: Philip <dieselnutjob@tuxtab.com>
 To: Andy Shevchenko <andy@kernel.org>,
@@ -70,10 +71,12 @@ Cc: devicetree@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-rockchip@lists.infradead.org
-Subject: [PATCH RESEND 0/7] Add support for the Higole F8R tablet
-Date: Sun, 20 Dec 2026 22:37:13 +0000
-Message-Id: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+Subject: [PATCH RESEND 4/7] drm/panel: jadard-jd9365da-h3: Add Higole F8R panel
+Date: Sun, 20 Dec 2026 22:37:17 +0000
+Message-Id: <20261220223720.483103-5-dieselnutjob@tuxtab.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,111 +88,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Resending to include the mailing lists, which the first posting
-missed. The only change is the name in the maintainers entry of the
-new MEMSIC binding (patch 5).
+Add the 8" 800x1280 panel of the Higole F8R tablet. Its JD9365 is
+configured by OTP, so the init sequence only wakes it up, as the vendor
+BSP does. The panel ignores those commands until the host has started
+sending video, so use init_in_enable. The mode needs negative sync
+polarities.
 
-This series adds support for the Higole F8R, an 8" ruggedised tablet
-based on the Rockchip RK3566 with an RK817 PMIC.
+Written with the help of an AI assistant (Claude); reviewed and tested
+on the hardware by the submitter.
 
-I have no affiliation with Higole; this is a retail unit I own. The
-device tree was reconstructed from the vendor firmware's device tree,
-as no schematics or datasheets are available to me. The tablet is
-sealed and waterproof, so I have not opened it to read part markings.
+Signed-off-by: Philip <dieselnutjob@tuxtab.com>
+---
+ .../gpu/drm/panel/panel-jadard-jd9365da-h3.c  | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-The series touches three subsystems:
-
-  1     vendor prefix                              (DT)
-  2-4   panel binding, driver change, panel entry  (DRM panel)
-  5     MXC4005/MXC6655 accelerometer binding       (IIO)
-  6-7   board binding and device tree               (Rockchip)
-
-Patch 2 needs patch 1, and patch 7 needs patches 1, 2, 5 and 6 to pass
-dtbs_check. Patches 3 and 4 build on their own.
-
-Panel:
-The display is an 800x1280 MIPI-DSI panel built around a Jadard JD9365
-(it reads back ID 0x93 0x65 0x04); the module maker is unknown. Its
-configuration is in OTP, so the init sequence only wakes it up, as the
-vendor kernel does. On this board the panel ignores DCS commands sent
-from prepare(), while the DSI host is in command mode with the clock
-lane in LP-11; the same commands take effect once the host is sending
-video. Patch 3 therefore adds an init_in_enable flag to the
-jd9365da-h3 driver so that a panel can get its init sequence from
-enable(). For the other panels in the driver the flag is clear,
-prepare() is unchanged and the new enable() returns 0 immediately. I
-could only test this on the F8R.
-
-Accelerometer:
-The MXC4005 and MXC6655 are listed in trivial-devices.yaml, which does
-not allow mount-matrix; the F8R needs it because the sensor's x axis is
-reversed. Patch 5 moves both parts to a binding of their own. The only
-other in-tree user (px30-pp1516) still passes dtbs_check.
-
-USB hubs:
-The two on-board Terminus FE1.1 hubs are described as usb1a40,0101
-nodes with their reset lines and power switches, so
-CONFIG_USB_ONBOARD_DEV is needed for them, and for the GNSS receiver
-behind one of them, to come up.
-
-Testing:
-Tested on v7.4-rc7 with Debian 13 and Phosh:
- - display, backlight, touchscreen, rotation from the accelerometer
- - Wi-Fi (rtw88_8723bs, with rtw88/rtw8723b_fw.bin from linux-firmware)
-   and Bluetooth, including A2DP audio played through the internal
-   speakers
- - eMMC, battery and charger reporting
- - USB3 host with an RTL8153 Ethernet adapter, both on-board USB hubs,
-   and the GNSS receiver (NMEA output on its CH340 serial port)
-
-Not tested with this kernel: headphone jack and microphone, microSD
-slot, volume buttons, suspend, and USB host mode on the OTG port (its
-VBUS switch is described but deliberately not wired to the PHY, see
-the comment in the dts).
-
-Known issue: the USB3 port now and then drops a SuperSpeed device and
-re-enumerates it. The dwc3 quirks taken from the vendor kernel make
-this rarer but do not eliminate it.
-
-Not described, for lack of bindings or because the part does not
-respond: the cameras (gc5035, gc02m2/gc02f0), the fingerprint sensor,
-the NFC controller and the 4G modem.
-
-Checks: dt_binding_check, dtbs_check with W=1 (also on the
-px30-pp1516 boards), checkpatch --strict, and a W=1 build of every
-commit on its own.
-
-This series was prepared with the help of an AI coding assistant
-(Claude, in Claude Code). Under my direction it reconstructed the
-device tree from the vendor tree, wrote the driver change, the panel
-entry and the bindings, ran the checks above, and drafted the commit
-messages and this letter. I ran all the tests on the hardware myself,
-reviewed every patch, and take responsibility for the series.
-
-Philip (7):
-  dt-bindings: vendor-prefixes: Add Higole
-  dt-bindings: display: panel: jadard,jd9365da-h3: Add Higole F8R panel
-  drm/panel: jadard-jd9365da-h3: Allow sending the init sequence from
-    enable()
-  drm/panel: jadard-jd9365da-h3: Add Higole F8R panel
-  dt-bindings: iio: accel: Add MEMSIC MXC4005 and MXC6655
-  dt-bindings: arm: rockchip: Add Higole F8R
-  arm64: dts: rockchip: Add Higole F8R tablet
-
- .../devicetree/bindings/arm/rockchip.yaml     |   5 +
- .../display/panel/jadard,jd9365da-h3.yaml     |   2 +
- .../bindings/iio/accel/memsic,mxc4005.yaml    |  56 ++
- .../devicetree/bindings/trivial-devices.yaml  |   4 -
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- arch/arm64/boot/dts/rockchip/Makefile         |   1 +
- .../boot/dts/rockchip/rk3566-higole-f8r.dts   | 878 ++++++++++++++++++
- .../gpu/drm/panel/panel-jadard-jd9365da-h3.c  |  71 +-
- 8 files changed, 1011 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+diff --git a/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c b/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+index 825d1f590..a81f87f93 100644
+--- a/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
++++ b/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+@@ -3188,6 +3188,50 @@ static const struct jadard_panel_desc dcltek_dt300250_desc = {
+ 	.init = dcltek_dt300250_init_cmds,
+ };
+ 
++static int higole_f8r_panel_init(struct jadard *jadard)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = jadard->dsi };
++
++	/*
++	 * The panel is configured by OTP; the vendor BSP only woke it up,
++	 * sending both commands as DCS short writes with a (zero) parameter.
++	 */
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_EXIT_SLEEP_MODE, 0x00);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_SET_DISPLAY_ON, 0x00);
++	mipi_dsi_msleep(&dsi_ctx, 20);
++
++	return dsi_ctx.accum_err;
++}
++
++static const struct jadard_panel_desc higole_f8r_panel_desc = {
++	.mode_4ln = &(const struct drm_display_mode) {
++		.clock		= 78000,
++		.hdisplay	= 800,
++		.hsync_start	= 800 + 80,
++		.hsync_end	= 800 + 80 + 20,
++		.htotal		= 800 + 80 + 20 + 80,
++		.vdisplay	= 1280,
++		.vsync_start	= 1280 + 16,
++		.vsync_end	= 1280 + 16 + 8,
++		.vtotal		= 1280 + 16 + 8 + 22,
++		.width_mm	= 108,
++		.height_mm	= 172,
++		/* The vendor BSP uses active-low syncs. */
++		.flags		= DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC,
++		.type		= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++	},
++	.lanes = 4,
++	.format = MIPI_DSI_FMT_RGB888,
++	.init = higole_f8r_panel_init,
++	.init_in_enable = true,
++	.vcioo_to_lp11_delay_ms = 20,
++	.display_off_to_enter_sleep_delay_ms = 20,
++	.enter_sleep_to_reset_down_delay_ms = 120,
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++		      MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET,
++};
++
+ static int jadard_dsi_probe(struct mipi_dsi_device *dsi)
+ {
+ 	struct device *dev = &dsi->dev;
+@@ -3298,6 +3342,10 @@ static const struct of_device_id jadard_of_match[] = {
+ 		.compatible = "dcltek,dt300250",
+ 		.data = &dcltek_dt300250_desc
+ 	},
++	{
++		.compatible = "higole,f8r-panel",
++		.data = &higole_f8r_panel_desc
++	},
+ 	{
+ 		.compatible = "kingdisplay,kd101ne3-40ti",
+ 		.data = &kingdisplay_kd101ne3_40ti_desc
 -- 
 2.25.1
 
