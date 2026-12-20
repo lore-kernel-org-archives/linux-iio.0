@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797769370;
-	b=osHqVkXbjIIieU29rnDZ+wGBBrw7xGS3uLcM0XIECZRIAULbXKTiEhG8yvqgrAiBHTza
-	 ao7Q428Crf4bRg0hO/EcNF4yJ4Osihzir1lArd4Qa9rnmNwX9k3VjNorX9w1l0fZ49+g7
-	 Uas1bEsNndvhIFC00nEQMk4tKfyn6UTzCtsb7HNyFWoTyzhegfI/00yuYooXf6Mpxggyy
-	 05UTXR08UAnjzpN/ri3RCVIGDQ8I6/wtrtXaNoAgKSZtxkXUP/yMB8VczzPC0saLdr0Vj
-	 /4ErjZ7YMrSCt0UHi5bisio+UCZxT/rvhrBNh6fNds0QmBOnevNsZXM5diwUrNPohwA==
+	t=1797769373;
+	b=odf6ST/xhJx5NBViES4v4IeznrS56cyqeVXWV/AAPTZvZwdINne/h0MtGL1h8AZsZFzG
+	 gsJKs17abWqysCKmpNVbjHMkQHzlbwqWwU57iYk8fhBluz8Jwb1hcvWszkfG5i2D85G6D
+	 TQOt+vRF+oZIycbapQvukabnhxFZBwZkbtzgXery0omeaJDNvMdcyXsWmfim8FyOiUyve
+	 fNgcQhv8Poo1Qx+Y/pcmIum6KBUI5f6uXGmcX5yBr7/ndW9o8eWuutmj5XmAnVNh0XjJD
+	 E1+bHvAOvPfBtsSr9b/2D7+JG7DzPeTi1uTSpkhhAJ7jQK+8XHROPba6obo+cqv6b+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797769370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769373;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=qQzkr7saW6oIG8+MKl2B/qyVlACLrxYURPSEZFmrmfk=;
-	b=p9HHwkjs7CPrp+hHE4Te3MpUaxDE/ma/7fLAyqcQAdTI3Wkgx2r8BtMejbudIZ37biuo
-	 8kf8l0r3UBn0/Q76Capy/gN53sREnVcwUn26wbRQ7s7VPQw4Y6bcnKCpe7rjLZ9zVijyU
-	 ffq3dj8Ch6NhP6tKwK9qatVxqEHkInX7wY0vvrs9wnt7BnqG7sfBuQTfNEdmTRAmHhBt6
-	 PkVbBWhjwyjdJhs4mTUPYNxiV0orjRmft8mCiRYX/WFFHRz7BvFXm9gmd/sCPXLiFqNi5
-	 ae9+YAvX9vfZud1e0Zg0/bVkMFQoRKL0sFRNq81XyL9rT9yCkah+KqdiGKyNtxIwqsA==
+	bh=BvRd9TgcGklhjmCVaHzsSUJVgzhLOb90DM2dLLFYXnw=;
+	b=ow075/It8FdkOBtcREROeM8VjT+hHk/QmO2Mzo2cUlLVHDg68GZI4CI6iATutuHOT/p1
+	 Mio2QjJGzQwpt4qIdbrdau+CP3FRXVeLSNu9d4JMEj77OAw8NTJGxRkEEwGT7ebNNrIxX
+	 5+dJ/pwA6MIg4ysRmnhWMZsxdQiepg90cNIVgw2HgVuyRHdmM84vaFJUuH8mbr916aQ+d
+	 BBRfgC7Ti76oXpT5Otya19m8+ypeGVnNPVV1LLlR9FOAuKx7RN9foi15VO0eFWevd1+35
+	 WQdC1Rr18oHeVGS58MSb6tuwtUvNcm+oG+LbwCG+UudOAfbpk6PQ5zEXLXyGZRdgc8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uQmcmclt;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONTA5szK;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8635606A31A
-	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 12:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8635606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D816606A335
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 12:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D816606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uQmcmclt
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso20745865e9.2
-        for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 04:22:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONTA5szK
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2164108f8f.2
+        for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 04:22:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797769368; x=1798374168; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797769371; x=1798374171; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qQzkr7saW6oIG8+MKl2B/qyVlACLrxYURPSEZFmrmfk=;
-        b=uQmcmcltPpKGKF/qqgg2li0n3jURqrgWlWOqqTvRcYMXlNuacsn/2vnt7F3ZdnmPF6
-         4RYI5pV3bLXV2R/oOSjaL2LNXhdndyHbvhVsmL+eRrt7wJQSsMDCEXWRG8m+F9j8sAMQ
-         BGDDHQogCH08eHOjb7jWsi2S7IYUcHnseaAZ6VcwYVmb4nHNXHnji6zNZlbP3s65dJKG
-         vL/pVpNPO2Zyfdiifly7N6lrYPUYSloAOy2dUh8YWVgdXO0M8H4UXANj0K6B4NxhpCF+
-         wSa/+p/k0OhK2q2VjYDkOZenHZ2ZwfVxxVqPg63PhNYaM2zT+VGmJ2cBAYqNPnfttZul
-         fQ7A==
+        bh=BvRd9TgcGklhjmCVaHzsSUJVgzhLOb90DM2dLLFYXnw=;
+        b=ONTA5szKhj9fcu1tc0PXkREFJgpPmerSibIzjHV4Pc+jwxhz2UDYYyHADfIZSvOq4g
+         OFcND3JrrdQ2ncZ7hV/qfD3YvDh4EQkiwBIIm0aNXq3c966typHA2RWPAzC3aCgvwenP
+         1wgA8Oo4AUJ8CwAhgaHLpMGXikroEtyXFbP4Sd5CF8s7B7HzSAu6UBmdgIJLt5dv9yNd
+         pt/j8GtndniciXWTMairPFivqz1de6eLt4QEr9aGNjC7tdBG1hf2SAvNbw0sWdvV2njr
+         Lz1l4K+YBpzkPyoD3OSfyL04Kl5/R3ch9DIxTtBrewzdpKs/FfjMt5DGZIUhpp8bv5gm
+         H1Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797769368; x=1798374168;
+        d=1e100.net; s=20260707; t=1797769371; x=1798374171;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qQzkr7saW6oIG8+MKl2B/qyVlACLrxYURPSEZFmrmfk=;
-        b=COeByzGTuNU1/EAKdnlaACoCRFYrxV10/e13iTMjndF5kVYzjc8MhzhEs3/KQjD9cW
-         hyfwi1KTZ0fWWTmuV24yee2x7wLL/wChQ5U6KUJrDw5qx33ESoIIfPFPfTU2oaVRW+Bf
-         V4E/IRB1HnErUFGlWhELhbUFBXEXdD6BV18PhBrk58ItvOkPdlHhJBpeSPiCkLMJdWoH
-         zwBV0bz62BnvDraN0ZQWj7wQ1+JAqbKGBolbK3uvDu2ZSIZWpauo4kQxsknoc3DomIN6
-         udSmt3e6Ecz74gUPyM3Wu/ak0GhDj5oJXRYDqPOuxjawRDiJ+d2O/eIv6nueANsiKJ9j
-         Pv/Q==
-X-Gm-Message-State: AB4q+uF4Fy6JAgguM6ym/b2d/De9QlQzTSr+YwDmQcUh2ufNEOg5tzj0
-	QVR19P0k406YHVkKPGJIMkE669tH7SJPuGjQgDNrbldO1R7CEC/sRaKZHi9vtjpI
-X-Gm-Gg: AZFdTZdDghlY7HzNjBn8dyq3O2FmXnK8ghMcMNVniGRjGDaRGvBmlig625hy/RxVEUV
-	3P/eY+PeV/eE3qwU9BBh4gViiulRHfLYblD+TtxSJyeZshPFu5gp+hbDrI6IuFoC+rQt2swxD/w
-	6Wb11R1w4Td0JO7FE+oco15FI2bZGKDwkIxvqVAXOevAxnfTA/4C5iEFbPNqbK9wKfUuHPdP4v4
-	i/Or3CBIcFVl6LbuEZcW8sg0hP5yF40qYpmf763FW79Vkh3uLRftNXF11fZ0NgR/yvkVb6z4yCY
-	vPjuqwGCOXEslzMVL2MEHtFF0NsF4KXt7YlIWOzJ+tm4feiIwVR/iUvLl6z331zLBV6VIbgHdxU
-	hmc+VfNqcM6kNAgkHFc7BtcINgWnRk7uDtiCuBLyj/ai6+nk8HU52HkGJnQVvBvCrdzwLyPnlT/
-	E0jNktBQTgqhfc+xb5RcKsOVaCP7ESS+n98luZrSDUEyvQi6yGuWCVjdGhI7HEL1bwFJ1KLhM/O
-	hbP/aEYcYB7i306FX393yxR6wpqT4y4tlpHN6d+qchEeRGuS4uAy3ltcBi5uHoFL4bb9LcBA+Zs
-	J3kc8U0KLUyR+DmU6DUq9MV/rGiurOTutrgDqBksmdR+DVjWgXntNb0+uwW1DIgKiABw1Lm7
-X-Received: by 2002:a05:600c:46ce:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bdb28b6f31mr73929655e9.14.1797769368191;
-        Sun, 20 Dec 2026 04:22:48 -0800 (PST)
+        bh=BvRd9TgcGklhjmCVaHzsSUJVgzhLOb90DM2dLLFYXnw=;
+        b=VX97a4nCU6WWRLWQTtaE84ePtcLc6auByRmb83xiKNA0gpRyPvXe3iWiXxhUIt4Eda
+         A9XprCXgFtuaImbJuHl4kFde50UKv5LiooRkemS4wR+XNph8wouED7TAkk321uioM9Um
+         rND4y7bZLaeRWRXzbh0GQCYqSfkJvlQnfwEN7V8Ph6viSJfkb3SSvwwBgrjGh2dNYm9S
+         DZSXzZTxRtLs6yIGKph8lsFtK1l52nHbSAkhq1DvMe0fONEDwcl7JGqSPnIiizsq738g
+         MpdZ0o2uSfZyaSDvtaoQ0KyA0OfeGihD8UKt7jyDVffaFNw8ifPLYY2e9m6S+yMSr1lJ
+         S7vQ==
+X-Gm-Message-State: AB4q+uGK20KLn5l6iJibeEsRYHnVacOHd42F3w0OM1JVUpGzK0QwLA8L
+	T26WfGEkjWy8BnWCWWK4houswYEx6+lMvvBR+7yEIOfaM+Jx09CH/R4nnktmidGo
+X-Gm-Gg: AZFdTZdiMDKrY0Vu+dQrSfeksq5Qxkr3F+0jzrxTV2wgaA4Fm4CLNZHHvsjx7mHuc8h
+	PrHYo/MY70tHPCeYUU41yTh7gVMOGqpAfC9mHC8Mkav5J96hTjMRKCsGtmIMCqn4d2hOA47TO5G
+	5r7PPr6UxpcoEcYhlKJLrVlRSs95ttdsJYRj6+psPm0VTfvDTi6d+o5AJrlgRb7gowdDfSptXkc
+	bg9rGDlhURNTTgAUQHRRBSUoGzqkLUhDmlHL6sos8P0ztr54VvsFUy+GF8krqnJfu+DNiwNj/iC
+	y1197XR9sdTcPyCJNa8nRFuoXprHHoUVj0va2YxO9JHRDTmBziJdzkBb4CYM12maBww+zO9uNVY
+	k5at6M//gb+BKDfsu70FanjfQbZdfdPgB50WV86YlGiJBwJDgZlBofQeX3wszKRedok7BTLcizB
+	aeItnh115vmTrxYk4N1w+0R7I79m79VLdRTN5xewjoMoIb1c/mf+z7AcX/aGgjC1R3kYzifXJWh
+	APdcFpZYuVCUDokhtKVQaY2LkpsaDzji+V+o0Coc3B0wn4Frc09y+lYOL5hkaz7Hrkrmm68eG+i
+	Wapd3F3ZHB+w1LFu151/y6MuYjqtjZtghIgoUwBWknSTNvaJNFHNPJQZnJ2dJCAK2Yewopn1CQ=
+	=
+X-Received: by 2002:a05:6000:2601:b0:4e8:f317:f845 with SMTP id ffacd0b85a97d-4eee17f5840mr7530465f8f.23.1797769371559;
+        Sun, 20 Dec 2026 04:22:51 -0800 (PST)
 Received: from [192.168.100.235] ([154.182.98.151])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.22.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.22.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:22:47 -0800 (PST)
+        Sun, 20 Dec 2026 04:22:51 -0800 (PST)
 From: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Date: Sun, 20 Dec 2026 14:21:16 +0200
-Subject: [PATCH v7 02/10] iio: trigger: document that
- iio_trigger_unregister() is not NULL-aware
+Date: Sun, 20 Dec 2026 14:21:17 +0200
+Subject: [PATCH v7 03/10] iio: adc: at91_adc: drop duplicate IRQ allocation
+ error message
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-at91-adc-v7-v7-2-9ef936d4e3d9@gmail.com>
+Message-Id: <20261220-at91-adc-v7-v7-3-9ef936d4e3d9@gmail.com>
 References: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
 In-Reply-To: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -107,43 +108,40 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Maxime Ripard <mripard@kernel.org>
 Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Joshua Crofts <crofts@kernel.org>, 
  Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=1049;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=885;
  i=abdelnasserhussein11@gmail.com; s=20261130; h=from:subject:message-id;
- bh=XQeCpywarMCmkXm8BhRX11RHArNYEE9iGLxnDQLzCC0=;
- b=MdvLj4E//rSqgOwAAOHRDX0LqUrPRCPBk9bkWX2ofp55y1ZAaPDEUAUOBmIQQefWvB6RBlaRU
- bOhtOS/Xq80BWRAQ7SlUKIPrACVJYa4+IYkDcg4QLRTVHBCqNKx7A0Y
+ bh=L3yFuL0iPaqfehM7rlXv79TpTPBV2M4gIKAjDHkJly8=;
+ b=HJ8jgWDzhp0Iw65+fW+cGPMQ20HaVdAdDuV7r9nfel30xhJvix9wzBBsjzu4hf/arNSRKAFOS
+ y4FBBJQgLuiDKvugqfSjN2X57ZmdAHr4RFtRVYbb2iL/GRANxD2SxxF
 X-Developer-Key: i=abdelnasserhussein11@gmail.com; a=ed25519;
  pk=Dmo6Edgd8J/+KWpQVKEL2K7SRVNAVmPL14Bhmt3tWrY=
 
-iio_trigger_unregister() dereferences its argument without a NULL check,
-so it must only be called for a trigger that was successfully registered.
+Return the devm_request_irq() error directly from at91_adc_probe()
+instead of reporting it again with dev_err_probe().
 
-Document this so that callers do not assume that unregistering an
-unallocated trigger is silently ignored.
-
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 ---
- include/linux/iio/trigger.h | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/iio/adc/at91_adc.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/include/linux/iio/trigger.h b/include/linux/iio/trigger.h
-index bce3b1788199..217d23f3ea22 100644
---- a/include/linux/iio/trigger.h
-+++ b/include/linux/iio/trigger.h
-@@ -139,6 +139,9 @@ int devm_iio_trigger_register(struct device *dev,
- /**
-  * iio_trigger_unregister() - unregister a trigger from the core
-  * @trig_info:	trigger to be unregistered
-+ *
-+ * This function does not check for NULL pointers.
-+ * Callers must only pass successfully registered triggers.
-  **/
- void iio_trigger_unregister(struct iio_trigger *trig_info);
+diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
+index ad9b1c4796ba..6da6e79b9181 100644
+--- a/drivers/iio/adc/at91_adc.c
++++ b/drivers/iio/adc/at91_adc.c
+@@ -1075,8 +1075,7 @@ static int at91_adc_probe(struct platform_device *pdev)
+ 				       at91_adc_rl_interrupt, 0,
+ 				       pdev->dev.driver->name, idev);
+ 	if (ret)
+-		return dev_err_probe(&pdev->dev, ret,
+-				     "Failed to allocate IRQ.\n");
++		return ret;
  
+ 	st->clk = devm_clk_get_enabled(&pdev->dev, "adc_clk");
+ 	if (IS_ERR(st->clk))
 
 -- 
 2.56.1
