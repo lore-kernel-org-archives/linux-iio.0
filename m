@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797799036;
-	b=wxuAT2fOgFWPqwfl58FNF91E9zJqJa5fKooE51VafcZQeUVvyTFrv/O6fBLZjf/GTutd
-	 p05zLDjAU93zwVH3dD8E3julfme6D87yRg19j8HUq8gL/h7QgU5eJCM91ywHmE8ItC60S
-	 XTt9+/8xKIDQgp3PTZTbvMf0oKIKxBv0IK+mg+FTzciKx08SLQ6gB6pLogu0dmZHlDewX
-	 Sr4FRY1S8Q7WLmwEpiStx9vmVaaeAw7mKPoeNrnHP5rrssw2RWdBFb49ZGZvDHaEfQGUG
-	 YdIe8dGYN/qmFLqp8am5/GOKLTiVmVBDWciSVrSFfxZRfgVplvPgJOnWKhbCrVG66bg==
+	t=1797799405;
+	b=XgmbOv7VUgUSjm73LLUL9VTa1qhA4F+4h82oZu9ry/HkIe1E9bS+OtmSpYAjGlkXJrI4
+	 ln4bnDHGc78sQYKQ1UbD7LjUaJosCj5tk9+d1DKVrfdUJEXyp6yuxtwVJhdwEAk/uNg9U
+	 8pP+UDvD3FBH5RVCGmITZzZDdEM64qFVM7jLa2LJavkPjh/UHd351xtrkK2lcwG9DBnsF
+	 L7ZqOkW2vCNF8ZaTzkgEVm+FZhMJNImdNmVB8qmbILzmr1W+hK1/1yejb7V9t+tUfkQiv
+	 hCLKnqrsPtNofHqrinhzkyWc6Ol/g+1NqFcfe9bK3bQyyDx11DNozGOnykdK1v1EfqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797799036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797799405;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qpm9dLIRhmU7+Elp5XTVdsXsiSxPMgHwYKfBFeJI7p8=;
-	b=nIk+Hio3x0qKskbH93/Xdolhj61cw29nY3qtlWSnY33v9q/O8dIWVemaKU98/EBl0DHU
-	 UVerG3+RslBvCcjb+U61pRvH1Pmu1ATAe5mBhThAe9Jfbkz3yIdKO0DjEStKYI91jg5x2
-	 EMd9Mw5SXO4EheDi0vodW44+94aqCirOEiN2/RmamlHAV4Mszow5+crGgbhvljce75wzW
-	 qGR7AmUjRTEmhWa+pMj+k23I8cu0a80dSJxUV4TvuJ5KMpmnHxYQtXoInrWYDPGuTNl7m
-	 JodBwHUnpIiZFGhUGYa6JpMOZ4ne5q7kuEc62BxTg1dr6hWsGty4ePISJTEMMNbJQLg==
+	bh=/AWSWyJ/EdTFeWMzSyaXr7riuPh2jZkenVqsvn5jSLQ=;
+	b=loJ4g53SAGsDyadu3sjYi1N1/hXbdxYOfaaGX2Nl7gAGGfmpPCEwcGmmEspWhHEI9ODB
+	 plqZzOEJ2heF98QvbmjfGvvEUhPMNRIQfc87A7MhvSKV5b+sG4fQEnX/v2CGlPb5DBs0y
+	 y/gQFtvcXG1cyOTy0Tp9k9oByR6ucyWLakWSC2gIg1DyyL6RX6CXWuo141/nm7f8lFRfP
+	 InCGAK2vkxbsLDuwKl5NazPo4gKZtrci0jTlvit2gF8Z7LduXGVB79tqUQqwpdx8j7gMQ
+	 OEUllzbES6gsiXX12+U1h4ShtDgWzqhUubLMMgAsA+9jsXHtJ51ew+E6ximSQTzJ4JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EkXuRA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltxsedvg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2084A606A31A;
-	Sun, 20 Dec 2026 20:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EED9606A31A
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 20:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EkXuRA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41141F000D9;
-	Sun, 20 Dec 2026 20:37:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltxsedvg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C1C1F000D9;
+	Sun, 20 Dec 2026 20:43:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797799035;
-	bh=qpm9dLIRhmU7+Elp5XTVdsXsiSxPMgHwYKfBFeJI7p8=;
+	s=k20260515; t=1797799404;
+	bh=/AWSWyJ/EdTFeWMzSyaXr7riuPh2jZkenVqsvn5jSLQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=e3EkXuRAD+CJHsS+7rZkXz2kQdty+Tki0u7x5zOG456fE+eWv/KUoxE2xvj6dbmFb
-	 znYqUUci9DCaEqrHXJ5o+jqQAcrrlq5kXyQiT1mcQaJhKVcCunjAPOqxPh0xuiTOKk
-	 HjyXXAKqbChi85g/sUQUJchK4ZWYiHwroHbTyKK1p1v3cJUAviMC8VWfGZz4EUhYJJ
-	 oA0T0AvYFoVjZkEK73I0MRSxlGf6crvJxdf0Eo5Z4HRuJZuw3gcCWH/toG7StS3Lnp
-	 NlWXrBDZWsUgu7THG47bLW5sXywNEEIR8bLpZRGlO5f1j6xChdjruEP4nb5l7pz7LN
-	 MqWv4dXrPPRGg==
-Date: Sun, 20 Dec 2026 20:37:05 +0000
+	b=ltxsedvgeO0c4dAakXGwwLFBQWJwdNJlM6NAxF9f9l9M6fVA7KzrvqCn1nHrahRYq
+	 +2OQGw0oE7+6bJLluiRuK5R3x8YL46L25P0fwVv3Uo4Y8AHFbV6p9jggbca3f4z7sP
+	 XVjMAq1noLxqYKiOvP76AWFWJfV25yDIDkTTlhTs5sWMHu9byRXgwFlDJBYyTxnNRy
+	 9QOerxyINTP6KKjh99u0wWHHY781TEKDlXqwufQVit9/s6cqu4WIX7HkOXsZ7Au9bF
+	 gLuw2fccGGNrBXuNZmgW3r0sQHAsYm9XsY0iUqKUEDqc3wH8aqaqegA2EgfPJyZ9+n
+	 fc4e2d5hZGvVQ==
+Date: Sun, 20 Dec 2026 20:43:16 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org,
- Michael Hennerich <Michael.Hennerich@analog.com>, linux@analog.com, David
- Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Pop
- Ioan Daniel <pop.ioan-daniel@analog.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ad7405: fix missing BIT() in
- info_mask_shared_by_all
-Message-ID: <20261220203705.0887051d@jic23-hlaptop>
-In-Reply-To: <ayLVSaBw5biMV7C6@ashevche-desk.local>
-References: <20261216-iio-fix-ad7405-v1-1-46be84152820@analog.com>
-	<ayLVSaBw5biMV7C6@ashevche-desk.local>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] iio: light: gp2ap020a00f: fix scan buffer
+ lifetime and remove ordering
+Message-ID: <20261220204316.2983ffee@jic23-hlaptop>
+In-Reply-To: <20261217141116.191004-1-vineet789thakran@gmail.com>
+References: <20261217141116.191004-1-vineet789thakran@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,24 +61,40 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 20:15:37 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Thu, 17 Dec 2026 14:11:14 +0000
+Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
-> On Wed, Dec 16, 2026 at 02:56:43PM +0000, Nuno S=C3=A1 wrote:
-> > IIO_CHAN_INFO_SAMP_FREQ must be wrapped in BIT() when used in a mask.
-> > Instead, plain IIO_CHAN_INFO_SAMP_FREQ was used enabling ABI not really
-> > supported by the driver (and not exposing the supported one). =20
->=20
-> Good catch!
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
->=20
-Ouch. Applied to the fixes-togreg-for-7.5 branch of iio.git.
+> This series fixes two bugs in the gp2ap020a00f driver:
+> 
+> 1. The scan buffer is allocated after the poll function is attached and
+>    freed before it is detached, and it is leaked if disabling the
+>    buffer fails part way.
+> 2. remove() shuts the sensor down before unregistering the IIO device,
+>    so the sensor can be turned back on through sysfs in between.
+> 
+> The series is compile-tested only (W=1, sparse, checkpatch --strict);
+> I don't have GP2AP020A00F hardware to test on.
+> 
+> Changes in v2:
+> - 1/2: embed the buffer in the driver data instead of moving the runtime
+>   allocation (Jonathan).
+> - 2/2: no changes.
+> 
+> v1: https://lore.kernel.org/r/20261213105148.236017-1-vineet789thakran@gmail.com
+> 
+> Vineet Thakran (2):
+>   iio: light: gp2ap020a00f: fix the lifetime of the scan buffer
+>   iio: light: gp2ap020a00f: shut the sensor down after unregistering
+> 
+>  drivers/iio/light/gp2ap020a00f.c | 12 ++++--------
+>  1 file changed, 4 insertions(+), 8 deletions(-)
+> 
+> 
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 
-Thanks,
+Applied to the fixes-togreg-for-7.5 temporary branch.
 
-Jonathan
-
-
+Will send a pull request sometime after rc1 is available.
