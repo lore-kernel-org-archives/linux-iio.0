@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782472;
-	b=XPOym9xHYS508NbhyNDZPs5HA6DFI9B4OY3rwIboXKZd41tg+8LSwT9fOwbyWdPoUQdD
-	 JX3XYeeaBU2pu5svwbgf20/3DBKazOiCwbnWk3yYama41YEZNtuoAlzp7zDsXOFTHf6BZ
-	 c43M8Qm0u3rG8JetqktledVc1xaQtSfqlYH/JDbuDO5aQbKxGNPpx20BsN9zFtx7JfPDk
-	 CLrsTYGhmlzNtiKUGDo0S7KWriaeIGg5KIv0ZRObJ2JuRY7fV+DZJSLdhru0hyMpQnW5R
-	 Te7qAZS6l3DetGhP/aLK2mQf7BzUTNyvbHQoZ9IovX8/fjFF3/kC83pcGPD5V9X7edQ==
+	t=1797782575;
+	b=4TBDzo7rAFPtkBlm8+YLMUwrB2ElKWN2gimcBYi458ZziTewPWEeX00WUcAZHFJDwr1J
+	 z43xT4vMUbxjQQ4SEykqJhN5XKTLRRrERLk2YVtpA/bWRgFhWZC+fReGYC/WI9lwru9Hc
+	 vitGuJbcBP9QntJ/23ZYF3s69uXrlvH1jW/oBXipC96BKYcRiCqc/0QUN0a5/RbynxikJ
+	 FBfNMcEEt5hP8epXtMhSf6G/0P/nqtmBNkT9xqUON+5CfWc87ArGgbNdCA05/SPnXZXPz
+	 xtzZJrgTmsKnIOeprLlbe0bOvhLteIWR1s3mumS/e5nWkCCVYq8qDXGEyVjBIhjhCLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782575;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BXEgZEvGpm3Vu+fV5AabU+OvmfdDZTc2BTXLoZ6v3bU=;
-	b=34ggs7tkDxS1tmERlaGHAU+HGsK+ExnP2HFNQZfWp4+6kh6NmJNYYWpxaDRW8c5WeWHj
-	 gqCan0Z1ydWsBiiDshr9Z46XyBaA4+V39iS+shF+l873tTzaaoLoG3eHwHqP3wu93nBIs
-	 Tz6TrOC/VLanTDG6DrgE4TD3bTksZ2DXJfHJntxVeXN03vyJQFc41TvENYUT0UVujRu47
-	 zbdKG2H036c3L7AM7lQXD7Mnel1uHsun8x2c0vTZD4tNOalRsUcYmun0KDKXqg/0Eeqgi
-	 /s0WgMjulX9Sg61pciI5YZrWR7sOHgDyNpSCeJeMsxhCK6VDXtwiCPJSA2ZAEXtcIzQ==
+	bh=qxtodECbRiGtFhdhI7Z3/mhLNp47vG5XnpWxkZO5Cbw=;
+	b=FTP4FcXyPp5SxiA4aJWJnOApeKgxY0ANBlt4oSdhdfHL+kVVB8Au++ta/jRTiza+V/CC
+	 sk0z/hX10Whqvx1ehPOk/NgWo8fn5a/AreqchdbQk9IP1NdvPhIupp6CRSBtg5oLYlZfU
+	 MSZ0iBVeyEIX+n7+5J/Pna6RM6v4XcU3bjKJA23Lk+Y5q3SK1ABUYEkcGQwTnoU0GWaOA
+	 On6tpvEH4eMHrJ3e5qZzOYyYCZQQqVxk3biODGo1QA87vIHssThbt1yu8EfZXmr+fC0a1
+	 xQh4j7QR1lyMbGhv5VDT6JYJNVZi/m3spNFrPbNkw9VgH7FWhUJ23u0vQZ+dHr1iKcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XM6g4NUP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c6/yIMHm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32C6606A31A;
-	Sun, 20 Dec 2026 16:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A587606A31A;
+	Sun, 20 Dec 2026 16:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XM6g4NUP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAFF1F000D9;
-	Sun, 20 Dec 2026 16:01:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6/yIMHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C931F000D9;
+	Sun, 20 Dec 2026 16:02:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782472;
-	bh=BXEgZEvGpm3Vu+fV5AabU+OvmfdDZTc2BTXLoZ6v3bU=;
+	s=k20260515; t=1797782575;
+	bh=qxtodECbRiGtFhdhI7Z3/mhLNp47vG5XnpWxkZO5Cbw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XM6g4NUP79lgUXc6dvzwB4KTEzw3vZ1cUBTDgpRQyRSBw0l1dkDTztPrNIJFVK1jm
-	 27SfUuJbrSfc9CJh+GLIP4UqEiKm56qPYpgM9lvFhjxuAubT4CR8GjYIVU7R7ZSoT7
-	 cH4HzzYAS28KQb+LzpBc5VunkLx+OBnQT4TRnmJKQBxGk1hkeEleT6XSDrWs/g5uzW
-	 PsWTLQSkveD4yM7XIJ1lUX29ledWqpbp4h2cmR+DtEURHzbA3jxPQS9y/6bejzv60E
-	 XQg7uJWh1uhhBLSxnvGT6ssMFoRwNbZWcgKxB1BWuzZ/FvFUu0VVRZj1YoxbKiZ9Hr
-	 E5wdohLNgVQKQ==
-Date: Sun, 20 Dec 2026 16:01:02 +0000
+	b=c6/yIMHmCH221uypoLAbfNMmKyu0hM9WA18bv1DFIfSauajo4+KOCmO6VRxBziy5q
+	 Rh4Q2RzLgHoXnGnK6crLTdyOF7Tx8zdNyH4gcF9S4+aSfnAyh4WLsCUOWc0OufkrN4
+	 RNqcg1IIV2ZK99qa9Qs9AuMQ9xmh6KtTm8l4FanoQRE5DdL+ct0XxdzhzALeDZdYCV
+	 bSfc7VdrQ7RkAIghknhibtlAwpRMKul/PsDt0/zErrdN2eCVufEFTcvDdYy3wjCCyn
+	 V+dh5gRGYiOWk4VoRs4m6DzjZ6lVhmRNYTUT6wT5qFGYyh9r2Bgo5MDYw90ObkQ7Gl
+	 A6HMCNdMilRAA==
+Date: Sun, 20 Dec 2026 16:02:43 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 20/21] iio: adc: ad4170-4: Prepare for per-device
- analog input layouts
-Message-ID: <20261220160102.385be2b8@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-20-8c0cc98464b5@analog.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Janani Sunil <janani.sunil@analog.com>, Marcelo Schmitt
+ <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Ana-Maria Cusco <ana-maria.cusco@analog.com>, Conor
+ Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 17/21] dt-bindings: iio: adc: ad4170-4: Add AD4171-8,
+ AD4190-8 and AD4195-8
+Message-ID: <20261220160243.084a5098@jic23-hlaptop>
+In-Reply-To: <20261218-same-demise-386ace6d20bd@spud>
 References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-20-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-17-8c0cc98464b5@analog.com>
+	<20261218-same-demise-386ace6d20bd@spud>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,19 +72,10 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 16:10:40 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+On Fri, 18 Dec 2026 18:35:30 +0000
+Conor Dooley <conor@kernel.org> wrote:
 
-> Move the number of analog input pins into chip_info and use it to
-> validate channel inputs, excitation outputs and voltage bias pins.
-> Size the pin tracking and voltage bias arrays for up to 16 ordinary
-> analog inputs.
-> 
-> Track AINCOM separately and make its availability a per-device
-> property. Keep all existing parts at nine analog inputs with AINCOM
-> disabled, preserving their pin validation behavior.
-> 
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Applied. Thanks,
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> pw-bot: not-applicable
 
-J
+Applied.
