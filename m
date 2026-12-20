@@ -1,62 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770632;
-	b=RrimPNbydUCJVG56k80cT+hVj2Y/P//VqEE0nNP5FAIicT8k/Wp+rg+c53Q9W/ZwFnCO
-	 hkST6yChmyulNs43PNw6uRpJZHy3AAlAp6BfwBrM7yk09vy4xQhRPHfO2OoLRUooQjAMU
-	 Y/qRD/DGFv/dQmfF0BKeILM7HeVTz5drfvh5UGlJNC127uPOkWoZCwXaMM7ZDyr11H3WM
-	 iKUlrbv5fHvGGCrSMeEN1QkIk1AQB0gPE9f/19qr9bW3idDgzxdE8Yf7NbaLTEdIEbBGb
-	 Ww9QXGKIzc1lz6kqS80P9E4w36DBtUkxrdNYGqsNboxPz1vCMDPrMgQJkG3BkdzvpTQ==
+	t=1797770829;
+	b=IS/DX8+9i3dPQacdJaDOWVkYVqk4dOyGpcp3qJF9jizi0cjj94+iQP/S/x8hSE40qayF
+	 JjJDPZ/9uQ1AHwsdXA5kgln0U5kyXk8ucHXnsDYzv291wLTFN/SsConJQboxHcikIXCox
+	 unP5a9hzIj7QZBmnMuTc/UtJfFoX7XgldNn0UuDVcBwwBRjJhVr74OfO65actMbOmHNNm
+	 IyBFZLXBZi/vxRsBqVgcmLoX4n549EpooJOKKfUnREoZMEvIQAxaKfCptaEYWfHWkEols
+	 IfRNS9Brn8gkY9yuoYfnxxdvLenVaP+xfRplrqzUQap36GWKcx4HHgge7U6E62m0J1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797770829;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bFJBuq0OXgqT2uzdfZVTTi3ZVJnVgYCEqlQ0gH+7iSM=;
-	b=Uqc68LyZ45sgpq98qH2OSXXhL8v+rDey++sv4HM6Wf2P0o6Y0Exj4nKCRJix7Lld7QkP
-	 k4m6+rBfm9peuCqpZ+FLT/34sNN8bxptWrELHVbOG7TNduHyH6wPVPxk6o5y9n4ZcHFfC
-	 OiYjd7QSFVhAT6lj+3sJ09xvVNe/OghGb9cjk8o34JhnjdripR5+sD2D49dcif6QQKUdC
-	 IE/b+fWGl3HkyCp3BUzoluQMBxxBqXajL57ajLsmn+xA6c2EFT22lhIF8PdMy0J5qVjFE
-	 Kt71Jl+6V/B/BdciozDIA4f5kym+nagvjrwLeiO/lX7X+NJWQ96pGULkC7BLNQUpemQ==
+	bh=HNlBZ37TRAqG3Qbef65pZn3YRs0ggfaXtOJ7kFb6or4=;
+	b=nWjscd5znVMp4byupQiaKMCCeyXTg9cx+5EtTwLBHZEjQ+W9ExzkqjF1eK7xv25Wd/qP
+	 l9WU1fKmvWk9Y1XylcIanhSZcXyFWehH1zrvp2Od19GYUlgp3QXbFkz+Paua2s7VafRqg
+	 qfYIouvt0q9APj+ocYWKKgwLED91gFeoq1svd+WwY4Kazl680aYpsz53ycrdZXS43v6uS
+	 c74Uz5d69s8fJ/vL+eJeODdGLw38zDMhx6BTstPSFhdiH/ZPh7MNY+9xqWJ+QHDVOHMAz
+	 tXes6F63u5mXRgfihEiL147oV+IJH47Pko1NJoRDXTn7hLTOTI9UdNCfSIAwGvOgSYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPtMbpAG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPwA0pdJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48169606A31A;
-	Sun, 20 Dec 2026 12:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDFC606A31A;
+	Sun, 20 Dec 2026 12:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPtMbpAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767D41F000D9;
-	Sun, 20 Dec 2026 12:43:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPwA0pdJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11FDA1F000D9;
+	Sun, 20 Dec 2026 12:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797770632;
-	bh=bFJBuq0OXgqT2uzdfZVTTi3ZVJnVgYCEqlQ0gH+7iSM=;
+	s=k20260515; t=1797770829;
+	bh=HNlBZ37TRAqG3Qbef65pZn3YRs0ggfaXtOJ7kFb6or4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bPtMbpAGqn3rLwL2c6q/61MyfQAajfwLp9RUJB0L8CPtYvflAw39kDViMRxxaL9Wl
-	 8TOD+IDGNhEuc0WAqJ16PaRC6XAJPSnzcqlPM0DdFmw1brvqG9TvApPq78UK/9fCsa
-	 hHOQ8ifmxlwqsWqexzW7XP+gJaf42gaOYYUKMf7C9YZuOVYs5vOa7OsHxxvxuELXBt
-	 pXVDsV9eo5md6t233UYLdaOXsO0+tGebUY4LaLJdNQLWJ95fzgbj4okoyXsbCMd7t4
-	 bEs4OH+AHowj0lonnI6rdiGFwVqXEK/g3vAqOo/wYam3EtS1XOnYMvXqg8PMVxg0xB
-	 D/EqlwjtD5gWQ==
-Date: Sun, 20 Dec 2026 12:43:42 +0000
+	b=DPwA0pdJSPCxWHj1kqqfqII8tFXSvS1I4fgsD0dNEszfpSmLRmC30Ut65ytl0ts+i
+	 gjtiPFm2e/pmB9IxFuMYnCmSl2sDZ7OzGc5eUSnMJ1ogArmf9jY62aMyltYby3p+em
+	 iWy+uLTQv41adnVEzEDLLJqbhjYoTfzbgM4ldOsmCoyrDkvdCZtS9cPtA30NQiVIZS
+	 CMZC8/akhcjUBQrzo/bAe1nXKesjL2jVkGn1G2KAT33h5uj2ikRdS5WXxOvCw3QgnQ
+	 QEvkT4QKa1ipO01oJpk5aIhE681y28MHNm9rTVcfP7pYmB/M4fKxvyGGxTltgcXd8w
+	 LAGUcarWnBWHQ==
+Date: Sun, 20 Dec 2026 12:46:56 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Viral Patel <viral8854@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Dixit Parmar <dixitparmar19@gmail.com>, Victor
- Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
- driver
-Message-ID: <20261220124342.1c1c4287@jic23-hlaptop>
-In-Reply-To: <CAFkCdFz6-X9zJdpj0KtjbDL0HBDkx2A13iOy7-m3ZfB4eynYFw@mail.gmail.com>
-References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
-	<20261205-tle493d-v3-2-19fc44f81339@gmail.com>
-	<20261206235153.6fa0be86@jic23-hlaptop>
-	<CAFkCdFz6-X9zJdpj0KtjbDL0HBDkx2A13iOy7-m3ZfB4eynYFw@mail.gmail.com>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
+ <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261220124656.111803f2@jic23-hlaptop>
+In-Reply-To: <20261220114735.64aeefe9d8a0fb0d@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+	<20261214183126.d5b222dc3a747a44@analog.com>
+	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+	<20261215113012.50ff92155b256a65@analog.com>
+	<20261216004707.59454aeb@jic23-hlaptop>
+	<kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+	<j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
+	<20261216134814.48df5f564e1c8178@analog.com>
+	<xp4oxvrr4cqw3oclphzvjlhnttk6nrrehx6wbylxkenoxr6mkv@fl4fnsk2hggs>
+	<20261216145551.c850f5dea4cb83e6@analog.com>
+	<20261218181433.2bfbbe6f@jic23-hlaptop>
+	<20261220114735.64aeefe9d8a0fb0d@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -70,111 +81,217 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, 20 Dec 2026 10:20:28 +0530
-Viral Patel <viral8854@gmail.com> wrote:
+On Sun, 20 Dec 2026 11:47:35 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-> On Sun, 6 Dec 2026 23:51:53 +0000, Jonathan Cameron wrote:
-> > Please take a look and reply here with a brief answer to each one so th=
-at
-> > we have it for the record. =20
+> On Fri, 18 Dec 2026 18:14:33 +0000, Jonathan Cameron wrote:
+> > On Wed, 16 Dec 2026 14:55:51 +0000
+> > Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+> > =20
+> > > On Wed, 16 Dec 2026 14:11:05 +0000, Rodrigo Alencar wrote: =20
+> > > > On 16/12/26 13:48, Nuno S=C3=A1 wrote:   =20
+> > > > > On Wed, 16 Dec 2026 12:59:12 +0000, Rodrigo Alencar wrote:   =20
+> > > > > > On 16/12/26 09:51, Rodrigo Alencar wrote:   =20
+> > > > > > > On 16/12/26 00:47, Jonathan Cameron wrote:   =20
+> > > > > > > >    =20
+> > > > > > > > > > > > +static const struct iio_chan_spec_ext_info admv135=
+5_lo_iq_ext_info[] =3D {
+> > > > > > > > > > > > +	{
+> > > > > > > > > > > > +		.name =3D "calibphase",     =20
+> > > > > > > > > > >=20
+> > > > > > > > > > > We already have calibbias and caliboffset so maybe th=
+is can be supported
+> > > > > > > > > > > though the "usual" mechanics? I can see Jonathan want=
+ing at least a
+> > > > > > > > > > > second user of it though...     =20
+> > > > > > > > > >
+> > > > > > > > > > admv1013 also has a calibphase attr, but in a different=
+ial channel.
+> > > > > > > > > > Then, maybe I could have it documented under:
+> > > > > > > > > >
+> > > > > > > > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency     =
+=20
+> > > > > > > > >=20
+> > > > > > > > > Also meant that maybe it's time to move it to a normal ch=
+annel attr
+> > > > > > > > > mask. Up to Jonathan though.   =20
+> > > > > > > >=20
+> > > > > > > > This one is 'natural' enough that I think that is a good id=
+ea.
+> > > > > > > > However I think we just ran out of space.
+> > > > > > > > So we'd need to add a new set of info_mask_* and the availa=
+ble
+> > > > > > > > counter parts.
+> > > > > > > >=20
+> > > > > > > > I don't have a particularly clean solution for that.
+> > > > > > > >=20
+> > > > > > > > Can either go u64 for each of them and have to bounce
+> > > > > > > > them through bitmap_from_u64() to use the iterators or
+> > > > > > > > add more unsigned longs.  I guess the first 32 lasted us
+> > > > > > > > quite a while so another 32 bits should take us through
+> > > > > > > > a few years.  After that we'll have to just add additional
+> > > > > > > > elements and have some.  So my preference is use u64 and
+> > > > > > > > have slightly more complex core code and set with BIT_ULL()
+> > > > > > > > for the upper bits.
+> > > > > > > >=20
+> > > > > > > > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> > > > > > > > no impact on 64 bit systems.
+> > > > > > > >=20
+> > > > > > > > Whilst I have been assuming we'd need to do that sooner or =
+later
+> > > > > > > > it feels a bit mean to make it Rodrigo's problem.   =20
+> > > > > > >=20
+> > > > > > > I would not bother. However, read_raw() and write_raw() callb=
+acks use:
+> > > > > > >=20
+> > > > > > > 	long mask
+> > > > > > >=20
+> > > > > > > as parameter. That would be a massive refactoring, unless new=
+ callbacks
+> > > > > > > are introduced and the old ones deprecated. Maybe that would =
+require a
+> > > > > > > separate patch series. And I suppose it would need to be done=
+ carefully,
+> > > > > > > for instance, instead of using val and val2, I would have an =
+"union iio_val"
+> > > > > > > to cover multiple formats in a single type, rather than havin=
+g this integer
+> > > > > > > breakdown.
+> > > > > > >=20
+> > > > > > > With all the above, that might be too much for now.   =20
+> > > > > >
+> > > > > > You can ignore my overthinking.   =20
+> > > > >=20
+> > > > > Which led to my own overthinking in the previous reply :). long i=
+nfo is
+> > > > > not really an issue   =20
+> > > >
+> > > > That=E2=80=99s true; I led you into an error, just as I myself was =
+led into error
+> > > > by the parameter name.   =20
+> > >=20
+> > > Yeah, I know :) =20
+> >
+> > Maybe given it lead you both astray and I wince everytime I see that in=
+ a driver
+> > it is time to rename it to element or something like that?  We can do i=
+t for
+> > the callback definitions with a comment to explain to anyone confused t=
+hat it
+> > was named mask previously then start by having new drivers use the new =
+name.
+> > Doing that would be less painful than flipping to an enum (we can wait =
+for c23
+> > to become standard in kernel to do that as it brings enum x : long)
+> >
+> >
+> > It's in there with all the things called masks that are really bitmaps =
+as
+> > they aren't being used to mask anything.
+> > Naming is hard, but sometimes I made some really silly decisions!
+> >
+> > =20
+> > >  =20
+> > > >   =20
+> > > > >    =20
+> > > > > >
+> > > > > > I could not help but give it a thought. I suppose that the foll=
+owing scales
+> > > > > > better:
+> > > > > >
+> > > > > > /*
+> > > > > >  * struct that covers both standard and extended attrs
+> > > > > >  * (we dont need read/write func pointers for each attr)
+> > > > > >  */
+> > > > > > struct iio_chan_attr_info {
+> > > > > > 	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, n=
+ot NULL for ext_info=20
+> > > > > > 	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext=
+_info private value   =20
+> > > > >=20
+> > > > > If I'm not missing nothing the above could be a bit tricky. We wo=
+uld
+> > > > > need to make sure ext_info private value to not clash with typica=
+l INFO
+> > > > > stuff. Or do you mean having combined_attr_info making the distin=
+ction?
+> > > > > If so, not sure it's much better than the dedicated callbacks for
+> > > > > ext_info attrs.   =20
+> > > >
+> > > > In fact, 'name' would indicate if it is an extend attr or not.
+> > > > That might not look nice indeed.
+> > > >   =20
+> > > > > > 	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VA=
+L_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
+> > > > > > 	enum iio_shared_by shared;
+> > > > > > 	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NON=
+E =3D 0 to skip available attr)
+> > > > > > };
+> > > > > >
+> > > > > > struct iio_chan_spec {
+> > > > > > 	/* ... */
+> > > > > > 	union {
+> > > > > > 	        const struct iio_chan_attr_info *attr_info; // new poi=
+nter    =20
+> > > > > > 	        const struct iio_chan_spec_ext_info *ext_info;
+> > > > > > 	}
+> > > > > > 	/* ... */
+> > > > > > 	unsigned int combined_attr_info:1; // choose between attr_info=
+ or ext_info
+> > > > > > };
+> > > > > >
+> > > > > > union iio_val {
+> > > > > > 	s64 integer64;
+> > > > > > 	s64 decimal64;
+> > > > > > 	struct {
+> > > > > > 		s32 integer;
+> > > > > > 		s32 fract;
+> > > > > > 	};
+> > > > > > 	struct {
+> > > > > > 		s32 numerator;
+> > > > > > 		s32 denominator;
+> > > > > > 	} fractional;
+> > > > > > 	struct {
+> > > > > > 		s32 numerator;
+> > > > > > 		s32 exponent;
+> > > > > > 	} fractional_log2;
+> > > > > > 	char character;
+> > > > > > };   =20
+> > > > >=20
+> > > > > I do like the above union. But this is kind of a big refactor tha=
+t is
+> > > > > not strictly needed for having >=3D 32 masks so not sure if it sh=
+ould
+> > > > > depend on it.   =20
+> > > >
+> > > > You're right, I only went into it because I told myself new read/wr=
+ite
+> > > > callbacks were needed. =3D(   =20
+> > >=20
+> > > FWIW I'm not that convinced on the struct iio_chan_attr_info stuff bu=
+t the
+> > > above representation of an iio val seems interesting to me. Naturally
+> > > that sill means a conversion of the existing callbacks which can
+> > > definitely be done progressively. But it does require someone with the
+> > > will (and time) to do it :) =20
+> >
+> > The problem wouldn't be doing it (llm and a few dolars) but the review
+> > that there wasn't something subtle going on + the folk who would moan
+> > at conferences for the pain it is causing them for backports!
+> >
+> > + the pain it would cause those with out of tree drivers. =20
 >=20
-> Thanks Jonathan. Brief answers to the four Sashiko points:
->=20
-> 1. [High] The broadcast reset in probe resets sibling sensors.
->    Valid. The user manual (section on reset) recommends the reset
->    sequence after each power-up before configuring the sensor, as spikes
->    during power-up can leave it in a wrong state, so probe sends it.
->    But the 0xff/0x00 frames are not addressed, so with more than one
->    TLE493D on a bus (up to four with the A0-A3 variants) probing one
->    puts the others back to their reset configuration. A single sensor
->    per bus is not affected, and that is the only setup I can test. I
->    plan to handle it in a follow-up together with power-loss recovery:
->    when a measurement times out, re-init the sensor instead of failing
->    until a rebind, which also covers a sibling that was reset.
+> True! And I would be one of those suffering with all ADI out of tree
+> stuff :)
 
-I'd be tempted to not cover this one unless we have real platforms.
-It might be possible to check for sibling sensors and just skip the reset
-with a suitable warning message if that occurs. Maybe even add some tracking
-to the driver so it resets only once for each bus.
-
->=20
-> 2. [Medium] No I2C bus lock across the reset frames.
->    Valid. Fixed in v4: the four frames are sent with __i2c_smbus_xfer()
->    while holding the I2C_LOCK_SEGMENT lock.
->=20
-> 3. [Medium] A torn read is possible with clock stretching disabled.
->    Valid in principle. The driver waits out the typical conversion time
->    and then polls Diag, but a conversion that finishes during the 7-byte
->    read can mix old and new bytes, and the single parity bit only
->    catches some of them. The fix is to read the data once more after
->    Diag shows the new frame. I would like to do that as a follow-up once
->    I can test on hardware again, unless you would prefer it in this
->    series.
-
-If you aren't seeing this in practice with some long runs of data capture
-(24 ours or so) then maybe just treat it as a corner case that should never
-happen?
-
->=20
-> 4. [Medium] No power-up delay after enabling vdd.
->    Valid. On my board vdd is always on, so I did not hit it. I will add
->    a delay based on the datasheet's power-up time in the same follow-up.
-
-Thanks,
+Thinking a bit more on this, we could do it the slow way.
+So new callbacks that we slowly transition drivers over to. Then deprecate
+and remove the old interface maybe a year later (it'll take us about that
+long to review all the per driver patches).
 
 Jonathan
 
 >=20
-> v4 has Andy's changes and the fix for point 2.
->=20
-> Thanks,
-> Viral
->=20
-> On Mon, Dec 7, 2026 at 5:21=E2=80=AFAM Jonathan Cameron <jic23@kernel.org=
-> wrote:
-> >
-> > On Sat, 05 Dec 2026 12:51:25 +0530
-> > Viral Patel <viral8854@gmail.com> wrote:
-> > =20
-> > > Add a driver for a 3-axis Hall effect magnetometer with 12-bit
-> > > resolution and a built-in temperature sensor. Communication is via I2=
-C.
-> > >
-> > > The driver runs the sensor in master-controlled mode. As /INT is
-> > > combined with the SCL pin, the interrupt and clock stretching are
-> > > turned off.
-> > >
-> > > Communication uses raw I2C transfers rather than regmap. Once the PR
-> > > bit has been set, a plain read always begins at register 0x00, and the
-> > > register address byte of a write also carries trigger bits.
-> > >
-> > > Channel data can be read through sysfs and through a triggered buffer.
-> > >
-> > > Datasheet: https://www.infineon.com/assets/row/public/documents/30/49=
-/infineon-tle493d-w2b6-datasheet-en.pdf
-> > > Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-userm=
-anual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
-> > > Signed-off-by: Viral Patel <viral8854@gmail.com> =20
-> >
-> > https://sashiko.dev/#/patchset/20261205-tle493d-v3-0-19fc44f81339%40gma=
-il.com
-> >
-> > Some interesting comments.  Not sure there is much we can do about all =
-of them
-> > though given the unusual nature of this device!
-> >
-> > Please take a look and reply here with a brief answer to each one so th=
-at
-> > we have it for the record.
-> >
-> > Looked good to me btw, so with those minor tweaks Andy asked for v4 sho=
-uld
-> > be ready to merge.
-> >
-> > Thanks,
-> >
-> > Jonathan =20
->=20
->=20
+> - Nuno S=C3=A1
 >=20
 
