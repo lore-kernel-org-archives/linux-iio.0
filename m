@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797772253;
-	b=PEBV4pZnOiNSOuTnIgfjowdNfldhzwsG+1FVBjnTIz81xkUVoZDUPknQZ1hFI6JoM4C/
-	 /SokJlksBtUEMzscemgioBtpaeUTAfWIkU2Dxnv3tXTGsubdQ+tWiFn9C31cNyTgY4ccD
-	 gltlGhoLqatEATLAtyyJ1gvZoaEWhMIVqxIYR7s+Ro2+hRRlOQdldyCbbQ3JZE/LAbXS3
-	 I8DLyg5H420toiMlx2uSiWBh22OfkOzO0My83LIAFtyvwk5+E3VVK4CfOOgKRiErqZpqk
-	 2S4CIJOA7hfQ+BWKOuQF07hQIr3CnSNBBXykpuf6/DhO7ndJPCy979U0gxN6gb7gCWQ==
+	t=1797772997;
+	b=ba1GYGIp+fiY7d/s7DZFFsGPT+eyNjbqM0J5TU2e9P07fICyfTTzXXs20WI3RxEOYqWX
+	 yAv+ejldJQF8DLdSpHxzc8woJsVIuP7mKuFQdSTHLBckWlkbhC9TgRrLFLW++X8K/rDdz
+	 UP2B9UTWOHhohCpdNkoYY/36/xI8xy8fxvzAqvfHho9ew408XCE8WEGyPULmqq8wFaG2i
+	 uYYR0VsjgJEMQNHntVpUCoV9cyFa8zVAYNpEb7mSn7gKI2+i4zDDkdB02OurNZgH7YQKq
+	 ffQGqUYhb1ErgAh3czM0nQQVK1tkRh4tT6kAqQqGIUjX9YsYJ3Drm6bx9lgMGZ8DDFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797772997;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YVVUel6v7DaN4B92Agap2BvDAo6R3EvI3SdQJu27ivA=;
-	b=PPcu09yLIIjOLWysZ/mRCQtWTyQBeQlvAmAkFPNrFaf7Ch8UI7jO6b8E3sxuN+/6rpmS
-	 3K45IBcx09MWqVk9HzbO0dAYCGZu64ka/r95M73x5BwJ6sh62+bQl0yzCvCtpeSyEGNie
-	 lq8AAAmilQS5pU27e0XxBmZv9eZiMwGLHKA/2VJfjVOIJK6HvWgKgfyhSxZ22jt9qQqn+
-	 o65jPS/5D3agDAPG4TAL0e2gc72rGcFUah3BulirNcPtxJxt828MtJY1EOWPfchZXtnQO
-	 /cujVx8Cic2laXSIluv2r7kQmfeXJL5xp2aC+7aNv3S9mPT6tvFytlZkAFarIZVqsyw==
+	bh=oav+qUPU8I0kRoZx2py8jrjssp/Tji5Zj59onBQgUcA=;
+	b=WxRiYgIU3qYrW6mkQ/hhVxSVS4zCaabPjCUJ+09CynBNSrxT66IRCkqn0jHnkBU9AfQn
+	 aZDUvbSHHAoVrWqKfGRwMWk7GGSbTiKjnRCR513T9ZQvjWwFzXohNOL4OaJhh151AZj2N
+	 Jlv6RlgHJiVwJ5KaPekdyqfkQVOXsAD96vuARes5BbgQvCLv6SiiYjbaQFEZM0iurr8UU
+	 1oyI3BxQbEKim5960bY6qNEAevmSkCMU/2CtNrsIZEuQcldbhUlBB5CQODbgPdnQBlXo+
+	 mkSIqcxRL/F0OC0MtXle2Maff5SE6PcXklR3j3yNnVwFAqWKOjDfGFRJSq222H3ypcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFNlJ5p0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJza1NQv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1779B606A31A;
-	Sun, 20 Dec 2026 13:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7365A606A31A;
+	Sun, 20 Dec 2026 13:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFNlJ5p0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E2C1F000D9;
-	Sun, 20 Dec 2026 13:10:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJza1NQv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0501C1F000D9;
+	Sun, 20 Dec 2026 13:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797772252;
-	bh=YVVUel6v7DaN4B92Agap2BvDAo6R3EvI3SdQJu27ivA=;
+	s=k20260515; t=1797772997;
+	bh=oav+qUPU8I0kRoZx2py8jrjssp/Tji5Zj59onBQgUcA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eFNlJ5p0aiIqmEdYa63QzVxMzYNty4AqSjFYTmGt/DwJAEnIKLV4SOoY5kCQM/zB1
-	 8Mzsy0D/Klw2s248X4/k6nJckGgtMxHnxsvMwtC/jbraZolWYtqa2dbU2XfiIJC7DV
-	 RsZjh0pq0QP0QLF80KKGTMoIaetBu/2ooHSxLvU/zrpAA4SRIvLx474gyj++zmdE7l
-	 V7ofK3OfI+3R+l1nTvJhffslYJ77eYq+gM+jySJy73zHI0Xl1lqRUaGUDB8dvXh28I
-	 96wyYX5uNWgNjfSg/UkC53JZJTBz09jLCpLl+0Y79AtyxuEB3cOQzwjsvX7fJpJgKO
-	 YJnbbycgNnXQQ==
-Date: Sun, 20 Dec 2026 13:10:42 +0000
+	b=RJza1NQvd92LrWD1dUdBA1a2kBE8A9zSmaqYPN0vScsZ9rRYd1S+UDlXZiL+p476v
+	 QWyAx3Zk5MF62d1yGLaG5HI2mjWUWbiuAPyqaTbaEYtMqvOUd7cjXOwNyXWaosHzCi
+	 9uQ+2xRMO/uS5jUsjRYZJjJ+iZKO5kZwPLMbt9rml/7KDz8kC2ncA2V1Fh5WQW9BpO
+	 9Jkw4S6BJNBtBruD0C+Z+n8HDHaUbAkt4VZkpjxmc2lfigR4eLOPhIVoRMus4Vqa24
+	 fxobhyc6MEqQeT7vaoG05OQ4ZA9ZWH/6UiRKwtYwOOggyYsT793NUztGabZyNfrwpJ
+	 YKZVbTiegHeCw==
+Date: Sun, 20 Dec 2026 13:23:07 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
 Cc: 3514767322@qq.com, linux-iio@vger.kernel.org,
  devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, Krzysztof
  Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
  Guenter Roeck <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>,
- Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v4 0/3] iio: adc: add NXP PCF8591 driver
-Message-ID: <20261220131042.5773d4e4@jic23-hlaptop>
-In-Reply-To: <20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com>
+ Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v4 2/3] iio: adc: add NXP PCF8591 driver
+Message-ID: <20261220132307.1e485a2d@jic23-hlaptop>
+In-Reply-To: <20261220-iio-pcf8591-v1-v4-2-5be1c0a301c9@qq.com>
 References: <20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com>
+	<20261220-iio-pcf8591-v1-v4-2-5be1c0a301c9@qq.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,91 +66,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 20 Dec 2026 16:30:44 +0800
+On Sun, 20 Dec 2026 16:30:46 +0800
 Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
 
-> The NXP PCF8591 is an 8-bit A/D and D/A converter with four analog inputs
-> (single-ended or differential), one analog output, VDD and VREF supplies,
-> and an optional external clock input. It is currently supported by the
-> hwmon driver; since it is primarily an A/D converter with a single D/A
-> output, this series adds an IIO driver and devicetree binding and marks
-> the hwmon driver as deprecated.
+> From: Miao Tianzhong <3514767322@qq.com>
 > 
-https://sashiko.dev/#/patchset/20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9%40qq.com
-
-Calls out a possible issue.  Without diving deep in the datasheet I have
-no idea if it is a real problem or not.  Maybe there is a requirement for
-clocks to be there when power up occurs that would override that?
-
-Anyhow, take a look.  Seems like fix is a simple reorder if it is a valid
-issue.
-
-Once I get a few mins to write the patch I plan to turn on sashiko
-emails for linux-iio.  The false positive rate is now pretty low so I'm
-less concerned about it leading new contributors down blind alleys.
+> The PCF8591 is currently supported by the hwmon driver, although it is
+> an A/D converter with a single D/A output. Add an IIO driver for it, so
+> that the support can move to the IIO subsystem.
+> 
+> The driver is based on the old hwmon driver, which is referenced in the
+> file header together with its copyright.
+> 
+> The driver exposes all input configurations as channels: the four
+> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
+> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
+> voltage channel; its powerdown state is available as an attribute.
+> 
+> The reference voltage is taken from vref-supply; if it is not available
+> (for example when the device is instantiated from sysfs), only raw
+> values are exposed. The vdd supply is required, and the optional
+> external clock input is enabled when present.
+> 
+> The module is named pcf8591-adc so that it does not conflict with the
+> existing hwmon module, which is marked as deprecated in a following
+> patch.
+> 
+> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+A trivial comment inline, but nothing to justify a new version.
+I'll let this sit on list for a while so you can answer that sashiko
+feedback on ordering. That will also give time for other reviewers to
+respond (if they are still about, given holiday seasons for some of
+the world!)
 
 Thanks,
 
 Jonathan
 
-> The chip is still used on embedded boards for simple analog sensors
-> (thermistors, light sensors, potentiometers); its DAC output is useful
-> for setpoints and control signals.
-> 
-> Patch 1 adds the binding, patch 2 the driver, and patch 3 deprecates the
-> hwmon driver and makes it depend on PCF8591_ADC = n.
-> 
-> I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
-> PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
-> check. Thanks to Aurelien Jarno for confirming the direction.
-> 
-> Changes in v4:
-> - The hwmon driver depends on PCF8591_ADC = n, so SENSORS_PCF8591 is also
->   excluded when the IIO driver is built as a module.
-> - The binding documents the one-cell channel mapping used by the driver:
->   channels 0-3 single-ended, 4-7 differential, 8 output.
-> - The optional external clock input is enabled by the driver.
-> - The driver requires vdd-supply and falls back to raw values when
->   vref-supply is not available (e.g. for manually instantiated devices);
->   the binding requires both supplies for devicetree.
-> - Link to v3: https://patch.msgid.link/20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com
-> 
-> Changes in v3:
-> - The binding uses the #io-channel-cells property name and documents the
->   channel mapping through it.
-> - Guenter's Acked-by is on the hwmon deprecation patch.
-> - The header keeps only the copyright reference to the original driver.
-> - Link to v2: https://patch.msgid.link/20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com
-> 
-> Changes in v2:
-> - The binding describes the supplies, the optional clock and the channel
->   cells.
-> - The hwmon deprecation patch was added with the Kconfig dependency.
-> - The driver drops unneeded includes, adds a guard() scope, returns
->   -ERANGE for out-of-range DAC values, and keeps only the copyright
->   reference to the original driver.
-> - Link to v1: https://patch.msgid.link/20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com
-> 
-> ---
-> Miao Tianzhong (3):
->       dt-bindings: iio: adc: add NXP PCF8591
->       iio: adc: add NXP PCF8591 driver
->       hwmon: (pcf8591) deprecate the driver
-> 
->  .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  63 ++++
->  Documentation/hwmon/pcf8591.rst                    |   6 +
->  drivers/hwmon/Kconfig                              |   8 +-
->  drivers/iio/adc/Kconfig                            |  10 +
->  drivers/iio/adc/Makefile                           |   1 +
->  drivers/iio/adc/pcf8591-adc.c                      | 367 +++++++++++++++++++++
->  6 files changed, 453 insertions(+), 2 deletions(-)
-> ---
-> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-> change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
-> 
-> Best regards,
-> --  
-> Miao Tianzhong <3514767322@qq.com>
-> 
-> 
+> diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+> index 9e82c21dbd37..99fa4521ffb4 100644
+> --- a/drivers/iio/adc/Makefile
+> +++ b/drivers/iio/adc/Makefile
+> @@ -120,6 +120,7 @@ obj-$(CONFIG_NXP_SAR_ADC) += nxp-sar-adc.o
+>  obj-$(CONFIG_PAC1921) += pac1921.o
+>  obj-$(CONFIG_PAC1934) += pac1934.o
+>  obj-$(CONFIG_PALMAS_GPADC) += palmas_gpadc.o
+> +obj-$(CONFIG_PCF8591_ADC) += pcf8591-adc.o
+>  obj-$(CONFIG_QCOM_PM8XXX_XOADC) += qcom-pm8xxx-xoadc.o
+>  obj-$(CONFIG_QCOM_SPMI_ADC5) += qcom-spmi-adc5.o
+>  obj-$(CONFIG_QCOM_SPMI_ADC5_GEN3) += qcom-spmi-adc5-gen3.o
+> diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
+> new file mode 100644
+> index 000000000000..6067c3f01b25
+> --- /dev/null
+> +++ b/drivers/iio/adc/pcf8591-adc.c
+
+> +#include <linux/iio/iio.h>
+> +
+> +#define PCF8591_ADC_RESOLUTION		8
+> +
+> +/*
+> + * The PCF8591 control byte:
+> + *      7    6    5    4    3    2    1    0
+> + *   |  0 |AOEF|   AIP   |  0 |AINC|  AICH   |
+
+I don't mind the ASCII art, but it only brings value for the
+one bit that you don't have a define for. I'd be tempted to just
+add that define and drop the docs.
+ 
+
+Anyhow, definitely not something that is worth a v5!
+
+> + */
+> +#define PCF8591_CONTROL_AOEF		BIT(6)
+> +#define PCF8591_CONTROL_AIP_MASK	GENMASK(5, 4)
+> +#define PCF8591_CONTROL_AICH_MASK	GENMASK(1, 0)
+> +#define PCF8591_CONTROL_MUX_MASK	(PCF8591_CONTROL_AIP_MASK | \
+> +					 PCF8591_CONTROL_AICH_MASK)
+
+
 
