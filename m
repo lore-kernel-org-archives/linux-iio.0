@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784218;
-	b=QlsBR+wBegmbbVVMtW08MuyGoh8q3QRcuImjzzNGMxCc0hD1SfN8HfFimHdC8yd80Mck
-	 hsR086925wuX2fbvsLTv8yKJPHhz/Z2lp8iL/p+kJt3eCmxz0Q+Tcu4N7iXuR0YoPwiGR
-	 CCECB/JeYP/+Ayry1MrvvQeSwGaTQmB+WFloYiOEcbA2/zMbUc1EvhoQGgrV8kcvCjnbg
-	 bsYmlfHFwwVmv/GgpW916FKCP/henyV/l78bbkHGOex+pZ2tcP+jc5L2uU0NkJunT1LNJ
-	 kOwGXELWAsydSWrKW1e4lskllmhpEEKrl0f4dX0a4zPT19ocLD7uxM8TBMyGrc0fjXg==
+	t=1797784307;
+	b=ZFKY5Oe3/Q/ZA1aKbFe7TPXu6A1YcHQGtEajoZhGdhCmGlUdhRlAe96r2P8xfp3Fc5ZR
+	 AG1xaSumew1nDzE1DLZvdRlmXnYmtKL5SPFMBkX1ZHgK2B2DA7qOd42b4AhK73ds/wVx7
+	 Uwhiy9d6vtEMuxBl9KIkGT0FlRLXhzTXUid+Ys324QMAaVFXvruvkzISwrGUZA/F+IEBJ
+	 01d9jHp+lsVvt/RnCeGnEG5tHwFtBZAV4QtwgCz/gM+BYS4wFBSKIGufRDpgbpcIJX3ba
+	 OuCrV8vleWCcACUkJWuwj649ydGeFo8f3Nif0xXHf1+XqgkLEjUvRCxTP6+cEB8xoOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784307;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LEkuR/9Ew89L3x5efMZSveJpquYSZ6DpM5y4TyFf5s0=;
-	b=cKslSpNgWoy4l4RBvdfTVKM9sNSGrhLI64fGYXM6VuB1L2WI8LYua6Ht+A5mxC7Rq6DP
-	 XqE7BJ9bjNENtjRLWPaH2RVQV9DvXr3fEqz+7SZYirClYvAZrOwhBBL8YnfBjMxOiNUSx
-	 wJbS42v6F3t52B8btyyJph+ayTNf9yCzvexTNJnWz0ph+NgtBE8uve9mt/16jjjQ2MGhU
-	 kKbskEYVu9au59xIViPbdOwAmNTi6GiutH/T4o0XQP72hxrsuoO7AFWiQWcWS1qDYlvAQ
-	 l4WVzSN8Bjgl+pbEqF/G41O8pVYmiZpImF31iF6BBRlpjI80t1qXLqaCL0JOxBTXz5A==
+	bh=qdd9t9o1E1LsgQo3N7XrZ6FVRnvJBxVa+qb6e2vVZ8E=;
+	b=3NMdXzClheIV1mpgsl2mfpxu2rnGxW65DQ3xWJz1cqzTU4L3VPzp4+t849Eh4zqHOZk/
+	 8CRXNYFYJi5J3gliTiGKbBT+YFZ81Xh4A8byZp8IDmiTjikXsrBJV9xh6uTHO39elw6yD
+	 FA1ldf2fJwns0eXU6iVc+8OTUfAKzsANKke/nGwnH1JZo6+VT/QGQK9v0oGhAah+hYTST
+	 B2psx85oMRulS4GaAoA8C5Af/WYrQPZ715Vi3TDpgMJoWh/bNg1cfIZooEriKs1YVilzY
+	 /gIctEnCKDOOIWV+jMTB0QuAhcGqu3yLmH1GkRmhX+lFj9GBX34yv3hmltp8Ho/q98g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIVKyshU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAdgRsN5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834EF606A337
-	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 16:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE840606A31A
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 16:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIVKyshU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A431F000D9;
-	Sun, 20 Dec 2026 16:30:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAdgRsN5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A94181F000D9;
+	Sun, 20 Dec 2026 16:31:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784218;
-	bh=LEkuR/9Ew89L3x5efMZSveJpquYSZ6DpM5y4TyFf5s0=;
+	s=k20260515; t=1797784307;
+	bh=qdd9t9o1E1LsgQo3N7XrZ6FVRnvJBxVa+qb6e2vVZ8E=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gIVKyshULJhWjwaaGdy/EeV13t+p/XG+X0wdDyogE76kLZxLlFY3kt1/mcdvfuq8S
-	 YCdWXEN41Biyhqz+yaHBP9WltVUvgr4WCs+OMRUvqGNXqJgzEgbzZLz8Cp/7vcioFo
-	 T20IwZW71jf19j5dZ/ROhsLMY9tdNX8GaTwZ/yA0ZKhFlgbkxs/PtOTRHsdLq1Pkoz
-	 bC5aHAV6L/aY00KVH7NiGY/743rAzhe2gwxoWBDVrZCOevB/4FRkNP52u+3BYb5VJR
-	 xeRwnp0N1svwURUUl2eBv9XxEIW37qtrkZn3ynJWEfD2WatRWUl10arwf3GnhuljqB
-	 ifEv5TFhdugDg==
-Date: Sun, 20 Dec 2026 16:30:09 +0000
+	b=XAdgRsN54VWonFOXsq9fhwP3srM0rYMkrYD2t11GPj7m/H2Gzufdb1Ra/tJfvaX3P
+	 k1Oc4yYWsY9nvUFmGIH1zQjisLnvyv5/cOVkv10M346+9KfBzHmfMmu/7Cv7dtnDpW
+	 kFlX7wozXGOJe6DxLEoAgyL+ULwukSlFS7kDPRWMlmLJBZwOLRZXNJ9H8EzUPl60Ao
+	 uQOTKxVgA03Ztk2heNFOD8SoMYT6GoOAQqD9uNRRJ48+sJZxdGJjYAEnac9IQec/nx
+	 oiEHkmgWhRzf9Qd6hmCbHlImmBVG4ZARVMyOMUVpmxpfELwImHi8m91TNt2N/cQuw3
+	 PMyvh04sDptXw==
+Date: Sun, 20 Dec 2026 16:31:39 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Paul Louvel <paul.louvel@bootlin.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Kevin Tsai
  <ktsai@capellamicro.com>, linux-iio@vger.kernel.org, Thomas Petazzoni
  <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 1/3] iio: dac: ds4424: use devm_regulator_get_enable()
-Message-ID: <20261220163009.63e51669@jic23-hlaptop>
-In-Reply-To: <20261218-iio-devm-regulator-get-enable-v1-1-b00a80ef4864@bootlin.com>
+Subject: Re: [PATCH 2/3] iio: light: cm36651: use
+ devm_regulator_get_enable()
+Message-ID: <20261220163139.34475f5d@jic23-hlaptop>
+In-Reply-To: <20261218-iio-devm-regulator-get-enable-v1-2-b00a80ef4864@bootlin.com>
 References: <20261218-iio-devm-regulator-get-enable-v1-0-b00a80ef4864@bootlin.com>
-	<20261218-iio-devm-regulator-get-enable-v1-1-b00a80ef4864@bootlin.com>
+	<20261218-iio-devm-regulator-get-enable-v1-2-b00a80ef4864@bootlin.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,33 +66,46 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 10:17:45 +0100
+On Fri, 18 Dec 2026 10:17:46 +0100
 Paul Louvel <paul.louvel@bootlin.com> wrote:
 
-> The VCC regulator is only enabled for the device lifetime and the handle
-> is not used after probe. Replace the manual get, enable and disable calls
-> with devm_regulator_get_enable() and drop the error cleanup label.
+> The VLED regulator is only needed while the device is bound and the
+> driver does not use its handle after probe. Use
+> devm_regulator_get_enable() to manage the supply for the device lifetime
+> and remove the explicit disable calls.
 > 
 > Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
-
-
->  static void ds4424_remove(struct i2c_client *client)
->  {
->  	struct iio_dev *indio_dev = i2c_get_clientdata(client);
-> -	struct ds4424_data *data = iio_priv(indio_dev);
->  
->  	iio_device_unregister(indio_dev);
-> -	regulator_disable(data->vcc_reg);
-If you fancy adding the devm_iio_device_register()  / drop of remove
-entirely for your next version that would be great. No problem if you
-want to leave that for someone else!
-
-Thanks,
-
-Jonathan
-
->  }
->  
->  static const struct i2c_device_id ds4424_id[] = {
+> ---
+>  drivers/iio/light/cm36651.c | 20 +++++---------------
+>  1 file changed, 5 insertions(+), 15 deletions(-)
 > 
+> diff --git a/drivers/iio/light/cm36651.c b/drivers/iio/light/cm36651.c
+> index 6ebd8ce4ca12..7d0931184bdb 100644
+> --- a/drivers/iio/light/cm36651.c
+> +++ b/drivers/iio/light/cm36651.c
+
+>  
+> @@ -650,7 +643,7 @@ static int cm36651_probe(struct i2c_client *client)
+>  	if (IS_ERR(cm36651->ps_client)) {
+>  		dev_err(&client->dev, "%s: new i2c device failed\n", __func__);
+>  		ret = PTR_ERR(cm36651->ps_client);
+> -		goto error_disable_reg;
+> +		return ret;
+
+		return PTR_ERR()
+
+you could use dev_err_probe() if you like as well.
+
+
+>  	}
+>  
+>  	cm36651->ara_client = i2c_new_dummy_device(client->adapter, CM36651_ARA);
+> @@ -695,8 +688,6 @@ static int cm36651_probe(struct i2c_client *client)
+>  	i2c_unregister_device(cm36651->ara_client);
+>  error_i2c_unregister_ps:
+>  	i2c_unregister_device(cm36651->ps_client);
+> -error_disable_reg:
+> -	regulator_disable(cm36651->vled_reg);
+>  	return ret;
+>  }
 
