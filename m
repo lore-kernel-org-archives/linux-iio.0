@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776068;
-	b=vm/deTBeBDb/kbApUXb6CsgxFlP2LOy9t1QoD7SsI4VN4bAFMBweaaA4BcoR1y0cITa7
-	 N9Wtk1snE26JqUoYWCvXrYXpJz5yh7UQfyyFXgA5P83RC6h7U/c+/1VkRQeDn0H38f6ht
-	 VDx4TwYVE6IeIBjBm79+jgZ2ML45RuT//0RnAjXO6G0v0keamOACA0vQQYJ7cIG7H5yDe
-	 78+5tanlc8we8PeJMoW3i3joNURzCzespSX+ZsX0IkVK2ncShyEexjzC43u2IIjKBDUIF
-	 zUWx7iWQcGpHa57Cgz/tKOqf37wfJG4GU+IvyoppEXsg0KQnc4WifiiAXmVFtJFareQ==
+	t=1797777045;
+	b=gwEx/nfn9vrrMMJSoWNT4kzvNQsCEY7yYrhlFuaDGMQqQlMVD3+gVFnlUrq5hh/vOYb8
+	 v3Aus01ZF4PUf6UocYBODHrvZ3wagWB59RCpeIUVHFPhOVT7qybd5ow08KMJQT/JJ95P+
+	 RNWOtMGo5xiaG7VCZjN3a+b79DZiVAmR39jUGK9ON1MygYlFAXlZ7xhyWN3IDfghGeCba
+	 fwg5lI6D9SRTAELh96J8YhCOPdXAxOts1VVCd0gneCc1gawGFIN0G9UVoNiONY630FH3/
+	 7yi34Huie8PB76WBsffAZcFRlGeT28cGkQAchEYHNGyNBQNFtoEPWBWJE/hr/ummUNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777045;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8mHRv83xfEwpgcnfTVFh8IfLAJbOMc1rDSnSpRn/rOk=;
-	b=K9ErOLyIdcnvCslrl7Z2PlFgKXkaHTY1SfqhVGV6gyVXDBL1AIsZeq3gEm1VMgT+j9fC
-	 j2T35DONxc0VlbYEueR7+FIOhnPtfPPn5YM62iAV5Pb8GiwZ0+DSewTqtW4ZuB3bJMZDC
-	 8OP8bbs6ogvamGpDqP2hyZpbsRZaUleGjMPt9Ju4zk2acTWgCBSjgofwjYyWlRhcxNWe2
-	 cDRULnaIo3MEpKlBQxNqG9lRaR8YcFgWrbJNvdAY8le2gaweyM+rh7PsJHEFrgjHLD/5f
-	 teg3R7HeQhrsuo9J85WBdZQ/ojVtQsvJ7x7U22z44P4qad5i83ays3m8VmwSOsW7aGQ==
+	bh=3CorOS8yGNBXutEOlk5sK/RSS4XsA2UKT1frRZboHvw=;
+	b=BCmjW8uMcAuHTLskou3Yw/optKEbn5ZqVNSqFS0bhA1OsDoWsZMmvs1YgyW0ntCXI9Mo
+	 dEcB8b6hvMPmBOUeaPOEKhYRJe1VSJETyl4bUMUeF6E2kkVbqo7FMy+svrBw2R/yu0Hzr
+	 NNFAn0rFHHwygjihlXKsoJghm+XxZyfVr+wz7VrBoiS2oKmSQfJk7NcLJA+xTzWapTwMP
+	 a7IBLLVd1+f3p6/KmZVf4dRncAgY58CJiH7VHtj9GHmYtoZp2WB5FwIWNxfcRoN3WbYSE
+	 6pD76SvcOSULAMfy9S2MPV2AnOLsJwvVt4v0abuhOj+L2sTQu3enRXGkSJn45G06ruA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZx2E6sY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B2A/XZYJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D37606A31A;
-	Sun, 20 Dec 2026 14:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74809606A325;
+	Sun, 20 Dec 2026 14:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZx2E6sY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB001F000D9;
-	Sun, 20 Dec 2026 14:14:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2A/XZYJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AC91F000E8;
+	Sun, 20 Dec 2026 14:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797776067;
-	bh=8mHRv83xfEwpgcnfTVFh8IfLAJbOMc1rDSnSpRn/rOk=;
+	s=k20260515; t=1797777045;
+	bh=3CorOS8yGNBXutEOlk5sK/RSS4XsA2UKT1frRZboHvw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oZx2E6sYWA4gNX92xqJMA+ehJsKJ34n1dguCQ0B0IkFAdZ8pxMdgXISqWuzOaolQt
-	 IY6ceRAeXIYLKoGOlHgOjic49vPGQNkZ9s3yKTQs/H+Q3JyDwFjutGAnLx2g9NU7WL
-	 gQkUT8Fidfvv3C5UvvEluY78mFuvKxsOvVaEsyTRjguE75pRloYzvQnHFzMneMLSwT
-	 NMMkIH+s1PTgC4GAb11AUD4Jb4sMXHflRqT/DfldHkcWfbMowKSVQHOslTVXyz1f/m
-	 xtOMhoRW9fcUBEWFH8nzDVJqTIShQmz4elCzbD1z53ORB8ArV3rNExqNwzwQK4ULPt
-	 yigG+zlMZpDcg==
-Date: Sun, 20 Dec 2026 14:14:17 +0000
+	b=B2A/XZYJEUrUXs/ClrDF/FekcznJ+pJGXy1TOpeRxxcPHNKLJHI48p0ZN9dqkR5Bi
+	 tD1DSgTrtUOpdJvZveMYPUxWWVo9WO3DK1ZNfpqdDz9dGgR+bruI+TF8Yjb4RyTiO/
+	 eyJfq7tjRqdxd+q0uBea1APWk/u3f85RjK0E+x8VCRM8/Q+mel8PTyOFYoVVeBNVyB
+	 G7C+Vr1bQ36THi37Wzkjm79Db79VbjdvahWnyD4lfHnv6IuXuKQ6C6Eo1d1IQr73Yh
+	 jDRR+WMRSym6AXR/O7vh+94IvAjNqS0IdOdnPSorQrYCOaxVlUegPDz/ojzKI4AFhS
+	 na9NOz2Q6Ga4A==
+Date: Sun, 20 Dec 2026 14:30:35 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
 Cc: bruce.tsao@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
@@ -50,11 +50,11 @@ Cc: bruce.tsao@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
  <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH v2 1/4] dt-bindings: iio: dac: adi,ad5758: add AD5413
-Message-ID: <20261220141417.1f5cf5ad@jic23-hlaptop>
-In-Reply-To: <20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
+Message-ID: <20261220143035.3c3a7291@jic23-hlaptop>
+In-Reply-To: <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
 References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
-	<20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+	<20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,203 +68,309 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 20 Dec 2026 01:20:05 +0800
+On Sun, 20 Dec 2026 01:20:08 +0800
 Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
 
 > From: Bruce Tsao <bruce.tsao@analog.com>
 > 
-> The AD5413 is a single-channel, 14-bit current and voltage output DAC.
-> It shares the register map and the SPI protocol of the AD5758, but has
-> no dc-to-dc converter, offers a single range per output function
-> (+/-10.5 V or 0 mA to 24 mA) and has the SPI CRC enabled after reset.
-> Document it in the AD5758 binding instead of in a binding of its own.
+> The AD5413 is a single-channel, 14-bit current and voltage output DAC
+> with the register map and the SPI protocol of the AD5758. The
+> differences handled here:
 > 
-> As adi,dc-dc-mode and the range properties do not apply to the AD5413,
-> its output function is selected with adi,ch-func. The property is used
-> at the top level, as adi,ad74115 does for its single channel, with the
-> CH_FUNC_VOLTAGE_OUTPUT and CH_FUNC_CURRENT_OUTPUT values that
-> adi,ad5710r and adi,max22007 use per channel. This follows the
-> discussion of v1 [1]; comments from the devicetree maintainers on this
-> choice are welcome.
+> - 14-bit resolution; the DAC code is left-justified in the 16-bit
+>   register field.
+> - No dc-to-dc converter. The output function is selected with
+>   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
+>   24 mA.
+> - The SPI CRC is enabled after reset and is kept enabled, so every
+>   frame carries a CRC-8. The CRC of the readback frame is not checked,
+>   because it covers the live FAULT pin status. The AD5758 keeps the
+>   CRC disabled as before.
+> - The reset line is handled through the reset controller framework,
+>   with the software reset as fallback.
+> - The avdd1, avdd2, avss and vlogic supplies are enabled at probe.
+> - The DAC input register is written before the output is enabled, with
+>   the code for 0 V or 0 mA. The data sheet asks for this write in the
+>   power-up sequence; without it the output on the evaluation board was
+>   -10.69 V or 25.72 mA until the first write from user space. The
+>   AD5758 sequence is not changed.
 > 
-> Also describe the pins the binding did not cover so far and that both
-> devices have: the FAULT output as an interrupt, the LDAC input as a
-> GPIO and an external reference on REFIN as a supply. The supplies are
-> named after the AVDD1, AVDD2, AVSS and VLOGIC pins; they are required
-> for the AD5413 and optional for the AD5758.
+> The parsing of adi,slew-time-us moves into a helper, as the property
+> applies to both devices.
 > 
-> Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop [1]
 > Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
-> ---
->  .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 104 ++++++++++++++++++++-
->  1 file changed, 100 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
-> index a0f2649129e0..c4c7e5da4f97 100644
-> --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
-> +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
-> @@ -4,20 +4,61 @@
->  $id: http://devicetree.org/schemas/iio/dac/adi,ad5758.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
+Various comments inline.  Whilst I tried to not repeat too much of what
+Andy said there may be some duplicates!
+
+Jonathan
+
+> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
+> index b88e1b1e528c..8199a9c37270 100644
+> --- a/drivers/iio/dac/ad5758.c
+> +++ b/drivers/iio/dac/ad5758.c
+> @@ -1,17 +1,20 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  /*
+> - * AD5758 Digital to analog converters driver
+> + * AD5758 and AD5413 Digital to analog converters driver
+>   *
+>   * Copyright 2018 Analog Devices Inc.
+>   *
+> - * TODO: Currently CRC is not supported in this driver
+> + * TODO: Currently CRC is not supported for the AD5758
+>   */
+>  #include <linux/bsearch.h>
+> +#include <linux/crc8.h>
+>  #include <linux/delay.h>
+>  #include <linux/kernel.h>
+>  #include <linux/math64.h>
+>  #include <linux/module.h>
+>  #include <linux/property.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/reset.h>
+>  #include <linux/spi/spi.h>
+>  #include <linux/unaligned.h>
+>  #include <linux/gpio/consumer.h>
+> @@ -19,6 +22,8 @@
+>  #include <linux/iio/iio.h>
+>  #include <linux/iio/sysfs.h>
 >  
-> -title: Analog Devices AD5758 DAC
-> +title: Analog Devices AD5758 and AD5413 DACs
->  
->  maintainers:
->    - Michael Hennerich <Michael.Hennerich@analog.com>
->  
-> +description:
-> +  Single-channel current and voltage output DACs with an SPI interface. The
-> +  AD5758 is a 16-bit device with an integrated dc-to-dc converter. The AD5413
-> +  is a 14-bit device without the dc-to-dc converter; its output function is
-> +  selected with adi,ch-func.
+> +#include <dt-bindings/iio/addac/adi,ad74413r.h>
 > +
->  properties:
->    compatible:
-> -    const: adi,ad5758
-> +    enum:
-> +      - adi,ad5413
-> +      - adi,ad5758
+>  /* AD5758 registers definition */
+>  #define AD5758_NOP				0x00
+>  #define AD5758_DAC_INPUT			0x01
+> @@ -91,19 +96,47 @@
+>  #define AD5758_WR_FLAG_MSK(x)		(0x80 | ((x) & 0x1F))
 >  
->    reg:
->      maxItems: 1
->  
->    spi-cpha: true
->  
-> +  interrupts:
-> +    description: FAULT pin, active low.
-> +    maxItems: 1
-> +
-> +  ldac-gpios:
-> +    description: GPIO connected to the LDAC pin, active low.
-> +    maxItems: 1
-> +
-> +  avdd1-supply:
-> +    description: Positive analog supply on the AVDD1 pin.
+>  #define AD5758_FULL_SCALE_MICRO	65535000000ULL
+> +#define AD5413_FULL_SCALE_MICRO	16383000000ULL
 
-The addition of all these supplies made me wonder.  How as the ad5758 powered?
-Answer seems to be that it is an old binding from the text file days and we
-weren't too careful around supplies.
-
-If these are actually required for the older part, let us fix that up first
-in a precursor patch.  Given I doubt we have any users in tree I'm fine with
-annoying those out of tree with warnings.  So make them required if they
-are in practice required for that device to work (some might be optional,
-I haven't checked beyond looking at the block diagram in figure 1 of
-https://www.analog.com/media/en/technical-documentation/data-sheets/ad5758.pdf
-
-That should reduce the rules that you have to apply a bit.
-
+Use some the multipliers to reduce zeros that need counting.  MICRO_PER_...
 
 
 > +
-> +  avdd2-supply:
-> +    description: Positive low voltage analog supply on the AVDD2 pin.
-> +
-> +  avss-supply:
-> +    description: Negative analog supply on the AVSS pin.
-> +
-> +  vlogic-supply:
-> +    description: Digital supply on the VLOGIC pin.
-> +
-> +  refin-supply:
-> +    description:
-> +      External 2.5 V reference connected to the REFIN pin. If not present, the
-> +      internal reference is used, with REFOUT connected to REFIN.
-> +
-> +  adi,ch-func:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    enum: [1, 2]
-> +    description:
-> +      Channel output function. The values are defined in
-> +      <dt-bindings/iio/addac/adi,ad74413r.h>. Use CH_FUNC_VOLTAGE_OUTPUT (1)
-> +      for voltage output or CH_FUNC_CURRENT_OUTPUT (2) for current output.
-> +
->    adi,dc-dc-mode:
->      $ref: /schemas/types.yaml#/definitions/uint32
->      enum: [1, 2, 3]
-> @@ -96,20 +137,49 @@ required:
->    - compatible
->    - reg
->    - spi-cpha
-> -  - adi,dc-dc-mode
->  
->  allOf:
->    - $ref: /schemas/spi/spi-peripheral-props.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: adi,ad5413
-> +    then:
-> +      properties:
-> +        adi,dc-dc-mode: false
-> +        adi,dc-dc-ilim-microamp: false
-> +        adi,range-microvolt: false
-> +        adi,range-microamp: false
-> +      required:
-> +        - avdd1-supply
-> +        - avdd2-supply
-> +        - avss-supply
-> +        - vlogic-supply
-> +        - adi,ch-func
-> +    else:
-> +      properties:
-> +        adi,ch-func: false
-> +      required:
-> +        - adi,dc-dc-mode
->    - if:
->        properties:
->          adi,dc-dc-mode:
->            enum: [1, 3]
-> +      required:
-> +        - adi,dc-dc-mode
->      then:
->        properties:
->          adi,range-microvolt: false
->        required:
->          - adi,range-microamp
-> -    else:
-> +  - if:
-> +      properties:
-> +        adi,dc-dc-mode:
-> +          const: 2
-> +      required:
-> +        - adi,dc-dc-mode
-> +    then:
->        properties:
->          adi,range-microamp: false
->        required:
-> @@ -137,4 +207,30 @@ examples:
->              adi,slew-time-us = <125000>;
->          };
->      };
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +    #include <dt-bindings/iio/addac/adi,ad74413r.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    spi {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        dac@0 {
-> +            compatible = "adi,ad5413";
-> +            reg = <0>;
-> +            avdd1-supply = <&avdd1>;
-> +            avdd2-supply = <&avdd2>;
-> +            avss-supply = <&avss>;
-> +            vlogic-supply = <&vlogic>;
-> +            interrupt-parent = <&gpio>;
-> +            interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
-> +            ldac-gpios = <&gpio 24 GPIO_ACTIVE_LOW>;
-> +            reset-gpios = <&gpio 22 GPIO_ACTIVE_LOW>;
-> +            spi-cpha;
-> +            spi-max-frequency = <1000000>;
-> +            adi,ch-func = <CH_FUNC_VOLTAGE_OUTPUT>;
-> +            adi,slew-time-us = <125000>;
-> +        };
-> +    };
->  ...
-> 
+> +/* CRC-8 polynomial x^8 + x^2 + x + 1 */
+> +#define AD5758_CRC8_POLY	0x07
 
+Just put that inline at the call. It's not much use having the define.
+
+> @@ -712,12 +803,64 @@ static int ad5758_find_out_range(struct ad5758_state *st,
+>  	return -EINVAL;
+>  }
+>  
+> +static void ad5758_parse_slew_time(struct ad5758_state *st)
+> +{
+> +	unsigned int tmp;
+> +	int ret;
+> +
+> +	ret = device_property_read_u32(&st->spi->dev, "adi,slew-time-us", &tmp);
+> +	if (ret) {
+> +		dev_dbg(&st->spi->dev, "Missing \"slew-time-us\" property\n");
+> +		st->slew_time = 0;
+
+Use a device_property_present() check for this. There are lots of other
+possible errors that we want to return error on that aren't simply it isn't
+there and we should use the default.
+
+> +	} else {
+> +		st->slew_time = tmp;
+> +	}
+> +}
+> +
+> +static int ad5758_parse_ch_func(struct ad5758_state *st)
+> +{
+> +	int ret;
+> +
+> +	ret = device_property_read_u32(&st->spi->dev, "adi,ch-func",
+> +				       &st->ch_func);
+> +	if (ret)
+> +		return dev_err_probe(&st->spi->dev, ret,
+> +				     "Missing \"ch-func\" property\n");
+
+It failed but we have no idea if that is is because it was missing.
+Might be there, but not a u32 for instance.
+
+> +
+> +	switch (st->ch_func) {
+> +	case CH_FUNC_VOLTAGE_OUTPUT:
+> +		st->out_range = st->chip->voltage_range;
+> +		return 0;
+> +	case CH_FUNC_CURRENT_OUTPUT:
+> +		st->out_range = st->chip->current_range;
+> +		return 0;
+> +	default:
+> +		return dev_err_probe(&st->spi->dev, -EINVAL,
+> +				     "Invalid \"ch-func\" value %u\n",
+> +				     st->ch_func);
+> +	}
+> +}
+
+>  
+> @@ -789,15 +924,17 @@ static int ad5758_init(struct ad5758_state *st)
+>  {
+>  	int regval, ret;
+>  
+> -	st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
+> -						 GPIOD_OUT_HIGH);
+> -	if (IS_ERR(st->gpio_reset))
+> -		return PTR_ERR(st->gpio_reset);
+> +	if (!st->chip->reset_use_reset_ctrl) {
+> +		st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
+> +							 GPIOD_OUT_HIGH);
+
+Andy raised this. Flip to the reset controller approach with fallback to software
+reset.  If it turns out there is a corner case this breaks on the older device
+(would probably be a path to getting that hardware wedged so software reset isn't enough)
+then we can strengthen the Kconfig dependencies to ensure we have the reset stuff
+available.
+
+> +		if (IS_ERR(st->gpio_reset))
+> +			return PTR_ERR(st->gpio_reset);
+> +	}
+>  
+>  	/* Disable CRC checks */
+>  	if (!st->chip->uses_crc) {
+>  		ret = ad5758_crc_disable(st);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+>  	}
+>  
+> @@ -809,7 +946,7 @@ static int ad5758_init(struct ad5758_state *st)
+>  	/* Disable CRC checks */
+>  	if (!st->chip->uses_crc) {
+>  		ret = ad5758_crc_disable(st);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+>  	}
+>  
+> @@ -830,12 +967,12 @@ static int ad5758_init(struct ad5758_state *st)
+>  	if (st->chip->has_dcdc) {
+>  		/* Set the dc-to-dc current limit */
+>  		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+>  
+>  		/* Configure the dc-to-dc controller mode */
+>  		ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+
+These look like worthy cleanup, but need to be in a precursor patch.
+
+>  	}
+>  
+> @@ -856,6 +993,15 @@ static int ad5758_init(struct ad5758_state *st)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> +	if (st->chip->write_dac_before_enable) {
+> +		/* Without this write the output is wrong until the first one */
+> +		ret = ad5758_spi_reg_write(st, AD5758_DAC_INPUT,
+> +					   ad5758_zero_code(st) <<
+> +					   ad5758_data_shift(st));
+
+I'd go long on the line above.  We are a bit flexible in IIO these
+days and where readability is improved it is fine to go above 80 chars.
+
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	/* Enable VIOUT */
+>  	return ad5758_spi_write_mask(st, AD5758_DAC_CONFIG,
+>  				     AD5758_DAC_CONFIG_OUT_EN_MSK,
+> @@ -894,11 +1040,23 @@ static int ad5758_probe(struct spi_device *spi)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	if (st->dc_dc_mode == AD5758_DCDC_MODE_DPC_VOLTAGE)
+> +	if (ad5758_is_voltage_out(st))
+>  		indio_dev->channels = ad5758_voltage_ch;
+>  	else
+>  		indio_dev->channels = ad5758_current_ch;
+>  
+> +	if (st->chip->num_supplies) {
+
+I suspect with the older part having supplies this will go away as both
+will need to call this stuff.
+
+> +		ret = devm_regulator_bulk_get_enable(&spi->dev,
+> +						     st->chip->num_supplies,
+> +						     st->chip->supply_names);
+> +		if (ret)
+> +			return dev_err_probe(&spi->dev, ret,
+> +					     "Failed to enable supplies\n");
+> +	}
+> +
+> +	if (st->chip->uses_crc)
+> +		crc8_populate_msb(ad5758_crc8_table, AD5758_CRC8_POLY);
+
+If you have multiple instances of the device, one happens here?
+There is the ONCE framwork to deal with these effectively static tables
+that we runtime initialize.
+
+> +
+>  	ret = ad5758_init(st);
+>  	if (ret < 0) {
+>  		dev_err(&spi->dev, "AD5758 init failed\n");
+> @@ -913,17 +1071,46 @@ static const struct ad5758_chip_info ad5758_chip_info = {
+>  	.realbits = 16,
+>  	.full_scale_micro = AD5758_FULL_SCALE_MICRO,
+>  	.has_dcdc = true,
+> -	.uses_crc = false,
+
+Feels spurious..  If you want to rely on it being zero due to c structure init
+rules, then push that to the patch that introduces it.  I think it probably adds
+just enough 'documentation' value to keep it here though.
+
+
+> +};
+> +
+> +static const char * const ad5413_supply_names[] = {
+> +	"avdd1",
+> +	"avdd2",
+> +	"avss",
+> +	"vlogic",
+> +};
+> +
+> +static const struct ad5758_chip_info ad5413_chip_info = {
+> +	.name = "ad5413",
+> +	.realbits = 14,
+> +	.full_scale_micro = AD5413_FULL_SCALE_MICRO,
+> +	.uses_crc = true,
+> +	.reset_use_reset_ctrl = true,
+> +	.write_dac_before_enable = true,
+> +	.supply_names = ad5413_supply_names,
+> +	.num_supplies = ARRAY_SIZE(ad5413_supply_names),
+> +	.voltage_range = {
+> +		.reg = AD5758_RANGE_PLUSMINUS_10V,
+> +		.min = -10500000,
+> +		.max = 10500000,
+> +	},
+> +	.current_range = {
+> +		.reg = AD5758_RANGE_0mA_24mA,
+> +		.min = 0,
+> +		.max = 24000,
+> +	},
+>  };
+>  
+>  static const struct spi_device_id ad5758_id[] = {
+>  	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
+> +	{ .name = "ad5413", .driver_data = (kernel_ulong_t)&ad5413_chip_info },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(spi, ad5758_id);
+>  
+>  static const struct of_device_id ad5758_of_match[] = {
+>  	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
+> +	{ .compatible = "adi,ad5413", .data = &ad5413_chip_info },
+
+Numeric order for these tables.
+
+>  	{ }
+>  };
