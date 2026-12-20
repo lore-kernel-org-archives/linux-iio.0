@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797891;
-	b=Ni+1ryidBPn5KpKrpL1Ro7tMqlJCGNmVxq2VE2FhB0o11dlxRNdUOKYJdMojoHc9IfQs
-	 ZpKj3vZnN754+At6cgM05Z0xDDYloVYiUqbd1zMrpnQBXXKOiUc6lNAdTePmOtr4ylx3J
-	 ZNbYydRCP34faFJIeE4d0WKO/jnJBOjuhvOCtCudS7mFsHJEUkBw8Xn2iSF9/ODzMWguW
-	 dQc8v8iCeYUA0W3fdaH2IpvsMF72mtO28HcXwfgQ3uRwQt+IAA/+uQkwPaa8fLm8pPPdd
-	 VnnLu7rUBlXcxt+qpkqcjlp4WwiH122G3Q+nuby6AsEU/yS2sfsF7734bUmE04QMS3g==
+	t=1797798602;
+	b=e9PeODzHPciBUaD7wQGWpvGteD/RlW6OSCif09uAhw1xQ56s1HIWpDVWDbo+5Q+Cb0Kx
+	 6Y/6Eb2reIuwDbyTJ7vjUKI/2JI2dzuoe6pMpG7/TrkrqoSgErUlH7SZkEjChk0wjZO4m
+	 +vFxJW9vZsc3r+9kvHLFS/eT1oOwGyl/52Q1b8x/PEYTfRLoO5j2C9tfk7fGHXNgGKS/5
+	 oo6FPq9fqE1jJPNDEVs4anSdQfuCu7aB5MSChAk+9QmgttHNPb45cYy0nFV1jT93AQa2+
+	 IsWOW3W9qosYgc5Ubs3+Hu+8dlz/RVdNnTGJkCmI9/jN9+y1p88U2lZ71hOqfVEfcbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798602;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zsi4Ku4WDZuTFFtQIgIOspajm+D4jd7/Vf3PPHv5h68=;
-	b=Yw/lxehXDTd3Xy0PCWvULnrgkUu7owNiQM6q+VdBA13pE9RsR+G6CJW3yfKf2HsCrBhe
-	 8W3yNi0kO5oZFqUjGwgkCepI78Dv/fR8i3wsu7JTJ5q0IQpglbM2cuvDHjHwJL3Oh1HuQ
-	 i/hZObOIQqiU8WP950a8wtwo8x+6uP1NUmjs9yNAdJE3yKia0iLp/goq0Vd1n+LKESaea
-	 B1y6RgSH3WT8Kwv1uHb1O/rvguri+SBsfVJ+fY16eK1AFEpuoXSSF73Qru4t3ogftWBXB
-	 5bOlZXABvj+10PMS1Xk6mHZyRxP0AGMweXoCtR3G51MdkYhTADz/pt5e2vPDDtU4SWQ==
+	bh=2xEZ0zMB8pe2J8M5sHQuAQowzZ8lU87eG8Afj5+i9HY=;
+	b=HDpKgjh8vyLzIPopUKwIuypBhWgIgAd3xMjTADSYVnop5kzKrplmF/7dI9YKHPVh/x/I
+	 inu4FjtCPcisSsxxrcYfdfazkZ9fTLHKxFHiMWUesB/k+DXoJg02up3EgO93ks+ao6LOT
+	 Q5SmaPf4sGx8tbthp1NvWFyoWps6TEeLNFJHPaYorcDt5OWQ0HzeTOz4LfDpMkwFgBTR9
+	 WcNh2DFFyPsNuTXpFQ6VcDSAZDUFmJbYdEb8SAF8kZDeMTjbjcsx0Q3rB3qX8M4xUbRQh
+	 U6EX493e+XA7mSCU4LurxK47kUmRMmyZcJbDDcHNWb8zUGbOt1JSLkmMIYtHUMUco0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ0HFpLI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNclcuwE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D6C606A31A;
-	Sun, 20 Dec 2026 20:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB576606A31A
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 20:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ0HFpLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC74D1F000D9;
-	Sun, 20 Dec 2026 20:18:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNclcuwE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA341F000D9;
+	Sun, 20 Dec 2026 20:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797891;
-	bh=zsi4Ku4WDZuTFFtQIgIOspajm+D4jd7/Vf3PPHv5h68=;
+	s=k20260515; t=1797798602;
+	bh=2xEZ0zMB8pe2J8M5sHQuAQowzZ8lU87eG8Afj5+i9HY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=iZ0HFpLIoHgIp/DU8DwD3HMAUxATDfAzjm2Tr7MN251tzy/PQnztxSU4O1qU+fPMP
-	 p40Sl5hgBMtPWfh1YVSPnP5to5q6xYV8OnC4HXzspJcrG71Dnel+T6EfAOaNh2pVaW
-	 ZwgzFrZbXxemlav6f6bEVW9Cpqlq0DVYczWq8kXY6udw28lssB2obFlPjfDkr5OHuj
-	 YW0XD71dvahJTp1n3sfI4K6TpU5cF7sUsXMqD9yb3Y39AWQ4ixNorZH3Ewf94x5ooF
-	 vhRIsD+yI8JBgDpT5avp93P4KyrDuEXNoqN425agoxf6mOJJehbAmx3qsLhCLIQcin
-	 wSD/1I9jHI/hg==
-Date: Sun, 20 Dec 2026 20:17:58 +0000
+	b=MNclcuwEQ+BvdQH4ShITBrhhK+naVlV0/xXw4ZP61KDxb7N7ehUNM2sgDf/ZTmnoh
+	 0XPFU1yI6ePd33LlUqI95A93XEIkFYceQrwNgMzqACOl26/boNEKjoMTfRnqLsqHXt
+	 Y4811xgZdHq/7K/1UA44vCHU/MTjJqceBUq+5/5p5PEJlYHlNxlZCDcqFJxIpFxgz3
+	 y15sW8rPXOsEcXROE3ClsupL2p+55EOVg1zG+otG1h+VVX1pxXIhgS/0H2xnY05bhX
+	 qFHgSKwvbLY8FWU/5pFgqzKyBcDKFALFVKE4bikIk1weNoT8xQ2z4FWK+lVwLZ3JzX
+	 bCmyr6WaPlDRQ==
+Date: Sun, 20 Dec 2026 20:29:54 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
- Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
- Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
- kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Fabio
- Forni <development@redaril.me>
-Subject: Re: [PATCH v2 13/18] iio: adc: s2mpg10-meter: add chip info
- structure
-Message-ID: <20261220201758.2560acb6@jic23-hlaptop>
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-13-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-	<20261217-s2mpg1x-odpm-v2-13-662d53412758@linaro.org>
+To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cc: Marius Cristea <marius.cristea@microchip.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2] iio: adc: mcp3564: Fix command byte corruption in
+ mcp3564_write_24bits()
+Message-ID: <20261220202954.224a637e@jic23-hlaptop>
+In-Reply-To: <20261217-mcp3564-fixes-v2-1-aba03dd9fb43@gmail.com>
+References: <20261217-mcp3564-fixes-v2-1-aba03dd9fb43@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -70,63 +61,80 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 17 Dec 2026 22:34:14 +0000
-Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
+On Thu, 17 Dec 2026 23:50:32 +0530
+Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
 
-> Move S2MPG10-specific regulator inputs, external rail names, register
-> addresses and DSM trim offset into a chip info structure matched via OF
-> or platform device ID data, preparing the driver for additional S2MPG
-> variants.
->=20
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-
-In my ideal world, this would have been rolled into all the earlier patches=
- rather
-than changing lines only recently introduced, but in practice it is fairly =
-compact
-so I don't mind that much.
-
+> In mcp3564_write_24bits(), the 8 bit SPI command byte is placed into
+> bits [31:24].
+> 
+> As negative calibration bias in IIO_CHAN_INFO_CALIBBIAS valid range
+> is -8388608 to 8388607 the signed int value is converted to u32 with
+> bits [31:24], sign extended to 0xff. Because of this extension in val,
+> ORing the command byte into bits [31:24] leaves them set to 0xff,
+> corrupting the command byte.
+> 
+> mcp3564_cmd_write() returns u8, which is converted to signed int before
+> bitwise left shifting by 24. Due to this if dev_addr is 2 or 3 the bit 7
+> gets shifted into bit 31 which is sign bit causing undefined behaviour.
+> 
+> Use FIELD_MODIFY(GENMASK(31,24), ...) to clear bits [31:24] of val and
+> insert the command byte as an unsigned value, preventing both command
+> byte corruption and undefined behaviour.
+> 
+> Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
+> Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
 > ---
->  drivers/iio/adc/s2mpg10-meter.c | 89 +++++++++++++++++++++++++++++------=
-------
->  1 file changed, 64 insertions(+), 25 deletions(-)
->=20
-> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
-ter.c
-> index 0a3fc465315f..b92e9c3ac076 100644
-> --- a/drivers/iio/adc/s2mpg10-meter.c
-> +++ b/drivers/iio/adc/s2mpg10-meter.c
-
-> @@ -1561,12 +1588,23 @@ static int s2mpg10_meter_build_channels(struct s2=
-mpg10_meter *st,
-> =20
->  static int s2mpg10_meter_probe(struct platform_device *pdev)
+> Changes in v2:
+> Use FIELD_MODIFY(GENMASK(31, 24), ...) instead of FIELD_PREP() and
+> manual masking. (Andy Shevchenko)
+> 
+> Note: Not hardware tested.
+> ---
+>  drivers/iio/adc/mcp3564.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
+> index 494b5d1c13..3f6bdf94ef 100644
+> --- a/drivers/iio/adc/mcp3564.c
+> +++ b/drivers/iio/adc/mcp3564.c
+> @@ -456,7 +456,7 @@ static int mcp3564_write_24bits(struct mcp3564_state *adc, u8 reg, u32 val)
 >  {
-> +	const struct s2mpg10_meter_info *info;
->  	struct device *dev =3D &pdev->dev;
->  	struct iio_dev *indio_dev;
->  	struct s2mpg10_meter *st;
->  	struct regmap *regmap;
->  	int ret;
-> =20
-> +	info =3D device_get_match_data(dev);
-> +	if (!info) {
-> +		const struct platform_device_id *id =3D platform_get_device_id(pdev);
-> +
-> +		if (id)
-> +			info =3D (const struct s2mpg10_meter_info *)id->driver_data;
-> +	}
+>  	__be32 val_be;
+>  
+> -	val |= (mcp3564_cmd_write(adc->dev_addr, reg) << 24);
+> +	FIELD_MODIFY(GENMASK(31, 24), &val, mcp3564_cmd_write(adc->dev_addr, reg));
 
-https://lore.kernel.org/all/20261128-iio_rescale_platform_ids-v2-1-4c35f16c=
-4f77@redaril.me/
-should proved helpful once it lands.
 
-+CC Fabio.
+Whilst I agree this works, it feels backwards as it first lets in some incorrect
+data then fixes it. 
 
-> +	if (!info)
-> +		return -ENODEV;
-> +
+So purely to help explain what is going on I'd have preferred to see the other
+bits masked.
+
+>  	val_be = cpu_to_be32(val);
+
+This is also dubious.  So let us write what is actually going on and stop pretending
+it's a 32 bit big endian value.
+
+
+	u8 buf[4];
+
+	buf[0] = mcp3564_cmd_write(adc->dev_addr, reg);
+	put_unaligned_be24(val, &buf[1]);
+
+	return spi_write_then_read(adc->spi, buf, sizeof(buf), NULL, 0);
+>  
+>  	return spi_write_then_read(adc->spi, &val_be, sizeof(val_be), NULL, 0);
+> 
+> ---
+> base-commit: 440601bacbd62b066707d2ed517be311be9874d0
+> change-id: 20261217-mcp3564-fixes-7630916c8c26
+> 
+> Best regards,
+> --  
+> Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+> 
 
