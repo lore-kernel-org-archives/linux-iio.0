@@ -1,82 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764459;
-	b=VDJXxynLJcKX2Ftq+R4Efef9jkScVWeWc/XcDHlvs5pNBebDG7G3zFadnOZIb1zNiY4r
-	 pil7z4IfQdSSLinwV4eWLucgU/XkeIVomgkb5TcC5AQDDGE14S8nhdxDHS3A0bLqu7QTZ
-	 YiAcptkD3RQhBX+LmykcDNOfjCRd8ZJ5Mi76KINK42JMUJFluCZQiKZoi6pq9/84S1bPM
-	 eHVvC8DManGnh8gjtQUlOZAqq/jx0liArthyrF7vE7dTfOIKIoZSSKjaRne8+qiO8lp20
-	 Ves1DFQKvjtRtDN8xSjZM52ebjB2wmgkZiyb/TQeb+S7qnsJCrdPrvhX44KL7fYbSlg==
+	t=1797765362;
+	b=vWCGzyLpfdZX6BoAJT4bYaZvVjMlrqA9zh0kB0Botlzye+kJi8k9PvZbKX/R2jGFiiAj
+	 L6C8Sest6Jp7D/x42l+FpRnLp6n8tgHdRyA5BrOBgcchqRpeZ6eT6KPYk/svT2awCSz7j
+	 yDmeg/k2AZCp3uORixCWBb73nCyDg+OAXBQb28MQdhH9khSgV5Ig+V8qI2O15gNkYO3sW
+	 0JekgoAXp7pBw8IMw8/yNo3vAApbgkcR8y9XAI3HixjRMLgb22qkajiUS1MNQ+MA3AScp
+	 /BceX1L6zUyr16toO3qGXF/BZ1YZ7atEpRGl1zAnpQ2NeVvX08YOORve2kS97vU9KGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764459;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=piDsoBG2/oSOrbnno2PIkyYUdJ0HMXiqG1uZJ6AIBuc=;
-	b=tdNZa5+60GqyVR87TEZSDkOMa2PLjNprPV13Bv4yiizm2p+Irds34rgfdRkw6NxF10+u
-	 qoNkuH/M2v0kkQw5Cg6/bv3jojmwBSgX9CBaLYFotFOz8bomJEwbn2ZgNDNHY+h0FDQ8e
-	 gd7OH0QkcBb69rxElQYRtDkTlFCF2jLpUgJbfS3IPE2NiZAVmjikeEFptwvHt8aSqbUPr
-	 BpJuGGv6IaYPnanpTtIXY0Ngq51SRaIv3tZcxKWJAxC3Cp7pi7PamtN1gepI+e2ZDSLRW
-	 CMRAHqVgMC2Htl1KBfNSh8CJkoqiCM2aR4Xomz9fL5zg8n+W+L5zE1p0RLbPBInngog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/q+bqGwbCTwLahFzM+vdhFz1Q+VTwm7c1a+bKL802jw=;
+	b=U88tyP+LkO2nM6um4FJyWyuW4KX8JiyqCLJ0mXqUFKP2+eqxC62pAGN7SACGsjxsfc8A
+	 x4ELLOTSooYihyZHJXJAEVvlkhZVdiZ1L5knum5kF4KJ+Q1CQ5C6k6dQnHEjz8B8ar75R
+	 LUQW8kZKWu6pgIad4twVGSC/y8AexZgGBU3waG+6Vx+MT6pbKxgW+Hr0oQ9p8MF+DchUe
+	 EpYuj+31aprMCT5RE1hmRq2i8rLGZdJeyntuNWPF/hCYnjeUkYRbqCFFOWpVWmJ/EyTXJ
+	 0GPpuaZ224EKB4FmlzLlHhfrwaJIvrf3hMYJbH0aHFmmm6Gew07dN8OvXE3c+xKDpYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VXXMZJ6k;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CTh7Zf2D;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27378606A31A;
-	Sun, 20 Dec 2026 11:00:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27378606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAED606A31A
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 11:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FAED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VXXMZJ6k
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CTh7Zf2D
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso659447f8f.1
+        for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 03:16:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797764459; x=1829300459;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=piDsoBG2/oSOrbnno2PIkyYUdJ0HMXiqG1uZJ6AIBuc=;
-  b=VXXMZJ6kpX2aR9c2U6pxuO2egikzA31mwzfjiSam5CP2Del1O+hzaKqS
-   qRTR1wsde1Hhv6LIjpASqdfPhlDdkm8x/Opw3BNZivpbAobWpKI6CYssf
-   vs5SiqV/Avz5NJN8FFGDPPnyQDKqIjcIJF3kKnRfRMskFi2tOvMHCl+15
-   59itY8FsNH/m2ytcF9ITMzvjTosxveiKacrn1w32ecUyVXw0hBqGlwS2w
-   eeGbq/JHAbJVxRZkODsaC7ovXo9sLTW0qfAEW2q40Hd2IT2B/jOobAX0v
-   vOOFTUsQo5ed9gRbTbhlBFj/E9omujxDTdEpcVncEoxluRdxUaNVCsUlE
-   Q==;
-X-CSE-ConnectionGUID: 7ASOwnBLTiazNbSLr5+t8Q==
-X-CSE-MsgGUID: Ebckdyd5SneEsBqJq/P89Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6865140"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6865140"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:00:58 -0800
-X-CSE-ConnectionGUID: YkTk8KCXToWQ6xHQi7AvDw==
-X-CSE-MsgGUID: l+gNqqtGS2q0C0XEg27PVA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18175177"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:00:53 -0800
-Date: Sun, 20 Dec 2026 13:00:51 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: bruce.tsao@analog.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1797765360; x=1798370160; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/q+bqGwbCTwLahFzM+vdhFz1Q+VTwm7c1a+bKL802jw=;
+        b=CTh7Zf2DcYZeuUSBRBBlUxZGrNCGW6fXRkJuPjMRp0dVGk2Sq6pEThhBuqvlBJATm4
+         20wSgblAV/EZSBwn5c4E/lSLuMeBmc3bV5UpiGi4MDsbbX1n+DVngE3T4eaOJCkIjgvV
+         mbJHqRh4SisIlLCnGytdbqM+081TFhtlc1TD0tpXvP8BCslUs0JbV/lBWeLOtdYWQWkl
+         glNGIC6lwazJlQkl9vT0hOkYWI5Amlah1zyrJBtXPJ6DyvBHBOMtApkwOe69NhXFhOqK
+         lKrp6mqmUR4luAWSH/c8KGDKYRORe7jL7bePMmsM9rKnM9qtGPJWjW3iwt7ahuMBEYXf
+         jObg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797765360; x=1798370160;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/q+bqGwbCTwLahFzM+vdhFz1Q+VTwm7c1a+bKL802jw=;
+        b=R/gAbN4g+xtphztRKqelmYFsjf1yv54+Epa/IIJmidcBGnn+hjD7LTTtbBZfcH/G/G
+         X38cXmyguuPRKtyDCRCuE+/oe/T1p3Z261iBkwF9L3/GDL8r3HarNJ6df80Ebd8KmcjE
+         +7C/GNeO4g8NbI/4O/mYXIGlSEvJLC/pEPxEjYDGqiY53SrpkpVUBVgayjOcBi8y5i4i
+         k7M8bvif9ZJ/gi/rB3Y55K9Hzg8lNlVk3rQPrMq4UXye+WtN/FY2ciorMRz7hFfmJjnX
+         GB1hl0l2HdQoYByyXBvStrMHTPG/50k05CdgRGuTOSmGUgQ1ZN62aohboGLRZmeZdlsf
+         RHxg==
+X-Gm-Message-State: AB4q+uG44p4PZfjkbuCNYNZpfl90ydYzZxIbu4Z6BebEUAppUGAtWGWD
+	Y3dEVcuGSmWh2iIppivAMJKiH3/j07Xgft/mhHLcinOT3s98DWDBRecA
+X-Gm-Gg: AZFdTZezkiNm+dObUSvc5JkMUX68AX5FPphgZ+JjraI5ATU9Xn0gs08gOQ1keYe+AD+
+	7i0G2SHEGsvnFCczDTAGrD47D9uMtBtgEDuPde9ixj056Vlaa6f2T4kwvXAoKBXX6jHiQsCpwJJ
+	JM2mag4/DPXW1qK69Szg/6C+xyhqk2IRT9/Lb/0mVc9W76OUpBjB5cWh6DmgPRKbzqyi336D9oJ
+	IB91CC9Hg4SQ8OoeL+vwO5OHBd81JJDaPDtb19vDzXlbZagEA/gImUqzLZdYbm+9ccfes0ih4qt
+	EahL+Nn/5TPqKvWyEo8+cLGpBo5e/CRrQ5QUwYJxuRBgcxHuX+iibTiLvz/ywQkSQMINywzRucG
+	QB8zNbl9gvqElsL3NJeAksDkd7WqjEShg6AoBuOMbext4+47b6fJYgPiA1OHpf/+uiuc7dyaBtl
+	9xEyNVecn5Xpw8UtwMJTJZtn3SLQk2uBrn90g/LjMNvOEniuL/L1WeSYA3MI2aJkV8eJgJyTMot
+	gztMBVqQ6IF2J761yfdmFiSFgtDZ9ExmkSm2njE4qWfFVCqKo5zNSmEoRwsy/nzE51m/zPq8RbO
+	R0kL4QicBgdciBTntj3+m2sCJZNgqm4DSG7DY25FY/+DFCchGpI12n72rCRqM5EN/Pymxw/hh12
+	2g8vtH22Htb01emGDGOYxne/L/l6YZHnZxf4nsW4GeziiLmFBhxI15W3CGofcnD1ARlCQDu75aa
+	xFNzEyXSkwH+BsKYXc90M7xBguh4TuhV6oi1ZUqVaIqrAckCaqU1ujv0qPdzbO
+X-Received: by 2002:a5d:5c05:0:b0:4ef:aef4:1092 with SMTP id ffacd0b85a97d-4efaef411dfmr1671575f8f.48.1797765359667;
+        Sun, 20 Dec 2026 03:15:59 -0800 (PST)
+Received: from istiaq-Laptop-13-AMD-Ryzen-7040Series.. (p200300f0172027008408a655c3b60b94.dip0.t-ipconnect.de. [2003:f0:1720:2700:8408:a655:c3b6:b94])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419c5dsm10425805f8f.26.2026.12.20.03.15.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 03:15:59 -0800 (PST)
+From: "Md. Istiaq" <istiaqmahbub84@gmail.com>
+To: Javier Carrasco <javier.carrasco.cruz@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org,
 	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
-Message-ID: <aye1Y3fSy4EvO_pX@ashevche-desk.local>
-References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
- <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rishi Gupta <gupt21@gmail.com>
+Subject: [PATCH v2] iio: light: veml6030: Mark ALS_INT volatile and precious
+Date: Sun, 20 Dec 2026 12:15:42 +0100
+Message-ID: <20261220111542.13918-1-istiaqmahbub84@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -86,295 +98,77 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 01:20:08AM +0800, Bruce Tsao via B4 Relay wrote:
-> 
-> The AD5413 is a single-channel, 14-bit current and voltage output DAC
-> with the register map and the SPI protocol of the AD5758. The
-> differences handled here:
-> 
-> - 14-bit resolution; the DAC code is left-justified in the 16-bit
->   register field.
-> - No dc-to-dc converter. The output function is selected with
->   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
->   24 mA.
-> - The SPI CRC is enabled after reset and is kept enabled, so every
->   frame carries a CRC-8. The CRC of the readback frame is not checked,
->   because it covers the live FAULT pin status. The AD5758 keeps the
->   CRC disabled as before.
-> - The reset line is handled through the reset controller framework,
->   with the software reset as fallback.
-> - The avdd1, avdd2, avss and vlogic supplies are enabled at probe.
-> - The DAC input register is written before the output is enabled, with
->   the code for 0 V or 0 mA. The data sheet asks for this write in the
->   power-up sequence; without it the output on the evaluation board was
->   -10.69 V or 25.72 mA until the first write from user space. The
->   AD5758 sequence is not changed.
-> 
-> The parsing of adi,slew-time-us moves into a helper, as the property
-> applies to both devices.
+The driver reads VEML6030_REG_ALS_INT during initialization. Since the
+volatile range ends at VEML6030_REG_WH_DATA, regmap caches that first
+read. The interrupt handler then sees the same flags on every interrupt
+and can miss threshold crossings or report stale events.
 
-...
+Extend the volatile range through VEML6030_REG_ALS_INT so the handler
+reads the current flags from the device. Reading this register clears
+the flags, so mark it precious as well to keep a regmap debugfs dump
+from consuming a pending event before the handler runs.
 
->  config AD5758
-> -	tristate "Analog Devices AD5758 DAC driver"
-> +	tristate "Analog Devices AD5758 and AD5413 DAC driver"
+Fixes: 46e288675404 ("iio: light: veml6030: extend regmap to support caching")
+Cc: stable@vger.kernel.org
+Signed-off-by: Md. Istiaq <istiaqmahbub84@gmail.com>
+---
+Changes in v2:
+- Also mark ALS_INT precious, as requested by Javier Carrasco.
+  Thanks for confirming that reading the register clears the flags.
+- Tested pending events across a debugfs register dump in QEMU.
 
-> - * AD5758 Digital to analog converters driver
-> + * AD5758 and AD5413 Digital to analog converters driver
+v1: https://lore.kernel.org/linux-iio/20261219124125.40401-1-istiaqmahbub84@gmail.com/
 
-> -MODULE_DESCRIPTION("Analog Devices AD5758 DAC");
-> +MODULE_DESCRIPTION("Analog Devices AD5758 and AD5413 DAC");
+Built the driver for arm64 with W=1 and tested it in QEMU using a mock
+I2C adapter and software-generated interrupts. With clear-on-read
+enabled, a regmap debugfs dump between setting a threshold flag and
+triggering the interrupt consumed the flag in v1. With v2, the dump
+skipped ALS_INT and userspace received the expected rising or falling
+event on both simulated VEML6030 and VEML6035 devices.
 
-Make these three texts the very similar. Also keep the list ordered, but the
-preference to have something "and similar" instead of listing all of them in a
-short line.
+No physical hardware was tested.
 
+ drivers/iio/light/veml6030.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
->  	depends on SPI_MASTER
-> +	select CRC8
->  	help
-> -	  Say yes here to build support for Analog Devices AD5758 single channel
-> -	  Digital to Analog Converter.
-> +	  Say yes here to build support for Analog Devices AD5758 and AD5413
-> +	  single channel Digital to Analog Converters.
+diff --git a/drivers/iio/light/veml6030.c b/drivers/iio/light/veml6030.c
+index ec9c127e7..87396ad1a 100644
+--- a/drivers/iio/light/veml6030.c
++++ b/drivers/iio/light/veml6030.c
+@@ -370,7 +370,7 @@ static const struct regmap_access_table veml6030_writable_table = {
+ };
+ 
+ static const struct regmap_range veml6030_volatile_ranges[] = {
+-	regmap_reg_range(VEML6030_REG_ALS_DATA, VEML6030_REG_WH_DATA),
++	regmap_reg_range(VEML6030_REG_ALS_DATA, VEML6030_REG_ALS_INT),
+ };
+ 
+ static const struct regmap_access_table veml6030_volatile_table = {
+@@ -378,6 +378,15 @@ static const struct regmap_access_table veml6030_volatile_table = {
+ 	.n_yes_ranges = ARRAY_SIZE(veml6030_volatile_ranges),
+ };
+ 
++static const struct regmap_range veml6030_precious_ranges[] = {
++	regmap_reg_range(VEML6030_REG_ALS_INT, VEML6030_REG_ALS_INT),
++};
++
++static const struct regmap_access_table veml6030_precious_table = {
++	.yes_ranges = veml6030_precious_ranges,
++	.n_yes_ranges = ARRAY_SIZE(veml6030_precious_ranges),
++};
++
+ static const struct regmap_config veml6030_regmap_config = {
+ 	.name = "veml6030_regmap",
+ 	.reg_bits = 8,
+@@ -387,6 +396,7 @@ static const struct regmap_config veml6030_regmap_config = {
+ 	.rd_table = &veml6030_readable_table,
+ 	.wr_table = &veml6030_writable_table,
+ 	.volatile_table = &veml6030_volatile_table,
++	.precious_table = &veml6030_precious_table,
+ 	.cache_type = REGCACHE_RBTREE,
+ };
+ 
 
-See how we do recently in the drivers that gained a support of new chips.
-We list them like one per line with some crucial details, for hypothetical
-example,
-
-	  Say yes here to build support for Analog Devices single channel
-	  Digital to Analog Converters:
-
-	  - AD5413 (CRC, ...)
-	  - AD5758 (...)
-
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called ad5758.
-
-...
-
-> +/**
-> + * struct ad5758_chip_info - chip specific information
-> + * @name:		device name
-> + * @realbits:		DAC resolution in bits
-> + * @full_scale_micro:	full scale DAC code multiplied by 1000000, used for the
-> + *			slew rate calculation
-> + * @has_dcdc:		the device has a dc-to-dc converter
-> + * @uses_crc:		the SPI frames carry a CRC
-> + * @reset_use_reset_ctrl: the reset line is handled by a reset controller
-> + * @write_dac_before_enable: the DAC code is written before the output is
-> + *			enabled
-> + * @supply_names:	names of the supplies to enable
-> + * @num_supplies:	number of entries in @supply_names
-> + * @voltage_range:	fixed voltage output range, for devices without a
-> + *			dc-to-dc converter
-> + * @current_range:	fixed current output range, for devices without a
-> + *			dc-to-dc converter
-> + */
->  struct ad5758_chip_info {
->  	const char *name;
->  	u8 realbits;
->  	u64 full_scale_micro;
->  	bool has_dcdc;
->  	bool uses_crc;
-> -};
-> -
-> -struct ad5758_range {
-> -	int reg;
-> -	int min;
-> -	int max;
-> +	bool reset_use_reset_ctrl;
-> +	bool write_dac_before_enable;
-> +	const char * const *supply_names;
-> +	unsigned int num_supplies;
-> +	struct ad5758_range voltage_range;
-> +	struct ad5758_range current_range;
->  };
-
-So, the kernel-doc should be started gradually in the first patch that adds
-the chip_info. Then in the following patches you extend that.
-
-Also when modifying data structures always check with `pahole`.
-
-...
-
-> -	ad5758_spi_fill_frame(st->d8[0], AD5758_TWO_STAGE_READBACK_SELECT,
-> +	ad5758_spi_fill_frame(st, st->d8[0], AD5758_TWO_STAGE_READBACK_SELECT,
->  			      addr);
-
-Still a single line is okay.
-
-> -	ad5758_spi_fill_frame(st->d8[1], AD5758_NOP, 0);
-> +	ad5758_spi_fill_frame(st, st->d8[1], AD5758_NOP, 0);
-
-...
-
->  static int ad5758_reset(struct ad5758_state *st)
->  {
-
-	struct device *dev = &st->spi->dev;
-
-> +	if (st->chip->reset_use_reset_ctrl) {
-> +		struct reset_control *reset;
-> +		int ret;
-> +
-> +		reset = devm_reset_control_get_optional_exclusive(&st->spi->dev,
-> +								  NULL);
-
-		reset = devm_reset_control_get_optional_exclusive(dev, NULL);
-
-> +		if (IS_ERR(reset))
-> +			return dev_err_probe(&st->spi->dev, PTR_ERR(reset),
-> +					     "Failed to get reset control\n");
-
-			return dev_err_probe(dev, PTR_ERR(reset),
-					     "Failed to get reset control\n");
-
-...and so on...
-
-
-> +		if (!reset)
-> +			return ad5758_soft_reset(st);
-> +
-> +		ret = reset_control_assert(reset);
-> +		if (ret)
-> +			return ret;
-> +
-> +		/* Minimum RESET pulse width low is 5 us (t15 in the datasheet) */
-> +		fsleep(100);
-> +
-> +		ret = reset_control_deassert(reset);
-> +		if (ret)
-> +			return ret;
-> +
-> +		/* No SPI access within 100 us of a reset (t17 in the datasheet) */
-> +		fsleep(100);
-> +
-> +		return 0;
-> +	}
-
-...
-
-> +	return div_s64(-(s64)min * (1 << st->chip->realbits), max - min);
-
-Hmm... this is interesting. Can we rather have some other temporary variables
-(and better not name them as 'max' and 'min' because it clashes with macros
- from minmax.h) and assign negative value there?
-
-...
-
->  	case IIO_CHAN_INFO_RAW:
-> -		if (val < 0 || val > (1 << st->chip->realbits) - 1)
-> +		if (val < 0 || val >= BIT(st->chip->realbits))
->  			return -EINVAL;
-
-Yes, make this happen in the previous patch.
-
-...
-
-> +static void ad5758_parse_slew_time(struct ad5758_state *st)
-> +{
-
-	const char *propname = "adi,slew-time-us";
-	struct device *dev = &st->spi->dev;
-
-> +	unsigned int tmp;
-> +	int ret;
-> +
-> +	ret = device_property_read_u32(&st->spi->dev, "adi,slew-time-us", &tmp);
-
-	ret = device_property_read_u32(dev, propname, &tmp);
-
-> +	if (ret) {
-
-> +		dev_dbg(&st->spi->dev, "Missing \"slew-time-us\" property\n");
-
-		dev_dbg(dev, "Missing \"%s\" property\n", propname);
-
-> +		st->slew_time = 0;
-> +	} else {
-> +		st->slew_time = tmp;
-> +	}
-> +}
-
-Same approach may be used elsewhere for the consistency.
-
-...
-
-> +	if (!st->chip->reset_use_reset_ctrl) {
-> +		st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
-> +							 GPIOD_OUT_HIGH);
-> +		if (IS_ERR(st->gpio_reset))
-> +			return PTR_ERR(st->gpio_reset);
-> +	}
-
-Why can't we rely on reset framework completely? As Jonathan said elsewhere
-since the chip has SW reset capability, we may switch to reset APIs without
-requiring reset-gpio driver to be enabled.
-
-...
-
->  	/* Disable CRC checks */
->  	if (!st->chip->uses_crc) {
->  		ret = ad5758_crc_disable(st);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
->  
-> @@ -809,7 +946,7 @@ static int ad5758_init(struct ad5758_state *st)
->  	/* Disable CRC checks */
->  	if (!st->chip->uses_crc) {
->  		ret = ad5758_crc_disable(st);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
->  
-> @@ -830,12 +967,12 @@ static int ad5758_init(struct ad5758_state *st)
->  	if (st->chip->has_dcdc) {
->  		/* Set the dc-to-dc current limit */
->  		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  
->  		/* Configure the dc-to-dc controller mode */
->  		ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
-
-This should be a separate patch.
-
->  static const struct spi_device_id ad5758_id[] = {
->  	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
-> +	{ .name = "ad5413", .driver_data = (kernel_ulong_t)&ad5413_chip_info },
-
-Keep it sorted.
-
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(spi, ad5758_id);
->  
->  static const struct of_device_id ad5758_of_match[] = {
->  	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
-> +	{ .compatible = "adi,ad5413", .data = &ad5413_chip_info },
->  	{ }
-
-Ditto.
-
->  };
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
