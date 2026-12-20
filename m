@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784001;
-	b=h7ZSAsTf1rsx2MkUAWtOlMrmwtaiF2gijY9MryWrI3a3toGkZTiJtUIDp+cP/k/dbBPE
-	 /XMNAKJwh7n72R9J2hmOTlrCSdjoJqfBUX1cM+bCOika59PSqt3dWb0j07KqDH9Of0axf
-	 DMQ4EgiNphILuxl2AVitJKL3n0B14CHt6IpHnLBtCHwo8+67mO4th+4bwfMYmFvWIN6Wl
-	 +3EQHtmruPuHgKQ8SY5NYQGvkG+WSFxCNFgWI9QkKpXjQY6QfZl8TsYV/JwpsPyqya7xt
-	 k9Et7g3YO3viNXavGQrVV6VxZLhYwJJyn/3F17IxYyDqIdIlZFvJ4Qm0kCcbhNMj56w==
+	t=1797784126;
+	b=owTNF5282kooQaXulWBLN/y7NhoOKJCuBjjDv271oMMfwznuc5iN9c+icAVc+WbitRwz
+	 8W4z9kkySDWNB9/DSzqT05JluFBP5ihxGyEzaFZPH/6UMjhM+VEuzzR9cTtaIGIovA7gM
+	 OEaIQIO3eOK3zgZGCfoM59jwxlJBcuWR+ZYk2plPwJ1uJRa5FkrGVCt17EBWNTzyyfQAu
+	 dZLkcDJAAFaZF1ZBAIUaIHusv4UqGzMkxIyI/x9/1UYmIP1RGcGLtNR04zScayEp+tvTy
+	 3ebBd4Kvmn27R2A3aSuOG8EEmWulkAGkxyh2GZIKihPGnFSPh4kQpuE7sRsJXLg8GHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784126;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TAg7F2GpXcbdG5JfJ8Sy4K2yd2pN/CxZ6f3+2/tFPo4=;
-	b=kKCfdKmRpQNrIZZa3uTKzxZcvEWO/wKbKVyPYjfhcEN7wq/O6Vs3dKArZrhjkajrQ8Vx
-	 N6ZaoSyy7UykuYHv4UbCBBsZJEjWAzNmHHj/f52GFBoRmGYZaNCeLf0tLbjoPgyVZJoa0
-	 MX1XkKEWah9brZr6OG6483ZX7gHAnBfNcXgkZAKdGLQuOTtivWRsCk2tX6WqLvv+SV3YL
-	 dPaXRxm2x0vMbFOvxQvArzjc2nwYODJr/VcCkikQi8+Cyb/7KSgpmtG8uz3YagpnBtKyn
-	 /YTPmqjaAaonWAkIuGgrfZK+fNDKMfYo8RCIysnvbSJmeoYANM3MRT1FAgUGjyBL8hA==
+	bh=m6Mzm1M5KI3y7p0TnzE/K5dI55Ega0DHR6WBMwbCTOE=;
+	b=1gZBhE5folQ8SXg1SJAZ9kuPA+rRNdFOcTx1XBPUE3aIzVeJVUFAKLEzsBwS3yNYNEhw
+	 DEFaRHW/ngSodNHBxqXCgbL8wfxsQYutYeUoWnaVQ2GOr0P2vRaWz3/JOa6SdeA58hoeD
+	 i1psX/JUj+Xrz7n6o5EXgKfRbLEzc6b63iXZ3aCOd9BeZu/1c13+lodBVv+tfzmFApqqQ
+	 p3ZV8+svEmvxQqeN7pGDU/QZya6loVaFEnfpI4tF0k8kx6O6UiNnAnZNZLtMeWfOcLdil
+	 WCDmQQCgT7YHCBVsBGU6FZ6YES54AeNFayPZ6hatfq7yQumkwzB6ycZbs+0GsECwSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOrO+d6+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAIWMShm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1416606A31A;
-	Sun, 20 Dec 2026 16:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30BD606A325
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 16:28:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOrO+d6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F21F000D9;
-	Sun, 20 Dec 2026 16:26:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAIWMShm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2601F000D9;
+	Sun, 20 Dec 2026 16:28:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784001;
-	bh=TAg7F2GpXcbdG5JfJ8Sy4K2yd2pN/CxZ6f3+2/tFPo4=;
+	s=k20260515; t=1797784125;
+	bh=m6Mzm1M5KI3y7p0TnzE/K5dI55Ega0DHR6WBMwbCTOE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aOrO+d6+AITUB3L8uNPA9kqS7LgwDUokBk4YBwRq+RVWyKXQ2MUt/Z2nafbXmaA4K
-	 4kfCxzT+25xwpbxpP9XxYglBKNV6YnousXlLCBh3e+jcbb1QRDTp4EzLJxZRHR5/iu
-	 P8zg0UXOw06lAaQhUy4M+7MVBJBYi0J28gJzelwQDn3UeNSYDjlNFmyX8Y3Rx6Bs8W
-	 2faTZk/waw3Ogbq/gS212kB+GkPQw403R6u7mzgrzNV9K3aCZES8hNfKG61LviBOSI
-	 EwzjwvUQ+zb8yfupEw9qbi3DWmt/slcB4vmdKrdwLzaG9cJdgAioCpE6utBSLwaGEg
-	 8kPFTttmtLNaA==
-Date: Sun, 20 Dec 2026 16:26:33 +0000
+	b=jAIWMShmZwQhCehoNpd0PGNWzXBoZCDfm69VgucxyuJpv3oP6TnWbCVBHfmHYhd/b
+	 BrsxeRfjCOZsNAngkybwIMQiTMPYuVCDGf5nni2Ws5J7OI5qayfitmYtV6rkLuJUMk
+	 ck6eo1KQ/fFyfUwDf9/vyA1lYiKoFH7aJclYkd5oPF0rT147353De/jcSTPO5pTcQg
+	 V8Y7EXcQg9ajP4xTIc/98ZZF/5lK6p5Y7UIFVw6itJW65YtJcsoBoJ63uWisSc8TdQ
+	 IiN9mJuPOdfFnsNmhl+kUoDrVl4YtG/VjV4PW9yq4wmLK0in5DPiDCP/qSdXK3fID9
+	 6lu2yp2WIyvlg==
+Date: Sun, 20 Dec 2026 16:28:37 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Paul Louvel <paul.louvel@bootlin.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH] iio: adc: qcom-pm8xxx-xoadc: use
- devm_regulator_get_enable()
-Message-ID: <20261220162633.5f59ee52@jic23-hlaptop>
-In-Reply-To: <20261218-iio-qcom-pm8xxx-xoadc-regulator-v1-1-d8f4822662db@bootlin.com>
-References: <20261218-iio-qcom-pm8xxx-xoadc-regulator-v1-1-d8f4822662db@bootlin.com>
+ linux-iio@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH] iio: adc: twl4030-madc: use devm_regulator_get_enable()
+Message-ID: <20261220162837.6a623ff1@jic23-hlaptop>
+In-Reply-To: <20261218-iio-twl4030-madc-regulator-v1-1-22315247ece0@bootlin.com>
+References: <20261218-iio-twl4030-madc-regulator-v1-1-22315247ece0@bootlin.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,71 +63,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 10:02:04 +0100
+On Fri, 18 Dec 2026 10:03:42 +0100
 Paul Louvel <paul.louvel@bootlin.com> wrote:
 
-> The XOADC reference regulator stays enabled for the device lifetime and
-> the driver never uses its handle after probe. Use the devm helper to get
-> and enable the supply, which also removes the manual disable from the
-> probe error path and remove callback.
+> The 3v1 bias regulator only needs to stay enabled for the device
+> lifetime and its handle is not used after probe. Use
+> devm_regulator_get_enable() instead of manually getting, enabling and
+> disabling the supply in the probe and remove paths.
 > 
 > Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
-> ---
->  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 24 ++++++------------------
->  1 file changed, 6 insertions(+), 18 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> index bb86b2f3a8c8..7543c3f6c634 100644
-> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> @@ -388,7 +388,6 @@ struct pm8xxx_chan_info {
->   * @dev: pointer to device
->   * @map: regmap to access registers
->   * @variant: XOADC variant characteristics
-> - * @vref: reference voltage regulator
->   * characteristics of the channels, and sensible default settings
->   * @nchans: number of channels, configured by the device tree
->   * @chans: the channel information per-channel, configured by the device tree
-> @@ -402,7 +401,6 @@ struct pm8xxx_xoadc {
->  	struct device *dev;
->  	struct regmap *map;
->  	const struct xoadc_variant *variant;
-> -	struct regulator *vref;
->  	unsigned int nchans;
->  	struct pm8xxx_chan_info *chans;
->  	struct iio_chan_spec *iio_chans;
-> @@ -914,21 +912,16 @@ static int pm8xxx_xoadc_probe(struct platform_device *pdev)
->  	adc->map = map;
->  
->  	/* Bring up regulator */
-> -	adc->vref = devm_regulator_get(dev, "xoadc-ref");
-> -	if (IS_ERR(adc->vref))
-> -		return dev_err_probe(dev, PTR_ERR(adc->vref),
-> -				     "failed to get XOADC VREF regulator\n");
-> -	ret = regulator_enable(adc->vref);
-> -	if (ret) {
-> -		dev_err(dev, "failed to enable XOADC VREF regulator\n");
-> -		return ret;
-> -	}
-> +	ret = devm_regulator_get_enable(dev, "xoadc-ref");
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "failed to enable XOADC VREF regulator\n");
->  
->  	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0),
->  			pm8xxx_eoc_irq, NULL, 0, variant->name, indio_dev);
->  	if (ret) {
->  		dev_err(dev, "unable to request IRQ\n");
-If you are going to do more work on this driver. Drop that print
-as we don't print 'extra' stuff on top of what the irq request already
-spits out if it is going to return an error.
+Applied to the testing branch of iio.git.
+I'll be rebasing that on rc1 in a few weeks time before pushing it out
+as togreg which linux-next picks up.
 
-If it weren't for that I'd have asked why this was one wasn't 
-		return dev_err_probe().
-Given the message wants to go anyway, switching to dev_err_probe()
-would just be adding noise.
+Thanks,
 
-> -		goto out_disable_vref;
-> +		return ret;
->  	}
+Jonathan
 
