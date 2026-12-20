@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780301;
-	b=l2P2x62l4XSZRsmxHPoMZq5aMHhHfQP5Anklpnb/2YVTSYUHWycBIxVycQRxFSKMSykx
-	 +Nm7+dUP3bsomXvI0OCJFeJF0qiy310xw8xv74iiFcOt7PWECgCHm+Yzs8v9dc+G9j7Cy
-	 5sflSqCPE+eEgF4vscbD/xqf/67qkaCk/pCDxPO0MwK2DuhIsZtGHrN0JClLhNCV1t1Ze
-	 6bH3DVnDmpnEsoVyBW8pPnNcl05oZ2qHM69E78TPg3MevJPI0s03/GLTCYk9uouPCggP5
-	 f0ZpbnIFI5oCGxrc8ADmrYBoeG2Klq8YiqdizbGVVvKufA8JFSsQ/QyK/nTw1okXOCg==
+	t=1797780489;
+	b=ZR5O3arzQuYfCObRxBmLvTk62mUpSK6F++VlIHd/qGUdwxu5zU3pDP2ozXGoykkhu6ik
+	 6VxlU7tGXuQbxnX0kAgbGXEcH2dbjythAkddrKHycyNkA9khZifB0EQxnJ3wtf/Cy64tp
+	 C8odVtqu76bA7pVsDhN8yXg+tbF7uUSk+ntobS69p8Y/c1Hby5MZir8yaE18TeXswEaEw
+	 YM8mnfJp2NaKjKJm8Sh/Oa1YO4AJ2BltaKBqgv6JN82e7E+owMHgwjfiW1WC0el8P45B+
+	 TSq1tHG6axfpU6WNt3BTBBMeavNYCRRfAYgHzidwFQ5q/OTtid8EBnssrpmQJh2cBXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780301;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=28D6vF4eAH2TdJ+Pm5k0dkcev7/tteCI7/Pl61BrdzY=;
-	b=48aZAnT8Md904OXgd/dZasRvZEZpYXJVVFW34XgdHv8i3deTACjiZaUVMk5/G/CEcv38
-	 z0hm+BmB/9vRP9Hsv7XkdRo40wv9nXudPITaSckWDR7OjexkDBWgLOg72leT/AQJtU0sq
-	 ho/vjOH96ozQq6/FKaRuV3c3G1/qXyug/nc01QJLR5z95ujcZhNkFuFGD4Pu9nO+H+/CJ
-	 lerM98bzPAG8d3K/vz8Jh7cUhpETqWv0GsAfGNTT+lxwhkCntjN4ZtxzRk2DT1YDTOCYS
-	 CUK+VH1P6V6+wCce63jGY9IravKAKM2BX0pXjMk0d9+CyPMqVAieBCmbDvRSrp+uJtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780489;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Wq06+5VFAtcf2IL+I2uut2b+Lt4pfpbsrDt6Z9SyLLg=;
+	b=MVMm6jVliZDQOjinkaK6Tq4YFRhANYuOkwiSVOtwh8o/DbzMuF9nfBoTchHMfHenSzIA
+	 SA7mpPU6kqXtHYm3mlsJUcGwINGsskrX1kiGibv7aigq6fwLXgqbbbnNslXXCy1zttJXB
+	 AwOvnzhIriPhvfKUkZbXbVB8cFVqdLSSHEJgUvD8/YA8jZc9lkdUzDQXXbl7QpKDiKe3o
+	 gyBE5J3SvXa44+t7b+blCP519p8GaAeDZ58NLXBN9s8TH65Qm8SNCUPZnMfI4Ob1tiBev
+	 PDDbJMosrt98BGY3ieJm9UmRWbSpCxCQIS+Pdf+b4NdvtxQNnX4DiDCK1W7hsXeYFJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZH3e6cM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrEilrfo;
+	arc=none smtp.remote-ip=91.218.175.229
+Received: from mta0.migadu.com (out-229.mta0.migadu.com [91.218.175.229])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECFE606A31A;
-	Sun, 20 Dec 2026 15:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D59606A31A
+	for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 15:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D59606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZH3e6cM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC6D51F000D9;
-	Sun, 20 Dec 2026 15:24:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780301;
-	bh=28D6vF4eAH2TdJ+Pm5k0dkcev7/tteCI7/Pl61BrdzY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SZH3e6cM0S+oeI+VnNeddEki8Yug5zEnVLAshOOah+d8bO/YHRlnQlQCnsbymrON+
-	 zjvgy4MUxGa1KMaWSM/lcELV3zAN9+P3ecdq1D1eQx4hNOj7PiFT/XUIWpgTD8lQZI
-	 l5f4o5vZ9kgkDjFtEilegSl+qlOMrOcvs7LMj+3V4GYbf1VucIMqtqukD7lHCZmM+G
-	 7Swv+z9OFbdvmytlnQ42gU7klE+BLgnEbwrJg5QsXZiaWl7XOk0OuyVj+eHVl1AgyQ
-	 qDWoAoamji/TSBDP9B2M/3Cj94MGUFbgB7c2bJmhVv1fkDhA7zlA25G1/gMD0Wl6vh
-	 gYihsGJ0XLAeA==
-Date: Sun, 20 Dec 2026 15:24:52 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, andy@kernel.org, dlechner@baylibre.com,
- nuno.sa@analog.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] iio: adc: mcp320x: Add support for MCP3302 and
- MCP3304
-Message-ID: <20261220152452.3e279dbf@jic23-hlaptop>
-In-Reply-To: <20261219095752.9193-1-me@jakkapong.dev>
-References: <20261219095752.9193-1-me@jakkapong.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrEilrfo
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wyMQaVgG9iaPsS/FVrw/y6gbBsrp6oStF4QZi7rPKT4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797780485; v=1; x=1798385285;
+ b=VrEilrfoRaPRl/ISQUV7wrs3Fh+bIkh7zbUVXvf01oqFEEl+ReHrTJ0Ev3MxdnYWT8kJXpIk
+ 1iz3Xidua28ECTuVtq0almWJWpDE+S9XVc85OTxyvb1kRln3Zt3OBlPqIldrqYt4ZQdfv6paV3u
+ 1AfOzaWvyenCxvD5xJCHl9ME=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b304960e7615ce5a;
+	Sun, 20 Dec 2026 15:28:04 +0000
+X-Mizu-Trace-ID: b304960e7615ce5a
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,55 +56,53 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] iio: light: veml6030: Mark ALS_INT volatile and
+ precious
+From: Siratul Islam <siratul.islam@linux.dev>
+To: "Md. Istiaq" <istiaqmahbub84@gmail.com>
+Cc: Javier Carrasco <javier.carrasco.cruz@gmail.com>, 
+ Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rishi Gupta <gupt21@gmail.com>
+In-Reply-To: <20261220111542.13918-1-istiaqmahbub84@gmail.com>
+References: <20261220111542.13918-1-istiaqmahbub84@gmail.com>
+Date: Sun, 20 Dec 2026 21:27:57 +0600
+Message-Id: <179778047719.1837.8498604887221919514.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797780482; l=962;
+ i=siratul.islam@linux.dev; h=from:subject:message-id;
+ bh=wyMQaVgG9iaPsS/FVrw/y6gbBsrp6oStF4QZi7rPKT4=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
+ 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QAdeZoy17VhOJ8iBNpnQYIELIMvpN5IkScYAZvRNBfQrNoZvLWt7cmP3azVvIOtVRjcmVmS6Kjj
+ Cba5NTJDxMgU=
+X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
+ fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-On Sat, 19 Dec 2026 16:57:49 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
+> The driver reads VEML6030_REG_ALS_INT during initialization. Since the
+> volatile range ends at VEML6030_REG_WH_DATA, regmap caches that first
+> read. The interrupt handler then sees the same flags on every interrupt
+> and can miss threshold crossings or report stale events.
+> 
+> Extend the volatile range through VEML6030_REG_ALS_INT so the handler
+> reads the current flags from the device. Reading this register clears
+> the flags, so mark it precious as well to keep a regmap debugfs dump
+> from consuming a pending event before the handler runs.
+> 
+> Fixes: 46e288675404 ("iio: light: veml6030: extend regmap to support caching")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Md. Istiaq <istiaqmahbub84@gmail.com>
+I was wondering if this should be a series instead of a single patch.
+The precious table could be a patch on its own. 
 
-> Add the MCP3302 and MCP3304, 13-bit differential ADCs, to the mcp320x
-> driver. Build-tested only; not tested on hardware.
+Regardless, LGTM.
 
-I'm always a bit nervous of untested device additions except when
-they are done by someone deeply familiar with the driver and who is
-testing with similar parts.
+Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
 
-These seems simple enough that we shouldn't have a problem though.
-So LGTM but I'll leave on list for others to take a look, particularly
-to get tags on the dt-binding.
-
-Thanks,
-
-Jonathan
-
-> 
-> Changes in v3:
-> - group the parts in the Kconfig help and give their resolution and
->   number of inputs (Andy)
-> - drop the two comments on the MCP3302 and MCP3304 chip info
->   entries (Jonathan)
-> - let the MCP3304 fall back to microchip,mcp3302 (Krzysztof)
-> 
-> Changes in v2:
-> - add this cover letter (Andy)
-> - convert the Kconfig part list to one per line (Andy)
-> - use get_unaligned_be16() (Jonathan)
-> - explain why no fallback compatible is used (Conor)
-> - describe the parts as differential, not pseudo-differential
-> 
-> v2: https://lore.kernel.org/all/20261208040902.66513-1-me@jakkapong.dev
-> v1: https://lore.kernel.org/all/20261204110214.40106-1-me@jakkapong.dev
-> 
-> Jakkapong Saksrisuwan (3):
->   dt-bindings: iio: adc: microchip,mcp3201: add MCP3302 and MCP3304
->   iio: adc: mcp320x: Group supported parts in Kconfig help
->   iio: adc: mcp320x: Add support for MCP3302 and MCP3304
-> 
->  .../bindings/iio/adc/microchip,mcp3201.yaml   | 33 +++++++++++--------
->  drivers/iio/adc/Kconfig                       | 10 +++---
->  drivers/iio/adc/mcp320x.c                     | 26 +++++++++++++++
->  3 files changed, 51 insertions(+), 18 deletions(-)
-> 
-> 
-> base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+-- 
+Best regards,
+Sirat
 
