@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853131;
-	b=dWt68JjBHHYSHQSjD3flgDObCpg1+uZmtCk1lQI40gjkCzq1Jt8/Re2qSFCal4cF9rBg
-	 Fs259V7+fHBSqKoOQQPPcaBpEw9GjpEXAlBydUjdXyZA9HZ6ymzOeopL8iogVWskqmgBd
-	 M5cUD4dbC8SLFwWxj7ZFGCcoFxqwyNWxtEFpzYfPxWGjQfXeiiz2BmpQr2H8lIld5q/qr
-	 AtlpcnGlhmO37z7xzg6VPf5iaBC7B5o7gUxuPU5sPSMgL7pzc5sKxlHXZIetQrgyhxJZI
-	 Vp8nnZFH9gyzfW22H/QhtwY5ecUgg7BHEKREDWw+9eUevU34bj3h6+xuLBgqVQsq7JA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853131;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CyZEfmxVYwFM0bzsxCKGy3loME8W2pnscjxIL0z5bQs=;
-	b=pMuIxR/ksC5SkFYVyjf1ARUMGVTJiIVD5250htbeAfyLdeWVS6iPUquiOQnEw0He5Iwt
-	 E3RBBkuI2Fa8v54ny+clgRM/SVZdmW2jsjf9NNyrVDG8sEDpQyO2xT/EcX7Hh+M5TpGbr
-	 rA72xeuoGkNK0QPhPa7x5sd4JrMq2FRPQO6p6tpEXmZyl7pcKUB+sb3nVplfceVfOp7It
-	 71sQiqD71bncGruL7w95mTi7yh3SV+x61MZHlSn5OluXFsNUWNTgu7kelVREL/R0Yqgeu
-	 XruJSko5LtwfuxOnYc7Nd8bBTgCOqi/VgD0RW2j6z5wA7oLS9mCuU1ZWxvjNwGQU+8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTWsdkvY;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797854220;
+	b=PoBS3ZsiFNfKZ8jN+SMHkErRsEHyiqQm186dfFfzFnv7yVADsdwvBuZVyOurzZdYbagU
+	 m5nCKqW3FiwdovARpxhcxu2TbpfTyBziGtzf1tivZO8qNJ21cjwSp/3d7Sn/ZN/72oWRR
+	 15A15Qy364C2J5xpSXc7vSN1noU6l6b5T2aoOOTge2BadT5gP2+ubd2/6iE0uc5iqIflW
+	 bhWXNQQxS72VbK4EZmL3BGnA8osxchjatqi/UiHssEpVsFGk/NBEPWmMUwdQKhYVGngyv
+	 YeiXboB+tE2Wg0FTp4rkQ5RImRarAP0ApvlXgUG2vioCgooycnwHdA/6q9Sb4GRL/lw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854220;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=turjxB0nKovR/yX6Gm/IKAoSZLnwKs3PfgLSdF/8fDk=;
+	b=FMnTpRoNqu1xTtcuAfkXhiJaskCRI4AObMFQsVRhHGIgJxPUOt+KXdLDqH6zSbPi+Lwp
+	 E8uvk1wVZcFy7b8F0wp5/t5QS+jnCvVtbQXNyfn9xy+CrltNqE4y0vfqsOuBiPauzORqH
+	 SZD8F3/6iu8JhqOFN4UcIdXfmLcqjRPobyefhsTwqXSKVfLhUIy1rclrb0AJ9WRDeHFaa
+	 43j9fRSyTvzewg3j5Maa+ZDyzkIbYlqTZAmBM6C2sR3f/ShhfCwn9Xr4VlAWlCGK8HfdB
+	 1P3w3JqgwUo/hCB1/+bP543nviCnnkO7zjSa4MgWtteGOVuDWRRJk9jDbmkRTewxqDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4oXST+C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D5C606A31A;
-	Mon, 21 Dec 2026 11:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2EC606A31A;
+	Mon, 21 Dec 2026 11:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTWsdkvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE611F008B3;
-	Mon, 21 Dec 2026 11:38:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4oXST+C
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797854220;
+	b=X3WN6WnDfGog+a4j3wFd1Yki3Ervup8KPQUe/86dShm6PsrqhccOhykp0TlMy6kKD+ef
+	 JaBepCQpK2rjIfyuO8nAobGlRHs9Cu9UcWqQPSBQsu+beMFVmEdbZJzdvpYJYkpF9d4Fw
+	 Aa4Z3I0ewylKECj2f5xjOJtwjPr8lgY2gFxr4yOF2vttwNeO1igAunfYljnQFnhMtzBCD
+	 dnuF/J78EV5ujM9sMf6CNQJQaUAanhlaPxHyl0vCAoeI1UxHY+pnJCL9b+CC2SwskOtnh
+	 uLX8hUJX6Z0T1qmJSONzCQjRIebYQtI2/DV6u2ZIbDBfex8HxkldAhQW8Y/QSWRzI5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797854220;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=turjxB0nKovR/yX6Gm/IKAoSZLnwKs3PfgLSdF/8fDk=;
+	b=zNX6Dqvx1S30AqlaHu2PCgSldBuQZ9B+dBQhCfQ3hnXs9Dfxtw9MGbtgCxcdOn8GtHFQ
+	 c3MfrYWeFsX0/4LtK9TqKX8uCicrUhNB0v0JeQPrLi5jYCp9m7hr+p2XtPDKZdq+d5gR8
+	 N+ppF0P51R4J8zoiobDSOfO88LY+rV6mXdx19mV9g8KZNBXPG/msgF4VBqR+hANmVt4ea
+	 w1qo9A7lpXATzwtUc/ZnEq8cbSpa26JRZ6l0MOuBbDI346iI9xLOw0p9XxOCwiHhRsmfG
+	 4TC/e+SwP9f6oASNAKCs3TN7NeZ9fC6JNiFUaVdnZxbrUFmv3t//tuAdPB1ZMMZlmUQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C77461F000D9;
+	Mon, 21 Dec 2026 11:56:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853130;
-	bh=CyZEfmxVYwFM0bzsxCKGy3loME8W2pnscjxIL0z5bQs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eTWsdkvYxLX871gxcF10s7DFlTwsCC3PCcogkY2DNIZFIjQxGvWkyY43N/o88BZkp
-	 zkaqU4QfPxfUpUeq212I9rklV7668n72BOeuLP0+QoOk9/eUxtmZXI5g1bqTLdLwfF
-	 m9vYkWV8AFbMTEmF49XvGxXSkxOLMVLvKAlNv2seIEeOfxCPepGzbVJ3K0rtBT6s5U
-	 SyfSOTZ7DEpMtX15aYR+e0gnWPIkaYc9Y8Y6d2oTyaJ3L/twp/x8EPkR1u5mddqTEF
-	 NzM3xK/dd4WTkRxQAIODWL44GIYNj7HvhkS/W7ukl75x5diAZjkJA1Jp5P7tJFehQ6
-	 9ALhGpoYx/r+w==
-Message-ID: <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
-Date: Mon, 21 Dec 2026 12:38:44 +0100
+	s=k20260515; t=1797854220;
+	bh=turjxB0nKovR/yX6Gm/IKAoSZLnwKs3PfgLSdF/8fDk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=J4oXST+CeV0DgpVGcys9+douJCYBpA4wJ1Oj4hLQWRWC9wUJ1WoY0gPHybKnxy1RU
+	 VObW/OrGwMVTATJvA8arAxvTvSpYKtyWwG7Orr/mAqb3iRl7lS6QMHei6YamFcOAl2
+	 nj9/7t2fdrTk+xvD0RXQZ3n+FWv/wzoGPG2jFKD51zcISJC3v5vVruRHZP1wDNei9S
+	 XifM4sJ5VTDQ2d5Oghv5EWNEzhppL4ohHldkshQffCZ7t+yWjoVQDOjqJm+FJKpBUO
+	 XfH2gYyZ6wnNCVWU9JTryqJSUuSdp+YRXvztnc1K+Hb1OBd1a5PJTPIuP4msJqjSIg
+	 HiComvAjk7Ypw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2897656211;
+	Mon, 21 Dec 2026 11:56:59 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 11:56:57 +0000
+Subject: [PATCH] dt-bindings: iio: adc: amlogic,meson-saradc: Add Amlogic
+ SC2
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,87 +83,85 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAgUKWsC/yWNQQ6DMAwEv4J8riViVVD6laqH2DglHNIqhgoJ8
+ fcm5Tir3dkdTHNUg3uzQ9ZvtPhOBdylAZl8einGsTBQS50jcmhCaD77UTCw9treBqEuQBl8soa
+ 4/WWP58m28qyyVENtsDdFzj7JVKPq4ism3RY8D1wPx/ED7TjS5ZUAAAA=
+X-Change-ID: 20261221-sc2-saradc-fbe7e089c26f
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-kernel@vger.kernel.org
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
- <20261218-balcony-preachy-ce9fa28677f5@spud>
- <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
- <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
-Content-Type: text/plain; charset=UTF-8
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854218; l=2032;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=Yvavo6V7ZS7UV6j0Pg3kYnhXkbRoZ8fVNXnEg7jEL9Y=;
+ b=0nHCxsSw6gCN1kzxNcm0/FjTQ2QY6EI+YFH53lXPUsMfoaz2LGFpxHy8ag4AdOQc3VYZXFeNY
+ 15iw3/CzzZdAPwMNeJprWfcyEy0sDo3wZchfRhKmpr0L2pqNsxu9FkK
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 12:35, NanamiKite wrote:
-> On Mon, 21 Dec 2026 12:21:30 +0100, Krzysztof Kozlowski
->> Sure, no problem, that is fine, so please point me to a signature by
->> any person from kernel keyring which verified your known identity.
-> 
-> I do not have a signature from anyone in the kernel keyring, and
-> that is not a standard requirement for patch submissions. I stand
-> behind the DCO under this identity.
+From: Mayank Raut <msingh2127@gmail.com>
 
-It is a completely standard requirement, mentioned on the lists many
-times already, one of the easier ways to fulfill the known identity.
+Amlogic's SC2 (S905X4) device tree identifies the SAR ADC as a G12A
+controller and supplies the same four clocks. Document amlogic,sc2-saradc
+with amlogic,meson-g12a-saradc as the fallback, as on S4.
+
+Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#398
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+---
+The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
+same peripheral register map for most blocks. Mainline has no SC2
+support yet; this is part of a set of small series adding it, ending
+with the SC2 SoC and Jio JMSC200A board device trees.
+
+Testing: Built on next-20261217 with the combined SC2 series.
+The revised device tree has not yet been booted on the board.
+The Jio JMSC200A leaves the SAR ADC disabled. ADC conversions
+were not tested.
+
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+builds, hardware tests and drafting these notes.
+---
+ Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
+index 535213ba0c5e..863146a98155 100644
+--- a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
+@@ -30,7 +30,9 @@ properties:
+           # Usage of this generic fallback is not allowed for new devices
+           - const: amlogic,meson-saradc
+       - items:
+-          - const: amlogic,meson-s4-saradc
++          - enum:
++              - amlogic,meson-s4-saradc
++              - amlogic,sc2-saradc
+           - const: amlogic,meson-g12a-saradc
+ 
+   reg:
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261221-sc2-saradc-fbe7e089c26f
 
 Best regards,
-Krzysztof
+--  
+Mayank Raut <msingh2127@gmail.com>
+
+
