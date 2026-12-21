@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846863;
-	b=ByQT3Tdks51ijpaxCy9XdcTUnKHFIQB9zS9k8jy/WXmLZG39Rhil9+yFvlSwyl00YEbT
-	 gm51PAX+JPqFTGSnuRmdqAOcF1Q4nv8Q1t3pOLR2x+7bzRsl0M1fLnvoMzyfHMlq6yNb2
-	 HJbXu+nlZCjXOuvgBzVU6YjKgi4oCsJK/mQ0SWDeJTr4w0xri+dvMOCmfSnFr2+gY9NKM
-	 tkX/yYAmh7HlFoJONOVB6FSx6sdZehHeI6ow1KXOXqxPa7S6yArgdmcpAipfixo9o4KFi
-	 FQOV3I7hUpQBz/ctZQSFqYpQpCPdg81xtxx43X5mlwH+ZZY3y8tph9I84kBKNtEaJnA==
+	t=1797846868;
+	b=GokmZABGYXUHWExP303yVnSuXT97gaNUAF9p2CDqqMYIOEvSVPe4T1EAjvLoLNuvaTfS
+	 GY439Gx7f61Cy3xxnTSzWHLpbihpv7VQNgBQ3Qv2c9GWW7+yyN7k9NBkjWThJ2zGT90U9
+	 TSozm346zNhTblXZg2DFk4+vuARkoZ1+a690q0rfDiHLbxIQB3qfyjgXssKRghyuugBFz
+	 d5UXDqwfi9noIJX4pVrA1I9X02DpCZuCUqqIapJCMP77FjU4akcqH8vAe05AY4NWko1h6
+	 kbhk7K8G40+zyF52jDs/NUm3M7fAixdkea0mXUbUScNkY1/PpQI+37LlPT+YvyFIr9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CU2chYJ7yTI5pH1mP0PqVeZ61OYZABCSDUBVc84Rrb4=;
-	b=b/attLNwyeYd3wCgRArm78p1PQXD002PjESy7x2s102GLMc+rmJ1Dt8cEvpq/bqHKDqS
-	 XfeXtIfVe6KQrs8/JlZ4MLcLqUOsWFN0dc0RXfmvtRvWUJpZeMUn9HhC7VanzaLroiY6Q
-	 1eILAsKwi69GLq/vBzecZ0X2Rtjfd6I7hJykXVN2XWOA0tcKrrJCyKsVshcWlT4mfqlEv
-	 0XHKBxt5fFKm3TKlawVSrUDeiyUYYuHi15l9IyE9VRx5rSw2NeeGFsTQ+aB9y0DxEMe0Z
-	 tsMwhozZ/Yqn72PR4RTwbybYlPncI8r9j5y3y3rwS/Y9VTvHfmSLDWiMReXV702drHQ==
+	bh=g6hXF9KFL6YT/2FR/+yYN6W5ZYJ8qfdNl9X2b6k/M0E=;
+	b=2I/rksA4rDI8zFHFOst9rfZ2FR6Rr7/Nljn+h/LbKH3iaTbkUOqfif3mGEDibiUe5OUv
+	 0YwCreqXt4A8kvVmWzAvV9zNjREu7fOAdp0OmTv301w+Ssy1nArHHDCFniLAmPTx8Lg+k
+	 eP8hGgwPLrpSRMei+fD8tjV1ZsGRlch+IlK/QWdtmqS95NU3w/04ra5xwf+mTxEIuzkLn
+	 nbQocItKIwuRGXzxweRdfuuC7n+YblfSbYjLBsSpOceL/CGxLmm/p6nuq1eo5K9bEVIzN
+	 DLk4nXGpvFrwt8dWHvT48UMeyENtpl+vOIgqsnSvfadfKPuT2uUp5rQdvpFOOGURF+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dd8G021m;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H+y6/Vw6";
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3D2606A31A
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 09:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C436B606A31A
+	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 09:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C436B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dd8G021m
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f7470ce351so4119685ad.1
-        for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 01:54:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H+y6/Vw6
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso2811105ad.1
+        for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 01:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797846863; x=1798451663; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797846867; x=1798451667; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CU2chYJ7yTI5pH1mP0PqVeZ61OYZABCSDUBVc84Rrb4=;
-        b=Dd8G021mXve3gw+Pz78ciYEwnyyhk8qzhtHmhDAUdHkHrCIHIs5MsAD5VVphkzaMcm
-         bCVVSAQsV2J5mqHRSVZP++isQaONn2eCWrLTfrdrtm/ABWpugxRmK9kigSlLiQx9mSwS
-         VGvll2eOvk+FUUOWrZvSZ5WbsUQ4Iao/bmTS6FhdMRmLVnMboWcm9xngw34ToO6uKEaP
-         obsgtUnv1IuyTwibhu3Zp0iU+KJJsZeys3OkkHs33UDX8mPyILq7StqSQ8v9tjptzlrf
-         I8ZtFMJBQKb0q1GcUoArtKINGzQVYvvEeJYQOo5ipg8E+L6lxDCWcndgnamTAQrvRM5i
-         rTfg==
+        bh=g6hXF9KFL6YT/2FR/+yYN6W5ZYJ8qfdNl9X2b6k/M0E=;
+        b=H+y6/Vw6piFgPwDRJH/PqBluk659dRFBKcBOAo9VKwMuZpDrd0NO7H5aqp0QeK+veO
+         MkZ5d8TBFtJm78doqhrD8wyNR9TBWBe1QQRUZCCLgWSma+doDOvvFZ+zbeAnwfalTo5d
+         colCoGpTSRgVfU73AfuDK89xi239f4v2SkzVvT/Z5pxxUDEcn+htzfIVOIBYnLs9XoHe
+         SNciaTUZm4G0nHSPzLUZkaGP38EIbIeU9rx1bsTjcAmGKs8lBCOtJt7MO/PGj+BJPGgw
+         Upr4sXWDKnbTWjPoM9Ov6WHgMEl8IXK0V/4Lf5SKcLtHqSlFJyYs4EC/dHgqIP411d3f
+         Q63w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797846863; x=1798451663;
+        d=1e100.net; s=20260707; t=1797846867; x=1798451667;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CU2chYJ7yTI5pH1mP0PqVeZ61OYZABCSDUBVc84Rrb4=;
-        b=W/wv6DQrUYk2bl7gDyCOFyJdbtMcoUuM4bxUSoTa9v9YiG8HusszvLcWloPqn5N9TR
-         O9IH7lXrxgzmKssfMOD+guz2LzXuj1sfemhyc5CE6yfdvgiIadkIq2HCXIYzxXDCBtmD
-         3R7WMe4RhbnmZdhRrpdX+jXmzeht9GkeE0S/Bpn156O0bVjczt+DVMKIFjYAYWxOeeBC
-         piRI2BFdk6BhxHJOjaNPZWzcgO53IhA+TPZLYTV6/mSGyl1xghol2Nn1JiO817/AyVpP
-         /nVhEO6n9lSVdfR2665hqlGw0RNcku0EhZTWsYkfJEZwk5YP3DfnwWNOEouFgI6icMbx
-         aUvw==
-X-Forwarded-Encrypted: i=1; AL+hErFI7UuxjTm/ShX0DPILzWU2Nr595FEzl0dO3wu3datu+eZk9v1ptod6BXHjwfIFvDhyOcb7h2sYYkQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA1IdmxnbuzUJX4PLBqpgxRp0Szj/ewCxeyJw3cp5vLkCjRSkd
-	cQQoqubk68TBYBHKuuqnq4qmwhCG26sb+SKW7fQaYRszPADRkkoeftaS
-X-Gm-Gg: AZFdTZe04gMBiF6fBRWQalTm0qUcp0BIBu/Eqsiz0b1rX1I+5WCF5Ct40PG7yAgdL6o
-	lNFIKKG0de3gobX+qWAE9SWlzWROQzC1paxHWY9XMJ/p+TpEPS59QGiyfM7JjH812U/GYjt0UNz
-	0xartlU1WBL6KHPplqQX6+xmj8tLS8pr1wfvn67jy7tlwp0oAeMfraaR4T+Rn11ASHA0silPezr
-	JEmyNctwDHG33ykUjFC4dPcRApcaFZfeWl9hQ+Jl3CFHdTc6UqXdo4UTe9Ab2fbwPzuMao+iTK5
-	IViY2Igs9gNvujyXAVT+RQawTfa7BNVh9VE4rYqWxMJrcddDE/bpPL1elTD3UG74lzY/LJp06Qe
-	IlXevEcc1tX6oKfVYolO09yCJG7h/nOqJUIVTv50eS/mRtVzDOXSeVzlT1fObKHrj3KXmvcRPDr
-	cqhEFd9p3naB8SO3vjmG1y2Lx6KoBSRxamO6PGB6Ax4dY2OiSffJTy4r9GXwwrb5P+hJOgupp44
-	skI4d0mbhu+V2WoV4N4FGGB+Tk3ci9Ki36O2k/5xZspvMU6Y3y3uiF9xdSEP6M7VBUMwtfSxDiw
-	emd1hxLfT2zhzpkhYcPP2lBNMh6cxxL7tTQohdBW6XNHPjs5B/VBKv3FKZuoA1KbfY3DbyMYxHu
-	6amKceFJ6sQ==
-X-Received: by 2002:a17:902:f548:b0:2ef:cf8a:622f with SMTP id d9443c01a7336-2f58cfc76ecmr61848345ad.17.1797846862736;
-        Mon, 21 Dec 2026 01:54:22 -0800 (PST)
+        bh=g6hXF9KFL6YT/2FR/+yYN6W5ZYJ8qfdNl9X2b6k/M0E=;
+        b=M3zbrv5uAbK4/rOy40rouY756gAvy8maYK/43+b5f1ODZ74m05PmLrV5FdPRyX9Ks6
+         cmQAd2teCgjD85Blk62sfeSEJ21cr0VSRy2lGmJb227/dW6ZH/b21dmDYlSY0JITlXsQ
+         r5pLwR6n1KoABonZM9Nnh/gjZ0+tAo5pFi73Yld2rV3lRKRB/XpB7BE4OMnn5yuRTxVO
+         /TdNCFZd1AeJujp6w9ojdKcZlC5SAP1OpKAXCDXLwTzcZ0BMQffskL45wK7u8LI7oo2t
+         LsQX4mCsYRzpHQJ3cFifXWQ3q+6IsawxrKz1g0eZ4X1O5mJ8469B2NLaKt0SwBHaCfjo
+         unqA==
+X-Forwarded-Encrypted: i=1; AL+hErFxHUX+Ks7SaPudYohvhXCbngH0FLsXkH+lgQpaTVn1wsxQ2zpBrR1qSoz9s9pEFs7uDodOuCOj33M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfP95dWIYIaB3xZ66RDZX7A9/oBSjp2bW9lKs+L2iPKp5zdZeZ
+	oi89tg6AuQcHNYg2ufp2f4qP2yqlFfFSuJwoS6Yo420pYoHp9KUDf+wR
+X-Gm-Gg: AZFdTZfTbBkwol1o0q+tnK52rKxVI03fxr4BnG+HDbKh883WzmkyEnsjtUxrVkJprRB
+	rRhxgee94/G7xVpFuZoETTipE8pbIW/+861pyqUrENLNtsyENCjyGJIqBWAaAfFgCd8tQenHWBG
+	sjtQ//Azg3he9aGPCbmKLX3xDn/PzIX4n4ecoKpq0ZsKfUMJFKO8K4VEx0D/+f3/3nvCiDWipzH
+	A98EXeAXSwx1TUIqqwO30j8aBxLF0cAwjMcs+TgKbJ6tYA6aKEKcJjXWrOd0ZfSWCDE99YNJqvD
+	zfDaNTHr08qf8n9poZbYwN2ifaq3bAdgKuILvlw7uNbWi+Z5oTIT7TWklUJWFi4I7OSt1aPIOnn
+	pQsp5k/lyDQyN7zI2DTVJnopJ2V+iXbJF+VR3aNeqaI20fdAk3jSvFTv8dFkXlDgk9JGGD7SBz3
+	z/rr2CUyfgGKW8uHPIn47B5BVn24wGZuR4zfgee7jLQmD0lU+/VHQNsAKdx4Z+V94KFbTaj79iG
+	L5tlNFnNS58lApkpuAIzquwXBEsAq9scuZiG+5tfD+ayyULo8rRrVtQYBw/45Je8HE8hvIpVG8g
+	J6gFvtu35pfNrBhRVacBibmu3DfXGKW8ccONQ2c1IILKGHvN0C0aCpynyjCHxyw7
+X-Received: by 2002:a17:903:41c8:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f58ccada71mr56335355ad.28.1797846866684;
+        Mon, 21 Dec 2026 01:54:26 -0800 (PST)
 Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm4101655ad.41.2026.12.21.01.54.19
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm4101655ad.41.2026.12.21.01.54.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:54:22 -0800 (PST)
+        Mon, 21 Dec 2026 01:54:26 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -89,9 +88,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] iio: adc: ad7124: reject a zero scale value
-Date: Mon, 21 Dec 2026 09:45:46 +0000
-Message-ID: <20261221094547.68304-2-vineet789thakran@gmail.com>
+Subject: [PATCH v2 2/2] iio: adc: ad7124: do not divide by a zero or wrapped sampling frequency divisor
+Date: Mon, 21 Dec 2026 09:45:47 +0000
+Message-ID: <20261221094547.68304-3-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221094547.68304-1-vineet789thakran@gmail.com>
 References: <20261221094547.68304-1-vineet789thakran@gmail.com>
@@ -106,65 +105,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Writing 0 or 0.0 to in_voltageX_scale reaches ad7124_write_raw() as
-val = 0, val2 = 0. The IIO_CHAN_INFO_SCALE case only checks val, then
-divides by val2 to compute the gain, so the write divides by zero. A
-negative val2 is not rejected either.
+ad7124_set_channel_odr() turns the requested rate into
+requested_odr * factor + requested_odr_micro * factor / MICRO and divides
+the clock rate by that. write_raw() only rejects the exact 0 / 0 case,
+which leaves two ways to make the divisor 0:
 
-A scale is only meaningful when it is positive. Reject val2 <= 0; val
-is already required to be 0. The ad7780 driver, which computes its gain
-the same way, already rejects val2 == 0.
+ - a rate below 1 Hz that is not 0, for example 0.000001. With the
+   default sinc4 filter the factor is 128, so the micro term is
+   128 / 1000000 = 0 and the whole divisor is 0.
+ - a large rate. The product is computed in unsigned int, so
+   33554432 * 128 wraps to exactly 0. Other large values wrap to a small
+   divisor and select a bogus rate instead of the fastest one.
+
+Both end in DIV_ROUND_CLOSEST(fclk, 0), a division by zero that a write
+to sysfs can trigger. Architectures that trap on an integer division by
+zero, x86 for one, oops there.
+
+Do the arithmetic in 64 bits so that it cannot wrap, and treat a divisor
+of 0 as 1. That selects the slowest setting for a too-low rate and the
+fastest one for a too-high rate, which is what the clamp to 1..2047
+already does for every other out of range rate.
 
 Fixes: b3af341bbd96 ("iio: adc: Add ad7124 support")
+Fixes: b2dbba2b9388 ("iio: adc: ad7124: support fractional sampling_frequency")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
 
 Notes:
     Changes in v2:
-     - Clarify the testing table (Andy): "0" and "0.0" are the same input
-       (val = 0, val2 = 0), so both divide by zero. UBSAN reports a location only
-       once per boot, so only the first of them shows a report on the unpatched
-       kernel.
+     - Add Fixes: b3af341bbd96 (sashiko, checked against the original driver
+       commit): it already computed DIV_ROUND_CLOSEST(fclk, odr * 32) in unsigned
+       int, so the wrap to zero is older than the fractional frequency support.
     
     v1: https://lore.kernel.org/r/20261219164054.155340-1-vineet789thakran@gmail.com
     
-    Testing: there is no AD7124 here, so I ran the real driver in QEMU (arm64,
-    KASAN + UBSAN_DIV_ZERO) behind a small fake SPI controller that emulates the
-    registers the driver uses during probe. Writes go through sysfs ->
-    iio_write_channel_info -> ad7124_write_raw.
+    Testing: same setup as patch 1/2 (real driver, fake SPI chip, QEMU arm64,
+    KASAN + UBSAN_DIV_ZERO), writing in_voltage0-voltage1_sampling_frequency:
     
-      write to in_voltage0-voltage1_scale   before                     after
-      0                                     val = 0, val2 = 0: UBSAN   -EINVAL
-                                            division by zero,
-                                            ad7124.c:879, accepted
-      0.0                                   val = 0, val2 = 0 again:   -EINVAL
-                                            the same division, accepted
-                                            (UBSAN reports once)
-      -0.000100                             accepted, negative         -EINVAL
-                                            divisor, nonsense gain
-      0.000598                              accepted                   accepted
+      write         before                                after
+      0.000001      UBSAN: division by zero, ad7124.c:367  accepted, reads back
+                    reads back 4800 Hz (fastest)           2.34 Hz (slowest)
+      33554432      UBSAN: division by zero, ad7124.c:367  accepted, 4800 Hz
+      4194304       accepted, 4800 Hz                      same
+      2147483647    UBSAN: division by zero, ad7124.c:367  accepted, 4800 Hz
+      1, 10, 100, 0.5, 2400, 100000, 0.1: read-back identical before and after.
     
     arm64 does not trap on an integer division by zero, so UBSAN is the evidence
-    here, not a crash. Not tested on real hardware. The fake controller is a test
-    harness and is not part of this series.
+    here, not a crash. Not tested on real hardware.
 
- drivers/iio/adc/ad7124.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/adc/ad7124.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iio/adc/ad7124.c b/drivers/iio/adc/ad7124.c
-index c2c1662bd10df..f4c2119a5f6cb 100644
+index f4c2119a5f6cb..420455766edb9 100644
 --- a/drivers/iio/adc/ad7124.c
 +++ b/drivers/iio/adc/ad7124.c
-@@ -866,7 +866,7 @@ static int ad7124_write_raw(struct iio_dev *indio_dev,
+@@ -17,6 +17,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/kfifo.h>
++#include <linux/math64.h>
+ #include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/property.h>
+@@ -349,7 +350,8 @@ static u32 ad7124_get_fadc_divisor(struct ad7124_state *st, unsigned int channel
+ static void ad7124_set_channel_odr(struct ad7124_state *st, unsigned int channel)
+ {
+ 	struct ad7124_channel_config *cfg = &st->channels[channel].cfg;
+-	unsigned int fclk, factor, divisor, odr_sel_bits;
++	unsigned int fclk, factor, odr_sel_bits;
++	u64 divisor;
  
- 		return 0;
- 	case IIO_CHAN_INFO_SCALE:
--		if (val != 0)
-+		if (val != 0 || val2 <= 0)
- 			return -EINVAL;
+ 	fclk = ad7124_get_fclk_hz(st);
+ 	factor = ad7124_get_fs_factor(st, channel);
+@@ -362,9 +364,10 @@ static void ad7124_set_channel_odr(struct ad7124_state *st, unsigned int channel
+ 	 * FS[10:0] are the bits in the filter register
+ 	 * FS[10:0] can have a value from 1 to 2047
+ 	 */
+-	divisor = cfg->requested_odr * factor +
++	divisor = (u64)cfg->requested_odr * factor +
+ 		  cfg->requested_odr_micro * factor / MICRO;
+-	odr_sel_bits = clamp(DIV_ROUND_CLOSEST(fclk, divisor), 1, 2047);
++	divisor = max(divisor, 1);
++	odr_sel_bits = clamp(DIV64_U64_ROUND_CLOSEST(fclk, divisor), 1, 2047);
  
- 		if (st->channels[chan->address].cfg.bipolar)
+ 	st->channels[channel].cfg.odr_sel_bits = odr_sel_bits;
+ }
 -- 
 2.43.0
 
