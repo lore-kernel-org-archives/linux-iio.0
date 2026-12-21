@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838804;
-	b=ulcK9tRNSd+7Frdteogql89zOjbOTWlZ/dbS3A3QKoQ7OoD0+oEtoz/DbfEQDpK2tUyy
-	 X6hWokTgIuWlAtoHMr1CSW5NrLmpTuN8z7ZUt6P7q4WjVNKO59gRBJx9ayNJgO1eWexy0
-	 duUK/k3HN6T+ae5bqDGGx3v/xvX5B2lsDELlphiYaz2tgNXIXDZyzmaKIJjvZrKngdAnb
-	 yTiCioCR7dauiokR68J/27sWnDEqcoJsIGh9pq/uBjo6DBYjPmeRq3UcqDGzFzIQ6AaA0
-	 k6ZW/xzDOJS/1M+/eA6KX82eiOvVEDjFy0IaqcQgzt/qTw4lY8Vt7AWh1uXNKnWlW9A==
+	t=1797839954;
+	b=ZmV4OIadhBjT1GCplpPcvsmfLwq/FbkineQYZ29A9CVePNfEa6OFqSZZTHZI70Yp1X8C
+	 Mr+XoYNIWjtnqDCgQ5cWw7zjBs44O+I4HwDQd4wS7CVo1NgWACJivvLgsYAOnKRu8Q403
+	 lbUg0bnQlmCAHGy5nASmV6kt9Y8yp5ENP3gJbZH9/V764/8YqyyNdstLbYU/nN0LsuFe6
+	 WFCOAAjfwBuHDQkNk9/etQdRlddUbuFv8L66HhCmvEJMsKQd9M+9tIfEImW2HYlGHDee9
+	 KUya2LsWGuqaC7XOgwvsTKuE+nBxmnrKvdvmwoDZRtGUjvXy2fmi+2+UhEcf3UxAuNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838804;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kWKuZiUvKZg5r0I6q/kqT7e/EwHuzE97bzshmRtj560=;
-	b=H7yiZ5fv0W1/QuHt8ng/H/qyyOAb4Qre936wtnjlOzlBDWhy/H7lFEKgCdtuIrUDXeLg
-	 zVR99T9DAnBRRMjHrx7nXwWWIvGOpMXAN2rfGChihxuLpdRo9y541WgGA2x3R6GesVT5L
-	 pmG4JKj70BsidAQb+rEqeXdc4QLQz11w1Y9W3GggCOUNr6pCGwKFOP99Uszyybh8nkRbG
-	 G5EMvUgBToGRr4Wgu+lVxd+FfZ5LHCDOPu9bNntl3rSRifTxGuyHcI0K34US0faSBblve
-	 uSNBemXSC16ZdktZAc6TB3ZYSp0XDPjPhevCPXcYUYmj94ov+ymeeuRPbjd5EdIT4zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839954;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7bKoQjGX7tWm8O7FYL/skpoQ4mAUZZDJJniyNumN90o=;
+	b=Z3/7JEtdhu9oVTBU/AdVEIvjMRctbX7Hb+uZRGa1s1xW7+Wy4adpZA51iaKp+8PWfx1e
+	 IxO3BanuU0z5i4XIdPzOAMiTLZSQ/180RPhbWTinAhRTBLPrLsNHh88yZGg0juCdCJAPO
+	 S8P5uPXzNHNAcG5QZynxwtXBlPyxdOC0WV7CuoHlO6ez2ObZ2C9GmKjq/n219NTSnPWPN
+	 hvOoWFRRkiPXeJi7SPpndX1toKADo9pRPzES6wmnhze+D//sXojNrraolbRrN/7b5UI/2
+	 FyXMzEb/qe5ACHIPRaTZgH0mNDxcQTr95IsowadSTBvpvKOdn0PhxP4f/A8jzdFrJdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atDCtloX;
-	arc=none smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL556bn+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F355606A333
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 07:40:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F355606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9B5606A31A;
+	Mon, 21 Dec 2026 07:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atDCtloX
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c568849c81so2523229e87.0
-        for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 23:40:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797838802; x=1798443602; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kWKuZiUvKZg5r0I6q/kqT7e/EwHuzE97bzshmRtj560=;
-        b=atDCtloXFyvzzGv/8Voh2UEK8XvyEqNYIUwBlV+ZgioP7r4D/b3+gNmDkZbtNVEeX7
-         GfMxeF9WKachfDgbwUfm3QeMxNP6KyT85boPyp+QFdYLzv4xH2sPM6ELwHmbEQqzEQ5o
-         +Ox2zo8XgcW/C2M/D4Hv+iJTv8dsG32BfuGC9HhvRTUMvrOFCamelGdU+gGu/Zpk0ybX
-         oBLAxnshv35WroWawExZiveu0suOZ8ii1Dt1ZYXOuYmEKGc6X3RWIQEmDwz3QEzmXgt8
-         hw0mdWFwaen7lzk7yyoUEJEKMLrGs4v8zObyLJxXAyPNmeZoDWpAvF3IDD5iUp9Fs5dq
-         fhfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797838802; x=1798443602;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kWKuZiUvKZg5r0I6q/kqT7e/EwHuzE97bzshmRtj560=;
-        b=rcFqsfhYEvxQi8gQ3EF9fCIIxe/Q4tWvKi73p+2OUcSECXDwErrRlC1YgS7Meep8a9
-         1opO/PfJhPVfpAgHBOPXP/WKMUhO8Hx+Qq9PiW/bD0S2ToOz7D18FjHCqT2Qkcqo5oqD
-         NJX2/9JbIQz7iXkaHb2W2NWFso6/SYIcaaUsWml6OEUvv9WjGrm9Q/L3A2pOieC4wnZ1
-         P00bi4jsmZ/VsuT1OmiPf2fxR6iMykSVZCJj3O13vQsY2Wy5nmochIDaQ1d32yALGEeC
-         YJ4JsBdoJz0MjCesRMis1EW3l89foiOacG2x4aXPm0zZ9mATYaTuAjDAccPD3H+avTwn
-         7xdg==
-X-Forwarded-Encrypted: i=1; AL+hErFJflBznq77KzDM0LPCZx9FWvfoJSNDPE4C/PaQQd1Y38hdFhlPkO5hKlrtp6pFVUTyCpkgiHvt/tU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFA99MB4UoghnvP0+/2Ip5c3mK9jnwj2xXrjNSnOfJ+NGNkv6Hu
-	9NZh/Y4zAaTnHya0Nu9o9kSK7F8xBgBoh7uQ7bPjpdUPtFXkUBj9EGeO
-X-Gm-Gg: AZFdTZddPZxBd/knoNgFq3+dIwOQlqyzGHE3GNL6Z+WMH1GuxKzmeztyQcZSy5yOJXw
-	LGZ4aDGYwfPchJOQPG2lRXgzIi6LGtcnavf/8sa/wc4IxpGN5KsYu2xdn7CN3xVtGn3XzT9XUG7
-	Z4yF60RikF3lml6uYnMcseArbNZ+j0LyToBs8DaU4iPhBOnN8/S2Y8j3uMrJIQ/YEpMwh5FTfHB
-	NY2FcurENU5b9eqD6LVhr4GR8zmos3L9ZfOuuf5S+sqPXsMEcA7l+IEpw8dDBAhWQHHPOJneID0
-	kRxwFqeT46I3H9FSagRsGNH5cxNns6B/TnZ4wJunq55excPDmF3pKKaUMOtzFy/yU97UIb56K9F
-	fGeVOg5HihF9cVxZc9mRxVlnffMPPpMijlp+Q8Dzd5xldyOxbRizXh6Z1Yr5J5oyqJG115PcoAw
-	JchfI94FoytfcfbnyAn97oWHbfjl4hXWc7OysTke65s2cRSmnSaMeWnWay4kAGI//IjVLSLT01+
-	YAwUud6EtT5t04mIAZnlBWPkUVMmseCnBybMGsPdk7xMCauUa01wLUievvbl1W18FPWlhIWpXmz
-	U3LzBbiLatN6c1s2fI0wy/xriUp4a8OqAdZ9gckefbP/yDiX2HrTywb3kPb0ZdOmLb+6c6wawQC
-	7y+DLNAAyDsMsWd5GtYkhAGwoqjHsPY4=
-X-Received: by 2002:ac2:4e12:0:b0:5c3:185a:89cb with SMTP id 2adb3069b0e04-5c58072baa9mr1310060e87.0.1797838802215;
-        Sun, 20 Dec 2026 23:40:02 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea27319sm1274247e87.83.2026.12.20.23.40.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 23:40:01 -0800 (PST)
-Message-ID: <c9a0c4e1-fddc-4d8d-b6c8-889ea0570de3@gmail.com>
-Date: Mon, 21 Dec 2026 09:40:00 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL556bn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2E91F000D9;
+	Mon, 21 Dec 2026 07:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797839953;
+	bh=7bKoQjGX7tWm8O7FYL/skpoQ4mAUZZDJJniyNumN90o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QL556bn+00UGjnujHdP4zKh8WyXVXqurGZnxwHaXQhmMU4cuiOV1M1whFJnGZhmww
+	 VTxMns+mKt9NPDfDnE7l0phvODUTJcxRS9i0E2blgDFtTCPp+P3nr4KergBpo9rPQ2
+	 i6xKg92S5qz65jqLIE87WT7f6R3MrBgkuqCm+9v8ShmzoZzs6dW27OTJZkdKeBk7kv
+	 1tMH1WOP1krHhsyGaKT96ovhmwr/HfOy21N6JaUgvQkTCHrOkIRWP0YU4P+DlnR5bF
+	 a/uUXA/cCCxSitRigfY06QRIEUVP3TaXeBqspWCDqupz00Tu3hv/J+EiQ4RYyn27kM
+	 SKbc7I4HyjbCQ==
+Date: Mon, 21 Dec 2026 08:59:10 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: NanamiKite <nanami@yosoro.hk>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Siratul Islam <siratul.islam@linux.dev>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Message-ID: <20261221-arcane-termite-of-prestige-81caa6@quoll>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+ <20261218-balcony-preachy-ce9fa28677f5@spud>
+ <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -93,89 +63,24 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] iio: accel: kx022a: support per-chip ODR mapping and
- watermark callbacks
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com>
- <20261217-6768-kx022-v1-3-490d0ccd4c57@protonmail.com>
- <6b5117b8-80e5-4bd4-bcd2-0208fc512320@gmail.com>
- <_g6GcnIpCTqvBRFmtg8UiA7C8UnoubPGk2IJa8ndiw4MbJ9PobvDNUuwNj_joxdiA069oewXwMG4v_oFrJs6uxfJQAcP8x_z8em2wes7vkk=@protonmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <_g6GcnIpCTqvBRFmtg8UiA7C8UnoubPGk2IJa8ndiw4MbJ9PobvDNUuwNj_joxdiA069oewXwMG4v_oFrJs6uxfJQAcP8x_z8em2wes7vkk=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
 
-Hi Roman,
-
-On 20/12/2026 14:24, Roman Vivchar wrote:
-> Hi Matti,
+On Mon, Dec 21, 2026 at 12:46:44PM +0800, NanamiKite wrote:
+> Hi Conor,
 > 
-> On Friday, December 18th, 2026 at 11:11 AM, Matti Vaittinen <mazziesaccount@gmail.com> wrote:
+> On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
+> > > Signed-off-by: NanamiKite <nanami@yosoro.hk>
+> >
+> > Is this your name?
+> > The patch seems fine otherwise..
 > 
->> On 17/12/2026 15:31, Roman Vivchar via B4 Relay wrote:
->>> From: Roman Vivchar <rva333@protonmail.com>
->>>
->>> Prepare driver for supporting other accelerometers that use different
->>> output data rate encoding, fewer G-range entries, and a bigger FIFO
->>> watermark.
->>>
->>> Add per-chip ODR register value mapping, FIFO watermark configuration
->>> callback to kx022a_chip_info struct and bump stored watermark to u16.
->>> Also, add bounds check in the kx022a_reg2scale() function.
->>>
->>> No functional change for existing chips.
->>>
->>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-).
->   
->> If all the ODRs can't be supported (for power-mode/resolution related
->> reasons), then we might either initialize the unavailable ODRs to -1 in
->> ODR table, and do direct indexing with check that the ODR is not -1. (We
->> need to keep the max ODR index check though, to see we aren't accessing
->> out of bounds). Or, we could add a sensor specific odr_check() function,
->> which can validate the ODR before calling this one. Such an odr_check()
->> could then be the proper place to ensure the correct power-mode for
->> requested ODR.
-> 
-> I'm not sure if odr_check() is a good idea. With high-power mode
-> implemented, it should be simple write to CNTL1 in the __kx022a_write_raw()
-> function.
-> 
-> Also, since kx120 seems to be the only chip with high ODRs, do you prefer
-> per-chip field like 'val >= data->chip_info->hires_odr_threshold' or
-> 'val >= KX120_HIRES_ODR_THRESHOLD'?
+> Yes, that's the name I go by for my kernel contributions.
 
-Sorry for a very brief comment. I am out of the office, avoiding the 
-computer, and further reviews from me will probably get delayed to early 
-January. :)
+That was not the question. The question was about your name. We do not
+take anonyomus contributions.
 
-I'd prefer the per-chip field as I know some of the other ICs do also 
-have higher ODRs supported (as stated in the comment for KX022A - but 
-ones I've worked with have had a smaller FIFO, meaning that using high 
-rates would have caused heavy traffic on I2C/SPI bus. Now that the logic 
-gets added to the driver, supporting higher ODRs on other variants 
-becomes a low hanging fruit and it may make sense to support them for 
-some specific use-cases.
+Best regards,
+Krzysztof
 
-Regarding the logic, I am unsure how should the decision about 
-"low-power" Vs. "performance" -mode be done? Should it be in-driver or 
-do you think it needs a per application (userspace) or per board 
-(devicetree) control (or all)? Perhaps some more experienced (than me) 
-peeps in IIO can suggest a known good approach?
-
-Yours,
-	-- Matti
-
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
