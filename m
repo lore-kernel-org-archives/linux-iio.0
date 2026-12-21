@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871813;
-	b=Wm4joZbyit2ed345sYdDmeUasvRajQyKegTZ8awgZhwG9TNuHj27weC8FGrknilSzmfG
-	 0g+4PH+94BwtSxS1EpaQHGdmPxHuXrl/d1PlPvdJ3o3sQR9noy1ccYniwpjmF6/OdGBcQ
-	 zIHPqSL6mlOLvmG4k3XpYk1n/Mkvzb7kvch9+scdBrJZ0kxeCFcyd1an62gQSd5hJ32RS
-	 7Q2YEk348McpqA9Xt3K21lSfR2ht9VZprcSApThMI0G75agOL18UqphI77cQjND1rcW7P
-	 ODbLI0zmZlxh5nFf3vNCj7jJncYH9iIy7gWdXEgoUS4XNv+Uj8Jh3v238V+1wjUl/oQ==
+	t=1797872709;
+	b=U9vA+SRoXVJH6LPsnWG/ZkAvnuMi/3hXy1y0jDtj+XfT0Y+Rwjr1FRMS2MOljVnFg7zT
+	 6CDs+kPkUZ4sxaGALl0XfAlqdh+vU7hheK7nizvUlCmzEsTYRtlEJPlbOQIr7Ll4PZIXV
+	 drCRmhl4Kkw5pAbNtpbhl1ikmZUNU331pTb8pDk8n8e6akmdXGI5gKAkaRTdTwk+WGhgJ
+	 DMqsK92sJDszimyiCRnS2hWnl+KWlfScQCa0zLTcX74kSHy5UmNv967OFqg3+ki6nxwJb
+	 78dCCgp2lwLAaYZghcEX9Thui+k3A1ghixImVKMrMxUxyQ2Q/h7jmwuPoH7ZPCGlb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871813;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ssUwTmzEJXwpWlKGDCC4H0SwBL6NRytGLm3OZ3Z3MEQ=;
-	b=n4t13XCn8/K701Cq7fYAhjkh7aHcgMNXgNQDqIOwMRB03+7XDU11atrBQ+5AGn94QPZN
-	 3EWy0FTAOVSDWw7DHVW7ewVhe8nGEVDZxXLnpY1LHTF9u3x5XkhN+z8rOtHMlZxIi5BkF
-	 v/0Uf9OKxiNn5kMsq4GYBrK1iDikhtRhQ+dh+vze+1Oqsh3SSJouSVSK9+AWsfqNtRzqX
-	 TQ8YspidFjKQvHjWiZFxvn5VPa+NJbLw7RGaMmeRJuWwLAeCzANTsCFEp/e3Tlb1K2+tq
-	 3vsSVt2J7yBrtdm7/YE+Hek2mNteM4LAWbocHheam4YaySd9StpR1oBH1I/BwvTUHWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872709;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jh9QK8ttG3dxtmuuLLwcqHso6lGiUkF8g7EOY6SxCMw=;
+	b=2hWR0Amk1Y45t+DibKe4eA+nyUX7ENnxofw2TKwbyOqSTtb4yus7MoVUeIokK+CGxN81
+	 Th6ysLFLFbovIwypYsbJn+XH2woO6jFfsdoWrBGjAEBmw3V3WdapFmy57y6LEz/tJWi2v
+	 iKpo/9FfbqDHi6n78Ha/vxwk/qNSjXkwqbjOi7kegYXm/yYSqKQqkIps0UcLmNJeOlz+k
+	 AfGqwK1wcR6QKvC+p1rqNR4NroeP2C2FGkya8N2qTCAX6Gr40VKhkSV2owiviX41wrtOE
+	 dttoz+pujWBlzwE2LiTxUDjgPv3Rk+dsFUyn552o0jbWFc5EZt0qgUj47wDuEQjO1aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C3JRyM/t";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdVvv+DT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66927606A31A;
-	Mon, 21 Dec 2026 16:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06A2606A31A;
+	Mon, 21 Dec 2026 17:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3JRyM/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724951F000D9;
-	Mon, 21 Dec 2026 16:50:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdVvv+DT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A88C1F000D9;
+	Mon, 21 Dec 2026 17:05:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871813;
-	bh=ssUwTmzEJXwpWlKGDCC4H0SwBL6NRytGLm3OZ3Z3MEQ=;
+	s=k20260515; t=1797872709;
+	bh=Jh9QK8ttG3dxtmuuLLwcqHso6lGiUkF8g7EOY6SxCMw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=C3JRyM/tCZde83XuZLezGRQRL1f6tS6Crc1jOFkTIyz+FlBYvZO9VmvHmVmlysVA2
-	 2rXY4grHGZ7FKEI2K0bIBAxA1auDbIz2wQpiRLqbXs6/YapYg5vVnGUyjLThI5rPqZ
-	 zBPau82ur6LMtb7f6UeaLNimCw6/QnM+iIW7GGEhCRRq2j/9oi1sHQO91WbsAM26jf
-	 jJrEbrAH/NEspv0e7yWEvkYM2nutbdCq3LjHMQNIHxkxddedpFIKwbCzu4X/sRKYtU
-	 OQMyE84CbfyclzsS9+f+Gc7HUM++1t608DA7u9yHH7p+Irc0b/pZPlgeT7IWhIm1ld
-	 RgPdilJ46KpAQ==
-Message-ID: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
-Date: Mon, 21 Dec 2026 17:50:07 +0100
+	b=mdVvv+DTy+0naWeSJ1lK7aeM+FtRp3gnVU3n0EyJhDr4BFaMur3vqxNWgzTS+ocPh
+	 FFuOhc0ejhJI+XSHhb7Re+7zhHKtOOpt6HhhrJks2IKx/HVAPIag8E0o7/HlXwzsbd
+	 GtRzSnSenY5wii/LpdmFk0D5dCbHOVFrKdP3X12hiZqmUtK0hiTuwhrpCsBkD6REmC
+	 8cKKaQXGUFP9iVTR4QLyjV33Njckx6UCn0O08+ovvk5UgDCRiYx2RcPu4CAj5ihZnN
+	 fqjYfdYKWz+vogqSls8CNqWPzClt9VtkDF9vPu4A4f4MRov7YSJ5QQcvln+ofyX984
+	 PIqK6qQx+1/tQ==
+Message-ID: <4f85a9c4-8ee9-4253-b37f-cbd24ea16d7a@kernel.org>
+Date: Mon, 21 Dec 2026 18:05:02 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,8 +51,9 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-To: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>
+To: Joshua Crofts <crofts@kernel.org>, NanamiKite <nanami@yosoro.hk>
 Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
  David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
@@ -74,44 +75,94 @@ References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
  <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
  <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
  <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
+ <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
-> On 21/12/2026 13:00, NanamiKite wrote:
->> On Mon, 21 Dec 2026 12:38:44 +0100
->> Krzysztof Kozlowski <krzk@kernel.org> wrote:
->> 
->>> It is a completely standard requirement, mentioned on the lists many
->>> times already, one of the easier ways to fulfill the known identity.
->> 
->> As an alternative to a keyring signature, my public record under this
->> handle and email is on GitHub (https://github.com/NanamiKite), with
->> public projects and upstream contributions to Hamlib, libwacom, and
->> the kernel.
-> 
-> This does not solve any "known" aspect of identity (or rather
-> "unknown"), at least to me.
-> 
->> 
->> Does this suffice, or what non-PGP alternative would you accept?
-> 
-> Whatever makes the identity known to someone from the community. PGP is
-> the easiest thus I proposed that one, but people also meet and verify
-> others identity that way.
-AFAIK this is probably the first time I'm seeing someone request a PGP key
-from someone with a "known identity" instead of a legal name in the SOB (then again
-I haven't been around a long time). There were a few patches in IIO that were
-applied only after a Google search of the user's name and their name popped up
-in other projects, github repos etc.
+On 21/12/2026 17:50, Joshua Crofts wrote:
+> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
+>> On 21/12/2026 13:00, NanamiKite wrote:
+>>> On Mon, 21 Dec 2026 12:38:44 +0100
+>>> Krzysztof Kozlowski <krzk@kernel.org> wrote:
+>>>
+>>>> It is a completely standard requirement, mentioned on the lists many
+>>>> times already, one of the easier ways to fulfill the known identity.
+>>>
+>>> As an alternative to a keyring signature, my public record under this
+>>> handle and email is on GitHub (https://github.com/NanamiKite), with
+>>> public projects and upstream contributions to Hamlib, libwacom, and
+>>> the kernel.
+>>
+>> This does not solve any "known" aspect of identity (or rather
+>> "unknown"), at least to me.
+>>
+>>>
+>>> Does this suffice, or what non-PGP alternative would you accept?
+>>
+>> Whatever makes the identity known to someone from the community. PGP is
+>> the easiest thus I proposed that one, but people also meet and verify
+>> others identity that way.
+> AFAIK this is probably the first time I'm seeing someone request a PGP key
 
-If NanamiKite already has commits merged/queued for mainline, I think this point
-is moot?
+Then go read archives for responses from people for pseudonymous patches...
 
--- 
-Kind regards,
-Joshua Crofts
+> from someone with a "known identity" instead of a legal name in the SOB (then again
+> I haven't been around a long time). There were a few patches in IIO that were
+> applied only after a Google search of the user's name and their name popped up
+> in other projects, github repos etc.
+> 
+> If NanamiKite already has commits merged/queued for mainline, I think this point
+> is moot?
 
+Absolutely not, since there is only one commit and previous person just
+did not ask the question for example.
+
+
+Best regards,
+Krzysztof
