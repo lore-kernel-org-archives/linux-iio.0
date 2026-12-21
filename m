@@ -1,99 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797829160;
-	b=DNrqi11o78VMUpCjPSGM/8NDIXSOgkIDCk9uLnrAuAbwcXfZ7fprQXI93C1zFf0B4Ut6
-	 dWIuZL/puEQb0F6BXxOMIBByQFjRz5xKSPO93fgIvmPGI7XG4Dkw5imLQVOo/C5/xqQ7t
-	 Xyv7zjMI7fHyepIkVmeQsYLTgWP6AUHDIjJrymsy8P7sTpqQfmPhGuP7UPNZppMihQuC0
-	 C36GIgxA+iwR/KvNFKK+Y7rQZrsV1xnhwRSdAtGgfE/ca2n8pGaqtiW5yu3cQ9VP9j+r0
-	 3/rNYVXvI+73l0kA2CnydFHP+hlrzZRnDERWITz8XRA7GAKbqLuBtF560n3FPDQfxLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=PMtixPnXufhOz38xy7ZheyWWmkRTAKpQR9cM+iqRE9o=;
-	b=gT/sn/RF0sarjEMAJS9Ci9bQwKZGerFUlVEr43UNtB+4R3Jwk/Kxg7kOgvUGTtVjgVck
-	 AqhWpbPk9fgumg/uf+k92boh80a6F+kHrU1aJf5Lz//B6X35cBUH/uMQq72OKoUBz0uwa
-	 mSnuijTErmFC/rFv7Haz39wHJYgI2wnHyVbegrP1qG1UGORoqjrPQveVGT0Ej6SoTcydz
-	 J5xJUlYKJXDPgPgjyHuiPxCynF3IBNm154zzbmbYhTgyRCyK5ug1K8RIKGMbyzb0j2C4J
-	 eL8oJhQz7nWGni4AuvQ9eBMiDSTbyRw7pTips62uiwOmwEbYbkSoD8z2NUI9xbF/PoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F0pLr9lW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797829925;
+	b=RGzQm0gRdxmDidGUIJV62OhFn72oMeuNsHVF6dCBD6aCedn5MqFozdgRC67wdzPKzauk
+	 OvZfw7f4kfSCR3VZjhfXBAlNw6pNmqhxliKgpHQTBj4yeEBbEpiWNPYC5k5l6CCBRC+Vm
+	 Lj8VpNb9W3BNp4GtaXxP44j0Y7Qcrly2yj41AvdeALTdAljX9VhLkwrBcOQbC9TH8J0t9
+	 KkYl/oX70Nk8MMDZEVYjXReQN/VfcGVEdxsN0JpLvXbQ78lN4eaM8ifgd7Kbjeu6qGFG7
+	 uG19oqmBuf7IK3YaGY9uMkmTCHN5mFfZnRHFdlWNfAHoood/V0W4anWJy0bHfJVFJGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829925;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=0Hr7ekup5TtR1b9pjLr0p4iqYOvJK6G1er8uaqe1RPs=;
+	b=Mbt+eY504hBYYi3cyvKKS3sNnA1+2tbJgihkrB8z4TTX6C9SRzOFrRNS27smmixUqH2N
+	 8NCdJaeCvf+AOaG+z/N4mnWrG6QlwJBFSsBWD0VfKHb94w6rEW9cswYubj/mEndBkn4jb
+	 pr/4SBR9zsxAJNHltIug3YW/+CvZwtRbpM15aH89m5k8iPY7eD+444E8Hj7rVby87WqHc
+	 N1jxjYzy+SMBg4NblG/0teYCBIdL0YyYiO6Ps6brA7iMtux7uoYqcp41LrLVkA3arX2Br
+	 FG3IVJOdY+DbufMCbBfOF9DafPoe4dElVP4b7eEcCc92DmkfBCoOGCTFoZ7ciGBtGlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ermF0QWJ;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41072606A335
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 04:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41072606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A2F1606A31A;
+	Mon, 21 Dec 2026 05:12:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A2F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F0pLr9lW
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7f44f6e3aso23512187b3.1
-        for <linux-iio@vger.kernel.org>; Sun, 20 Dec 2026 20:59:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797829158; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DGLijgffsFWyoJxe05+L329S8U1e1kFA5vi1SPnXeUUshUvp34DXANz1QcUUoKF0v7
-         0PqbFzsqkMiJRqz9uLyHfuS6ECnEZ0FeHn4MNRA6PbfAX4cwq05TvbpT/u3wXZrie/LI
-         jfyeOEa+lcGVfU20JaYA1Iv4ky7+jUK4hGN0CvrMqshpmtXeMt0lAnG13E6D5mIewpfX
-         jmPrUEFEOGYIpVzYdSA1TQKhKJGfvjcO+KCEDn+lgIhs8yz0TGC6/BsHqjmaUOGFOSyD
-         xteyKT2A2Ikul1A7QWFt3ZEchE7Q3Iu9ap0EEzSyjUlmQ7U2aCMzYfLtQaJCbOEJBf4J
-         5z5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=PMtixPnXufhOz38xy7ZheyWWmkRTAKpQR9cM+iqRE9o=;
-        fh=rQ1auGbI+Ac7tvE0rqWXDgVEAqJNXL/nuVHGA5BQPxg=;
-        b=liYV3LwjZKa9KAXr9GrOQHh9ohmBDBERuWqyqHzJnX3DH4+/BKWtAJf4WLNgpS9Otw
-         OgxAdVeLDzm0e9ZoF0J45pMokXHAMqmEXI+6X9ouIeCsVRxuZpcqI7iKxWiP7bvNF5NF
-         nftnVxwyT7GUikxn9fLCghtoQ6v3r5INhpXdy1wz1rVOF57mkzHG4rUCm0J/LQBYZo4j
-         wLdbwsVIO74xs/isMFd1J+YiUDxIbP0TQIS7sLIJIUSlOMrRGh7xfZwVx1BlwINFFtju
-         59VWDU89+Mc6GHO+8aMI6b7tMcPpp3RQi7NFgdpSlGhvTSet5EiYY/ut08H3PTIG7vtT
-         sEoQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797829158; x=1798433958; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PMtixPnXufhOz38xy7ZheyWWmkRTAKpQR9cM+iqRE9o=;
-        b=F0pLr9lWJWOzqcHCpBySpa2xezoaQ85Pwts+I+PJ8C2teZ0r58VlWRXEzX6lqf64r4
-         e1u1ZtXYUpZBaxRadCePLKSrp127dTYDK8kO9UnTdyzetggySXWuHyjkhHf2j1MwgLBv
-         XXlXAQTzyMymvnV2nk2iOGqxOebP6ctwxKndvkzYSsxrFNFNDQoNebjplS1KE2xa9BID
-         9QqcJC+trrHvXzLgf4BWUWyw/5Trr3gXfMDRdehoS8KfWsuz6Vzgu8XAMu9svWIwGmbb
-         3ndvuLdSyyweZ/5Dl90N+wxXxWUFr4wuGktcdPVH1aNnI/OuzJDpOOXLth71g/mYVZGl
-         SYtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797829158; x=1798433958;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PMtixPnXufhOz38xy7ZheyWWmkRTAKpQR9cM+iqRE9o=;
-        b=Aqf+Gqbcbo2/L208gOEWVjk6DIOUuTQrymKdzG1dIJdZiPYC4kCqhjO8IS2Ly+CczQ
-         PnCyvTvqKa5t03uBn4JJoqJ6/nHALuVODQg9CFao886LouZ47JAss5eD0myAvcHhoTe6
-         aaQkMTgxHME2STxuTTb5XnvReezGdG/jzisJkoMWBsCoo2cMbORS0fPCaDIy3rPzvWJz
-         Jn/ORJOp70t9SbdFetuGKkQ3bamgBcK1mFnrsRFw9+Mj0i4vX3IUbbP8zEemQD3LkCI3
-         H3LWsQ4gUAFo5US8yKxCwt8tV0wNn0wAOXS8xsCcXwNXmTACoe7gSGGsS0Xht5sNwGjD
-         a7Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHeUoXuTYILjgWvpxIdmoCNnPslTQY7SS8UyEsml8o40RLwSxgaWi9/AovosJAZVGs3r9ek7CrzhhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETXfkIKh6h/TPzOnm7MRxTzlJUMBbxVbB7vNDVnYGb6OiZTKcH
-	cFi4EQrrBok758KUPKHw7PFMwRQdpsl61IUDsUEXJn02LqTZa/M6KlSF0ttokAAMdouQ32Bg5zP
-	7yZdwyaRTB2RHhOhQGysIQRQ28XDWI/Q=
-X-Gm-Gg: AZFdTZfsJCHQm5fXfkgVRUiu96DpJqtm7QoTXQLbEpxxYuttWxJZ4I4axnwqhEVQk0K
-	ddYQTuwaUO3t7L3nHld5JL7ewwDe0/bq1DChPZmGqaEAvBdNDBVid0OdQrNMT9zgAxd8n1BaYkQ
-	f7rgR70y/8zBLXagSHTgXlWm6ktwIrBlfGIasgaYCNvJ/5rC1kMHVntsRQ5WH6eaOkLGxplFefo
-	eDVU0cPVxMKfreVCv6JW8ApYcX43oVuJ4zpAfAKKfMxw79MFjgzzReyhMmwp2m7T+fx7QRXvScc
-	rIW9kXJ1k0FzY+4pDfSz7tR+QT5RMx6DYveIjhors5uMD4ofXWWn/w4FW0LIi/1qrITtqnAaFlz
-	uIXmpToLkab6mQq8HPvcTDy8QIiOBSj4VMtzgrTNOyCKnmRZcaqBFRmxs0t/S
-X-Received: by 2002:a05:690c:60c6:b0:8b3:5969:f27a with SMTP id
- 00721157ae682-8b8e4aef41emr17064707b3.6.1797829158140; Sun, 20 Dec 2026
- 20:59:18 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ermF0QWJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797829915; bh=0Hr7ekup5TtR1b9pjLr0p4iqYOvJK6G1er8uaqe1RPs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ermF0QWJFqALwb6d+fRXmDTIp7FT6EQ2tUj2u/fAQUvEi8OXcUSmOEmR1ri3SVWWl
+	 3RzTDpkhJIpi00LC3cbCSVLoAnUoHpKk1t5YwOXG/5vUwR+VH1CG2rQgcEpfKR+3U4
+	 IjRxJGxGrD54EjI3LdmLrAqgDzve1aApLfV9P3ac=
+Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 2F410CFB; Mon, 21 Dec 2026 13:11:52 +0800
+X-QQ-mid: xmsmtpt1797829912ty4lx5lju
+Message-ID: <tencent_33D0154E10450E94AF4C884E060EA77E020A@qq.com>
+X-QQ-XMAILINFO: NbMFKUot/sZv8+qE+jAvgVRMN8H8WO5yT5QmDCDOgsH6BYphsIR+AHRRM1mAAB
+	 hdEaXMQnpURiglCawK3lQyYdyF0a3xCVQ7dSGe2OZwks3BlfIz+bfMSbU5FDqeh0iZSfMd8IFul9
+	 +6RfYoJO0X4N1AjJVeV93nSUnZflA0vmwa+YM/ghPpcAYcHQxG8UYFe+6wBUmLmh/KljBZaBYMFU
+	 DEn3IQ3UeoFicEi65TL7CtBbqCfAYvNt3gcpxu9tv9DPOPNoHLGURGtwYZkQ2sC8ONzBKxT0MlsE
+	 tmTFT05olDzho/VCQMFgym/h6/8Aa5G2b7E+81IJQKduND2u4G0obQmm7FAsQjLn2sFOpFLUnPhw
+	 ymfJfv4rRrNCOXuNIBvRhhOd3QgOyKIH/4lsPmsoUgT2Vqdwq3Kbd2/u0V1WUdwkBEgSlgTBzqAz
+	 yPyeKbb4yIcdhI4HteXK5Xmj3YsdY2gQjFamPEiuh6gP2/udbJ1MjbBkOJ4/9VF7MNrNjN+NtKQq
+	 SR/PYZSBSIX9qaZ+7+D1jquDqHA6ojeEFT8feSjv1FDaf4ZlRa2IdeJiEK7XxOx3hRo6D01SJ2YY
+	 VRFjtFC0McRhaOnZPdA3Ndbc8XutASeUTnFdWpsbllMv+MC+XJ225iuP3xkIZdafZc76j9DyLd4X
+	 hWgl2JYnn6AOxrdfpFMGRfst2i2u9MKDGmAVjVcwiV51/SlpY9A2Zk5qavNKJC0mMKGasFCzGr7G
+	 x5gnPHfAgvRux+tlwds+u3Yv//KgoDw4cBV1/BDRLQlFqEkUoQpe3w++R8EmSEeuZZuge0bAfzgs
+	 hUsrbK8OUYzb+IfwZiM+ycZVNuARCT2IaJn7bMoe+Q2OzPky4Lb1AQ2RBJHMwpoXDG68KtguNqaJ
+	 k87mpxzTA5IIFe9FPKJMMOKJnoQDFJPulZ+cTZ9Xp/x1aYBebS4wCBD9YYtYPjJG42+e4IGGEkx+
+	 amVrdPbJZaSPQXyZJKScsrm60/8OTGCW0ujWu1SCcsxiPpHwhwhkU9ZMZMg2UiOCb5Cj5YbQV7Yy
+	 bbXq14LHdg7jQQfylZdHdWZFCwaWwjK1kK6O5jBpt3afJX0+6ZJ1rOuKgAkWr8hQEN7jPTue8aWP
+	 PfNfLVOrrvzADVyVQ8zLv27Olgyg6DXJ3Y6rEal5o7nUndeyg=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: NanamiKite <nanami@yosoro.hk>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Siratul Islam <siratul.islam@linux.dev>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
+Date: Mon, 21 Dec 2026 13:11:35 +0800
+X-OQ-MSGID: <179782989514.59312.14732240796568806613@yosoro.hk>
+In-Reply-To: <ayW4OmfHo2NAMdKc@ashevche-desk.local>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
+ <ayW4OmfHo2NAMdKc@ashevche-desk.local>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -103,42 +89,62 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com> <20261220004301.57285-1-brucer42@gmail.com>
-In-Reply-To: <20261220004301.57285-1-brucer42@gmail.com>
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Date: Mon, 21 Dec 2026 11:59:07 +0700
-X-Gm-Features: Aa3M54pat1V8ozx91cfTAUxA-qNnprmhBXU9oBrfAJnvV4yA-ElFQw0MOnKaZtc
-Message-ID: <CAO26r3S=P9BD2B_-EaiYmWT5gio+7RNw30zV9s2EngAgUNhHkQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v8 2/4] i2c: rust: implement SMBus access via IoBackend
-To: Bruce Robertson <brucer42@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
-	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 20 Dec 2026 at 07:43, Bruce Robertson <brucer42@gmail.com> wrote:
-> So the write side works for a second driver.
+Hi Andy,
+
+On Sat, 19 Dec 2026 00:48:26 +0200, Andy Shevchenko wrote:
+> > +#include <linux/bits.h>
 >
-> The driver also needs the new Sync impl for I2cClient<Bound>: it
-> keeps a &I2cClient<Bound> in its driver data for the property
-> callbacks, and with that impl removed the build fails with E0277,
-> since Data must be Send.
+> No need, it's guaranteed by bitops.h.
 
-...
+Will drop <linux/bits.h> in v4.
 
-> For patches 1/4 and 2/4:
+> > +#define   QMI8658C_STATUS0_DATA_READY	(QMI8658C_STATUS0_ADA |		\
+> > +					 QMI8658C_STATUS0_GDA)
 >
-> Tested-by: Bruce Robertson <brucer42@gmail.com>
+> Better to read and maintain when written as
+>
+> #define   QMI8658C_STATUS0_DATA_READY			\
+> 	  (QMI8658C_STATUS0_ADA | QMI8658C_STATUS0_GDA)
+>
+> Also you have a specific indentation, is it deliberate?
 
-Thanks Bruce for testing this with the SMB347 driver, confirming
-the write path and the `Sync` impl for `I2cClient<Bound>`. I'll
-include your Tested-by tag on Patches 1 and 2 in v9.
+Will reformat QMI8658C_STATUS0_DATA_READY that way in v4. Yes, the
+indentation is deliberate to group register bitfields under each
+register address, following Jonathan's suggestion on v2.
+
+> > +static const struct regmap_config qmi8658c_regmap_config = {
+> > +	.reg_bits = 8,
+> > +	.val_bits = 8,
+> > +	.max_register = QMI8658C_REG_RESET,
+> > +	.rd_table = &qmi8658c_rd_table,
+> > +	.wr_table = &qmi8658c_wr_table,
+> > +	.precious_table = &qmi8658c_precious_table,
+>
+> No cache? Why?
+
+v2 used REGCACHE_MAPLE, and I dropped it in v3 following Siratul's
+review since this initial driver does not use regcache_sync() or
+runtime PM. Active scale and ODR indices are kept in struct
+qmi8658c_data and CTRL2/CTRL3 are always written as full bytes
+without read-back; runtime reads only touch volatile data registers
+and STATUS0 (CTRL1 is only accessed during init/teardown). Adding a
+cache makes more sense when runtime PM is added later.
+
+> > +					       ((seen |= status) &
+> > +						QMI8658C_STATUS0_DATA_READY) ==
+> > +					       QMI8658C_STATUS0_DATA_READY,
+>
+> This is hard to read. Better
+>
+> 	unsigned int mask = QMI8658C_STATUS0_DATA_READY;
+> 	...
+> 		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
+> 				status, ((seen |= status) & mask) == mask,
+> 				QMI8658C_READY_POLL_US, QMI8658C_READY_TIMEOUT_US);
+
+Agreed, will introduce the local mask variable in v4.
 
 Thanks,
-Coirul
+NanamiKite
+
