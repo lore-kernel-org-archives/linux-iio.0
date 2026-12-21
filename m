@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851759;
-	b=5AHz7QC8eqMnkXxMrAW5boxKLYuIMKwMmu6xYolIj6Sc5NyHkGNJVQyWsWTsqJaMlo8B
-	 6flN+BeIW/K8BlGRIH58JnnA8sftEbcPZqxVv1U9Dph4hdrjbQJ0allf3ZR4sxuua0RP5
-	 BnoxgidPZ3avrSiksVpSNapxgbHdn6Wq0+S9B8agupnvjHy6yEvLe0dgLSbYO9mlj8TX8
-	 afbA+iKWy4dJPYaY0zIjMNV6/kEvUnAg6J79/LhtbJBnq21p/aAB5Le6HBC7UHwIVe11Y
-	 37AHeZ7UgvjvhMVtgYMC4LtkEVpXg35wyzLBf6NlY1h+3TCZ7GbRrg45+cHCesXUZpg==
+	t=1797851927;
+	b=yPJQ/qHJ6iM1HdNI1JRlEisEmfXhuqj8X6Uo7WaMp6nFyrIxECNMBg/ifXe0n3MjA7Fl
+	 Hk4yvZ6h12w720Z0WgNprXayuxpSChe/YrYuRrodLgqWKW1cLODCfh5IrIIveZFDQjUmy
+	 7X+XuFIwoBo4rt7eXgg60+STN5AX77SkFtkPoYNiBdidNhFxzf7bvor9co81kKngBm12Z
+	 kGIN721TKjFQVMyEgoYCrQqjvKhD3GAlXP4R9lARb3S5q78mrgAvCvCb8hBuF4polf/RT
+	 38OZBXBaz3fIuoL/F9OEbA4dmMf5NMjOlnTWh5M9t+3bQLpGkUNVCZ0ktDoRrhLqovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851759;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=xRT05UO/JOrz+qFc0BG6zn5kdpjsU+7PgkNkgOCmkVQ=;
-	b=zpNTlJQfxbH2mWDYr+tk7lYMj+jAzi0ZM9/MFl1HTMIREhxJFw4kO/UBsAReF/bE6Cfa
-	 rwRpHIGvLVKijNCXPQvg7aLMb8nfzOd01yFbXtyARRaqYkAKgRUNLc2mNzWS1/elt/P+0
-	 VMkxjxJpUIVzYsG+RzqrGh3I7RGrh3OxKPhs7Gpa9OIK1DDqjXtHPmWAPX3UO3WOqD0jO
-	 mox/zUkLT/VSRpFJp26bRZzMUBV0qZ3BWmooyIg9krAOUuIJZ/eHLFdjnnc3vVeNRjTNl
-	 Op3zCvWSe/GKokEO6Q7HLl4R0jHkjFyPDjBFcqhVboUL1aCTOJb+skN3CIxuWmLidTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851927;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/L+nIjg2pobH8Ps9cZLOu2wcsOxCB55Oq8HEiH4Kixw=;
+	b=Y/4DflzBuvhrLgsfDTguT4ofxjWpolbvMru1vogTHGUn8sXpzQs/lL1vTPm40iGpzfbP
+	 JrWx9b4tt6Hw3n3AFTw6W/mAmxFzPNqkEXFM11sQLrOWTKoBVXwpQj8bLCYPHtA9eFfRZ
+	 1v7tN2Lew5MKnheYWBiC7UKIBkIc5U+c6L8S7e9R67cy3vmCjxICHJ0IwV32yogfzAjXt
+	 h/2+pvZ8D7K7ZhF9fRXc8UmmSxkhGa15Ky7zdNgWBtZVy+qZEUZ56CVSaqf9DKRoRX4/3
+	 5QchHdf83jc+7K5v94bahqE2RW9eWXYFXQsyLeWJKIQ5IX3Sf7HCBkoPEAV3uFMvDVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Q/nDDETm";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Oubox8is;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FA3606A337
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 11:15:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FA3606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50935606A31A;
+	Mon, 21 Dec 2026 11:18:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50935606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q/nDDETm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797851759; x=1829387759;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=xRT05UO/JOrz+qFc0BG6zn5kdpjsU+7PgkNkgOCmkVQ=;
-  b=Q/nDDETmouFGXSJSwmVZd5Vr5goKI6UJ++/Z0JZ4xCvwGache7/dAoPy
-   VdUkV15sGPZPvuV+byIAlNUeoQ4XhlBQuUDNWfUYQwGnC4E5O/o/EOmCK
-   dw1fra9We2CPnDiB7VrwGVwoQED3jcXcs12AHSqim9GQwl64WsYF2fu4d
-   jo9WlN4r8Qvl3lWlrD2OsuTSAuuQJz7XZWdyst7JVVaBhd6aqdpU4tSQ2
-   bVtHG6dSMMcwIJFr2xOKWKXn589f7FIHzFy9ibBFxn1uiSy4IZ8wHEoOi
-   LyXkiu8bjyjqIy7X+FxvWOuxMbkM6T7frAMhfmDi/qvwqJOFAgOtGorcV
-   A==;
-X-CSE-ConnectionGUID: X13ISDDYRoinvjLo0cFeKw==
-X-CSE-MsgGUID: ttllh9+AQi6/ew9DT3i4yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6939973"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6939973"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:15:58 -0800
-X-CSE-ConnectionGUID: nwgriAgzQQGGwOY6bbwKuA==
-X-CSE-MsgGUID: AMneHjXxTPiLGo6qeq+59Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18614843"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:15:56 -0800
-Date: Mon, 21 Dec 2026 13:15:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Qian Xiao <heyheyco@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andrea Collamati <andrea.collamati@gmail.com>
-Subject: Re: [PATCH v3] iio: dac: mcp4728: Update cached channel data only on
- success
-Message-ID: <aykKakQ-mQ0Jv0O7@ashevche-desk.local>
-References: <20261220192422.4019683-1-heyheyco@gmail.com>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Oubox8is
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797851925;
+	bh=5OUqATtSb5sGC4IOhc8ODpgQa2HfYWF/uVVJcH8qdmU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Oubox8isyHiox55aEphG53dC91zCuWeIPJJlkxmxm1NVwpNUcVlpRvotLf8lB7WMY
+	 rz6wPltczI/TjAHU2/G4l4jKaAK/mnRoCJkRxWVN6TazeB0ejoiTP29Ht4kh6XT36g
+	 2XoWadhQkBJG3WI+r+zjlIBc3MR6/p7fQDLCYYSugnJhHTUV/in3Temb6G/MJqIn+b
+	 +pewp0CFfUbpiY/K6mdm/z0vYadryBiHiAwHOAvYRUnWmyMhvflEN1N+byKA9mVwgP
+	 GUYLE0ejcfPQ1lsC1yMHyAw/gYRGKWr/kVzDxSTHz1J0BfexqN5fTDhUMxmbQ/9Kf7
+	 3IT2+Mdm38dXw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1B53217E0E6F;
+	Mon, 21 Dec 2026 12:18:45 +0100 (CET)
+Message-ID: <5a862955-f9a3-494f-ae3d-dc9f8f9d41da@collabora.com>
+Date: Mon, 21 Dec 2026 12:18:44 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,99 +61,60 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220192422.4019683-1-heyheyco@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] iio: adc: mt6577_auxadc: modernize driver, add efuse
+ calibration and mt6768
+To: rva333@protonmail.com, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
+References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 11:24:22AM -0800, Qian Xiao wrote:
-> mcp4728_write_raw() mutates data->chdata[] before
-> mcp4728_program_channel_cfg() sends the I2C transfer: IIO_CHAN_INFO_RAW
-> assigns dac_value directly, and IIO_CHAN_INFO_SCALE updates ref_mode and
-> g_mode via mcp4728_set_scale(). If the I2C transfer fails, the software
-> cache retains values that never reached the DAC. Subsequent readbacks
-> report the failed value, and powerdown exit, EEPROM store, or a later
-> write to the other attribute on the same channel will program that
-> uncommitted value into the chip because each Multi-Write frame carries
-> all channel fields together.
+On 12/19/26 16:04, Roman Vivchar via B4 Relay wrote:
+> This patch series refactors mt6577 auxadc driver to use modern kernel
+> APIs like devm_* and guard(). It also adds calibration for mt6765-compatible
+> AuxADCs for better results. While thermal driver already has calibration,
+> it applies only to SoC-wide thermal. MediaTek boards routinely have
+> external board NTCs connected to this ADC. This change helps to provide
+> better thermal reporting on such boards.
 > 
-> Pass the target mcp4728_channel_data into mcp4728_program_channel_cfg()
-> so mcp4728_write_raw() can stage updates in a local copy and commit the
-> modified fields to data->chdata[] only after the I2C write succeeds.
-> Add a mutex to struct mcp4728_data to serialize accesses to
-> data->chdata[], data->powerdown, and I2C transfers across callbacks so
-> concurrent operations cannot race across the snapshot, transfer, and
-> cache update. This matches commit 098a4c37dc88 ("iio: dac: mcp4725:
-> Update the cached DAC value only on success").
+> Tested on Xiaomi Redmi Note 9 and Realme C3.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 
-...
+The entire series is
 
->  	struct mcp4728_data *data = iio_priv(indio_dev);
-> +	struct mcp4728_channel_data ch;
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-Why not making this a pointer?
+Thanks!
 
->  	int ret;
->  
-> +	guard(mutex)(&data->lock);
-> +
-> +	ch = data->chdata[chan->channel];
-
-This makes a full copy of the data. Do we really want it this way? It needs
-a good comment.
-
->  	switch (mask) {
->  	case IIO_CHAN_INFO_RAW:
->  		if (val < 0 || val > GENMASK(MCP4728_RESOLUTION - 1, 0))
->  			return -EINVAL;
-> -		data->chdata[chan->channel].dac_value = val;
-> -		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-> +
-> +		ch.dac_value = val;
-> +		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-> +		if (ret)
-> +			return ret;
-> +
-> +		data->chdata[chan->channel].dac_value = ch.dac_value;
-> +		return 0;
->  	case IIO_CHAN_INFO_SCALE:
-> -		ret = mcp4728_set_scale(chan->channel, data, val, val2);
-> +		ret = mcp4728_set_scale(data, &ch, val, val2);
->  		if (ret)
->  			return ret;
->  
-> -		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-> +		ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-> +		if (ret)
-> +			return ret;
-> +
-> +		data->chdata[chan->channel].ref_mode = ch.ref_mode;
-> +		data->chdata[chan->channel].g_mode = ch.g_mode;
-> +		return 0;
->  	default:
->  		return -EINVAL;
->  	}
-> @@ -458,12 +487,14 @@ static int mcp4728_suspend(struct device *dev)
->  	struct iio_dev *indio_dev = dev_get_drvdata(dev);
->  	struct mcp4728_data *data = iio_priv(indio_dev);
->  	unsigned int i;
-> +	int err;
-> +
-> +	guard(mutex)(&data->lock);
->  
->  	data->powerdown = true;
->  
->  	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
-> -		int err = mcp4728_program_channel_cfg(i, indio_dev);
-> -
-> +		err = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
->  		if (err)
->  			return err;
->  	}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+> ---
+> Ben Grisdale (2):
+>        dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add support for calibration
+>        iio: adc: mt6577_auxadc: Add efuse calibration support
+> 
+> Roman Vivchar (2):
+>        dt-bindings: iio: adc: mediatek,mt2701-auxadc: add mt6768
+>        iio: adc: mt6577_auxadc: convert driver to modern APIs
+> 
+>   .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml   |  22 ++++-
+>   drivers/iio/adc/mt6577_auxadc.c                    | 110 +++++++++++++++------
+>   2 files changed, 103 insertions(+), 29 deletions(-)
+> ---
+> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+> change-id: 20261217-6768-adc-fe52a201a959
+> 
+> Best regards,
+> --
+> Roman Vivchar <rva333@protonmail.com>
 
