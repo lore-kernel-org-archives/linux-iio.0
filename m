@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797892970;
-	b=sJiGqCry79gdQvPkE1rmxsFKeV7r8s4UIhdrLIy9sgQmA8doMUnvanrXu/sRr2llnxAA
-	 HNjgPFECcQqQxKSoFph4HLYMemqwB0zmy1jn9w8DgTO0uNALfsYTFF7+XZYjmKEUdZeZK
-	 PkvwkwnEObOn1My9N6Q1R2PBc4UYoOSSElYibZnbuhD3DFTwIOiADCYOsUo3azOQl0FtL
-	 6ebevzBZSgtMkFRIIhP43EPpkQzw5rSUYxL+BPxQx0j14xP4HzJKH68u3pQKi+FZ/Mx1E
-	 I1rtCm+jQgn5aDH6LrmoC6zd6pTHSoMhGrAH2nWH4jPgfaEufUb54TE2ezpGAil5oDQ==
+	b=Pma+KHIT9JsOLSfc5+zg+QBU/TCPG+kuDwahV+Zouj52f8iTP/6Mf12f5bZxZK8yCAym
+	 ktIfZrCbL/pkfFvBO2v6Bil9pTzdXSKPQg4rg5GSPk6Pbq8LakfGJqx8h1+NtU3cJbu5E
+	 sCECzegxFo7MFQ9oiQrbY/kojBvbrS9/QuwEpv9v4SOA5iFI0LPngO+wJ7tN6Dmx9u6AB
+	 l8tlemhfSJ4vm/gUjFmVK2DzS1ba+Y8q6ziNRjx7JgDTCCIZmCAqnkGOyU8+UVsl08hYd
+	 6QbH2PEGQWFquD30xdNGSE5fya4IZzd2ZMVubuFifT1pBwCQCWwaCkhhEqM5qRxQ+kg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797892970;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FYQKWubeueCNLyA9hKdcGsFI+HG7QlWc/VPio4W4OBk=;
-	b=Mk42vsQY+Ncbm7aoAyx7zY5zuPhVLtTPmAMrCKn+Mx4jLUU98+zR1jFfZn+n1If71Ror
-	 C90EWNGeuDLjd/e4grWe8mtJ93wL82Lf/hgmjY/GIl0aQ8eRJfbbpjLqpdtdf1T/LEwaF
-	 sKroPqBI4QrOecxvI2H4uB7Sdoo9JgvsNjHJxeZv8+T49DldGc2YGlmufHgPRNaJSuy9o
-	 127M1yamNOy6+seeSf1J4OVLBAJMt2NiFTDDWTpOiZ2O8cX1rXS48LCnP9RVdZoVRl5FC
-	 I1RqB/P09iEDHk6XWAtkyjq2+fB90H8BxDhKCZ1Rgn/xSkpdep+Jv26pk96VA2X/LIQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8sHrU+SGJXId+aSbaNgwTmARjKKbbAN0EKV8YR/aTUU=;
+	b=OrKiOQx5uT1HavXH/s4mbE3pL35D/PRmmsQumhbUtzUtsKrcOWBu8jogaNUNG6tKap1A
+	 JOU1QvW81jnqzR/4YC6YwXmI6+d/tZAHI3R8+CcidSDEcmwLqnkWN2nvbvbNgVk7Uw/j9
+	 HWj9mO5NPem3A4L1l80nnUdLYzFMFn76lg+FpuiOiilBwVqu4I6eeqzV8rl22yOIwQ+Ye
+	 zW52EmNHfqv3oaRFkab3Mibi+JCY2Xf4tStMYizHrH73Gggv4sS9rXvnWiDs9iCXi63RL
+	 2/Tc2aVP9aA5wOdvREuHyp5BKC2jdBMWbMI21fWd0SjgYAcH3Va8BadNCnPLOALKeTg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZNy2ZRb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueb7d0GH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353D7606A333
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 22:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6065E606A337
+	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 22:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZNy2ZRb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueb7d0GH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797892969;
-	b=rrPivfRLN9m5OrXTlIC1KeR5e9hKwLFN3yeAFdG7udcGBSv6CRSU5/gbRj7kIMnKYfV4
-	 quw5OpAvqPq4JoFU4hNzblb0b2nHINTpqvB18jqau7GVPb08xxLaxKpmv2w/sNfbj4Itw
-	 0/l0z0yzrw8nl/gL94v7BvYQqT2N0fF71dJQb+8eEkML0De8+g3h7BXch3bwK7JyY+jEn
-	 b9W/4S8YNS+NIfhPS9+e7iRRsMNGgOViJMLGRODHN9b9QwvzzBj5pNyB0ZCJ94s+H7beA
-	 9hYbF8ejzUkw2LWtw/Gp04IbC9yOIvMO01O/+8iJzU7x7yMgIlYknPqj18bYsNGNttQ==
+	t=1797892970;
+	b=ESYJzOX0HMV2MQXbl4mdyHkGds+MhqlRbUtAkGikYFRRia9KufMvwcla9224QGDFeyp2
+	 4ZYRrU44qibvGn6NittNdRE8Gt5mdVmJ5GXqFIW/opOrHqxkXa6Ahim4Jw1n52EWSJemW
+	 Tmdivn6dTgTy8jWD536B+zMbBVLEqUuDSBBvTr8DMoNFs/X6cwjdaTMowB97NLJ+DDGc2
+	 y9011wv3vCQUZJTy1piNqCgf3HwS5QzYfqQ4Xb+h+ZlyErRPXvA0Jr5OroQVZig9OULhO
+	 cClOXL9Jcy9weRu4R277/8X+8lrzY0OUg7e63GTSE8C9vwy2wbTgNOGmlLEQCZVJpNg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797892969;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FYQKWubeueCNLyA9hKdcGsFI+HG7QlWc/VPio4W4OBk=;
-	b=iRbGHYISoGxPbQWvMrGfINdQEiPP9e+O9MS0oJFUU5NJX9K1xCgGap2xlVsFeypf8ND7
-	 nNgMQTTYlg7V6TeiuJT4bHmmZqYAF8KWCanXLbikXCkkI0a2tuKq5dD+miB4emnjDMw6E
-	 AOTEdAvug4nBBm8dQEh+Q3YH9zPwCVtg85ileAbJ/zvbeXaw0ieTnfURiDFr6Uqk2fP+A
-	 9iAgYihQm+AW7WHHmIPsA3VVSaC32+fYhXBY2bqCgLuDCZ7kQGhDaAKsTmiFsNeTAHr50
-	 iNamVBxIArX7V6jM1PuOAPkfzJm7T3smeJiZDjm0D+B97XA6xHuFXW6jw7y6arxfm+g==
+	c=relaxed/relaxed; t=1797892970;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8sHrU+SGJXId+aSbaNgwTmARjKKbbAN0EKV8YR/aTUU=;
+	b=bsdWwmxMUSjtSiZ+FcbdwbcBZqQRzjAU/sTe8ZNeljnpVoXjxg2GL20ztXOZHy+hKd2u
+	 u/ctuMgaNKIhDbMcJgppYH05OtvFEp7A4yYYUuvcBp/+ERQxq22tISOuY6/718vmgyH4D
+	 hFEbgZLFz0dfs6U93aSIzoHT+03WHqsIjZ51KVJRY2GyK+zmbgnl7m1QGc9m3C6oTZ4FL
+	 aMKzuAImbCYdHa2FdtUMVzSZMleO44emlgIUmp/xlCO2qfP4ePGV/8+R5mgxC67/bF4Ry
+	 jHbOJvR/9xcvPuU1L14MRfBz4BTtWHV1nJ1qtDSk3xe8S6Q1F0NgWyu00lO4y7y9tlA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 487DC1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id C06501F000DE;
 	Mon, 21 Dec 2026 22:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892969;
-	bh=FYQKWubeueCNLyA9hKdcGsFI+HG7QlWc/VPio4W4OBk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DZNy2ZRbVrtmBYukV7GJQrojbnWUoVJo44A78P/8X5y3VHDYdHtNNQP9Yb++HHRiP
-	 eACRNrLQrmO40Zmxf7LPCIBz7RIUk+EFu5AosW4g9ViIgeDywi9HLj9Wkbix00poyA
-	 xxwhBQKpCZICFW9+j3REtj0cn2CcRTlVxfLbYGOxdEdsmPfm1rK2zEM37jaEuaXGk6
-	 aD8TEZ+ryprHSo4+G7Kin69FU/0WahWbCBZpDtMuQGLVpyC24/2RejGxX0KYCxwcwA
-	 2de0eGlbbOrPbEn+u8wsfeJ+0/l5erupTQynCQRCy8OBUwP3biS2dOSoUsKJjvuJAF
-	 Z3ppHna9sWvKw==
+	s=k20260515; t=1797892970;
+	bh=8sHrU+SGJXId+aSbaNgwTmARjKKbbAN0EKV8YR/aTUU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ueb7d0GHqI/VDXzGqEo8Tc7H619SGSxObMMUNZgvUXDum7Z9yFQ6XP7nm7OZfsZkz
+	 AVXsyD6e6JhEnWU/wt57BhIdPsl5uGRxsPt9ZK3sJ5+rXk4a9jEpsXX/NRrTVDrdBp
+	 U9Qzgk6BCX8RUF3/axAOOjroPzm0PliqThHJLrSy6INzh9TYsNFmobocTuge5s+ixD
+	 gbm3Dfc5eYVyQQcfHYAuP8FUMR+63eRuNWXyc2q7B71R7OTsz14dYDouCF+kiZ2fkF
+	 7jr9QQAHRBIpDPzhLw8tjDrJZeS9prrqiMngmdGp6TBiCR2Pf/2R1bYVXdnHKZ4QWD
+	 kkuc8HKavbMPw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDF87564BD;
-	Mon, 21 Dec 2026 22:42:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 51B81564E7;
+	Mon, 21 Dec 2026 22:42:49 +0000 (UTC)
 From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Subject: [PATCH v3 0/2] iio: temperature: mlx9063x: Reject zero emissivity
-Date: Mon, 21 Dec 2026 16:42:48 -0600
-Message-Id: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+Date: Mon, 21 Dec 2026 16:42:50 -0600
+Subject: [PATCH v3 2/2] iio: temperature: mlx90635: Reject zero emissivity
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,68 +83,78 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGirKWsC/3WNQQ6CMBBFr0K6tqYzVBRX3sO4oGWEUQKmhUZDu
- Lst7oxmVi/5780sPDkmL47ZLBwF9jz0EfJNJmxb9Q1JriMLVFgAQi7vZmpkh7oEiaQM6GqvLJQ
- iCg9HV36usfPlw34yN7JjKqRFy34c3Gv9FiDtfoYDyHgayZI5GENw4q7jfmC/pXoSqR3wv41SS
- bxCWeRalbsav+xlWd6rK+US9wAAAA==
-X-Change-ID: 20261213-kbug-l2491-2e0b14a70c19
+Message-Id: <20261221-kbug-l2491-v3-2-b059ea89621c@illinois.edu>
+References: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+In-Reply-To: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: Crt Mori <cmo@melexis.com>, David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
  Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892968; l=1466;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892968; l=1942;
  i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=ZCJBoLcBvAjFPLR4RyCrheznkSf2iYOj1w3EModywnc=;
- b=oSGSCJ/yLm0lgAxH381ZLN2DeipNL/Zs2bcUajHNrlpJU3gSZP75mznd0N+9cZhJs91COt8+1
- gQrDw7cwMeoBxCyeXRhsKvXS5/BQlQeIW9sjfNdaaMrA7VzKUN3WMgX
+ bh=KZolTonDYIxeTTN5UehSRofmsYIJnlBKKlbQuS4avc8=;
+ b=6M954xm5h0DpsaYbQj3NwMckFKPnNRgeAAVu9B59jkg4ScObZ5iYjiUCsAfWwblJtzNSos7gQ
+ z0Etc4W4CxgC8sRKl46lXX1EtU8dY79IoD6XJHnsFFOqN8yMzHbcvXw
 X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
  pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
 X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
  auth_id=1449
 X-Original-From: Weidong Wang <weidongw@illinois.edu>
 Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-mlx90632 and mlx90635 accept emissivity values below 0.001, which are
-stored as 0, and the next object temperature read then divides by a
-value proportional to the emissivity. Patch 1 fixes mlx90632, patch 2
-the same check in mlx90635.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Found by a static analysis tool.
+mlx90635_write_raw() accepts emissivity values below 0.001, which are
+stored as 0. The object temperature calculation then divides by a
+value proportional to the emissivity, so the next object temperature
+read triggers a divide by zero and an oops.
 
-Changes in v3:
-- Move "Found by" to the cover letter (Andy)
-- Split the check and return -ERANGE when out of range (Andy)
-- Update the @emissivity kernel-doc range
-- Add Crt's Acked-by
-- v1: https://lore.kernel.org/all/20261213-kbug-l2491-v1-1-142eceb8bbe1@illinois.edu/
-- v2: https://lore.kernel.org/all/20261213-kbug-l2491-v2-0-2f19634095d2@illinois.edu/
+Reject emissivity values that would be stored as 0, and return -ERANGE
+for positive out-of-range values.
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/iio/temperature/mlx90632.o drivers/iio/temperature/mlx90635.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
-
+Fixes: a1d1ba5e1c28 ("iio: temperature: mlx90635 MLX90635 IR Temperature sensor")
+Acked-by: Crt Mori <cmo@melexis.com>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-Weidong Wang (2):
-      iio: temperature: mlx90632: Reject zero emissivity
-      iio: temperature: mlx90635: Reject zero emissivity
-
- drivers/iio/temperature/mlx90632.c | 12 ++++++++----
  drivers/iio/temperature/mlx90635.c | 12 ++++++++----
- 2 files changed, 16 insertions(+), 8 deletions(-)
----
-base-commit: 440601bacbd62b066707d2ed517be311be9874d0
-change-id: 20261213-kbug-l2491-2e0b14a70c19
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
+diff --git a/drivers/iio/temperature/mlx90635.c b/drivers/iio/temperature/mlx90635.c
+index 48c760c980f3..88aa4f6c0279 100644
+--- a/drivers/iio/temperature/mlx90635.c
++++ b/drivers/iio/temperature/mlx90635.c
+@@ -118,7 +118,7 @@
+  *	  measurement to ensure data consistency
+  * @regmap: Regmap of the device registers
+  * @regmap_ee: Regmap of the device EEPROM which can be cached
+- * @emissivity: Object emissivity from 0 to 1000 where 1000 = 1
++ * @emissivity: Object emissivity from 1 to 1000 where 1000 = 1
+  * @regulator: Regulator of the device
+  * @powerstatus: Current POWER status of the device
+  * @interaction_ts: Timestamp of the last temperature read that is used
+@@ -765,10 +765,14 @@ static int mlx90635_write_raw(struct iio_dev *indio_dev,
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_CALIBEMISSIVITY:
+-		/* Confirm we are within 0 and 1.0 */
+-		if (val < 0 || val2 < 0 || val > 1 ||
+-		    (val == 1 && val2 != 0))
++		/* Accept only positive values */
++		if (val < 0 || val2 < 0)
+ 			return -EINVAL;
++
++		/* Confirm we are within 0.001 and 1.0 */
++		if (val > 1 || (val == 1 && val2 != 0) || (val == 0 && val2 < 1000))
++			return -ERANGE;
++
+ 		data->emissivity = val * 1000 + val2 / 1000;
+ 		return 0;
+ 	case IIO_CHAN_INFO_SAMP_FREQ:
+
+-- 
+2.56.1
 
 
