@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848173;
-	b=wrfkXr59ICLqjh++3vwzgO9t3ARD+9pCVMfCro9EKuKnFySNNNZCg8sagdvqA/ejlH13
-	 Dn3f+Eo691IFv6mXyAQ36feZpkgu/3L+ncOp2pm9U99UTu1l3kccOmUss6jJoo8rBUnwE
-	 O/8iW6Vk9YYAgYMFApzcmbARuSXT40gNVbEiH/viokgXHI0O8xk0lretLIYlJebRnmerr
-	 R9JmhUVCX2YhMrtng+zpxajSViO+qpuhUSQYwJpRp7/hdy0M287KneILSsenlaRW3JYZI
-	 xPf8deYDwgoxwU3BYhYLv2C6mpZrUSCYEM522Uo77CYEBMAUp0mkfT6cZr+PUuL8OEQ==
+	t=1797848174;
+	b=R56LsUw6ZIJqBCMZjkVBGsg5R6cYOSEERLvoBa/aKBLSq+4J0rj/y12Vw8fcm1jlSFCw
+	 0nghdwsMQlw1VrTI0kgzt0g7zX2r7P9asCRUmZCEYmvEvCeSlm2wl4aAR9qumzV3RvHiB
+	 F8n6LwMAwdxUOvLCqZkQKLlWn4dXGT1DFhnllRZCvc0U7P3yewhbOXFDDd0OiZvVmL535
+	 gmpiOu4ZvnWwPALYGBTRP6geAzESXgboIELrELn4O6H+658GmrHXPa4aWWLdUIzYorFpf
+	 rQvsjL5miAt1CAs0bzH6jbzTbfffhlwRFkslwxIBmzJ/8j/PHaROjst/B40gwwhjnOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848174;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zbzibCSHhK8TZ+wFyzTRQw1G1VaYHlJ+wtq0TvPB5bM=;
-	b=ewDTI+K0D9qmp9r4wuGY2Kh+2vxHFojBFMgXvChkEjDWb8aJJ9ywQire26hQh+5qTIvQ
-	 JKUxhzi+ruAy2vbRlsV0IR1ckpWaudZDPNJPtJqhyuYeegqHVsFcqTIXCdiwN0Evzg1YC
-	 sWUsGoIjUptuKgUVgbV1qv7O1N2aDjkZuEbXMm2d+IIna5MdjvxfZRcCKasuv3JSFVi2c
-	 49H9jhFaJ0JJ3ID8X3MikikzTCYEnO6Pneod4Q5Q6MAtnIGHVyTljtcb70VNUXZCOnHrz
-	 S6BUiyx9wGGWXK4n0hu9m3UUdjxAZp1yX+pv8fkV+zseR5snbRUeY3qU2Wg8iXCmswg==
+	bh=dnWRiOkIlnhZ/ocN9KcKQeqTANbFlstlKDR5uklboBE=;
+	b=pmXp8mQmt8bWgl+/ixxPTrRo5YS3mGBuIybXdau7zCCcxwwWqMgAkVs4FUxwMGaKUUnJ
+	 61ioaORqZJz3I2H28TPkbgdjcA8YPFyZXZ0QXzCbvHAYa5ydz4GcQoN61AmZjelUwMt4i
+	 CKvvshyeqs6F9JZ8ZOmoElEMpa6c+hsfdNbYjMgs6F6pNJzBs1May6WGWPFnUlj6MoSrV
+	 EUpNlsrlOTcf9VWSRqy4deYb1JSbDiqFsxf3OukkkiYa7dJREEUxBRFzKYXYOxmi3kp4f
+	 qy2DT2CsOXSBVGzXnqJd2u7SsD9JL8HTZhht4E/xOgUaS7JI/PoArUumqQPB6ucKQfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZELurrYO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orkOjKMx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC20606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F164460A260D;
 	Mon, 21 Dec 2026 10:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZELurrYO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orkOjKMx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797848173;
-	b=ZJ/q8ouKytsc9ibK+n7X7nTfdGHoCHCVWzM+Kwa6Q/3w1UAfHN9faWnAvfredyfzOCMl
-	 hF6IEuPU0Fa8ElF39jgt7ZV7ZTLQxUV+JogeTPu1QyAPxW/rKlMKD/pLM66w+3g0VIFXK
-	 cZxfYl1IkbAX4gKLVOR7jgbSxKMt+fFGsLZ8uJCOES8+rtXjoYnRNJ80ue8nmm2lsGqLb
-	 S9EYyzNJGangnJo0dwu2swxteWnylIEv3J47fOxN3ruap7UDWLjtFrj23P0PEZXry7qtt
-	 44AxHrejMAvOyNqUnhYxn1rndip0CCVMnY/AINX3HDOrL86gFqr5+NBPF/DtwkItxNg==
+	b=cX8/5M37BWYgOoaO0nDgBePAmlZnNDBujilrPA5H21yoM77IP6fpXNm5HdVYmqw3dRSM
+	 eEj8JrFdEXZUkXHbySSRvh5+YxlpSqLGar5JFJLeQ9nELMqqnmgrdmWwMtehw/ouoHBgJ
+	 xazYL2KXDWoCksrZzOv2l+BC1eYhJ9Daq7BywzGgGzqxPLnnwS41mccZTiG52SDi7XyDB
+	 zJNoxSYLlp3PUtyom75HfK8Aw/pQH3aV3zpcIxYjLReFoVKX52NfmFbN5MHoKJR1kaiM5
+	 MjQ6lmRuLzUDOLBmpSTbWFEc/SqxBw37js93NM5s3JzPTFRh4D6uC8la4THTPhFk6Mw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797848173;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zbzibCSHhK8TZ+wFyzTRQw1G1VaYHlJ+wtq0TvPB5bM=;
-	b=px7TgvbwthlT7T8XCDLevPKLD0MZLfXHH2im9G3avBn45fvFH94VtnX1CyA2tF9bSj9L
-	 Ox9AYpJYqHOaiKpz2WcA7CYsubEgwrCkwOYU+kxQ5rEa/qJFsBJZsrhoZJHf0g83silJK
-	 /tI6ZwNPf9sMVxE39S7PcrdwNya5tOrzK9RgvXcR6H5+K3vKU4kitfZcmkQv9p56gPc0p
-	 0c43XkCYcCJUsKBKtVgE4ama2XFZMij+aiUWLx2GZcpfGCPINVc17NCfVMNyGGiacrxZL
-	 ICyDy8Rq2h/McaO281N8djQXtlISWB5hl+2kWW3LjSaC28scMwy76fiNoDmsEDPRSMw==
+	bh=dnWRiOkIlnhZ/ocN9KcKQeqTANbFlstlKDR5uklboBE=;
+	b=YK9HQUrkz8r/QbUJLnnj/ROAl9t0Q46vFek3rcGvznvgKZkuX6yaZkZELL1u8kNIuyGh
+	 nRY4EBnglUTsM511aC73XbKajI6itO+ZeeJIML8Q3VwiYKsaW4ltKIbbqQNcwyPC1VVtD
+	 VGU17NB6UuyKY1AoK+Xbp3eItS64C3Y+N0D8c9PLFzblEYFr0LUfXsr+ObWIRXgaZkf4g
+	 cTq0bd/0rlxf3I9IUEQVDJ1iez3VWtLP9J/251us5/9FmKyiE+RJLqyuyCpVZFxPs2csO
+	 +0F14xKAvYzpy9S4t4PJEIfAFGCuEd4nk38C9pLmARxB8vmGNJuNivcqRGMesqMJlwQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7398F1F00AE9;
-	Mon, 21 Dec 2026 10:16:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 37A571F000DA;
+	Mon, 21 Dec 2026 10:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797848173;
-	bh=zbzibCSHhK8TZ+wFyzTRQw1G1VaYHlJ+wtq0TvPB5bM=;
+	bh=dnWRiOkIlnhZ/ocN9KcKQeqTANbFlstlKDR5uklboBE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZELurrYO+hM7sgLucxIiPNavgWqrpUG5PVkZtrUtbFeYB7JSlKRHlX7Dn05FtvAmd
-	 TKozMN2gFZzkpSuNzh3YXokMxV4BtDmMuKZt36j78u1I1HNnQov5TYZBQEOtlyxAZI
-	 y16Lbk6+Rrspv1AenIlb2T9QMiCS+rdOmvZfp4W0DxvNxNlekxVL2IlINdetj9I96L
-	 CuxrMzY5JdiZVVcGg34FUe9FFJPurB5Xzn4BX4Tf+f6AqJ6YPOF9QVBZ30212J4MrL
-	 XLER3NsgGTlAMHNbU8QrETPjnBthjtuWArFfpW2ZUIT9PI+ZnUcAk0Esb9u+GMqbyd
-	 BG4R5q4QA5Usg==
+	b=orkOjKMxYZyf8+LkmDnGJIhUCcy3+vcZQn8VrwWy/t+r5codWr/VMn9rxkqGuJl/Q
+	 hNwFW+4UTmzaxqKg/GI4OnvVIeIrl/BdmHqIo5rLSrJvZOoEO6+eFswZYz2WESvkp6
+	 ZNfKwJ/PA7//Kw/vjS2rZcIIRyrqzJkHoVpbLfy8lmTXN6PfqhQftLLjg6St0BTWBC
+	 8b3x1+7Xf6JvkuvbtupAyzMU+nk5hrEbWtck0nO0OWZ1v/nWd1AaXAj4Rc9ki6OdKy
+	 W2W7gdkTdUwPH991QTAHBkZomqH3xUWtlRen7lK8FCOyVKqPm7TMYGYJ0Bq8yOaHbY
+	 VgWctEdSAzC6Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDF415617B;
-	Mon, 21 Dec 2026 10:16:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 327095617E;
+	Mon, 21 Dec 2026 10:16:10 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:16:03 +0000
-Subject: [PATCH v2 08/11] iio: frequency: admv1355: add wideband LO filter
- settings
+Date: Mon, 21 Dec 2026 10:16:04 +0000
+Subject: [PATCH v2 09/11] iio: frequency: admv1355: add RF filter control
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-admv1355-driver-v2-8-c8e081967204@analog.com>
+Message-Id: <20261221-admv1355-driver-v2-9-c8e081967204@analog.com>
 References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
 In-Reply-To: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
@@ -99,11 +98,11 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=4947;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=8040;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=hcQyyKfjzBEIFTPO07ns5IxUmsune96Uh0V9Bnsh0OA=;
- b=vunfVq/teCYgxR5/MrCmKBQuPfWMjeJ0gvHDv/GqmGLFwr29CdwhArZ+4ERmearIxGRH5d7ow
- YHpK0VfQam3CHEBYnMZLkUEmh1OQNtvj5FlnD+CcD2snz5TWDx9bYYv
+ bh=Jckugg11N5tgNwB8CAyo2CwBCbrefeUCNQkIYOG2C0I=;
+ b=TKQkV9cYaQ6mAKmiL8LwpOesbgmoqAwfuAzvcjCfZgH6YFkrHL/+PStpF1fUDE5GGW2QWUUkU
+ Gp6RaXealeYDHwxz+uHCS7SgI8MY4hPX3ORqucaW9M6BQmG2tLxOUu2
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
@@ -114,139 +113,260 @@ Content-Transfer-Encoding: 7bit
 
 From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-The LO tunable filters can be set for narrow-band operation, tuned for
-each LO frequency range to minimize the spurious mixer products, or for
-wideband operation, which keeps a healthy LO drive while the LO
-frequency changes continuously, at the expense of spurious products.
-The driver only supported the narrow-band settings.
+The RF signal chains have tunable filters to help with sideband
+rejection: a low-pass filter in both bands, with 16 settings, and a
+high-pass filter in the high band, with 64 settings. The datasheet only
+specifies that the cutoff frequency is inversely proportional to the
+setting, with no characterization of the cutoff for each setting. The
+driver kept them at the widest setting, unless set by the filter LUT.
 
-Add the wideband settings from the datasheet Rev. A Table 18, with their
-own LO band threshold, selected through the filter_type attribute of the
-LO channel, with the "narrowband" and "wideband" values. The narrow-band
-settings remain the default.
+Add the filter_low_pass_raw and filter_high_pass_raw attributes to the
+RF output channel, with their available ranges, to set the filters
+through the bypass registers, which have the full resolution. As the
+cutoff frequencies are not known, the standard 3dB frequency attributes
+cannot be used, so add unscaled variants.
 
-While the filter LUT is enabled, reading or writing the filter type
-returns -EBUSY, as the LUT entries hold raw LO filter settings, which
-do not map back to a filter type.
+Unlike the other settings controlled by the filter LUT, the RF filters
+keep their bypass while the LUT is enabled: writing a filter setting
+then overrides the LUT entry for that filter, until a filter preset is
+written again, which takes the filters back to the LUT. Otherwise,
+reading a filter setting while the LUT is enabled returns the setting
+applied by the LUT, which the LUT entries hold with a lower resolution,
+scaled back to the bypass register range.
 
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
- drivers/iio/frequency/admv1355.c | 77 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 76 insertions(+), 1 deletion(-)
+ drivers/iio/frequency/admv1355.c | 191 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 190 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-index dcfa547e9974..e7d5d9fe385d 100644
+index e7d5d9fe385d..1f1137f9c3a1 100644
 --- a/drivers/iio/frequency/admv1355.c
 +++ b/drivers/iio/frequency/admv1355.c
-@@ -342,6 +342,21 @@ static const struct admv1355_lo_filter_table admv1355_lo_filter_table_narrow = {
- 	.band_high_mhz = 18000,
- };
+@@ -113,6 +113,7 @@
  
+ #define ADMV1355_REG_RF_LPF_BYPASS		0x2A0
+ #define   ADMV1355_LPF_SELECT_MSK		BIT(4)
++#define   ADMV1355_LPF_BYPASS_VALUE_MSK		GENMASK(3, 0)
+ 
+ #define ADMV1355_REG_RF_HPF_BYPASS		0x2A1
+ #define   ADMV1355_HPF_SELECT_MSK		BIT(7)
+@@ -197,6 +198,17 @@
+ #define   ADMV1355_DSAQ_MSK			GENMASK(7, 4)
+ #define   ADMV1355_DSAI_MSK			GENMASK(3, 0)
+ 
++#define ADMV1355_REG_RF_FILTER			0x80B
 +/*
-+ * Wideband LO tunable filter settings, for a continuously changing LO, at
-+ * the expense of spurious products. See datasheet Rev. A Table 18.
++ * Only used through the filter LUT: the HPF value is applied multiplied by
++ * 4, and the low band LPF value, from 0 to 7, by 2.
 + */
-+static const struct admv1355_lo_filter admv1355_lo_filters_wide[] = {
-+	{ 13000, 0x318, 0x05, 0x00, 0x1F, 0x08 },
-+	{ U32_MAX, 0x1A7, 0x05, 0x00, 0x1F, 0x80 },
-+};
++#define   ADMV1355_RF_HPF_MSK			GENMASK(7, 4)
++#define   ADMV1355_RF_LPF_MSK			GENMASK(3, 0)
++#define   ADMV1355_RF_LPF_LB_MSK		GENMASK(2, 0)
++#define   ADMV1355_RF_HPF_LUT_SCALE		4
++#define   ADMV1355_RF_LPF_LB_LUT_SCALE		2
 +
-+static const struct admv1355_lo_filter_table admv1355_lo_filter_table_wide = {
-+	.filters = admv1355_lo_filters_wide,
-+	.num_filters = ARRAY_SIZE(admv1355_lo_filters_wide),
-+	.band_high_mhz = 13000,
-+};
-+
- /**
-  * struct admv1355_filter_lut_fw - Filter LUT firmware format
-  * @magic:	ADMV1355_FILTER_LUT_FW_MAGIC
-@@ -484,6 +499,8 @@ struct admv1355_state {
- 	/* Chip address set by the CHIP_ADD0 and CHIP_ADD1 balls */
- 	u8 chip_addr;
- 	bool half_duplex;
-+	/* LO tunable filter settings for a wideband LO */
-+	bool lo_filter_wideband;
- 	/* LUT state, when enabled the LUT outputs override direct settings */
- 	bool filter_lut_en;
- 	bool gain_lut_en;
-@@ -575,7 +592,8 @@ admv1355_find_lo_filter(const struct admv1355_lo_filter_table *table,
+ #define ADMV1355_REG_LO_DOUBLER_BAND		0x80C
+ #define ADMV1355_REG_FILTER_LUT			0x900
+ #define ADMV1355_REG_GAIN_LUT			0xE00
+@@ -1084,6 +1096,156 @@ static ssize_t admv1355_write_lon_calibration(struct iio_dev *indio_dev,
+ 	return len;
+ }
  
- static int admv1355_set_lo_filters(struct admv1355_state *st, u64 rate)
- {
--	const struct admv1355_lo_filter_table *table = &admv1355_lo_filter_table_narrow;
-+	const struct admv1355_lo_filter_table *table = st->lo_filter_wideband ?
-+		&admv1355_lo_filter_table_wide : &admv1355_lo_filter_table_narrow;
- 	u32 rate_mhz = div_u64(rate, HZ_PER_MHZ);
- 	const struct admv1355_lo_filter *f = admv1355_find_lo_filter(table, rate_mhz);
- 	const struct reg_sequence seq[] = {
-@@ -1351,6 +1369,60 @@ static const struct iio_chan_spec_ext_info admv1355_if_complex_ext_info[] = {
- 	{ }
- };
- 
-+enum admv1355_lo_filter_type {
-+	ADMV1355_LO_FILTER_NARROWBAND,
-+	ADMV1355_LO_FILTER_WIDEBAND,
++enum admv1355_rf_filter {
++	ADMV1355_RF_LPF,
++	ADMV1355_RF_HPF,
 +};
 +
-+static const char * const admv1355_lo_filter_types[] = {
-+	[ADMV1355_LO_FILTER_NARROWBAND] = "narrowband",
-+	[ADMV1355_LO_FILTER_WIDEBAND] = "wideband",
-+};
-+
-+static int admv1355_get_lo_filter_type(struct iio_dev *indio_dev,
-+				       const struct iio_chan_spec *chan)
++/* Read back the RF filter setting applied by the filter LUT */
++static int admv1355_read_rf_filter_lut(struct admv1355_state *st,
++				       enum admv1355_rf_filter filter,
++				       unsigned int *val)
 +{
-+	struct admv1355_state *st = iio_priv(indio_dev);
++	unsigned int band, data;
++	int ret;
 +
-+	guard(mutex)(&st->lock);
++	ret = admv1355_filter_readback(st, ADMV1355_REG_RF_FILTER, &data);
++	if (ret)
++		return ret;
 +
-+	/* The LUT entries hold raw LO filter settings, not the type */
-+	if (st->filter_lut_en)
-+		return -EBUSY;
++	if (filter == ADMV1355_RF_HPF) {
++		*val = FIELD_GET(ADMV1355_RF_HPF_MSK, data) *
++		       ADMV1355_RF_HPF_LUT_SCALE;
++		return 0;
++	}
 +
-+	return st->lo_filter_wideband;
++	ret = admv1355_filter_readback(st, ADMV1355_REG_RF_BAND_PHASE_Q, &band);
++	if (ret)
++		return ret;
++
++	if (FIELD_GET(ADMV1355_RF_BAND_SELECT_MSK, band))
++		*val = FIELD_GET(ADMV1355_RF_LPF_MSK, data);
++	else
++		*val = FIELD_GET(ADMV1355_RF_LPF_LB_MSK, data) *
++		       ADMV1355_RF_LPF_LB_LUT_SCALE;
++
++	return 0;
 +}
 +
-+static int admv1355_set_lo_filter_type(struct iio_dev *indio_dev,
++/*
++ * The RF chain filters are set by an unscaled value: the higher the value,
++ * the lower the cutoff frequency. The LPF is in both RF bands, the HPF only
++ * in the high band.
++ */
++static ssize_t admv1355_read_rf_filter(struct iio_dev *indio_dev,
++				       uintptr_t private,
 +				       const struct iio_chan_spec *chan,
-+				       unsigned int type)
++				       char *buf)
 +{
 +	struct admv1355_state *st = iio_priv(indio_dev);
-+	bool prev;
++	unsigned int val;
++	bool bypass;
 +	int ret;
 +
 +	guard(mutex)(&st->lock);
 +
-+	if (st->filter_lut_en)
-+		return -EBUSY;
++	switch (private) {
++	case ADMV1355_RF_LPF:
++		ret = regmap_read(st->regmap, ADMV1355_REG_RF_LPF_BYPASS, &val);
++		if (ret)
++			return ret;
 +
-+	prev = st->lo_filter_wideband;
-+	st->lo_filter_wideband = type == ADMV1355_LO_FILTER_WIDEBAND;
++		bypass = val & ADMV1355_LPF_SELECT_MSK;
++		val = FIELD_GET(ADMV1355_LPF_BYPASS_VALUE_MSK, val);
++		break;
++	case ADMV1355_RF_HPF:
++		ret = regmap_read(st->regmap, ADMV1355_REG_RF_HPF_BYPASS, &val);
++		if (ret)
++			return ret;
 +
-+	ret = admv1355_set_lo_filters(st, st->lo_rate);
-+	if (ret)
-+		st->lo_filter_wideband = prev;
++		bypass = val & ADMV1355_HPF_SELECT_MSK;
++		val = FIELD_GET(ADMV1355_HPF_BYPASS_VALUE_MSK, val);
++		break;
++	default:
++		return -EINVAL;
++	}
 +
-+	return ret;
++	/* Without the bypass, the setting comes from the filter LUT */
++	if (!bypass) {
++		ret = admv1355_read_rf_filter_lut(st, private, &val);
++		if (ret)
++			return ret;
++	}
++
++	return sysfs_emit(buf, "%u\n", val);
 +}
 +
-+static const struct iio_enum admv1355_lo_filter_type_enum = {
-+	.items = admv1355_lo_filter_types,
-+	.num_items = ARRAY_SIZE(admv1355_lo_filter_types),
-+	.get = admv1355_get_lo_filter_type,
-+	.set = admv1355_set_lo_filter_type,
-+};
++/*
++ * Set the bypass, which overrides the filter LUT setting until a filter preset
++ * gets written again.
++ */
++static ssize_t admv1355_write_rf_filter(struct iio_dev *indio_dev,
++					uintptr_t private,
++					const struct iio_chan_spec *chan,
++					const char *buf, size_t len)
++{
++	struct admv1355_state *st = iio_priv(indio_dev);
++	unsigned int val, data;
++	int ret;
 +
- static const struct iio_chan_spec_ext_info admv1355_lo_ext_info[] = {
- 	{
- 		.name = "calibbias_calibration",
-@@ -1359,6 +1431,9 @@ static const struct iio_chan_spec_ext_info admv1355_lo_ext_info[] = {
++	ret = kstrtouint(buf, 10, &val);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&st->lock);
++
++	switch (private) {
++	case ADMV1355_RF_LPF:
++		if (val > FIELD_MAX(ADMV1355_LPF_BYPASS_VALUE_MSK))
++			return -EINVAL;
++
++		data = FIELD_PREP(ADMV1355_LPF_BYPASS_VALUE_MSK, val) |
++		       ADMV1355_LPF_SELECT_MSK;
++		ret = regmap_update_bits(st->regmap, ADMV1355_REG_RF_LPF_BYPASS,
++					 ADMV1355_LPF_BYPASS_VALUE_MSK |
++					 ADMV1355_LPF_SELECT_MSK, data);
++		break;
++	case ADMV1355_RF_HPF:
++		if (val > FIELD_MAX(ADMV1355_HPF_BYPASS_VALUE_MSK))
++			return -EINVAL;
++
++		data = FIELD_PREP(ADMV1355_HPF_BYPASS_VALUE_MSK, val) |
++		       ADMV1355_HPF_SELECT_MSK;
++		ret = regmap_update_bits(st->regmap, ADMV1355_REG_RF_HPF_BYPASS,
++					 ADMV1355_HPF_BYPASS_VALUE_MSK |
++					 ADMV1355_HPF_SELECT_MSK, data);
++		break;
++	default:
++		return -EINVAL;
++	}
++	if (ret)
++		return ret;
++
++	return len;
++}
++
++static ssize_t admv1355_read_rf_filter_avail(struct iio_dev *indio_dev,
++					     uintptr_t private,
++					     const struct iio_chan_spec *chan,
++					     char *buf)
++{
++	switch (private) {
++	case ADMV1355_RF_LPF:
++		return sysfs_emit(buf, "[0 1 %lu]\n",
++				  FIELD_MAX(ADMV1355_LPF_BYPASS_VALUE_MSK));
++	case ADMV1355_RF_HPF:
++		return sysfs_emit(buf, "[0 1 %lu]\n",
++				  FIELD_MAX(ADMV1355_HPF_BYPASS_VALUE_MSK));
++	default:
++		return -EINVAL;
++	}
++}
++
+ static const struct reg_sequence admv1355_gain_lut_off_seq[] = {
+ 	{ ADMV1355_REG_GAIN_LUT_BYPASS, ADMV1355_GAIN_LUT_BYPASS_EN_MSK },
+ 	{ ADMV1355_REG_GAIN_LUT_EN, 0x00 },
+@@ -1232,8 +1394,9 @@ static int admv1355_set_filter_preset(struct admv1355_state *st,
+ 	if (ret)
+ 		return ret;
+ 
++	/* Also take the RF filters back from their bypass */
+ 	if (st->filter_lut_en)
+-		return 0;
++		return admv1355_rf_filters_direct(st, false);
+ 
+ 	return admv1355_filter_lut_on(st);
+ }
+@@ -1360,6 +1523,32 @@ static const struct iio_chan_spec_ext_info admv1355_rf_ext_info[] = {
+ 		.read = admv1355_read_preset_avail,
+ 		.private = ADMV1355_FILTER_LUT_ENTRIES - 1,
  	},
- 	IIO_ENUM("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
- 	IIO_ENUM_AVAILABLE("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
-+	IIO_ENUM("filter_type", IIO_SEPARATE, &admv1355_lo_filter_type_enum),
-+	IIO_ENUM_AVAILABLE("filter_type", IIO_SEPARATE,
-+			   &admv1355_lo_filter_type_enum),
++	{
++		.name = "filter_low_pass_raw",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter,
++		.write = admv1355_write_rf_filter,
++		.private = ADMV1355_RF_LPF,
++	},
++	{
++		.name = "filter_low_pass_raw_available",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter_avail,
++		.private = ADMV1355_RF_LPF,
++	},
++	{
++		.name = "filter_high_pass_raw",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter,
++		.write = admv1355_write_rf_filter,
++		.private = ADMV1355_RF_HPF,
++	},
++	{
++		.name = "filter_high_pass_raw_available",
++		.shared = IIO_SEPARATE,
++		.read = admv1355_read_rf_filter_avail,
++		.private = ADMV1355_RF_HPF,
++	},
  	{ }
  };
  
