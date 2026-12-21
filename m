@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872709;
-	b=U9vA+SRoXVJH6LPsnWG/ZkAvnuMi/3hXy1y0jDtj+XfT0Y+Rwjr1FRMS2MOljVnFg7zT
-	 6CDs+kPkUZ4sxaGALl0XfAlqdh+vU7hheK7nizvUlCmzEsTYRtlEJPlbOQIr7Ll4PZIXV
-	 drCRmhl4Kkw5pAbNtpbhl1ikmZUNU331pTb8pDk8n8e6akmdXGI5gKAkaRTdTwk+WGhgJ
-	 DMqsK92sJDszimyiCRnS2hWnl+KWlfScQCa0zLTcX74kSHy5UmNv967OFqg3+ki6nxwJb
-	 78dCCgp2lwLAaYZghcEX9Thui+k3A1ghixImVKMrMxUxyQ2Q/h7jmwuPoH7ZPCGlb5A==
+	t=1797872785;
+	b=hiFgOHQ7vDgvmtd5xH3mYgtctV/Wkx8rktDwxZZtTNzf0Yf0kHT604rX4BQFAFT6So3J
+	 gmUYcCma8qzoUyVKNKrnFvwiLUC50SO6ocTbkjYkSwqtjZ1SscyJEia6fIYYyie3LyKhj
+	 6TkQITCBnSZdDrQTbpnzcOfQ7IHZMNzFAaIytH/O53Ckc9wBs7P/YxnzELJNwJi7D5QAS
+	 Bpv7j3g0RXzAF4VvXM9j5gEHsT/PwObh17m99mVv+9bRG6SNmujj1N5W8xi5xn8enY3AO
+	 jtrta35QrzAMWO/9Y8cp4IuARV/ruLQnHKtDFl0feiX2AIeEz+lz2dgFgMWY3uN3+kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872785;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Jh9QK8ttG3dxtmuuLLwcqHso6lGiUkF8g7EOY6SxCMw=;
-	b=2hWR0Amk1Y45t+DibKe4eA+nyUX7ENnxofw2TKwbyOqSTtb4yus7MoVUeIokK+CGxN81
-	 Th6ysLFLFbovIwypYsbJn+XH2woO6jFfsdoWrBGjAEBmw3V3WdapFmy57y6LEz/tJWi2v
-	 iKpo/9FfbqDHi6n78Ha/vxwk/qNSjXkwqbjOi7kegYXm/yYSqKQqkIps0UcLmNJeOlz+k
-	 AfGqwK1wcR6QKvC+p1rqNR4NroeP2C2FGkya8N2qTCAX6Gr40VKhkSV2owiviX41wrtOE
-	 dttoz+pujWBlzwE2LiTxUDjgPv3Rk+dsFUyn552o0jbWFc5EZt0qgUj47wDuEQjO1aQ==
+	bh=xm0vXwkd7JnJkWQP+xXYFDLj2jSornqESFDFZfvMGqg=;
+	b=TFJ9HOfgpJ6IVANIaPvAR+81TYaysNLgiX4t+FrN+WjrVqGTNmV3NPXvD8M/IklyEEO/
+	 y2rAjDhA17iGI55/TtMWaMWdlPx/HAt8/fs57HQ8XaRqSa+aFqDnjHKKxMb4y4uxaPwZw
+	 RJdNjLH7wx7V7DeR9YJSFnjMVMEOhs2lgX09TqCy4qMBcbX5e82hPSLKMZf/cVNnxtVAk
+	 M5DTsW7PClWFs7OSqr9VfgEFg1UIJ5Cjt6yBO7XyR6E6XqnZ/qwIZBWd1wWX6XP4vnZXR
+	 CpFKv50bmuUjbY6A9G7Wq/pmbMkK9YI1vCB2YNEk68IMzjvhZQ1KvCnPrpc4QeLYkFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdVvv+DT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz6LvI97;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06A2606A31A;
-	Mon, 21 Dec 2026 17:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8283606A31A;
+	Mon, 21 Dec 2026 17:06:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdVvv+DT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A88C1F000D9;
-	Mon, 21 Dec 2026 17:05:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fz6LvI97
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF4EB1F000D9;
+	Mon, 21 Dec 2026 17:06:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872709;
-	bh=Jh9QK8ttG3dxtmuuLLwcqHso6lGiUkF8g7EOY6SxCMw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mdVvv+DTy+0naWeSJ1lK7aeM+FtRp3gnVU3n0EyJhDr4BFaMur3vqxNWgzTS+ocPh
-	 FFuOhc0ejhJI+XSHhb7Re+7zhHKtOOpt6HhhrJks2IKx/HVAPIag8E0o7/HlXwzsbd
-	 GtRzSnSenY5wii/LpdmFk0D5dCbHOVFrKdP3X12hiZqmUtK0hiTuwhrpCsBkD6REmC
-	 8cKKaQXGUFP9iVTR4QLyjV33Njckx6UCn0O08+ovvk5UgDCRiYx2RcPu4CAj5ihZnN
-	 fqjYfdYKWz+vogqSls8CNqWPzClt9VtkDF9vPu4A4f4MRov7YSJ5QQcvln+ofyX984
-	 PIqK6qQx+1/tQ==
-Message-ID: <4f85a9c4-8ee9-4253-b37f-cbd24ea16d7a@kernel.org>
-Date: Mon, 21 Dec 2026 18:05:02 +0100
+	s=k20260515; t=1797872785;
+	bh=xm0vXwkd7JnJkWQP+xXYFDLj2jSornqESFDFZfvMGqg=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=fz6LvI97NCuFX8Vx7HtTZfWjxd23aSdAesnyid7kcJF/4OM19yd5LgTUYty64U27m
+	 M0ihvEMmXDKFIEZSXUK9VRq8vmyCtjE4S41dr7nNDuocIH4RACQSkQzPKViyFyZxqc
+	 3/fDL04SVu4DBv1wCv6CM/Il4NrBya1SRNQhU94cOGSPO1q9mRsvnx07ma0ywPgbif
+	 DFmII5ll+5aRGaw9VGQ6ml2NPTivwsP9xVSdljsPvlb9v7lBxPeahemqFM7VsXC3Pg
+	 ud/MCNG7gvcJY8nK23jUlzCfT0Uj/rS+0bmIr4eUxQGzhoqGVcIlRKFl8/VhvuMIgz
+	 ZI8Ro1Bv8KdaA==
+Message-ID: <9004beda-5641-467c-bb15-09fb575d83fb@kernel.org>
+Date: Mon, 21 Dec 2026 18:06:20 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -53,6 +53,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Joshua Crofts <crofts@kernel.org>, NanamiKite <nanami@yosoro.hk>
 Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
  David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
@@ -76,7 +77,7 @@ References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
  <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
  <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
  <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+ <4f85a9c4-8ee9-4253-b37f-cbd24ea16d7a@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -121,48 +122,51 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+In-Reply-To: <4f85a9c4-8ee9-4253-b37f-cbd24ea16d7a@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 17:50, Joshua Crofts wrote:
-> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
->> On 21/12/2026 13:00, NanamiKite wrote:
->>> On Mon, 21 Dec 2026 12:38:44 +0100
->>> Krzysztof Kozlowski <krzk@kernel.org> wrote:
+On 21/12/2026 18:05, Krzysztof Kozlowski wrote:
+> On 21/12/2026 17:50, Joshua Crofts wrote:
+>> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
+>>> On 21/12/2026 13:00, NanamiKite wrote:
+>>>> On Mon, 21 Dec 2026 12:38:44 +0100
+>>>> Krzysztof Kozlowski <krzk@kernel.org> wrote:
+>>>>
+>>>>> It is a completely standard requirement, mentioned on the lists many
+>>>>> times already, one of the easier ways to fulfill the known identity.
+>>>>
+>>>> As an alternative to a keyring signature, my public record under this
+>>>> handle and email is on GitHub (https://github.com/NanamiKite), with
+>>>> public projects and upstream contributions to Hamlib, libwacom, and
+>>>> the kernel.
 >>>
->>>> It is a completely standard requirement, mentioned on the lists many
->>>> times already, one of the easier ways to fulfill the known identity.
+>>> This does not solve any "known" aspect of identity (or rather
+>>> "unknown"), at least to me.
 >>>
->>> As an alternative to a keyring signature, my public record under this
->>> handle and email is on GitHub (https://github.com/NanamiKite), with
->>> public projects and upstream contributions to Hamlib, libwacom, and
->>> the kernel.
->>
->> This does not solve any "known" aspect of identity (or rather
->> "unknown"), at least to me.
->>
+>>>>
+>>>> Does this suffice, or what non-PGP alternative would you accept?
 >>>
->>> Does this suffice, or what non-PGP alternative would you accept?
->>
->> Whatever makes the identity known to someone from the community. PGP is
->> the easiest thus I proposed that one, but people also meet and verify
->> others identity that way.
-> AFAIK this is probably the first time I'm seeing someone request a PGP key
-
-Then go read archives for responses from people for pseudonymous patches...
-
-> from someone with a "known identity" instead of a legal name in the SOB (then again
-> I haven't been around a long time). There were a few patches in IIO that were
-> applied only after a Google search of the user's name and their name popped up
-> in other projects, github repos etc.
+>>> Whatever makes the identity known to someone from the community. PGP is
+>>> the easiest thus I proposed that one, but people also meet and verify
+>>> others identity that way.
+>> AFAIK this is probably the first time I'm seeing someone request a PGP key
 > 
-> If NanamiKite already has commits merged/queued for mainline, I think this point
-> is moot?
+> Then go read archives for responses from people for pseudonymous patches...
+> 
+>> from someone with a "known identity" instead of a legal name in the SOB (then again
+>> I haven't been around a long time). There were a few patches in IIO that were
+>> applied only after a Google search of the user's name and their name popped up
+>> in other projects, github repos etc.
+>>
+>> If NanamiKite already has commits merged/queued for mainline, I think this point
+>> is moot?
+> 
+> Absolutely not, since there is only one commit and previous person just
+> did not ask the question for example.
 
-Absolutely not, since there is only one commit and previous person just
-did not ask the question for example.
 
+Not even mentioning that I already said that THERE ARE NO such commits.
 
 Best regards,
 Krzysztof
