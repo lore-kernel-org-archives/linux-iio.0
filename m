@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797854220;
-	b=PoBS3ZsiFNfKZ8jN+SMHkErRsEHyiqQm186dfFfzFnv7yVADsdwvBuZVyOurzZdYbagU
-	 m5nCKqW3FiwdovARpxhcxu2TbpfTyBziGtzf1tivZO8qNJ21cjwSp/3d7Sn/ZN/72oWRR
-	 15A15Qy364C2J5xpSXc7vSN1noU6l6b5T2aoOOTge2BadT5gP2+ubd2/6iE0uc5iqIflW
-	 bhWXNQQxS72VbK4EZmL3BGnA8osxchjatqi/UiHssEpVsFGk/NBEPWmMUwdQKhYVGngyv
-	 YeiXboB+tE2Wg0FTp4rkQ5RImRarAP0ApvlXgUG2vioCgooycnwHdA/6q9Sb4GRL/lw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854220;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=turjxB0nKovR/yX6Gm/IKAoSZLnwKs3PfgLSdF/8fDk=;
-	b=FMnTpRoNqu1xTtcuAfkXhiJaskCRI4AObMFQsVRhHGIgJxPUOt+KXdLDqH6zSbPi+Lwp
-	 E8uvk1wVZcFy7b8F0wp5/t5QS+jnCvVtbQXNyfn9xy+CrltNqE4y0vfqsOuBiPauzORqH
-	 SZD8F3/6iu8JhqOFN4UcIdXfmLcqjRPobyefhsTwqXSKVfLhUIy1rclrb0AJ9WRDeHFaa
-	 43j9fRSyTvzewg3j5Maa+ZDyzkIbYlqTZAmBM6C2sR3f/ShhfCwn9Xr4VlAWlCGK8HfdB
-	 1P3w3JqgwUo/hCB1/+bP543nviCnnkO7zjSa4MgWtteGOVuDWRRJk9jDbmkRTewxqDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4oXST+C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797854440;
+	b=UBvtDCVziRs/LDlnpn7ud4LUoFMORYl19MXzwNCV+qs1ArbPU/EIs3jnkTNXYb4KcFx8
+	 8IkBv17W8w/MvY4vW3v38EfYiXsDWXBS4JqP0F5qp5DACNt7mYmOAEIWd53oa5xsv5d4b
+	 CPDIApK4F3V60VPwacPjnvZp9GDFf3j15lU1nFGPdR/Jm1nkIiGe4FJ7IL6tdPM8xWpWI
+	 9PwhWIymaRX04sZnv4mQf53VMX2gjG4FnAg4rpsav1KUX1M0n6qz5EdQt79kwH7sm8aYW
+	 71prDgXbAi4r6rhIHPfqKkmD7ORuZ2Twj8fBVfrEhTC3ImL8+pG0Rvts/Cr92KoS6iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854440;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YrKxy4tu1UcW9Nd3HOUEqVVLUmz+81BgcdFGJNEDxN4=;
+	b=Lh3JOSHh3K7AMnpnPpS8VlU204y5fla+fZrQv97unou2HhMLD/2hi2/tCKx/LeE4u7hr
+	 /VKOFheT+o31qbeX+hjOH8Sr5XiVjKqcsqW4JxMgXM+sUpNbBb4F76AbE6i4Eiga73NOg
+	 p8Y9RHTzODl8xVON0+tgjSfkZNs4RRXPMXVRWax3KPfhOExHacqq86qd1nIwJZL+obn8d
+	 o0LAZlfJAzR1Qh9zS9M8g4Kt8Ux8ngqkEskKtObO8V7E/Iu49X/DJWrnkOOr0YlCqGP/7
+	 /EviB2EqxPodRNtJ0AxOX1er+/KLFFQmZ1pdInKagCNfSSxhoZnNuUegJnJT4oIXohw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FyTSWo9D;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2EC606A31A;
-	Mon, 21 Dec 2026 11:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075CC606A31A;
+	Mon, 21 Dec 2026 12:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 075CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4oXST+C
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797854220;
-	b=X3WN6WnDfGog+a4j3wFd1Yki3Ervup8KPQUe/86dShm6PsrqhccOhykp0TlMy6kKD+ef
-	 JaBepCQpK2rjIfyuO8nAobGlRHs9Cu9UcWqQPSBQsu+beMFVmEdbZJzdvpYJYkpF9d4Fw
-	 Aa4Z3I0ewylKECj2f5xjOJtwjPr8lgY2gFxr4yOF2vttwNeO1igAunfYljnQFnhMtzBCD
-	 dnuF/J78EV5ujM9sMf6CNQJQaUAanhlaPxHyl0vCAoeI1UxHY+pnJCL9b+CC2SwskOtnh
-	 uLX8hUJX6Z0T1qmJSONzCQjRIebYQtI2/DV6u2ZIbDBfex8HxkldAhQW8Y/QSWRzI5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797854220;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=turjxB0nKovR/yX6Gm/IKAoSZLnwKs3PfgLSdF/8fDk=;
-	b=zNX6Dqvx1S30AqlaHu2PCgSldBuQZ9B+dBQhCfQ3hnXs9Dfxtw9MGbtgCxcdOn8GtHFQ
-	 c3MfrYWeFsX0/4LtK9TqKX8uCicrUhNB0v0JeQPrLi5jYCp9m7hr+p2XtPDKZdq+d5gR8
-	 N+ppF0P51R4J8zoiobDSOfO88LY+rV6mXdx19mV9g8KZNBXPG/msgF4VBqR+hANmVt4ea
-	 w1qo9A7lpXATzwtUc/ZnEq8cbSpa26JRZ6l0MOuBbDI346iI9xLOw0p9XxOCwiHhRsmfG
-	 4TC/e+SwP9f6oASNAKCs3TN7NeZ9fC6JNiFUaVdnZxbrUFmv3t//tuAdPB1ZMMZlmUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C77461F000D9;
-	Mon, 21 Dec 2026 11:56:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797854220;
-	bh=turjxB0nKovR/yX6Gm/IKAoSZLnwKs3PfgLSdF/8fDk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=J4oXST+CeV0DgpVGcys9+douJCYBpA4wJ1Oj4hLQWRWC9wUJ1WoY0gPHybKnxy1RU
-	 VObW/OrGwMVTATJvA8arAxvTvSpYKtyWwG7Orr/mAqb3iRl7lS6QMHei6YamFcOAl2
-	 nj9/7t2fdrTk+xvD0RXQZ3n+FWv/wzoGPG2jFKD51zcISJC3v5vVruRHZP1wDNei9S
-	 XifM4sJ5VTDQ2d5Oghv5EWNEzhppL4ohHldkshQffCZ7t+yWjoVQDOjqJm+FJKpBUO
-	 XfH2gYyZ6wnNCVWU9JTryqJSUuSdp+YRXvztnc1K+Hb1OBd1a5PJTPIuP4msJqjSIg
-	 HiComvAjk7Ypw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2897656211;
-	Mon, 21 Dec 2026 11:56:59 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 11:56:57 +0000
-Subject: [PATCH] dt-bindings: iio: adc: amlogic,meson-saradc: Add Amlogic
- SC2
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FyTSWo9D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797854431; bh=YrKxy4tu1UcW9Nd3HOUEqVVLUmz+81BgcdFGJNEDxN4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=FyTSWo9DJdwc/wYO/mykzgnse5Lmbo1Trnsi8vewQg4eD3NaWhrzcJnpswOcGcV0R
+	 rblA9fNH9qK6PWl1qX2/NEJxGsNdUfS3fHTALAE7JgU/GmMwhZAKCkHbCxJ2Zouiq1
+	 jUm0+MMXPRhZ0BzHF1Y3wu2eyUYafptPpMp1dO5M=
+Received: from fedora ([122.191.224.171])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 1B920BC; Mon, 21 Dec 2026 20:00:27 +0800
+X-QQ-mid: xmsmtpt1797854427twmyeyqv0
+Message-ID: <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
+X-QQ-XMAILINFO: MhuDRcyZD1zbKjhOtl272mACFns8oS+mRRr+YREKBGrpi+pnavMdg7GPlzk4Bf
+	 Oi1j9IBC6WifCAZHnUhyYZ5LWVlWXn0vsIlLCDm3anzljglUIyTRXL3PiP5p3bDb6lRnuJbK8ECI
+	 SHj8jaiRXbjrF4vAXBcJl/2JvnW0w1CGgl7k8hcdrUtwXuhfEn9LX673tbuxOf1ayYf2szgQNJbT
+	 47Bzu8NnrqaL11qGIlIUhNYxCIJpXmyaJHQghTKM0UtmenJX16uha5sIWtxALy8McjrYuG1/xrMw
+	 +3Ytbl34wsLvSi9iNa2tM07MjxsvEbhYB7Uw0hDLuBVXsmsUb4AkEQDk7Cmi7Lr2GnYtH2j04QC7
+	 RgrLjfkrCeg2M9jG4Vsr6ea+6YOIvTfkXVlmQ8FXWpR7F60BfDYlL4TFnBElkj0qjlMexxkW8up5
+	 q/Em5YJ97sPmI3gxhYDRrvJrSA85iHIOroFVroKCrPrSe8/lwuQ8BvEmEA/khOQhdcwooE4virxF
+	 P5fOfaTni0F0oQ8nF59ZhX1szmlCHN3ek+cDwwI7ewqrkmCcbFZVwBQIf4seXltF2tWMmEgEROXK
+	 BY6sGW5O3zgTI2bMNcRp8ESczK7/zvN2zbnvDEFN/cvepWJp9hfjGmJSz2OlN5N/VjdSuNE+attQ
+	 hmfcr3IfOjvSFADbgzqTkfK0WR6GK4JNtkFkAVMJdcBWR2K1tsFt4IiwRfkRRgb7qCRdUD5D730E
+	 2alK7dD4ba/ONNfxVOTuvYQupebbkAZLPTF3VAkbe9My0VxZuDYfK0/z8iL7yq2Z246WYpVVGp07
+	 SmKWfHtVBYKpp05v2Va/dfPcFGEVDXwKg5Bo3ueEWJq1W/B6ZBc+YseuSmTDCdNsQvtySfbhNXv4
+	 FNbq4a5LsXfzvJyfE94lmp+twYWi1UMgjmnxhBwIYPdHOsaMvQPuRJnz0Kz7b7Fpqxhun5vvMRRQ
+	 15TLke2hqwccuRYUbt8WDjxOJ+Pv0M598RQ3h4FUUAqc1oFbFnDbz8dKk8VpU+uJBwOFcsi/qiO8
+	 rAUZmLJpj+ZkOdMS8XWIyXIoCrGDQHiMLUMgwVPjE2wCF2yMqLTVyBAHaVY5UpQyVp0rb7VuMM11
+	 7f0gyyMVAEWsgE0fo8MkCZ2JL5E6KgDvmbmNPIKML9GvidWm4=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+Date: Mon, 21 Dec 2026 20:00:08 +0800
+From: NanamiKite <nanami@yosoro.hk>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, Uwe
+ =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+X-OQ-MSGID: <20261221200008.3f820043@fedora>
+In-Reply-To: <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+	<20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+	<20261218-balcony-preachy-ce9fa28677f5@spud>
+	<tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+	<20261221-arcane-termite-of-prestige-81caa6@quoll>
+	<tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+	<5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+	<tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
+	<f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
+	<tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
+	<df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,85 +96,22 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAgUKWsC/yWNQQ6DMAwEv4J8riViVVD6laqH2DglHNIqhgoJ8
- fcm5Tir3dkdTHNUg3uzQ9ZvtPhOBdylAZl8einGsTBQS50jcmhCaD77UTCw9treBqEuQBl8soa
- 4/WWP58m28qyyVENtsDdFzj7JVKPq4ism3RY8D1wPx/ED7TjS5ZUAAAA=
-X-Change-ID: 20261221-sc2-saradc-fbe7e089c26f
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854218; l=2032;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=Yvavo6V7ZS7UV6j0Pg3kYnhXkbRoZ8fVNXnEg7jEL9Y=;
- b=0nHCxsSw6gCN1kzxNcm0/FjTQ2QY6EI+YFH53lXPUsMfoaz2LGFpxHy8ag4AdOQc3VYZXFeNY
- 15iw3/CzzZdAPwMNeJprWfcyEy0sDo3wZchfRhKmpr0L2pqNsxu9FkK
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Mayank Raut <msingh2127@gmail.com>
+On Mon, 21 Dec 2026 12:38:44 +0100
+Krzysztof Kozlowski <krzk@kernel.org> wrote:
 
-Amlogic's SC2 (S905X4) device tree identifies the SAR ADC as a G12A
-controller and supplies the same four clocks. Document amlogic,sc2-saradc
-with amlogic,meson-g12a-saradc as the fallback, as on S4.
+> It is a completely standard requirement, mentioned on the lists many
+> times already, one of the easier ways to fulfill the known identity.
 
-Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#398
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
-The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
-same peripheral register map for most blocks. Mainline has no SC2
-support yet; this is part of a set of small series adding it, ending
-with the SC2 SoC and Jio JMSC200A board device trees.
+As an alternative to a keyring signature, my public record under this
+handle and email is on GitHub (https://github.com/NanamiKite), with
+public projects and upstream contributions to Hamlib, libwacom, and
+the kernel.
 
-Testing: Built on next-20261217 with the combined SC2 series.
-The revised device tree has not yet been booted on the board.
-The Jio JMSC200A leaves the SAR ADC disabled. ADC conversions
-were not tested.
-
-Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-builds, hardware tests and drafting these notes.
----
- Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-index 535213ba0c5e..863146a98155 100644
---- a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-@@ -30,7 +30,9 @@ properties:
-           # Usage of this generic fallback is not allowed for new devices
-           - const: amlogic,meson-saradc
-       - items:
--          - const: amlogic,meson-s4-saradc
-+          - enum:
-+              - amlogic,meson-s4-saradc
-+              - amlogic,sc2-saradc
-           - const: amlogic,meson-g12a-saradc
- 
-   reg:
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261221-sc2-saradc-fbe7e089c26f
+Does this suffice, or what non-PGP alternative would you accept?
 
 Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
-
+NanamiKite
 
