@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797889973;
-	b=B8t/bC4v4ilTJZ3mRQGkkmc2xzJQKt3YeZoT6XgVnsY6Kw/PbEOrtKlB3uaBia8zPbHQ
-	 n5XtY8lvKrJ/B8j1bvaNIX2jeHGSbmGmPR8lsTmZKZcvqjZkfLnpq4hrYQZqjSM+3oIHP
-	 bzin/G6wy5Igmb8I8P3dYTT8lxpmf+ljt9gGi6/TRKm/Ur1wLUJ4KflU3E/BX4qyo5slZ
-	 J+ZHBashaiLQQtAoKKg8vu2IsT7llpC9pANlaX5Nyb5Hi0VyM5DsdhU7pfzU2neqTFCbM
-	 LQByQDvxhmWTCtDP11oYx+dx4eCqOOeegyoTsxOmZJtqiyGfxbGwD4Et0MG31Riy6Mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797889973;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4pZ/c5FbL/uGIMOl4IBhN7/dCqYlquGR0S27VRisYOI=;
-	b=p8q2jkwuqbNwFQLZv/izfG5TV+xYNwsdz0zWjYNzKtMv4+kYXklGFaxDT6dV7c7g8a6y
-	 j52SlXVqTyYgm8wz1OMuFXC9ML2EpX+S+rmzBw7UOP1+s/la2pUQ649tNgNF3OSI71pAa
-	 31cKRPFzy5qL5qrLjA4NZeBbhoVvCQFa1cq6BDMK+emogm1bnMFgr038DQ9cY8Q+AV38Y
-	 zxM0FPp3YWGWYpRe5sPLpXILTroF9oqueZC9tgPPhR+uKRcXJUJEg8WjOJzWgL/3XUeCc
-	 SsDXqUSXDX/bl4ImKO4n1nmtEbQ4tNHZ52M0C0ExkSun0srLVMr39pxvS95wIYn7/fQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=bJPM0uj0;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBE1A606A31A;
-	Mon, 21 Dec 2026 21:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE1A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797892970;
+	b=0kgXgo4VvqMHdUEMYOYBx1hudVm+RIZrCEhrAjk5Jh7wuKzkUwrJVPITCOWifv94sOyt
+	 Fb3It8Cqsr8tS5Bi1I77ZRpD/w79K5rEvXHRNmL3jdOAqPiSebcG0gthJDwJhH0iMV5wC
+	 Lb1312z/72hueA9p5Txfs0EWQNNN4oT2cGiHhOJ3aJL9Mb6IfmFloZPy7/Z1OccZ6NofQ
+	 d0xHgyeAQF9i+Q4SbA/l46qG/Nm2N2AjGAdOPQ66+vBFPLXv3fpbWRiPxEe4xiRtuvaQg
+	 a2VX6DFfABCou1SLE4J3PJsNhqA2RVohz2VMuAc4/KwtJ2WIyfFqSgXCY10HR1tu5sQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892970;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sqD2Hj2taRRVcMYxVmJESFrSdYokcvVgHWb8iD1S0Og=;
+	b=YA2yI5gCg06i8Dkp+aycGmjgJmEGVp7yp6q0YSiiTwGXF2RRCTZO1KyWoY0B0Gb6QuT7
+	 HAXuR8EsRL2J0RNJm5E2ZaqToRXmMU00XctwK1i88UjdMMItiVz0sLheYQG0H6P1sBdju
+	 SL7gR4vRHPqc/N6vHuDUL4KCG8ViHGE+UQG7H4vr0Vu/SXIkaO6vdxHrA0Mlr+WRoZX0Z
+	 Nh9T79dfN/RPhZk5nAifjD/jXR1F+AdTCkKBJbOyWexLTSJF9Ysa8meVpdTmURngt36kd
+	 2XsdK/Pbp8NdBiDhwtXZxZDGhHlODFKFF3UKJVV961f8y1hYYlBUBTmfxluEulABNUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5b5q2mh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EEE606A31A
+	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 22:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=bJPM0uj0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=4pZ/c5FbL/uGIMOl4IBhN7/dCqYlquGR0S27VRisYOI=;
-	b=bJPM0uj0FYwMw3ApOZda5VwVbLEWWTgUGwXnYIyP+jpMpjhx361W3ATR2PwlAD
-	k1uiYCkauvL+pNxUaA3rBLNyQSffx8FFWYU/6umI5dYLDf46mUo4BG7DEFkVqU0K
-	wvhg/LUBT7HhZhb7qOQSQynLZeqmV7XPhEiDqz6pRlUU8=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgAXxh2wnylr_Vm_AA--.36835S2;
-	Tue, 22 Dec 2026 05:52:48 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAX8rKtnylrhR4zAQ--.17554S2;
-	Tue, 22 Dec 2026 05:52:47 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, "Nuno Sá" <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] iio: accel: kionix-kx022a: disable IRQ outside data->mutex in
- kx022a_fifo_flush()
-Date: Tue, 22 Dec 2026 05:52:45 +0800
-Message-ID: <179788996581.243262.16158307742188111027@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5b5q2mh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797892970;
+	b=i5Ily6S579EBRC7e+kpcB9R+vmjZY3Auva8V3GqZARyUSzA46ChSYUsMzxRULH0GHwUz
+	 zk9LWnSVXXbixRCfHzpA8nCzJE4t2XyubCO89w/+xk1y5+IMPPwpizpziLzTSI9RMWea4
+	 USdD/2UP2vmF12Zycyyh+RSwM1zXbdsT2IwKM+I6ELp/9KZxhEmY1XWJ6KTG6/MNOzlya
+	 lWkUoW3MaKOZZUGs/H4l87XPk6nVV4LKHsh6iNRMzSouJqyPd5FV6jai/sJ1dqa7pOH6c
+	 Fg0TDPommsjzt+np1pyIToYUngnB6aiB7fqahx5/6qXDs7pWAHGnFXi+PPqA2nny52g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797892970;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sqD2Hj2taRRVcMYxVmJESFrSdYokcvVgHWb8iD1S0Og=;
+	b=fOHwpfJgNMTL0v/Xcq7USAi/Tx3S4SC5vNeP3FNOFtr72/aNtFVAHpkV+x5cNOwp7Wzx
+	 obyJRf+rdn90XtGtBQFmVrVnC1POFWDGFCXYyI9/SVpnGez/kcWepEslcHC9FqArO6FpE
+	 gbRnVKtarbGJqWDS0lpxg1u3tYsZInTtobGmuypXoIvIo23c+P9+2OZZDfAxcSaSvfRwa
+	 r6W9wsiq+5EMkHt+qeZAr/50fZbuROexcA7Zg7Y7+fYO22WU80Yb979HykDBbIvGtYhb3
+	 cu95rEFkr13QszEZCpk4/+b5trefZCfsi1TMncCzf96F5miZTeZDNBuBNZB8UkR5XKw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 834981F000DD;
+	Mon, 21 Dec 2026 22:42:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797892970;
+	bh=sqD2Hj2taRRVcMYxVmJESFrSdYokcvVgHWb8iD1S0Og=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=U5b5q2mhFESJeFKAYPQ7FUejkHzasHh007bSXP3xY6s+Y3MDkSoO9JAeBOtvfvoTh
+	 yPmx3d8/7WJNhjfnCt48VbvIBpXpdeoLR9UWBHPGSsL/Y3FetoJIZeWkA1cXBQTH+u
+	 gYOgUkQYMCojr7JhhEZS2dyBO2vyeUbAeXTayC7vYELgjLNnxMKb0zABFQmlBsVOiG
+	 N2xqN7FxeT1VTLuzItPVCsxvaJ1XXdaAfDj8Pi4tLkDh0d4s2PfNPM4hPck1DXK2CD
+	 jzslAx3W82pbV5Rfmi73n9aSPLNzFG0t0mTrupcbbFVFWWomoQvejIzeRO2qRtK7kt
+	 zjrYhtf0x48Wg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 149C1564EB;
+	Mon, 21 Dec 2026 22:42:49 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Mon, 21 Dec 2026 16:42:49 -0600
+Subject: [PATCH v3 1/2] iio: temperature: mlx90632: Reject zero emissivity
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,133 +82,79 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgAXxh2wnylr_Vm_AA--.36835S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxWFyDGrWUJw1kAw1furyDZFb_yoWrJw1xpr
-	Waq3sxtr4xXr40gr18Aa1Du3Wftr17GFWxJFykGa4fZw1Y9rZaqF48JFy8tFWrtrZxAanF
-	qa93KrWruF4DuFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
-	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUerhL5UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGspRzUGjgABs8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-kbug-l2491-v3-1-b059ea89621c@illinois.edu>
+References: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+In-Reply-To: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Crt Mori <cmo@melexis.com>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892968; l=1939;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=nyXRpo9EizP2xpcZB0Toz3taqoKe27puxOfXBPvbCrw=;
+ b=zpkBvI+14RPm5SgSDALGc0Ukj3qVZD8DQN9+iOKdiWE0J2pd4+1bAjEVwRSNuNM0BiA7ZATvm
+ JJSsbbULMQHB1YJJD5R/l+YBsdjnvtwJxiUQyKlKK/RuJ2Lr7MGPNGI
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-kx022a_fifo_flush() acquires data->mutex and calls
-__kx022a_fifo_flush(..., false), which calls disable_irq(data->irq)
-while still holding data->mutex.  Meanwhile, the threaded IRQ handler
-kx022a_irq_thread_handler() acquires data->mutex at entry.  If the IRQ
-thread is running concurrently with a userspace FIFO flush,
-disable_irq() waits for kx022a_irq_thread_handler() to finish while the
-IRQ thread blocks on data->mutex, causing a deadlock.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Move disable_irq(data->irq) before mutex_lock(&data->mutex) and
-enable_irq(data->irq) after mutex_unlock(&data->mutex) in
-kx022a_fifo_flush().  This preserves synchronization with hardirq
-timestamp updates while avoiding the deadlock.
+mlx90632_write_raw() accepts emissivity values below 0.001, which are
+stored as 0. The object temperature calculation then divides by a
+value proportional to the emissivity, so the next object temperature
+read triggers a divide by zero and an oops.
 
-Fixes: 7c1d1677b322 ("iio: accel: Support Kionix/ROHM KX022A accelerometer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Reject emissivity values that would be stored as 0, and return -ERANGE
+for positive out-of-range values.
+
+Fixes: c87742abfc80 ("iio: temperature: Adding support for MLX90632")
+Acked-by: Crt Mori <cmo@melexis.com>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-Hi maintainers,
+ drivers/iio/temperature/mlx90632.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+diff --git a/drivers/iio/temperature/mlx90632.c b/drivers/iio/temperature/mlx90632.c
+index 74ae36f74e8b..670cccde723a 100644
+--- a/drivers/iio/temperature/mlx90632.c
++++ b/drivers/iio/temperature/mlx90632.c
+@@ -143,7 +143,7 @@
+  * @client: I2C client of the device
+  * @lock: Internal mutex for multiple reads for single measurement
+  * @regmap: Regmap of the device
+- * @emissivity: Object emissivity from 0 to 1000 where 1000 = 1.
++ * @emissivity: Object emissivity from 1 to 1000 where 1000 = 1.
+  * @mtyp: Measurement type physical sensor configuration for extended range
+  *        calculations
+  * @object_ambient_temperature: Ambient temperature at object (might differ of
+@@ -1058,10 +1058,14 @@ static int mlx90632_write_raw(struct iio_dev *indio_dev,
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_CALIBEMISSIVITY:
+-		/* Confirm we are within 0 and 1.0 */
+-		if (val < 0 || val2 < 0 || val > 1 ||
+-		    (val == 1 && val2 != 0))
++		/* Accept only positive values */
++		if (val < 0 || val2 < 0)
+ 			return -EINVAL;
++
++		/* Confirm we are within 0.001 and 1.0 */
++		if (val > 1 || (val == 1 && val2 != 0) || (val == 0 && val2 < 1000))
++			return -ERANGE;
++
+ 		data->emissivity = val * 1000 + val2 / 1000;
+ 		return 0;
+ 	case IIO_CHAN_INFO_CALIBAMBIENT:
 
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/iio/accel/kionix-kx022a.c | 30 +++++++++---------------------
- 1 file changed, 9 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/iio/accel/kionix-kx022a.c b/drivers/iio/accel/kionix-kx022a.c
-index add89512af79..142f1a938524 100644
---- a/drivers/iio/accel/kionix-kx022a.c
-+++ b/drivers/iio/accel/kionix-kx022a.c
-@@ -782,7 +782,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	struct kx022a_data *data = iio_priv(idev);
- 	uint64_t sample_period;
- 	int count, fifo_bytes;
--	bool renable = false;
- 	int64_t tstamp;
- 	int ret, i;
- 
-@@ -804,18 +803,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	 * case is at most one sample period.
- 	 */
- 	if (!irq) {
--		/*
--		 * We need to have the IRQ disabled or we risk of messing-up
--		 * the timestamps. If we are ran from IRQ, then the
--		 * IRQF_ONESHOT has us covered - but if we are ran by the
--		 * user-space read we need to disable the IRQ to be on a safe
--		 * side. We do this using synchronous disable so that if the
--		 * IRQ thread is being ran on other CPU we wait for it to be
--		 * finished.
--		 */
--		disable_irq(data->irq);
--		renable = true;
--
- 		data->old_timestamp = data->timestamp;
- 		data->timestamp = iio_get_time_ns(idev);
- 	}
-@@ -853,7 +840,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	ret = regmap_noinc_read(data->regmap, data->chip_info->buf_read,
- 				data->fifo_buffer, fifo_bytes);
- 	if (ret)
--		goto renable_out;
-+		return ret;
- 
- 	for (i = 0; i < count; i++) {
- 		__le16 *sam = &data->fifo_buffer[i * 3];
-@@ -870,13 +857,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 		tstamp += sample_period;
- 	}
- 
--	ret = count;
--
--renable_out:
--	if (renable)
--		enable_irq(data->irq);
--
--	return ret;
-+	return count;
- }
- 
- static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
-@@ -884,9 +865,16 @@ static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
- 	struct kx022a_data *data = iio_priv(idev);
- 	int ret;
- 
-+	/*
-+	 * Disable the IRQ before acquiring data->mutex so we neither race with
-+	 * hardirq timestamp updates nor deadlock with kx022a_irq_thread_handler()
-+	 * waiting on data->mutex.
-+	 */
-+	disable_irq(data->irq);
- 	mutex_lock(&data->mutex);
- 	ret = __kx022a_fifo_flush(idev, samples, false);
- 	mutex_unlock(&data->mutex);
-+	enable_irq(data->irq);
- 
- 	return ret;
- }
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
+2.56.1
+
 
