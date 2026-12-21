@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874616;
-	b=AgWtRJZ1rSRpifb0K7/kkh15uVnstd7ZC8h1Km6scTC7hXPY027YYHjxbCiziorzRHZK
-	 02iYK651e2J6HKjZ75W5DRlrBNGdxCkcgQ6xRFIRBwQcO82GmOhM+B3Zb4jaub6rC5dPC
-	 GALNhNJiLSs2VhmK45Aj+NmNN0Bkr31y22fGBMV/TrT/yrXeZtHpEMSB0o+R+JSvt8Rf5
-	 A0SI6SePi5ztn6zExRFb61iYRWK5JKtVOTw4B9dxYW7n/onKN8ycozkZpEXAiMCCYB003
-	 A7tADxHUB+00SsuAQBUv5aY79iyCdxzWf8ttNrARN785a+LOD7eYh5dF4NEhWxbQdiw==
+	t=1797874660;
+	b=mK7Z1i5Umcl2qWUvEL8xJdWNM4d/7hYM3+KKpBbDg8dFJUI01JxR6WXKCoyBSGaSmLxa
+	 K4+nhWsZn/IgXQxvwuQ0Atc6bXNkJVB/RXmdAEfuiRLtDH3TzL99cMCYbHTXG0muR3yRP
+	 4x+xe713vipgsc2Dzm41SKhA9j11IBXNEgho2yjRb+wc0Oai4GE/GRAPInoNCesQ+IfVT
+	 NE0dGcvL9RYvQgOqwbdHrSsDF0GTyenGZ1o60TveHq7gg5LqnLh0a33VEvtFJVUxcoLEb
+	 YxkZNP35Z2EXFQSHrJUDniA43H1zsgjxuuz6g0c/QwrzOrZEPK1dwJwcHwkRCBjo5sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
-	b=seRmK4XB5P9eZ2jMBsDGLAF/atUYjxU+k1KH9ac12vjKn8HGgfZrAz1Ykjp1jzGMi/Iy
-	 5XYy9cLTRz7AWxZb3Fe27tI+RIvRtKKVOf60wvQtpKyrgHUF94nm7/KVxr/R3KU7SF6r0
-	 omWMQRsS72LwjkkKeIVSdB6+6WrlwU0tg6VoWnI/sMoyexpOZKgwivn5lstfpMWan3CQl
-	 vUeNLAzqvvCSbzFFDADPanLhip3L609TgYh+/p5V4hSckRnjoaIowriYPAogbGRVEkQwz
-	 CvxgJFEBPuK7aLp6ApbBOI3QcV5cNoA781+NMJxyhRB3Shp3WHJpBcVk814zFzYKH/g==
+	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
+	b=rvMTj6bdtBKMQKps1PGFA0VT8n73vC+NB8qjB6M8YjJmhcKOP+l7ZVEm70Q1fDs5L6Y5
+	 5VjJeIvJABe5YTWp4PiBrlgdmqzOCHnupJtVBr3tw94XaVlWWv6l/cRMq7KrJj2OxyaKh
+	 DIZiibk9jNRcYVZ1L3p0lY6Q9kF5RFPpPmysNWQU6/FEIP4axxPI1D3AnlMxu9VXQcRLk
+	 ad8P4KNIh2quM+K6R8jfHx+TTfCiT292WoiKbwCDCGNFzToBGQG95ueTKeNXB3p10Q1J3
+	 bBJujYppkMQKWgw6IszcazMUgK8/C2p/1HFFDyIFzNDzjxhzpoYRcJD4u+GcjuLqQbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C2D6132175;
-	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6533C6081449;
+	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7351F000E4;
-	Mon, 21 Dec 2026 17:36:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186901F00AC4;
+	Mon, 21 Dec 2026 17:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874616;
-	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
+	s=k20260515; t=1797874660;
+	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Elcs+x+DtGaIjRmSQfOwuBoShSgMHY7MzYvzEuYH7O/KKOw21aVnYmmg5bVaepwK0
-	 G/FcS1YvBL+n4lseHkQ9vUQaC7eQpd4ozz7yhHrjT+CBH2I11lXT/aKD8CeHM/Xanv
-	 6aBvsNbsD1h0Y62bpKTyjbHZUrI31YFPgOlAuhXOo0N++28jYnXje9R2Zn+nQQ2hBb
-	 MSJr/1addJRkUt7m+JEFYOQ7LoBSopFt+mXB9D54odgX2itAbHOJPc+bRJeIfDgqGq
-	 PWjPIPKjUbrM8iKR0kidJFdRE0jRvlJhjLYxBQGHrNf17sC3nnulmYvQA/iemE2p3w
-	 a5nQCqNvCuq7A==
+	b=fGUUF8EmTxvcOtI9ac34hbzpZLRZBDyjy4UAtyxruFPcDKTfiRNpi+DQwq0VXqSQK
+	 5Rfk9D+GE7HHZqJRJirAfGFnW7Ydj4A3PcFTX8cFL5MVYwbMByHcAZXnPq/Qn5mHTk
+	 fNJ2uHkbiJJxY2udUnGCMT+t+X+NwVULdOmWtHdgjhxyYhF8Ki+oenKaLHi5JStgjR
+	 c0X8Nj6WktKgyJKfuxstd5KOLX2KrUwhOp1e17u5dYDmmPNocOaoy+3hpPhr4ff0hZ
+	 KMtVCHVkAHi96RMH3oZbr2XTu8hv3HfZxI8YTtpTveLfShZqJH8rpEvRtvV7XjpFOz
+	 OmIR8kIVrXenQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>,
+Cc: Adi Nata <adinata.softwareengineer@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lars@metafoo.de,
-	Michael.Hennerich@analog.com,
+	lorenzo@kernel.org,
 	jic23@kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] iio: adc: ad4080: add support for AD4885
-Date: Mon, 21 Dec 2026 12:01:21 -0500
-Message-ID: <20261221171316.1184659-766-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] iio: humidity: hts221: fix division by zero in calibration parsing
+Date: Mon, 21 Dec 2026 12:01:46 -0500
+Message-ID: <20261221171316.1184659-791-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,341 +72,366 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Antoniu Miclaus <antoniu.miclaus@analog.com>
+From: Adi Nata <adinata.softwareengineer@gmail.com>
 
-[ Upstream commit cbd8da898f426d5c8065a75dce4a538df7e039ba ]
+[ Upstream commit 9c5b93e663ad3dfdd3ae9335c49f4871339eb2f5 ]
 
-Add support for the AD4885, a dual-channel, 16-bit, 10 MSPS SAR ADC.
+hts221_parse_rh_caldata() and hts221_parse_temp_caldata() divide by
+(cal_x1 - cal_x0) without checking that the two calibration points
+differ can cause division by zero.
 
-The AD4885 is the dual-channel variant of the AD4085, sharing the same
-register map and SPI interface as the rest of the AD4080 family. Like
-the AD4884, it uses two independent ADC channels, each with its own SPI
-configuration interface, but it runs at a lower maximum throughput and
-therefore uses the same maximum LVDS conversion clock count as the
-AD4085.
+Reject zero divisor with -EINVAL, logging the offending calibration
+values. A device with such calibration data cannot produce meaningful
+scale or offset values anyway.
 
-Signed-off-by: Antoniu Miclaus <antoniu.miclaus@analog.com>
+Signed-off-by: Adi Nata <adinata.softwareengineer@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cbd8da898f426` to the checked-out **Linux v7.3.6** tree. Its
-AD4080 driver already supports the two-channel layout and clock setting
-the AD4885 needs. The patch adds 18 lines of device-identification data,
-applies cleanly, and passes a driver-object build and compiled match-
-table checks. It qualifies under the stable rules’ explicit device-ID
-exception. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+The division-by-zero bug is present in this 7.3.6 tree and the fix is a
+small, self-contained probe-time oops fix that applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `iio: adc: ad4080`. Action `add`. The stated
-  intent is to let the existing driver recognize the AD4885.
-- **1.2 Record:** The only trailers are `Signed-off-by: Antoniu Miclaus
-  <antoniu.miclaus@analog.com>` and `Signed-off-by: Jonathan Cameron
-  <jonathan.cameron@oss.qualcomm.com>`. The commit carries no report,
-  test, review, link, `Fixes:`, or stable trailer.
-- **1.3 Record:** The author describes a dual-channel, 16-bit, 10 MSPS
-  SAR ADC with the family register map and SPI interface. Its channel
-  layout follows the AD4884 and its maximum LVDS conversion clock count
-  follows the AD4085. The message identifies no crash, affected kernel
-  version, or regression. [Original
-  submission](https://lore.kernel.org/linux-
-  iio/20260907101944.9748-3-antoniu.miclaus@analog.com/)
-- **1.4 Record:** This is explicit hardware enablement. The diff
-  contains no hidden error-handling, synchronization, or resource-
-  lifetime fix.
+**Step 1.1.** Record: [iio: humidity: hts221] [fix] [reject calibration
+data that would divide by zero while computing temperature and humidity
+scale].
 
-### Phase 2 — Diff
+**Step 1.2.** Tags on mainline commit `9c5b93e663ad3`:
+- Signed-off-by: Adi Nata `<adinata.softwareengineer@gmail.com>`
+  (author)
+- Reviewed-by: Andy Shevchenko `<andriy.shevchenko@intel.com>`
+- Signed-off-by: Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>`
+  (IIO maintainer, committer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review and is not a reason to reject the
+  patch.
 
-- **2.1 Record:** One file, `drivers/iio/adc/ad4080.c`, with 18
-  additions, zero deletions, and five hunks. No function body changes.
-- **2.2 Record:** The five hunks add (1) product ID `0x005D`, (2) two
-  signed 16-bit channels at indices 0 and 1, (3) a chip descriptor using
-  the family scale table, two channels, and LVDS count `8`, (4) the SPI
-  name `ad4885`, and (5) the OF compatible `adi,ad4885`. Both match
-  entries point to the new descriptor.
-- **2.3 Record:** The missing match entries are what prevent normal
-  binding under the device’s own identity. The product-ID read happens
-  later during channel setup. A mismatch there logs an informational
-  message and does not abort probe. [SPI matching](/home/sasha/linux-
-  cve/drivers/spi/spi.c:558) · [Product-ID check](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:693)
-- **2.4 Record:** Regression risk is low. The new names are exact
-  matches, existing entries retain their data, and the new values have
-  local precedents. The compiled object confirmed that both names select
-  the intended descriptor. Physical operation remains unverified.
-  [AD4884 channels](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:550)
-  · [AD4085 clock setting](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:605)
+**Step 1.3.** Record: Both `hts221_parse_temp_caldata()` and
+`hts221_parse_rh_caldata()` divide by `(cal_x1 - cal_x0)` with no check
+that the points differ. Symptom is a division by zero. The patch returns
+`-EINVAL` and logs the values. The author states that identical points
+cannot produce a meaningful scale or offset. No affected version range
+is given. Root cause is missing validation of factory calibration
+registers before the division.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is an explicit bug fix, not a disguised
+cleanup. It was submitted as patch 5/5 of a series whose cover letter
+also contains style and logging changes; those other patches are
+separate commits.
 
-- **3.1 Record:** There is no bug-introducing line to blame. The base
-  driver came from `6b31ba1811b68` in v6.17. The dual-channel
-  infrastructure came from `370461ac8d51c` in v7.2. Blame identifies
-  `7853cf5b65d2b` as the source of the AD4884 channel layout and
-  `419a96f82474e` as the source of the AD4085 clock value. All are
-  present in this checkout.
-- **3.2 Record:** No `Fixes:` target was supplied. There is no
-  identified regression to trace.
-- **3.3 Record:** Local history includes AD4883 support
-  (`fa20007026186`), backend data-size configuration (`d39afd249d1ef`),
-  and a chip-identification fix (`dcffada9bf322`). Upstream submitted
-  the candidate as patch 2/2 alongside binding update `969b6583582ed`.
-- **3.4 Record:** Antoniu Miclaus is the listed AD4080 driver maintainer
-  and authored the dual-channel support, AD4884 support, and backend
-  data-size change. Jonathan Cameron is the listed IIO maintainer.
-  [Driver ownership](/home/sasha/linux-cve/MAINTAINERS:1510) · [IIO
-  ownership](/home/sasha/linux-cve/MAINTAINERS:12691)
-- **3.5 Record:** All runtime prerequisites are present. The companion
-  patch adds the compatible to the DT schema and its two-channel branch.
-  It matters for validating board descriptions. The driver builds and
-  its match tables work independently of the YAML change. [Local
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/iio/adc/adi,ad4080.yaml:100)
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1.** Record: One file, `drivers/iio/humidity/hts221_core.c`,
++22/−0. Functions modified: `hts221_parse_temp_caldata()`,
+`hts221_parse_rh_caldata()`. Single-file surgical fix.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. Cameron endorsed the driver patch on September 13,
-  initially waited for DT feedback, and recorded applying it upstream on
-  September 21. The retrieved thread contains no driver objection or
-  stable nomination. [Review](https://lore.kernel.org/linux-
-  iio/20260913232155.5b8d226f@jic23-hlaptop/) · [Follow-
-  up](https://lore.kernel.org/linux-
-  iio/20260921031321.45893860@jic23-hlaptop/)
-- **4.2 Record:** `b4 dig -w` confirmed that Cameron, IIO reviewers
-  David Lechner and Nuno Sá, DT maintainers, and the IIO, Device Tree,
-  and kernel lists received the patch. Cameron’s reply provides direct
-  evidence of review.
-- **4.3 Record:** There is no linked bug report or named reporter. The
-  six-message thread supplies neither a hardware-test result nor an
-  affected-user count.
-- **4.4 Record:** Patch 1/2 documents two chip selects and two IIO
-  backends. An automated reviewer flagged that the schema constrains the
-  number of `io-backends` entries when supplied, but does not require
-  the property itself. The local schema confirms that observation. The
-  driver checks each backend lookup and returns its error on failure.
-  [Binding submission](https://lore.kernel.org/linux-
-  iio/20260907101944.9748-2-antoniu.miclaus@analog.com/) · [Schema
-  review](https://lore.kernel.org/linux-
-  iio/20260907102827.02AA31F00A3A@smtp.kernel.org/) · [Backend
-  lookup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:843)
-- **4.5 Record:** I found no stable-specific discussion. Direct archive
-  requests returned HTTP 403/503, and indexed searches produced no
-  matching discussion. The broader stable-list history remains
-  unverified and carries no weight in the verdict.
+**Step 2.2.** Record:
+- After both calibration X values are read, `cal_x1 == cal_x0` returns
+  `-EINVAL` via `dev_err_probe()` instead of dividing.
+- After `*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0)`, a
+  zero slope also returns `-EINVAL`.
+- Both functions run from probe, before the IIO device is registered.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: [logic / arithmetic safety] Equal X calibration
+points make the existing `/ (cal_x1 - cal_x0)` a divisor of zero (lines
+285 and 324 in this tree). A zero slope is then used as the divisor in
+`hts221_get_sensor_offset()` (`div_s64(..., slope)` at line 381).
+`div_s64()` is implemented as a plain signed `/`
+(`include/linux/math64.h`). On x86, a kernel-mode divide error reaches
+`die()` (`arch/x86/kernel/traps.c` `do_trap_no_signal()`).
 
-- **5.1 Record:** No functions were added or modified. The affected
-  consumers are the existing SPI match and AD4080 probe paths.
-- **5.2 Record:** The SPI bus uses `spi_match_device()` and
-  `spi_probe()`. The latter invokes the registered `ad4080_probe()`,
-  which retrieves the firmware or SPI-ID match data. [SPI bus
-  callbacks](/home/sasha/linux-cve/drivers/spi/spi.c:644) · [Driver
-  registration](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:906)
-- **5.3 Record:** With `num_channels = 2`, probe creates the ancillary
-  SPI device and regmap, obtains both backends, and calls
-  `ad4080_setup()`. Per-channel setup configures the backend data width
-  and, when LVDS conversion is enabled, programs the descriptor’s clock
-  count. [Probe](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:807) ·
-  [Channel setup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:713)
-- **5.4 Record:** The normal path is hardware enumeration → SPI match →
-  driver probe → per-channel setup → IIO device registration. Userspace
-  gains access after successful registration. The relevant trigger is
-  device enumeration or binding. [IIO registration](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:865)
-- **5.5 Record:** Both local AD4883 and AD4884 descriptors use the same
-  two 16-bit channel definitions. The AD4085 already uses clock count
-  `8`, and the local AD408X backend explicitly handles 16-bit samples.
-  [Sibling layouts](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:545)
-  · [Backend format handling](/home/sasha/linux-cve/drivers/iio/adc/adi-
-  axi-adc.c:443)
+**Step 2.4.** Record: Obviously correct and minimal. Valid distinct
+points with a non-zero slope behave as before. `hw->dev` is assigned in
+`hts221_probe()` before either parser runs, and `dev_err_probe()` is
+already used in this file. Regression risk is low: only degenerate
+calibration fails probe instead of oopsing. Probe still logs its own
+"failed to get … calibration data" message, so the new `dev_err_probe()`
+line adds a second log; that is noisy, not a behavior bug. No API or
+structure changes.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138e`. The local driver has the required structures, macros,
-  and probe path. Its SPI and OF tables omit AD4885. [Local match
-  tables](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:872)
-- **6.2 Record:** `git apply --check --verbose` passed for the driver
-  patch with line offsets only. The companion schema patch also passed
-  independently. I applied the driver patch to a temporary copy and
-  built `ad4080.o` for x86-64 with `CONFIG_AD4080=m`, SPI, OF, and
-  `W=1`. The build passed.
-- **6.3 Record:** Scoped source and history searches found no equivalent
-  AD4885 support. The local address-ascension fix changes how the chip
-  ID is read. It does not provide an AD4885 match. The reviewed checkout
-  files remained untouched.
+**Step 3.1.** Record: The divisions come from `e4a70e3e7d846a` ("iio:
+humidity: add support to hts221 rh/temp combo device", 2016-10-23). `git
+blame` attributes the divisor lines to that commit. It is an ancestor of
+HEAD. The 2018 commit `bf388e3a9429b` only fixed sparse endian warnings
+in these functions; it did not add a zero check.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: No Fixes: tag. The introducing commit is the
+driver addition above, and it is in this tree.
 
-- **7.1 Record:** **PERIPHERAL** for this decision. The change is
-  confined to one model in one Industrial I/O ADC driver. [Driver
-  configuration](/home/sasha/linux-cve/drivers/iio/adc/Kconfig:93)
-- **7.2 Record:** The scoped 20-commit ADC history shows active
-  maintenance, including match-data validation and sampling fixes. The
-  AD4080 file history separately establishes when its dual-channel
-  support arrived.
+**Step 3.3.** Record: On mainline the fix is `9c5b93e663ad3`, the last
+commit touching this file. It sits after three other Adi Nata commits
+(`read_avail`, unknown-whoami fallback, `dev_err_probe()` conversion).
+`git describe` places it at `v7.3-rc1-16-g9c5b93e663ad3`, and it is not
+an ancestor of v7.3 or of this 7.3.6 checkout. No later follow-up
+touches the file. The fix is standalone: `git apply --check` of
+`9c5b93e663ad3` against this tree succeeds even though the whoami and
+`dev_err_probe()` commits are absent. `read_avail` is already here as
+`64bc7075c11e0`.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Adi Nata’s only hts221 commits are that four-patch
+set. Review and commit came from Andy Shevchenko and Jonathan Cameron,
+not from a one-off unreviewed change.
 
-- **8.1 Record:** The affected population is systems with an AD4885, the
-  AD4080 driver enabled, and the board resources needed for its two
-  channels.
-- **8.2 Record:** The limitation occurs on normal enumeration under
-  `ad4885` or `adi,ad4885`. It is deterministic and hardware-specific.
-  The traced path supplies no unprivileged syscall trigger. The generic
-  manual bind attribute has mode `0200`. [Manual
-  binding](/home/sasha/linux-cve/drivers/base/bus.c:258)
-- **8.3 Record:** **MEDIUM**, confined to hardware availability. An
-  AD4885 identified by its own name cannot reach normal IIO registration
-  through this driver. The evidence establishes no crash, corruption, or
-  security impact.
-- **8.4 Record:** Benefit is high for an affected board because the
-  change enables normal binding. Regression risk is low because all five
-  additions describe the new part, while probe and data handling use
-  existing code. The remaining uncertainty is physical ADC operation.
+**Step 3.5.** Record: The diff uses `hw->dev` and `dev_err_probe()`,
+both already present. It does not require the other series commits. It
+can be applied alone.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes the exact missing
-  IDs, existing runtime support, maintainer review, clean application,
-  successful build, and verified compiled descriptors. The limitations
-  are the lack of an on-hardware result and the local schema’s omission
-  of the compatible. Companion `969b6583582ed` addresses that omission
-  and also applies cleanly.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly allow a device ID as an alternative to a bug fix.
-  [Stable acceptance criteria](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 4.1.** Record: `b4 dig -c 9c5b93e663ad3` found [PATCH v2 5/5] at
+`https://patch.msgid.link/20260813153129.12423-6-
+adinata.softwareengineer@gmail.com`. Series revisions: v1 (2026-08-08)
+and v2 (2026-08-13). The applied patch matches v2. Cover letter: "No
+HTS221 hardware was available." Build of the three modules plus i2c-stub
+with registers preloaded via `i2cset` exercised the calibration error
+path. Jonathan Cameron applied the series to iio.git testing
+(2026-08-17); Andy Shevchenko sent Reviewed-by for the series. No NAK.
+No reviewer asked for Cc: stable. The cover letter groups this fix with
+style and logging work; only this commit is the divisor check.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Maintainer review, `W=1` object
-build, and compiled match-data checks. Test coverage stops short of
-hardware. |
-| Fixes a real user bug | FAIL | The submission adds recognition for a
-previously unsupported part. |
-| Fixes a serious fault | FAIL | The demonstrated impact is loss of
-device availability. |
-| Small and contained | PASS | One driver, 18 added lines, zero function
-changes. |
-| No new feature or API beyond device support | PASS | The new ID
-selects existing SPI, IIO, and backend operations. |
-| Applies to this checkout | PASS | Clean application and successful
-compilation against v7.3.6. |
+**Step 4.2.** Record: Recipients included Lorenzo Bianconi (original
+driver author), Jonathan Cameron, David Lechner, Nuno Sá, Andy
+Shevchenko, linux-iio, and linux-kernel-mentees. Andy reviewed; Jonathan
+applied.
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. The channel and timing data are necessary to
-  identify this variant correctly. An AD4884 alias would select clock
-  count `2` where the AD4885 descriptor specifies `8`.
-- **9.4 Record:** The device-ID exception resolves the ordinary bug-fix
-  criteria. The candidate is technically suitable for this checkout. Its
-  companion binding is appropriate alongside it for DT validation.
+**Step 4.3.** Record: No Reported-by and no bugzilla or syzbot link. The
+defect was found by inspection and checked with i2c-stub, not from a
+field oops report.
 
-### Verification
+**Step 4.4.** Record: Series mates are read_avail (already in this
+tree), a blank-line style patch, an unknown-whoami behavior change, and
+a `dev_err_probe()` conversion. Those last two are not in 7.3.6 and are
+not needed for this fix.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the SHA, author, committer, full body, and two trailers. |
-| 2 | `git show --numstat --patch`, zero-context diff, and `git show
---check` verified all five additions, the 18/0 count, and clean
-whitespace. |
-| 3 | Targeted `git blame`, path- and author-limited `git log`, `git
-show`, tag ancestry checks, and `MAINTAINERS` verified provenance,
-release boundaries, related commits, and maintainer roles. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read all
-six archived messages. Direct web fetches failed. The recovered mailbox
-verified the series and review. Separate stable-list and web searches
-were inconclusive. |
-| 5 | Semcode was unavailable. `git grep` and source reads traced SPI
-matching, probe dispatch, ancillary SPI setup, backend lookup, register
-programming, and IIO registration. Sibling descriptor and backend reads
-verified the channel and timing precedents. |
-| 6 | `git describe`, Makefile version fields, ancestry, local searches,
-and two apply checks verified the target and applicability. The
-temporary build succeeded. `nm`, `objdump`, and assertions against the
-compiled object verified both match pointers, product ID `0x005D`, two
-channels, the shared scales, the AD4884 channel layout, and clock count
-`8`. |
-| 7 | Read the ADC Kconfig and Makefile, relevant `MAINTAINERS` entries,
-and the last 20 path-limited ADC commits. |
-| 8 | Checked both local match tables, SPI matching, probe
-prerequisites, manual-bind permissions, and the registration path. These
-establish the hardware-specific availability impact. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-companion schema diff. **Unverified:** physical sampling and timing on
-AD4885 hardware, affected installation count, and exhaustive stable-list
-history. |
+**Step 4.5.** Record: The matched thread never mentions stable. A
+separate stable-list search could not be completed (lore returned an
+Anubis challenge). UNVERIFIED whether anyone later nominated it on
+stable@.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: `hts221_parse_temp_caldata`,
+`hts221_parse_rh_caldata`. The slope result is consumed by
+`hts221_get_sensor_scale` and `hts221_get_sensor_offset`.
+
+**Step 5.2.** Record: Both parsers are called only from `hts221_probe()`
+(lines 584 and 598). Probe is called from `hts221_i2c_probe()` and
+`hts221_spi_probe()`, which are the I2C and SPI driver `.probe` hooks.
+Offset is reached from `hts221_read_raw()` → `__hts221_read_raw()` →
+`hts221_get_sensor_offset()` on `IIO_CHAN_INFO_OFFSET`.
+
+**Step 5.3.** Record: Parsers use `regmap_read` / `regmap_bulk_read`,
+then integer division into `slope` and `b_gen`. Offset uses
+`div_s64(b_gen * 1000000000LL, slope)`.
+
+**Step 5.4.** Record: Equal X values oops in probe when the driver binds
+(boot or module load) if calibration registers match, including both
+zero. A non-zero X delta with a truncated-to-zero slope probes
+successfully and oopses later when userspace reads the channel offset. A
+normal factory-calibrated part never hits either path. Binding the
+driver is not a typical unprivileged syscall; the offset read is a
+normal sysfs read only after a degenerate device has probed.
+
+**Step 5.5.** Record: The same unchecked pattern is duplicated for
+temperature and humidity, and this commit fixes both. No other copy in
+this driver.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is v7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe HEAD`), detached at
+`stable/linux-7.3.y`. The unguarded divisions are at `hts221_core.c:285`
+and `:324`. The bug has been in-tree since the 2016 driver addition.
+`9c5b93e663ad3` is not an ancestor of HEAD.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of the mainline
+patch against this tree succeeded. The file differs from the patch
+parent only in whoami handling and probe `dev_err` vs `dev_err_probe`
+logging, outside the hunks.
+
+**Step 6.3.** Record: No other commit on this file mentions division by
+zero. The check is not already present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [IIO humidity, `CONFIG_HTS221` in
+`drivers/iio/humidity/Kconfig`, not staging] [PERIPHERAL]. Users are
+boards with an ST HTS221 on I2C or SPI.
+
+**Step 7.2.** Record: The driver is mature (added 2016). Recent history
+is small: read_avail, direct-mode helpers, devm regulator. Not a fast-
+moving subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and config-specific
+(`CONFIG_HTS221` plus an I2C or SPI device).
+
+**Step 8.2.** Record: Trigger is calibration registers with `x1 == x0`,
+or a slope that divides to zero. Normal parts ship with two distinct
+factory points, so this is uncommon. It is realistic for blank, corrupt,
+or stuck-at calibration data and for a device that returns identical
+register values. Not a general unprivileged syscall bug.
+
+**Step 8.3.** Record: [kernel oops via divide error during probe, or on
+a later offset read] [CRITICAL when it happens]. A sensor on the board
+can take down boot or module load instead of failing probe.
+
+**Step 8.4.** Record: Benefit is high for affected boards (crash becomes
+a logged `-EINVAL` and probe failure) and zero for healthy devices. Risk
+is very low: 22 added lines, no lock, no API, no change for valid
+calibration. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real divide-by-zero, kernel `die()` on x86, bug
+present since 2016 and still in 7.3.6, 22-line fix, applies cleanly,
+reviewed by Andy Shevchenko, applied by the IIO maintainer, error path
+exercised with i2c-stub, no follow-up fix.
+
+Against: no field report or syzbot; only bad calibration data triggers
+it; peripheral driver; not tested on physical HTS221 hardware; series
+neighbors include non-fixes that must not be pulled in with it.
+
+Unresolved: whether stable@ was discussed outside the iio thread.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The checks match the two
+   divisors; i2c-stub covered the error path; maintainer applied it.
+2. Fixes a real bug that affects users? PASS. Identical or degenerate
+   calibration oopses the kernel on driver bind or offset read.
+3. Important issue? PASS. Kernel oops, severity critical when triggered.
+   Trigger is uncommon.
+4. Small and contained? PASS. +22 in one file, two functions.
+5. No new features or APIs? PASS. Failed probe with `-EINVAL` only.
+6. Can apply to this tree? PASS. `git apply --check` succeeded.
+   `dev_err_probe` and `hw->dev` already exist.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport this commit alone to 7.3.y. Do not take the
+whoami fallback or the probe-logging conversion with it; they are
+separate behavior and cleanup changes, and this patch does not need
+them.
+
+## Verification
+
+- [Phase 1] Parsed `9c5b93e663ad3` message: fix subject, SOB Adi Nata,
+  Reviewed-by Andy Shevchenko, SOB Jonathan Cameron; no Fixes/Reported-
+  by/Cc stable
+- [Phase 2] Diff is +22/−0 in `hts221_core.c`; adds `cal_x1 == cal_x0`
+  and `!*slope` returns of `-EINVAL` in both parsers
+- [Phase 2] Current tree lines 285 and 324 divide by `(cal_x1 - cal_x0)`
+  with no check; line 381 `div_s64(..., slope)`
+- [Phase 2] `div_s64()` in `include/linux/math64.h` uses `/`; x86
+  `do_trap_no_signal()` calls `die()` for kernel-mode traps
+- [Phase 2] `hw->dev` set at `hts221_probe()` line 553, before the
+  parsers; `dev_err_probe` already used at line 530
+- [Phase 3] `git blame`: divisor lines from `e4a70e3e7d846a`
+  (2016-10-23); ancestor of HEAD
+- [Phase 3] `bf388e3a9429b` only removed sparse `__le16` warnings
+- [Phase 3] `git merge-base --is-ancestor 9c5b93e663ad3 HEAD` is false;
+  same for `ceeae1f9fc296` and `e873c4919eceb`
+- [Phase 3] `git apply --check` of `9c5b93e663ad3` against this tree:
+  APPLY_OK
+- [Phase 3] No commits on this file after `9c5b93e663ad3` on
+  `origin/master`
+- [Phase 4] `b4 dig -c 9c5b93e663ad3`: v2 5/5, lore
+  `20260813153129.12423-6-adinata.softwareengineer@gmail.com`; v1 and v2
+  only
+- [Phase 4] `b4 dig -w`: IIO maintainers and linux-iio were addressed
+- [Phase 4] Thread: Jonathan applied the series; Andy Reviewed-by;
+  i2c-stub test stated; no stable nomination and no NAK in the saved
+  mbox
+- [Phase 5] Callers: parsers only from `hts221_probe`; probe from
+  `hts221_i2c_probe` and `hts221_spi_probe`; offset from
+  `hts221_read_raw`
+- [Phase 6] `git describe HEAD` = v7.3.6; Makefile 7.3.6; buggy code
+  present; fix absent
+- [Phase 6] `git describe 9c5b93e663ad3` = `v7.3-rc1-16-g9c5b93e663ad3`;
+  commit is in `v7.3..origin/master` for this file
+- [Phase 7] `CONFIG_HTS221` in `drivers/iio/humidity/Kconfig`, not
+  staging
+- [Phase 8] Failure mode: kernel divide-error oops on probe or offset
+  read
+- UNVERIFIED: stable@ archive search (lore Anubis challenge). Not used
+  as a reason to accept or reject
 
 **YES**
 
- drivers/iio/adc/ad4080.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ drivers/iio/humidity/hts221_core.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/iio/adc/ad4080.c b/drivers/iio/adc/ad4080.c
-index 7b3b338886b47..dbdcd4f61c055 100644
---- a/drivers/iio/adc/ad4080.c
-+++ b/drivers/iio/adc/ad4080.c
-@@ -137,6 +137,7 @@
- #define AD4880_CHIP_ID						0x0059
- #define AD4883_CHIP_ID						0x005B
- #define AD4884_CHIP_ID						0x005C
-+#define AD4885_CHIP_ID						0x005D
+diff --git a/drivers/iio/humidity/hts221_core.c b/drivers/iio/humidity/hts221_core.c
+index 76a391f421f5e..e1096e259227d 100644
+--- a/drivers/iio/humidity/hts221_core.c
++++ b/drivers/iio/humidity/hts221_core.c
+@@ -249,6 +249,7 @@ int hts221_set_enable(struct hts221_hw *hw, bool enable)
  
- #define AD4080_MAX_CHANNELS					2
- 
-@@ -552,6 +553,11 @@ static const struct iio_chan_spec ad4884_channels[] = {
- 	AD4880_CHANNEL_DEFINE(16, 16, 1),
- };
- 
-+static const struct iio_chan_spec ad4885_channels[] = {
-+	AD4880_CHANNEL_DEFINE(16, 16, 0),
-+	AD4880_CHANNEL_DEFINE(16, 16, 1),
-+};
-+
- static const struct ad4080_chip_info ad4080_chip_info = {
- 	.name = "ad4080",
- 	.product_id = AD4080_CHIP_ID,
-@@ -672,6 +678,16 @@ static const struct ad4080_chip_info ad4884_chip_info = {
- 	.lvds_cnv_clk_cnt_max = 2,
- };
- 
-+static const struct ad4080_chip_info ad4885_chip_info = {
-+	.name = "ad4885",
-+	.product_id = AD4885_CHIP_ID,
-+	.scale_table = ad4080_scale_table,
-+	.num_scales = ARRAY_SIZE(ad4080_scale_table),
-+	.num_channels = 2,
-+	.channels = ad4885_channels,
-+	.lvds_cnv_clk_cnt_max = 8,
-+};
-+
- static int ad4080_setup_channel(struct ad4080_state *st, unsigned int ch)
+ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
  {
- 	struct device *dev = regmap_get_device(st->regmap[ch]);
-@@ -882,6 +898,7 @@ static const struct spi_device_id ad4080_id[] = {
- 	{ .name = "ad4880", .driver_data = (kernel_ulong_t)&ad4880_chip_info },
- 	{ .name = "ad4883", .driver_data = (kernel_ulong_t)&ad4883_chip_info },
- 	{ .name = "ad4884", .driver_data = (kernel_ulong_t)&ad4884_chip_info },
-+	{ .name = "ad4885", .driver_data = (kernel_ulong_t)&ad4885_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad4080_id);
-@@ -899,6 +916,7 @@ static const struct of_device_id ad4080_of_match[] = {
- 	{ .compatible = "adi,ad4880", &ad4880_chip_info },
- 	{ .compatible = "adi,ad4883", &ad4883_chip_info },
- 	{ .compatible = "adi,ad4884", &ad4884_chip_info },
-+	{ .compatible = "adi,ad4885", &ad4885_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, ad4080_of_match);
++	struct device *dev = hw->dev;
+ 	int err, *slope, *b_gen, cal0, cal1;
+ 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
+ 	__le16 val;
+@@ -279,10 +280,20 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ 		return err;
+ 	cal_x1 = le16_to_cpu(val);
+ 
++	if (cal_x1 == cal_x0)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid temperature calibration points (x0 %d, x1 %d)\n",
++				     cal_x0, cal_x1);
++
+ 	slope = &hw->sensors[HTS221_SENSOR_T].slope;
+ 	b_gen = &hw->sensors[HTS221_SENSOR_T].b_gen;
+ 
+ 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
++	if (!*slope)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid temperature calibration slope (y0 %d, y1 %d)\n",
++				     cal_y0, cal_y1);
++
+ 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
+ 		 (cal_x1 - cal_x0);
+ 	*b_gen *= 8;
+@@ -292,6 +303,7 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ 
+ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
+ {
++	struct device *dev = hw->dev;
+ 	int err, *slope, *b_gen, data;
+ 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
+ 	__le16 val;
+@@ -318,10 +330,20 @@ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
+ 		return err;
+ 	cal_x1 = le16_to_cpu(val);
+ 
++	if (cal_x1 == cal_x0)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid rh calibration points (x0 %d, x1 %d)\n",
++				     cal_x0, cal_x1);
++
+ 	slope = &hw->sensors[HTS221_SENSOR_H].slope;
+ 	b_gen = &hw->sensors[HTS221_SENSOR_H].b_gen;
+ 
+ 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
++	if (!*slope)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid rh calibration slope (y0 %d, y1 %d)\n",
++				     cal_y0, cal_y1);
++
+ 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
+ 		 (cal_x1 - cal_x0);
+ 	*b_gen *= 8;
 -- 
 2.53.0
 
