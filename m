@@ -1,62 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828381;
-	b=v1QdetJ04H+/zGb+4Fr1qbr+N8R5u1w6d2MCq2z1mGYrs36VAFjxHivctDCylYp+aju0
-	 ld2SMgmwfCCwACbu9eX2z/ybywGI86vlyWxxyn3ltuZt+80AoZ8Uj2/wvI9T2/7ELbEJL
-	 2RpZXwOPmqQFDdkNnj5eOpnJ0x2l4utTZ+dsSLWLCBbIZXuTXC1vhs6BnNGiPBN2sIff4
-	 Fx/VzujiOlQgzHWZ9wyUi84e208W0pQ2Hk5lRZE048s1Hr5BZgUAAl0RQwgJdhFl1Z3gg
-	 /BjkkTRYOt+dFKAhCkQM5sqbGypI29apxfqsxEoxa6jzhqFQZbP1yAP4NOfTbmg27dQ==
+	t=1797828442;
+	b=qSU3LUrnEkRyabxmTWV145Z/wl8P12YQ3gDMowx75P5duktDjiLOYkQCwZ3abuUMXknP
+	 nD3VPUCE7UWniW9WB7L+nLlrrIAHOqButqBCddLhaxV0S684PluQBuij0b+1gJ5mOoTSD
+	 1Iz78IkuIVeIX0sHp1xwOGCOQlJmdTg4QZ1d1Zrtp5h6DLl7tVT6BTJbXU+UXux3jcCx0
+	 GcMfDp1hQjshqIzB0nI5rlySPTU1YaTM/yI79mddzRC7uCshCdyUQwV23C1sR+38uwPB1
+	 4S/SIYP8D/eCf1cP4JzxGFYT2hqlgzLl38fYfFh4selNk91Sd2ELsPeBH9lAPwXHnSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828381;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=AymBiYfYA/dJchHMUen4hm0pe9sMYSvlrz2MNhxh/4Y=;
-	b=lqw1uwYE1coxSN6iCWLWDGa6c4AL2EXND1R6mtmh0RYGpHjuLI7MveU5wTdMAUmFYmc3
-	 6jGEJs31fO2F2K1s/qByA5srrC6fqsHZquQXC9VK1IdSv+3ldGk5Kq/4cvEqpSvLObi+X
-	 13ktdkVgiCsRzflbSiSkfMdWYI9v9hSrJFaF29aabTCi+78A38VabtoqYWFHR8wYhUgyx
-	 kqy6ImLkJZSQu+kT/MUFQQWtHLajLR6O19Qan1Y1itzXrxsPYRmrX1foC+/PneVDc/Ezl
-	 uyu7izYG5niwBrsvR1MiKPMJz7lbOXcCTRA6zJRiRILZof+RCDQPt6Svb7O+7I5xhZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828442;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=BzWPyZDOS0zSIS3tNaXRfeNJdmrlPSdrC9hgETglbGc=;
+	b=yat5taKUj8Lpl8DKYtXTqbZOSArF32ILylzf8ANjh6jy9XnJwTEC7h01WTVPB2i13QjR
+	 nUN5Jz1eulZsTcYeJqmjyEhj+jGxxk8x4BPWmKYRerURWpvqVi7kytCLi1adsntLQIxRl
+	 neyJShXxVmSAFR3k7o6DFSwqZsbdp9y/Vys2qV0oHKYEkuDszyZ3jEr3/yexzV/YXZlx8
+	 bXklaRUMZjksWWSeZxwxriKuvo8akE+Ulxenvjrc8MeOO487Rehhmho48MpMn7IZME9ci
+	 DTPu05zi5I/hMrKjake7Tqb4MovPtjetGSUavz2Pz45600OY2EEXc6S1/cM2f5Xvk8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GQPRwrjv;
-	arc=none smtp.remote-ip=91.218.175.42
-Received: from mta0.migadu.com (out-42.mta0.migadu.com [91.218.175.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="V4jlqQ/h";
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BE0606A31A
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 04:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00BE0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5632F606A31A;
+	Mon, 21 Dec 2026 04:47:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5632F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GQPRwrjv
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wRnhSA8agLGi3TIGOHDre5vIGCD1d69lVXtnljCoEYU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797828377; v=1; x=1798433177;
- b=GQPRwrjvMVP+UWUJuX3kmYk1LXpGfkf04hF3kSwj7mDuoAxCZMZ3nnrTyTWPmZha9/Bkr5+r
- KB3p0tQbncyXDoh1RGhHyP2RzpEji3ukYwqUFFL6leS57tsV4NRrz4LydnNYAFBAYJdBxufpmu6
- UjmETaOdraYlGeQxih1vNk9Q=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f8441a9e13417102;
-	Mon, 21 Dec 2026 04:46:17 +0000
-X-Mizu-Trace-ID: f8441a9e13417102
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 04:46:07 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
-	siratul.islam@linux.dev, maxwell@maxwelld.cc
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v5 0/2] iio: chemical: Add driver and bindings for acd10
-Message-ID: <cover.1797825470.git.akhilesh.patil@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=V4jlqQ/h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797828431; bh=BzWPyZDOS0zSIS3tNaXRfeNJdmrlPSdrC9hgETglbGc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=V4jlqQ/hIivzWHqLiHe43puQIdrreVYKohTrzfKaLqFmHGhslIrzDrImwog4WJA07
+	 KVVW9xd4dVmuEIUzAj+/kTKZx1d5anprbzz1siKZX/g1Brr1r5neLZZGKcCG+A/Q0L
+	 hs7LPJCyU7F/veJMkNYgXLoeS0S5NpmMbSI3W04Q=
+Received: from [192.168.123.32] ([122.191.224.171])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id BC7B7EDF; Mon, 21 Dec 2026 12:47:07 +0800
+X-QQ-mid: xmsmtpt1797828427tviow43fe
+Message-ID: <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+X-QQ-XMAILINFO: OZMlMiGBv3y9S9rseb1ZnZG75YdNO0vnESb5Rt/WUmgcpsuMn2iCaoS8/kG58B
+	 pDk12O1W24XvxE4SK5xKNRA6n8ZV+fzhR8SFxDOdWJpGYXaugzlwnnZHBG0Imw0l8VEU03PaHa8V
+	 l5mU4gooWeQlMHOUK/aSDVPTeO6Re8w6bgCSxGoWD6zACE8oj20rjb90KlPRBP1cHCfUh0eeADZx
+	 2eMznGiClnddFTIlb57LGvvn6gaINg8AL0lYw8FMUdBGnZ4tz+7KazIa1j9y0Erd2PgO0qxj6aYH
+	 VhIGZtICDB1xjcF49SjXSnqKgdNYnHG/DrE+9RsjOukHEQ0Kjb6FKiDJxKLHhnBQWSOALRhgqAMi
+	 IXAJht3DqOVkPWhQyr/i78EEHn6VK7oJ1qcJL3KjYUhS+sqqMQjH1eTvQUXyjhAOjZ6DHglPse4X
+	 e2eSvG007a7Jleznklu+vRSFp0TQx0h+KMdi00y+THcWGWAyCDX0GnSkMGMa0RxiZS64s/y/i773
+	 H5upz03fkgxq42uJdGNJ22BwMY08H5GFsusoIS0HZ6HSM5H2RWz277xOSRLvWSA5UPM0gFY+rKNU
+	 IpkXv0puzGpPLpYgTCbDGt9uODWZ+eLEwbER5niIPXP7QoJLlR2zZsrVoPWrzVGS0vJ2aTBoAGzV
+	 O1eiqngzsteuwryjOJU4jDC7d5pVzk3VTAwxNES3akY1WRx8GMeWaDj7/V5dwDRWRrrG1iJYys4v
+	 PirI4KuQexBdJS5S4tvbqTfN8GB4r61eMwYeytKeHtvUlaFc+DnUTMq9Cv9voMYvYv1q1F8Q5GHv
+	 wk74+hznsgsIElvCjot5LS8yZxxHl2aL5eWtwSmscJx98z6+b4knK+9dKSwRC4JDs50pOPO88h1w
+	 bhgzGqGzCAdEaxExq03cstlwXD+4nsePSjcN0W+9VK1LyPQC6LIzJW/5gf+ZwgaYuY0aIPdTNNA3
+	 54MxghBsg5WC7taSbvn8sP9Q3KGBPXHx3XCJQYvoXgsnDA7BJb/Q8p23j3X4aJAs5whYxYGsE4MV
+	 3dwqq7t2J746yus6FrspVLNpCbrF4bTKFvltXihSD8oduWygTXpakRft4reOg=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: NanamiKite <nanami@yosoro.hk>
+To: Conor Dooley <conor@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Siratul Islam <siratul.islam@linux.dev>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Date: Mon, 21 Dec 2026 12:46:44 +0800
+X-OQ-MSGID: <179782840468.51355.6206478365678558824@yosoro.hk>
+In-Reply-To: <20261218-balcony-preachy-ce9fa28677f5@spud>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+ <20261218-balcony-preachy-ce9fa28677f5@spud>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -66,137 +88,17 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
-dioxide) sensor driver in IIO subsystem. 
+Hi Conor,
 
-Patch 1: Adds bindings for this hardware
-Patch 2: Adds driver code for acd10 under drivers/iio/chemical
+On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
+> > Signed-off-by: NanamiKite <nanami@yosoro.hk>
+>
+> Is this your name?
+> The patch seems fine otherwise..
 
-Why new driver under iio/chemical ?
-I have checked existing chemical drivers from iio/chemical.
-Many of the drivers are for other vendors and are I2C based with
-different register layout. They do not match with serial interface of
-acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
-with a different protocol. There are few drivers with serial
-interface - scd30, pms7003, sps30, and mhz19b. however their framing,
-command positions, padding, checksum calculation, supported commands, reply etc,
-all differ from acd10. Given the above differences from existing drivers,
-it is my judgement to add a new driver for it.
+Yes, that's the name I go by for my kernel contributions.
 
-Quick overview of acd10: 
-- This is CO2 sensor based on NDIR technology.
-- Can measure CO2 concentration up to 5000ppm
-- Supports serial interface over UART with 1200 baud rate. 
-
-Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-
-Protocol: 
-acd10 defines 4 types of UART frames - read co2, get software version,
-get instrument number and set single point calibration.
-Frame format: fixed header, length of data, command code, Actual data,
-checksum. Response from the sensor follows same format. 
-Total length of each tx and rx frame for 4 commands is fixed and defined in
-the datasheet. Driver uses this information to write and read from
-sensor for each command over serdev interface.
-
-Testing: 
-Driver is tested on Texas Instruments am62x sk board with sensor
-connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
-bidirectional logic translator is used to interface with 3.3v IOs of
-am62x. Values are read using iio sysfs interface. Also I have blown into
-the sensor to observe sensor output increase due to CO2 in my exhale.
-Waveforms for read co2, get sw rev and get ins num commands are
-validated on logic analyzer. 
-
-Slight deviation from datasheet: 
-For command get software version, datasheet mentions frame length of 16
-bytes including D11 reserved, however it is observed that sensor sends
-15 bytes with length field 0xb (11 bytes of data), but actual data is 10
-bytes. Hence, this is handled in the driver.
-
-Scope of this series:
-Driver supports reading co2, getting sw version and instrument number(serialnumber).
-As sensor serial protocol is fairly simple, I have intentionally kept receiver
-implementation simple. Single point calibration and preheat implementation is left for
-future contributions and are marked as TODO items in the driver file.
-
-Changes in v5:
-- Moved IIO headers to their own group 
-- Used __nonstring on inst_num[10] 
-- Comment changes, "sw rev" to "SW rev"
-- Renamed drv_state to acd10 in entire driver file.
-- Added <linux/minmax.h> to follow IWYU
-- Removed redundant dev_dbg() which prints baudrate during probe. 
-- Link to v4:
-  https://lore.kernel.org/linux-iio/cover.1797475662.git.akhilesh.patil@linux.dev/#t
-
-Changes in v4:
-- Wrapped binding description lines to 80 chars
-- Dropped iio list line from MAINTAINERS file
-- Carry forwarding Acked-by: Conor Dooley <conor.dooley@microchip.com>
-  for bindings patch
-- Made Kconfig prompt, MODULE_DESCRIPTION() and driver header comment
-  same 
-- Dropped <linux/iio/types.h> as iio.h guarantees that.
-- Resized inst_num[] in acd10_state structure to 10, as only 10 bytes are
-  needed.
-- Used "%.*s" format specifier for printing inst_num/serialnumber.
-- rewritten acd10_receive_buf() using min3(), the acd10 rename, and the
-  unsigned loop index.
-- Analyzed sashiko report, no code change required.
-- Link to v3:
-  https://lore.kernel.org/linux-iio/cover.1796958811.git.akhilesh.patil@linux.dev/ 
-
-Changes in v3:
-- Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
-- Coding standard/style changes: remove extra commas
-- Removed sw_rev[] member from driver state structure due to it's
-  limited usage.
-- Directly printed sw rev from drv_state buffer and printed it as %.10s
-- Made vcc-supply as required property in device tree bindings, updated
-  example accordingly. 
-- Split MAINTAINERS file entry between dt-bindings patch and driver
-  patch.
-- Reviewed AI tool Sashiko reports.
-- Link to v2:
-  https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
-
-Changes in v2:
-- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
-- Added regulator support in driver.
-- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
-- Dropped device.h from include files.
-- Initialized all enum acd10_cmds members explicitly.
-- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
-- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
-- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
-- Removed obvious comments from acd10_serdev_transfer().
-- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
-- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
-- Used guard() instead of scoped_guard() inside acd10_read_raw()
-- Arranged _probe function's local variables as per reverse xmas tree convention.
-- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
-- Used dev_err_probe() to handle err during probe wherever applicable.
-- Clean up of devm_iio_device_register() call from _probe function.
-- Added section "Why new driver" in cover letter of the patch series.
-- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
-
-Akhilesh Patil (2):
-  dt-bindings: iio: chemical: Add aosong acd10
-  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-
- .../bindings/iio/chemical/aosong,acd10.yaml   |  37 ++
- MAINTAINERS                                   |   6 +
- drivers/iio/chemical/Kconfig                  |  10 +
- drivers/iio/chemical/Makefile                 |   3 +
- drivers/iio/chemical/acd10.c                  | 385 ++++++++++++++++++
- 5 files changed, 441 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
- create mode 100644 drivers/iio/chemical/acd10.c
-
--- 
-2.47.3
+Thanks,
+NanamiKite
 
