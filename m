@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873868;
-	b=gZ5CDQ+g7FfWDPELVidI/5AfdBsVY7AIxrg0ZQKApwEq7VjyXrys5sQ26wlFVifQEGbn
-	 K7tI1LIsqFU4UZK5zj05iQE7/TkE8pVq3/R+aZCP+OmhUbKhTfDL3L8uQrFvaOToHj03t
-	 IivDueHd52Euh+6CbrGTEol79wavi8amcJU5ERQuqVYFhV+6Uk9+KV7pG94A4HRnSKmH1
-	 NPABkqxeE7Elbx81JTl117WneE3jw396/+039CxQq3A5SRO/+6pYCTZadBCA7MkdYSkgy
-	 UV8MUjXaVKF5jZOd6NaApOA5EpvvmufwrLPCSzej5fbmHR2fm4xnOXhd+8grpNBm3mg==
+	t=1797873991;
+	b=yUlCAGikyiWeN9g8jzWH3uwHmpVM0bOos13ex0kGk7noWUYUm9aEjqXKEYFi2VAv5okL
+	 ikb9DauCUr7JTkYkCiH0FzlgqvZD1wzA+FVQ717YabTkzGocP01yKIphnQ80jjp0LOiir
+	 +MCOzf7mRaN/7aMkEobzQNw8cP45iPHMfbeR0QniKDCa8cHQy2hMFSJQqDM4oIg3+XQ9s
+	 3hHR6jGSegp9UBOYUY14bSyZbWeoDCfvdLOLDjHzcWHCpn5pXPBFdhNcQhwRaGnOkd7VZ
+	 nEdyOSFlxuCpJO9ZzpMGuvn3iDb8xqRp7Gym3EbvKipmAvl0kE5z9gyPN6qAr5Ojhhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-	b=uCN0NFAlHFoNwgYfBw0F/3XakyLBg162kyxgj5zc6LOmF06oOeOWiPh8/x0Q94eRBbBX
-	 FzV/G/kWsqu4mAV4GwPFMRwmLgU9SHxfys6usI71hmsxtxX1d2c7jmeZ/TdWk78hhKRO9
-	 apBIW4tM5EZpTmtqjnemUPnNPqNBBbTqTsMsV8sOdmg5YL3ldZQfnugHhx/O03dRabSx0
-	 VTg9UDZKbcCXdbzZAkukocv2F0gjp382yjL3fpG27TNt2pO5a2RkVSjn+nlvUUTH56t+2
-	 3beBXdEcVEL15F1F0Xu8kWnW/dbZMtB9aP4UJNlExtdHWLeRGQ78EtR/CCNKOkOG7aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873991;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=bnZBeJJ0VQhRUZnn8+VNnZJW/WwUOAho/3Cph4HbR/g=;
+	b=J2ZQdEmKlF9GqJOWxERodxXtU6pshiFLSZ1IteyvieQuzYqo7G6fHkXSFjkxm8EHfWZ0
+	 Es7igkC951UZvOQXStCl+G6xbeMPVrPQECcZbuqAVUSqGWt9nBVruJLtG/LArXrcaSgg6
+	 vgXyLErJoO95iq1jJuBY8/ZSzG3R6hwVoNqLVKyYy6U+Lw6K1Zp19HdRs0NQOilzk2fjd
+	 4Bj+dLbJu4Ooz0bwZHzN5egoUn1FB7BjC8MXPWCBjH4n6Hsj4WsQTPf2ATOEB6/e+FfdJ
+	 loaEUN0D7MdctiOOtwZ1PRnuMQ7YUAfcSaamOrJu0rCpKFT608U0w+favQ1IvsxV1oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0n+yMAtF;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pvh8OgMf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858EA6086820
-	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858EA6086820
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0895C6074F9B;
+	Mon, 21 Dec 2026 17:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0n+yMAtF
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so3930312a12.0
-        for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 09:24:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873868; x=1798478668; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-        b=0n+yMAtF6xB3KMhv3kAszEl3WDK0sFfuc6/MLPcKUoEjn5jqBLvBGAjqKuOIpX5Rw9
-         rQG5LFHIPCmeQQBuBOwS0syonuy1AG9IoD9V2IW+MXFi7cCVz5IpSbPXiG6nIYp99og0
-         vcsVgZOpjWJ+GYUYIkPqTFMhEgR2PxGIWBELW/B0UviiJYA+sp01UuB049xcDlVC7kYq
-         QIPDjAQTEiqbots9UFDgh+EbeqP+ZPQWZakZp7s3oePMQEbcC7P/NRZ1VNHsgi7DbBlc
-         W+662EvVB4RdRvYawYUN0a++gEOlQFMwByRwO95CoPwFuDmtMZluS7DBQXhIi6USONf+
-         9K7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873868; x=1798478668;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-        b=vAZ6fIwfUUxoI1QUll4J2lIykNLfzjLRZ7e38rCt9fvURggoiufgBPFYZgHC5IBFtz
-         GzPYr+xCIPMAIXI3K4KlQW57beQiahax3jsITuqkyjK6mIWsGUY7eBG2Go8OWkXG3qeG
-         cH/wLm3Iqp7QviXWYZnZUYvqUS6VAY26879xn31IDtInNAay8b4FOvuwxPAQiFwvYU70
-         XtZljDOgak1H/T1yK0PWZXCVokSFUvPgGgNMxe5U0eMKSa854w7EjueEK/rJhA7XFQcT
-         J5yuhc5t4ElVrqgrwuBYBPfz717rtNWx1J6YzzFDJWMQLidXLIAbZxfOvfc+wWFt2Y0r
-         ln4A==
-X-Forwarded-Encrypted: i=1; AL+hErHILj1uSK5bjjb7A8bMWN5k3cK7IqnfrrKjhYPKiUV+UW6gcgpxhAuHG9UczmUMZMRKyRrzDFoEbFc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgIyE8rRtVVoCTM4DWhMATwLRWi6VvvuxNBa2GD4Vr4CE0LJN/
-	BSp1zLp1Ce7UG4+TIjndLzaRJn00Kb1G9FflWwo++g9bnpUw/vFWsUKq
-X-Gm-Gg: AZFdTZf/XvxrhFcEjFgqczm2GB4ARzTRy3xRhjD22nHREJNsma9bD5/y1t8HsWoUCOL
-	6fjEzJRxmY283cO2faTitUEvnhl4UeBNc1CtapbW9PLXOdumWQgdkt+lCFYmZ8KhfBmejjK7zvX
-	hvNb9olhZDsFIGBcEqINs4ltWP5X/ohfYvqLjObdJtVAYhpS1WImYUJ/Njx8qkNdam7wGQEXNqC
-	bh9Rv3IvswVNsOgsIR76iFgy9cwrkDgDuDK45cNA10U2FNiM6F9ZSROWu6xknK8ifnxJQa/dKXT
-	xp65KaoTfS7K4BSOJv1lbyw8qM59JQXITsD91hw8hFEWnE30o2EhTbOk/t8bwG/GQLdXQ0/92a3
-	0uDIMema6bxdWCcZ2quFlUS5+m/0AA+g2toovnhy8F3/j6XLMpJcwX/7W6zhuOCV0yeVxkx1Xy8
-	IJlFxn35id3LoG3ikVOkZ1cP5MZp/fuT9Q4WyX31MFn6M0XJxWISICBRRJzFGZ7r/8PFPXt3dp4
-	0LSVc3dCf9hfEbhV7NqP4ZgHLHSxD1yiq2kP6YvI0IYwyCo/y7ccklYIpVsm9T4CffE5spfvUsf
-	qHL4PE4PnKtDv7GwYcLC52orrhSNdSZL5YCuC4GSW9Ixzy4lODk5SAgZDqF/hpZw9hSoQmYBvuD
-	ejxUnKeUozQckB0I=
-X-Received: by 2002:a05:6a21:8210:b0:42a:1a1e:7c98 with SMTP id adf61e73a8af0-42cb67a2b32mr6627805637.34.1797873867643;
-        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
-Received: from localhost.localdomain ([182.8.41.239])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Bruce Robertson <brucer42@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pvh8OgMf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12481F000DA;
+	Mon, 21 Dec 2026 17:26:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873990;
+	bh=bnZBeJJ0VQhRUZnn8+VNnZJW/WwUOAho/3Cph4HbR/g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Pvh8OgMfijKUszkTUFHXw3jGhqE2zrFeTta17MVdReznLuLkv/pFQxRJ9tbLTdlJH
+	 1LEmvNI1Di0dObozp9c7jgfUK0ii+DFafT/ru/glDxc25Qvz0GwcEqyRpSrg/BcWmT
+	 fwmuMsdwlIUEoK6JaFjVSfSIrNZw1y80U5bpvh64TWY0yUdUImsI0hXlh0DuVBzeTW
+	 epR1yuTPn7VVkyD6MFLHeQx5qzg2gs0k+U+eUomQCnLU76zvhyRqoBRfjxGdUAoiVM
+	 RnE0uQwfZdUi6ulT+Pq7fc0Cua/R37sEQweLgQiQAh20sRRA31Z60Q/NlYxeMJzLHP
+	 l/Myuem/Nl+fQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: =?UTF-8?q?Nicol=C3=A1s=20Antinori?= <nico.antinori.7@gmail.com>,
+	Marcelo Schmitt <marcelo.schmitt1@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>,
+	jic23@kernel.org,
 	linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v9 4/4] iio: position: add Rust driver for ams AS5600
-Date: Tue, 22 Dec 2026 00:23:57 +0700
-Message-ID: <20261221172358.4635-5-muchamadcoirulanwar@gmail.com>
-X-Mailer: git-send-email 2.50.0
-In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+Subject: [PATCH AUTOSEL 7.3] iio: humidity: am2315: add support for am2320
+Date: Mon, 21 Dec 2026 11:55:37 -0500
+Message-ID: <20261221171316.1184659-422-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -116,338 +66,421 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-Add a Rust driver for the ams AS5600 12-bit magnetic rotary position
-sensor and add its driver entry to MAINTAINERS.
+From: Nicolás Antinori <nico.antinori.7@gmail.com>
 
-Expose the raw angle and scale through the IIO sysfs interface in direct
-mode, allowing modular IIO builds. Read the status register before each
-angle sample and return ENODATA when the magnet-detected bit is clear.
-Serialize the status and angle transaction sequence with a mutex and
-propagate I2C transport errors directly to userspace.
+[ Upstream commit 6311efa7a3639494a136f6fd071b55c3490969ae ]
 
-Capture a bound I2C client reference during probe and store it in the
-IIO private data. The registered IIO device carries the same bound
-lifetime, keeping the client valid throughout read_raw callbacks.
+The AM2320 design is fully compatible with AM2315 in terms of I2C
+communication protocol and measurement conversions.
 
-The AS5600 stores the raw angle with the high byte at register 0x0c.
-Use the byte-swapped SMBus word helper, mask the result to 12 bits, and
-compute the nano-precision scale from PI shifted by the 12-bit scale
-factor.
+Add the "am2320" entry to the i2c_device_id table and register a
+of_device_id table to match against devices declared in device tree.
 
-Add usize bit and mask helpers for constructing the IIO channel
-information mask.
-
-Suggested-by: Shuai Liu <847807867@qq.com>
-Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Reviewed-by: Marcelo Schmitt <marcelo.schmitt1@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Nicolás Antinori <nico.antinori.7@gmail.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- MAINTAINERS                    |   1 +
- drivers/iio/position/Kconfig   |  11 ++
- drivers/iio/position/Makefile  |   1 +
- drivers/iio/position/as5600.rs | 201 +++++++++++++++++++++++++++++++++
- rust/kernel/bits.rs            |  29 +++++
- 5 files changed, 243 insertions(+)
- create mode 100644 drivers/iio/position/as5600.rs
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3626179b7bb0..62c6188709e8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12975,6 +12975,7 @@ F:	drivers/iio/multiplexer/iio-mux.c
- IIO RUST SUPPORT
- M:	Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
- S:	Maintained
-+F:	drivers/iio/*/*.rs
- F:	rust/helpers/iio.c
- F:	rust/kernel/iio.rs
+LLM Generated explanations, may be completely bogus:
+
+The AM2320 support patch is a device-ID addition to the existing AM2315
+driver. On this 7.3.6 tree the driver is present, the patch applies on
+top of it, and the I2C/OF match helpers it uses are already here.
+
+## Phase 1: Commit message forensics
+
+**Step 1.1.** Record: [iio: humidity] [add] [AM2320 support in the
+existing AM2315 driver, which the author says speaks the same I2C
+protocol and uses the same conversions].
+
+**Step 1.2.** Tags present:
+- Reviewed-by: Marcelo Schmitt <marcelo.schmitt1@gmail.com>
+- Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+- Signed-off-by: Nicolás Antinori <nico.antinori.7@gmail.com>
+- Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+  (IIO maintainer, applied the series)
+
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+Fixes: and Cc: stable is expected for this review and is not a negative
+signal.
+
+**Step 1.3.** Record: [No bug, crash, or corruption is described.]
+[AM2320 is protocol-compatible with AM2315, so the driver should match
+an `am2320` I2C id and `aosong,am2315` / `aosong,am2320` device-tree
+compatibles, and publish the matching IIO name.] [No kernel version
+range is named.] [Root cause is missing IDs, not a defect in the read
+path.]
+
+**Step 1.4.** Record: [Not a hidden bug fix. The subject and body are
+hardware enablement: new I2C and OF IDs plus a name lookup so each chip
+shows its own IIO name.]
+
+## Phase 2: Diff analysis
+
+**Step 2.1.** Record: [`drivers/iio/humidity/Kconfig` help text only;
+`drivers/iio/humidity/am2315.c` about +34/−8 as stated on the v4
+submission.] [Functions changed: `am2315_probe` only. New data:
+`am2315_chip_info`, `am2315_of_match`, a second `i2c_device_id`.]
+[Single-driver, contained ID addition.]
+
+**Step 2.2.** Record:
+- Kconfig: the `AM2315` prompt and help text list AM2320. The symbol,
+  dependencies, and module name stay `am2315`.
+- Probe, before: the IIO name is the constant `"am2315"`. After:
+  `i2c_get_match_data()` supplies a chip name, and probe returns
+  `-ENODATA` before any allocation if that pointer is missing. The
+  existing id is given `&am2315_chip_info`, so an AM2315 still registers
+  as `"am2315"`.
+- Tables: I2C ids gain `am2320`; a new OF table matches `aosong,am2315`
+  and `aosong,am2320` and is installed as `of_match_table`.
+- Read, CRC, wake, and buffer paths are unchanged. This is probe and ID-
+  table code, not an error-path cleanup of the measurement path.
+
+**Step 2.3.** Record: [Device ID / compatible-chip enablement.] [AM2320
+uses the existing AM2315 transfer and conversion code. The new struct
+exists only so `indio_dev->name` is `"am2320"` for that id and stays
+`"am2315"` for the old one.]
+
+**Step 2.4.** Record: [Obviously correct for this tree.
+`i2c_device_id.driver_data` is `kernel_ulong_t`, `i2c_get_match_data()`
+falls back to that field, and `struct of_device_id` is available through
+`linux/i2c.h` → `linux/of.h`. The same OF-table pattern already builds
+in `hdc100x.c` with the same includes.] [Regression risk is low: the
+measurement path is untouched, and the AM2315 name string does not
+change. The new `-ENODATA` return happens only when match data is
+missing, which the updated tables do not do for either id.]
+
+## Phase 3: Git history
+
+**Step 3.1.** Record: [The driver entered this tree in `366a3270c1c5c`
+("iio: humidity: Add support for AM2315", 2016). Probe and the single
+`am2315` id are still that design, with later mechanical updates
+(`probe_new` → `probe`, designated id initializers in `f68afce8e8a74`).]
+[The missing AM2320 id dates from the original driver, not from a recent
+regression.]
+
+**Step 3.2.** Record: [No Fixes: tag. Nothing to follow.]
+
+**Step 3.3.** Record: [Recent history of `am2315.c` is treewide IIO
+style and API churn, not a prerequisite series for this change.] [On the
+mailing list this is patch 2/2. Patch 1/2 only adds `aosong,am2315` and
+`aosong,am2320` to `trivial-devices.yaml`. That schema is not required
+to compile or bind the driver. `git log --grep=am2320 --
+drivers/iio/humidity` is empty.]
+
+**Step 3.4.** Record: [No commits by Nicolás Antinori under
+`drivers/iio/` in this tree. Jonathan Cameron applied it; Andy
+Shevchenko and Marcelo Schmitt reviewed it.]
+
+**Step 3.5.** Record: [`i2c_get_match_data()` has been in this tree
+since `564d73c4d9201` (2023-06-09). `driver_data`, `of_match_table`, and
+`struct of_device_id` are present. The driver patch does not depend on
+another code commit.]
+
+## Phase 4: Mailing list
+
+**Step 4.1.** Record: [No commit SHA in this checkout, so `b4 dig -c`
+could not be used. The v4 submission is
+https://lists.openwall.net/linux-kernel/2026/08/20/1226 (Message-ID `e83
+1d50c53b4c4c0fc0f201c6ef6bf90c0a15629.1786973355.git.nico.antinori.7@gma
+il.com`). Cover letter: https://lists.openwall.net/linux-
+kernel/2026/08/20/1216. Revisions: v1, v2, v3, v4. v3 introduced the OF
+table and `chip_info` and returned `-EINVAL`; the applied v4 returns
+`-ENODATA`. Jonathan Cameron applied v4 to the IIO testing branch
+(https://lists.openwall.net/linux-kernel/2026/08/21/26) and it was
+pulled for 7.4-rc1.] [No NAK in the v4 review mail that was fetched. The
+author’s changelog says v4 fixed minor style comments from Andy
+Shevchenko; Andy’s own mail was not fetched.] [No stable nomination in
+the cover letter, the patch, or Jonathan’s apply reply.]
+
+**Step 4.2.** Record: [v4 went to Jonathan Cameron and linux-iio, with
+Andy Shevchenko, David Lechner, Nuno Sá, the DT maintainers, and
+devicetree@vger.kernel.org copied. Marcelo Schmitt replied with
+Reviewed-by: https://lists.openwall.net/linux-kernel/2026/08/18/55.
+Krzysztof Kozlowski acked the binding patch.]
+
+**Step 4.3.** Record: [No bug report, syzbot link, or user report. This
+is new hardware matching, not a crash fix.]
+
+**Step 4.4.** Record: [Series of two. The binding patch is two lines in
+`trivial-devices.yaml`. This driver commit is enough for I2C and OF
+binding at runtime.]
+
+**Step 4.5.** Record: [No stable-list discussion showed up for this
+subject. That is expected: it was not tagged for stable.]
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: [`am2315_probe` is modified. Added:
+`am2315_chip_info`, `am2320_chip_info`, `am2315_of_match`.
+`am2315_read_raw` and `am2315_trigger_handler` are not modified.]
+
+**Step 5.2.** Record: [`am2315_probe` is the `i2c_driver.probe` hook,
+reached from I2C core match (device tree, board info, or a privileged
+`new_device` write). `am2315_read_raw` is the IIO `read_raw` callback.
+`am2315_trigger_handler` runs from the triggered buffer. All three are
+static to this file. No other driver calls them.]
+
+**Step 5.3.** Record: [Probe calls `i2c_get_match_data`,
+`devm_iio_device_alloc`, `devm_iio_triggered_buffer_setup`, and
+`devm_iio_device_register`. The new failure return is before any of
+those allocations.]
+
+**Step 5.4.** Record: [A user with the sensor, or root instantiating
+`am2320`, reaches probe. Unprivileged syscalls do not instantiate I2C
+clients. After probe, humidity and temperature reads use the pre-
+existing path.]
+
+**Step 5.5.** Record: [Sibling humidity drivers in this tree
+(`hdc100x.c` and others) already carry `of_device_id` tables and extra
+I2C ids. `of_i2c_get_board_info()` sets the client type with
+`of_alias_from_compatible()`, which strips the vendor prefix, so a node
+`compatible = "aosong,am2320"` becomes an I2C client named `am2320` and
+needs that id. An `aosong,am2315` node already aliases to `am2315` and
+binds today.]
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: [`git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `drivers/iio/humidity/am2315.c`
+matches the pre-patch source: one id, `"am2315"` as the IIO name, no OF
+table. `am2320` and `aosong,am2315` are absent. The driver has been
+AM2315-only since 2016.]
+
+**Step 6.2.** Record: [Clean apply. The id entry uses a designated
+initializer, which matches `f68afce8e8a74`. `i2c_get_match_data()` and
+`driver_data` exist. No conflicting local edit.]
+
+**Step 6.3.** Record: [No earlier AM2320 fix or id in this tree (`git
+log --grep=am2320 -- drivers/iio/humidity` is empty).]
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [IIO humidity, `drivers/iio/humidity/`.
+Criticality: PERIPHERAL. Only users of this sensor are affected.]
+
+**Step 7.2.** Record: [The file is still touched for treewide IIO
+updates (latest in this tree: May 2026 designated initializers). The
+protocol code itself is old and stable.]
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: [Driver-specific. `CONFIG_AM2315` already exists;
+this does not add a new Kconfig symbol or a new driver.]
+
+**Step 8.2.** Record: [Trigger is an AM2320 on the bus, described in
+device tree or instantiated by name `am2320`. AM2315 devices keep the
+same name and the same read path. Instantiation is not available to
+unprivileged users.]
+
+**Step 8.3.** Record: [Without the patch the AM2320 does not bind, so
+the sensor is unusable. There is no oops, leak, or corruption in the
+current code. Severity of the gap is hardware enablement, which stable
+rules treat as a device ID.]
+
+**Step 8.4.** Record: [Benefit: AM2320 boards on 7.3.y get the existing
+driver without moving to 7.4. Risk: very low. The read path is
+unchanged, the patch is far under the 100-line stable limit, and the
+AM2315 IIO name stays `"am2315"`.] This tree’s
+`Documentation/process/stable-kernel-rules.rst` allows a patch that
+“just add[s] a device ID.”
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: I2C and OF IDs on a driver that has been here since
+2016; protocol code unchanged; AM2315 behavior preserved; helpers
+already in 7.3.6; reviewed by Andy Shevchenko and Marcelo Schmitt and
+applied by Jonathan Cameron; small enough to apply cleanly. Against: it
+is enablement rather than a crash fix, there is no Tested-by tag, and
+the two-line binding document is a separate commit. Unresolved: whether
+the author ran it on real AM2320 hardware. That does not change the ID-
+table conclusion, because the new code does not alter the transfer that
+the AM2315 path already uses.
+
+**Step 9.2.** Stable checklist:
+1. Obviously correct and tested? PASS for correctness (maintainer-
+   applied, same transfer path). No Tested-by tag was found.
+2. Fixes a real bug that affects users? PASS under the device-ID rule in
+   this tree’s stable rules. It does not fix a crash.
+3. Important issue? PASS as a device ID. It is not a security or
+   corruption fix.
+4. Small and contained? PASS (+34/−8, two files, probe and tables only).
+5. No new features or APIs? PASS. No new syscall, sysfs attribute, or
+   module parameter. The new IIO name is the device name for the new id.
+6. Can apply to this tree? PASS.
+
+**Step 9.3.** Record: [Device ID addition to an existing driver (I2C id
+and OF compatible). The driver is already in this tree.]
+
+**Step 9.4.** AM2320 support belongs on 7.3.6. Owners of that sensor get
+the driver that is already shipped for the compatible AM2315, and
+existing AM2315 users keep the same name and the same read path.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Reviewed-by Marcelo Schmitt and
+  Andy Shevchenko; SOB Nicolás Antinori and Jonathan Cameron. No Fixes,
+  Reported-by, Tested-by, Link, or Cc: stable.
+- [Phase 2] Compared the diff with `drivers/iio/humidity/am2315.c` and
+  `Kconfig`: only probe, ID tables, and help text change;
+  `am2315_read_data` is untouched.
+- [Phase 2] Read `i2c_get_match_data()` in `drivers/i2c/i2c-core-
+  base.c`: OF/ACPI match data first, then `id->driver_data`.
+- [Phase 2] `include/linux/device-id/i2c.h` has `kernel_ulong_t
+  driver_data`. `include/linux/device-id/of.h` has `struct
+  of_device_id`. `linux/i2c.h` includes `linux/of.h`, which includes
+  that header. `hdc100x.c` already uses an OF table with the same
+  include set.
+- [Phase 3] `git blame` on probe: original driver `366a3270c1c5c`
+  (2016); current id line from `f68afce8e8a74`. `git log -S
+  i2c_get_match_data -- drivers/i2c/i2c-core-base.c` → `564d73c4d9201`
+  (2023-06-09), present here.
+- [Phase 3] `git log --grep=am2320 -- drivers/iio/humidity` returned
+  nothing. `git log --author=Antinori -- drivers/iio` returned nothing.
+- [Phase 4] Fetched v4 patch, v4 cover letter, Marcelo Schmitt’s v3
+  review, and Jonathan Cameron’s apply reply. v4 is the applied
+  revision. No NAK and no Cc: stable in those messages. Andy
+  Shevchenko’s own review mail was not fetched.
+- [Phase 4] Binding patch is two compatible strings in `trivial-
+  devices.yaml`. This tree’s yaml has `aosong,aht10`, `aosong,aht20`,
+  and `aosong,dht20`, and not the AM2315/AM2320 strings.
+- [Phase 5] `of_alias_from_compatible()` in `drivers/of/base.c` strips
+  the vendor prefix. `of_i2c_get_board_info()` uses it for the I2C
+  client type.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. AM2320 strings are absent. The
+  7.4-rc1 char/misc pull lists this commit, so it landed after this
+  tree.
+- [Phase 8] Probe is only via `module_i2c_driver`. No unprivileged
+  syscall path was found.
+- UNVERIFIED: No Tested-by tag and no fetched statement that an AM2320
+  board was used. `b4 dig` was not run because this checkout has no SHA
+  for the commit. Lore keyword search returned 403.
+
+**YES**
+
+ drivers/iio/humidity/Kconfig  |  8 +++++---
+ drivers/iio/humidity/am2315.c | 34 +++++++++++++++++++++++++++++-----
+ 2 files changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/iio/humidity/Kconfig b/drivers/iio/humidity/Kconfig
+index 54f11f000b6ff..13e267943f67a 100644
+--- a/drivers/iio/humidity/Kconfig
++++ b/drivers/iio/humidity/Kconfig
+@@ -5,13 +5,15 @@
+ menu "Humidity sensors"
  
-diff --git a/drivers/iio/position/Kconfig b/drivers/iio/position/Kconfig
-index 1576a6380b53..dedddb540448 100644
---- a/drivers/iio/position/Kconfig
-+++ b/drivers/iio/position/Kconfig
-@@ -6,6 +6,17 @@
+ config AM2315
+-	tristate "Aosong AM2315 relative humidity and temperature sensor"
++	tristate "Aosong AM2315 and similar relative humidity and temperature sensor"
+ 	depends on I2C
+ 	select IIO_BUFFER
+ 	select IIO_TRIGGERED_BUFFER
+ 	help
+-	  If you say yes here you get support for the Aosong AM2315
+-	  relative humidity and ambient temperature sensor.
++	  If you say yes here you get support for the Aosong relative
++	  humidity and ambient temperature sensors:
++	  - AM2315
++	  - AM2320
  
- menu "Linear and angular position sensors"
+ 	  This driver can also be built as a module. If so, the module will
+ 	  be called am2315.
+diff --git a/drivers/iio/humidity/am2315.c b/drivers/iio/humidity/am2315.c
+index 31c4f52a01087..8cf7e4e176a97 100644
+--- a/drivers/iio/humidity/am2315.c
++++ b/drivers/iio/humidity/am2315.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Aosong AM2315 relative humidity and temperature
++ * Aosong AM2315 and similar relative humidity and temperature
+  *
+  * Copyright (c) 2016, Intel Corporation.
+  *
+@@ -27,7 +27,17 @@
+ #define AM2315_TEMP_OFFSET			4
+ #define AM2315_ALL_CHANNEL_MASK			GENMASK(1, 0)
  
-+config AS5600
-+	tristate "ams AS5600 12-bit magnetic rotary position sensor"
-+	depends on I2C=y && RUST
-+	help
-+	  Say Y here to build support for the ams AS5600 12-bit
-+	  contactless magnetic rotary position sensor with I2C
-+	  interface.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called as5600.
-+
- config IQS624_POS
- 	tristate "Azoteq IQS624/625 angular position sensors"
- 	depends on MFD_IQS62X || COMPILE_TEST
-diff --git a/drivers/iio/position/Makefile b/drivers/iio/position/Makefile
-index d70902f2979d..2d26f6d6ace3 100644
---- a/drivers/iio/position/Makefile
-+++ b/drivers/iio/position/Makefile
-@@ -4,5 +4,6 @@
- 
- # When adding new entries keep the list in alphabetical order
- 
-+obj-$(CONFIG_AS5600) += as5600.o
- obj-$(CONFIG_HID_SENSOR_CUSTOM_INTEL_HINGE) += hid-sensor-custom-intel-hinge.o
- obj-$(CONFIG_IQS624_POS)	+= iqs624-pos.o
-diff --git a/drivers/iio/position/as5600.rs b/drivers/iio/position/as5600.rs
-new file mode 100644
-index 000000000000..37767da85e06
---- /dev/null
-+++ b/drivers/iio/position/as5600.rs
-@@ -0,0 +1,201 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+//! ams AS5600 12-bit magnetic rotary position sensor driver.
-+//!
-+//! Exposes `in_angl_raw` and `in_angl_scale` through the IIO sysfs interface
-+//! in `INDIO_DIRECT_MODE`.
-+//!
-+//! Datasheet: AS5600, document DS000365.
-+
-+use kernel::{
-+    bindings::{
-+        iio_chan_info_enum_IIO_CHAN_INFO_RAW,
-+        iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
-+        iio_chan_spec,
-+        iio_chan_type_IIO_ANGL,
-+        INDIO_DIRECT_MODE, //
-+    },
-+    bits::{
-+        bit_u8,
-+        bit_usize,
-+        genmask_u16, //
-+    },
-+    device::{
-+        Bound,
-+        Core, //
-+    },
-+    i2c::{
-+        DeviceId,
-+        Driver,
-+        I2cClient,
-+        IdTable, //
-+    },
-+    i2c_device_table,
-+    iio::{
-+        Device,
-+        IioChanInfo,
-+        IioDriver,
-+        IioVal,
-+        Registered, //
-+    },
-+    io::Io,
-+    module_i2c_driver,
-+    of,
-+    of_device_table,
-+    prelude::*,
-+    sync::{
-+        new_mutex,
-+        Mutex, //
-+    }, //
+-#define AM2315_DRIVER_NAME			"am2315"
++struct am2315_chip_info {
++	const char *name;
 +};
 +
-+const AS5600_REG_STATUS: u8 = 0x0B;
-+const AS5600_REG_RAW_ANGLE_H: u8 = 0x0C;
++static const struct am2315_chip_info am2315_chip_info = {
++	.name = "am2315",
++};
 +
-+const AS5600_STATUS_MD: u8 = bit_u8(5);
-+const AS5600_RAW_ANGLE_BITS: u32 = 12;
-+const AS5600_RAW_ANGLE_MASK: u16 = genmask_u16(0..=(AS5600_RAW_ANGLE_BITS - 1));
-+
-+// Scale factor: radians per LSB = 2 * pi / 4096 = pi / 2048.
-+// PI scaled by 10^9 (nano precision), shifted right
-+// by log2(2048).
-+const AS5600_PI_NANO: u32 = 3_141_592_654;
-+const AS5600_SCALE_SHIFT: u32 = AS5600_RAW_ANGLE_BITS - 1; // log2(2048)
-+const AS5600_SCALE_NANO: i32 =
-+    ((AS5600_PI_NANO + (1 << (AS5600_SCALE_SHIFT - 1))) >> AS5600_SCALE_SHIFT) as i32;
-+
-+module_i2c_driver! {
-+    type: As5600,
-+    name: "as5600",
-+    authors: ["Muchamad Coirul Anwar"],
-+    description: "ams AS5600 12-bit magnetic rotary position sensor",
-+    license: "GPL",
-+}
-+
-+i2c_device_table!(
-+    I2C_TABLE,
-+    <As5600 as Driver>::IdInfo,
-+    [(DeviceId::new(c"as5600"), ())]
-+);
-+
-+of_device_table!(
-+    OF_TABLE,
-+    <As5600 as Driver>::IdInfo,
-+    [(of::DeviceId::new(c"ams,as5600"), ())]
-+);
-+
-+struct As5600Channels([iio_chan_spec; 1]);
-+
-+// SAFETY: `iio_chan_spec` is a plain C struct with no interior mutability.
-+// All pointer fields (`event_spec`, `ext_info`, `extend_name`, etc.) are
-+// NULL - set via `zeroed()` and never reassigned - so no shared mutable
-+// state exists behind them. The static is a compile-time constant with no
-+// `&mut` access path, making concurrent shared access safe.
-+unsafe impl Sync for As5600Channels {}
-+
-+static AS5600_CHANNELS: As5600Channels = As5600Channels({
-+    let mut chan: iio_chan_spec = pin_init::zeroed();
-+    chan.type_ = iio_chan_type_IIO_ANGL;
-+    chan.info_mask_separate = bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_RAW)
-+        | bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_SCALE);
-+    [chan]
-+});
-+
-+#[pin_data]
-+struct As5600Priv<'a> {
-+    client: &'a I2cClient<Bound>,
-+    #[pin]
-+    io_lock: Mutex<()>,
-+}
-+
-+// SAFETY: AS5600_CHANNELS contains one valid, immutable IIO_ANGL channel
-+// exposing only RAW and SCALE. It has no event or extension callbacks,
-+// and all optional pointer fields are null.
-+unsafe impl IioDriver for As5600Priv<'_> {
-+    fn read_raw(&self, _chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal> {
-+        match info {
-+            IioChanInfo::Raw => {
-+                let _guard = self.io_lock.lock();
-+                let client = self.client;
-+
-+                let io = client.smbus_io();
-+                // Read status register to verify magnet presence before
-+                // reading the angle.
-+                let status = io.try_read8(usize::from(AS5600_REG_STATUS))?;
-+
-+                if (status & AS5600_STATUS_MD) == 0 {
-+                    return Err(ENODATA);
-+                }
-+
-+                // Word read at register 0x0C returns big-endian data.
-+                // smbus_read_word_swapped() handles the byte swap.
-+                let raw = client.smbus_read_word_swapped(AS5600_REG_RAW_ANGLE_H)?;
-+                let angle = raw & AS5600_RAW_ANGLE_MASK;
-+                Ok(IioVal::Int(i32::from(angle)))
-+            }
-+
-+            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, AS5600_SCALE_NANO)),
-+        }
-+    }
-+
-+    fn channels(&self) -> &'static [iio_chan_spec] {
-+        &AS5600_CHANNELS.0
-+    }
-+}
-+
-+struct As5600;
-+
-+#[pin_data]
-+struct As5600Data<'bound> {
-+    _iio_dev: Device<'bound, As5600Priv<'bound>, Registered>,
-+}
-+
-+impl Driver for As5600 {
-+    type IdInfo = ();
-+    type Data<'bound> = As5600Data<'bound>;
-+
-+    const I2C_ID_TABLE: Option<IdTable<Self::IdInfo>> = Some(&I2C_TABLE);
-+    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+
-+    // `try_pin_init!` returns a concrete anonymous type that may expose more
-+    // bounds than the trait signature declares (e.g. auto-traits like `Send`).
-+    // This refinement of the RPITIT return type is intentional.
-+    #[allow(refining_impl_trait)]
-+    fn probe<'bound>(
-+        dev: &'bound I2cClient<Core<'_>>,
-+        _id_info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        try_pin_init!(As5600Data {
-+            _iio_dev: {
-+                // Deref coercion: I2cClient<Core<'_>> -> I2cClient<Bound>.
-+                let client: &'bound I2cClient<Bound> = dev;
-+
-+                let priv_init = pin_init!(As5600Priv {
-+                    client,
-+                    io_lock <- new_mutex!(()),
-+                });
-+
-+                let unregistered =
-+                    Device::build_device(dev.as_ref(), c"as5600", INDIO_DIRECT_MODE, priv_init)?;
-+
-+                // SAFETY:
-+                // - The returned `Device` is stored directly inside `As5600Data<'bound>`,
-+                //   which `i2c::Adapter` owns via `set_drvdata()` and drops in
-+                //   `post_unbind_rust` (both on unbind and on post-probe failure in
-+                //   `really_probe()`); it is never leaked or exposed to safe callers.
-+                // - Dropping `As5600Data<'bound>` runs `iio_device_unregister()` before
-+                //   destroying `As5600Priv<'bound>` and before `'bound` ends (`dev->driver`
-+                //   and `i2c_client` remain valid until after `post_unbind_rust`;
-+                //   `As5600Priv` uses no bus-managed devres resources torn down by
-+                //   `i2c_device_remove()`).
-+                // - `LocalModule` is this module (`as5600`), which defines `As5600Priv`,
-+                //   `AS5600_CHANNELS`, and `c"as5600"`; `module_i2c_driver!` unregisters
-+                //   the I2C driver (unbinding all devices) before module unload.
-+                // - Nothing else holds a raw pointer to unregister or free this `iio_dev`.
-+                unsafe {
-+                    unregistered.register(kernel::module::this_module::<crate::LocalModule>())?
-+                }
-+            }
-+        })
-+    }
-+}
-diff --git a/rust/kernel/bits.rs b/rust/kernel/bits.rs
-index 2daead125626..a6537a668dd6 100644
---- a/rust/kernel/bits.rs
-+++ b/rust/kernel/bits.rs
-@@ -41,6 +41,7 @@ pub const fn [<bit_ $ty>](n: u32) -> $ty {
- impl_bit_fn!(u32);
- impl_bit_fn!(u16);
- impl_bit_fn!(u8);
-+impl_bit_fn!(usize);
++static const struct am2315_chip_info am2320_chip_info = {
++	.name = "am2320",
++};
  
- macro_rules! impl_genmask_fn {
-     (
-@@ -203,3 +204,31 @@ pub const fn [<genmask_ $ty>](range: RangeInclusive<u32>) -> $ty {
-     /// assert_eq!(genmask_u8(0..=7), u8::MAX);
-     /// ```
- );
+ struct am2315_data {
+ 	struct i2c_client *client;
+@@ -228,9 +238,14 @@ static const struct iio_info am2315_info = {
+ static int am2315_probe(struct i2c_client *client)
+ {
+ 	int ret;
++	const struct am2315_chip_info *chip_info;
+ 	struct iio_dev *indio_dev;
+ 	struct am2315_data *data;
+ 
++	chip_info = i2c_get_match_data(client);
++	if (!chip_info)
++		return -ENODATA;
 +
-+impl_genmask_fn!(
-+    usize,
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # #![expect(clippy::reversed_empty_ranges)]
-+    /// # use kernel::bits::genmask_checked_usize;
-+    /// assert_eq!(genmask_checked_usize(0..=0), Some(0b1));
-+    /// assert_eq!(genmask_checked_usize(0..=3), Some(0b1111));
-+    /// assert_eq!(genmask_checked_usize(1..=3), Some(0b1110));
-+    ///
-+    /// // `200` is out of the supported bit range on all platforms.
-+    /// assert_eq!(genmask_checked_usize(0..=200), None);
-+    ///
-+    /// // Invalid range where the start is bigger than the end.
-+    /// assert_eq!(genmask_checked_usize(5..=2), None);
-+    /// ```
-+    ,
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::bits::genmask_usize;
-+    /// assert_eq!(genmask_usize(0..=0), 0b1);
-+    /// assert_eq!(genmask_usize(0..=3), 0b1111);
-+    /// assert_eq!(genmask_usize(1..=3), 0b1110);
-+    /// ```
-+);
+ 	indio_dev = devm_iio_device_alloc(&client->dev, sizeof(*data));
+ 	if (!indio_dev)
+ 		return -ENOMEM;
+@@ -241,7 +256,7 @@ static int am2315_probe(struct i2c_client *client)
+ 	mutex_init(&data->lock);
+ 
+ 	indio_dev->info = &am2315_info;
+-	indio_dev->name = AM2315_DRIVER_NAME;
++	indio_dev->name = chip_info->name;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->channels = am2315_channels;
+ 	indio_dev->num_channels = ARRAY_SIZE(am2315_channels);
+@@ -257,8 +272,16 @@ static int am2315_probe(struct i2c_client *client)
+ 	return devm_iio_device_register(&client->dev, indio_dev);
+ }
+ 
++static const struct of_device_id am2315_of_match[] = {
++	{ .compatible = "aosong,am2315", .data = &am2315_chip_info },
++	{ .compatible = "aosong,am2320", .data = &am2320_chip_info },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, am2315_of_match);
++
+ static const struct i2c_device_id am2315_i2c_id[] = {
+-	{ .name = "am2315" },
++	{ .name = "am2315", .driver_data = (kernel_ulong_t)&am2315_chip_info },
++	{ .name = "am2320", .driver_data = (kernel_ulong_t)&am2320_chip_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, am2315_i2c_id);
+@@ -266,6 +289,7 @@ MODULE_DEVICE_TABLE(i2c, am2315_i2c_id);
+ static struct i2c_driver am2315_driver = {
+ 	.driver = {
+ 		.name = "am2315",
++		.of_match_table = am2315_of_match,
+ 	},
+ 	.probe =        am2315_probe,
+ 	.id_table =         am2315_i2c_id,
+@@ -274,5 +298,5 @@ static struct i2c_driver am2315_driver = {
+ module_i2c_driver(am2315_driver);
+ 
+ MODULE_AUTHOR("Tiberiu Breana <tiberiu.a.breana@intel.com>");
+-MODULE_DESCRIPTION("Aosong AM2315 relative humidity and temperature");
++MODULE_DESCRIPTION("Aosong AM2315 and similar relative humidity and temperature");
+ MODULE_LICENSE("GPL v2");
 -- 
-2.50.0
+2.53.0
 
