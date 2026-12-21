@@ -1,70 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880075;
-	b=gw9QWNUTf1Y2mGkXpJAFa8XqF4Djny7FJ/tcf96yhwIAJ/6QiRhb16zvPcmdV6lYzjRt
-	 UWAC1uaiDOQ+kJxo9gKTREG/GVakqd7viK6SLA0rH6nIdR7RRfTUJlJVrBNkPwO0+hZb9
-	 /bDHsvgKY9OsGVCXCT8bx/6wn6cOtQSqRBybKvFCS3uPvDDbckkBJHcCvWGawlePyyvHt
-	 Ike4nzC7dEQLUkfqBZ4fz8ZVmaQ9jvvhVUT2AbIISS/8WC0OExzAe4rOKxVry+ozA7cW5
-	 zTLpJ+ZvJjSJcFJGRVcqq8MGrL+s7Kw2pvPUHiFc/QVMha4+ZZ+FMD3IxJDiRt7XlWw==
+	t=1797881211;
+	b=Z24yEFWUKrXtCw8IgCLrxG10Nyo/m5FxfqqtUJC/Ei+aar4CCWYxD92V9+kkMVsLCG4x
+	 DgAII61ngWHazeDY7yUxd48wX/2HIQ49zTfqhvRkEtLuecbUzuNtQjMQwf24KJrVD6eTd
+	 TRYvZpGalBkdagSRDrWs4FMywYB/zLHQk/RtVm7kXHAnUdKlk0UiSrN2WwVyAVjor45lv
+	 KaJiz5pqkgLfTYFgn+EAqDWeyFohUVFYW0VvQJa6OfwiNSbT1TFNfhTdX5nbKKHCb33OI
+	 +EaK4qvuNMj7z1+28RfiJ1Nq+YGwnvAtgF/tt/rN7CTq4gXBOPLH6gAfy2/zoBEmkEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880075;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
-	b=2IZ0pn41PDGML57/D3WkBqgBknfDHVs2W7qPRq2fmb4rQIFoh3rdGA+oa8VbTGB/hsEP
-	 6L59Ocpk75vHRBF+abOpIOYZG+Q/lV5UWxPKoucpmWr6meLiZVn8ene2ZYmbZaUrLY2nn
-	 IuOFwHps2JoMXjUhoqByj5u9gOANulK5omlZ8CX2+uy7RYI9Zvr+kHUD+7tHiO30x6x4m
-	 VOGM3kDsZt3ZF0CuJ4cpvptVNmeEb9VYpSV/rkrxt/amCpfcxKEMAgMvd2tY+7gG0TdML
-	 aIuS5oRGnVhOoFHdhpcxVpZ9PTxQux7ZEdcZdyaAX5wf+RE5xXKw5yD5hRZSBsRLE3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0hHP4/5GlyaAkd9nKTxHsxKjUMXYtW0tjikK2DfWL7I=;
+	b=EDB8ctENUBHBL/hMsKA6987vu0UNNEZIoEuXLZsM5FficDvCgEfxdZCTWdwaqwrfOZd0
+	 y7fv3sRFASj38LShq8fFY4EWoH53vJoX+FPzcyf27cj56r3k0n1sGcNOZYPMx+KHkO0J4
+	 nXs+sgOh7Gafqs2q5F6rA5ZjVD4qR+3QPyZVBwjXLpm/cDr6IWrEtiDhMr5noRN3NatDL
+	 0X2XDWAhTF7rv9li7GV/VTu0LkYLGz0oK42X0h39KqtIymBQuhvrpXI9hyJ/DKohSU0sY
+	 R+Vb/68S2j2jvDr84sAaefgjtN3jaeIct2dcpcr5/I3+6DFpQx3HsI2WPcXVjzy0A+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ywFKxWER;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB6606A685;
-	Mon, 21 Dec 2026 19:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FE5606A330
+	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 19:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4FE5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0741F000DD;
-	Mon, 21 Dec 2026 19:07:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880075;
-	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OzZuXXhPwfEXctLpxe5Di6VJ6fQPIhKqFxWSAmsr4jprizkbx9obS29RmUfLd94mW
-	 3CUdZ6Rt5JWLJS3hUYcSMqUyPKMexEAN399VrbyQRpR32wSjRTDo4D1qJM6K7qXsQm
-	 8fE8x8Rjb2IlUU/kkGT3ETfo/BHCCpVYuGp4OkqNpCQW7qf2gEf+R4RXSB5BpUoYZD
-	 faDz9+uZ7pIMZMBWBjzZOXb/z6fSIcv/E8plL/eKaLYX5pecYL6UXdPgwGqn+G4NWQ
-	 6qOIwn14zd0X16zyTh4gVdi46fjvAnC32FTl7cKTMdXBBpkc1958F3z5uR5ZUwiRF8
-	 zGkjJi5DCpD6Q==
-Date: Mon, 21 Dec 2026 19:07:49 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siratul Islam <siratul.islam@linux.dev>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-Message-ID: <20261221-umbilical-oboe-77f809496043@spud>
-References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
- <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
- <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
- <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
- <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ywFKxWER
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so986665e9.1
+        for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 11:26:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797881209; x=1798486009; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0hHP4/5GlyaAkd9nKTxHsxKjUMXYtW0tjikK2DfWL7I=;
+        b=ywFKxWER8fl10ExbuviG+z4wb/578WGPysiBEdVwxxrgDhjlrXkGY9QvjTFXzc7OpZ
+         49QSHFGKon3dLPSvaj95oRsA3N+ne5FAuzJ6On2Z/ETjWEWEDZyNE+sfuoU39WwB3LRt
+         05dvddNGyZ2jSc/V0Hgx4gWJXMgvhdFMpQiWb+PPsVS8AT0hLtiBtZC3RFJVqeQtFITr
+         sF6hB+goty8acaONfJIAdE7GZ9G7sYb7F+p3QDGALFHZyOe+zwGuOn2dIJvjPnt68KVn
+         uEyIaa5MVqAqGZwJUirlZdYZI3QrXauyMSpsaghpjowJ6pjmUCVgPaNr/98bT4CfYqdP
+         YdsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797881209; x=1798486009;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0hHP4/5GlyaAkd9nKTxHsxKjUMXYtW0tjikK2DfWL7I=;
+        b=G+0KF6J6DgY2+yo7ZLjK54i/iQLwyh8nm8Z0ce4jJxYOUGihi7seNLPknv3ZE70zp/
+         SpLOynEZlWi7aOsCztIs94KN/e37JFnwFnerqhQIl+xFwWbh29YCqTfUVyOIYzSQkq+S
+         gE0RTvEwdsq7o32XCFJmO0rnLwiu2id0eH/YxTFkUkH5CvXF5IGFhRV5KyMgd1vOqgVF
+         /sUE5x/GV7q4zHIbb2O8rsNDT4dUmaPoEVg5YQOoCOhRyk2r4qSzsfklVnBNzkI/q8ki
+         FK0adqXebpWkiQj7jx7l6qHIGSdXS++8cGoeDvQCQJZa1I0/Qm7BPNJkb86prrSJl2OE
+         p/sg==
+X-Forwarded-Encrypted: i=1; AL+hErGGFXCO26muzA4bKC6X7GDUBQBr/SbTECrMC7Zx3obxNo5D4S1ug6GFniTifMiQDkI2Q/pQ+xcht3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRVtkQhzT+fYPLLoD7NkgxfSzaWokmlWyDPK+eNpCTA0/M+s0o
+	wpv8iQRpMtUH8eIDiUgbTPYwVb+DoV81U5eWOcBJoruSy1oXGFx5bERC
+X-Gm-Gg: AZFdTZdzdMJZbFTXMtZlda3nspBMeguZJFFDYzzyUnWFdsM6jli9XUP4iyopy+PED70
+	WUAXIRmVuWeB7XMpqycZeRImyXLpXcq1uaV2h1Nr4i9KgEn4PEaQhRNJuW0vcHg/Jk9Zu7maL8G
+	1+sY/ZznQHYRDvVXprpNHrUL8eHbs/+dQyYbzY/wcbY525tEjMTnbsY5Ai8mFpyIPO7BsccmT3u
+	wIBXPtO9j/ALRbg+JafkibPjQELS0qbJ06nFikx2sE+Fybu82OX0tHWhkCSWQRAvM+GFaoCtkdI
+	8s+8zHbex0xhcy9ZaFx6Ch8nnVAXsYmnSntsQFxsxA5LiaANMHrvlVfx8mQ5P5RNAiAnnt+F3KN
+	/hITpdu1BUKFdlayJQ21plf0Urd+NeFhNpq2lQMM2PrVtYCAovwtQ3MztMJG12do2NgIb887XGk
+	eCpGsOWvMynld2lBHDaZNGl5JbFy/+tj1rpbrvtDUoxe1zEjTnmPFTKLSvhkScLsRazcZubCqWc
+	qbMp5tIHM0F/OFNUllBz1lIxiS6mzs+H1fBhOIFNDrrNw0hW4wZ8g1JZbPNDOQEl1yEjTd818cw
+	h/KmKsVLKkLSn6jb8WZjQjodPGhleaDHvFPe75OEKFmM78IKYfZCcrlsgEG3btTvVVsx+zHoZg8
+	1D3zWjYGY3AGLFy8V7jzx
+X-Received: by 2002:a05:600c:2908:b0:4bd:8d60:42e0 with SMTP id 5b1f17b1804b1-4bdccf5c75fmr14776195e9.11.1797881209094;
+        Mon, 21 Dec 2026 11:26:49 -0800 (PST)
+Received: from legion.localdomain ([176.88.88.253])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9af26cfsm892866f8f.14.2026.12.21.11.26.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:26:48 -0800 (PST)
+From: Batu Ada Tutkun <batuadatutkun@gmail.com>
+To: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	Batu Ada Tutkun <batuadatutkun@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: imu: inv_icm42600: fix negative calibration bias conversion
+Date: Mon, 21 Dec 2026 22:26:44 +0300
+Message-ID: <20261221192644.1571-1-batuadatutkun@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -74,64 +100,103 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="decdVyqgn6uWmvG9"
-Content-Disposition: inline
-In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+Content-Transfer-Encoding: 8bit
 
---decdVyqgn6uWmvG9
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The IIO core represents negative fixed-point values with the
+sign on the integer part, or on the fractional part when the
+integer part is zero.
 
-On Mon, Dec 21, 2026 at 05:50:07PM +0100, Joshua Crofts wrote:
-> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
-> > On 21/12/2026 13:00, NanamiKite wrote:
-> >> On Mon, 21 Dec 2026 12:38:44 +0100
-> >> Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> >>=20
-> >>> It is a completely standard requirement, mentioned on the lists many
-> >>> times already, one of the easier ways to fulfill the known identity.
-> >>=20
-> >> As an alternative to a keyring signature, my public record under this
-> >> handle and email is on GitHub (https://github.com/NanamiKite), with
-> >> public projects and upstream contributions to Hamlib, libwacom, and
-> >> the kernel.
-> >=20
-> > This does not solve any "known" aspect of identity (or rather
-> > "unknown"), at least to me.
-> >=20
-> >>=20
-> >> Does this suffice, or what non-PGP alternative would you accept?
-> >=20
-> > Whatever makes the identity known to someone from the community. PGP is
-> > the easiest thus I proposed that one, but people also meet and verify
-> > others identity that way.
-> AFAIK this is probably the first time I'm seeing someone request a PGP key
-> from someone with a "known identity" instead of a legal name in the SOB (=
-then again
-> I haven't been around a long time). There were a few patches in IIO that =
-were
-> applied only after a Google search of the user's name and their name popp=
-ed up
-> in other projects, github repos etc.
+The accelerometer and gyroscope offset write functions
+unconditionally add the fractional part to the scaled integer
+part, resulting in incorrect negative calibration biases.
 
-> If NanamiKite already has commits merged/queued for mainline, I think thi=
-s point
-> is moot?
+The minimum calibration bias is also calculated using the
+same incorrect sign convention.
 
-I'm not willing to ack patches submitted under online handles unless
-someone I think is credible has vouched for them.
+For example, writing an accelerometer calibration bias of
+-1.5 m/s^2 is interpreted as -0.5 m/s^2. Writing -10 m/s^2
+is rejected despite being within the supported range, while
+-10.9 m/s^2 is interpreted as -9.1 m/s^2 and incorrectly
+accepted.
 
---decdVyqgn6uWmvG9
-Content-Type: application/pgp-signature; name=signature.asc
+Writing a gyroscope calibration bias of -1 rad/s is also
+incorrectly rejected.
 
------BEGIN PGP SIGNATURE-----
+Subtract the fractional part when the integer part is negative
+and correct the calculation of the minimum calibration bias,
+matching the conversion used by inv_icm45600 and the
+accelerometer implementation in inv_icm42607.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl5AwAKCRB4tDGHoIJi
-0j2RAP9YYY/V48hW7BaF7z64g00jgRdeialC1jH6sppwyCtxPAD/adtDmYGwrjYY
-An3cZR2SIJUlmC0Cra4Uvo0PtEr5JQc=
-=tZlJ
------END PGP SIGNATURE-----
+Fixes: a47c1cdcb901 ("iio: imu: inv_icm42600: add accelerometer IIO device")
+Fixes: a095fadb443b ("iio: imu: inv_icm42600: add gyroscope IIO device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Batu Ada Tutkun <batuadatutkun@gmail.com>
+---
+Not tested on hardware.
 
---decdVyqgn6uWmvG9--
+Verified using a userspace model of the driver arithmetic and
+IIO fixed-point parsing and formatting. All 4096 possible
+register offsets round-trip correctly for each sensor after
+the fix.
+
+Build-tested with GCC and Clang on x86_64 and GCC on i386
+with W=1. Sparse and checkpatch report no warnings.
+
+I found the bug and wrote the fix. An AI assistant was used to
+review the patch, write the userspace model and run the build
+checks above.
+
+Hardware testing by someone with an ICM-426xx device would
+be appreciated.
+
+ drivers/iio/imu/inv_icm42600/inv_icm42600_accel.c | 8 ++++++--
+ drivers/iio/imu/inv_icm42600/inv_icm42600_gyro.c  | 8 ++++++--
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/iio/imu/inv_icm42600/inv_icm42600_accel.c b/drivers/iio/imu/inv_icm42600/inv_icm42600_accel.c
+index cc8c074777c..925a20c2d66 100644
+--- a/drivers/iio/imu/inv_icm42600/inv_icm42600_accel.c
++++ b/drivers/iio/imu/inv_icm42600/inv_icm42600_accel.c
+@@ -802,11 +802,15 @@ static int inv_icm42600_accel_write_offset(struct inv_icm42600_state *st,
+ 	}
+ 
+ 	/* inv_icm42600_accel_calibbias: min - step - max in micro */
+-	min = inv_icm42600_accel_calibbias[0] * 1000000L +
++	min = inv_icm42600_accel_calibbias[0] * 1000000L -
+ 	      inv_icm42600_accel_calibbias[1];
+ 	max = inv_icm42600_accel_calibbias[4] * 1000000L +
+ 	      inv_icm42600_accel_calibbias[5];
+-	val64 = (s64)val * 1000000LL + (s64)val2;
++	val64 = (s64)val * 1000000LL;
++	if (val >= 0)
++		val64 += (s64)val2;
++	else
++		val64 -= (s64)val2;
+ 	if (val64 < min || val64 > max)
+ 		return -EINVAL;
+ 
+diff --git a/drivers/iio/imu/inv_icm42600/inv_icm42600_gyro.c b/drivers/iio/imu/inv_icm42600/inv_icm42600_gyro.c
+index 4e20d61d897..afbee5fcf94 100644
+--- a/drivers/iio/imu/inv_icm42600/inv_icm42600_gyro.c
++++ b/drivers/iio/imu/inv_icm42600/inv_icm42600_gyro.c
+@@ -504,11 +504,15 @@ static int inv_icm42600_gyro_write_offset(struct inv_icm42600_state *st,
+ 	}
+ 
+ 	/* inv_icm42600_gyro_calibbias: min - step - max in nano */
+-	min = (s64)inv_icm42600_gyro_calibbias[0] * 1000000000LL +
++	min = (s64)inv_icm42600_gyro_calibbias[0] * 1000000000LL -
+ 	      (s64)inv_icm42600_gyro_calibbias[1];
+ 	max = (s64)inv_icm42600_gyro_calibbias[4] * 1000000000LL +
+ 	      (s64)inv_icm42600_gyro_calibbias[5];
+-	val64 = (s64)val * 1000000000LL + (s64)val2;
++	val64 = (s64)val * 1000000000LL;
++	if (val >= 0)
++		val64 += (s64)val2;
++	else
++		val64 -= (s64)val2;
+ 	if (val64 < min || val64 > max)
+ 		return -EINVAL;
+ 
+-- 
+2.43.0
+
