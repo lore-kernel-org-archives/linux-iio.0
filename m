@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848169;
-	b=gZGAdhS/yIJTrxGqeTYSm/Ej8TOWp6WP392RVYqV/9zXdykbjrIuYn81MC8fsb7cPvY0
-	 bki5kQbKRE2yIc5g8XAOVeyiJVmwUu0NNzAQYqDa5tUKSTVZkAXb24C/VTTBtZ8lQUvQS
-	 H40pBpIdy5fD7UXcshBTAW4YbLzOqrh8ioo3gUKTEfywpN03hNs3g9Ps8LtunCoDtvBTN
-	 Nl3BbLTTj7B8ReDRkuEX1m2YhPxnPlv/B0NNTgjfGMZZCC0nSQhh51tMM11aLgfKVeF9H
-	 +vM2nGUPpHarW8i6pCF5RWdxB4UbEM6I7xocoUyJ5O3ntlfw/FaEWbbQSWx4cwTwz3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848169;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=gyaV1r5s7weKGKTKzzBFxbEclpbc02JQy62Dc9j4wAI=;
-	b=1O5Cm8MpXEWhBKPpl9elRD3O4MefYO5jZopxkPvc7Iu+dQlJ4gYj9YO8fZSBZUkPCZYV
-	 XVcYKXe6aNVHJI6QmEgBuZpGVoLXeDSzuaD6z/1oP1zLV2tU3mbBCPb/fGXmh4u9F9mIS
-	 7wmfP0uhn4ZxneZYwGcU4ZnfKpMLFAt0WpVj4cfZJVTBscEufpOxmYE6JD1QsV0gaE1qA
-	 wcBvwyburU8kokeECgXFExCdpHbDioemQb7hjMNH7M0zSX6aHsl5PhMe+Wjk1l+Unh0bl
-	 vH6pMbHr9AxSd51NSerRYcVSiezdJHi3aoqRyhrPFDVLX8fiKcqrXSugTgkF9NPiQkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEkMdf12;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE70606A31A;
-	Mon, 21 Dec 2026 10:16:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEkMdf12
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797848169;
-	b=tTK7WJIPz8NBCnu2i7rSO4fopEz+LYRjZJpz4+8CWeIsEMve+BmGoj+h53xGO5gJz4wg
-	 ZbI8Y+YPu3M061bPcVPOvrY7ABnf/PfV8VrEoofp3C1v7y1KWdoCriNOFHdr+ha3/Z161
-	 TQ2sBzaKsiW1XWwBKphsePoQlYYRGk1U38RpKdOOCzcaWM5FsFRXjy3pkc5IAhtr2OnYt
-	 fzbR6HpLgOnPneE/t83EuIqYp6xys7K1CXPGtQs3j2gCsPQOERWq7bAa1KDF6/i8EXtdY
-	 S3LGXG50xPQ9dNbvHmSecPh32/tk5rNBwoSViSZEJcmrjJE+Ot+2tBpbU0VOgx7Ev9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797848169;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=gyaV1r5s7weKGKTKzzBFxbEclpbc02JQy62Dc9j4wAI=;
-	b=cj6vulo89CaXjnNJ1OmUe+PFmdWxwBJ6IlG/fxpzTMiHmT27pubJnTaoRUO6hceduydy
-	 gH8TAs2FbQit6WNu7p+zA9IccgBBsQ5h5O+YdMLYbsgm+IksVGnd+ZogHmQcww/czrJQS
-	 kUJSsO/ZFtsMtoxE7XvXumAPQ1aEaAAnb2f+oozxZXLX0rbg2HlcUKe6JcYTwMtAqp3k9
-	 kUT3f7ubtKgIFe1f+jcdf7JlWeUDLlqe801zzAeBzco6YcpNa+tOOZ/JLP656DafT5Nsm
-	 2dFidB06VbptI19XOu7PLLraQKVznGWNH2IlwhASAGkhM3LutwQLM6oAyipK8aGfFNQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797848470;
+	b=qk173yhBzJW59aP8uNQV4vpdH2bmAC01CGw/9nSVrOukx8ndz11okERb3K1lTw8toA3x
+	 BnnfDdp0zuqhKtfhSDGXbQuwS3ouRBZ8BlzIQ/E2QQFLpbMa0TSuKMrpHUHogdcVHZI3b
+	 tC1RXwqVZvota9IbyGCHZkqxqXRFk9TDnfTTSGjH5jaCHa0FsP0oImhl3j8umKIzZZh7d
+	 7tWm/DdWNFldsjKo58Lg68zsli1mC0m8Wrpx8obmq3a4nzan5CuULOiL5sS7B923MZSf7
+	 oCnf0qyMLphzdYjn27khGZZUjly4+v1MtS0Y9cmG/aHr5k01hoAC/6OGChJ+bLsZjyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848470;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4nP/xGQm9NgNryQka5n6EyB002+yJyOaI9fCI/xqkdo=;
+	b=3R3X+JULU6VEME/Gzfth5TYsfjbPFv/bZYN2s9owhjVtZ1g+jmRNTKBhqQBkochLs5vi
+	 vy71tlwZyH66AxnMSwtDsgJNSEM/hHxkM6ppPsq5buJ2dZ0prY3UTr03c+2W6+57VWUT4
+	 osmcnUyj2D3qqPIbyNIwStHRILSHSWaxKRDnJaJ4lCt6I2SKUHtHLz68ZabWgcragScro
+	 zJW4EMs8NxLhTF1NM46Ld5ctPjwtTLQ+/nUQQ6eHsgUeKWa2KJ0SsDGIwNAzD4XKAwvvj
+	 3o4nFLG5WTv5aXxGYOLqy2DoE7DE0zjNDFrcDroukIAwULpYemGWH5JYzFsIYyOzKEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="Aa/EnumX";
+	arc=none smtp.remote-ip=109.224.244.121
+Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A50621F000D9;
-	Mon, 21 Dec 2026 10:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848169;
-	bh=gyaV1r5s7weKGKTKzzBFxbEclpbc02JQy62Dc9j4wAI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ZEkMdf12XTJ9BAVS6ELgY9J4RRkuWGYIMvuUXIoUc6IQv2tfoJi0DISJjAdA5MWzS
-	 o9cuWA9QloUP9TslbR6fdItS9dL9RWohHM7JCxeQ6Tq+mFyRgN9/TDXt6tNTNHYdYJ
-	 rZMgyW+EY3iu0lAPFRHjDkdj4MM65HlknyAr1aPir/WVr4y6W5+neaAG23wKn6R/ZI
-	 VeJrzjHG8OqPlKCVHZTawnITQPVS/1yqfufma0/+yERe6b0W1aM1PxXfGPj5rT+cnn
-	 EcBtoUe6bboB0rD0QaYUr4vMLWLm5f90eTRc2PebeVApqfcA0v3tvuRSAhKczlSWMI
-	 JpdUEh6IeQtnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 02D8F56161;
-	Mon, 21 Dec 2026 10:16:08 +0000 (UTC)
-From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Subject: [PATCH v2 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Date: Mon, 21 Dec 2026 10:15:55 +0000
-Message-Id: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115D3606A338
+	for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 10:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115D3606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Aa/EnumX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797848467; x=1798107667;
+	bh=4nP/xGQm9NgNryQka5n6EyB002+yJyOaI9fCI/xqkdo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Aa/EnumXsi43ZIQSZKLY/Dufl4GMH7/M2Lu/aNb7P9U4BdWqR+/Rgabt9GdPNHS4P
+	 EGYUt86IGfQaol1yEQD12Rf2RZTYfCfh4ULWf6CJZ0Ma9MybqwxqFCSlX28Q/LMhio
+	 EwT4ifzaoNEjY5yeI4ZZwNSeApUSCX1KgmBKd6D3o1QDCV3dBl7mKBE61oKKMFVVue
+	 SPv6jJ22CXixGfwzElTWmcNqROWVOmmsUywLEAKsHqVFsRmbZuPdonRQwpr2GlIJRk
+	 6NKpak79SlZbuLlZuLIhWck9QlwoJ+hSx9H80Cke0vsc1AihyGxMTdcWwQegnMkMwo
+	 Gf5Xeqzr1Cl3w==
+Date: Mon, 21 Dec 2026 10:21:00 +0000
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/4] iio: accel: kx022a: support per-chip ODR mapping and watermark callbacks
+Message-ID: <BbfmyHzpYLkNFCNcmXNd2CtRZDHkOz-o9ab6_GXv-HOuf_wRDON9OJNqSpPP2JC-eMe1E23W8fLLnGSqCU74TL7Eux23b7bI48CAwjjpM2M=@protonmail.com>
+In-Reply-To: <c9a0c4e1-fddc-4d8d-b6c8-889ea0570de3@gmail.com>
+References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com> <20261217-6768-kx022-v1-3-490d0ccd4c57@protonmail.com> <6b5117b8-80e5-4bd4-bcd2-0208fc512320@gmail.com> <_g6GcnIpCTqvBRFmtg8UiA7C8UnoubPGk2IJa8ndiw4MbJ9PobvDNUuwNj_joxdiA069oewXwMG4v_oFrJs6uxfJQAcP8x_z8em2wes7vkk=@protonmail.com> <c9a0c4e1-fddc-4d8d-b6c8-889ea0570de3@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 24b80cf0ca5600fd4f654cc337d574594cc3d1dc
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,157 +64,121 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFz8KGsC/2WNyw6CMBBFf4XM2pp2pEJc+R+GRZkOUCOUtNhoC
- P8uj6XLk5x77gyRg+MIt2yGwMlF54cV8JQBdWZoWTi7MqDEq1KYC2P7pC5aCxtc4iCMoYIU6aY
- sS1hXY+DGffbiozo4vusn07RlNqNzcfLhu18mtXlHHWXxV09KSJFbibrWskBNdzOYl2/P5Huol
- mX5AWiDZO7BAAAA
-X-Change-ID: 20261124-admv1355-driver-aac7c1c5f888
-To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
- linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org
-Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=6295;
- i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=PYeGhl4tiNgJ0Pu3EF0FN/lyVTfUWUh//3y+Bt2g/YY=;
- b=4fy5iTdhVWqD3oDBrWlXBreh2x/45aSP5Q1IcdeH/6ok5cFTm8oArMMQ4bHJwU9S9+eNudlgS
- g6ifCMi4wNKAtDh1pUcKy/VEG2HK/eL9vI65bSMnIRtPAsJ+2tnCvbY
-X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
- pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
-X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
- with auth_id=561
-X-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-Reply-To: rodrigo.alencar@analog.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-with tunable filters and I/Q phase/offset trims, low and high band RF
-chains with filters and attenuators, a temperature sensor, and two
-lookup tables (LUTs) for fast switching of its settings.
+On Monday, December 21st, 2026 at 9:40 AM, Matti Vaittinen <mazziesaccount@=
+gmail.com> wrote:
 
-It is a brand new driver, as the ADMV1355 shares nothing with the
-existing ADMV1013 upconverter driver, besides being a microwave
-upconverter:
-- SPI interface: the ADMV1013 uses 24-bit frames with a 6-bit address
-  and 16-bit data, while the ADMV1355 uses the standard ADI SPI
-  interface, with 16-bit addresses and 8-bit registers.
-- Register map: the ADMV1013 has about 10 registers, while the ADMV1355
-  has a different map, with NVM, LUTs, an ADC and temperature sensor,
-  automatic LO nulling, dual RF chains and RF filters.
+> Hi Roman,
+>=20
+> On 20/12/2026 14:24, Roman Vivchar wrote:
+> > Hi Matti,
+> >
+> > On Friday, December 18th, 2026 at 11:11 AM, Matti Vaittinen <mazziesacc=
+ount@gmail.com> wrote:
+> >
+> >> On 17/12/2026 15:31, Roman Vivchar via B4 Relay wrote:
+> >>> From: Roman Vivchar <rva333@protonmail.com>
+> >>>
+> >>> Prepare driver for supporting other accelerometers that use different
+> >>> output data rate encoding, fewer G-range entries, and a bigger FIFO
+> >>> watermark.
+> >>>
+> >>> Add per-chip ODR register value mapping, FIFO watermark configuration
+> >>> callback to kx022a_chip_info struct and bump stored watermark to u16.
+> >>> Also, add bounds check in the kx022a_reg2scale() function.
+> >>>
+> >>> No functional change for existing chips.
+> >>>
+> >>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> ).
+> >
+> >> If all the ODRs can't be supported (for power-mode/resolution related
+> >> reasons), then we might either initialize the unavailable ODRs to -1 i=
+n
+> >> ODR table, and do direct indexing with check that the ODR is not -1. (=
+We
+> >> need to keep the max ODR index check though, to see we aren't accessin=
+g
+> >> out of bounds). Or, we could add a sensor specific odr_check() functio=
+n,
+> >> which can validate the ODR before calling this one. Such an odr_check(=
+)
+> >> could then be the proper place to ensure the correct power-mode for
+> >> requested ODR.
+> >
+> > I'm not sure if odr_check() is a good idea. With high-power mode
+> > implemented, it should be simple write to CNTL1 in the __kx022a_write_r=
+aw()
+> > function.
+> >
+> > Also, since kx120 seems to be the only chip with high ODRs, do you pref=
+er
+> > per-chip field like 'val >=3D data->chip_info->hires_odr_threshold' or
+> > 'val >=3D KX120_HIRES_ODR_THRESHOLD'?
+>=20
+> Sorry for a very brief comment. I am out of the office, avoiding the
+> computer, and further reviews from me will probably get delayed to early
+> January. :)
 
-The channels follow the signal chain: the RF output (out_altvoltage0),
-the LO input (in_altvoltage0) with I/Q children for the phase trims and
-nulling offsets, the temperature sensor (in_temp0), and the complex IF
-input (in_altvoltage1) with I/Q children for the IF attenuators. The
-input is selected by the adi,input-mode property, and the IF channels
-are left out with the baseband input. Existing ABI is used where it
-fits: hardwaregain for the attenuators, calibphase and calibbias for
-the LO trims, and filter_type, extended with "narrowband", for the LO
-filters.
+It's fine.
 
-What is left custom, documented in generic terms in
-sysfs-bus-iio-frequency-admv1355:
+> I'd prefer the per-chip field as I know some of the other ICs do also
+> have higher ODRs supported (as stated in the comment for KX022A - but
+> ones I've worked with have had a smaller FIFO, meaning that using high
+> rates would have caused heavy traffic on I2C/SPI bus. Now that the logic
+> gets added to the driver, supporting higher ODRs on other variants
+> becomes a low hanging fruit and it may make sense to support them for
+> some specific use-cases.
+>=20
+> Regarding the logic, I am unsure how should the decision about
+> "low-power" Vs. "performance" -mode be done? Should it be in-driver or
+> do you think it needs a per application (userspace) or per board
+> (devicetree) control (or all)? Perhaps some more experienced (than me)
+> peeps in IIO can suggest a known good approach?
 
-- band (low/high), on the RF output and the complex IF input: the
-  chains overlap in frequency, so the selection cannot be derived from
-  a frequency attribute.
-- sideband (lower/upper), on the LO input: it depends on the IF
-  frequency plan, unknown to the driver.
-- calibbias_calibration, on the LO input: runs the automatic LO
-  nulling. The temperature sensor shares its ADC, so the nulling runs
-  again after a temperature read.
-- filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
-  datasheet gives no cutoff frequencies for the RF filters.
-- filter_preset and hardwaregain_preset, for the LUT entries.
+I guess in-driver would fit better here. Userspace only needs to ask for
+specific ODR. For example, on low ODR (in case of kx120 it's < 400 Hz)
+it keeps low-power mode, on threshold (>=3D 400 Hz) it switches into high
+power mode. Seems to work fine here.
 
-The LUT contents and configuration are loaded through the firmware
-upload framework, as iio:deviceX:filter_lut and
-iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-enables the LUT, and writing -1 disables it. While a LUT is enabled,
-the settings it controls read back the applied values, and writing them
-returns -EBUSY, except for the RF filters, whose bypass overrides the
-LUT until the next filter preset.
+static int __kx022a_write_raw()
+{
+=09struct kx022a_data *data =3D iio_priv(idev);
+=09int ret, n;
 
-The LO input clock is optional, as the LO source is not always a clock
-provider. Without it, userspace writes the LO frequency, used to set the
-LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-long clock rate, so the LO frequency has to be written there.
+=09switch (mask) {
+=09case IIO_CHAN_INFO_SAMP_FREQ:
+...
+=09=09if (data->chip_info->hires_odr_threshold) {
+=09=09=09u32 res =3D val >=3D data->chip_info->hires_odr_threshold ?
+=09=09=09=09  KX022A_MASK_RES : 0;
 
-Documentation/iio/admv1355.rst describes all the attributes and the LUT
-blob format. Feedback on the ABI is welcome, as I am not entirely happy
-with it!
+=09=09=09ret =3D regmap_update_bits(data->regmap,
+=09=09=09=09=09=09 data->chip_info->cntl,
+=09=09=09=09=09=09 KX022A_MASK_RES, res);
+=09=09=09if (ret)
+=09=09=09=09goto unlock_out;
+=09=09}
 
-This patch series was created with AI assistance, using Claude Code with
-the Claude Opus 5.5 model.
+=09=09ret =3D regmap_update_bits(data->regmap,
+=09=09=09=09=09 data->chip_info->odcntl,
+=09=09=09=09=09 KX022A_MASK_ODR, n);
+=09=09if (ret =3D=3D 0)
+=09=09=09data->odr_ns =3D data->chip_info->odrs[n];
 
-Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
----
-Changes in v2:
-- dt-bindings: allow spi-3wire, drop the generic clock rate
-  guidance and name the clock-less LO sources in the clocks description,
-- drop the L: entry in MAINTAINERS.
-- Update the LO filters from a work item queued by the clock notifier,
-  instead of doing SPI transfers with the clock prepare lock held, and
-  pick up a rate change from before the notifier registration.
-- Define the register fields under their register.
-- Rely on <linux/spi/spi.h> for the device ID tables, use a named
-  initializer for the SPI device ID, a loop scoped iterator, and a bulk
-  read of the product ID.
-- Keep the RF_HS block powered down during temperature reads.
-- Restore the chip enable if suspend fails.
-- Keep the previous LO nulling offsets selected if the loop fails to
-  start, and run the LO nulling again after a failed temperature
-  conversion, and after disabling the filter LUT.
-- Clear GAIN_LUT_EN when disabling the gain LUT.
-- Return -EBUSY for the LO frequency while the filter LUT is enabled.
-- Only use the 3 bits of the LUT low band LPF setting.
-- ABI: document -ENODATA and -EBUSY for the presets, the LUT page
-  selection with a hardware pointer source, and the I/Q and temperature
-  label and parent attributes.
-- docs: fix the upload error name, the failed upload behavior and the
-  Parent column, and wait for the upload in the examples.
-- Link to v1: https://patch.msgid.link/20261207-admv1355-driver-v1-0-4d025b50725c@analog.com
+unlock_out:
+=09=09kx022a_turn_on_unlock(data);
+=09=09return ret;
+=09case IIO_CHAN_INFO_SCALE:
+...
+=09default:
+=09=09return -EINVAL;
+=09}
+}
 
----
-Rodrigo Alencar (11):
-      dt-bindings: iio: frequency: add adi,admv1355
-      iio: frequency: admv1355: add driver
-      iio: frequency: admv1355: add temperature sensor support
-      iio: frequency: admv1355: support low baseband common-mode voltages
-      iio: frequency: admv1355: add suspend and resume support
-      iio: frequency: admv1355: add automatic LO nulling
-      iio: frequency: admv1355: add filter and gain LUT support
-      iio: frequency: admv1355: add wideband LO filter settings
-      iio: frequency: admv1355: add RF filter control
-      iio: ABI: add docs for admv1355 sysfs entries
-      docs: iio: add documentation for the admv1355 driver
-
- Documentation/ABI/testing/sysfs-bus-iio            |   37 +-
- .../ABI/testing/sysfs-bus-iio-frequency-admv1355   |  105 +
- .../bindings/iio/frequency/adi,admv1355.yaml       |  162 ++
- Documentation/iio/admv1355.rst                     |  556 ++++
- Documentation/iio/index.rst                        |    1 +
- MAINTAINERS                                        |    9 +
- drivers/iio/frequency/Kconfig                      |   18 +
- drivers/iio/frequency/Makefile                     |    1 +
- drivers/iio/frequency/admv1355.c                   | 2863 ++++++++++++++++++++
- 9 files changed, 3749 insertions(+), 3 deletions(-)
----
-base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-change-id: 20261124-admv1355-driver-aac7c1c5f888
+Let me know if this works.
 
 Best regards,
---  
-Rodrigo Alencar <rodrigo.alencar@analog.com>
-
-
+Roman
