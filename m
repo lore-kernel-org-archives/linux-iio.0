@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848175;
-	b=SRFtezNqbl+uYrf3zcEn8uNY9mLF8NnJ33k/2RSvYHKMRCnaaeMvmzxGtMuw0yKQBKO5
-	 k/vHHktKMnrGsZk8qv9ihes5Ig9B1PWjqTJOvi3ZCFzYAVyU45DlaP5WrgGQoiHtNf7db
-	 KIFWiekd8Jw3Uz0yFkEmFW9yVWLM/2eIZHn2XrpB74UX+gC2T8kHieOlZx540YelEDiy5
-	 KbdBMYxeC2uEdOq4QQiMx4OWVu0KnoIQVQlYaxhFrPG/MQWjKs7gpQzHvUxzbHDNVQM3S
-	 mYHRbNB1GPjz+bSE86r2zmGCoOs5BOs1rnhp8VEMD4isfaR+GlJD3K+h/pMQa8bGfug==
+	t=1797848171;
+	b=i4ooyqZUIRk2+0Ae1V0QTA5rwWpATlszIYfTyOTOTWA4seA3o6UC9ECT57l3hD4VnPLC
+	 PnzqgyPb2ND23GDomQK9U7HIMBSygYMSe5fC5fZFc4H1340M0+zclcBAwW71+R45Z5eG1
+	 ItXK5HoZFYofQ6nH2OYTRxGuqLCGP2nN8g48rZzsmQ0zCnsOVHp2u3I5yFEGDlpVUX0Hg
+	 ToqdS3XeGLUwgbh8zJNpsL5Bi8PRV97ZGO3eFiQQTnr36KOdFATPQtUfywRbB0/1tbyde
+	 acYQ8cM6qDoRzOrTLhXyzyIZccxYrlmGBAv6AOXSZ98bvkFTkwrcwZE6hGb1QDbCfBA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848171;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9nFdpPQT2tbR7pL2m6LdIWwyHXS6ASq+ZAyA2UD5zPw=;
-	b=atPEZdjb/PqSpCOxThbGD5jPEaHWCU9k/gcG1//aK+b0uSxXuQFTgKOAQKWwQpf4xNTp
-	 bE0J+DZeDJTSunhwDNLmN58o65lfaLaicfAxsHgt4JZ2QKhx/S2L+0vRWaeImj2ZhM3kj
-	 6XbNRJRZ4Q1SoH6/gwI1n7TQ4fOmrGxsFwQ4Fo+S6RXp//6GmJgJopDd9zj3YH2pKLWs8
-	 Eq1h8OlkijFbB1TOHR4Kny3VO0OGiJ478iu8yu9hAeAG+cMSuDscjFBTGxZkO1YBYPDao
-	 KmgHRDy+eDSfyRwL07W7TWEq2iWsGIgIOJqaoiD3fIwVSjS/gAN/lMcBvYGsPVZpYYA==
+	bh=JVQhmupAQfeGhxnB4owh6Jy3szEKyOsPSiO3834H2Zc=;
+	b=3GiEHOvDFr5qj9sjCpOChVaP6ax4LP4WnZixMFCwL+Vs6VDz5gCTy+SoTVpvxQhyDXG8
+	 QM3xyPtLNXfnnXcXzmE+s6Kc6sLeOgGVN+qdopy5jtxik5szo1sQAB8bN5SLDEXrxwb3J
+	 UpZNjFffaDW4e7akIHPLu7NQbMZ0Ji/9CDFM72mv5i/sae/nOh2be8XyPGr7R8H+30Jxh
+	 cdY27lJRgVof2R+E1nQchmqmMQXD//3eayg0sx26yB1hen1H47NkFohFKrcd2gePf03U4
+	 5yL+xuR21c9Sv4XLOM7MMN84j8ZSgdbnzYw132GPVSy10HPrLJmcwt6+r4ntOSNKyMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHemwFT1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIGmNQC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2C160A263D;
-	Mon, 21 Dec 2026 10:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439B6606A68A;
+	Mon, 21 Dec 2026 10:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHemwFT1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIGmNQC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797848175;
-	b=RRW4h6H1V56gyPVgvLHd7muoPEJ96FztLydjiO0SapggDtqfg0NuKpMxj1cVgS5lC8jQ
-	 V1cXcvbKxVXy13SXus0m2D5Ijm2ANOqtGWQ/bDshIaallOSUnxZtTuO1w6w+hnxLa/pNU
-	 wxpt0FmSAZQhCSc02ePUetMmo1SH9j9osO+fHOmfvyC5YAQAOQPFAfIBeuIWhCQpcJsOs
-	 YVTpxZmhO0JGv5ltK3Z6uM1FYsh9jeses8hhuVCxM2348lUVDliWG614M1/k4kZ+W++5j
-	 jaxzKQuRT+Z+Y/Hxw0jGnPcPgF3bP4IqusbDFXxx5aOwAEv8aSobetXK1JRamhzKsoQ==
+	t=1797848170;
+	b=Z65hJFQ7jfmr90KEYFg8rtOokQ7e0V6DrQYA6Eyar4rIwoVRdjzRykgel3uquNiltaOS
+	 kS/E+2Bmci0yZgWSmNP65unmD29RWsE+yn/YlCLJA2ikJSwFUELi9wA52K0ch+iVkgrSL
+	 T4Kgq6Hpp01uYJ5azMeRIrYV6Ab1E6XmtkrQHEMQL7q9U1uIkrS9rbscgqS1bBUSDzvmz
+	 Mgx8GzKUSkyfSMz17PoKngQFCwJiWIIly2/RGEwzPi9QDqZeR0tLMlKxUH72npLIRbkCA
+	 drWoVtcoQ/llozyz0rimLJtR/uywNQC4L/VIjrerJIFSDjMhlpTDaMoC6NaNqJclNDQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797848175;
+	c=relaxed/relaxed; t=1797848170;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9nFdpPQT2tbR7pL2m6LdIWwyHXS6ASq+ZAyA2UD5zPw=;
-	b=a1M4qwtmC5Ahdwyjo67J/0Ikmz3gTGBUwlH2b8YpQ759iLr4DLVOUABZ+1vEgi4rzYqB
-	 0gAfbLOHWGPJoJPawKPmQ3YanGI/4G1MQZgQzfENSMvorRr5VaSzigGaZEaSOkHoEKRMO
-	 QjRMYiyuZ/5xQzlJI7xHkK/QqzkgV9C1HtdglKpIOV+KWiULvWZWIDZlTzRJhuw90DI56
-	 AO45/Axpcy+WkXe+tfCY26/ldirjXcpb4GbAlfsZJMOebHqvHymirgy7SkX3EKZmHji2b
-	 5kC4Hsxo/yivjMDsIBb0ks8mOqDmZNMdYRRHcCERkJ/Xo/KAY0vb5lQ8GOG64ytSaBw==
+	bh=JVQhmupAQfeGhxnB4owh6Jy3szEKyOsPSiO3834H2Zc=;
+	b=hLfA2k7bMaAFTOOPxZanHvcU9YECJ8PWDfCwpA46vjR0k0A43vlcDq6wwJqyHHm0yZ1Y
+	 xTVLh/KDnAJkEnCJTZ/m0eJE0g1M6JIRZLt6YBtRNVATuyivV/mii30n4PQOll5YysrtQ
+	 uu5+4m3SG65JTg+pslNBtVEddVoadG1le6ogRcRd+5vy0ueOzxB0kz3aLTH1JgeW2B5Hr
+	 hVbw+MrNPSLH6x5L3VWs55SHwqbKL3vT193UJJHIdPh//wv1B+be+FGzN5RZvteIwCiGt
+	 G47zI6jN+CANSkuYG1XNcWvNQVezG8QGTefF9uXwbNSlJkPlzp9+cBR04tAH3tYdw1Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D34BA1F000DC;
-	Mon, 21 Dec 2026 10:16:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C28D1F000DC;
+	Mon, 21 Dec 2026 10:16:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848175;
-	bh=9nFdpPQT2tbR7pL2m6LdIWwyHXS6ASq+ZAyA2UD5zPw=;
+	s=k20260515; t=1797848170;
+	bh=JVQhmupAQfeGhxnB4owh6Jy3szEKyOsPSiO3834H2Zc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PHemwFT1zHq0NXzPgLrzqUhaDCV1iDjc9XkSHWKRg7lyxh3Li+q3YrF7f/5ctfeEk
-	 9GSTWappCB0EwDO00qhVHNEVyoF1igBSg15rfQl6xM/rYNvS1Ienr752YTeinN/bKE
-	 2ALRjV4fux6zPGYiC5FDJ3Nb0QqGte5BtUfRwddK2X+u7km3hF1KEVWl4AUMLvtFWq
-	 Y/YeqSFME0ZOWBOOVlryHZSr5I2IQnnRkQ+YXfC6gn/K/MKbl/GyeGTYN5ojUz0WTx
-	 mYCjSFyKbKl9H19AXSXWN/TgFgrQUIe6YfTNku4+ukAWDUtwKUWNNugeviTVROduHh
-	 kWdwb6W6NMHCw==
+	b=nBIGmNQCp53HqfPqHg65Teiy8kXBmwPjvH3QbL/DxwDUohXeH7uw1mcG3jLegHfhN
+	 httyN2n8br8yrs7jNh/GYoKgIA+1xqAeZbCnAdMEFdUQVHmGHMeM+SNDVqMY7uHtXs
+	 3jFGM/7OZCxQ+enV+2V3uJGf/u1aUU29GcrYM+nGpAQR+f2C0NKfVlfxibRdJXOiLt
+	 UYb9qKKEN/RqSW8okMnqA7HZVxawZc02pIW4kgJK/BEspiqquu8jNeJFCZ5sQnqTjd
+	 kqy2iHTZvr5RGlentoWzk2KtqyHlhXqYBFOtLE++X1TJ+Sw8JmwzoNOkPDxhnSBl5A
+	 M8wXTVU08crVg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A593A56186;
-	Mon, 21 Dec 2026 10:16:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B955B56169;
+	Mon, 21 Dec 2026 10:16:08 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:16:06 +0000
-Subject: [PATCH v2 11/11] docs: iio: add documentation for the admv1355
- driver
+Date: Mon, 21 Dec 2026 10:15:58 +0000
+Subject: [PATCH v2 03/11] iio: frequency: admv1355: add temperature sensor
+ support
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-admv1355-driver-v2-11-c8e081967204@analog.com>
+Message-Id: <20261221-admv1355-driver-v2-3-c8e081967204@analog.com>
 References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
 In-Reply-To: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
@@ -99,11 +99,11 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=20761;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=7246;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=lUI1H/OH1TOOdldNiibIoX7BKo7MvEeRcUMIrF5VrM4=;
- b=U1dL7vDjKBK+Rumh+/qFkIxhEuTqu//SmWjxrAMSK2ERv2JvXlW9W+90Dwffu3oUbtV5teL1R
- 2RUioI9sojqCMXyOnfd/uyaJuaoPIPNJHoXOSHvvTpMQVfbOAm6dlLJ
+ bh=oEeVQZ1cwriBmMKfHONidQ0hvsrzuHBY3xyU/1fzmVw=;
+ b=ztGmvFm2jto54365XyouHpWGlE27JOETMPblC/mJt3uMVUktLrBfG+dMUFSelOX6dCYUDAp3d
+ alTQUyZvylxBtoOouBoPvuvTh9YI7o0YQ8oSLKiak+JIdMlXpDXZV7M
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
@@ -114,603 +114,202 @@ Content-Transfer-Encoding: 7bit
 
 From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-Document the ADMV1355 driver: the channels and their attributes for the
-inputs, the LO and mixer, and the RF output, and the lookup tables,
-including the firmware formats used to load them and usage examples.
+The device has an on-chip temperature sensor, measured by the internal
+ADC, which is shared with the automatic LO nulling.
 
+Add it as the in_temp0 channel, with a processed value in milli degrees
+Celsius, T = 173 - 5/6 * ADC_CODE. Each read sets up the ADC for the
+sensor, as described in the datasheet Rev. A, takes the conversion
+result, disables the ADC, and restores the LO nulling and power-down
+settings it changed, even if the conversion fails.
+
+The sensor and the ADC reference are only needed for the conversions,
+so keep them powered down otherwise.
+
+Co-developed-by: George Mois <george.mois@analog.com>
+Signed-off-by: George Mois <george.mois@analog.com>
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
- Documentation/iio/admv1355.rst | 556 +++++++++++++++++++++++++++++++++++++++++
- Documentation/iio/index.rst    |   1 +
- MAINTAINERS                    |   1 +
- 3 files changed, 558 insertions(+)
+ drivers/iio/frequency/admv1355.c | 105 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 104 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/iio/admv1355.rst b/Documentation/iio/admv1355.rst
-new file mode 100644
-index 000000000000..e5dc0cfd9572
---- /dev/null
-+++ b/Documentation/iio/admv1355.rst
-@@ -0,0 +1,556 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+===============
-+ADMV1355 driver
-+===============
-+
-+Microwave upconverter driver for the Analog Devices Inc. ADMV1355.
-+The module name is ``admv1355``.
-+
-+* `ADMV1355 <https://www.analog.com/en/products/admv1355.html>`_
-+
-+The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-+controlled over SPI. An LO input from 8.85 GHz to 27.5 GHz is doubled and
-+filtered to drive an I/Q mixer, which is fed by one of three inputs: baseband
-+I/Q, complex IF or IF hybrid. The mixer output drives one of two RF output
-+chains, the low band (17.7 GHz to 34 GHz) or the high band (30 GHz to 55 GHz),
-+each with two attenuators and tunable filters.
-+
-+The driver exposes the signal chain as IIO channels, and supports filter and
-+gain lookup tables (LUTs) for fast switching of the device settings.
-+
-+
-+Channels
-+========
-+
-+Each channel is identified by a label, and child channels report their parent
-+channel through the ``parent`` attribute.
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Channel
-+     - Label
-+     - Parent
-+     - Description
-+
-+   * - ``out_altvoltage0``
-+     - ``rf``
-+     -
-+     - RF output: band, RF attenuators and RF filters. See `RF output`_.
-+
-+   * - ``in_altvoltage0``
-+     - ``lo``
-+     -
-+     - LO input. See `LO and mixer`_.
-+
-+   * - ``in_altvoltage0_i``, ``in_altvoltage0_q``
-+     - ``lo_i``, ``lo_q``
-+     - ``in_altvoltage0``
-+     - I and Q paths of the doubled LO driving the mixer.
-+
-+   * - ``in_altvoltage1``
-+     - ``if_complex``
-+     -
-+     - IF input signal chain. Not present with the baseband input. See
-+       `Inputs`_.
-+
-+   * - ``in_altvoltage1_i``, ``in_altvoltage1_q``
-+     - ``if_i``, ``if_q``
-+     - ``in_altvoltage1``
-+     - IF fine-adjust attenuators DSAI and DSAQ.
-+
-+   * - ``in_temp0``
-+     - ``temp``
-+     -
-+     - On-chip temperature sensor, ``input`` in milli degrees Celsius.
-+
-+
-+Inputs
-+======
-+
-+Only one input feeds the mixer, selected by the ``adi,input-mode`` devicetree
-+property, as it depends on how the board is wired:
-+
-+- ``baseband``: baseband I/Q inputs (BB_IP, BB_IN, BB_QP and BB_QN balls),
-+  which bypass the IF signal chain, so the ``if_complex`` channel and its
-+  children are not present.
-+- ``if-complex``: complex IF I/Q inputs.
-+- ``if-hybrid``: IF hybrid input (IF_HYB ball), whose 90 degree hybrid feeds
-+  the I/Q paths of the IF signal chain.
-+
-+The complex IF input has a low path (1 GHz to 4 GHz) and a high path (3 GHz to
-+12 GHz), selected by the ``band`` attribute of ``if_complex`` (``low`` or
-+``high``). With the IF hybrid input, ``band`` returns ``-EOPNOTSUPP``.
-+
-+The ``hardwaregain`` of ``if_i`` and ``if_q`` sets the IF fine-adjust
-+attenuators, from 0 dB to -1.5 dB in 0.1 dB steps, to correct the I/Q
-+amplitude imbalance, with both the complex IF and the IF hybrid inputs.
-+
-+When the baseband inputs are driven with a common-mode voltage of 0.5 V or
-+less, the mixer gate bias must be set manually. The voltage is given by the
-+``adi,baseband-vicm-microvolt`` devicetree property, only used with the
-+baseband input.
-+
-+
-+LO and mixer
-+============
-+
-+The LO input frequency is given by the ``frequency`` attribute of the ``lo``
-+channel, and the LO tunable filters are set from it:
-+
-+- with an LO input clock in the devicetree, the attribute reports the clock
-+  rate, and the filters are updated on clock rate changes. Writing the
-+  attribute returns ``-EBUSY``. The LO input clock is only supported on 64-bit
-+  platforms, as the LO rates do not fit the 32-bit clock rates.
-+- otherwise, the LO frequency is written to the attribute, from 8.85 GHz to
-+  27.5 GHz, which also updates the filters. Until it is written, reading it
-+  returns ``-ENODATA``, the filters keep their reset defaults, and the
-+  automatic LO nulling is not available.
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Attribute
-+     - Description
-+
-+   * - ``in_altvoltage0_frequency``
-+     - LO input frequency in Hz, only writable without an LO input clock.
-+
-+   * - ``in_altvoltage0_sideband``
-+     - Mixer sideband: ``lower`` when the RF output is below twice the LO
-+       frequency, ``upper`` when above.
-+
-+   * - ``in_altvoltage0_filter_type``
-+     - LO tunable filter settings: ``narrowband`` (default), tuned for each LO
-+       frequency range to minimize spurious mixer products, or ``wideband``,
-+       for an LO frequency that changes continuously, at the expense of
-+       spurious products.
-+
-+   * - ``in_altvoltage0_calibbias_calibration``
-+     - Write 1 to run the automatic LO nulling, which minimizes the LO leakage
-+       at the RF output. Only with the complex IF or IF hybrid input
-+       (``-EOPNOTSUPP`` otherwise), and for an LO from 12.5 GHz (``-EINVAL``
-+       otherwise). A temperature read also runs the LO nulling loop, which
-+       loses the automatic offsets, so the driver runs the automatic LO
-+       nulling again after it, unless the manual offsets or the filter LUT
-+       are in use, or the automatic LO nulling is no longer supported.
-+
-+   * - ``in_altvoltage0_i_calibphase``, ``in_altvoltage0_q_calibphase``
-+     - LO I/Q phase adjustment, from 0 to 31 with a typical step of 0.6
-+       degrees, to correct the quadrature phase imbalance.
-+
-+   * - ``in_altvoltage0_i_calibbias``, ``in_altvoltage0_q_calibbias``
-+     - Manual LO nulling offsets, from -128 to 127. Writing either offset
-+       switches both paths from the automatic LO nulling to the manual offsets.
-+
-+The sideband rejection is optimized with the LO phase adjustments and the IF
-+fine-adjust attenuators, while measuring the image at the RF output.
-+
-+
-+RF output
-+=========
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Attribute
-+     - Description
-+
-+   * - ``out_altvoltage0_band``
-+     - RF output chain: ``low`` (17.7 GHz to 34 GHz) or ``high`` (30 GHz to
-+       55 GHz). The mixer band follows the selection.
-+
-+   * - ``out_altvoltage0_hardwaregain``
-+     - Gain of the RF attenuators DSA1 and DSA2 combined, from 0 dB to -30 dB
-+       in 1 dB steps. Following the datasheet RF gain policy, the attenuation
-+       is applied with DSA1 first, from 0 dB to 15 dB, then DSA2, to optimize
-+       the output P1dB and IP3. For the best mixer performance, keep the gain
-+       at 0 dB.
-+
-+   * - ``out_altvoltage0_filter_low_pass_raw``
-+     - RF low-pass filter setting, from 0 to 15, in both RF bands. The higher
-+       the setting, the lower the cutoff frequency. Defaults to 0, the
-+       highest cutoff.
-+
-+   * - ``out_altvoltage0_filter_high_pass_raw``
-+     - RF high-pass filter setting, from 0 to 63, in the high band only. The
-+       higher the setting, the lower the cutoff frequency. Defaults to 63,
-+       the lowest cutoff.
-+
-+The datasheet does not characterize the cutoff frequency of each filter
-+setting, so the settings are unscaled.
-+
-+
-+Lookup tables
-+=============
-+
-+The device has two LUTs to switch its settings without SPI accesses:
-+
-+- the filter LUT, with two pages of 32 entries. Each entry sets the LO
-+  filters, RF band, mixer band and sideband, LO phase and nulling offsets,
-+  IF fine-adjust attenuators, RF filters and GPO_F0 to GPO_F5 outputs.
-+- the gain LUT, with 67 entries, each setting the DSA1 and DSA2 states and the
-+  GPO_G0 to GPO_G4 outputs.
-+
-+The LUT entry is selected by a pointer, from one of these sources, given by the
-+LUT configuration, see `Loading the LUTs`_:
-+
-+- the ADD_F0 to ADD_F4 (filter) or ADD_G0 to ADD_G5 (gain) balls.
-+- an SPI pointer, set through the preset attributes.
-+- a state machine, stepped by the ADD_F4 (filter) or ADD_G5 (gain) ball rising
-+  edges, and reset by the ADD_F3 (filter) or ADD_G4 (gain) ball.
-+
-+Optionally, the LUT outputs are applied on the LOAD ball rising edges only.
-+
-+Each LUT entry is a preset, applied through the preset attributes:
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Attribute
-+     - Description
-+
-+   * - ``filter_preset``
-+     - Filter LUT entry, from 0 to 63, where the entries 32 to 63 are those of
-+       page 1. It is a device attribute, as the filter LUT controls settings of
-+       all the channels.
-+
-+   * - ``out_altvoltage0_hardwaregain_preset``
-+     - Gain LUT entry, from 0 to 66.
-+
-+The ``_available`` attributes give the valid presets, ``[-1 1 63]`` and
-+``[-1 1 66]``, and the presets work as follows:
-+
-+- writing an entry selects it through the SPI pointer, along with the page for
-+  the filter LUT, then enables the LUT, which applies the LUT configuration and
-+  restarts the state machine. With the balls or the state machine as pointer
-+  source, the hardware selects the entry, within the written page for the
-+  filter LUT.
-+- while the LUT is enabled, writing an entry switches to it immediately, or on
-+  the next LOAD rising edge, without restarting the state machine.
-+- writing -1, or any negative value, disables the LUT.
-+- reading returns the entry being applied, whatever the pointer source, or -1
-+  while the LUT is disabled.
-+- writing an entry before the LUT is loaded returns ``-ENODATA``.
-+
-+While a LUT is enabled, the settings it controls follow the applied entry:
-+
-+- the gain LUT controls the RF gain.
-+- the filter LUT controls the RF band, RF filters, sideband, LO frequency and
-+  filter type, LO phase and nulling offsets, and IF fine-adjust attenuators.
-+
-+Reading the attributes of those settings returns the values applied by the LUT,
-+read back from the device, except for the LO frequency and filter type, which
-+return ``-EBUSY``, as the LUT entries hold raw LO filter settings. Writing them
-+returns ``-EBUSY``, as does running the automatic LO nulling while the filter
-+LUT is enabled. Disabling the LUT takes the settings back to their last written
-+values.
-+
-+The RF filters are the exception, as they have a bypass after the LUT: writing
-+``out_altvoltage0_filter_low_pass_raw`` or
-+``out_altvoltage0_filter_high_pass_raw`` while the filter LUT is enabled
-+overrides the LUT setting of that filter, and reading it returns the written
-+value. Writing ``filter_preset`` again takes both filters back to the LUT.
-+
-+Loading the LUTs
-+----------------
-+
-+The LUTs are loaded through the firmware upload framework, named
-+``iio:deviceX:filter_lut`` and ``iio:deviceX:hardwaregain_lut``. Each blob has
-+a 20-byte header, with the LUT configuration, followed by all the LUT entries,
-+so the blobs have a fixed size: 852 bytes for the filter LUT, with the 32
-+entries of page 0 followed by the 32 entries of page 1, and 154 bytes for the
-+gain LUT. The multi-byte header fields are big-endian. Both filter LUT pages
-+share the LUT configuration.
-+
-+An upload writes the LUT entries and stores the LUT configuration, applied when
-+the LUT gets enabled through its preset. Uploading is rejected while the LUT is
-+enabled, with the ``device-busy`` upload error. If writing the LUT entries
-+fails, the LUT is left unloaded.
-+
-+The ``crc`` field is the CRC-32 (IEEE 802.3, bit-reflected) of the data
-+following it, with a zero seed and no final inversion. In Python, it is
-+``zlib.crc32(data, 0xffffffff) ^ 0xffffffff``.
-+
-+.. flat-table:: Filter LUT header (20 bytes)
-+   :header-rows: 1
-+
-+   * - Offset
-+     - Size
-+     - Field
-+     - Description
-+
-+   * - 0
-+     - 4
-+     - ``magic``
-+     - ``0xAD1355F0``
-+
-+   * - 4
-+     - 4
-+     - ``crc``
-+     - CRC-32 of the data from offset 8
-+
-+   * - 8
-+     - 2
-+     - ``version``
-+     - ``0x0001``
-+
-+   * - 10
-+     - 1
-+     - ``mode``
-+     - Pointer source: 0 for the balls, 1 for the SPI pointer, 2 for the
-+       state machine
-+
-+   * - 11
-+     - 1
-+     - ``load_en``
-+     - 1 to apply the LUT outputs on the LOAD ball rising edges
-+
-+   * - 12
-+     - 1
-+     - ``sm_step``
-+     - State machine step, two's complement, non-zero
-+
-+   * - 13
-+     - 1
-+     - ``sm_start``
-+     - State machine start, 0 to 31
-+
-+   * - 14
-+     - 1
-+     - ``sm_stop``
-+     - State machine stop, 0 to 31
-+
-+   * - 15
-+     - 1
-+     - ``sm_wrap``
-+     - State machine wrap setting, 0 or 1
-+
-+   * - 16
-+     - 1
-+     - ``gpo_oe``
-+     - Output enables of GPO_F0 to GPO_F5, bits 0 to 5
-+
-+   * - 17
-+     - 3
-+     - ``reserved``
-+     - Must be zero
-+
-+   * - 20
-+     - 13 x 64
-+     - ``entries``
-+     - Filter LUT entries, page 0 then page 1
-+
-+Each filter LUT entry is an image of Register 0x800 to Register 0x80C, with
-+the same fields:
-+
-+.. flat-table:: Filter LUT entry (13 bytes)
-+   :header-rows: 1
-+
-+   * - Byte
-+     - Fields
-+
-+   * - 0
-+     - LO x4 filter, bits [3:0]
-+   * - 1
-+     - LO x3 filter, bits [4:0]
-+   * - 2
-+     - LO x1 filter, bits [4:0]
-+   * - 3
-+     - GPO_F0 to GPO_F5 states, bits [5:0]
-+   * - 4
-+     - LO trap filter, bits [7:0]
-+   * - 5
-+     - RF band (bit 7), LO phase Q (bits [6:2]), LO trap filter bits [9:8]
-+       (bits [1:0])
-+   * - 6
-+     - LO band (bit 7), mixer band (bit 6), LO sideband (bit 5), LO phase I
-+       (bits [4:0])
-+   * - 7
-+     - Unused, not written
-+   * - 8
-+     - LO nulling offset I, two's complement
-+   * - 9
-+     - LO nulling offset Q, two's complement
-+   * - 10
-+     - DSAQ (bits [7:4]), DSAI (bits [3:0])
-+   * - 11
-+     - RF HPF (bits [7:4]), RF LPF (bits [3:0]). The HPF value is multiplied
-+       by 4, and the low band LPF value, limited to 0 to 7, by 2.
-+   * - 12
-+     - LO doubler band
-+
-+The RF band and mixer band must match, and the LO filter fields should follow
-+the datasheet recommended settings for the LO frequency of each entry.
-+
-+.. flat-table:: Gain LUT header (20 bytes)
-+   :header-rows: 1
-+
-+   * - Offset
-+     - Size
-+     - Field
-+     - Description
-+
-+   * - 0
-+     - 4
-+     - ``magic``
-+     - ``0xAD135560``
-+
-+   * - 4
-+     - 4
-+     - ``crc``
-+     - CRC-32 of the data from offset 8
-+
-+   * - 8
-+     - 2
-+     - ``version``
-+     - ``0x0001``
-+
-+   * - 10
-+     - 1
-+     - ``mode``
-+     - Pointer source: 0 for the balls, 1 for the SPI pointer, 2 for the
-+       state machine
-+
-+   * - 11
-+     - 1
-+     - ``load_en``
-+     - 1 to apply the LUT outputs on the LOAD ball rising edges
-+
-+   * - 12
-+     - 1
-+     - ``sm_step``
-+     - State machine step, two's complement, non-zero
-+
-+   * - 13
-+     - 1
-+     - ``sm_offset``
-+     - State machine offset, two's complement
-+
-+   * - 14
-+     - 1
-+     - ``sm_stop``
-+     - State machine stop, 0 to 127
-+
-+   * - 15
-+     - 1
-+     - ``gpo_oe``
-+     - Output enables of GPO_G0 to GPO_G4, bits 0 to 4
-+
-+   * - 16
-+     - 4
-+     - ``reserved``
-+     - Must be zero
-+
-+   * - 20
-+     - 2 x 67
-+     - ``entries``
-+     - Gain LUT entries: DSA2 (bits [7:4]) and DSA1 (bits [3:0]) states,
-+       where each step is 1 dB of attenuation, then the GPO_G0 to GPO_G4
-+       states (bits [4:0])
-+
-+Usage examples
-+--------------
-+
-+Build a gain LUT blob stepping the RF attenuation from 0 dB to -30 dB with the
-+state machine, attenuating with DSA1 first, then DSA2:
-+
-+.. code-block:: python
-+
-+  import struct, zlib
-+
-+  def entry(att_db, gpo=0):
-+      dsa1 = min(att_db, 15)
-+      dsa2 = att_db - dsa1
-+      return bytes([dsa2 << 4 | dsa1, gpo])
-+
-+  # 31 entries, then the unused ones at zero
-+  entries = b"".join(entry(att) for att in range(31)).ljust(67 * 2, b"\0")
-+  # version, mode, load_en, sm_step, sm_offset, sm_stop, gpo_oe, reserved
-+  data = struct.pack(">H6B4x", 1, 2, 0, 1, 0, 30, 0) + entries
-+  crc = zlib.crc32(data, 0xffffffff) ^ 0xffffffff
-+
-+  with open("admv1355-gain.bin", "wb") as f:
-+      f.write(struct.pack(">II", 0xAD135560, crc) + data)
-+
-+Load it, wait for the upload to complete, and check that it reports no error,
-+then enable the gain LUT:
-+
-+.. code-block:: bash
-+
-+  echo 1 > /sys/class/firmware/iio\:device0\:hardwaregain_lut/loading
-+  cat admv1355-gain.bin > /sys/class/firmware/iio\:device0\:hardwaregain_lut/data
-+  echo 0 > /sys/class/firmware/iio\:device0\:hardwaregain_lut/loading
-+  while [ "$(cat /sys/class/firmware/iio\:device0\:hardwaregain_lut/status)" != idle ]; do
-+      sleep 0.1
-+  done
-+  cat /sys/class/firmware/iio\:device0\:hardwaregain_lut/error
-+  echo 0 > /sys/bus/iio/devices/iio\:device0/out_altvoltage0_hardwaregain_preset
-+
-+Write -1 to ``out_altvoltage0_hardwaregain_preset`` to disable the gain LUT,
-+before writing ``out_altvoltage0_hardwaregain``.
-+
-+Build a filter LUT blob, hopping across four LO frequencies of the high RF band
-+with the state machine, at the narrow-band LO filter settings of the datasheet
-+Table 17, with the upper sideband in page 0, and the lower sideband in page 1:
-+
-+.. code-block:: python
-+
-+  import struct, zlib
-+
-+  # LO MHz: LO x4, x3, x1, trap and doubler band filters (Table 17)
-+  lo_filters = {
-+      18500: (0x07, 0x04, 0x01, 0x1A7, 0x80),
-+      20000: (0x07, 0x03, 0x01, 0x1A7, 0x80),
-+      22500: (0x07, 0x02, 0x00, 0x1E7, 0x80),
-+      25000: (0x07, 0x00, 0x00, 0x1E7, 0xC0),
-+  }
-+
-+  def entry(lo_mhz, rf_high, upper, phase_i=0x10, phase_q=0x10,
-+            lon_i=0, lon_q=0, dsai=0, dsaq=0, lpf=0, hpf=15, gpo=0):
-+      x4, x3, x1, trap, dbl = lo_filters[lo_mhz]
-+      lo_band = lo_mhz >= 18000
-+      return bytes([
-+          x4, x3, x1, gpo,
-+          trap & 0xFF,
-+          rf_high << 7 | phase_q << 2 | trap >> 8,
-+          lo_band << 7 | rf_high << 6 | upper << 5 | phase_i,
-+          0x00,
-+          lon_i & 0xFF, lon_q & 0xFF,
-+          dsaq << 4 | dsai,
-+          hpf << 4 | lpf,
-+          dbl,
-+      ])
-+
-+  # 32 entries per page, the unused ones at zero
-+  def page(upper):
-+      return b"".join(entry(lo, rf_high=1, upper=upper)
-+                      for lo in lo_filters).ljust(32 * 13, b"\0")
-+
-+  # version, mode, load_en, sm_step, sm_start, sm_stop, sm_wrap, gpo_oe,
-+  # reserved
-+  data = struct.pack(">H7B3x", 1, 2, 0, 1, 0, len(lo_filters) - 1, 0, 0)
-+  data += page(upper=1) + page(upper=0)
-+  crc = zlib.crc32(data, 0xffffffff) ^ 0xffffffff
-+
-+  with open("admv1355-filter.bin", "wb") as f:
-+      f.write(struct.pack(">II", 0xAD1355F0, crc) + data)
-+
-+Each ADD_F4 rising edge steps to the next entry, from 0 to 3 and back to 0.
-+The RF filters are left at their widest settings.
-+
-+Load it the same way, enable the filter LUT with the upper sideband entries of
-+page 0, then switch to the lower sideband entries of page 1:
-+
-+.. code-block:: bash
-+
-+  echo 1 > /sys/class/firmware/iio\:device0\:filter_lut/loading
-+  cat admv1355-filter.bin > /sys/class/firmware/iio\:device0\:filter_lut/data
-+  echo 0 > /sys/class/firmware/iio\:device0\:filter_lut/loading
-+  while [ "$(cat /sys/class/firmware/iio\:device0\:filter_lut/status)" != idle ]; do
-+      sleep 0.1
-+  done
-+  cat /sys/class/firmware/iio\:device0\:filter_lut/error
-+  echo 0 > /sys/bus/iio/devices/iio\:device0/filter_preset
-+  echo 32 > /sys/bus/iio/devices/iio\:device0/filter_preset
-diff --git a/Documentation/iio/index.rst b/Documentation/iio/index.rst
-index 604d5c314014..996010f71ab7 100644
---- a/Documentation/iio/index.rst
-+++ b/Documentation/iio/index.rst
-@@ -38,6 +38,7 @@ Industrial I/O Kernel Drivers
-    adis16475
-    adis16480
-    adis16550
-+   admv1355
-    ads112c14
-    adxl313
-    adxl380
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 47ac77ddc649..78eae5fffea9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1899,6 +1899,7 @@ S:	Supported
- W:	https://ez.analog.com/linux-software-drivers
- F:	Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
- F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
-+F:	Documentation/iio/admv1355.rst
- F:	drivers/iio/frequency/admv1355.c
+diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
+index 81c313f556cb..6f1104bf09ea 100644
+--- a/drivers/iio/frequency/admv1355.c
++++ b/drivers/iio/frequency/admv1355.c
+@@ -58,6 +58,8 @@
+ #define   ADMV1355_NVM_REFRESH_STEP2		0x54
  
- ANALOG DEVICES INC ADMV8818 DRIVER
+ #define ADMV1355_REG_POWER_DOWN			0x13E
++#define   ADMV1355_TEMP_SENSOR_PD_MSK		BIT(7)
++#define   ADMV1355_ADC_REF_PD_MSK		BIT(3)
+ #define   ADMV1355_RF_HS_PD_MSK			BIT(1)
+ 
+ #define ADMV1355_REG_FILTER_LUT_EN		0x202
+@@ -80,11 +82,27 @@
+ #define   ADMV1355_HPF_SELECT_MSK		BIT(7)
+ #define   ADMV1355_HPF_BYPASS_VALUE_MSK		GENMASK(5, 0)
+ 
++#define ADMV1355_REG_ADC_MUX			0x2A7
++#define   ADMV1355_ADC_MUX_TEMP			0x01
++
++#define ADMV1355_REG_ADC_CTRL			0x300
++#define   ADMV1355_ADC_EN_MSK			BIT(3)
++#define   ADMV1355_ADC_CLK_EN_MSK		BIT(0)
++
++#define ADMV1355_REG_ADC_LON_CTRL		0x302
++#define   ADMV1355_LON_AUTO_EN_MSK		BIT(2)
++#define   ADMV1355_ADC_RESET_MSK		BIT(1)
++
+ #define ADMV1355_REG_LON_SELECT			0x305
+ #define   ADMV1355_LON_EN_MSK			BIT(5)
+ #define   ADMV1355_LON_Q_SELECT_MSK		BIT(1)
+ #define   ADMV1355_LON_I_SELECT_MSK		BIT(0)
+ 
++#define ADMV1355_REG_LON_TAP			0x306
++#define   ADMV1355_LON_RESET_MSK		BIT(1)
++
++#define ADMV1355_REG_ADC_OUT			0x30D
++
+ #define ADMV1355_REG_IF_ENABLE			0x602
+ #define   ADMV1355_IF_HYBRID_EN_MSK		BIT(3)
+ #define   ADMV1355_IF_HIGH_FREQ_EN_MSK		BIT(2)
+@@ -133,6 +151,11 @@
+ /* IF DSAI/DSAQ: 0 dB to -1.5 dB in 0.1 dB steps */
+ #define ADMV1355_IF_DSA_STEP_UDB	(MICRO / 10)
+ 
++/* Temperature in milli degrees Celsius: 173000 - 5000 / 6 * ADC_CODE */
++#define ADMV1355_TEMP_OFFSET_MDEG	173000
++#define ADMV1355_TEMP_SCALE_NUM		5000
++#define ADMV1355_TEMP_SCALE_DEN		6
++
+ #define ADMV1355_LO_FREQ_MIN_HZ		(8850ULL * HZ_PER_MHZ)
+ #define ADMV1355_LO_FREQ_MAX_HZ		(27500ULL * HZ_PER_MHZ)
+ 
+@@ -166,6 +189,7 @@ enum admv1355_chan_idx {
+ 	ADMV1355_CHAN_LO,
+ 	ADMV1355_CHAN_LO_I,
+ 	ADMV1355_CHAN_LO_Q,
++	ADMV1355_CHAN_TEMP,
+ 	ADMV1355_CHAN_IF_COMPLEX,
+ 	ADMV1355_CHAN_IF_I,
+ 	ADMV1355_CHAN_IF_Q,
+@@ -176,6 +200,7 @@ static const char * const admv1355_chan_labels[] = {
+ 	[ADMV1355_CHAN_LO] = "lo",
+ 	[ADMV1355_CHAN_LO_I] = "lo_i",
+ 	[ADMV1355_CHAN_LO_Q] = "lo_q",
++	[ADMV1355_CHAN_TEMP] = "temp",
+ 	[ADMV1355_CHAN_IF_COMPLEX] = "if_complex",
+ 	[ADMV1355_CHAN_IF_I] = "if_i",
+ 	[ADMV1355_CHAN_IF_Q] = "if_q",
+@@ -651,6 +676,13 @@ static const struct iio_chan_spec admv1355_channels[] = {
+ 	},
+ 	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
+ 	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
++	[ADMV1355_CHAN_TEMP] = {
++		.type = IIO_TEMP,
++		.indexed = 1,
++		.channel = 0,
++		.address = ADMV1355_CHAN_TEMP,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_PROCESSED),
++	},
+ 	[ADMV1355_CHAN_IF_COMPLEX] = {
+ 		.type = IIO_ALTVOLTAGE,
+ 		.indexed = 1,
+@@ -802,6 +834,72 @@ static int admv1355_read_calibbias(struct admv1355_state *st,
+ 	return admv1355_filter_readback(st, reg, val);
+ }
+ 
++/* ADC configuration for the temperature sensor, see datasheet Rev. A p. 76 */
++static const struct reg_sequence admv1355_temp_start_seq[] = {
++	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
++	{ ADMV1355_REG_ADC_CTRL, ADMV1355_ADC_EN_MSK | ADMV1355_ADC_CLK_EN_MSK },
++	{ ADMV1355_REG_LON_TAP, ADMV1355_LON_RESET_MSK },
++	/* Power up the sensor and the ADC reference */
++	{ ADMV1355_REG_POWER_DOWN, ADMV1355_RF_HS_PD_MSK },
++	{ ADMV1355_REG_ADC_MUX, ADMV1355_ADC_MUX_TEMP },
++	{ ADMV1355_REG_ADC_LON_CTRL,
++	  ADMV1355_LON_AUTO_EN_MSK | ADMV1355_ADC_RESET_MSK, 1000 },
++};
++
++static const struct reg_sequence admv1355_temp_stop_seq[] = {
++	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
++	{ ADMV1355_REG_ADC_CTRL, 0x00 },
++};
++
++static const unsigned int admv1355_temp_saved_regs[] = {
++	ADMV1355_REG_ADC_LON_CTRL,
++	ADMV1355_REG_LON_TAP,
++	ADMV1355_REG_POWER_DOWN,
++	ADMV1355_REG_ADC_MUX,
++};
++
++static int admv1355_read_temp(struct admv1355_state *st, int *val)
++{
++	unsigned int saved[ARRAY_SIZE(admv1355_temp_saved_regs)];
++	unsigned int code, i;
++	int ret, ret2;
++
++	guard(mutex)(&st->lock);
++
++	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs); i++) {
++		ret = regmap_read(st->regmap, admv1355_temp_saved_regs[i],
++				  &saved[i]);
++		if (ret)
++			return ret;
++	}
++
++	ret = regmap_multi_reg_write(st->regmap, admv1355_temp_start_seq,
++				     ARRAY_SIZE(admv1355_temp_start_seq));
++	if (!ret)
++		ret = regmap_read(st->regmap, ADMV1355_REG_ADC_OUT, &code);
++
++	/*
++	 * Disable the ADC and restore the previous state, which also powers
++	 * down the sensor and the ADC reference, even if the conversion failed.
++	 */
++	ret2 = regmap_multi_reg_write(st->regmap, admv1355_temp_stop_seq,
++				      ARRAY_SIZE(admv1355_temp_stop_seq));
++	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs) && !ret2; i++)
++		ret2 = regmap_write(st->regmap, admv1355_temp_saved_regs[i],
++				    saved[i]);
++	if (ret)
++		return ret;
++	if (ret2)
++		return ret2;
++
++	/* T = 173 - 5/6 * ADC_CODE, in degrees Celsius */
++	*val = ADMV1355_TEMP_OFFSET_MDEG -
++	       (int)DIV_ROUND_CLOSEST(code * ADMV1355_TEMP_SCALE_NUM,
++				      ADMV1355_TEMP_SCALE_DEN);
++
++	return IIO_VAL_INT;
++}
++
+ static int admv1355_read_raw(struct iio_dev *indio_dev,
+ 			     const struct iio_chan_spec *chan,
+ 			     int *val, int *val2, long mask)
+@@ -812,6 +910,8 @@ static int admv1355_read_raw(struct iio_dev *indio_dev,
+ 	int ret;
+ 
+ 	switch (mask) {
++	case IIO_CHAN_INFO_PROCESSED:
++		return admv1355_read_temp(st, val);
+ 	case IIO_CHAN_INFO_HARDWAREGAIN:
+ 		if (chan->address == ADMV1355_CHAN_RF)
+ 			return admv1355_read_rf_gain(st, val, val2);
+@@ -1124,7 +1224,10 @@ static int admv1355_nvm_init(struct admv1355_state *st)
+ 
+ /* Minimum settings from datasheet Rev. A Tables 20 and 21 */
+ static const struct reg_sequence admv1355_init_seq[] = {
+-	{ ADMV1355_REG_POWER_DOWN, ADMV1355_RF_HS_PD_MSK },
++	/* The temperature sensor and the ADC are only powered for conversions */
++	{ ADMV1355_REG_POWER_DOWN, ADMV1355_TEMP_SENSOR_PD_MSK |
++				   ADMV1355_ADC_REF_PD_MSK |
++				   ADMV1355_RF_HS_PD_MSK },
+ 	{ ADMV1355_REG_FILTER_LUT_EN, 0x00 },
+ 	{ ADMV1355_REG_FILTER_LOAD_EN, 0x00 },
+ 	{ ADMV1355_REG_RF_LPF_BYPASS, ADMV1355_LPF_SELECT_MSK },
 
 -- 
 2.43.0
