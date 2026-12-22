@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952730;
-	b=mUvQA7nC6y4jqAPlMZB9fXnfrD1xpdNE/Qw2x4Ji8PKoC/0ioCA1Hsva86RdLS9risWA
-	 XVa0GKKQVWgeSQVRogly1gD2FzcQOGVfo7mdcqiHta72EAuQ8hjdtovRcDj0nJ8W9+mpH
-	 6/zi9OY6VmOrKxyez98KKSDY6c7CwX7RZSt1reas3/aCAdqmU1pvJkw0BJTp46fCbcna8
-	 hVOVoDiBucGwclwnolNTNKSA6vVuupZcxmQb3cYK4xoeJRxpGgDIi22oI2kuYqXnYt1/K
-	 aNVCOPmg915tbEDTqbFlVyCMV25xk9i74r4+dg5rpgxzlENUX+VGMbxSLVNfckl+yfQ==
+	t=1797953092;
+	b=mu1lpnRgMJOdJ7/jfSIDB6nyRXvjEjtqi+YuulOZgKbRxz7Hrn9DIGascPqrpq+q6lDm
+	 6BW+qdh5yCWc78JnHzdkPd0ZkBlpKoegETlFzhwCyIzJIYI62KK8GfVCdHrMWsuMQWIRI
+	 Hoy4HDeHaGVdRbF8rYUVualg8mW49MXTAJReIBMUA4MBCaUsr4R59oEKTwzdpIMgwhD3n
+	 QSPey4zQsmwIvmqzcckiAjbJWu7hQy4DtJoiyexT1VRsuQ8c7y5bLY26m/CA9hV+bJ99H
+	 jV9isL5mVETWTk15rxduf+U7XTSwOhgjCgHPwymhnSEuKkQCZcBmnEJkUD4Kl8ifTlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953092;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rPa+JCRkJAUzsoXXtQsI2zUEhJbK/rnKX0R21HDxmts=;
-	b=IJFL1lanRUo7OJfqCJLo/zbA6wWphmN69IYXi/PthykWxxONOJbRYpKEZPrBgyClMKBh
-	 KUq5+R5txemTvAsj2o306zYWQ8SU71RbvSdG6FQ7yOCGPGifcQe5VEAcfaD8xbu7PcW+z
-	 8GGCFz2MMKvUANB8F0Gu5Xrva7ynOq7sfCz401PlhBNFVcau54MWC+u1F4N5VAllbRHe0
-	 ih7zadsYCLXtDMNWdxpRbOGpaFLa6OKPAfrPFEZj0dVUnJhxpNvwxI54V8N6dDJ84J1RW
-	 V/WQoRZ8gxDis2sqeOLJZBkxJIhCgDUjoX6JUUQl3QhsGJMdGZBFqeB5TkIf//OwiMA==
+	bh=mLerRv+ys7DdXJNgi90NKGd3AaLxGRKqaa5aMHicW8s=;
+	b=Du57FD36jtLM0StRPM6xGVrRti1WtEcL/dwU9lfg+ZZTV9VPTOiRUkQzPYQMUzAfl0qw
+	 yy3fihHZn/MYo/KbvNhT/W+4BbDfDBtG9S4vouWb16wx3zLfPI8UqVIoyBUcI/b7/eBfC
+	 XIGRf73kLQ2x4T2Miht0YN5qe4aTLNWrZwEPepR1IBLd4Td1dHMtYgieciOI0Fq9cWdce
+	 VI0JuAo21YS5Av5bsfRjLoLz6J6Ipx/bFPouqXJXeGxr/mRpYD0XT33PD32UJuBsmAGhh
+	 GaHIprNMA9dkQZRABXqnTyb8fY1WAQX7dJTouR6fZvaLTxaOZDLqd1OWzv7w2q8az9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al7JctKR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFVOP69Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B23DA606A31A
-	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 15:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC4D606A333;
+	Tue, 22 Dec 2026 15:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al7JctKR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48C51F000DB;
-	Tue, 22 Dec 2026 15:18:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFVOP69Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11AF51F000D9;
+	Tue, 22 Dec 2026 15:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952730;
-	bh=rPa+JCRkJAUzsoXXtQsI2zUEhJbK/rnKX0R21HDxmts=;
+	s=k20260515; t=1797953091;
+	bh=mLerRv+ys7DdXJNgi90NKGd3AaLxGRKqaa5aMHicW8s=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=al7JctKRXCVPlBIMEwco4/jhTUIsfblrQT7VOEV+8WhZe+QnYBwer9bEAKyU6RQh0
-	 es36dhHtNBWZqnAVGWYX9Li8c/sl6KV9TKMQ5dN4vvHw3xH3dZyvP8KAetSYD7B9qy
-	 C2mlHbaTAypvr+G10DyXymHqHkC/9vAL/Bwjo/Xulps8VRKm5MjyFqyxbmO0ONm3pL
-	 C1W5cOBrALxULHjs05PPd30AnryIyp3eBRFvesCNYk6c22CI7glcctGsLCUNOtGQhL
-	 /EUZ2ZHeh6kTO8lnRwSORlzsLg79GyAyAFHajh2X0W+0C99d/iiETLre8/Kf1pUjwS
-	 EZcOLWOqpv09Q==
-Date: Tue, 22 Dec 2026 15:18:44 +0000
+	b=cFVOP69ZrJmBs0NXGGY5nbXxieKfAeivmC2c1fU3AQVyZT+wTIv/letdMj4cdlmws
+	 fGWqC+Y0kMJZnLeo8RFbeE6IyoXmRrMI468Thr9T7BhN5JFjjSkqzrVKunNTrtx8Jy
+	 +pYXB5Ezh5vL9TkqT4PmVdLCQBghRYtBWlo6peLYrXAwJAi3eHw38p6jD6v6tVXgaB
+	 RNxFLlRUvBCd+H/lRONai6e6SSiJldHK/8qZyp4+j/L37r7eB07bih2TStCKBL4bEp
+	 JXoVLm68OnVRkpFNGL8n9So6ltO9VRuxUeW6Oo7xXmua3Uhv02UwESe02etR6FVTh8
+	 M0LvN763TbAtA==
+Date: Tue, 22 Dec 2026 15:24:42 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Viral Patel <viral8854@gmail.com>
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: magnetometer: tle493d: Wait for power-up after
- enabling vdd
-Message-ID: <20261222151844.4fadd48d@jic23-hlaptop>
-In-Reply-To: <20261222-tle493d-vdd-delay-v1-1-9f5f9a13f7ea@gmail.com>
-References: <20261222-tle493d-vdd-delay-v1-1-9f5f9a13f7ea@gmail.com>
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iio: magnetometer: Add Bosch BMM350
+Message-ID: <20261222152442.640f8b41@jic23-hlaptop>
+In-Reply-To: <70715da7ca47cc7e530257effd1f0da98d715149.1797947225.git.me@jakkapong.dev>
+References: <cover.1797947225.git.me@jakkapong.dev>
+	<70715da7ca47cc7e530257effd1f0da98d715149.1797947225.git.me@jakkapong.dev>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,70 +66,53 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 20:35:27 +0530
-Viral Patel <viral8854@gmail.com> wrote:
+On Tue, 22 Dec 2026 21:04:45 +0700
+Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
 
-> Wait tAPC (400 us max, per the datasheet) after enabling vdd so the
-> sensor is ready before it is reset.
+> Add a devicetree binding for the Bosch BMM350, a three-axis magnetometer
+> with an I2C interface. The chip needs a VDD and a VDDIO supply, and has one
+> interrupt pin that signals data ready.
+> 
+> Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmm350-ds001.pdf
+> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
 
-It is a somewhat confusing definition but tAPC is not the time from power on
-to device ready, it is the time from prior power down to being ready.
-The closest we have for power on to ramped is tUP and that is a maximum
-value.
+Whilst a separate driver might make sense due to lots of functional differences
+the binding looks very similar to the bmm150.  Bindings and drivers are
+in a many to many relationship, so it is fine to combine this with the
+bmm150 binding and still have a separate driver. 
 
-Having the longer sleep here does enforce the necessary timing (as for that matter
-would sleeping any time before this point, including before power on) but
-the patch description implies it is something very different from that so
-the patch description needs to be more accurate.
+I think that probably makes sense here.
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index db097828036f9..ff1ab117b02ef 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -4953,6 +4953,13 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+>  F:	drivers/iio/imu/bmi323/
+>  
+> +BOSCH SENSORTEC BMM350 MAGNETOMETER DRIVER
+> +M:	Jakkapong Saksrisuwan <me@jakkapong.dev>
+> +L:	linux-iio@vger.kernel.org
+
+Don't include the list.  We dropped that last week from across the tree
+as it adds no significant value.  The top level IIO binding covers this
+anyway so tooling and observant humans should pick the list up from that.
+
+If just adding it to the bmm150 binding as suggested, no need to
+have a separate maintainers entry until patch 2.  Sometimes binding additions
+are complex enough to justify listing them in two driver MAINTAINERS blocks
+but that's not the case here.
+
+Thanks
 
 Jonathan
 
-
-
-> 
-> Signed-off-by: Viral Patel <viral8854@gmail.com>
-> ---
-> This applies on top of the testing branch, where the driver was added
-> in 22e29c7007ef ("iio: magnetometer: add Infineon TLE493D-W2B6 driver").
-> Jonathan, feel free to fold it into that commit instead.
-> 
-> Build-tested only (W=1, sparse), as my board is not available right
-> now. vdd is always on there, so it would not show the difference
-> anyway.
-> 
-> AI disclosure: Claude (via Claude Code) wrote the patch and the commit
-> message at my request. The delay is the datasheet's tAPC figure I
-> pointed to on the list, and I reviewed the change.
-> ---
->  drivers/iio/magnetometer/tle493d.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetometer/tle493d.c
-> index 6d9765ec0559..b8954295ed59 100644
-> --- a/drivers/iio/magnetometer/tle493d.c
-> +++ b/drivers/iio/magnetometer/tle493d.c
-> @@ -91,6 +91,8 @@
->  #define TLE493D_ADDR_REG	GENMASK(4, 0)
->  
->  #define TLE493D_RESET_DELAY_US	30
-> +/* tAPC in the datasheet: time until the sensor is available after power-up */
-> +#define TLE493D_POWER_UP_US	400
->  /* A full range conversion takes about 175 us */
->  #define TLE493D_CONV_US		175
->  #define TLE493D_POLL_US		50
-> @@ -535,6 +537,8 @@ static int tle493d_probe(struct i2c_client *client)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "failed to enable vdd regulator\n");
->  
-> +	fsleep(TLE493D_POWER_UP_US);
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm350.yaml
+> +F:	drivers/iio/magnetometer/bmm350.c
 > +
->  	tle493d_reset(data);
->  
->  	ret = tle493d_init(data, iicadr);
-> 
-> ---
-> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-> change-id: 20261222-tle493d-vdd-delay-4a9480b3f811
-> 
-> Best regards,
+>  BPF JIT for ARC
+>  M:	Shahab Vahedi <list+bpf@vahedi.org>
+>  L:	bpf@vger.kernel.org
 
