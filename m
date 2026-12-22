@@ -1,83 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962404;
-	b=DpFqdxVG8nWFmWknX1uAb2Xf/rpQR3uxd/Fmx1JzcTOCVcSGZ6Sk45rYNlfrQ2P+ZMaS
-	 RgBR17xGZYM9G3OcdYSk3CoEtbGcHkSjNJjJxtsiQaZIWyeg9wMZkP9iXyYOmKUzyxTex
-	 GmpCiMseA7xwhwGCfjkbKtvG7LoXha0ba0JKvVpZ+xxj0lR61qsKRl3EnuZmPu55X95Eo
-	 JC+Wzi1CTuzvuh9tqJhX36VCQvUPV67NjpiEa2yNvztnD4oIHcW33Snp3m04BCMFJTVWp
-	 0KYuKBJxsScV+EKPvVxMnQn/zQ0vtozHf4DsZ5qWC/nRal0NOeQqDUDPZP+lsxveFLg==
+	t=1797962423;
+	b=t0iSZ1DxxPccQkmGWuHhotoLCy2pOj6bByDSpEWDw9JfMGm1H7NiYu8Z2PVx6SHiZm/I
+	 P0Yj9Y19uEJexvtxDv6Fcn1pBE8UOy0SQ49PsRis6jQi2pkYwufn5EA0Kv4LTTuspxNn7
+	 bIHMCEdNmlZbFyGRUfEK9jZQVgiWsvPrvAvyShVmsuBiiPsmUI5cnDDk2hVuj6TUI98Yh
+	 gt+IW1qimGICd9H3nSLLvwcUgSkR52Rxo+cVbAyfmwiTN07Y1Gc0sUbIYnHpjmzJpIx9U
+	 iPNUsX2jhLuSkOUIR4BUyLwgI8mzNgM9R6w1IANRJyctGM1xhDZZxAxzpjYjZhmJMKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962423;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pp8MJRrWD5inT9Xbl4Fmpqe1BYvgdKcLTzQQqDXUaKg=;
-	b=xVaTGKBs2B0/F6OdggCoLh9T3m6tN7mdWf3mH8vU9D/6ZSbXD9h3UaOyJzTF19tIQse8
-	 7fpY+nFkw4Hsmc9ko5giSr/lTaPhlHVYMLIm5PSWuvL6z0djRmc4iq3plGXpviggtxyw2
-	 fyu9B2umxja2d3iNd5Jh1aPHLEs5wAxbkOduehmtSqr+Nq+r8oiRZIbVW+k7Zs6YmqHQM
-	 nqNbAOFUKmFH6hQamFlAYQ9tHaXLdHaKyMWoUWVWyPyXUcx8fgRRFJTOusYDfbhjKuvmu
-	 K6e2pVzQmU1baVfe1++LECkt68m+r7PZ2MAYcUodnqoXrWA7QlOam0ENR4XAh441ngg==
+	bh=usRRlgzoMy+49ajr6c0ErJiOdsagJSX6BZyf5/fzrWs=;
+	b=LEdgchBsgiMmDxsTZLixYD2zxqBPRuZg1wffxQQBi2RSqPbLElxPo6hvtvlBijGF6AgK
+	 My2iX5O5MDKT4YdfNz8zwVXQfPF155cRtgPy+zrLIxjud6+9qHFxVJ7VVQ1OdGomM2ANW
+	 AfwRa8f4QWKbiWgIY9kdhQiM5oonxzjBgkK7mdJ5hc4aSYEUtMm6A7N9VPs4r9CNg6PFr
+	 WpCdsGO0SfdFH5tdp4OMmeehVMnfx1EsuQ4l1J1RYKWliPhK3ku7RRvArYUsP/dnoHWGz
+	 ySAtpKPFsdtNbp9rPmRySRrh04J8v7NLk9FZMNhFzOYpLouq/e2wQ4nSDQXUinbTdNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=BJcapoBa;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=sHNakRGe;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=cONUUce4;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=rsczLDSZ;
 	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408FE606A31A;
-	Tue, 22 Dec 2026 18:00:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 408FE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917B9606A686;
+	Tue, 22 Dec 2026 18:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917B9606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=BJcapoBa;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=sHNakRGe
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH6OxL1486296;
-	Tue, 22 Dec 2026 12:59:56 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=cONUUce4;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=rsczLDSZ
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH6o7Z2295989;
+	Tue, 22 Dec 2026 13:00:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=DKIM; bh=pp8MJRrWD5inT9Xb
-	l4Fmpqe1BYvgdKcLTzQQqDXUaKg=; b=BJcapoBa8zDkiLKdOzALPKkJBvwVsNqs
-	YAOtZ1X7MsMHXrGTb2DP4H3jO1H8xnGPArrjID7SKBcvg3BrOX9NLfY2hFdQ175z
-	dd/Ueh+0on0fsbAijkm7wFskKLS2FcJIjVpnq/zu4kEBLj9mGRt7UeSU8TbDIUm0
-	lFXFKusmxI9mi9CPdAj//8rDhoNH7Vhf6YPvUI882qWvBcutckEKB9pXk19t1bcU
-	gFRdRl2/LoqvmWCEsqSO6jsryxxbbxYGoYdTDXWe24JjPIvOeqC9rfAsnUnY2Unw
-	uiQ5mvZZx80QuHcsw6mLys+1aGgRjI2s72AsacBIU8fLHDc5p3LgTw==
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=usRRlgzoMy+49ajr6c0ErJiOdsagJSX6BZyf5/fzrWs=; b=cONUUce
+	4eLTM2CVjmvX8/iHPdxUGgLhN8NAI7FDI7s2wO2+OXRY4WupuP6ttiF/G/IKl87w
+	wqo7pWcdaUMND1xCUEkMzO0q0AisvXkOfE2eYDtjhYzEVnhA4qrojB+6a96Wt511
+	9oRGTLhffCwfrXBohv4L9V6mbCOhV1UaqUWiqShVubHZNq2QCUYW/l99amNjkzRv
+	5ApUYCWQajV6PNIfqtbwv07aPXlzJY98eCOB8TiOapzboeyYKcEXyEyk7nQOJhoU
+	IzmtrfAmq+2+Y5URXCoqiTinx1LEqqUs+7KxHR/a58/7nIRAHZ6FWZ4tu4eWserg
+	zQ5tCnG/OwIBgSg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=DKIM; bh=pp8MJRrWD5inT9Xbl4Fmpqe1BYv
-	gdKcLTzQQqDXUaKg=; b=sHNakRGemtM+lpK1t+JAbsWyF4u5NIsKDQjKHFqAJ9f
-	bkC8Km3C+Ki+kB/dG5nNvnP+CJ9FB1yrSqUAOCagArayBhANOZTQrHVTqDZZ1yVe
-	sVITjW8NWvMGgU2jsk/5Q4kWi6LQcPPDE0tqJe+8SwsEnAuCsJQeAPztRjaYLL3B
-	tSLZCzwoeHZ/5gSOgkaGVQqEB/GPzZKvX1XNR9J/gXzklzHjx9MwnE09waeXlpOI
-	rnfpVE9GhFxO9Zichq0X1qewh68MDwFvOo4JGa04AUGYrtgHUoGSMfajiD5NsGah
-	luaEBkG0MXANQScmORwZXi796Tnw5S8JKf19KNj5lAQ==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jp94jn0ra-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=usRRl
+	gzoMy+49ajr6c0ErJiOdsagJSX6BZyf5/fzrWs=; b=rsczLDSZQI741rs8KQMzU
+	HPEz7n7giYizFyjjCtcpu7RY3k8bXLWqVdVi1tTxim5s1JuBqGp4IKjs9Esjsv/4
+	DX4VuXoyBcoi9FOO0oJ7cWRT7oYDclJ4FlXutCpwVxdbXLO66vJa3kqPN8pYydG9
+	KY8i17jhNHrNmLLj+lrMEpA99o98Nhff1EUp969Pyn0K8CBu/ZWKI3TTCJ7rqSLZ
+	S0Fzg8LB6HZ/4tvmgd1uS9QW2ixL5+slwMAek7UtzBf4VTCiCXM+Vz6pDvCfXab4
+	mtuhDvmY/YaJsNnT/PDdllB1xoBOtSxeLORfrqL6HDsF2mbULsnEKtxJtbAe5eST
+	Q==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jqmrsjgsd-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 12:59:55 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BMHxskQ060171
+	Tue, 22 Dec 2026 13:00:14 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BMI0D3K044412
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 12:59:54 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
+	Tue, 22 Dec 2026 13:00:13 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 12:59:54 -0500
+ 2026 13:00:13 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
  (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 22 Dec 2026 12:59:54 -0500
+ Transport; Tue, 22 Dec 2026 13:00:13 -0500
 Received: from work.maxim-ic.internal ([10.66.6.193])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BMHxeh9018656;
-	Tue, 22 Dec 2026 12:59:42 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BMI00g5018665;
+	Tue, 22 Dec 2026 13:00:02 -0500
 From: Marcelo Schmitt <marcelo.schmitt@analog.com>
 To: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         <devicetree@vger.kernel.org>, <linux@analog.com>
@@ -85,10 +87,12 @@ CC: <jic23@kernel.org>, <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
         <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
         <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
         <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: [PATCH v3 0/5] Add support for ADA4355
-Date: Tue, 22 Dec 2026 14:59:31 -0300
-Message-ID: <cover.1797961545.git.marcelo.schmitt@analog.com>
+Subject: [PATCH v3 1/5] iio: backend: Add calibration source interface
+Date: Tue, 22 Dec 2026 14:59:51 -0300
+Message-ID: <0ad6aa8e48889c7d2892d39c00c5446d2bd6d7a5.1797961545.git.marcelo.schmitt@analog.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797961545.git.marcelo.schmitt@analog.com>
+References: <cover.1797961545.git.marcelo.schmitt@analog.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,90 +105,153 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: FphPxidDMeVA_xIKsk903aAj8e3mxcW3
-X-Proofpoint-ORIG-GUID: FphPxidDMeVA_xIKsk903aAj8e3mxcW3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfX1visjJGKMVli
- xss641I7U3p1tTQQbuKGyeLUpc2cW6fJLgu/5hlAnm7/StoLVZ6oaLHjdNeCBuCMmuzrGhvYXmI
- SPgqZlnBjQtRb6ITwkTGBxDcy4QSCY+ud1WJ1SlFp8zTcHspOMDWn5YavvkRCbs/6+EMrDQ9lLc
- Lv8dokM9JdIAQbDCE+gFDkHDFCts1HAJZGo5cUvioOObwInKMzVPnuSYIBSQU+UnH/qDDYN3TPN
- /eLARnRjTrTNCUHJP9hssfQyI9mv1pYojjMwZQgolg9lCUPy54TuU+EJCOIqFCVW8ZRz341Xe4a
- C7Nt7W3qWMlKgnIuFKBv6FqH+4xBnB5pQd/W4yxDm/m7UDz/iU+Ac2io1E/nn30uNC1IBH6VWNu
- K42GMVkpnggs6x5jhy7ZmCH0L5Nqi3+uZtSF/XCWujtQdmv/6A9BQGc44X6627LKfmvAw4JtNAQ
- DS1k6kw1Df6whI7ayjg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfX4alVqdqfvZFu
- 7ImiFH5kBZkXUolYdgrV7mlOAXwGfCoMLIKX4s6zJZl24G91LUGZ7FDyerNL8v4TpHt4iz0SK/E
- jiTYxm5kquxhJC/PcOrCSjYxD2beCtvWPCW973QtY91eeUGCAKWj
-X-Authority-Analysis: v=2.4 cv=JICuIMKb c=1 sm=1 tr=0 ts=6b2aba9b cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfX4jDfWqRkaC8Z
+ xMMGD2uybQwFA9URJD4t6qyjDKDDy6p7F5EpEaAabRUovjSHGJqv1WBRkQgMOL+f81Azi8UYnU5
+ CttxluFtJMPIPnLxG+vwPyhwG9nxBJcIScCGriI45nCx8ckzsWez
+X-Proofpoint-ORIG-GUID: _Lqulq39HPmT8s5EwszI5_DFfRJXH5k5
+X-Authority-Analysis: v=2.4 cv=D9zSufRj c=1 sm=1 tr=0 ts=6b2abaae cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=N--XFCr6TIEc_64PeIT2:22 a=VwQbUJbxAAAA:8 a=gAnH3GRIAAAA:8
- a=V52Avig_tuHhEbALM_UA:9
+ a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8 a=4lcdnP3jPRkKkMl-pv8A:9
+X-Proofpoint-GUID: _Lqulq39HPmT8s5EwszI5_DFfRJXH5k5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfX6+7eTRoy3k6V
+ plEas9L1kjvfHKSAKRUmGS5a/owu1y33mFd45jD/FGW9Q+pKxJZX3zyy18663UjnL4LvYAtBBYo
+ ybU6lvGsMzm/N058jCvPAQePKGIimFh9vo1VPDxNFB0JncbioXxnKU4sCDRD7EbIFCA/rapZYK6
+ GU/Gcz4jdgeMJpGVlcqMwGkdBmrsJiCeR7bVmHJG1mzvycwQVw7sqFuGlhK2X15mC54X+XjHIEr
+ NRmd3imp1R35OeWu13ecN//9qvkPQ4Gl/Zlx8LO6TyNFdUlavTQJyy0T5tD/SuXSR/Q0EOHfkvw
+ lAbTKhiMxnFHGVyocMIjApKrc2fbc8EeF8v1ucy6MYa/OoDq7vTHS/X5C7uyU+9xxfkTZ/7zdRU
+ oS9IohgJaeg3HySM9v/hyhWXQZu+F18vyd6PMaTgzt6nIWTnZ193vCCi2thwyW4P3Tervmycpzs
+ m/w5OZKG8awFCWZxJSw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_05,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 lowpriorityscore=0 impostorscore=0
- spamscore=0 phishscore=0 clxscore=1015 malwarescore=0 adultscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220055
+ bulkscore=0 phishscore=0 impostorscore=0 malwarescore=0 priorityscore=1501
+ spamscore=0 adultscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220055
 
-ADA4355 (and ADA4356) are programmable transimpedance, current to bits receivers.
-ADA4356 main difference from ADA4355 is the set of configurable transimpedance
-(Tz) options which result in different scaling to miliampere units.
+Some ADC front-ends group and send data from a single channel over a
+configurable number of LVDS serial lanes and may also need to perform a
+data frame calibration before capture can start. During a channel interface
+calibration, the front-end device driver usually requests the channel
+status multiple times to find out the optimal calibration point.
 
-Change log v2 -> v3:
-[device tree]
-- Provided explanation about ADA4355 and ADA4356 fallback incompatibility within commit message.
-- Set description for adi,gsel-gpios items.
-- Renamed adi,lfp-gpios to adi,fsel-gpios, after chip pin name.
-- Fixed HDL project page link.
-- Reordered properties to follow preferred style.
-[IIO]
-- adi-axi-adc: Referenced HDL project link in commit message.
-- adi-axi-adc: Adjusted calibration source value check.
-- adi-axi-adc: Introduced new backend entry at correct place according to match table name ordering.
-- ada4355: Incremented ADA4355 commit message with a word about chip main function.
-- ada4355: Now run calibration stop routine on calibration error path.
-- ada4355: Error out if requested sampling frequency is <= 0.
-- ada4355: Now using correct error value on vcc enable error path.
-- ada4355: Enabled VEA and VED power supplies when provided.
-- ada4355: Simplified ada4355_set_scale().
-- ada4355: de-cluttered local variables in ada4355_find_optimal_point().
-- ada4355: Used reg_sequence to write the SPI startup commands.
-- ada4355: Now using FIELD_GET instead of plain bit shifting and masking.
-- ada4355: Used regmap_bulk_write().
-- ada4355: Other minor codestyle and readability improvements.
+However, the backend channel status interface doesn't provide which
+specific serial lane or data frame flagged errors when they occur. The lack
+of error source information prevents proper calibration of channels
+comprised of multiple serial lanes.
 
-Previous submissions:
-  v1: https://lore.kernel.org/linux-iio/cover.1795003864.git.marcelo.schmitt@analog.com/
-  v2: https://lore.kernel.org/linux-iio/cover.1795816065.git.marcelo.schmitt@analog.com/
+Instead, the backend may have a separate error source mask configuration to
+restrict which digital interface source will have its errors reported
+through iio_backend_chan_status(). With that, each serial lane can be
+calibrated independently, enabling multiple lane LVDS channels to be
+properly calibrated and supported.
 
-With best regards,
-Marcelo
+Add a backend operation for selecting the calibration source (data lane or
+data frame) so that device drivers can perform the calibration of both the
+data frame and data lanes. Backends are expected to report every error
+source when IIO_BACKEND_CALIB_SOURCE_NONE is selected.
 
-Marcelo Schmitt (5):
-  iio: backend: Add calibration source interface
-  dt-bindings: iio: adc: Add AXI ADA4355 IP CORE
-  iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
-  dt-bindings: iio: adc: Add ADA4355
-  iio: adc: Add support for ADA4355 and similar ADCs
+Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
+---
+ drivers/iio/industrialio-backend.c | 28 ++++++++++++++++++++++++++++
+ include/linux/iio/backend.h        | 22 ++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
 
- .../bindings/iio/adc/adi,ada4355.yaml         | 106 +++
- .../bindings/iio/adc/adi,axi-adc.yaml         |   1 +
- MAINTAINERS                                   |   8 +
- drivers/iio/adc/Kconfig                       |  11 +
- drivers/iio/adc/Makefile                      |   1 +
- drivers/iio/adc/ada4355.c                     | 823 ++++++++++++++++++
- drivers/iio/adc/adi-axi-adc.c                 |  66 ++
- drivers/iio/industrialio-backend.c            |  28 +
- include/linux/iio/backend.h                   |  22 +
- 9 files changed, 1066 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
- create mode 100644 drivers/iio/adc/ada4355.c
-
-
-base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+diff --git a/drivers/iio/industrialio-backend.c b/drivers/iio/industrialio-backend.c
+index 7cc227818618..aaf11cceb145 100644
+--- a/drivers/iio/industrialio-backend.c
++++ b/drivers/iio/industrialio-backend.c
+@@ -869,6 +869,34 @@ int iio_backend_interface_data_align(struct iio_backend *back, u32 timeout_us)
+ }
+ EXPORT_SYMBOL_NS_GPL(iio_backend_interface_data_align, "IIO_BACKEND");
+ 
++/**
++ * iio_backend_calibration_source_set - Select the monitored error source.
++ * @back: Backend device
++ * @source: Error source to monitor.
++ * @lane: Data lane to monitor. Only meaningful for when
++ *	  @source == IIO_BACKEND_CALIB_SOURCE_DATA_LANE.
++ *
++ * Some ADC front-ends group and send data from a single channel over a
++ * configurable number of LVDS serial lanes and may also need to perform a data
++ * frame calibration before capture can start. However, the backend channel
++ * status interface doesn't provide which specific serial lane or data frame has
++ * flagged errors when they occur. Instead, the backend may have an error mask
++ * setting to restrict which digital interface source may have errors reported
++ * through iio_backend_chan_status(). This is useful for channels that are made
++ * out of multiple physical data lanes so that each data lane can be calibrated
++ * individually.
++ *
++ * RETURNS:
++ * 0 on success, negative error number on failure.
++ */
++int iio_backend_calibration_source_set(struct iio_backend *back,
++				       enum iio_backend_calib_source source,
++				       unsigned int lane)
++{
++	return iio_backend_op_call(back, calibration_source_set, source, lane);
++}
++EXPORT_SYMBOL_NS_GPL(iio_backend_calibration_source_set, "IIO_BACKEND");
++
+ /**
+  * iio_backend_num_lanes_set - Number of lanes enabled.
+  * @back: Backend device
+diff --git a/include/linux/iio/backend.h b/include/linux/iio/backend.h
+index 93d5f2073cc3..5a59bc1025da 100644
+--- a/include/linux/iio/backend.h
++++ b/include/linux/iio/backend.h
+@@ -76,6 +76,20 @@ enum iio_backend_interface_type {
+ 	IIO_BACKEND_INTERFACE_MAX
+ };
+ 
++/**
++ * enum iio_backend_calib_source - Digital interface error source
++ * @IIO_BACKEND_CALIB_SOURCE_NONE: Report every error source.
++ * @IIO_BACKEND_CALIB_SOURCE_DATA_LANE: Report errors of a single data lane.
++ * @IIO_BACKEND_CALIB_SOURCE_FRAME: Report errors of the frame signal.
++ * @IIO_BACKEND_CALIB_SOURCE_MAX: Number of error sources.
++ */
++enum iio_backend_calib_source {
++	IIO_BACKEND_CALIB_SOURCE_NONE,
++	IIO_BACKEND_CALIB_SOURCE_DATA_LANE,
++	IIO_BACKEND_CALIB_SOURCE_FRAME,
++	IIO_BACKEND_CALIB_SOURCE_MAX
++};
++
+ enum iio_backend_filter_type {
+ 	IIO_BACKEND_FILTER_TYPE_DISABLED,
+ 	IIO_BACKEND_FILTER_TYPE_SINC1,
+@@ -132,6 +146,8 @@ enum iio_backend_capabilities {
+  * @debugfs_reg_access: Read or write register value of backend.
+  * @filter_type_set: Set filter type.
+  * @interface_data_align: Perform the data alignment process.
++ * @calibration_source_set: Select the error source monitored during
++ *			    interface calibration.
+  * @num_lanes_set: Set the number of lanes enabled.
+  * @crc_enable: Enable direction-specific CRC handling.
+  * @crc_disable: Disable direction-specific CRC handling.
+@@ -190,6 +206,9 @@ struct iio_backend_ops {
+ 	int (*filter_type_set)(struct iio_backend *back,
+ 			       enum iio_backend_filter_type type);
+ 	int (*interface_data_align)(struct iio_backend *back, u32 timeout_us);
++	int (*calibration_source_set)(struct iio_backend *back,
++				      enum iio_backend_calib_source source,
++				      unsigned int lane);
+ 	int (*num_lanes_set)(struct iio_backend *back, unsigned int num_lanes);
+ 	int (*crc_enable)(struct iio_backend *back);
+ 	int (*crc_disable)(struct iio_backend *back);
+@@ -240,6 +259,9 @@ int devm_iio_backend_request_buffer(struct device *dev,
+ int iio_backend_filter_type_set(struct iio_backend *back,
+ 				enum iio_backend_filter_type type);
+ int iio_backend_interface_data_align(struct iio_backend *back, u32 timeout_us);
++int iio_backend_calibration_source_set(struct iio_backend *back,
++				       enum iio_backend_calib_source source,
++				       unsigned int lane);
+ int iio_backend_num_lanes_set(struct iio_backend *back, unsigned int num_lanes);
+ int iio_backend_crc_enable(struct iio_backend *back);
+ int iio_backend_crc_disable(struct iio_backend *back);
 -- 
 2.47.3
 
