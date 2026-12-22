@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797961181;
-	b=aXAZYSA0QAHoFzSgIuGFUGU/QOfik3ZgJHuDM3oiNd6IgIM6VZtnkBu7cPkyti+bQFA2
-	 TBIPogpZL4uyZAy0vBKnLrew0IFap5baLm0R4T4eM4dLFOqg2MNztUewNddVC1ST+ZMp6
-	 7tGOLKHpCnnFIFziX+OpoHiBUTuoIC0snmKp3FXHlSzcjXue6sUV/RG7yIWyvWC93sqCP
-	 jk6dJ7r5wjgrOewi1gIJMKsbz/BnbCBCFScoV1rSD6LrwSO8iml7HpAW/h4ZkiQZRPXyW
-	 P+7Ylx5ndqZMA5EgKktnbGZ6UAKj2rJpOodFTDvx97CdsDjsLbaEy1QfdRfiA6X/arg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797961181;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797961491;
+	b=WMCeYvv1BHiTCfh+dCWEX9gev6dw/1AK9MjIOgh3XGl57JMqJJPgTZyGM2wxkYLeeKPw
+	 fM6iiGpeidqehAzvP6mFyZ5XsMGQ2ulES8eZ2ps2XKdP/gLOh+QFA6ksoI1FbP4RpgEzu
+	 l5P7oGq++YIr2LeHHupKJt8kCqBrZCpaBeSJRdfMdChqtV24UnlzG9EutTfeY/JYApUZA
+	 Wc4wAxhxwFSDD01w7jmWifPsWqcFUd9K6OVaBUlfF76obbBSgwbnMy9cWI62cmaTrVhZV
+	 joaxsbBdahNYmm5JTWc6wdLZan564uRFxNsJIywz0mO33/quxkPUEuiyB1Ggxy0B3Yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961491;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gxky5Rw52YgBX1qaA/UEY0S1daWWqlpMRRHiTWvRlII=;
-	b=5QybXSwAgHLgCeJOVy8Kg6V+8jjr4qkwzFRe0+lDrTXzwgnNe6HeaOind4yZn1hpl/0Y
-	 0AG+ts0u6OiW6MSK4c/OL1yHaw30EUTajojv2F96PW257HyPa4lsx2GzJCLmQdiY5xrb5
-	 00AEVcuDdVvHu+IaC6pWTloEMGNXrxwq55G4iuW3fteOF2uBgScWlckXQctIoLBvseALe
-	 uKlR6JsUz6EHWxiGtxLC+drE2yDbqWnQQ8JBujneVEAzI0YtAGQz62RB4p5EslAwI81U8
-	 GlxQj4DaCnyxObKRuNlyYYm6GnvNeiaGagjMX0X3KFudokbNpheWSFP9N/Yqu2P3AMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=IDMLoslkFPMQ0Gc5HPdWYBspntPB0UMpKUSaBdGlOUk=;
+	b=YPROxWK/l2+mfpKlTnsdWLYhcy1gixUdEZoCiiu3Ocwmzl8ySATzkWNNyvlH79YiZfw/
+	 9UwEzSTBUJssHj/GH+jUNbQ/MIWPr+ZqPF5R+R/Qe8egN8ER0Q49GFx5a692Jn2Y18i6V
+	 MP+p4qnVzW3aAxq/5RHwb6gcBohw8l/Uy2fk6UM0pYyUemP3yvxlygLB5LhhoyHcvDODP
+	 7rRu666GCxz4M2VaMRp9F2pIiFSAt+Vug9AQYl9SHem47hAzdRAFv8ORh+EmALxPP2LvX
+	 Ag/oUKKJdMSgB6g59JgE//ryTOtfX+5Jf/fDmS+arj1c7X6utpJWw/OB84/FNoaT42w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="S/i8e/bo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qu89047N;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42465606A31A
-	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 17:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42465606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEE2606A31A
+	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 17:44:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECEE2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S/i8e/bo
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681e5bf3614so1048192d50.2
-        for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 09:39:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797961180; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WTBhx/UScdCgUXgw+XaYfxCELjgbXmi/MznG/HAc7F0kSaRg+4b5p++9W8ONJuSDnf
-         RCVW/vXQi3ZAr2s1KR0wsc1zzQ56Pc78rNU8KKDvjVwMoGTei5LGhvKc5p8VD2xvZEE+
-         6AHST/HGhZzDl8rayS2bUyE/kjl7t2Udy5bPvLdl1rdznrI0PDfJyWHTxK15yph8eD/N
-         /YkgtMBQ0sNZSXYK0iHZn1q02G9P73K9qT1eaNGQ86jCnU0DR/czWUiPF5jX9U82mFBm
-         3XZv3syt9guHVeNpwvY7beBaEnl+Bn8zTzoa7AMK8K1XyuI2W9Qd3PPUe/rD1SLGhZUc
-         a6pA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gxky5Rw52YgBX1qaA/UEY0S1daWWqlpMRRHiTWvRlII=;
-        fh=ngl+1o145sUCvm2dEoFrun98E6cT/1s8E1miaqvu440=;
-        b=h+d2NWB7xhNLi3kMoy+4XPcDW4/2dk68aJLruH3gBX8ZzWLPzyI7bvH/qBnYaGzmjF
-         0IBcN+XtYs0TmHUJNeHX+2aWY0TxC2MNCZM8PhtIUjYpzJwOeY/RsKKNMCnOqXFXvOtR
-         4GZBP5+tn/DZsh16jjd22OhM3g0uEY7Y1gfxVd8BU9LJ193bKIAntmkG+Gs5cT054lHz
-         /xZul+Z+lZ+JA+rgShKeqdeEX4n8f2c4FhmDHLGBikxmNrLWx6HUDlRWJ5nAumMvis4r
-         Fu/buXRjgbhvPjw8qAox+6SZjZf2uAR2sZO4PxVEBcPqzNUO0piSIZs6QIXD9WdQx8ut
-         nopw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qu89047N
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3869f03af6aso1143449eec.1
+        for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 09:44:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797961180; x=1798565980; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gxky5Rw52YgBX1qaA/UEY0S1daWWqlpMRRHiTWvRlII=;
-        b=S/i8e/boo6FMWhIePwASiwEWSF1A41zG8803GFfNlJVLo/5FSoc1LKWqfNiwQ9i/m3
-         aLZ8xv4zj2S4W/XpbX00seQUKn5dVB/vi5BUrzXP9UHWcrk9xiq0Cbs/faVQsuPzlnpf
-         oQIbxrWmvhn6V92p7s5psgECRXKJOYBGqRUtuXNnjLG1BOXyV0PO/JaO+suFUcp95NPW
-         pJGxxJqeWw0E86IHslBta98X0bYUPXxYLr5ZZKdqnFtPgaA35DFOKAGJ+Fs+15OqKqym
-         r2tcIacQi38XNgECBwaE606+94YkRSINSEOGpQR5VWh2IhjwlvHCAcfp/iIeg+r5kPCX
-         B3hQ==
+        d=gmail.com; s=20260707; t=1797961490; x=1798566290; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IDMLoslkFPMQ0Gc5HPdWYBspntPB0UMpKUSaBdGlOUk=;
+        b=Qu89047NztQMeE4hCEQ9ukNuCKJ6+C3QtI/KCtF3wlra+QRNL/7Ls7YRZy4gCuje8r
+         jyow6rD6TOrXh0+1IogCiP4/p+Y1M4VkMQM//YXGxWTM7UjkvSAvx4QUDehI1toCwdUp
+         r6Vm7X6LWqISrK+PchfiupzxwUwJGsiElF0CrLarCOEYtpIK2Dm9LMnQrWoXnMZqdxKV
+         /XaqVr/uNynagY2K5XJT9jvquI26sZHjHzUj0b9ChKgehTa4GrhvApNnhcOgAJBb2wf1
+         gPZD3kHI3xb/jNPwWQf59RaMT6F6X0H6JsGujxORhgAxX+ohPQ18+dAkOipleTYM5Ak7
+         0x+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797961180; x=1798565980;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gxky5Rw52YgBX1qaA/UEY0S1daWWqlpMRRHiTWvRlII=;
-        b=jNBzejX0fUzjdqevLjclAZnpFvz8/s2e49jUApEfTAAhQQonaq3tuC9VJlPLfjMcqp
-         KwBleJkA9cFyMM/z2PKwD3Lyz7lVXu1AAnbu5TZCmWR7LgVA81Z4ICEQJTpYjpA1Tfob
-         U94m5Xe4RGMqg3MPZrMG6jIo2S3Ud+ObQUpKBFTJLVhhrHz8KW1zGnhlKUtpDipkkAHG
-         vzQMy7Y0EuuYhPqQsDX7U9qNdATk9HrKIxcFYZN5TnfvlbD5otLhSbKi9VjJSHA6m63A
-         7hq8ji2abaycOqGso4v+2vCLqpD7bFVT4u+UFIg03ZYvSBlf6jLj64OjlGfG6t50K0vn
-         v4AA==
-X-Forwarded-Encrypted: i=1; AL+hErHAFAO1Kdg0upGlexsDStMWb1UfLQnRLqW7ocnFwA/um3oho2Z2Cm0loo6CpwyvfJ85FibcwBhOhDM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnnT48fmKM5yFyQQzc8dz7RXJiYYDJylOA/ILmsTfRO+uDvCQg
-	mxQX59gaq/fXSWshoX8vu73y/c3q4y2DltQUn1pkYxybrtcXtQ1hvEXALMwxTIAriu94Uhv3Ez1
-	v3YamagKQ/YLEqPbnOoDfEV96l/7QPNY=
-X-Gm-Gg: AZFdTZe4DB+Lh/CEMkxcnrVw7B1EPBSO9K4DfHvdPX0+CI883BUO6Z/EIfedzM5CHFz
-	2gz3muCYEWjLy4dc5Rr+1olWd6vxK4WxZ8DFPWOEF5rQqt8yJ8/pIjR8OqVQmKA+vNHvpihpcGm
-	9EjXgLQ6//hFuQyu6vLxcxJ+9Wgr6FCZlmxtWGDwBikSKBWnDdZq+M2McszqnTUmpPyfiW9bsXN
-	Rl6Tdj/WCLkQXkv/Ng26lyZjdPwnfNp/+65jPsXTynhVnUTv/9bZY8Q/vBlZvBz9QC2KVjBU8rs
-	+G+hl/kk1yavSzpXb6kn8q6Mj0Mk1PrD++CmsOkWd/bctVvT3sOZ9u8QTSojjXgPnj/qm7AnsEM
-	YluSNWzP3bBu15JUrdK9Qjk9R5Oggw9MCMJRVPWRC9RmSPL8hGAF+O+Lxt0db0mHGdo+Ufp5/nq
-	6zy7oZHojTws3e7/7gwBZrDeAZnA84slmE7MEcJatm3TKK2x/VF4n96TFrwIipXN3brOk0vdq/
-X-Received: by 2002:a05:690e:1445:b0:682:e82:db56 with SMTP id
- 956f58d0204a3-6820eb50e70mr876501d50.63.1797961180187; Tue, 22 Dec 2026
- 09:39:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797961490; x=1798566290;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=IDMLoslkFPMQ0Gc5HPdWYBspntPB0UMpKUSaBdGlOUk=;
+        b=DHSUfR6tZPAIf85WOdLv0BxU9fJl23nGW7kH600LIkTNs5YYXmA/AH8Tl7xdRPHg/D
+         QrKXKWn3z4cy/E66mJoZbdICje/EZBi7Tc+Jc5DezRvvBR+cxZzLnenh0ihCxWNckVpL
+         TSUbwelgfzBMDzYdbp8pjqKQi4teHJQxqDjUzZ/Pc6KhrQr03MbC9a7BvKFFNuf8ruoC
+         IdBvxc5QYDTVlvCMJXgclPloP8VmJEbNyaRpwRL9unFq6FZS5I0OcHpXnXbMfLho+Hbd
+         WqmoruMICy07m4v0gcO1h1KcCCPRd47eSrdZfG89cuonK0zBsExhe+5xgX7meerzhZHK
+         E9Bw==
+X-Gm-Message-State: AB4q+uGNUyhtWuNQVX/PRrdxCa1aIssV6s6wFcHXq8rP/vF5MJor+tTo
+	G56bHvRvkIgT4DF3Y2JSILJb4jaa2+++ODksr3lMN+q6IZSG0tSPlTSC
+X-Gm-Gg: AZFdTZf8o39PDkhckMMj1evJK+fnSPWFODz84CpQahUpUyYZjZCMlaTqhHcM8HSnciL
+	uvMDhB2hf8xH/S/9x+mW6uD5+e4A/wYDvG9LHZaCQY9PEQSZNiFUzhuFklMvCFmsj7808W8i5Cu
+	W7qEh9QzRr3jpYqT5jN7xPUIrehgyMpj5uJOtGSru2ufKAgKUck86h9+Zr/vSSrK2xvniUsznaw
+	y5fSDbrFDhqcFxGc4wi6HO4G4EGcBei/6CEWtcXchhJ6ihekHeFW6d7FkIpzn2TGpIEr3ytUVxk
+	tBzNlBhJHHdGUs7J74vvPMwFEW7zeHkVuHFbfbJDYEsGU/nP+nLuDFqIHeDwsoaYNL+4dUP6c9M
+	1WItLeqk6JEw2Szfwj9/m5/fgrGqwyoYbfvIqGJvdx8UAk8+h7ejZrvgMmUS6GbynqVAWHV85/c
+	49TOuROddqTAeq/ijZgy0LNEPIpJWC8w7dGrKKlN+loIK34VZlH9L+16EdHPSXG+EL8UrVZS3Kj
+	JAKfak2MUVRqK4rDPUzEG0/hgPYFrWhfg1524e3h7UVOfDZACRYzgPEzSZXxYUSrUcKKn3xcAZE
+	MgczfEAfgwNIT+Pdf1kuQcVEDbHJy+eFwsUijidN1RIgw3CrnyGHr+U4ue0m8wvKf5pWeslNxaZ
+	TAQJTnSG2WNWxwdbYeaGOMqkY2cgiKutl7g==
+X-Received: by 2002:a05:7301:22a8:b0:381:761b:f335 with SMTP id 5a478bee46e88-38b278dc188mr4106684eec.6.1797961489849;
+        Tue, 22 Dec 2026 09:44:49 -0800 (PST)
+Received: from [127.0.1.1] ([2405:201:201e:8863:a2d7:b784:59ee:593f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm43946043eec.24.2026.12.22.09.44.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 09:44:49 -0800 (PST)
+From: Viral Patel <viral8854@gmail.com>
+Date: Tue, 22 Dec 2026 23:14:41 +0530
+Subject: [PATCH v2] iio: magnetometer: tle493d: Enforce power-cycle time
+ after enabling vdd
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -105,130 +91,92 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222-tle493d-vdd-delay-v1-1-9f5f9a13f7ea@gmail.com> <20261222151844.4fadd48d@jic23-hlaptop>
-In-Reply-To: <20261222151844.4fadd48d@jic23-hlaptop>
-From: Viral Patel <viral8854@gmail.com>
-Date: Tue, 22 Dec 2026 23:09:29 +0530
-X-Gm-Features: Aa3M54oLHF6VLaDyIvjGY0OOrmQoP8U2mmJJLw9ksUSqdBV1rmzqjGyDsLet35o
-Message-ID: <CAFkCdFw1pDu+RG-qywBU2x9P2=AWHRg2iazB7TRrkRzxeMbmcA@mail.gmail.com>
-Subject: Re: [PATCH] iio: magnetometer: tle493d: Wait for power-up after
- enabling vdd
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-tle493d-vdd-delay-v2-1-a21353a6c6b7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAi3KmsC/32NTQ6CMBBGr0Jm7RimoFJX3sOwqHQKk/BjWtJIS
+ O9u5QAu30u+9+0Q2AsHuBc7eI4SZJkzqFMB3WDmnlFsZlClupJSCteRa11ZjNai5dFsWBtdN+W
+ rcg0R5N3bs5PP0Xy2mQcJ6+K34yLSz/6rRUJC7S5OG6rcjc2jn4yM526ZoE0pfQF+LTqvsgAAA
+ A==
+To: Viral Patel <viral8854@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797961487; l=2551;
+ i=viral8854@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=9i+Y6xnqMhjShIQ+qvVjl0wiZLedOGWy53O23SFffrA=;
+ b=v83aJxU1ZleZzVjR9+SSZ0uGrgm08oVegx7YT6wVT5UHseMVUfs9xyL6rZ2K6Sx/9JmFxpabp
+ QGVTmHrRQrpCw/QZYEcbmnn3votPDDynK1n7vl8a9WjVaK3wkWcV6Yw
+X-Developer-Key: i=viral8854@gmail.com; a=ed25519;
+ pk=UC+UDB53t70pTK4wncXf3tfh0hsYMCqpxYnTaKX3MYA=
 
-On Tue, 22 Dec 2026, Jonathan Cameron wrote:
-> On Tue, 22 Dec 2026 20:35:27 +0530
-> Viral Patel <viral8854@gmail.com> wrote:
->
-> > Wait tAPC (400 us max, per the datasheet) after enabling vdd so the
-> > sensor is ready before it is reset.
->
-> It is a somewhat confusing definition but tAPC is not the time from power=
- on
-> to device ready, it is the time from prior power down to being ready.
-> The closest we have for power on to ramped is tUP and that is a maximum
-> value.
+The datasheet specifies a power-cycle time, tAPC, of up to 400 us,
+measured from vdd reaching 0 V at power down to vdd being back up. The
+driver does not know when vdd was last turned off, for example if it is
+unbound and quickly bound again.
 
-You are right, I misread it. Figure 6 in the datasheet shows tAPC
-running from VDD reaching 0 V at power down to VDD being back up, not
-from power on to ready. tPUP (10 us max) only covers the ramp, and I
-can't find a figure for ramped to ready.
+Sleep for the maximum tAPC after enabling vdd, so that it has always
+elapsed before the sensor is accessed. This also covers the 10 us
+maximum supply ramp time (tPUP).
 
-> Having the longer sleep here does enforce the necessary timing (as for th=
-at matter
-> would sleeping any time before this point, including before power on) but
-> the patch description implies it is something very different from that so
-> the patch description needs to be more accurate.
+Signed-off-by: Viral Patel <viral8854@gmail.com>
+---
+This applies on top of the testing branch, where the driver was added
+in 22e29c7007ef ("iio: magnetometer: add Infineon TLE493D-W2B6 driver").
+Jonathan, feel free to fold it into that commit instead.
 
-I'll keep the sleep where it is, and fix the description, the comment
-and the name of the define in v2.
+Build-tested only (W=1, sparse), as my board is not available right
+now. vdd is always on there, so it would not show the difference
+anyway.
 
-Thanks,
-Viral
+AI disclosure: Claude (via Claude Code) wrote the patch and the commit
+message at my request. The delay is the datasheet's tAPC figure I
+pointed to on the list, and I reviewed the change.
+---
+Changes in v2:
+- Correct the description of tAPC: it is a power-cycle time, not the time
+  from power on to ready (Jonathan)
+- Rename the define and update the comments to match
+- No functional change
+- Link to v1: https://lore.kernel.org/r/20261222-tle493d-vdd-delay-v1-1-9f5f9a13f7ea@gmail.com
+---
+ drivers/iio/magnetometer/tle493d.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-On Tue, Dec 22, 2026 at 8:48=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
- wrote:
->
-> On Tue, 22 Dec 2026 20:35:27 +0530
-> Viral Patel <viral8854@gmail.com> wrote:
->
-> > Wait tAPC (400 us max, per the datasheet) after enabling vdd so the
-> > sensor is ready before it is reset.
->
-> It is a somewhat confusing definition but tAPC is not the time from power=
- on
-> to device ready, it is the time from prior power down to being ready.
-> The closest we have for power on to ramped is tUP and that is a maximum
-> value.
->
-> Having the longer sleep here does enforce the necessary timing (as for th=
-at matter
-> would sleeping any time before this point, including before power on) but
-> the patch description implies it is something very different from that so
-> the patch description needs to be more accurate.
->
-> Jonathan
->
->
->
-> >
-> > Signed-off-by: Viral Patel <viral8854@gmail.com>
-> > ---
-> > This applies on top of the testing branch, where the driver was added
-> > in 22e29c7007ef ("iio: magnetometer: add Infineon TLE493D-W2B6 driver")=
-.
-> > Jonathan, feel free to fold it into that commit instead.
-> >
-> > Build-tested only (W=3D1, sparse), as my board is not available right
-> > now. vdd is always on there, so it would not show the difference
-> > anyway.
-> >
-> > AI disclosure: Claude (via Claude Code) wrote the patch and the commit
-> > message at my request. The delay is the datasheet's tAPC figure I
-> > pointed to on the list, and I reviewed the change.
-> > ---
-> >  drivers/iio/magnetometer/tle493d.c | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> >
-> > diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetome=
-ter/tle493d.c
-> > index 6d9765ec0559..b8954295ed59 100644
-> > --- a/drivers/iio/magnetometer/tle493d.c
-> > +++ b/drivers/iio/magnetometer/tle493d.c
-> > @@ -91,6 +91,8 @@
-> >  #define TLE493D_ADDR_REG     GENMASK(4, 0)
-> >
-> >  #define TLE493D_RESET_DELAY_US       30
-> > +/* tAPC in the datasheet: time until the sensor is available after pow=
-er-up */
-> > +#define TLE493D_POWER_UP_US  400
-> >  /* A full range conversion takes about 175 us */
-> >  #define TLE493D_CONV_US              175
-> >  #define TLE493D_POLL_US              50
-> > @@ -535,6 +537,8 @@ static int tle493d_probe(struct i2c_client *client)
-> >       if (ret)
-> >               return dev_err_probe(dev, ret, "failed to enable vdd regu=
-lator\n");
-> >
-> > +     fsleep(TLE493D_POWER_UP_US);
-> > +
-> >       tle493d_reset(data);
-> >
-> >       ret =3D tle493d_init(data, iicadr);
-> >
-> > ---
-> > base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-> > change-id: 20261222-tle493d-vdd-delay-4a9480b3f811
-> >
-> > Best regards,
->
+diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetometer/tle493d.c
+index 6d9765ec0559..93a0017e5551 100644
+--- a/drivers/iio/magnetometer/tle493d.c
++++ b/drivers/iio/magnetometer/tle493d.c
+@@ -91,6 +91,11 @@
+ #define TLE493D_ADDR_REG	GENMASK(4, 0)
+ 
+ #define TLE493D_RESET_DELAY_US	30
++/*
++ * Maximum tAPC in the datasheet: from vdd reaching 0 V at power down to
++ * vdd being back up. Not a power-on to ready time, which is not specified.
++ */
++#define TLE493D_POWER_CYCLE_US	400
+ /* A full range conversion takes about 175 us */
+ #define TLE493D_CONV_US		175
+ #define TLE493D_POLL_US		50
+@@ -535,6 +540,9 @@ static int tle493d_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to enable vdd regulator\n");
+ 
++	/* vdd may have only just been turned off, so allow a full power cycle */
++	fsleep(TLE493D_POWER_CYCLE_US);
++
+ 	tle493d_reset(data);
+ 
+ 	ret = tle493d_init(data, iicadr);
 
+---
+base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+change-id: 20261222-tle493d-vdd-delay-4a9480b3f811
 
---=20
-Best Regards,
-Viral Patel
-Cell :+917359748089
-Email : viral8854@gmail.com
+Best regards,
+-- 
+Viral Patel <viral8854@gmail.com>
+
