@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797914564;
-	b=Bv6DqWTFwJbAJqGXOf3GiRTC7vLzW2gn1u88OkDlQftkxJd1UzVM37UDhiv99N6RWEw9
-	 v7U2bShyvraNugo85x1j6vksk4IvId8HwoK10EawGarbMSOJhh7bvSszjpohFWP+hKjls
-	 ZTAkGsvl1JAvPeds5NAiv6pE+s2x113Nt3rLB5bRjUKXJbMz8knztD+dlImfCvxWK/2UA
-	 nwXyiDT0DCU1oGLyxgFgt9DrbeYY4ug62XEODIsHdg4yKMV3pVN8o7dVXwFnamHbsyul8
-	 +SGI7Sv2jjNoOK9aBoZu8JFVYMl7+/8iA7zWBveZg6UuXDMM2JLb6xb/0PDgRCpeI/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797914564;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YB/fUNUOgbQPB+4Ty0E0XUZ2bdAEMXfYk6lpeSKNWLo=;
-	b=SrnkAd/Fo8MuuZaCtaZHKnPvl6bRXldCJeD5LJjA4xzlVaBNk89DVE5QuIXf5/S9kqQE
-	 lZd2uA4KvgsLErk0hg3h4qoaG7CtX76x/1Q47rzTvYxz10wJC70emFen+luhLvInhkLHG
-	 LoTEkbcNikgzqeWzs7Fz/j+/MXhwtCgf4WfA9O69ZYcYdfsV/k16eT9KygMztbi70tslS
-	 zNHg9Yips8apHgFfty9C1gVIgpOVqprrpBoverSVTL3ap2bLti3I7xaevyjvwA91yMDd1
-	 dXmUHACxFvhpASKGt76lgtQlPP0vd0SJ/j5LJtj/4RNwnTdIP6bRxdYTy8Tqc1FaXmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UHFAnjX0;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61E41606A31A;
-	Tue, 22 Dec 2026 04:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797918632;
+	b=L4/hca9zM3hEFlITJ29AhiPZxADswK2YZZT4uebH8tnMdpd3HUb+1U47/cm46+Xx1/B7
+	 sMxmJEEbiUbojGun9VyhVKRyPGTDpl0EhotYZ/AdvHajbZljDS3/QcNAo0FN57GH/OeHJ
+	 oCuHawTHN/kY9Z6SugqgL+Z+F++KIeX9iug8246oDLEOLBonBfBoqs5yfjUpFBEYIWUta
+	 mZxDwEFjhp27TdUYxLI6lQJ9zoNfclko7fk/WASnQEsiKGtu9cOwPZU+cgEOa1yef5HI3
+	 u3xQugJs+c58gCqAmgN8v85h7ZaZ1PANYwWdSbat/ipZteA6esIC9l1XjWdYzWo7ZOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=arITTNYYIgI61cZZmJYviz3ZOZiMkHukmhhlOMtHB5U=;
+	b=PwkgHnvUu9VEZGLyJf/DqMIBJoqaB9M4kgt2NK+TehLtubS23G+lKKa7+rYOLOuAywl4
+	 X7Gmo91J90T5EI+Mqa+yD9SRAX6gX7/M3RZawZOwZkjetdfmEfd0OrhPtyPwrGAvd1SAw
+	 RaU249fZmYig7CR5aTOsQyiCI6wqQ2VbYU25UAfYOxB3HfDcX0EgsSv/4Wmb4eVrOjXU/
+	 fYFQBr7TKynvcz64BRmhdUKzq8y6NjtbLEHPCuiwhtzeKZhU+Jaya6n1PDq3jaL6eOU18
+	 2cff4ryPz45oNQP6cUfTEKotW+wV+flqIQ2KU5mN8MKLJrUs4W+GD8gNPluMyds1gtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1K1AlqZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBD1606A333
+	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 05:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBD1606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UHFAnjX0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1K1AlqZ
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71dfc4c7511so681865eaf.0
+        for <linux-iio@vger.kernel.org>; Mon, 21 Dec 2026 21:50:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797918631; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KiHcOtHRgCHMLVwfdZLAxFGzxVh8iXTU6urU5tFjpkXQaBekCzPReRBjMuIwvXH5u/
+         xGRXSlHAS7r7J2D/X76xeEx+7Fc4OFDaZeX6wd7obMBL3C4Q0How28mN9Rzt1DCNQciu
+         lPkxQ8sHk4g9p26igzp75niclv5h4yBGnXCzke08Mc9WNWPv891LI3/+5hyn82zGNhSY
+         iozrab9tJ10gUuSWaMbLyNIItinSCk9/A4jM6K+aeWuEQ1Ip8ZvG3TYZVWoclPTsrpSL
+         Xqs0dAod3NCUU7qNiiTnJuoFIsLcmTWgu6D/KwK94yZFLhcqbaHIG03iiz0ztN2ZQx6Q
+         YT7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=arITTNYYIgI61cZZmJYviz3ZOZiMkHukmhhlOMtHB5U=;
+        fh=/txJ+m85XV+UQvDdA0r5IyyX4eSOAtHUz8WPukdZkIs=;
+        b=JC5SHk7Z9NLYW7zFycaY9Fo5F49AT+n3x6x+LLdaUtBYFy9O7obaYobQLIVzFf8EuN
+         +dbKJfCJpT7fGIg6uBhGRCMFOIzYK4cBXGTIw/NjubqbfaETBDQN0Ln4pi3pABfzA6iv
+         LEjQ3GEXIBdxgep3+mU5aCVxaWSF2sG/6m2ynpuO82QAAeqvMhPLCT0VMexSotTjWoPv
+         /7FPbeAWRrHBC4NhD2m9ir2te2QtGkjrcQy/JO9KtyiftKVgyS0wl3QCGbx+ZX0H9oqF
+         APyQLF2tT7a8AsvDWnteBTJ+gU58W3IVz8wf8t4xw3rF71v5zMDgTEF+edvSvBl2B7w6
+         eXmQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=YB/fUNUOgbQPB+4Ty0E0XUZ2bdAEMXfYk6lpeSKNWLo=;
-	b=UHFAnjX0VSFgZl+eRdtzfK2F0nuEsyiTYfuOvHYvnxgNbT/AnDrNQaR7MzI+hQ
-	/tOEW5V75JumTGdXdwg6sNicx0LuNaxv/MUZ55PzJMTHELx33Q/KOmOKAYDO8y/f
-	XlyZh38nZyrd0Wq+dEjmdeLjoxpcgt6f5BASMfxI6hdmU=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAXTxq9_ylr7kWMAA--.48683S2;
-	Tue, 22 Dec 2026 12:42:37 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDXkt26_ylrnE8dAQ--.53230S2;
-	Tue, 22 Dec 2026 12:42:36 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
- Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, "Nuno Sá" <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] iio: imu: inv_mpu6050: release st->lock before disable_irq()
- in suspend
-Date: Tue, 22 Dec 2026 12:42:34 +0800
-Message-ID: <179791455483.243262.276498704293728521@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797918631; x=1798523431; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=arITTNYYIgI61cZZmJYviz3ZOZiMkHukmhhlOMtHB5U=;
+        b=R1K1AlqZ+jk8EoBqt/S6mkZARr7svATUkfyYsKH28FJWdT/+AnUbG5nnTAHzhdhDsC
+         opTJwzLXUs6VccB+zdSWU54Fh5Li/Y+2psoLa/DV2bUIVTHnOTfZpx5asIXJLMxmDgY7
+         U1piWTnKZ5tjTcf0eU84n7fQGJ/Ey/YIppcWswFBQ9lOYs7WoDdTHPQs042iw9g0nHGC
+         Bp9BOyuPesNarknAtYes8lcEofOGEY3WVfRw0wSCTjoOqXTA0JnWv+m2Ib4FpCrJJ17U
+         +LhvR+kTFUvDu39kUQ/YW1esD46B0k2uI+Rj7UpRXTnGK/8ZupGH3csd+kYRCg7m9sPs
+         Qjxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797918631; x=1798523431;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=arITTNYYIgI61cZZmJYviz3ZOZiMkHukmhhlOMtHB5U=;
+        b=WeBs/ilg3D9Yn0kg91Okc/Wt9axL9aqtA5hvSytxQ/T0rmBjZeWFHuGdh000uZ0fJj
+         HF1sh8mOaUSZBywcrNt8lUWRI3lkK6FgLM/820caZ2vMJodHYSjO0LKnHM3JCIaHMG+5
+         vgyJ6wDE5y8kqEgz21SaVAdQWodWSgAR5RLhkX5Hd4+ilINE33fzfajFWxtkpt+CsUul
+         NtYr8DgLsIfR8C60s/A04iiw7m4YcsLPJATV6hgr0rp41B7VHDIGRm2uHY9OG9Hj0UDT
+         t0qyP0Rsc1K5EUDIl+cfBuMbj/hKUb0b/BGjXV7UQtoI1eu4Dru3dMROGANhCwRcGntw
+         cYVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHTewkpbcsKL6uQBcDRVjHx/CJNjj/Ju+B3Wjvd4ipRjkoXo3VxNmqI/DNsz0zETTA3lgTh6pwoJNk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi9Ek6CRy4menC056mSpCs5tD4RWZZCMAD3jZvHVnGZpswJEdX
+	26RvpGxH8eTIe3uVV75v4nMjyisfFxfHV91/nNnBtWS2a6+a9vVFaoYEC6aOxwA0xScWp5YKR0r
+	nQTXmRYhq6++dfQpjyMDSfCkm7LxtOgA=
+X-Gm-Gg: AZFdTZfVm0JCN4tBjyKK8PPmIZ2ImesAjNkrzZZO/hd/WtfETU42iyrJEI0msAhj6ej
+	TcQ4D1wJBpl9Uvo23BQ00yYOttWGYeCxjEFGRPcaMQ6HeqX2VnNuo7XQJVyFtwpLcyUxzJQHT/V
+	iDNLf9qtCMqi3S2qLego1Qm9PMJVZDDHmk2S33olGwO+ipEMY5cL758ScmIb7Lcn3KaBSQox7HZ
+	H89DRqFSTIuM4T+PusGtrHhHpZMoGoGdDDL5rPHNFE+ipGn5dHJR/7JUYZciI97PraKJNyjKVNH
+	Pk0AQ+6/5UdGHvxDKRxjvS2P7onqw4tlk02+y9jF6g3zpEbFRW8A5g4yjDapNvqCKCwNixf2n0B
+	+w8YSAG1cOKRUak2RFRGjO9xgIP4lW+OYy91ytR0+ag4T8GPh8AlymHPZtV5M2PvSodjgvWsn99
+	5KfZbXirepsllaePiwHn+xVQC/vTMtSHzgWIjMSrJPQAnBNMAI
+X-Received: by 2002:a05:6820:1c9e:b0:71c:3bcb:4c07 with SMTP id
+ 006d021491bc7-7396b490e86mr1672786eaf.27.1797918630976; Mon, 21 Dec 2026
+ 21:50:30 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,158 +104,30 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAXTxq9_ylr7kWMAA--.48683S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAF4DtFWrWF4Dur4DKryfWFg_yoWrZFW5pa
-	y7GFWqkrWkuF4rta9xGFnFgry5Wr1ayFW7A34Ig393AF43Cay5CF18XFyFvF4Skrs8XrW3
-	J3yIv3y8CF1kWaUanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Av7VCY1x0262k0Y48FwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
-	MxkF7I0En4kS14v26r126r1DMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74
-	AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I
-	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
-	WUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
-	cVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
-	AFwI0_Gr1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
-	43ZEXa7IUj-Vy7UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcJCGspRmUadQAAsJ
+References: <179791455483.243262.276498704293728521@whu.edu.cn>
+In-Reply-To: <179791455483.243262.276498704293728521@whu.edu.cn>
+From: Vidhu Sarwal <vidhu.linux@gmail.com>
+Date: Tue, 22 Dec 2026 11:20:20 +0530
+X-Gm-Features: Aa3M54ohSryjXom-R4qyUwwhDKn7F0kIqUr-v0jGiDGgmGMLm00FdB6kF4iZlFU
+Message-ID: <CAFqz8L+jygW2JoGseoxV-8rA2qVoOWzJigQiSDcoN4Ym=YyvSw@mail.gmail.com>
+Subject: Re: [PATCH] iio: imu: inv_mpu6050: release st->lock before
+ disable_irq() in suspend
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-inv_mpu_suspend() acquires st->lock via guard(mutex) and, when wake-on-
-motion wakeup is enabled, calls disable_irq(st->irq) while still holding
-st->lock.  Meanwhile, the threaded interrupt handler
-inv_mpu6050_interrupt_handle() acquires st->lock to acknowledge the
-interrupt and read status.  If the IRQ thread is running concurrently
-with suspend, disable_irq() waits for the IRQ thread to finish while
-the IRQ thread blocks on st->lock, causing a deadlock.
+Hi Keqin,
 
-Use scoped_guard(mutex, &st->lock) for the suspend register updates and
-call enable_irq_wake(st->irq) and disable_irq(st->irq) after st->lock
-is released.
+Your analysis is correct, but this is already fixed by this patch:
 
-Fixes: 305914d01807 ("iio: imu: inv_mpu6050: add WoM suspend wakeup with low-power mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+  [PATCH 12/15] iio: imu: inv_mpu6050: don't disable the IRQ under lock
+  https://lore.kernel.org/linux-iio/20261027-llm-char-misc-iio-v1-12-0d818334f6c7@linuxfoundation.org/
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+It was applied to the fixes-togreg branch of iio.git in mid November.
+It has not reached mainline yet, which is why the bug is still visible
+on v7.4-rc4.
 
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/iio/imu/inv_mpu6050/inv_mpu_core.c | 73 +++++++++++-----------
- 1 file changed, 38 insertions(+), 35 deletions(-)
-
-diff --git a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-index 7265a3c3de05..bf0194afe966 100644
---- a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-+++ b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-@@ -2229,54 +2229,57 @@ static int inv_mpu_suspend(struct device *dev)
- {
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct inv_mpu6050_state *st = iio_priv(indio_dev);
--	bool wakeup;
-+	bool wakeup = false;
- 	int result;
- 
--	guard(mutex)(&st->lock);
-+	scoped_guard(mutex, &st->lock) {
-+		st->suspended_sensors = 0;
-+		if (pm_runtime_suspended(dev))
-+			return 0;
- 
--	st->suspended_sensors = 0;
--	if (pm_runtime_suspended(dev))
--		return 0;
-+		if (iio_buffer_enabled(indio_dev)) {
-+			result = inv_mpu6050_prepare_fifo(st, false);
-+			if (result)
-+				return result;
-+		}
- 
--	if (iio_buffer_enabled(indio_dev)) {
--		result = inv_mpu6050_prepare_fifo(st, false);
--		if (result)
--			return result;
--	}
-+		wakeup = device_may_wakeup(dev) && st->chip_config.wom_en;
- 
--	wakeup = device_may_wakeup(dev) && st->chip_config.wom_en;
-+		if (st->chip_config.wom_en && !wakeup) {
-+			result = inv_mpu6050_set_wom_int(st, false);
-+			if (result)
-+				return result;
-+		}
- 
--	if (st->chip_config.wom_en && !wakeup) {
--		result = inv_mpu6050_set_wom_int(st, false);
-+		if (st->chip_config.accl_en && !wakeup)
-+			st->suspended_sensors |= INV_MPU6050_SENSOR_ACCL;
-+		if (st->chip_config.gyro_en)
-+			st->suspended_sensors |= INV_MPU6050_SENSOR_GYRO;
-+		if (st->chip_config.temp_en)
-+			st->suspended_sensors |= INV_MPU6050_SENSOR_TEMP;
-+		if (st->chip_config.magn_en)
-+			st->suspended_sensors |= INV_MPU6050_SENSOR_MAGN;
-+		if (st->chip_config.wom_en && !wakeup)
-+			st->suspended_sensors |= INV_MPU6050_SENSOR_WOM;
-+		result = inv_mpu6050_switch_engine(st, false, st->suspended_sensors);
- 		if (result)
- 			return result;
--	}
- 
--	if (st->chip_config.accl_en && !wakeup)
--		st->suspended_sensors |= INV_MPU6050_SENSOR_ACCL;
--	if (st->chip_config.gyro_en)
--		st->suspended_sensors |= INV_MPU6050_SENSOR_GYRO;
--	if (st->chip_config.temp_en)
--		st->suspended_sensors |= INV_MPU6050_SENSOR_TEMP;
--	if (st->chip_config.magn_en)
--		st->suspended_sensors |= INV_MPU6050_SENSOR_MAGN;
--	if (st->chip_config.wom_en && !wakeup)
--		st->suspended_sensors |= INV_MPU6050_SENSOR_WOM;
--	result = inv_mpu6050_switch_engine(st, false, st->suspended_sensors);
--	if (result)
--		return result;
-+		if (wakeup) {
-+			result = inv_mpu6050_set_wom_lp(st, true);
-+			if (result)
-+				return result;
-+		} else {
-+			result = inv_mpu6050_set_power_itg(st, false);
-+			if (result)
-+				return result;
-+			inv_mpu_core_disable_regulator_vddio(st);
-+		}
-+	}
- 
- 	if (wakeup) {
--		result = inv_mpu6050_set_wom_lp(st, true);
--		if (result)
--			return result;
- 		enable_irq_wake(st->irq);
- 		disable_irq(st->irq);
--	} else {
--		result = inv_mpu6050_set_power_itg(st, false);
--		if (result)
--			return result;
--		inv_mpu_core_disable_regulator_vddio(st);
- 	}
- 
- 	return 0;
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Thanks,
+Vidhu
