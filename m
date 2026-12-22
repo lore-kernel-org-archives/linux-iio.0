@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.64
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797928533;
-	b=RtOC4UVgRj8d+OeN8DMReqg6vLiinDBumHkvQ1GXdXYNYedn9R6hiwMplgIjEwpPZl9E
-	 xpLrq4EGA7jHBnTuI1LIMcVnLUk1AOS+7GQPVz0sgDNvuUt1p7eMT/6IyzGevQFaFSy6h
-	 LU3fH4eavKkQ9gXHb9cKYQuOHDs3R0G6rVdNJB8yKggQ3+ib6RqIIHwkKE3sZs0I82pDZ
-	 i4kIKp3VstK3xgHG2s+QtqL3hIh/jMqgUzZMOoIo5KjMoZn9NDI2M4hhbpb2TtQak7aO5
-	 V4uJncOQeB0FiIlRq/lb/q1xPxeJ7OLsqq4tHCbm4OZOv55pa+TKI+BZYFZzoIyuYlQ==
+	t=1797928539;
+	b=BrXkdo2YCtkkts/5RVCuT6xQT2N+Jfqhnyg0r9VNfzgF1xMYtqY2+kAH6COUq5f0Bl1J
+	 aNrHU93lt0YISbYGr/qnLKCQwBkrqehorrxtz/cups4TNT719+TVXoQYla9CB9116X5Nl
+	 ja2kZt+UnNccPVEOf0voAOyio7+hhZToPbGtCQ5cP14y7/FM44aOS+mNXG8qE+Hu040ix
+	 JRRCBnrr48RPDoEiGZHD6pdOhd0Rk96ABq/663b/V//40bX/O2zfy+P85ChxtMwle9yMy
+	 KBGnfC9plM+Gww/HpsLD4e2B7teWl2TNoYFnHE9f8FTxygLXanZw3G6BqiUbLIoIGVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928539;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7xtUMw7xZlW5FJ6gdKQHqoReUtLPwoNzNVCu7cfixXE=;
-	b=vtM6vo/bsKBpHgjoTMAlwrKh9m1L9aNg+gUo6Y+Z3fo+Cqghxj1pAG4xVwLFhgcn/lRK
-	 mUqsutVSdJgSGcKiblomqP93pqDLDNMT9OcM3Y+mcUXGX0yCpoqr4PtnAVRH3jfAs7W0w
-	 r6lRRpoQHMNQFAtQZmjpKBnS+wwwWaa2SqdSqt9h7cvuI65fugKYnHPfkBKHNq1+Q8R1T
-	 u+jr2ASlOXF9EZBly6IGQ/iB/pxWApoK6Zc29SX6uQ/vD4cfHW1P6GO/fJwZ29D7NBbQ3
-	 SFI0yBkW2jLEYwaTC1VcLadSrrRYmqgdtX9ScgNX65/+ZQ9yTOabvDs5mx2Tj/YTt2A==
+	bh=1CINWGHnp08SFyeVtXdls4/UC6mcta5kJnXCMEFeva0=;
+	b=E9S33jKtb2yEoE8syKM25Y+Ans6FRQ7oKK2q2N57884hezD1rOPoua4RmgL7AfuKk4zB
+	 aultc4wkdllCsvN8eyQBNBU/opJvzg8R2F+33peN2tlNkEJ2FsyWhzFcRsN1Y1UcuEiZI
+	 Q3SNk0P/Ub+BmXGGZt5f8IFmBZsLzn0RXLcpnlXqqKQ5djZdk0KrF48ijuahbbsfZQ3Wb
+	 Ag2KFu9iA+Mlo/D9iCStxxxQaFL0bfR2Y1TuxbnXpG4D7I47OEmgkVH9D1/8hgYogh34l
+	 +C77T3r5x8LDi6a8tf/YIt9A5HnngLDxeqKkBW65PTn5H7L4K4thhg/rk/3axUjP6Og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=renesas.com;
 	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=RG8OjSRt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.64
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010064.outbound.protection.outlook.com [52.101.228.64])
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=o7idVGRy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.10
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011010.outbound.protection.outlook.com [52.101.125.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94123606A338;
-	Tue, 22 Dec 2026 08:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94123606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85160606A33F;
+	Tue, 22 Dec 2026 08:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85160606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=RG8OjSRt
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=o7idVGRy
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b3KqNFF81x+cdosQvUxUhRirhvjPxY51b6l9H6K/bQriQT6vaMY503vr1UIf+pu+MgLokK5FRRYP/o72YP3OkwjXG66dihdoWmu04FnGdfDaHEJSN6bOQpwlZO0WPtdPE9viQyjck6wTDU7HuwEAUB+J8tUqtLZt2bHt1eLHOg0KOAB+SQycIEzJ90IdyrMWBxfVFDtdGVm07ejvhLcZsWLIoCqonffCpZXxw5BMAzAGLEJDpMm3cHVOslvsf54a86eRCnyHH/kjIIhznaHQut5Cy7KqJOwT8Bu9ds3ikl4yyJkoXdcyo8SoBC4eMRY3yi3JE4MbhwiV7KPAdpvK4w==
+ b=E6jj165iCaM9WvxKot/UmhsYu4eGSPyeReR8D++FOfVKA2+geim9Wm8BlFBau3K6jb6OfAOv7/Kpm14M5KVQfsRezVi/mxzkw7uI+k1oJCrPvXWuzzTEvVJHNMwHM3mepovFYmHIVGkU92Vwq3c1ZAAPkz6qymAmkXBE26EGwOWpj3BCBio7LVqGrTLXZtH6LdEt5uJ0aTM6vQNhQ5vPnH6t2BBj2zE6oMXKuoCO6bexuC315V8K1xR3e/qhfA0zukV3sV1QEDF0pyVEY20cQ5SBn/09Pv5GNQy+AigLGOL8R5IvTVgPQuQj+2LsH7u8mFdtSxsN/BArlvLtOE1neg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7xtUMw7xZlW5FJ6gdKQHqoReUtLPwoNzNVCu7cfixXE=;
- b=O9PBcL0/viHgxR+/yKudVncwCMnzNluiUte9d1Zx5mKSX+mIpnOCfmZwPMz3HUT3XBaaUaTsvMcufmlmBdDDcXe9u15rjKiudVpjgBX6W0OnRYXhJorA3nQZj+j9pcTLNcz8mYseZgDBqneKcpjj/hERh8Q3ZqRtmozv4JOUd6ZUf/167fzcjo32H1XQ1aUoQufBLVLWROyS1hyCBidWVgquKg1OkgawxfQbdCGTDDl/QrBwHlfXH7mL6ppc2bZDuyEhe487vL9IrpuWUm7TEtBHSV6UVl6C+pwJsgexbN8QTH9K6C8yW3BJ32Tz/BkDwYiMQMxfsmYsh6ihcXHmlQ==
+ bh=1CINWGHnp08SFyeVtXdls4/UC6mcta5kJnXCMEFeva0=;
+ b=lz858PhWVWFl5WZC4Mr49hfc6XqXBtaUU5XaG9Y1ZByH/AKAK9EEpRqGdDexmUxI9h4sJHQkd9kroFDWkh0ck8zkh1ovIN1BsQ+pA33Z5odTevvBAKC6jpfgWfsPeAu2L//yiH0ObWn4AFOTRNa2FakKQxD+WT52jWFDhrGgSn9uiQgLfSWz/OPUxelgbMbKl3mctASAZVfRnXVjJxLJq2f8/Ggwb/cy5kEmzOOjfUT9mXzFtYbXpjcohjtFcXzw9PkMmIMGfn0DkIKB41EngIHTGweMLW3TlqT7qK+biXVdnPnpLhms2ngot8zxBpUkBZUp36u9/5muOQYO4CBaVQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7xtUMw7xZlW5FJ6gdKQHqoReUtLPwoNzNVCu7cfixXE=;
- b=RG8OjSRt57A2p5+d+3Yk8jPYjPLGrd+sofSrK/x0N7p+sKDWHgR+tqRGoUV0I0ggBhjE0njfopAFuCX7TWGDxBgH4Ra0CVJj1D19HIg3QWWIJJx3OZAoBHYjyJ/toHgRduVXoTx46vsCSqg72qKyKueXHIlrkvmXV8Fdj0L1UqA=
-Received: from TYZPR03CA0007.apcprd03.prod.outlook.com (2603:1096:405:1d1::22)
- by OS9PR01MB145330.jpnprd01.prod.outlook.com (2603:1096:604:53b::20) with
+ bh=1CINWGHnp08SFyeVtXdls4/UC6mcta5kJnXCMEFeva0=;
+ b=o7idVGRyoA4jFCcOy02MWBCcVtbtplGGxU0tPhTgZHY5nHE0sk5KCAIg2XsfmgFqv90C5Dwfh0QAhQlzd0n6NTmqOC+0gPpFF1a2PVVYyPRbyv+9rI1ddOIXP3IFiUBqr7TvNA2S4gM4iz7kdvZeXDOQtJZTCZGbIuvC8vw+6N0=
+Received: from TY6P286CA0031.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:3b7::12)
+ by OSOPR01MB068512.jpnprd01.prod.outlook.com (2603:1096:604:4b5::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 08:35:30 +0000
-Received: from TY1PEPF0000BAD8.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:1d1:cafe::a4) by TYZPR03CA0007.outlook.office365.com
- (2603:1096:405:1d1::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Tue,
- 22 Dec 2026 08:35:30 +0000
+ 2026 08:35:34 +0000
+Received: from TYO1EPF00005023.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:3b7:cafe::65) by TY6P286CA0031.outlook.office365.com
+ (2603:1096:405:3b7::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 08:35:34 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=renesas.com;
@@ -81,12 +81,12 @@ Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
  8.62.32.50 as permitted sender) receiver=protection.outlook.com;
  client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
 Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- TY1PEPF0000BAD8.mail.protection.outlook.com (10.167.240.37) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Tue, 22 Dec 2026 08:35:30 +0000
+ TYO1EPF00005023.mail.protection.outlook.com (10.167.240.20) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13
+ via Frontend Transport; Tue, 22 Dec 2026 08:35:34 +0000
 Received: from ramesh-linux-pc.Home (unknown [10.24.8.81])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 7F28A30002BC;
-	Tue, 22 Dec 2026 17:35:26 +0900 (JST)
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id D8A683000241;
+	Tue, 22 Dec 2026 17:35:30 +0900 (JST)
 From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
 To: geert+renesas@glider.be,
 	magnus.damm@gmail.com,
@@ -101,9 +101,9 @@ Cc: cosmin-gabriel.tanislav.xa@renesas.com,
 	devicetree@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/3] arm64: dts: renesas: r9a08g046: Add MTU3a node
-Date: Tue, 22 Dec 2026 08:35:15 +0000
-Message-ID: <20261222083516.148366-3-ramesh.shanmugasundaram.vt@renesas.com>
+Subject: [PATCH v2 3/3] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
+Date: Tue, 22 Dec 2026 08:35:16 +0000
+Message-ID: <20261222083516.148366-4-ramesh.shanmugasundaram.vt@renesas.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222083516.148366-1-ramesh.shanmugasundaram.vt@renesas.com>
 References: <20261222083516.148366-1-ramesh.shanmugasundaram.vt@renesas.com>
@@ -119,126 +119,143 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY1PEPF0000BAD8:EE_|OS9PR01MB145330:EE_
+X-MS-TrafficTypeDiagnostic: TYO1EPF00005023:EE_|OSOPR01MB068512:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 7dd5e1f3-d0e8-4c01-a761-08df6006895c
+X-MS-Office365-Filtering-Correlation-Id: 2811d439-dd87-45b2-d29d-08df60068bf6
 X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|376014|36860700016|7416014|23010399003|11063799006|56012099006|18002099003|22082099003|10067099003|261009223027099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261026121527099003|261026140227099003;
+	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|7416014|376014|56012099006|11063799006|3023799007|22082099003|18002099003|261026121527099003|261102123227099003|261021121427099003|261009223027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	sEuXnB/lp5MXY1Xua/RLnru/npNgXlWhCihlGzl24lIwOFVRGwx8RGUJ5GJB9/PVLOn4HqFRzuSTGG4jDa3iOWdmbhoFMW/SpghhFMLBJQw6Wn9kmS8UrZDGE6/R1VMs1QMPI2vLa6IdkGjOk9QZ4K1ey+9o66rrjrMGIboFs2rGA0FBenwSx6UhSnweBX5Tun9IjNh78MXyVy8c7DkCDHx/EpjcvMhfI+NnGfdJ2i0b0JgAVgA6o9B+szAhZmPcIHE/2dMXuZMtTWZc/lBSt3KHrQv18fIefH5uJfwjaBkryQ7oeTQzfbmDeXNOPRfD86VdM1qj/pR7ahTd2ygtyv7B0DQEp58TcHZLUDeRK81bS2GOtMnlh9hCwWTyMKAQ/pL9NTkw06uY51Xk73sD2ayZFTyspv6dGfM2SRnmmOfdxSncCdZtkVpy4SOSIESyZpW7RhExVqFJsl6r30uBuHyfD4dbGHg3DjW4bnLQk77H11Sil5Iwzi42CMLg+FjJfBT6ktdlUV+Npc5FjpJUHSRxrMdKl+XdydJngfjUQdXiaDJSd8T7hS+LH86OyLoAS5wbK3je3+RwHEOjdyWDVxIwQGq/BQWthsmhhMF8AoITxiMy+5WNPPjNnJ2xEm07YJVBVkjTOIDylAJHBKz7F5EALddDA1eGWk7l+Uw/iZ8DzQjrKkt7JxBaCGVJ+SBln3OlyS+kl+yyXB1viUQJ8g==
+	45hnlJEZkdq57c3BKp7UMQdNgt9dAhMXOgn0eQJGT0mTLOglo/OIs10k6cIIEPJN/ayokXuZyUqCgAdfaUZ/aVQd007702gZeCpq+JfkwSn1QF24tyBtcxkU9wlWjESd4Pd5/5LlN8abmQc0TZCe0uNer+pkFewQPeTR7Ety6Ug5dqbfzVLl8rsrtGSHPiULUV4C6Fm0+xRPonHFGa4dxXXU+Lc35J7XthcLDnKOTbz6s22nAoYTaQBX0juikdVHNC4I2Zl9H6Cfxr2nRN5Z0TGpx2mZgnd9I8FiKXAirGVrbzrG0XWsdIxHOsTOl3c230C94dyQwskxaH0i5t/xKBn2ozVEw3mgr5z5hYZM7LvKI2/DgeqRzCnPd3GjPIkHxsihzmYoqAziEBAhX0njmxHKFbXggYgewWJG4Segwj6DWl4YNOgx9kfDtjt7AQRsH242AFWoQLgqGIrXlZEHJ3Inlubmr5EJo7jswtwUU8dpu2yhkmO8XMDMynr2wsIOtGDagCkNlvzFSQiVI4H76Iawe9kAD0tfaalXnO1127vCupr3etKBmrpcIQ7KuepMCrZ6ugC/wyRrEGG6tZ1IrHUCbs3w2Grt+YTUmceAKe1Ekx/q20SGYnxIfVnDoIzpzdc+hNLfGLmlSeRPrkbfjJo5Jssg83x8r955szpt3J00OoFZi7Y/ufkmEbMb4y2ABOp3fMlA7OCiAl8aG6oRXA==
 X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(376014)(36860700016)(7416014)(23010399003)(11063799006)(56012099006)(18002099003)(22082099003)(10067099003)(261009223027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(7416014)(376014)(56012099006)(11063799006)(3023799007)(22082099003)(18002099003)(261026121527099003)(261102123227099003)(261021121427099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	LKdxK1iwcjR4y7OS9AlWiVcPINQpWwx4AA7jR9SFwjbNhIuwiSOtTn/mDeEgCgbTIfAQyc8ue7DbvxTi1Ev/y/hHQ8bID3u4roEjBk0xHsUgokhiPgaCBvOE4xeHrybKlW+5L8xL+RdoZHj+X44MX/fsRbt7ttPPri8Q4mFP7aP/NqQAyxtpmR99tFGi9SD9yk0MIS1ivYVDGMEZA369mHgE7pC03V/euI+8+wNwQjuDfsfRItVz6eeiQWL5nm+147+Uo5dVT3xZUGGC6lKJCvrv9HNOO56brZPoUu++MYByO5uQqTmeKKwfQxhHwuefM9AI0oh6kcPMtM+0C1Q3pmHgSrmVS0Z8/Kvati+MRkmRQEoVI6oPx4xzZrC6VUyJA07fTFW4GQFh1j+ldGv9qUbC/8sXkDCq3Q9diAUvj9RC9xG2y44Vt4uv25RrQK4Y
+	E6dfyjudJq76IMPZQ8zZ+tiYDO88X4OCzXuovxJmaufYnLQLz194uyo3hJA0SbDiiKoKOMWuWvtNTx7o2m/u7cmYtAoBTgcbvkKgXDVsLEE+V0Q5QG/oUpV2XIhhaeNf/jFp8kfFtT0qoTF4CG1ps4FBCsqPIYUU81G3qEb2nspT7XAQoiQRHYPNnVEFpqLPfuO+MJg1dgVqlBBcM4s5nZOPXQ0tZ09m95NG3vONHSuzux8lE9+9h+AzXrw6M9RjwRr9HYIj0bkZcmOAdbz5iNacU753eldzcRuTKMOT9nx0rMlPx98jzz7L2qJ2T3KzCoj7XiGCKktrDCnsJYYdWLPr3ttWIfhgHFfmOsWaaHT3nEv7fVy7Rk5lbCyFG3cz/JATdP2c8qmyjIX6HMBddqOsMVCdp5uEGOKks5nY/yywCMKJpRwBBftHcfhes6Q2
 X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:35:30.0007
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:35:34.3673
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7dd5e1f3-d0e8-4c01-a761-08df6006895c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2811d439-dd87-45b2-d29d-08df60068bf6
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: TY1PEPF0000BAD8.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthSource: TYO1EPF00005023.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB145330
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB068512
 
-Add the MTU3a node to the RZ/G3L SoC DTSI.
+Add the MTU3a pins and enable the node when PMOD_MTU3 is set. The PMOD
+GPIO8 pin (PK0) is used as the MTU4_IOC_A PWM output, and the PMOD
+GPIO13 (P84) and GPIO10 (P85) pins are used as the MTU_CLK_C and
+MTU_CLK_D counter inputs.
 
-On RZ/G3L the ICU INTPMSEL{0,1} registers control the routes of
-all 43 MTU3a interrupts to the GIC, and 29 of these SPIs are
-shared with GPT. None of the MTU3a interrupts reach the GIC at
-reset. The PWM and counter drivers do not use interrupts, so the
-reset selection is kept.
+These pins are on a 1.8 V supply, so set their power-source to 1800.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+These pins reach the PMOD only when SW_SD2_EN and SW_DPI_EN are 0, and
+PK0 is also used as the CAN0 transceiver standby GPIO when
+SW_GPIO8_CAN0_STB is 1. GPIO8 and GPIO13 also need the carrier board
+switch SW_M2_DIS.4 to connect them to the PMOD. Add the SW_GPIO_PMOD
+macro for this switch and describe it in renesas-smarc2.dtsi. Stop the
+build if PMOD_MTU3 is set and any of these options does not match.
+
+PMOD_MTU3 is 0 by default, as these pins are general PMOD GPIOs.
+
 Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
 ---
- arch/arm64/boot/dts/renesas/r9a08g046.dtsi | 69 ++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
+ .../boot/dts/renesas/r9a08g046l48-smarc.dts   | 39 +++++++++++++++++++
+ .../boot/dts/renesas/renesas-smarc2.dtsi      |  7 ++++
+ 2 files changed, 46 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-index 16c84a717b5f..8454e728a3f6 100644
---- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-+++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-@@ -277,6 +277,75 @@ soc: soc {
- 		#size-cells = <2>;
- 		ranges;
+diff --git a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+index 21fd0b3a47b1..ca5f3a7e544c 100644
+--- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
++++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+@@ -15,6 +15,7 @@
+ #define SW_GPIO4		1
+ #define SW_GPIO8_CAN0_STB	0
+ #define SW_GPIO9_CAN1_STB	0
++#define SW_GPIO_PMOD		1
+ #define SW_I3C_EN		0
+ #define SW_SER0_PMOD		1
+ #define SW_SDIO_M2E		0
+@@ -23,6 +24,22 @@
+ #define PMOD_GPIO6		0
+ #define PMOD_GPIO7		0
  
-+		mtu3: timer@10001200 {
-+			compatible = "renesas,r9a08g046-mtu3",
-+				     "renesas,rz-mtu3";
-+			reg = <0 0x10001200 0 0xb00>;
-+			interrupts = <GIC_SPI 205 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 206 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 207 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 208 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 209 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 210 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 217 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 218 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 219 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 220 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 221 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 222 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 229 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 230 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 231 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 232 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 233 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 234 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 241 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 242 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 243 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 244 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 245 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 246 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 253 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 254 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 255 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 256 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 257 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 258 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 265 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 266 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 267 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 268 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 269 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 270 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 277 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 278 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 279 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 280 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 281 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 282 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 289 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "tgia0", "tgib0", "tgic0", "tgid0",
-+					  "tciv0", "tgie0", "tgif0",
-+					  "tgia1", "tgib1", "tciv1", "tciu1",
-+					  "tgia2", "tgib2", "tciv2", "tciu2",
-+					  "tgia3", "tgib3", "tgic3", "tgid3",
-+					  "tciv3",
-+					  "tgia4", "tgib4", "tgic4", "tgid4",
-+					  "tciv4",
-+					  "tgiu5", "tgiv5", "tgiw5",
-+					  "tgia6", "tgib6", "tgic6", "tgid6",
-+					  "tciv6",
-+					  "tgia7", "tgib7", "tgic7", "tgid7",
-+					  "tciv7",
-+					  "tgia8", "tgib8", "tgic8", "tgid8",
-+					  "tciv8";
-+			clocks = <&cpg CPG_MOD R9A08G046_MTU_X_MCK_MTU3>;
-+			power-domains = <&cpg>;
-+			resets = <&cpg R9A08G046_MTU_X_PRESET_MTU3>;
-+			#pwm-cells = <3>;
-+			status = "disabled";
++/*
++ * To enable MTU3a on the PMOD GPIO pins, set PMOD_MTU3 to 1:
++ *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
++ *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
++ *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
++ */
++#define PMOD_MTU3		0
++
++#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
++#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
++#endif
++
++#if (PMOD_MTU3 && !SW_GPIO_PMOD)
++#error "PMOD_MTU3 requires SW_GPIO_PMOD=1"
++#endif
++
+ #define KEY_1_GPIO		RZG3L_GPIO(J, 3)
+ #define KEY_2_GPIO		RZG3L_GPIO(6, 4)
+ #define KEY_3_GPIO		RZG3L_GPIO(6, 5)
+@@ -183,6 +200,15 @@ &keys {
+ #endif
+ };
+ 
++#if PMOD_MTU3
++&mtu3 {
++	pinctrl-0 = <&mtu3_pins>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++#endif
++
+ &pcie {
+ 	pinctrl-0 = <&pcie_pins>;
+ 	pinctrl-names = "default";
+@@ -220,6 +246,19 @@ i2c3_pins: i2c3 {
+ 			 <RZG3L_PORT_PINMUX(2, 1, 4)>; /* RIIC3_SDA */
+ 	};
+ 
++	mtu3_pins: mtu3 {
++		mtu3-ext-clk-input-pin {
++			pinmux = <RZG3L_PORT_PINMUX(8, 4, 14)>, /* MTU_CLK_C */
++				 <RZG3L_PORT_PINMUX(8, 5, 14)>; /* MTU_CLK_D */
++			power-source = <1800>;
 +		};
 +
- 		scif0: serial@100ac000 {
- 			compatible = "renesas,scif-r9a08g046", "renesas,scif-r9a07g044";
- 			reg = <0 0x100ac000 0 0x400>;
++		mtu3-pwm {
++			pinmux = <RZG3L_PORT_PINMUX(K, 0, 14)>; /* MTU4_IOC_A */
++			power-source = <1800>;
++		};
++	};
++
+ 	pcie-clkreq-n-hog {
+ 		gpio-hog;
+ 		gpios = <RZG3L_GPIO(G, 6) GPIO_ACTIVE_HIGH>;
+diff --git a/arch/arm64/boot/dts/renesas/renesas-smarc2.dtsi b/arch/arm64/boot/dts/renesas/renesas-smarc2.dtsi
+index 234ca287ed28..85871591379c 100644
+--- a/arch/arm64/boot/dts/renesas/renesas-smarc2.dtsi
++++ b/arch/arm64/boot/dts/renesas/renesas-smarc2.dtsi
+@@ -31,6 +31,13 @@
+  *	0 - Connect to GPIO9 PMOD (default)
+  *	1 - Connect to CAN1 transceiver STB pin
+  *
++ * Please set the switch position SW_M2_DIS.4 on the carrier board and the
++ * corresponding macro SW_GPIO_PMOD on the board DTS:
++ *
++ * SW_GPIO_PMOD:
++ *	0 - GPIO8, GPIO9, GPIO12 and GPIO13 can drive the M.2 control signals
++ *	1 - GPIO8, GPIO9, GPIO12 and GPIO13 connect to PMOD (default)
++ *
+  * GPIO keys are enabled by default. Use PMOD_GPIO macros to disable them
+  * if needed.
+  */
 -- 
 2.53.0
 
