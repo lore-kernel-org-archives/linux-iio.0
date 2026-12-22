@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932522;
-	b=TMtcJJWZ84R25k3X3bdHVYUgj2bd6rgGmwI+/lLCAO5L3UkIa4kqiMTD89HBgD7i2Te3
-	 Wn9JtZXc0Z+ocuMRht74MgfKIEUgsS85R/z/Mu+aOBMcusjp4RSr2e+9zfrYbfXB2vMTm
-	 rnEe8mnRjQL3rwGMF5+z0x0AKnBgSrPTWpIc5vZnov1rkdz7g+RLUc1Yw7Bdk9ZrTeBYh
-	 9lFUAoigor89WxumzTqV8rnhIJF5wv4tiK0jfUe61Dhc7IRfzsrBT8x9PZFS43Xpd+69p
-	 QYmK3DNogwxtGfn+aZti5rZrldq6/pEIAByn0atPwuWIICR53TQl2hGVSefa1Xp+tjg==
+	t=1797932525;
+	b=MOmL50ObprAQ8GLHW3LMbBnylci6mGn5EBW79iEYe+VxmBGx4j6prDDo/XjlAc8jhZ+x
+	 SGs8UMsfu6HbXf+Pd3Iq/HlhhIsEC0MKhjaOjaaXX++h8ZKRWCJp+mLVww16khPmPikr+
+	 B3bIQCjs1OsE5nDQYmRlZ0kBI7nZ8YCjr3SWT7V1tKqi5r6MzEyd18NnxdWkEJzaLifbR
+	 Qq+4eTLvWgDpFJsMOBuIQ2lCUpGa7Q1Qb908LrzwdS6Ix2xYH4PvlghfvrevThzoK7ALa
+	 TdG/1bOUH7ksZZfOKPkhJkinr/QzmcJyiJqMzoZh0rJAArqMnLmiCKCW95pt/0c9mhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932525;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XfVfINuLPTgN+g6UI3Vx8vwM4pjZ0HxVZCazNlfTqng=;
-	b=VFniPKbMacHmKH2OSA/Ps1WIy7j2KX370CqIAYP7J/bIshXqrugkv2s9ZEJNbA2Cvhrm
-	 HNkm9AHHPqMBs8BxYqbL8vFz9EXRdleJeHWR/qFvMiYV32+OFA13F8743rrvvh7bzZrpS
-	 kcUxV+XI0yNlDXh9XY8+T/X6VAaPoRmJdfRlo+2Qh0WOFFvzYhm8v+/qbj013iX4VLQ8w
-	 j8NbMtQ5OeQfD8qq2KsKMIeKtmrraBpjAeca/LTxXgeSkkdMsVUdIw0p+CGe28nToZJku
-	 3BhiWqp5vWG8a2qoY3fav8S2zot3wwajd+F0H8janYQR8nPHqdYXigkAKcQixul9WIQ==
+	bh=3ZHyGsNu40Y/on/HwP/G7jjrn2a0N/nzbCNVgyEWAn8=;
+	b=wxxIKw9pa0w8WK7fyRcsqms2PAxH9M6iGJ4RmbSJ281tKS/5mWXhNTZ8yDxrC4r5P80G
+	 1hctOmUCJwAHpTKNrpWm59cleNIyRR/XBMYzeiNsDWhw1R8DAx892Dr3IFrvWEPhlHxDZ
+	 e9uXWQ93CJF/aNks3aXexzFyltl9DInZJmXKQvGxa8DorxEyhjF63D2QiO5hFTPV4r5IB
+	 zUWAM9DreJ76xDLo32Ak4NZyWOPM2GO5iq0vk4GkMKbr6/vw1O5mPn9i9QymI9SB+pTb0
+	 Rd5RzNFzcZokb7wbKiYkpzrLmNKmZIy2HrUa5ryzvvKcBUf5XB/iKNkQm4RuOvqg9LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcFqQGml;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ioE7F6/k";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26472606A31A
-	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 09:42:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26472606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9ABA606A336
+	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 09:42:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9ABA606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcFqQGml
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso5320515e9.0
-        for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 01:42:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioE7F6/k
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so5619955e9.2
+        for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 01:42:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797932519; x=1798537319; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797932523; x=1798537323; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XfVfINuLPTgN+g6UI3Vx8vwM4pjZ0HxVZCazNlfTqng=;
-        b=gcFqQGmlqN6SMUjj5CUV4tCzbYL/hqklkBo1gSdCBAaZoBc0/bPrGDqCW+XK2xKsrG
-         bZRkvtfpmhFFD57IaLA5iF+U6/zgqSU18FCbvkL2eNhF7dVTnqybN2Dez8abc5lYoykN
-         lgW3YdHwe7NYD2jcUQaCy3NZLwA3dohLoKLmaXtnm1xn8Monbg/lTdUOLmFFVcWqrrvM
-         wT2pVWrj79OSF62VUfTnl9wLf/o9Z5EnnUEZvtQVBqVgl6v6Lbl3Gi61O4FIx50P3LqY
-         I3NZTQPCGxySOrmqk7Sq6k3MLvNrGrx7//ZXJ9bpgD/8QNSG715GYXHMwASeiDSSJ0qs
-         J9QQ==
+        bh=3ZHyGsNu40Y/on/HwP/G7jjrn2a0N/nzbCNVgyEWAn8=;
+        b=ioE7F6/k+NwMpVvGOaka51Mv2DdXMkMAtYmJhIwQuIqzB77w6RjU/frQZok0ZpXjJc
+         BtoN6+WXrjLqdiLVKLZlWmQTIqIkSBujlbWtUfcLJ9sJOwlULkNkZ1UGULsdaNDAhNtC
+         z3+q9nbzMftQjHeo93iyrXt9NG4Var6AjgJGGWBaU+lmD3XEKjR9PNoSMr7K3QSMiX+g
+         RFeY7wewD0HXwIaeZr7a917F8MC0gRDQQn3clWY1H0eWplgjiwpu/QwlLs/NT5Nx/I+k
+         8zbX7eeYMvz5UHKApMlacW6T/f1z9WOvV1n9IzKdY7cn9d1uAfrUeAWcmMCeM/H10S+n
+         f5ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797932519; x=1798537319;
+        d=1e100.net; s=20260707; t=1797932523; x=1798537323;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XfVfINuLPTgN+g6UI3Vx8vwM4pjZ0HxVZCazNlfTqng=;
-        b=bJxDzvSZ1rPnWZAfOiL3yc6sRwwRgl/Hkf4PzzAnErq0dm8xxo03ZdK7/0NyjgJccX
-         0/VvqWBgQmL4lzRQRHFIjxgRW5ViMWxuTcpWyxJqk8fU5yoT4YsLvI6f8CVVcWVfC6hz
-         +U5QjLLyn8lzKTvQIYXLkvFaolGi7JPiM4ogi9iaiCXO/1UXCOmI57pRLXMrm/oFW5lT
-         ZuScUoCjB2fDQfhQhuCfsP8BXG0XitkGvyGgS2epIAPX6nKoplujMeXM8PEj7UFG3bKw
-         +7hwp+Tt8/pW638sZJDZc6Cw1nUHPDh3oVNtJuv6vyIIKnG16VxGDRBapSmu69IlzctV
-         iL8Q==
-X-Forwarded-Encrypted: i=1; AL+hErEkZUv1p6avXZsvI0jJsqvz5Q663Eu7u57lkOCcNcf93Ai5TIiYzJo5sde0YG8LbYn/5CiqvBrru90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMRDZtl+nMoJOvvcn2veEISzNPI0BS3XLwpqtH7aOQj4O/9P+x
-	Sr4oYuQZbXlysRbX9zy9yuTdJAzJOsKbYnOavJxhHDId8+dZNFoKbcYQ
-X-Gm-Gg: AZFdTZfkIuF0yqGXMKgAdlhOwfPfV+Wki6D9Iq/RO+NOYRoBB6Oree8uPds+MfTarbA
-	SXJmvHgjgyUcOCTT38KgyDVUDhfw1j3Hx2wDE2LueGMyVvZgHjp/0/qy+hOzWw/m9rG9Y0JiHho
-	yVkLHeGp0WNPRvBP+rDIfnan9I1zhx9Mmt+7eWByLqmM8QONVFadzqmUwNxDDV6cotr1JGWDHPU
-	CibCUHbiE2Ftq5QhAUCjUtD/BOGVy65YWKlgr8MwD5MVRos0PBwizBY0jQE57TbrrqTHWKj/b/b
-	MIX/5BqyIJqBG3iVqV2JhXZ8ZSPiguM6I7y/1ctg3fVZWQa+w+7u2YU4/NPVxxtUitpO3Vy6B1w
-	KDJtNZOBS42PKMAfk7HodJlt6VTBmvfMay8oU6+OEe5h57W4gqScEvvX9v1OGSNrguP0sGjgHHD
-	0a/Y7lPQ0zNpNlLvdEWwtEKXU3Hc6slyywb8kbZSE45Vto0qb+v+CFe8eXc108JCMaAgqHzDmAx
-	PmsP5x7RQk71eNGJVvY+y+Vq/pOpJyIEfR2vreKilJl/2xEUYm/KN830TvBWOgorohvCYSVYC2s
-	jwI/bbc6SMLIxKQ2yeP1HquIe7AhzEU7VlfkrG0dorO+QV/sdZWtzmUVwtqkvuM=
-X-Received: by 2002:a05:600c:a46:b0:4bd:d23e:5ada with SMTP id 5b1f17b1804b1-4bdd2aab0c8mr17946615e9.22.1797932519486;
-        Tue, 22 Dec 2026 01:41:59 -0800 (PST)
+        bh=3ZHyGsNu40Y/on/HwP/G7jjrn2a0N/nzbCNVgyEWAn8=;
+        b=ZF+c3yU0dSZPX6uOz4qJRdhvRfehi0h/qYJ+edCUwpTkBlWeFyC2G4v3L3P+q41VlP
+         MFHXjQeDMfoIHNj5veU5MVX2aHskgTftnuWP+GoZoSmgiDLgGDRVZMwW1koEdINUkrVe
+         RsUWO6bMTZkSo8pTcdZjE8RxIKExx09BkmBgWJsAX2UUm/qiitprxaJQDP/GRqGbP7c+
+         0RfZJraNwY+8Nxu+DmgONSxtYQsJmZnJw3nGscuTUip/gl2WzgXUMXpE/FAG/MOpQis8
+         12qzvAEq7/GkyHIkjLRlrvGFImknro8bISgCkOH9RkPghQSsOW9FrvauqgdWNbku/C/T
+         WLng==
+X-Forwarded-Encrypted: i=1; AL+hErFSoJasDJkZLHONn8lCBqUNjFpk/gCdBmKHIH7HFBg5xj21Bj0oX72BROUMSwJmA5hsw6+KzeADFeU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9VY+XgQhL9fn26LjCEwx3QJu2tNRk0qJNmZXI59PrBSBKxiz9
+	YnjEOtdxiMR5NHRksVNGuOza/9Ts0WSWLuKfL/+lYtA23cfNhnTCmZYp
+X-Gm-Gg: AZFdTZeLmN/iHFcxbFFLflc1yfbxXkS7JS768ZXfV4UNDuxKiyVbyaLoka3rlvGbMrM
+	Pcqp22+0IqOBKG2qWoI3dfFMcIQUrpGch0BEkQlv4O48nmLbc/MbTrtg2h82Bz3MeSqhiXZTXs9
+	3LUpqVcOsSBrWXsc8qLkuGlPmVZ0wvXp7i3Dw4TzZ4I7MaM8HE8snWUQIYsOB/THsB1JK+PM4U9
+	ahubVV/R+xhJTWbHjfGP6yE4MiNpwkWHRb/diG+X74YtNT80leohUX/MQAqC9KWlBp6SGHlE46u
+	DJJqRUPTXPSg9e6vx9Hl4A7JoFuwJ2lYkHvBEP8Q5d9FdAPLDGCZytRdEwruaWHyMegcVqfVG52
+	HYY6/WY3iX4r4OIhUsGXjECHDRRbhvVxHplT+HJ6/K9h50zCjtYergdbST7FTx53L5zMix+Lu+I
+	ouEsHHua1+V7B7WX6umD/Re6gJbcJRxs94PI+R85kZNeEvXi3BTUE0H7vYAQ2kQa0IkiTfUCN5C
+	22NUkIM9X0i0nTHHebSYhfN2G6asjDQVqHOx9yBSYdikf2TE5CZ0azJMS5+mCqpxGfjXIkKhvm+
+	UV2RiDpmCmOL3SCCea6dgPDtKE9cfktQw18S07lazg==
+X-Received: by 2002:a05:600c:37c7:b0:4bd:9fe0:fa2f with SMTP id 5b1f17b1804b1-4bdcf8dc9b0mr28439935e9.30.1797932523103;
+        Tue, 22 Dec 2026 01:42:03 -0800 (PST)
 Received: from mbp16 ([79.112.76.191])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm256601495e9.14.2026.12.22.01.41.58
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm256601495e9.14.2026.12.22.01.42.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:41:59 -0800 (PST)
+        Tue, 22 Dec 2026 01:42:02 -0800 (PST)
 From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
@@ -90,9 +90,9 @@ Cc: Benjamin Tissoires <bentiss@kernel.org>,
 	linux-iio@vger.kernel.org,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the report interval
-Date: Tue, 22 Dec 2026 10:41:22 +0100
-Message-ID: <20261222094123.30757-3-igallaecus@gmail.com>
+Subject: [PATCH 3/3] HID: hid-sensor-hub: Fix the values of the unit constants
+Date: Tue, 22 Dec 2026 10:41:23 +0100
+Message-ID: <20261222094123.30757-4-igallaecus@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222094123.30757-1-igallaecus@gmail.com>
 References: <20261222094123.30757-1-igallaecus@gmail.com>
@@ -108,255 +108,97 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HID sensors can declare the report interval in seconds with a Unit
-Exponent. HUTRR39b describes milliseconds that way, as seconds with an
-exponent of -3. The code that handles seconds ignores the exponent, so it
-would take an interval of 200 ms as 200 seconds.
+The HID_USAGE_SENSOR_UNITS_* constants are compared with the Unit item of
+the report descriptor, which hid-core reads as little endian. All 18
+multi-byte constants where byte order matters are backwards. It looks
+like the bytes were copied from table 16 of HUTRR39b in the order they
+appear in the descriptor. For example, Pascal is listed as 66 f1 e1, so
+the value is 0xe1f1 and not 0xf1e1.
 
-This doesn't happen today because HID_USAGE_SENSOR_UNITS_SECOND has the
-wrong value and never matches such a descriptor. Reading the sampling
-frequency fails instead, and writing it sets the interval to 0. Handle the
-exponent before fixing the constant.
+Lux and degrees/s are also wrong, but swapping the bytes doesn't explain
+those two. They are defined as 0x01 and 0x15, while HUTRR39b gives
+0x010000e1 and 0xf014. The old values may come from the list of unit
+usages, where lux is 0x0941 and degrees/s is 0x0955.
 
-The interval and the frequency are the inverse of each other, so use the
-same calculation to read and write the sampling frequency. This replaces
-simple_div(), which only kept one digit of the fraction. For example, an
-interval of 300 ms is now 3.333333 Hz instead of 3.3 Hz.
+A sensor that declares one of these units as described in HUTRR39b
+doesn't match any entry in unit_conversion[], so
+hid_sensor_format_scale() falls back to a scale of 1 without converting
+the unit or applying the Unit Exponent. This includes the ambient light,
+gyrometer and compass examples in HUTRR39b, which use lux, degrees/s and
+Gauss. Sensors that leave out the unit are not affected.
 
-When limiting the interval on power on, set it through the sampling
-frequency, so that the exponent is taken into account there too.
+Use the values from HUTRR39b.
 
-An interval of 0 selects the default of the sensor. Until now it was also
-written when the unit was not supported, or when the frequency was too
-high to be expressed as an interval. Return an error in those cases. A
-frequency of 0 still selects the default.
+I ran into this on a MacBookPro16,1 with a T2 chip. Its ambient light
+sensor (USB 05ac:8262) declares lux with an exponent of -3. A raw reading
+of 43741 was exposed with a scale of 1, which gives 43741 lux indoors.
+With this patch the scale is 0.001 and the same reading gives 43.741 lux.
 
+Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
 Link: https://usb.org/sites/default/files/hutrr39b_0.pdf#page=67
 Signed-off-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com>
 ---
- .../hid-sensors/hid-sensor-attributes.c       | 109 ++++++++++--------
- .../common/hid-sensors/hid-sensor-trigger.c   |  15 +--
- 2 files changed, 68 insertions(+), 56 deletions(-)
+ include/linux/hid-sensor-ids.h | 40 +++++++++++++++++-----------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-index cb77136..dea05ed 100644
---- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-@@ -5,7 +5,7 @@
-  */
- #include <linux/module.h>
- #include <linux/kernel.h>
--#include <linux/time.h>
-+#include <linux/math64.h>
- #include <linux/units.h>
+diff --git a/include/linux/hid-sensor-ids.h b/include/linux/hid-sensor-ids.h
+index 8a03d96..26fbed8 100644
+--- a/include/linux/hid-sensor-ids.h
++++ b/include/linux/hid-sensor-ids.h
+@@ -105,33 +105,33 @@
  
- #include <linux/hid-sensor-hub.h>
-@@ -74,27 +74,6 @@ static const struct {
- 	{HID_USAGE_SENSOR_HUMAN_ATTENTION, 0, 1, 0},
- };
+ /* Units */
+ #define HID_USAGE_SENSOR_UNITS_NOT_SPECIFIED			0x00
+-#define HID_USAGE_SENSOR_UNITS_LUX				0x01
+-#define HID_USAGE_SENSOR_UNITS_KELVIN				0x01000100
+-#define HID_USAGE_SENSOR_UNITS_FAHRENHEIT			0x03000100
+-#define HID_USAGE_SENSOR_UNITS_PASCAL				0xF1E1
+-#define HID_USAGE_SENSOR_UNITS_NEWTON				0x11E1
+-#define HID_USAGE_SENSOR_UNITS_METERS_PER_SECOND		0x11F0
+-#define HID_USAGE_SENSOR_UNITS_METERS_PER_SEC_SQRD		0x11E0
+-#define HID_USAGE_SENSOR_UNITS_FARAD				0xE14F2000
+-#define HID_USAGE_SENSOR_UNITS_AMPERE				0x01001000
+-#define HID_USAGE_SENSOR_UNITS_WATT				0x21d1
+-#define HID_USAGE_SENSOR_UNITS_HENRY				0x21E1E000
+-#define HID_USAGE_SENSOR_UNITS_OHM				0x21D1E000
+-#define HID_USAGE_SENSOR_UNITS_VOLT				0x21D1F000
+-#define HID_USAGE_SENSOR_UNITS_HERTZ				0x01F0
+-#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SEC_SQRD		0x14E0
++#define HID_USAGE_SENSOR_UNITS_LUX				0x010000E1
++#define HID_USAGE_SENSOR_UNITS_KELVIN				0x00010001
++#define HID_USAGE_SENSOR_UNITS_FAHRENHEIT			0x00010003
++#define HID_USAGE_SENSOR_UNITS_PASCAL				0xE1F1
++#define HID_USAGE_SENSOR_UNITS_NEWTON				0xE111
++#define HID_USAGE_SENSOR_UNITS_METERS_PER_SECOND		0xF011
++#define HID_USAGE_SENSOR_UNITS_METERS_PER_SEC_SQRD		0xE011
++#define HID_USAGE_SENSOR_UNITS_FARAD				0x00204FE1
++#define HID_USAGE_SENSOR_UNITS_AMPERE				0x00100001
++#define HID_USAGE_SENSOR_UNITS_WATT				0xD121
++#define HID_USAGE_SENSOR_UNITS_HENRY				0x00E0E121
++#define HID_USAGE_SENSOR_UNITS_OHM				0x00E0D121
++#define HID_USAGE_SENSOR_UNITS_VOLT				0x00F0D121
++#define HID_USAGE_SENSOR_UNITS_HERTZ				0xF001
++#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SEC_SQRD		0xE014
+ #define HID_USAGE_SENSOR_UNITS_RADIANS				0x12
+-#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SECOND		0x12F0
+-#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SEC_SQRD		0x12E0
+-#define HID_USAGE_SENSOR_UNITS_SECOND				0x0110
+-#define HID_USAGE_SENSOR_UNITS_GAUSS				0x01E1F000
++#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SECOND		0xF012
++#define HID_USAGE_SENSOR_UNITS_RADIANS_PER_SEC_SQRD		0xE012
++#define HID_USAGE_SENSOR_UNITS_SECOND				0x1001
++#define HID_USAGE_SENSOR_UNITS_GAUSS				0x00F0E101
+ #define HID_USAGE_SENSOR_UNITS_GRAM				0x0101
+ #define HID_USAGE_SENSOR_UNITS_CENTIMETER			0x11
+ #define HID_USAGE_SENSOR_UNITS_G				0x1A
+ #define HID_USAGE_SENSOR_UNITS_MILLISECOND			0x19
+ #define HID_USAGE_SENSOR_UNITS_PERCENT				0x17
+ #define HID_USAGE_SENSOR_UNITS_DEGREES				0x14
+-#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SECOND		0x15
++#define HID_USAGE_SENSOR_UNITS_DEGREES_PER_SECOND		0xF014
  
--static void simple_div(int dividend, int divisor, int *whole, int *micro_frac)
--{
--	int rem;
--	int exp = 0;
--
--	*micro_frac = 0;
--	if (divisor == 0) {
--		*whole = 0;
--		return;
--	}
--	*whole = dividend/divisor;
--	rem = dividend % divisor;
--	if (rem) {
--		while (rem <= divisor) {
--			rem *= 10;
--			exp++;
--		}
--		*micro_frac = (rem / divisor) * int_pow(10, 6 - exp);
--	}
--}
--
- static void split_micro_fraction(unsigned int no, int exp, int *val1, int *val2)
- {
- 	int divisor = int_pow(10, exp);
-@@ -164,23 +143,58 @@ static u32 convert_to_vtf_format(int size, int exp, int val1, int val2)
- 	return value;
- }
- 
-+/* Get the power of ten that converts the report interval to seconds. */
-+static int hid_sensor_poll_exponent(struct hid_sensor_common *st, int *exp)
-+{
-+	if (st->poll.units == HID_USAGE_SENSOR_UNITS_MILLISECOND)
-+		*exp = -3;
-+	else if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
-+		*exp = st->poll.unit_expo;
-+	else
-+		return -EINVAL;
-+
-+	/* Range of the 4-bit Unit Exponent */
-+	if (*exp < -8 || *exp > 7)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Convert a report interval to a frequency in uHz. As one is the inverse of
-+ * the other, this also converts a frequency in uHz to a report interval.
-+ */
-+static u64 hid_sensor_invert_interval(u64 value, int exp)
-+{
-+	if (!value || exp > 6)
-+		return 0;
-+
-+	return div64_u64(int_pow(10, 6 - exp), value);
-+}
-+
- s32 hid_sensor_read_poll_value(struct hid_sensor_common *st)
- {
- 	s32 value = 0;
-+	u64 msecs;
-+	int exp;
- 	int ret;
- 
- 	ret = sensor_hub_get_feature(st->hsdev,
- 				     st->poll.report_id,
- 				     st->poll.index, sizeof(value), &value);
- 
--	if (ret < 0 || value < 0) {
-+	if (ret < 0 || value < 0)
- 		return -EINVAL;
--	} else {
--		if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
--			value = value * 1000;
--	}
- 
--	return value;
-+	if (hid_sensor_poll_exponent(st, &exp))
-+		return value;
-+
-+	if (exp >= -3)
-+		msecs = value * int_pow(10, exp + 3);
-+	else
-+		msecs = DIV_ROUND_UP_ULL(value, int_pow(10, -3 - exp));
-+
-+	return min_t(u64, msecs, S32_MAX);
- }
- EXPORT_SYMBOL_NS(hid_sensor_read_poll_value, "IIO_HID_ATTRIBUTES");
- 
-@@ -188,25 +202,22 @@ int hid_sensor_read_samp_freq_value(struct hid_sensor_common *st,
- 				    int *val1, int *val2)
- {
- 	s32 value;
-+	u32 rem;
-+	int exp;
- 	int ret;
- 
- 	ret = sensor_hub_get_feature(st->hsdev,
- 				     st->poll.report_id,
- 				     st->poll.index, sizeof(value), &value);
--	if (ret < 0 || value < 0) {
-+	if (ret < 0 || value < 0 || hid_sensor_poll_exponent(st, &exp)) {
- 		*val1 = *val2 = 0;
- 		return -EINVAL;
--	} else {
--		if (st->poll.units == HID_USAGE_SENSOR_UNITS_MILLISECOND)
--			simple_div(1000, value, val1, val2);
--		else if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
--			simple_div(1, value, val1, val2);
--		else {
--			*val1 = *val2 = 0;
--			return -EINVAL;
--		}
- 	}
- 
-+	*val1 = div_u64_rem(hid_sensor_invert_interval(value, exp),
-+			    HZ_PER_MHZ, &rem);
-+	*val2 = rem;
-+
- 	return IIO_VAL_INT_PLUS_MICRO;
- }
- EXPORT_SYMBOL_NS(hid_sensor_read_samp_freq_value, "IIO_HID");
-@@ -214,21 +225,25 @@ EXPORT_SYMBOL_NS(hid_sensor_read_samp_freq_value, "IIO_HID");
- int hid_sensor_write_samp_freq_value(struct hid_sensor_common *st,
- 				     int val1, int val2)
- {
-+	u64 freq, interval;
- 	s32 value;
-+	int exp;
- 	int ret;
- 
- 	if (val1 < 0 || val2 < 0)
- 		return -EINVAL;
- 
--	value = val1 * HZ_PER_MHZ + val2;
--	if (value) {
--		if (st->poll.units == HID_USAGE_SENSOR_UNITS_MILLISECOND)
--			value = NSEC_PER_SEC / value;
--		else if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
--			value = USEC_PER_SEC / value;
--		else
--			value = 0;
--	}
-+	ret = hid_sensor_poll_exponent(st, &exp);
-+	if (ret)
-+		return ret;
-+
-+	freq = (u64)val1 * HZ_PER_MHZ + val2;
-+	interval = hid_sensor_invert_interval(freq, exp);
-+	/* An interval of 0 selects the default of the sensor */
-+	if ((freq && !interval) || interval > S32_MAX)
-+		return -EINVAL;
-+
-+	value = interval;
- 	ret = sensor_hub_set_feature(st->hsdev, st->poll.report_id,
- 				     st->poll.index, sizeof(value), &value);
- 	if (ret < 0 || value < 0)
-diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-index 33d38ea..75cdafe 100644
---- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-@@ -7,6 +7,7 @@
- #include <linux/platform_device.h>
- #include <linux/module.h>
- #include <linux/delay.h>
-+#include <linux/units.h>
- #include <linux/hid-sensor-hub.h>
- #include <linux/workqueue.h>
- #include <linux/iio/iio.h>
-@@ -91,7 +92,7 @@ static const struct iio_dev_attr *hid_sensor_fifo_attributes[] = {
- 
- static s32 hid_sensor_limit_poll_value(struct hid_sensor_common *st)
- {
--	s32 poll_value, value;
-+	s32 poll_value;
- 
- 	poll_value = hid_sensor_read_poll_value(st);
- 	if (poll_value < 0)
-@@ -100,14 +101,9 @@ static s32 hid_sensor_limit_poll_value(struct hid_sensor_common *st)
- 	if (poll_value <= HID_SENSOR_MAX_POLL_INTERVAL_MS)
- 		return poll_value;
- 
--	if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
--		value = HID_SENSOR_MAX_POLL_INTERVAL_MS / MSEC_PER_SEC;
--	else
--		value = HID_SENSOR_MAX_POLL_INTERVAL_MS;
--
--	if (!sensor_hub_set_feature(st->hsdev, st->poll.report_id,
--				    st->poll.index, sizeof(value), &value))
--		st->poll_interval = value;
-+	/* The maximum is over a second, so the frequency is below 1 Hz */
-+	hid_sensor_write_samp_freq_value(st, 0, MSEC_PER_SEC * HZ_PER_MHZ /
-+					 HID_SENSOR_MAX_POLL_INTERVAL_MS);
- 
- 	return HID_SENSOR_MAX_POLL_INTERVAL_MS;
- }
-@@ -368,4 +364,5 @@ EXPORT_SYMBOL_NS(hid_sensor_pm_ops, "IIO_HID");
- MODULE_AUTHOR("Srinivas Pandruvada <srinivas.pandruvada@intel.com>");
- MODULE_DESCRIPTION("HID Sensor trigger processing");
- MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("IIO_HID");
- MODULE_IMPORT_NS("IIO_HID_ATTRIBUTES");
+ /* Common selectors */
+ #define HID_USAGE_SENSOR_PROP_DESC				0x200300
 -- 
 2.56.1
 
