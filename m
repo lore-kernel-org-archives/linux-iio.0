@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929211;
-	b=tZHLMoglQ5kNmu8H18oM36aiOedfCSMU5vHSV3IFKw8WYlpJKfDYvG62Yru+TZT9Q88X
-	 EHqAM7ZWvDUrt/tlKFJ0V3CqDraVG5KmZLyg/NOwZAd1HYrB0WZefkB8QE8XAwtv79Qcw
-	 AFbhvRlTDYOqAHms4K7YchUOm/H1MbHECCFK0bTWCXb48sLKDWt34zEnxXRebQxVcp5QO
-	 yfM9wXrQO3wKR0L1Fmh2KfYx78Q8sVn0+kiZhBrMRAdyw1R1PDDeepWC0zwJ8YpBS0maS
-	 XivoiP5mOHYO8Kok9qrV10mwe7I/2Ul7XYVjxNQQzlB8yR218ww72iDwwuwZIinS3Lg==
+	t=1797929462;
+	b=D2SyqQ/F5L7G7jRs97p+ezBEvUZ5yVQr3GTI+1fA+hyhh2yxjCKXAUHEbmcAszRdDtW0
+	 kPVsQWX8FPDC4QNSpvgjefhy74f+nPOaKxUOGJ8x6zB69g/Adx0Lx1WydPzuzWGBtZwLj
+	 ygad3IH54K6SjUoW6IOu7xkP9lZfvWlyPd0VXoE1x5gOinPHh/b3BZGqgboCTX95Yb5cJ
+	 mQCPM6BKQzr1/vo0AbcSfFlxpi07NXb8JeN5qWwZt2rQhleGGg1BWM67R4ejwjW9qYDTL
+	 oedlXK9vuo5xSmvIM1bMvsoFbSHgha7hcFE/xQK4bK6s8m/dPGwsBbrQFr8TTojfyLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929462;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+UgqD5txv7tdBac+w2GD9Dzek6llF/zkGnZ5ebyS5Yo=;
-	b=AuV4ICazH2gk2cgJkozQ4atL/zNOchdGkS1QoaVGSHx93Pa3BjBiwMM9pgYbSbxpo2A1
-	 zKF+bQu8Fnf0CEF9GpHMv/PYH2Jv0pmAAQyF9WZQ1D91oA+EsxovyciNUJKXB9Qj1U7qH
-	 icosq9vNbIGTpUYsvvNbhHA+Wmr3HO4WCG1K3lFP54y4KbL11oARUUyu6NbOcdpaL0FOS
-	 YMcmuJqPtxuuYfL3gzBZJ6qhuBY4DClI+xiaSyCAFwJycIu4Mvv64jky9co7GFTFTzqML
-	 VGutqOdoV9JPxMWrxwaFGr+b3dRWWzW0HYCMpPvjsDBdh7Qk5u6tb+ZQh8gIf43jpJg==
+	bh=MWD+yyaxWtKB/3HpWwXxkV4dVSSj6y2z1dhJNLrxM28=;
+	b=UW7jWsYwA4+IUZBkjmJi5OZ4n9geaEJ42NemRvmOiLpDqB6MBOiYwxS3YmjpVUFPKh1m
+	 ILpmbhIz8uCKtGIHgEB9txUCRH+JoBZy9VdE2Rcc58N2Jz0QpSddZUDIWccJ8UFZ6tzwj
+	 upWH5G7K1i1wCbW63u3QymSyGo6RGeZ+loaNaLCi0fT0xX9BAkFkjatxbXV2psmb26mxE
+	 wtWIIRe4r0kfPMQA5Dmlb3YnbaCYErNdfNJLF0HS7NQbpAMPDLeYIRuUS9A1592hCUd2M
+	 LJcDpyVqfY93Bk5g1uEXBDGBoJESENn9GdVSSKaNivorhoG41QM0hqHj3kgObNhqqMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blcT81cc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iYtl/0k6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8709F606A333
-	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 08:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C37606A31A
+	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 08:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blcT81cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A801F000D9;
-	Tue, 22 Dec 2026 08:46:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYtl/0k6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F085F1F000D9;
+	Tue, 22 Dec 2026 08:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797929211;
-	bh=+UgqD5txv7tdBac+w2GD9Dzek6llF/zkGnZ5ebyS5Yo=;
+	s=k20260515; t=1797929462;
+	bh=MWD+yyaxWtKB/3HpWwXxkV4dVSSj6y2z1dhJNLrxM28=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=blcT81ccJir3krpLstu42kLWyvutOI1/xr1qLt0tDZIBT4zOoVkqFH6zPo3RbNMON
-	 byGUVE8CHZQYRwNCz3xOZCTKdWqmh/nokgInM2rngyfWgdd7TP4hoV14KqL7cGcnmg
-	 SfsaY2cI+vSENpG/aSazHtDNTPYmlCSatSQrgsApJcDWpprYS4fmo9O6cYV1KBwm4m
-	 Ewlw3dOjEwt7QZXQ4cABpBkbwlGrtTSrQocNVvCBAzZhe4aCD7XPQ1g+MCnGpo/yTM
-	 JEyBu4JflqnhiTrKHBCQ4rE69XSMKXkk/Jxjddg0arWSds95sN83G5bt7YW6KZW0Lf
-	 4i2TwTDMefQmA==
-Message-ID: <0fe1b99d-6ee2-4c49-aa1b-88d7ed866b88@kernel.org>
-Date: Tue, 22 Dec 2026 09:46:47 +0100
+	b=iYtl/0k6FhP47qmQz/X/pvj/J+GByJOQpEEWuOdw3FQlGjSf0DbgF0LVqZ7sDpNs5
+	 RQeirRuo/FDqZNesYPDcinlvIzw93RiRorqnyHxO++Zv94Qlw1+egF0OaV+8pVtd/S
+	 YrhN/glUvsSsLgdtV0uBlvB7d/YHQ7Agb04dUqzL/cP/JC0PYN5uCFnc0skYouhWkA
+	 HEN2hgfMSADs+0WiIOGvEqPj2Yg6QcOClNWi69sN1Y4rlotCMH6KaLwrnNHlZMMHE6
+	 Y9EwE1FHdgFviITL3x9B4usn2k5ykxzLy0k/N4RLA5wEubEZ2Moo+uUZY7YOJPhXky
+	 W51kRe+CPR82w==
+Message-ID: <bfd8df32-3209-4bd0-999f-e9b4fb3a370d@kernel.org>
+Date: Tue, 22 Dec 2026 09:50:57 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,44 +51,42 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 0/2] iio: temperature: mlx9063x: Reject zero emissivity
-To: weidongw@illinois.edu, Jonathan Cameron <jic23@kernel.org>
-Cc: Crt Mori <cmo@melexis.com>, David Lechner <dlechner@baylibre.com>,
+Subject: Re: [PATCH v7 07/10] iio: adc: at91_adc: use local struct device
+ pointer in probe
+To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
  =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-References: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+ Andy Shevchenko <andy@kernel.org>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Maxime Ripard <mripard@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
+ <20261220-at91-adc-v7-v7-7-9ef936d4e3d9@gmail.com>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+In-Reply-To: <20261220-at91-adc-v7-v7-7-9ef936d4e3d9@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21-Dec-26 23:42, Weidong Wang via B4 Relay wrote:
-> mlx90632 and mlx90635 accept emissivity values below 0.001, which are
-> stored as 0, and the next object temperature read then divides by a
-> value proportional to the emissivity. Patch 1 fixes mlx90632, patch 2
-> the same check in mlx90635.
+On 20-Dec-26 13:21, Abdelnasser Hussein wrote:
+> Convert the remaining &pdev->dev and &idev->dev uses in
+> at91_adc_probe() to the local dev pointer, and pass sizeof(*st) to
+> devm_iio_device_alloc().
 > 
-> Found by a static analysis tool.
+> The diagnostics that used &idev->dev now use dev: at this point idev has
+> not been registered with iio_device_register() yet, so its &idev->dev is
+> not the device that userspace sees, while dev is the parent platform
+> device that probe() runs for.  Using dev unifies the device pointer used
+> across probe().
 > 
-> Changes in v3:
-> - Move "Found by" to the cover letter (Andy)
-> - Split the check and return -ERANGE when out of range (Andy)
-> - Update the @emissivity kernel-doc range
-> - Add Crt's Acked-by
-> - v1: https://lore.kernel.org/all/20261213-kbug-l2491-v1-1-142eceb8bbe1@illinois.edu/
-> - v2: https://lore.kernel.org/all/20261213-kbug-l2491-v2-0-2f19634095d2@illinois.edu/
+> While at it, reshape the devm_request_irq() calls.
 > 
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/iio/temperature/mlx90632.o drivers/iio/temperature/mlx90635.o;
->   no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> 
+> Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 > ---
+
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
 -- 
