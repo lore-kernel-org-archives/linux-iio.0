@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928774;
-	b=WobgUWksS924uYYD+oRmV71o0qJHnM+B3+EVFAmnyVLszVWAzeXrNdrQucm4EcVMIWVy
-	 dUAIzTOAoXlacJZDefEi4XtG76JuekgydPAKSgLJB3TPOiYW42q+zynkdNWUai2AmhoOw
-	 rd42hi4lsxw65BhNq9MKZNwQjd7Q6V7ys+/wIBu9aZGA5K7AGnjHBHyipZEdTORA+hUsc
-	 Rq/J/hPB474ZcgMdp0tg2/DXQpZTMa4oyV4YOac6RM94sNEe2o1DJKns2SFVTvLq5hoWr
-	 QWJRbjua5vcRZ+ls462LT/QrAvyRoQcUEHLkqSKvz+UUVgTz0ukoRnrnaY1e8s4eykA==
+	t=1797929211;
+	b=tZHLMoglQ5kNmu8H18oM36aiOedfCSMU5vHSV3IFKw8WYlpJKfDYvG62Yru+TZT9Q88X
+	 EHqAM7ZWvDUrt/tlKFJ0V3CqDraVG5KmZLyg/NOwZAd1HYrB0WZefkB8QE8XAwtv79Qcw
+	 AFbhvRlTDYOqAHms4K7YchUOm/H1MbHECCFK0bTWCXb48sLKDWt34zEnxXRebQxVcp5QO
+	 yfM9wXrQO3wKR0L1Fmh2KfYx78Q8sVn0+kiZhBrMRAdyw1R1PDDeepWC0zwJ8YpBS0maS
+	 XivoiP5mOHYO8Kok9qrV10mwe7I/2Ul7XYVjxNQQzlB8yR218ww72iDwwuwZIinS3Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929211;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2yODrue8pj8pnpMxfApXX22rmQPujoTe4zuQYekF+LQ=;
-	b=gfopREBbWSiKeWliOJZc1l4cuAVCRs4F4sKqXYX18P4tjplMXDfNV7KVH7jlJwwafu56
-	 1JM1z/yAeqPSYqAyMifs52mFKOq5HKuigsM2l2DbmkBYsFooqPaxUJeg9UKtIegfZ12RG
-	 M4xeGsEWt8hALtqMEmVCdMxGNnSzzIGIy8ZEkK0uEyDQeMJCt+SDiiTY+hM+H3GTgG65i
-	 JTfQ//m/E5rXOr4mOM3gpWZt9cTCi3AoH1s4e/j4skiixPCYZGW/4wtftC+HtaIvU/U4M
-	 qbXtKuZQGYn4EYrxIpBiKCoY7b04NBrd8yaDoAPFIxWw76GN6CHTlZO14yRqL6LfssA==
+	bh=+UgqD5txv7tdBac+w2GD9Dzek6llF/zkGnZ5ebyS5Yo=;
+	b=AuV4ICazH2gk2cgJkozQ4atL/zNOchdGkS1QoaVGSHx93Pa3BjBiwMM9pgYbSbxpo2A1
+	 zKF+bQu8Fnf0CEF9GpHMv/PYH2Jv0pmAAQyF9WZQ1D91oA+EsxovyciNUJKXB9Qj1U7qH
+	 icosq9vNbIGTpUYsvvNbhHA+Wmr3HO4WCG1K3lFP54y4KbL11oARUUyu6NbOcdpaL0FOS
+	 YMcmuJqPtxuuYfL3gzBZJ6qhuBY4DClI+xiaSyCAFwJycIu4Mvv64jky9co7GFTFTzqML
+	 VGutqOdoV9JPxMWrxwaFGr+b3dRWWzW0HYCMpPvjsDBdh7Qk5u6tb+ZQh8gIf43jpJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REM910Bz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blcT81cc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79907606A31A;
-	Tue, 22 Dec 2026 08:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8709F606A333
+	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 08:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REM910Bz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F8E1F000D9;
-	Tue, 22 Dec 2026 08:39:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blcT81cc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A801F000D9;
+	Tue, 22 Dec 2026 08:46:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928774;
-	bh=2yODrue8pj8pnpMxfApXX22rmQPujoTe4zuQYekF+LQ=;
+	s=k20260515; t=1797929211;
+	bh=+UgqD5txv7tdBac+w2GD9Dzek6llF/zkGnZ5ebyS5Yo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=REM910BzEE3oDE9VbEjim21q+nt0Zk9VwgvdSWVX9wyAuTQIoQYpKd3usWe7ATUtW
-	 BaAQLKuas/H5t7ofUkh2et/gTC2lFLR7deJuWr0oUtqSsDRpcOlw4j9By9W49kkcHy
-	 xxZeCJlZqwBrS4pRuL4RXm1d8BVWoXD09M55i6d9OGHJQWdiNi0dGTUZHPlV1bOWB2
-	 G2gg/w1++4L0mZw1JmCQXJD+2b26q7jtZIc6WcyDxDn6RAqwHuXjifoTkRX/iIEDGs
-	 wXPuXxFbaD7OwsdTUGFHm/7EjPPQ8wpIHp+JJI5MBx7Tm0a0vCkgvRzUPl9Tc8M20T
-	 vKfbBU4BLmxLg==
-Message-ID: <9f3ca1b5-d567-47cb-8e95-f655182b4507@kernel.org>
-Date: Tue, 22 Dec 2026 09:39:29 +0100
+	b=blcT81ccJir3krpLstu42kLWyvutOI1/xr1qLt0tDZIBT4zOoVkqFH6zPo3RbNMON
+	 byGUVE8CHZQYRwNCz3xOZCTKdWqmh/nokgInM2rngyfWgdd7TP4hoV14KqL7cGcnmg
+	 SfsaY2cI+vSENpG/aSazHtDNTPYmlCSatSQrgsApJcDWpprYS4fmo9O6cYV1KBwm4m
+	 Ewlw3dOjEwt7QZXQ4cABpBkbwlGrtTSrQocNVvCBAzZhe4aCD7XPQ1g+MCnGpo/yTM
+	 JEyBu4JflqnhiTrKHBCQ4rE69XSMKXkk/Jxjddg0arWSds95sN83G5bt7YW6KZW0Lf
+	 4i2TwTDMefQmA==
+Message-ID: <0fe1b99d-6ee2-4c49-aa1b-88d7ed866b88@kernel.org>
+Date: Tue, 22 Dec 2026 09:46:47 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,43 +51,44 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v2] iio: adc: max40080: disable the unused alert sources
-To: Stefan Popa <stefan.popa@analog.com>, jic23@kernel.org
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- ciprian.hegbeli@analog.com, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222075159.294244-1-stefan.popa@analog.com>
+Subject: Re: [PATCH v3 0/2] iio: temperature: mlx9063x: Reject zero emissivity
+To: weidongw@illinois.edu, Jonathan Cameron <jic23@kernel.org>
+Cc: Crt Mori <cmo@melexis.com>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+References: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261222075159.294244-1-stefan.popa@analog.com>
+In-Reply-To: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 22-Dec-26 8:51, Stefan Popa wrote:
-> The driver does not use the ALERT_ output, but it leaves the interrupt
-> enable register at its power-on value, which enables every alert source.
-> According to the datasheet these include the conversion ready flag of
-> the single-measurement mode the driver uses, and ALERT_ stays asserted
-> until the flag is cleared by a write to the status register, which the
-> driver never does.
+On 21-Dec-26 23:42, Weidong Wang via B4 Relay wrote:
+> mlx90632 and mlx90635 accept emissivity values below 0.001, which are
+> stored as 0, and the next object temperature read then divides by a
+> value proportional to the emissivity. Patch 1 fixes mlx90632, patch 2
+> the same check in mlx90635.
 > 
-> This matters in two cases:
+> Found by a static analysis tool.
 > 
-> - A chip with ALERT_ asserted acknowledges the SMBus Alert Response
->   Address (0x0c). If another device on the bus has that address,
->   transfers to that device can fail.
+> Changes in v3:
+> - Move "Found by" to the cover letter (Andy)
+> - Split the check and return -ERANGE when out of range (Andy)
+> - Update the @emissivity kernel-doc range
+> - Add Crt's Acked-by
+> - v1: https://lore.kernel.org/all/20261213-kbug-l2491-v1-1-142eceb8bbe1@illinois.edu/
+> - v2: https://lore.kernel.org/all/20261213-kbug-l2491-v2-0-2f19634095d2@illinois.edu/
 > 
-> - If ALERT_ is wired to a shared SMBALERT# line or to an interrupt
->   input, the line stays asserted.
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
 > 
-> Write 0 to the interrupt enable register at init.
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1):
+>   drivers/iio/temperature/mlx90632.o drivers/iio/temperature/mlx90635.o;
+>   no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
 > 
-> Fixes: 309bd0104163 ("iio: adc: add MAX40080 current-sense amplifier driver")
-> Signed-off-by: Stefan Popa <stefan.popa@analog.com>
 > ---
-
-LGTM.
-
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
 -- 
