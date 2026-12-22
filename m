@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962493;
-	b=3l74FvkyYGfB3TAnGIA+79z60W+YsyE+TxMc9DVSTn97p/rwqnUeAKEdAMoqiOcIgtmi
-	 z5yJPenq4wxgPo873FaNfIjxmcsASlq6ls3Q4Wbk4nAXOIco8B7hQQN9RuwexTm+6LNDF
-	 unigHE6g04fpm+koVVgyWA5yf74OTss2g7iObBo44NEvJaVYwJZMKePhVwdnpxAmXXNYP
-	 EaUjKOHojfytFnLDV5IGhxVFFKu+HBWXGnXZ2QSBAV4ykjL4YOOAxMla1FYqVEEjskb/J
-	 HM2h9Gb5f90tx75G7hLzYp1AiYdfZHzfaHtd1RDkaXUU53frW/HE1ZMZAjtxe+VXDYg==
+	t=1797962509;
+	b=UMyprxoBZYsS9z7J/c/KbtMkTmJ4ZnYWH5dde714GSxa2P8m4iOohDPdO5+QPjRfBaQ6
+	 DkUI0Be/8IFGxMxC717HVimonVO9UipoHpXUHXpi39jbpE36hG3m5bt3blmhTX4uZ2vUt
+	 vg6QIrOAZ2Sn+uWjtr6qS+SVkhIwrN5mvmJwFx6t4YxoGY7I4F7bMEYUr0/Uo4ZSBky4L
+	 izV4WEgQXmmUlDuqau8qi9flxXsqxaihFNnlVDbiWKi1ITMdEJKoDVQgrA/f95fO1GJCM
+	 3YRpTU7UnqCPYnga6YaNq9IeqXjMcb8zzs1TQfxnVIFDFG3Y/E+cHkmyd23Xh8lbxKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962509;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ptC7NT3GnzbK7C9snFFeYKANJHSnw8h6ej4Es0Zx4cg=;
-	b=dcxCh2wsoVOSKGJK/QcOQZfxnms5GMLTOsYEWXv79TIFS0kHKxBOxHvdUi+JSqU4SN9H
-	 7y8Msv0j75HOKsuu9JIX4za0hum8lLCyxttlWGpz5xplbZXdizsNIzBeQFG2J6Z5ltqgF
-	 3vpmPQ6HRwPcB1wXgHHV8/O/c8FkSpDd+7rYYfX3c4pqSu1kjem3usHoJ1vM2VMuvfcZ5
-	 B+wNUrtNFepu1SkV8a8cMpMAFImjX+6kGVhVhNS+VXA1xR5bA2tFYM54ANIMCxuNWyAFN
-	 h93zW6bUREoHOfRGPtTjASZlsTXmiFqA3TuUX3NrQTiHounBoFz47Z8LwvGJXJaPfUg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-ADIRuleOP-NewSCL:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wEblMBNbWdNKocWmPx3LdGUNzBg8t+XUQqHDn49U5eA=;
+	b=nOkRzHM8t/Cb0OcrLUMhD8cYtaV82KbrH2rDDXuXufBT67tSJ6NO07BIwsq9ndxpaOhF
+	 eD+EyGLrGeiKVZhhth3zvHYVFCk1oxVPEc7hdIxEVLMXlk1EaP0QzXAAstvXMuEZWM4Kd
+	 Kboy4sRW8TD208oAEMelVXgJrcVIbEp/QuXJavnFk6q6uxu0Zlw8LYXC60PGc8g86PYb6
+	 LMMMLUiiCDoNQAg+VwdPQpCM/QpuDeqf6ifkLk+Iloi7v+f+KCl09VfbMI8Fy2ciTJZHq
+	 Cy+k55qZnII3iQ4cpLJC8hLr6SKbLFvbz35x0WJyK/g/t6Ragx3wP2lFY+tjyILBrsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=analog.com;
 	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=KaIMWkil;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=skAwuK2Z;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=I8bjqZ2l;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=nPrpltns;
 	arc=none smtp.remote-ip=148.163.135.77
 Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6FB606A339;
-	Tue, 22 Dec 2026 18:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC6FB606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DCB606A336;
+	Tue, 22 Dec 2026 18:01:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DCB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=KaIMWkil;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=skAwuK2Z
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH6qgW2296076;
-	Tue, 22 Dec 2026 13:00:57 -0500
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=I8bjqZ2l;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=nPrpltns
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH6SIv372272;
+	Tue, 22 Dec 2026 13:01:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=ptC7NT3GnzbK7C9snFFeYKANJHSnw8h6ej4Es0Zx4cg=; b=KaIMWki
-	laIopzE65re2YMIfC+IQxwx6xmuo4S3lxnmdu/urvAbzwggLj+dwNdx4Hw0GYrHh
-	BKdZWwEZ0q3XBzSEKqYayulWczaBkf3mVzKxlHMwd8KUfv36iTGq6qD3BGxLmPBE
-	tyOH04bAjUtoCP62vaZOCk5mDI99GmX2bupDQjcQQIyQYv7FF55mT0B/vW3c0Pxu
-	efb5pANseQoBcIWCOqObx0X8ATGHUSvPosVVSviuGT7/tNksLz+klP017ngWajyz
-	5vzFegz56DpNUi5MGh+DZvbdwwkFXwqtCpfrNGxzjTUxvtT+tNDq650RxILC/F6W
-	wz8YW1po9aztsCw==
+	DKIM; bh=wEblMBNbWdNKocWmPx3LdGUNzBg8t+XUQqHDn49U5eA=; b=I8bjqZ2
+	lULShEZW0dqhxCkz/RkGyI2Ypx+CWp/QRAZH585Pt3f1SyL5Lvu1DTMnabHne9Jy
+	73EI6GIovsskDsABKey+Rs5Wn1YrV62rqs0wXVitf1XE+XT5GTJilt5nVeRnHorr
+	lVCYAwoJMQddiSd/n539ro6hLNx1oiMyOUHG1GUUc6CilwztKkGlwl0IbuB8xQc3
+	DWamkhbTmQ4kNQVWSdVXKyjzoDmgkMu+3fknAYJ1dwVUFf1lIoElDfIlHHnLyuLe
+	6deksDWacYje7TfGPYNOFWNfmpmJozHR8R5lkb3icFAwIRsWld9rQI++obBsbJdv
+	csdQse0lR5EORzg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=ptC7N
-	T3GnzbK7C9snFFeYKANJHSnw8h6ej4Es0Zx4cg=; b=skAwuK2ZvawxS0ypnEIFK
-	AH5qO9AM6a8xh82GTO650OGlzAvsZ3ECg0AxLDT0cyJoPFa7LJGn9LL0z3siPs0r
-	uFDdkdUYJiBSOuK10g2MVBTwTFI0DXvBIHNEujHYsdD15YGfQhx520BZKMrERF6/
-	3sFq4rzaSclIyMnAyP4MHfAUyKq4df5fCTMXXkt3VDmLtO7oJSPM4kpkjnlnoppz
-	cyM0ccJRIrogI43vGjHnF26r/uEflsv3hipOUmi+oDDKT8z9oAWHGFfWx74Bw1Wx
-	bjfTCe8F0SHahiJQhHQISvlbNAXVaVrSkdcj87hESyIjpbA07UQAZwwFL9hDMpzx
-	A==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jqmrsjgvb-1
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=wEblM
+	BNbWdNKocWmPx3LdGUNzBg8t+XUQqHDn49U5eA=; b=nPrpltnsWQt8cJ+0QLfnv
+	uC25oOGE0trN5g1HFkgSlPPoQ6s7Nlq9x8F2QktEckgsI9XmLBSzMU29VLaCbY5S
+	NTsXX77ag1frvf09uKfKnJdBhBLLEuAUMvMDK160VpnYzDbIWQkSsns7QnmRXzul
+	NPeSgV5dA6kGHNAj9cljfXL2oSbP7Sc/lUdI8NaVgCrwOWMZsV8L4OAQmuuOsAN1
+	WyBBDEBAJ0hZ1lfEokgk9rJNjQnjEEZvvbYPlyzOO9+I/Flh2NRI8FeMOJqbdR+A
+	4fxfECC8Q7i/ae1eF9gO/ftF51+Ph/Fsm9C4nUeEKM0TWRai3X3E1F9xGSNAWsmt
+	g==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jpc4n4dk0-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 13:00:56 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BMI0tug044442
+	Tue, 22 Dec 2026 13:01:36 -0500 (EST)
+Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BMI1YVo060303
 	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 13:00:55 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
+	Tue, 22 Dec 2026 13:01:34 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 13:00:55 -0500
+ 2026 13:01:34 -0500
 Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
  (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 22 Dec 2026 13:00:55 -0500
+ Transport; Tue, 22 Dec 2026 13:01:34 -0500
 Received: from work.maxim-ic.internal ([10.66.6.193])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BMI0e2E019494;
-	Tue, 22 Dec 2026 13:00:42 -0500
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BMI1LX8019540;
+	Tue, 22 Dec 2026 13:01:23 -0500
 From: Marcelo Schmitt <marcelo.schmitt@analog.com>
 To: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         <devicetree@vger.kernel.org>, <linux@analog.com>
@@ -87,9 +87,9 @@ CC: <jic23@kernel.org>, <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
         <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
         <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
         <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: [PATCH v3 3/5] iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
-Date: Tue, 22 Dec 2026 15:00:32 -0300
-Message-ID: <22b130b975276284d454922e1028d03f5e3b1170.1797961545.git.marcelo.schmitt@analog.com>
+Subject: [PATCH v3 5/5] iio: adc: Add support for ADA4355 and similar ADCs
+Date: Tue, 22 Dec 2026 15:01:09 -0300
+Message-ID: <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797961545.git.marcelo.schmitt@analog.com>
 References: <cover.1797961545.git.marcelo.schmitt@analog.com>
@@ -102,155 +102,945 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfXxIdAAClsySMK
- jke7V0mXN8JE3dPtSIeyRWv0IJyr+PSQ4RN8zljgNfIq83+yVPrC8kkGQhPp4wPYFLsdB7mlBtZ
- eDOCMxl++n+RBARvrTNi7XJwKd5JUislmHIJvi3rPrJT9l+pVwLJ
-X-Proofpoint-ORIG-GUID: IgoWoy9kSUZ8i5NuQu4A2C7W8NTJewYR
-X-Authority-Analysis: v=2.4 cv=D9zSufRj c=1 sm=1 tr=0 ts=6b2abad9 cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=Z0pTeXoby7EwIRygza74:22 a=wI1k2SEZAAAA:8 a=gAnH3GRIAAAA:8
- a=OjnDG6chPnepvdpQngoA:9 a=qcg49hLlgF0N60+LroqrWnV/Vu4=:19
- a=6HWbV-4b7c7AdzY24d_u:22
-X-Proofpoint-GUID: IgoWoy9kSUZ8i5NuQu4A2C7W8NTJewYR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfX5cjtjofXwCVf
- QupBLVTOPk6PHvWqfHuaXzSyaYHe4ta5LbZIV3Jac7M0LsYlw83XEtx8TFL0M6HB+LdOdFsTz1W
- seaVattJk6ptUqgz/6iRu1MzU6pQt25Gq2ljNqMkDjFhoss9YLWVLX1Meds0p3O1CkM7OdxMm7u
- SvqGURC05DtwuGYYEy1q0OBu3K/YkDAWlbFcU7LFM89B0t8x7EiwL1BF+Fyxx8Db8hSN2B3m46C
- OBdtPVS4d10IdxzN35YUOM0HYqSaoYYjkE/GJqVePAbugLf5CyM/FfWabN+VI31aFCKH878ETnw
- REbGJwxfEgzv6+AeHBzIiTCPya+kDgTijCe4LrMLT7WtJsreA58IVykrRepYJNUNzzoYMAVrIVZ
- nAB48L03VRaSwMMdyJH0MJm7HVENLCAO4nxCNkBtRDJNRoETNz8Ljdpq2NNXHz4ytgTNta6AwQg
- AHUE7i8spP1c7OIJr0g==
+X-Authority-Analysis: v=2.4 cv=YdUodARf c=1 sm=1 tr=0 ts=6b2abb00 cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8
+ a=VwQbUJbxAAAA:8 a=gIB6LRDqw7TtJC8TOfQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: QEEjksI55qUPaVvIl3opjNOfWns1ld8A
+X-Proofpoint-GUID: QEEjksI55qUPaVvIl3opjNOfWns1ld8A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfX3Si4Pkwi4Stl
+ BMK1fLimaIg3d2nCFHxNk5AEbI3ECA/xolVGiVrfah8/88p9nUxWEaYZd/AWIV2oHglmhz9n+O9
+ Gr1ETYz9GYQgBGkBlhjmcQmpKRFehuGrht5fNGRbjyYTctnqdytp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1NSBTYWx0ZWRfXwZVlzOt+SWyK
+ yXqmpR7h0TRoWt/S6nTJJipdGSfFcRcFHEsgX5e7aFbo6OiqEs8prMwxhHA66eNmJJwgkIFJ8JK
+ SLXDw+qeFZZmaAg4j7u001JVh3yWyw/UJwtM6lAdywViLp2zMyoKZP8kjVFBhVqv+zq5ABc4G83
+ rj1tuNvoThwg4GE6euVgxEujTBGWmLpXtICc6nJ0Y83k9zlRbJ1/TnmvSxhnUuuhJTPd3Xe+9F5
+ TDMw9LiexipiLE8n20VHBbq3Dq8GXxq7COKWQgrFfM77lWwq8FhDr4sAkRHdYKLoHH4cRK9Ogyj
+ 11OwEFy8RuqMUXApVgidh5/C8W2l2Vc9Rd0RJvd4dHqijzWaKsKtJO3bz304uFQQef6TI0KBDUS
+ sPp1Au8sJVpdeofi0DVeDV+QeBHlSHiBCaOBHrPu6aFqa0QAcYMXRGQG7cS3WKOYRmEdMk81Vcr
+ xmZvjR2TCwrJhdwE9xQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_05,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 impostorscore=0 malwarescore=0 priorityscore=1501
- spamscore=0 adultscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220055
+ spamscore=0 phishscore=0 malwarescore=0 bulkscore=0 adultscore=0
+ suspectscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220055
 
-The AXI ADA4355 IP core [1] provides the HDL interface to ADA4355 devices.
-It differs from the generic AXI ADC core in its register layout and
-requires a data frame setup step in which the number of active serial lanes
-is programmed.
+The ADA4355 and AD4356 are 14-bit, 125 MSPS, analog-to-digital converters
+with integrated analog front-end. These chips can be embedded in different
+applications and mainly operate as programmable transimpedance, current to
+bits receiver micro modules. Device configuration is made over SPI while
+conversion data is streamed over a serial LVDS interface handled by an IIO
+backend.
 
-Add a separate backend operation for the AXI ADA4355 IP core and register
-it as a new compatible of the adi-axi-adc driver.
+Add an IIO device driver for ADA4355 and similar designs, providing device
+configuration, debugfs register access and buffered captures through the
+IIO backend framework.
 
-Link: https://analogdevicesinc.github.io/hdl/library/axi_ada4355/index.html [1]
 Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
 ---
 Change log v2 -> v3:
-- Referenced HDL project link in commit message.
-- Adjusted calibration source value check.
-- Introduced new backend entry at correct place according to match table name ordering.
- drivers/iio/adc/adi-axi-adc.c | 66 +++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+- Incremented ADA4355 commit message with a word about chip main function.
+- Now run calibration stop routine on calibration error path.
+- Error out if requested sampling frequency is <= 0.
+- Now using correct error value on vcc enable error path.
+- Enabled VEA and VED power supplies when provided.
+- Simplified ada4355_set_scale().
+- de-cluttered local variables in ada4355_find_optimal_point().
+- Used reg_sequence to write the SPI startup commands.
+- Now using FIELD_GET instead of plain bit shifting and masking.
+- Used regmap_bulk_write().
+- Other minor codestyle and readability improvements.
 
-diff --git a/drivers/iio/adc/adi-axi-adc.c b/drivers/iio/adc/adi-axi-adc.c
-index 4b77b7169d95..8a1c2d886a5e 100644
---- a/drivers/iio/adc/adi-axi-adc.c
-+++ b/drivers/iio/adc/adi-axi-adc.c
-@@ -67,6 +67,10 @@
- #define ADI_AXI_ADC_REG_DRP_STATUS		0x0074
- #define   ADI_AXI_ADC_DRP_LOCKED		BIT(17)
+ MAINTAINERS               |   1 +
+ drivers/iio/adc/Kconfig   |  11 +
+ drivers/iio/adc/Makefile  |   1 +
+ drivers/iio/adc/ada4355.c | 823 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 836 insertions(+)
+ create mode 100644 drivers/iio/adc/ada4355.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4f52c2bdc90e..767fc42d343f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1789,6 +1789,7 @@ L:	linux-iio@vger.kernel.org
+ S:	Supported
+ W:	https://ez.analog.com/linux-software-drivers
+ F:	Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
++F:	drivers/iio/adc/ada4355.c
  
-+#define ADI_AXI_ADC_REG_LVDS			0x00c8
-+#define   ADI_AXI_ADC_LVDS_FRAME_ERROR		BIT(2)
-+#define   ADI_AXI_ADC_LVDS_LANE_ERROR		GENMASK(1, 0)
+ ANALOG DEVICES INC ADE9000 DRIVER
+ M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index be1a1e10033c..819892485ae4 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -610,6 +610,17 @@ config AD9467
+ 	  To compile this driver as a module, choose M here: the module will be
+ 	  called ad9467.
+ 
++config ADA4355
++	tristate "Analog Devices ADA4355 uModule Data Acquisition Module"
++	depends on SPI
++	select IIO_BACKEND
++	select REGMAP_SPI
++	help
++	  Say yes here to build support for Analog Devices ADA4355
++	  14-bit, 125MSPS, high-speed dual-channel analog to digital
++	  converters (ADC) that realize a complete current to bits data
++	  acquisition solution.
 +
- /* ADC Channel controls */
- 
- #define ADI_AXI_REG_CHAN_CTRL(c)		(0x0400 + (c) * 0x40)
-@@ -486,6 +490,34 @@ static int axi_adc_ad408x_interface_data_align(struct iio_backend *back,
- 					1, timeout_us);
- }
- 
-+static int axi_adc_ada4355_calibration_source_set(struct iio_backend *back,
-+						  enum iio_backend_calib_source source,
-+						  unsigned int lane)
+ config ADE9000
+ 	tristate "Analog Devices Multiphase Energy and Power Quality Monitoring IC Driver"
+ 	depends on SPI
+diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+index 341b78eff65c..b37ca91153bc 100644
+--- a/drivers/iio/adc/Makefile
++++ b/drivers/iio/adc/Makefile
+@@ -51,6 +51,7 @@ obj-$(CONFIG_AD7944) += ad7944.o
+ obj-$(CONFIG_AD7949) += ad7949.o
+ obj-$(CONFIG_AD799X) += ad799x.o
+ obj-$(CONFIG_AD9467) += ad9467.o
++obj-$(CONFIG_ADA4355) += ada4355.o
+ obj-$(CONFIG_ADE9000) += ade9000.o
+ obj-$(CONFIG_ADI_AXI_ADC) += adi-axi-adc.o
+ obj-$(CONFIG_ASPEED_ADC) += aspeed_adc.o
+diff --git a/drivers/iio/adc/ada4355.c b/drivers/iio/adc/ada4355.c
+new file mode 100644
+index 000000000000..c4462f57ca26
+--- /dev/null
++++ b/drivers/iio/adc/ada4355.c
+@@ -0,0 +1,823 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Analog Devices ADA4355 device driver
++ *
++ * Copyright (C) 2026 Analog Devices, Inc.
++ * Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
++ *
++ * Expanded and improved version made on top of preliminary code from:
++ *	Antoniu Miclaus <antoniu.miclaus@analog.com>
++ *	Pop Ioan Daniel <pop.ioan-daniel@analog.com>
++ */
++
++#include <linux/bitfield.h>
++#include <linux/bitmap.h>
++#include <linux/bitops.h>
++#include <linux/cleanup.h>
++#include <linux/clk.h>
++#include <linux/debugfs.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/gpio/consumer.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/property.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <linux/seq_file.h>
++#include <linux/slab.h>
++#include <linux/spi/spi.h>
++#include <linux/units.h>
++
++#include <linux/iio/backend.h>
++#include <linux/iio/iio.h>
++
++#define ADA4355_CHIP_CONFIG_REG			0x00
++#define ADA4355_CHIP_ID_REG			0x01
++#define ADA4355_CHIP_ID				0x8B
++
++#define ADA4355_DEVICE_INDEX_REG		0x05
++#define ADA4355_TRANSFER_REG			0xFF
++#define ADA4355_TRANSFER_OVERRIDE		BIT(0)
++
++#define ADA4355_POWER_MODES_REG			0x08
++#define ADA4355_PW_MODE_DIGITAL_RESET		GENMASK(1, 0)
++
++#define ADA4355_TEST_MODE_REG			0x0D
++#define ADA4355_TEST_MODE_MASK			GENMASK(3, 0)
++/* Reset the pattern generator whenever a test mode is selected. */
++#define ADA4355_TEST_MODE_RESET_PN		BIT(6)
++#define ADA4355_TEST_MODE_OFF			0x0
++#define ADA4355_TEST_MODE_ALT_CHECKERBOARD	0x4
++#define ADA4355_TEST_MODE_USER			0x8
++
++#define ADA4355_OUTPUT_MODE_REG			0x14
++#define ADA4355_OUTPUT_MODE_TWOSCOMP		BIT(0)
++
++#define ADA4355_USER_PATT1_LSB_REG		0x19
++#define ADA4355_USER_PATT1_MSB_REG		0x1A
++#define ADA4355_USER_PATT2_LSB_REG		0x1B
++#define ADA4355_USER_PATT2_MSB_REG		0x1C
++#define ADA4355_USER_PATT_LSB_MASK		GENMASK(7, 0)
++#define ADA4355_USER_PATT_MSB_MASK		GENMASK(15, 8)
++#define ADA4355_SERIAL_OUT_DATA_CNTRL_REG	0x21
++#define ADA4355_SERIAL_OUT_LANE_MODE_MASK	GENMASK(6, 4)
++#define ADA4355_DDR_ONE_LANE_WORDWISE		0x4
++#define ADA4355_DDR_TWO_LANE_BITWISE		0x2
++
++#define ADA4355_SERIAL_CHANNEL_STATUS_REG	0x22
++#define ADA4355_RESOLUTION_SAMPLE_RATE_REG	0x100
++#define ADA4355_125_RATE			0x06
++
++/*
++ * Pattern the digital interface is calibrated against. The pattern match
++ * block of the HDL core expects this exact value.
++ */
++#define ADA4355_CALIB_PATTERN			0xFFFC
++
++#define ADA4355_MAX_TEST_POINTS			32
++/*
++ * Number of data lanes of the LVDS interface. The frame signal gets its own
++ * I/O delay line, right after the data ones.
++ */
++#define ADA4355_MAX_DATA_LANES			2
++#define ADA4355_FRAME_LANE			ADA4355_MAX_DATA_LANES
++/* One set of test points per data lane, plus one for the frame signal. */
++#define ADA4355_MAX_CALIB_MAP_SIZE \
++	(ADA4355_MAX_TEST_POINTS * (ADA4355_MAX_DATA_LANES + 1))
++
++#define ADA4355_SYNC_TIMEOUT_US			1000
++/* Time the duty cycle stabilizer loop needs to relock after a rate change. */
++#define ADA4355_DCS_RELOCK_US			5
++
++#define ADA4355_MAX_SAMP_RATE_SPS		(125 * MEGA)
++
++/* ADC differential input span, ±1 V with the 1 V internal reference. */
++#define ADA4355_ADC_SPAN_mV			2000
++/* ADC differential input with no input current flowing. */
++#define ADA4355_ADC_BIAS_mV			825
++
++#define ADA4355_NUM_GSEL_GPIOS			2
++
++/* Transimpedance (Tz) gain options */
++enum ada4355_tz_options {
++	ADA4355_TZ0,
++	ADA4355_TZ1,
++	ADA4355_TZ2,
++};
++
++static const unsigned int ada4355_tz_options_ohms[] = {
++	[ADA4355_TZ1] = 2000, /* -80 to +800 uA input range */
++	[ADA4355_TZ2] = 20000, /* -8.0 to +80 uA input range */
++	[ADA4355_TZ0] = 200000, /* -0.8 to +8.0 uA input range */
++};
++
++static const unsigned int ada4356_tz_options_ohms[] = {
++	[ADA4355_TZ1] = 4540, /* 3 to 300 uA input range */
++	[ADA4355_TZ2] = 11000, /* 1 to 100 uA input range */
++	[ADA4355_TZ0] = 133000, /* 0.1 to 10 uA input range */
++};
++
++struct ada4355_chip_info {
++	const char *name;
++	unsigned int id;
++	const unsigned int *gain_options;
++	int gain_options_size;
++};
++
++struct ada4355_state {
++	struct iio_backend *back;
++	struct spi_device *spi;
++	struct regmap *regmap;
++	struct clk *clk;
++	/* GSEL0 and GSEL1, in that order. */
++	struct gpio_descs *gsel;
++	/* Precomputed scale for each gain option, as {integer, nano} pairs. */
++	int scale_tb[ARRAY_SIZE(ada4355_tz_options_ohms)][2];
++	unsigned int scale_tb_size;
++	unsigned int scale_idx;
++	DECLARE_BITMAP(calib_map, ADA4355_MAX_CALIB_MAP_SIZE);
++	unsigned int calib_map_size;
++	/* Protect against concurrent accesses to the device and data content */
++	struct mutex lock;
++};
++
++static const struct regmap_config ada4355_regmap_config = {
++	.reg_bits = 16,
++	.val_bits = 8,
++	.read_flag_mask = BIT(7),
++};
++
++static int ada4355_debugfs_reg_access(struct iio_dev *indio_dev, unsigned int reg,
++				      unsigned int writeval, unsigned int *readval)
 +{
-+	struct adi_axi_adc_state *st = iio_backend_get_priv(back);
-+	u32 val;
++	struct ada4355_state *st = iio_priv(indio_dev);
 +
-+	switch (source) {
-+	case IIO_BACKEND_CALIB_SOURCE_NONE:
-+		val = 0;
-+		break;
-+	case IIO_BACKEND_CALIB_SOURCE_FRAME:
-+		val = ADI_AXI_ADC_LVDS_FRAME_ERROR;
-+		break;
-+	case IIO_BACKEND_CALIB_SOURCE_DATA_LANE:
-+		val = BIT(lane);
-+		if (val & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
-+			return -EINVAL;
-+		break;
++	if (readval)
++		return regmap_read(st->regmap, reg, readval);
++
++	return regmap_write(st->regmap, reg, writeval);
++}
++
++/*
++ * The ADC output code decreases as the input current increases so the scale to
++ * milliamps is sign reversed.
++ */
++static void ada4355_fill_scale_tb(struct ada4355_state *st,
++				  struct ada4355_chip_info const *chip_info,
++				  const struct iio_chan_spec *chan)
++{
++	u64 numerator, denominator;
++	u32 rem;
++
++	st->scale_tb_size = chip_info->gain_options_size;
++	for (unsigned int i = 0; i < st->scale_tb_size; i++) {
++		numerator = (u64)ADA4355_ADC_SPAN_mV * NANO;
++		denominator = BIT_ULL(chan->scan_type.realbits) * chip_info->gain_options[i];
++		numerator = div64_u64(numerator, denominator);
++		st->scale_tb[i][0] = div_u64_rem(numerator, NANO, &rem);
++		st->scale_tb[i][1] = -(int)rem;
++	}
++}
++
++static int ada4355_get_scale(struct ada4355_state *st, int *val, int *val2)
++{
++	guard(mutex)(&st->lock);
++
++	*val = st->scale_tb[st->scale_idx][0];
++	*val2 = st->scale_tb[st->scale_idx][1];
++
++	return IIO_VAL_INT_PLUS_NANO;
++}
++
++static int ada4355_set_scale(struct ada4355_state *st, int val, int val2)
++{
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	for (unsigned long gsel = 0; gsel < st->scale_tb_size; gsel++) {
++		if (st->scale_tb[gsel][0] != val || st->scale_tb[gsel][1] != val2)
++			continue;
++
++		ret = gpiod_multi_set_value_cansleep(st->gsel, &gsel);
++		if (ret)
++			return ret;
++
++		st->scale_idx = gsel;
++		return 0;
++	}
++
++	return -EINVAL;
++}
++
++/*
++ * The ADC input is biased at ADA4355_ADC_BIAS_mV with no input current, so that
++ * is the code that has to read as zero milliamps.
++ */
++static int ada4355_get_offset(struct iio_chan_spec const *chan, int *val, int *val2)
++{
++	s64 tmp;
++
++	tmp = div_s64(((s64)ADA4355_ADC_BIAS_mV * MICRO) << chan->scan_type.realbits,
++		      ADA4355_ADC_SPAN_mV);
++	*val = div_s64_rem(-tmp, MICRO, val2);
++
++	return IIO_VAL_INT_PLUS_MICRO;
++}
++
++static int ada4355_read_raw(struct iio_dev *indio_dev,
++			    struct iio_chan_spec const *chan,
++			    int *val, int *val2, long m)
++{
++	struct ada4355_state *st = iio_priv(indio_dev);
++
++	switch (m) {
++	case IIO_CHAN_INFO_SCALE:
++		return ada4355_get_scale(st, val, val2);
++	case IIO_CHAN_INFO_OFFSET:
++		return ada4355_get_offset(chan, val, val2);
++	case IIO_CHAN_INFO_SAMP_FREQ:
++		*val = clk_get_rate(st->clk);
++		return IIO_VAL_INT;
 +	default:
 +		return -EINVAL;
 +	}
-+
-+	return regmap_update_bits(st->regmap, ADI_AXI_ADC_REG_LVDS,
-+				  ADI_AXI_ADC_LVDS_FRAME_ERROR |
-+				  ADI_AXI_ADC_LVDS_LANE_ERROR, val);
 +}
 +
- static int axi_adc_num_lanes_set(struct iio_backend *back,
- 				 unsigned int num_lanes)
- {
-@@ -722,6 +754,34 @@ static const struct iio_backend_info axi_ad408x = {
- 	.caps = IIO_BACKEND_CAP_BUFFER | IIO_BACKEND_CAP_ENABLE,
- };
- 
-+static const struct iio_backend_ops adi_ada4355_ops = {
-+	.enable = axi_adc_enable,
-+	.disable = axi_adc_disable,
-+	.data_format_set = axi_adc_data_format_set,
-+	.chan_enable = axi_adc_chan_enable,
-+	.chan_disable = axi_adc_chan_disable,
-+	.request_buffer = axi_adc_request_buffer,
-+	.free_buffer = axi_adc_free_buffer,
-+	.data_sample_trigger = axi_adc_data_sample_trigger,
-+	.iodelay_set = axi_adc_iodelays_set,
-+	.test_pattern_set = axi_adc_test_pattern_set,
-+	.chan_status = axi_adc_chan_status,
-+	.interface_type_get = axi_adc_interface_type_get,
-+	.oversampling_ratio_set = axi_adc_oversampling_ratio_set,
-+	.interface_data_align = axi_adc_ad408x_interface_data_align,
-+	.calibration_source_set = axi_adc_ada4355_calibration_source_set,
-+	.num_lanes_set = axi_adc_num_lanes_set,
-+	.debugfs_reg_access = iio_backend_debugfs_ptr(axi_adc_reg_access),
-+	.debugfs_print_chan_status = iio_backend_debugfs_ptr(axi_adc_debugfs_print_chan_status),
++static int ada4355_read_avail(struct iio_dev *indio_dev,
++			      struct iio_chan_spec const *chan,
++			      const int **vals, int *type, int *length,
++			      long mask)
++{
++	struct ada4355_state *st = iio_priv(indio_dev);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_SCALE:
++		*vals = (const int *)st->scale_tb;
++		*type = IIO_VAL_INT_PLUS_NANO;
++		*length = st->scale_tb_size * 2;
++		return IIO_AVAIL_LIST;
++	default:
++		return -EINVAL;
++	}
++}
++
++static const struct iio_chan_spec ada4355_channel = {
++	.type = IIO_CURRENT,
++	.info_mask_separate = BIT(IIO_CHAN_INFO_SCALE) |
++			      BIT(IIO_CHAN_INFO_OFFSET) |
++			      BIT(IIO_CHAN_INFO_SAMP_FREQ),
++	.info_mask_separate_available = BIT(IIO_CHAN_INFO_SCALE),
++	.scan_type = {
++		.format = IIO_SCAN_FORMAT_SIGNED_INT,
++		.realbits = 14,
++		.storagebits = 16,
++		.shift = 2,
++	},
 +};
 +
-+static const struct iio_backend_info axi_ada4355 = {
-+	.name = "axi-ada4355",
-+	.ops = &adi_ada4355_ops,
-+	.caps = IIO_BACKEND_CAP_CALIBRATION | IIO_BACKEND_CAP_BUFFER |
-+		IIO_BACKEND_CAP_ENABLE,
++static const struct ada4355_chip_info ada4355_chip_info = {
++	.name = "ada4355",
++	.id = ADA4355_CHIP_ID,
++	.gain_options = ada4355_tz_options_ohms,
++	.gain_options_size = ARRAY_SIZE(ada4355_tz_options_ohms),
 +};
 +
- static int adi_axi_adc_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -841,8 +901,14 @@ static const struct axi_adc_info adi_axi_ad408x = {
- 	.backend_info = &axi_ad408x,
- };
- 
-+static const struct axi_adc_info adi_axi_ada4355 = {
-+	.version = ADI_AXI_PCORE_VER(10, 0, 'a'),
-+	.backend_info = &axi_ada4355,
++static const struct ada4355_chip_info ada4356_chip_info = {
++	.name = "ada4356",
++	.id = ADA4355_CHIP_ID,
++	.gain_options = ada4356_tz_options_ohms,
++	.gain_options_size = ARRAY_SIZE(ada4356_tz_options_ohms),
 +};
 +
- /* Match table for of_platform binding */
- static const struct of_device_id adi_axi_adc_of_match[] = {
-+	{ .compatible = "adi,axi-ada4355", .data = &adi_axi_ada4355 },
- 	{ .compatible = "adi,axi-adc-10.0.a", .data = &adc_generic },
- 	{ .compatible = "adi,axi-ad408x", .data = &adi_axi_ad408x },
- 	{ .compatible = "adi,axi-ad485x", .data = &adi_axi_ad485x },
++static int ada4355_testmode_set(struct ada4355_state *st, unsigned int test_mode)
++{
++	unsigned int val = 0;
++
++	if (test_mode != ADA4355_TEST_MODE_OFF)
++		val = ADA4355_TEST_MODE_RESET_PN |
++			FIELD_PREP(ADA4355_TEST_MODE_MASK, test_mode);
++
++	return regmap_write(st->regmap, ADA4355_TEST_MODE_REG, val);
++}
++
++/*
++ * Find the maximum number of successful points in a row and get the one in the
++ * middle.
++ */
++static unsigned int ada4355_find_optimal_point(const unsigned long *calib_map,
++					       unsigned int start,
++					       unsigned int nbits,
++					       unsigned int *val)
++{
++	unsigned int end, start_cnt;
++	unsigned int bit = start;
++	unsigned int cnt = 0;
++
++	for_each_clear_bitrange_from(bit, end, calib_map, nbits + start) {
++		if (end - bit > cnt) {
++			cnt = end - bit;
++			start_cnt = bit;
++		}
++	}
++
++	if (cnt)
++		*val = start_cnt + cnt / 2;
++
++	return cnt;
++}
++
++static int ada4355_calibrate_prepare(struct ada4355_state *st)
++{
++	unsigned int reg_vals[ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_LSB_REG];
++	struct iio_backend_data_fmt data = {
++		.enable = false,
++	};
++	int ret;
++
++	/*
++	 * The channel spec already accounts for the 14-bit sample being left
++	 * aligned in a 16-bit word, so the backend format conversion stays off
++	 * both during and after the calibration.
++	 */
++	ret = iio_backend_data_format_set(st->back, 0, &data);
++	if (ret)
++		return ret;
++
++	ret = ada4355_testmode_set(st, ADA4355_TEST_MODE_USER);
++	if (ret)
++		return ret;
++
++	reg_vals[0] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
++	reg_vals[1] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
++	reg_vals[2] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
++	reg_vals[3] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
++
++	ret = regmap_bulk_write(st->regmap, ADA4355_USER_PATT1_LSB_REG, reg_vals,
++				ARRAY_SIZE(reg_vals));
++	if (ret)
++		return ret;
++
++	return iio_backend_chan_enable(st->back, 0);
++}
++
++static int ada4355_calibrate_stop(struct ada4355_state *st)
++{
++	int ret;
++
++	ret = iio_backend_calibration_source_set(st->back, IIO_BACKEND_CALIB_SOURCE_NONE, 0);
++	if (ret)
++		return ret;
++
++	ret = iio_backend_chan_disable(st->back, 0);
++	if (ret)
++		return ret;
++
++	return ada4355_testmode_set(st, ADA4355_TEST_MODE_OFF);
++}
++
++/*
++ * Sweep the I/O delay of one delay line while only the error source fed by
++ * that line is reported, and apply the delay in the middle of the widest run
++ * of valid test points. @offset is where this line's test points start in
++ * @st->calib_map.
++ */
++static int ada4355_calibrate_lane(struct ada4355_state *st,
++				  enum iio_backend_calib_source source,
++				  unsigned int lane, unsigned int offset)
++{
++	struct device *dev = &st->spi->dev;
++	unsigned int val, cnt;
++	bool stat;
++	int ret;
++
++	ret = iio_backend_calibration_source_set(st->back, source, lane);
++	if (ret)
++		return ret;
++
++	for (unsigned int point = 0; point < ADA4355_MAX_TEST_POINTS; point++) {
++		ret = iio_backend_iodelay_set(st->back, lane, point);
++		if (ret)
++			return ret;
++
++		ret = iio_backend_chan_status(st->back, 0, &stat);
++		if (ret)
++			return ret;
++
++		if (stat) {
++			dev_dbg(dev, "Invalid point(%u) for lane %u\n", point,
++				lane);
++			continue;
++		}
++
++		__clear_bit(offset + point, st->calib_map);
++	}
++
++	cnt = ada4355_find_optimal_point(st->calib_map, offset, ADA4355_MAX_TEST_POINTS,
++					 &val);
++	if (!cnt) {
++		dev_err(dev, "No valid delay found for lane %u\n", lane);
++		return -EIO;
++	}
++
++	/* "normalize" the selected value */
++	val -= offset;
++	dev_dbg(dev, "lane %u: selected delay: %u\n", lane, val);
++
++	return iio_backend_iodelay_set(st->back, lane, val);
++}
++
++static int ada4355_calibrate(struct ada4355_state *st)
++{
++	int ret, ret2;
++
++	/* all points invalid */
++	bitmap_fill(st->calib_map, st->calib_map_size);
++
++	ret = ada4355_calibrate_prepare(st);
++	if (ret)
++		return ret;
++
++	/*
++	 * The frame signal has to be aligned first: the pattern match block
++	 * only reports meaningful per-lane errors once the word boundary is
++	 * known.
++	 */
++	ret = ada4355_calibrate_lane(st, IIO_BACKEND_CALIB_SOURCE_FRAME,
++				     ADA4355_FRAME_LANE,
++				     ADA4355_MAX_DATA_LANES * ADA4355_MAX_TEST_POINTS);
++	if (ret) {
++		ret2 = ada4355_calibrate_stop(st);
++		if (ret2)
++			dev_err(&st->spi->dev, "calib stop error: %d\n", ret2);
++
++		return ret;
++	}
++
++	for (unsigned int lane = 0; lane < ADA4355_MAX_DATA_LANES; lane++) {
++		ret = ada4355_calibrate_lane(st,
++					     IIO_BACKEND_CALIB_SOURCE_DATA_LANE,
++					     lane,
++					     lane * ADA4355_MAX_TEST_POINTS);
++		if (ret) {
++			ret2 = ada4355_calibrate_stop(st);
++			if (ret2)
++				dev_err(&st->spi->dev, "calib stop error: %d\n", ret2);
++
++			return ret;
++		}
++	}
++
++	return ada4355_calibrate_stop(st);
++}
++
++/*
++ * The internal state machine needs a stable clock to bring the ADC up. If the
++ * clock was absent or unstable by then, the ADC starts in an unknown state and
++ * only a digital reset recovers it. The same holds for clock instability during
++ * normal operation, a rate change included. Unlike the soft reset of
++ * ADA4355_CHIP_CONFIG_REG, this one leaves the user registers untouched.
++ */
++static int ada4355_digital_reset(struct ada4355_state *st)
++{
++	unsigned int reg;
++	int ret;
++
++	ret = regmap_write(st->regmap, ADA4355_POWER_MODES_REG,
++			   ADA4355_PW_MODE_DIGITAL_RESET);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(st->regmap, ADA4355_POWER_MODES_REG, &reg);
++	if (ret)
++		return ret;
++
++	return regmap_clear_bits(st->regmap, ADA4355_POWER_MODES_REG,
++				 ADA4355_PW_MODE_DIGITAL_RESET);
++}
++
++static int ada4355_update_clock(struct ada4355_state *st, long r_clk)
++{
++	unsigned long sample_rate;
++	int ret;
++
++	/* Avoid unnecessary calibration if the clock won't change. */
++	sample_rate = clk_get_rate(st->clk);
++	if (sample_rate == r_clk)
++		return 0;
++
++	guard(mutex)(&st->lock);
++
++	ret = clk_set_rate(st->clk, r_clk);
++	if (ret)
++		return ret;
++
++	fsleep(ADA4355_DCS_RELOCK_US);
++
++	/*
++	 * Changing the rate under the running state machine counts as clock
++	 * instability, so put the digital side back into a known state.
++	 */
++	ret = ada4355_digital_reset(st);
++	if (ret)
++		return ret;
++
++	if (iio_backend_has_caps(st->back, IIO_BACKEND_CAP_CALIBRATION))
++		return ada4355_calibrate(st);
++
++	return 0;
++}
++
++static int ada4355_write_raw(struct iio_dev *indio_dev,
++			     struct iio_chan_spec const *chan,
++			     int val, int val2, long mask)
++{
++	struct ada4355_state *st = iio_priv(indio_dev);
++	long r_clk;
++
++	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++	if (IIO_DEV_ACQUIRE_FAILED(claim))
++		return -EBUSY;
++
++	switch (mask) {
++	case IIO_CHAN_INFO_SAMP_FREQ:
++		if (val <= 0)
++			return -EINVAL;
++
++		r_clk = clk_round_rate(st->clk, val);
++		if (r_clk < 1 || r_clk > ADA4355_MAX_SAMP_RATE_SPS)
++			return -ERANGE;
++
++		return ada4355_update_clock(st, r_clk);
++	case IIO_CHAN_INFO_SCALE:
++		return ada4355_set_scale(st, val, val2);
++	default:
++		return -EINVAL;
++	}
++}
++
++static int ada4355_write_raw_get_fmt(struct iio_dev *indio_dev,
++				     struct iio_chan_spec const *chan,
++				     long mask)
++{
++	switch (mask) {
++	case IIO_CHAN_INFO_SCALE:
++		return IIO_VAL_INT_PLUS_NANO;
++	case IIO_CHAN_INFO_SAMP_FREQ:
++		return IIO_VAL_INT;
++	default:
++		return -EINVAL;
++	}
++}
++
++static const struct iio_info ada4355_iio_info = {
++	.read_raw = ada4355_read_raw,
++	.read_avail = ada4355_read_avail,
++	.write_raw = ada4355_write_raw,
++	.write_raw_get_fmt = ada4355_write_raw_get_fmt,
++	.debugfs_reg_access = ada4355_debugfs_reg_access,
++};
++
++static int ada4355_buffer_preenable(struct iio_dev *indio_dev)
++{
++	struct ada4355_state *st = iio_priv(indio_dev);
++
++	return iio_backend_chan_enable(st->back, 0);
++}
++
++static int ada4355_buffer_postdisable(struct iio_dev *indio_dev)
++{
++	struct ada4355_state *st = iio_priv(indio_dev);
++
++	return iio_backend_chan_disable(st->back, 0);
++}
++
++static const struct iio_buffer_setup_ops ada4355_backend_buffer_ops = {
++	.preenable = &ada4355_buffer_preenable,
++	.postdisable = &ada4355_buffer_postdisable,
++};
++
++static int ada4355_setup(struct ada4355_state *st,
++			 struct ada4355_chip_info const *chip_info)
++{
++	struct device *dev = &st->spi->dev;
++	struct gpio_desc *gpio_vld_en;
++	struct gpio_desc *gpio_lfp;
++	unsigned int id;
++	int ret;
++
++	gpio_vld_en = devm_gpiod_get(dev, "adi,vld-en", GPIOD_OUT_LOW);
++	if (IS_ERR(gpio_vld_en))
++		return dev_err_probe(dev, PTR_ERR(gpio_vld_en),
++				     "Failed to find adi,vld-en-gpios\n");
++
++	if (gpio_vld_en) {
++		gpiod_set_value_cansleep(gpio_vld_en, 1);
++		fsleep(1000);
++	}
++
++	gpio_lfp = devm_gpiod_get(dev, "adi,lfp", GPIOD_OUT_LOW);
++	if (IS_ERR(gpio_lfp))
++		return dev_err_probe(dev, PTR_ERR(gpio_lfp),
++				     "Failed to find adi,lfp-gpios\n");
++
++	ret = ada4355_digital_reset(st);
++	if (ret)
++		return ret;
++
++	/* See ADC SPI START-UP SEQUENCE */
++	const struct reg_sequence spi_startup[] = {
++		REG_SEQ0(ADA4355_CHIP_CONFIG_REG, 0x00),
++		REG_SEQ0(ADA4355_DEVICE_INDEX_REG, 0x02),
++		REG_SEQ0(ADA4355_SERIAL_CHANNEL_STATUS_REG, 0x03),
++		REG_SEQ0(ADA4355_DEVICE_INDEX_REG, 0x31),
++	};
++
++	ret = regmap_multi_reg_write(st->regmap, spi_startup, ARRAY_SIZE(spi_startup));
++	if (ret)
++		return ret;
++
++	ret = regmap_read(st->regmap, ADA4355_CHIP_ID_REG, &id);
++	if (ret)
++		return ret;
++
++	if (id != chip_info->id)
++		dev_info(dev, "unknown chip ID, got 0x%X, expected 0x%X\n",
++			 id, chip_info->id);
++
++	ret = regmap_update_bits(st->regmap, ADA4355_SERIAL_OUT_DATA_CNTRL_REG,
++				 ADA4355_SERIAL_OUT_LANE_MODE_MASK,
++				 FIELD_PREP(ADA4355_SERIAL_OUT_LANE_MODE_MASK,
++					    ADA4355_DDR_TWO_LANE_BITWISE));
++	if (ret)
++		return ret;
++
++	ret = regmap_set_bits(st->regmap, ADA4355_TRANSFER_REG,
++			      ADA4355_TRANSFER_OVERRIDE);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(st->regmap, ADA4355_OUTPUT_MODE_REG,
++			   ADA4355_OUTPUT_MODE_TWOSCOMP);
++	if (ret)
++		return ret;
++
++	return regmap_write(st->regmap, ADA4355_RESOLUTION_SAMPLE_RATE_REG,
++			    ADA4355_125_RATE);
++}
++
++static int ada4355_gain_setup(struct ada4355_state *st)
++{
++	struct device *dev = &st->spi->dev;
++	unsigned long gsel;
++
++	st->gsel = devm_gpiod_get_array(dev, "adi,gsel", GPIOD_OUT_LOW);
++	if (IS_ERR(st->gsel))
++		return dev_err_probe(dev, PTR_ERR(st->gsel),
++				     "Failed to get adi,gsel-gpios\n");
++
++	if (st->gsel->ndescs != ADA4355_NUM_GSEL_GPIOS)
++		return dev_err_probe(dev, -EINVAL,
++				     "Expected %u adi,gsel-gpios, got %u\n",
++				     ADA4355_NUM_GSEL_GPIOS, st->gsel->ndescs);
++
++	/* Start with the widest input current range configuration. */
++	st->scale_idx = ADA4355_TZ1;
++	gsel = ADA4355_TZ1;
++
++	return gpiod_multi_set_value_cansleep(st->gsel, &gsel);
++}
++
++static int ada4355_interface_setup(struct ada4355_state *st)
++{
++	int ret;
++
++	ret = iio_backend_num_lanes_set(st->back, ADA4355_MAX_DATA_LANES);
++	if (ret)
++		return ret;
++
++	return iio_backend_interface_data_align(st->back,
++						ADA4355_SYNC_TIMEOUT_US);
++}
++
++static int ada4355_probe(struct spi_device *spi)
++{
++	const struct ada4355_chip_info *chip_info;
++	struct device *dev = &spi->dev;
++	struct iio_dev *indio_dev;
++	struct ada4355_state *st;
++	int ret;
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	st = iio_priv(indio_dev);
++	st->spi = spi;
++
++	chip_info = spi_get_device_match_data(spi);
++	if (!chip_info)
++		return -ENODATA;
++
++	st->regmap = devm_regmap_init_spi(spi, &ada4355_regmap_config);
++	if (IS_ERR(st->regmap))
++		return PTR_ERR(st->regmap);
++
++	ret = devm_mutex_init(dev, &st->lock);
++	if (ret)
++		return ret;
++
++	st->calib_map_size = ADA4355_MAX_CALIB_MAP_SIZE;
++
++	st->clk = devm_clk_get_enabled(dev, NULL);
++	if (IS_ERR(st->clk))
++		return PTR_ERR(st->clk);
++
++	indio_dev->name = chip_info->name;
++	indio_dev->channels = &ada4355_channel;
++	indio_dev->num_channels = 1;
++	indio_dev->info = &ada4355_iio_info;
++
++	ret = devm_regulator_get_enable(dev, "vcc");
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to get vcc supply\n");
++
++	ret = devm_regulator_get_enable_optional(dev, "vea");
++	if (ret < 0 && ret != -ENODEV)
++		return dev_err_probe(dev, ret, "failed to enable vea supply\n");
++
++	ret = devm_regulator_get_enable_optional(dev, "ved");
++	if (ret < 0 && ret != -ENODEV)
++		return dev_err_probe(dev, ret, "failed to enable ved supply\n");
++
++	ret = ada4355_setup(st, chip_info);
++	if (ret)
++		return ret;
++
++	ada4355_fill_scale_tb(st, chip_info, &ada4355_channel);
++
++	ret = ada4355_gain_setup(st);
++	if (ret)
++		return ret;
++
++	st->back = devm_iio_backend_get(dev, NULL);
++	if (IS_ERR(st->back))
++		return dev_err_probe(dev, PTR_ERR(st->back), "failed to get IIO backend\n");
++
++	if (iio_backend_has_caps(st->back, IIO_BACKEND_CAP_BUFFER)) {
++		indio_dev->setup_ops = &ada4355_backend_buffer_ops;
++		ret = devm_iio_backend_request_buffer(dev, st->back, indio_dev);
++		if (ret)
++			return ret;
++	}
++
++	if (iio_backend_has_caps(st->back, IIO_BACKEND_CAP_ENABLE)) {
++		ret = devm_iio_backend_enable(dev, st->back);
++		if (ret)
++			return ret;
++	}
++
++	ret = ada4355_interface_setup(st);
++	if (ret)
++		return dev_err_probe(dev, ret, "digital interface setup failed\n");
++
++	if (iio_backend_has_caps(st->back, IIO_BACKEND_CAP_CALIBRATION)) {
++		ret = ada4355_calibrate(st);
++		if (ret)
++			return ret;
++	}
++
++	return devm_iio_device_register(dev, indio_dev);
++}
++
++static const struct spi_device_id ada4355_id[] = {
++	{ .name = "ada4355", .driver_data = (kernel_ulong_t)&ada4355_chip_info },
++	{ .name = "ada4356", .driver_data = (kernel_ulong_t)&ada4356_chip_info },
++	{ }
++};
++MODULE_DEVICE_TABLE(spi, ada4355_id);
++
++static const struct of_device_id ada4355_of_match[] = {
++	{ .compatible = "adi,ada4355", .data = &ada4355_chip_info },
++	{ .compatible = "adi,ada4356", .data = &ada4356_chip_info },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, ada4355_of_match);
++
++static struct spi_driver ada4355_driver = {
++	.driver = {
++		.name = "ada4355",
++		.of_match_table = ada4355_of_match,
++	},
++	.probe = ada4355_probe,
++	.id_table = ada4355_id,
++};
++module_spi_driver(ada4355_driver);
++
++MODULE_AUTHOR("Marcelo Schmitt <marcelo.schmitt@analog.com>");
++MODULE_DESCRIPTION("Analog Devices ADA4355 device driver");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_BACKEND");
 -- 
 2.47.3
 
