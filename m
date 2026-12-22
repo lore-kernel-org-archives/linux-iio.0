@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939467;
-	b=GRPl+0eEyOSp+R++2dJm294IWNypVSz91JEfk9krwjvcTZD+30lKYkv3FJ0tvF023noN
-	 b1dnewoZRLEeBlZCeWtg8CaX2TpzGJBd3okp7qtJkh9ShZrEGNIqajxTER4S0S2Xs74nr
-	 +hWQc38gkmMWl4gVC28izcixdhK2F27DQyRtKvo5MCdPpOyxfObolZ33E2/X3D6lNg6ln
-	 ykE9065s74JCNLWM6B/QAfDpCpmRYadxM1Fcc/4Ft1DM9wDAJceOZW5+bRou3wB1fll97
-	 nQbrCBXvC4rL2WbfGupTI4N/V89K0l3xDlPb+AoDvElun1bT0mWu2botzX78h/wrDuw==
+	t=1797939535;
+	b=YdlHQlrEbQPOGAgotfDdECrU01wAFHsnkOInfh/xEFfJbIQwz4EKDWPo5dflHnAao2KT
+	 IaLJTGNR/nCxLPzLEHmG1ddq9SMdihrv9ur6MmmqIPaOUgvss+lAdyKJzFsK+0EUYWOpE
+	 H0z6u+8AN4WIaSED+v8VJXXfwuKdmriJmQoMwdwBEVZdqbxXP6DW0jv40x7SEu2uahJGc
+	 7I6kg32ZYF20cNCdrHAP8PjyT8j/5QMRF771uxAfVox3QWyCm+I/jbKfC+kTPnZGjIsqg
+	 w17L5WOge/HwFcM2xAYRjoH4pSW8wuQ9yZy8AgePX2oWADsVMK4pAihSphXEjD2Dilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939535;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P0jQdnJVJCzCQ+A1biiCCyGjANm2EpKZzyiNyj8SD7k=;
-	b=JHe1W3+BkJbLiPOzFEYnDUG6SimEJhTXC01/1foQgbTlf0JEg4xMXJ6IXPfwl990BR28
-	 DTo5tdurq3y4eRfHzNjCp0xEhI3mPiaj/R0MrWkHoYoJ8MTV5T58NcjZonIZqFdXF/yHw
-	 0YXVbLa2UGLkFmTjacrqaiDZvU6SStKJ88c500lMhtloQQXwVDfVRlHvtZcXFXYNztDL9
-	 EzLCHRQJnNF3I/Q5n07OdFvFB8M4Vtq2kAno8EKbwTTktCxAgPs790y9lbkuUJHwF0tu9
-	 7VilvULN3aM0t/R0SbhdAUIR0Yks71wbqm41itzu7J5n8nAPnYSojMM71HIMJPkBx+w==
+	bh=AolmSorCBzOhV9hiAWyMMjtDOU36fu5Q8p33c2iuQrI=;
+	b=SvBUt4d79Be+/UPs3mdYsWE8sZ/LuY01LWtNWap7vIcRSoxBoCxwtuROReJ/PXG6Wq06
+	 iLB3mKEXCqNvQn8AZVfB/NwWaH+ZserDnPx8AUQDX4fKhyymI8MOGQ5cmBDV3I1Zs+8+9
+	 nfOPfQpa+hqyEEqQ5hJ7DUGFlQTb+oSD95gOBw9l//YNDx2XAlKipj6CEuYWaLb2cv8e6
+	 jEUxGtPyNblM/XueJhgq13D4s7suvOd2WS11I6tkXQxpyf+6StHOMO65pBg+jpS80DRoW
+	 fbsG0N6mRQeGWy3M60PGdCuV1opz6NMQWAwNaiUu0yxsf6JqGmZAL1A79fjbJ+tGjFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1gdIZRw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CPPvnOA/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A68C;
-	Tue, 22 Dec 2026 11:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BBB606A69A;
+	Tue, 22 Dec 2026 11:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1gdIZRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7051F000D9;
-	Tue, 22 Dec 2026 11:37:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPPvnOA/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42FDC1F000D9;
+	Tue, 22 Dec 2026 11:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939467;
-	bh=P0jQdnJVJCzCQ+A1biiCCyGjANm2EpKZzyiNyj8SD7k=;
+	s=k20260515; t=1797939534;
+	bh=AolmSorCBzOhV9hiAWyMMjtDOU36fu5Q8p33c2iuQrI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e1gdIZRwPkVoeOowOWqTop8gwCjbcDiSxXWNe8TRlfAIuyzDUQTdBrFv5TUIrSihM
-	 snZn/Ltghq15/0+7qEUtEm+SjXKH+xzTXPUahPZKhRgyZAktPi+O2u9cC/Y/QAwFTK
-	 oXj1wbP9Px4fchLwEVh7iskz1tYA/v9yu8XZDMu7vNq0QiSh4Q6CX9YeQj+DAHSP8A
-	 03IhoETRXu+UU/A15FRGoh0tK3MhX0t/OJ5KMtxawVjnRqWRvGSxcyR+o3Upf23813
-	 wcDr45D1JnyXGbSzIH1j3cbhZu2aePsakXDVwidYMAd/YhWST9cjUNwqllo35ZN4hp
-	 uDkwklxaJr6Tw==
-Date: Tue, 22 Dec 2026 12:37:44 +0100
+	b=CPPvnOA/p//UbZtQJg2Y2vKRkIi36IewNWNNsx3uenCBhR8tL7NuooODJKWD/9tZe
+	 fJ9Dfp1G+7Xy0NnOa5Lmi3PIwg4wEPGldRi8M7lJ3WaZefmw34qqGScxKFvKgCR2Pf
+	 6VvfCjYNK2otSSGqPeHERs3oZVhRbqgtpnmFSC8+3ROUUoFa7/46r/vrzdpuHHS0vk
+	 7dadH8td+WQz5YgZ94yHtLseI0QOHz17cRM6k415HQCp0drEN5nGlcgLz+I2KXRdcw
+	 9llu/+ncnhIMICUzxIW8O9olwutO1aeWDjddnkWx3LM0nHBecbAXVco8ofQxdxSdap
+	 6ov9l2HRVn+7g==
+Date: Tue, 22 Dec 2026 12:38:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Philip <dieselnutjob@tuxtab.com>
 Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -52,11 +52,10 @@ Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
 	linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH RESEND 2/7] dt-bindings: display: panel:
- jadard,jd9365da-h3: Add Higole F8R panel
-Message-ID: <20261222-meticulous-junglefowl-of-effort-2792eb@quoll>
+Subject: Re: [PATCH RESEND 6/7] dt-bindings: arm: rockchip: Add Higole F8R
+Message-ID: <20261222-speedy-bird-from-atlantis-8fe366@quoll>
 References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
- <20261220223720.483103-3-dieselnutjob@tuxtab.com>
+ <20261220223720.483103-7-dieselnutjob@tuxtab.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -68,21 +67,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261220223720.483103-3-dieselnutjob@tuxtab.com>
+In-Reply-To: <20261220223720.483103-7-dieselnutjob@tuxtab.com>
 
-On Sun, Dec 20, 2026 at 10:37:15PM +0000, Philip wrote:
-> Add the 8" 800x1280 MIPI-DSI panel of the Higole F8R tablet. It is
-> built around a Jadard JD9365 (it reads back ID 0x93 0x65 0x04). The
-> module maker and part number are unknown: the F8R is a sealed,
-> waterproof rugged tablet, and opening it to read the panel markings
-> might compromise its sealing.
+On Sun, Dec 20, 2026 at 10:37:19PM +0000, Philip wrote:
+> Add the Higole F8R, an 8" RK3566 tablet.
 > 
 > Written with the help of an AI assistant (Claude); reviewed and tested
 > on the hardware by the submitter.
+
+This does not belong to commit msg, but changelog.
+
+Also, you cannot test it on hardware.
+
 > 
 > Signed-off-by: Philip <dieselnutjob@tuxtab.com>
 
-Same problem.
+Please use full name.
 
 Best regards,
 Krzysztof
