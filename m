@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960428;
-	b=OxOLSR2gFU8rrGe86TuNWcqbC1QlZjOaUhbXWOZbDiHnafNGyOgcOUCUSr9xu7tLFBel
-	 3pQzb3Ka0wR0bR/69y9A6WinF0GflI3nm4boJg5mCargBshKYhSyGgF3mEbjAjRjjOgUi
-	 ZXcLjDKiNzIdyireHPzL3+mxRf+OxJNrHThxbf2L/QGazSYSzXiTtfxlejFVEbN9mPjC4
-	 XmKWCqXfYgquvt+fNDjKR91jbci+vRrK/uaVklQvilhWfZs+XkDTg23nbxXAnqV3s7LtL
-	 btYCSYdmX6BSOPkGPqzWvNYluRyLwPs+mFckN2zKQZpGic1ZIgwenKunvzuR2P8IZkA==
+	t=1797960658;
+	b=2Y3pqkaafWH3krU3VPZMoaFKh5VwiJS9AU5Zrvhdf07gUQZhnbPrRWauYmUmnMtN6bgI
+	 DFvETT3fpsT0i9gb5MHeUF5ORobD5SxXYRSsli125KBuAvplNlnPgNqlNV6OCmP2ZWfVr
+	 GoeI7DMfDGifYEXLYnBCyMAaWIZtxD2+7Hm+mKL8mWebPVia76RDahyC7cLH5j/vToS1n
+	 DPK3/JzHxCNTj7cu3f1B5OYLQ7alsBd3HKJ0wTRl6eHue+jD7G3cUb9tH6/i7BrMj1oMK
+	 RwuHpT7rydyr+qyUPyEAKlBvspg+wqj+9yDI00LYbtvdixo2bxWFg0HtzBR2dgNUywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960658;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VLQWIQeMJbQXrbZZFcreGBFgDOb6gVdGJIpk/m8EKzQ=;
-	b=U0XroiuMvUb4h3euiLkFB0e1i4w5OOuL+2u8Fu+IO3wui75Dc7WpdkQx+7KRmW1A1V77
-	 qr8hdAZtiXmyDBplyXb+U8f25CrzJrJX7722oequE+a8VnIgR0Mgg60lASQUHhhabQyko
-	 vIFGlu/TIROw8DOCiFvAD7amAIbdhYOsOP86kjMhLTcWs0qYj8xEh1njR+OvPH6vSPp0t
-	 rBU22MpfmlCbSmxE8ayN2poBx17AjJLc2NRH3na+E7Cng80zPcJ94O0iR2VM657Xce2y+
-	 +2whcZdguqc6aev1O40BxUZQBvf1cLSHc8hZCjYP/eVwuFTnYEbtH8nr58McmVupn2g==
+	bh=l3vBaY5nzUhpGbMudBzjlL4AgZglpnBCgZi5fXMH6C4=;
+	b=cXxSzIsQCTsJ3pR3YKSxqoBNlzvIuK/jXEOuAR0+gVp20Flly4cf1TzIGN74ANCX17sK
+	 jOUWSWeo5o/l8QhPrwXuRepBNySn8xjSse1y5oin13VWFe4IQq2YksFO+a2lt1P7tLcjT
+	 pXQk/NtpqBAs2A2y/IRkliGjEHZRuEUOX97kLEdKhyhCTd2DQZyorQRHTiJI5khGg4Okq
+	 7ijtSv5SHNdr7a1yweSiX49Z11osxM6ExFou5jhQEp0CRJbtCIxLnken/pATq0M0njHaL
+	 4CVF5eGGJmdJkX7rfmUzbZVw7e25qLKfOpjfwlmGm4hGOw4vwC+/dtnPaUYW5roXOpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKT8tdAg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrtC03r2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33BE606A338
-	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 17:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7FC606A31A;
+	Tue, 22 Dec 2026 17:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKT8tdAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9DD1F000DB;
-	Tue, 22 Dec 2026 17:27:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrtC03r2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1199D1F000DA;
+	Tue, 22 Dec 2026 17:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797960428;
-	bh=VLQWIQeMJbQXrbZZFcreGBFgDOb6gVdGJIpk/m8EKzQ=;
+	s=k20260515; t=1797960658;
+	bh=l3vBaY5nzUhpGbMudBzjlL4AgZglpnBCgZi5fXMH6C4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dKT8tdAg50z0xHcTE5SXJZgpRr+F1V0YlegAJS5ar2aoKVOd2hTGKDWr7/2iOLkos
-	 8dq1pkv3cwqczWZ5M0JLoVKC2n2ib+Yh8aMqGTbo/Q/TCxcjs4Mn8ZIBiUWDCF23AD
-	 f2nrp7g/J1dYKt0NFoPaqJnqfmVLQuUyb1Yqw+/8UO9bfNrrUKNguEm/4UHwvBjmhD
-	 QS52ZASezSzTUXmOirixiFFnmxduWde3C1opzg3oopr+e9BYyDHYDs9SJ2FyA/6cQE
-	 cqIIqNPM7naAu4DIvDEQMjHe68WagCjll9qb+8eswCG5p+Cs+LPuHRYoij5xUPiWk9
-	 OYm7EPRO5XvgA==
-Date: Tue, 22 Dec 2026 17:27:01 +0000
+	b=PrtC03r2kcXJfiJKLIQcgbS7fzAiVxqbDYjbcUQ/zKBMs7pCkdOOc0JdRF9WoAt+E
+	 QXwIWyWwvUhm1w7+89e/moe3Jlm+zXNruq/P+XAxWstrbu9kPaEnESroJPxlnxo2hp
+	 QfBjVPTFa0kpuS3EksF5BSBer4i8UVrz2/UHNfvYFmoPeZ5UT87dTY1iVV+gXCDaZU
+	 MvGV5y1U+yqf9WoEGmBE+D9MA35xQlpO8DanGN7m+42vzzy//QqyDZPeBTlH1b6IjJ
+	 EZ4NTrfMQpUDh47c6B+geGqXJ0oYQkaafB2s0ZqLiH+cdcH+HahrnN4szGZPnh7gtn
+	 /UjQTe2CFV0+g==
+Date: Tue, 22 Dec 2026 17:30:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: "Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- <linux-iio@vger.kernel.org>
-Subject: Re: [PATCH v4] iio: light: apds9960: Use modern guard wrappers for
- locking
-Message-ID: <20261222172701.322a31b4@jic23-hlaptop>
-In-Reply-To: <20261222113524.4012099-1-Pavel.Ponomariov@de.bosch.com>
-References: <20261222113524.4012099-1-Pavel.Ponomariov@de.bosch.com>
+To: Ignacio Gallegos =?UTF-8?B?U8OhbmNoZXo=?= <igallaecus@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jiri Kosina
+ <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] HID: hid-sensor-hub: Reject feature values that
+ don't fit in the field
+Message-ID: <20261222173048.5572cd6d@jic23-hlaptop>
+In-Reply-To: <20261222094123.30757-2-igallaecus@gmail.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com>
+	<20261222094123.30757-2-igallaecus@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -61,155 +64,83 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 22 Dec 2026 12:35:24 +0100
-"Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com> wrote:
+On Tue, 22 Dec 2026 10:41:21 +0100
+Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com> wrote:
 
-> Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
-> wrapper. This simplifies locking and ensures that mutex is automatically
-> unlocked when exiting the scope, including on early returns.
-> 
-> Compiled with arm-linux-gnueabihf-gcc 13.3.0 (ARM 32) and gcc 12.4.0 (x86)
-> Tested on BBB with an APDS9960 sensor attached.
-> 
-> The driver loaded, probed, and executed cleanly without any locking
-> regressions.
-> 
-> Signed-off-by: Ponomariov Pavel (XC-CP/ESD2) <Pavel.Ponomariov@de.bosch.com>
+> When a value is too large for an unsigned field, hid-core logs a warning
+> and sends the low bits. For signed fields hid_set_field() returns an error
+> instead.
+
+Any idea why they are treated differently by hid_set_field()?
+
+
+>=20
+> Every value that the sensor drivers write goes through
+> sensor_hub_set_feature(), so this affects the report interval, the
+> sensitivity, the report latency and the custom sensors. For example,
+> writing a sensitivity of 70000 to a 16-bit field sets it to 4464 and
+> returns success. If the low bits are 0, the sensor gets a 0, which selects
+> the default in the case of the report interval.
+>=20
+> Return an error for unsigned fields too. The check only looks at the size
+> of the field and not at its logical range, because there are sensors that
+> adjust values out of that range themselves.
+>=20
+> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
 > ---
-> Changes in v4:
->  - Replace scoped_guard() with guard() in appropriate scopes.
-> 
-> Changes in v3:
->   - Replace break-based control flow with early returns in
->     apds9960_set_it_time(), apds9960_set_pxs_gain(),
->     and apds9960_set_als_gain().
->   - Simplify apds9960_set_power_state() by removing redundant ret = 0
->     initialization.
-
-I took a look at this and tried to avoid replicating what Joshua already
-called out. There is one deeper change suggestion in here that will unlock
-a bunch of additional code improvements. Feel free to not do that and stick
-to this easier change if you want.
-
-Jonathan
-
-> 
-> 
->  drivers/iio/light/apds9960.c | 95 +++++++++++++++++++-----------------
->  1 file changed, 50 insertions(+), 45 deletions(-)
-> 
-> diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
-> index afe520de60e2..9dc67048a85b 100644
-> --- a/drivers/iio/light/apds9960.c
-> +++ b/drivers/iio/light/apds9960.c
-
-
->  
->  #ifdef CONFIG_PM
->  static int apds9960_set_power_state(struct apds9960_data *data, bool on)
->  {
->  	struct device *dev = &data->client->dev;
-> -	int ret = 0;
->  
-> -	mutex_lock(&data->lock);
-> +	guard(mutex)(&data->lock);
->  
->  	if (on) {
-> -		int suspended;
-> +		int ret;
-> +		bool suspended;
->  
->  		suspended = pm_runtime_suspended(dev);
->  		ret = pm_runtime_get_sync(dev);
-> @@ -494,13 +499,10 @@ static int apds9960_set_power_state(struct apds9960_data *data, bool on)
->  		if (suspended)
->  			usleep_range(data->als_adc_int_us,
->  				     APDS9960_MAX_INT_TIME_IN_US);
-
-FWIW I'm not sure why we need to do this here as opposed to in runtime resume.
-That would add a sleep in the buffer preenable that maybe we don't want, but
-it will be a minor impact given the simplification here and that we can then
-avoid the weird custom racy dance with pm_runtime_suspended() return value.
-
-Then can use the PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-to deal with the read_raw() path that does that by hand and hence
-has horrible code flow.
-
-
-> -	} else {
-> -		ret = pm_runtime_put_autosuspend(dev);
-> +		return ret;
->  	}
->  
-> -	mutex_unlock(&data->lock);
-> -
-> -	return ret;
-> +	return pm_runtime_put_autosuspend(dev);
+>  drivers/hid/hid-sensor-hub.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index 81c8e72..8ec0ba1 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -187,6 +187,17 @@ int sensor_hub_remove_callback(struct hid_sensor_hub=
+_device *hsdev,
 >  }
->  #else
->  static int apds9960_set_power_state(struct apds9960_data *data, bool on)
-> @@ -542,9 +544,10 @@ static int apds9960_read_raw(struct iio_dev *indio_dev,
->  		}
->  		apds9960_set_power_state(data, false);
->  		break;
-> -	case IIO_CHAN_INFO_INT_TIME:
-> +	case IIO_CHAN_INFO_INT_TIME: {
-> +		guard(mutex)(&data->lock);
+>  EXPORT_SYMBOL_GPL(sensor_hub_remove_callback);
+> =20
+> +static int sensor_hub_set_field(struct hid_field *field, unsigned int of=
+fset,
+> +				__s32 value)
+> +{
+> +	/* hid-core rejects these for signed fields, but truncates the others */
+> +	if (field->logical_minimum >=3D 0 && field->report_size < 32 &&
+> +	    (u32)value >=3D BIT(field->report_size))
+> +		return -EINVAL;
 > +
->  		/* RGB + ALS sensors only have integration time */
-> -		mutex_lock(&data->lock);
->  		switch (chan->type) {
->  		case IIO_INTENSITY:
->  			*val = 0;
-> @@ -554,10 +557,11 @@ static int apds9960_read_raw(struct iio_dev *indio_dev,
->  		default:
->  			ret = -EINVAL;
-return -EINVAL;
-
-etc
-
->  		}
-> -		mutex_unlock(&data->lock);
->  		break;
-> -	case IIO_CHAN_INFO_SCALE:
-> -		mutex_lock(&data->lock);
-> +	}
-> +	case IIO_CHAN_INFO_SCALE: {
-> +		guard(mutex)(&data->lock);
+> +	return hid_set_field(field, offset, (__force __s32)cpu_to_le32(value));
+> +}
 > +
->  		switch (chan->type) {
->  		case IIO_PROXIMITY:
->  			*val = apds9960_pxs_gain_map[data->pxs_gain];
-> @@ -570,15 +574,16 @@ static int apds9960_read_raw(struct iio_dev *indio_dev,
->  		default:
->  			ret = -EINVAL;
-			return -EINVAL;
-
-Same for a bunch of places in this function.
-
->  		}
-> -		mutex_unlock(&data->lock);
->  		break;
-
-Once all return paths converted, can't get here so drop the break.
-
-> -	case IIO_CHAN_INFO_CALIBBIAS:
-> -		mutex_lock(&data->lock);
-> +	}
-> +	case IIO_CHAN_INFO_CALIBBIAS: {
-> +		guard(mutex)(&data->lock);
-> +
->  		*val = data->calibbias[chan->channel];
->  		ret = IIO_VAL_INT;
-
-		return IIO_VAL_INT;
-
-> -		mutex_unlock(&data->lock);
->  		break;
+>  int sensor_hub_set_feature(struct hid_sensor_hub_device *hsdev, u32 repo=
+rt_id,
+>  			   u32 field_index, int buffer_size, void *buffer)
+>  {
+> @@ -209,8 +220,8 @@ int sensor_hub_set_feature(struct hid_sensor_hub_devi=
+ce *hsdev, u32 report_id,
+>  	buffer_size =3D buffer_size / sizeof(__s32);
+>  	if (buffer_size) {
+>  		for (i =3D 0; i < buffer_size; ++i) {
+> -			ret =3D hid_set_field(report->field[field_index], i,
+> -					    (__force __s32)cpu_to_le32(*buf32));
+> +			ret =3D sensor_hub_set_field(report->field[field_index],
+> +						   i, *buf32);
+>  			if (ret)
+>  				goto done_proc;
+> =20
+> @@ -220,8 +231,8 @@ int sensor_hub_set_feature(struct hid_sensor_hub_devi=
+ce *hsdev, u32 report_id,
+>  	if (remaining_bytes) {
+>  		value =3D 0;
+>  		memcpy(&value, (u8 *)buf32, remaining_bytes);
+> -		ret =3D hid_set_field(report->field[field_index], i,
+> -				    (__force __s32)cpu_to_le32(value));
+> +		ret =3D sensor_hub_set_field(report->field[field_index], i,
+> +					   value);
+>  		if (ret)
+>  			goto done_proc;
 >  	}
-> +	}
-
 
