@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047007;
-	b=XSqFEZadZSVBSExG6VsA314/GboeVo/HNdQRCliOB6zD7uw0Sh4TBaqsJaOjufSiNQ5w
-	 S4Uksc9ciMD1yQcvur9/wMZGcHghpf6+ClYk2XhSPLXs/yO4upmAJNJHDNCmZd0P3cZlB
-	 WHObPh2jxFwB+6u+ga0XbATL+MDXNzHBPy/+ktrIwFSM46wLDK1oN4MdNphaeIllQH/jT
-	 D2eA7d1ybMtCKe9sbmvdQcV6pRqkBijx90wc4R6jsuaz51u1xo7VvpNAmnNkijFibe9Lz
-	 0Q6+/Ke/40G9BYxSrNpGaTUA0znr5ZTs9p9Hy2BPoOxzueZ4OJyOvyctjHD0313X2/Q==
+	t=1798047197;
+	b=W3GmaKz14PhPmAi4c1fz3kvY3D3BvjN21BEGZdl1RGjxuxESMkVcC7PgsLB8+29Axk7k
+	 XGX63gba01H9Z7nBE1OAVoRLKkZFag9E4wg+7wq5nHHnylwACoRyTTeO97jF6CihbHvMh
+	 itjN6F2gsvPyHjSRxLngwVYQ4n31V2UxZQWsuSX7UO/XB9UxzPcl3apECTHO2EZTu4Qsx
+	 QSd1W66PpruLgapSKRJlJfOAkZWQhhLo170QV2TRHYdZXGwHhTaT1u0vBLnIPQRrNcL7H
+	 FJykgHweSO2O/GWSZu9x2Ws8MNtus7JQDb7OmRKlu5i5096GtDIVUGRig/mfo33H68Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047007;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yzXqHO0ckSk5+DYHWJvPccDTHIE60FaEv4rU6Vplq40=;
-	b=mZOfECuO9NXFMZ/FQGQBZJOwCLRSTY5ylCfZmOkBg9lHudohPapq0T54Vk/owSPoxHWZ
-	 +B/Gm2uVerScvOTulw/3/CkHxbvYXGM9w8up85OH704bH+JaXxJwEVagYpV1Iu5Xo6Xrx
-	 cVWvk0i0DzDiMCO7DtCsA3tjfe30A0BQ90dE1K1SyDYv2Mudx5mpH3EPJGEfIIV9X17KO
-	 UDgs6ep1FXNrHR7hNveGT+3iod9DIDNxBU1H/VytMC/IF57JmNSpGRw85KAI4mJoDnvVr
-	 ePXbnvARLVEKiZV0RS2Ds/F0dVCpfVIDqark86M8ZNPY7Nauu9iYLDES2iwl/s0CBhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047197;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=;
+	b=tExuv7LFnW1SyHRBjCeYc8+HUxSzFRQoxS/GT2k46vya1vOly/3XubZU1ooj7zxrSYDk
+	 Dr7gZe14c/DwOFdWxYnxZkuHy78zX8cZSFOs3UY+PSw5yKcq6tD4oUiKxy7Oexx3XMION
+	 qUjJ0MlpkQJlc1WC12v3eDcBZTrMprSxhQp+Or0WNrh1jOSFHvSQnuJUgpS5ZruX8p/dE
+	 XP1G5+tHWM7F8+0vS/9K9i7aeQwa6WumOjuHh+Znircdt9TCWVxtQ5HZU4pueUl2vJU+6
+	 biz7yw3ZetXoGrGDl1yLl6x6QCYLSz5nr7EDFiiauc2xQTI4LmQVLQEMra8MW/3hHOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhtFDiW6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tuxtab.com;
+	spf=pass smtp.mailfrom=tuxtab.com;
+	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=PsP9vLjW;
+	arc=none smtp.remote-ip=51.195.150.36
+Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C375606A338;
-	Wed, 23 Dec 2026 17:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA78E606A31A;
+	Wed, 23 Dec 2026 17:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA78E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhtFDiW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22BCC1F000D9;
-	Wed, 23 Dec 2026 17:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047006;
-	bh=yzXqHO0ckSk5+DYHWJvPccDTHIE60FaEv4rU6Vplq40=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FhtFDiW6qC/KRv97sDfGruPlm0mLdEjiQ6Hww0imlA0H4A9mQOtOq7F5ItvtpLE9Y
-	 REcVbFZGUYa3C0f40J0bLuyzYA/gRZNsUrPbMnJKLScg3zV153cmafyYtYzxnlgviY
-	 ZG2+Nz1l74J/TPMe5nD22gUEpESVtU0wVVHAptcrBuKnTfrjYcxw4HVYtO70PlIfiY
-	 Y9V+Gt7T8ak+dz/vvTR1xl0bJKOlnPIKU9EDzEXXSpgRU5ornbhF5iVb8cBj4gDEJn
-	 qflzQJI8TUc3yejSETjVRozNtv/oyup4hi1OU1OIrhzaNx+OxYK4yjwe5ejeHvDjgn
-	 nSOq7heyW7acA==
-Date: Wed, 23 Dec 2026 17:29:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jonathan Santos <jonathan.santos@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux@analog.com>,
- <devicetree@vger.kernel.org>, <marcelo.schmitt@analog.com>,
- <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
- <dlechner@baylibre.com>, <andy@kernel.org>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 2/3] iio: adc: ad4000: Use HZ_PER_KHZ and HZ_PER_MHZ
- for sample rates
-Message-ID: <20261223172956.2760c3b5@jic23-hlaptop>
-In-Reply-To: <ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
-References: <cover.1797985718.git.Jonathan.Santos@analog.com>
-	<ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=PsP9vLjW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
+	s=2016050301; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:To:Subject:MIME-Version:Date:Message-ID:Cc;
+	bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=; b=PsP9vLjWPKeX+djTUC8OS7nKpP
+	zdDpBIepIg5F9BqA/g+Pg9es7uN8J8e27TO5JXuSCSO/oZZTrC+fKW8YoFbchaTH3ttnG1ES/NHUH
+	Stja2CDos37SruHKNXr70eFgyK/1oK15NQBjCt+/PpLnnqoQxpnU0Zl5SiVLN1HPK1KY=;
+Received: from [2a00:23c8:5aa4:901:2011:13a3:8c88:a057]
+	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3 (FreeBSD))
+	(envelope-from <dieselnutjob@tuxtab.com>)
+	id 1xgQCz-00000000Dol-3p2Y;
+	Wed, 23 Dec 2026 17:33:01 +0000
+Message-ID: <099a18c3-2fcd-4fa6-b3fe-17defee0e85f@tuxtab.com>
+Date: Wed, 23 Dec 2026 17:32:55 +0000
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -64,52 +56,150 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
+ and MXC6655
+To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
+ David Lechner <dlechner@baylibre.com>, Heiko Stuebner <heiko@sntech.de>,
+ Jagan Teki <jagan@edgeble.ai>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
+References: <5cf7137f-7ff2-4476-b715-8d4ff0e23a99@tuxtab.com>
+ <zLDeZOZ-Q8WcuO_e9__rhg@sntech.de>
+ <80106852-1f82-4b0a-9ca1-11739d759a37@tuxtab.com>
+ <20261223163938.75bda5aa@jic23-hlaptop>
+Content-Language: en-GB
+From: Philip Christian <dieselnutjob@tuxtab.com>
+In-Reply-To: <20261223163938.75bda5aa@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 22:34:03 -0300
-Jonathan Santos <jonathan.santos@analog.com> wrote:
+Hi all, looping the lists back in as requested.
 
-> From: Jonathan Santos <Jonathan.Santos@analog.com>
+For v2, Jonathan asked for vdd-supply to be required in the new
+memsic,mxc4005 binding. There are two in-tree users:-
+
+  - px30-pp1516.dtsi (MXC4005): Heiko has confirmed the supply is
+    vcc_1v8, so v2 will add a patch for that board.
+
+  - rk3566-higole-f8r.dts (MXC6655, new in this series): I have no
+    schematics, and the vendor device tree gives no supply for the
+    sensor, so I can't say for certain which rail feeds VDD.
+
+What I can show is that the sensor's I2C bus runs at 1.8 V:-
+
+  1. the vendor device tree puts I2C5 on GPIO3_B3/B4 (i2c5m0-xfer);
+  2. the RK3566 datasheet puts those pins in the VCCIO5 domain;
+  3. the vendor device tree and boot log give VCCIO5 as vcc_1v8.
+
+The MXC6655 datasheet allows a VDD of 1.62-3.6 V and requires the
+I2C level to be no higher than VDD. That fits either 1.8 V or 3.3 V
+for VDD. Both candidate rails are always-on.
+
+For the Higole F8R, I can see three options:-
+
+  a) vdd-supply = <&vcc_1v8>, with a comment that this is inferred from
+     the bus voltage, not taken from schematics;
+  b) Jonathan's suggestion: a regulator-fixed node, with a comment that
+     the real rail is not 100% certain;
+  c) keep vdd-supply optional in the binding.
+
+Which would folks prefer? I lean towards (a), because it points at a
+real rail on the board rather than a node that describes no hardware.
+I'm happy to do whichever maintainers think is right.
+
+To address some other comments about the series that I hadn't signed 
+with my full name, I'm happy to do that for V2 so that problem will also 
+go away.
+
+Thanks,
+Philip
+
+On 23/12/2026 16:39, Jonathan Cameron wrote:
+> On Tue, 22 Dec 2026 18:32:19 +0000
+> Philip Christian <dieselnutjob@tuxtab.com> wrote:
 > 
-> Generic MEGA and KILO macros are being used to express frequencies
-> throughout the driver. Replace them with unit specific HZ_PER_KHZ and
-> HZ_PER_MHZ macros from <linux/units.h> to make the intent clearer.
+>> Hi Jonathan,
+>>
+>> So now I have a slightly different problem.
+>>
+>> As Heiko has replied back about px30-pp1516.dtsi, I could now set
+>> vdd-supply to be required in mxc4005, and then set vdd-supply =
+>> <&vcc_1v8> in px30-pp1516.dtsi and px30-pp1516 will then be fine.
+>>
+>> Concerning the Higole F8R I have no certain way to know whether the
+>> accelerometer is supplied 1.8 or 3.3V because the original vendor DTB
+>> doesn't specify it. The chip data sheet says Min 1.62V, typical 1.8V and
+>> max 3.6V, but it also says that the I2C bus must not be a higher voltage
+>> than the chip supply.
+>>
+>> I can only infer that it runs from 1.8V in the F8R as well because:-
+>> 1. the vendor DTB says that it uses pins GPIO3_B3/B4 for I²C5 (i2c5m0-xfer)
+>> 2. According to the RK3566 datasheet those pins belong to VCCIO5.
+>> 3. The vendor DTB and boot log says that VCCIO5 runs at 1.8 V (vcc_1v8).
+>>
+>> It's the best that I can do without schematics which I don't have.
+>>
+>> Are you happy for me to also put vdd-supply = <&vcc_1v8> in the Higole
+>> F8R dtsi and document how I inferred that?
+> If it's always on, maybe add a fixed power supply to the dt with a note
+> saying we don't know what it is.
 > 
-> Both pairs expand to the same values, so there is no functional change.
+> In general keep this discussion on list rather that private.
+> That provides all the context to anyone else reviewing the driver.
 > 
-> Signed-off-by: Jonathan Santos <Jonathan.Santos@analog.com>
-> ---
->  drivers/iio/adc/ad4000.c | 62 ++++++++++++++++++++--------------------
->  1 file changed, 31 insertions(+), 31 deletions(-)
+> In this particular case we would want the devicetree maintainers viewpoint
+> on how we should resolve this.
 > 
-> diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
-> index a33896b2cf97..d9e759d33fbf 100644
-> --- a/drivers/iio/adc/ad4000.c
-> +++ b/drivers/iio/adc/ad4000.c
+> Thanks,
+> 
+> Jonathan
+> 
+>>
+>> thanks, Philip
+>>
+>> On 22/12/2026 14:00, Heiko Stübner wrote:
+>>> Hi Philip,
+>>>
+>>> Am Dienstag, 22. Dezember 2026, 12:43:21 Mitteleuropäische Normalzeit schrieb Philip Christian:
+>>>> Hello Heiko,
+>>>>
+>>>> Apologies if this arrives twice. I have had some mail problems (my
+>>>> server shares a subnet with someone else's that got listed by
+>>>> Spamhaus), so I'm not sure my earlier message reached you.
+>>>>
+>>>> I'm also new to submitting kernel patches, so please bear with me if
+>>>> I get the process wrong.
+>>>>
+>>>> My series moves memsic,mxc4005 and memsic,mxc6655 out of
+>>>> trivial-devices.yaml into a dedicated binding
+>>>> (Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml), and
+>>>> for v2 Jonathan has asked for vdd-supply to be required.
+>>>>
+>>>> arch/arm64/boot/dts/rockchip/px30-pp1516.dtsi is the only other in-tree
+>>>> user (accel@15), and it has no supply property. Do you happen to know
+>>>> which regulator feeds the MXC4005 VDD pin on that board?
+>>>>
+>>>> If you can confirm the rail, I'd be happy to include a patch adding
+>>>> vdd-supply to px30-pp1516.dtsi, so that the new binding can require it
+>>>> without a dtbs_check regression.
+>>>
+>>> vcc_1v8 is the correct supply  for the MXC4005 on pp1516.
+>>> And thanks in advance for including that :-)
+>>>
+>>>
+>>> Heiko
+>>>
+>>>
+>>>    
+>>
+> 
 
->  static const struct ad4000_chip_info ad7983_chip_info = {
-> @@ -459,7 +459,7 @@ static const struct ad4000_chip_info ad7983_chip_info = {
->  	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
->  	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
->  	.time_spec = &ad7983_t_spec,
-> -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
-> +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
-
-I clearly missed these when reviewing before, but to me this looks very
-odd.  I'm keen on these constants for avoiding counting lots of zeros, but not
-so much as a way to express the 1, 333, 333 in the above vs 1333333 which
-is same number of digits to count.
-
-Maybe others have a view on this? 
-
->  };
->  
->  static const struct ad4000_chip_info ad7984_chip_info = {
-> @@ -467,7 +467,7 @@ static const struct ad4000_chip_info ad7984_chip_info = {
->  	.chan_spec = AD4000_DIFF_CHANNELS('s', 18, 0),
->  	.offload_chan_spec = AD4000_DIFF_CHANNEL('s', 18, 0, 1),
->  	.time_spec = &ad7983_t_spec,
-> -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
-> +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
->  };
