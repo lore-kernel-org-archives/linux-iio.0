@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035246;
-	b=ii1kUPeR+ysN/DhhQaA0o01OrNPhD9N53Ii8yMeMCBT7InfIFHzpXr8tqozngbxlwYEm
-	 3UrJVnS56pXFoch0Dd0Z+FnkVxQemYM44J+ENcg+5UxFO7+v+3381bcV/Y25VHYuIojb3
-	 8bPUIZ2pGzwFfxlADkHUVRtnlC3y3T0AbmFh2n3mAuWokaBTeltb+BO5zBFKwK/ss51w0
-	 +tvf29J2YAq6FrnU9CEcqk/MeomYi13y4hAnzZdKlKRUtNqAy4gvTGpiRCqQg1j5Xb0QC
-	 DbyvR6Ki3afEsg8JBxGU6Li3H9ozkz4MvrHFx8B4Bqx+/Nh/3YaBe1V8YYuuP0jTsOw==
+	t=1798039243;
+	b=fpkP9n2yWAA4ZY2tJW3icG7yEjTfvoEQ75L+S8Tz0QeN0Guo01svtgGDgVVUNWC9cUpy
+	 dmQ/SgXEdaUhuWRZ1fPBfKseDdZ47YLz/3vHqmHsQP3x4+s2Ey5WtpkkysAac8XLkZpdB
+	 hixZh4wOjfKP/Oh61q9F4hnbbztOswqETydc6QqlX0pembGm3T5ZAvZWQsXr61cNZGuaB
+	 strarbqCEmMJUXQ+yDrlwl6he+0v7gSav8Y0hvOItk1Dn3kcXe7RpjDRt3Kpjrx+IOPkw
+	 hXpqaJkwq9e3L1l1m1ODgAunj/2ZjrK4gFqxo922nzO+XKF6/0yAhSQ7Cgbbo1nmVbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035246;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=wNSzvz6ZKrV21OvgbdaBegOJ7nBw9cNaChL8v1cp7Rs=;
-	b=b23AyxqiyP/R6kdCJj1AXQBROFiQRDdvl1snDztNpE6wcJmgRuq7ufk6QPVC/LCmljgt
-	 qteNYd4cPWu+zoyr/9NUS8SVm49DZyyRejM/4ZvigntVPywXwZoT8HuR1qbyg2p/H/mFs
-	 5XlueOaqcQsd8FgvrjpKkMxNvT2Dj3WiUA7C/W+YLSVd1dhaC8F55CVr0YcGekccGYaS1
-	 ApZbWyw0lA7/gjd8lFZhZqMqDyzMTQLWqGollT9CfO+5j9Ezd2ZgII4qw46Sif7TtOXfQ
-	 82PTQqZ1AWVxG2XjfnwIRyXvHJJs0L5BkCHZ8q6exMevzjLo786DEgU2SsoM2FB7Iwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039243;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=/vFFLxAE4k5PAOs48nzOjpKGQ3F89CslZgOu0pX5Hpg=;
+	b=o7ZKQPZJIa2pJEIojCeg0dDNesNQaFDZltzIHa1mlR6TuY82zGhUFrW0bDYj63QfYZJU
+	 7KmCYqv090TXkdZYzmVQo7X0CZ0ssEmUvtUG25I+ZZ0CpF3RIGkjZHiqnyQ8TXgrJWKjP
+	 5rh7/m+VomxrIYpeRXLUsaN3inkkDnUiOtF/mcYCWgh8TeqpnKEIdW0lrfSphNUQwK9qC
+	 bnZAIB+5M86jyKnGV/5sfBJmtq4dygFLq3m2siVqPpX9NidBHfwH9W+oZ9c6931FQyaeC
+	 7pTmDUdViVWV2EKi8dqGs0Bpya8SQssazwB3Ds7lM4QYcqOjQRuMoA4tlMemeBIj7qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WNUTrOP0;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMVvRQjv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C59F606A31A;
-	Wed, 23 Dec 2026 14:14:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C59F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E4A606A681;
+	Wed, 23 Dec 2026 15:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WNUTrOP0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798035245; x=1829571245;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wNSzvz6ZKrV21OvgbdaBegOJ7nBw9cNaChL8v1cp7Rs=;
-  b=WNUTrOP0SM0QwenHqOiZiGpfdHXrQZOgjdXxaidWGXUzgPzV3KHgzw1O
-   zDonV51Z9BLS1YCiSaQnDzdb7DFoS7V9kfCrFpBLweILz5+Qry+UeYy/S
-   RTpibJfEc4lIX4II0LNGvJgf1btbwthV9JJKSS9+00PvqVcaZQmKwzQaN
-   iSJHGtYTSWVQS50GRXmw1onL0K8nKKK1qR/hqmWsnfbViWAgTAb7sUf5V
-   Z1IcxyZZp6vbMMzJLvkk2AWlp0cmeaC8kt0GauTW0d69VaGRMuqncrr/P
-   rdGEqfzCCEMjCoN+dg5DKD8F7FhJmT6ggldIkPkyD/7sMJt5641YjjQH5
-   A==;
-X-CSE-ConnectionGUID: UQZNQF7dSVWGpcASxhbWfA==
-X-CSE-MsgGUID: v17q9cOvQBKwPYZFAvDBbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7153691"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7153691"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:14:04 -0800
-X-CSE-ConnectionGUID: I9Nu2ThRSvO9pywFoc9n/g==
-X-CSE-MsgGUID: X3zhMmPbT2O8DFWxtHpByw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19318603"
-Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:14:02 -0800
-Date: Wed, 23 Dec 2026 16:14:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: bin luo <luob87709@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: buffer: protect iio_buffer_flush_hwfifo() with
- info_exist_lock
-Message-ID: <ayvXKMtg9yr2BeZp@ashevche-desk.local>
-References: <20261222111101.389-1-luob87709@gmail.com>
- <ayqae2076puN6E8q@ashevche-desk.local>
- <CALa7h7EH85YCS8jvWZGapHv2Dap0OouE7OY82sMvMnvsj2W-xg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMVvRQjv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A361F000E7;
+	Wed, 23 Dec 2026 15:20:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798039243;
+	bh=/vFFLxAE4k5PAOs48nzOjpKGQ3F89CslZgOu0pX5Hpg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iMVvRQjvznceKNa0rtxcDN/VbAhYPDH26gydBSEfqBPAfHIsBZ4LWcHQHMn6DUjsE
+	 p+Fy6MsqAmfDkXtT46C4JYCs6x4kf7WhZdo1sEKFqCLG5RHlM2O43Y+LISFhn09Cl4
+	 lOsJwIFFlY+AvopSJoSm9NZ5xFAio1QfmrjTljLjm4v7ZXmnf6U3DsqD/Wsz9ZnEeM
+	 Qsf4bAsLGRP+Lx3g2E0eLxVEQZMC9Vxhb1U7fGDrh+XSZViKiBCUoDyEObsYOJyRjh
+	 crxV0GdO0bMB/Lg6ZJO455chqut6twQWchsxwQyqZ95/6mOJQomgcIB/tM6CQ/yIjX
+	 6uvvZZgwxUsyg==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
+Subject: Re: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime PM handling
+Date: Wed, 23 Dec 2026 10:20:37 -0500
+Message-ID: <20261223152038.904870-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <TYYPR01MB6603964C7D44522DEFD8F471865F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <TYYPR01MB6603964C7D44522DEFD8F471865F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,34 +62,209 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CALa7h7EH85YCS8jvWZGapHv2Dap0OouE7OY82sMvMnvsj2W-xg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8257; i=wbg@kernel.org; h=from:subject; bh=08BRNWPUVPWS8s2lGF3C1mnywXyXmuRPdkrkQ/4S+Uk=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnazzrTS5Kn55x9dPvkveOyYu+UNrUePnRwe6jPnvqmu 1cWXdzZ11HKwiDGxSArpsjSa3727oNLqho/XszfBjOHlQlkCAMXpwBMJEuW4X9Kx9KcMmXJBXp7 f0x4piv6ka++PFpNsOJxTvWBaPdXLB2MDDtP21fF+IfMuLChcoN6774bd78YXV5Q0W6y6iy32sb kmYwA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 09:23:16PM -0600, bin luo wrote:
-> On Tue, Dec 22, 2026 at 05:42:51PM +0200, Andy Shevchenko wrote:
-> > Write message yourself, use AI only for the translations and may be fixing
-> > style mistakes.
+On Tue, Dec 15, 2026 at 03:56:30PM +0000, Biju Das wrote:
 > 
-> Fair point, sorry about the wording. I'll rewrite the commit message
-> myself and keep it short if a v2 is needed.
 > 
-> > Also have you checked if any similar fixes have been already sent to
-> > the mailing list earlier?
+> > -----Original Message-----
+> > From: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> > Sent: 15 December 2026 15:52
+> > To: Biju Das <biju.das.jz@bp.renesas.com>; William Breathitt Gray <wbg@kernel.org>
+> > Cc: linux-iio@vger.kernel.org; linux-kernel@vger.kernel.org; linux-renesas-soc@vger.kernel.org
+> > Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime PM handling
+> >
+> > > -----Original Message-----
+> > > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > > Sent: Tuesday, December 15, 2026 5:45 PM
+> > > To: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>;
+> > > William Breathitt Gray <wbg@kernel.org>
+> > > Cc: linux-iio@vger.kernel.org; linux-kernel@vger.kernel.org;
+> > > linux-renesas-soc@vger.kernel.org
+> > > Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual
+> > > runtime PM handling
+> > >
+> > > Hi Cosmin,
+> > >
+> > > > -----Original Message-----
+> > > > From: Cosmin-Gabriel Tanislav
+> > > > <cosmin-gabriel.tanislav.xa@renesas.com>
+> > > > Sent: 15 December 2026 15:35
+> > > > Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual
+> > > > runtime PM handling
+> > > >
+> > > > > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > > > > Sent: Tuesday, December 15, 2026 5:03 PM
+> > > > >
+> > > > > Hi Cosmin,
+> > > > >
+> > > >
+> > > > Hi Biju, thank you for the review.
+> > > >
+> > > > > > -----Original Message-----
+> > > > > > From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> > > > > > Sent: 15 December 2026 14:17
+> > > > > > Subject: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual
+> > > > > > runtime PM handling
+> > > > > >
+> > > > > > The clock is already managed by the CPG power domain attached to
+> > > > > > the parent device for all supported SoCs.
+> > > > > >
+> > > > > > When runtime PM is enabled on the parent device,
+> > > > > > __device_attach() temporarily resumes the parent for the
+> > > > > > duration of the child's probe and drops the runtime PM reference
+> > > > > > afterwards. Runtime PM usage by the child device also
+> > > > keeps the parent device active.
+> > > > > >
+> > > > > > As a result, explicit runtime PM handling in the counter driver is not necessary. Remove
+> > it.
+> > > > > >
+> > > > > > Signed-off-by: Cosmin Tanislav
+> > > > > > <cosmin-gabriel.tanislav.xa@renesas.com>
+> > > > > > Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
+> > > > > > ---
+> > > > > >
+> > > > > > V6:
+> > > > > >  * no changes
+> > > > > >
+> > > > > > V5:
+> > > > > >  * adapt to the new unbind patch
+> > > > > >
+> > > > > > V4:
+> > > > > >  * collect Reviewed-by from Biju Das
+> > > > > >
+> > > > > > V3:
+> > > > > >  * no changes
+> > > > > >
+> > > > > > V2:
+> > > > > >  * remove struct rz_mtu3_cnt::clk documentation
+> > > > > >  * remove clk.h include
+> > > > > >
+> > > > > >  drivers/counter/rz-mtu3-cnt.c | 46
+> > > > > > +++--------------------------------
+> > > > > >  1 file changed, 4 insertions(+), 42 deletions(-)
+> > > > > >
+> > > > > > diff --git a/drivers/counter/rz-mtu3-cnt.c
+> > > > > > b/drivers/counter/rz-mtu3-cnt.c index
+> > > > > > 5df777a38a72..2a5e3bf6ceb9 100644
+> > > > > > --- a/drivers/counter/rz-mtu3-cnt.c
+> > > > > > +++ b/drivers/counter/rz-mtu3-cnt.c
+> > > > > > @@ -6,7 +6,6 @@
+> > > > > >   */
+> > > > > >
+> > > > > >  #include <linux/bitfield.h>
+> > > > > > -#include <linux/clk.h>
+> > > > > >  #include <linux/counter.h>
+> > > > > >  #include <linux/mfd/rz-mtu3.h>
+> > > > > >  #include <linux/module.h>
+> > > > > > @@ -76,7 +75,6 @@
+> > > > > >  /**
+> > > > > >   * struct rz_mtu3_cnt - MTU3 counter private data
+> > > > > >   *
+> > > > > > - * @clk: MTU3 module clock
+> > > > > >   * @lock: Lock to prevent concurrent access for ceiling and count
+> > > > > >   * @ch: HW channels for the counters
+> > > > > >   * @count_is_enabled: Enabled state of Counter value channel @@ -84,7 +82,6 @@
+> > > > > >   * @mtu_32bit_max: Cache for 32-bit counters
+> > > > > >   */
+> > > > > >  struct rz_mtu3_cnt {
+> > > > > > -	struct clk *clk;
+> > > > > >  	struct mutex lock;
+> > > > > >  	struct rz_mtu3_channel *ch;
+> > > > > >  	bool count_is_enabled[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
+> > > > > > @@ -859,34 +856,11 @@ static struct counter_comp rz_mtu3_device_ext[] = {
+> > > > > >  				 rz_mtu3_ext_input_phase_clock_select_enum),
+> > > > > >  };
+> > > > > >
+> > > > > > -static int rz_mtu3_cnt_pm_runtime_suspend(struct device *dev) -{
+> > > > > > -	struct clk *const clk = dev_get_drvdata(dev);
+> > > > > > -
+> > > > > > -	clk_disable_unprepare(clk);
+> > > > > > -
+> > > > > > -	return 0;
+> > > > > > -}
+> > > > > > -
+> > > > > > -static int rz_mtu3_cnt_pm_runtime_resume(struct device *dev) -{
+> > > > > > -	struct clk *const clk = dev_get_drvdata(dev);
+> > > > > > -
+> > > > > > -	clk_prepare_enable(clk);
+> > > > >
+> > > > > This never check return value, so any register access during
+> > > > > Failure will lead to external abort.
+> > > > >
+> > > > > So
+> > > > >
+> > > > > Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter
+> > > > > driver")
+> > > > >
+> > > >
+> > > > This is a commit which we really do not want to reach stable because
+> > > > it depends on the runtime PM behavior being enabled in the MFD
+> > > > driver and will silently break the driver if applied without the MFD driver changes, see
+> > 3570928befa8 ("mfd: rz-mtu3: Enable runtime PM") in next-20261214.
+> > > >
+> > > > I left Fixes: out intentionally to avoid it being picked up by stable.
+> > > >
+> > > > > After this patch, still the driver is still using
+> > > > > pm_runtime_get_sync() up to next fixes tag in patch#19.
+> > > > > If this API fails, any register access will lead to kernel crash.
+> > > > >
+> > > > > Not sure, Maybe move patch#19 to here so that all the fixes patches together??
+> > > > >
+> > > >
+> > > > If we move pm_runtime_resume_and_get() conversion earlier, we will
+> > > > have to adjust it to cover all the runtime PM calls. Then the
+> > > > following patches will remove all these additional converted runtime PM calls when
+> > implementing caching.
+> > > >
+> > > > It is less diff churn to only convert it after we've implemented
+> > > > caching which removes most of the runtime PM calls.
+> > > >
+> > > > It is too much code to change for a theoretical failure point.
+> > > >
+> > > > Runtime PM calls for our SoCs end up in the CPG power domain.
+> > > >
+> > > > For RZ/T2H, the PM domain implementation cannot fail.
+> > > >
+> > > > For RZ/G2L-based SoCs, it can only fail if
+> > > > rzg2l_mod_clock_endisable_helper()'s CLK_MON read doesn't see the clock enabled.
+> > > >
+> > > > If that happens, then there's something wrong with our clock
+> > > > implementation and it would affect other drivers too.
+> > > >
+> > > > Either way, until commit 80dc3ff40fb7 ("PM: clk: Report clock enable
+> > > > failures from
+> > > > pm_clk_resume()") in linux-next, runtime PM clock errors weren't even reported to the caller.
+> > > >
+> > > > So this does not need any backporting realistically.
+> > > >
+> > > > Let me know if this addresses your concerns.
+> > >
+> > > Normally fixes tag should be in the starting of series. In this series it is at the last.
+> > > How patch#19 can be backported to stable? That is the reason for suggestion.
+> > >
+> >
+> > The Fixes: tag on patch 19 was added in V4 at your request. It only documents where the unchecked
+> > pm_runtime_get_sync() calls come from, there is no Cc: stable, and, as explained above, there is
+> > no reason to backport it.
+> >
+> > If a new version of the series is needed, I can drop it then if you want.
 > 
-> Yes, I searched lore.kernel.org/linux-iio before sending. The recent
-> info_exist_lock fixes I found were for iio_disable_all_buffers() and
-> inkern.c (fwnode_xlate and iio_read_channel_label), and none touched
-> iio_buffer_flush_hwfifo(). The bug is still present on fixes-togreg
-> and testing as well.
+> No need I guess, William can remove it while applying.
+> 
+> Cheers,
+> Biju
 
-Thank for checking, make sure you put a comment (not into the commit message,
-just after '---' line) summarising this.
+Cosmin,
 
--- 
-With Best Regards,
-Andy Shevchenko
+I can remove the Patch 19 Fixes tag while applying, assuming we have no
+additional revisions of this patchset; otherwise, drop it in the v7
+submission.
 
+I'll wait for Biju's review of the other Fixes patches at the beginning
+of this patchset, and then pick them up as a subset so we can start
+slimming down this submission.
 
+William Breathitt Gray
