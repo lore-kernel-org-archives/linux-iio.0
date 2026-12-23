@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046575;
-	b=JKf2T2tdt5WzleNzqbQrYBcttfcmuGUZ9iL8hpnb/dQy5X6TYT0ALRk/vPnMMB98Ud1q
-	 ZwUPq7fpy3i4kofuf/DXpmFme7Y/kdeT0wHKp2gZ0V0287uKeh2D74RTbU/MqGQNvcjNN
-	 uWvzK1zSKHw1+CEVRNpvdbNAUpI/bx5OM9ZPqoW7AxW9A1q36b7sgOaXy7URnt5tjE44f
-	 qj0KVVlp5hfyZA6zYEPHg6fBt0buE4SjDc92JlbgP6euqODoI1vJJ3Oklv8mmmNI6myO4
-	 72/pAbSXueveflXmFE4wOJpQB99s+bgPajfWVfTPqsQKf31fZPfNCC1KT+CUhlAhJ0Q==
+	t=1798047007;
+	b=XSqFEZadZSVBSExG6VsA314/GboeVo/HNdQRCliOB6zD7uw0Sh4TBaqsJaOjufSiNQ5w
+	 S4Uksc9ciMD1yQcvur9/wMZGcHghpf6+ClYk2XhSPLXs/yO4upmAJNJHDNCmZd0P3cZlB
+	 WHObPh2jxFwB+6u+ga0XbATL+MDXNzHBPy/+ktrIwFSM46wLDK1oN4MdNphaeIllQH/jT
+	 D2eA7d1ybMtCKe9sbmvdQcV6pRqkBijx90wc4R6jsuaz51u1xo7VvpNAmnNkijFibe9Lz
+	 0Q6+/Ke/40G9BYxSrNpGaTUA0znr5ZTs9p9Hy2BPoOxzueZ4OJyOvyctjHD0313X2/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047007;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9ElSiMYTrlMkB/IViNtxlN5jki9nyaTfRclTPoeZwKc=;
-	b=kUVvLAmhe8qmWSOFGw4xVej/76xN1dTlYty2doJl77jO2H6nyA3mNzkOaPuibiJp0PbS
-	 1r7G0mVsWPxtr96crz3U32ypIEo+h8mB4GwOKDoKyYYwb0HuQyw0Zmy2kmATCVLhWlIjM
-	 WpflOKF1/1e+d81JvNLciraVgF0E85ZUVW/P7nd8MR812JdPn5+TPIp200a1agRGJZtLt
-	 UmeIUqonS/Yu1GKzYJ3tckTWfScywTAWLnSE59ZZenAfLXk8wVfsSt6H6zbBmup+K5s5f
-	 l74dFb865776NudimrveWzr2ymLq64x2qFu4Z3pYxRR9J0mzv4GvmHlFO3dGNOb7XRA==
+	bh=yzXqHO0ckSk5+DYHWJvPccDTHIE60FaEv4rU6Vplq40=;
+	b=mZOfECuO9NXFMZ/FQGQBZJOwCLRSTY5ylCfZmOkBg9lHudohPapq0T54Vk/owSPoxHWZ
+	 +B/Gm2uVerScvOTulw/3/CkHxbvYXGM9w8up85OH704bH+JaXxJwEVagYpV1Iu5Xo6Xrx
+	 cVWvk0i0DzDiMCO7DtCsA3tjfe30A0BQ90dE1K1SyDYv2Mudx5mpH3EPJGEfIIV9X17KO
+	 UDgs6ep1FXNrHR7hNveGT+3iod9DIDNxBU1H/VytMC/IF57JmNSpGRw85KAI4mJoDnvVr
+	 ePXbnvARLVEKiZV0RS2Ds/F0dVCpfVIDqark86M8ZNPY7Nauu9iYLDES2iwl/s0CBhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQSEpCRz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhtFDiW6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F50606A31A;
-	Wed, 23 Dec 2026 17:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C375606A338;
+	Wed, 23 Dec 2026 17:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQSEpCRz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD461F00ACA;
-	Wed, 23 Dec 2026 17:22:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhtFDiW6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22BCC1F000D9;
+	Wed, 23 Dec 2026 17:30:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046575;
-	bh=9ElSiMYTrlMkB/IViNtxlN5jki9nyaTfRclTPoeZwKc=;
+	s=k20260515; t=1798047006;
+	bh=yzXqHO0ckSk5+DYHWJvPccDTHIE60FaEv4rU6Vplq40=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EQSEpCRzwAJZRqNlyuvuwMUcH0s0Eh+Ypi902codsCMBcXJecfogCBiap5OjjxmFN
-	 72kMSAb1YjD+9IXs7FSsIB9AhdfN58EELFlOCJbiR1XQzZMk5LwvIOgNz0nCDjuw3B
-	 i5gC8Uv2lNyhPfzCCidVnNtvGAtuf4XlxvAt1DXYRAV+YVgEEarx6FNecn1QFa0BmU
-	 QaPFPfDKzRwXh+kqixV0Qa3JkbnYdGQudO9Wf616fHQISPGTZcW5dzGtRyECVT+AF1
-	 t5Or9UPlaUlKNEn8g2Z8erQ25kVO2+vKEjLU/C4BIsZOZR2KIX7cr2FPbT6UCba24b
-	 m2f1P9Iq9eeNQ==
-Date: Wed, 23 Dec 2026 17:22:44 +0000
+	b=FhtFDiW6qC/KRv97sDfGruPlm0mLdEjiQ6Hww0imlA0H4A9mQOtOq7F5ItvtpLE9Y
+	 REcVbFZGUYa3C0f40J0bLuyzYA/gRZNsUrPbMnJKLScg3zV153cmafyYtYzxnlgviY
+	 ZG2+Nz1l74J/TPMe5nD22gUEpESVtU0wVVHAptcrBuKnTfrjYcxw4HVYtO70PlIfiY
+	 Y9V+Gt7T8ak+dz/vvTR1xl0bJKOlnPIKU9EDzEXXSpgRU5ornbhF5iVb8cBj4gDEJn
+	 qflzQJI8TUc3yejSETjVRozNtv/oyup4hi1OU1OIrhzaNx+OxYK4yjwe5ejeHvDjgn
+	 nSOq7heyW7acA==
+Date: Wed, 23 Dec 2026 17:29:56 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Cc: nanami@yosoro.hk, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siratul Islam
- <siratul.islam@linux.dev>, Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?=
- <u.kleine-koenig@baylibre.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/2] iio: imu: Add support for QST QMI8658C
-Message-ID: <20261223172244.07797042@jic23-hlaptop>
-In-Reply-To: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
-References: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
+To: Jonathan Santos <jonathan.santos@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <linux@analog.com>,
+ <devicetree@vger.kernel.org>, <marcelo.schmitt@analog.com>,
+ <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
+ <dlechner@baylibre.com>, <andy@kernel.org>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 2/3] iio: adc: ad4000: Use HZ_PER_KHZ and HZ_PER_MHZ
+ for sample rates
+Message-ID: <20261223172956.2760c3b5@jic23-hlaptop>
+In-Reply-To: <ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
+References: <cover.1797985718.git.Jonathan.Santos@analog.com>
+	<ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,37 +67,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 23 Dec 2026 18:28:14 +0800
-Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org> wrote:
+On Tue, 22 Dec 2026 22:34:03 -0300
+Jonathan Santos <jonathan.santos@analog.com> wrote:
 
-> This series adds Device Tree bindings and an I2C IIO driver for the QST
-> QMI8658C 6-axis IMU (3-axis accelerometer, 3-axis gyroscope, and die
-> temperature sensor).
+> From: Jonathan Santos <Jonathan.Santos@analog.com>
 > 
-> None of the existing drivers under drivers/iio/imu/ or the QST
-> magnetometer drivers (qmc5883l, qmc6308) match this chip: the QMI8658C
-> uses the QST/FIS2108 register layout (WHO_AM_I 0x05 at 0x00,
-> CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
-> 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-> encodings).
+> Generic MEGA and KILO macros are being used to express frequencies
+> throughout the driver. Replace them with unit specific HZ_PER_KHZ and
+> HZ_PER_MHZ macros from <linux/units.h> to make the intent clearer.
 > 
-> As an initial driver policy to keep the shared 6DOF ODR table, both
-> accelerometer and gyroscope remain enabled while the device is bound and
-> are read via I2C direct-mode transfers; hardware FIFO buffering and
-> runtime PM are left for follow-up patches. Tested on a Raspberry Pi 4B
-> over I2C (0x6b, REVISION_ID 0x7b).
+> Both pairs expand to the same values, so there is no functional change.
+> 
+> Signed-off-by: Jonathan Santos <Jonathan.Santos@analog.com>
+> ---
+>  drivers/iio/adc/ad4000.c | 62 ++++++++++++++++++++--------------------
+>  1 file changed, 31 insertions(+), 31 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
+> index a33896b2cf97..d9e759d33fbf 100644
+> --- a/drivers/iio/adc/ad4000.c
+> +++ b/drivers/iio/adc/ad4000.c
 
-All looks good to me, but I'll let it sit on list a while so others
-including the DT folk have time to take a look.
+>  static const struct ad4000_chip_info ad7983_chip_info = {
+> @@ -459,7 +459,7 @@ static const struct ad4000_chip_info ad7983_chip_info = {
+>  	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
+>  	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
+>  	.time_spec = &ad7983_t_spec,
+> -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
+> +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
 
-That may or may not take longer than normal at this time of the year
-given a lot of folk are on holiday for next few weeks.
+I clearly missed these when reviewing before, but to me this looks very
+odd.  I'm keen on these constants for avoiding counting lots of zeros, but not
+so much as a way to express the 1, 333, 333 in the above vs 1333333 which
+is same number of digits to count.
 
-Still lots of time as this will be 7.6 material anyway and that merge
-window is in 10+ weeks time.
+Maybe others have a view on this? 
 
-Thanks,
-
-Jonathan
-
-
+>  };
+>  
+>  static const struct ad4000_chip_info ad7984_chip_info = {
+> @@ -467,7 +467,7 @@ static const struct ad4000_chip_info ad7984_chip_info = {
+>  	.chan_spec = AD4000_DIFF_CHANNELS('s', 18, 0),
+>  	.offload_chan_spec = AD4000_DIFF_CHANNEL('s', 18, 0, 1),
+>  	.time_spec = &ad7983_t_spec,
+> -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
+> +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
+>  };
