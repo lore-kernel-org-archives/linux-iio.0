@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047197;
-	b=W3GmaKz14PhPmAi4c1fz3kvY3D3BvjN21BEGZdl1RGjxuxESMkVcC7PgsLB8+29Axk7k
-	 XGX63gba01H9Z7nBE1OAVoRLKkZFag9E4wg+7wq5nHHnylwACoRyTTeO97jF6CihbHvMh
-	 itjN6F2gsvPyHjSRxLngwVYQ4n31V2UxZQWsuSX7UO/XB9UxzPcl3apECTHO2EZTu4Qsx
-	 QSd1W66PpruLgapSKRJlJfOAkZWQhhLo170QV2TRHYdZXGwHhTaT1u0vBLnIPQRrNcL7H
-	 FJykgHweSO2O/GWSZu9x2Ws8MNtus7JQDb7OmRKlu5i5096GtDIVUGRig/mfo33H68Q==
+	t=1798047320;
+	b=X9W8xj//jSvjmXhF30L5FyiAW3cFlk5GskdJi/3l2G4/S9sbw3v0t9Q1bpf1QTUL6tqO
+	 /nOePiYhMGzVxiQOSjT3u5IuI76QDPW6SYa29zqzb9k057/+UPGkNiwhqyEYJUzhCSDEs
+	 0lFo4nffZ3UZ+iX6YpTG1JVVqHtydJnHub1M7MneJedq0iz+oazRns3tOybxyVs6UklnM
+	 oieryyWOSGy9jMWwHWoi2pHKhP2fiI1G7sgU22tpKT8R1MMeXk3Ua8nDZzcHhevq2+voa
+	 Kg+mE/WG36RLqHkQAe9MDswEEyIrM8PUrvA6HCeOHHGSC81DmUO5bGs/gx1js34qG0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047197;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=;
-	b=tExuv7LFnW1SyHRBjCeYc8+HUxSzFRQoxS/GT2k46vya1vOly/3XubZU1ooj7zxrSYDk
-	 Dr7gZe14c/DwOFdWxYnxZkuHy78zX8cZSFOs3UY+PSw5yKcq6tD4oUiKxy7Oexx3XMION
-	 qUjJ0MlpkQJlc1WC12v3eDcBZTrMprSxhQp+Or0WNrh1jOSFHvSQnuJUgpS5ZruX8p/dE
-	 XP1G5+tHWM7F8+0vS/9K9i7aeQwa6WumOjuHh+Znircdt9TCWVxtQ5HZU4pueUl2vJU+6
-	 biz7yw3ZetXoGrGDl1yLl6x6QCYLSz5nr7EDFiiauc2xQTI4LmQVLQEMra8MW/3hHOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047320;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c/gY2u97WrbafBICoGypkzpkuCiZT80onFfX670kjCI=;
+	b=U9XaozEpHMYQFhlI92H503TVVfgKHMsamBCigmaz0vJWzh+vAG3g+tMU7H7VC2NroZ8+
+	 s6sHEJ1+0qvJ/xcPlUGrsY6qbH/pVZj0B/Q4VP5pYNvq8kF9+xWvD9Dx5b8OIgr7/Qg9R
+	 f+kp7BTlKiYS2nbSBTKR4LIeB9CfzB1XgosDopinkQih1QgvIL0cHixRLS/BlgdYctO+c
+	 NaVhcrDvjzNvkiDay0PkCBsLc7LQlWOxoWIe2sQyDE4ULEXkMrvsrktuyFA7fZxxiJE6y
+	 qwWHX7eqtOctiDGxdOGsJloMJYkdB+CKEmlkXhj+ygnY/c/WdSq2RuODTTPmdfQl4bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxtab.com;
-	spf=pass smtp.mailfrom=tuxtab.com;
-	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=PsP9vLjW;
-	arc=none smtp.remote-ip=51.195.150.36
-Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehT3Yjse;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA78E606A31A;
-	Wed, 23 Dec 2026 17:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA78E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DED606A31A;
+	Wed, 23 Dec 2026 17:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=PsP9vLjW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
-	s=2016050301; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:To:Subject:MIME-Version:Date:Message-ID:Cc;
-	bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=; b=PsP9vLjWPKeX+djTUC8OS7nKpP
-	zdDpBIepIg5F9BqA/g+Pg9es7uN8J8e27TO5JXuSCSO/oZZTrC+fKW8YoFbchaTH3ttnG1ES/NHUH
-	Stja2CDos37SruHKNXr70eFgyK/1oK15NQBjCt+/PpLnnqoQxpnU0Zl5SiVLN1HPK1KY=;
-Received: from [2a00:23c8:5aa4:901:2011:13a3:8c88:a057]
-	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3 (FreeBSD))
-	(envelope-from <dieselnutjob@tuxtab.com>)
-	id 1xgQCz-00000000Dol-3p2Y;
-	Wed, 23 Dec 2026 17:33:01 +0000
-Message-ID: <099a18c3-2fcd-4fa6-b3fe-17defee0e85f@tuxtab.com>
-Date: Wed, 23 Dec 2026 17:32:55 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehT3Yjse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F000DB;
+	Wed, 23 Dec 2026 17:35:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798047319;
+	bh=c/gY2u97WrbafBICoGypkzpkuCiZT80onFfX670kjCI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ehT3Yjse1GxyJuQYZS4N/yltT6FLzJJRwkYtvGXlc33tsVaq6w0DMPtbbikxdVmmL
+	 UwpKv/N+7MFEdZoVFep90fKuIJ+hjZolS+P8p9ySNXP8edt77hApvuFSRCja1H8Lfx
+	 +ygYd+LfGYNc2BVRvTcRdU8bHLdpt9iIqgcwNdzOpIIe0kOPal6iRP+NYTeddOnRk2
+	 9FwavVyIDrsF4BsJrYVckH92EtUPX2elY2YAk1JsgRrPy8Us9mMtRC7rgG2obkDJnz
+	 5+HXfT9mhwTjMMVgWQazgisC2gJdRIb1r7H+Oo4p2eaA055WvzlcUk6OqaDWda73v3
+	 umRGFicNg2zhg==
+Date: Wed, 23 Dec 2026 17:35:08 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux@analog.com>,
+ <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+ <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v3 4/5] dt-bindings: iio: adc: Add ADA4355
+Message-ID: <20261223173508.1c46d648@jic23-hlaptop>
+In-Reply-To: <9f9cb544d88da4826de9614aeebc2dd3606ba3ed.1797961545.git.marcelo.schmitt@analog.com>
+References: <cover.1797961545.git.marcelo.schmitt@analog.com>
+	<9f9cb544d88da4826de9614aeebc2dd3606ba3ed.1797961545.git.marcelo.schmitt@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -56,150 +64,50 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
- and MXC6655
-To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- David Lechner <dlechner@baylibre.com>, Heiko Stuebner <heiko@sntech.de>,
- Jagan Teki <jagan@edgeble.ai>, Jessica Zhang <jesszhan0024@gmail.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
-References: <5cf7137f-7ff2-4476-b715-8d4ff0e23a99@tuxtab.com>
- <zLDeZOZ-Q8WcuO_e9__rhg@sntech.de>
- <80106852-1f82-4b0a-9ca1-11739d759a37@tuxtab.com>
- <20261223163938.75bda5aa@jic23-hlaptop>
-Content-Language: en-GB
-From: Philip Christian <dieselnutjob@tuxtab.com>
-In-Reply-To: <20261223163938.75bda5aa@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi all, looping the lists back in as requested.
+On Tue, 22 Dec 2026 15:00:51 -0300
+Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
 
-For v2, Jonathan asked for vdd-supply to be required in the new
-memsic,mxc4005 binding. There are two in-tree users:-
-
-  - px30-pp1516.dtsi (MXC4005): Heiko has confirmed the supply is
-    vcc_1v8, so v2 will add a patch for that board.
-
-  - rk3566-higole-f8r.dts (MXC6655, new in this series): I have no
-    schematics, and the vendor device tree gives no supply for the
-    sensor, so I can't say for certain which rail feeds VDD.
-
-What I can show is that the sensor's I2C bus runs at 1.8 V:-
-
-  1. the vendor device tree puts I2C5 on GPIO3_B3/B4 (i2c5m0-xfer);
-  2. the RK3566 datasheet puts those pins in the VCCIO5 domain;
-  3. the vendor device tree and boot log give VCCIO5 as vcc_1v8.
-
-The MXC6655 datasheet allows a VDD of 1.62-3.6 V and requires the
-I2C level to be no higher than VDD. That fits either 1.8 V or 3.3 V
-for VDD. Both candidate rails are always-on.
-
-For the Higole F8R, I can see three options:-
-
-  a) vdd-supply = <&vcc_1v8>, with a comment that this is inferred from
-     the bus voltage, not taken from schematics;
-  b) Jonathan's suggestion: a regulator-fixed node, with a comment that
-     the real rail is not 100% certain;
-  c) keep vdd-supply optional in the binding.
-
-Which would folks prefer? I lean towards (a), because it points at a
-real rail on the board rather than a node that describes no hardware.
-I'm happy to do whichever maintainers think is right.
-
-To address some other comments about the series that I hadn't signed 
-with my full name, I'm happy to do that for V2 so that problem will also 
-go away.
-
-Thanks,
-Philip
-
-On 23/12/2026 16:39, Jonathan Cameron wrote:
-> On Tue, 22 Dec 2026 18:32:19 +0000
-> Philip Christian <dieselnutjob@tuxtab.com> wrote:
+> The ADA4355 is an integrated analog front-end and 14-bit analog-to-digital
+> converter with a serial LVDS data interface.
 > 
->> Hi Jonathan,
->>
->> So now I have a slightly different problem.
->>
->> As Heiko has replied back about px30-pp1516.dtsi, I could now set
->> vdd-supply to be required in mxc4005, and then set vdd-supply =
->> <&vcc_1v8> in px30-pp1516.dtsi and px30-pp1516 will then be fine.
->>
->> Concerning the Higole F8R I have no certain way to know whether the
->> accelerometer is supplied 1.8 or 3.3V because the original vendor DTB
->> doesn't specify it. The chip data sheet says Min 1.62V, typical 1.8V and
->> max 3.6V, but it also says that the I2C bus must not be a higher voltage
->> than the chip supply.
->>
->> I can only infer that it runs from 1.8V in the F8R as well because:-
->> 1. the vendor DTB says that it uses pins GPIO3_B3/B4 for I²C5 (i2c5m0-xfer)
->> 2. According to the RK3566 datasheet those pins belong to VCCIO5.
->> 3. The vendor DTB and boot log says that VCCIO5 runs at 1.8 V (vcc_1v8).
->>
->> It's the best that I can do without schematics which I don't have.
->>
->> Are you happy for me to also put vdd-supply = <&vcc_1v8> in the Higole
->> F8R dtsi and document how I inferred that?
-> If it's always on, maybe add a fixed power supply to the dt with a note
-> saying we don't know what it is.
+> ADA4356 is similar to ADA4355 but has a different set of selectable input
+> configurations that leads to a different scaling factor to get to
+> milliampere units. A system with a ADA4356 device matching/fallingback to a
+> device driver only supporting ADA4355 would get the wrong _scale from the
+> IIO device driver, leaving users unable to accurately read data in
+> milliampere units. ADA4355 cannot fallback to ADA4356 for the same reason.
 > 
-> In general keep this discussion on list rather that private.
-> That provides all the context to anyone else reviewing the driver.
+> Document how to describe ADA4355 and similar devices in device tree.
 > 
-> In this particular case we would want the devicetree maintainers viewpoint
-> on how we should resolve this.
-> 
-> Thanks,
-> 
-> Jonathan
-> 
->>
->> thanks, Philip
->>
->> On 22/12/2026 14:00, Heiko Stübner wrote:
->>> Hi Philip,
->>>
->>> Am Dienstag, 22. Dezember 2026, 12:43:21 Mitteleuropäische Normalzeit schrieb Philip Christian:
->>>> Hello Heiko,
->>>>
->>>> Apologies if this arrives twice. I have had some mail problems (my
->>>> server shares a subnet with someone else's that got listed by
->>>> Spamhaus), so I'm not sure my earlier message reached you.
->>>>
->>>> I'm also new to submitting kernel patches, so please bear with me if
->>>> I get the process wrong.
->>>>
->>>> My series moves memsic,mxc4005 and memsic,mxc6655 out of
->>>> trivial-devices.yaml into a dedicated binding
->>>> (Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml), and
->>>> for v2 Jonathan has asked for vdd-supply to be required.
->>>>
->>>> arch/arm64/boot/dts/rockchip/px30-pp1516.dtsi is the only other in-tree
->>>> user (accel@15), and it has no supply property. Do you happen to know
->>>> which regulator feeds the MXC4005 VDD pin on that board?
->>>>
->>>> If you can confirm the rail, I'd be happy to include a patch adding
->>>> vdd-supply to px30-pp1516.dtsi, so that the new binding can require it
->>>> without a dtbs_check regression.
->>>
->>> vcc_1v8 is the correct supply  for the MXC4005 on pp1516.
->>> And thanks in advance for including that :-)
->>>
->>>
->>> Heiko
->>>
->>>
->>>    
->>
-> 
+> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
+> ---
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index db097828036f..4f52c2bdc90e 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1783,6 +1783,13 @@ W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/amplifiers/adi,ada4250.yaml
+>  F:	drivers/iio/amplifiers/ada4250.c
+>  
+> +ANALOG DEVICES INC ADA4355 DRIVER
+> +M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> +L:	linux-iio@vger.kernel.org
+
+If you end up doing a v4, drop the list. If not I'll do so whilst applying.
+We are now relying on the main IIO entry to provide that rather than
+having lots of copies of the same information.
+
+
+
+> +S:	Supported
+> +W:	https://ez.analog.com/linux-software-drivers
+> +F:	Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+> +
+>  ANALOG DEVICES INC ADE9000 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+>  S:	Supported
 
