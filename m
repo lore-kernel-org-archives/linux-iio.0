@@ -1,96 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043364;
-	b=nj44OjEzACpsprd2TJvNhwIrGSR5VeanEezrZaTwvLQZTgmXmb2ObuDxLqYpxwOtGyFC
-	 pVxm/61f/6h0G7Wsv3LzobR8+ud7GuFYtkLXvS35DBl2UL0hmfxL5aZtdPfhbCNZ5OjcX
-	 AseibuvpPltocilaCJqmUUo4kQxORSW/nRExkedPsNjIu6z1Rvgmk22wPkO1GdeuTMa2O
-	 NdJ9KkUQOemzrl9AEuwnC/y9u7GMhM95LfQ25CzcYjXJd1C1lqDq8g5HLkyfv/9NRVA1L
-	 DITosltKu1AyTwq9yXsASRo0SuZQCrR2jepe4Hts9nsMWQ4ED2noAL2G3TONYDKZjJA==
+	t=1798044070;
+	b=qfLIc3Vh6VHozGKTDEgXl5sdRmFjBtZN6X/MQAoWrOqfFW3zKc+QyWfO3wQS4tDf8hP3
+	 QJqpjJ/XCIaR+CCoYmzAY3emdKsT7B54P1/IFy3Wuynw3Dpub8AGv+/FzhV75JrFWbPb2
+	 11TMQ7+TpFMpARcNf6902QMZ9Hf8qH4Wmr/Wb4BF/Ld2bKx81Sl536zHWkKGPlhn5Ap+z
+	 QdiEAW4SV7cmxrvpLC3yzHyFb/RS5sjxUmhG61YZ+RQ44y+aqpuWsAV4jchFFtFY6IVjx
+	 aAQjtydGhOp9a2eLZaR5Ee7S1nC4yDcd+jrv3R4AM0ch+UiwXhUwSe93EYqfiZDJv0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043364;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DYq9qumneEywjU8kHhSWAWgP+3LMOowyg5muHN3epL0=;
-	b=1ZFxAQcFaoFYVR8hTzSUl9eqjm2MyftyOx388OvAPXI35gjxPLRx5lOu2gGcVch5Tw0b
-	 7Q3UuC72R/eM0LECC3rzznsaNA2UTMlIc6F9hVoc/9r8Uoml/iuxdooPmw+UdsfuhNyo3
-	 htLydtu52b6h5DLg6zIyajqWW1Ryc8wNCQTHikI5y3dRAgKEz43nNjcg0p04VtHoYCHqY
-	 T0EPlm63EJMuS6MmbHNqHqBO49fSv6wkFV/k7+yDUmMmCM8HkdKCoclSZ74uKQZ0FMhXG
-	 4EbC6aazseJCrmPFu9NMgkEUdyOcH5oLqOiJypCfLe7FkLXw9FChgiGBsAWoFOcEivQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044070;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=u3SVnwIK6QM5zIuOGgTyGR2YQZeAYBQKspX//GGzAbE=;
+	b=Jc4r1Az5MpRLHGtaoY5HkyZQn2dSaOL+Z4P+/jkrVdAlsysuTaHAbZjvm3rk/jB+7taR
+	 ie3K6utY2uMvY8YXXtGrzb5nLb80s6VzvFub7o4iISve5/NrrN3vifacfgdM6xJKtoAAV
+	 WVjKZdCrNGIkMwbQTRbO4XVQwyrWY2eIRZfdIcdpQ8OZIw/h8avsJ3qKJs6D3nOY1uvD6
+	 hlsPyudvE/+Ppyf6mJbFfpf3k/ZudntuLm4RjxdAOewkQpseUP+N5g1HpdyYqev8L9OT1
+	 TKrpIshBcEogjKr79RbJlGY9XwcBJ8SPD+HkOuo2yIWzsqUgkDIVw4Ry5RgS6gBW1+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4fbfsdH;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EgOF1Rva;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D0E606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 23 Dec 2026 16:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D0E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECE7606A31A
+	for <linux-iio@vger.kernel.org>; Wed, 23 Dec 2026 16:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CECE7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4fbfsdH
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f71bcc2762so11430935ad.3
-        for <linux-iio@vger.kernel.org>; Wed, 23 Dec 2026 08:29:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EgOF1Rva
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043363; x=1798648163; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DYq9qumneEywjU8kHhSWAWgP+3LMOowyg5muHN3epL0=;
-        b=Z4fbfsdHA4qVdhOUwOeJNLPb1kecuCBoCcw00gjZSd50CWGBHxIRUxg14R0z6uF8EQ
-         VU3gId8p+BvKqPRqeP4s0Xq8vcEiKx7RT4cNo8daXFMTvVWoUBuqr38F/jSC4bIq72+0
-         j1Caf0gyLcldPxa6Pmwd2GrPZAdrLvggE8oX6IXUy+yyIw+gXBNmZ7526fk0RLT1J4da
-         iIas+42/rbw1D9zfAs1Ecs0LmqR2rzLocZiWoYNO4YSrtukgYqKkJKjH+0xgYlQ2vp/s
-         49eHeTrBIvLACctnZxZFOoOp36PmKxXj40aP+dzSH9cG6F6K835TddwKyuCcK+R96XHc
-         KGQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043363; x=1798648163;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DYq9qumneEywjU8kHhSWAWgP+3LMOowyg5muHN3epL0=;
-        b=Vwqd3D4h5yWMpux9K0lAYuvIuos8gKLKcV16sF1S5p+NqEIChr3fY8fUm6C2ytacd8
-         +SL6pRiBGVTBwF7mlYNIsdoU7ZcKmdnkZgBrhkgiFIg0POqQBUK1JgmRMbzgjvAxJmrV
-         rddqsPKF/wp6LyE2Qj0duHiM/yH+L/dXc8bBbouS6i8yAiqdeu0e9TgZ+j1BpZiFAVN+
-         YsAs0KkqGfWG4wIoIF1cnDI6f9TxpO+eeFkFdzYjvm4qD7aYyHAfrBwfxJN0EkC8tvxS
-         NkUM8kAfSihfsU/dOl1lgV6k5yGlvm5NU5Z1Z+UNkJCBdjeE/dHMtAROVXkzNGp45aAM
-         YyLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNX2Q/hWrstHEVCRxRV1+yTYajV61YnBrSoM10hCTZolkYsuj5KWRZEqoQXY1en0nWtBtRsukbmCA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3rIzrRIKpGjO65L7SpIn98na1FxfTaw64I1ZLL/LxcKpQ7xcU
-	A6UGFLVFj6bmVjDIl7+l0F6AD0LL7QMpR/u0YFXDt4DNHx98uVY/if+5
-X-Gm-Gg: AZFdTZeYoCJWeWZ+wu5UcV7qA7ILMYwDZAJPtWLyOWxruIvFFzopHyQbUcAGvQQbbZT
-	umrrCuELf5IhWzfFCt5kLNXOTgDItY3ONpaCzz/dV2Ni6Yfr+tQ6lQZ7WYFEINxjz4B7xUMADvW
-	jPkLmZurT0dR1+Tcrfin973bkKw9w5Csq7FI99ZEAni2OJDxHhm6+o68jHafZIP2fjLQmL8ddFe
-	pr9I8tGms69IiymZS4nFGDHwckgo7TqoY1c+bM9BvZ+5PLEEC5S9wEPPNtcQF7T74LSfh+yfULi
-	RUKf2R4LAlICzQxne0wDqavStooUvSH614A2/jhH8y3eVz0pyAsVMsmwwm4n2J2FO0EpU9/DvZi
-	mHzsXVNEHdMYbtHsLnuJJbd8CY4hRrgEM0piL6MvdhK/6yJnE25UmCmp3jqb46ACC1hKZ0EziL4
-	6O1FhXDd+3SZSpA1v08Ow1s9ZY6mMlx3je6uUwyhuMDJGzILwpuBAt6a7qSsv8lxAzeC1SswseR
-	qK3R9JahY4eoE+pizn/LbBqli3BiHWYkbdHoM83QFkN7EpUHizFIEC9ZqubzKoPZkTit49dbAKh
-	vRJC0CtHmCpFm2ASE0KiAC7SeOo6XO/UaBIPk6aRftpodvQH+AOXHhNLOQz8tVeaIfKQb3hg3ER
-	R6hxakh0n/U+UMaZnP66aZeDCD05qHedPv9kdKXV3aqIlIDFQNx7x1tts6g==
-X-Received: by 2002:a17:903:9cc:b0:2f0:56b8:e75f with SMTP id d9443c01a7336-2f7723206c3mr63503185ad.29.1798043363475;
-        Wed, 23 Dec 2026 08:29:23 -0800 (PST)
-Received: from localhost.localdomain ([103.133.159.188])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm66686965ad.56.2026.12.23.08.29.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:29:23 -0800 (PST)
-From: Varun Singh <varun.singh10011@gmail.com>
-To: jic23@kernel.org
-Cc: akhilesh.patil@linux.dev,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Varun Singh <varun.singh10011@gmail.com>
-Subject: [PATCH] iio: pressure: adp810: Fix sign of pressure and temperature readings
-Date: Wed, 23 Dec 2026 21:59:08 +0530
-Message-Id: <20261223162908.5716-1-varun.singh10011@gmail.com>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798044070; x=1829580070;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=u3SVnwIK6QM5zIuOGgTyGR2YQZeAYBQKspX//GGzAbE=;
+  b=EgOF1Rva0322OBbliR2P+UTG0lgETwFhoraUhZCDzMU9KOywQ3X7Fx0d
+   sHV8+B5P1KCz9U2l2JPrCe8r7hWBnnH4Sn3Yz50YgVk9Qk+eaRhIOOi+n
+   p9S64y4Zme0UXn2T6F0M4u0J8+vWgCubkbe+kV5WtIUtsQUtZNmwpQkwj
+   QjgCgPQJKbaxpiE4SvqLOs1ArQwOtY6jCHwOf3BkLUmm1kzjThzgqEkna
+   4JxhAMUzKYrMbdPCKx//J6c3SChGpDUetGkL5pIwXk9JkmdIayOFHhjKv
+   GW8ESP8g+4YNC9zYBXZVnVSHrQXH+bv1lLfNm//CQtL15tNoC5HD/qsXE
+   Q==;
+X-CSE-ConnectionGUID: GiXZY7GYTtiqEJF0uiMYEQ==
+X-CSE-MsgGUID: 7D/qmcbCQPu/LfYhpNTtrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7046716"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7046716"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:41:10 -0800
+X-CSE-ConnectionGUID: qHpOUD9NT0GzQIAzlFfqCg==
+X-CSE-MsgGUID: y6FwBLqxRs6qEhIQGjNZhA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19224691"
+Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:41:06 -0800
+Date: Wed, 23 Dec 2026 18:41:04 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: "Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com>
+Cc: crofts@kernel.org, andy@kernel.org, dlechner@baylibre.com,
+	jic23@kernel.org, linux-iio@vger.kernel.org, nuno.sa@analog.com
+Subject: Re: [PATCH v5] iio: light: apds9960: Use modern guard wrappers for
+ locking
+Message-ID: <ayv5oDFIaCov-wDi@ashevche-desk.local>
+References: <20261223133556.1891472-1-Pavel.Ponomariov@de.bosch.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -100,50 +79,85 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223133556.1891472-1-Pavel.Ponomariov@de.bosch.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The ADP810 is a differential pressure sensor that returns pressure and
-temperature readings as signed 16-bit 2's complement values. But,
-the driver reads them as unsigned values, causing negative readings to
-appear as large positive numbers. For example, -10 Pa (raw -600) is
-reported as 64936.
+On Wed, Dec 23, 2026 at 02:35:56PM +0100, Ponomariov Pavel (XC-CP/ESD2) wrote:
+> Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
+> macro. This simplifies the execution pathways, makes
+> the code cleaner, and prevents potential resource leaks by ensuring locks
+> are automatically released when exiting the scope.
 
-Sign-extend both readings to handle negative values correctly.
+...
 
-Tested using an emulated ADP810 on User-Mode Linux, not on real
-hardware.
+>  static int apds9960_set_it_time(struct apds9960_data *data, int val2)
+>  {
+> -	int ret = -EINVAL;
+> +	int ret;
+>  	int idx;
+>  
+>  	for (idx = 0; idx < ARRAY_SIZE(apds9960_int_time); idx++) {
+>  		if (apds9960_int_time[idx][0] == val2) {
+> -			mutex_lock(&data->lock);
+> +			guard(mutex)(&data->lock);
+> +
+>  			ret = regmap_write(data->regmap, APDS9960_REG_ATIME,
+> -						 apds9960_int_time[idx][1]);
+> -			if (!ret)
+> -				data->als_adc_int_us = val2;
+> -			mutex_unlock(&data->lock);
+> -			break;
+> +					   apds9960_int_time[idx][1]);
+> +			if (ret)
+> +				return ret;
+> +
+> +			data->als_adc_int_us = val2;
+> +
+> +			return 0;
+>  		}
+>  	}
+>  
+> -	return ret;
+> +	return -EINVAL;
+>  }
 
-Fixes: bb578dd7a01e ("iio: pressure: adp810: Add driver for adp810 sensor")
-Signed-off-by: Varun Singh <varun.singh10011@gmail.com>
----
- drivers/iio/pressure/adp810.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Now, since you are basically refactor entire loop body, it would make sense
+to move it out of the loop as invariant.
 
-diff --git a/drivers/iio/pressure/adp810.c b/drivers/iio/pressure/adp810.c
-index 82aa433548d2..46eb215b74c2 100644
---- a/drivers/iio/pressure/adp810.c
-+++ b/drivers/iio/pressure/adp810.c
-@@ -8,6 +8,7 @@
-  */
- 
- #include <linux/array_size.h>
-+#include <linux/bitops.h>
- #include <linux/cleanup.h>
- #include <linux/crc8.h>
- #include <linux/delay.h>
-@@ -125,10 +126,10 @@ static int adp810_read_raw(struct iio_dev *indio_dev,
- 	case IIO_CHAN_INFO_RAW:
- 		switch (chan->type) {
- 		case IIO_PRESSURE:
--			*val = get_unaligned_be16(&buf.dp);
-+			*val = sign_extend32(get_unaligned_be16(&buf.dp), 15);
- 			return IIO_VAL_INT;
- 		case IIO_TEMP:
--			*val = get_unaligned_be16(&buf.tmp);
-+			*val = sign_extend32(get_unaligned_be16(&buf.tmp), 15);
- 			return IIO_VAL_INT;
- 		default:
- 			return -EINVAL;
+static int apds9960_set_it_time(struct apds9960_data *data, int val2)
+{
+	struct regmap *map = data->regmap;
+	unsigned int idx; // this can be done later on, int is okay for now as
+			  // you haven't touched it.
+	int ret;
+
+	for (idx = 0; idx < ARRAY_SIZE(apds9960_int_time); idx++) {
+		if (apds9960_int_time[idx][0] == val2)
+			break;
+	}
+	if (idx == ARRAY_SIZE(apds9960_int_time))
+		return -EINVAL;
+
+	guard(mutex)(&data->lock);
+
+	ret = regmap_write(map, APDS9960_REG_ATIME, apds9960_int_time[idx][1]);
+	if (ret)
+		return ret;
+
+	data->als_adc_int_us = val2;
+
+	return 0;
+}
+
+...
+
+Ditto for the rest of the similar cases.
+
 -- 
-2.34.1
+With Best Regards,
+Andy Shevchenko
+
 
