@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797982479;
-	b=wWwGZ8VPsbD4K7hVKdzRCLqIKShIBCDHYv7YGY3q5JWtwQSMYtzC80Jbo0rHvTLYtkga
-	 ZdXCZUZUAbaKPFN+SCHF88+8VpmO50jos1aJOBqP2AHg6i7PKd4ReR2rCO9oH1yAbd9BI
-	 fTgR64HnU6b9h42ik/Af0o3Tw1nWJL/tKpWAOa2+IX3i+3ZmJpr94UChVMYJVHjY24ciM
-	 cIJ+5VOiHRt5R+Fs2ph8jG5JSko07jBlfXjjBu3wgtXzVfvvy9utaE3ORcHqVsY9dhJ/y
-	 /KwseyDteM1m1SVwgeRL9+v8PxCCuzwjt2+O2Xhvfc8pxxVsLWM/oYepj4HjApZqlrQ==
+	t=1797984867;
+	b=w5txOvK/aHR6DLFnaoerZs+xgUG+9I7BOuqAFNM5q0hQvfxh3ECOHbM6zqkcmdHQAf9B
+	 XN21ps6jsaQq1qLI3lfv6CPqkaIAMqLin0Aj/wdl7Plx0AFMk8LekM61FqSxVvbqrjAMt
+	 IN/Q/aMbotonZ1Nt8UVuOQLzm/Ry5IShTq39He0Q/SE94BKz8zhTr4T44KnlFDr4S0ZyB
+	 mW72TQxz/yPJIh/5Z6+L9MCqBMKruv1CQ4ZDeTyfTXg7qB20tglt7S6XsMvOtImfMPvKY
+	 EYXufkkFh2hYERmFGkrF5jpQrHhWlRMhKrt/iKvP+ebDq/hUSorWbtunY/s0L4U/gDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797982479;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ujcwMeCX5TKXn+vx4tOkES999miZAq9A3zgaBdUHh9E=;
-	b=t11tQQr/PzJP2/OOBhM/2PNpCuDs2myXGjPSutSAyW97zPgNq4Icxp0r398Q6X6C8j4H
-	 3BXz/ZivRwlTWm9zPN202YIQtAJHV0iCV6f3xYv8AFCBpea9ZpgmbVRTjKMeklHBlrZoo
-	 4AYccPa5LjGPEkZkFtLwJJDOm/gM0L/HSz1bjbOReqg0xavQb9PuQvD3UTiWYw4B5XS2w
-	 Cw5xsSgCuiYSEsJnHnEH9fOBHowoc5jj0wC+j7aUbBoJNXZN1fAfV6U6G0sIbGolMMPo1
-	 BFkReMbt4EWtpkESmESSaGdecxGshiR2v+QHq1K3/+HrYjWMskOaEPL//l90SPs8xrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984867;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rXjl1K8UnmGtfQ1lXiy9axjZFshdz2ajaG8AWp+4SS8=;
+	b=VVQVnBoXmBA2BWXBcGEaWDekgzskpHP4prl2GlWU61Ag5NFpn3PslHA9Ch+7aWysBohK
+	 7k9AZdRJD51G0uGijjiIJgSyc2WuUt9gots2OBfUgULVatRt6/y4PDOEzJZ/2B16gxgrI
+	 XSswr8UYdXpgEpXwon6lqMcpg6Qadzm6gmNxihAbhsqqEszOboM+6qdDBeS19s+KUF+wl
+	 FWGljgbVdux2xTyHsSuunc/aDwDVJ08ApsZCkYZY14JnHg4IPoPDydVOQWolPkBwCdxOq
+	 89lKLU6z6lGi/AnPO7a2wFIjbfV5njNeZ25uOCBXArTYu7A7QN/SqpFVYsVQ+QkjAWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KQikoUWq;
-	arc=none smtp.remote-ip=95.215.58.7
-Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZATmO1UK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044B3606A31A
-	for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 23:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE803606A31A;
+	Wed, 23 Dec 2026 00:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KQikoUWq
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=49cQDeo0GNqSY2U9pi7oI07cotphqFPzZLyqPRZkM/I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797982477; v=1; x=1798587277;
- b=KQikoUWqEksih2KGdrncmyeWuJjNj40w3l2cyDim/g2lSsw07jtAYbGO9O9xd3JoxpVDNX0S
- rdkPBige1WbqH3efQntDLBFF8+k7FvUW02TDUH4ukmvbP85T2X/i7nHHd25x2VycGAX6fGNvaca
- DRmKqdAEkxkhTsEVu4atacqk=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2ff47f052be57fcd;
-	Tue, 22 Dec 2026 23:34:36 +0000
-X-Mizu-Trace-ID: 2ff47f052be57fcd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d54e7170-4fb5-4015-85fd-a4ac00897220@linux.dev>
-Date: Tue, 22 Dec 2026 23:34:34 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZATmO1UK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A521F000D9;
+	Wed, 23 Dec 2026 00:14:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797984867;
+	bh=rXjl1K8UnmGtfQ1lXiy9axjZFshdz2ajaG8AWp+4SS8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZATmO1UKlaJUa6kAnsS+M+RFE9QD1Erf+Xev0HiwPr3GW8KnNt9e4+J7Pm4M6fk5U
+	 +IqH5uDzzufjg7F4UyVSVqkJ2pYibENt6g5UxBSib2sYXum3waNL4W1A0puF+vPyLK
+	 G8E2Q3s1t7+yMAU2MbGKAQiqcvT54szu5WAOOudbgnKxo2om4d7IWdKTNSYBhDYi/Z
+	 3oCF9bOcqcvXhZYYZqE4Ipw+wsTkmil+fMYGQYj2BPa5V3OS8jLcUH47FRSrRarkSC
+	 dWtI10L9yxiCvXnnIhPbPHAjMuTdmpHKHnJD5oLJnrO53fBZhRMwThZD9pTONY8KwM
+	 5W0cEvVO6jR/A==
+Date: Wed, 23 Dec 2026 00:14:19 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Olivier MOYSAN <olivier.moysan@foss.st.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] dt-bindings: iio: adc: add stm32mp2 mdf filter
+Message-ID: <20261223-stalling-dropkick-5cf105b19767@spud>
+References: <20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com>
+ <20261118-upstream_mdf_v2-v2-1-7939d3c3720a@foss.st.com>
+ <20261123-barbecue-trickily-4ae8d9f01b3d@spud>
+ <a11d734e-3c08-405b-86ac-96cc10bd6a34@foss.st.com>
+ <20261203-acuteness-front-db9dccc3746e@spud>
+ <6c9a9a78-efb2-462d-83ac-459335fab323@foss.st.com>
+ <20261217-slip-perplexed-232c0536bfcd@spud>
+ <c209f2d7-ea8c-41de-8fb7-583637a8e782@foss.st.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -58,74 +83,29 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iio: chemical: scd4x: cache measurements to improve
- performance
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Roan van Dijk <roan@protonic.nl>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org
-References: <20261221203137.5924-1-vadim.fedorenko@linux.dev>
- <ayroLKyhUtuQJ_mq@ashevche-desk.local>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <ayroLKyhUtuQJ_mq@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="WWJNe//OjSwAjgw5"
+Content-Disposition: inline
+In-Reply-To: <c209f2d7-ea8c-41de-8fb7-583637a8e782@foss.st.com>
 
-On 22.12.2026 21:14, Andy Shevchenko wrote:
-> On Mon, Dec 21, 2026 at 08:31:36PM +0000, Vadim Fedorenko wrote:
->> SCD4x sensors cannot update measurement values immediately, and it takes
->> up to 15 seconds to sequentially read all 3 values. Actually, the sensor
->> returns all values in one command, but only 1 value is consumed at once.
->>
->> Cache all values for 15 seconds to avoid extensive readings. The basic
->> usecase is to report last measurements to sequential reads of channels.
-> 
-> ...
-> 
->>   static int scd4x_read_poll(struct scd4x_state *state, uint16_t *buf)
->>   {
->> +	unsigned long readings_jfs;
->>   	int ret;
->>   
->> +	readings_jfs = state->readings_jfs;
-> 
->> +
-> 
-> No need in this blank line.
-> 
->> +	if (time_before(readings_jfs + secs_to_jiffies(15))) {
->> +		memcpy(buf, state->buf, sizeof(state->buf));
->> +		return 0;
->> +	}
->> +
->>   	ret = scd4x_wait_meas_poll(state);
->>   	if (ret)
->>   		return ret;
->>   
->> -	return scd4x_read_meas(state, buf);
->> +	ret = scd4x_read_meas(state, state->buf);
->> +	if (ret)
->> +		return ret;
->> +
->> +	state->readings_jfs = jiffies;
->> +	memcpy(buf, state->buf, sizeof(state->buf));
->> +
->> +	return 0;
->> +
->>   }
-> 
-> ...
-> 
->>   	mutex_init(&state->lock);
->>   	state->client = client;
->>   	crc8_populate_msb(scd4x_crc8_table, SCD4X_CRC8_POLYNOMIAL);
-> 
->> +	state->readings_jfs = 0;
->> +	memset(state->buf, 0, sizeof(state->buf));
-> 
-> Why? Aren't they already zeroed?
-My bad, didn't check that iio_device_alloc() uses kzalloc(), will remove in v2
+--WWJNe//OjSwAjgw5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
+On Tue, Dec 22, 2026 at 10:38:14AM +0100, Olivier MOYSAN wrote:
+> Hi Connor,
+
+Just FYI, I am highly unlikely to respond to you this side of Christmas.
+
+--WWJNe//OjSwAjgw5
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaysSWwAKCRB4tDGHoIJi
+0gJ6AQCEuOxKuEfnWSV9Q0pP9unp8yTCa9BxIsm6KWh6ydjfcAD/TVa7Ig7CkZZC
+7afbcIaF+dtVhFFF5DCuyFxyduY5fAo=
+=PUOF
+-----END PGP SIGNATURE-----
+
+--WWJNe//OjSwAjgw5--
