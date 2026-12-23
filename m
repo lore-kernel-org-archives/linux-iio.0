@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020075;
-	b=oE0m44k+4Q1IpBZNez16JNUhMEBwBf5zNI9Kp+QNK9OubsqBE4DABnLnvYhaepad3KbS
-	 bM1SkjiM5WoNPs0wMhBYAq8/AO8X57mmYwDcp2SLqaL08hxHE3SRwB0sRiiXA4Tuy1yk/
-	 n89rpO7x25DxYltYe5IjCvOt4F72yTMuheNUUhifuwYD31/xeu0/I6pn7YaJZlRZ+L6XH
-	 nQXiQs7dCNp66igW1fi66Df/XQS/Q+kGOUqT5tkoe0u8tm1EYa5IV3mgIfYdQEpmZ77G8
-	 RseBoZPQYcmLZ4ljvQqgkACeb6pbwm1FVi/dg0lpoOF6B33l8RAPz176VCRHJkIf8ZQ==
+	t=1798020078;
+	b=MW+n7uu2ry/JVLXLGYpgV9lWZCaNb5xwVrZojhjwiLcLUh0MIFvGIHdKtyukW0h/y0EF
+	 ioeemcCXUG7sqWu4wHgYFud8rJuFLj2DVq/ktJ6+cy6JUXl0UZmUrQ3ELgm3quMDLrXx1
+	 Ak8Fb6Eo2DsXevaKYqDHk92XWXqmSurgRyFC7e6ujXLuszMTJ/yJFHrgARVumMK3itdRN
+	 s+/Tlf8I5s+zhNvtjj40sm098AySouUlRedlKkq38IA+h2+STjmHJ2zESYXK6UrcFC8vd
+	 xlgVVfnDXBJC41yMeUSRCKvpNwR0LiJu0wm6Jol42uZn9wLkY1DjHXoHDwDoIDLQYSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020078;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=v9SfVjsD3Ag/diGooMlu/pXxxBVz9ZWN8MillHWlxyA=;
-	b=K23Xt2F8NV+VVDff1cAILrkSuQDpwbkpeOGcM1yZBTyGiafQpA+mHF94qSN5vOni4DzQ
-	 yrdixMcmbfkQo698w9QvPDTGpRFvI01DlJLFwrQxOVb5SCCK26qoqVHN19vJbXHLQusFk
-	 M0V/EWt7p2tOtInUL7SEY0NaaGS7gN7g0iRsmUmaD8FYrQJ/rIe3fuSH9TnOs/ncRwNhQ
-	 z3l9kuxG8DNoT3ugYq6ZdAQRr/ka+8pqVwlLqZ8b7diR1jtahkbfvEfQ2aZhTkUMKJB86
-	 RY9m293J9TFKoev8JimlZ+Buddp6vY4qPhG9DSaBrhk7PTi+b5kD7Wa2SsyXEyr2mZg==
+	bh=M8yynHj209nK3QqfJb46/348jsaz1NarDBPBUpKOXwg=;
+	b=oUdy8KoAmUXnn/xw1oVpxaZdgaF79fk1Ql9GwKKO00PeeNyfW6qsH1WKe3+dK7XgZ7Fw
+	 Wv5W0Vkj/7KZ2ghDVciDmXFq6stQ43iRqKDxaedej+HXPN9KrJdrf9ccDgAZ6RX+zSuL2
+	 sxVd7g0KVBGWtUpmNPUV4DjNgvnC7GrGx80tLg5N1LfL7tNtzDbABpqJxoMTgLyFinX4T
+	 VJ6fJZ3ACl0B9MeP56wOReFallkc0/Z84L3XwJm9C4jvbqu3by2mcSUVukCrMg4YP1Ugu
+	 AZAO8Pp0/LZdznrCKMVxiIs2fc/q9ZAW5ZhG8rgo2uoU0NnMS9/q8iFVr0E8Nv3YeZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QFiVI65N;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=eFdLS3IE;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FD7606A699;
-	Wed, 23 Dec 2026 10:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FD7606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF5E606A682;
+	Wed, 23 Dec 2026 10:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF5E606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QFiVI65N
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=eFdLS3IE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
   t=1798020074; x=1829556074;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=bxhww/DR+82Cd9q9P/GSnBGljV1qh9bj/swdGzO1vls=;
-  b=QFiVI65N9u3cazcfplKTTj2k/uGnkVsGks20ZbJbvUacZ63UTXZSnXm4
-   eN2zXbgSmbjowOhb3PfdAI2Z579V533yPR+09ZkPu4KFU3SmwzgZ2E9cL
-   gQnlj3DL2zR531rlIc7vZ/tNhoG+aPM/hEuD9DeU0mjiOAY12QaDufgLe
-   RaEeQ6qomgMzISzwkEBhqZWmIuC1xfOJ2xcqaDoJzSlDS3N99EjHJJuKO
-   p1/ZLLasVZQYzuwS6mbSTX8sbw7/ZhxNeBeeQzCIOni8MsFs6uxNiEny0
-   v2OWbo+Pz1T0mZBl8Dg6o0uqFuyAV99zs+C7fv5lUDCr+WH4U0WtUvaxW
-   w==;
-X-CSE-ConnectionGUID: G8kyxfCBRGam6Xhobzh1CQ==
-X-CSE-MsgGUID: fnlYpb7rRmqqGjTcvAhbmQ==
+  bh=E3EpvCRIPpNezLy5KWl2Dt0/GwFjTdxAxJ2J2FoWx3w=;
+  b=eFdLS3IEhJyo3dsm5nThj1uI5N+p+8Qcnhv6GsD7V8x6FXJTtoPktB8P
+   pKmgrYRpo8yP+v9/vAk42ysU/LV6BDHLVY7twCF7Qy5cvgTQwNcmp7S2y
+   YJvkIF0gcb0vjHaIWWM8IcnNcwTqn4aNg8CNH6zuopyTHHvy/YG8UyFok
+   q/ZBvwWtCtXZHmHQ5rZFVxXDpzf9CsRFuxSLljm54CisebEjoF3v/R2ku
+   me3KE2Yk0aaF7guCngiBn36JhQh+qe7d3aav0vvYMF/D99rWie6Pfje8c
+   u9qYswtUVTipnH02vqqK4ypwtJfMm/2GyYhfnt897gK3KsNwzqJchvkPG
+   A==;
+X-CSE-ConnectionGUID: 00R4glQoRCmFRE5esYMeEw==
+X-CSE-MsgGUID: y0SMLeQcRwy+5YF4s1bWVA==
 X-IronPort-AV: E=Sophos;i="6.29,122,1794898800"; 
-   d="scan'208";a="299704006"
+   d="scan'208";a="67271242"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 03:01:13 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 03:01:08 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 23 Dec 2026 03:01:12 -0700
+ 15.1.2507.58; Wed, 23 Dec 2026 03:01:07 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 03:01:08 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 03:01:04 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>
 CC: Andy Shevchenko <andy@kernel.org>, Eugen Hristev <ehristev@kernel.org>,
@@ -70,9 +70,9 @@ CC: Andy Shevchenko <andy@kernel.org>, Eugen Hristev <ehristev@kernel.org>,
 	<claudiu.beznea@tuxon.dev>, <linux-iio@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
 	<varshini.rajendran@microchip.com>
-Subject: [PATCH v2 2/2] iio: adc: at91-sama5d2_adc: do not expose the temperature channel to buffers
-Date: Wed, 23 Dec 2026 15:30:52 +0530
-Message-ID: <20261223100052.3089935-3-varshini.rajendran@microchip.com>
+Subject: [PATCH v2 1/2] iio: adc: at91-sama5d2_adc: skip the touch mask for unsupported devices
+Date: Wed, 23 Dec 2026 15:30:51 +0530
+Message-ID: <20261223100052.3089935-2-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223100052.3089935-1-varshini.rajendran@microchip.com>
 References: <20261223100052.3089935-1-varshini.rajendran@microchip.com>
@@ -88,59 +88,91 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-The temperature channel has scan_index 31, so it shows up in
-scan_elements (in_temp_en) although it cannot be captured in buffered
-mode: it has no scan_type, so with storagebits 0 a temp-only scan is
-rejected by the IIO core, temp + voltage is rejected as well, and temp +
-timestamp is accepted but delivers only the timestamp, since the trigger
-handlers only walk active_scan_mask up to num_channels. It also places a
-scan element after the timestamp (scan_index 24), while the timestamp
-must be the last one.
+The SAMA7G5 and SAMA7D65 ADCs have no resistive touchscreen interface
+(no TSMR, XPOSR, YPOSR or PRESSR registers), so their platform data
+leaves touch_chan_x/y/p at 0. Probe still sets those indices in
+touch_st.channels_bitmask, which puts bit 0 there, and the driver then
+treats buffered capture of channel 0 as touchscreen use:
 
-Set scan_index to -1 for the temperature channel so it is not offered for
-buffered capture.
+- channel 0 alone: at91_adc_current_chan_is_touch() returns true, the
+  buffer takes the touchscreen path and at91_adc_configure_touch() writes
+  the touchscreen settings to layout->TSMR, which is not defined for these
+  SoCs and so is offset 0x00, the control register CR. No data is
+  delivered.
+- channel 0 with any other channel: at91_adc_update_scan_mode() rejects
+  the mix of "touch" and regular channels with -EINVAL.
 
-at91_adc_fwnode_xlate() looks channels up by scan_index, and device trees
-refer to the temperature channel as <&adc 31>. Add a special case there
-and match it on its channel number instead.
+The same happens whenever the lower max_index + 1 bits of the scan mask
+are empty, e.g. for the temperature channel (scan index 31) with the
+timestamp.
 
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
+Add a touch_supported flag, set it for SAMA5D2, and disable for
+unsupported devices - SAMA7G5 and SAMA7D65.
+
+Fixes: 840bf6cb983f ("iio: adc: at91-sama5d2_adc: add support for sama7g5 device")
 Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
 ---
- drivers/iio/adc/at91-sama5d2_adc.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/iio/adc/at91-sama5d2_adc.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
-index 0467fe25aad0..cc0a4879bd99 100644
+index 78081cbfde5e..0467fe25aad0 100644
 --- a/drivers/iio/adc/at91-sama5d2_adc.c
 +++ b/drivers/iio/adc/at91-sama5d2_adc.c
-@@ -427,7 +427,7 @@ static const struct at91_adc_reg_layout sama7g5_layout = {
- 		.type = IIO_TEMP,					\
- 		.channel = num,						\
- 		.address =  addr,					\
--		.scan_index = num,					\
-+		.scan_index = -1,					\
- 		.info_mask_separate = BIT(IIO_CHAN_INFO_PROCESSED),	\
- 		.info_mask_shared_by_all =				\
- 				BIT(IIO_CHAN_INFO_PROCESSED) |		\
-@@ -773,6 +773,18 @@ at91_adc_chan_get(struct iio_dev *indio_dev, int chan)
- static inline int at91_adc_fwnode_xlate(struct iio_dev *indio_dev,
- 					const struct fwnode_reference_args *iiospec)
+@@ -463,6 +463,7 @@ static const struct at91_adc_reg_layout sama7g5_layout = {
+  * @chan_realbits:	realbits for registered channels
+  * @temp_chan:		temperature channel index
+  * @temp_sensor:	temperature sensor supported
++ * @touch_supported:	the ADC has a resistive touchscreen interface
+  */
+ struct at91_adc_platform {
+ 	const struct at91_adc_reg_layout	*layout;
+@@ -480,6 +481,7 @@ struct at91_adc_platform {
+ 	unsigned int				chan_realbits;
+ 	unsigned int				temp_chan;
+ 	bool					temp_sensor;
++	bool					touch_supported;
+ };
+ 
+ /**
+@@ -711,6 +713,7 @@ static const struct at91_adc_platform sama5d2_platform = {
+ 	.touch_chan_y = AT91_SAMA5D2_TOUCH_Y_CHAN_IDX,
+ #define AT91_SAMA5D2_TOUCH_P_CHAN_IDX	(AT91_SAMA5D2_TOUCH_Y_CHAN_IDX + 1)
+ 	.touch_chan_p = AT91_SAMA5D2_TOUCH_P_CHAN_IDX,
++	.touch_supported = true,
+ #define AT91_SAMA5D2_MAX_CHAN_IDX	AT91_SAMA5D2_TOUCH_P_CHAN_IDX
+ 	.max_channels = ARRAY_SIZE(at91_sama5d2_adc_channels),
+ 	.max_index = AT91_SAMA5D2_MAX_CHAN_IDX,
+@@ -1280,6 +1283,9 @@ static bool at91_adc_current_chan_is_touch(struct iio_dev *indio_dev)
  {
-+	/*
-+	 * The temperature channel cannot be captured in buffered mode, so it
-+	 * has scan_index -1 and at91_adc_chan_xlate() cannot find it. Device
-+	 * trees refer to it by its channel number (e.g. <&adc 31> for
-+	 * AT91_SAMA7G5_ADC_TEMP_CHANNEL), so match it on that instead.
-+	 */
-+	for (unsigned int i = 0; i < indio_dev->num_channels; i++) {
-+		if (indio_dev->channels[i].type == IIO_TEMP &&
-+		    indio_dev->channels[i].channel == iiospec->args[0])
-+			return i;
-+	}
+ 	struct at91_adc_state *st = iio_priv(indio_dev);
+ 
++	if (!st->soc_info.platform->touch_supported)
++		return false;
 +
- 	return at91_adc_chan_xlate(indio_dev, iiospec->args[0]);
- }
+ 	return !!bitmap_subset(indio_dev->active_scan_mask,
+ 			       &st->touch_st.channels_bitmask,
+ 			       st->soc_info.platform->max_index + 1);
+@@ -2327,12 +2333,14 @@ static int at91_adc_probe(struct platform_device *pdev)
+ 	indio_dev->channels = *st->soc_info.platform->adc_channels;
+ 	indio_dev->num_channels = num_channels;
+ 
+-	bitmap_set(&st->touch_st.channels_bitmask,
+-		   st->soc_info.platform->touch_chan_x, 1);
+-	bitmap_set(&st->touch_st.channels_bitmask,
+-		   st->soc_info.platform->touch_chan_y, 1);
+-	bitmap_set(&st->touch_st.channels_bitmask,
+-		   st->soc_info.platform->touch_chan_p, 1);
++	if (st->soc_info.platform->touch_supported) {
++		bitmap_set(&st->touch_st.channels_bitmask,
++			   st->soc_info.platform->touch_chan_x, 1);
++		bitmap_set(&st->touch_st.channels_bitmask,
++			   st->soc_info.platform->touch_chan_y, 1);
++		bitmap_set(&st->touch_st.channels_bitmask,
++			   st->soc_info.platform->touch_chan_p, 1);
++	}
+ 
+ 	st->oversampling_ratio = 1;
  
 -- 
 2.43.0
