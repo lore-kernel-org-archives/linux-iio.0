@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989750;
-	b=NaIguvXaiuGFrKtM8yHJYbW5FVcIlhuZZe8gLC8J6UiBSaTV3Eo3rCFvdf84i/Nw+/UT
-	 Shr3hqZBM+FlERbC5x9NOgialMloYUox5gzuSlfHh9aSXoM/ZT42FEJ+9ViKN0D/zseAN
-	 M1gpCwAv6GWLmT3u7lD7YBGZFyliUnF1x/93De7XhX/YoxIjqLIMTJLQbeK+gF2wT3C2i
-	 wmXSxiSBPdFIl/UOCfTORCNg9WCUHdmy/Wkc/de/sxr15GwEWQWjR/GIdQcefWAaJi/O6
-	 4/g+MjQLILLcTHfWf6M+vHYGlxShb5NMb4ZqC2UPJrpNsp1bNBaw5i78xBG9FdEHY8Q==
+	t=1797991224;
+	b=Qe+qSCYvaoizYy0GKCBUfiJDi7grtn25YI3gYZ1Uvz1W9QBYa7yizvh2sf/6e5vrq9GY
+	 EbAOssRt0onYunrbl1APP+gDgKvH1ctCuyNI/WQCqZEfm+J2tpAjtsNNdwB8BKp+ySkCW
+	 xr2fa2nrE/7VHEwaBnRKCY0iISsRIOgOw6cfhaWXiQJipqj0ACi3GuDgssIYfhmr6n9Rm
+	 q3sOGpy91nm5+i2w2SjZ29bhGW5/0vRCEYJxi+dNP3T/9DVEs5ujJx0nr4YihwM3HFdD6
+	 FlESLDjRAJUnBl7mpvqQLuWSKglFf1HmR6ZTvLj6iAeYhFPd5Y/z9DwobUHkIdgjqQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989750;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-ADIRuleOP-NewSCL:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IXh9vhPRCRdDbTNyUTUaxkpOYADxe/sneorFFLAP2Ig=;
-	b=2cibEpvHEO+3H2of7ZAYJtoz+F/YuokWMPCezdqIq42SML8UXh4qAWigl9mWLn/YhnKV
-	 QoKzoc02myFprMxKKFTr1CKgXACjOhaF5GkLC/uSynf1bW2/bAO7EQWu0qFkwVQaM3GA7
-	 DrkN12r4PDJHzv85gHZqGIWB1lHOMg04Rrq+LsANNZcPJlY55oEQpvEOx8E0CaunCZJBq
-	 cN2AF8IluUH0Tvv5tu3GSoatGAfiWbTT+yN2DnEstONGyEYW1tbXMcSZwzANRCJiHz/Th
-	 FbKgvDutWonqQklnimeIxu/fy7htPoJeJ8NjPOM/3W66O3EW6nIPQ7ilHQe7BYhqHKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991224;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=4lo6y+7+n6IsXohUNLbMxmybDLZ3ppaUxvLJeCZGNLo=;
+	b=fQ3za38NTw97F2jOa33/eRSMaSYsi6Ldgz2GXMjsdGmfM8A0MYg2sV5//Qp4rPCAeZHV
+	 Vf0bKjN+FFgOCN9JrCXOyrHL8vWFRHthGaHICRC0yN+OhzT+HZ0TJvMS9aFvmMBl86DqT
+	 gshkH8EySopuX0oBUtXISvVb3Yo3SB4veNgRRBnhD/D+opwdVk2P+P0g+UTCBAYEhI+Rs
+	 b6xkKO5vVv345/HAOgBnGeM9kUaxdwlkHIpzoB1SHGXOcac28RBcMFzAnxPjvaTiTa2ka
+	 6YFbWho7vB0UEabhZ1VQVa8/ZffikpH2EEucIYSWGJtXjRA6g2qycLRZU6LWMeIQvAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=YqgKMPjb;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=jUtP5u75;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEfQBgim;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B0D606A31A;
-	Wed, 23 Dec 2026 01:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B0D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C406C606A33F
+	for <linux-iio@vger.kernel.org>; Wed, 23 Dec 2026 02:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C406C606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=YqgKMPjb;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=jUtP5u75
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN1OJfT2444153;
-	Tue, 22 Dec 2026 20:35:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=IXh9vhPRCRdDbTNyUTUaxkpOYADxe/sneorFFLAP2Ig=; b=YqgKMPj
-	bA35phuhrJzualHuD7hrcUmhYB9z0gvSmuwi9mc68gxTxo2L6x68vBB0D6zT6/iB
-	LCTY8I2yYqu8QOzUK8zsGInq/RrrWnL3rAlGOXlSI4av3tWASCfriZ6XNLaxOMCa
-	GVN/sLAwhGKs1zlXzaSgYMjMpx4KQnGsOJtHsGYbobJcDnQY4bpuHZpfS4ssWhJw
-	PHNWWU2WErqqd8P8niufMIL0YBxfulhU+vv3MmjtdoUAg3Rb0lWeIQe4nxbusG9U
-	PZam/VLqAdK1T4gEXuiZssnIRdEufK92SEljNZaxPim+XQQmQW3caZGe4g/z840x
-	+MSZL5jQvffrEBw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=IXh9v
-	hPRCRdDbTNyUTUaxkpOYADxe/sneorFFLAP2Ig=; b=jUtP5u75tVDvghFym5ptu
-	QNHWj6KEXUH/ZUx5SoSYKDeA3i65qX+0JAsrzHQHLPFBYIuE75TQmcdHfokjG564
-	JB8Q0CVI7HkKZ4fwRJGAPNxNB6NVbgQAX7kxNc/WqF8HqrQCmcgxalgHDLcQsxIO
-	r7uDo1LyTw72AMTkiAeYEffmW4rRrOZWeetq4e+YszL/4VwjGoq9ge46GgvneTo7
-	VYatOVob0t7SaS5wgX5o8KqzTnHbuzPDCqc9vxMngVjolYj9l7OrttOzIcFb6UqN
-	KAlx1HQYbNq6nnrXboP2rkLHixhGyXlNUCf7XLYjZcwXNws6oXcMnjs83qDx5+PM
-	Q==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jr4m001ut-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 20:35:45 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BN1Zi37063352
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 20:35:44 -0500
-Received: from ASHBCASHYB5.ad.analog.com (10.64.17.133) by
- ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 22 Dec 2026 20:35:44 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
- ASHBCASHYB5.ad.analog.com (10.64.17.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 22 Dec 2026 20:35:43 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 22 Dec 2026 20:35:43 -0500
-Received: from JSANTO12-L01.ad.analog.com ([10.66.6.192])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BN1ZWiS001307;
-	Tue, 22 Dec 2026 20:35:35 -0500
-From: Jonathan Santos <jonathan.santos@analog.com>
-To: <linux-iio@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>
-CC: Jonathan Santos <Jonathan.Santos@analog.com>, <marcelo.schmitt@analog.com>,
-        <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
-        <jic23@kernel.org>, <dlechner@baylibre.com>, <andy@kernel.org>,
-        <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-Subject: [PATCH v2 3/3] iio: adc: ad4000: Add support for ADAQ7980/88
-Date: Tue, 22 Dec 2026 22:35:21 -0300
-Message-ID: <8d38f8369edca6daff2768dbd627d3377b8b6ee0.1797985718.git.Jonathan.Santos@analog.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <cover.1797985718.git.Jonathan.Santos@analog.com>
-References: <cover.1797985718.git.Jonathan.Santos@analog.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEfQBgim
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38acbc73b74so1666857eec.0
+        for <linux-iio@vger.kernel.org>; Tue, 22 Dec 2026 18:00:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797991223; x=1798596023; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4lo6y+7+n6IsXohUNLbMxmybDLZ3ppaUxvLJeCZGNLo=;
+        b=TEfQBgimMB2VNt6rLi28SRIsFtGcPzGqfp/QuZAlSNCygFpRjSODi3TxtfAJur3Um+
+         5Iuetl3mBPUzC1zw29zj65Ju7Sm128Spkz6d//ySLyJMTHS58zvTNFdp+mxiccXgFnqM
+         MmgfD9uAneV1TcNeyk6ONBBKx97sbd1oOS10rLM+u5qHEAXnv0i/A78I1axA9LAH2wyI
+         He6KBY9MleKF5ThcTt5CU/izCFt8KoNWo6kSWMgAbHYctw9jX9EYaC2vSUrbIItUk6WN
+         o9X+1u1f3kmU2OQ7wkhRmzAdDGhFJ/RvKv5J9Qo+1giX/u9jk02gy1JDwpcbUB1oRqwf
+         5Wzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797991223; x=1798596023;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4lo6y+7+n6IsXohUNLbMxmybDLZ3ppaUxvLJeCZGNLo=;
+        b=LAsShbaK4JP3NDCZK3CD1mnV82sxjXf5dQCVZp94aCGEOAAq8SMnlkuwFuUe9gx9mh
+         4UmQnIqsjE1OxVOOV3i7LgEWeb1OAwRJd70LNJ09EmeqG+HEwkyT17dUDINdLYzGQ3Cm
+         yQSyYNDENq8mNspJVxLWymUgx5xT7KyGsfA/FEVogX/dpiC3LCOfbHCq7aGp9p2TcR/m
+         Icak98V9Iz7NtcOhI9M4c+i9J7cK6f0Lt5ymaPDL2vnm/3dnDKUXtXzmaQSrQ8DawMpc
+         6/6HzVYXvjRcZNHWUAMP+xpBj9qnkc203LBEfp8vWOvzosFQSyYXFt8sdVrc+O/k9jxb
+         tgkw==
+X-Forwarded-Encrypted: i=1; AL+hErH18lfIDJ6KIbZbSE4IvjtL1l4HzddamvpsPKwYYsuEOP3hnxaBpA5l5wIaZSwONvJpwXvRLef+Yxw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNPkVOWKxtY6zbvNTrXEHZKJS8s/Lu9rA7TmO0McaNyfy3kQbA
+	OuNm21g/VD9sLJs/yIVM1TQMBd7ordfr34WUkJFELz3W1muZBL4HYRXFBg9qMA==
+X-Gm-Gg: AZFdTZcDdVFc5WZ4OgKFLb1v5mh2Tvwak7tR8Assc6aW59TLAi+oWuKNQyOs24zVzXS
+	Tdw45FGJ11gNeQ8xzjS84Iswa44ZsG9+KjBP/v5bz/UiUsCdKGdaQa+OhAyjMZmd4kRUum1vWoj
+	eyOOp01cCUddMR/rlg4yvrulyRNXJCgFI1qkEbve17gqn/2NzgmcigUZIXikCsRoln6CdNH71ZX
+	EIgP/ETokfoC014pUPMoSEKfcmovWakpn5eCDgTy4KkNyZAnOo5MI6IvCFxhz6gJIbe9ElMaeOf
+	Vz+hT8x3fbsbrQlR80RSyFCHd6N06pwpQNuerrJNXP3qQVgCVRYJadgMHYqSdTXhbJc9CUWJnZ0
+	qxIXfDjQXGe9PPt6d7SaCc/A4xjYarQE0L7T4LIGIknZwHql8Rj2Lt31LV9whOTpmjmFDOEaenw
+	QVAHddRqQzp8NP879zoVxafGTDCkSeH94T+yMVPNtnZyCaAvFJbDsNDFh+Mnld3qO9F0CIpQlCb
+	FfzR7kkXAs5Iq0lFcQxcvDdbNtpeRWYJfPGDmXCjvIncvOv6pUgNqvkAyGn3zOqsD3riFTr6zfq
+	YAWSopT/WJ3mDL0teLflu+5qF4sbBlR/GtGUs/vBv2b1DxaeiVj4Qu/THlHGEjDK4HDoRYae04u
+	OFFjVIxbHurhNfSDn
+X-Received: by 2002:a05:701a:cc47:20b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1c9b9c975f9mr3701525c88.3.1797991222696;
+        Tue, 22 Dec 2026 18:00:22 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm36725730c88.14.2026.12.22.18.00.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:00:21 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:00:21 -0800
+Message-ID: <c9c97e679884a68e324f62304ef38ace@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Anton Bambura <jenneron@nura.eco>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno Sá <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	~postmarketos/upstreaming@lists.sr.ht,
+	Vivek Desai <aqemail@gmail.com>
+Subject: Re: [PATCH v1 1/1] input: adc-joystick: support IIO_CHAN_INFO_PROCESSED
+In-Reply-To: <20261222212539.695504-2-jenneron@nura.eco>
+References: <20261222212539.695504-1-jenneron@nura.eco> <20261222212539.695504-2-jenneron@nura.eco>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -106,126 +105,49 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Authority-Analysis: v=2.4 cv=Sbti5fRu c=1 sm=1 tr=0 ts=6b2b2571 cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
- a=TmCkQIsoJBhEnIzKcSkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwNiBTYWx0ZWRfXwFKGIMDrkIPQ
- qwD5Rx+FeUozIUQoxr3+FhbJoVxTafTS9sP7PbxQlT9NnmaDnBGL4oophAcadmiRuzemRoyxR0s
- 2Sh45Nb4btYJrY3JCkvxZZp5dT3ho/zhCYccTGV37ruoQYaB230D
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwNiBTYWx0ZWRfX/xI5Giszl96I
- z0o4OczEf9QRVlHWTS7rgGBTtCCiTFMGTrYhETy8wqJxnyJC/qhyoW4woKpNMkvKP+xK0r6JVKB
- iEei+G5keLHE0TJN3Zsj353vdZWbC251KezjE71N+QCsCML0bF3H7657f3EYDmhtm+7Nvol8/eC
- BjVwFq9qdv75K1vbVG/lDj2dLoqx/I+lcFMZ/p2sr19nSYVgGUB8YI/rEx1zHwNS3q1e5G/3X3i
- 4yvColmxNC011k1bY4Kn8MGDO2PfaIpIg/5DVJRQLg1B0q6WFXzfxddC7iUgVg+glxuEj+IkUs6
- aEdJxR38i4ri2y2rs9ORrqfkRXf6dZzciwoPBcBqKGdO0p+BUM3PxGOoOAmzPs1lmmKst2bvzpY
- 7oWguhgAlN3uJM/GkvrQI5pxnLhXcgyS9Xs157YYjAH1GSmLmwRGroHbz0nppjCKdJ3AS968B8+
- yAV4JLQGV12dDcr96bQ==
-X-Proofpoint-ORIG-GUID: mJUmM8zqj7sV4NesIxC9BjOO995DKMV4
-X-Proofpoint-GUID: mJUmM8zqj7sV4NesIxC9BjOO995DKMV4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_01,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 phishscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230006
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-From: Jonathan Santos <Jonathan.Santos@analog.com>
+Hi Anton,
 
-The ADAQ7980 and ADAQ7988 are 16-bit µModule data acquisition systems
-that integrate a PulSAR ADC with a reference buffer and an LDO regulator.
-Like the single-channel PulSAR devices already supported by this driver,
-they are pseudo-differential, don't have a configuration register and
-don't require any input data from the host, so no new code paths are
-needed for now.
+On Tue, Dec 22, 2026 at 11:25:39PM +0200, Anton Bambura wrote:
+> This is required to use with qcom-spmi-adc5 driver on SDM845-based
+> AYN Odin handheld console.
+>
+> Signed-off-by: Anton Bambura <jenneron@nura.eco>
+> Tested-by: Vivek Desai <aqemail@gmail.com>
+> ---
+>  drivers/input/joystick/adc-joystick.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joystick/adc-joystick.c
+> index 71aa1f07bc443..fb10ff4a75546 100644
+> --- a/drivers/input/joystick/adc-joystick.c
+> +++ b/drivers/input/joystick/adc-joystick.c
+> @@ -41,7 +41,11 @@ static void adc_joystick_poll(struct input_dev *input)
+>  	int i, val, ret;
+>  
+>  	for (i = 0; i < joy->num_chans; i++) {
+> -		ret = iio_read_channel_raw(&joy->chans[i], &val);
+> +		if (iio_channel_has_info(joy->chans[i].channel, IIO_CHAN_INFO_RAW))
+> +			ret = iio_read_channel_raw(&joy->chans[i], &val);
+> +		else
+> +			ret = iio_read_channel_processed(&joy->chans[i], &val);
 
-Add chip info for both parts, describing a 16-bit unsigned
-pseudo-differential channel with maximum sample rates of 1 MSPS for the
-ADAQ7980 and 500 kSPS for the ADAQ7988. Conversion times were set lower
-than the references to guarantee it is inside the datasheet
-specifications.
+As Sashiko pointed out, calling iio_channel_has_info() directly from a
+consumer without info_exist_lock is unsafe, and we should determine raw
+vs processed once in adc_joystick_probe() instead of checking on every
+poll tick or falling back on -EINVAL during polling.
 
-Signed-off-by: Jonathan Santos <Jonathan.Santos@analog.com>
----
- drivers/iio/adc/ad4000.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+We can't switch unconditionally to iio_read_channel_processed() because
+existing adc-joystick DTBs specify abs-range in raw ADC counts, so we
+need to keep preferring raw when available. Jonathan, would you be open
+to adding a locked consumer helper in drivers/iio/inkern.c to query
+whether a channel supports a given iio_chan_info_enum attribute, similar
+to iio_get_channel_type()?
 
-diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
-index d9e759d33fbf..b17ae92fde60 100644
---- a/drivers/iio/adc/ad4000.c
-+++ b/drivers/iio/adc/ad4000.c
-@@ -157,12 +157,24 @@ static const struct ad4000_time_spec ad7983_t_spec = {
- 	.t_quiet2_ns = 0,
- };
- 
-+/* ADAQ7980 */
-+static const struct ad4000_time_spec adaq7980_t_spec = {
-+	.t_conv_ns = 550,
-+	.t_quiet2_ns = 0,
-+};
-+
- /* AD7980, AD7982 */
- static const struct ad4000_time_spec ad7980_t_spec = {
- 	.t_conv_ns = 800,
- 	.t_quiet2_ns = 0,
- };
- 
-+/* ADAQ7988 */
-+static const struct ad4000_time_spec adaq7988_t_spec = {
-+	.t_conv_ns = 1000,
-+	.t_quiet2_ns = 0,
-+};
-+
- /* AD7946, AD7686, AD7688, AD7988-5, AD7693 */
- static const struct ad4000_time_spec ad7686_t_spec = {
- 	.t_conv_ns = 1600,
-@@ -486,6 +498,22 @@ static const struct ad4000_chip_info ad7988_5_chip_info = {
- 	.max_rate_hz = 500 * HZ_PER_KHZ,
- };
- 
-+static const struct ad4000_chip_info adaq7980_chip_info = {
-+	.dev_name = "adaq7980",
-+	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
-+	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
-+	.time_spec = &adaq7980_t_spec,
-+	.max_rate_hz = 1 * MEGA,
-+};
-+
-+static const struct ad4000_chip_info adaq7988_chip_info = {
-+	.dev_name = "adaq7988",
-+	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
-+	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
-+	.time_spec = &adaq7988_t_spec,
-+	.max_rate_hz = 500 * KILO,
-+};
-+
- static const struct spi_offload_config ad4000_offload_config = {
- 	.capability_flags = SPI_OFFLOAD_CAP_TRIGGER |
- 			    SPI_OFFLOAD_CAP_RX_STREAM_DMA,
-@@ -1207,6 +1235,8 @@ static const struct spi_device_id ad4000_id[] = {
- 	{ .name = "ad7984", .driver_data = (kernel_ulong_t)&ad7984_chip_info },
- 	{ .name = "ad7988-1", .driver_data = (kernel_ulong_t)&ad7988_1_chip_info },
- 	{ .name = "ad7988-5", .driver_data = (kernel_ulong_t)&ad7988_5_chip_info },
-+	{ .name = "adaq7980", .driver_data = (kernel_ulong_t)&adaq7980_chip_info },
-+	{ .name = "adaq7988", .driver_data = (kernel_ulong_t)&adaq7988_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad4000_id);
-@@ -1243,6 +1273,8 @@ static const struct of_device_id ad4000_of_match[] = {
- 	{ .compatible = "adi,ad7984", .data = &ad7984_chip_info },
- 	{ .compatible = "adi,ad7988-1", .data = &ad7988_1_chip_info },
- 	{ .compatible = "adi,ad7988-5", .data = &ad7988_5_chip_info },
-+	{ .compatible = "adi,adaq7980", .data = &adaq7980_chip_info },
-+	{ .compatible = "adi,adaq7988", .data = &adaq7988_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, ad4000_of_match);
+Thanks.
+
 -- 
-2.34.1
-
+Dmitry
