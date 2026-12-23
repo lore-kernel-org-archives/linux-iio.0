@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048608;
-	b=Vl1vltqShFC64nFOs5JGsKwKbzPlVlqvZAtFK3lamYR2+Y2GHy3fob5AmPVEtPXDWwRU
-	 hqeO6DxTVjncy/n1QsoC4bBs1j5CLdgI0rhautbnvHS1akijFTk0+jqYcpPGEwyufoIui
-	 9GnAOWJRs0hco7LRibboL2nphwDJy8fncGQ509GMMRV9CATHwV+vJv0hOae2HpiRNyaHK
-	 gmKMeHcBt0lHt6pkcaIK4OGoCC4Q/RYS7dC8nB1BiGYkB3aDG+Qvv+IRYxHWBB5n9fvfo
-	 sPxLxsnaGNVeZUaQ/T4QKS0whcBfFdfFcZa8YlDGGYpMkfknpQezWufJuztInAnnH4g==
+	t=1798048892;
+	b=S0iLo/62PqBnf3/5RrDqtlTJ57aegWiTwsni8U8IErl16+YAnwpjGbsZPKRSNnbuoxua
+	 s3+0fj4E0JjrDP1RYjgn6iB8UJ81Kox73WYdkZT1foJQ5j70J4PHXizVEFMKU1u1jFEj5
+	 uyTo2yn0CeTTdKNky84tYA7HTkgkMh4ixwR8jlPLv5dwGY8bWk1Z9b5Q4J3t5LDd42aI1
+	 XPmGT480ZuYVeRYibKmBCZI2lLniulOytMzK+nBUjLKtARCGXT/jCq0zsS/lJTm8/Jh7Y
+	 Kw8Mjd1OjV+8d2pIN2V1u74SwKfH/ymaa4XxP7kTP862ASfrXMzaoNUwYy2Ls3tppLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048892;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
-	b=BMuHN4Ar4R9YMoKcdh2KpUvX8TGj+G+7pbVxzBd4epj7eDgAAkn314KTqrKEsR98nqbT
-	 excDUh+l9Jgzidv27Yp+NicsR3PXjMANau2mT0D04fSa2OObpO+ODmX4aC5Hfvn8zjgcz
-	 KvZQy86pGUw77iCZ2YbLG3bQvYw8/tG+l0CS8rpbtWB87J7Vml1R47RG1RtQvsXIHZGQ1
-	 T+CfjLjUzq8Sl5SsMxNGx/lL7um7/ug0PN9EHdkTbWTW9uPypZNwuVZ9GPk9ALAYE7Mdw
-	 MuCoXdw7SvwCeO2EtbdVXU01o5g+iM5eLCou0ALN3FoAkev598Nu9auPa+kW1ao1dNw==
+	bh=cfiBkw6flX6a8vGfIVO0a/tFPS6M5Uoh1ngRyiaxC4k=;
+	b=0Ob7KwIe+J+SWvhbLRXEpFrBouu72gOdaW54hZ7w8NT1RBw+MqUu3ctHWxEL+9qGHln+
+	 vVO95jqPOn1ragnuZATSzWyevH+40gjm6Mu/WtN1pr81ZCjx83/xOruMJQRp28JfBvRmj
+	 NHeN4LrUkYeoEBVWFr9k4mCK/Bhh5HHUjSIaJHS/z3x3i2+q/FcuteSvQGgBkOn90NxxZ
+	 NHxZsv2tARKxZSUp5Dm+NijeaXpCX32mugqfMPSFGfDsGwqZJA98oAHwqgqDCHxdpTbvN
+	 Buysk9upScqFvrF3LS4D7utAIq0HKRI6b0GvrDqNzCGifgrWrPR9FEDad5ssl1wLLFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KxX+l/LN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B507606A31A;
-	Wed, 23 Dec 2026 17:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDCB606A31A
+	for <linux-iio@vger.kernel.org>; Wed, 23 Dec 2026 18:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B07A1F000DB;
-	Wed, 23 Dec 2026 17:56:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxX+l/LN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F7661F000D9;
+	Wed, 23 Dec 2026 18:01:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798048608;
-	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
+	s=k20260515; t=1798048892;
+	bh=cfiBkw6flX6a8vGfIVO0a/tFPS6M5Uoh1ngRyiaxC4k=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YXVBYIA4IrHJPMBk8xWlXAo+AnaU3n0gpJMjo4Jq5kmaqA5iQX1mFXT7FCVCEcn+0
-	 lueShxnbOQrhJhTKPopqwwapRnxqs2svGsgt41CmoAqbYAgeytVmk+tdJGvI83fEP6
-	 fE+D1rwkLpin5veHPaf6o/xBY6x0HZDF1sGhznzUBnJ3e4r6tzIWR9V3mscA2lS2vj
-	 n7PFcuqqkgQpUjwnkk3/68Ubqp+AF+u3ktQ2CW3Wb5dqHV/Xhijv2Fw2QF12lj0xKh
-	 lHkrIBE+9UKXICickj8/gq37IuWgo811R8JjuGDjFwcIj0MQYq1PXENpcOZCUv9gTT
-	 q8zIjbV6fQemg==
-Date: Wed, 23 Dec 2026 17:56:37 +0000
+	b=KxX+l/LNQaBgujLXBBiQczh+bMbkMrb4e7BrFPCRKNlPQBwCE2V8qGo6EWghyxZcR
+	 kRZZmo479w1t0Ik+XUlTWNhJKtaRw8Up/6twIEQEjEKfud7tcWhI6LZIF1Eq9b6N25
+	 pEv9KlOCa5z+vLmOfX8pAz+/ulI38j3/pPePqf8UPlyiUNYnO6TPTnEsMyP93slTQP
+	 ZiSMKCKiAgv/Gx5ESsHsRKYEQEDeQ/YE3jbPW89rJZQwnrzkrWfcwcA8YI5t99Rkl2
+	 7zG3wZ2FWlANWd4HyzlltuONMRAB+m+KKimdKpC6ZiNUtq+Mzuqy38yFoGStniopJ5
+	 aDMvUlpKn46WQ==
+Date: Wed, 23 Dec 2026 18:01:24 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v3 5/5] iio: adc: Add support for ADA4355 and similar
- ADCs
-Message-ID: <20261223175637.1bb23667@jic23-hlaptop>
-In-Reply-To: <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
-References: <cover.1797961545.git.marcelo.schmitt@analog.com>
-	<1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
+To: Viral Patel <viral8854@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2] iio: magnetometer: tle493d: Enforce power-cycle time
+ after enabling vdd
+Message-ID: <20261223180124.6d17cdb8@jic23-hlaptop>
+In-Reply-To: <20261222-tle493d-vdd-delay-v2-1-a21353a6c6b7@gmail.com>
+References: <20261222-tle493d-vdd-delay-v2-1-a21353a6c6b7@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,208 +64,86 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 15:01:09 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+On Tue, 22 Dec 2026 23:14:41 +0530
+Viral Patel <viral8854@gmail.com> wrote:
 
-> The ADA4355 and AD4356 are 14-bit, 125 MSPS, analog-to-digital converters
-> with integrated analog front-end. These chips can be embedded in different
-> applications and mainly operate as programmable transimpedance, current to
-> bits receiver micro modules. Device configuration is made over SPI while
-> conversion data is streamed over a serial LVDS interface handled by an IIO
-> backend.
+> The datasheet specifies a power-cycle time, tAPC, of up to 400 us,
+> measured from vdd reaching 0 V at power down to vdd being back up. The
+> driver does not know when vdd was last turned off, for example if it is
+> unbound and quickly bound again.
 > 
-> Add an IIO device driver for ADA4355 and similar designs, providing device
-> configuration, debugfs register access and buffered captures through the
-> IIO backend framework.
+> Sleep for the maximum tAPC after enabling vdd, so that it has always
+> elapsed before the sensor is accessed. This also covers the 10 us
+> maximum supply ramp time (tPUP).
+
+No it doesn't.  When that says maximum, it's about how slow a ramp can
+be without browning out the device.  The actual ramp speed is a property
+of the circuit and the regulator being enabled, not something this driver
+needs to care about.
+
+Anyhow I'll just delete that sentence whilst applying.
+
+Applied, thanks!
+
+Jonathan
+
+
+
 > 
-> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Our old friend sashiko found various things I missed such as the naming
-being out of sync for gpios here and in the dt binding.
-https://sashiko.dev/#/patchset/cover.1797961545.git.marcelo.schmitt%40analog.com
-
-
-A few other things inline from me.
-
-> diff --git a/drivers/iio/adc/ada4355.c b/drivers/iio/adc/ada4355.c
-> new file mode 100644
-> index 000000000000..c4462f57ca26
-> --- /dev/null
-> +++ b/drivers/iio/adc/ada4355.c
-> @@ -0,0 +1,823 @@
-> +// SPDX-License-Identifier: GPL-2.0+
+> Signed-off-by: Viral Patel <viral8854@gmail.com>
+> ---
+> This applies on top of the testing branch, where the driver was added
+> in 22e29c7007ef ("iio: magnetometer: add Infineon TLE493D-W2B6 driver").
+> Jonathan, feel free to fold it into that commit instead.
+> 
+> Build-tested only (W=1, sparse), as my board is not available right
+> now. vdd is always on there, so it would not show the difference
+> anyway.
+> 
+> AI disclosure: Claude (via Claude Code) wrote the patch and the commit
+> message at my request. The delay is the datasheet's tAPC figure I
+> pointed to on the list, and I reviewed the change.
+> ---
+> Changes in v2:
+> - Correct the description of tAPC: it is a power-cycle time, not the time
+>   from power on to ready (Jonathan)
+> - Rename the define and update the comments to match
+> - No functional change
+> - Link to v1: https://lore.kernel.org/r/20261222-tle493d-vdd-delay-v1-1-9f5f9a13f7ea@gmail.com
+> ---
+>  drivers/iio/magnetometer/tle493d.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetometer/tle493d.c
+> index 6d9765ec0559..93a0017e5551 100644
+> --- a/drivers/iio/magnetometer/tle493d.c
+> +++ b/drivers/iio/magnetometer/tle493d.c
+> @@ -91,6 +91,11 @@
+>  #define TLE493D_ADDR_REG	GENMASK(4, 0)
+>  
+>  #define TLE493D_RESET_DELAY_US	30
 > +/*
-> + * Analog Devices ADA4355 device driver
-> + *
-> + * Copyright (C) 2026 Analog Devices, Inc.
-> + * Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
-> + *
-> + * Expanded and improved version made on top of preliminary code from:
-> + *	Antoniu Miclaus <antoniu.miclaus@analog.com>
-> + *	Pop Ioan Daniel <pop.ioan-daniel@analog.com>
+> + * Maximum tAPC in the datasheet: from vdd reaching 0 V at power down to
+> + * vdd being back up. Not a power-on to ready time, which is not specified.
 > + */
+> +#define TLE493D_POWER_CYCLE_US	400
+>  /* A full range conversion takes about 175 us */
+>  #define TLE493D_CONV_US		175
+>  #define TLE493D_POLL_US		50
+> @@ -535,6 +540,9 @@ static int tle493d_probe(struct i2c_client *client)
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "failed to enable vdd regulator\n");
+>  
+> +	/* vdd may have only just been turned off, so allow a full power cycle */
+> +	fsleep(TLE493D_POWER_CYCLE_US);
 > +
-> +#include <linux/bitfield.h>
-> +#include <linux/bitmap.h>
-> +#include <linux/bitops.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/clk.h>
-> +#include <linux/debugfs.h>
-
-Needed?  I only spot the IIO callback that doesn't need this header.
-Check all these includes one more time to make sure they are in use.
-
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-
-Do we need device.h?  Generally there are more specific headers that are
-a better choice but I haven't checked carefully enough to be sure here.
-
-> +#include <linux/err.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/seq_file.h>
-> +#include <linux/slab.h>
-> +#include <linux/spi/spi.h>
-> +#include <linux/units.h>
-> +
-> +#include <linux/iio/backend.h>
-> +#include <linux/iio/iio.h>
-> +
-> +#define ADA4355_CHIP_CONFIG_REG			0x00
-> +#define ADA4355_CHIP_ID_REG			0x01
-> +#define ADA4355_CHIP_ID				0x8B
-> +
-> +#define ADA4355_DEVICE_INDEX_REG		0x05
-> +#define ADA4355_TRANSFER_REG			0xFF
-> +#define ADA4355_TRANSFER_OVERRIDE		BIT(0)
-I'm a big fan of indenting _REG and the fields differently to make the
-difference stand out a little. E.g.
-
-#define ADA4355_TRANSFER_REG			0xFF
-#define   ADA4355_TRANSFER_OVERRIDE		BIT(0)
-
-But this one is up to you if you strongly prefer to not do that for some
-reason.
-
-
-> +
-> +#define ADA4355_USER_PATT1_LSB_REG		0x19
-> +#define ADA4355_USER_PATT1_MSB_REG		0x1A
-> +#define ADA4355_USER_PATT2_LSB_REG		0x1B
-> +#define ADA4355_USER_PATT2_MSB_REG		0x1C
-
-These are treated as a 32 bit value for the pattern later. I'd treat
-it as a pair of 16bit to match the register definitions.
-
-> +#define ADA4355_USER_PATT_LSB_MASK		GENMASK(7, 0)
-> +#define ADA4355_USER_PATT_MSB_MASK		GENMASK(15, 8)
-
-That sounds like an endian conversion being hand coded. Better to just
-do the endian conversions.
-
-
-> +#define ADA4355_SERIAL_OUT_DATA_CNTRL_REG	0x21
-> +#define ADA4355_SERIAL_OUT_LANE_MODE_MASK	GENMASK(6, 4)
-> +#define ADA4355_DDR_ONE_LANE_WORDWISE		0x4
-> +#define ADA4355_DDR_TWO_LANE_BITWISE		0x2
-> +
-> +#define ADA4355_SERIAL_CHANNEL_STATUS_REG	0x22
-> +#define ADA4355_RESOLUTION_SAMPLE_RATE_REG	0x100
-> +#define ADA4355_125_RATE			0x06
-
-> +
-> +static int ada4355_calibrate_prepare(struct ada4355_state *st)
-> +{
-> +	unsigned int reg_vals[ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_LSB_REG];
-> +	struct iio_backend_data_fmt data = {
-> +		.enable = false,
-> +	};
-> +	int ret;
-> +
-> +	/*
-> +	 * The channel spec already accounts for the 14-bit sample being left
-> +	 * aligned in a 16-bit word, so the backend format conversion stays off
-> +	 * both during and after the calibration.
-> +	 */
-> +	ret = iio_backend_data_format_set(st->back, 0, &data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = ada4355_testmode_set(st, ADA4355_TEST_MODE_USER);
-> +	if (ret)
-> +		return ret;
-> +
-> +	reg_vals[0] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[1] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[2] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[3] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
-
-
-For SPI we are still assuming (I think) that regmap might require dma
-safe buffers and the reg_vals here isn't DMA safe.  In practice regmap might
-always copy them but we shouldn't assume it does as maybe that will change in future.
-
-These seem to be a pair of endian conversions of 16bit values.  Use that rather
-than FIELD_GET() with 8 bit masks.  Sure endian conversion is a bit odd for
-a pattern, but then the registers are called MSB and LSb so I think it makes sense anyway.
-
-
-> +
-> +	ret = regmap_bulk_write(st->regmap, ADA4355_USER_PATT1_LSB_REG, reg_vals,
-> +				ARRAY_SIZE(reg_vals));
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_chan_enable(st->back, 0);
-> +}
-
-
-> +static int ada4355_setup(struct ada4355_state *st,
-> +			 struct ada4355_chip_info const *chip_info)
-> +{
-> +	struct device *dev = &st->spi->dev;
-> +	struct gpio_desc *gpio_vld_en;
-> +	struct gpio_desc *gpio_lfp;
-> +	unsigned int id;
-> +	int ret;
-> +
-> +	gpio_vld_en = devm_gpiod_get(dev, "adi,vld-en", GPIOD_OUT_LOW);
-> +	if (IS_ERR(gpio_vld_en))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_vld_en),
-> +				     "Failed to find adi,vld-en-gpios\n");
-> +
-> +	if (gpio_vld_en) {
-> +		gpiod_set_value_cansleep(gpio_vld_en, 1);
-> +		fsleep(1000);
-> +	}
-> +
-> +	gpio_lfp = devm_gpiod_get(dev, "adi,lfp", GPIOD_OUT_LOW);
-
-Seems to be fsel now... (sashiko actually caught this, not me! :)
-
-> +	if (IS_ERR(gpio_lfp))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_lfp),
-> +				     "Failed to find adi,lfp-gpios\n");
-
-> +
-> +static int ada4355_interface_setup(struct ada4355_state *st)
-> +{
-> +	int ret;
-> +
-> +	ret = iio_backend_num_lanes_set(st->back, ADA4355_MAX_DATA_LANES);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_interface_data_align(st->back,
-> +						ADA4355_SYNC_TIMEOUT_US);
-
-Things are getting more relaxed about line lengths in IIO over time and
-this sort of thing where it goes a bit over is now fine one line.
-
-> +}
+>  	tle493d_reset(data);
+>  
+>  	ret = tle493d_init(data, iicadr);
+> 
+> ---
+> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+> change-id: 20261222-tle493d-vdd-delay-4a9480b3f811
+> 
+> Best regards,
 
