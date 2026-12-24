@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798085281;
-	b=uIPYESVN2u+Uh/Jj5vnBb6+0rhZIinV8PubP9oIN6Pb7epmhILOktHph1QHmv1ArgNWW
-	 +/On/7jOOjoYvCZKJsXiq8vpjSyhCDyUf8I7IltpxsCJKShHgiQ88KUd5VUrdzve3jwzU
-	 GYITgPewcFEijxB9wStBozmTdvRNd5glkhXuwjxhRKczUmgoTLRMoXnILW2+tfqeQgkBJ
-	 7c7e2R36mq4tayhwcTjE8iAlLf68N9auWx3peXM6NrLkj8xRcQx3qRPXIoMX568kAIeZN
-	 NvTiY6NEXcCeYxovFfRhtP1eR/JOGPrvQ130QsVkzlq7oq0QhWG8asTPZIgVI+CvCtg==
+	t=1798108005;
+	b=IDsWosJ3I0Kef/kOHI6vHSGLTT/CkpNnHQG+q0wMXgP19dFQcQB+spLqeYxG6f5LtX1M
+	 tEs8jIpKEE7TTeDTnKzH8OagQE606dPvBBpU/uxNLR8rJWIbEPG4o28vmc2nuzzu4e0su
+	 BtklIDIJGPSA00ms+G9Y426eyXkgpgcbNxOjfB3wxbhmc2R7wqzToxI56mFOgPVTTYzRN
+	 K+fIobMq8R863u9arwZGsrMVtXcVV6eJUaAFjh330tjqR9piX7XE2bQshovZ/DzfVXw3g
+	 h6eOq03uAyNBHcEY/qs0+ht9hDxEcPlrt6kNtyUdoT1lzyZu9s8OZKZujjlUawUsvWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085281;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=kDhsuRDhriBexmnVdJEEUIk4gpkOIuevBT1VkdKPv2g=;
-	b=QPZY4Pazs+K9Q8YTgoZ6Cdv18hVQcE07wpMfr0k4L3z6Y7ucVun/36m1irmJYlQLjndS
-	 jMh68apyNuMbZYj1wrbJrKJwxgnuOWHt9edkI5rngRjlS7Zi9lKZI3FU7L0RYanFTf2Jc
-	 aZOCoG0lWmk2287QW8ryq+4e/ZWvrbBxgwQujvacHEBoaF1Y1DzjNthrq3G1wjumS6BrL
-	 k6aTUjPoj6KGoubPDCDcKpt9Gh6FZ401toMi0Ua4wozfNGYD0jFRVHyg6L33tu4fJMcWN
-	 UtEkgnCFO4+7goiO9JuvkEqkxA+ixLivotokSK3c2YVVFXHdRBU7Cdk9gHZK4HfReRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108005;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=;
+	b=ISVpRK6NsBZyApm6OQSHTm82i5q50fQpFrhzCYepJNKV6uELiWYacwybrXt8dDav2vs6
+	 x7wLSvkro7uuyLuF5LtyQQaq5O05MawYHHvN2dEok/EJB3Zc0/0eehMXZ3sNh1duQQCNB
+	 A4TZ+KTFPlhVWI9ePO8tmM79BsrMcEwcuhAm1V7dfY8KoP+X/X43Kgyfkqkz4kbWnSXfJ
+	 oLS2hX0dkqemzHb0qKJrjcjEQvVXB0J/LuNgGRf76/GGl6FnW58JXFzCXQaHuBQ1a6j7w
+	 ktwuyeoPPl+x3IT6z+kCz7i0RMW0/ipikfB/UkHSbgIfyVsPRCizMeNHunmKvZJtIAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTy66h79;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b="J2/dWM5P";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D238606A339;
-	Thu, 24 Dec 2026 04:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6460A606A31A;
+	Thu, 24 Dec 2026 10:26:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6460A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTy66h79
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798085280;
-	b=GwDdiBpgXjnEkH/MdR30tjbC0nkIiU1Z6DvGh5HFm3yKs7lLN5zrqI3siuI6YHD+zBqW
-	 Qh1DnFHhEcK9GxB22JdhW2gI/HprrAGnZpmRVQATxsOfw2/D/KlROc1i9HbYtYfiTGhRZ
-	 tO54RG7H7LNrEkTThaQms3QGWzx084PdR+hYo0dfDVZQ4JfYv4yl13fioCROiV3THUeqR
-	 RL0ZVJ8ZHtsHbTWFR+1G0bdJ8V9ec6PWLL1gCDEm2YptcsG+3yUNoxT3tHIb4DmdjYbrg
-	 TsYWc4eJdseyYoDZM8z7WtsW+GDnTFkxmi5YbXVJHzZStCOZW1SN3aNiB4LakN6vOig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798085280;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=kDhsuRDhriBexmnVdJEEUIk4gpkOIuevBT1VkdKPv2g=;
-	b=HqhRMZdKcmUx0b/sxeHpCktz2drHLuEK8bQRuuYVxMIW8lmKnmnnpbKsrpkTeW/s2aT+
-	 HLxqkIxrlLzDBwm+dh2UA/BruDjh9NGndfdbAtvJX2VAGVY2yJY49mp+i/P6JubrpUvsv
-	 ceoLY8/zcfz6K8rvznQIoqpMxrSMRrNWJEGoCPMcYfejG0r8iTT8rvVjkz6H0T6uJ2rW7
-	 3MfTCa2rQ8kCZW+7x6KOKCgPH1ebI4rOY1YrukCfgpxxF7oxQ7977xD6yaQ9q3FfR/WrA
-	 9JZlCxUUnB6ud84w8CcIjdRE0o4q4Tn+Sl7Vh+rsr/69K4zm8kq9nUTnnNQj+9oi/wA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E4B61F000D9;
-	Thu, 24 Dec 2026 04:08:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798085280;
-	bh=kDhsuRDhriBexmnVdJEEUIk4gpkOIuevBT1VkdKPv2g=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=hTy66h79JMGnjz5HkepQVDgJoCGnAouVAHslGG0z3CyO+vTrxQmexGnGaJr57xwSi
-	 JrB40M01OwLLyIVHVroaAQx+uVm11UmZcdq1CQGMyxYxNvmpJ/wGBHuPEu05yYHTSB
-	 zjyXF96Tsewo7E7G0H1tl65WADyouCHc7DndyfgEZzhS72uUUX3Ln/saq9lO2CS+ho
-	 pSNeO9sxKjkq23s7X7FNDwSK5YHMTiFMBfwn75wcBnP3KstJhm1wz9DC6RnxtAXwfF
-	 xo2b5xP7qgQYaUwOSgsSATnI9nSinl/Zg+n4V+FgLAIIH6EcN4fcHIUy0DhPDdOg8I
-	 C+lBCilwly4dg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3EDB57337;
-	Thu, 24 Dec 2026 04:07:59 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v2] iio: buffer: protect iio_buffer_flush_hwfifo() with
- info_exist_lock
-Date: Thu, 24 Dec 2026 12:07:58 +0800
-Message-ID: <20261224040758.475-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=J2/dWM5P
+ARC-Seal: i=1; a=rsa-sha256; t=1798107992; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=HBzv93A1rzDn6lZo6Fejaq7//VQXciNm1cWs6rfoeqHid5HpzSKlluMEI9aO/58Tq6vsf4WgEjYNCUqX5XN5wFi43nznnfwjFIV+HO/lWdsoREr1hDztGi06/TcssjIX9gZz5Y3sP6N1+6/adyhfBpx4b/BCP9BaylRDOWnX43I=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798107992; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; 
+	b=hSPeNBJ9U44k9h684wXFOuvA425H2/ebsIy5dZ1GQX9nb08XiwWYPGibJZjmxHG6HTvMPEU0Tph5xMtE7GlPenXihlv/+0reInFmRtBHeycEDucKwtZrdk7dXnto2sigMR/S1FdodBSqIOklolrbp5NO+PjkSPqzZIlxUqp5Opw=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=J2/dWM5PRbumlDE3RuZEU5wGkdTPPVPyMEUNkUNCG2zRVDqw6ucj+5Duwko85r4HcZdJhwfJrcWbbPrkLxL+HTXea4c09RWUlkg0F95oXK4L2ucpRHAEXZ126swBGvxg+BJ5VEl+Zrk+MotXb6S3Gqw2Q7kwv4lTT4vB3SGR01c=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798107991523668.7329686669152;
+	Thu, 24 Dec 2026 11:26:31 +0100 (CET)
+From: Luciano Nery <luciano@lucianonery.dev>
+To: ariana.lazar@microchip.com,
+	jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: dac: mcp47feb02: fix powerdown state read back at probe
+Date: Thu, 24 Dec 2026 10:26:30 +0000
+Message-ID: <20261224102630.1988169-1-luciano@lucianonery.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -92,73 +69,50 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798085278; l=2180;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=yZheReTk0q+6QE+DOFrWGu2UV1YZzyx3K0K83p0ErGo=;
- b=Mc3HPycdY3tfdUXy6bjZV5hvAUVoEW1JDGMyoJAvrFr0W2wNhf4w1BN1B+EBTVCPh1FRDtMjd
- OXFxYMGNHceAXfA5nCZ1hrNnQBTNjhQJ6hwLaKw1nVEX9WVhsbVdQeG
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-From: Bin Luo <luob87709@gmail.com>
+At probe the driver reads the power-down bits of each channel, but it
+derives the powerdown flag from the mode index, which is the register
+value minus one. For a channel that is powered down with 1 kOhm to
+ground, the default mode, the index is 0, so out_voltageY_powerdown reads
+0 although the output is off. This happens when the driver is bound again
+while the chip keeps its state.
 
-iio_device_unregister() disables buffers and clears indio_dev->info
-under info_exist_lock, but iio_buffer_flush_hwfifo() dereferences
-indio_dev->info->hwfifo_flush_to_buffer without holding that lock.
-A concurrent device removal during iio_buffer_read() can clear
-indio_dev->info right before that dereference and cause a NULL pointer
-dereference in iio_buffer_ready(), or invoke the flush callback while
-teardown is in progress.
+Use the register value instead.
 
-Take info_exist_lock in iio_buffer_flush_hwfifo() and check that
-indio_dev->info, hwfifo_flush_to_buffer, and iio_buffer_is_active()
-are still valid before calling the driver callback.
+The bug was found with the help of an AI coding assistant, which also
+helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+Opus 5.6 subagents.
 
-Fixes: f4f4673b7535 ("iio: add support for hardware fifo")
-Fixes: c6f67a1f55a7 ("iio: allow userspace to flush the hwfifo with non-blocking reads")
+Tested in QEMU with i2c-stub by powering the channel down in each mode
+and binding the driver again, not on real hardware.
+
+Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 ---
-Changes in v2:
-- Rewrite the commit message to be shorter and clearer.
-- Summarize the prior mailing-list check below the cut line (Andy).
+pls dont judge me for the AI, I already got another model, but I didn't
+want to throw away the limits we got for Christmas and already had
 
-Prior list check: searched lore.kernel.org/linux-iio for info_exist_lock
-fixes; previous patches touched iio_disable_all_buffers() and inkern.c,
-and none touched iio_buffer_flush_hwfifo(). Verified the race is still
-present on iio/fixes-togreg and iio/testing.
+ drivers/iio/dac/mcp47feb02-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/iio/industrialio-buffer.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/iio/industrialio-buffer.c b/drivers/iio/industrialio-buffer.c
-index 87a16d0..db7cf6a 100644
---- a/drivers/iio/industrialio-buffer.c
-+++ b/drivers/iio/industrialio-buffer.c
-@@ -82,9 +82,15 @@ static size_t iio_buffer_data_available(struct iio_buffer *buf)
- static int iio_buffer_flush_hwfifo(struct iio_dev *indio_dev,
- 				   struct iio_buffer *buf, size_t required)
- {
--	if (!indio_dev->info->hwfifo_flush_to_buffer)
-+	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(indio_dev);
-+
-+	guard(mutex)(&iio_dev_opaque->info_exist_lock);
-+	if (!indio_dev->info || !indio_dev->info->hwfifo_flush_to_buffer)
- 		return -ENODEV;
+diff --git a/drivers/iio/dac/mcp47feb02-core.c b/drivers/iio/dac/mcp47feb02-core.c
+index 30c23df6294e..a395e97a9cac 100644
+--- a/drivers/iio/dac/mcp47feb02-core.c
++++ b/drivers/iio/dac/mcp47feb02-core.c
+@@ -879,7 +879,7 @@ static int mcp47feb02_init_ctrl_regs(struct mcp47feb02_data *data)
  
-+	if (!iio_buffer_is_active(buf))
-+		return 0;
-+
- 	return indio_dev->info->hwfifo_flush_to_buffer(indio_dev, required);
- }
+ 		pd_tmp = field_get(MCP47FEB02_VREF_PD_MASK(i), pd_ch);
+ 		data->chdata[i].powerdown_mode = pd_tmp ? (pd_tmp - 1) : pd_tmp;
+-		data->chdata[i].powerdown = !!(data->chdata[i].powerdown_mode);
++		data->chdata[i].powerdown = !!pd_tmp;
+ 	}
  
+ 	return 0;
+
+base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
 -- 
-2.43.0
-
-
+2.47.3
 
