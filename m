@@ -1,65 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798108005;
-	b=IDsWosJ3I0Kef/kOHI6vHSGLTT/CkpNnHQG+q0wMXgP19dFQcQB+spLqeYxG6f5LtX1M
-	 tEs8jIpKEE7TTeDTnKzH8OagQE606dPvBBpU/uxNLR8rJWIbEPG4o28vmc2nuzzu4e0su
-	 BtklIDIJGPSA00ms+G9Y426eyXkgpgcbNxOjfB3wxbhmc2R7wqzToxI56mFOgPVTTYzRN
-	 K+fIobMq8R863u9arwZGsrMVtXcVV6eJUaAFjh330tjqR9piX7XE2bQshovZ/DzfVXw3g
-	 h6eOq03uAyNBHcEY/qs0+ht9hDxEcPlrt6kNtyUdoT1lzyZu9s8OZKZujjlUawUsvWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108005;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=;
-	b=ISVpRK6NsBZyApm6OQSHTm82i5q50fQpFrhzCYepJNKV6uELiWYacwybrXt8dDav2vs6
-	 x7wLSvkro7uuyLuF5LtyQQaq5O05MawYHHvN2dEok/EJB3Zc0/0eehMXZ3sNh1duQQCNB
-	 A4TZ+KTFPlhVWI9ePO8tmM79BsrMcEwcuhAm1V7dfY8KoP+X/X43Kgyfkqkz4kbWnSXfJ
-	 oLS2hX0dkqemzHb0qKJrjcjEQvVXB0J/LuNgGRf76/GGl6FnW58JXFzCXQaHuBQ1a6j7w
-	 ktwuyeoPPl+x3IT6z+kCz7i0RMW0/ipikfB/UkHSbgIfyVsPRCizMeNHunmKvZJtIAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b="J2/dWM5P";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798108918;
+	b=ZaZ7PzDYy4YeTv30VZKWb9uHPHbamKWT17x5R6zB0h1RoFBbGPFh5asL6vEz+OvlZp54
+	 BunfUPypiOibTgCJjNj0VJxkGvMrUEPiMsj4FNyUkNwCN2xVSb8bPUWSDGanq90uXOI2u
+	 IYnn+WSHVrhVaAm5+mDkhSp7VY4bNXwQ7WGthb4hN7mOuNm1+nE4XcsKcsO0m9Vg5dwWo
+	 OE9bPgp62ZrSARK6xQkYJdDphWR8B6t15siy4WRLAwn85+ym5Y4CTYuL/0jVdoH0Qr/K8
+	 TZMudM9mh9qWo1KGu6Oiur70z/JNKyioyUlR2CsG4FIcmumdvnkcEoG/JYBG1c1ZLeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108918;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=+aWPo+mAuleTzFd/xRpm0c5pbVeZWOrf00hn3CtFSXA=;
+	b=jyMqoE9xYzJdAm8Wfnm8KPMGnWNPM8oyTXcn2wyh3mKpKFa0aMvLrbINpjwSZHbljjVr
+	 NeXZsF9P/wgPHnbNDuM1vWWhBIsdIu70wh8gZ0YT8uO6lW2AEIjKAORqRz4aqPDB0sAYJ
+	 6zXG8BOqypYLyYO0lpQ9YpSOXL3HgpSsmlvzbhhMg/4vmvz+jDep14VWTyDxWLLAcOBj1
+	 vmUv7yycA0wHEqzVGHsjAh/Di2xQAlfxNnvfFRnEjUMS91LJLi+9/1L4ARHm/JZAsJ+JS
+	 vpNdnZ2KORNW8bypKHDEEaEQNaO+DcgFz9vpkzTLt2CxqO0dJO5feud+rYjXRsqj8Tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GfZnXOmg;
+	arc=none smtp.remote-ip=91.218.175.210
+Received: from out-210.mta0.migadu.com (out-210.mta0.migadu.com [91.218.175.210])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6460A606A31A;
-	Thu, 24 Dec 2026 10:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6460A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF7C606A320
+	for <linux-iio@vger.kernel.org>; Thu, 24 Dec 2026 10:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF7C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=J2/dWM5P
-ARC-Seal: i=1; a=rsa-sha256; t=1798107992; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HBzv93A1rzDn6lZo6Fejaq7//VQXciNm1cWs6rfoeqHid5HpzSKlluMEI9aO/58Tq6vsf4WgEjYNCUqX5XN5wFi43nznnfwjFIV+HO/lWdsoREr1hDztGi06/TcssjIX9gZz5Y3sP6N1+6/adyhfBpx4b/BCP9BaylRDOWnX43I=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798107992; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; 
-	b=hSPeNBJ9U44k9h684wXFOuvA425H2/ebsIy5dZ1GQX9nb08XiwWYPGibJZjmxHG6HTvMPEU0Tph5xMtE7GlPenXihlv/+0reInFmRtBHeycEDucKwtZrdk7dXnto2sigMR/S1FdodBSqIOklolrbp5NO+PjkSPqzZIlxUqp5Opw=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=J2/dWM5PRbumlDE3RuZEU5wGkdTPPVPyMEUNkUNCG2zRVDqw6ucj+5Duwko85r4HcZdJhwfJrcWbbPrkLxL+HTXea4c09RWUlkg0F95oXK4L2ucpRHAEXZ126swBGvxg+BJ5VEl+Zrk+MotXb6S3Gqw2Q7kwv4lTT4vB3SGR01c=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798107991523668.7329686669152;
-	Thu, 24 Dec 2026 11:26:31 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: ariana.lazar@microchip.com,
-	jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: dac: mcp47feb02: fix powerdown state read back at probe
-Date: Thu, 24 Dec 2026 10:26:30 +0000
-Message-ID: <20261224102630.1988169-1-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GfZnXOmg
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tX6WoxELkiFKUvyHHA0R2qu3ZwOXlRzTwYc0tbuJMAY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798108915; v=1; x=1798713715;
+ b=GfZnXOmgCHU7PnVpdq3JhoF2gzhPBfmDuMBXq5fHe2mhnkDfYnr3+jtCUSIO/R9PMeKKHPpe
+ 8gKjYJaMIGStHYG9to81bZv+tT5tn6ZNLzRwGEWZNy7EZhSP19nN6MAZele5IQKlaJT+WNaN4Gc
+ 86qpKuaNaSqSOmWLzKm1SuHs=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c54dc25677be66ed;
+	Thu, 24 Dec 2026 10:41:53 +0000
+X-Mizu-Trace-ID: c54dc25677be66ed
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -69,50 +56,50 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/2] iio: imu: Add driver for QST QMI8658C
+From: Siratul Islam <siratul.islam@linux.dev>
+To: Albert Wong <nanami@yosoro.hk>
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261223-qmi8658-v2-v4-2-906a33f141f3@yosoro.hk>
+References: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
+ <20261223-qmi8658-v2-v4-2-906a33f141f3@yosoro.hk>
+Date: Thu, 24 Dec 2026 16:41:42 +0600
+Message-Id: <179810890284.2769.16108000460076446546.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798108907; l=562;
+ i=siratul.islam@linux.dev; h=from:subject:message-id;
+ bh=tX6WoxELkiFKUvyHHA0R2qu3ZwOXlRzTwYc0tbuJMAY=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
+ 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QBBR0GxewTu+/ovFWXWhkHnGV6hhUCd2alE8hnPowc09xMM9OEtm2UMSZGVjVF78kOMNCM2UQQO
+ 0ATUctO3/hgI=
+X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
+ fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-At probe the driver reads the power-down bits of each channel, but it
-derives the powerdown flag from the mode index, which is the register
-value minus one. For a channel that is powered down with 1 kOhm to
-ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-0 although the output is off. This happens when the driver is bound again
-while the chip keeps its state.
+On Wed, 23 Dec 2026 18:28:16 +0800, Albert Wong <nanami@yosoro.hk> wrote:
+> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
+> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
+> with scale, shared 6DOF ODR configuration, and mount-matrix.
+> 
+> This initial submission covers I2C direct-mode reads and keeps both
+> sensors enabled while bound; hardware FIFO buffering and runtime PM are
+> left for follow-up patches.
+> 
+> [...]
 
-Use the register value instead.
+Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Opus 5.6 subagents.
-
-Tested in QEMU with i2c-stub by powering the channel down in each mode
-and binding the driver again, not on real hardware.
-
-Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
-pls dont judge me for the AI, I already got another model, but I didn't
-want to throw away the limits we got for Christmas and already had
-
- drivers/iio/dac/mcp47feb02-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/iio/dac/mcp47feb02-core.c b/drivers/iio/dac/mcp47feb02-core.c
-index 30c23df6294e..a395e97a9cac 100644
---- a/drivers/iio/dac/mcp47feb02-core.c
-+++ b/drivers/iio/dac/mcp47feb02-core.c
-@@ -879,7 +879,7 @@ static int mcp47feb02_init_ctrl_regs(struct mcp47feb02_data *data)
- 
- 		pd_tmp = field_get(MCP47FEB02_VREF_PD_MASK(i), pd_ch);
- 		data->chdata[i].powerdown_mode = pd_tmp ? (pd_tmp - 1) : pd_tmp;
--		data->chdata[i].powerdown = !!(data->chdata[i].powerdown_mode);
-+		data->chdata[i].powerdown = !!pd_tmp;
- 	}
- 
- 	return 0;
-
-base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
 -- 
-2.47.3
+Best regards,
+Sirat
 
