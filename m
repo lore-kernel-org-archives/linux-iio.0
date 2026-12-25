@@ -1,84 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206784;
-	b=PcZM00lqgonnHb9KWwBGEbVr4qzq2iK7nTsa+oUOBxHQmXrVT4v867HvpwI7TTxz335b
-	 tRHfI3sxLVDcYFsd61LdEY6pTkCIPerl9tIl4oNWnBq9IoSlxJcvyJoEx65VJSnf32QIh
-	 4uQ2e6fOEOBEE8m1izXOz7/DNi/GxmfxSb8hCV5voL9HLpjjyxOEYO9j8Ju+Cv2088Zyz
-	 SDOdRZwdmhr5tG8fmhK67/0yub9lt1Uu63XRzivezV6TTNpfD84oc3yZT5SjccIGrzKGb
-	 jCbUaVzlHQPAozrbRY6O1G9+Cl5ylmMynATYeveWU3ja2ZbZlaSezCXSxUJ9UVjOkMg==
+	t=1798217346;
+	b=3nubv48tNG/lKDVqgL6YDU7CZ+zcVHn+CNQ1a/4n7amoPaq74dcvJIxLHMh6RrPqj8sH
+	 5gjs7ixeDL2mnu70bK4lDv2LuseNTk4mTKn3djw4NmZMXZ8o7tBmNwbp57wcCzFSN9Kek
+	 nkeLQqOX9w5OOMs6C9ogtzfUDRcdeaUkg5olNrpgwOko3G9N+6bLi7dDyPc03wgWeVKiy
+	 CjYPQJmq+2Ia/pN2zXY735bmXGdh2DVOyGdgJl+RaAZuGc0M2PbZzp3c6B+0FsF/KkDOF
+	 3lvryryqQe6wIAq4DA0cwsOdfyE3B3tLDBG00S0b0EEznzJOKLSGwh6mpD/x3L03ddw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206784;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=MWhlDX5aYdD4kOklFjOqLLEclIvENsEHTExTd+BO1+o=;
-	b=MTBCGi7N7RzJXAGQervXpsKBWzfTGuddv5AatIfjYfBTz3I+AmN297XurV2fQ9UHkk9O
-	 quQP+Q+B4zW1FFfkMPKK4BSDw5rp1qr2w2jGnXebj35WFlmzPxAx5F8j6tgleOF/+OCZ6
-	 xEab/2XzKXiQmSVmoW7pXKI2bREr5NdjJmumrKrHJn2zJLF4EjzNsN5QTR19H5ZEZrD0n
-	 QVFIChiQFg+bGoAUqEWRLlKBBN7X3Dt6yp+q1kvAGRkIe6H0W3mqXyvonT7X4gc4HonGJ
-	 FUHnW4U9dIR3dbi596NXsu9/7NspY2Eh+jleJiWdNH01UJzhb6VONNEuYdXU5OxY9zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217346;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=MEzA9+zqioXBFnhKzTsVqzBNAfqrZmOLdVJKfyXR2RQ=;
+	b=VBXEgcsfEi0PdpDB2W0d4Ub9V2ZmUYZUoiGFmL+AGf44QmduHc+bQe2K/J2WAYYBWID0
+	 rF1eRCxh00DMjxEEpBXrCLPeagKi8JF4aSc+YqlDSo7n8qvAp8w6R4c3Ip2o4Zb9LmGEw
+	 IwVPLPCCQGbOtRu3QbW6WYsWWKJTx70fArMpj+9cf5i2Sm1NyVwb6FPnjoJdiXp1OBJaJ
+	 pyHdtgbkSV9o5V7xCrQbBSR1rt6hNg7lRJNORMSnGvV8vKDSSlemr4q20wCeavJHxOSqe
+	 zN4m2H3BnE7z6v65J03BEHbBSo19xLxu8TVz4Q9yC4hmQuAt/PfTzKm1en1H9+WqAXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kXtAm9bm;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hs5qofF+;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D4606A31A;
-	Fri, 25 Dec 2026 13:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E7E606A320
+	for <linux-iio@vger.kernel.org>; Fri, 25 Dec 2026 16:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E7E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kXtAm9bm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hs5qofF+
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f13c94e364so1607607f8f.0
+        for <linux-iio@vger.kernel.org>; Fri, 25 Dec 2026 08:49:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798206784; x=1829742784;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=MWhlDX5aYdD4kOklFjOqLLEclIvENsEHTExTd+BO1+o=;
-  b=kXtAm9bmF9ZumR5tNKYkEREGUkKpCo7NdecaJhShVH9voHOMSilSVwaZ
-   kyKYd1mlgwEQPRrD/pK/9RX4axw81viHawjIY6XgGSvMRDlbkKYf7E1Yx
-   vKN/AhI76QEGbzTrI7v3+lRC55cgtBaNRFkTmi/1Lmidxj4MT/Ojs1Fom
-   XwjvXHMjohYpCERh8MPOQ7Tv7qgvCm3viUq+1g92ANPoMrFCXrTG7U5J+
-   w/hvbQSk/3mwLFgTyKNAhFUUSNEIwI0Leegp/6S8OM5PsDUkz7hmOAJB1
-   o2lJbPlnDTCodf5HVw/+FqhGWRa07x+hhTAAVER5ukfZNqTJTZ6mlOMIQ
-   Q==;
-X-CSE-ConnectionGUID: /VppORASSyWJtxZLvauxQA==
-X-CSE-MsgGUID: 98H342cFRBmjvAy11KDX4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7280524"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7280524"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 05:53:03 -0800
-X-CSE-ConnectionGUID: sA/HQZ0iSdSMv2WrKgkInQ==
-X-CSE-MsgGUID: CHG1GsALShC5OS0EXVSG8A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19732946"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.223.233]) ([10.124.223.233])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 05:53:02 -0800
-Message-ID: <3a22302a30f76ea9f03fc8b9098f332539c6cfe4.camel@linux.intel.com>
-Subject: Re: [PATCH 1/3] HID: hid-sensor-hub: Reject feature values that
- don't fit in the field
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Ignacio Gallegos =?ISO-8859-1?Q?S=E1nchez?= <igallaecus@gmail.com>, 
- Jonathan Cameron
-	 <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>, David Lechner	
- <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?= <nuno.sa@analog.com>, 
- Andy Shevchenko	 <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 05:53:01 -0800
-In-Reply-To: <20261222094123.30757-2-igallaecus@gmail.com>
-References: <20261222094123.30757-1-igallaecus@gmail.com>
-	 <20261222094123.30757-2-igallaecus@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        d=gmail.com; s=20260707; t=1798217344; x=1798822144; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MEzA9+zqioXBFnhKzTsVqzBNAfqrZmOLdVJKfyXR2RQ=;
+        b=Hs5qofF+vhGhrOXJeCTS7d+akUpnT0OL3Tmx7xhIvHWRx737wTqaBX1oKALWA0EbrN
+         UgArkwKh/1YRxynXZeKCL27+Wmh0L3bjnfY4EDQPNAJs2y+ZYrogbsc/tZ/O/0l6Ng0S
+         A3j9NP6wCfhS+uzu3Qdm0IC6POgLSMLS2OCp4LO2V6iChUW85Vk/+hzYzYpdqcFniaBF
+         Jp1TfcsTbJGWWfSxyOr6/FKfEgpvHYjMvOugF9nufq+YXZ0f5vp83aNYHzpAUPBVypUE
+         3NQzmf24w0IUdMurZb8CTdM1lzELpFCKEG0vBn/apHc5WHtOQoAgYw/43N+VOr3/sZ2i
+         s1aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798217344; x=1798822144;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MEzA9+zqioXBFnhKzTsVqzBNAfqrZmOLdVJKfyXR2RQ=;
+        b=WHtpEToHlUUuFH2uiv/Efo4ausy6XGd6GARM4bEMpHZvbW7GjO6At2Ecn3oxDgvysu
+         cEi0L/4sR7ZavYyKkXIV6MWdIgZ6yF2aazYE2Olwg7WnNxu9OErSGfUD5Z3dBkKRgiR7
+         XGp5Lgey7OdfMgshpam5sXxHbEzw7gELQRRemsLs8vUFBWLpfqrImbxXgwNfRsvKWt5i
+         MnNs3CoaJO6WtiuW+l9POXZcJIl9+xUvTq5rAZ4SXSRIJ6CM28+MPxfD/mgcqkK+LpWw
+         CUfKuG0kNobLCqtEkRteBxxjmK1inSQLy5eJN/hXP8wwTg4Klef0QohuaqFW05LFB23E
+         h37g==
+X-Forwarded-Encrypted: i=1; AL+hErEN9YZCNrRtNOPQEwlCm/65/JcFr30NakIZHj87B5CS71OQd+lNsU3DzNV+Q/Cz2aIIEPPRzeIZDNo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcFeAahwsU3OudKFvhBg/2tQGIt25fa7J6kj7nSSiPk/E2FSLA
+	ioydU+OKuZqot79yIYJpwlDQ3oDkLUnbuu13kYzP5snb87JaiA4o7ETu
+X-Gm-Gg: AZFdTZfRFXAiZPv57cSzqFJQXJK4fQYPBBNK3p52nw8bVK8uwtNC1DxdB9J6ZwhSRrC
+	IA/xotK8ggJoNssSiwbuzLl8YhWs/QPcr8hFdeXkCnaiBbL1iHBCPhWf4jY+r9FIs3ERF/4nRKc
+	KRt3WDsDWXHBUsbG5pPWIlDZfHGtet4eywN3f9zFTUOlUm55Je30ecrXOTv28jfZo6hyz3ksqhh
+	DqSQrw+pZxR6rxi5y6Sa2n4pYttcLEOfpR//+WOqhPtibJXGXUDAmgumiV0XFSvX0V1CWl/VJeH
+	BuD2l6UO6RV4yr6gDNmqeSIU7jSAra+9P+gSXp/BrZvHFV7uN9LRpD6nPQSNj10O8puQDq2GJtN
+	Drx2TQOQxwsyyYxmyPvppHBF1AdYETuF7/lXs5S0k1ejYFFI3yH7PODIg+3EXl1Nbl3E5UP7uAf
+	BiEnwYz9FiwUaeTgfIrqxkQNc+pIeauzUgoa3KPB3wSwvSzg8hebHJYx1Ukls5p+Tf1gp00xdsb
+	Jz1HXgw+nv7Ef/V5YcI7Q+puJvib2nIUA2DE4FEj6jeGi6PP3Wo49WFDMHftRwtkmrAJb3itd97
+	FQrqYv2oKBEVqKP17TBYjvFZsoDxcRW+7t+jbjNeuLuR8mrxoPx0k8nEOFBpIDwcTR/67Q1yBzF
+	9Wtoj7cpGpDeqwCc=
+X-Received: by 2002:a05:6000:186f:b0:4f1:492d:25e2 with SMTP id ffacd0b85a97d-4f1492d286amr15250763f8f.12.1798217344138;
+        Fri, 25 Dec 2026 08:49:04 -0800 (PST)
+Received: from mbp16.tendawifi.com (cm-93-156-217-70.telecable.es. [93.156.217.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm22874997f8f.7.2026.12.25.08.49.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 08:49:03 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: srinivas.pandruvada@linux.intel.com
+Cc: jic23@kernel.org,
+	jikos@kernel.org,
+	bentiss@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] HID: hid-sensor-hub: Reject feature values that don't fit in the field
+Date: Fri, 25 Dec 2026 17:48:30 +0100
+Message-ID: <20261225164830.45959-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <3a22302a30f76ea9f03fc8b9098f332539c6cfe4.camel@linux.intel.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com> <20261222094123.30757-2-igallaecus@gmail.com> <3a22302a30f76ea9f03fc8b9098f332539c6cfe4.camel@linux.intel.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -88,104 +106,22 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 2026-12-22 at 10:41 +0100, Ignacio Gallegos S=C3=A1nchez wrote:
-> When a value is too large for an unsigned field, hid-core logs a
-> warning
-> and sends the low bits. For signed fields hid_set_field() returns an
-> error
-> instead.
->=20
-> Every value that the sensor drivers write goes through
-> sensor_hub_set_feature(), so this affects the report interval, the
-> sensitivity, the report latency and the custom sensors. For example,
-> writing a sensitivity of 70000 to a 16-bit field sets it to 4464 and
-> returns success. If the low bits are 0, the sensor gets a 0, which
-> selects
-> the default in the case of the report interval.
->=20
-> Return an error for unsigned fields too. The check only looks at the
-> size
-> of the field and not at its logical range, because there are sensors
-> that
-> adjust values out of that range themselves.
->=20
+On Fri, 25 Dec 2026 05:53:01 -0800, Srinivas Pandruvada wrote:
+> Better to add
+> include <linux/bits.h>
 
-Some nits below.
+Will do in v2.
 
-> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
-> ---
-> =C2=A0drivers/hid/hid-sensor-hub.c | 19 +++++++++++++++----
-> =C2=A01 file changed, 15 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
-> hub.c
-> index 81c8e72..8ec0ba1 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -187,6 +187,17 @@ int sensor_hub_remove_callback(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL_GPL(sensor_hub_remove_callback);
-> =C2=A0
-> +static int sensor_hub_set_field(struct hid_field *field, unsigned
-> int offset,
-> +				__s32 value)
-> +{
-> +	/* hid-core rejects these for signed fields, but truncates
-> the others */
-> +	if (field->logical_minimum >=3D 0 && field->report_size < 32
-> &&
-> +	=C2=A0=C2=A0=C2=A0 (u32)value >=3D BIT(field->report_size))
-> +		return -EINVAL;
-> +
+> The return error value can be consistent in both cases (-EINVAL)
+> instead of -1 and -EINVAL.
 
-Better to add
-include <linux/bits.h>
+Totally agree. The -1 comes from hid_set_field(), which returns it for
+all its errors, so I would rather change it to return -EINVAL there, in
+a separate patch, than convert the value in the sensor hub. What do you
+think?
 
-> +	return hid_set_field(field, offset, (__force
-> __s32)cpu_to_le32(value));
-
-The return error value can be consistent in both cases (-EINVAL)
-instead of -1 and -EINVAL.
-
-Thanks,
-Srinivas
-
-
-> +}
-> +
-> =C2=A0int sensor_hub_set_feature(struct hid_sensor_hub_device *hsdev, u32
-> report_id,
-> =C2=A0			=C2=A0=C2=A0 u32 field_index, int buffer_size, void
-> *buffer)
-> =C2=A0{
-> @@ -209,8 +220,8 @@ int sensor_hub_set_feature(struct
-> hid_sensor_hub_device *hsdev, u32 report_id,
-> =C2=A0	buffer_size =3D buffer_size / sizeof(__s32);
-> =C2=A0	if (buffer_size) {
-> =C2=A0		for (i =3D 0; i < buffer_size; ++i) {
-> -			ret =3D hid_set_field(report-
-> >field[field_index], i,
-> -					=C2=A0=C2=A0=C2=A0 (__force
-> __s32)cpu_to_le32(*buf32));
-> +			ret =3D sensor_hub_set_field(report-
-> >field[field_index],
-> +						=C2=A0=C2=A0 i, *buf32);
-> =C2=A0			if (ret)
-> =C2=A0				goto done_proc;
-> =C2=A0
-> @@ -220,8 +231,8 @@ int sensor_hub_set_feature(struct
-> hid_sensor_hub_device *hsdev, u32 report_id,
-> =C2=A0	if (remaining_bytes) {
-> =C2=A0		value =3D 0;
-> =C2=A0		memcpy(&value, (u8 *)buf32, remaining_bytes);
-> -		ret =3D hid_set_field(report->field[field_index], i,
-> -				=C2=A0=C2=A0=C2=A0 (__force
-> __s32)cpu_to_le32(value));
-> +		ret =3D sensor_hub_set_field(report-
-> >field[field_index], i,
-> +					=C2=A0=C2=A0 value);
-> =C2=A0		if (ret)
-> =C2=A0			goto done_proc;
-> =C2=A0	}
+Thanks for the review,
+Ignacio
