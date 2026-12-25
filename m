@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201033;
-	b=ogFMo1epSiwrnsznfhIqlETdhR3+oJxwM6XYUqjRxWcXZwr4/1OA45i6KH2coQ2Wyztx
-	 5VujQeUWYKFKxt4auF0Gr40nRRxq0d4tO+hEkOl9y5Cq/QJsboKFdDrxdKr8vODUiw+Gy
-	 zvv1DBjq5aN1BZ6Sh4nWLD+Rk1G8Hr7ov2m+a2AYx50TAEe6bkP0huCT1P0svzs78ZAL/
-	 FSc04dELAwfc3ml4B/L/JwsEg0+mN+XedivYg11xaWzV3RGNr7zHxaD4g68AHNcLPqVCa
-	 T4zQ7uo3q8gCHHAWfros8dnztl/Hk5wayPfU624KZ1bJuqOM54z2RbgAu6KREOrU5IQ==
+	t=1798201268;
+	b=GXxNbNTxpc3sk2a/aUxH3jnmpqTfusJ/pDKDNft681uKbK4T0qeoURne39IIhxeWW62z
+	 sJ3UlRRNmHo24RiSw6Urh1E51iuk7i2ytY6wq54Moh0jm1+wePgpi5Lp5c+qiHoEcOF8I
+	 ozmWfUxihrmGbXH+LgltVpAUo3QS3RiHV8FnJpI9jj7SGwoHk3+fMEgLNC51XxGy2fX6f
+	 DhhWxY47R2MEUVKzIrlg4auAzCAg2pxgkoLZR4kfccvWHXt7F8oVmp8RcdkISB9mIIE6L
+	 t/I53wkr1jx2mJa4IqiCXx77S3pZ0jmUPERMqWOhSkiaS3HnEDH8pqztMStim0kUmXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cWeOhS0EZbe5AxUBRLFAncQ4Ks7zInuO6YpNymsmkBk=;
-	b=2vcimVRI2IyhtbnwUI+j+dhhildgbWYn7RUooVk3wXKbsw5PgLZtn6iuQ5WgdpwNpbmL
-	 +2GYTA6P7i/YVZIvFsOGOXYTb68cT2nHlky6onl/RmGDQpvOL37LuVh1cDt4N0Ms8onwI
-	 SemKQN/TEG253sWJWmACuE7QlcDiw805MJx4mL+3bpDharVE1T1P6R85TxKr/bp7k04oU
-	 UMM2ut23HjhyplptgAGPeVNNryNCNsqtNMENtQIPDyC73uah6pHhLARw5s0CaB6pFg38+
-	 TNskHoPGCV619ZKaFpo0qZRQ8II3KMmp9+OAJSqCP4rvmDsvHbJ1Rb6DrDyihlP0b9g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=67Qroofd4645JwC1qHU1u7GAdxnM5EvEBEebvxuZvXU=;
+	b=ILRYXSa8qKG6Qj3zimvK16p/iZiyTcVL9+Axx1q7gmwxGgua9vHyrbz3fhpEjkQtJD1m
+	 HInMykU9V/0nFa53dGzWzwlQTORtzu97vBVDmHVgpRta9ZlvD5uYl/VB2/4FR9jD3boCg
+	 NZ8QQPajQ3WRPw9ecL6COh0kjoxiLLd8K9sVnXUYkWIsdEzFL0wUiPrybWbZ3ceam4kDD
+	 kT6tH3yg1lnRL/pI7IMrj2/U2ONoTJdcAiQ4N6n4HCnFnyLz0QfE5jeLH2c/s9OK2RFyg
+	 Dpi/auVDAfUDZA3EMdwfSrurjaKHiqjw2xMwrXQUPUT5XKXI3fJMxlzNHcldGPThPgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoxOEqQI;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6yoxXSh;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DD2606A31F
-	for <linux-iio@vger.kernel.org>; Fri, 25 Dec 2026 12:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94DD2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF15606A31A
+	for <linux-iio@vger.kernel.org>; Fri, 25 Dec 2026 12:21:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF15606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoxOEqQI
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce4650c0019so265709a12.0
-        for <linux-iio@vger.kernel.org>; Fri, 25 Dec 2026 04:17:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6yoxXSh
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1691113a91.0
+        for <linux-iio@vger.kernel.org>; Fri, 25 Dec 2026 04:21:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798201033; x=1798805833; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cWeOhS0EZbe5AxUBRLFAncQ4Ks7zInuO6YpNymsmkBk=;
-        b=PoxOEqQIjNAKMLONCHm9i9MgoeRIf//X7BoM+WYGdJ7un56LmDGT1L0bqJgbKHl3VA
-         XWBKWpd+jhd4uUAYBTCw9QHw7KqGiDPjbPue5VX+/7Wab5Z7ToQC8xF3/lQwe/l6y3Xs
-         y5OH+1mjI2L1tlXjqHyQV1bvqEdm3Jy1ToqOzxVukZBUCNNVIuArhGcIkzMftrF11qm/
-         1JcnBokcMCxtYjLOq+Nva9F0m2xhYKGVTG9Kb9DT4EFFxnu05r3DvroDROl+zPEHnBTM
-         iHyHXCfsstQgShBNTvtwy1Pj33gbm9S9RJwPfI+E7nkFb5Y/IgWyqZtU5I4Uq2hCYvvS
-         f1ow==
+        d=gmail.com; s=20260707; t=1798201267; x=1798806067; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=67Qroofd4645JwC1qHU1u7GAdxnM5EvEBEebvxuZvXU=;
+        b=h6yoxXShltvtqagDOkctPJyFKdt2h3R1lMOzYdZK68x8P6mkepC0yWtwkU7ve2sZ3b
+         REDKljq67Y/iG1uJIcwmMQeMXmKi/ACkTKLpl8DitUn+LKSnJ+nct+LD8wh7/FLtRwq8
+         ukTQoFHiyJv97S7We+6eqCSinuvk/QTXmBGcb8rsNJA48mvINd+/jKlmBPu0oyI0Xd5J
+         IASUoJqEASB/i8NGVygI9JEGbnKO/R2m/eegnDmFmbaeZV1mWGg/9YNhFj0LrU+GU/R8
+         zc3kwrrHx//nHJ7TxlneyAKcO6t/0lyCIGDd8yFW1MQCL400HH+/YuIyiiMN9XsEXX4a
+         L6aQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798201033; x=1798805833;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cWeOhS0EZbe5AxUBRLFAncQ4Ks7zInuO6YpNymsmkBk=;
-        b=Kcx4VxSRthFKdHzbAoKdk4YGXwjOamghC5VjcnyQaF5OXVihce0Ii5wJ4sQfaXh0TL
-         JUtErNObjAg+Dalk5+DkHn9xCOO40F7yABl2okl1fUe/S7ZAwpEmSPPvcbzNpYV2QiRl
-         GUmDHrH6NDv/CCESq52jTY4qNutqYgch4Y1hg1UiAXVenEzWZZ32jlPVCcD3H+HAOnyj
-         nrNY6YgCfdQxs3+3OqQv8LwlHkj3upQrpT7O/yLv3FoehofYHbl/sEKVQ0QbxIOlmrwd
-         FuJIZaH+L2LuMxGSc35C57YJaFzFT5NcOkpAy1ONHKBik+sU5yLNEJDUnkI1sb7Bktkk
-         Ogaw==
-X-Forwarded-Encrypted: i=1; AL+hErGn46a+YIlPgF5iGqIndaLTrZAJ7YjbZaC5gmrHJcA5YqMqCP4ujANBgMh2ySywV1uocleQfBREwjo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDMnAUMXKLGwkHQSFVommbNiILCOzOA5sx/ecw+bSJ2XtpgV6U
-	VepazPPAJ8TXvFrQ8/ssZDUL3NcMgYwsTbmZ2KkIWMnn8m9sF0u1t9Gk
-X-Gm-Gg: AZFdTZfO0CpmIzd7H/aDdPh0nJlfMpfppCnvFcN4fdatNXliZz7DsaPYZoPqKQvaoSC
-	OHUbLI/M9hkquj4z+rgkHuJfA2yWW+1AYqTDNiUlWUz28T9sy7m+Q/mkOUSYFFd9kNtCaVb7/8Y
-	x167XKmf+Ouo7mX4AyQXTeaZurhUtKsRdGpYW+UNIl6yYBMUjIvbGD6g9Jbenv+Glm8l5QIpkac
-	1ruLSmVSxPTTS1vMLfjy0QSjIibrI3Ec5jaljHRBdTbH9ZMDjKI4e58E3yWfsYxU+wvngTpjwEw
-	VimzDw1rE0v7uaUBEUL0XO8bK5QppDTv+9rRUWGf3PbaGJAnaPrWWzN1Dkyq5Imc1Ps49+mzMXO
-	SCSe0SOL1A9NlDrLZiTQf8HNx9zVVM186OBhmLpfUGxU+xLkCSbO8uJmVVNEhFfpq47CQkwYuD9
-	u+tOHwKV04BDR5eLngE5tMExM+1ByzJvDuelojELzFd6Rv07n9L1zqMpjrY61bApVBgxtIq8GNH
-	HStEO6F0U9ZESwiL24N6tBNFJp5sStlLapUbiSQUNi2TTBYBWCSSao5C3stMEDe5E17hEA0AxoV
-	cW+/DLeOK+QmJTGO020N2j0HZ+cf6AXy1YZS2fSSkNMLaKriTpnLXwL+Pr+oypu8nhAKHHBQo1V
-	WpVuCbAtVzN5tf6AccP+WtvwmaXx5McjnpNLmc6TOxQ==
-X-Received: by 2002:a17:90b:3ecd:b0:3bb:6c5f:bf7c with SMTP id 98e67ed59e1d1-3bbbb443927mr6422781a91.13.1798201032921;
-        Fri, 25 Dec 2026 04:17:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798201267; x=1798806067;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=67Qroofd4645JwC1qHU1u7GAdxnM5EvEBEebvxuZvXU=;
+        b=PA56+2YoPM3q/FfcLVShzfiiS/7ghZWV3J+j4+OUFPAYpL23xz11Hdd2BfTzZJmQpM
+         YkaSbCBPCDjJttdtEpuK4pQ/z1sn85Og8d8IPx05dzilPl/sbTu83dJPOHdpJG38Org0
+         bd/+m/5tqchlm/M+cspZ+D8rgakjf85Luf0SrqJdVsCSHREpDTu4qELPgCpf+ITLCsTr
+         +nt3/dOvHB3IS5I27e7YvzQEFcCzhJ5XFtQnaSKzBKZfccl3WKF5YLGZA8bwGo+LTBUS
+         auvqhoA5R1648U/TvQx8ss3cELkOHi4b35W6m1u7/Ok1nBvd94zakPO2c+gUh3Y2PK9s
+         da7A==
+X-Forwarded-Encrypted: i=1; AL+hErHEe8UhYTbyZZDq2rkhIgj+cIFGxPxzS2UTxCN7keQn92tzQSjI7cLHUhi9f1nZ9reDdbryd22JlQM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGiSjm7Ekd4H71DvDvqAN9gau041wgk7+7TU+gUztZmQSqo/g+
+	8ebchPqlLvS7+4BU1KZJtEHKJZ9kEvSblAdzvNCaoDpp5rtHhtGJrOV5
+X-Gm-Gg: AZFdTZcAnrLjAijKk2lWKlVKWYoQbcpsWZMciaQu2re+v5QhdOABVpJUe1GJse/JHnb
+	N78SSoKzuafIjHxbAZPaYuGtLIElQrF+T+z/iMoTSmXlPNMPKt2DchI30YlonxGNmRWR7s838g6
+	VNJNjfVMfVbXC+WHYFvsQUkpmz00l+YtPcoRKYP5b/HJYGUtgWBJWg80HkVyFjvXahJGuxj83u1
+	egUW3UDaCyorAEExP8eIT8Ou+orW3hBAqc76wplOr36RkrdInfwrfGoDPqRSUom59VyNuIcL6JG
+	LuMoN1EWDzuxfqk+HWsPFCaMZaO1T2geSENEWNuo7oK5UJlKiCMk71E7X6CBZKo8Xj1dBruXfMR
+	i6jhn7nsgrEEZqznI+w5hVJ5iuy8DSrzAhSZqrVy1ps0TkVz/s/HY8RiMn3MzY5opc0MvRhk/d2
+	+GQqHRt2OFnq49FBPiyWwJnP2k89yVO2xCN/UfCpoD8+Md0jvgGcIyPEe+yCdwfEWMVb9bnqowJ
+	Th+NU91FeganA281dJS06VSVCli9wk6fphigDiy8AQRPzKRvd0pP2GLJAGQ43m8TX/XGqGedGeM
+	5QS7glwQXjnugBCD3Z803d+8TG4aarunS5i3CePkQFsX9BWtAbSoHIYr+v0f+4dmide6x+WgN/p
+	wxF/Wk89RKnuFYbnPvvwy
+X-Received: by 2002:a17:90b:2ccd:b0:3bb:a7c0:684 with SMTP id 98e67ed59e1d1-3bbbb4554bamr9188606a91.31.1798201267064;
+        Fri, 25 Dec 2026 04:21:07 -0800 (PST)
 Received: from zhang-vmware.localdomain ([171.83.83.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm32687020a91.6.2026.12.25.04.17.02
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm16403802a91.11.2026.12.25.04.21.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 04:17:12 -0800 (PST)
+        Fri, 25 Dec 2026 04:21:06 -0800 (PST)
 From: Zhang Zichun <zichun.zhang.dev@gmail.com>
 To: jic23@kernel.org,
 	jagathjog1996@gmail.com
@@ -90,9 +91,9 @@ Cc: dlechner@baylibre.com,
 	conor+dt@kernel.org,
 	linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: iio: imu: bmi323: Add Bosch BMI423
-Date: Fri, 25 Dec 2026 20:16:40 +0800
-Message-Id: <20261225121641.64137-2-zichun.zhang.dev@gmail.com>
+Subject: [PATCH 2/2] iio: imu: Add initial support for Bosch BMI423
+Date: Fri, 25 Dec 2026 20:20:54 +0800
+Message-Id: <20261225122054.64442-1-zichun.zhang.dev@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
 References: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
@@ -105,34 +106,539 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The BMI423 shares the same power supplies and interrupt pin
-configuration as the BMI323. However, the two devices have
-different register layouts and are not register-compatible.
+Add initial support for the Bosch BMI423 6-axis IMU over I2C.
+The driver provides basic accelerometer and gyroscope raw data
+reading and fixed scale values. The implementation is split into
+core and I2C modules to allow adding SPI support in the future.
 
-Add a separate compatible string for the BMI423.
+BMI423 differs from BMI323 in register layout (two 16-bit registers
+per 24-bit axis), FIFO framing and extended register access,
+so add it as a separate driver instead of extending bmi323.
+
+Tested on Raspberry Pi 4B over I2C.
 
 Signed-off-by: Zhang Zichun <zichun.zhang.dev@gmail.com>
 ---
- Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ MAINTAINERS                          |   5 +
+ drivers/iio/imu/Kconfig              |   1 +
+ drivers/iio/imu/Makefile             |   1 +
+ drivers/iio/imu/bmi423/Kconfig       |  19 ++
+ drivers/iio/imu/bmi423/Makefile      |   6 +
+ drivers/iio/imu/bmi423/bmi423.h      |  14 ++
+ drivers/iio/imu/bmi423/bmi423_core.c | 276 +++++++++++++++++++++++++++
+ drivers/iio/imu/bmi423/bmi423_i2c.c  | 117 ++++++++++++
+ 8 files changed, 439 insertions(+)
+ create mode 100644 drivers/iio/imu/bmi423/Kconfig
+ create mode 100644 drivers/iio/imu/bmi423/Makefile
+ create mode 100644 drivers/iio/imu/bmi423/bmi423.h
+ create mode 100644 drivers/iio/imu/bmi423/bmi423_core.c
+ create mode 100644 drivers/iio/imu/bmi423/bmi423_i2c.c
 
-diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
-index 7bf8294a8f2e..468c4880313d 100644
---- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
-+++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
-@@ -17,7 +17,9 @@ description:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index db097828036f..b30018fac92c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4953,6 +4953,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+ F:	drivers/iio/imu/bmi323/
  
- properties:
-   compatible:
--    const: bosch,bmi323
-+    enum:
-+      - bosch,bmi323
-+      - bosch,bmi423
++BOSCH SENSORTEC BMI423 IMU IIO DRIVER
++M:	Zhang Zichun <zichun.zhang.dev@gmail.com>
++S:	Maintained
++F:	drivers/iio/imu/bmi423/
++
+ BPF JIT for ARC
+ M:	Shahab Vahedi <list+bpf@vahedi.org>
+ L:	bpf@vger.kernel.org
+diff --git a/drivers/iio/imu/Kconfig b/drivers/iio/imu/Kconfig
+index 8b91426f60d0..77a82fadc42f 100644
+--- a/drivers/iio/imu/Kconfig
++++ b/drivers/iio/imu/Kconfig
+@@ -80,6 +80,7 @@ config ADIS16607
+ source "drivers/iio/imu/bmi160/Kconfig"
+ source "drivers/iio/imu/bmi270/Kconfig"
+ source "drivers/iio/imu/bmi323/Kconfig"
++source "drivers/iio/imu/bmi423/Kconfig"
+ source "drivers/iio/imu/bno055/Kconfig"
  
-   reg:
-     maxItems: 1
+ config FXOS8700
+diff --git a/drivers/iio/imu/Makefile b/drivers/iio/imu/Makefile
+index 6eeec1ee387f..b02f8a3e402d 100644
+--- a/drivers/iio/imu/Makefile
++++ b/drivers/iio/imu/Makefile
+@@ -19,6 +19,7 @@ obj-$(CONFIG_IIO_ADIS_LIB) += adis_lib.o
+ obj-y += bmi160/
+ obj-y += bmi270/
+ obj-y += bmi323/
++obj-y += bmi423/
+ obj-y += bno055/
+ 
+ obj-$(CONFIG_FXOS8700) += fxos8700_core.o
+diff --git a/drivers/iio/imu/bmi423/Kconfig b/drivers/iio/imu/bmi423/Kconfig
+new file mode 100644
+index 000000000000..1169b769f589
+--- /dev/null
++++ b/drivers/iio/imu/bmi423/Kconfig
+@@ -0,0 +1,19 @@
++# SPDX-License-Identifier: GPL-2.0
++#
++# BMI423 IMU driver
++#
++
++config BMI423
++	tristate
++
++config BMI423_I2C
++	tristate "Bosch BMI423 I2C driver"
++	depends on I2C
++	select BMI423
++	select REGMAP_I2C
++	help
++	  Enable support for the Bosch BMI423 6-Axis IMU connected to I2C
++	  interface.
++
++	  This driver can also be built as a module. If so, the module will be
++	  called bmi423_i2c.
+diff --git a/drivers/iio/imu/bmi423/Makefile b/drivers/iio/imu/bmi423/Makefile
+new file mode 100644
+index 000000000000..09f30eaae3fa
+--- /dev/null
++++ b/drivers/iio/imu/bmi423/Makefile
+@@ -0,0 +1,6 @@
++# SPDX-License-Identifier: GPL-2.0
++#
++# Makefile for Bosch BMI423 IMU
++#
++obj-$(CONFIG_BMI423) += bmi423_core.o
++obj-$(CONFIG_BMI423_I2C) += bmi423_i2c.o
+diff --git a/drivers/iio/imu/bmi423/bmi423.h b/drivers/iio/imu/bmi423/bmi423.h
+new file mode 100644
+index 000000000000..31721d00477e
+--- /dev/null
++++ b/drivers/iio/imu/bmi423/bmi423.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++
++#ifndef _BMI423_H_
++#define _BMI423_H_
++
++#include <linux/regmap.h>
++#include <linux/iio/iio.h>
++
++extern const struct regmap_config bmi423_regmap_config;
++
++struct device;
++int bmi423_core_probe(struct device *dev, struct regmap *regmap);
++
++#endif  /* _BMI423_H_ */
+diff --git a/drivers/iio/imu/bmi423/bmi423_core.c b/drivers/iio/imu/bmi423/bmi423_core.c
+new file mode 100644
+index 000000000000..e0efcacc23bb
+--- /dev/null
++++ b/drivers/iio/imu/bmi423/bmi423_core.c
+@@ -0,0 +1,276 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/bitfield.h>
++#include <linux/delay.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++
++#include <linux/iio/iio.h>
++
++#include "bmi423.h"
++
++#define BMI423_CHIP_ID_REG			0x00
++#define BMI423_CHIP_ID_VAL			0xAB
++#define BMI423_CHIP_ID_MASK			GENMASK(7, 0)
++
++#define BMI423_ERR_REG				0x07
++#define BMI423_ERR_FATAL_MASK			BIT(0)
++#define BMI423_ERR_ACC_CONF_MASK		BIT(5)
++#define BMI423_ERR_GYRO_CONF_MASK		BIT(6)
++#define BMI423_STATUS_REG			0x08
++#define BMI423_STATUS_CMD_RDY_MASK		BIT(1)
++#define BMI423_STATUS_POR_MASK			BIT(7)
++
++#define BMI423_FILTER_CONF_REG			0x25
++#define BMI423_GYRO_FILTER_TYPE_MASK		GENMASK(9, 8)
++#define BMI423_FILTER_3RD_IIR			0x3
++#define BMI423_ACC_FILTER_TYPE_MASK		GENMASK(1, 0)
++
++/* Accelerometer/Gyro data register */
++#define BMI423_ACC_DATA_X_LSB_REG		0x09
++#define BMI423_GYRO_DATA_X_LSB_REG		0x0F
++#define BMI423_INVALID_SAMPLE			0xff800000
++
++/* Accelerometer/Gyro config register */
++#define BMI423_ACC_CONF_REG			0x26
++#define BMI423_GYRO_CONF_REG			0x27
++#define BMI423_ACC_GYRO_CONF_MODE_MASK		GENMASK(15, 13)
++#define BMI423_PWR_MODE_HP			0x7
++#define BMI423_ACC_GYRO_CONF_RANGE_MASK		GENMASK(6, 4)
++#define BMI423_ACC_GYRO_CONF_ODR_MASK		GENMASK(3, 0)
++#define BMI423_ODR_200HZ			0x9
++#define BMI423_ACC_RANGE_8G			0x2
++#define BMI423_GYRO_RANGE_4000			0x5
++
++/*
++ * Scale factors for 24-bit samples (datasheet Tables 4 and 7).
++ * Accel (+/-8 g)      9.80665 / 1048576 * 1e9   = 9352 nm/s²/LSB
++ * Gyro (+/-4000 dps)  (pi / 180) / 2097.152 * 1e9 = 8322 nrad/s/LSB
++ */
++#define BMI423_ACC_SCALE_NANO			9352
++#define BMI423_GYRO_SCALE_NANO			8322
++
++#define BMI423_CMD_REG				0x7E
++#define BMI423_RST_VAL				0xDEAF
++
++#define BMI423_SOFT_RESET_DELAY_US 1200
++
++struct bmi423_data {
++	struct regmap *regmap;
++};
++
++const struct regmap_config bmi423_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 16,
++	.val_format_endian = REGMAP_ENDIAN_LITTLE,
++	.max_register = BMI423_CMD_REG,
++};
++EXPORT_SYMBOL_NS_GPL(bmi423_regmap_config, "IIO_BMI423");
++
++#define BMI423_ACCEL_CHANNEL(_axis) {					\
++	.type = IIO_ACCEL,						\
++	.modified = 1,							\
++	.channel2 = IIO_MOD_##_axis,					\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
++	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
++}
++
++#define BMI423_GYRO_CHANNEL(_axis) {					\
++	.type = IIO_ANGL_VEL,						\
++	.modified = 1,							\
++	.channel2 = IIO_MOD_##_axis,					\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
++	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
++}
++
++static const struct iio_chan_spec bmi423_channels[] = {
++	BMI423_ACCEL_CHANNEL(X),
++	BMI423_ACCEL_CHANNEL(Y),
++	BMI423_ACCEL_CHANNEL(Z),
++	BMI423_GYRO_CHANNEL(X),
++	BMI423_GYRO_CHANNEL(Y),
++	BMI423_GYRO_CHANNEL(Z),
++};
++
++static int bmi423_get_data(struct bmi423_data *data, int chan_type, int axis,
++			   int *val)
++{
++	__le32 raw;
++	u8 reg;
++	int ret;
++
++	switch (chan_type) {
++	case IIO_ACCEL:
++		reg = BMI423_ACC_DATA_X_LSB_REG + (axis - IIO_MOD_X) * 2;
++		break;
++	case IIO_ANGL_VEL:
++		reg = BMI423_GYRO_DATA_X_LSB_REG + (axis - IIO_MOD_X) * 2;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	ret = regmap_raw_read(data->regmap, reg, &raw, sizeof(raw));
++	if (ret)
++		return ret;
++	if (raw == cpu_to_le32(BMI423_INVALID_SAMPLE))
++		return -EAGAIN;
++	*val = sign_extend32(le32_to_cpu(raw), 23);
++
++	return 0;
++}
++
++static int bmi423_read_raw(struct iio_dev *indio_dev,
++			   struct iio_chan_spec const *chan, int *val,
++			   int *val2, long mask)
++{
++	struct bmi423_data *data = iio_priv(indio_dev);
++	int ret;
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		ret = bmi423_get_data(data, chan->type, chan->channel2, val);
++		return ret ? ret : IIO_VAL_INT;
++	case IIO_CHAN_INFO_SCALE:
++		*val = 0;
++		*val2 = chan->type == IIO_ACCEL ? BMI423_ACC_SCALE_NANO :
++						BMI423_GYRO_SCALE_NANO;
++		return IIO_VAL_INT_PLUS_NANO;
++	default:
++		return -EINVAL;
++	}
++}
++
++static const struct iio_info bmi423_info = {
++	.read_raw = bmi423_read_raw,
++};
++
++static void bmi423_disable(void *data_ptr)
++{
++	struct bmi423_data *data = data_ptr;
++
++	regmap_write(data->regmap, BMI423_CMD_REG, BMI423_RST_VAL);
++}
++
++static int bmi423_init(struct bmi423_data *data)
++{
++	int ret, val, chip_id;
++	struct device *dev = regmap_get_device(data->regmap);
++
++	ret = regmap_read(data->regmap, BMI423_CHIP_ID_REG, &val);
++	if (ret)
++		return ret;
++
++	chip_id = FIELD_GET(BMI423_CHIP_ID_MASK, val);
++	if (chip_id != BMI423_CHIP_ID_VAL)
++		dev_info(dev, "Unknown chip id: 0x%04x\n", chip_id);
++
++	/*
++	 * Perform soft reset to make sure the device is in a known state after
++	 * start up. A delay of 1.2 ms is required after reset.
++	 * See datasheet section 5.11.5 "Soft Reset".
++	 */
++	ret = regmap_write(data->regmap, BMI423_CMD_REG, BMI423_RST_VAL);
++	if (ret)
++		return ret;
++
++	fsleep(BMI423_SOFT_RESET_DELAY_US);
++
++	ret = regmap_read(data->regmap, BMI423_ERR_REG, &val);
++	if (ret)
++		return ret;
++	if (FIELD_GET(BMI423_ERR_FATAL_MASK, val))
++		return -ENODEV;
++
++	ret = regmap_read(data->regmap, BMI423_STATUS_REG, &val);
++	if (ret)
++		return ret;
++	if (!FIELD_GET(BMI423_STATUS_POR_MASK, val) ||
++	    !FIELD_GET(BMI423_STATUS_CMD_RDY_MASK, val))
++		return -ENODEV;
++
++	return 0;
++}
++
++static int bmi423_configure_imu(struct bmi423_data *data)
++{
++	int ret, val, error;
++
++	/*
++	 * Per datasheet section 5.6.3, FILTER_CONF changes only take effect
++	 * after a subsequent write to ACC_CONF or GYR_CONF.
++	 */
++	val = FIELD_PREP(BMI423_GYRO_FILTER_TYPE_MASK, BMI423_FILTER_3RD_IIR) |
++	      FIELD_PREP(BMI423_ACC_FILTER_TYPE_MASK, BMI423_FILTER_3RD_IIR);
++	ret = regmap_update_bits(data->regmap, BMI423_FILTER_CONF_REG,
++				 BMI423_GYRO_FILTER_TYPE_MASK |
++				 BMI423_ACC_FILTER_TYPE_MASK,
++				 val);
++	if (ret)
++		return ret;
++
++	val = FIELD_PREP(BMI423_ACC_GYRO_CONF_MODE_MASK, BMI423_PWR_MODE_HP) |
++	      FIELD_PREP(BMI423_ACC_GYRO_CONF_RANGE_MASK, BMI423_ACC_RANGE_8G) |
++	      FIELD_PREP(BMI423_ACC_GYRO_CONF_ODR_MASK, BMI423_ODR_200HZ);
++
++	ret = regmap_write(data->regmap, BMI423_ACC_CONF_REG, val);
++	if (ret)
++		return ret;
++
++	val = FIELD_PREP(BMI423_ACC_GYRO_CONF_MODE_MASK, BMI423_PWR_MODE_HP) |
++	      FIELD_PREP(BMI423_ACC_GYRO_CONF_RANGE_MASK, BMI423_GYRO_RANGE_4000) |
++	      FIELD_PREP(BMI423_ACC_GYRO_CONF_ODR_MASK, BMI423_ODR_200HZ);
++
++	ret = regmap_write(data->regmap, BMI423_GYRO_CONF_REG, val);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(data->regmap, BMI423_ERR_REG, &error);
++	if (ret)
++		return ret;
++
++	if (FIELD_GET(BMI423_ERR_ACC_CONF_MASK, error) ||
++	    FIELD_GET(BMI423_ERR_GYRO_CONF_MASK, error))
++		return -EIO;
++
++	return 0;
++}
++
++int bmi423_core_probe(struct device *dev, struct regmap *regmap)
++{
++	struct iio_dev *indio_dev;
++	struct bmi423_data *data;
++	int ret;
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	data = iio_priv(indio_dev);
++	data->regmap = regmap;
++
++	ret = bmi423_init(data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Init failed\n");
++
++	ret = devm_add_action_or_reset(dev, bmi423_disable, data);
++	if (ret)
++		return ret;
++
++	ret = bmi423_configure_imu(data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Init configure imu failed\n");
++
++	indio_dev->name = "bmi423";
++	indio_dev->info = &bmi423_info;
++	indio_dev->channels = bmi423_channels;
++	indio_dev->num_channels = ARRAY_SIZE(bmi423_channels);
++	indio_dev->modes = INDIO_DIRECT_MODE;
++
++	return devm_iio_device_register(dev, indio_dev);
++}
++EXPORT_SYMBOL_NS_GPL(bmi423_core_probe, "IIO_BMI423");
++
++MODULE_DESCRIPTION("Bosch BMI423 IMU driver");
++MODULE_AUTHOR("Zhang Zichun <zichun.zhang.dev@gmail.com>");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/iio/imu/bmi423/bmi423_i2c.c b/drivers/iio/imu/bmi423/bmi423_i2c.c
+new file mode 100644
+index 000000000000..e2122b2fa430
+--- /dev/null
++++ b/drivers/iio/imu/bmi423/bmi423_i2c.c
+@@ -0,0 +1,117 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++
++#include "bmi423.h"
++
++#define BMI423_NUM_DUMMY_BYTES 2
++#define BMI423_SCAN_LEN 15
++#define BMI423_I2C_MAX_RX_BUFFER_SIZE \
++	(BMI423_NUM_DUMMY_BYTES + BMI423_SCAN_LEN * sizeof(s16))
++
++struct bmi423_i2c_priv {
++	struct i2c_client *i2c;
++	u8 i2c_rx_buffer[BMI423_I2C_MAX_RX_BUFFER_SIZE];
++};
++
++static int bmi423_regmap_i2c_read(void *context, const void *reg_buf,
++				  size_t reg_size, void *val_buf,
++				  size_t val_size)
++{
++	struct bmi423_i2c_priv *priv = context;
++	int ret;
++
++	if (val_size + BMI423_NUM_DUMMY_BYTES > BMI423_I2C_MAX_RX_BUFFER_SIZE)
++		return -EINVAL;
++
++	struct i2c_msg msgs[] = {
++		{
++			.addr = priv->i2c->addr,
++			.flags = priv->i2c->flags,
++			.len = reg_size,
++			.buf = (u8 *)reg_buf,
++		},
++		{
++			.addr = priv->i2c->addr,
++			.len = val_size + BMI423_NUM_DUMMY_BYTES,
++			.buf = priv->i2c_rx_buffer,
++			.flags = priv->i2c->flags | I2C_M_RD,
++		},
++	};
++
++	ret = i2c_transfer(priv->i2c->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++	if (ret != ARRAY_SIZE(msgs))
++		return -EIO;
++
++	memcpy(val_buf, priv->i2c_rx_buffer + BMI423_NUM_DUMMY_BYTES, val_size);
++
++	return 0;
++}
++
++static int bmi423_regmap_i2c_write(void *context, const void *data,
++				   size_t count)
++{
++	struct bmi423_i2c_priv *priv = context;
++	u8 reg;
++
++	reg = *(u8 *)data;
++	return i2c_smbus_write_i2c_block_data(priv->i2c, reg,
++					      count - sizeof(u8),
++					      data + sizeof(u8));
++}
++
++static const struct regmap_bus bmi423_regmap_bus = {
++	.read = bmi423_regmap_i2c_read,
++	.write = bmi423_regmap_i2c_write,
++};
++
++static int bmi423_i2c_probe(struct i2c_client *i2c)
++{
++	struct device *dev = &i2c->dev;
++	struct bmi423_i2c_priv *priv;
++	struct regmap *regmap;
++
++	priv = devm_kzalloc_obj(dev, *priv);
++	if (!priv)
++		return -ENOMEM;
++
++	priv->i2c = i2c;
++	regmap = devm_regmap_init(dev, &bmi423_regmap_bus, priv,
++				  &bmi423_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "Failed to initialize I2C Regmap\n");
++
++	return bmi423_core_probe(dev, regmap);
++}
++
++static const struct i2c_device_id bmi423_i2c_ids[] = {
++	{ .name = "bmi423" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, bmi423_i2c_ids);
++
++static const struct of_device_id bmi423_of_i2c_match[] = {
++	{ .compatible = "bosch,bmi423" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, bmi423_of_i2c_match);
++
++static struct i2c_driver bmi423_i2c_driver = {
++	.driver = {
++		.name = "bmi423",
++		.of_match_table = bmi423_of_i2c_match,
++	},
++	.probe = bmi423_i2c_probe,
++	.id_table = bmi423_i2c_ids,
++};
++module_i2c_driver(bmi423_i2c_driver);
++
++MODULE_DESCRIPTION("Bosch BMI423 I2C driver");
++MODULE_AUTHOR("Zhang Zichun <zichun.zhang.dev@gmail.com>");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_BMI423");
 -- 
 2.34.1
 
