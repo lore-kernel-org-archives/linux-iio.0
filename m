@@ -1,92 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304432;
-	b=4iRylyWgcubx6baSIGDYwsxwfufyQuQkO15057iAv1TYPmMOxUwLovX4ulECpDbjwsZN
-	 ptDwbeGleLhpcqSfqEuvbZg4T1txTQG3dPSNkvBo6k6uf1RGWtWhdALXvJiPGGD5Mh9YV
-	 ZMLK38B2eD6vQWEOJhyv0n+AqurkoIk4hyKBRKn+0g8nqNFGq+yVRyJhsg3VCAKSETzke
-	 O6jh1roAZhfgegOxcdUtALXUBGP3MJUiyZDTaSAmPNPFmAjvGcg/XuO0+mQY0kpSkXCUu
-	 LI5CpwF87l8xFX0EIItx/vzKYmUbka/1Mz1WRfHUo6uYD0jw+mpZy9wtEwNU9QsqKnQ==
+	t=1798307299;
+	b=dNv2aOfE/z6wjs9oMFVCb9E3XESlp6TfREm3nWNOcSkNzEjwDhlXBV5ipsbP6WwfpGL1
+	 1lQw6WGUNXoNsBaqn+qpSjCRle1hXtM7wioLJm8cdkxxEx7WVHi+8BhS2OjQohjGbZaB8
+	 Hub5g/ZMa5PsrE+/SmaHJ4YjcJxDK6AfX1qz9MhRvOwvq3v43/+sTalAXazCCk56aijFY
+	 yGpZz0UbkSfChMBy0FnQTOVFgr00VRf8y2Iw4kauBDOU9qdqrh92BTl8G9uon3edhlz7p
+	 OQ/C/ElMqo/YEj2xfpILWfDmOFWsCgG3WyyPhs9EXxkI0zXJTOu3uzCIReEaa5cLvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307299;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dT+5/SlWXIHsTR3UoFwYR3lPVco8V3b5R81KEzCTvRU=;
-	b=Df6YpASGYjVXIglYl/WmnZefcEhp5rRlmgLGNRmmzFVssVJKfYJN8x3tj9r8AjVhHOif
-	 30F2Ij12zC3IKG9YvIv1r7dhnu31Bi4y05jWLP0krk9Sg9X/HDora9NucNoTnB/jQHHgj
-	 7Av7gaCUGMs1zNgkP1ZTjEcX6vV3VYjBCG4Ga6Bfl8e0+ex2RbeNU3H26p1fJzVut81op
-	 VY+0Qihu+43aBIyVmCMFBLMIoONgJhyJ/N1N1vgeTmhNfafFtuY4yKPY/GStpXEmwCv2F
-	 mluFgCpV3ASKE/Dzzy8s89aWogeHBk2kLNeK2rG7nM9VjoPniIJYPmG0Sj10dWGPl7A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
+	b=skTgjWtNQKoTFhSvXvM6bWNEtY5pH5x3VNkoU3jmxZPkgbJeq90aqQlDGv8bI+EbmD0A
+	 kxBDd2VzUDaHFSS6/pvczNx5PMmYOR5HyP1mDNlaid1nVFZ+hqw/RKSXoGNqSOXlVxPAD
+	 IQQc+1Z+zDABjPtuWU/JPqPBSfRnArGiPehUZUwcw7xtzkW+mFreIc7WGVeqTKBOnj17e
+	 WZvq7r2azg1Rq9XneGCORmze/vKNJztM6l+OAm69yINwVME0dLka8FdQmmfZhs2JIG4O3
+	 ivVk/O4XNqs8uQPhJ4vvdsdymSNfA/zSr1Wsv75YRmb3knRadKTEHz4GA3tz+QbliVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7A4w1mg;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ4H0HeF;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BAC606A31A
-	for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 17:00:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2BAC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3FE606A321
+	for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 17:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3FE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7A4w1mg
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5871611c88.1
-        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 09:00:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ4H0HeF
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1325129f8f.0
+        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 09:48:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798304431; x=1798909231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dT+5/SlWXIHsTR3UoFwYR3lPVco8V3b5R81KEzCTvRU=;
-        b=C7A4w1mg+vUGgICYT9IRXkUNCQCRd0oioq3amt4roC9ef+RR7+U4+B5hpZ2GaHP41s
-         hNI1QA4902BvV9WtZ0K/UJzp2vukAcFcCUmOVy7sKkX11MpJkR4N9CzwUkEuAjyWia4t
-         qNTuI7BJpczl0RUfahgZX/3gMx+06Io/xRp7UJQN23X1JKTkdeNAHARgJHGRNh6mpNGP
-         I/ghmZStfFg3sgu/78v8RrwDt6XWHZlhHLqgC/xamuFb93a91W1IsVzNejSzgiCg0Ojs
-         YIOPUvRZiLOjqKNIha7rMsfn5UBcQA3ih1SOZxguGSWPHC5awfPQwxEhd6gBSYBdkCKH
-         6TXg==
+        d=gmail.com; s=20260707; t=1798307297; x=1798912097; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
+        b=fJ4H0HeFwJ97G77syk2DFffrLyqt7sXlWo4PqiNgOcrorvzRvaTlXPgP2z8FM6tk15
+         rKRrz30LJdX1TOx93utYOXNJEeHEsvdAbaIlVMCDP1OqwMDYwBm0mClrGJbHbEq9VXH7
+         XC4vFGjj/auVDEodiXDYqjXvp96adLmlFaQKQDueEAOXuGLJnaAR6CTm/FHH1SrcWgpE
+         pKhKOTySIsW1Fk2JrKkJIHqhAuZvb1fSqD0FkLEnAAu3zrmOQ+g5ZuwvXWqptWauYDaO
+         a5UiRodeEAdD6WS0B1CYeCwhC7To0KDDjwZ/Ild3C4VRhS4OrjSVb3but0koBMy6839s
+         xBkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798304431; x=1798909231;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dT+5/SlWXIHsTR3UoFwYR3lPVco8V3b5R81KEzCTvRU=;
-        b=0zQhsAE3rX0sdCqv2G1epaLoZgy5R0FandKrkhRmYJmQt23v/AcPB0jj+fSQZ15u36
-         kWhrqwjgZ6NbSjRxa1AaQWP3TsK5EHm/Q3I43huRt+MouuVEeuoNvbh4cuN9iB9Y/C3H
-         rwBUzRaesOZABhmFzD03OBn69dlh3emPN131RhOPzPYVz2o4Ocsx6eOJORb68AohVw+M
-         vqPLcAcSXaPKCMlHsNppIYIFIYGxj1CEHXql75dyNQofntZMJzWO/qbjilTpMO1wj7Rp
-         karl7YMTUyE/0Pc66AH6XJtZmeUjMHxw+w2XRcvQPzt4jsf8LTr1B5QwhD5af2zThbpU
-         Rbog==
-X-Gm-Message-State: AB4q+uENsWAXyzoATldU1LBd3ZHiMhJGGlwGTO4lF4PDbiKNeU1KNEod
-	XSpbwSB90FX7zrsfP075yqKCB8k/lFT9pC6KRTfrBF8Ya8/WPBmPgDp6nYj1etko
-X-Gm-Gg: AZFdTZe0pcSq43MjDnxeJdV7n7aylLDDF8G6bh1CGk4qw9Ph9bS0uJuK71oSaKK6J2Z
-	/7y8R4XPwIS3Zu/fx7YREdTci4smqvao8vjbx8q/FRy5czFoZenQMCdLLshd5Ce99XB/wH5GO6x
-	Ye6w6TAP7pWNawUyATetzoxxiTwfx9ZhHT736nXQHDoPOBjyeOjx3+GrNVBtewheYMozA0BF59D
-	FWWKkIe5hGsVEG2H8A+P2MtA3pfV/+vDXpBkuGMipvFrGOl8g5U+KbicBOMH5p0gsQPSD3nD13P
-	ENqtALJV/qkJ7h5kC/yPN08JlkBFLzze6rGoDGhusP0Lq/QthkaocYNZ7U/gBP7lDh+wdCUKjYT
-	leqYVKU/eodpJVCEwIUNx3n+l/aqwbCPiuDQravSqnzBm63xffbMJko+d90Id3O1XRtoGX68jbw
-	UDCuLuLs4AHUIltS3Q6KcMSIZXhgqO4G0FJbGP66tk6sSqM6Ayi1+KfoeiT3DoZ+D/z+cFPUtlg
-	U/ugMoTQIo5RV6f8WbipecH25tJDlvEX6aLF5knfBd+bHwFxtVQha5IZnQ+PH8yP0yPu+dKaKFD
-	qj3fgY+EZOUeQZvKwFsYfbcBGMQYpeNmLuR2NYrQTuso2+cmskzyYNtHvxK9CeyEuEP/PSipaWs
-	mJTXgX7xJgIPoQL60c3Z0mk+RCnvcvZwF7LYROxlveivHg5yI
-X-Received: by 2002:a05:701b:4192:20b0:1b7:8093:dd15 with SMTP id a92af1059eb24-1c9b7bc8242mr14750179c88.19.1798304428657;
-        Sat, 26 Dec 2026 09:00:28 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm66247450c88.12.2026.12.26.09.00.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 09:00:28 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: linux-iio@vger.kernel.org
-Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>
-Subject: [PATCH] iio: adc: nxp-sar-adc: Don't return old data when interrupted
-Date: Sat, 26 Dec 2026 22:29:36 +0530
-Message-ID: <20261226170022.3020-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
+        d=1e100.net; s=20260707; t=1798307297; x=1798912097;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
+        b=LM4Tokvi+QdZeofGFR+1fi+TBQC8viKnzAnH8d3Q6l9z+VFpV/vItq1zWs00cGIRB/
+         VaySYz+z5lBhKdfKWUdaZ4VAZr5KGVxKgsfxEEBNV8slWl4bHTuEHjmhhLUDd460KpHF
+         kGUzX+iwozMl3r0CTLdchJDtBcZFzKRzSQc4pyapNq8B7qRJY9SOu2ifkglbqQrbssUM
+         MWKVfNx1o8Tiol+392hYaqN/lp4jvRci9V5F2exnAnp9GLf2PGL8kuMcbf97gEVmg0it
+         dDVd6M18quDDjCrbz0QaVDRvZnt5Rzo6FUY7Y92QC+ErsFvElaF8BqXB8qoPCJeXuieH
+         9cNQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtJmxxoZbYSX8bThr0P7CzJUya5huE4jSeUy+tfB/140hQVXoikeXkaVHukzCMb2eP70D9Yjfjx9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmKLtKK7oBiqOPosKdE7M6mWeO1c7N5gLVH2W0KpsT06w7n9tS
+	2f3nIkANovqgcNz8ElUCc57LqtOX5xAb/cOLPGNe5QnmHy58LZzWXx7/
+X-Gm-Gg: AZFdTZerFFcYKurxf24gLcxI3NA6CEROzSpDFAskwpROH51bHLdacwIygOB75BplxVC
+	CY/Sk9J5eIXdbSxN6KhRCUBVWnT0QnUZI8L6fCin6atTpxb0FpOhASlZziD5csysybpZ2M386lb
+	6vQmNF1sP7hDtnq2DYfldUuyPwqh500KeZhmN+rd2PGmdxJC4/gclFb/S+WOMj/oBkmZ7FPFv5S
+	aWMcmrw6Ak3kzGFL7XlWaxYx3HoIaav5lZP20mZL2pMYheika2lIc1oexZmMAcHx7SDqOJsFLC3
+	oFn/ouhVfmyMsebb9mBbRlUrLLXOud/Tm+uHxb+8BkR2RCa0B8r1ago1oP/UGwslRYpocCuiBKE
+	T9ONzc5VQL1bI9iFT2x17/8C5tuRUMPLcunV77/0VnoJMmfZ/lZvVif7why6zzCNYGEsLOsB/Yf
+	Fl4P6ucXyfMj/GbJYk0kMz0TYB7WmnYNIJ6bfnRx9uUlS7Z+zPn/KVZLX+va8IGf5PWoMbX+rx4
+	aJs+vgyOxgfCed+CBWZKNpEW+CcwjHD3kU+lG12dlbYSfzU/X8FvGJ4SinWCfiswpmgkuw6c1aT
+	qUPYMi2IyTdD/5SYWXu5yINWp2yO7NiJK+QSGFCTIzbAitnJhUJ7sXGjbWOA6ffrQO+80Rfdpul
+	oeR70U/Y+ahMWJ+M=
+X-Received: by 2002:a05:6000:250e:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4f00dbfdb24mr24961516f8f.19.1798307297199;
+        Sat, 26 Dec 2026 09:48:17 -0800 (PST)
+Received: from mbp16.tendawifi.com (cm-93-156-217-70.telecable.es. [93.156.217.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm43351206f8f.1.2026.12.26.09.48.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 09:48:16 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: srinivas.pandruvada@linux.intel.com
+Cc: jic23@kernel.org,
+	jikos@kernel.org,
+	bentiss@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the report interval
+Date: Sat, 26 Dec 2026 18:47:49 +0100
+Message-ID: <20261226174749.162652-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com> <20261222094123.30757-3-igallaecus@gmail.com> <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -96,48 +106,27 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the function wait_for_completion_interruptible_timeout() returns -ERESTARTSYS 
-when a signal arrives, but only the timeout is checked in it. The raw read then
-succeeds and gives the value of an earlier conversion and also maybe even from
-another channel.
+On Fri, 25 Dec 2026 10:16:49 -0800, Srinivas Pandruvada wrote:
+> Suggestion: Use check_mul_overflow() (from <linux/overflow.h>) and
+> return S32_MAX on overflow.
 
-Hence Return the error in that case and fix it.
+Good catch, I'll do that in v2. The wrapped product happens to always be
+above S32_MAX, so the result is still right today, but the code
+shouldn't rely on that.
 
-Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
----
- drivers/iio/adc/nxp-sar-adc.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> Please check this path if there is any side effect.
 
-diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
-index 82d8d921b..7d7bf46fa 100644
---- a/drivers/iio/adc/nxp-sar-adc.c
-+++ b/drivers/iio/adc/nxp-sar-adc.c
-@@ -493,6 +493,7 @@ static int nxp_sar_adc_start_conversion(struct nxp_sar_adc *info, bool raw)
- 
- static int nxp_sar_adc_read_channel(struct nxp_sar_adc *info, int channel)
- {
-+	long time_left;
- 	int ret;
- 
- 	info->current_channel = channel;
-@@ -505,9 +506,12 @@ static int nxp_sar_adc_read_channel(struct nxp_sar_adc *info, int channel)
- 	if (ret < 0)
- 		goto out_disable;
- 
--	if (!wait_for_completion_interruptible_timeout(&info->completion,
--						       NXP_SAR_ADC_CONV_TIMEOUT))
-+	time_left = wait_for_completion_interruptible_timeout(&info->completion,
-+							      NXP_SAR_ADC_CONV_TIMEOUT);
-+	if (!time_left)
- 		ret = -ETIMEDOUT;
-+	else if (time_left < 0)
-+		ret = time_left;
- 
- 	nxp_sar_adc_stop_conversion(info);
- 
--- 
-2.46.0
+You're right again. From a quick look, it seems there could be some side
+effects: the limit is saved from a readback, so it could be lost or stale
+on resume, and it's no longer applied for unknown units or exponents
+above 0. In v2 hid_sensor_limit_poll_value() will write and save it
+itself again, as it did before this patch.
 
+I'll return -EINVAL from the sensor hub in patch 1 too, as you suggested.
+No hurry with the rest, I'll wait for your review before sending v2.
+
+Thanks for the careful review, and happy holidays,
+Ignacio
