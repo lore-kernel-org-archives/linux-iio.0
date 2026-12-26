@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798269689;
-	b=pX0CiHVZqVMVNVcVh9D1u9eYH0R6vLqKLHLCrF2tu999V4rTUoPP85lJMZ+z2jlev5sU
-	 SKGhK+91lzKAcCSa30yUULlFKaHqW4SV4uWOjKz+Qz23FLPhe/+o/9Fmm6RweQMUn2fOI
-	 5TOkiErhNtAi5AUO5ZrE82IzH1poK8hVPR+E/J7ri7UhA1zmVrOimLVsPMG+x8OV7hD+F
-	 vlY3x4yclZjqdWbPtLowxlg24eMTiCwNs5okHfnqGTi0ckBxJRnxzOwwxufAD6QzjPW6y
-	 rtsLv2sVu7ZUx7hv3oMY9ScTboYoSwAlWrCrYjAGk3ipl3L8hDGisMdE+iPFeyz5zcA==
+	t=1798287512;
+	b=0LYXQCMSwVk/+3DUVORMX3w4LcuxJ/QZqff3HNhutOCY4TRsPbkM9u2gpUFKCHU7cRX9
+	 /UubyiWq6PLj9SExwkjgT4EC00uegCjGcfitSg6VkAufpxyILr/oSr821eg3hAT2fAqnw
+	 dX8VpZbdpnC0TSCLb+LEQB4r3q5/mzTdME+ji7CaFlGB1aIEDWzejdzY6wHt1yRDXvIpa
+	 DkW+G5WY0Vmv72cnbRntvXnoY3PTuiCeydvR4Fh1p4Zyf2R21zCNFZN5JQkYtwNN1UNc/
+	 cNwnxm+jbpoKRdYsIwdD9L6IddPMLGamwe0drR6JHnUOL/mAwZj+Ha5WYSQgTtAUk3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798269689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798287512;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VP4tPoGsxcDWJPVTHQYanvCXPndtcNF0a9zU/hQGf7M=;
-	b=lWsY4t2pYulZvgj6H0GTy860LOd9QMfg6A0O9bhvgt2b8RPhEc/RrR81LTkGbozRNeWx
-	 DglNpNx3B1nB9nyaD5SHyFHJWowRuhEx4Oev+vaHnKcS/SC53/tFBGAFnxTM03sg7120z
-	 qYOnXgH7/T8WqWNohj1YLTMZYySytaq4w+sOlu4IKQlygfaA9pW+/naepw5kKiAZNGsX8
-	 1lb1/LgclptAHBiigEiZAo2B12Gpo/h+0d29gQFpvCktbWWp58/kTBffvEaE+3Tv1b9M4
-	 QXuqs8GzeyLOTn5uj3hspEuaC1rjlaA72DodEBfQx2lpKwquq1Km+Dk+xUBSNFd+OyA==
+	bh=6QURbQKBmEEPu9xSam8/JP4RjPDQpax4X2f4sjr8ycw=;
+	b=eJHkWKiHcpdfn+/asx3PSCR7W9rxfe9HeuYt7Ih05qsjN40T1wkdSQQlqgivE8YZquvZ
+	 JX9xJiOxVp9UH8dCKr/c2lp7kGr3Nw+Xl/jTG+sYzQixyolqJivNT1e7NaYU2teJmwmET
+	 WcC9CYPE3Jd4W6FAtZkA1cWlKVPrXeSZfDOYBuePC9YgPUnl6wYrFG8JJICZRFrjb3OYt
+	 NWss0LermdDj4GqmoNsqCHfyi2ERvoKPfVrfmwEJm4njH3GrOEJF/iZ1VNwPDrP4Q5pyV
+	 x4Aklr+f+Hj6Ye7ogchVLDa8i9E0Kf5Z16mVi/1GMovpGEMMinyoDXAPYS3RwF4lhHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS44irF4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIF23r9x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3105D606A31A;
-	Sat, 26 Dec 2026 07:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CE6606A31A;
+	Sat, 26 Dec 2026 12:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS44irF4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIF23r9x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798269688;
-	b=SeOhEryz1pgi5Y/jjZLcaqLbWxsYXqEPFjnEOhFdt85c3IuZhVQ36vjYt3eRsnfLHwV/
-	 sSakec1yGyHnsQ7TTPqZEvqpEwOwahw+nuk0FC4uTw9dFaPzdCpnfFN0ZrPueKKLnzCcG
-	 /MhT/e2eLJ6JvVhQC+WFKyir3bajOiz58Q+QaozOUDYW24XEmt6KfcM0AnmqQagX/K1x+
-	 TRoFd6VXq9PoQN8OPaXN5klpFz9hHwjfy1HCw18wC7aLnrtsLvaT+VZGhk8+tfCSK5nmQ
-	 fuh72j5eZTlKqJPq2UClfvKQTfPxBNSB6PnaMRWV829N1xDZd+xmn+iEpFZvUhOiBsQ==
+	t=1798287512;
+	b=PGy/FlSZoeryxBKRLNOtfdlyqoRlbn1halxkP8yvPHcS9328FnxL7+frJfPrfHVsxbrZ
+	 wo8O2B9Wh/qaQtSbWP+E3PUDbA+nNfqtJbgN9iO1S+2XZM5lR4et/Ib8cwDGQs88qXLv7
+	 gv7wCa0z3Q8Ik3hV0gHJnWbwZ7xNmNUOr7sO8BulLGmoYcFj0FH7PU2m5qPBfsKQBMjol
+	 FykUFeDj0cR60L6AabBdFncB/sbCEYpR4aEs2ed6AgQYZMfFm5XmODwmbSXxz7jrmewpv
+	 H3TqlJQ12AzuE3QKkAw8QYCSLhVTgtdpZexY6UgY/6MEWoywbDBl2zd/2U4l7cXE8Zg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798269688;
+	c=relaxed/relaxed; t=1798287512;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VP4tPoGsxcDWJPVTHQYanvCXPndtcNF0a9zU/hQGf7M=;
-	b=OCZ5U/xi/XNBF45p6iCm5QX0QUrgcH1PxRmnbV/qufMo/i9K5g1qowd7d1ljK8kM2MFv
-	 T2gHqJ5GbPQkfhFjTNsLvFpS5fNYTVKBC2P0m4ZEQjVWHm3QligvIUd6/XFQpuONWtOOk
-	 Wj/RUyiFz49NaNRq9yyxSdqSP59085UXDtDbzAIApO90g0s/7UVmS/ZWSCa6C/wW8c5ZL
-	 F+y2SzcHHWvWBfUkkxb8hymBvnAqDGYlU/j/kfKvBaKhzz1HgL1q4X0FqAT+fxz32oB8l
-	 aCEfH07HFY2U15Ly5nT6nwAK2NuH2+nJhOP351+113PjO/Bqj/NzLjr4CMkdrbj9uLw==
+	bh=6QURbQKBmEEPu9xSam8/JP4RjPDQpax4X2f4sjr8ycw=;
+	b=cG7NeLA7+kkgIgOMTlpLbSWvwaxr21aGErj2wwpx3IOhQuUjYmCfb97nv91jhYTPpY/O
+	 OaCMvSoqkCgkiVZHe6iyc0QDrxni66ZFIMZ/ZVU4ZWZjrTEXT3BKhJGu9e5OId5AOEb7k
+	 DtwjgMJMh86SvHH8L+VKjs4DQYKr2dbg3IflhbcJgC7cKjMphB1DTscBPYka3XPzZjEs1
+	 NKbUOYPqnhVMIQJdOKJiNeYsgdjywr42SoE5DITVIDh5gIJttM0jHR6dfLx8DR8oJGMpq
+	 b8KyofPVmNyPedgg8oOGYR2cdG8R/x6G2fR6uk4XlkTrk5GNiLPxp/ov5QTswsaHekg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 377981F000D9;
-	Sat, 26 Dec 2026 07:21:28 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CC5351F000D9;
+	Sat, 26 Dec 2026 12:18:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798269688;
-	bh=VP4tPoGsxcDWJPVTHQYanvCXPndtcNF0a9zU/hQGf7M=;
+	s=k20260515; t=1798287512;
+	bh=6QURbQKBmEEPu9xSam8/JP4RjPDQpax4X2f4sjr8ycw=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=cS44irF4mn4RmdysMxI/NkBkrYYR6axEyOjlgPjcNT6msYHBhUtjwvXt+3/QR2y/D
-	 GMjr0hpupPEw0+EX0OxmL4X3oQXzv4uUUtSr3qHgrPDB6AYCq12SdXwLxzPVlqpfHp
-	 1kbrMY2vjnD4Hur+4c+v0CGGv3qlzQ8lQVyemBRDGYlsAlFs/Ad8+sB5uIYUhvGxV3
-	 r9/WnQijdImUAVzzRPDtoKe/34PjmMlANk1iWkEKAYZuM6ZOkLjaAIxvk/u6lFNCxM
-	 hThDA1JOfoRlQt+UiPjRCwVVlVpLb0nw6K6cxESmGOKh2oRq5/WFv39z+zxD/m35VN
-	 Poe3k6Ppsq/5g==
+	b=RIF23r9xrlPvfrlpPgyhwMJ7FZNxwsnhGEyUNV0VP1vQhjDA5EX8m+o/Ji8UWjYv4
+	 8jcUh1Krx8cGm/Y7Bw49+17+hpUroiAxzFw4K/pBmXAWz+EYisEbRtCaiE0HHB0g53
+	 KxwVt3NUVJNsJQrLw6slzKT3lhlFNhepoL0rAmdmP4DTGOh6a9rgE1NTHgw9x8qMwc
+	 8n+/TupiIqDMIcFIUdscA0NFDBL1d/yxX7VrW/sITNZXKs7KvdghA+c3TuESrRuWNS
+	 evZTkMFtIJDZFfRrFZZzmK6U2w+KeRA7gtOVFHrn8JijCfW//o0ipZnnTUcDQf2RRp
+	 CYLo/NssqpJFg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0B7E057B7B;
-	Sat, 26 Dec 2026 07:21:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4BFF057CB0;
+	Sat, 26 Dec 2026 12:18:31 +0000 (UTC)
 From: Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:21:22 +0800
-Subject: [PATCH] staging: iio: frequency: ad9834: remove unnecessary else
- after return
+Date: Sat, 26 Dec 2026 20:18:25 +0800
+Subject: [PATCH] staging: iio: impedance-analyzer: ad5933: Fix CamelCase
+ macro names
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,11 +84,11 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-my-iio-work-v1-1-cbf7efbe0d56@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AM7WKuYq4kDi2Q9FIAmqR3
- L3gO8C7kDWZZni6kHS3bHGFJ1cRwmdc38o2wRPkIY0TaXj5sVnkI6YvP7Vuu5e4LoQJFWFLOtt
- 5b/1Qyh9EGURrXQAAAA==
-X-Change-ID: 20261226-my-iio-work-3e4795219ccd
+Message-Id: <20261226-iio-ad5933-fix-camelcase-macros-v1-1-2f245a6a02c0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQrCMAwA0KuEfC9gMla1VxE/YpfNgFulARmM3
+ V3Yu8DbMay5BWbYsdnPw+uKGbgDLG9dZyMfMQPKRRKLJHKvpONw73uafKOii32KhtGipdUgvV2
+ N08DyMsYO8Nts8u0cHs/j+ANb9Pv5cQAAAA==
+X-Change-ID: 20261226-iio-ad5933-fix-camelcase-macros-a87e16512be1
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Michael Hennerich <Michael.Hennerich@analog.com>, 
  Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
@@ -98,11 +98,11 @@ Cc: linux@analog.com, linux-iio@vger.kernel.org,
  linux-staging@lists.linux.dev, 
  Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798269686; l=1504;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798287510; l=2275;
  i=rjbalala.thefrontier@gmail.com; s=20261226; h=from:subject:message-id;
- bh=e+TRtOS/trxvwyLqTenOMyoIyaGtJejDmdd5IfcmzAo=;
- b=0LCUaIBHCCVTZdr01JiXnztyiGq5PoJK+uRkhtBosanwBN3Snq/eNV4aDd2YUSfM8jhzuK6mv
- SNjg9XoF3rYDBLYKKds8wX6VtHoi5omKKrTbvJ6PQolFJze7yhvCZNH
+ bh=3jNN4UvoLWQIQ6Z7zTPAaNKLXtIyMRd72hNsGVc6znU=;
+ b=y+QMsZaPXejvu0pe3wnG7jYxWEfZ+mXBVU/ZjLKxBr/oxP5rAuYiOYGy0ta3eLUGkohuG0e1z
+ EsTqPqzfO+TCHm511/LIVL68Tjr7hRg9JAwRZhyEOKQX/TIRGgQvw4O
 X-Developer-Key: i=rjbalala.thefrontier@gmail.com; a=ed25519;
  pk=s3HXxlLBzG3qmaiRTitDiqOwxXR3yGnMA9nGlBePHxY=
 X-Endpoint-Received: by B4 Relay for
@@ -113,43 +113,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
 
-Remove a redundant else branch after returning -EINVAL when
-configuring the triangle wave mode, and unify the common AD9834_MODE
-bit assignment. This fixes a checkpatch.pl warning and simplifies
-control flow without changing any behavior.
+Rename macro definitions with CamelCase unit suffixes (Hz and mVpp)
+to uppercase to follow the Linux kernel coding style and resolve a
+checkpatch.pl check.
 
 Signed-off-by: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
 ---
- drivers/staging/iio/frequency/ad9834.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ drivers/staging/iio/impedance-analyzer/ad5933.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/staging/iio/frequency/ad9834.c b/drivers/staging/iio/frequency/ad9834.c
-index 9cb1fcbcb1ba..b681c0884523 100644
---- a/drivers/staging/iio/frequency/ad9834.c
-+++ b/drivers/staging/iio/frequency/ad9834.c
-@@ -259,14 +259,12 @@ static ssize_t ad9834_store_wavetype(struct device *dev,
- 			if (is_ad9833_7)
- 				st->control &= ~AD9834_OPBITEN;
- 		} else if (sysfs_streq(buf, "triangle")) {
--			if (is_ad9833_7) {
-+			if (is_ad9833_7)
- 				st->control &= ~AD9834_OPBITEN;
--				st->control |= AD9834_MODE;
--			} else if (st->control & AD9834_OPBITEN) {
-+			else if (st->control & AD9834_OPBITEN)
- 				return -EINVAL;	/* AD9834 reserved mode */
--			} else {
--				st->control |= AD9834_MODE;
--			}
-+
-+			st->control |= AD9834_MODE;
- 		} else if (is_ad9833_7 && sysfs_streq(buf, "square")) {
- 			st->control &= ~AD9834_MODE;
- 			st->control |= AD9834_OPBITEN;
+diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
+index 51d73c5ab9a1..e3b08046a919 100644
+--- a/drivers/staging/iio/impedance-analyzer/ad5933.c
++++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
+@@ -45,10 +45,10 @@
+ #define AD5933_CTRL_POWER_DOWN		(0xA << 4)
+ #define AD5933_CTRL_STANDBY		(0xB << 4)
+ 
+-#define AD5933_CTRL_RANGE_2000mVpp	(0x0 << 1)
+-#define AD5933_CTRL_RANGE_200mVpp	(0x1 << 1)
+-#define AD5933_CTRL_RANGE_400mVpp	(0x2 << 1)
+-#define AD5933_CTRL_RANGE_1000mVpp	(0x3 << 1)
++#define AD5933_CTRL_RANGE_2000MVPP	(0x0 << 1)
++#define AD5933_CTRL_RANGE_200MVPP	(0x1 << 1)
++#define AD5933_CTRL_RANGE_400MVPP	(0x2 << 1)
++#define AD5933_CTRL_RANGE_1000MVPP	(0x3 << 1)
+ #define AD5933_CTRL_RANGE(x)		((x) << 1)
+ 
+ #define AD5933_CTRL_PGA_GAIN_1		(0x1 << 0)
+@@ -70,8 +70,8 @@
+ #define AD5933_I2C_ADDR_POINTER		0xB0
+ 
+ /* Device Specs */
+-#define AD5933_INT_OSC_FREQ_Hz		16776000
+-#define AD5933_MAX_OUTPUT_FREQ_Hz	100000
++#define AD5933_INT_OSC_FREQ_HZ		16776000
++#define AD5933_MAX_OUTPUT_FREQ_HZ	100000
+ #define AD5933_MAX_RETRIES		100
+ 
+ #define AD5933_OUT_RANGE		1
+@@ -304,7 +304,7 @@ static ssize_t ad5933_store_frequency(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (val > AD5933_MAX_OUTPUT_FREQ_Hz)
++	if (val > AD5933_MAX_OUTPUT_FREQ_HZ)
+ 		return -EINVAL;
+ 
+ 	if (!iio_device_claim_direct(indio_dev))
+@@ -693,7 +693,7 @@ static int ad5933_probe(struct i2c_client *client)
+ 		st->mclk_hz = ext_clk_hz;
+ 		st->ctrl_lb = AD5933_CTRL_EXT_SYSCLK;
+ 	} else {
+-		st->mclk_hz = AD5933_INT_OSC_FREQ_Hz;
++		st->mclk_hz = AD5933_INT_OSC_FREQ_HZ;
+ 		st->ctrl_lb = AD5933_CTRL_INT_SYSCLK;
+ 	}
+ 
 
 ---
-base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-change-id: 20261226-my-iio-work-3e4795219ccd
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+change-id: 20261226-iio-ad5933-fix-camelcase-macros-a87e16512be1
 
 Best regards,
 -- 
