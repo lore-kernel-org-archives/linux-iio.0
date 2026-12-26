@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308040;
-	b=LdvLtTtVRo73G4FF0fUqbAoze/Xf6jdxkqY4W0uO2K1ay7yI4miP8bmdxJQAh0RdzjAH
-	 9PQkBv36XK4chKGTX7GY3DFnTwjYO/r9bVxxLKoT6q4jRYDAowCpXlpyVnoHTbYHe/4/O
-	 E9poH16WoTP/0qbQD8T9GmGNx/ofGZmQsXA+qMLrFPr8UjkqeMhKi8qA2ISVblg2LTnu+
-	 9GBzX0Eqx107Ql48eSrk6dFKzY4aVZ+yhgJKmXzZ64ZDX/JzrkuO7fNKVBkzoMn4ZU+D8
-	 VKnI9nclY3KdJ1L8nHa5TKZIyjX+wYMIjAN2BfJzAWAUZe55T3voh+37RImwkDc6KPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
-	b=tZLqtUKncxA0fO86P57yhHaiPj5vgkxtdX/EMgAjBTfqXT/7SI9w+dG/KrMsaDbKwEtO
-	 iHpTwYuj4ISr2+ZpZ5pOEuG4rHouwgu3EZvQXtv955HrfenqW48r8LMcSQKCOgKYqAH+W
-	 JNf4FTcVYQoy2j9mlWNtLAi60/pEY2IWwNM4mx/9aYLB+5e8rlXQ6uvKjJsCmk44voMeH
-	 SAd78N7NJdjq6wS60Y4lGrwxwiz8EhmDnNGSSFweoCQrvrtFHsQFWD/2R5qzS9HbOs3D3
-	 A338EbeE5o4kWYGbpv2yevwvCpLTuld5UdFxRJk1EB2tmid2ErQQ5PnZlu4omsvUr0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNcJCFkk;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308277;
+	b=bF8feopi4fXFu7AsVjg3bBLCq5lJB7Rbwma0u3x1sWy0NSerO23v7AZ6Dkh7OPIwrN89
+	 ZIPrMjFXsS0/LwsO5PVK8CujieCWeTUOEA+AVeHs6SbGDJpPhZm6VxBqV0hDjNEQ6Uf88
+	 4p0uLAAck/MKX7wyAdPXO31Ll5QBfbjd0LQpWCXqVUqBUST5Kh6I13hyINZ+pfvV4Cjh2
+	 TxNySUcAozbTOylSsLC52tcZGx3e6jF+YUUuTn1c/WojHHfq6sQWptQl7764rEI9ojFnr
+	 7zefRYHsHGprsWUiErBD/NEWR+xX1H8DieomG9gRGIGlYl9gxkZRuvf7JTWwb59P6mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308277;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=u3GpWzy8ve2H/FqocbAIsMXZxuHNaRguG1nwblt8wH4=;
+	b=qmgNZl2hISFH4yejrQTAHvEvNthOLyF4iaaHMooC/QwaDZktLQ4pF+UmepSuxWvkr9c6
+	 8SQClGIfEc4VGVChU7c4Z/dZlKYqHfLGcE0XhIbdKK9oi6y9hfAJSfooe499KlPYKSkCP
+	 mILqbwpnDOcUrMNQ8ZpM6Q8/TF+YYa9cuwxQcAPWJuPURuwMmRTqU1g4fGsYB707BfruD
+	 xNCdjwG3K0sgca1NbYse4iBGJO22wZtsZ2TPVc92m1082hgTSJu3afzr5OHLT+NWd5Mqw
+	 kNb1K8CcdggqMfEwyQ5lI57s+tHtZrxUDJ1wRTalU17fk+vfiovneX4y816wUf0qhwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aC6psQ6q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BF4606A31A;
+	Sat, 26 Dec 2026 18:04:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aC6psQ6q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308277;
+	b=BoX5FPvyhAqr/FjvSn3nk5myzeuZfGGlZlYnfLMfpLWlViWSKBB8OjrgmgW2kI+YzIBK
+	 B1E6IUveNmB8ZBxrZ08REf+eOkplDUgUyXG4T1gTVcIYKJTM189Fhc1DsWVBA/yYQcCJ/
+	 RJMzygJ/8busLpLrlsOodBXDWIDL46B9vHst5H6pukCZNti8m4Ko396TmSFEkrRZP7q9T
+	 4RBeLlPeY4voG5CZiZE/u80ZGGnpSZsv3R8RcD+d5N9iJNeYIIFgv7FalBTq+Adjh8rVL
+	 FBNRT2YOaEF/EWrDCYlcVixZ5o8s/UsN2memoWy/ZyX6rVir8E0n8IsgAI6MexhA9Eg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308277;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=u3GpWzy8ve2H/FqocbAIsMXZxuHNaRguG1nwblt8wH4=;
+	b=mzk+cj4RP7zZGWRHEiEfqb2eFfE07fExMKGt1xmtsIhjv5l5eJoGDWXTJ/60ZnzyqS5w
+	 o/O9hfhsF/gD4AqUZWfDgc2wM+BgUxE9mvz8W84mDaDDUJ7ECVwVhBkVT04nT+ZGrmQRY
+	 UrOoqgPFA66PXIelFWFs2HxPydzoEv4tnjq3WbU7pL2irj+f/Ca75nZxi6DkjDvQmZ5Eq
+	 cS17DxO0o2ZvAUk0t+qjnmdG5oPyGohSSnlrwQuRFSBJkX6mopm+jF1mLMInoDYJDoN/y
+	 OecTZLzNTRYjbJvJv9UQIN/HK5a/jXrvnC/1cmiwfW6hEJjM8mGjrGHOonirron+dQg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA2A606A31F
-	for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 18:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA2A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNcJCFkk
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f154008758so1298009f8f.0
-        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 10:00:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798308038; x=1798912838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
-        b=UNcJCFkkSi1nF+cd8LOwZzGpgMnY+INWTYj7igyCfYS2Mwx/aiKiR8aCncPIC75uqg
-         GyA158RuNcgdOCSooMpUgrXXKo//BxiZZB6NaK9UdkTezzuZb8WW1yWfCyNawLX8W/Ky
-         sxu5vkXEtNtby9Qso90OVdyyV/tqP6bqLLAA5xyNMMxIXVKa7KPOpouYbTsCW2nnR/aL
-         3ieDt0lARiXz1vESgqrk7GFosSCQfqR/Zdm+X4qvvZFSZCMbL4p0SCxLVDRSfpM35xNx
-         wVxaHiAh/qv6boke7RDloiGZKIramjgQ6Q9nT7Amkf2o30F5niwMaabCeadzSt+P4lLV
-         W4dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798308038; x=1798912838;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
-        b=L/8Xv4OWX9bIgdpe+NyQa7LOZyFYb0zQq3VLM4RwaUHN4GLeGZxLiZ8H10bpbt6UdN
-         IBdOqpRwR+fZUP1wEfZNw1IShGmKfLp6/2QNd9H6gOsY/NlLo4XTVXHeOcIqZr2awuuk
-         eLfykDmD323sZnHQcpmxyKtKdNEpzlrX2QHgSko80OGPvtBvzTQ2o4Tt05k4WdZZ2XMq
-         hJ0WwTe7J9AddVO4XmGJF7cu3bXeYb+gwb2QhGIte8XXCwVNNlhoP8lRft+ABM22hR64
-         JC3u5Wpq6GivuTZ+ry5ijjv9w6lPr0joQ9Bn8b7bLSYN0eDFlxeR0ggBs8V4p8yvZmIG
-         JJnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBtIxHDZPib2jZXm1scgpFa0ZTXmZmq1K0PdW5eaoEfCXWMy0igZ19I5YCSN4bvXHuntICnaiTiII=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyyihzrBdRuAgHLCGZPm1jjbUQ9nx+MJfXSMIS+tbu1xVuyWp3
-	b/9A11lnwMCk1+8Q1yf9JE+BSPo99512lVqiA2jU4OD6rLk0E8UZ61pq
-X-Gm-Gg: AZFdTZfME3+9Vq63XBUfLzNUEFut4+Mr7DbQlybK/CuSkP61gXfwR+Zic9H0qND9USE
-	6sV4O28A2SRnEyVsJdmVsd+ZzDVtPWwKcDGypIs5TwaCif/DH36oQkKlZfQERURAuucrTWEQUi4
-	UFc1e8FzJAGb3b5Hf/HSUWSXex7WmpcEXRconYUH65IONKSZ4ufqsLr6er6Y7BLZ+Nrfq+GCa6M
-	y1C1nNjGcayv/TDSNPVOu1LGQo7bC7KsjhSC7c8xh+nn7B7u+sYLwPZLFaG+OZAFxhc3kWWNplf
-	0oUObm0kKfrm7PAUZ5r7KyAfSTdU4iB3P46BXT0T+20RBre9oMxXQdOUjYlv4comAJQD88mZR12
-	WUyFURrFZDQIKw7iakTYY0hQTwBfcWDJhf4GoL65u01dLg1vT35qGfubeH3I0tRTUjafJXak3q7
-	PdAtQz0GQTjm/0Vq1O4Aww697kPgHIUNLH4SZ5owfoyeipMJukjX6zVQgZ/86t9wG2iBI7UG32u
-	BErlGibAQWv5MaMozBHRQMg8oROW+ruB8Vrbah8hlFnd62ClPsVNDc22bq1I1qwbZ11WAG8+365
-	z8zLNI5hPX3sRJqdGc4nZqMWN8JkTkDrJI/06ksw50RXty/p24SZJETSk2ILr+WX6VN1dsHfQUz
-	9EeuL49hxNoklKNU=
-X-Received: by 2002:a05:600c:138b:b0:4bd:e32d:2d82 with SMTP id 5b1f17b1804b1-4bde32d2e4bmr144457905e9.32.1798308038369;
-        Sat, 26 Dec 2026 10:00:38 -0800 (PST)
-Received: from mbp16.tendawifi.com (cm-93-156-217-70.telecable.es. [93.156.217.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635dbsm24521028f8f.22.2026.12.26.10.00.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:00:38 -0800 (PST)
-From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
-To: jic23@kernel.org
-Cc: srinivas.pandruvada@linux.intel.com,
-	jikos@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] iio: hid-sensors: Fix divisions by zero with invalid unit exponents
-Date: Sat, 26 Dec 2026 19:00:16 +0100
-Message-ID: <20261226180019.184316-1-igallaecus@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id D2FED1F000D9;
+	Sat, 26 Dec 2026 18:04:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308277;
+	bh=u3GpWzy8ve2H/FqocbAIsMXZxuHNaRguG1nwblt8wH4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aC6psQ6qbYPbwp/x6rjMeaCHHadYtblUtErirRi2Hm9r0CJHALhk4pSgGK6tNKMls
+	 72OuHMb0QWcTLWmJkX53xYkxcqvtBxjQwxl27yMGjK+GW+HAKFGC2gLiCvBAm0uOEs
+	 5yA+urM3MysSSjr5A7UDystlcEV43ZP4l194qhLaSsInRbz3drnLuOoQgyXIb2i3jm
+	 88FEh47HNFTUnXBezhQH76fMU96cEJ0r5XGwVFqd4gks7DVp7PFaNMfuAxZhvFpXim
+	 6w81bYP5Tda+uBzNSMRQ0iYbdkblNQjaUaNYc6RkyBA8xBhu0CEEkFL2p5vOgX5fsA
+	 JQ/AMe/Uh6HRQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 63B2F57DAB;
+	Sat, 26 Dec 2026 18:04:36 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:04:34 +0800
+Subject: [PATCH] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for parsed
+ channels
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,56 +83,89 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALEBMGsC/yXMQQqDQAxA0atI1gbGMGjxKqWLOJPWFKsyqSKId
+ +9Yl2/x/w4mScWgLXZIsqrpNGZUZQGh5/ElqDEbyFFdkWtwWD7K6Ai3iWPAZCuyrz0R30L0HeR
+ wTvLU7T+9Py7b0r0lfM8THMcPCHzejHYAAAA=
+X-Change-ID: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>, 
+ linux-arm-msm@vger.kernel.org, Andy Shevchenko <andy@kernel.org>, 
+ linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308275; l=2262;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=+aWNADxt/9kmOs8SQbBCt/XylkrHCApyzjZ9DWWajMw=;
+ b=MMIzvPNBExpuUkG6cy81LAERofIjN8AlifpPAAEG8vS9C3wUHzoQ8YK0BSQ5OvwkVrooKOUjE
+ p1L22TMCr4hAu4qVLLkWdzdeAVCcy6RlvSGOLJmeQIcuiwOYFJ5tJMi
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Unit Exponent of a HID field goes from -8 to 7, but a report
-descriptor can declare any 32-bit value and hid-core keeps it.
-hid_sensor_convert_exponent() returns 0 for the ones above 15, but lets
-those below -8 through.
+From: Bin Kong <0x200kb@gmail.com>
 
-split_micro_fraction() then divides by 10^(-exp) stored in an int, which
-is 0 from an exponent of -32 down, so reading a hysteresis attribute
-causes a divide error on x86. hid_sensor_format_scale() rejects exponents
-that are too large, but not INT_MIN, because abs() can't represent it.
-That is also a division by zero, in this case when the sensor is probed.
+pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+ADC_ARB_USRP_RSV reference selection bits on variants without
+broken_ratiometric (PM8018, PM8038, and PM8921), and
+pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+property into local variable rsv. However, ch->amux_ip_rsv is never
+assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+0 (AMUX_RSV0) for every channel instead of the channel table default or
+the device-tree override.
 
-Return 0 for exponents below -8 too, which leaves the value unscaled as
-for those above 15.
+Initialize ch->amux_ip_rsv from hwchan->amux_ip_rsv and update it with
+rsv when "qcom,ratiometric" is present.
 
-Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
+Tested on Nokia Lumia 1020 (MSM8960 + PM8921).
+
+Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com>
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
-Commit fd4c92bbd3a6 ("iio: hid-sensors: fix a division by zero") handled
-the exponents -7 and -8. This one is for those out of the valid range.
+Base: linux-next (next-20261221)
 
-It's independent of my series for the unit constants and the report
-interval, and applies with or without it.
+Tool disclosure: an AI coding assistant assisted with investigating the
+PM8921 XOADC miscalibration and drafting this patch; the fix was verified
+on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+rebased onto linux-next (next-20261221).
+---
+ drivers/iio/adc/qcom-pm8xxx-xoadc.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Tested on 7.4 in a VM with an emulated accelerometer (uhid), once with
-each of those exponents. Both hit the divide error without the patch and
-work with it. I also ran the conversion for every 32-bit exponent in
-userspace.
+diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+index bb86b2f3a..464f84367 100644
+--- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
++++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+@@ -776,6 +776,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 	ch->label = hwchan->datasheet_name;
+ 	fwnode_property_read_string(fwnode, "label", &ch->label);
+ 	ch->hwchan = hwchan;
++	ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+ 	/* Everyone seems to use absolute calibration except in special cases */
+ 	ch->calibration = VADC_CALIB_ABSOLUTE;
+ 	/* Everyone seems to use default ("type 2") decimation */
+@@ -791,6 +792,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+ 			return -EINVAL;
+ 		}
++		ch->amux_ip_rsv = rsv;
+ 	}
+ 
+ 	/* Optional decimation, if omitted we use the default */
 
- include/linux/hid-sensor-hub.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
 
-diff --git a/include/linux/hid-sensor-hub.h b/include/linux/hid-sensor-hub.h
-index ab5cc8d..e0d8007 100644
---- a/include/linux/hid-sensor-hub.h
-+++ b/include/linux/hid-sensor-hub.h
-@@ -265,7 +265,9 @@ struct hid_sensor_common {
- /* Convert from hid unit expo to regular exponent */
- static inline int hid_sensor_convert_exponent(int unit_expo)
- {
--	if (unit_expo < 0x08)
-+	if (unit_expo < -0x08)
-+		return 0;
-+	else if (unit_expo < 0x08)
- 		return unit_expo;
- 	else if (unit_expo <= 0x0f)
- 		return -(0x0f-unit_expo+1);
--- 
-2.56.1
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
 
