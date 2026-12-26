@@ -1,102 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798307299;
-	b=dNv2aOfE/z6wjs9oMFVCb9E3XESlp6TfREm3nWNOcSkNzEjwDhlXBV5ipsbP6WwfpGL1
-	 1lQw6WGUNXoNsBaqn+qpSjCRle1hXtM7wioLJm8cdkxxEx7WVHi+8BhS2OjQohjGbZaB8
-	 Hub5g/ZMa5PsrE+/SmaHJ4YjcJxDK6AfX1qz9MhRvOwvq3v43/+sTalAXazCCk56aijFY
-	 yGpZz0UbkSfChMBy0FnQTOVFgr00VRf8y2Iw4kauBDOU9qdqrh92BTl8G9uon3edhlz7p
-	 OQ/C/ElMqo/YEj2xfpILWfDmOFWsCgG3WyyPhs9EXxkI0zXJTOu3uzCIReEaa5cLvWQ==
+	t=1798308040;
+	b=LdvLtTtVRo73G4FF0fUqbAoze/Xf6jdxkqY4W0uO2K1ay7yI4miP8bmdxJQAh0RdzjAH
+	 9PQkBv36XK4chKGTX7GY3DFnTwjYO/r9bVxxLKoT6q4jRYDAowCpXlpyVnoHTbYHe/4/O
+	 E9poH16WoTP/0qbQD8T9GmGNx/ofGZmQsXA+qMLrFPr8UjkqeMhKi8qA2ISVblg2LTnu+
+	 9GBzX0Eqx107Ql48eSrk6dFKzY4aVZ+yhgJKmXzZ64ZDX/JzrkuO7fNKVBkzoMn4ZU+D8
+	 VKnI9nclY3KdJ1L8nHa5TKZIyjX+wYMIjAN2BfJzAWAUZe55T3voh+37RImwkDc6KPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308040;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
-	b=skTgjWtNQKoTFhSvXvM6bWNEtY5pH5x3VNkoU3jmxZPkgbJeq90aqQlDGv8bI+EbmD0A
-	 kxBDd2VzUDaHFSS6/pvczNx5PMmYOR5HyP1mDNlaid1nVFZ+hqw/RKSXoGNqSOXlVxPAD
-	 IQQc+1Z+zDABjPtuWU/JPqPBSfRnArGiPehUZUwcw7xtzkW+mFreIc7WGVeqTKBOnj17e
-	 WZvq7r2azg1Rq9XneGCORmze/vKNJztM6l+OAm69yINwVME0dLka8FdQmmfZhs2JIG4O3
-	 ivVk/O4XNqs8uQPhJ4vvdsdymSNfA/zSr1Wsv75YRmb3knRadKTEHz4GA3tz+QbliVQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
+	b=tZLqtUKncxA0fO86P57yhHaiPj5vgkxtdX/EMgAjBTfqXT/7SI9w+dG/KrMsaDbKwEtO
+	 iHpTwYuj4ISr2+ZpZ5pOEuG4rHouwgu3EZvQXtv955HrfenqW48r8LMcSQKCOgKYqAH+W
+	 JNf4FTcVYQoy2j9mlWNtLAi60/pEY2IWwNM4mx/9aYLB+5e8rlXQ6uvKjJsCmk44voMeH
+	 SAd78N7NJdjq6wS60Y4lGrwxwiz8EhmDnNGSSFweoCQrvrtFHsQFWD/2R5qzS9HbOs3D3
+	 A338EbeE5o4kWYGbpv2yevwvCpLTuld5UdFxRJk1EB2tmid2ErQQ5PnZlu4omsvUr0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ4H0HeF;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNcJCFkk;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3FE606A321
-	for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 17:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3FE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA2A606A31F
+	for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 18:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA2A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ4H0HeF
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1325129f8f.0
-        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 09:48:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNcJCFkk
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f154008758so1298009f8f.0
+        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 10:00:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798307297; x=1798912097; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
-        b=fJ4H0HeFwJ97G77syk2DFffrLyqt7sXlWo4PqiNgOcrorvzRvaTlXPgP2z8FM6tk15
-         rKRrz30LJdX1TOx93utYOXNJEeHEsvdAbaIlVMCDP1OqwMDYwBm0mClrGJbHbEq9VXH7
-         XC4vFGjj/auVDEodiXDYqjXvp96adLmlFaQKQDueEAOXuGLJnaAR6CTm/FHH1SrcWgpE
-         pKhKOTySIsW1Fk2JrKkJIHqhAuZvb1fSqD0FkLEnAAu3zrmOQ+g5ZuwvXWqptWauYDaO
-         a5UiRodeEAdD6WS0B1CYeCwhC7To0KDDjwZ/Ild3C4VRhS4OrjSVb3but0koBMy6839s
-         xBkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798307297; x=1798912097;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798308038; x=1798912838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
-        b=LM4Tokvi+QdZeofGFR+1fi+TBQC8viKnzAnH8d3Q6l9z+VFpV/vItq1zWs00cGIRB/
-         VaySYz+z5lBhKdfKWUdaZ4VAZr5KGVxKgsfxEEBNV8slWl4bHTuEHjmhhLUDd460KpHF
-         kGUzX+iwozMl3r0CTLdchJDtBcZFzKRzSQc4pyapNq8B7qRJY9SOu2ifkglbqQrbssUM
-         MWKVfNx1o8Tiol+392hYaqN/lp4jvRci9V5F2exnAnp9GLf2PGL8kuMcbf97gEVmg0it
-         dDVd6M18quDDjCrbz0QaVDRvZnt5Rzo6FUY7Y92QC+ErsFvElaF8BqXB8qoPCJeXuieH
-         9cNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtJmxxoZbYSX8bThr0P7CzJUya5huE4jSeUy+tfB/140hQVXoikeXkaVHukzCMb2eP70D9Yjfjx9E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmKLtKK7oBiqOPosKdE7M6mWeO1c7N5gLVH2W0KpsT06w7n9tS
-	2f3nIkANovqgcNz8ElUCc57LqtOX5xAb/cOLPGNe5QnmHy58LZzWXx7/
-X-Gm-Gg: AZFdTZerFFcYKurxf24gLcxI3NA6CEROzSpDFAskwpROH51bHLdacwIygOB75BplxVC
-	CY/Sk9J5eIXdbSxN6KhRCUBVWnT0QnUZI8L6fCin6atTpxb0FpOhASlZziD5csysybpZ2M386lb
-	6vQmNF1sP7hDtnq2DYfldUuyPwqh500KeZhmN+rd2PGmdxJC4/gclFb/S+WOMj/oBkmZ7FPFv5S
-	aWMcmrw6Ak3kzGFL7XlWaxYx3HoIaav5lZP20mZL2pMYheika2lIc1oexZmMAcHx7SDqOJsFLC3
-	oFn/ouhVfmyMsebb9mBbRlUrLLXOud/Tm+uHxb+8BkR2RCa0B8r1ago1oP/UGwslRYpocCuiBKE
-	T9ONzc5VQL1bI9iFT2x17/8C5tuRUMPLcunV77/0VnoJMmfZ/lZvVif7why6zzCNYGEsLOsB/Yf
-	Fl4P6ucXyfMj/GbJYk0kMz0TYB7WmnYNIJ6bfnRx9uUlS7Z+zPn/KVZLX+va8IGf5PWoMbX+rx4
-	aJs+vgyOxgfCed+CBWZKNpEW+CcwjHD3kU+lG12dlbYSfzU/X8FvGJ4SinWCfiswpmgkuw6c1aT
-	qUPYMi2IyTdD/5SYWXu5yINWp2yO7NiJK+QSGFCTIzbAitnJhUJ7sXGjbWOA6ffrQO+80Rfdpul
-	oeR70U/Y+ahMWJ+M=
-X-Received: by 2002:a05:6000:250e:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4f00dbfdb24mr24961516f8f.19.1798307297199;
-        Sat, 26 Dec 2026 09:48:17 -0800 (PST)
+        bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
+        b=UNcJCFkkSi1nF+cd8LOwZzGpgMnY+INWTYj7igyCfYS2Mwx/aiKiR8aCncPIC75uqg
+         GyA158RuNcgdOCSooMpUgrXXKo//BxiZZB6NaK9UdkTezzuZb8WW1yWfCyNawLX8W/Ky
+         sxu5vkXEtNtby9Qso90OVdyyV/tqP6bqLLAA5xyNMMxIXVKa7KPOpouYbTsCW2nnR/aL
+         3ieDt0lARiXz1vESgqrk7GFosSCQfqR/Zdm+X4qvvZFSZCMbL4p0SCxLVDRSfpM35xNx
+         wVxaHiAh/qv6boke7RDloiGZKIramjgQ6Q9nT7Amkf2o30F5niwMaabCeadzSt+P4lLV
+         W4dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798308038; x=1798912838;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
+        b=L/8Xv4OWX9bIgdpe+NyQa7LOZyFYb0zQq3VLM4RwaUHN4GLeGZxLiZ8H10bpbt6UdN
+         IBdOqpRwR+fZUP1wEfZNw1IShGmKfLp6/2QNd9H6gOsY/NlLo4XTVXHeOcIqZr2awuuk
+         eLfykDmD323sZnHQcpmxyKtKdNEpzlrX2QHgSko80OGPvtBvzTQ2o4Tt05k4WdZZ2XMq
+         hJ0WwTe7J9AddVO4XmGJF7cu3bXeYb+gwb2QhGIte8XXCwVNNlhoP8lRft+ABM22hR64
+         JC3u5Wpq6GivuTZ+ry5ijjv9w6lPr0joQ9Bn8b7bLSYN0eDFlxeR0ggBs8V4p8yvZmIG
+         JJnQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBtIxHDZPib2jZXm1scgpFa0ZTXmZmq1K0PdW5eaoEfCXWMy0igZ19I5YCSN4bvXHuntICnaiTiII=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyyihzrBdRuAgHLCGZPm1jjbUQ9nx+MJfXSMIS+tbu1xVuyWp3
+	b/9A11lnwMCk1+8Q1yf9JE+BSPo99512lVqiA2jU4OD6rLk0E8UZ61pq
+X-Gm-Gg: AZFdTZfME3+9Vq63XBUfLzNUEFut4+Mr7DbQlybK/CuSkP61gXfwR+Zic9H0qND9USE
+	6sV4O28A2SRnEyVsJdmVsd+ZzDVtPWwKcDGypIs5TwaCif/DH36oQkKlZfQERURAuucrTWEQUi4
+	UFc1e8FzJAGb3b5Hf/HSUWSXex7WmpcEXRconYUH65IONKSZ4ufqsLr6er6Y7BLZ+Nrfq+GCa6M
+	y1C1nNjGcayv/TDSNPVOu1LGQo7bC7KsjhSC7c8xh+nn7B7u+sYLwPZLFaG+OZAFxhc3kWWNplf
+	0oUObm0kKfrm7PAUZ5r7KyAfSTdU4iB3P46BXT0T+20RBre9oMxXQdOUjYlv4comAJQD88mZR12
+	WUyFURrFZDQIKw7iakTYY0hQTwBfcWDJhf4GoL65u01dLg1vT35qGfubeH3I0tRTUjafJXak3q7
+	PdAtQz0GQTjm/0Vq1O4Aww697kPgHIUNLH4SZ5owfoyeipMJukjX6zVQgZ/86t9wG2iBI7UG32u
+	BErlGibAQWv5MaMozBHRQMg8oROW+ruB8Vrbah8hlFnd62ClPsVNDc22bq1I1qwbZ11WAG8+365
+	z8zLNI5hPX3sRJqdGc4nZqMWN8JkTkDrJI/06ksw50RXty/p24SZJETSk2ILr+WX6VN1dsHfQUz
+	9EeuL49hxNoklKNU=
+X-Received: by 2002:a05:600c:138b:b0:4bd:e32d:2d82 with SMTP id 5b1f17b1804b1-4bde32d2e4bmr144457905e9.32.1798308038369;
+        Sat, 26 Dec 2026 10:00:38 -0800 (PST)
 Received: from mbp16.tendawifi.com (cm-93-156-217-70.telecable.es. [93.156.217.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm43351206f8f.1.2026.12.26.09.48.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635dbsm24521028f8f.22.2026.12.26.10.00.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:48:16 -0800 (PST)
+        Sat, 26 Dec 2026 10:00:38 -0800 (PST)
 From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
-To: srinivas.pandruvada@linux.intel.com
-Cc: jic23@kernel.org,
+To: jic23@kernel.org
+Cc: srinivas.pandruvada@linux.intel.com,
 	jikos@kernel.org,
-	bentiss@kernel.org,
 	dlechner@baylibre.com,
 	nuno.sa@analog.com,
 	andy@kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the report interval
-Date: Sat, 26 Dec 2026 18:47:49 +0100
-Message-ID: <20261226174749.162652-1-igallaecus@gmail.com>
+Subject: [PATCH] iio: hid-sensors: Fix divisions by zero with invalid unit exponents
+Date: Sat, 26 Dec 2026 19:00:16 +0100
+Message-ID: <20261226180019.184316-1-igallaecus@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
-References: <20261222094123.30757-1-igallaecus@gmail.com> <20261222094123.30757-3-igallaecus@gmail.com> <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -109,24 +105,53 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 10:16:49 -0800, Srinivas Pandruvada wrote:
-> Suggestion: Use check_mul_overflow() (from <linux/overflow.h>) and
-> return S32_MAX on overflow.
+The Unit Exponent of a HID field goes from -8 to 7, but a report
+descriptor can declare any 32-bit value and hid-core keeps it.
+hid_sensor_convert_exponent() returns 0 for the ones above 15, but lets
+those below -8 through.
 
-Good catch, I'll do that in v2. The wrapped product happens to always be
-above S32_MAX, so the result is still right today, but the code
-shouldn't rely on that.
+split_micro_fraction() then divides by 10^(-exp) stored in an int, which
+is 0 from an exponent of -32 down, so reading a hysteresis attribute
+causes a divide error on x86. hid_sensor_format_scale() rejects exponents
+that are too large, but not INT_MIN, because abs() can't represent it.
+That is also a division by zero, in this case when the sensor is probed.
 
-> Please check this path if there is any side effect.
+Return 0 for exponents below -8 too, which leaves the value unscaled as
+for those above 15.
 
-You're right again. From a quick look, it seems there could be some side
-effects: the limit is saved from a readback, so it could be lost or stale
-on resume, and it's no longer applied for unknown units or exponents
-above 0. In v2 hid_sensor_limit_poll_value() will write and save it
-itself again, as it did before this patch.
+Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com>
+---
+Commit fd4c92bbd3a6 ("iio: hid-sensors: fix a division by zero") handled
+the exponents -7 and -8. This one is for those out of the valid range.
 
-I'll return -EINVAL from the sensor hub in patch 1 too, as you suggested.
-No hurry with the rest, I'll wait for your review before sending v2.
+It's independent of my series for the unit constants and the report
+interval, and applies with or without it.
 
-Thanks for the careful review, and happy holidays,
-Ignacio
+Tested on 7.4 in a VM with an emulated accelerometer (uhid), once with
+each of those exponents. Both hit the divide error without the patch and
+work with it. I also ran the conversion for every 32-bit exponent in
+userspace.
+
+ include/linux/hid-sensor-hub.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/include/linux/hid-sensor-hub.h b/include/linux/hid-sensor-hub.h
+index ab5cc8d..e0d8007 100644
+--- a/include/linux/hid-sensor-hub.h
++++ b/include/linux/hid-sensor-hub.h
+@@ -265,7 +265,9 @@ struct hid_sensor_common {
+ /* Convert from hid unit expo to regular exponent */
+ static inline int hid_sensor_convert_exponent(int unit_expo)
+ {
+-	if (unit_expo < 0x08)
++	if (unit_expo < -0x08)
++		return 0;
++	else if (unit_expo < 0x08)
+ 		return unit_expo;
+ 	else if (unit_expo <= 0x0f)
+ 		return -(0x0f-unit_expo+1);
+-- 
+2.56.1
+
