@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798324051;
-	b=OhKHtKbI4aAs77hU+rOe/8+YD7J33+IjpoE88JDSQF06965tbxdZF03yx9Zag+N+hD54
-	 K5wRs8nG7MxT3pMGpRpV0YuQZGn3S1uwQXJmXjMVUapV/pgj2B9fzBWNr6xtcosbXnrdI
-	 1rlX5woN/tg7/Z3KUuxjQLNs34MIiCnahmzo8Pxmj0fzKOj9XrCKzwGB1R7ugg3arhHIi
-	 mPin8yDCwOjsn7OduUMJuMTf63hI+ergZbQM3HExGxWXeiknUUl520CXoc5tGHB3LIBaP
-	 lUN3xJJ5pXQ4hTRhXU226I0g5Z3P3W+PQENEj+Wu4BOq7vfUeKNSfBvNUHWaZvKbmxw==
+	t=1798340177;
+	b=WdaR0fwXsOQrMFabzfRD/ZZQmzr5tELqHUkvFh3ZlhORCKr0j/WeAp6YjFxRRI0Evpwp
+	 UmG7oMgSp1ZYPXAe8AUZzIf0Dd0HPSQ2Z9JdrKB4i7h2lLnjrJG4G8kIEK6Ggz0bFKUJC
+	 CzP1Dr6tgsvgAjq+2AUDmDaaSCnur2A2/62kU/MIDoGBP1FQS6yAK6bcnd6FsO9FEkSfK
+	 DZMeYrVow2FW6o9IVlQZMp44xm7rTZPrybZNEALeE3g+9t5hIMTLzdnT5s9Q3xYnP9Gkq
+	 LFN9oyCdsuj6b9qQz4UqPIzzn9TeGMUl/4dYMWXE+ajPjPjthzv7Zss+uJsQT4UpYgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798324051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798340177;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1cHWaplG2BrRgHA7HaBRf58NvbtnRbDp2AZe6T+fb6A=;
-	b=WxolBo/mDEhWqTiMtqj1WA2jTbNpjFCnz+UA/kHJprnYnsXLzLNPOeMyAVX3Jr3oMZvm
-	 n538LPJZYeDUbL1rEYfetXbclgjewQQL3xgoZaxD39HXoEE9kxCPai9pAAZ9ga4eiMEtd
-	 njplbM1Jp6T0xKa+8jNclLl7ywXZmCwllnbArIAi01xPLD7o/79mBai4rVKZX9merwZjG
-	 ijw4SRsxAiXEsCf8sHzcEAb/6CWNRJV9hUV3JBwYRzFuPCRBAY46WEeKJX77YJjg8deRZ
-	 +hn23CUKeAUSg1vEzM3RbP13USd9SD/A6WhfCwfxGaKo+Paz11Kh2iX7LIypBhSmB6w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bAe9PPDQ83UPKvVrvl0MvNG3oGub8npSi7AfuYFkNFg=;
+	b=po8L++9Wq7KmFe1Z3PEJE7zFOhQbneW2cBdGMiW11uIdC3SC/ls1YNFlI/qpXl4HLEuL
+	 XEzJnQ4Rppgd+6j0RAjKuoYFX6VkhyhROvwwg3uWotJ3YjbICZ2nw9BqwARFeTWvyXmTR
+	 1G1VfH4p+qBLdifLe6/kP1ySlT45vg74gLioDZnHlswyVrXpwZBPhQ+XUbWcZ5hPHr2Q5
+	 eaXs107ZcUoaPdh07b+VbXaSHB9hIO0rT/fnJW+byEYkVI+Ek6c+X+CS5ToAeyWZktPIq
+	 qy+9YgkbapiXhNibPXsf2iYEMJPMLrrNnGPXiIa3DQK5EELrodc+l4Hq2A3di3mVArw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ve8J3jYk;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWnA99hf;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60733606A31A
-	for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 22:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60733606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6849D606A31A
+	for <linux-iio@vger.kernel.org>; Sun, 27 Dec 2026 02:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6849D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ve8J3jYk
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so39900375e9.1
-        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 14:27:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWnA99hf
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94b0361b7cfso439374985a.3
+        for <linux-iio@vger.kernel.org>; Sat, 26 Dec 2026 18:56:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798324050; x=1798928850; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1cHWaplG2BrRgHA7HaBRf58NvbtnRbDp2AZe6T+fb6A=;
-        b=Ve8J3jYkRbk0GjpWriJZ9P+unWpXmW7JetCXH57EHymvVxpg6aWXAf1ncNLjE5+cyO
-         HhMsu67Jc5sR3QGjT3BqyckN8orvDfCnNIARw3zic1AYM+y9c3hwS6/x870fE8nIfbkP
-         l14SHJaK48SD1iOR0KJseJPlefoUPwvjw4aETx/J9GkJV7oJYEIR5e4KsQrUPw2vuuoe
-         +VB9mgEJtn4BiiVThKn/Tt3TqXesQ/VbtvUf/6CmvxQ5b09i1IE4lFoWlRh9N64FHBRW
-         KzE1aJYW+Zwym9MjDSj/dsg/i5653V3KcDba9/zOFZ2HgdHdb+ja/G57HMj4/Gi8UwF2
-         BVnw==
+        d=gmail.com; s=20260707; t=1798340176; x=1798944976; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bAe9PPDQ83UPKvVrvl0MvNG3oGub8npSi7AfuYFkNFg=;
+        b=fWnA99hf59l9C1MRQHBbs4iJCh6H8Ho/iPqO9m50pviXzUFDOJZ8u5yDzPy72h/djI
+         dOeW/RJ2rnAUOuuaNJB9PB3+BPDzPg6K3SZKDxjaDL3YGE1wIOE9SPZmbtXzWPXpvCss
+         caJLkFFyZMuSJixJjGZ+D91j+xOY90QA65buj5q/93AMqHJOTO8wsz0yKdZW19A44GgZ
+         nCihhNtGgS68niIRvCUaCmWQG2Lv9t81llO/gy8Hny2ztRY7Lg1mBSUC5LRRJN6+Tr91
+         DvxI8RjHV38m0Wu+Au+ywk8HKLqXZ2sswBJqd5AkHhhV/sGqfwGAY1t/LBfo8RSFAtW2
+         VBKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798324050; x=1798928850;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1cHWaplG2BrRgHA7HaBRf58NvbtnRbDp2AZe6T+fb6A=;
-        b=azuurqqS8LqKv3fHjNZZSWKtOmgvAVDmJkfydo1ph08hmmHsSR10hGXhlh911yT8x3
-         x3y/RgrbnwWmirrCFtaQQDioyCU1ZR5IbCIoT9HECeV896hz7Z2Y3eE32x+DCbjuhZtA
-         efzi4WTqVeVNccqDndNXpusEB7HbOJtsxaujP4CQ1Ng3Q3K3+6xnEUCqx1pB0eDsVgTf
-         i5m3bpbPQMclh3F5utFLbI8/afSrCsVm4+zphZT4KtitiGsOoIYIFqZ2Y1Jp4HnWJR7a
-         sB9Tqa0Qma/gknS5OG/+RBJ4DFleVt6XfJX3v+Vq71kxAJld7KW9A37oHXmg2sKm75ZH
-         7WuQ==
-X-Gm-Message-State: AB4q+uF0PIVUA5qiFl9+H5F31eck4wNsYyTGnACDu1V0XLS7SDYF/coq
-	mllxhEt0xV50jISKA5afZhvvY5sedX/R2Zru/swvPlv0TMQbhz7BJw+E5wftyktPFCuGdQ==
-X-Gm-Gg: AZFdTZdFwGd7YWmwG0TiyOkFh9x6GnC8CVSdXFcvK40Z+q7oNOB6+lBAPevVOfqzpZb
-	DFNfNdX6OeTaeLV7jrUxFSyX66tZOD5+dG2JbU3W3Nrm348xiyBAlBbL7XnKya7rkn8n/LOzLUn
-	vahH0AvRApwL6ELX/aJcUeD/rabwFbID9bA8e78F/dOo8IBZYeEkdJg4CqvxTsVebOh7objeOAg
-	6a14PIRtpjvAI259/DmtsP5Mkh8rNgveWbUbT0kaI7bK9GWayZxxaAxOGYnrUPPX6OtzcDhcMnA
-	HMbt+NhqPW5P82J1w3ESmU1M2h05NAM/YDeuT1+GlVvr3NsK82R5XJ+toiIjwS7mVX3IeKUJorR
-	PBBZPEaVy3FRa5aDEA3vkYjbO2tpYPo2J6BexKt95EBNdP8CUbLCFAW4RaelRjJX9CuaFywI8RP
-	gYpMZAcI83SXEGGAx0tW9fG3CSA4fmV+8hcU6vpK0KI6+a+IKaOWkLsLbwBM63Ufl8d/nNVeAQo
-	G78hhRf2BnvJEEumdvKqexGtjBh8E7mxRMHVN6gqLD26DXAjf6LHiu3BOfwlr3bcu+8W5DCaPdt
-	/D/haosLqdpfLyEcxjR05KgHZ1Y+/nc1hg/46C1sm1nCJYz5BrU3e7v//2Lmh3mZ7zJGUpMFPzi
-	+yePUM5WwZMI09QGW4UPUoSj/gbsZaz4n/kZNqiiVXFdWRxSh1NhBdxljyFaEmShODdxlkaYUgT
-	7Bb/rVmqHpTCSzsSQn8LHYD8/amBkiAYMJ8Lae+gPm5C1KmsoMaadZR4qI4/sKsjaY5GBlMcoGI
-	dPo36KZqwc=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:8c0a:3193 with SMTP id 5b1f17b1804b1-4bdcf891579mr246612585e9.9.1798324049486;
-        Sat, 26 Dec 2026 14:27:29 -0800 (PST)
-Received: from istiaq-Laptop-13-AMD-Ryzen-7040Series.. (p200300f017202700693f3c7a3142e029.dip0.t-ipconnect.de. [2003:f0:1720:2700:693f:3c7a:3142:e029])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm608661725e9.0.2026.12.26.14.27.28
+        d=1e100.net; s=20260707; t=1798340176; x=1798944976;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bAe9PPDQ83UPKvVrvl0MvNG3oGub8npSi7AfuYFkNFg=;
+        b=TTHLgtvQwLH+0uB1zq+4sf5Qp3foCzD2r0EUxBKRfYnOQRjRn1/HraCeG0BgzJKWjj
+         C65W7eWkUq2fPP92rTOHQem6YKlM2EKSTKX0TkPd5mEmzDUV+XurSELAr2UtvZLNUEdP
+         a0Ud0ewMUXSJ+p2KHe6qQjAJ7qiGWoysA5+4epuGhjeHJ6FS+wVuHPohKMtX7C8mztZR
+         1NLbrzQmxCrUchfSyv4/uveoj5oo9Iqy5Yx+wYuvKojyo4qSgl4OeRMcaYirP6XsALsq
+         L6Vr97sYL/nAShZ0YGDAfindrRBVuY2rVYQFMahRzQ1laCjyXZbYuGufR9eBFCuBBISZ
+         AVQA==
+X-Forwarded-Encrypted: i=1; AL+hErHy8uba++h/h8dx3ctHTgg0rOx77YQrJlf3maguEWN4Re7REXbOn6g2zJT4159HuqBO8Yki88aM5TY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9mTR7f/vkG7xe49VUTLXJYRp+pNoXxf1JOT4lIRa6gKh9frXn
+	FIHHM3AutSV/MfK/Z59KjE8UfNdL1QL3w8Atkww9wyUfhJwyxr6v7fHh
+X-Gm-Gg: AZFdTZcOzS43b5CAXXhzT5sHrJlhDugd96Zmqy3lx9xgy1kSfUgeuvro/DtzpHDl3eF
+	5JeuM0jo7IdFmAWiHlam9fmJWN93oo7OS6LEUr5WI5XPaJhOq3cTJBZ5Q9HJMdmF/gWUzUakxtz
+	s5Ah9ULp8535KqaL/RZ7e1TxDp28jrLdhCnsCXZZv1Z4sfl11Cv9yU5svGgPc7OHxzKrQRxEz4F
+	CEDO7OqIwyEZ8up4jO6xS14vc2fIEcEmZlwlpWHNcw/KUnA11MGMGMfR31Iei5HY22b4sgyEatZ
+	NvuredAlld6puU6zYjulfv7PHCzhcvkKhhHEP/5audeS9QWXT6GTx8+9f5ZDXXivrg2qwF4UJs/
+	wTwAtGHyt3RPAbJsh5FsZ3oJZkibfXDzTYt/wp3OxY/BoCs3zBYFul5zm+nxxAQ0exakpqDHJ5h
+	fxl9JLcxTsIEDoVSqctFXGZrwF/cdUOYR4dapsks+ySMPOTdfEkUV3h9buK0qpu9f4p72yX9htJ
+	gPTpdh+0cJBudSu7P3AGlexKcBevtqPNIbNDoRKq2E7KAuDq7hvfROyNdwQ5pyE9hAF5rfCWJP7
+	Y2rgd1i/Ct615iwoju6WBHTsiZo7jU6ke1kVpZaRp/YFur6eveQC7Ry3c5jG1zxL799yK0SnYP1
+	rHh4=
+X-Received: by 2002:a05:620a:2a02:b0:93f:2e72:8389 with SMTP id af79cd13be357-9562b365fbbmr2982663285a.54.1798340176307;
+        Sat, 26 Dec 2026 18:56:16 -0800 (PST)
+Received: from localhost ([72.53.202.194])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm1641238685a.38.2026.12.26.18.56.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 14:27:29 -0800 (PST)
-From: "Md. Istiaq" <istiaqmahbub84@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: linux-iio@vger.kernel.org,
-	linux@analog.com,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lothar Rubusch <l.rubusch@gmail.com>
-Subject: [PATCH] iio: accel: adxl345: Clamp the inactivity period to 255 seconds
-Date: Sat, 26 Dec 2026 23:27:21 +0100
-Message-ID: <20261226222721.51276-1-istiaqmahbub84@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Sat, 26 Dec 2026 18:56:15 -0800 (PST)
+Date: Sat, 26 Dec 2026 21:56:13 -0500
+From: Felix Huang <akafelixab@gmail.com>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com, 
+	andy@kernel.org, crofts@kernel.org, ktsai@capellamicro.com, 
+	linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: cm32181: reject invalid calibscale values
+Message-ID: <azB8oJOEIs0o9uoD@fe-arch-pc.localdomain>
+References: <20261225085342.39576-1-vineet789thakran@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -100,46 +98,19 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225085342.39576-1-vineet789thakran@gmail.com>
 
-The TIME_INACT register holds an 8-bit count in seconds. When support
-for sub-second periods was added, the whole-second path lost its upper
-limit. Writing 300 seconds now sends 44 to the device while the cached
-period exposed through sysfs still reads back as 300 seconds. A request
-for 256 seconds writes zero. With this value the driver silently
-ignores a subsequent request to enable inactivity detection.
+On Fri, Dec 25, 2026 at 08:53:42AM +0000, Vineet Thakran wrote:
+> No upper bound is needed: with the default lux_per_bit, the
+> largest product in cm32181_get_lux(), with the shortest 
+> integration time, a full-scale ALS count and INT_MAX as 
+> calibscale, still fits in a u64.
 
-Restore the previous limit before passing the period to the inactivity
-setter so that both the register and the cached value use the same
-number of seconds. Leave the default and free-fall paths unchanged.
+Nit: on ACPI lux_per_bit comes from CPM1 with no
+validation, so if firmware passes >~4096 the product in
+cm32181_get_lux() can overflow u64 at calibscale = INT_MAX.
+Probably fine in practice, just flagging it.
 
-Fixes: f6f22950d925 ("iio: accel: adxl345: extend inactivity time for less than 1s")
-Signed-off-by: Md. Istiaq <istiaqmahbub84@gmail.com>
----
-Built with W=1 and tested in ARM64 QEMU with a mock I2C adapter for
-ADXL345 and ADXL375. Each oversized period started at one second and
-caused one TIME_INACT write of 0xff, with sysfs reporting 255 seconds.
-After a 256-second request, enabling inactivity now sets INT_ENABLE
-bit 3. No physical hardware was tested.
-
- drivers/iio/accel/adxl345_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
-index 6c9080d88..88d77b0dc 100644
---- a/drivers/iio/accel/adxl345_core.c
-+++ b/drivers/iio/accel/adxl345_core.c
-@@ -447,7 +447,7 @@ static int adxl345_set_inact_time(struct adxl345_state *st, u32 val_int,
- {
- 	if (val_int > 0) {
- 		/* Time >= 1s, inactivity */
--		return adxl345_set_inactivity_time(st, val_int);
-+		return adxl345_set_inactivity_time(st, min(val_int, U8_MAX));
- 	} else if (val_int == 0) {
- 		if (val_fract > 0) {
- 			/* Time < 1s, free-fall */
-
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
--- 
-2.43.0
-
+Reviewed-by: Felix Huang <akafelixab@gmail.com>
