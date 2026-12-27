@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798404399;
-	b=Xl9RKq16OizRSMmNf8donFdJtpktyTkPwLgpd0zE9LW/R9ePcnyuM6muAhOIGPuz0wWW
-	 yLsl6eH32n94d7RSKFozXy6nK2ZayBi5Yo6bEYsfr+eWDD1cLQ2cbo8AeyhIhGse/XC6Q
-	 U9L26NpUcijH9+CnUNx9DlECqfRLzdTK/dFk/PYPYCB0/cwGtB8Ywby+Xw+Kd6qX5K8Xy
-	 8dZrPcIgHmZMOoyHzr+D4EAIssESRr0vrJNT4FHiVSDOOm9vXVwNBic6oualJCZaQquiK
-	 n1sH/4t0ZLf3wm3qzIbn+6F17IBw7BOjrlB0RCbHKFZnCOis38KxeaTxuGIH9sYbDwg==
+	t=1798412732;
+	b=Em282Y+E3L4Z1zgSavxfu/WUiSTbrI8tfi9+WhFEgQPtP4+cW6S4siZPkZjx2AjoPsZw
+	 vnI7QlFPc7fvRtsWZ6L9I3EIz1siqr1SHfSxYvePddOb84p3yvc2No7bH/MjkGCIRE6jg
+	 uT0s0ik1QsKphmeUptP+4IPBEsIzrSk8JjK0gUNDu9gZjMVuC7tZWuj5TNPguwXT7Y5Bx
+	 SvxbiCg/m9f4aOZ12YHJ+uCaicKTdvTBR8VAcFsP8KJAA9wegpVCiJ0pXHM09avvdIhm2
+	 OtTqwqkGFFOI531MM6eyUeIs997kdDEEky09RH/btmZnhedkQ3a8H2SPIwEMgEM7Xiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798404399;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GiR1GOFUnh4lvr4sQWAOT8ChB0C5+OahXrexxgAZmpM=;
-	b=FkNYRqDcB8siMwWVbqmMnIMtVnKBZWrNigHYwOp7yvkLHTeou9ZHyUkA5dgmTA5ma+bE
-	 6m2KidqAbTVM7nMO+4/XEmeuOOBffG4EE/fim5oJEr21efAyE1BgEGOawAvrh38COiDHH
-	 O61MlWUlCoRkWWjnnguKOiOoZjksSJvCT0/tk1i+4Z1PqwF7YNrYrXIyHMF8DAt/q6tC2
-	 6mfIWrVnW6zeQ8pztsrXNUIMTElMKXnv4OuUSkSVUlYa/77YCG0TFsM66LJ/Bhf8R/R9K
-	 kmDKphXQa0899S4Vc7htMi9W5SFphFwiaSzoifvwh/qjyeO70FS7iB/MvGxO6GoS5UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412732;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=UNwpFAINjsJJKH3iBQ/nFx0vWX7NL8MgXmhycjJaGsU=;
+	b=nWsSjdHwHcULXm8InBA4FtLDO7YUuU33JqfEU77BXahgbP2CicetHUijPFsEkZj4UoLM
+	 a238BP1DbkrHnnOmQ5ItoqGdZyGK9SkpPCfgmCYvlw21Wj7cpeF+HcNUsaWNIFgRmBRwI
+	 iaILkBDOoTKAOU4cUjw8oPcqClvK3dtvt8HwcI9boZ+nVWK7ttx/1TnRy5bM84KWyBSf0
+	 bqQU+T0GVqVDevQ93sJgNTYhNoYb9XNI456cy9lLwuEE0MehA44+NrWz+E5R1EKAGGWgP
+	 uRyt55R5GCn9W6uYc7Hc4OqSRynDnNIL/f22yeQj5K9luxhfeTt2XXxLKk3QJWfXc2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwzWG4IK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhcVM+fD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169B4606A31A;
-	Sun, 27 Dec 2026 20:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E2606A338;
+	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwzWG4IK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B212F1F000D9;
-	Sun, 27 Dec 2026 20:46:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhcVM+fD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD051F000DC;
+	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798404398;
-	bh=GiR1GOFUnh4lvr4sQWAOT8ChB0C5+OahXrexxgAZmpM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kwzWG4IKFCCTpVnRF02pGaS4gunwkEx6ptznWwUCXfQn2AkeF6v/YyTJXTW/+vsuc
-	 +g/LfvFUTUth4BzAQYCy92ERbBJc4tnx1ClVUFGUO6zXF465rECMug+anA/9oG5H+n
-	 0O+Kq7NCc59XvfJQG45RtpicHCCenY46RFDjVB50N97wq5NQ0M8PwLa/p5lrCEfE2q
-	 SDa6BulcgxkmkVT4uU7E7g/eKcJVG189Boc8Qaiej+IDdeS0U4GVgU53JSHUGzblEx
-	 +wg8+e6hNsi3SU6Qs7EDKzJDjZDUkJsk8lvuGMLZ6MiZgzapo3pLQboYaPqd+6eW6u
-	 esbyrwENHPjWA==
-Message-ID: <d70a8a7e-03ae-496a-b2ea-f029dcddc385@kernel.org>
-Date: Sun, 27 Dec 2026 22:46:20 +0200
+	s=k20260515; t=1798412732;
+	bh=UNwpFAINjsJJKH3iBQ/nFx0vWX7NL8MgXmhycjJaGsU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=EhcVM+fDIpK0o9HKPalJuPTz9Z5spCdngSwlwPBVW7WRp7q5w98a/dCxfuMme24QN
+	 FeP8equB1FBqZSNYGOwyvZchivOLLgmRQjI4iqAdtW6Oeg+Dq96FHECZIHvJLkGxGL
+	 ndyOvSEPIQopmHpOPYVHRBfDjHJc07vR8aoyqseyQhQiqCMUsicfRy1ahlGKYqkAkR
+	 1AwbkkTxykJtEmUnpu6iJvDotrJygts+FTNwyYNefYZejfU/E8W/iIAUmnjhB1Oqc6
+	 u1VfnIHpX18eQcajBTWhAAR4NirIfG1QhUHFfkn/qH+HEWwdt7hgUCJRH0pr0M90+w
+	 ax4K48uMFZHNA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 1D0864172D7A;
+	Sun, 27 Dec 2026 23:05:30 +0000 (GMT)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,117 +52,72 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] iio: adc: at91-sama5d2_adc: skip the touch mask
- for unsupported devices
-To: Varshini Rajendran <varshini.rajendran@microchip.com>,
- Jonathan Cameron <jic23@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, linux-iio@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261223100052.3089935-1-varshini.rajendran@microchip.com>
- <20261223100052.3089935-2-varshini.rajendran@microchip.com>
-From: Eugen Hristev <ehristev@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261223100052.3089935-2-varshini.rajendran@microchip.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC 29/48] ASoC: codecs: msm8916-wcd-analog: Support
+ devices created by the PMIC driver
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-29-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-29-b3488aad9392@oss.qualcomm.com>
+Date: Sun, 27 Dec 2026 23:05:17 +0000
+Message-Id: <179841271702.962067.18028455594280198806.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=549; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=4XrK1qElzPO17pXBb4DISALGgiufHv/6zDcSxH1VbR8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINZ+7MTnx8h03h2P3U+1U7XkyqLt80+f3xufwL9kk8V
+ BG5kWDf11HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJNAcz/PdM7QhUmcR5Yn78
+ 9FOZb45/W/NKoMMsoZXljZ64xnej6COMDL860su4XKV8/sx5lW912fXPtoqFy+Z0Ki6Z1WF7cL+
+ qJDcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 12/23/26 12:00, Varshini Rajendran wrote:
-> The SAMA7G5 and SAMA7D65 ADCs have no resistive touchscreen interface
-> (no TSMR, XPOSR, YPOSR or PRESSR registers), so their platform data
-> leaves touch_chan_x/y/p at 0. Probe still sets those indices in
-> touch_st.channels_bitmask, which puts bit 0 there, and the driver then
-> treats buffered capture of channel 0 as touchscreen use:
+On Sun, 27 Dec 2026 05:55:33 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> The driver gets the initial register values from the OF match data. This
+> prevents it from being used if the codec is instantiated by the PMIC
+> driver, as such a device has no compatible property.
 > 
-> - channel 0 alone: at91_adc_current_chan_is_touch() returns true, the
->   buffer takes the touchscreen path and at91_adc_configure_touch() writes
->   the touchscreen settings to layout->TSMR, which is not defined for these
->   SoCs and so is offset 0x00, the control register CR. No data is
->   delivered.
-> - channel 0 with any other channel: at91_adc_update_scan_mode() rejects
->   the mix of "touch" and regular channels with -EINVAL.
+> Use the helper which supports both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
 > 
-> The same happens whenever the lower max_index + 1 bits of the scan mask
-> are empty, e.g. for the temperature channel (scan index 31) with the
-> timestamp.
-> 
-> Add a touch_supported flag, set it for SAMA5D2, and disable for
-> unsupported devices - SAMA7G5 and SAMA7D65.
-> 
-> Fixes: 840bf6cb983f ("iio: adc: at91-sama5d2_adc: add support for sama7g5 device")
-> Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
-> ---
->  drivers/iio/adc/at91-sama5d2_adc.c | 20 ++++++++++++++------
->  1 file changed, 14 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
-> index 78081cbfde5e..0467fe25aad0 100644
-> --- a/drivers/iio/adc/at91-sama5d2_adc.c
-> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
-> @@ -463,6 +463,7 @@ static const struct at91_adc_reg_layout sama7g5_layout = {
->   * @chan_realbits:	realbits for registered channels
->   * @temp_chan:		temperature channel index
->   * @temp_sensor:	temperature sensor supported
-> + * @touch_supported:	the ADC has a resistive touchscreen interface
+> [...]
 
-nit: I would write this like the ADC has touchscreen hardware support,
-rather than interface
+Acked-by: Mark Brown <broonie@kernel.org>
 
-Otherwise
-Reviewed-by: Eugen Hristev <ehristev@kernel.org>
-
->   */
->  struct at91_adc_platform {
->  	const struct at91_adc_reg_layout	*layout;
-> @@ -480,6 +481,7 @@ struct at91_adc_platform {
->  	unsigned int				chan_realbits;
->  	unsigned int				temp_chan;
->  	bool					temp_sensor;
-> +	bool					touch_supported;
->  };
->  
->  /**
-> @@ -711,6 +713,7 @@ static const struct at91_adc_platform sama5d2_platform = {
->  	.touch_chan_y = AT91_SAMA5D2_TOUCH_Y_CHAN_IDX,
->  #define AT91_SAMA5D2_TOUCH_P_CHAN_IDX	(AT91_SAMA5D2_TOUCH_Y_CHAN_IDX + 1)
->  	.touch_chan_p = AT91_SAMA5D2_TOUCH_P_CHAN_IDX,
-> +	.touch_supported = true,
->  #define AT91_SAMA5D2_MAX_CHAN_IDX	AT91_SAMA5D2_TOUCH_P_CHAN_IDX
->  	.max_channels = ARRAY_SIZE(at91_sama5d2_adc_channels),
->  	.max_index = AT91_SAMA5D2_MAX_CHAN_IDX,
-> @@ -1280,6 +1283,9 @@ static bool at91_adc_current_chan_is_touch(struct iio_dev *indio_dev)
->  {
->  	struct at91_adc_state *st = iio_priv(indio_dev);
->  
-> +	if (!st->soc_info.platform->touch_supported)
-> +		return false;
-> +
->  	return !!bitmap_subset(indio_dev->active_scan_mask,
->  			       &st->touch_st.channels_bitmask,
->  			       st->soc_info.platform->max_index + 1);
-> @@ -2327,12 +2333,14 @@ static int at91_adc_probe(struct platform_device *pdev)
->  	indio_dev->channels = *st->soc_info.platform->adc_channels;
->  	indio_dev->num_channels = num_channels;
->  
-> -	bitmap_set(&st->touch_st.channels_bitmask,
-> -		   st->soc_info.platform->touch_chan_x, 1);
-> -	bitmap_set(&st->touch_st.channels_bitmask,
-> -		   st->soc_info.platform->touch_chan_y, 1);
-> -	bitmap_set(&st->touch_st.channels_bitmask,
-> -		   st->soc_info.platform->touch_chan_p, 1);
-> +	if (st->soc_info.platform->touch_supported) {
-> +		bitmap_set(&st->touch_st.channels_bitmask,
-> +			   st->soc_info.platform->touch_chan_x, 1);
-> +		bitmap_set(&st->touch_st.channels_bitmask,
-> +			   st->soc_info.platform->touch_chan_y, 1);
-> +		bitmap_set(&st->touch_st.channels_bitmask,
-> +			   st->soc_info.platform->touch_chan_p, 1);
-> +	}
->  
->  	st->oversampling_ratio = 1;
->  
-
+-- 
+Mark Brown <broonie@kernel.org>
