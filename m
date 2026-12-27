@@ -1,93 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391100;
-	b=4VU00Rus+WI5uaDlIGAOtqak6cLWBtRA7uhm9kqv3BnLJfa5Wkmq6feyYROin2EHmbY/
-	 iF0indBoEy9Wwqhq9qFkfVn5U5BjQBJcpVbgyiESlaIMdjVTIKdG4N3nhlmejq5rkaAze
-	 tL+1BarB7YLzRH0a+mynA9Ew2PjxVdWWqsRIyI6QNSUVzFF8nGp9sEl847XOr6zJ/ZJeN
-	 OLsHxDHgaL8RpYCgCQx5dkkfYQ4KcLH8Xn6dTDFiAAoTY4G6KwrZYpfYp+D+z7eZ1mmaH
-	 YA/vLC1npWqOYnJegfaRdBkxUQEP3Z7/yad/OUY7jznwHW0igC1fFVDF2zVb6k2N5xQ==
+	t=1798404399;
+	b=Xl9RKq16OizRSMmNf8donFdJtpktyTkPwLgpd0zE9LW/R9ePcnyuM6muAhOIGPuz0wWW
+	 yLsl6eH32n94d7RSKFozXy6nK2ZayBi5Yo6bEYsfr+eWDD1cLQ2cbo8AeyhIhGse/XC6Q
+	 U9L26NpUcijH9+CnUNx9DlECqfRLzdTK/dFk/PYPYCB0/cwGtB8Ywby+Xw+Kd6qX5K8Xy
+	 8dZrPcIgHmZMOoyHzr+D4EAIssESRr0vrJNT4FHiVSDOOm9vXVwNBic6oualJCZaQquiK
+	 n1sH/4t0ZLf3wm3qzIbn+6F17IBw7BOjrlB0RCbHKFZnCOis38KxeaTxuGIH9sYbDwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=r/MHRKQbYHGsXUd2hD5K/c3SALkBIFb0hTTglukuwMI=;
-	b=NQFVg1knNUY3YQ2USUg150ZZeqK1J/aAJvNh1P0nfwzMPOp4q8jjsdtf+dWaDnfULrdR
-	 BYCfgJF1xTH9u/Vgim1jgPAQREwtNFyMiuLZsgJpk3bNf2fLw8xiz2c+NdKPVPunCOzqe
-	 wotqhUGTtdiU5yR2P0GfgEgjy2Re1EGWiD5//PeWsY89/eThmbOQcQyNjcVLsLacCZ088
-	 Y8wMOwnbjPheSbmXnvwzjwOcnsICMqNW9VqJOzUgkU5khUFzIkT6lUYfxpllocFMjyikV
-	 9dK1KVG33CvnOFprSgghiWFRz/sgOx+iJNvQrE8li+wlte66+wb6hYSjnqU6MEWbiFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798404399;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GiR1GOFUnh4lvr4sQWAOT8ChB0C5+OahXrexxgAZmpM=;
+	b=FkNYRqDcB8siMwWVbqmMnIMtVnKBZWrNigHYwOp7yvkLHTeou9ZHyUkA5dgmTA5ma+bE
+	 6m2KidqAbTVM7nMO+4/XEmeuOOBffG4EE/fim5oJEr21efAyE1BgEGOawAvrh38COiDHH
+	 O61MlWUlCoRkWWjnnguKOiOoZjksSJvCT0/tk1i+4Z1PqwF7YNrYrXIyHMF8DAt/q6tC2
+	 6mfIWrVnW6zeQ8pztsrXNUIMTElMKXnv4OuUSkSVUlYa/77YCG0TFsM66LJ/Bhf8R/R9K
+	 kmDKphXQa0899S4Vc7htMi9W5SFphFwiaSzoifvwh/qjyeO70FS7iB/MvGxO6GoS5UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGrVkkVf;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwzWG4IK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B3E606A31A
-	for <linux-iio@vger.kernel.org>; Sun, 27 Dec 2026 17:05:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B3E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169B4606A31A;
+	Sun, 27 Dec 2026 20:46:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGrVkkVf
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38ab58f2d41so11113816eec.0
-        for <linux-iio@vger.kernel.org>; Sun, 27 Dec 2026 09:05:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798391099; x=1798995899; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r/MHRKQbYHGsXUd2hD5K/c3SALkBIFb0hTTglukuwMI=;
-        b=KGrVkkVfSbtOCDU47EYI3ZJGvrY1d9vleMbRJqloZrcdiZta+JuhsvEtzs8n30QGCY
-         iY9amBLXO8nnDW5L8QYe1JPpspXLO1rrmkFWz/x7QVjmsQDVu1XrBoXjIZhIL1UW55rq
-         LJn/l+W3UyKd2KjkapyFVop3o1n9Y3UxX3albjoWoswXT8s8QHmWhBDMjvRIyVLy2xrx
-         5jRHNpkgkP7efCfg9xlWaZIBRnEp7gQT6qFYs2XWbXjkyhv65nY8yYe1qegaSd6fUrHf
-         4aonAv15gytn8j8HzG9EB7x35kj9jQR6vMa8XY3/3nRFlWEiGrWydhGYylDeYyHRvD5x
-         iw0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798391099; x=1798995899;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r/MHRKQbYHGsXUd2hD5K/c3SALkBIFb0hTTglukuwMI=;
-        b=SdEHbPjnMRAsYMc5HF5Y/tnC1CEaQBx4eTVs7jTMvMko1vfASiAFbtmMYyzoYSne0i
-         1fe14tasCgaHBVP2qmvJcOa38HC53AtM9tXNhJ4A0iZS+OLXLna94HboWb1Gco8QDKrQ
-         JOkrASUnKv4iXkkoWV1xiVDbgRxdrPkpev+OHH4dwadUdsqRtUCZpflPnF8Qt3nHnS3z
-         G1pir+Fffd+OgHlK3q0ikBtfgxIeOkbe417ss53XQuMgdL7NkNl+N2rMpzHYfcDJM1wc
-         +0VykEIzfIp6AWL50yIRV2x3EDVztFpdZ6EBYU/NcrWi+qJP7mcQeIsPt1RgqownkzjY
-         aaTg==
-X-Gm-Message-State: AB4q+uH6h+e7WWrnwrS/ufkJFOZGJJkJGtr56UHgpaTWJ01WexDvOK+g
-	SDvHvAmbKAjTwCNb5eerkMPQlMerx4QgaAlr7To2WzYwwKZHWhBRhwNtHfjLxEjn
-X-Gm-Gg: AZFdTZcrCj7nNbpesj45LZzWYcEkAweUsjzumqb7QG3FeDOzQQ2dSyZ0SBmf9INttA4
-	ec6vrSLDgAxNKLN2Q23CJSnkdTAaUXTAUoRV8bawyKIXDyN8ZoHHYTxbs+IsP105kaWoauNXfMh
-	ViOZHdjJbSwISsfcpWCtNn8GIAHICE/o0KZW8/askOd/zJSAyRKIkMTbvvNdJ+0f85DyaI+jlcy
-	8sPkSeCst758u16yaFF0FgWUNcKmJoxXoVO3naVdHXujFDIJwuBPV/HaGx0wXPUB4fqm3L67A1/
-	gmrT1jVOUJX0HC679km3gQvtYKfhUkUd7HYicun5w116D94OG+X938tGp90CUPI/ntRzDMI6+3j
-	+XWjhXq1cgR8EhrJkaOWd6JNSfrA+sD/Jszt0gnTa7DTKhI+Crk2BWzGXbj4Ni8CIa0+MtNjgfJ
-	Y3PIStBTF+x63+C3bqE8cSaYtqM5RLodGnyz4M7i/i6L5a/KwVPRFQzg/mEQ6rBxcNrgx68OwUj
-	nkr0SdDjkchWtRfyfzMfYQmxNmlJ+itot5a+KEP34HYGy8Nf64pq0F1AvN/Md9aXYQj/NiRcZuV
-	AiFV4CQVWMk8o7/fu60WXCKpItD/RBTic3KRSdjsv0c4A7iB2Ayu1JoGNgh89lA6k4bU7aQf6tQ
-	6ZrKjB+EGeWCn2bJjAq6dmd2IzOyDLpVfrLRtCB23kgc9WTjDAQZ4zg==
-X-Received: by 2002:a05:7301:3e1b:b0:38d:36bc:73a3 with SMTP id 5a478bee46e88-38d36bc7b19mr9722108eec.23.1798391099112;
-        Sun, 27 Dec 2026 09:04:59 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm19297436eec.10.2026.12.27.09.04.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:04:58 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andrea Collamati <andrea.collamati@gmail.com>,
-	Qian Xiao <heyheyco@gmail.com>
-Subject: [PATCH v4] iio: dac: mcp4728: Update cached channel data only on success
-Date: Sun, 27 Dec 2026 09:04:57 -0800
-Message-ID: <20261227170457.3223693-1-heyheyco@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwzWG4IK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B212F1F000D9;
+	Sun, 27 Dec 2026 20:46:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798404398;
+	bh=GiR1GOFUnh4lvr4sQWAOT8ChB0C5+OahXrexxgAZmpM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=kwzWG4IKFCCTpVnRF02pGaS4gunwkEx6ptznWwUCXfQn2AkeF6v/YyTJXTW/+vsuc
+	 +g/LfvFUTUth4BzAQYCy92ERbBJc4tnx1ClVUFGUO6zXF465rECMug+anA/9oG5H+n
+	 0O+Kq7NCc59XvfJQG45RtpicHCCenY46RFDjVB50N97wq5NQ0M8PwLa/p5lrCEfE2q
+	 SDa6BulcgxkmkVT4uU7E7g/eKcJVG189Boc8Qaiej+IDdeS0U4GVgU53JSHUGzblEx
+	 +wg8+e6hNsi3SU6Qs7EDKzJDjZDUkJsk8lvuGMLZ6MiZgzapo3pLQboYaPqd+6eW6u
+	 esbyrwENHPjWA==
+Message-ID: <d70a8a7e-03ae-496a-b2ea-f029dcddc385@kernel.org>
+Date: Sun, 27 Dec 2026 22:46:20 +0200
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -97,267 +51,117 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] iio: adc: at91-sama5d2_adc: skip the touch mask
+ for unsupported devices
+To: Varshini Rajendran <varshini.rajendran@microchip.com>,
+ Jonathan Cameron <jic23@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, linux-iio@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261223100052.3089935-1-varshini.rajendran@microchip.com>
+ <20261223100052.3089935-2-varshini.rajendran@microchip.com>
+From: Eugen Hristev <ehristev@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261223100052.3089935-2-varshini.rajendran@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-mcp4728_write_raw() mutates data->chdata[] before
-mcp4728_program_channel_cfg() sends the I2C transfer: IIO_CHAN_INFO_RAW
-assigns dac_value directly, and IIO_CHAN_INFO_SCALE updates ref_mode and
-g_mode via mcp4728_set_scale(). If the I2C transfer fails, the software
-cache retains values that never reached the DAC. Subsequent readbacks
-report the failed value, and powerdown exit, EEPROM store, or a later
-write to the other attribute on the same channel will program that
-uncommitted value into the chip because each Multi-Write frame carries
-all channel fields together.
+On 12/23/26 12:00, Varshini Rajendran wrote:
+> The SAMA7G5 and SAMA7D65 ADCs have no resistive touchscreen interface
+> (no TSMR, XPOSR, YPOSR or PRESSR registers), so their platform data
+> leaves touch_chan_x/y/p at 0. Probe still sets those indices in
+> touch_st.channels_bitmask, which puts bit 0 there, and the driver then
+> treats buffered capture of channel 0 as touchscreen use:
+> 
+> - channel 0 alone: at91_adc_current_chan_is_touch() returns true, the
+>   buffer takes the touchscreen path and at91_adc_configure_touch() writes
+>   the touchscreen settings to layout->TSMR, which is not defined for these
+>   SoCs and so is offset 0x00, the control register CR. No data is
+>   delivered.
+> - channel 0 with any other channel: at91_adc_update_scan_mode() rejects
+>   the mix of "touch" and regular channels with -EINVAL.
+> 
+> The same happens whenever the lower max_index + 1 bits of the scan mask
+> are empty, e.g. for the temperature channel (scan index 31) with the
+> timestamp.
+> 
+> Add a touch_supported flag, set it for SAMA5D2, and disable for
+> unsupported devices - SAMA7G5 and SAMA7D65.
+> 
+> Fixes: 840bf6cb983f ("iio: adc: at91-sama5d2_adc: add support for sama7g5 device")
+> Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+> ---
+>  drivers/iio/adc/at91-sama5d2_adc.c | 20 ++++++++++++++------
+>  1 file changed, 14 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
+> index 78081cbfde5e..0467fe25aad0 100644
+> --- a/drivers/iio/adc/at91-sama5d2_adc.c
+> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
+> @@ -463,6 +463,7 @@ static const struct at91_adc_reg_layout sama7g5_layout = {
+>   * @chan_realbits:	realbits for registered channels
+>   * @temp_chan:		temperature channel index
+>   * @temp_sensor:	temperature sensor supported
+> + * @touch_supported:	the ADC has a resistive touchscreen interface
 
-Pass the target mcp4728_channel_data into mcp4728_program_channel_cfg()
-so mcp4728_write_raw() can stage updates in a local copy and commit it
-to data->chdata[] only after the I2C write succeeds. Add a mutex to
-struct mcp4728_data to serialize accesses to data->chdata[],
-data->powerdown, and I2C transfers across callbacks so concurrent
-operations cannot race across the snapshot, transfer, and cache update.
-This matches commit 098a4c37dc88 ("iio: dac: mcp4725: Update the cached
-DAC value only on success").
+nit: I would write this like the ADC has touchscreen hardware support,
+rather than interface
 
-Fixes: 7b24a034ad90 ("iio: add MCP4728 I2C DAC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qian Xiao <heyheyco@gmail.com>
----
-Changes in v4:
-- Add a comment explaining why mcp4728_write_raw() stages updates in a
-  local copy instead of taking a pointer into data->chdata[], and unify
-  the post-switch I2C program and cache commit (Andy Shevchenko).
+Otherwise
+Reviewed-by: Eugen Hristev <ehristev@kernel.org>
 
-Changes in v3:
-- Add a mutex to struct mcp4728_data (initialized via devm_mutex_init())
-  and guard all callbacks accessing data->chdata[], data->powerdown, or
-  the I2C bus (read_raw, write_raw, store_eeprom, get/set_powerdown_mode,
-  read_powerdown, suspend, resume) to prevent concurrent write_raw() and
-  other paths from racing across the snapshot, I2C transfer, and cache
-  update (Jonathan Cameron / Sashiko).
+>   */
+>  struct at91_adc_platform {
+>  	const struct at91_adc_reg_layout	*layout;
+> @@ -480,6 +481,7 @@ struct at91_adc_platform {
+>  	unsigned int				chan_realbits;
+>  	unsigned int				temp_chan;
+>  	bool					temp_sensor;
+> +	bool					touch_supported;
+>  };
+>  
+>  /**
+> @@ -711,6 +713,7 @@ static const struct at91_adc_platform sama5d2_platform = {
+>  	.touch_chan_y = AT91_SAMA5D2_TOUCH_Y_CHAN_IDX,
+>  #define AT91_SAMA5D2_TOUCH_P_CHAN_IDX	(AT91_SAMA5D2_TOUCH_Y_CHAN_IDX + 1)
+>  	.touch_chan_p = AT91_SAMA5D2_TOUCH_P_CHAN_IDX,
+> +	.touch_supported = true,
+>  #define AT91_SAMA5D2_MAX_CHAN_IDX	AT91_SAMA5D2_TOUCH_P_CHAN_IDX
+>  	.max_channels = ARRAY_SIZE(at91_sama5d2_adc_channels),
+>  	.max_index = AT91_SAMA5D2_MAX_CHAN_IDX,
+> @@ -1280,6 +1283,9 @@ static bool at91_adc_current_chan_is_touch(struct iio_dev *indio_dev)
+>  {
+>  	struct at91_adc_state *st = iio_priv(indio_dev);
+>  
+> +	if (!st->soc_info.platform->touch_supported)
+> +		return false;
+> +
+>  	return !!bitmap_subset(indio_dev->active_scan_mask,
+>  			       &st->touch_st.channels_bitmask,
+>  			       st->soc_info.platform->max_index + 1);
+> @@ -2327,12 +2333,14 @@ static int at91_adc_probe(struct platform_device *pdev)
+>  	indio_dev->channels = *st->soc_info.platform->adc_channels;
+>  	indio_dev->num_channels = num_channels;
+>  
+> -	bitmap_set(&st->touch_st.channels_bitmask,
+> -		   st->soc_info.platform->touch_chan_x, 1);
+> -	bitmap_set(&st->touch_st.channels_bitmask,
+> -		   st->soc_info.platform->touch_chan_y, 1);
+> -	bitmap_set(&st->touch_st.channels_bitmask,
+> -		   st->soc_info.platform->touch_chan_p, 1);
+> +	if (st->soc_info.platform->touch_supported) {
+> +		bitmap_set(&st->touch_st.channels_bitmask,
+> +			   st->soc_info.platform->touch_chan_x, 1);
+> +		bitmap_set(&st->touch_st.channels_bitmask,
+> +			   st->soc_info.platform->touch_chan_y, 1);
+> +		bitmap_set(&st->touch_st.channels_bitmask,
+> +			   st->soc_info.platform->touch_chan_p, 1);
+> +	}
+>  
+>  	st->oversampling_ratio = 1;
+>  
 
-Changes in v2:
-- Wrap mcp4728_set_scale() parameters on logical borders (Andy Shevchenko).
-- Declare err/ret separately from the mcp4728_program_channel_cfg() calls
-  in mcp4728_suspend() and mcp4728_resume() (Andy Shevchenko).
-
-v3: https://lore.kernel.org/linux-iio/20261220192422.4019683-1-heyheyco@gmail.com/
-v2: https://lore.kernel.org/linux-iio/20261220072708.3690592-1-heyheyco@gmail.com/
-v1: https://lore.kernel.org/linux-iio/20261218000142.2516396-1-heyheyco@gmail.com/
-
-Compile-tested only (x86_64 defconfig + CONFIG_IIO=y, CONFIG_MCP4728=m,
-W=1, zero warnings). No MCP4728 hardware was available, so this was not
-runtime-tested.
-
- drivers/iio/dac/mcp4728.c | 76 ++++++++++++++++++++++++++++-----------
- 1 file changed, 56 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/iio/dac/mcp4728.c b/drivers/iio/dac/mcp4728.c
-index 1fe184d49fc5..e660bf4c5434 100644
---- a/drivers/iio/dac/mcp4728.c
-+++ b/drivers/iio/dac/mcp4728.c
-@@ -14,12 +14,14 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/cleanup.h>
- #include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/i2c.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/regulator/consumer.h>
- 
-@@ -83,6 +85,7 @@ enum mcp4728_scale {
- 
- struct mcp4728_data {
- 	struct i2c_client *client;
-+	struct mutex lock; /* protects chdata, powerdown, and I2C transfers */
- 	bool powerdown;
- 	int scales_avail[MCP4728_N_SCALES * 2];
- 	struct mcp4728_channel_data chdata[MCP4728_N_CHANNELS];
-@@ -122,6 +125,8 @@ static ssize_t mcp4728_store_eeprom(struct device *dev,
- 	if (!state)
- 		return 0;
- 
-+	guard(mutex)(&data->lock);
-+
- 	outbuf[0] = FIELD_PREP(MCP4728_CMD_MASK, MCP4728_SW_CMD);
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
-@@ -182,10 +187,9 @@ static const struct attribute_group mcp4728_attribute_group = {
- 	.attrs = mcp4728_attributes,
- };
- 
--static int mcp4728_program_channel_cfg(int channel, struct iio_dev *indio_dev)
-+static int mcp4728_program_channel_cfg(struct mcp4728_data *data, int channel,
-+				       const struct mcp4728_channel_data *ch)
- {
--	struct mcp4728_data *data	= iio_priv(indio_dev);
--	struct mcp4728_channel_data *ch = &data->chdata[channel];
- 	u8 outbuf[3];
- 	int ret;
- 
-@@ -220,6 +224,8 @@ static int mcp4728_get_powerdown_mode(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	return data->chdata[chan->channel].pd_mode;
- }
- 
-@@ -229,6 +235,8 @@ static int mcp4728_set_powerdown_mode(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	data->chdata[chan->channel].pd_mode = mode;
- 
- 	return 0;
-@@ -241,6 +249,8 @@ static ssize_t mcp4728_read_powerdown(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	return sysfs_emit(buf, "%d\n", data->powerdown);
- }
- 
-@@ -333,8 +343,8 @@ static int mcp4728_find_matching_scale(struct mcp4728_data *data, int val,
- 	return -EINVAL;
- }
- 
--static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
--			     int val2)
-+static int mcp4728_set_scale(struct mcp4728_data *data,
-+			     struct mcp4728_channel_data *ch, int val, int val2)
- {
- 	int scale = mcp4728_find_matching_scale(data, val, val2);
- 
-@@ -343,15 +353,15 @@ static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
- 
- 	switch (scale) {
- 	case MCP4728_SCALE_VDD:
--		data->chdata[channel].ref_mode = MCP4728_VREF_EXTERNAL_VDD;
-+		ch->ref_mode = MCP4728_VREF_EXTERNAL_VDD;
- 		return 0;
- 	case MCP4728_SCALE_VINT_NO_GAIN:
--		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
--		data->chdata[channel].g_mode   = MCP4728_GAIN_X1;
-+		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-+		ch->g_mode = MCP4728_GAIN_X1;
- 		return 0;
- 	case MCP4728_SCALE_VINT_GAIN_X2:
--		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
--		data->chdata[channel].g_mode   = MCP4728_GAIN_X2;
-+		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-+		ch->g_mode = MCP4728_GAIN_X2;
- 		return 0;
- 	default:
- 		return -EINVAL;
-@@ -364,6 +374,8 @@ static int mcp4728_read_raw(struct iio_dev *indio_dev,
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 
-+	guard(mutex)(&data->lock);
-+
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		*val = data->chdata[chan->channel].dac_value;
-@@ -380,23 +392,39 @@ static int mcp4728_write_raw(struct iio_dev *indio_dev,
- 			     int val2, long mask)
- {
- 	struct mcp4728_data *data = iio_priv(indio_dev);
-+	struct mcp4728_channel_data ch;
- 	int ret;
- 
-+	guard(mutex)(&data->lock);
-+
-+	/*
-+	 * Stage the update in a local copy so data->chdata[] stays intact if
-+	 * the I2C transfer fails.
-+	 */
-+	ch = data->chdata[chan->channel];
-+
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
- 		if (val < 0 || val > GENMASK(MCP4728_RESOLUTION - 1, 0))
- 			return -EINVAL;
--		data->chdata[chan->channel].dac_value = val;
--		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-+
-+		ch.dac_value = val;
-+		break;
- 	case IIO_CHAN_INFO_SCALE:
--		ret = mcp4728_set_scale(chan->channel, data, val, val2);
-+		ret = mcp4728_set_scale(data, &ch, val, val2);
- 		if (ret)
- 			return ret;
--
--		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-+
-+	ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-+	if (ret)
-+		return ret;
-+
-+	data->chdata[chan->channel] = ch;
-+	return 0;
- }
- 
- static void mcp4728_init_scale_avail(enum mcp4728_scale scale, int vref_mv,
-@@ -458,12 +486,14 @@ static int mcp4728_suspend(struct device *dev)
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct mcp4728_data *data = iio_priv(indio_dev);
- 	unsigned int i;
-+	int err;
-+
-+	guard(mutex)(&data->lock);
- 
- 	data->powerdown = true;
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
--		int err = mcp4728_program_channel_cfg(i, indio_dev);
--
-+		err = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
- 		if (err)
- 			return err;
- 	}
-@@ -474,14 +504,16 @@ static int mcp4728_resume(struct device *dev)
- {
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct mcp4728_data *data = iio_priv(indio_dev);
--	int err			  = 0;
- 	unsigned int i;
-+	int err = 0;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
- 
- 	data->powerdown = false;
- 
- 	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
--		int ret = mcp4728_program_channel_cfg(i, indio_dev);
--
-+		ret = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
- 		if (ret)
- 			err = ret;
- 	}
-@@ -537,6 +569,10 @@ static int mcp4728_probe(struct i2c_client *client)
- 	i2c_set_clientdata(client, indio_dev);
- 	data->client = client;
- 
-+	ret = devm_mutex_init(&client->dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_regulator_get_enable_read_voltage(&client->dev, "vdd");
- 	if (ret < 0)
- 		return ret;
