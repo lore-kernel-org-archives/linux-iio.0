@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482561;
-	b=23xmdRCkCMWqq//rBIUcH81Cg6g9ufHrO2Fd73di5FIlJ/PjyPj42s+xYxw0YafGsUfQ
-	 SbGzDOmAGwJWRg2CCnyCK5mS70+EsQ5sOKQwJSktfVElZtXrlmBZ6nJdjD2xaxwLfi8Lr
-	 eopOzynE7UIMDTV29nilYxBxTyV+/bIkTfufhgodgTd0GpqSckhRc2mQX05DQvn4TY28w
-	 JHA1+Tx6NrxgbXkakf8nX4h/IOnfaPe1SpS7ulF1jQdAAM4Tf8bs18SLHK11UlcCdvrUC
-	 mzQlpI2KE0oFchuyt2lfSySgDhv5pmPGMPxoSlcsE7jpl0jq1xefNRkzWvWB5n2EY8g==
+	t=1798482971;
+	b=p+9ArhzHC7di5ODkqoPJ/dWRE3Mx90eLE87zk37VJLJEuT4AoXEmCiebRI/LPwF28vGQ
+	 f/An59BhYByaQHjFtkt08ze7AGI2t3Kd/xHQuno6Ao1R8AdSromSxJLLO4e2AokP9lS4S
+	 I7psC6RV6IPUpK2EWBt4GNaMv2YHXfYPRqWEk19VgyI0DSNSRtI3zTSBf2CCe6NRmiOKY
+	 pjDRd8tI6xoijhu1di07gsTzSLLXBlZR4QzF7hKiArEq/duSczyhG//tAixOumRXc9aSE
+	 zFuhEId6tONLHQlJ+u/3XQlNWvHvwGElrSFe8bpGuFzd+ibZTikB/Ryftbbt8m/ilYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482971;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mCXrFRebpVXrSpM+hR+/WAfAatg9JOEl3wbPoWfc2go=;
-	b=vsPPn2q+ONrUxcYWLjpNQNCM6gekkErUCf++iV7r0rQEv0Olhsv9kdHZM1FEvcv+0cjQ
-	 ue+UPZpeGxq6hnuvUmiL2E65ZrkUmF5eVTblp1grGxSiZ3muVdkuIMKGpzDefr+ehxWV9
-	 zH5JLmLncnah752ht3/JgwQHUEN8s2Qtk3EHx5MKpa5sTxzG9Xfb12W+rv/5AojVtoYE0
-	 flXNi4MgPbwrDywGD8R0LgrnpK5SNM810Iy/SFNbqLo9I0IwH4zV69mvrOw3bS6HKo6Ms
-	 QOgYxYWFvYSdZIlNxRXNV/DNuGLynL7foqH5xr7C/ivBIy7ROXL+r1KE5ELC3hgYRjQ==
+	bh=gv5LPffEzLMvh4ku6BYdrljP4DffbreoLJx7bLVL3dA=;
+	b=wuce2rcnolk+I6Mmqf14cVrvwtd26qHCA7YW85BNFh2rMlOfbFwAfkrBQrkHOKK/CoPl
+	 RnAOSMoTBSJU+Zmv6Iu8hctM975xeVsjR+2YsWKIp2WbYdWRdF9kC08Fe3u4aDoIyRENp
+	 mR4NBJU/rX71PR8TtpvUEk9bfFwO5KObtOFC3jCY3E/Vh0gA0NKslFsKbbiMKkvednXMK
+	 ZrNpVY/mzj+xuiClLFhGrnuyKdDr2OczIxJFps7PUnCUOw12d+N2+HIRyEtfv3qih5lOn
+	 ZJxNsGA6mrn4DVfj4kZLOcOFbQfb0WnXVcgJTANH8yb8P5r1hpyZwVATej05yFp2jlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwW7jlCr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPrUStH6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F4B606A31F;
-	Mon, 28 Dec 2026 18:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AD7606A31F;
+	Mon, 28 Dec 2026 18:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwW7jlCr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481441F000DB;
-	Mon, 28 Dec 2026 18:29:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPrUStH6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 580171F000D9;
+	Mon, 28 Dec 2026 18:36:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798482561;
-	bh=mCXrFRebpVXrSpM+hR+/WAfAatg9JOEl3wbPoWfc2go=;
+	s=k20260515; t=1798482970;
+	bh=gv5LPffEzLMvh4ku6BYdrljP4DffbreoLJx7bLVL3dA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TwW7jlCrje3EU6ZucJRoLNl7a3fkFpWuEv7TOiMRKH9bn1VXogN3cKpGfPCj6FsFM
-	 gde1V6Tl8rHDviFiuW6x4Y1pzbDJJmKKdwD8kRLN+8aYLEJclwthjKaA5jdElwVSJj
-	 AMSJOkkeDicrzpb1AuoZaZbaHpam6Dx5/R3TeaH0kFpGv8Ex4H2paStiYNJ11Dj9ev
-	 6jdeF/6EPXJj7ANCExZWmarfWYxQRrbnovOn+y2aOeUi2BKNolOt7w9M/vuB6DzvG3
-	 rBirip8kX/mkcY/nbgpuT15m742xDGVgOLdCngP4HNE4KfNbJntCeSxbQgkuUEyTHU
-	 eZxWQ+Br/031g==
-Date: Mon, 28 Dec 2026 18:29:11 +0000
+	b=SPrUStH6lDx5F+m/L6TkgVHhgi/AxEc52UHSE83NHgxUUPVR5NHq6owsnwb3lHTD4
+	 XvVeFk8aF4MOw7jr1je+/glDvRP0uFwKXJ+ul2V81B8qesxXSXw6AwSMKVlcqcdye6
+	 2Unv1gU7RrwHxuT4sUDJIQn13X8IeYmudUIDO3a7KSulHc8FBv0IejRfN0Gp7qDyrw
+	 GN7xg1/7FXEqY0TQ3lOD4DYJMgsz6s0svAJ0uJpMVEdFt6qHVRcTvhsH1VHj06jTX7
+	 BDVJQB/XH22ychE+oiirTbRIr1Yp+VAHqPXgpQaua+JNv2v5lzI6dPXd850cpkTkek
+	 7uJIx/a6fJv4A==
+Date: Mon, 28 Dec 2026 18:36:00 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Stefan Popa <stefan.popa@analog.com>
-Cc: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
- <ciprian.hegbeli@analog.com>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] iio: adc: max40080: disable the unused alert sources
-Message-ID: <20261228182911.3a654537@jic23-hlaptop>
-In-Reply-To: <20261222075159.294244-1-stefan.popa@analog.com>
-References: <20261222075159.294244-1-stefan.popa@analog.com>
+To: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Michal Simek
+ <michal.simek@amd.com>, Conall O'Griofa <conall.ogriofa@amd.com>,
+ <linux-iio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <git@amd.com>, Sai Krishna Potthuri
+ <sai.krishna.potthuri@amd.com>
+Subject: Re: [PATCH v7 1/4] iio: adc: xilinx-xadc: Add helper functions for
+ the device setup
+Message-ID: <20261228183600.46875319@jic23-hlaptop>
+In-Reply-To: <20261221-togreg-v7-1-543f4ae2a589@amd.com>
+References: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
+	<20261221-togreg-v7-1-543f4ae2a589@amd.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,96 +68,63 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 09:51:59 +0200
-Stefan Popa <stefan.popa@analog.com> wrote:
+On Tue, 22 Dec 2026 11:56:51 +0530
+Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com> wrote:
 
-> The driver does not use the ALERT_ output, but it leaves the interrupt
-> enable register at its power-on value, which enables every alert source.
-> According to the datasheet these include the conversion ready flag of
-> the single-measurement mode the driver uses, and ALERT_ stays asserted
-> until the flag is cleared by a write to the status register, which the
-> driver never does.
+> Refactor the platform driver probe function by extracting device
+> setup and configuration logic into reusable helper functions:
+> xadc_device_setup(): handles IIO device allocation and basic setup
+> xadc_device_configure(): handles device tree parsing and bipolar mask
+> configuration
 > 
-> This matters in two cases:
+> Move the bipolar channel mask calculation immediately after
+> xadc_parse_dt(), as the channel information used to build
+> the mask is populated there and remains unchanged before it is consumed.
 > 
-> - A chip with ALERT_ asserted acknowledges the SMBus Alert Response
->   Address (0x0c). If another device on the bus has that address,
->   transfers to that device can fail.
+> This refactoring reduces code duplication and prepares for sharing the
+> common setup logic between platform and I2C drivers.
 > 
-> - If ALERT_ is wired to a shared SMBALERT# line or to an interrupt
->   input, the line stays asserted.
-> 
-> Write 0 to the interrupt enable register at init.
-> 
-> Fixes: 309bd0104163 ("iio: adc: add MAX40080 current-sense amplifier driver")
-> Signed-off-by: Stefan Popa <stefan.popa@analog.com>
-There was some fuzz on this, so please check the result.
-Applied to the fixes-togreg-for-7.5 branch of iio.git.
+> Co-developed-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
 
-Thanks,
-
-Jonathan
-
-> ---
-> Changes in v2:
-> - Check in probe() that the adapter supports the SMBus byte write used
->   for the interrupt enable register (found by Sashiko, pointed out by
->   Jonathan).
-> - Commit message: drop "which also covers resume", the driver has no
->   resume code.
-> - Compile tested only since v1.
-> 
-> Link: https://lore.kernel.org/linux-iio/20261210124656.451705-1-stefan.popa@analog.com/ [v1]
-> 
->  drivers/iio/adc/max40080.c | 18 ++++++++++++++++--
->  1 file changed, 16 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/max40080.c b/drivers/iio/adc/max40080.c
-> index c6946eb6ff5b..e54ef5d95291 100644
-> --- a/drivers/iio/adc/max40080.c
-> +++ b/drivers/iio/adc/max40080.c
-> @@ -41,6 +41,8 @@
->  #define  MAX40080_IV_V_MAG_MSK		GENMASK(27, 16)
->  #define  MAX40080_IV_VALID_MSK		BIT(31)
+>  static void xadc_cancel_delayed_work(void *data)
+>  {
+>  	struct delayed_work *work = data;
+> @@ -1293,15 +1355,19 @@ static int xadc_probe(struct platform_device *pdev)
 >  
-> +#define MAX40080_REG_INT_EN		0x14
+>  	ops = device_get_match_data(dev);
+>  	if (!ops)
+> -		return -EINVAL;
+> +		return -ENODEV;
 > +
->  /* CFG.mode field values. */
->  #define MAX40080_CFG_MODE_STDBY		0x00
->  #define MAX40080_CFG_MODE_SINGLE	0x02
-> @@ -473,6 +475,16 @@ static int max40080_init(struct max40080_state *st)
->  	if (ret)
->  		return ret;
+> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops->type);
+> +	if (IS_ERR(indio_dev))
+> +		return PTR_ERR(indio_dev);
 >  
-> +	/*
-> +	 * The driver does not use the ALERT_ output. Mask every alert source
-> +	 * (they are enabled at power-on): a chip with ALERT_ asserted answers
-> +	 * the SMBus Alert Response Address (0x0c), which can be another
-> +	 * device's address on the same bus.
-> +	 */
-> +	ret = i2c_smbus_write_byte_data(st->client, MAX40080_REG_INT_EN, 0);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * Use single-measurement mode: the device stays idle and converts once
->  	 * per SMBus Quick Command (see max40080_trigger_measurement()), so each
-> @@ -497,11 +509,13 @@ static int max40080_probe(struct i2c_client *client)
->  	/*
->  	 * The device powers up with PEC enabled (CFG POR = 0x0060) and rejects
->  	 * unprotected transactions, so PEC support is mandatory, along with
-> -	 * word access, the I2C block read used for the current/voltage pair,
-> -	 * and the Quick Command used to trigger a conversion.
-> +	 * word access, the byte write used for the interrupt enable register,
-> +	 * the I2C block read used for the current/voltage pair, and the Quick
-> +	 * Command used to trigger a conversion.
->  	 */
->  	if (!i2c_check_functionality(client->adapter,
->  				     I2C_FUNC_SMBUS_WORD_DATA |
-> +				     I2C_FUNC_SMBUS_WRITE_BYTE_DATA |
->  				     I2C_FUNC_SMBUS_I2C_BLOCK |
->  				     I2C_FUNC_SMBUS_QUICK |
->  				     I2C_FUNC_SMBUS_PEC))
-> 
-> base-commit: 23c47e17ad8c18057f17be2a5beeccde9b5ca112
+>  	irq = platform_get_irq_optional(pdev, 0);
+> -	if (irq < 0 && (irq != -ENXIO || !(ops->flags & XADC_FLAGS_IRQ_OPTIONAL)))
+> +	if (irq == -EPROBE_DEFER)
+>  		return irq;
+I didn't notice, but sashiko did.  This path is needed as it's negative and definitely
+not ENXIO so will return anyway in the next condition. 
+
+https://sashiko.dev/#/patchset/20261221-togreg-v7-0-543f4ae2a589%40amd.com
+
+It also points out an issue with owners in the next patch and some other stuff
+that needs cleaning up around headers.  I didn't check all of them but definitely
+some good feedback in there.
+
+
+>  
+> -	indio_dev = devm_iio_device_alloc(dev, sizeof(*xadc));
+> -	if (!indio_dev)
+> -		return -ENOMEM;
+> +	if (irq < 0)
+> +		if (irq != -ENXIO || !(ops->flags & XADC_FLAGS_IRQ_OPTIONAL))
+> +			return irq;
+>  
+>  	xadc = iio_priv(indio_dev);
+>  	xadc->ops = ops;
+>
 
