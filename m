@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463858;
-	b=wFlw2KK2gD1GFgklla9sCfAanQ4IsawWH7pZ8UEs4e8+MZmp1C5OXLgesFaGfY1mlsB+
-	 ZYpsw12xO2fcKTvzyuxPIYsGSpAMgXDG7o+YPjws6Pp5M1ItIjozz0aaEZzDK7xwa3XL4
-	 rKLqO6JZHdQzyrZsjouoZoWiDUMhw1GKmntC84lqZKicu3tjCE4/iI83byYp6FzzUZT+8
-	 wW3a5tQLiulksdZFWHW6jw9oUb1zhkDk2KD1TjXS+e7qKqQ07btkrjzGdrNhjGDpt/FcF
-	 t8YEueVn4IKzr1am/4DlHPFX7lenq+9b7yUTfLSlfU+u1HPEjckVnJyRoTKt/VLAg3A==
+	t=1798464361;
+	b=LOAFTbwL63zOLFQ9BRrmXdhOg3KOTRxQK5QvJhn8FelGb1NYWvz2CCX5X5eziyT+N/KY
+	 +ODJO0mx7ZnlHf2rVa7fXCjpUt98hhn9hb2W6BZboMX4jJSYM21H1t+wCHT4in/LWfPz1
+	 C/4KQZkwhCFzOTpTxE4N6S8tzNCC33XOR/K12ESUE+qaVJYVtO7AtwuXkxf+GhCbRpG4O
+	 be/4iQqaQ3iOxW8vIrJ1FqxrXykdTgK7kufbxmzeZh74SrqqIiYYNh3yHpOHoi+alnkjE
+	 z1gknYgq6c7I0oaZPI3B5xgb21u1da7+QbO+rPgmx/EI/wZwn0qDyBKTQw/rf8vJoTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464361;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=k60uFwToyEiie4KneB/0YPl7uitxwpFoPTUz73Ge3z8=;
-	b=M1ti1IQHTLOZ1gE4AP+HZNuFhzeBaPIQMdIg2copFP5jRszfzthFsz3d5lUaF2JXheGY
-	 +lpqxlclchYQVc0J+9TGKS9S+1uZcCDuvgg5ts6rl/0RMWcYSpEOR9BaZ3+Z+IgJTo8ox
-	 SwvaY6Byt88sfrHzFTVUR1QMZEuFOJ1N2827nnm4LtqREVx7b4zPS27bOriN/QjVZJTvk
-	 x+yBL9YgxThMbLKXARv7910XJcsu5THLwJpUmwr+0LxyDpn5F4FCwNPtw65lW9O4Xi2lv
-	 mNO5KP30TxuJBG8pxZKWVn78Q3s4+QicGU+Ct9bViLqp25YA/xiTnyQET3Zeg/tKHag==
+	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
+	b=ZEEhvmmEAe3APAQdvl09dwR8Ulh2rWuk1/oe7eysfKgw0DaQfBMpAbPjd9lnEASagcOv
+	 ajpfmarO3LZJFszX57VHlZzA8CPcprt42fmCumnfYP5+jowbtRFRjPxx0mJPlxG6ARsic
+	 SJt7scEzmj2aL/SOKSwjEZz3Vhuew3lUaCyMn50DSi5IsQ/ToQ995cFELrm+BgdZxJ9iR
+	 rt95lDg5C2FBuU6GMmL71E30VSqCT8x8k16BJXHuubS9J6pxYatObC/M0R51EQQ9RnTiS
+	 kWLDewwpqvvIeDh3/VLHpxUvv3UBLGWznGjiWZnfdy5WMoJ/43vkKoMQuZiyBQp+C2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ZoukM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A02606A31F
-	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 13:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDD1606A31F;
+	Mon, 28 Dec 2026 13:26:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ZoukM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C10D1F000D9;
-	Mon, 28 Dec 2026 13:17:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E662A1F000D9;
+	Mon, 28 Dec 2026 13:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798463857;
-	bh=k60uFwToyEiie4KneB/0YPl7uitxwpFoPTUz73Ge3z8=;
+	s=k20260515; t=1798464361;
+	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=B7ZoukM6GOeZtiSXlFNZ+diDtWv/KWtFkrQUChTj//fZn7nQuLmI73D/tdavZnMv5
-	 g5onCgCBArRt2wADzTxs2iNDsQoG81sPEmmimJBuAQhp0oa1UktrG/VuMcI1/PWOkG
-	 V/yPWoqBuV+bcKcDt3Ma623YVZhElmJMcd+nGptapqk4RlC95s+ayn/LTlKf6f0zjw
-	 5LWbV3hOFdz2vzxKQgBAT8ImzrCl5KfveFhlG5mIWxpNYjrGgOISjGanXm8rT1SQwz
-	 P6vqJ8+ssW+X0tUPDc5ApD2Tfcmm/qPVYA3SFW4tir/HdrwWXJ2wgOCRG7/5WKoLen
-	 pvncYASb5iZQg==
-Date: Mon, 28 Dec 2026 13:17:29 +0000
+	b=S9oTwK7j+T63HUJ39EarA6B4quWR4l1lrS3M4p7aUD4MGcurzzf7p9v2TS1ukYmmG
+	 zlGUBpEivKmCI4wal+eKQ7Bke3vA+3V8yODKxd3+pl3l3YPw8v7VH+bHRBJzpGQ6ty
+	 VvP4JPbSHd/uL6YBUNBTPyj4DHntZXDl05Ukas7mJFUQfB7lcIOuxEjWqCZqrn13x3
+	 FyV2P3X6rGC9SUXRTGfiMyyo7CjP5b/BcRW1gEm8akJ+Lbqu29ICFqFRQJbs38SA2y
+	 2JKuH61ZLkGoqntOqRj1sRGBhqv0iZIK5fHv1DmOcp1vevmWXhX0Eh/pWNOyWkd1Uu
+	 mg+XKNMbddeWg==
+Date: Mon, 28 Dec 2026 13:25:51 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: "Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com>
-Cc: <crofts@kernel.org>, <andy@kernel.org>, <dlechner@baylibre.com>,
- <linux-iio@vger.kernel.org>, <nuno.sa@analog.com>
-Subject: Re: [PATCH v6] iio: light: apds9960: Use modern guard wrappers for
- locking
-Message-ID: <20261228131729.42ae4528@jic23-hlaptop>
-In-Reply-To: <20261226205412.4024633-1-Pavel.Ponomariov@de.bosch.com>
-References: <20261226205412.4024633-1-Pavel.Ponomariov@de.bosch.com>
+To: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Cc: 0x200kb@gmail.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
+ linux-arm-msm@vger.kernel.org, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
+ parsed channels
+Message-ID: <20261228132551.2b27c1f8@jic23-hlaptop>
+In-Reply-To: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+References: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,161 +65,101 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 26 Dec 2026 21:54:12 +0100
-"Ponomariov Pavel (XC-CP/ESD2)" <Pavel.Ponomariov@de.bosch.com> wrote:
+On Sun, 27 Dec 2026 02:04:34 +0800
+Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org> wrote:
 
-> Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
-> macro. This simplifies the execution pathways, makes
-> the code cleaner, and prevents potential resource leaks by ensuring locks
-> are automatically released when exiting the scope.
+> From: Bin Kong <0x200kb@gmail.com>
 > 
-> Signed-off-by: Ponomariov Pavel (XC-CP/ESD2) <Pavel.Ponomariov@de.bosch.com>
+> pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+> ADC_ARB_USRP_RSV reference selection bits on variants without
+> broken_ratiometric (PM8018, PM8038, and PM8921), and
+> pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+> property into local variable rsv. However, ch->amux_ip_rsv is never
+> assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+> 0 (AMUX_RSV0) for every channel instead of the channel table default or
+> the device-tree override.
+> 
+> Initialize ch->amux_ip_rsv from hwchan->amux_ip_rsv and update it with
+> rsv when "qcom,ratiometric" is present.
+> 
+> Tested on Nokia Lumia 1020 (MSM8960 + PM8921).
+> 
+> Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Kong <0x200kb@gmail.com>
 
-What is this XC-CP/ESD2 and why is it in your sign off?  Note that it doesn't
-have to precisely match the from in your email.  That can be covered by
-a From in the email.  Git / b4 etc will do this for you if you sign off
-with a different address.
+Given we have to touch this code anyway to fix this bug, I think we can do
+better and modernize it a bit.
 
-I'd have fixed the comments below whilst applying but this needs resolving
-first.
+The way we do optional properties today in IIO is
+	const char *prop_name;
 
+	...
+
+	prop_name = "qcom,ratiometric";
+	if (fwnode_property_present(fwnode, prop_name) {
+		ret = fwnode_property_read_u32(fwnode, propname, &rsv);
+		if (ret)
+			return ret;
+
+		ch->calibration = VADC_CALIB_RATIOMETRIC;
+		if (rsv > XOADC_RSV_MAX) {
+			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
+			return -EINVAL;
+		}
+		if (rsv == AMUX_RSV3) {
+			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+			return -EINVAL;
+		}
+
+		ch->amux_ip_rsv = rsv;
+	} else {
+		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+	}
+
+As it both handles corrupted DT entries by error return rather than hiding them
+and makes it obvious we are falling back to a default.
+
+	
 > ---
-> Compiled with arm-linux-gnueabihf-gcc 13.3.0 (ARM 32) and gcc 12.4.0 (x86)
-> Tested on BBB with an APDS9960 sensor attached.
+> Base: linux-next (next-20261221)
 > 
-> The driver compiled, probed, and executed cleanly without any locking
-> regressions.
+> Tool disclosure: an AI coding assistant assisted with investigating the
+> PM8921 XOADC miscalibration and drafting this patch; the fix was verified
+> on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+> rebased onto linux-next (next-20261221).
+> ---
+>  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Changes in v6:
->   - Move locking out of loop scope in apds9960_set_it_time,
->     apds9960_set_pxs_gain and apds9960_set_als_gain.          (Andy)
-> 
-> Changes in v5:
->   - In apds9960_read_raw return early from IIO_CHAN_INFO_INT_TIME,
->     IIO_CHAN_INFO_SCALE and IIO_CHAN_INFO_CALIBBIAS           (Jonathan)
->   - Move compile and test information to the changelog.       (Joshua)
->   - put 'break' instead of 'goto' in read_gesture_fifo        (Joshua)
-> 
-> Changes in v4:
->  - Replace scoped_guard() with guard() in appropriate scopes. (Andy)
-> 
-> Changes in v3:
->   - Replace break-based control flow with early returns in
->     apds9960_set_it_time(), apds9960_set_pxs_gain(),          (Andy)
->     and apds9960_set_als_gain().
->   - Simplify apds9960_set_power_state() by removing redundant ret = 0
->     initialization.                                           (Andy)
-> 
->  drivers/iio/light/apds9960.c | 167 +++++++++++++++++++----------------
->  1 file changed, 91 insertions(+), 76 deletions(-)
-> 
-> diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
-> index afe520de60e2..5cd7c293902a 100644
-> --- a/drivers/iio/light/apds9960.c
-> +++ b/drivers/iio/light/apds9960.c
-
->  
->  static int apds9960_set_pxs_gain(struct apds9960_data *data, int val)
->  {
-> -	int ret = -EINVAL;
-> +	int ret;
->  	int idx;
->  
->  	for (idx = 0; idx < ARRAY_SIZE(apds9960_pxs_gain_map); idx++) {
-> -		if (apds9960_pxs_gain_map[idx] == val) {
-> -			/* pxs + gesture gains are mirrored */
-> -			mutex_lock(&data->lock);
-> -			ret = regmap_update_bits(data->regmap,
-> -				APDS9960_REG_CONTROL,
-> -				APDS9960_REG_CONTROL_PGAIN_MASK,
-> -				idx << APDS9960_REG_CONTROL_PGAIN_MASK_SHIFT);
-> -			if (ret) {
-> -				mutex_unlock(&data->lock);
-> -				break;
-> -			}
-> -
-> -			ret = regmap_update_bits(data->regmap,
-> -				APDS9960_REG_GCONF_2,
-> -				APDS9960_REG_GCONF_2_GGAIN_MASK,
-> -				idx << APDS9960_REG_GCONF_2_GGAIN_MASK_SHIFT);
-> -			if (!ret)
-> -				data->pxs_gain = idx;
-> -			mutex_unlock(&data->lock);
-> +		if (apds9960_pxs_gain_map[idx] == val)
->  			break;
-> -		}
+> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> index bb86b2f3a..464f84367 100644
+> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> @@ -776,6 +776,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+>  	ch->label = hwchan->datasheet_name;
+>  	fwnode_property_read_string(fwnode, "label", &ch->label);
+>  	ch->hwchan = hwchan;
+> +	ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+>  	/* Everyone seems to use absolute calibration except in special cases */
+>  	ch->calibration = VADC_CALIB_ABSOLUTE;
+>  	/* Everyone seems to use default ("type 2") decimation */
+> @@ -791,6 +792,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+>  			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+>  			return -EINVAL;
+>  		}
+> +		ch->amux_ip_rsv = rsv;
 >  	}
 >  
-> -	return ret;
-> +	if (idx == ARRAY_SIZE(apds9960_pxs_gain_map))
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	/* pxs + gesture gains are mirrored */
-> +	ret = regmap_update_bits(data->regmap,
-> +				 APDS9960_REG_CONTROL,
-> +				 APDS9960_REG_CONTROL_PGAIN_MASK,
-> +				 idx << APDS9960_REG_CONTROL_PGAIN_MASK_SHIFT);
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_update_bits(data->regmap,
-> +				 APDS9960_REG_GCONF_2,
-> +				 APDS9960_REG_GCONF_2_GGAIN_MASK,
-> +				 idx << APDS9960_REG_GCONF_2_GGAIN_MASK_SHIFT);
-
-As below, can reduce number of lines by a bit of rewrapping.
-
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->pxs_gain = idx;
-> +
-> +	return 0;
->  }
->  
->  static int apds9960_set_als_gain(struct apds9960_data *data, int val)
->  {
-> -	int ret = -EINVAL;
-> +	int ret;
->  	int idx;
->  
->  	for (idx = 0; idx < ARRAY_SIZE(apds9960_als_gain_map); idx++) {
-> -		if (apds9960_als_gain_map[idx] == val) {
-> -			mutex_lock(&data->lock);
-> -			ret = regmap_update_bits(data->regmap,
-> -					APDS9960_REG_CONTROL,
-> -					APDS9960_REG_CONTROL_AGAIN_MASK, idx);
-> -			if (!ret)
-> -				data->als_gain = idx;
-> -			mutex_unlock(&data->lock);
-> +		if (apds9960_als_gain_map[idx] == val)
->  			break;
-> -		}
->  	}
->  
-> -	return ret;
-> +	if (idx == ARRAY_SIZE(apds9960_als_gain_map))
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ret = regmap_update_bits(data->regmap,
-> +				 APDS9960_REG_CONTROL,
-> +				 APDS9960_REG_CONTROL_AGAIN_MASK, idx);
-
-Wrapping can use fewer lines.  When you reduce indent with a refactor
-like this always look for these opportunities.
-
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->als_gain = idx;
-> +
-> +	return 0;
->  }
+>  	/* Optional decimation, if omitted we use the default */
+> 
+> ---
+> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+> change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+> 
+> Best regards,
+> --  
+> Bin Kong <0x200kb@gmail.com>
+> 
+> 
 
