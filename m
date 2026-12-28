@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454949;
-	b=f7o3yjOhoXRR3amtibTOCRK5sMyVr+f/R3fJnPMnnqzKiU6DFTvSSXy5nT4LhrfTwh1p
-	 K1Md03UOog6VQ9h8pgesHycSkdRLH1b0g8VrFWlSBNTGAKURgvqd5mTR8Pld3D/oPEUBZ
-	 dMbinscWClVu0GWHXyrGKyAabxTtEUfPwR1dQ3heMF5wfy7cW0gxAiOyo1Rx1/KY1dgBk
-	 jdhH/q+FsH3AkSpn1Hhh7hvybLlkV4AOozTZ934v4+vPw0kl20efP4pybjk7elnHliQpj
-	 vX/M/RulF606tnUq1cWvEVlIBEoy+HjwI/GuEYbDvKC6PZ9m8AIPnmQsOfKXcm/YZ8w==
+	t=1798455683;
+	b=1SsvrnJgKszciWTzHhqv2lt/IGr5WDB0IsRnrcIELXb4KOgkXGji6xmnWMqaELEMbvki
+	 YBERKXId1hRGcHDCEzA7jQi4M9mRsGgVkDCrDUJ96YDFHXcuOXQG5gw4fKnHMHOGrFZuS
+	 XGn0eLJha/51qNiroQFoqNUU/LPbG+JrbUOWIyrIVdJ0oEgSGVAgfSYwwfhYqdo/y4wCE
+	 dkqXEsg6Y5pWL1RBCn/LUAvbO2VMm9bq3PdF/ipvvlVkAhs7+yydNtxwRAgcksijojv0g
+	 tchY8VG5pesNbiIY+P/qvxv5Rugi1bhxITpw1cH6pgqTqk1DUlKUexKxoGYW3dTG1aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455683;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0qctcp+x1GfbejA/kVmF1S/lmhcjslmwj+jKyfP4Lt4=;
-	b=f9XZXCEedMcceNLPYkQJAMjJdNXdRuoBJURiOpGs/nM8NvlO0pddd8qHjqvtUKNl16Fd
-	 DOKxJpvFRciKaNHpeODpUc5gyCLTDFNjwNRL8aVj31GGO4q7xdTfUcJ6NzvnHrAhamZCX
-	 Lkj4+J7kL3htD48Wnq6OPNXYpg/2KzYOyuHbDSAwUBQNBCymutlESafCMfssToiyvJ4Ry
-	 qtnxhzOmjh0XEIbA1E7qe4I8Qu7YSVX2nI0lzBFukd8G5Ia+Mln+saH8XCVkMt6DMfBR1
-	 wiktRskTLpE8Kg6XfF/n/GE2cCdySPH5Asx8mH6P6Lz5c0lMgDGgMyl3Kl3QHk2ARBQ==
+	bh=qdOOoOSlHzqB8B4j32RLDEkS7sClSQh8Vfo2N2n0f6U=;
+	b=0QDLmyyOZIBtuihw6nqbY3qFcBswae0PxkquUhMkj6a8qzaHL24rC6cSr3mgRfgP/83G
+	 vJh8CA1e07enGpTu6FdlCyST6n52aiJRletgDc+ieqzVevVRR8MRIEjhGFTmbM24AP2Qc
+	 XAbMFn/HkqfNkPv+q8BifiSNWyk+2sbwD18VGG4WhxMq4XiuPeLtC/HkmhTegde4dWCyV
+	 xTHTLm06iQB2QlFnEi+O996p/Fr2ulvm/72gD5pR4f/qt6BlCIDZE0sdTuWD/uWBzhOaL
+	 tEN1aYQPQO2AqNUp5MfW2FRqQIB7/OvDFYgZXHG3p+HYj7gS36JjLZD1cm9+i2xip8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjBEWQwa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSuVixOy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672DE606A31F
-	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 10:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E00D606A31F
+	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 11:01:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjBEWQwa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6D711F000D9;
-	Mon, 28 Dec 2026 10:49:07 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSuVixOy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC101F000D9;
+	Mon, 28 Dec 2026 11:01:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454949;
-	bh=0qctcp+x1GfbejA/kVmF1S/lmhcjslmwj+jKyfP4Lt4=;
+	s=k20260515; t=1798455683;
+	bh=qdOOoOSlHzqB8B4j32RLDEkS7sClSQh8Vfo2N2n0f6U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kjBEWQwaTTbK9If4UK6/AiZfR4DBQp+JZGxKiA/+ZEEN8hE6qD9UPQVG4O1wl3D5o
-	 mEM5JtIglb+YHelXS1O09YniHCJtTaxfBPaa7qC60vupXaPWLYcaA89Yoa/5ENVilU
-	 7DpdnI9WMORGQhejK7KQJWH+jt5ClZdWYxnHemdNo9lepz+nAuKo+EZyYQk8Q7n5wc
-	 TP2PyjVS9EE486PJmKV+EpvrTRg5wy1U05x2HMC1vSi3DWEPgtc0IT13ZTOP2zsEbU
-	 QTSkoboFTr5H829/4/bWXi4tyoe3DxTYEaiIcqEnI47ODrvV0unC+9XA/K3HvbWcYL
-	 Mwypbq3u8tvEA==
-Date: Mon, 28 Dec 2026 10:49:03 +0000
+	b=hSuVixOykkIVp0r9mL7rGpL87jJeFAvTXHuBwx7Z1e9+slkbReMHW/Nm9/soN1ePy
+	 OR5bIEMgDrb5fUW/qbz75PoEG15yJ3ySaGpaIAiuKeIf6kudUBkxr3rp0BiedbmjI2
+	 e/eJn0D68kdvm92MbvHSFn79OL9N2mCuWe9EX2NO3AGdFrX1/f1Irt/PaY+xV0TyqD
+	 sk/k87La+65LnBtzFbN+jV6L5rN8FvY6MnoN4mky5INkhkClovbgXESSGKN4WaGjz1
+	 Eu6pVJJGXpIHCXp2hxMbZYesx4hf5WJ4eKetwXvKTtFxIhp0ERiiU2m0a3KPf3Luyq
+	 fqV0rEoEnaIgA==
+Date: Mon, 28 Dec 2026 11:01:15 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Qian Xiao <heyheyco@gmail.com>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Andrea Collamati <andrea.collamati@gmail.com>
-Subject: Re: [PATCH v4] iio: dac: mcp4728: Update cached channel data only
- on success
-Message-ID: <20261228104903.561e45bd@jic23-hlaptop>
-In-Reply-To: <20261227170457.3223693-1-heyheyco@gmail.com>
-References: <20261227170457.3223693-1-heyheyco@gmail.com>
+To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, David Lechner <dlechner@baylibre.com>, Abhash Jha
+ <abhashkumarjha123@gmail.com>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: light: vl6180: Add check for sampling frequency
+ input
+Message-ID: <20261228110115.52ebf120@jic23-hlaptop>
+In-Reply-To: <20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com>
+References: <20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,281 +64,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 27 Dec 2026 09:04:57 -0800
-Qian Xiao <heyheyco@gmail.com> wrote:
+On Sun, 27 Dec 2026 17:57:35 +0530
+Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
 
-> mcp4728_write_raw() mutates data->chdata[] before
-> mcp4728_program_channel_cfg() sends the I2C transfer: IIO_CHAN_INFO_RAW
-> assigns dac_value directly, and IIO_CHAN_INFO_SCALE updates ref_mode and
-> g_mode via mcp4728_set_scale(). If the I2C transfer fails, the software
-> cache retains values that never reached the DAC. Subsequent readbacks
-> report the failed value, and powerdown exit, EEPROM store, or a later
-> write to the other attribute on the same channel will program that
-> uncommitted value into the chip because each Multi-Write frame carries
-> all channel fields together.
+> In vl6180_write_raw() case IIO_CHAN_INFO_SAMP_FREQ passes val to
+> vl6180_meas_reg_val_from_mhz() and return value is passed to
+> vl6180_write_byte(..., reg_val) in cases IIO_DISTANCE and IIO_LIGHT. The
+> value of val is being passed without checking, which converts it to
+> unsigned value, in case of val == 0 it will cause divide-by-zero error in
+> DIV_ROUND_CLOSEST() while in case val < 0 the value will be converted to
+> unsigned value making DIV_ROUND_CLOSEST() return 0 for period so reg_val
+> is set to 0 instead of returning error.
+That's a lot of descriptive text and if anything makes it hard to get to the
+core of what is going on.  How about something that focuses on userspace
+input -> result.
+
+When sampling_frequency is written with 0 a division by zero occurs
+in vl6180_meas_reg_val_from_mhz(). When it is written with a negative
+that function returns 0 when an error is more appropriate.
+
 > 
-> Pass the target mcp4728_channel_data into mcp4728_program_channel_cfg()
-> so mcp4728_write_raw() can stage updates in a local copy and commit it
-> to data->chdata[] only after the I2C write succeeds. Add a mutex to
-> struct mcp4728_data to serialize accesses to data->chdata[],
-> data->powerdown, and I2C transfers across callbacks so concurrent
-> operations cannot race across the snapshot, transfer, and cache update.
-> This matches commit 098a4c37dc88 ("iio: dac: mcp4725: Update the cached
-> DAC value only on success").
-> 
-> Fixes: 7b24a034ad90 ("iio: add MCP4728 I2C DAC driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+> Reject the case val <= 0 || val2 != 0 with -EINVAL, val <= 0 prevents both
+> divide-by-zero error and converting of negative values to large unsigned
+> values, while val2 != 0 prevents the passing of unsupported fractional
+> values as sampling frequency is IIO_VAL_INT.
 
-Applied, but note that this is to a temporary iio-fixes-for-7.5 branch and
-I will be rebasing on rc1 before pushing that out as a stable branch, or
-sending a pull request etc.
+Drop that last bit about IIO_VAL_INT. That's on the readback side.
+It is acceptable to either reject with error or round to nearest value for
+these. Sometimes it makes sense to always round up or down depending on what
+element it is.  Given the driver doesn't provide a available attr to tell
+userspace that it takes only integers for sampling frequency and considerable
+rounding is already going on I'm not sure it makes much sense to reject val2 >= 0
 
-So there is still time for others to give additional feedback or tags
-for this patch.
+val2 < 0 should be rejected. That's for small negative values so consistent with
+control on val.
 
-Thanks
+This is one of those cases where I'd probably not have cared if the original driver
+had rejected val2 != 0 but now we may have users that are relying on a script that
+doesn't force integer values before writing them to this attribute and breaking
+that would be a regression. 
+
+So I'd just reject val2 < 0 and add a small comment to say that val2 is not accounted
+for in rounding to hardware supported values.
 
 Jonathan
 
+
+> 
+> Fixes: 5d64ac92c7aa ("iio: light: vl6180: Add configurable inter-measurement period support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
 > ---
-> Changes in v4:
-> - Add a comment explaining why mcp4728_write_raw() stages updates in a
->   local copy instead of taking a pointer into data->chdata[], and unify
->   the post-switch I2C program and cache commit (Andy Shevchenko).
+> Note: Not hardware tested.
+> ---
+>  drivers/iio/light/vl6180.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> Changes in v3:
-> - Add a mutex to struct mcp4728_data (initialized via devm_mutex_init())
->   and guard all callbacks accessing data->chdata[], data->powerdown, or
->   the I2C bus (read_raw, write_raw, store_eeprom, get/set_powerdown_mode,
->   read_powerdown, suspend, resume) to prevent concurrent write_raw() and
->   other paths from racing across the snapshot, I2C transfer, and cache
->   update (Jonathan Cameron / Sashiko).
+> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
+> index 249d383b52..cef5a87ed9 100644
+> --- a/drivers/iio/light/vl6180.c
+> +++ b/drivers/iio/light/vl6180.c
+> @@ -495,6 +495,9 @@ static int vl6180_write_raw(struct iio_dev *indio_dev,
+>  
+>  	case IIO_CHAN_INFO_SAMP_FREQ:
+>  	{
+> +		if (val <= 0 || val2 != 0)
+> +			return -EINVAL;
+> +
+>  		guard(mutex)(&data->lock);
+>  		switch (chan->type) {
+>  		case IIO_DISTANCE:
 > 
-> Changes in v2:
-> - Wrap mcp4728_set_scale() parameters on logical borders (Andy Shevchenko).
-> - Declare err/ret separately from the mcp4728_program_channel_cfg() calls
->   in mcp4728_suspend() and mcp4728_resume() (Andy Shevchenko).
+> ---
+> base-commit: 7ef6c02e7230f47fc912cb0c86b7720814ae44b4
+> change-id: 20261227-vl6180-samp-freq-481ab2da168d
 > 
-> v3: https://lore.kernel.org/linux-iio/20261220192422.4019683-1-heyheyco@gmail.com/
-> v2: https://lore.kernel.org/linux-iio/20261220072708.3690592-1-heyheyco@gmail.com/
-> v1: https://lore.kernel.org/linux-iio/20261218000142.2516396-1-heyheyco@gmail.com/
+> Best regards,
+> --  
+> Vaibhav Chahar <vaibhav.chahar26@gmail.com>
 > 
-> Compile-tested only (x86_64 defconfig + CONFIG_IIO=y, CONFIG_MCP4728=m,
-> W=1, zero warnings). No MCP4728 hardware was available, so this was not
-> runtime-tested.
-> 
->  drivers/iio/dac/mcp4728.c | 76 ++++++++++++++++++++++++++++-----------
->  1 file changed, 56 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/iio/dac/mcp4728.c b/drivers/iio/dac/mcp4728.c
-> index 1fe184d49fc5..e660bf4c5434 100644
-> --- a/drivers/iio/dac/mcp4728.c
-> +++ b/drivers/iio/dac/mcp4728.c
-> @@ -14,12 +14,14 @@
->   */
->  
->  #include <linux/bitfield.h>
-> +#include <linux/cleanup.h>
->  #include <linux/delay.h>
->  #include <linux/err.h>
->  #include <linux/i2c.h>
->  #include <linux/iio/iio.h>
->  #include <linux/iio/sysfs.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/property.h>
->  #include <linux/regulator/consumer.h>
->  
-> @@ -83,6 +85,7 @@ enum mcp4728_scale {
->  
->  struct mcp4728_data {
->  	struct i2c_client *client;
-> +	struct mutex lock; /* protects chdata, powerdown, and I2C transfers */
->  	bool powerdown;
->  	int scales_avail[MCP4728_N_SCALES * 2];
->  	struct mcp4728_channel_data chdata[MCP4728_N_CHANNELS];
-> @@ -122,6 +125,8 @@ static ssize_t mcp4728_store_eeprom(struct device *dev,
->  	if (!state)
->  		return 0;
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	outbuf[0] = FIELD_PREP(MCP4728_CMD_MASK, MCP4728_SW_CMD);
->  
->  	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
-> @@ -182,10 +187,9 @@ static const struct attribute_group mcp4728_attribute_group = {
->  	.attrs = mcp4728_attributes,
->  };
->  
-> -static int mcp4728_program_channel_cfg(int channel, struct iio_dev *indio_dev)
-> +static int mcp4728_program_channel_cfg(struct mcp4728_data *data, int channel,
-> +				       const struct mcp4728_channel_data *ch)
->  {
-> -	struct mcp4728_data *data	= iio_priv(indio_dev);
-> -	struct mcp4728_channel_data *ch = &data->chdata[channel];
->  	u8 outbuf[3];
->  	int ret;
->  
-> @@ -220,6 +224,8 @@ static int mcp4728_get_powerdown_mode(struct iio_dev *indio_dev,
->  {
->  	struct mcp4728_data *data = iio_priv(indio_dev);
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	return data->chdata[chan->channel].pd_mode;
->  }
->  
-> @@ -229,6 +235,8 @@ static int mcp4728_set_powerdown_mode(struct iio_dev *indio_dev,
->  {
->  	struct mcp4728_data *data = iio_priv(indio_dev);
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	data->chdata[chan->channel].pd_mode = mode;
->  
->  	return 0;
-> @@ -241,6 +249,8 @@ static ssize_t mcp4728_read_powerdown(struct iio_dev *indio_dev,
->  {
->  	struct mcp4728_data *data = iio_priv(indio_dev);
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	return sysfs_emit(buf, "%d\n", data->powerdown);
->  }
->  
-> @@ -333,8 +343,8 @@ static int mcp4728_find_matching_scale(struct mcp4728_data *data, int val,
->  	return -EINVAL;
->  }
->  
-> -static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
-> -			     int val2)
-> +static int mcp4728_set_scale(struct mcp4728_data *data,
-> +			     struct mcp4728_channel_data *ch, int val, int val2)
->  {
->  	int scale = mcp4728_find_matching_scale(data, val, val2);
->  
-> @@ -343,15 +353,15 @@ static int mcp4728_set_scale(int channel, struct mcp4728_data *data, int val,
->  
->  	switch (scale) {
->  	case MCP4728_SCALE_VDD:
-> -		data->chdata[channel].ref_mode = MCP4728_VREF_EXTERNAL_VDD;
-> +		ch->ref_mode = MCP4728_VREF_EXTERNAL_VDD;
->  		return 0;
->  	case MCP4728_SCALE_VINT_NO_GAIN:
-> -		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-> -		data->chdata[channel].g_mode   = MCP4728_GAIN_X1;
-> +		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-> +		ch->g_mode = MCP4728_GAIN_X1;
->  		return 0;
->  	case MCP4728_SCALE_VINT_GAIN_X2:
-> -		data->chdata[channel].ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-> -		data->chdata[channel].g_mode   = MCP4728_GAIN_X2;
-> +		ch->ref_mode = MCP4728_VREF_INTERNAL_2048mV;
-> +		ch->g_mode = MCP4728_GAIN_X2;
->  		return 0;
->  	default:
->  		return -EINVAL;
-> @@ -364,6 +374,8 @@ static int mcp4728_read_raw(struct iio_dev *indio_dev,
->  {
->  	struct mcp4728_data *data = iio_priv(indio_dev);
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	switch (mask) {
->  	case IIO_CHAN_INFO_RAW:
->  		*val = data->chdata[chan->channel].dac_value;
-> @@ -380,23 +392,39 @@ static int mcp4728_write_raw(struct iio_dev *indio_dev,
->  			     int val2, long mask)
->  {
->  	struct mcp4728_data *data = iio_priv(indio_dev);
-> +	struct mcp4728_channel_data ch;
->  	int ret;
->  
-> +	guard(mutex)(&data->lock);
-> +
-> +	/*
-> +	 * Stage the update in a local copy so data->chdata[] stays intact if
-> +	 * the I2C transfer fails.
-> +	 */
-> +	ch = data->chdata[chan->channel];
-> +
->  	switch (mask) {
->  	case IIO_CHAN_INFO_RAW:
->  		if (val < 0 || val > GENMASK(MCP4728_RESOLUTION - 1, 0))
->  			return -EINVAL;
-> -		data->chdata[chan->channel].dac_value = val;
-> -		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-> +
-> +		ch.dac_value = val;
-> +		break;
->  	case IIO_CHAN_INFO_SCALE:
-> -		ret = mcp4728_set_scale(chan->channel, data, val, val2);
-> +		ret = mcp4728_set_scale(data, &ch, val, val2);
->  		if (ret)
->  			return ret;
-> -
-> -		return mcp4728_program_channel_cfg(chan->channel, indio_dev);
-> +		break;
->  	default:
->  		return -EINVAL;
->  	}
-> +
-> +	ret = mcp4728_program_channel_cfg(data, chan->channel, &ch);
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->chdata[chan->channel] = ch;
-> +	return 0;
->  }
->  
->  static void mcp4728_init_scale_avail(enum mcp4728_scale scale, int vref_mv,
-> @@ -458,12 +486,14 @@ static int mcp4728_suspend(struct device *dev)
->  	struct iio_dev *indio_dev = dev_get_drvdata(dev);
->  	struct mcp4728_data *data = iio_priv(indio_dev);
->  	unsigned int i;
-> +	int err;
-> +
-> +	guard(mutex)(&data->lock);
->  
->  	data->powerdown = true;
->  
->  	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
-> -		int err = mcp4728_program_channel_cfg(i, indio_dev);
-> -
-> +		err = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
->  		if (err)
->  			return err;
->  	}
-> @@ -474,14 +504,16 @@ static int mcp4728_resume(struct device *dev)
->  {
->  	struct iio_dev *indio_dev = dev_get_drvdata(dev);
->  	struct mcp4728_data *data = iio_priv(indio_dev);
-> -	int err			  = 0;
->  	unsigned int i;
-> +	int err = 0;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
->  
->  	data->powerdown = false;
->  
->  	for (i = 0; i < MCP4728_N_CHANNELS; i++) {
-> -		int ret = mcp4728_program_channel_cfg(i, indio_dev);
-> -
-> +		ret = mcp4728_program_channel_cfg(data, i, &data->chdata[i]);
->  		if (ret)
->  			err = ret;
->  	}
-> @@ -537,6 +569,10 @@ static int mcp4728_probe(struct i2c_client *client)
->  	i2c_set_clientdata(client, indio_dev);
->  	data->client = client;
->  
-> +	ret = devm_mutex_init(&client->dev, &data->lock);
-> +	if (ret)
-> +		return ret;
-> +
->  	ret = devm_regulator_get_enable_read_voltage(&client->dev, "vdd");
->  	if (ret < 0)
->  		return ret;
 
