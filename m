@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798480358;
-	b=QJvPpCCmoaXFl+gMZlKxKRQTvkXcnoEbbHF4fICjc/NpKOocYKTRalhtQ6sx351THSov
-	 vu2s2fqwU7sCwIzKwAXJoqQEqJrSRSwv4G80Y7j4ZXVyTc27d/JZaoG9NkuZbl+MFgmpx
-	 N9iJ/xKvzKsvJS85pVZv63k9sG75biXol1VTu398McP2n+Oom1HQwbow3U0XF+kCBHQwn
-	 YsUYuaJ+6p5ywHVOvSKCD/xQ4cXQLFkLZXk9znxvkXKWTlCHdIA93naZEpA4F9H0HX1B4
-	 lciOM/CXqFS3mDnnvCH7dBcM+12zBgP6PeFsUJFd1ADQG5t0jXKi/gaaNA82uNKkFGg==
+	t=1798480461;
+	b=yNobcKUCva+UopJvjDhmr3ZtOfMYA3GVLXHE/0pb52S6v/Ypq56HQ38oo5cFX3fIltu7
+	 et1f8WAHWsm4GfBqwu0r8Gcu/28uXDmTbm/WzpYveXVYq/WI8+OpLWyN9/8iT63CPncW9
+	 uctTPoxkXhTaHLdwugvGOvi0Rv+f71hfd68/24Ci70cGkhrv27knudlYaShf453KELYbQ
+	 niZrYc+SOHi/7OJUbhkEk8JbDSK3eXFByDfyyiWP4TEazVwNRPE0a5xVI304xLZbB0mtW
+	 9aPI/L5HckIUgLO3XVZu5npczIN3A3yYtmdxnAhI5M2JqIDilBGyd/yveFVX7IkpAfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480461;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xeHcVTi8dLGTqMxmH3sWuzKDSOW0547aadxeefqaeTc=;
-	b=KYiwr147aAiWZ0oOQRyBfsIfAV+jCSVro6OfS1uwPc6UkIdYPrsggVtEvimrzA8t993p
-	 ARHJE6q9FsrpE3bQvPjfQhuEIIjyzKLa56+3tn02Lz6qfdLPaPmwe1Wz+YCRHV9Yoe17Y
-	 y2VcQbNiGK7bsTKR5GGR/DlmoqiJwXvJH4F2m0zIcLDgPY1i9EEg3iayLqJciZ+3jpDoL
-	 vdQlR1+lzN8w/mlxJsq2odUatNTW68BblZTNRePnSy1x996IOrc92PscmsBofEAznGD0V
-	 owv0uxwRsq+u/4mdN074495AyD8e5PtFtyXpK/L7y75+jRKNqTo7FI17tkcuV96MMjg==
+	bh=ZbulO+rXEEDZTGL/fnobzVflFaoCjlTgpOZu5f5tg8E=;
+	b=Jb1Gy1dZpJKat61MonVM12gT+rS3NWMRLwfcKgUWUUBBgIxd9Tl96c3UKf/5IXPucWbN
+	 g+sayFzPW0QAaGJq5crraG02H8uyVmWZa908PvDbT0SZCYeEAL3rWJjOkeE12hDdhW2U4
+	 zhhPGI6KhgtpZK3xGc3gFP0/HjD+Gcxz8IUYEDEyzGXssn5uxB/QPPvwfNws6yPQrziu9
+	 hh6vHRW+34SP075fIT3CeAYfuHLWx0vQ9HMwr+0t5NbxwM+XFr/IQuwWI73GV8oScSFpo
+	 NCZK8noPAs3eTCM+aihieD9CUW6mkTOnSqycctpk/ACTvuZWIEBK0ymTkowDLTWwDYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fm1vXXF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+B+VzFd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D53606A31F
-	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 17:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC411606A31F;
+	Mon, 28 Dec 2026 17:54:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fm1vXXF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC9F1F000DA;
-	Mon, 28 Dec 2026 17:52:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+B+VzFd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E42C1F000D9;
+	Mon, 28 Dec 2026 17:54:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798480357;
-	bh=xeHcVTi8dLGTqMxmH3sWuzKDSOW0547aadxeefqaeTc=;
+	s=k20260515; t=1798480461;
+	bh=ZbulO+rXEEDZTGL/fnobzVflFaoCjlTgpOZu5f5tg8E=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fm1vXXF3PWpcZB8s5o6GxZR2vkSDnCapjHgcA0ndIFcB2dQio1+lDz8nfHAZ9JC3r
-	 yRchtn4CNYDs1O3P8F4W9O8WuMtvyL+pxuF6xMygKD6UityyF81mOFvIixaJOqgR71
-	 1z79EMLThnKSIL3LrF68LfMC09sW/yFQaz5ovXjNigfq2MJtDO0DPepKZ3r/clbDsN
-	 BjReMpLesXFTj8dHIRLVuQkOBgIrh2Bas51eN0xQ3/iZaPMWvxqAjQmXgkTBFVuatR
-	 O6w0QrQlUJcYo0puyvxmatvpTl1juO8eJJcPFgQhximVxhEAJ/brUG+W8hizV4E/JQ
-	 KmYay6cDdp+Uw==
-Date: Mon, 28 Dec 2026 17:52:33 +0000
+	b=M+B+VzFdcHFiwL/sPnebR8lc7mlgm1xUrfJ23m4vT5FdPtl19MnHjdbjwXYD7U/qF
+	 Tq8iemlTnXlL59oqZ29msEuJvRTLkyyl36urn/VTPbHf+c4OANYp2FhWCQB/V4zA7n
+	 9wboginFFbz8A2WjUEb21Kd+jX1TWV3LsHyk99xy/N2yZ9oEFG+X7M/S6Z8W4GcJug
+	 3wVLTG3UW1iE8QIhVkZm3JVJU66JV0gSQq3/2OA7AeOzoB2LfDq+0vrJ86tsMFBTMS
+	 bJhjtcWgdfUjpXs+aEKH21INMcvdID0HVmSe2v/jaZz6JrMWxYv5AQNJBkkIgym0O3
+	 wP6q7bducNN7w==
+Date: Mon, 28 Dec 2026 17:54:12 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Cc: weidongw@illinois.edu, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Daniel Baluta <daniel.baluta@nxp.com>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: light: rpr0521: Drop runtime PM reference on
- enable failure
-Message-ID: <20261228175233.0ecd8d2f@jic23-hlaptop>
-In-Reply-To: <20261223-kbug-l3371-v1-1-d0964f98d107@illinois.edu>
-References: <20261223-kbug-l3371-v1-1-d0964f98d107@illinois.edu>
+To: Varun Singh <varun.singh10011@gmail.com>
+Cc: akhilesh.patil@linux.dev, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: pressure: adp810: Fix sign of pressure and
+ temperature readings
+Message-ID: <20261228175412.03b492ff@jic23-hlaptop>
+In-Reply-To: <20261223171305.129cd276@jic23-hlaptop>
+References: <20261223162908.5716-1-varun.singh10011@gmail.com>
+	<20261223171305.129cd276@jic23-hlaptop>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,81 +64,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 23 Dec 2026 16:07:27 -0600
-Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org> wrote:
+On Wed, 23 Dec 2026 17:13:05 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-> From: Weidong Wang <weidongw@illinois.edu>
+> On Wed, 23 Dec 2026 21:59:08 +0530
+> Varun Singh <varun.singh10011@gmail.com> wrote:
 > 
-> rpr0521_set_power_state() returns the error of rpr0521_als_enable() or
-> rpr0521_pxs_enable() while still holding the runtime PM usage reference
-> it took, and the callers do not drop it either, so the sensor no longer
-> runtime suspends. Drop the reference on both error paths.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: 484c314b90ae ("iio: light: rpr0521 on-off sequence change for CONFIG_PM")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> > The ADP810 is a differential pressure sensor that returns pressure and
+> > temperature readings as signed 16-bit 2's complement values. But,
+> > the driver reads them as unsigned values, causing negative readings to
+> > appear as large positive numbers. For example, -10 Pa (raw -600) is
+> > reported as 64936.
+> > 
+> > Sign-extend both readings to handle negative values correctly.
+> > 
+> > Tested using an emulated ADP810 on User-Mode Linux, not on real
+> > hardware.
+> > 
+> > Fixes: bb578dd7a01e ("iio: pressure: adp810: Add driver for adp810 sensor")
+> > Signed-off-by: Varun Singh <varun.singh10011@gmail.com>  
+> Looks correct to me. Will leave it on list for now though to give Akhilesh
+> time to take a look.
+Applied. 
 
-Sashiko had some interesting feedback on this one. Whilst this deals with
-runtime PM, potentially more rollback should be done. I think the result
-is that we end up with a sensor enabled that we don't expect to be which
-is generally fine (bit of power wasted in an error condition is not a thing
-we need to deal with!)
+Thanks
 
-Anyhow I want more eyes (including yours!) on that feedback before I merge
-this. Please take a look
+Jonathan
 
-https://sashiko.dev/#/patchset/20261223-kbug-l3371-v1-1-d0964f98d107%40illinois.edu
-
-> ---
-> Based on fixes-togreg; conflicts with 1db85726b2e8 in linux-next, which
-> de-indents the same block. The resolution is the same two puts.
 > 
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
+> Thanks,
 > 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/iio/light/rpr0521.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/iio/light/rpr0521.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+> Jonathan
 > 
-> diff --git a/drivers/iio/light/rpr0521.c b/drivers/iio/light/rpr0521.c
-> index 7d82efc31f3a..4d55fccbe645 100644
-> --- a/drivers/iio/light/rpr0521.c
-> +++ b/drivers/iio/light/rpr0521.c
-> @@ -372,15 +372,19 @@ static int rpr0521_set_power_state(struct rpr0521_data *data, bool on,
->  		/* If _resume() was not called, enable measurement now. */
->  		if (data->als_ps_need_en) {
->  			ret = rpr0521_als_enable(data, RPR0521_MODE_ALS_ENABLE);
-> -			if (ret)
-> +			if (ret) {
-> +				pm_runtime_put_autosuspend(&data->client->dev);
->  				return ret;
-> +			}
->  			data->als_ps_need_en = false;
->  		}
->  
->  		if (data->pxs_ps_need_en) {
->  			ret = rpr0521_pxs_enable(data, RPR0521_MODE_PXS_ENABLE);
-> -			if (ret)
-> +			if (ret) {
-> +				pm_runtime_put_autosuspend(&data->client->dev);
->  				return ret;
-> +			}
->  			data->pxs_ps_need_en = false;
->  		}
->  	}
-> 
-> ---
-> base-commit: 440601bacbd62b066707d2ed517be311be9874d0
-> change-id: 20261223-kbug-l3371-505c3dc69e09
-> 
-> Best regards,
-> --  
-> Weidong Wang <weidongw@illinois.edu>
+> > ---
+> >  drivers/iio/pressure/adp810.c | 5 +++--
+> >  1 file changed, 3 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/iio/pressure/adp810.c b/drivers/iio/pressure/adp810.c
+> > index 82aa433548d2..46eb215b74c2 100644
+> > --- a/drivers/iio/pressure/adp810.c
+> > +++ b/drivers/iio/pressure/adp810.c
+> > @@ -8,6 +8,7 @@
+> >   */
+> >  
+> >  #include <linux/array_size.h>
+> > +#include <linux/bitops.h>
+> >  #include <linux/cleanup.h>
+> >  #include <linux/crc8.h>
+> >  #include <linux/delay.h>
+> > @@ -125,10 +126,10 @@ static int adp810_read_raw(struct iio_dev *indio_dev,
+> >  	case IIO_CHAN_INFO_RAW:
+> >  		switch (chan->type) {
+> >  		case IIO_PRESSURE:
+> > -			*val = get_unaligned_be16(&buf.dp);
+> > +			*val = sign_extend32(get_unaligned_be16(&buf.dp), 15);
+> >  			return IIO_VAL_INT;
+> >  		case IIO_TEMP:
+> > -			*val = get_unaligned_be16(&buf.tmp);
+> > +			*val = sign_extend32(get_unaligned_be16(&buf.tmp), 15);
+> >  			return IIO_VAL_INT;
+> >  		default:
+> >  			return -EINVAL;  
 > 
 > 
 
