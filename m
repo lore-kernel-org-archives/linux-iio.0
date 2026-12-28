@@ -1,86 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415196;
-	b=LW2Wnj5UEWSchQeiy7OMPjoKIfDUjLF0225kLMSGw2vOOGCAEcsNQDu+uXf43i3UiNx8
-	 mDlR/bD9wLJpo0EY/kScoNc6KWwDfS2AwGBdYnSwlBPXvecBRMSS3pZg+bqZhRgvswbhn
-	 Rm7q4+TXeCjw7Pi8wwDXNn5n+XtD92H9F9KWVSnJjGX40TAL8LSEpnAlfz9lluIBOoJaB
-	 NwyIdoPwKYKesxQwn/j5W7orMXa1yRduWKWex1qNB6KPBBR1QXklSl2rPp7PsgYJIX/z/
-	 GeYcbznAp9JpQ5Mf3DDyJd3hxm9XGgAkLpyNDMan45XofBluQrZT+gdqKzn2nuzzgGQ==
+	t=1798435070;
+	b=P49ZXfmZDNqj5GVSVBO4Q1MQcp57ShrZvsYwERc+FDP3giqwzwCeDJNpaNWEtZBShmfS
+	 aqjsazAjRnyLYYmQXAQz3GwfiY97837FYFdLLuxldoTP4XxYPpeQDqNbnMby0tNA/zWpN
+	 DbeLgfnVZBdq1MD9ms6dUmz95FpPbSeXms4ggKU0UCFEwF3nfPuDBfn17XgsMrhHht3VY
+	 K22rNxNeotjNVbWAOIsa0+0zKjUz2dsI3kaACb62XvG6e/dchuQGyJy8Ls8QwhJxCl5LX
+	 7f90mk/G+XWdtjxbX0+F+JXTWu1JTLA/PzI04qru0NMt3Y+fzsRjGwqm1kZnyY5Lm6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415196;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-	b=qThuS8PZnN1nfOHYF8EA7cagtRPa2X3qMZN5xNF0ZZb1N5M39geFlFVNh2sGWqBDKhG+
-	 C+aotQifENBa2sZRJu7wuox1zjXxHxvwWeXb02RJJ2o1nG3PTXt8PdF0I+kt33uJghhGS
-	 lKmL/frpgQABvv1jbMG3y1ELm/EXQ4uQtQ+BcNllb37aef+238U+xOnnHF9xtzvAZ9qXM
-	 ISBne9l/kJcdbRgkSxzAmCVjCbVXM8V8niwxzgvpW1qb+MlWz1QT/zC/OD6BNEZaYsMMo
-	 AwVlEZxbGuJI8OVBGXiIVQBf0vFWGD3rVsBvnPF0bmdA/AADEgdAOdW56uT7b3P0RBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435070;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9qZe1S37jHikT5DB5RJcbCPxsKwvgZYI9ZLc3HwFWwQ=;
+	b=SaNzpy63jZSdiZM4gN63esG7xkP5BTtOlnUEHfIp1rww2dnzvf3lQ0gDcMZ+nquXOdB0
+	 tkjXM815pnPSPEl58hmubig447D3vPrrHCxmwvH61iQMQz7SMYJNLhD2CNfzeLvLU562b
+	 x3TZKpsURw4dzFICsrH7PRynPFfT1ADHF/tGhbXGg9nBoVe+8Nxa9kVUz9oi1r99oMva4
+	 dt+3kFNgZGPyir2l2P6mfoK63vQYodk6SQ/0ZM9veCy97VxOT9nhH/tgkD7jW02kW8CMy
+	 XctqQyzWYAAhAiSzXVM03cbz/5hQfqCmfOAaTdULdKgoeCqpC6brVa7j9kvSwzeVtVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QRKBQsgt;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Khn6Wp74;
+	arc=none smtp.remote-ip=91.218.175.107
+Received: from out-107.mta0.migadu.com (out-107.mta0.migadu.com [91.218.175.107])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B4B606A32A
-	for <linux-iio@vger.kernel.org>; Sun, 27 Dec 2026 23:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B4B606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2937606A682
+	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 05:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2937606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QRKBQsgt
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so35348935e9.0
-        for <linux-iio@vger.kernel.org>; Sun, 27 Dec 2026 15:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798415193; x=1799019993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-        b=QRKBQsgtV05SpEMHnu4HkrLyPu2IcXv0XQ1hUIAOz2k8oEeVywvguTE48ExmrPGhhR
-         7Np1cWP2h1sjltXfnRifOdjVgD5SPAmUTZA33j2jA1kcK8mOSJ2RliOO67UJO+7PPv9t
-         zP3TW73Ic7faruOi+yJm6gXgg2VtwIhtiFWXvtjtMhMyqZpeudaKE+azbmzafdno3tub
-         jkdkbAR9Jj780nhvO8KUCAz7G53xEy4LpPvMEGpJHny48xybTvSGLMSbR7wHnMvsFwde
-         2qoNB65aRLSJdyCRmJ/17zW/0xLRb7Tl5KCOM/14syzsDZCDDk9ROuOizBfjj1rv+d5P
-         khGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415193; x=1799019993;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-        b=Q1j9sJyzbIQjdr91L9yoe6DWNlH462E/UUnJcKKzXX/3O0CNr2H3YkAZRIJU3qo7TC
-         4SbB0gYE6jxDBliBJZ3uZGxTKxI5IwIyFBzJWSotOg0gmRW2ps9+TMgUoYl5hZI5d6BG
-         a3N1cUOUahZZbR3u85V+22N+ESKknAvbhryuiGxG0wrojn0lTKDmrG1v7LzfOadrL4tN
-         DjxrTMtXnDhxU5XzmYSEr48AUWuMMLEtbdJNPfzpCujSTV+OoaYwAZC8D/g5RDDYhCST
-         7rjb+r0BtllITOhKr99bSpevLm0iKX9/+TJgqc61ZSyD3EWe277liGhVMb8EI5YjTQUf
-         0PFw==
-X-Forwarded-Encrypted: i=1; AL+hErG5P8hQiLHwZuWXUtdE2+PKIMJFbTZZ2BXlrinaPhqoHZkCGtg8eZM85SLoKJWXEjeATj/uKB7NYVU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlpGickc0T4C3k2p5Op0Swall3l4tWxLi8xEFeZTuElm5ruWJr
-	0+qV4z/WVNwOLz8SX/gEuVxnrBBB7WnQ1iODrh56iyPth2fsqROqqJ+NsAfRP4MjUXE=
-X-Gm-Gg: AZFdTZfcIr6aY6mQIUJVQ/XupywPLr8NfdGU0YnFSsV7LLizmLUkIxa+0HZyfCJhN6g
-	oOMtElesuYFdJZWkGZSAAEso7e0g4YultJxIAD++r8JN+NB0WQz6wJhYJBSwkph6JpBlC+v281i
-	1ybpEEJr+gAgeUvBi3r7Z7xFI5Hibcb/sTaAxGtHmKvniSJvNgxLDDNIqi/zM+t7wsWjYISaM9C
-	fza+aTNhJaR46vfSjfTpczftdYlRM1SZ0Ga0ehn4kmX7EwqGTn8QPiYvBbPsUVHFjiZE+0yBsMS
-	LgDtUPTpTjVhxF0cREtpa6Beb0rZqz1csFbi4JuSlzDGHgekS0xgQRIKEny0xsOuXseo4LEH39j
-	yQYZJa3cVbFGRNGMNrQ/j/tDWWEVJEvPrngTAmtQxvq7ZT62ZzKnxwXxXGiOXlLXubqraFspX1A
-	c49gSIhAPBmbhhLE/4x28RTnQQoUAhuw8KZQMQcAFax1z/XXcyqj4vqpkIIwyr0oj4EzvLSaCQf
-	LX8+D8wddKcREphIBTkwwL7jrEb9+h9dInYPwcQLYIBaDTYSwTvnoSdtbn6Dlz8SopGUgF6ubPv
-	DZGySbiAiB3CM4zl9luyJ3Zm52aQBFnPEe54sH18ud1xNgrd73C5wnqVKfbvWQ==
-X-Received: by 2002:a05:600c:4f06:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bdcf8beb44mr289497765e9.7.1798415192925;
-        Sun, 27 Dec 2026 15:46:32 -0800 (PST)
-Received: from [192.168.0.163] ([51.37.238.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm637774855e9.14.2026.12.27.15.46.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 15:46:31 -0800 (PST)
-Message-ID: <74ba3a4b-f1e1-4695-a0f7-8897a70548e0@linaro.org>
-Date: Sun, 27 Dec 2026 23:46:28 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Khn6Wp74
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vvCJi5vB7knFZjs5WFLqCosWP/lm2pnSCcaC9iIvlps=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798435066; v=1; x=1799039866;
+ b=Khn6Wp74KOHONdsJUQhzULFCCMF+AQsP7eV7vjtESxMTA6AekLh0WCLU36zVbNolYpPqTkuA
+ WNNc3QXBPROSNv21uAQOxoFKjqyfJFliQbJsoGQUWFXNDeq+9twrluIaFrQrXVyGsp5ZECRgO32
+ T9mETASSWP3rVRzTakaBG8wc=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b7484d1b3ad2f0ca;
+	Mon, 28 Dec 2026 05:17:46 +0000
+X-Mizu-Trace-ID: b7484d1b3ad2f0ca
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 05:17:37 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
+	siratul.islam@linux.dev, maxwell@maxwelld.cc,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v5 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <20261228051737.GA1781199@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1797825470.git.akhilesh.patil@linux.dev>
+ <7a740caba51bce5a6015d679829b993fe5ed047c.1797825470.git.akhilesh.patil@linux.dev>
+ <20261223-supportive-kind-bull-d1b080@quoll>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -90,61 +70,28 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 27/48] regulator: qcom_usb_vbus: Support devices
- created by the PMIC driver
-To: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Sebastian Reichel <sre@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
- <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-supportive-kind-bull-d1b080@quoll>
 
-On 27/12/2026 03:55, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On Wed, Dec 23, 2026 at 09:22:39AM +0100, Krzysztof Kozlowski wrote:
+> On Mon, Dec 21, 2026 at 04:47:17AM +0000, Akhilesh Patil wrote:
+> >  
+> > +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+> > +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> > +S:	Maintained
+> > +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > +
+> >  AOSONG AGS02MA TVOC SENSOR DRIVER
 > 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
+> Fix this order while placing your new entry.
+
+Sure. I will place new driver entry alphabetically in the MAINTAINERS 
+file in v6.
+
 > 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
+> >  M:	Anshul Dalal <anshulusr@gmail.com>
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> Best regards,
+> Krzysztof
+> 
