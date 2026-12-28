@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476694;
-	b=iNOlD2DMFlmUzttVSu2wm6T5r5seq/B7vgx8q5EGFilWsYqynoI3M5Dmcpf/Q8+b0+bg
-	 sku79qz1nVA0BUZ549VYTkMhpwOAqEqdLm1voRnXpTeHB4AjKjr8/BlqmMAez1OF+ZDfn
-	 Lejpkw3kiAcZ7Zj12QCFXDhpj5Byj4vx0O2d9UqEmzcQ6BdSvC9jRWrWLLAExBFt6/2ZG
-	 6vPbDplJBpMlC2UM3iKbUv3kZ9bsgCvvB/Hdy0aaEIlIsSl0GpLM2xc0awSfV/xYuR1aY
-	 P0DHXzhX831Am8Xyd42SOXt0alXOt7vTfFc53bWlxq+Xg+5shcYzZZfBKtpfeliwiHQ==
+	t=1798476775;
+	b=bmZrdWtQGygYtMvsPbq2GVgixvsPvy3BnuTDn2WzJcBzT5UsjcHdNO1YKLUSSq2Lfu3U
+	 Jl7KM/S61NU/6fqQNGPn2Y+dFd7UaeCbmLOHPu2cA0G3uABG9WAGWkB66xWRs/q/QG3fh
+	 CqR0LwAVgvY+M5d2XM61J+JvYeY1CpuipRPQgL7NIx3NDLdOo9fJGwH7vFe15PUTqYJy4
+	 6eFtdOpXMHAjUkCtanOFgwXLbljhe0r15aA+TpoaGkjxZY/gJy8TrSIjUzUbOGWcSylyq
+	 PkDaZ3vN9tLklBYfbndzRKFyDygLNrQckUoS9DeYbrhI0x6wTVSBRm6qnM80SUu1TFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476775;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=woLMu67noKFRLRsKLM5bCd7TztAjpKO92wM0c9VeNcw=;
-	b=Ur/SypjzO6AEsymkKPhE58you8FJfBtJD48L4c0BBJaGhO2CMnk0iqPxUYc/A0x0+jCk
-	 z+afIPU5XaExP351ykqsHE+rg7/QmfLIJxCPlhiJui/Bf4kV+sqQ0wW705MJVjPvqH0DI
-	 6UYi4L/19hc6Rp0t8ms3uxz04U2Y/lnXZIuSSE6qEvAMbUTiy9rkKy2o/78JodLf3AefD
-	 LnG2rMP2hE7FvKJREUvX4udjWEhKICCpIJN3b7Zk9r8shs7eCRhNdta6N11QPYclJq3Yv
-	 oZYzxSsimqik10PFpxEH9kZbaHxZ+4qcV6CdFqTTm0CDO200vhVWL3Qs3MARuwdMv7Q==
+	bh=A5NPBQxnTr566R+TTTx/VLX+tltQW+lrYMjnRAVX7GI=;
+	b=mtXGrCATr/iHnzJ8rF0+6TmjUZZ7xuB204v/uHd61SIaro0QJhfJG1IPrYD5cozn64M6
+	 WMgxz5d/NGLnwl+8D3eXIBdbPtXSvrWywfLDzyU7gdSUUp9QlcfZnXpYxsEp5QuUdPkOr
+	 MEUvaavfm2z12uAQDX+UBGYQvGWcXz2KtxkSkkfCRjAMUmIDiSo+caTa9z3Su2RWkixjL
+	 vZHeDvnIuRtI8tMDRRhLfHp2b4GGaUmAw1v9RXh77geKCZr42X5ElGeOsvhyV+sdpRtUZ
+	 MPCGFguDRVa1h43kfWjYuCJmxXF+RzORKOPHRj0Hv4UR+ECEFq3duyira3L1RAUOdhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/Fx8zKG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQRj5nx+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA214606A31F;
-	Mon, 28 Dec 2026 16:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67EA606A31F;
+	Mon, 28 Dec 2026 16:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/Fx8zKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE161F000D9;
-	Mon, 28 Dec 2026 16:51:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQRj5nx+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4541F000D9;
+	Mon, 28 Dec 2026 16:52:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476694;
-	bh=woLMu67noKFRLRsKLM5bCd7TztAjpKO92wM0c9VeNcw=;
+	s=k20260515; t=1798476774;
+	bh=A5NPBQxnTr566R+TTTx/VLX+tltQW+lrYMjnRAVX7GI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=D/Fx8zKGtKjALdirl6F925SH5fbD6sPMe01u5k1B98eMteXeNAJczOn2EoXwQt0Rp
-	 4jWmmD4hjEUGNFomlmrTSDPa+ozxFIhZmF0Z7eBFCRQOGfHa4N9mDsju66Y38/r6ed
-	 wjwCx37XxqZwfozK1AK7BdcfqkSnhPJaUZPvQcXIGi+2eiGdO0eSFavgPr+oquf7nr
-	 0jqqjzQQMFoOcrxYDD8tQYV40ZR0TaxpU3sCujhHjcAMnqzYL7+DE+bwFiYxbSwiEl
-	 LXMSEKRb8Og4glashqHx5xoicv8AUPgCDgjr1CqI/FZ3itD3TO7//47xgNv4Dh0gJh
-	 TanBWwH5IOC/g==
-Date: Mon, 28 Dec 2026 16:51:25 +0000
+	b=ZQRj5nx+rZBgz+n14jMB7TCeYXISn7+11WbBYXujQISva09rgtTWCNAsH3XNyzJr1
+	 UZ8B3OBEyULkJHDchJizatrgSenUfyCyYSTTQKmrGpHPZKwjjuay9BwPPXthzLbLM7
+	 hJrQUvd3vnu0WzaEz7pXM6Lq8VzifnycuxfF5KQhOXB0U7GlLXxorUjkECU9OOTg5E
+	 M2Zh47e3UDpQGm9TG5OvLAzi5liCzTNh7kYx2+REs1gYnLEpm0lSC/Cz1TamAkeTA+
+	 xCw/4I02zr0aXAACBukXYBl3h5St5MRAyV+Zzx4Xrt949rsZmJGeLjGBbgM72ny3Q/
+	 t14Ou4NfVIVww==
+Date: Mon, 28 Dec 2026 16:52:45 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ram Jhydell Balala via B4 Relay
- <devnull+rjbalala.thefrontier.gmail.com@kernel.org>
-Cc: rjbalala.thefrontier@gmail.com, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux@analog.com,
- linux-iio@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: iio: frequency: ad9834: remove unnecessary
- else after return
-Message-ID: <20261228165125.1696d73d@jic23-hlaptop>
-In-Reply-To: <20261226-my-iio-work-v1-1-cbf7efbe0d56@gmail.com>
-References: <20261226-my-iio-work-v1-1-cbf7efbe0d56@gmail.com>
+To: Zhang Zichun <zichun.zhang.dev@gmail.com>
+Cc: jagathjog1996@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iio: imu: bmi323: Add Bosch BMI423
+Message-ID: <20261228165245.0de1c086@jic23-hlaptop>
+In-Reply-To: <20261225121641.64137-2-zichun.zhang.dev@gmail.com>
+References: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
+	<20261225121641.64137-2-zichun.zhang.dev@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,57 +64,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 26 Dec 2026 15:21:22 +0800
-Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org> wrote:
+On Fri, 25 Dec 2026 20:16:40 +0800
+Zhang Zichun <zichun.zhang.dev@gmail.com> wrote:
 
-> From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+> The BMI423 shares the same power supplies and interrupt pin
+> configuration as the BMI323. However, the two devices have
+> different register layouts and are not register-compatible.
 > 
-> Remove a redundant else branch after returning -EINVAL when
-> configuring the triangle wave mode, and unify the common AD9834_MODE
-> bit assignment. This fixes a checkpatch.pl warning and simplifies
-> control flow without changing any behavior.
+
+Is doing a v2, wrap to 75 chars not around 60.  Otherwise seems fine.
+
+> Add a separate compatible string for the BMI423.
 > 
-> Signed-off-by: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
-Given the flow in question, I'm not sure it adds a massive amount, but it doesn't
-harm things either so fair enough.
-
-Applied to the testing branch of iio.git.
-
-Thanks,
-
-Jonathan
-
+> Signed-off-by: Zhang Zichun <zichun.zhang.dev@gmail.com>
 > ---
->  drivers/staging/iio/frequency/ad9834.c | 10 ++++------
->  1 file changed, 4 insertions(+), 6 deletions(-)
+>  Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/staging/iio/frequency/ad9834.c b/drivers/staging/iio/frequency/ad9834.c
-> index 9cb1fcbcb1ba..b681c0884523 100644
-> --- a/drivers/staging/iio/frequency/ad9834.c
-> +++ b/drivers/staging/iio/frequency/ad9834.c
-> @@ -259,14 +259,12 @@ static ssize_t ad9834_store_wavetype(struct device *dev,
->  			if (is_ad9833_7)
->  				st->control &= ~AD9834_OPBITEN;
->  		} else if (sysfs_streq(buf, "triangle")) {
-> -			if (is_ad9833_7) {
-> +			if (is_ad9833_7)
->  				st->control &= ~AD9834_OPBITEN;
-> -				st->control |= AD9834_MODE;
-> -			} else if (st->control & AD9834_OPBITEN) {
-> +			else if (st->control & AD9834_OPBITEN)
->  				return -EINVAL;	/* AD9834 reserved mode */
-> -			} else {
-> -				st->control |= AD9834_MODE;
-> -			}
-> +
-> +			st->control |= AD9834_MODE;
->  		} else if (is_ad9833_7 && sysfs_streq(buf, "square")) {
->  			st->control &= ~AD9834_MODE;
->  			st->control |= AD9834_OPBITEN;
-> 
-> ---
-> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-> change-id: 20261226-my-iio-work-3e4795219ccd
-> 
-> Best regards,
+> diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+> index 7bf8294a8f2e..468c4880313d 100644
+> --- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+> +++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+> @@ -17,7 +17,9 @@ description:
+>  
+>  properties:
+>    compatible:
+> -    const: bosch,bmi323
+> +    enum:
+> +      - bosch,bmi323
+> +      - bosch,bmi423
+>  
+>    reg:
+>      maxItems: 1
 
