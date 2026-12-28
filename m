@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798484105;
-	b=tPwDyqgklM1uIM+6pQynQi5BOVaEmY+XA1HLOUvqc7oPUSndhEJpZvtYZmEFySe7/Toy
-	 phxWlsf3XOKJyZinuMeZ7Q8obZbT1CUP7LavlowkyHlyIt31t5N1hMHF/dwPhfSRNTU91
-	 +Kw6DU812FoE7RCN2MhAtlslNnuFetiR1qs2aejbNX10SSvBgIp9CYBl8ZjWFiBszNipT
-	 ebCyv88Vf5igk5wW2tJSvzsgvsOncEq2Z8urdNNm0ih5RTBvVZ5A/oktLD5HXJjM8nfbn
-	 zUExOJyUIhExA3MgUy6JyyBz64YLE6gYUKPpM/5qHfbKbnwnowhjlu+JKQMMsaSiWRw==
+	t=1798484825;
+	b=4BNr69jdjRYt9+rPgYY9QR5uEyR2e/IbJoo8be9pWMTNxhp+ZgXo8vDLJoC1YFbtJRZ5
+	 CVq/UCI6nRQGuQICxwji31syw6vl9l1vqJpt/w/hO8JoL+hr+7oyBsRL3eQUt9JNUmS35
+	 R8DMbwTzOXYZn6y4EtFksMSiM6Isre/BTgIJQnG2Y5mXr62C5Uw4CcGLb/PmXlgFBhn2u
+	 o9KGimWSwwAi3XVzY29UKqP1+OtVsw8WQ5Hh3NQaJW79V6F9VLD8t3l1CuYhauWCakSga
+	 3P/N5YIhWqe+n4aEMjk/j2lIe2ge2wmJUERd//SW+/9J5ow0Ue3N6s3lsQjNYWfVQ2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798484105;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ujjWsfVrfrOo/RTCheBOa1ddoDnXJEhOXxNM9oIaZrE=;
-	b=r4RvVtbeojE+VJAuAH4AHDnJ3rXhFCG+slHk+xf1v3t2IkYyeH/KfzAsFz6avVR9gnwP
-	 Ptd6UQdrsKvMPgW3QdB9ll7CdfjvuYuQrXrqr3DPGqIPv6fZMAMzHgCjwHpjUgdq2x3DM
-	 8fGfcn3/HlnAWk0UuyisAHWpXnwByjPzMLSyuNO8+9KyJt8SzS3snrd2lGil0TuqHUxLw
-	 Ys6gvcB/q6Ihk9EzPVPR2HEHDDFUiPGhYUv6BXI+t7W2QjNOhq15cGHQgGQM/eMizqSM6
-	 OYLXuDOx+rfomZvKox7cxx7UH4X8yQHI+EuAXiF2hjDKsspt2wugOz0DBJIFI9lzwzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798484825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=w26pP0aXt+LFBSHEL0bz8pWYRYErZgiz3hw3Ri14K+Q=;
+	b=oWzxHqDldlNwj0EjLi+03jEhZNfmbKNP7Tnu6y7HX0T9JjB951tD5+wJQZHsH2197zEk
+	 sNZ/enCn67CTZx12Z40KBaF88uDCvQ5ShKmONbu8aKXepbs+57jTe2ZLY4cGPiU0CN5ws
+	 QZnhwghRapTKg+IOR7CeYCoG22/gczRfRbbr0/Ba/UO+lvtiNbwejP4BuE8wNzNARgOgM
+	 f/6vjif1l0+ehp3MXOxtc86TfpnKxv+IuthmGAlN9HC4lqukKSgsIY2Eey69Qi9qKN9T9
+	 F9bC7I4SeojxnIkgX8+wMafNh13pD3RBpSfrWHHThEGDth1KPrV1vP54PrNmh1PoOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INtywelb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jI3X3Y0Z;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7B0606A31F;
-	Mon, 28 Dec 2026 18:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80050606A68C
+	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 19:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80050606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INtywelb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA821F000D9;
-	Mon, 28 Dec 2026 18:55:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798484105;
-	bh=ujjWsfVrfrOo/RTCheBOa1ddoDnXJEhOXxNM9oIaZrE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=INtywelbfNtrfwjUdJGNrINbSgOscZQQizrH3lgCeu/2lPtzUJR4AqHqnTOMFgdb/
-	 mKerogUEF+Hu9F6nIUhNeHg2VmxoUHbRxOmSL0mu8SE+5Io7LCWZ7i1QMy88IGmIW5
-	 6IGvVStHqfkmzK8uqGyYlbLFk2wS0vb0Q3uJQzKLQDgfkgiJA+zWb8RU4xlDa2oN6V
-	 8tDUJIhpQRueo8JRVYhBJVAPNZOb2WH7jav5inOp5+Q3tdXFTeqbBwLQafXaZDy/fn
-	 Kp+9W9e+G2We/tBu7JwaTB9l0aRqikdCHkjQ13cA77qw2vW+QTLw6u5mNvbuYKCioB
-	 /6/GVScWi8y/Q==
-Date: Mon, 28 Dec 2026 18:54:55 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Michal Simek
- <michal.simek@amd.com>, Conall O'Griofa <conall.ogriofa@amd.com>,
- <linux-iio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <git@amd.com>, Sai Krishna Potthuri
- <sai.krishna.potthuri@amd.com>
-Subject: Re: [PATCH v7 4/4] iio: adc: xilinx-xadc: Add I2C interface support
-Message-ID: <20261228185455.7ae9a98f@jic23-hlaptop>
-In-Reply-To: <20261221-togreg-v7-4-543f4ae2a589@amd.com>
-References: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
-	<20261221-togreg-v7-4-543f4ae2a589@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jI3X3Y0Z
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38aa164ef9bso7991eec.1
+        for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 11:07:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798484823; x=1799089623; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w26pP0aXt+LFBSHEL0bz8pWYRYErZgiz3hw3Ri14K+Q=;
+        b=jI3X3Y0Z1xKP54ay9Xh0+i3sYc+k6j5cFjF/jCY/tYQdJuzPS4h+vGGEWjhvnLqLzy
+         YrQsLMN8iO4YbfbjjSoRnksZAFGGNw079RCTyxPyd1gMWsN5GRpVKIPZTCj3ag77ZDBw
+         1J7zpY71i7vIZSdxa97BzNlO438zbg3YVNdnkoSVE6tky8P9uFfsN93ZdoWonx6ak9s4
+         g5ctm5raEpaWQiV/x6e79QDT76fh1w55dI+bGjxRdvFl/yQ0uzjNqf5sL4X+0Av4Me5K
+         IH6HmJDivbBV+lURkDz/w6f/TfPueB9hdhLD/+FEt2WDLcinqG3oxrKvrdFkr3ZtvbJK
+         ytew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798484823; x=1799089623;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w26pP0aXt+LFBSHEL0bz8pWYRYErZgiz3hw3Ri14K+Q=;
+        b=qZhT3/3ra/NFxTSpZLwobtW8i5EvN+TFnd3p0ptwTRNXxOlWHZHrJSQ/1mWk27noku
+         yBuzZA1HasDVEx/GD5pZeQEGZfjhhPjnuFCDbfmvZMNJsh62afH5uSZeJ+uEXW8QoxEs
+         HfBq1+aQ5OsDRDo/RMvXd7K06Ru1m8O7xUJNrkW1npTyc9fZHMscGJiU468Xg/njX/WY
+         7CujtdPQledpKs4qMgIJiUsLpLVaSJvwmVBupxA9K9mNFPUwBmU2lyoFFjwl9A03SACi
+         J1Jy9OJGsCL+FqA+tqKWeGh0SPbpiQWFgXxClNMkN5o9r9vznhU56rRtmbj2sSIZ5WgJ
+         suhg==
+X-Forwarded-Encrypted: i=1; AL+hErEXvBzuoGCNUAjVHNlhGyE6IaknNLSS0K71P2LzHeJJA0LgzX7WrAO+3/L2uY/qDj2j7XngnTeVw6M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkHSak2pZIESWd1PGC3dZX9yLccamDXEMOmoSAq+x8flDSaVBr
+	LofqYZNlj3LHhD/PAqqw5tkHzLMHFZy/EvgeUfvlbtykpFskuaSX9+l6GXq7tdQWJgqON+E/eIE
+	xW14xHzGL8Ah0ag==
+X-Received: from dycpw5.prod.google.com ([2002:a05:7300:de45:b0:351:1933:2028])
+ (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7301:1695:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-38b181e7623mr32790135eec.1.1798484823115;
+ Mon, 28 Dec 2026 11:07:03 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:06:54 -0800
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -63,306 +75,115 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261228190656.3444885-1-scollyer@google.com>
+Subject: [PATCH v2 0/2] cros_ec: Recover sensor streaming after sensor hub reset
+From: Scott Collyer <scollyer@google.com>
+To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
+	Jonathan Cameron <jic23@kernel.org>
+Cc: Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>, 
+	"=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
+	Gwendal Grignou <gwendal@chromium.org>, chrome-platform@lists.linux.dev, 
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Scott Collyer <scollyer@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 22 Dec 2026 11:56:54 +0530
-Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com> wrote:
+Unlike a main ChromeOS EC (which controls platform power rails and cannot
+reset without bringing down the AP), an integrated sensor hub running
+ChromeOS EC firmware (such as an Intel ISH or similar auxiliary sensor
+coprocessor) can reset in-place while the host AP stays running.
 
-> Add I2C interface support for Xilinx System Management Wizard IP along
-> with the existing AXI memory-mapped interface. This support enables
-> monitoring the voltage and temperature on UltraScale+ devices where the
-> System Management Wizard is connected via I2C.
-> 
-> I2C path is read-only and supports only the internal System Monitor
-> channels. These are converted continuously according to the System
-> Management Wizard hardware configuration, so the driver does not program
-> the channel sequencer, and VAUX channels and the external mux are not
-> supported.
-> 
-> Key changes:
-> - Implement 32-bit DRP (Dynamic Reconfiguration Port) packet format
->   as per Xilinx PG185 specification.
-> - Add separate I2C probe with xadc_i2c_of_match_table to handle same
->   compatible string ("xlnx,system-management-wiz-1.3") on I2C bus.
-> - Handle a missing get_dclk_rate callback in the sampling rate functions
->   and hide the sampling frequency attribute, to support interfaces
->   without clock control.
-> - Create separate iio_info structure(xadc_i2c_info) without event
->   callbacks for I2C devices
-> - Add xadc_i2c_read_transaction() to perform the DRP read.
-> - I2C path still uses xadc_parse_dt() for channel setup, so the
->   external mux and xlnx,channels properties are still parsed, and an
->   invalid value fails probe. They have no effect on the I2C path, which
->   exposes only the internal channels.
-> - Do not access the device at probe(). I2C path reaches the PL
->   SysMon indirectly through a DRP bridge that may not be up at that
->   time; a path that is not up shows as an I2C error on the first
->   register access, and the next access retries.
-> 
-> Co-developed-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-> Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
-Hi,
+In-place resets occur both on firmware-initiated panics/watchdog resets
+and on host-driven resets triggered by the kernel (for example, ISHTP
+error recovery or D3 resume via cros_ec_ishtp_reset()). Rebooting the AP
+on sensor hub crashes is disruptive and does not address host-initiated
+resets, so the sensor stack needs to recover cleanly from any in-place
+sensor hub reset while keeping the AP running.
 
-Most of the comments in here are about splitting a few things out as precursors.
-The more interesting one perhaps is that ops->type is becoming rather unwieldy and
-you already partly fixed that via has_adc_b.  Would it be a problem to encode
-the other places that enum is used in a similar feature specific fashion and drop
-that enum entirely?  That approach of a type enum very rarely scales well as a driver
-gets more complex and supports more parts and now seems like a good opportunity to
-get rid of it!
+When the sensor hub restarts, its firmware comes up with the motion-sense
+FIFO interrupt disabled, its sensor timestamp counter reset to zero, and
+all sensors reinitialized to their default state (ODR = 0). After
+rebooting, the firmware signals EC_HOST_EVENT_INTERFACE_READY.
 
-> diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
-> index 7c12a1d94839..eb136a0ec56f 100644
-> --- a/drivers/iio/adc/xilinx-xadc-core.c
-> +++ b/drivers/iio/adc/xilinx-xadc-core.c
+Without handling EC_HOST_EVENT_INTERFACE_READY in the sensor hub and IIO
+drivers, stale timestamp overflow/filter/batch state persists across the
+reset and active sensor streams stall until userspace closes and
+reconfigures them.
 
-> @@ -747,7 +765,7 @@ static const char *const xadc_type_names[] = {
->  	[XADC_TYPE_US] = "xilinx-system-monitor",
->  };
->  
-> -struct iio_dev *xadc_device_setup(struct device *dev, int size, enum xadc_type type)
-> +struct iio_dev *xadc_device_setup(struct device *dev, int size, const struct xadc_ops *ops)
->  {
->  	struct iio_dev *indio_dev;
->  
-> @@ -755,8 +773,8 @@ struct iio_dev *xadc_device_setup(struct device *dev, int size, enum xadc_type t
->  	if (!indio_dev)
->  		return ERR_PTR(-ENOMEM);
->  
-> -	indio_dev->name = xadc_type_names[type];
-> -	indio_dev->info = &xadc_info;
-> +	indio_dev->name = xadc_type_names[ops->type];
+This two-patch series handles EC_HOST_EVENT_INTERFACE_READY so active
+sensor streams recover automatically after an in-place reset, using
+notifier priorities to enforce deterministic recovery order regardless
+of driver probe order (cros_ec_ready_event() at priority 0, sensorhub
+at -1, individual sensors at -2):
 
-Are there many uses of ops->type?  Ideally I'd prefer to see the differences encoded
-as specific entrees like you've done for has_adc_b.  The name could definitely be stored
-their directly.  This sort of magic enum tends to end up as insufficiently flexible as
-more variants are added.
+  1. platform/chrome: sensorhub: Reset FIFO timestamp overflow, median
+     filter, batch, and future-timestamp state, re-enable the FIFO
+     interrupt, and register the sensorhub notifier at priority -1.
+  2. iio: cros_ec: Cache active sensor sampling frequency (ODR) and
+     report latency (EC rate), and replay range, EC rate, and ODR back
+     to the sensor hub at priority -2 for FIFO-backed sensors.
 
-> +	indio_dev->info = ops->info;
->  	indio_dev->modes = INDIO_DIRECT_MODE;
->  
->  	return indio_dev;
-> @@ -783,6 +801,22 @@ int xadc_device_configure(struct iio_dev *indio_dev, int irq,
->  }
->  EXPORT_SYMBOL_NS_GPL(xadc_device_configure, "IIO_XADC");
->  
-> +int xadc_common_init(struct device *dev, struct xadc *xadc, const struct xadc_ops *ops)
+Changes in v2:
+- Rebased onto linux-next (next-20261221).
+- Patch 1 (platform/chrome: sensorhub):
+  - Dropped overflow_a reset following commit 5d4991976df2
+    ("platform/chrome: cros_ec_sensorhub: Unwrap sample TS relative to
+    FIFO TS").
+  - Dropped forward references to IIO sensor drivers and priority -2
+    from the commit message and cros_ec_sensorhub_ring_add() comment.
+  - Added a code comment for the EC_HOST_EVENT_INTERFACE_READY check in
+    cros_ec_sensorhub_event().
+- Patch 2 (iio: cros_ec):
+  - Renamed cros_ec_sensors_restore_range() to
+    cros_ec_sensors_set_range().
+  - Added code comments in cros_ec_sensors_reset_event() explaining the
+    reset state and configuration restore sequence.
+  - Simplified the EC rate restore condition from
+    (st->curr_ec_rate > 0 || st->curr_freq > 0) to
+    (st->curr_ec_rate > 0).
+  - Switched to devm_blocking_notifier_chain_register(), leaving
+    cros_ec_sensors_core_clean() untouched after commit 550e9a0b767a
+    ("iio: cros_ec: Use platform sensor_num to unregister FIFO
+    callback").
 
-See below. I'd have this as a precursor patch.
-Nice to not touch the platform driver at all in the patch that is adding
-i2c support.
+v1: https://lore.kernel.org/r/20261207232146.3649746-1-scollyer@google.com
 
-> +{
-> +	int ret;
-> +
-> +	xadc->ops = ops;
-> +
-> +	ret = devm_mutex_init(dev, &xadc->mutex);
-> +	if (ret)
-> +		return ret;
-> +
-> +	spin_lock_init(&xadc->lock);
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(xadc_common_init, "IIO_XADC");
-> +
->  MODULE_LICENSE("GPL v2");
->  MODULE_AUTHOR("Lars-Peter Clausen <lars@metafoo.de>");
->  MODULE_DESCRIPTION("Xilinx XADC IIO core driver");
-> diff --git a/drivers/iio/adc/xilinx-xadc-i2c.c b/drivers/iio/adc/xilinx-xadc-i2c.c
-> new file mode 100644
-> index 000000000000..1b82e3e4398b
-> --- /dev/null
-> +++ b/drivers/iio/adc/xilinx-xadc-i2c.c
-> @@ -0,0 +1,156 @@
+Note on cros_ec_pwrmon:
+In response to the v1 review question, cros_ec_pwrmon currently targets
+the main EC (which cannot reset independently of the AP) and starts PAC
+accumulation once at probe via EC_PWRMON_START. If it were ever hosted on
+an auxiliary coprocessor capable of in-place resets, it would need a
+similar EC_HOST_EVENT_INTERFACE_READY handler to re-issue EC_PWRMON_START
+and reset last_time_ms; that is separate from the motion-sense stack and
+left out of this series.
 
-> +
-> +/*
-> + * Only the internal channels, which the IP sequences by default, are
-> + * exposed. xadc_parse_dt() still reads the external mux and xlnx,channels
-> + * devicetree properties, but they have no effect because the driver does
-> + * not program the channel sequencer.
-> + */
-> +static int xadc_i2c_setup_channels(struct iio_dev *indio_dev,
-> +				   unsigned int *conf, int irq)
-> +{
-> +	int ret;
-> +
-> +	ret = xadc_parse_dt(indio_dev, conf, irq);
-> +	if (ret)
-> +		return ret;
-> +
-> +	indio_dev->num_channels = XADC_NUM_INTERNAL_CHANNELS;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct xadc_ops xadc_system_mgmt_wiz_i2c_ops = {
-> +	.read = xadc_i2c_read_transaction,
-> +	.setup_channels = xadc_i2c_setup_channels,
-> +	.type = XADC_TYPE_US,
-> +	.info = &xadc_i2c_info,
-> +	.has_adc_b = false,
-> +	.temp_scale = 509314,
-> +	.temp_offset = 280231,
-> +};
-> +
-> +static int xadc_i2c_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev = &client->dev;
-> +	unsigned int conf0, bipolar_mask;
-> +	const struct xadc_ops *ops;
-> +	struct iio_dev *indio_dev;
-> +	struct xadc_i2c *xadc_i2c;
-> +	struct xadc *xadc;
-> +	int ret;
-> +
-> +	ops = device_get_match_data(dev);
-> +	if (!ops)
-> +		return -ENODATA;
-> +
-> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc_i2c), ops);
+Testing:
+v1 was verified on an Intel Panther Lake platform running Zephyr CrOS EC
+ISH firmware by streaming cros-ec-accel at 50 Hz (20 ms report latency)
+and injecting 5 consecutive ISH panics (divzero, udivzero, oops, assert,
+stack overflow); active accelerometer streaming resumed automatically at
+50 Hz after all 5 resets without reopening the sensor. v2 was rebased
+onto linux-next and compile-tested with W=1 across arm64 (Clang LLVM=1)
+and i386 (GCC) under both CONFIG_PM=y and CONFIG_PM=n.
 
-See below. I think perhaps pass in the iio_info as well.
+Tooling disclosure:
+Patch preparation, code review checks, and commit message drafting were
+assisted by Gemini. All changes were reviewed by the author.
 
-> +	if (IS_ERR(indio_dev))
-> +		return PTR_ERR(indio_dev);
-> +
-> +	xadc_i2c = iio_priv(indio_dev);
-> +	xadc_i2c->client = client;
-> +	xadc = &xadc_i2c->xadc;
-> +
-> +	ret = xadc_common_init(dev, xadc, ops);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = xadc_device_configure(indio_dev, 0, &conf0, &bipolar_mask);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to setup the device\n");
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
+Scott Collyer (2):
+  platform/chrome: sensorhub: Reset FIFO state on
+    EC_HOST_EVENT_INTERFACE_READY
+  iio: cros_ec: Restore sensor configuration on
+    EC_HOST_EVENT_INTERFACE_READY
 
-> diff --git a/drivers/iio/adc/xilinx-xadc-platform.c b/drivers/iio/adc/xilinx-xadc-platform.c
-> index 5ffab93da59e..6650fda5db0c 100644
-> --- a/drivers/iio/adc/xilinx-xadc-platform.c
-> +++ b/drivers/iio/adc/xilinx-xadc-platform.c
+ .../cros_ec_sensors/cros_ec_sensors_core.c    | 86 +++++++++++++++++--
+ .../platform/chrome/cros_ec_sensorhub_ring.c  | 36 +++++++-
+ .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
+ 3 files changed, 125 insertions(+), 7 deletions(-)
 
-There are various changes in here that to me don't seem related to adding
-i2c as such and should either be pushed back into existing earlier patches
-or on their own.
 
-> @@ -437,6 +437,8 @@ static const struct xadc_ops xadc_zynq_ops = {
->  	.update_alarm = xadc_zynq_update_alarm,
->  	.setup_channels = xadc_parse_dt,
->  	.type = XADC_TYPE_S7,
-> +	.info = &xadc_info,
-> +	.has_adc_b = true,
->  	/* Temp in C = (val * 503.975) / 2**bits - 273.15 */
->  	.temp_scale = 503975,
->  	.temp_offset = 273150,
-> @@ -544,6 +546,8 @@ static const struct xadc_ops xadc_7s_axi_ops = {
->  	.setup_channels = xadc_parse_dt,
->  	.flags = XADC_FLAGS_BUFFERED | XADC_FLAGS_IRQ_OPTIONAL,
->  	.type = XADC_TYPE_S7,
-> +	.info = &xadc_info,
-> +	.has_adc_b = true,
->  	/* Temp in C = (val * 503.975) / 2**bits - 273.15 */
->  	.temp_scale = 503975,
->  	.temp_offset = 273150,
-> @@ -560,6 +564,8 @@ static const struct xadc_ops xadc_us_axi_ops = {
->  	.setup_channels = xadc_parse_dt,
->  	.flags = XADC_FLAGS_BUFFERED | XADC_FLAGS_IRQ_OPTIONAL,
->  	.type = XADC_TYPE_US,
-> +	.info = &xadc_info,
-> +	.has_adc_b = false,
->  	/**
->  	 * Values below are for UltraScale+ (SYSMONE4) using internal reference.
->  	 * See https://docs.xilinx.com/v/u/en-US/ug580-ultrascale-sysmon
-> @@ -606,7 +612,7 @@ static int xadc_probe(struct platform_device *pdev)
->  	if (!ops)
->  		return -ENODEV;
->  
-> -	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops->type);
-> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops);
->  	if (IS_ERR(indio_dev))
->  		return PTR_ERR(indio_dev);
->  
-> @@ -619,10 +625,12 @@ static int xadc_probe(struct platform_device *pdev)
->  			return irq;
->  
->  	xadc = iio_priv(indio_dev);
-> -	xadc->ops = ops;
->  	init_completion(&xadc->completion);
-> -	mutex_init(&xadc->mutex);
-> -	spin_lock_init(&xadc->lock);
-> +
-> +	ret = xadc_common_init(dev, xadc, ops);
-> +	if (ret)
-> +		return ret;
-
-This wants to be a separate patch factoring out this function of potentially just
-move it back to where this code is first introduced in the file split up.
-My preference would be separate patch given it's not strictly speaking a move.
-
-> +
->  	INIT_DELAYED_WORK(&xadc->zynq_unmask_work, xadc_zynq_unmask_worker);
->  
->  	xadc->base = devm_platform_ioremap_resource(pdev, 0);
-> diff --git a/drivers/iio/adc/xilinx-xadc.h b/drivers/iio/adc/xilinx-xadc.h
-> index 4bb6a33972a3..423d1ef1fb6d 100644
-> --- a/drivers/iio/adc/xilinx-xadc.h
-> +++ b/drivers/iio/adc/xilinx-xadc.h
-> @@ -18,6 +18,7 @@
->  
->  struct iio_dev;
->  struct clk;
-> +struct iio_info;
->  struct xadc_ops;
->  struct platform_device;
->  
-> @@ -86,6 +87,8 @@ struct xadc_ops {
->  
->  	unsigned int flags;
->  	enum xadc_type type;
-> +	const struct iio_info *info;
-
-Possibly split this out as a precursor.  It isn't yet obvious to me that
-this wants to be in ops at all as it is more about which bus driver
-than which device. Maybe just pass it into the core init alongside ops
-as a separate parameter.
-
-> +	bool has_adc_b;
-
-I'd split the has_adc_b out as a precursor.  
-
->  	int temp_scale;
->  	int temp_offset;
->  };
-> @@ -216,7 +219,12 @@ static inline int xadc_write_adc_reg(struct xadc *xadc, unsigned int reg, u16 va
->  #define XADC_FLAGS_BUFFERED		BIT(0)
->  #define XADC_FLAGS_IRQ_OPTIONAL		BIT(1)
->  
-> -struct iio_dev *xadc_device_setup(struct device *dev, int size, enum xadc_type type);
-> +#define XADC_NUM_INTERNAL_CHANNELS		9
-> +
-> +extern const struct iio_info xadc_info;
-> +extern const struct iio_info xadc_i2c_info;
-> +
-> +struct iio_dev *xadc_device_setup(struct device *dev, int size, const struct xadc_ops *ops);
->  int xadc_parse_dt(struct iio_dev *indio_dev, unsigned int *conf, int irq);
->  int xadc_device_configure(struct iio_dev *indio_dev,
->  			  int irq, unsigned int *conf0, unsigned int *bipolar_mask);
-> @@ -224,5 +232,6 @@ int xadc_read_samplerate(struct xadc *xadc);
->  int xadc_write_samplerate(struct xadc *xadc, int val);
->  int xadc_setup_buffer_and_triggers(struct iio_dev *indio_dev, int irq);
->  int xadc_postdisable(struct iio_dev *indio_dev);
-> +int xadc_common_init(struct device *dev, struct xadc *xadc, const struct xadc_ops *ops);
->  
->  #endif
-> 
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
