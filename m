@@ -1,56 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455683;
-	b=1SsvrnJgKszciWTzHhqv2lt/IGr5WDB0IsRnrcIELXb4KOgkXGji6xmnWMqaELEMbvki
-	 YBERKXId1hRGcHDCEzA7jQi4M9mRsGgVkDCrDUJ96YDFHXcuOXQG5gw4fKnHMHOGrFZuS
-	 XGn0eLJha/51qNiroQFoqNUU/LPbG+JrbUOWIyrIVdJ0oEgSGVAgfSYwwfhYqdo/y4wCE
-	 dkqXEsg6Y5pWL1RBCn/LUAvbO2VMm9bq3PdF/ipvvlVkAhs7+yydNtxwRAgcksijojv0g
-	 tchY8VG5pesNbiIY+P/qvxv5Rugi1bhxITpw1cH6pgqTqk1DUlKUexKxoGYW3dTG1aQ==
+	t=1798457236;
+	b=mrrCFFVLxD1f8/a6Lb9n4gvHKcLshDZC1eti8NZJJ7QyEYladQQjMOaLTMlRFd74PDgK
+	 Ie2VJJ7iCM6ZvwCtgimDzVietoyP6BIFKI2SXrmcDKYyfCiaU0jAFITLg2oojZvo8VqtC
+	 +eSs4tfDd1L1eqNC1gCRcdvOjYRLWFYRLjWoRxmXCyLAfw3tLieuGzrngWXRpz6O6HJui
+	 QDObso23WqApiWmQo/W9jsKo62nokdyxfI1t0Fo6ujXhdYCrq0dmJpCQTTTwk359+mVkI
+	 j5BxlSBrOG+pISdpF0fZl6f7V2Jiy9ueDfqwUpVjWYw6d22aIOfOI57wkRW08Gfqf9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457236;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qdOOoOSlHzqB8B4j32RLDEkS7sClSQh8Vfo2N2n0f6U=;
-	b=0QDLmyyOZIBtuihw6nqbY3qFcBswae0PxkquUhMkj6a8qzaHL24rC6cSr3mgRfgP/83G
-	 vJh8CA1e07enGpTu6FdlCyST6n52aiJRletgDc+ieqzVevVRR8MRIEjhGFTmbM24AP2Qc
-	 XAbMFn/HkqfNkPv+q8BifiSNWyk+2sbwD18VGG4WhxMq4XiuPeLtC/HkmhTegde4dWCyV
-	 xTHTLm06iQB2QlFnEi+O996p/Fr2ulvm/72gD5pR4f/qt6BlCIDZE0sdTuWD/uWBzhOaL
-	 tEN1aYQPQO2AqNUp5MfW2FRqQIB7/OvDFYgZXHG3p+HYj7gS36JjLZD1cm9+i2xip8A==
+	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
+	b=c1ZltksYhdklW03I4ix+oPZ3aTGfXfOhHbZPfBz+ak/r1SQemJh0Wi60iV50/MN1PXEz
+	 Fydh5OVOB+H5zzGCPWZSM0iOAyQ5Eb+pMCmRIBjeo+oaI1eTNXZTXyJW9d85Onrukcyzj
+	 tMoja4KZrdrC97wGNxxIm3WEaGP71IRmcItsi3zEiOpxNVA/RRzkamvIyIo4CHCwHSEsx
+	 0LkeuTGy5MLeEBlsLjTUH8QTZ4ItUSqa8OmamjTsZgjHR+tlt0ZPhGYyPB5386nsTSmVk
+	 Ks+/WVH9P/m4BJRJRXFsqatGIn40Af0WdSRePTpgyF+x/YFbm77ihGDsyT1fK5/fX0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSuVixOy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E00D606A31F
-	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 11:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B9E606A31F;
+	Mon, 28 Dec 2026 11:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSuVixOy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC101F000D9;
-	Mon, 28 Dec 2026 11:01:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635CC1F000D9;
+	Mon, 28 Dec 2026 11:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798455683;
-	bh=qdOOoOSlHzqB8B4j32RLDEkS7sClSQh8Vfo2N2n0f6U=;
+	s=k20260515; t=1798457236;
+	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hSuVixOykkIVp0r9mL7rGpL87jJeFAvTXHuBwx7Z1e9+slkbReMHW/Nm9/soN1ePy
-	 OR5bIEMgDrb5fUW/qbz75PoEG15yJ3ySaGpaIAiuKeIf6kudUBkxr3rp0BiedbmjI2
-	 e/eJn0D68kdvm92MbvHSFn79OL9N2mCuWe9EX2NO3AGdFrX1/f1Irt/PaY+xV0TyqD
-	 sk/k87La+65LnBtzFbN+jV6L5rN8FvY6MnoN4mky5INkhkClovbgXESSGKN4WaGjz1
-	 Eu6pVJJGXpIHCXp2hxMbZYesx4hf5WJ4eKetwXvKTtFxIhp0ERiiU2m0a3KPf3Luyq
-	 fqV0rEoEnaIgA==
-Date: Mon, 28 Dec 2026 11:01:15 +0000
+	b=EeeLocWDoaM/zRvksrmu5+TLd5F6oHRbXH/G9pdxNVFis1aAb9pc058yKwJ+8fhxd
+	 hJzc2bsOb5KrprRUjZbi4/RHzqIwvpEEutKFfJgzJN3WJ3+u01WK/lXfK4ouIQ1gDM
+	 WK1hPq1y/HCw7S8x2m+AXzSFn4vN02ySlkKgMkkdcn6KTWbopoccfwfoGHKxadE86t
+	 ZoD6W+N2nyzCD8ZFYNdhVD+j/y5rDNNXtTaM8XH9R5gPwIOwnutyxVHsoqHjMNvI2F
+	 AuSGtYmcW5E5sD296KQKYixoEnSR/jZcsdK8pwAcxhRlQCgyXCNKJQGd7e4ptDq2qd
+	 +gGxddWf7cBLg==
+Date: Mon, 28 Dec 2026 11:26:52 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, David Lechner <dlechner@baylibre.com>, Abhash Jha
- <abhashkumarjha123@gmail.com>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: light: vl6180: Add check for sampling frequency
- input
-Message-ID: <20261228110115.52ebf120@jic23-hlaptop>
-In-Reply-To: <20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com>
-References: <20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 04/48] driver core: platform: Prefer IRQ resources
+ if the OF node is reused
+Message-ID: <20261228112652.21317503@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,83 +93,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 27 Dec 2026 17:57:35 +0530
-Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
+On Sun, 27 Dec 2026 05:55:08 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-> In vl6180_write_raw() case IIO_CHAN_INFO_SAMP_FREQ passes val to
-> vl6180_meas_reg_val_from_mhz() and return value is passed to
-> vl6180_write_byte(..., reg_val) in cases IIO_DISTANCE and IIO_LIGHT. The
-> value of val is being passed without checking, which converts it to
-> unsigned value, in case of val == 0 it will cause divide-by-zero error in
-> DIV_ROUND_CLOSEST() while in case val < 0 the value will be converted to
-> unsigned value making DIV_ROUND_CLOSEST() return 0 for period so reg_val
-> is set to 0 instead of returning error.
-That's a lot of descriptive text and if anything makes it hard to get to the
-core of what is going on.  How about something that focuses on userspace
-input -> result.
-
-When sampling_frequency is written with 0 a division by zero occurs
-in vl6180_meas_reg_val_from_mhz(). When it is written with a negative
-that function returns 0 when an error is more appropriate.
-
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> Reject the case val <= 0 || val2 != 0 with -EINVAL, val <= 0 prevents both
-> divide-by-zero error and converting of negative values to large unsigned
-> values, while val2 != 0 prevents the passing of unsupported fractional
-> values as sampling frequency is IIO_VAL_INT.
-
-Drop that last bit about IIO_VAL_INT. That's on the readback side.
-It is acceptable to either reject with error or round to nearest value for
-these. Sometimes it makes sense to always round up or down depending on what
-element it is.  Given the driver doesn't provide a available attr to tell
-userspace that it takes only integers for sampling frequency and considerable
-rounding is already going on I'm not sure it makes much sense to reject val2 >= 0
-
-val2 < 0 should be rejected. That's for small negative values so consistent with
-control on val.
-
-This is one of those cases where I'd probably not have cared if the original driver
-had rejected val2 != 0 but now we may have users that are relying on a script that
-doesn't force integer values before writing them to this attribute and breaking
-that would be a regression. 
-
-So I'd just reject val2 < 0 and add a small comment to say that val2 is not accounted
-for in rounding to hardware supported values.
-
-Jonathan
-
-
+> A platform device can share the OF node with its parent. If the node
+> describes interrupts, platform_get_irq() returns the interrupt of the
+> parent, even if the device has an interrupt resource of its own. For
+> example, functions of an MFD chip get the interrupt line of the chip
+> rather than the interrupt provided by its IRQ controller.
 > 
-> Fixes: 5d64ac92c7aa ("iio: light: vl6180: Add configurable inter-measurement period support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+> The drivers have to work around that by assigning the node only after
+> getting the interrupt. This is fragile: max77620_thermal does that, but
+> the node stays assigned after unbinding the driver, so binding it again
+> returns the interrupt of the parent.
+> 
+> Use the interrupt resource, if there is one, for the devices which reuse
+> the OF node of another device. The devices which rely on the interrupts
+> of their parent have no such resource and are not affected.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+Should work, but overall it feels to me like we need some docs to explain
+the priority in this function between potential places to get an interrupt
+number from.  The code is getting a tiny bit too complex for that
+to be obvious any more!
+
+
 > ---
-> Note: Not hardware tested.
-> ---
->  drivers/iio/light/vl6180.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  drivers/base/platform.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
-> index 249d383b52..cef5a87ed9 100644
-> --- a/drivers/iio/light/vl6180.c
-> +++ b/drivers/iio/light/vl6180.c
-> @@ -495,6 +495,9 @@ static int vl6180_write_raw(struct iio_dev *indio_dev,
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 9317bb2ece2a..7e3d874c9208 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -193,7 +193,9 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
+>  	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
+>  	struct resource *r;
 >  
->  	case IIO_CHAN_INFO_SAMP_FREQ:
->  	{
-> +		if (val <= 0 || val2 != 0)
-> +			return -EINVAL;
-> +
->  		guard(mutex)(&data->lock);
->  		switch (chan->type) {
->  		case IIO_DISTANCE:
-> 
-> ---
-> base-commit: 7ef6c02e7230f47fc912cb0c86b7720814ae44b4
-> change-id: 20261227-vl6180-samp-freq-481ab2da168d
-> 
-> Best regards,
-> --  
-> Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+> -	if (is_of_node(fwnode)) {
+> +	if (is_of_node(fwnode) &&
+> +	    !(dev_of_node_reused(&dev->dev) &&
+> +	      platform_get_resource(dev, IORESOURCE_IRQ, num))) {
+>  		ret = of_irq_get(to_of_node(fwnode), num);
+>  		if (ret > 0 || ret == -EPROBE_DEFER)
+>  			goto out;
 > 
 
