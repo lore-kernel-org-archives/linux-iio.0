@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561166;
-	b=zBe2+/lbUiD4JC3uMe3BFVNuR/Xe6ETiEndYL8AXOatj43mqZyfyoQkQ4wZqK78z5Zu2
-	 510n7BiY3vHCLLCkzxcuZ1tToP6Roj6wmbYu3EC3j9e54gNJuArUrsM/gdZEWVUYSX7w1
-	 2cPnoOP+i6DW1TCTT3byneaYiKzb0ChOrP1Pbwxj2bPUL4i8Jd1l+fPFBww5Bt72lWPgb
-	 3pqVUkN+MUUbc4B2geh/QHriz8N+M20YgVp0QIDX4QHHLLuR8GpEuP26AOopj3AJszXct
-	 pypGaxyp/5XTIKtGqWqhFwEqvjbSwWHsSNRrZC8gjMzOLBN3vldZAfrrvwnKRjtYkqQ==
+	t=1798561169;
+	b=U0L0ql4jX5gC/hGhOpE4CSTbNzAvuDKmJHXr43z2UfF8X0DY7ACr2i5bWgjtUXot8esI
+	 ssDYYRng3L09U4bW6zXNp6I9EAbTp1QzSmyPSk29yhtLz5J8ocmv1kRoFyldNbqqpkGDU
+	 UQwPt+alWl37BUPFFp6tgreLPYyL8myJiwHHFJiY4hR075DV2S+wU2LUyINWItKo79fOe
+	 SCMxvCsw+oLjfrgE5Q9PbVijK5JCQS1gMLk3Sqq6+V9cF/qd9pcct9QHUHr6pQk2mLOM5
+	 pN4qGOwDsqWgyjNhoSXwL5Nu4xSknJh6fcB9HD2w+8XT+ke8whZ/EFRRZDBzrr26B9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561169;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VJUc8/Paa4xGwcZ0WNtBuEY83kVetfYr6aOeQSqFSQs=;
-	b=OJrsEXC/IgrjSyUVvbSvOjyDFVFwV0J5yEcVUM5LkUEBA5HTmmXONWvFbgHzkAiJarf9
-	 Lz/zEb3TQKnj2Fhe9W3DJmTVm/A54e0WQFptNHNrHnFZ1tJolXIfWZ9jrsorVltlGip6S
-	 0lYJWlT81xxPGOA4ZzvZ8GQD29DeUASFv7yMjwGKjsE6YN9p5aQBe7JNlmC3m5BTN0k2k
-	 eiTdWzfChDOCfAqfyYYjlisrOAtNqWr1wusf3awiJd0Bju2Fxf59NAazqEBjxbtqNDXOl
-	 eQp/gXTmTKx+0iOeXZV3Tp8cRypOnOSbYoPbbvwh5hhBOSGNVFkYlrLDm9f75uPZDwA==
+	bh=43Homx5/Vg33ewQjQeD/gXLUABsEGMqIURpe3DZCcNM=;
+	b=d8dAF3Us49/D4sZ8qXniUML3k3TxgGdGjVNMAnaZ7IbvsHwEH52EapicszIcdcKFdz7B
+	 eRjt+vrNuF5t7suGYVOMntd6qfJDZ5+uLUeh2NrXjsi2IgeXVrgBtgDkpSWLopB3ZL9a+
+	 mC901uSHyVZwGNW+ZvkQ37RQkXjOApzJT1Q2HxCKF+swVgnN94butVH7QZMpATyz2PNxW
+	 oBH2O8owPi5sVDj5QY11zMKPX5vDwfDhpTpqFH/D6j/xL8b1RkPuf+kmCbmrH7efCuHOI
+	 neD5cA9P5W8vpYy9dKRMROwzsASG71Q1QQbZejIc5GEXdOsZOzywV3pnkk4lmyai8Dw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5IIDZPw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8fqSQma;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07B060A3801;
-	Tue, 29 Dec 2026 16:19:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172EA60707CD;
+	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5IIDZPw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8fqSQma
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561166;
-	b=J+Kgwz/+FYJLzLysZqKNJsHEq8D8x190MU4Kdsl8Wng1WGJHT3a/C2LhPktR+EloXr40
-	 zmIgsR4lrGbeoiegZtwhzksVycT4wfDYueyrv5neK6PEXc82rfPdgKXZq5OZu5F4BhSeG
-	 VJUHdXMQUYO1f5/Y+YdcWnMUeFNZxFT9EOhiUQRKRyWM4Z/v+CERJZheHZM5qKArJoRgq
-	 OV/wtTZw6mLXet2/LFa4RyQmfHc98voV8AQXn0wZyXks6+XnKLk6vR63H7M3y/B/SztbG
-	 P0EdEybKxJDRKHoxQGJLTvnFxTMehEh1jXjE1Wczl0hmQkHAjt5vKIHQMMl83QtQNCg==
+	t=1798561168;
+	b=QvEvYDKrET2C6kEbMd0hlkWtL86LEs7w4OGOQ4QVwoVG4vgllAzfW9xMjbQ3wc/lF+uG
+	 Oa4/Z0ceWZVDgyULTwXFagPOsugjm8A5F+r+uOyKhk/WD7WmUEsLCANrOsOxedtPLBjhQ
+	 RWTPxVfPa+6BGRQjzQ4W3LRODcH9kFjCD9i3z1dRJaqXRQKbxbV2bXr2w0ew9O8153Nbb
+	 K3IXo10BIKr4q8iMFM9ydHsNX5AozyjyINPcrek7YJUIckvcnoqQKLWnXz8ABR6AY4SPS
+	 SXvYQgwLvh2BwJSThEN6nTbQIlJeLDHnn9+CXWfhlMlBi3sQ7IWmdoTH8kpKvjpyrPA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561166;
+	c=relaxed/relaxed; t=1798561168;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VJUc8/Paa4xGwcZ0WNtBuEY83kVetfYr6aOeQSqFSQs=;
-	b=Kl0F7S0jaqJjTaD7hezagwISY42IGoLNE3ymOCqeWazqO1Y+/6GIKLDwpfu8WJA2cV0R
-	 DdwhBB52F3OOXtf0hvS1v1OyzBOqg3JVKE+AMvjci6aXT+QcwdvVVdQIJB698BZz/NL9g
-	 foK+tJ5hvvTxZkUhX2h+RgJ6/4jf11s4VtRRN+cVU2OVohFcFV4BNgJ7Uzt8s5+XpL1A2
-	 P8WfctUk75XrPVrNDZ5vEYaqBR8ZBCu1e8NH/6ZaFOx8wssIjphLeCnou0VnWN5KRJXhx
-	 xQMIHuxX3FXokHKy/zEBR6mYqYvZLlmZODrgcIy5RMZ2InBjgQH17RVYMnKcbILUb6g==
+	bh=43Homx5/Vg33ewQjQeD/gXLUABsEGMqIURpe3DZCcNM=;
+	b=uWUxbsM+4oduGnV9yWEoseJqQjlF76bx2pj/6eRNVeTkXPY4/0n5kfPMUniNwsNBypDo
+	 Wciylj73DIZrQYlF+8KdLjhLD5fMVwZAvZeUEkfO1unkJonnPsdyg3LDakUYWVLzjyvPr
+	 5QrvjZsYZow1tCfhhRB3C+MkoKWNx8clrkvqhia4QRHvVS3AugUNCo/7DoSscuAICFcju
+	 MHNumCVKIgLoBFM3ljf6JolSBOOmZFfK8YoihZpJdZErD6tc8e4X/T2d4HSvVZykWt1vj
+	 8syO0J/O1B85Xe3LHQY/MvW2bVQtE5M25kW9lb3aZiMzm04Lsbn6ATIqWRNtBtKHURA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79E081F00AF2;
-	Tue, 29 Dec 2026 16:19:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 589401F000E4;
+	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561166;
-	bh=VJUc8/Paa4xGwcZ0WNtBuEY83kVetfYr6aOeQSqFSQs=;
+	s=k20260515; t=1798561168;
+	bh=43Homx5/Vg33ewQjQeD/gXLUABsEGMqIURpe3DZCcNM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=h5IIDZPwi5xCJ6c7bRlyEJqosaQchs+YyzsGnwGuaSC74LzZJC8tSOoHwGUOHL0EP
-	 9KYeFWqQf6MHJ8fYNRUsPz7PZ/nJnQTqgcr/YfpZU1mBksY3ayo6C4+ElhpbMecuJD
-	 PEMf3wsHkFMWbakhQYxpEeRUfWLvrx6pVDZj+1ego0YBpZA3UEJuxQREMr5Bj1RK+v
-	 w3PwKAs1eJnfYS88lRQYxV1O5nWqy0oEtPwF5Yavr9fQvI7LDFBTT1e+vJdhdNJ86j
-	 WwUJmk3RtwqnB3OPH9crOnzVWipVQyCJhgzEi0eRLgG2v81jj573B5h5g4q1TWCQpW
-	 /sKJDu2kTNADw==
+	b=S8fqSQmabjkSVwbIWxPneSMgSHzWBAtvZBntZpUwgqJM0T3zLoJ3vjVhIKMowro6D
+	 PFlkhn22iKgR5oOY8Nukzvxh2fvC/tZifbYx33upMmGVbth3EoDaq7++T3Q9MxCrIj
+	 +VGAEQmWS4MEeto2jVMapfUKkMLYh29F/ko15kTAYiVmJwIEpeKUdTBKt3Hb4hlNLZ
+	 Y2yAD3b/vlAgbLMfzNy7Y8WhPNBcXWdOIxDn2r8/u/U8VMQT5KDN+U1NzPAHMhkqy/
+	 +jSGKi73nEMHmeR/vQWs8uuOkEo1PzjMhofF+zkQ4tiGwZwQh3SGyGn3785LCn7llC
+	 clFmBdIunBizQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1E0FB5877A;
+	by lkml.kernel.org (Postfix) with ESMTP id AE52F58781;
 	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:06 +0200
-Subject: [PATCH RFC v2 10/55] driver core: platform: Prefer IRQ resources
- if the OF node is reused
+Date: Tue, 29 Dec 2026 18:17:08 +0200
+Subject: [PATCH RFC v2 12/55] mfd: core: Allow cells to share the OF node
+ of the parent
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-10-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-12-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3301;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2649;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=NofdT/9xyAeeOOcM+vPpAH0ENggJZRsqTUE5bQg7xHA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90sQnHdWUmU7ifVKf9A1w+MJcRkyyqY3UeBc
- 8kulj0tflWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdLAAKCRCLPIo+Aiko
- 1bbfB/4roWxN1vzXdcS3LM9MaaTU8wj5I/NzcvNjN4xb/7MTk5rEZ5ONchhvgrQgTieRe5vR78t
- 0zDsbtC1F3e+mnWNtAvQ0ml+yzmar4SWuJETjyJ1RfBo2vgxuzbUbc5up3onGvJT8na7OWxAeDs
- gjwe8TubK4sdlYdzOEVEkicGhNscP7QMBi79KG4igiqIPEi4HxQC3/H8FEmY7BVoRFOjIf2FCuA
- q/7lJLi3Bu143Sw6hLxSCLXZ/P6qyW0dV8/UVz0GESHYoT8IqSngBzd/Xk/Sm3KwPI2dLfNw8vx
- 1sJ6x/H3m5OMvEuJzOqK+pgXEQMV8gMwwFS7r1Pt0yjCuleE
+ bh=0LdqYKxye+WLPeXxtuu3hiiHK3Zb9RM+WeQjLfdTUAk=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90vdlvoNZYQBKkMuwHhDyT0WhdaZTxYzCtKj
+ 4ZmeJw5zDSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdLwAKCRCLPIo+Aiko
+ 1co5B/0e3LNusSLPyuL3kXFvfnk/h7vwy6EXYBvjYylnmj4ZeiyluXUvnfolhI0FM+mGxJs2X5S
+ rj0bGU8xgJIJDXFKxVdawDyhGGpT6gkjBBHoky/xKOjnP1z7k2iHJLNH+ondVbRhMBvxAOEEm6s
+ BKa0RJJZzkUk1Jdhk9M4qoi3WUaZE+rJBVFL0DSOzbQH80V8GakLaSPpErpeq6yaRvZ/SPvxqtP
+ yjTewjckr6pQVZK6OuxqUHM9e8FrOE7DJyMOaNRpirAXyHUR63ugiSLvjqOjS7O1IQRDd249Vb8
+ oOIPBzC2iim8OI/w0s+4cc4IGszbtUvOBD6aZY3HykUia7uL
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,75 +142,78 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A platform device can share the OF node with its parent. If the node
-describes interrupts, platform_get_irq() returns the interrupt of the
-parent, even if the device has an interrupt resource of its own. For
-example, functions of an MFD chip get the interrupt line of the chip
-rather than the interrupt provided by its IRQ controller.
+If the functions of an MFD device have no OF nodes of their own, the cells
+are created without a node. However, a function still needs one if it is a
+provider, like a thermal sensor or a PWM controller, as its consumers
+refer to the node of the parent. The function drivers have to replace the
+node of the device while probing it.
 
-The drivers have to work around that by assigning the node only after
-getting the interrupt. This is fragile: max77620_thermal does that, but
-the node stays assigned after unbinding the driver, so binding it again
-returns the interrupt of the parent.
-
-Use only the interrupt resources, if there are any, for the devices which
-reuse the OF node of another device, and do not look up the affinity of
-their interrupts in that node either. The devices which rely on the
-interrupts of their parent have no such resources and are not affected.
-Document the order in which the interrupts are looked up.
+Add a flag to share the OF node of the parent with the cell and a macro to
+define such cells. A software node can't be attached to such a cell, as it
+would become the secondary node of the parent.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/base/platform.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/mfd/mfd-core.c   |  6 ++++++
+ include/linux/mfd/core.h | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 01941af9e36e..8096b1e6cf29 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -150,6 +150,12 @@ devm_platform_ioremap_resource_byname(struct platform_device *pdev,
- EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource_byname);
- #endif /* CONFIG_HAS_IOMEM */
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26357..3c9afd62a1ab 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -161,6 +161,9 @@ static int mfd_add_device(struct device *parent, int id,
+ 	int platform_id;
+ 	int r;
  
-+static bool platform_has_own_irqs(struct platform_device *dev)
-+{
-+	return dev_of_node_reused(&dev->dev) &&
-+	       platform_get_resource(dev, IORESOURCE_IRQ, 0);
-+}
++	if (cell->use_parent_of_node && cell->swnode)
++		return -EINVAL;
 +
- static const struct cpumask *get_irq_affinity(struct platform_device *dev,
- 					      unsigned int num)
- {
-@@ -157,7 +163,7 @@ static const struct cpumask *get_irq_affinity(struct platform_device *dev,
- #ifndef CONFIG_SPARC
- 	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
+ 	if (id == PLATFORM_DEVID_AUTO)
+ 		platform_id = id;
+ 	else
+@@ -191,6 +194,9 @@ static int mfd_add_device(struct device *parent, int id,
+ 	if (ret < 0)
+ 		goto fail_res;
  
--	if (is_of_node(fwnode))
-+	if (is_of_node(fwnode) && !platform_has_own_irqs(dev))
- 		mask = of_irq_get_affinity(to_of_node(fwnode), num);
- 	else if (is_acpi_device_node(fwnode))
- 		mask = acpi_irq_get_affinity(ACPI_HANDLE_FWNODE(fwnode), num);
-@@ -177,6 +183,11 @@ static const struct cpumask *get_irq_affinity(struct platform_device *dev,
-  * the request_irq() APIs. Optional affinity information is provided in the
-  * affinity pointer if available, and NULL otherwise.
-  *
-+ * The interrupt is looked up in the device tree node of the device first and
-+ * then in its IORESOURCE_IRQ resources. A device sharing the node with another
-+ * device, like a function of an MFD chip, uses only its resources if it has
-+ * any, as the interrupts of the node belong to the other device.
-+ *
-  * Return: non-zero interrupt number on success, negative error number on failure.
-  */
- int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
-@@ -193,7 +204,7 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
- 	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
- 	struct resource *r;
++	if (cell->use_parent_of_node && parent->of_node)
++		platform_device_set_of_node_from_dev(pdev, parent);
++
+ 	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
+ 		for_each_child_of_node_scoped(parent->of_node, np) {
+ 			if (of_device_is_compatible(np, cell->of_compatible)) {
+diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
+index faeea7abd688..93d374ae9a42 100644
+--- a/include/linux/mfd/core.h
++++ b/include/linux/mfd/core.h
+@@ -43,6 +43,14 @@
+ #define MFD_CELL_RES(_name, _res) \
+ 	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
  
--	if (is_of_node(fwnode)) {
-+	if (is_of_node(fwnode) && !platform_has_own_irqs(dev)) {
- 		ret = of_irq_get(to_of_node(fwnode), num);
- 		if (ret > 0 || ret == -EPROBE_DEFER)
- 			goto out;
++#define MFD_CELL_WITH_PARENT_OF_NODE(_name, _res)			\
++	{								\
++		.name = (_name),					\
++		.resources = (_res),					\
++		.num_resources = MFD_RES_SIZE((_res)),			\
++		.use_parent_of_node = true,				\
++	}
++
+ #define MFD_CELL_NAME(_name) \
+ 	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
+ 
+@@ -97,6 +105,12 @@ struct mfd_cell {
+ 	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
+ 	bool use_of_reg;
+ 
++	/*
++	 * Set to 'true' to share the OF node of the parent, if the cell is
++	 * described by it rather than by a node of its own
++	 */
++	bool use_parent_of_node;
++
+ 	/*
+ 	 * These resources can be specified relative to the parent device.
+ 	 * For accessing hardware you should use resources from the platform dev
 
 -- 
 2.47.3
