@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554157;
-	b=i5v5CF8TI+7NBa3dbVcqlXclKDvMVQMzNim0sfsndMlMjR2DJ61bciM5jSuWINFWsTKV
-	 aENlZBQ6EP9uIR/1N+KpNxaBMydtMvMh9yfxsiC9pdch6qPKp33UysFM7y+on/NDGI++u
-	 c610+4qSyCX6bSyqwJO4X/a17WT5Ji9/so+sYdGplDWlXpcILlPAb7+BkK3wrFCLDg46K
-	 bU2JQW3/h12QjLCb5xg15iA9LCzIY6r+X9Zu3g1W+FFdgE+j3vK/SaiFiJ2ZwwP5NDpoM
-	 VsJeQAHY83sBwuyCcBEiFXEP1YMi/RldnlPK9F8DQ1lQIhqweo+uBjsHOJMjfUHIy9Q==
+	t=1798554758;
+	b=wNqQSrCYwJwJEfwu5xkeT7z+e01ynsIW3U9nDWxHHbA/YD7W/BSSj6oI8VTemmLaRwrR
+	 weHzhWFdPZNhNCQL8J5losHOkaeD+FmUbl0sdBRimspOpX0fC0z4Uj1kaizrims1B6zrD
+	 oZhZa6hnhBUW3ERYpMppdY9goP2Ue/1qC5upbAN5LuvgQ98eO0ltNpvNdrNLiqz5ajQT1
+	 TN/PvTxLNCwppXT53RfCSAJWWUlALDTRAjynrEjzE/+OW8y2zN6DyEl6kTEE4gGM3fzzb
+	 xxP4XcZzoaNUZgN9YcQf+Bg+I6Q8oidW7P4KzCsVzYdJmUnI9TZVrchBmZ6nPbHhfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554157;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=1m8STT58a+IqbwdONuKGeL17pbpKw8ZKKjY+GRXPZUE=;
-	b=5gkDV1Gg0A0n67f23YYaQSCgVpqrqjP/pIVLpI5rEKRtfD1Fg7NWY9yQXIHkt8gHdWxY
-	 D9aRlRcJKo2AHiHaQ8diVCddn2oRM9PdBclDn7jaj7bZl2eN+tXwdLqZFMfGya+57KkxX
-	 skeqGBJK4ATcYP70ru/mboZ1enrUa0Js/LuBmeoFj3Cf1m9TtuRImTkqUob85Dxs3Xlnr
-	 oM2jnI945hABUoIYr7UepYWMftCDKjaf6a3zoPQ6KsUuhlLvkAcnsjUUXr/MAJPgmvvLI
-	 tFWS8M/9WNObE6GNmzZMIWs90nl2gkEVftW7nkBoTmZyBdvvYmW2czsHpN0IQ5lA1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554758;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bDAPJed4HX/6pk4zFpvKMSI03APEAa2DDQ+qWkkexRg=;
+	b=PsxnRiKgVw5KUP2lr6ljjxrriB6YfdxzsuItcbTyAH8gbUN7+bExNkDnrzwBvpn5B65h
+	 /uik1Ww9xk8KwE0W8wFdG3dzpFIAA3fNBm7u3KE2LyrtkPPm50kRKFNNyh9JagMVABoQI
+	 GyKa1nrPtjTqXWmWwLxil5fTt9YtZY3WtpbNnRNpc/VaSQlnG8fLdtzucZrd1e/h0+NgI
+	 nT4jT40NzYE2sM+QOruyYA7zyE6Ceiqlbv38tI8EgPOhDxz3DFYDg+SCp9APHcmxzodVs
+	 awhN1HCXI2tfcLlxhTSHonZZXrAnDIYssqCK/IG3/7BpxML618bbdbHV+i01crnl26g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kGWg4jKD;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0NJS4dq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D7C606A31F
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 14:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0D7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E638C606A31F;
+	Tue, 29 Dec 2026 14:32:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kGWg4jKD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798554156; x=1830090156;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1m8STT58a+IqbwdONuKGeL17pbpKw8ZKKjY+GRXPZUE=;
-  b=kGWg4jKDb3kzRA/AdTP+9MFrqDN/LDZJBcM8bottD1NQSy0V/cVLfjWX
-   3cmXrt1hUAh+zGPbWNpilbBlrUqnAG4t7MjSARLF/B8/BYIYoML9B5SlM
-   w6P18ldoC+nKFiKvfmWVUi+o4lLeK8AVpGWgEt2YkNDEnJnd9CDd1aR0y
-   zS1axSpsEP3B1j8EWyl7FkjsvIpGz+hETmXGkgQseBDnelb76zFBQFhlz
-   lK6gH+g8cKJ4YO+WunveZ1m/bFGFm2HCKSqU9PS6KCgOaYK9ApRDQ589e
-   QSYtgowGyhv5Ty4G0ayJ90NUOBBcihxMYL6EmxfbjaNREa9TSJm5pHyob
-   w==;
-X-CSE-ConnectionGUID: Lc5qe8kiT3WhQBjSyhbNcg==
-X-CSE-MsgGUID: RkuhRGnWRTutU0glPbSacQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7417989"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7417989"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 06:22:35 -0800
-X-CSE-ConnectionGUID: b8WCndiwSk6PUfawPpOVTA==
-X-CSE-MsgGUID: i7U0yqZoQy+9PHGEmmW+Mw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20524011"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 06:22:32 -0800
-Date: Tue, 29 Dec 2026 16:22:30 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: "Md. Istiaq" <istiaqmahbub84@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	linux-iio@vger.kernel.org, linux@analog.com, dlechner@baylibre.com,
-	andy@kernel.org, l.rubusch@gmail.com
-Subject: Re: [PATCH v2] iio: accel: adxl345: Clamp the inactivity period to
- 255 seconds
-Message-ID: <azPCJu_f78-SO4wd@ashevche-desk.local>
-References: <20261229131918.9132-1-istiaqmahbub84@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0NJS4dq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673D41F000D9;
+	Tue, 29 Dec 2026 14:32:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798554757;
+	bh=bDAPJed4HX/6pk4zFpvKMSI03APEAa2DDQ+qWkkexRg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=C0NJS4dq+OA6qUgbaSpV972gvfZKxOFQImJYn7lkkkU2ywxUNzceBSx7ezt2fqRNB
+	 W/LN4As7Vcl55xLkBbVWEku6PfwufDMEPvZw7k1HthJD0bnkVpmQQUvO2MyXnsO/uF
+	 muzxHKsnZk61pmbE3kKRCTlD9z0d4Lv9JSdIFdAONQh7b5AhEokt26vzcpcfUVh6No
+	 NWizZfO7vrJ+WqLv/alGkvEfIQwnCsC68Z7pWXbojQmwrgzp+IQPjxZREab9H8hZuL
+	 v6K+EvEbEI0kuX0iZUjB0zi0aXesyYPV6dhlgfSivO4LlC2OL5bIHustfqSyiUY7AA
+	 pNOQFLyOev2Xw==
+Date: Tue, 29 Dec 2026 14:32:28 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, "Nuno =?UTF-8?B?U8Oh?=" <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: accel: kionix-kx022a: disable IRQ outside
+ data->mutex in kx022a_fifo_flush()
+Message-ID: <20261229143228.2d6822c2@jic23-hlaptop>
+In-Reply-To: <179788996581.243262.16158307742188111027@whu.edu.cn>
+References: <179788996581.243262.16158307742188111027@whu.edu.cn>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,47 +62,135 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229131918.9132-1-istiaqmahbub84@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 02:19:18PM +0100, Md. Istiaq wrote:
-> Before commit f6f22950d925 ("iio: accel: adxl345: extend inactivity
-> time for less than 1s"), adxl345_set_inact_time() used min(val_s,
-> U8_MAX) to limit the period to the range of the 8-bit TIME_INACT
-> register. Splitting the whole-second and sub-second paths dropped
-> that limit.
+On Tue, 22 Dec 2026 05:52:45 +0800
+Keqin Zhang <2024302183046@whu.edu.cn> wrote:
+
+> kx022a_fifo_flush() acquires data->mutex and calls
+> __kx022a_fifo_flush(..., false), which calls disable_irq(data->irq)
+> while still holding data->mutex.  Meanwhile, the threaded IRQ handler
+> kx022a_irq_thread_handler() acquires data->mutex at entry.  If the IRQ
+> thread is running concurrently with a userspace FIFO flush,
+> disable_irq() waits for kx022a_irq_thread_handler() to finish while the
+> IRQ thread blocks on data->mutex, causing a deadlock.
 > 
-> Writing 300 seconds now programs 44 seconds while sysfs reports 300.
-> Writing 256 seconds programs zero, which causes the driver to silently
-> ignore a subsequent request to enable inactivity detection.
+> Move disable_irq(data->irq) before mutex_lock(&data->mutex) and
+> enable_irq(data->irq) after mutex_unlock(&data->mutex) in
+> kx022a_fifo_flush().  This preserves synchronization with hardirq
+> timestamp updates while avoiding the deadlock.
 > 
-> Restore the clamp so userspace that relied on the previous behaviour
-> can still request periods above 255 seconds without a write error.
-> Limit the value before calling the inactivity setter so the register
-> and the cached period agree.
+> Fixes: 7c1d1677b322 ("iio: accel: Support Kionix/ROHM KX022A accelerometer")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+> ---
+> Hi maintainers,
+> 
+> I noticed this potential deadlock while reviewing the code paths on
+> v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+> let me know if you prefer a different locking order or any adjustments
+> to the commit message or Fixes tag.
+There is indeed a bug here.
 
-...
+Sashiko calls out that there are additional complexities in the flow though.
+https://sashiko.dev/#/patchset/179788996581.243262.16158307742188111027%40whu.edu.cn
 
-> static int adxl345_set_inact_time(struct adxl345_state *st, u32 val_int,
+The suggestion to shortcut the flush of the hwfifo when it isn't in use
+seems sensible to me. We don't mind if there are race conditions around switching
+mode (unlikely to be hit in practice and it shouldn't break anything to briefly disable
+the interrupt?) but good to avoid doing it under normal use of dataready.
+ 
+i.e. add a check on iio_device_get_current_mode(idev) ==
+INDIO_BUFFER_TRIGGERED to the kx022a_fifo_flush() before doing anything at all.
 
-Also consider to replace (in the followup) the call
-adxl345_set_inact_time(..., 0, 0) with adxl345_set_default_time()
-in adxl345_set_odr().
+Makes me wonder how many other drivers that do optional use of fifo could do
+with a similar short cut to avoid unnecessary chatting to the device when the
+fifo is always empty.
 
->  {
->  	if (val_int > 0) {
->  		/* Time >= 1s, inactivity */
-> -		return adxl345_set_inactivity_time(st, val_int);
-> +		return adxl345_set_inactivity_time(st, min(val_int, U8_MAX));
->  	} else if (val_int == 0) {
->  		if (val_fract > 0) {
->  			/* Time < 1s, free-fall */
+Jonathan
 
--- 
-With Best Regards,
-Andy Shevchenko
-
+> 
+> Thank you very much for your time and review.
+> 
+> Best regards,
+> Keqin Zhang
+> 
+>  drivers/iio/accel/kionix-kx022a.c | 30 +++++++++---------------------
+>  1 file changed, 9 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/iio/accel/kionix-kx022a.c b/drivers/iio/accel/kionix-kx022a.c
+> index add89512af79..142f1a938524 100644
+> --- a/drivers/iio/accel/kionix-kx022a.c
+> +++ b/drivers/iio/accel/kionix-kx022a.c
+> @@ -782,7 +782,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+>  	struct kx022a_data *data = iio_priv(idev);
+>  	uint64_t sample_period;
+>  	int count, fifo_bytes;
+> -	bool renable = false;
+>  	int64_t tstamp;
+>  	int ret, i;
+>  
+> @@ -804,18 +803,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+>  	 * case is at most one sample period.
+>  	 */
+>  	if (!irq) {
+> -		/*
+> -		 * We need to have the IRQ disabled or we risk of messing-up
+> -		 * the timestamps. If we are ran from IRQ, then the
+> -		 * IRQF_ONESHOT has us covered - but if we are ran by the
+> -		 * user-space read we need to disable the IRQ to be on a safe
+> -		 * side. We do this using synchronous disable so that if the
+> -		 * IRQ thread is being ran on other CPU we wait for it to be
+> -		 * finished.
+> -		 */
+> -		disable_irq(data->irq);
+> -		renable = true;
+> -
+>  		data->old_timestamp = data->timestamp;
+>  		data->timestamp = iio_get_time_ns(idev);
+>  	}
+> @@ -853,7 +840,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+>  	ret = regmap_noinc_read(data->regmap, data->chip_info->buf_read,
+>  				data->fifo_buffer, fifo_bytes);
+>  	if (ret)
+> -		goto renable_out;
+> +		return ret;
+>  
+>  	for (i = 0; i < count; i++) {
+>  		__le16 *sam = &data->fifo_buffer[i * 3];
+> @@ -870,13 +857,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+>  		tstamp += sample_period;
+>  	}
+>  
+> -	ret = count;
+> -
+> -renable_out:
+> -	if (renable)
+> -		enable_irq(data->irq);
+> -
+> -	return ret;
+> +	return count;
+>  }
+>  
+>  static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
+> @@ -884,9 +865,16 @@ static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
+>  	struct kx022a_data *data = iio_priv(idev);
+>  	int ret;
+>  
+> +	/*
+> +	 * Disable the IRQ before acquiring data->mutex so we neither race with
+> +	 * hardirq timestamp updates nor deadlock with kx022a_irq_thread_handler()
+> +	 * waiting on data->mutex.
+> +	 */
+> +	disable_irq(data->irq);
+>  	mutex_lock(&data->mutex);
+>  	ret = __kx022a_fifo_flush(idev, samples, false);
+>  	mutex_unlock(&data->mutex);
+> +	enable_irq(data->irq);
+>  
+>  	return ret;
+>  }
+> 
+> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 
