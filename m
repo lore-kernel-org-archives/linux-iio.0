@@ -1,58 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576042;
-	b=T9X5DSzCWsZtIC0zi8sbhfWF/bqLPhfV4BdyKlq9Y8o1uFThCRP0wKUuPuety/MXo7e5
-	 nbrArq1gEv96xLlW087e5eqIs5H/wH7jKKMcqUlMCwA6c7JymHocrtzEYpRibczmV8LLF
-	 2uxyhD7zAMChaFWkqVZa2uwk6YgqG9r2PUmLwiE8GAi2KCegUMr/TT+8q0u2FZWTR4s4S
-	 lgtyjGnz2C00/FX7eqjo2GqJlb2XZ5HTv8qPCqxStxOjOj1wxFvBCWrZEkmidypJ0IIqj
-	 T/Jva8Ze5VSlh2iNh75tsFaSRwYb8AwZcDKU0mlJ8x4EqiJmNzUUcUvO/TCumFNcrew==
+	t=1798576143;
+	b=C3iiiiNicU9EfcO4e2Kl4igWRxdxE8kaWNPZR6fhTmyEpXU8XcKMOnH6B7ABF9FaIIXX
+	 skDO3vjNAWPHu3HH7678b2z9enXNqXhmxqC83mMq3k4x6jm3VkgJ+bQyAUXtClKucm4I8
+	 Bdt5VfMoeyzUlp/v5go2uIqEEcDTPPNoaaXNhTUZPLsAjG/mYGvUNlDTV+GJSXgmMgzXA
+	 bvHnrqKosRRWXYP7lK+XWs6qSpYRKApKylpajruxl4dUEUNvmYLlV8zHxAxwdYcyELwIS
+	 msJcfuPLXy5TONwvItpUEl7M/2+zRS4UjKmuDCBerdP9X6RP7czMalDtOdNAkd5Jlfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576042;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8eNrRJCeZbQg3s8s3+4cl0VkcFV1w921T6g4XK5sgnE=;
-	b=Whd6BCIGxjIvTDuna08JEDOoC8ANjgHHEkhUAJWywM9jM0GFitFEtqvZm8eKjhRJT6Fe
-	 Fj2hof3Ep7ukxatliXfeGvovgCR2oxkuv0nliR06Lb7yzrVrjRudwU2ikw2Ssg9oIGjS5
-	 ZlG6oViPLPoAn+/qRD4/U0tfJW4UhLjuefZliIcq9TO0WenavGY9sRHlz2ZN0zg2AJA4O
-	 5+kYtfuK/rWrgIUPyrWsbKLVv6gAF03kTn88mXt/gHDoWFOtJPhjvCNEV4Q22vxdb0m+H
-	 r7E1BH7T0M/d5VW7ZIoy+DMGAu1v96T9nIDao6YJ4cY4YUXtfe/d+z3XiQfQAbnOP5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576143;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=X2GMQJT44fc11kFzxHkRzHn0BFkqlUUCSB3PsQonEoY=;
+	b=QDYsJ3c8yiQ1YW5r4VCp1hhe+1s2cfCfNuNQwT1DYDQYeJLZ366Aqm8Ak0HYWvQdKs9z
+	 ugUcWAEMsx4uX+zkluSSNrLO1YMVpFEjEFtf8sC4EGYgbJMq9SU+hNHy/QZsEFMjWVWuD
+	 PMlXbKqx3OOcQRhYJXwzqkngf8ecXaay3rtQv9V0rlxHNYiOBq3g7XdE83wqMca7HoPy6
+	 k+BRzWPtufBLTdNNDD/Dqbw7I/F/zpriW40Qyv0OjMyHRiNPLH0xTCEGwOuFU86DfJUQm
+	 WNMIAoxqCCvxuD98BIgz58reTu+eqdpegYjMa+9o3laCHtlYTWYohqRj30RwrLIn0aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk9dxgIt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Fl6S+7l7;
+	arc=none smtp.remote-ip=91.218.175.56
+Received: from out-56.mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C92606A31F;
-	Tue, 29 Dec 2026 20:27:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A960B606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 20:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A960B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nk9dxgIt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680851F000DA;
-	Tue, 29 Dec 2026 20:27:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576042;
-	bh=8eNrRJCeZbQg3s8s3+4cl0VkcFV1w921T6g4XK5sgnE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Nk9dxgIte0NtfZM/BSO9GpqXUk1XN43Gl0DIrYD8zWyW5kBg7b+CeEHrD78GLX6OO
-	 kOgwxihWfb3KDTG0xx2v5ySnDVRRaiXLk8Sr0YUs2jMGO2kvBQoh9U9B6Ni/wsTZNn
-	 cD30Mo7JNd7TVgh0yCCjCj6wc4UAQ2SgZG0TXi9TjqwH+WGlITh67z69q/SjBTJCnt
-	 gALOLJGiftcj5LDltsb/qyHjn3dNaUhuJOw1e8p0OY7GdARE/eRAtkHti6+I2lawj9
-	 XJ4cUaeE0atd7ecdeSgCFtpOAq7cwqUXVCYcx3eU60XqOlMidA+ILzWcAOncIkZVhn
-	 k/8JkkVaDfz9g==
-Date: Tue, 29 Dec 2026 20:27:14 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno Sa <nuno.sa@analog.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>, Andy Shevchenko
- <andy@kernel.org>, linux@analog.com, linux-iio@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iio: adc: ad7124: fix divisions by zero in sysfs
- writes
-Message-ID: <20261229202714.65bfc669@jic23-hlaptop>
-In-Reply-To: <20261221094547.68304-1-vineet789thakran@gmail.com>
-References: <20261221094547.68304-1-vineet789thakran@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Fl6S+7l7
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QPt0yuWdQIiXHbhiIKIKxTuJCBqLLnF5yBWCgGOdV/4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798576140; v=1; x=1799180940;
+ b=Fl6S+7l76K3HgJYiHXAQnYqbi5RQdezHT958U42j6Bwcha+x39be7asGUJHlp0ho+EZ6cxmS
+ 9TZqVIfD84A68mqbMVBUu2oDT2FTAYJQUsdRs96P6cRiHqqGUGIclqX+Vib58qMdgk5kRAqTzkZ
+ dt6HOQB2fUTG4mRFNOs5V93o=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bcca25a6498e76be;
+	Tue, 29 Dec 2026 20:29:00 +0000
+X-Mizu-Trace-ID: bcca25a6498e76be
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -62,47 +56,42 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] iio: accel: adxl345: Set the default inactivity time
+ directly
+From: Siratul Islam <siratul.islam@linux.dev>
+To: "Md. Istiaq" <istiaqmahbub84@gmail.com>
+Cc: jic23@kernel.org, nuno.sa@analog.com, Michael.Hennerich@analog.com, 
+ linux-iio@vger.kernel.org, linux@analog.com, dlechner@baylibre.com, 
+ andy@kernel.org, l.rubusch@gmail.com
+In-Reply-To: <20261229153241.25545-1-istiaqmahbub84@gmail.com>
+References: <20261229153241.25545-1-istiaqmahbub84@gmail.com>
+Date: Wed, 30 Dec 2026 02:28:43 +0600
+Message-Id: <179857612380.45033.9010534023243586492.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798576134; l=510;
+ i=siratul.islam@linux.dev; h=from:subject:message-id;
+ bh=QPt0yuWdQIiXHbhiIKIKxTuJCBqLLnF5yBWCgGOdV/4=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
+ 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QEohxHRQFDAmiPPyg7m+gFnnxh6yYozgZZYfSqMrr/yb9ARyy6NojZQ6bGaItDoKBsY8tBehrj6
+ W+m2zn1paBQw=
+X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
+ fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-On Mon, 21 Dec 2026 09:45:45 +0000
-Vineet Thakran <vineet789thakran@gmail.com> wrote:
+> After changing the output data rate, adxl345_set_odr() passes two
+> zeroes to adxl345_set_inact_time() to select the default inactivity
+> time for the new rate.
+> 
+> Call adxl345_set_default_time() directly to make that intent explicit
+> and avoid relying on the special meaning of a zero period.
+> 
+> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Link: https://lore.kernel.org/linux-iio/azPCJu_f78-SO4wd@ashevche-desk.local/
+You can drop the link tag.
 
-> Two fixes for the ad7124 driver. Both are divisions by zero that a write to a
-> sysfs attribute can trigger:
-> 
->  1/2: writing 0, 0.0 or a negative value to the scale attribute
->  2/2: writing a very small (0.000001) or very large (33554432)
->       sampling_frequency
-> 
-> Testing: there is no AD7124 hardware here, so I ran the real driver in QEMU
-> (arm64, KASAN + UBSAN_DIV_ZERO) behind a small fake SPI controller that
-> emulates the registers the driver uses during probe. The before/after output is
-> in the notes of each patch. The fake controller is a test harness only and is
-> not part of this series.
-> 
-> Changes in v2:
-> - 1/2: clarify the testing table (Andy): 0 and 0.0 are the same input, UBSAN
->   reports a location only once per boot.
-> - 2/2: add Fixes: b3af341bbd96, the 32-bit wrap predates the fractional
->   frequency support (sashiko).
-> 
-> v1: https://lore.kernel.org/r/20261219164054.155340-1-vineet789thakran@gmail.com
-> 
-> Vineet Thakran (2):
->   iio: adc: ad7124: reject a zero scale value
->   iio: adc: ad7124: do not divide by a zero or wrapped sampling
->     frequency divisor
-> 
->  drivers/iio/adc/ad7124.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
-> 
-> 
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-Applied to the fixes-togreg branch of iio.git.
-Note I'll be rebasing on rc1 once that is available before sending a pull request
-to Greg.
+-- 
+Best regards,
+Sirat
 
-Thanks,
-
-Jonathan
