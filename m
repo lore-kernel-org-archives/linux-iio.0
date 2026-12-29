@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574373;
-	b=e0qZMwShoCXLWfGyEKnSWJMh1JzHaJjIMCsNWBClEBKY1556nP9NBzsly0fgSpJ/hTcZ
-	 OVg6HrAoJ65iTPku2i63v92Rlq+iVjDPuZ95Ym9YtesuDOwN0/1xZL1I0Xd7+2Ltm/x1d
-	 89u3Rh4T6kMMiO0MtJZm0dMWXRCUm8czbPQvvjlDrpiiZReobssAgsziJEcQT9Mg5aSiU
-	 lxtTGOFkI6DpnwZAUoCmlN9pKWwhETq6o/VwB7fdVVC95aFT8VyfM3pe4uwcjy+ivobWp
-	 xt8Rh/l44225XxWYldDYwKQGW+SeYD6or8pYoDhqDImX/44nbww86x8gXh5IpL3Ix+w==
+	t=1798574813;
+	b=MtDceehzCKCkO3CC15OuQmevVqKReholUvy14N1FotIgNgV732l7bJ/ri7JmPakfssa8
+	 h1zuvkUHoKEqiFBLkbYQWucYi/9LSCscoqoLJ4RRAU917F22SHRET7d56d1RmbJ39ax6j
+	 gi93WgYfO+64SUyH5ngVuGvubJGu7McBv3yVxKozgcPv5VtOdnkiNNPtA7E7D5T29jIrn
+	 Q98Fuw/KbPEHjVwFecbXJic/Zw6BCrfaHKSeiUTjcnF/ambsjXsXhsyKsZ7f3yKtA7Gyv
+	 XCoYYgsp0kvmEQh+fOjNjNvNOnOWbW/BsUiiGN89A8tqSE/KJY28POuSAbFajlZMRxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574813;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=D6yFlOifGAMMhyeN6rsuu1Pul0buY3EQNLah8b7XQ2Q=;
-	b=XHZ7wn4oU6VZHlh6H8iEXztGvtCbUpaC8HbX+1pZIZaLAFEdimXGOizENxkEGM8Uzaxz
-	 +ZMzypfYaTSwuOJSoJtP547H67XJhbY9MZz1XyB4Pjv+KLIkVGO0ygvEcmICzTPf/DC+J
-	 KLHSrMHndIvoF+pjHX11vJPFh1tuqoXuXbNrDi1NJYhntynIsCRFlUp8zhi1O08sqocnS
-	 P9iStC04MsXs4aisFizlOj0VA2PTMwMLrpxziWwrVb9fuhG5dg/7P36f96aBlon7j0C82
-	 ZLCmI32VkX5c+SfVIQ9NeGCOa/ccSJ2micvU4bcJjRn9iEVZ5Vh0s6hc60gLHHatVWg==
+	bh=r5FQmJvovitOqxoL16DkXddA0ClRWUTnpEZm4qFc42I=;
+	b=yvc+ypVcKRhVVbeqIM4gzoo0JVn8ug8/w+PWf+zDumg9iqO6Tjn9F/EJIR5IBH2Hk35z
+	 akWfkUr841zWs8xvML5/2ArohKBPZx7bXeKHTklm/RGZmgfGCbZ490yXu66MRkU4l8q8h
+	 m+yNGShQFE1ynGs5a2+ow7PAdzAGULL8jxvHOBKBQcJKk6Qbhl1lW4ONbNtePQ9i1WUfq
+	 CsowwM2gH2JoeOtdCYqEOFLGlY6Zd7pJiVdRC53mVQ0V4H4+0XmFZaUZf39Y/pRk4yrHn
+	 2C8H2Po6oGHiT5BD9R/z/+FREi7A41qkxmvmd/0AGMCbx8d3FU+XRrkohoycHY/GdTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fITIIqqJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZwP/AmyN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28037606A31F;
-	Tue, 29 Dec 2026 19:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A45606A31F;
+	Tue, 29 Dec 2026 20:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fITIIqqJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBD51F000D9;
-	Tue, 29 Dec 2026 19:59:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwP/AmyN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF7E1F000D9;
+	Tue, 29 Dec 2026 20:06:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798574373;
-	bh=D6yFlOifGAMMhyeN6rsuu1Pul0buY3EQNLah8b7XQ2Q=;
+	s=k20260515; t=1798574813;
+	bh=r5FQmJvovitOqxoL16DkXddA0ClRWUTnpEZm4qFc42I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fITIIqqJxdrMYIbuZnr+OzFRYqkBpKcoxpcVrgogLdUDcc4ZPOmal0qIAMzNU0dXT
-	 beFXRxWBpu6yLNAawBiDyl08YI6fgSrJ4cK6XB2C9wxYWpZM4ck8wSrmFHuzdzBLr0
-	 6V+u+7YU53LJpUGN2qSpEV+aNC8TXotTgVAcFEyE9Q5eRwf7Oq7Rs7+k+OMYmWm2FN
-	 /nQw0qViWff4uQDDrTc+tlmRG3Ke7s/dx/RmS80ub644cYJZgCHc7GXqlFIvZ0JOuw
-	 /K5YI2Ub6hlTy7b5sDmjdBWnYji7unyoC9foeDd3lNSoAjCIWYhT9wfviTNjhvB2zo
-	 9zuLhQchX2gSw==
-Date: Tue, 29 Dec 2026 19:59:21 +0000
+	b=ZwP/AmyNTHKH2SZGRchQ8k5+uOY1g5ykZaQHiwAhKUhnoWuWw1KBwaIZqXrbYwKN0
+	 /zF59u3tBOEU2MWMBAp/2akArLpz/zjVhvd1HsMX6S12pfJCoG2AvagkpSgCnusA5w
+	 fUsfRfyQtGOiFb5guhKl89J9R+vSxLAojibaHeIpodA4Y3fJ3RVK8tqE3e1JGU45p6
+	 Viq3NhU1lZ8WRKkQmRZfx9//bWbdJ+tTJWDdKFqkDAl36iliJdV5FzaGVU0VrDShRh
+	 pX7nmq8HRMqaaHlNaTL+qITVg4LOTEHd5odJ5UkVT/hfYBzerL87+Dtr+IK1yZZHwG
+	 7N9EEyKLLHk+A==
+Date: Tue, 29 Dec 2026 20:06:41 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Rodrigo Alencar via B4 Relay
  <devnull+rodrigo.alencar.analog.com@kernel.org>
@@ -53,12 +53,12 @@ Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
  Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 06/11] iio: frequency: admv1355: add automatic LO
- nulling
-Message-ID: <20261229195921.2c0a33dd@jic23-hlaptop>
-In-Reply-To: <20261221-admv1355-driver-v2-6-c8e081967204@analog.com>
+Subject: Re: [PATCH v2 07/11] iio: frequency: admv1355: add filter and gain
+ LUT support
+Message-ID: <20261229200641.19e16a6e@jic23-hlaptop>
+In-Reply-To: <20261221-admv1355-driver-v2-7-c8e081967204@analog.com>
 References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
-	<20261221-admv1355-driver-v2-6-c8e081967204@analog.com>
+	<20261221-admv1355-driver-v2-7-c8e081967204@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -72,43 +72,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 10:16:01 +0000
+On Mon, 21 Dec 2026 10:16:02 +0000
 Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
 
 > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 > 
-> The device has an automatic LO nulling loop that measures the LO leakage
-> with the internal ADC and envelope detector, and minimizes it by
-> adjusting the I/Q LO nulling offset currents. It is supported with the
-> complex IF and IF hybrid inputs, and for LO input frequencies from
-> 12.5 GHz. With the baseband input, running it returns -EOPNOTSUPP.
+> The device has two lookup tables (LUTs) for fast switching of its
+> settings, with the entry selected by the ADD_F/ADD_G balls, an SPI
+> pointer, or an internal state machine stepped by the ADD_F4/ADD_G5 balls,
+> and optionally applied on the LOAD pin edges:
+> 
+> - the filter LUT, with two pages of 32 entries, each one covering the
+>   LO filters, RF band, mixer band and sideband, LO phase and nulling
+>   offsets, IF fine-adjust attenuators, RF filters and GPO_F outputs.
+> - the gain LUT, with 67 entries covering the DSA1/DSA2 states and the
+>   GPO_G outputs.
+> 
+> Load the LUTs through the firmware upload interface, named
+> <iio device>:filter_lut and <iio device>:hardwaregain_lut. Each blob has
+> a header with a magic number, a CRC32 and a format version, followed by
+> the LUT configuration: the pointer source, the state machine parameters,
+> the LOAD pin usage and the GPO output enables. The header is followed by
+> all the LUT entries, both filter LUT pages included, so the blobs have a
+> fixed size.
+> 
+> Uploading only loads a LUT, and is rejected while the LUT is enabled.
+> Each LUT entry is a preset, selected and enabled through the filter_preset
+> device attribute, as the filter LUT controls settings of all the
+> channels, and the hardwaregain_preset attribute of the RF output:
 
-Add some info here on why this might be needed at runtime as opposed
-to for instance just doing it unconditionally at driver probe (+ where
-you need to redo it because some other action destroyed the calibration).
-
-Many of the calibrate controls we have are there because the device requires
-some external setup to do the calibration, rather than being something
-purely internal which is what I think is going on here.
+This bit about the preset needs to refer to the other control mechanisms.
+If it were just about doing things quickly I think we might implement
+double buffering but probably nothing beyond that.
 
 > 
-> Add the in_altvoltage0_calibbias_calibration attribute, following the
-> calibbias_calibration naming of the ad7746 driver, to run the loop as
-> described in the datasheet Rev. A: set up the ADC and the LO nulling
-> block, tap the envelope detector of the selected RF band, run the loop
-> for 1 ms and then stop it. The power-down and ADC mux settings, which
-> the sequence changes, are restored afterwards. If the loop cannot be
-> run, the previous offsets stay selected.
+> - writing a preset selects the entry through the SPI pointer, and the
+>   filter LUT page for the filter presets 32 to 63, then enables the LUT.
+>   With another pointer source, the entry selected by the pointer is
+>   applied instead.
+> - writing a negative value disables the LUT.
+> - reading returns the entry being applied, from the LUT pointer
+>   readback, whatever the pointer source, or -1 while the LUT is
+>   disabled.
 > 
-> The loop selects the automatic I/Q offsets, which the device keeps
-> internally. Writing a calibbias attribute of the LO I/Q channels
-> afterwards disables the loop and switches both paths back to the manual
-> offsets, as the datasheet describes for manual LO nulling.
-> 
-> A temperature read also runs the loop, with the ADC on the temperature
-> sensor, which loses the automatic offsets. So after each temperature
-> read, even a failed one, run the automatic LO nulling again if it is in
-> use, unless it is no longer supported by the input and LO frequency.
+> While a LUT is enabled, the channel attributes of the settings it
+> controls return the values applied by the LUT, read back from the
+> device, and writing them, or running the automatic LO nulling for the
+> filter LUT, returns -EBUSY. As temperature reads do not run the
+> automatic LO nulling again while the filter LUT is enabled, disabling
+> the filter LUT does, if it is in use.
 > 
 > Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
+>  	  Say yes here to build support for Analog Devices ADMV1355
+> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
+> index cd707ce06b8e..dcfa547e9974 100644
+> --- a/drivers/iio/frequency/admv1355.c
+> +++ b/drivers/iio/frequency/admv1355.c
+
+> +
+> +static enum fw_upload_err admv1355_filter_fwu_write(struct fw_upload *fwl,
+> +						    const u8 *data, u32 offset,
+> +						    u32 size, u32 *written)
+> +{
+> +	const struct admv1355_filter_lut_fw *fw = (const void *)data;
+> +	struct admv1355_state *st = fwl->dd_handle;
+> +	unsigned int i, j;
+> +	int ret;
+> +
+> +	if (offset)
+> +		return FW_UPLOAD_ERR_INVALID_SIZE;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	if (st->filter_fwu_cancel)
+> +		return FW_UPLOAD_ERR_CANCELED;
+> +
+> +	/* The LUT contents are only replaced while the LUT is disabled */
+> +	if (st->filter_lut_en)
+> +		return FW_UPLOAD_ERR_BUSY;
+> +
+> +	st->filter_lut_loaded = false;
+> +
+> +	for (i = 0; i < ADMV1355_FILTER_LUT_ENTRIES; i++) {
+> +		for (j = 0; j < ADMV1355_FILTER_LUT_ENTRY_SIZE; j++) {
+
+Where possible declare loop variables as
+		for (unsigned int j = 0; etc
+to keep the scope clear.
+
+> +			if (j == ADMV1355_FILTER_LUT_UNUSED)
+> +				continue;
+> +
+> +			ret = regmap_write(st->regmap,
+> +					   ADMV1355_REG_FILTER_LUT +
+> +					   i * ADMV1355_FILTER_LUT_ENTRY_SIZE + j,
+> +					   fw->entries[i][j]);
+> +			if (ret)
+> +				return FW_UPLOAD_ERR_RW_ERROR;
+> +		}
+> +	}
