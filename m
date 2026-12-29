@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576426;
-	b=msD5qYGkMSptxP7CCuuLsYfrT4eqNKlTUbhbAW+iKbv6bgF3+dgCAW6hrUzArBQ5sc5u
-	 TMZ6bg35W2rfP4REVA7xqdEpw1/aRnYNHqO46DvVYcZINmse7ApQzd+bhnqNqekg1tHCz
-	 EvhKkAH+V9eryGj65W54b1l+isSbPl4ikZxM1N8nLq6oybH1U/gWof8ZRyrBUgTPT84h8
-	 fOOIetS0H3g2Z5G/QxC5ASCNYwWEKvPX5rPYcbltQgx9c5HV3CanyuDtt6B9tam5Ff5Yg
-	 fomxZSktERvf6P7kZ7sdgd0q8TkxMBVOA5qPdRMj6vci6Fd3nTscfnmPmtWfUEVI0Tg==
+	t=1798576539;
+	b=Bo/AJVtjCE2NSzpOz0nBPOrHW5I6b3cyWzbonHv74TddPiMgLvHNfd4MyyEuqA3c/7Gi
+	 ssu2QNdj0ns9ezVi3mRhIk27w1VXb2WHIuU9EHVXC2Ua3/c0WxV2X7YlCavb3BI+V5zEw
+	 NA1eczDg3jckvs3vkDd3mhN+c4BqBAEA5qBATyHa7xM29j6ONGwxoHIvbBeZAtj0cyY/5
+	 /nZhxwywdjFOcrMpoKkTY7DGMx2GkGRD02EeobLHQJ5s2t3P23txlCgEJRzhqAb7XWSnm
+	 /Qcq6hQi5mRm1PVW1q2fO9iVOL/v7uhTxkQQNDQdJ0crXSyZ+S4H54IO0/Cc21IZu4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576539;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OJbjWR0SidWNoSUWb1naiQ6ZDFqfaxxE99l5v2o5Nkw=;
-	b=f6519Xyp3FhK60zwzSemhpjjqkvIJWBsfcaBjjwMK03hlpkHComc9iwUhjUdQG7+NvXr
-	 JpIPuXnLltyLtLQ1qASCxOwIoGnHMYPwUDKZ7/pWPLyGtVabQjx0L5dhYqefzL7Tl/IoW
-	 AFhyPWt5A0AohRXwgnmU7uEwbIfA1HGYNtS3c4wvYynfgxuFnuE87EEzIWkygpW5111sR
-	 uHDB7iN0Tt0l6s2yvbWxYNngpPRz1u7w9P6BKPqgFd5Mm4caQN6iAc5uCfHpl6eeqYGmL
-	 w1RsC3QYDWDglQg27AyW14K4uBi1sPPD8r4z3YCSqTLWFj2jwrp6IATpn7Z+dxaLbkQ==
+	bh=Kr1FJLhqtJoxeLVijzIhooUpX6EOGnLmGIRI6Nic0h0=;
+	b=NY8VRSckE7UiwfGSaCxfuUyn5MEHpUkw2bZQO/Rl4qV1WQSxv5LHpzFFvf9KeHpyI5JM
+	 s90g2mjx0Kn3DDQi06/lWDIaTUx61+8t7tS4riSfroaez2HN0jxMFvkn34Ty3RX9qY/fx
+	 ouDONgyKX3E5rq8k4/KurzRpXWi94hQlkdmzHDY+hSWcp3GpKJ8D5SCdLjk0OHVr0GXik
+	 8R9T5IQpHMf7Wl1gMhWP6v1u3pOpZytraPOkJUr8O1BnOR5XmuBPjmp5R1VNxx9GdB9hO
+	 51oAgoBBXG512UghaTt6y0bfvlwI9FwcqEMJU75uI4Pgv+iwAh9x77l5w1LODWQesdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0FUxR+W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Fo0eJd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DA2606A31F;
-	Tue, 29 Dec 2026 20:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BADC606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 20:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0FUxR+W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C83E1F000D9;
-	Tue, 29 Dec 2026 20:33:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Fo0eJd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A39571F000DA;
+	Tue, 29 Dec 2026 20:35:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576426;
-	bh=OJbjWR0SidWNoSUWb1naiQ6ZDFqfaxxE99l5v2o5Nkw=;
+	s=k20260515; t=1798576538;
+	bh=Kr1FJLhqtJoxeLVijzIhooUpX6EOGnLmGIRI6Nic0h0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=L0FUxR+WWn3Z9SIqFV6ujxnv1Dc69AUDNbso0Z+28wmrXC3fLJj+8FyDzpbrxMYFD
-	 FS0Bvjhki5SlNW3SM8AxofZnRyLgmYOi73HQWTyVI48RRtrkTihBZu+9FHugOdX0m4
-	 yNavxcniMpuuotdQyOx1ulMrsg5JLA7y6mN3Wq+P3g0s3AZcdk298G82nRP7laKTJ2
-	 tF31GANHT2rFgjX3oY/XGd86nOqBDKuUvUVbSoCNjSjUmxgdZ+RK0aPsMDQCjU6jFK
-	 L79WjM4crf6N9LhLPXNV9pfrVywcLkokSHKDdLsnRs94KHtFmJKle7DddPuFPqXgGz
-	 /SP+4Qp5Tg9mw==
-Date: Tue, 29 Dec 2026 20:33:37 +0000
+	b=f3Fo0eJd8Pmg56rfM4Uqt0h6QhnsPv0c7j9Od4Jp+4ONLLLonRPw1uMr7V44sKgOF
+	 EdCnfLnYXHlfh8Rul5aqsyKaD3cmltc4hx9i4ophhL4pbT+GtfXG0Jxi3LlT6pael/
+	 CpzxTEjiAGHbv5g5ZSIBDj6pfIOW7Q1o6NhlAVf8B6XOIJhgm04I+GgNAz3uELouzZ
+	 qvwDewb3p45VlXboPpMhPW9+ICFsrQRR0WO30FQw70NRAJ1KO6tXyP5z946OhFrLx0
+	 qkbcj0ia1IWn+hy+8g6k1byZ865NIclZJqJ4aXbaqcNXzdGsoTtUAPWNQAA2jSWuXs
+	 wa0KUXTqtZIqw==
+Date: Tue, 29 Dec 2026 20:35:30 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Miao Tianzhong <3514767322@qq.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Krzysztof
- Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Conor Dooley
- <conor.dooley@microchip.com>, Guenter Roeck <linux@roeck-us.net>, Aurelien
- Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
- Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v4 0/3] iio: adc: add NXP PCF8591 driver
-Message-ID: <20261229203337.6b816c87@jic23-hlaptop>
-In-Reply-To: <tencent_53A6002739D6A8C17BAEDC0B850DFF6B4A0A@qq.com>
-References: <20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com>
-	<20261220131042.5773d4e4@jic23-hlaptop>
-	<tencent_53A6002739D6A8C17BAEDC0B850DFF6B4A0A@qq.com>
+To: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+Cc: <linux-iio@vger.kernel.org>, <jorge.marques@analog.com>,
+ <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
+ <dlechner@baylibre.com>, <andy@kernel.org>, <linux@analog.com>
+Subject: Re: [PATCH] iio: adc: ad4062: Reject non-power-of-two oversampling
+ ratios
+Message-ID: <20261229203530.50b9ae8b@jic23-hlaptop>
+In-Reply-To: <DNPMD8DKA3A0.3POMTN4WY5K5J@jakkapong.dev>
+References: <20261220093714.23284-1-me@jakkapong.dev>
+	<20261220125319.50970478@jic23-hlaptop>
+	<DNPMD8DKA3A0.3POMTN4WY5K5J@jakkapong.dev>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,28 +66,81 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 09:47:44 +0800
-Miao Tianzhong <3514767322@qq.com> wrote:
+On Sun, 20 Dec 2026 21:11:34 +0700
+"Jakkapong Saksrisuwan" <me@jakkapong.dev> wrote:
 
-> Hi Jonathan,
+> On Sun Dec 20, 2026 at 7:53 PM +07, Jonathan Cameron wrote:
+> > On Sun, 20 Dec 2026 16:37:14 +0700
+> > Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
+> >  
+> >> AVG_CONFIG register only support the oversampling with the power of 2.
+> >> Reject values for which is_power_of_2() is false so the driver does
+> >> not silently program a different averaging ratio.
+> >>   
+> >
+> > So what happens today if another value is programmed? What happens at the
+> > edge conditions?
+> >  
+> As the output is the average of the over-sampled datapoints, the impact
+> is not really visible as output, likely rounding differences.
 > 
-> Thanks for the review. The PCF8591 does not require the external clock to
-> be present before VDD; the safer order is to enable VDD first and the
-> optional clock afterwards, so the clock is not driven into an unpowered
-> input. I reordered the probe accordingly and will send v5 as a follow-up.
-> With devres the clock is also disabled before the supply on teardown.
-Sounds good. I'll pick that v5 up once you've sent it.
-No rush though as we are very early in the cycle.
-
-thanks,
+> curently it takes the floor of log2 and write that "val - 1" as register
+> value. When the value of 3 is used, we get "ilog2(3) - 1" , which is 0.
+> From the datasheet 0 equal 2x oversampled.
+> 
+> To summarize. When users asked for non supported oversample values, They
+> get the highest power of 2 of what they asked.
+> 
+> |   asked                  |   oversampled    |
+> |    3                     |        2         |
+> | 5, 6, 7                  |        4         |
+> | 9, 10, 11, 12, 13, 14, 15|        8         |
+> 
+> I can see that this is more permissive, and the change would break any code
+> currently asking for non supported values. 
+> 
+> 
+> >> Datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/ad4062.pdf
+> >>   
+> > No blank line here.  
+> >> Fixes: d5284402d28f ("iio: adc: Add support for ad4062")  
+> >
+> > Unless something actually breaks (rather than giving slightly unexpected rounding)
+> > no fixes tag.  
+> understood
+> 
+> >
+> > I'd have been keen to have this protection in the original driver
+> > that we merged but now we have had code out there a while, I'm less than
+> > certain we want to reject out of range values.  Probably fine to do that
+> > for this driver as it provides oversampling_avail and so hopefully only
+> > values that match were ever written.  Even so, needs a commit message
+> > that talks more specifically about that ABI change.  
+> Will do.
+> Can you confirm if v2 is warranted based on the potential drawback of
+> the patch?
+> I'll look forward to other comments as well.
+It doesn't seem clear cut, so let us not change this interface.
+Thanks for the extra info!
 
 Jonathan
 > 
-> I left the control byte ASCII art as it is for now, since it is not needed
-> for this fix; I can turn it into a define and drop the drawing as a
-> separate follow-up if you prefer.
+> >>  1 file changed, 1 insertion(+), 1 deletion(-)
+> >> 
+> >> diff --git a/drivers/iio/adc/ad4062.c b/drivers/iio/adc/ad4062.c
+> >> index 8dadb978d762c..3c69dbe3a6dc4 100644
+> >> --- a/drivers/iio/adc/ad4062.c
+> >> +++ b/drivers/iio/adc/ad4062.c
+> >> @@ -333,7 +333,7 @@ static int ad4062_set_oversampling_ratio(struct ad4062_state *st, int val, int v
+> >>  	const u32 _min = 1;
+> >>  	int ret;
+> >>  
+> >> -	if (!in_range(val, _min, _max) || val2 != 0)
+> >> +	if (!in_range(val, _min, _max) || val2 != 0 || !is_power_of_2(val))
+> >>  		return -EINVAL;
+> >>  
+> >>  	/* 1 disables oversampling */  
 > 
-> Thanks,
-> Miao
+> 
 > 
 
