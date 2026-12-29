@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798578577;
-	b=QCIO6ik/LdWBDupckYlix2vHGFtnrAY6lM2xDhQxR9PpvzWvqnPzJNUEfPn7vNreGWqw
-	 4qKhohi3yjSmE2H7UQ7TL+cMlghPMqznh8Rk1V7U6jGOzYCORH8KkXGKBWm/69WMYnQcu
-	 uZ/TXnzi4HNsHfunqN8ba+hBX9t/H4fHCRUFvy+BLEhqnPfHu5g066ItzbNJyrqDlMX3R
-	 i5gtviWn8QgtPEcBpnG5Lt4Yk0cYr/G+MlGymqB2m2vpVsLR9yXHJ1bvOBETXrP1hgSpd
-	 2XEd9q1M+JNY05hfC2Lldqg3bW7sURSYUdSUidGzkt+UQjoGMtQiQYrPysa4Zf4V++w==
+	t=1798580292;
+	b=JvehTIFt2X1ar/UucgsXI5whuS7oN9fO6U2XIb/4d3/ycl4OeT4cvkBMOzWHmwSPt9HB
+	 5Z80MGzhATccVmFG8S3F/I5A6sQN6yqBR9uO/C12O+0w6BIP0e7b9ErbnCqOV3B51zwn3
+	 DfOtoVsCjzfd5P4LaJmY0iP6P5LxkVOHBYx5G0/83sZFG2IVHB+v9qpUFVDw6ubbiP5g8
+	 Ef5Ym6kQhGZDp7P+RFIvqceYYr3nZE70ScPl3Wl8cLNA2jiXJ3RXn7DabaHNh9h+AKB0S
+	 WMyfPA60hankowq8amogEsCYyi2GHmwSyoz3nNwsQI1T6Bioxyaz/PbkVsrcFwNwgEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798578577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798580292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=5WzLM7sr7O1Uf1rJLmw8cAViCJzzfqcUvz4BnwYGwzA=;
-	b=lCYHUnVDcmOEPedhg4JFCPvjjavIyKW0sdNUy8OhoVaH+Yl07/7pKdO38PAGtH1lKhsG
-	 t7mvKU7fiFJjVAxjikoVVRbqmN69qnKnkTfP6F2sm5z/gZQmfhVt5LzfBno2YAocgYLhJ
-	 L6Am71u+b7bKwWXuXo1AnGE6r8McZgz0ET9V0hTPyOq6Wk6NoWoPvDK4MjN7pjVfx/HhD
-	 QV4BlASW586JiL/XyFe+sw00bWnZDonNdZbj17BviyOxvMT4/5BXmm0plW1bTHYr4+mI1
-	 kr5PrWJdQI1gcAvKcdFtzAUN7Mepvjv8hPWHfgbskEmL7lwDlyi+ASGaPWls8yS5v5Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3EuGRgRByJBAb0uzMSj2VEZuJNqvjekxD1GhctPGw6E=;
+	b=VHyXDDaBB7DAr0xQr1kViFURu/7GcZNUmlhmel9gBc85BDXHESoyk11fLH/+KGwk1BUP
+	 0PSCgHcIOnePfGrjdQP9z8DrQ32GtN2/fJmloLnvSioVMIZKzXC/E/AYpnvbyqk/rJOp1
+	 tx7oIcAvidVkyrBFkHUKQjKEsYs8Mkk/PB1OFUcuKaRthLdAe7nUZwJHiXOt06srFzNHX
+	 oBvncv8wyY+5OihQ2wMkzPCrH/2LV4p1W9HmnipO8IKRoVcItgQ5QkiFXCr0eO8YO47J7
+	 DcYhwriSgnvz7eMPgey1x5tQ+RHSBbr2RIqd7AvGJo5aeVra8U0H/dHxHVJf6quUxUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BuRepFEW;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wKrOPB0;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD486606A335
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 21:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD486606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904F5606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 21:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904F5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BuRepFEW
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aa8523538so7389587eec.1
-        for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 13:09:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wKrOPB0
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso51835295e9.1
+        for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 13:38:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798578576; x=1799183376; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5WzLM7sr7O1Uf1rJLmw8cAViCJzzfqcUvz4BnwYGwzA=;
-        b=BuRepFEWSx7TDxGF2pbehwHt7fsNMR6n53D7AkpEtvWlaTJKTBaAG9OLxz0BEV+iHD
-         AR32vT6ywPYZZ/CtfWJKIm0YPE7FPA850rRuujlnDqTVbUUGLYPTW+vBU1guCAQ9P45D
-         j25VZik7O0UmrV9Y9KwGQNBI94YTRZAsKiW9U03v+iln0t/MBgI5bT1tI/GVXpE83hMC
-         lWAP5d68L6RQE9o+4lJWiU60OI7k9B3tPAmgFrgCnBli697BvOhbdCLv/0dVlZ4mm4lS
-         cQfiiCQTZTAFORYUlPpfwBiXlkfdxEEWXeKgpNuTkxsrbZ3+1JwojfVf2SXBCwxikj+i
-         OCqg==
+        d=gmail.com; s=20260707; t=1798580290; x=1799185090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3EuGRgRByJBAb0uzMSj2VEZuJNqvjekxD1GhctPGw6E=;
+        b=0wKrOPB0pUYUaiM+PEWPTxYChaNLQ8d0WBHFYKFlL0eneLNczyQyhiSvxsVi3FiZJa
+         xLOZK9HNpQ+JjiUeYUxo871L8f+LkcvL5u4ArXm5pv1I9mO6jxmInEBVMdWJzyVaOANN
+         mCQ69fCzi0NIEe7OMFX+DbsztB6WD2/NMEHhtaGnWcjEfvFqDahIppDT0H9+n/K+fmfD
+         Ab2dayLDlHA8Bo6PQkcENuQ1ynVNPOtYcgH9BA+/B6ez0fkYJlbG/citm9y7SOIHrA4F
+         PVRT0j0m2NJ51JRVug98VypoZU4PUbjYdWzTbVXAtH3obED2rAKGhfZ7L+aDfcXPDvze
+         CF0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798578576; x=1799183376;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798580290; x=1799185090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5WzLM7sr7O1Uf1rJLmw8cAViCJzzfqcUvz4BnwYGwzA=;
-        b=fWl847uNn15DRRBV3PG6+Dx8UUGBXscaBvQEOiCE3O6gotScsL6P/JK5wthlxEDT1l
-         B2b346wXrfXMFoY3F4k6PnTMydKl7MkXTPQzMdxNGbWAGt021rrcM5OqiITnJwzRwKil
-         cXr7Je3BdV3WLmNjIazv05SHfO8rHyo55qle94MQMogQBxkq6c9GrUlQvE71KUbTozEl
-         XBRrYaYagf5cIbjhkl5HSqfB+/GiwF9MTYqIpsuPn0sysJu1OUEXgFyoM3fbJWIYlC3e
-         F5SzTHH/Uz7uF5p05Cy7GX3SMLMxtP6a7UWE/8ukrAzkCRf47V3qJOdpLAQs2SxOEkRk
-         R6qg==
-X-Forwarded-Encrypted: i=1; AL+hErF9sDeTo8SGUGkX/r92nUpuv+frjKkNpmPh30jezfwEF1cGxRFBTML9rLnp/tHg/i1TPJFsW6f2SiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMz6OnBL0tHgEe82FMztbYjzPJ8bLjVZnX2B9Cm+1cj4hcRks6
-	pS/Ys4pPkIgGt+I9LUVLfdKzMoq0QSn/MW9QDq5LTnED5+5X1deTLsxxusJFXGam1a1CdX082SL
-	aZ2T3dSUgz8XMKw==
-X-Received: from dycmq16.prod.google.com ([2002:a05:7301:790:b0:38a:adc2:db69])
- (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:f692:b0:38a:cc6b:bbbe with SMTP id 5a478bee46e88-38b2788a73emr36545486eec.18.1798578575289;
- Tue, 29 Dec 2026 13:09:35 -0800 (PST)
-Date: Tue, 29 Dec 2026 13:09:23 -0800
-In-Reply-To: <20261229210923.3313101-1-scollyer@google.com>
+        bh=3EuGRgRByJBAb0uzMSj2VEZuJNqvjekxD1GhctPGw6E=;
+        b=JRJXZL2wuMgaFsAxAZE/cBbwvX/6letYa9evFBKKPbA8JmpD1T71MGE5S0beWO8P0j
+         QHAk0FO4o4jO4brEy7wQK/vaJaq8jfpGuQW0pFiVYHB/hp96Cy3hG8ZMC0WTD7YyJPeS
+         BLMWQuwn68m6ue2Z7aMVoPtaLQeWyrd7pW7BBWYnparoaNqrhhAYqPrQUwEaoCE084Ng
+         SO4GJaDan2fwGw+CFuev/KWogNWNu8mBhyjndFSDc8ONbJhR2V2k61vEf9WCwt+7AfMN
+         i6RK5gQWx6ID42Lw0tCZM1y8nc6yK4Vyh5CI+IL2VY4LoDLa2iYnSCdhkX1cCgYybw3o
+         lIzg==
+X-Gm-Message-State: AB4q+uFfMd/3/QzgPBH++7XdDxjmVHo7E30wiRnGvSn5q6dJdmbJNSju
+	DQMZs9wH5B/nT1HcgjlYoj70c0G1EsKq5TdnB/ap1ZImZ1hBhwlS5YPfBhCzOqqt
+X-Gm-Gg: AZFdTZdFBS4NvV4yePLEuBNOAs6GWcs+nM7HiPL2RAGWOP5cDG3NB3kd244LQkiLzQy
+	z6eIXybdFvF1JqV023/xLpoZAxgDt2UNL9gWdwqEMKbtBWPw1wY1RJxV53aDHdEdH+iB4lq5smF
+	QL6/2F9jYAwpWXoCVhx4X9gIZ0B7GTegSM5kwULq+1Vkxf20zBH0UPHoIuE7d5XXE7R5x0C5M2w
+	j8e91cdRDB1yjTIaoKw9dLPQvDVpJAaelnpnc8TIHWXx5TrsEvQnfAcecsFe7G9qxw82KcfdAZp
+	DpKNHP9MdMc7K6zrLz8W1rHkNHLVXKee6O+zeD8rygFkBWUbTaaanNjBqHsXoWjhi23AmcMjD1r
+	kQ80LXNuqu7LCiTH281qhrCT3DcfHUUAuyj3dik7csVFOR1lgj5SlPt/vlHW/8lrH++mrx132zu
+	CxML8BrG8AnUcAMJvuAxk3nNZsOKWFTWlhD4iSZDXdz4QX715S2spefE0h+cewHlz970EK+GaEn
+	vXbhygKb5U3ZHz6lfA2X1jWrVtg9mlMlmEce/tPBfQK2kk2MxSlwzX9c0F8ysDD8ujUFpuicQ6e
+	CvBU+Qi8JHt3CM6ffvXHAoA8vfH+SLieCAv6kcFZpoT9sUeftFnpliBj+RN+/Bv0CXVrygq+Enk
+	jU/6+5zyE3as=
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c9a2:a608 with SMTP id 5b1f17b1804b1-4bdcf8e4b2dmr378569465e9.32.1798580289888;
+        Tue, 29 Dec 2026 13:38:09 -0800 (PST)
+Received: from localhost.localdomain ([196.235.226.242])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm44799515f8f.55.2026.12.29.13.38.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 13:38:09 -0800 (PST)
+From: Salah Triki <salah.triki@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Salah Triki <salah.triki@gmail.com>
+Subject: [PATCH] iio: adc: ti_am335x_adc: check dmaengine_submit() error and propagate DMA start failure
+Date: Tue, 29 Dec 2026 22:37:55 +0100
+Message-ID: <20261229213756.34264-1-salah.triki@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -78,425 +96,81 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261229210923.3313101-1-scollyer@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229210923.3313101-3-scollyer@google.com>
-Subject: [PATCH v3 2/2] iio: cros_ec: Restore sensor configuration on EC_HOST_EVENT_INTERFACE_READY
-From: Scott Collyer <scollyer@google.com>
-To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
-	Jonathan Cameron <jic23@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>, 
-	"=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, chrome-platform@lists.linux.dev, 
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Scott Collyer <scollyer@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When an integrated sensor hub running ChromeOS EC firmware (such as an
-Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
-the AP stays running (for example, following a firmware panic or a
-host-initiated ISHTP reset), the firmware reinitializes its motion
-sensors to default settings with sampling disabled (ODR = 0), then emits
-EC_HOST_EVENT_INTERFACE_READY. Active userspace sensor streams stall
-until clients close and reconfigure the sensors.
+Check dma_submit_error() on the cookie returned by dmaengine_submit() in
+tiadc_start_dma() before issuing pending transfers, and check the return
+value of dmaengine_slave_config().
 
-Cache each sensor's sampling frequency (ODR), report latency (EC rate),
-and explicit calibration updates (offset and scale in st->calib[]) in
-struct cros_ec_sensors_core_state alongside the existing cached range,
-and register an event_notifier callback at priority -2 via
-devm_blocking_notifier_chain_register() in
-cros_ec_sensors_core_register() for FIFO-backed sensors before calling
-devm_iio_device_register() so early userspace writes cannot miss a reset.
+Propagate tiadc_start_dma() errors from tiadc_buffer_postenable() and
+reset buffer_en_ch_steps and total_ch_enabled so adc_dev is not left in an
+inconsistent state when DMA setup fails.
 
-On EC_HOST_EVENT_INTERFACE_READY, wait for physical sensors to finish
-initializing by polling MOTIONSENSE_CMD_INFO while the sensor hub
-returns -EBUSY, then replay cached range, calibration offset/scale,
-EC rate, and ODR after cros_ec_ready_event() (priority 0) and
-cros_ec_sensorhub_event() (priority -1) complete. Skip restoring ODR if
-restoring an updated range fails so userspace does not receive
-mis-scaled samples.
-
-Signed-off-by: Scott Collyer <scollyer@google.com>
+Fixes: f438b9da75eb ("drivers: iio: ti_am335x_adc: add dma support")
+Signed-off-by: Salah Triki <salah.triki@gmail.com>
 ---
- .../common/cros_ec_sensors/cros_ec_sensors.c  |  15 +-
- .../cros_ec_sensors/cros_ec_sensors_core.c    | 189 ++++++++++++++++--
- drivers/iio/light/cros_ec_light_prox.c        |   8 +-
- .../linux/iio/common/cros_ec_sensors_core.h   |  16 ++
- 4 files changed, 203 insertions(+), 25 deletions(-)
+ drivers/iio/adc/ti_am335x_adc.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-index 2839714f5bc8..e7ce8e2eaff2 100644
---- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-+++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-@@ -159,33 +159,38 @@ static int cros_ec_sensors_write(struct iio_dev *indio_dev,
+diff --git a/drivers/iio/adc/ti_am335x_adc.c b/drivers/iio/adc/ti_am335x_adc.c
+index 79885f50f3d1..c296a9298827 100644
+--- a/drivers/iio/adc/ti_am335x_adc.c
++++ b/drivers/iio/adc/ti_am335x_adc.c
+@@ -232,6 +232,7 @@ static int tiadc_start_dma(struct iio_dev *indio_dev)
+ 	struct tiadc_device *adc_dev = iio_priv(indio_dev);
+ 	struct tiadc_dma *dma = &adc_dev->dma;
+ 	struct dma_async_tx_descriptor *desc;
++	int ret;
  
- 	switch (mask) {
- 	case IIO_CHAN_INFO_CALIBBIAS:
--		st->core.calib[idx].offset = val;
--
- 		/* Send to EC for each axis, even if not complete */
- 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
- 		st->core.param.sensor_offset.flags =
- 			MOTION_SENSE_SET_OFFSET;
- 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
- 			st->core.param.sensor_offset.offset[i] =
--				st->core.calib[i].offset;
-+				(i == idx) ? val : st->core.calib[i].offset;
- 		st->core.param.sensor_offset.temp =
- 			EC_MOTION_SENSE_INVALID_CALIB_TEMP;
+ 	dma->current_period = 0; /* We start to fill period 0 */
  
- 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
-+		if (ret == 0) {
-+			st->core.calib[idx].offset = val;
-+			st->core.calib_offset_updated = true;
-+		}
- 		break;
- 	case IIO_CHAN_INFO_CALIBSCALE:
--		st->core.calib[idx].scale = val;
- 		/* Send to EC for each axis, even if not complete */
+@@ -250,7 +251,9 @@ static int tiadc_start_dma(struct iio_dev *indio_dev)
+ 				     (dma->fifo_thresh + 1) * sizeof(u16));
  
- 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
- 		st->core.param.sensor_scale.flags = MOTION_SENSE_SET_OFFSET;
- 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
- 			st->core.param.sensor_scale.scale[i] =
--				st->core.calib[i].scale;
-+				(i == idx) ? val : st->core.calib[i].scale;
- 		st->core.param.sensor_scale.temp =
- 			EC_MOTION_SENSE_INVALID_CALIB_TEMP;
+ 	dma->conf.src_maxburst = dma->fifo_thresh + 1;
+-	dmaengine_slave_config(dma->chan, &dma->conf);
++	ret = dmaengine_slave_config(dma->chan, &dma->conf);
++	if (ret)
++		return ret;
  
- 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
-+		if (ret == 0) {
-+			st->core.calib[idx].scale = val;
-+			st->core.calib_scale_updated = true;
-+		}
- 		break;
- 	case IIO_CHAN_INFO_SCALE:
- 		if (st->core.type == MOTIONSENSE_TYPE_MAG) {
-diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-index b0204f34b702..a4a2b7caa87c 100644
---- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-+++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-@@ -17,6 +17,7 @@
- #include <linux/iio/triggered_buffer.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/notifier.h>
- #include <linux/slab.h>
- #include <linux/platform_data/cros_ec_commands.h>
- #include <linux/platform_data/cros_ec_proto.h>
-@@ -30,6 +31,7 @@
-  * byte fifo and will trigger an interrupt when fifo is 2/3 full.
-  */
- #define CROS_EC_FIFO_SIZE (2048 * 2 / 3)
-+#define CROS_EC_SENSOR_RESET_RETRIES 50
+ 	desc = dmaengine_prep_dma_cyclic(dma->chan, dma->addr,
+ 					 dma->period_size * 2,
+@@ -262,6 +265,9 @@ static int tiadc_start_dma(struct iio_dev *indio_dev)
+ 	dmaengine_desc_set_callback(desc, tiadc_dma_rx_complete, NULL, indio_dev);
  
- static int cros_ec_get_host_cmd_version_mask(struct cros_ec_device *ec_dev,
- 					     u16 cmd_offset, u16 cmd, u32 *mask)
-@@ -115,6 +117,8 @@ static ssize_t cros_ec_sensor_set_report_latency(struct device *dev,
- 		mutex_unlock(&st->cmd_lock);
- 		return ret;
+ 	dma->cookie = dmaengine_submit(desc);
++	ret = dma_submit_error(dma->cookie);
++	if (ret)
++		return ret;
+ 
+ 	dma_async_issue_pending(dma->chan);
+ 
+@@ -301,6 +307,7 @@ static int tiadc_buffer_postenable(struct iio_dev *indio_dev)
+ 	unsigned int irq_enable;
+ 	unsigned int enb = 0;
+ 	u8 bit;
++	int ret;
+ 
+ 	tiadc_step_config(indio_dev);
+ 	for_each_set_bit(bit, indio_dev->active_scan_mask, adc_dev->channels) {
+@@ -309,8 +316,14 @@ static int tiadc_buffer_postenable(struct iio_dev *indio_dev)
  	}
-+	if (st->param.ec_rate.data >= 0)
-+		st->curr_ec_rate = st->param.ec_rate.data;
+ 	adc_dev->buffer_en_ch_steps = enb;
  
- 	/*
- 	 * Flush samples currently in the FIFO, especially when the new latency
-@@ -207,6 +211,141 @@ int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
- }
- EXPORT_SYMBOL_GPL(cros_ec_sensors_push_data);
- 
-+static int cros_ec_motion_send_host_cmd_retry(struct cros_ec_sensors_core_state *st)
-+{
-+	int retries = CROS_EC_SENSOR_RESET_RETRIES;
-+	int ret;
-+
-+	do {
-+		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		if (ret != -EBUSY)
-+			break;
-+		usleep_range(5000, 6000);
-+	} while (--retries);
-+
-+	return ret;
-+}
-+
-+static int cros_ec_sensors_set_range(struct cros_ec_sensors_core_state *st)
-+{
-+	st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-+	st->param.sensor_range.data = st->curr_range;
-+	st->param.sensor_range.roundup = 1;
-+	return cros_ec_motion_send_host_cmd_retry(st);
-+}
-+
-+static int cros_ec_sensors_set_offset(struct cros_ec_sensors_core_state *st)
-+{
-+	int i;
-+
-+	st->param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
-+	st->param.sensor_offset.flags = MOTION_SENSE_SET_OFFSET;
-+	for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
-+		st->param.sensor_offset.offset[i] = st->calib[i].offset;
-+	st->param.sensor_offset.temp = EC_MOTION_SENSE_INVALID_CALIB_TEMP;
-+	return cros_ec_motion_send_host_cmd_retry(st);
-+}
-+
-+static int cros_ec_sensors_set_scale(struct cros_ec_sensors_core_state *st)
-+{
-+	int i;
-+
-+	st->param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
-+	st->param.sensor_scale.flags = MOTION_SENSE_SET_OFFSET;
-+	for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
-+		st->param.sensor_scale.scale[i] = st->calib[i].scale;
-+	st->param.sensor_scale.temp = EC_MOTION_SENSE_INVALID_CALIB_TEMP;
-+	return cros_ec_motion_send_host_cmd_retry(st);
-+}
-+
-+/*
-+ * Restore cached sensor configuration after an in-place sensor hub reset.
-+ * When the sensor hub restarts, its firmware resets sensors to default range,
-+ * calibration, zero report latency (EC rate), and sampling disabled (ODR = 0),
-+ * then emits EC_HOST_EVENT_INTERFACE_READY. Wait for the sensor to finish
-+ * initializing, then reapply range, calibration, and EC rate before ODR so the
-+ * sensor resumes streaming with the expected settings.
-+ */
-+static int cros_ec_sensors_reset_event(struct notifier_block *nb,
-+				       unsigned long queued_during_suspend,
-+				       void *_notify)
-+{
-+	struct cros_ec_sensors_core_state *st =
-+		container_of(nb, struct cros_ec_sensors_core_state, notifier);
-+	u32 host_event = cros_ec_get_host_event(st->ec);
-+	int ret;
-+
-+	if (!(host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)))
-+		return NOTIFY_DONE;
-+
-+	mutex_lock(&st->cmd_lock);
-+	if (!st->range_updated && !st->calib_offset_updated &&
-+	    !st->calib_scale_updated && st->curr_ec_rate <= 0 &&
-+	    st->curr_freq <= 0)
-+		goto unlock;
-+
-+	/*
-+	 * EC_HOST_EVENT_INTERFACE_READY may arrive while physical sensors are
-+	 * still initializing on the sensor hub. Poll MOTIONSENSE_CMD_INFO
-+	 * until the sensor is ready before replaying configuration.
-+	 */
-+	st->param.cmd = MOTIONSENSE_CMD_INFO;
-+	ret = cros_ec_motion_send_host_cmd_retry(st);
-+	if (ret) {
-+		dev_warn(st->ec->dev,
-+			 "Sensor %u not ready after reset: %d\n",
-+			 st->param.info.sensor_num, ret);
-+		goto unlock;
-+	}
-+
-+	if (st->range_updated) {
-+		ret = cros_ec_sensors_set_range(st);
+-	if (dma->chan)
+-		tiadc_start_dma(indio_dev);
++	if (dma->chan) {
++		ret = tiadc_start_dma(indio_dev);
 +		if (ret) {
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u range: %d\n",
-+				 st->param.info.sensor_num, ret);
-+			goto unlock;
++			adc_dev->buffer_en_ch_steps = 0;
++			adc_dev->total_ch_enabled = 0;
++			return ret;
 +		}
 +	}
-+	if (st->calib_offset_updated) {
-+		ret = cros_ec_sensors_set_offset(st);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u offset: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->calib_scale_updated) {
-+		ret = cros_ec_sensors_set_scale(st);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u scale: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->curr_ec_rate > 0) {
-+		st->param.cmd = MOTIONSENSE_CMD_EC_RATE;
-+		st->param.ec_rate.data = st->curr_ec_rate;
-+		ret = cros_ec_motion_send_host_cmd_retry(st);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u EC rate: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->curr_freq > 0) {
-+		st->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
-+		st->param.sensor_odr.data = st->curr_freq;
-+		st->param.sensor_odr.roundup = 1;
-+		ret = cros_ec_motion_send_host_cmd_retry(st);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u ODR: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+unlock:
-+	mutex_unlock(&st->cmd_lock);
-+
-+	return NOTIFY_OK;
-+}
-+
- static void cros_ec_sensors_core_clean(void *arg)
- {
- 	struct device *dev = arg;
-@@ -365,25 +504,41 @@ int cros_ec_sensors_core_register(struct device *dev,
- {
- 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
- 	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
-+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
- 	struct cros_ec_dev *ec = sensor_hub->ec;
- 	int ret;
  
--	ret = devm_iio_device_register(dev, indio_dev);
--	if (ret)
--		return ret;
-+	if (push_data &&
-+	    cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO)) {
-+		ret = cros_ec_sensorhub_register_push_data(sensor_hub,
-+							   sensor_platform->sensor_num,
-+							   indio_dev,
-+							   push_data);
-+		if (ret)
-+			return ret;
+ 	am335x_tsc_se_set_cache(adc_dev->mfd_tscadc, enb);
  
--	if (!push_data ||
--	    !cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO))
--		return 0;
-+		ret = devm_add_action_or_reset(dev, cros_ec_sensors_core_clean,
-+					       dev);
-+		if (ret)
-+			return ret;
- 
--	ret = cros_ec_sensorhub_register_push_data(
--			sensor_hub, sensor_platform->sensor_num,
--			indio_dev, push_data);
--	if (ret)
--		return ret;
-+		/*
-+		 * Register before exposing sysfs via devm_iio_device_register()
-+		 * so early configuration is not lost on a reset. Run after
-+		 * cros_ec_ready_event() (priority 0) and
-+		 * cros_ec_sensorhub_event() (priority -1) so protocol state
-+		 * and FIFO interrupts are restored before re-enabling sensors.
-+		 */
-+		st->notifier.notifier_call = cros_ec_sensors_reset_event;
-+		st->notifier.priority = -2;
-+		ret = devm_blocking_notifier_chain_register(dev,
-+							    &st->ec->event_notifier,
-+							    &st->notifier);
-+		if (ret)
-+			return ret;
-+	}
- 
--	return devm_add_action_or_reset(
--			dev, cros_ec_sensors_core_clean, dev);
-+	return devm_iio_device_register(dev, indio_dev);
- }
- EXPORT_SYMBOL_GPL(cros_ec_sensors_core_register);
- 
-@@ -445,6 +600,7 @@ static ssize_t cros_ec_sensors_calibrate(struct iio_dev *indio_dev,
- 		/* Save values */
- 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
- 			st->calib[i].offset = st->resp->perform_calib.offset[i];
-+		st->calib_offset_updated = true;
- 	}
- 	mutex_unlock(&st->cmd_lock);
- 
-@@ -835,6 +991,8 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
- 		ret = cros_ec_motion_send_host_cmd(st, 0);
- 		if (ret)
- 			break;
-+		if (frequency >= 0)
-+			st->curr_freq = frequency;
- 
- 		/* Flush the FIFO when a sensor is stopped.
- 		 * If the FIFO has just been emptied, pending samples will be
-@@ -862,10 +1020,7 @@ static int cros_ec_sensors_resume(struct device *dev)
- 
- 	if (st->range_updated) {
- 		mutex_lock(&st->cmd_lock);
--		st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
--		st->param.sensor_range.data = st->curr_range;
--		st->param.sensor_range.roundup = 1;
--		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		ret = cros_ec_sensors_set_range(st);
- 		mutex_unlock(&st->cmd_lock);
- 	}
- 	return ret;
-diff --git a/drivers/iio/light/cros_ec_light_prox.c b/drivers/iio/light/cros_ec_light_prox.c
-index b1c92de7922a..6a723eaa0fce 100644
---- a/drivers/iio/light/cros_ec_light_prox.c
-+++ b/drivers/iio/light/cros_ec_light_prox.c
-@@ -133,15 +133,17 @@ static int cros_ec_light_prox_write(struct iio_dev *indio_dev,
- 
- 	switch (mask) {
- 	case IIO_CHAN_INFO_CALIBBIAS:
--		st->core.calib[idx].offset = val;
- 		/* Send to EC for each axis, even if not complete */
- 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
- 		st->core.param.sensor_offset.flags = MOTION_SENSE_SET_OFFSET;
--		st->core.param.sensor_offset.offset[0] =
--			st->core.calib[0].offset;
-+		st->core.param.sensor_offset.offset[0] = val;
- 		st->core.param.sensor_offset.temp =
- 					EC_MOTION_SENSE_INVALID_CALIB_TEMP;
- 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
-+		if (ret == 0) {
-+			st->core.calib[idx].offset = val;
-+			st->core.calib_offset_updated = true;
-+		}
- 		break;
- 	case IIO_CHAN_INFO_CALIBSCALE:
- 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-diff --git a/include/linux/iio/common/cros_ec_sensors_core.h b/include/linux/iio/common/cros_ec_sensors_core.h
-index 25af3bfbef42..fc18f7422c47 100644
---- a/include/linux/iio/common/cros_ec_sensors_core.h
-+++ b/include/linux/iio/common/cros_ec_sensors_core.h
-@@ -10,6 +10,7 @@
- 
- #include <linux/iio/iio.h>
- #include <linux/irqreturn.h>
-+#include <linux/notifier.h>
- #include <linux/platform_data/cros_ec_commands.h>
- #include <linux/platform_data/cros_ec_proto.h>
- #include <linux/platform_data/cros_ec_sensorhub.h>
-@@ -37,8 +38,18 @@ typedef irqreturn_t (*cros_ec_sensors_capture_t)(int irq, void *p);
-  * @type:			type of motion sensor
-  * @range_updated:		True if the range of the sensor has been
-  *				updated.
-+ * @calib_offset_updated:	True if the calibration offset has been
-+ *				updated.
-+ * @calib_scale_updated:	True if the calibration scale has been
-+ *				updated.
-  * @curr_range:			If updated, the current range value.
-  *				It will be reapplied at every resume.
-+ * @curr_freq:			Current sampling frequency in mHz, reapplied
-+ *				after a sensor hub reset.
-+ * @curr_ec_rate:		Current report latency in ms, reapplied after
-+ *				a sensor hub reset.
-+ * @notifier:			Notifier to restore sensor state after a
-+ *				sensor hub reset.
-  * @calib:			calibration parameters. Note that trigger
-  *				captured data will always provide the calibrated
-  *				data
-@@ -61,7 +72,12 @@ struct cros_ec_sensors_core_state {
- 	enum motionsensor_type type;
- 
- 	bool range_updated;
-+	bool calib_offset_updated;
-+	bool calib_scale_updated;
- 	int curr_range;
-+	int curr_freq;
-+	int curr_ec_rate;
-+	struct notifier_block notifier;
- 
- 	struct calib_data {
- 		s16 offset;
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.43.0
 
