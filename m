@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567911;
-	b=T1J8MsPrRKBNBP7tq4zlI6vSRnwyHO5PjGEdjEYp//jo0U2dwgyGAbZlKal20OhAbeLt
-	 f9dbM6kqpTnNEyXytD8hVfsxVpXMBsewNV4Mui0grs8U36iuJKafF56wqdpUn8xL0WZFj
-	 m/VI4VAGNoUNBsHuYkN9PacFpHX7wZFynFBk3duZTA2F/NNRHNlJ8QPXqup8WCTxWzG2S
-	 qpPx8Cs8uy0Y+C9qqCGEkL76BXNghyCSxBQMhpt0VE+Y+RXh3R6Syv7TPYnc4cSBoCA/p
-	 xRvB+13/miGoH2WLLjhDxMLhqstzbrkhwOGy3vpagcwLmmqToRObuY7RO4VK+7MdJsg==
+	t=1798568062;
+	b=WLIEooqj4GzaPaTzhLctAOMvndXW39W9tiQlKVwO1CRiQffEDH4h50VJ7F5p/XhQFkBN
+	 yUV0/Vwh76KXlGg9EhCYEcjIQwBVJujL4OkOQXTvTj66xDYctABf5sKwG3nvzHtOZvdai
+	 FiKFlVRgvXmD4Cs0Sz+KTnM3VnGFHlPJBFwu58W/juKaCJVZW7aCHMLcvDHeUnYSzPJOu
+	 JV3EbdYu/3B1KhxYwys1JiggmUU4aJ+8unnvxsCqkbTICjOQ6KSrsKTB28advcmfdIr1G
+	 FDPkFOsF0KyjacMv3vRZ5iZJ88Km3dSJKci8U+7A8piDwF3mG+9BWqEAByRZlDOQcBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568062;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=GOWaMiWmjMH1XCZo6I+ZEbICSBJNMNtSW3ajOJs29rI=;
-	b=mAIqRd3Sz9GuwYPCeb1nAj/avGYn8YbKZ4RljW+fItZwpU376fxWbnesw8djgG5lVoVG
-	 w8F0mZNTIpBO5zKA4Hk/g8JzHD1b021CAVBD11Fc6O5a0aNDFhj9exmBwhOmwmrfJTDNB
-	 proUvWKNyssiPX8JQ77LkER6mlIYeMPPinlG65q8bNGClYcYZD64ojpQC1oArUcJZCKc6
-	 +gk2NI9sjfDTl2B8iH/Zg/UCEM0yGsQ+Iyqb9T1jjDHgiuDe7Oj5zcIwvyP9FPSqJ760H
-	 yIkJ9s+e97iPuF+1ei04njeU7zffFBnLl27QENv1RTTNeiD32y5IP+tKQHKZzjMav0g==
+	bh=9IwVeTo2OMsjcEJQyhwpvKQJ8yjt9nXR9tvVbZuhMP0=;
+	b=raoffwWeUxRU7+ZT1FSej8WjFDxPd0Z0pAzDl780IHHFWVoUTHBS6hrEx0DFmUU2nPrx
+	 tz/IRDzpPxigihtmTNcCLWVKvxVoosGT4Miw203ytyNIRb9Gr5seNAKvxjt7P6r5y1ooo
+	 O2Pxf/6jo/xmZ5tq910wVBrNYZYSM+eSyXi5OEB81P7VRQzVhbwcNhvuuzmZFhq95jGCs
+	 ++Lhxj/0JfCbqhCjGGDvH9ogiS47o2ue17BCN1gVgqVPHkYp5zpoosQVzhx0UnbsVQTta
+	 hG1PP8BFLecAbe+ONjw5Clg2sMPHsOHjEl0H9W4TGg+PEGogO+XuPbmYdqUMppc3apg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOp2Q2dA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bne+czYY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EAB606A31F
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 18:11:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415A7606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 18:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOp2Q2dA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721F91F000D9;
-	Tue, 29 Dec 2026 18:11:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bne+czYY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7664B1F000D9;
+	Tue, 29 Dec 2026 18:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567911;
-	bh=GOWaMiWmjMH1XCZo6I+ZEbICSBJNMNtSW3ajOJs29rI=;
+	s=k20260515; t=1798568061;
+	bh=9IwVeTo2OMsjcEJQyhwpvKQJ8yjt9nXR9tvVbZuhMP0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LOp2Q2dAIQcNCxe6+nhyMWBAgHw07ksIPgLoHcvolju5RtgC4NlXR2DENHHk8CJSK
-	 puDTMr7kTe2Sj4GouZ3LrZxNaibS2cpmKI59ZBeXhtOy3JDX3k0QYhxd9Zc0WUO9fI
-	 tefE+ZRH94nCC6PovRVpqzmjyfANrwEnk6qmwAeuJkFzRPmEhelFzafKeJ1H7BTa4i
-	 KVs3atMZmO8wau7s+WE+teAkRpqVVwkHIGX88GkYNDWj1o+rWdLZa3PAplqEaJSuzI
-	 y5SQSU9JYzguuAlJxctbWQCkeXFGz1Uv5rZr0H3fmK3AVe16O5VD14jb3FXidQSyn7
-	 Icz4gAsE6qlXA==
-Date: Tue, 29 Dec 2026 18:11:43 +0000
+	b=bne+czYYZzoz7D4BGUpNS9xFhdulgBqK1N4iS92cQ70+e6j2rU6wIblPJkoohi9Eu
+	 vdH0YM5rITQzeCLi2HrEPMvvT36Whv1Jk7e76T1E34GakJOuAtnpJEGeCZWP2mRVSI
+	 RL+dqwLIc4R2VbLN6HRwU8JkTuNlOE9mpr1TGjwTNIg1lVNcYoaFUclJTU02PXRwBI
+	 qenSWPc9GVM/pMIBRpY/pbVS7LVHSjFQV3k3wdU6AUH6jnjrz2cJw7mg+daKxk9v1M
+	 W7p8QwEabrQIRWg4fc0+wNDfdKvijnc5zPy46SPSdNWDUHkCAmFdZ1d0mNteYgOuJC
+	 gdmgJ8eBbBNpA==
+Date: Tue, 29 Dec 2026 18:14:13 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com>
-Cc: <andy@kernel.org>, <dlechner@baylibre.com>, <crofts@kernel.org>,
- <linux-iio@vger.kernel.org>, <nuno.sa@analog.com>
-Subject: Re: [PATCH v7] iio: light: apds9960: Use modern guard wrappers for
- locking
-Message-ID: <20261229181143.244b4124@jic23-hlaptop>
-In-Reply-To: <20261229153150.1069325-1-Pavel.Ponomariov@de.bosch.com>
-References: <20261229153150.1069325-1-Pavel.Ponomariov@de.bosch.com>
+To: "Md. Istiaq" <istiaqmahbub84@gmail.com>
+Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, linux-iio@vger.kernel.org,
+ linux@analog.com, dlechner@baylibre.com, andy@kernel.org,
+ l.rubusch@gmail.com
+Subject: Re: [PATCH v2] iio: accel: adxl345: Clamp the inactivity period to
+ 255 seconds
+Message-ID: <20261229181413.3bc9aa97@jic23-hlaptop>
+In-Reply-To: <20261229131918.9132-1-istiaqmahbub84@gmail.com>
+References: <20261229131918.9132-1-istiaqmahbub84@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,68 +65,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 16:31:50 +0100
-Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com> wrote:
+On Tue, 29 Dec 2026 14:19:18 +0100
+"Md. Istiaq" <istiaqmahbub84@gmail.com> wrote:
 
-> Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
-> macro. This simplifies the execution pathways, makes
-> the code cleaner, and prevents potential resource leaks by ensuring locks
-> are automatically released when exiting the scope.
+> Before commit f6f22950d925 ("iio: accel: adxl345: extend inactivity
+> time for less than 1s"), adxl345_set_inact_time() used min(val_s,
+> U8_MAX) to limit the period to the range of the 8-bit TIME_INACT
+> register. Splitting the whole-second and sub-second paths dropped
+> that limit.
 > 
-> Signed-off-by: Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com>
-Unfortunately this doesn't apply :(
-
-It clashed with some of the rework to drop return values from
-pm_runtime_put_autosuspend that went in last cycle and are now upstream.
-
-Please rebase on my current testing tree.
-
-Thanks,
-
-Jonathan
-
->  drivers/iio/light/apds9960.c | 164 +++++++++++++++++++----------------
->  1 file changed, 88 insertions(+), 76 deletions(-)
+> Writing 300 seconds now programs 44 seconds while sysfs reports 300.
+> Writing 256 seconds programs zero, which causes the driver to silently
+> ignore a subsequent request to enable inactivity detection.
 > 
-> diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
-> index afe520de60e2..ace0477bb798 100644
-> --- a/drivers/iio/light/apds9960.c
-> +++ b/drivers/iio/light/apds9960.c
->  #ifdef CONFIG_PM
->  static int apds9960_set_power_state(struct apds9960_data *data, bool on)
+> Restore the clamp so userspace that relied on the previous behaviour
+> can still request periods above 255 seconds without a write error.
+> Limit the value before calling the inactivity setter so the register
+> and the cached period agree.
+> 
+> Fixes: f6f22950d925 ("iio: accel: adxl345: extend inactivity time for less than 1s")
+> Signed-off-by: Md. Istiaq <istiaqmahbub84@gmail.com>
+
+Applied to the fixes-togreg branch of iio.git and marked for stable.
+That means any follow up cleanup will need to wait for it to be in a suitable
+upstream for me to merge back into the togreg branch.
+
+thanks,
+
+Jonathan.
+
+> ---
+> Changes in v2:
+> - Describe the previous 255-second limit and explain how
+>   restoring that behaviour preserves existing userspace writes.
+>   The code change is identical to v1.
+> 
+> v1: https://lore.kernel.org/linux-iio/20261226222721.51276-1-istiaqmahbub84@gmail.com/
+> 
+> Jonathan also asked about negative periods. The whole-second argument
+> is u32, so -1 reaches the setter as an unsigned value. In the mock
+> tests, writing -1 succeeded and programmed 0xff both before and after
+> the fix. The reported period changed from -1 to 255 seconds. Rejecting
+> negative input would be a separate change to the input handling.
+> 
+> Built with W=1 and tested on arm64 in QEMU using a mock I2C adapter
+> for ADXL345 and ADXL375. A 300-second request programmed 255 seconds
+> and read back as 255. After a 256-second request, enabling inactivity
+> set bit 3 of INT_ENABLE. No physical hardware was tested.
+>  drivers/iio/accel/adxl345_core.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
+> index 6c9080d88..88d77b0dc 100644
+> --- a/drivers/iio/accel/adxl345_core.c
+> +++ b/drivers/iio/accel/adxl345_core.c
+> @@ -447,7 +447,7 @@ static int adxl345_set_inact_time(struct adxl345_state *st, u32 val_int,
 >  {
-
-This function no longer exists.
-
->  	struct device *dev = &data->client->dev;
-> -	int ret = 0;
->  
-> -	mutex_lock(&data->lock);
-> +	guard(mutex)(&data->lock);
->  
->  	if (on) {
-> -		int suspended;
-> +		bool suspended;
-> +		int ret;
->  
->  		suspended = pm_runtime_suspended(dev);
->  		ret = pm_runtime_get_sync(dev);
-> @@ -494,13 +509,10 @@ static int apds9960_set_power_state(struct apds9960_data *data, bool on)
->  		if (suspended)
->  			usleep_range(data->als_adc_int_us,
->  				     APDS9960_MAX_INT_TIME_IN_US);
-> -	} else {
-> -		ret = pm_runtime_put_autosuspend(dev);
-> +		return ret;
->  	}
->  
-> -	mutex_unlock(&data->lock);
-> -
-> -	return ret;
-> +	return pm_runtime_put_autosuspend(dev);
-
-I missed that this was still here or alarm bells would have rung earlier.
-The refactors were take advantage of not checking that return value as
-it is pretty useless and so is about to be removed.
-
+>  	if (val_int > 0) {
+>  		/* Time >= 1s, inactivity */
+> -		return adxl345_set_inactivity_time(st, val_int);
+> +		return adxl345_set_inactivity_time(st, min(val_int, U8_MAX));
+>  	} else if (val_int == 0) {
+>  		if (val_fract > 0) {
+>  			/* Time < 1s, free-fall */
+> 
+> base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
 
