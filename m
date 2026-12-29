@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544210;
-	b=EiiFZcaaagTtpgpPQ8msxeIfKRRSp2WnjLxlBm3nQwEIGHXRE0JH1U94soc/R6eOXeVl
-	 mYOsLFzOeSuJuI92FWZtV8+LzuwwNccS1yWhrz/TKtht3KkRnQsGXCGMObDR3fGrdONJw
-	 sESxCi5R/+Yc4c0NG63M5szWUsdzYLN44syA/pF2/ZSge9SGqUAqsKJNtFSRS6m6tZzSN
-	 Si6+vgo3Lu4Z6rAy3+aDTxkNYsOQs0ndtc8/qTMa8DP8FilTKIpKAZb+/+3J8b5JOwRpM
-	 b+ZxNkwCgnERthwMUowH0VJgIijTEq+53/cRoyuKbgAKHfTuetAXdJLsqHFSYwdBMAA==
+	t=1798544633;
+	b=uh3zP8/38DDNATcHRnjIAN6rg+dgSo7XoAEtj3spdF0/K4103bc4oz2VN5sRlGK7WsEZ
+	 8CarmWsNEi/T0WfZN7+atpP2EpQ5ZcNOWS3HcnPymHwOmuM0KYa90yartdcgWmRJg7OtP
+	 P1vrJuptL1EUQWLApjok+wk5KWezdVx5IHi9jUyRIS6ZCK9MLrWN4OKn9by/JCMPI1pEj
+	 9+2VptKxIBNv4OkBspThyYihZ2xncznk/bylxHGlwHzY2vcbr6h0lQ483wb9C9osTlIox
+	 Gs3QUFnnfVxsEj8DlAh+SzIrksOWUDfgoiDu4pTOPL6xmwmD4kTQ1biBWHvxA020/oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544633;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sfBWYsEYVKJxpOy1xMkmrO2w43U9mLOOsuQjf86it0Q=;
-	b=Ke89w7NANgVkbm5PFwWmfJmn0FXv/hYBZ4QcBTymg6+mnGhqd0e93QGQ4Lw2HBiu3ADN
-	 qi9IyDX9rMy4nFLVxsZ/5MBPQn5MDpme7lbg2rzP6ImVvTZ6+YJu8B1wXIB828O33C++I
-	 d5lN1cLAft2PvNxBjDbfd/YjnbVtvEb19WnfacinEsadU7eyrgF6Gu60W5lhebUeF422h
-	 SBc+7lNCF/R0gcXPY7p00MU6LJ6XB25wx0whQLNKaMB9Z6lGqSvMJtgrPaW3wHe82FcAx
-	 6eXQ5MmBeNSxN27ApYx2148KRcn+7S3GIY4bD5RnRUTbi9kYds2jbb0erqLOZGW3AUQ==
+	bh=Wc1G2EXkkWejNUnGbr/cKW4B1IJJqm8OWTBCZ6yjldo=;
+	b=TkMKsvt+mEqGZr7W42KfHDPKGBbR9Oz3q8tU6X3+OW7kcmwRO/4REny40a/pM15LqmVG
+	 ioX1BPs/8Lh4O3/69sCuys8tBpl/OGcXV8Pt8xvOafWq/9buLINYggKlnX1d5uyNu9j4s
+	 qm/0d7c0iJtUSbDpyaThiTPHf7QAL3G+50CCIfgjWhEHvQfA9xq1z0GNhkJLlRCcj5o4j
+	 Y9V+lsPgItwWp/c5YXNA5nkRCvNMt9pcVQ+d8EzxmyetT4flC1WIxEW1dngLsThJyhKwo
+	 xctGT+8y7n+xPtKRjTEGISAUPe2bLd9KgPs256hw0l4mO47FavyECs/0FkUXvGmU/DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNYzWuv3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0+N3r64;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93904606A31F
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 11:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25193606A330
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 11:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNYzWuv3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A0A1F000D9;
-	Tue, 29 Dec 2026 11:36:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0+N3r64
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 958F91F000E4;
+	Tue, 29 Dec 2026 11:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544210;
-	bh=sfBWYsEYVKJxpOy1xMkmrO2w43U9mLOOsuQjf86it0Q=;
+	s=k20260515; t=1798544632;
+	bh=Wc1G2EXkkWejNUnGbr/cKW4B1IJJqm8OWTBCZ6yjldo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BNYzWuv3sTvjPTwPkVL2rO3dKI0jjWgTGo8hx2E/U0ho/awSz7qExwLR7qQAMCM+/
-	 NysnzV7RJM12hgRTDaQsiERvWNEwKBtI7wih1nBPI7zfNinXzK0njcxGcTOf3Pajm4
-	 yp0meT3+LRBhLbIXwMvZE4xZ1gxcRwRT/U7bgIS2IbapiZYk1yP0lE7NQnL1jYKuSd
-	 7AVX32C055WN62DlY6dW92RZlgZgB4F0Afz42gkSgzE6Ch4Ay8p5kzMT1KBbxL3T7c
-	 DHmlF7iCG9nULSVNqu0qqiVGLziaBoTYPmSsFKTXGp5Yz91CE55XwsJovkOLBizIw3
-	 m3B+L/X9RPpTA==
-Date: Tue, 29 Dec 2026 11:36:42 +0000
+	b=d0+N3r64NGtk9poaCZQ02RzpqeD+DXRm6MDpjB0GJTssSlaIuam6r4ZJeE8UqPL2h
+	 R1m6LbPMC+1a/gGtZfXfOx+a488Jv8ARszYLxsEkqm+lX8dFMSAi66MxRs1ljXz939
+	 nuaoxpzqE1OYheR4KHdTpvjVZdoFV4TGOD6eWyep3O6c2KT4mB5lTtdXafr2PLN98W
+	 0Vb76cFUd6rlM73c21oADbSW+eXx/vD2iWL6H7bYE+iEzAUCvVopWrSuhQHcTvQMwI
+	 +Xt41xaEmV0QBL1Z1M3MmBFZVpjB4/8a3cDU08rMDUr4oqxjyFa3aM1BImyYWGUf0h
+	 Umiu232ffvbHA==
+Date: Tue, 29 Dec 2026 11:43:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com>
-Cc: <andy@kernel.org>, <crofts@kernel.org>, <dlechner@baylibre.com>,
- <linux-iio@vger.kernel.org>, <nuno.sa@analog.com>
-Subject: Re: [PATCH v6] iio: light: apds9960: Use modern guard wrappers for
- locking
-Message-ID: <20261229113642.1a8a696b@jic23-hlaptop>
-In-Reply-To: <20261228181954.3514214-1-Pavel.Ponomariov@de.bosch.com>
-References: <20261228131729.42ae4528@jic23-hlaptop>
-	<20261228181954.3514214-1-Pavel.Ponomariov@de.bosch.com>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Daniel Baluta
+ <daniel.baluta@nxp.com>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: light: rpr0521: Drop runtime PM reference on
+ enable failure
+Message-ID: <20261229114344.349d8ae3@jic23-hlaptop>
+In-Reply-To: <20261228232018.3831442-1-weidongw@illinois.edu>
+References: <20261228175233.0ecd8d2f@jic23-hlaptop>
+	<20261228232018.3831442-1-weidongw@illinois.edu>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,28 +66,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 19:19:54 +0100
-Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com> wrote:
+On Mon, 28 Dec 2026 17:20:18 -0600
+Weidong Wang <weidongw@illinois.edu> wrote:
 
-> Hello Jonathan,
+> On Mon, 28 Dec 2026 17:52:33 +0000, Jonathan Cameron wrote:
+> > Anyhow I want more eyes (including yours!) on that feedback before I merge
+> > this. Please take a look  
 > 
-> Thanks for the comments.
+> I checked it against the code. The report is right, and I agree with
+> your reading: if the ALS enable works and the PXS enable fails, ALS
+> is turned on again at each resume until the next ALS read or buffer
+> disable. The device still suspends and powers both channels off, so
+> it only costs some power.
 > 
-> I've fixed my git user name and removed my department
-> id from it (XC-CP/ESD2 - is corporate department name). Should I just resign
-> and resend the same patch with different version number
-> or should I do smth. in addition to that ? I just want to simplify re-review
-> as much as I can.
+> I think the patch is fine as it is. If you prefer the rollback, I can
+> send a v2 with it.
 > 
-> Kind regards,
-> Pavel Ponomariov
+> Weidong
 > 
-Given the other feedback I left on rewrapping easiest plan is just to do a v7 with
-both tidied up.  Given the changes, it is fine to send as soon as you have it
-ready.
 
-Thanks
+I've applied this but for some reason I haven't figured out it wouldn't
+apply automatically so I did it by hand.  It might be worth you trying
+a git am on this yourself against my iio.git fixes-togreg-for-7.5 (with
+the patch dropped) branch to see what is going on.
 
 Jonathan
-
-
