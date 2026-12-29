@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575812;
-	b=f6v0hbK+YQWIon/G9Nwkntbv8G36fysqqBSTyD39LFklLZ6VKZFja/K6Nrn1GMJxG+QZ
-	 ymSI9zq0sM4/FUvl/rjKMXIeXIrpNp4vkV4vSLIJWta5wacRUGtyY9Bm4DA8/GCd0Oi96
-	 /Sqa67N78BoQP0+1I7aj5MmO3Vj04hcb/KSeepZO9QKBXY2u/Rjk9VAjNqD/AeBlR/bsS
-	 eKiQS4uc08CY5XnLj2qaD/iidjdwvvhE1anBFSDAsMy8DS5+rTct59kf9RRBihZWtir3C
-	 7xUkGT6toxVrbmdj+oRW7uPVX3pGaGf0EjVan0GBW+0XRyqgCZWEQUwUT1iiIF7ktPg==
+	t=1798575877;
+	b=tJFoJ9B9C0kQAffZuP8o1x+ER0g9acKCXBSmCopIsgAw1CL/icNoEb7ssSZiQXQCm52u
+	 EDZC/nxilCiRPBlJ2aqRnhMTgh3e+nAs940s/JnxBVtkDqxWMBHlbt/QWbbuwjkqflJ1u
+	 USzsChAjBlRKYqTWXwQXxUgEjz8UuwwxH68amo2vTWyvg+oz7FbCWL3GFty1qS1ZZEAAG
+	 yHnZ+s3qHcFy+OtJ4ISrStvIkkF/DgIx86VR8O/xFrMenajLuN+bDLFIX6FlJHfe4v65c
+	 GR6Wef+OFsfmKCeNt7b7H5l5YDAUfHqp3kBPf3A8zHQMrHM75JEKrTbJBwsPCrXPZ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575877;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dhRvBUMETlxHKCyOgPpLkPmJxd9T+WU1AKQBtqMEj08=;
-	b=0isafZMT1zyvbZi9Qzcy1HTUqJhlZfkceTvq96vhi1ZCbksK/fQaUjQ0EpUXHhUuxSQV
-	 H1z/ZyYNVvNLqD1AEq/6eelRH3qzehh5AKbP8o+k/q86WD7D2OWPVAwVgNcmWNAinNdBG
-	 KJm/UnL8pnEHh7HUF3uPVbVNvRbkqwieDT6tDGNQGidfR09bT5r6BLlmLX0b0W2MaxZUy
-	 jSk1LSo39VrnGKTEksrUuUUKfxQiamPYRe1+wm5UGsbcIe1qE+fJskUuoVCA+wLIRqU+V
-	 WqEEhrit04zegW7POUMj++fEiYk/xomB0CsRRPmLMaEDzsLMk/0t/syuaSaYV6IRm3g==
+	bh=4p8Q73ijomiYAw++NFykxo00ZGSY8DhW5MA33KewCG4=;
+	b=ac5DdeZwBcQjjTf3aTwujf0JGaB/11NS4fCatc0mnn5p75Yb/9mgIubhrBFUID1KzjRe
+	 m5Ukt09pjpjDfAlpYh9dNNtRu4oEshm262W18lkbj422GpkyPekspm/13dTQGJaQeiXoU
+	 0GA5x6R/wBaeMqX4SUP7/MDRUr+qepFpsZmEA9x2QCQ+TJyhdd1hkOV4ohKgIEe6Wty4x
+	 0pKYyNcarqnaUaPoxDC7qWI2PQngwIOvV50YgXzZbC/ZsEh1Jg8bPzS8/a7K299k30q0A
+	 lJ3TWr4CRvQmNK6sokivoGkzsd94WCwYGVoiqb4Y/mi+d0vG4a+JJtpgGxXhDPK2XUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4dVYGr1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asy7pOvJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB41606A69A;
-	Tue, 29 Dec 2026 20:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FC8606A31F;
+	Tue, 29 Dec 2026 20:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4dVYGr1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9741F000DE;
-	Tue, 29 Dec 2026 20:23:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asy7pOvJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D921F000DA;
+	Tue, 29 Dec 2026 20:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798575811;
-	bh=dhRvBUMETlxHKCyOgPpLkPmJxd9T+WU1AKQBtqMEj08=;
+	s=k20260515; t=1798575876;
+	bh=4p8Q73ijomiYAw++NFykxo00ZGSY8DhW5MA33KewCG4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=c4dVYGr1Zo6Xfr4Xz+EUXCA7RgjREaVmc0bGVSROmeFMiSMvC2xQnGaSDlLF9Uowt
-	 63R9cXMkF4xYqBAMtqNWWHWp8CKfbRQSx7svbbh1o8JVBndxJ8isnKI21woheXuYyH
-	 f48fHTv9PlQ4DY1brIFe7QDaWPEAzUte1QyJMLDvAzeV2mFkylwnE+bp8Dz5zNcEUB
-	 B0M1KFOC19rI6V5s3djT/Bp4JI/lZqtRhY7aYEAcTgax3+A487zphCJDrU7t9F8Ubq
-	 TrkRSZSqXt9Lu59iAW5XiNMNGbbDGbONEajYaYXiAn5QIpY6WssVXVCeh4wFyhFUAE
-	 M2/pb1J/h1qgQ==
-Date: Tue, 29 Dec 2026 20:23:25 +0000
+	b=asy7pOvJ+c+pt4AevJ1feJYjnFsBalKQ29WDYEzjXUPiD1XpVhnQncOrC63Vss1pz
+	 voD1Wrv0anMvoyxtk/A8GarfSs1/Csi/91r4jPtr1YFtFRKPIOGpFYXcAsvKWuP52R
+	 tkswR3FryYZjk3/Sl1cbh28F8AIx97dhgnCjsUUO9x6PFjzvAxikonE3HxidZavLU4
+	 CQ930PrEcrGXGBsOtfVL+w6P926CELyocwAZb48SQTfeR346Hhe9G/7LVt26opcQZt
+	 4gbijMQCuMk4ytPAgoLnXqjQG9z6P3P1dwwLcW39oZGP4ZvjryeXmbvJjHhh7Wn/Pq
+	 RrW1JKhZPAslQ==
+Date: Tue, 29 Dec 2026 20:24:28 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Vineet Thakran <vineet789thakran@gmail.com>
 Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno Sa
  <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
  Shevchenko <andy@kernel.org>, Esteban Blanc <eblanc@baylibre.com>,
  linux@analog.com, linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iio: adc: ad4030: do not divide by a
+Subject: Re: [PATCH v2 1/2] iio: adc: ad7768-1: do not divide by a
  zero-rounded PGA gain
-Message-ID: <20261229202325.523cee7f@jic23-hlaptop>
-In-Reply-To: <20261221094625.69396-3-vineet789thakran@gmail.com>
+Message-ID: <20261229202428.0b03ffd6@jic23-hlaptop>
+In-Reply-To: <20261221094625.69396-2-vineet789thakran@gmail.com>
 References: <20261221094625.69396-1-vineet789thakran@gmail.com>
-	<20261221094625.69396-3-vineet789thakran@gmail.com>
+	<20261221094625.69396-2-vineet789thakran@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,68 +66,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 09:46:25 +0000
+On Mon, 21 Dec 2026 09:46:24 +0000
 Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
-> ad4030_set_pga() turns the requested gain into a fixed-point divisor
-> and divides the reference voltage by it:
+> ad7768_calc_pga_gain() turns the requested gain into a fixed-point
+> divisor and divides the reference voltage by it:
 > 
-> 	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
+> 	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << precision, NANO);
 > 	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
 > 
-> The only range check is in_range(gain_nano, 1, ADAQ4616_PGA_GAIN_MAX_NANO),
-> which lets very small gains through. With mag_bits = 19 a gain_nano of 1
-> gives tmp = DIV_ROUND_CLOSEST_ULL(524288, NANO) = 0, and the division is
-> by zero. Architectures that trap an integer division by zero, x86 for
-> one, oops on a sysfs write. arm64 silently returns 0.
-
-Sashiko suggests that mag_bits is never 19. It is correct that if so a better
-example would pick a value seen in the driver. It is always either 23 or 15
-I think.
-
+> gain_nano is only clamped to the range 0..ADAQ776X_GAIN_MAX_NANO, so a
+> scale of 0, which userspace can write directly, rounds tmp down to 0,
+> and so does a very small non-zero scale. The division is then by zero.
+> Architectures that trap an integer division by zero, x86 for one, oops
+> on a sysfs write. arm64 silently returns 0, which corrupts gain_nano.
 > 
-> Return -EINVAL if the divisor rounds to 0.
+> ad7768_write_raw() also passes the return value of
+> ad7768_calc_pga_gain() to ad7768_set_pga_gain() without checking it, so
+> a negative errno would end up in the PGA GPIO bitmap computation.
 > 
-> Fixes: 185f7b6cee61 ("iio: adc: ad4030: Add support for ADAQ4216 and ADAQ4224")
+> Return -EINVAL if the divisor rounds to 0, and return the error from
+> ad7768_write_raw() instead of using it as a gain mode.
+> 
+> Fixes: ff085189cb17 ("iio: adc: ad7768-1: add support for ADAQ776x-1 ADC Family")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-> ---
-> 
-> Notes:
->     Changes in v2 (Andy, Jonathan):
->      - Split the ad7768-1 and ad4030 changes into one patch per driver.
->      - Add Fixes: and Cc: stable.
->     
->     v1: https://lore.kernel.org/r/20261219181335.348114-1-vineet789thakran@gmail.com
->     
->     No hardware is available for the ad7768-1 / ad4030 ADAQ parts and there is no
->     SPI slave emulation rig for them, so this is a code reading fix with no
->     kernel-level reproduction. The arithmetic was reproduced in a standalone
->     userspace program that uses the kernel's real constants and the
->     DIV_ROUND_CLOSEST macros: built with -fsanitize=undefined it reports
->     "division by zero" for these inputs, and it is clean with the guard added.
->     Gains that did not round to 0 are unaffected.
->     Compile-tested (no new warnings) with the driver and its dependencies
->     enabled; checkpatch --strict is clean.
->     
->     In ad4030, gain_nano = 1 with mag_bits = 19 gives tmp = round(524288 / 1e9) = 0
->     and passes the in_range() check.
-> 
->  drivers/iio/adc/ad4030.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/iio/adc/ad4030.c b/drivers/iio/adc/ad4030.c
-> index d619501290831..7847d6e278b09 100644
-> --- a/drivers/iio/adc/ad4030.c
-> +++ b/drivers/iio/adc/ad4030.c
-> @@ -504,6 +504,9 @@ static int ad4030_set_pga(struct iio_dev *indio_dev, int gain_int, int gain_frac
->  		return -EINVAL;
->  
->  	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
-> +	if (!tmp)
-> +		return -EINVAL;
-> +
->  	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
->  	st->pga_index = find_closest(gain_nano, adaq4216_hw_gains_vpv,
->  				     ARRAY_SIZE(adaq4216_hw_gains_vpv));
+Applied to the fixes-togreg branch of iio.git.
 
+thanks,
+
+Jonathan
