@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544813;
-	b=K/rG15AjRW+gIE6Q8aNKm3kaJBMyzqjKcsIhPxnK7RJrvGHrERJMWwxcUdl4CnqDLhkD
-	 IEns4efZ+zhg9xCGuKXiCTZgAH9Jm/M4M+XsYOiPsVq2mSxMr0cNm3YRPSo3u7v0IsUZ8
-	 KDAS/qQoy2jMGag8p2gGFm7+kDwTUhCkJuWb8JxhOGjaCvJDyXX2N2EF8cO27tPzxb4nf
-	 B3YbEqhas16cLKvqJmdoaWHeZjQ74oSTpBJIcpVsJG46mc4R2w70tcK7/Kv+Z2YY/vtG7
-	 ca7+/d3ofL2hf2b3yOCS6DFGmghHdQtWW4sw+ZgYZfwTwBgxFOIqqWphfpFXEdWY5WA==
+	t=1798545439;
+	b=ZG+m0qDiP9wtP7YM2+lj9vgoKn6ZUwZ1Df6z8g+OymDH9MCEW9SvWPDbzuqNwbEWYjJl
+	 6NMkIML2m8vUyf4nizBfjtu+cuxe2KERhcsRhKgS3xM0z1BTjVJqKbtjw0gVWJKW+HjFA
+	 7GU+6IkNQ47vJygx2j1yZQxf7+btrklqGvIJoENn+M4reVVWc3iAhQixfbPm0DIPpF4/k
+	 R6zj3oWSDF4h5NN+a6PyZBZZLLYH7x5qpaQutrsZ+rjvI3YS6OuALPITgCoqMoVxFE2ul
+	 wARzuItH9f+pwSeAqG+xMPmoooDTnO7L07LsfCMpPtzDnI5llympGpMELrfjgkEvMJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545439;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XNzLiDcTFyBohfdELJeZSWxh8Pcdx0UeX3/ufPK37f4=;
-	b=d3a9xybrx0xEKRe1cn1VyJ6DLNEEte6halvHxJ6Z7T2qM2mkyIwYuATSWnIWaVE7oNy1
-	 BiL8KWRzSuEAXrhflTku42sXcvctxgN0VY2iVasWYNXOcBmwYW6yZGaylrGPv+m9v4789
-	 LQxyHi8kTHPKzci6SWrQy35OMPYT0rzlji6SPOsKXmjdqo8j5Jlt9iWvEkBAbY6Ms+pvK
-	 Of69JLQhZPz2vuFqCLdjD9gyBQo7px7xeRt2YFChQGKE2h7j1u1ZxdV7GVLGe2//WDbvB
-	 l55cbuMXPfM7v39E0WcVYJ2fKrfHG0yA16NP8IfEqTv8lyXCI+DbAM2/tjG5zTXuO2w==
+	bh=CrPnMpxCBIJWv6U9DV7hgRRqBkeTbwXq32qhf+eRCrs=;
+	b=jCUkT3W6x14Cxq+bofVPU5cfvv6eQlbY2Rucs6abSDmZVgadBBmFRPGCANt6Wl0ulV1Z
+	 jqYYDZXGocOz674PrdHBDRe5uPea/ncDoAe9XXoZc+z8PCQSkhMN0TEY+xgvr9P/o8+0+
+	 iYojrcRPZVtCpbP1P5sEsuWzJdfrqCzuE1JD4FlA8QBeWzPrNHKEmjwONJXX6yPxCR6/G
+	 VmRiFyv7obbWPhK8P5yyCaAM2hZg/ChQd4atRW411dsbyWqxHb1Pldsx7sLin51+xMoya
+	 Hu28ip/+UmRJGnuvVH3gAvqpfgDKUrR/WLS5YeFHoLFrNHP0/ElBk6pn/MCOy/c2MIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBS4vxCi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MoE7MDY/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F512606A31F;
-	Tue, 29 Dec 2026 11:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AB1606A31F;
+	Tue, 29 Dec 2026 11:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBS4vxCi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5762C1F000DA;
-	Tue, 29 Dec 2026 11:46:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MoE7MDY/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E6C1F008B0;
+	Tue, 29 Dec 2026 11:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544813;
-	bh=XNzLiDcTFyBohfdELJeZSWxh8Pcdx0UeX3/ufPK37f4=;
+	s=k20260515; t=1798545439;
+	bh=CrPnMpxCBIJWv6U9DV7hgRRqBkeTbwXq32qhf+eRCrs=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MBS4vxCihbpw08vNikYK4gRF7II6+MEjH5oqfnoTElLU7JacVPfmOAddJf1gp8Z4i
-	 mGRgQ0+808zAtWK9PFGo1mDNlODGwqWqwX3U1N7TwYuYSoj3/fYDRmWvqR5/aE8uvJ
-	 Ckslh0UtncBEmCDi2HAClLEIgIt+/p0UrVYgK+2gFFPcLFqRH85pNidn5t3UTmHant
-	 nBGR2XeLCTxgxW/a+ndB64xDpNU4o5/TGXlvgbqRA3t45ODUbyGybBvfi6rd7u+Jbq
-	 aPNwvX67DoMzcy3bp5SZOA+BkvHkbBNmSIiHSCRmMiL3JpustWMcmSHd17TM+4Gksx
-	 fl2YUAq9bboSw==
-Date: Tue, 29 Dec 2026 11:46:42 +0000
+	b=MoE7MDY/7aTYWdohQMqFFV0urCD3vHJh3TPVgaC3+mSZNHn0SXNB5fPFpHqiP/P7F
+	 PyXO8/NPQ4AonESm62rAdZIYNp3Vlkh1s+YMKoJkVlY851cnbXwbgNGitUXf4/Yo+v
+	 v0N4mouUda3tunCIGeNyfzQBKHqVqZdWMilXcv67HI96RxCd4vVzze2FLRvwnNrJLy
+	 3Pt1kK0ML5+FSQLkVczM//2Zy857QYawYDU8vZ5hI4sylrPg53ni52LLCWluLuX/Nc
+	 TBxRqfWA3uEyJfuUCeD8Vr3VJo0Qjo6xDk0+av/tAPGgbM5toNtrtucSRYUjwHbf0m
+	 Zao/mVgB3wOyg==
+Date: Tue, 29 Dec 2026 11:57:11 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Santos <jonathan.santos@analog.com>, linux-iio@vger.kernel.org,
- linux@analog.com, devicetree@vger.kernel.org, marcelo.schmitt@analog.com,
- nuno.sa@analog.com, Michael.Hennerich@analog.com, dlechner@baylibre.com,
- andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/3] iio: adc: ad4000: Use HZ_PER_KHZ and HZ_PER_MHZ
- for sample rates
-Message-ID: <20261229114631.42dcc829@jic23-hlaptop>
-In-Reply-To: <azOL6qsGKfMWswIc@ashevche-desk.local>
-References: <cover.1797985718.git.Jonathan.Santos@analog.com>
-	<ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
-	<20261223172956.2760c3b5@jic23-hlaptop>
-	<azOL6qsGKfMWswIc@ashevche-desk.local>
+To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, Abhash Jha <abhashkumarjha123@gmail.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: vl6180: Add check for sampling frequency
+ input
+Message-ID: <20261229115711.5587be59@jic23-hlaptop>
+In-Reply-To: <20261229-vl6180-samp-freq-v2-1-181962843921@gmail.com>
+References: <20261229-vl6180-samp-freq-v2-1-181962843921@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,46 +65,66 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 12:31:06 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Tue, 29 Dec 2026 16:04:12 +0530
+Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
 
-> On Wed, Dec 23, 2026 at 05:29:56PM +0000, Jonathan Cameron wrote:
-> > On Tue, 22 Dec 2026 22:34:03 -0300
-> > Jonathan Santos <jonathan.santos@analog.com> wrote:  
+> When sampling_frequency is written with 0 a division by zero occurs
+> in vl6180_meas_reg_val_from_mhz(). When it is written with a negative
+> value, that function returns 0 when an error is more appropriate.
 > 
-> ...
+> Reject the case val <= 0 || val2 < 0 with -EINVAL, val <= 0 prevents both
+> divide-by-zero error and converting of negative values to large unsigned
+> values. Non negative val2 values are left accepted to avoid breaking
+> existing userspace scripts and are not accounted for in rounding to
+> hardware supported values.
 > 
-> > > -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
-> > > +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,  
-> > 
-> > I clearly missed these when reviewing before, but to me this looks very
-> > odd.  I'm keen on these constants for avoiding counting lots of zeros, but not
-> > so much as a way to express the 1, 333, 333 in the above vs 1333333 which
-> > is same number of digits to count.
-> > 
-> > Maybe others have a view on this?   
-> 
-> Ah, I missed that.
-> 
-> In my point of view it might be either a plain number here 1333333 or simply
-> (10 * HZ_PER_MHZ) / 3 with a comment /* 1333333 */.
-> 
-> ...
-> 
-> > > -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
-> > > +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,  
-> 
-> Ditto.
-> 
-> ...
-> 
-> Note, that the original code also prone to the same issue, so it's not new.
-> With that being said, I think this patch can be applied as is (as it does
-> not change that approach), and a followup to fix the unreadability.
-> 
-Agreed. Applied to the testing branch of iio.git.  I'll be rebasing
-that on rc1 once available so any last minute feedback is welcome
-in the meantime (and after but patches on top at that point!)
+> Fixes: 5d64ac92c7aa ("iio: light: vl6180: Add configurable inter-measurement period support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Applied to the fixes-togreg branch of iio.git.  That will still be rebased
+on rc1 once available though, so it isn't a stable branch yet.
 
 Jonathan
+
+> ---
+> Note: Not hardware tested.
+> ---
+> Changes in v2:
+> - Shortened commit message and dropped the IIO_VAL_INT justification.
+> - Changed val2 != 0 to val2 < 0 to avoid breaking existing userspace
+>   scripts.
+> - Added a comment noting val2 is not accounted for in rounding.
+> - Link to v1: https://patch.msgid.link/20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com
+> ---
+>  drivers/iio/light/vl6180.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
+> index 249d383b52..24457c175e 100644
+> --- a/drivers/iio/light/vl6180.c
+> +++ b/drivers/iio/light/vl6180.c
+> @@ -495,6 +495,13 @@ static int vl6180_write_raw(struct iio_dev *indio_dev,
+>  
+>  	case IIO_CHAN_INFO_SAMP_FREQ:
+>  	{
+> +		/*
+> +		 * val2 is not accounted for in rounding to hardware
+> +		 * supported values
+> +		 */
+> +		if (val <= 0 || val2 < 0)
+> +			return -EINVAL;
+> +
+>  		guard(mutex)(&data->lock);
+>  		switch (chan->type) {
+>  		case IIO_DISTANCE:
+> 
+> ---
+> base-commit: 7ef6c02e7230f47fc912cb0c86b7720814ae44b4
+> change-id: 20261227-vl6180-samp-freq-481ab2da168d
+> 
+> Best regards,
+> --  
+> Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+> 
+> 
 
