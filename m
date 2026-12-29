@@ -1,83 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.129
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500038;
-	b=SX46jDyVbNi6WQuw0LBuf0RXZIZILJunT3RVSAU0vQvCA6fQz0lEoO+uZMM79Z7SGKlK
-	 gUd3dCtpHLL1DqUjr6VM8wILzCiz48Yci5j50SO1v0nsLvSB6ZhhZ8PoQEHsfgcJ05yj5
-	 5/0DI4pmjPv5D+KF5/P68SSorcMcvAjwgcARtNPxug4ENRS2HNp0X9L9PX75PmovFHDfZ
-	 u4GHfwMsUV/qvdCLsgcK+r98bG3OMV7TFuH7vste6+zWqQv7q8OcxwpRF0EBId8Zu21I5
-	 6b2ErQE09dx1C9+bPaHkM1vUHtABjHKiTFy2xF6YC+7lBJ15QSk0PSJy+bR2fjew48A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500038;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uMGU7a8TvrDYBhB3EnS2blc/YTtihwNUyRbjZHI99Kw=;
-	b=CopfUO8FfkHTwiIFQh981H+WrUTrpAMfVdlOUAoYLoo9/Kcr84I2BwPpuXsDK/0tafCS
-	 QReh2wRjb8B+sDktCiL+4Tq0zh/4Dr6Ou3mylF+AWvdyDLzaFuge/XGvLxWXEWAZCB/fl
-	 HJ7jdvLZoXFyFuivtqI5Qk039Ysjffj79ftPE2FY0nO/vtaKnJK2s5ybXIs8izrFAh1+l
-	 4r06rMNlPK8LIaQdv5k0uekCvSXqlxUBRlvNI4/cxYpwj2mZwD6Hq/fvuqHh2Xv4140x/
-	 ySZFJL5y7skZFLKsF6lxpNeZRtnW8YUowwrFy3rNSaxd6fi6CYDMx7uhdzERZjnFNLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=illinois.edu;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.134
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798515062;
+	b=PwuIk47rku9BDk+iE6iSE1rw71+PnKEXlxJCBAuK9vyJpc4JE1UaTGylgJwaKpo0kxgm
+	 3Trg+tVtlddN02JnZmZiVcAy3XbWgBGozt8j7yBZcYIDsT9RlcNVjdh9H/QeV+jy9dTG4
+	 DXmX6MZvnkwXlI6E4ZhlR209GQcGUbhkrC87KaYTRhKYgh0XtR6hHyse7uo3B7WsMbRvO
+	 hlUHf8oYoYVgI1cS/y2jVZ2HGYwyUZQLoEMxCS0nfdbEmYRiO8zk3LrVWSkPZsTLac4Wx
+	 s2mfOXYeHF2yPvITzAglyIULsM1hna2BxNlhox/Yu2MK/AN58gDikkGSCJ+XIZSRmqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515062;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=JI0a3u52w23tLPYByH09HFUCItLZD+hqEJ3fQdJDj3I=;
+	b=kJ2bjFd0TTTPkvbCqdbp4YDPYsX1ZtbIVTO9wKt+e607b8MT1PGKwwuibLyWrckAkUKU
+	 gEa7sfMqheLOxax6yTemrWbR1XUz99nGgslrXFoEjKHrBpwYtUZHMnHiugAsDxnccX+wM
+	 LIzQzS6fh50f+cWeK/P5dQF/MLO98qHvm981NU+0/VLOGqH77UFtdnYtbqyAadFfHxBHI
+	 tU0f5hGD00KApqVFuNkthpiH2mNRGnr+BBbT+F3BWoKtyNvK1y6dehE0CFot2X8uTZgiN
+	 bG6xXMSI8VqmQhPcvOafuE2toVr7GhjB8hCDh4YqxIC2KiM8QWNY5FOdu+kKYplxX/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.231.129
-Received: from mail-oo2-f1.google.com (mail-oo2-f1.google.com [74.125.231.129])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsXJK5We;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.134
+Received: from mail-yx2-f6.google.com (mail-yx2-f6.google.com [74.125.224.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47A0606A684
-	for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 23:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D47A0606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB8D606A683
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 03:31:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB8D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-oo2-f1.google.com with SMTP id 46e09a7af769-865f364f920so132796a34.0
-        for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 15:20:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798500037; x=1799104837;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsXJK5We
+Received: by mail-yx2-f6.google.com with SMTP id 00721157ae682-8b35e6f613dso16583317b3.1
+        for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 19:31:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798515061; cv=none;
+        d=google.com; s=arc-20260327;
+        b=alsG9HV2JWEaYvvC2R2KUCx3FADrUzrNKpnF6Z8mb5YfE+WRMmjNIhcUWBx49KIoH3
+         xCcuBymJ1Xq2p1HCU0/RJUds9I224RJicE6VRuZUlwIdpFrR0ei5Ngu6ZRhXKSTAAwla
+         J4dGGm54FHRRHH/VF6181nAYHDr3TvOfTrMr3LnrO2QU67c0jFEhNK26jeEQVIL2Co8u
+         56kubzns+re2G6+gJAKI4JsYLKP/hAERuLX78UXpHq/Ogfa1CQfBXZgaqFmSf+qbxaeO
+         Q2mcl/rHnA6PhCDfSRBRQ67ISy7cHAu8QDdF7n8R0l3i/j+xaGNWV/XfA4qObiE+UB+E
+         r4Ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=JI0a3u52w23tLPYByH09HFUCItLZD+hqEJ3fQdJDj3I=;
+        fh=gELmWc3eVerrkV6oMlgi0Juvd9VoNab4QDuxg2MWvjY=;
+        b=WEfCGAmk3sRzvU2XsNFOO2oFf76Wvbd1Bo8tMsz+7/ANVmYMBpXV3BEcEtQpSVym5C
+         Ym2KDbeV30zSMEhI12sL7EjU7uNFsSZkc9vTyNHsvAflQ5g6Cr1R+g+yZ3o4YT+Cr2Cf
+         qdF6qX2SXRDBSVVnwe7mJt5UR6uvGFhLQCiTAo0BCmHAt9EQwM8LtkaRoPtCBO6JYZDg
+         LH5UZMVD6AMzxI5oBjzvM4yIvbd4i8vaTjocqFNDUdXpmTNhtImcNavyh55OHIjtnhir
+         4RHd3Sr0zBcg1RIteV+yuTON8GkJ1twH5/4iGSmzf9rNPocZyRj9+Fa6mEi9ISCw/Z1e
+         232w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798515061; x=1799119861; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uMGU7a8TvrDYBhB3EnS2blc/YTtihwNUyRbjZHI99Kw=;
-        b=WktT5RfS6VtvIywjO60HjeRVGkVdWwFvHg8iJyBCaoVOtTnNiShllwXdcE0xM6zYUL
-         bvAmWxqhhEpCZbZ/KIcDpSMW90bdfqazRmzpiD00KEfpdw7VlfdDmKO0XhNShor0K15B
-         rWOKIUybc+ecvX1dKQkLmpkZJvMdHtTgEEUEuYYuiHK95Cke1WTE+cQZNE+MLwbVrZFL
-         uTgFFOvipIy0BaKabNwHMUlqMPPw6ijoqBJwEJHBNJSbEN5lS+7ld4AimKuTmMVG1GjK
-         IuzTNQ0yHEYeiLd4ZkCZ/kOq09+qJnksmfQViFfjhw4B11lXP08RVTmRTdFWvu0B0KB1
-         BHkg==
-X-Forwarded-Encrypted: i=1; AL+hErGxOCFVLAsL92Iyrlb22s9Tx71cdFDTJzMwTcFmslqKSNstESq83W1fUA3WyTdjMasbHWA7q4DZSNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTTyf8lO6tnbd3+AV0GMGmo4zlEstyXd6dqDh/VEVv12XPfZKg
-	+nP/3IMPWRCZHKnOzijSkfO6xs3/fyw0nFzACyGOobuuYsqiVDiW7Syf
-X-Gm-Gg: AZFdTZfDwT8nV8e39Ll20WSUKbxjcEDoGfGC085G7ZKIOErWtd8xkZKQALEquUtaisr
-	wRk3U60yKB1OfOVtxg7iaTr6o/9oYdI7RX0mOjNjKt2OdPMQ+iFFpdxXQh34/lgWBuENInr0zQo
-	IiAonaUxy+fuUbxUiDm6VTD4LhfRUtZK2cj04/toxam1cPypSiff29W96KhA1tAM6zz+b/BN7h9
-	FrbLGZXiyAz4G7Bs77FmCooX2APrw/DQ4BWmZbrnwcdxkaA/PeJIKXbV7+ZMR8VP/dnlDg/tzSu
-	omplOKyHexXF45ZJDtohMZoH0HdPQRgYR/T38yabQ87BN+CUXc1t1aLGeF1JTGKW0GNSx9L+0A3
-	LvsNt6bsMtQPjQQmz2W9cAmrjK2dEccgHcUwfA9Klvwvv5yvg2YRZ6BNN0cOip2In9iDerYnxwv
-	Vxv+/WMtby4COAYcoRNzF5ZT0iLbgyaS24Q78aK33m/3Sfm9iUWWg2B7Bf0qO3C8WqEdYkgSAmT
-	ath1GD4eUNkopPXqkd22tO0ri6S7k74uuAXIlU9OODW5j/c4j0RORKjhjUeaHdQjneo55JJitnm
-	EYY/0WD0wCyHd9Ty+DhA4v00BI4cG2fYCXQM7mi2A7IDOWs=
-X-Received: by 2002:a05:6830:719f:b0:864:52e0:cca0 with SMTP id 46e09a7af769-86683ee78c1mr20053033a34.4.1798500036857;
-        Mon, 28 Dec 2026 15:20:36 -0800 (PST)
-Received: from ise-boba ([2620:0:e00:550a:a9d5:6cfa:ed53:5a0a])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8666655dc92sm25121639a34.18.2026.12.28.15.20.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 15:20:36 -0800 (PST)
-From: Weidong Wang <weidongw@illinois.edu>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: light: rpr0521: Drop runtime PM reference on enable failure
-Date: Mon, 28 Dec 2026 17:20:18 -0600
-Message-ID: <20261228232018.3831442-1-weidongw@illinois.edu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228175233.0ecd8d2f@jic23-hlaptop>
-References: <20261228175233.0ecd8d2f@jic23-hlaptop>
+        bh=JI0a3u52w23tLPYByH09HFUCItLZD+hqEJ3fQdJDj3I=;
+        b=DsXJK5WeBDYRJlFq9FAhYj0QfdbMkqg5laqyOGvEt1iJj82siccImByYRKJ3rojE7T
+         YC85BVDLq3UYASLAXO/L5LcceFoejBJ+NjnRnFSzEobvWErlFYHnqC1nv+X6Is6ru+IJ
+         sgIenYb0XwcCwUfemfYAgrtOv8exW8J0dz9TWCyN+19zKDwMoa4YIFth3BWtvvJGSBUO
+         IzEOrTW9Wp+u5szoMUZ2syUxuWbKtdDsJ+YNTEXK/Yh3412n5DBbGtI+Ti+Rymv8tt3u
+         RzT5IUzv+FagTrH9i5zyCLxsVon4W2dr0GKxKLCc/xV3RsGX+ENRC8y6ssxyNGxrL7GY
+         calA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798515061; x=1799119861;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JI0a3u52w23tLPYByH09HFUCItLZD+hqEJ3fQdJDj3I=;
+        b=jdUypIQuOPABlSXOi2skjItAHJm8mD47/wbUDdL5iBQIuam814aLQejW6uBzYwn5O8
+         nV7ASXa5ZfNpYnzd2YPNzOp9EYtejlNWR0riQeok1Dvkj3zvbuhs70LHK6VhtMRqtwiH
+         H9kjsSTZ89X9pCJL3W/rONU8a91xRP+8jDIXBjz/P4K3vkLM+WQtKBvo2dKJM5rKZS1x
+         61tI5jg5HOtYQL1ZyhtQYjniwSEdhGX0A48rniEItbKcoDIPSIbL/tpqHkr8kxnq3gG3
+         MBPnEvzAsL4R9AKRYjOh6o04vFuWkee651tD61/xI2vwi3p8SCFE6bNcWEh2m1YqPMnE
+         bYrw==
+X-Forwarded-Encrypted: i=1; AL+hErE59FdwzBd+Pkg7l2nJbs35cHm/8noMYVKnaSMfddofIV+7wj2DixbkHBhDToiK0rtzEBR4S4lBdxk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPuMFO3fxGYRazGGjmMHF5lADIiJzgpct5PW6+tRq9vo0ygFnC
+	vmXx3RM9UOkuP7xgEh927kqxnqKGt586IKDM+OI8Tq7dC9g+0MnM+1XCblACJ5UbBYZrP9RH8EF
+	YXhJ3OHD6s3sBiP98vUjsqlSjDLzb9JY=
+X-Gm-Gg: AZFdTZeYrRj639usZzd/5PIr785lvs08wcnt1SIPJwZOZZPJjbHSGPpQy0OiYUh050Y
+	gMQQPR78qycNqfCbXQcg77E2w9qflKs6XPhUTmowYKOshvk5Wx+AUBFEOyPGeRxd7k41DWlrDcB
+	yTdcMdsERRTSCkEuN7bcutv+SKXwCW2Ev5iDb+qOFYLRUacbllg/L7gaB+OXVtxGzZxYzNfPSx/
+	xdgEJqWufhnSbuxFqWUCNZLOU/rsZWpiYgyd1O0vHTRs+lirS58q9srcwg2CNBsqyoNMGfc/g92
+	tBTlB7X2wDkzvh+ngwSM10f0MhWxY56cT0l9vwTXXzzfOyFyMQcXyX1KLqwFu43EpWhsg72QqXa
+	07ND8wajRFyABkmAOpf8LvUsdcsARxOZR7MMy39EDozUl35xhB0Wz0s8/
+X-Received: by 2002:a05:690c:c3a8:b0:8b7:e433:1a0 with SMTP id
+ 00721157ae682-8b9193003famr52087007b3.67.1798515060789; Mon, 28 Dec 2026
+ 19:31:00 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -87,20 +103,32 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261226-iio-ad5933-fix-camelcase-macros-v1-1-2f245a6a02c0@gmail.com>
+ <20261228164421.4494e370@jic23-hlaptop>
+In-Reply-To: <20261228164421.4494e370@jic23-hlaptop>
+From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+Date: Tue, 29 Dec 2026 11:30:48 +0800
+X-Gm-Features: Aa3M54pJx_8fH-B8GnFPB8RiX6kbmZwmYQybGspAPQmkGUMVjgQVX9cHJHyXq-A
+Message-ID: <CAHS7tt0Zx05S3AsdQ8ZYx4RY+5Q4+GZewax91H4YSkKwff_=Cg@mail.gmail.com>
+Subject: Re: [PATCH] staging: iio: impedance-analyzer: ad5933: Fix CamelCase
+ macro names
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org>, 
+	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, 
+	Andy Shevchenko <andy@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux@analog.com, 
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 28 Dec 2026 17:52:33 +0000, Jonathan Cameron wrote:
-> Anyhow I want more eyes (including yours!) on that feedback before I merge
-> this. Please take a look
+> Check the many many threads on the IIO list for why we intentionally use
+> units with correct capitalization.
+>
+> These are not camel case.  MV is a 10^9 * mV
 
-I checked it against the code. The report is right, and I agree with
-your reading: if the ALS enable works and the PXS enable fails, ALS
-is turned on again at each resume until the next ALS read or buffer
-disable. The device still suspends and powers both channels off, so
-it only costs some power.
+Thanks for the explanation, Jonathan.
 
-I think the patch is fine as it is. If you prefer the rollback, I can
-send a v2 with it.
+I understand why preserving SI capitalization is intentional.
+I'll keep this in mind if I go through similar identifiers.
 
-Weidong
+Best regards,
+Ram
