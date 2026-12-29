@@ -1,65 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574813;
-	b=MtDceehzCKCkO3CC15OuQmevVqKReholUvy14N1FotIgNgV732l7bJ/ri7JmPakfssa8
-	 h1zuvkUHoKEqiFBLkbYQWucYi/9LSCscoqoLJ4RRAU917F22SHRET7d56d1RmbJ39ax6j
-	 gi93WgYfO+64SUyH5ngVuGvubJGu7McBv3yVxKozgcPv5VtOdnkiNNPtA7E7D5T29jIrn
-	 Q98Fuw/KbPEHjVwFecbXJic/Zw6BCrfaHKSeiUTjcnF/ambsjXsXhsyKsZ7f3yKtA7Gyv
-	 XCoYYgsp0kvmEQh+fOjNjNvNOnOWbW/BsUiiGN89A8tqSE/KJY28POuSAbFajlZMRxg==
+	t=1798574916;
+	b=WKNwWjwIhiBDR0wsQKqTC5g4GLIoIGVmImV7Hn4XAdJxNvvVlz+aTI4oYRbhiWkUxqE9
+	 Rs+Wqed7wnTyp6grC9EatcLyUnCCxwfHHf+joaZb0cHQWUlz5n9h7Pl/i9jbXCjMAsayR
+	 yiGurLAGhgYdwEHEWDCetHNDXkE5UQOXrxHAArEJfvYg3Ylxv0AxjWcmTAIL4BsC5DGnn
+	 jcUlq2H7PFFdI9KsilDvyNt2a/orL+nM4Jh2q/AsDnv6mBH+dtes5iIvzbnW2ce2tGgNR
+	 W2AiqK9ut4oSZJU42BqVQyMCVyPIaTRVpGutIwd9SXKzaFoO94EQAW2iRsFuY5JXkoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574813;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r5FQmJvovitOqxoL16DkXddA0ClRWUTnpEZm4qFc42I=;
-	b=yvc+ypVcKRhVVbeqIM4gzoo0JVn8ug8/w+PWf+zDumg9iqO6Tjn9F/EJIR5IBH2Hk35z
-	 akWfkUr841zWs8xvML5/2ArohKBPZx7bXeKHTklm/RGZmgfGCbZ490yXu66MRkU4l8q8h
-	 m+yNGShQFE1ynGs5a2+ow7PAdzAGULL8jxvHOBKBQcJKk6Qbhl1lW4ONbNtePQ9i1WUfq
-	 CsowwM2gH2JoeOtdCYqEOFLGlY6Zd7pJiVdRC53mVQ0V4H4+0XmFZaUZf39Y/pRk4yrHn
-	 2C8H2Po6oGHiT5BD9R/z/+FREi7A41qkxmvmd/0AGMCbx8d3FU+XRrkohoycHY/GdTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574916;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EZsq6tsZIzmTgfAux3m0JY29GTRIMrp/dFRiamBOkYE=;
+	b=hWUgeE0jpA07Pt+mopwFQM8aKtJ2s78SaeGP1mc6EVPrgZ0Jows6N5LqPGLWS87x4NTD
+	 5ivwtOWcK825bwylXwArvJft7Ub3Bl2vnkN0n0aTLRiYcKAlIlQGY1FRwMFwjNbVMO5GA
+	 VtLWBkUjLsRg1aWByaiUTil4yNt++ug1EzZ0K1CnvCmBbFv244UGLCW42e3iU82G6l6fB
+	 yrBhctGCByok0Hho/QlfIArcjq/9EOAKdR8bS9mABHRsy1iLIFoYMP7btnHdtFj0+lS7U
+	 G2JRI/q+xwkMg/cPxmezpLwqz8j2WdeTaQfD4yqi1HigEgql2LdNntJ40YV+XGO3jhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZwP/AmyN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A45606A31F;
-	Tue, 29 Dec 2026 20:06:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwP/AmyN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF7E1F000D9;
-	Tue, 29 Dec 2026 20:06:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798574813;
-	bh=r5FQmJvovitOqxoL16DkXddA0ClRWUTnpEZm4qFc42I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZwP/AmyNTHKH2SZGRchQ8k5+uOY1g5ykZaQHiwAhKUhnoWuWw1KBwaIZqXrbYwKN0
-	 /zF59u3tBOEU2MWMBAp/2akArLpz/zjVhvd1HsMX6S12pfJCoG2AvagkpSgCnusA5w
-	 fUsfRfyQtGOiFb5guhKl89J9R+vSxLAojibaHeIpodA4Y3fJ3RVK8tqE3e1JGU45p6
-	 Viq3NhU1lZ8WRKkQmRZfx9//bWbdJ+tTJWDdKFqkDAl36iliJdV5FzaGVU0VrDShRh
-	 pX7nmq8HRMqaaHlNaTL+qITVg4LOTEHd5odJ5UkVT/hfYBzerL87+Dtr+IK1yZZHwG
-	 7N9EEyKLLHk+A==
-Date: Tue, 29 Dec 2026 20:06:41 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rodrigo Alencar via B4 Relay
- <devnull+rodrigo.alencar.analog.com@kernel.org>
-Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
- linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 07/11] iio: frequency: admv1355: add filter and gain
- LUT support
-Message-ID: <20261229200641.19e16a6e@jic23-hlaptop>
-In-Reply-To: <20261221-admv1355-driver-v2-7-c8e081967204@analog.com>
-References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
-	<20261221-admv1355-driver-v2-7-c8e081967204@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D874606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 20:08:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D874606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-721052c5f4cso635500eaf.0
+        for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 12:08:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798574915; x=1799179715;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZsq6tsZIzmTgfAux3m0JY29GTRIMrp/dFRiamBOkYE=;
+        b=U+ELiWjZX++weDUqvzoo26T00EEFZOjIsKjD6u2Po0C2GxGfBlB+DlY4AOzh0llUaD
+         OLCJQNW1mJldWokYxYYfSk2n808gbHY5TOR2BPRC+i3/MES+STvr8UFMrqtXUaxoRxU1
+         KIw904Hw9XmFgmEgqodFk57W7X14XSaLmKd4F60jIjdRb/am37r18td+AzNpXQLTFYbT
+         a1L5ADbO9A5SA1q2nZ3jGQXLarzL/VMiiHm8gWYnnCizdv7a7sPtg1Pa2/6/XxPidzrY
+         7uYJSjrWbplbjxhx1bvLQ4ohoGfbaAOCrOjcZcRAeAR4MBfbrBVgE+BdesjM0Qozo/ty
+         7FTA==
+X-Forwarded-Encrypted: i=1; AL+hErEsvrKeTa8GiPcpQNjWDmuY1XcjRF6BL2x8Jc6npI0sCXv53GR5uptXPcrS/MOYJ7BgKYLb/d5P0co=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1aHbhJkFWUrlmMhvRln4gsMq9rpgPYE8I7YsdTCW25lLe5tYs
+	xNRpW56x32zHYr3bxky+VXOWtjHzCjwZ16kiYEtQ0shsuxqZvCvF17tl
+X-Gm-Gg: AZFdTZfh3j1r7Si1ldCfeYpxK6l3zlnFgNWH9FIYJZnA1HDK7k9YXCETG6TeEk8CO9j
+	QtYGFx4nFtThIeCWXkRKAbMTP6EBsCBcIHjPzI8FS8tdMJhU5WgWTvdyEUc9jz9OYGYtAbMqZI5
+	zlgKjbmRI5T1xeLT3zVeyU5ZmY0qmXtn2Vpi1othE7rb8zh8NTQzAnAU3VUcp/854TK7uU6Kq1z
+	3AX7ziwHiK0Y/XTWJDqEnuTxVLXw6qOsMT1fwjr6lOjVXtMw+lOnhWd3M5p8DZZVtvq7azNfdPK
+	OWWbKnxET/DujzVVJru34UOdZe6J176ssOAcSb4Uv8CdJKwPM7RHDXSaQph59TZJ85QKcokU8gl
+	4Ny3jx8Z3xLcB5fk0tgLu0Zmtqt0cKTvNLIypWkwjTh93WEZ3qycXBbOy6029jw18OYuHP5N2HE
+	fmDMyv5CIf3L2lSyyFJDCDHPqwYH+ztdTJ5pImeNYUMiPRd+FAGVsAHElI7bBbLB6EeI7Yq4H43
+	6IQ/cwS+L5Yhd11GwpCOlwTSspP7KSGOHJYRW+qpl7bTWx6a4Wz9N9BRQ9fU2x2mHURsG0SOyF4
+	I5wbuObXfdDK0muBm1QxQTbZMndrKSEYg+RhOeumy1r3j5w=
+X-Received: by 2002:a05:6820:c746:b0:732:7e75:95c8 with SMTP id 006d021491bc7-73ac7ca3946mr12688320eaf.72.1798574915075;
+        Tue, 29 Dec 2026 12:08:35 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:b0ab:c4ce:e76b:15fa])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a4bff4esm23431291eaf.10.2026.12.29.12.08.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:08:34 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: light: rpr0521: Drop runtime PM reference on enable failure
+Date: Tue, 29 Dec 2026 14:08:33 -0600
+Message-ID: <20261229200833.2036399-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229114344.349d8ae3@jic23-hlaptop>
+References: <20261229114344.349d8ae3@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -69,106 +87,18 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 10:16:02 +0000
-Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+On Tue, 29 Dec 2026 11:43:44 +0000, Jonathan Cameron wrote:
+> I've applied this but for some reason I haven't figured out it wouldn't
+> apply automatically so I did it by hand.
 
-> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> 
-> The device has two lookup tables (LUTs) for fast switching of its
-> settings, with the entry selected by the ADD_F/ADD_G balls, an SPI
-> pointer, or an internal state machine stepped by the ADD_F4/ADD_G5 balls,
-> and optionally applied on the LOAD pin edges:
-> 
-> - the filter LUT, with two pages of 32 entries, each one covering the
->   LO filters, RF band, mixer band and sideband, LO phase and nulling
->   offsets, IF fine-adjust attenuators, RF filters and GPO_F outputs.
-> - the gain LUT, with 67 entries covering the DSA1/DSA2 states and the
->   GPO_G outputs.
-> 
-> Load the LUTs through the firmware upload interface, named
-> <iio device>:filter_lut and <iio device>:hardwaregain_lut. Each blob has
-> a header with a magic number, a CRC32 and a format version, followed by
-> the LUT configuration: the pointer source, the state machine parameters,
-> the LOAD pin usage and the GPO output enables. The header is followed by
-> all the LUT entries, both filter LUT pages included, so the blobs have a
-> fixed size.
-> 
-> Uploading only loads a LUT, and is rejected while the LUT is enabled.
-> Each LUT entry is a preset, selected and enabled through the filter_preset
-> device attribute, as the filter LUT controls settings of all the
-> channels, and the hardwaregain_preset attribute of the RF output:
+Thanks. It was my base: the patch was made on 440601bacbd6, which does
+not have 1db85726b2e8 ("iio: light: rpr0521: Discard
+pm_runtime_put_autosuspend() return values"). That commit reworked the
+start of rpr0521_set_power_state(), so the context did not match. What
+you applied is the same change. I will base on fixes-togreg-for-7.5
+from now on.
 
-This bit about the preset needs to refer to the other control mechanisms.
-If it were just about doing things quickly I think we might implement
-double buffering but probably nothing beyond that.
-
-> 
-> - writing a preset selects the entry through the SPI pointer, and the
->   filter LUT page for the filter presets 32 to 63, then enables the LUT.
->   With another pointer source, the entry selected by the pointer is
->   applied instead.
-> - writing a negative value disables the LUT.
-> - reading returns the entry being applied, from the LUT pointer
->   readback, whatever the pointer source, or -1 while the LUT is
->   disabled.
-> 
-> While a LUT is enabled, the channel attributes of the settings it
-> controls return the values applied by the LUT, read back from the
-> device, and writing them, or running the automatic LO nulling for the
-> filter LUT, returns -EBUSY. As temperature reads do not run the
-> automatic LO nulling again while the filter LUT is enabled, disabling
-> the filter LUT does, if it is in use.
-> 
-> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
-
->  	  Say yes here to build support for Analog Devices ADMV1355
-> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-> index cd707ce06b8e..dcfa547e9974 100644
-> --- a/drivers/iio/frequency/admv1355.c
-> +++ b/drivers/iio/frequency/admv1355.c
-
-> +
-> +static enum fw_upload_err admv1355_filter_fwu_write(struct fw_upload *fwl,
-> +						    const u8 *data, u32 offset,
-> +						    u32 size, u32 *written)
-> +{
-> +	const struct admv1355_filter_lut_fw *fw = (const void *)data;
-> +	struct admv1355_state *st = fwl->dd_handle;
-> +	unsigned int i, j;
-> +	int ret;
-> +
-> +	if (offset)
-> +		return FW_UPLOAD_ERR_INVALID_SIZE;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	if (st->filter_fwu_cancel)
-> +		return FW_UPLOAD_ERR_CANCELED;
-> +
-> +	/* The LUT contents are only replaced while the LUT is disabled */
-> +	if (st->filter_lut_en)
-> +		return FW_UPLOAD_ERR_BUSY;
-> +
-> +	st->filter_lut_loaded = false;
-> +
-> +	for (i = 0; i < ADMV1355_FILTER_LUT_ENTRIES; i++) {
-> +		for (j = 0; j < ADMV1355_FILTER_LUT_ENTRY_SIZE; j++) {
-
-Where possible declare loop variables as
-		for (unsigned int j = 0; etc
-to keep the scope clear.
-
-> +			if (j == ADMV1355_FILTER_LUT_UNUSED)
-> +				continue;
-> +
-> +			ret = regmap_write(st->regmap,
-> +					   ADMV1355_REG_FILTER_LUT +
-> +					   i * ADMV1355_FILTER_LUT_ENTRY_SIZE + j,
-> +					   fw->entries[i][j]);
-> +			if (ret)
-> +				return FW_UPLOAD_ERR_RW_ERROR;
-> +		}
-> +	}
+Weidong
