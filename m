@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798525513;
-	b=rn4lu5W9+kAlclP3e1+FCEbhqd8s7EP8UFTr0iukjPyWqI1NV4gdQBZV5l4HLju6Tpqh
-	 cYXsFpy9TNPZJRXEedUElYsb9mbPlmEVaulrJNrRrntV2bf0yb4v+hK4Mdqz1RECfhZIT
-	 M/e6oRbmc56KJUdr4FZd0O89OxX7pdw4teywX78H0F7zDvX7knZe4KI+GmKa1Qn2iYEDZ
-	 Tk2zZRxaWasCR/RnYGyg5wRX1+oKawAwkLoyl18t9Q8pCCM1YbiGilU6OAjfjWJgKwQki
-	 0oRo1lIoPw7KwQPo++v9H3yUZtuozUjUWrL6h6l1RZIOM8MFQ9Vx1cZpAayOC8lRjQA==
+	t=1798526307;
+	b=EDzV8W/Cy9YxPfCbNT3T+CQRA8e3ujm9sqamBoulbfWNEsBbfy2dWrHvkJRsAt7xYm16
+	 fO1Be1gVbz5BfPn3gEz7ilEH+ie6vKXD71/DU2RfrtGG7eZYmqIbx7pbeNRSLvJNn+jo/
+	 5TkF2Tk8JJTf7H8J3qwdoczo9FGd9gHniMoog3Q/s+gs7ft04iGDESqsArlXhLGH/lcy7
+	 KsfM7z4tUfPKUCRXoA7FE+f9w+/2m64pI8xyYcdwziJxY7MT3rvwwMV3oEQMFIkPVHKk4
+	 FcER59yTxeyB/q7JK+H0wkikXnpCS4mJOvQQxROGFMZgHYaUJlO55+P65GFQBkVfIYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6otE0tkCJEUf4jkPF4JRZFpCbygXA8MLdlIbmD4O9II=;
-	b=I2WoVVohFVSAftII8J0fXxT0vvLVMLrrGWJRRaOa9smKPuqFEglzTCWGigEn4ldOUzeX
-	 abTLW8xwKmsSkqdqubPV5e3EIRxZ6l+Ybc4djjhmduMCZvjtZf3x4NzfcYW0688gMaZDt
-	 +6/t+XSZFsylCQrhYZF6Swmjg5v3yiHx825MnETR38fJTIOQJOywWiyKmVHZRLzws2q1/
-	 LEOe5xLWlVpTlSM0A6plRixmluIXUcdg/y5+0/mxMmTSw667h/yeiq2WLuBlddGLgr6H2
-	 /j1M07RFQdEz22uipocOsea456p2yywOCIFKciXp9Fya8k4/3tWL9IHXD7ECauHblOA==
+	bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+	b=vtZC7zGrWQy8lyIR7dvPm3RGu1u6LTtMT9PCQqpCWPivkU+5Mmnb+6CODY7R3cUFM5gD
+	 ucvgmeZWNTrNReXI0ODWPsm8021n73835eX2HC2vCK6vr/r41/HmS54wbRYINq1AO4VfO
+	 aosVE8wJAmQDXhkmFd55T+kgXynqgn+Nl9V2exU6Nk+/wOHIHXt9XpPaqWCAbuXhnvnL1
+	 7PDS8pEgy8wWvR6nKpVOnR2tzapZ00RK0mVaV7Q+PwVI31CtY0ANpw9xSu5m3oq23UBMI
+	 hVlXkTUqceLmt1pdap81cxv/hr5XLtlG1jxWhK2Itps1SXjhaCQzXRkGxDCKOix0ncQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LshDIkxc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4b+nssM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDC2606A330
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 06:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDC2606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB65D606A330
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 06:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB65D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LshDIkxc
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c5a77c202aso4123304e87.0
-        for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 22:25:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798525511; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4b+nssM
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3c31049793dso40472541fa.1
+        for <linux-iio@vger.kernel.org>; Mon, 28 Dec 2026 22:38:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798526305; cv=none;
         d=google.com; s=arc-20260327;
-        b=XYpdIPihP/tQM5NeHfXMx/bfovDKZuqKo7j00B/CcVQB7xpgdYXwP2aci/fryc7P4k
-         2XvhaUxVZOii5QGacpSxfB936+TRcC66d6GI8ppN31udyIfnEXXHdtF2KBJUKnlTSzoa
-         uuNCh8qtdPErXIfUIjJoVylS5fgJnXVmVlAPUow3Nnac3CpqAuYerBc8fWWuTVcgBXNM
-         dV/iS/N2m2N8g7c0NCD7ZVmxswkdDLD/71onkxgFoG2iFhF39FFtf5QpIj+ESQThtyNP
-         T+S0CGzbP4DyC7klLLBPQ7MYtBrCxMQn/aBZqkJ2jdxK+SBBTICIMQeGA0oXTRrD9wa7
-         F+Lg==
+        b=CkXikRlEdvTEFJfVJVIYI8jJCHpzSq51aFNaoSY2Cr9hqtmkPGuv2SDg531OKjZQq2
+         qqZqj3ZrFuGyHve0mYBtbbE3KgJW4xxRstfwr9kNZpBCayBvwmyOuqxeZvnV4wINGS9I
+         1v0bL/mdBDx6SCZoNJHWjEyRLPDW6UjeFDotLtV9SI95vHdHApXfhtnNa0T0WYq9u5UY
+         MQOwgfb2fPaQrW3vuu8L/QIKcMdnsLeURY7bBJ7UOWwaiSo1MX+OAazxu8tDqp7YiyjP
+         3aWpb+dx57yFbxW7g485BEdlForVnch1VeVb9ftZbQzDHiPguqD3oA5VPgNMVIQAGHbk
+         /56Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=6otE0tkCJEUf4jkPF4JRZFpCbygXA8MLdlIbmD4O9II=;
-        fh=aXUKevqupi1WCSJN/mYd8tSMUFxTbk80cNYvCoz5yVI=;
-        b=WqAiMhss0xnlUhCp2jkneCuzyLFZTK/pVpwwEfhfx5HYT7yHygUDKhwvnaB4kEcvpb
-         aeEmbdOMhQABbvRHK79wnw/plhQUtsAxoKMieohob5mSdTNnV1OUY0mF/ZeXllApUrMj
-         Y5b2H0oPrWDhK1pL5n96y0oZbLAaQYEGO8QENG0E6eMxKU0Y3/OqW+QPqX/GUY5gYGrp
-         dTEVfhw3jzsfQO9sm25dxSJtu+8o243uH2LxRTtv6E6y8Nvvp42sS4zCjj0OlyjBd+op
-         o9K0/fhjWlQa5JfCW1d4+OZoFUmUkZkTXU3b0GF93JbDYmPoFS3VNkiNhCv82vOO+JPy
-         v/qg==;
+        bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+        fh=rAjw9u2iuydxBkygkqqKBmI1PNWKVmnTpUW9UwZtsiY=;
+        b=j4TrkQpW75lEP2cZwd1j7KmTCJRXNy9R+LELA16J83hA/UUiPV86MrmZYyJV6zcdxZ
+         Zl0DMMcw1rwitw4XfbznclwUpcbK9bfE0EBFADIzS89ppR4Say1pDK9pReJnBuZLpfQJ
+         Auf6XNn141+G73MNR+kS+3D65Z4ifOS+4qYE6mUZP2AIlkO+rEIfICxLnO8booJ40Dqs
+         9NWZWvGYOo4NpyIlopfINi2QeGkEOVPLZ3RfkpehGSXgoiYSp7TH75RniAoxnBQKjoJU
+         oqaPi9i2juW2b1Kztr8G5QgwubXNCI4aEDs4QfmLIv/cVuPcW4skcpYPRzrAKtAPg+pt
+         HF3A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798525511; x=1799130311; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798526305; x=1799131105; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6otE0tkCJEUf4jkPF4JRZFpCbygXA8MLdlIbmD4O9II=;
-        b=LshDIkxcHZa9otdgAXvwn8SAThoH7fUWEOGL7IWNqYu3YIG7Oib3HUjDmB2ooipit9
-         MY8wwvrU2dE9tf276CIjbqXKtib3pLqOYT/ERNkclUfPpSa6PzQLyamEhz5qcEEHnA1V
-         JDSQx26yXT6EKK/Ycjf7/gePEnmQP+Go6NCRJuuoZ6DsS3WJKaBoiCPJyVxaWjxJIUOF
-         DJNneZqI4PQweoX9BX8p6X/ZmKE4+2PmcaZZzWZWN0lBJ2Vf1QSzDBHsEiWkTrBW+ckC
-         PDxZF86vTyBQZP8dOq0JKWOKMmSRA6gp3TMJILwirXYWlSpCD5cgDQlj75i4PwHWuedR
-         mQCg==
+        bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+        b=s4b+nssMDYcwQ3alNpg3qfR8x1AxdTo9dd+Hg30GxWEiMtBCC1J5O6QsF+FQcOYyxr
+         Av6mSvtBfYT+r48Ya6Dw5z1sNFAEkutQhAcdlX++o7M9QsMmlAbZZhxUi203NTf5eAFi
+         kg7mYFFqi16ll0f349TDDwBC2L6p8y+iYOnYAEwWjO09H0TWnPgwBhITPcMeNwKlMV19
+         62ecuw/3Jzx6KrFYZqBp+5Jqe5NnwPeAdF1Rf2HqeLMYVQe+qTeoYqQ7f9tcCW55aaUe
+         0pcT/LiiO7I9qt9vEV7ZTYVovBnY/8igMN8owpGnFVeMzge9r2OWg7CLaAH1Vs8BtIRS
+         6cpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798525511; x=1799130311;
+        d=1e100.net; s=20260707; t=1798526305; x=1799131105;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6otE0tkCJEUf4jkPF4JRZFpCbygXA8MLdlIbmD4O9II=;
-        b=fdeTHs1tlH5KjdRlt1nMmLD0Jrak9VGL9IfFvc1IuoNaLw6uKrge+Q2q4KzrOFrDPg
-         1O12HyyzL9JCPvjgnuf0p79DBwD7sT8PXnApjazABRaHoKRkPx49u1DKgW/ZZAphb2lL
-         ct61NMKCOmPcBo4HXXhMi67kMFfRnudCjxU6NQtYI8unjA9wzYzyQIYiSLjXPjrJOsZV
-         1KCXJjIIzoxb7GAveSzevyi8cg9YBXDrABuHjt64Oe+UW4WGU142J8U5lCKz7q+n56yK
-         p6VaKs1QtVhvTG2Ee4wi63UcdKsRRydZgFW3MEvAXbvBX79PL6gi193UxzNpmbsxl0tz
-         m/2g==
-X-Forwarded-Encrypted: i=1; AL+hErGsLIm7BCcEVwRI4DJ5/gEknnPxcrXWfBMy1ez4bevyE4lTMM5CL+UpC8mgtSBzsSTor343U1KoXIs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkCdpcpIW5BxIErpTR/8n+UZADs1rfqZMGPA7Q1HbQDK1vAt4S
-	8D32jGQndBTC2KzMTUsLZdRZfQeDOUoJAvqH/ObKwPnFukri27DONNCmOM0H5j5+190ss06Ug6t
-	CzgFpG3jj72gcH/eSQmRgqOtMZ/vP+Tw=
-X-Gm-Gg: AZFdTZfDMX/RQTbf0fnq2VJ8JhZoO7lhK85PwyUKPB22o+5i21UUkwrDWrX8843sVhm
-	+7RYzRWp8QZR4QWg4te0HvcnUdyQWF6kKHVi0GCyRZXJeXLyu8mQf6yBxw07UljZpCsCKMBwBDD
-	qrNTIf2gtZve7rpQPGFTmY2fwn6foR/z2EhxMpd2Y0wGs9TaUz5NhPV92SQDUet5av2k8zr+dOT
-	lFp1Ro6WUa6vOqCZ8nIiJREVrzmrrfNDgvMTbr99FqOl8bS2zF+M5pdOct5KhtcOJXktD1+BhYv
-	PrS61z8OZCKy9285AosRrggnjDFai8FpGRJH4NFB8xZaj+RpMqpbk+K4E3pVsfMI1btfjtlsMea
-	+1q+lbh9S20twUqvXcywL1PuQZhHs1LfwJv3vJ20DTVKYKLQStwywUy+RVlT7Kh3OBxMggykmrk
-	/n5AeL3BFI4PxBw5ErC4Bur1FYNufXb+Sj1cGtMG6U+nttu2a/zGcSjGyLDUtRKg==
-X-Received: by 2002:a05:6512:1109:b0:5c5:7a60:92b2 with SMTP id
- 2adb3069b0e04-5c5a3ae57b0mr5010517e87.5.1798525510656; Mon, 28 Dec 2026
- 22:25:10 -0800 (PST)
+        bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+        b=M8+17KnmFnoeeH42Lup2UNnHbyxDAk6XZr8z4gtIRNcxE2jRPiHmrafk2oOwihSmpT
+         hOvffLLnN4Zzg5GKUZfA0x+HFRNn9Fe1zJKEHl6o56kCIfHXFEBWDHjUKh7e/Hl5M6sI
+         lENnnzPs4Qr/W0rIn724u5jsy38aH7SMpveVcP/4g4/HgHiR1A+AYcnGPgYaB2H+cWzE
+         3mcPtfrABkRI2Esff+VxTk2yW0E1d38M58/AKwcv0Q7oHQbo/9nHmInhOClpPQR5G0dr
+         dQvtUX4ym2wI0dMS2Mfk8yvFO+hAGKYplWBLRJyF82g4jSRo6vxVYaWLxLJTvf/TPpfb
+         51Ng==
+X-Forwarded-Encrypted: i=1; AL+hErFXYcchEDLJThGUF90BFQK2GX1k0ATTKCvV7URp3dAd1ksWju5vWc9zccPQyFL2MRCSg30JVtoDuhI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGq7qVXc0rpHKZ/NoWYrrV4szrrU8TeaI28eZZoUmR5ArnGQrY1
+	pMSZe7KKVUJl60pnVk2JbffFSxDKZdeIMCdWLljuGB68QxdI6MG6tFnue1+7NpKHlOaDaPMeyTC
+	SPIHn9LUN/aJG+1oKBI8K2nV6aSWq4jQ=
+X-Gm-Gg: AZFdTZcyHsAfzfdGM9miPR9jL4Eg2kG9rQRl+bpoZ4bHACYkb2JCmLBpuXPYrj22lJt
+	VRUPnYiyaenUXpncV5tNFu9W8HsR6ZF9sWr7iqX22q6TaWrRMM9DKQkbFzvWrnNalw8UdKx+OAe
+	lXkf9Z3YjZcy+sBUuZ9DLFpnoaqzjPdn1GxBcr5jNj+Y1/QM5al7evmWEjixAy5suEBlLTAHf1b
+	+wlmUH2sSzESDVE+TTtAzcA1xRVNYdU1OcC4XFTbOU66uhwM/Y7D6LYYNxqSRRSEv8YPuAqtEvn
+	omCxnR+Ll2oNpp9pMpwXABW0QDK8e3czsORYXFlpEN0Hx8eLgzymA/q13+qVd/7hMBm4xdhamQx
+	M+S16dON2VOCP2gpgyIShpT3boSF+pnQhA+u+pmjOhv1pKo9OzmIy6fAA3fhfdKEbfXNU9vDRiP
+	q7TxkrtnlzjfkOLwLLHwpXtm5YuJiBL6FIsluGKtxPBmyy5XusqLvniQ/ytAdb
+X-Received: by 2002:a05:651c:a187:b0:3a3:3170:5420 with SMTP id
+ 38308e7fff4ca-3c2518f43c0mr60720051fa.3.1798526304514; Mon, 28 Dec 2026
+ 22:38:24 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -106,13 +106,13 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
- <20261225121641.64137-2-zichun.zhang.dev@gmail.com> <20261228165245.0de1c086@jic23-hlaptop>
-In-Reply-To: <20261228165245.0de1c086@jic23-hlaptop>
+ <20261225122054.64442-1-zichun.zhang.dev@gmail.com> <20261228171516.40bc89b3@jic23-hlaptop>
+In-Reply-To: <20261228171516.40bc89b3@jic23-hlaptop>
 From: zichun zhang <zichun.zhang.dev@gmail.com>
-Date: Tue, 29 Dec 2026 14:24:58 +0800
-X-Gm-Features: Aa3M54qRH1M9JM8lw4186LKPcRdsePeZgkl4CwhGt7_ffas3T1VSgvbGyi5L5jA
-Message-ID: <CAHp7He4NnraP7PL6q3-LsefTE6Myod8=CovCmNQ+mE5+SyK_2w@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: iio: imu: bmi323: Add Bosch BMI423
+Date: Tue, 29 Dec 2026 14:38:13 +0800
+X-Gm-Features: Aa3M54rBA7sB4aBkTG5163C_dvt-cH4B3ck3ZRy5uYWllSek9N0NBcwPLFD3r8g
+Message-ID: <CAHp7He4hhGUDAKDZRGeeFprXwjP7MR-PTP-8TH6FUGyTdzbsAg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] iio: imu: Add initial support for Bosch BMI423
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: jagathjog1996@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com, 
 	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
@@ -122,48 +122,143 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Jonathan,
 
-> Is doing a v2, wrap to 75 chars not around 60. Otherwise seems fine.
+Thanks for the review!
 
-Thanks for the review. I'll rewrap the commit message at 75 columns
-in v2.
+> Sashiko made a few comments, in particular around enabling the supplies.
+> For a first driver keep it simple and just do devm_regulator_get_enabled(=
+)
+> for them before accessing the device.  You may need a sleep if the datash=
+eet
+> suggests some time between power up and device ready.
+
+I'll enable both supplies using devm_regulator_bulk_get_enable() and
+add a delay before the first register access, based on the typical
+power-on time of 1.2 ms specified in Table 2 of the datasheet.
+
+> This is a fairly complex device, so we need to be a bit careful that we d=
+on't
+> wall ourselves into an ABI corner.  In particular the FIFO framing.
+> Thankfully it seems that this particular device just fills in repeats of
+> earlier sensor readings if a given sensor is at a lower ODR than the maxi=
+mum
+> one across all sensors.  To me that means we loose little by keeping this
+> as exporting a single IIO device, which makes things simpler than some ot=
+her
+> IMU drivers!  So I can't immediately spot a problem with what you have he=
+re.
+
+Agreed, a single IIO device makes sense here.
+
+> A few minor things inline.  A nice simple starting point for supporting t=
+his
+> device. If you plan to add more features feel free to add additional patc=
+hes
+> in v2.  That probably won't slow me down in taking this one but might sho=
+w
+> any pitfalls that lie ahead.
+
+Thanks for the suggestion. I'd prefer to keep the initial driver
+simple and add more features in follow-up patches.
+
+> > +#include <linux/regmap.h>
+> > +#include <linux/iio/iio.h>
+>
+> why the iio header in here?
+
+It's not needed here. I'll remove it in v2.
+
+> > +#define BMI423_CHIP_ID_REG        0x00
+> > +#define BMI423_CHIP_ID_VAL        0xAB
+> > +#define BMI423_CHIP_ID_MASK       GENMASK(7, 0)
+>
+> I'm a great fan of using indentation to make it easy to tell
+> that we have different types of define. E.g.
+>
+> #define BMI423_CHIP_ID_REG          0x00
+> #define   BMI423_CHIP_ID_MASK       GENMASK(7, 0)
+> #define     BMI423_CHIP_ID_VAL      0xAB
+>
+> Note the reorder to have the field (which is defined by the mask) before
+> the value that can be found in it.
+
+That makes sense. I'll reorder and indent the register definitions
+as suggested.
+
+> > + if (raw =3D=3D cpu_to_le32(BMI423_INVALID_SAMPLE))
+> > + return -EAGAIN;
+>
+> Sashiko wasn't happy with this but I couldn't follow what it is going on =
+about.
+> Perhaps it will make more sense to you.
+
+I think Sashiko was concerned that if the upper byte were
+zero-padded, the invalid sample would be read as 0x00800000
+and would not match 0xff800000 before sign extension.
+
+However, sections 5.6.1 and 5.6.2 of the datasheet specify
+that both sensors provide sign-extended 32-bit values. The
+valid range is 0xff800001 to 0x007fffff, with 0xff800000
+indicating an invalid sample.
+
+The current check should therefore work as intended. I've
+also explained this in my reply to Sashiko.
+
+To avoid confusion, I'll remove the redundant sign extension
+and use the following in v2:
+
+        u32 sample;
+
+        sample =3D le32_to_cpu(raw);
+        if (sample =3D=3D BMI423_INVALID_SAMPLE)
+                return -EAGAIN;
+
+        *val =3D (s32)sample;
+
+I'll also add a comment explaining the hardware data format.
+
+> > + return ret ? ret : IIO_VAL_INT;
+>
+> Elivis if you want to do this,  return ret :? IIO_VAL_INT;
+> Though mostly I find it more readable to just do
+> if (ret)
+> return ret;
+>
+> return IIO_VAL_INT;
+>
+> as it  makes it more obvious there is a good exit path!
+
+Agreed. I'll use an explicit if statement for better readability.
+
+> > + if (FIELD_GET(BMI423_ERR_ACC_CONF_MASK, error) ||
+> > +    FIELD_GET(BMI423_ERR_GYRO_CONF_MASK, error))
+> > + return -EIO;
+>
+> Probably a good idea to decode the error and print something if we ever s=
+ee
+> one. Might give a user an idea of what broke and whether it is recoverabl=
+e!
+> Particularly wrt to configuration errors vs fatal errors or the i3c ones
+> when support for that is added.
+
+Agreed. I'll decode the relevant error bits in ERR_REG and
+provide more specific error messages in v2.
+
+> > +static int bmi423_i2c_probe(struct i2c_client *i2c)
+> > +{
+> > + struct device *dev =3D &i2c->dev;
+> > + struct bmi423_i2c_priv *priv;
+> > + struct regmap *regmap;
+> > +
+>
+> Given you are using some what unusual i2c calls, would be good to have
+> a sanity check on them being available. There are lots of examples in tre=
+e
+> of how to query supported i2c features.
+
+I'll add a check for I2C_FUNC_I2C and I2C_FUNC_SMBUS_WRITE_I2C_BLOCK
+in bmi423_i2c_probe().
 
 Best regards,
 Zhang Zichun
 
-Jonathan Cameron <jic23@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8829=E6=
-=97=A5=E5=91=A8=E4=BA=8C 00:52=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Fri, 25 Dec 2026 20:16:40 +0800
-> Zhang Zichun <zichun.zhang.dev@gmail.com> wrote:
->
-> > The BMI423 shares the same power supplies and interrupt pin
-> > configuration as the BMI323. However, the two devices have
-> > different register layouts and are not register-compatible.
-> >
->
-> Is doing a v2, wrap to 75 chars not around 60.  Otherwise seems fine.
->
-> > Add a separate compatible string for the BMI423.
-> >
-> > Signed-off-by: Zhang Zichun <zichun.zhang.dev@gmail.com>
-> > ---
-> >  Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml | 4 +++-
-> >  1 file changed, 3 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yam=
-l b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
-> > index 7bf8294a8f2e..468c4880313d 100644
-> > --- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
-> > +++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
-> > @@ -17,7 +17,9 @@ description:
-> >
-> >  properties:
-> >    compatible:
-> > -    const: bosch,bmi323
-> > +    enum:
-> > +      - bosch,bmi323
-> > +      - bosch,bmi423
-> >
-> >    reg:
-> >      maxItems: 1
->
+=E2=80=94=E2=80=94=E2=80=94
