@@ -1,85 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566973;
-	b=PRBlyqpQlF7viHtyWHJfYk20z2LZjj2JNJzOObRQDsOLBb2cW5RIAUfKwXesm4GzV/Zd
-	 PL/fnQamyqlSaddCn9vwTPm5/Pcqr9DdYWNL/G/MTlUSwmkMpXHhGVX8Lq+zLdNBlQ21p
-	 TIhH6/GeQ9a1uHwyuyVlKwEtyMrns4IwwdryTKovevsPsn91AvrMz7EJ4scFp0H02dEl3
-	 UA05lxeDDvrDtdLqIWUXHN2Zfoq9U8t66elkLz2SmxKJznSel6MAQCGPHBB+oaG1eOgTy
-	 lt165GIbu4JDHWY0MZ61Nh63AT/4gIBDioN0AGOMYDzmioyjZgg3TtCNvhzEwzdfMgQ==
+	t=1798567911;
+	b=T1J8MsPrRKBNBP7tq4zlI6vSRnwyHO5PjGEdjEYp//jo0U2dwgyGAbZlKal20OhAbeLt
+	 f9dbM6kqpTnNEyXytD8hVfsxVpXMBsewNV4Mui0grs8U36iuJKafF56wqdpUn8xL0WZFj
+	 m/VI4VAGNoUNBsHuYkN9PacFpHX7wZFynFBk3duZTA2F/NNRHNlJ8QPXqup8WCTxWzG2S
+	 qpPx8Cs8uy0Y+C9qqCGEkL76BXNghyCSxBQMhpt0VE+Y+RXh3R6Syv7TPYnc4cSBoCA/p
+	 xRvB+13/miGoH2WLLjhDxMLhqstzbrkhwOGy3vpagcwLmmqToRObuY7RO4VK+7MdJsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567911;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	b=x/Vc2WqbB4cJ77gj3Dka/vwC0IbTdIK8l4A+I4IkmHULFm/jRpkMFdfnwv/4LHpBysoh
-	 ssU329iSlSVyXPGZZfCci1EfzZg9/DC/dPWKYwRdcOlfozZB80IQ4uwdUd1Y0va3WB+NB
-	 565QkknBPff4RUMVrMLe2rHQ8UvMEe0g4RJwonyqGJWwAVQCkhcQFE/rFStPAQVF7/KFG
-	 1FVLYBOApkW4pn6GpnH3Anj0Um57DqndX0LNMnQzyko0f5eFJ/1gPdqLvdaC0RJ4Jm+Jo
-	 lnS3wK91hp3cLXM9uGHx0SB0dU3m/P2EpOf5c6nVBuM2om6sEnbQPH7XyKvZfKtcobQ==
+	bh=GOWaMiWmjMH1XCZo6I+ZEbICSBJNMNtSW3ajOJs29rI=;
+	b=mAIqRd3Sz9GuwYPCeb1nAj/avGYn8YbKZ4RljW+fItZwpU376fxWbnesw8djgG5lVoVG
+	 w8F0mZNTIpBO5zKA4Hk/g8JzHD1b021CAVBD11Fc6O5a0aNDFhj9exmBwhOmwmrfJTDNB
+	 proUvWKNyssiPX8JQ77LkER6mlIYeMPPinlG65q8bNGClYcYZD64ojpQC1oArUcJZCKc6
+	 +gk2NI9sjfDTl2B8iH/Zg/UCEM0yGsQ+Iyqb9T1jjDHgiuDe7Oj5zcIwvyP9FPSqJ760H
+	 yIkJ9s+e97iPuF+1ei04njeU7zffFBnLl27QENv1RTTNeiD32y5IP+tKQHKZzjMav0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOp2Q2dA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C2F606A31F;
-	Tue, 29 Dec 2026 17:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EAB606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 18:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5037B1F000D9;
-	Tue, 29 Dec 2026 17:55:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOp2Q2dA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721F91F000D9;
+	Tue, 29 Dec 2026 18:11:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566973;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
+	s=k20260515; t=1798567911;
+	bh=GOWaMiWmjMH1XCZo6I+ZEbICSBJNMNtSW3ajOJs29rI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KEDNfhP9D1cGQe+fqQyfp0SqiKu0QveIrYX7BIbtjW2eOhPGpQ9sbcVaZbVYxR75M
-	 numL4m5vcfdOvII9Q69+YqUEnIN2trHFrk6XKdBLft2iiXX5FNR+tsqXjzyF88qtLA
-	 KX8sHOQrmDyrdCY6dE2WH5l5dk53SVbIYermZmIqI2aMux2hXLxAJGYcf+zmcgDpMe
-	 S2A41teNB7HwjXEsMy3wjd4NVYwiePaHezlk3BbuIjVxk1NA8OYxYQeDu5iISM140S
-	 tVoe/o95Q5QfsMwyL6Pl0MkaVHJabKoyPHjBI9aGlGfTYYmiKX7RAVE2EntEyP7B9X
-	 OC7ReyOkKgkgw==
-Date: Tue, 29 Dec 2026 17:55:49 +0000
+	b=LOp2Q2dAIQcNCxe6+nhyMWBAgHw07ksIPgLoHcvolju5RtgC4NlXR2DENHHk8CJSK
+	 puDTMr7kTe2Sj4GouZ3LrZxNaibS2cpmKI59ZBeXhtOy3JDX3k0QYhxd9Zc0WUO9fI
+	 tefE+ZRH94nCC6PovRVpqzmjyfANrwEnk6qmwAeuJkFzRPmEhelFzafKeJ1H7BTa4i
+	 KVs3atMZmO8wau7s+WE+teAkRpqVVwkHIGX88GkYNDWj1o+rWdLZa3PAplqEaJSuzI
+	 y5SQSU9JYzguuAlJxctbWQCkeXFGz1Uv5rZr0H3fmK3AVe16O5VD14jb3FXidQSyn7
+	 Icz4gAsE6qlXA==
+Date: Tue, 29 Dec 2026 18:11:43 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC v2 25/55] iio: adc: qcom-spmi-adc5: Support devices
- created by the PMIC driver
-Message-ID: <20261229175549.13dcb8aa@jic23-hlaptop>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-	<20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
+To: Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com>
+Cc: <andy@kernel.org>, <dlechner@baylibre.com>, <crofts@kernel.org>,
+ <linux-iio@vger.kernel.org>, <nuno.sa@analog.com>
+Subject: Re: [PATCH v7] iio: light: apds9960: Use modern guard wrappers for
+ locking
+Message-ID: <20261229181143.244b4124@jic23-hlaptop>
+In-Reply-To: <20261229153150.1069325-1-Pavel.Ponomariov@de.bosch.com>
+References: <20261229153150.1069325-1-Pavel.Ponomariov@de.bosch.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -93,18 +63,68 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 18:17:21 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+On Tue, 29 Dec 2026 16:31:50 +0100
+Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com> wrote:
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Replace manual mutex_lock() and mutex_unlock() calls with modern guard()
+> macro. This simplifies the execution pathways, makes
+> the code cleaner, and prevents potential resource leaks by ensuring locks
+> are automatically released when exiting the scope.
 > 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
+> Signed-off-by: Ponomariov Pavel <Pavel.Ponomariov@de.bosch.com>
+Unfortunately this doesn't apply :(
+
+It clashed with some of the rework to drop return values from
+pm_runtime_put_autosuspend that went in last cycle and are now upstream.
+
+Please rebase on my current testing tree.
+
+Thanks,
+
+Jonathan
+
+>  drivers/iio/light/apds9960.c | 164 +++++++++++++++++++----------------
+>  1 file changed, 88 insertions(+), 76 deletions(-)
 > 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> diff --git a/drivers/iio/light/apds9960.c b/drivers/iio/light/apds9960.c
+> index afe520de60e2..ace0477bb798 100644
+> --- a/drivers/iio/light/apds9960.c
+> +++ b/drivers/iio/light/apds9960.c
+>  #ifdef CONFIG_PM
+>  static int apds9960_set_power_state(struct apds9960_data *data, bool on)
+>  {
+
+This function no longer exists.
+
+>  	struct device *dev = &data->client->dev;
+> -	int ret = 0;
+>  
+> -	mutex_lock(&data->lock);
+> +	guard(mutex)(&data->lock);
+>  
+>  	if (on) {
+> -		int suspended;
+> +		bool suspended;
+> +		int ret;
+>  
+>  		suspended = pm_runtime_suspended(dev);
+>  		ret = pm_runtime_get_sync(dev);
+> @@ -494,13 +509,10 @@ static int apds9960_set_power_state(struct apds9960_data *data, bool on)
+>  		if (suspended)
+>  			usleep_range(data->als_adc_int_us,
+>  				     APDS9960_MAX_INT_TIME_IN_US);
+> -	} else {
+> -		ret = pm_runtime_put_autosuspend(dev);
+> +		return ret;
+>  	}
+>  
+> -	mutex_unlock(&data->lock);
+> -
+> -	return ret;
+> +	return pm_runtime_put_autosuspend(dev);
+
+I missed that this was still here or alarm bells would have rung earlier.
+The refactors were take advantage of not checking that return value as
+it is pretty useless and so is about to be removed.
+
+
