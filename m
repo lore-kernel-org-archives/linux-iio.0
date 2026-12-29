@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798570430;
-	b=uvXqDwq9Kl6rRXLarqO5EGznHG5xaqSazWC72FOrXcQZ9JvoKCOrQAY13CNSR6yeWCuK
-	 C/+YldiePDQxKMm743B5H9TuEz3aaP8imGu5TehH5EjE9kx0IKtnxq5mUgaQzWNDBTxoA
-	 wdIYmwHhzoY89Ef439s2SglsCm27KBDMg1xbVjHBhI/rF9ortmtegYfjY6peLUZvQg4pp
-	 eQ6ISVUnhbrb4SxaWAxA4wR6kYniuFRpS2qKsGp0WZwjSXsiXh7pqP2XLtDPYV4+95m8N
-	 9Z3JPcFgvjb+Hs8D0hYrjaG4VWrlqURsCAuskWWvofIt2EKGSlpUSlXfliLc9n2pX0A==
+	t=1798573417;
+	b=jL5cby5rX+nuL7G5bwaTCwGqLAaNL1FiGMNWnFgnv710Q2TnwyeI+wqcHikblMibSQVO
+	 e82wDbLbHvoP7Yplz7UPllranD6uVMmBQqbvkrrur8Ni+G7vOAkMM9r7i1zi9JzIw5Id0
+	 n4TYLq7XrrieKOq6Dn3GeDoeTs5PJO+Dfm+cYwjE9pPhpbhZxI6Xz+5iJ8BWipc0fc6AX
+	 nINBR4GKnPKFBFZSOKA3OCCEx0OsRTh/Sn4p2iRlguInTiK+2s2hrqyWND4wdVISW+EGW
+	 jLH9KBxm8AbgdmaP66KUFxUBiYoajEsqOvvrqnBKT+fupL8pwWzylnFtep3kVo9EnvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798570430;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FjzxuG/5/+hYbsTbQ1laJc9XilRk+RQYnlEGEZ5QEuI=;
-	b=rXNlsmbDURK4LhF/TzEZCX+THEFpKqtc/ziCLRzRHOgWU3U0hFpfQof8ipH1YziFFCb2
-	 goWMkcpADsSu/wfsiaqD+Yf7aNATPl4NZzjoC4EwofVCQyylh8g5YjO1X+3RBiRB3gGTi
-	 eBL5bk5VJiU2enfbMFvjZqTb/SsGSO8055SL/EJY2SzfGTfXitJxTiKLpXg9lWcvelxOi
-	 LBW9bUt5ljp2CFBAq6UQxhRFQnvSjHlNUHm93TRimP/bMCMrsPpxJ+bMuf9ClDNUdKuVU
-	 vit/umhklL8zCKu5LQpEHZ/xNQNuvaAySlIDmeVqABcgoP86covSsYAv8C5ERgDu6IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573417;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-ADIRuleOP-NewSCL:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=54mZlRmq4fff/x7993UKzrjSGW2+E6w2dmQ+3MBt2tU=;
+	b=b4q8YX/vl2z/aYIgZBmLmyYscWsldbtZ6YBXD2LJgcA/iQWwH1SIntDZIOrpxLKKgbZT
+	 WvmqBbVfNNcTsoaHExcBKwW35UXhqm+/LaZ+haTNKmMMB0ZQc2++uyEVY9FAu+lBtxkU6
+	 GrmPAWMdFlYJvCFHBxf2M+2/rkjDqo9td5D+94KpH8Gl2EklxQf5W9zcihQpSVm1i+1/g
+	 utG0y4eyBhu4Lf+IbJcL6ohPLMdd5kUI+9NHrmDW1h6B+ZHKNhg2mQQjlQlOsacckT/EK
+	 /HHNb1XqdQdL70/lpSNjoNdo7dE7o4/x6yKg4qMPVB46HAYOPTzIJm+r/a+e1dgyBgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx+IkDXu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=uhvGcq3i;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MXBO9gXJ;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18391606A31F;
-	Tue, 29 Dec 2026 18:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1A8606A335;
+	Tue, 29 Dec 2026 19:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC1A8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx+IkDXu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9841F000D9;
-	Tue, 29 Dec 2026 18:53:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798570429;
-	bh=FjzxuG/5/+hYbsTbQ1laJc9XilRk+RQYnlEGEZ5QEuI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wx+IkDXuh7qsQJJp4b42M5+Iy7bh4GYyzjZwU1TkU19I2poiMkuz5TwNIoqNQ+IQy
-	 aHGGUMeh5dcI+vbTo+7IIqSRZ1wSARlvSL57UUzpMyhGsESEectN3o3qNxL8zDRGFe
-	 6l5SY/C5dmXBsQ1K/QD8/ASuWsWGTpntvfFpN4mhxvKlg8CTDQ8cOlkWbMyyPHTLKQ
-	 a2mVQVuYPr4kAdPRcapow7FrB1Nkkvk3ylKl248DqQ9RimvooH2s6NZocvdj8ZWx/A
-	 0YxjM4UGPn3BxmN3q1swOb9+HsznbD1pezRfWLGf9lm9O26LOG7cdYSsmvs2RHtb3T
-	 a3wRVVrwGXhDQ==
-Date: Tue, 29 Dec 2026 18:53:38 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rodrigo Alencar via B4 Relay
- <devnull+rodrigo.alencar.analog.com@kernel.org>
-Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
- linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 10/11] iio: ABI: add docs for admv1355 sysfs entries
-Message-ID: <20261229185338.547cb151@jic23-hlaptop>
-In-Reply-To: <20261221-admv1355-driver-v2-10-c8e081967204@analog.com>
-References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
-	<20261221-admv1355-driver-v2-10-c8e081967204@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=uhvGcq3i;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MXBO9gXJ
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTJc0mZ3482149;
+	Tue, 29 Dec 2026 14:43:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=DKIM; bh=54mZlRmq4fff/x79
+	93UKzrjSGW2+E6w2dmQ+3MBt2tU=; b=uhvGcq3iUlrPlA23gKVy2APNTyyqFJhS
+	BNzRjPjRQsHQmotA6plk1dqZSJr6Rzo1jeeMXgTspsFIk7DOo+Nnt7WcQxnl9Xx2
+	6EVUfAPePM735fWGgZXCvSMEs+Xgf65kIhxGd60N4wTJFqveDhgvsWZGERkwx7dr
+	YIky06juwzWpFNZQzOh2ldSKk94N7/Ud/BMKAixws3sce0Koc51TKGBQol7u2M2a
+	MOeBC4XQULGCI/Jgenzaj/8pMimp3oIjefULUecsA7xV6aiSJlzD5E/1uDX3jbFX
+	8NzsQyHHaYpyEl+r6wYunJwWyo8MdeE30amLbt8sK77ES+LVggBK+w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=54mZlRmq4fff/x7993UKzrjSGW2
+	+E6w2dmQ+3MBt2tU=; b=MXBO9gXJ8/QnGkIx26/nHe/1srONTxL3kiE07lHmEbV
+	GCtK1Y03K3oa5y3XM1ojqUAPFdzjJfSmgkkmWalVr4lQMcJZzdDHPRjr3JqKhBoQ
+	bWjbMVDGP1UYsnkzcE9Y+gus2nPQ8LOJYbxAs4ydLvo6ZoIefHW1VBm8XTxndBqS
+	7AvjlMnUfEIhMobtKx+IzRBpIB7rfQZ9XOO0Zn33pEUn9w8NXD0sgMUTwOVCbA/7
+	hbTL6wZmlEtno0s0WGZaeUegjDrVtQWIUp6bmk6U4vvSaA2i3IoJTGwaA5xkZt5A
+	07ePPP8dhKJ6GoqJRZoE9nbLTiJw1QtXZ08VZXu0DXQ==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jv52t3dwb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 29 Dec 2026 14:43:22 -0500 (EST)
+Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BTJhLEm047860
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 14:43:21 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 29 Dec
+ 2026 14:43:21 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 29 Dec 2026 14:43:21 -0500
+Received: from work.maxim-ic.internal ([10.66.6.192])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BTJh74G001852;
+	Tue, 29 Dec 2026 14:43:10 -0500
+From: Marcelo Schmitt <marcelo.schmitt@analog.com>
+To: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <devicetree@vger.kernel.org>, <linux@analog.com>
+CC: <jic23@kernel.org>, <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+        <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+        <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+        <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
+Subject: [PATCH v4 0/5] Add support for ADA4355
+Date: Tue, 29 Dec 2026 16:42:59 -0300
+Message-ID: <cover.1798572990.git.marcelo.schmitt@analog.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -68,152 +98,92 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-ORIG-GUID: P6n0Ymt6s9ncsFI6ZNGr29N7s0nWQQ5k
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX1J5H/DFbNLTZ
+ ZpyH2P7Hzmj9GERZr4/QAwAiaNf5sGApxzYUJrYD7qqO8jBj5cTS/8cquJRyaultUwQ+d4szEPt
+ PajDyn0BbdOmRv+tWv+Umv2OhdwNWc/OJhHIJc+FyO0vnfcOcJemUmHSnqLGzcySC4O35gOLYR7
+ ki2DHkw++m3fRvmjVSVaJ0bLsb2Gfsvyy2KgT1TYD5z0CHdBJyoO23/VxRR8jxRr16kS7lWoNsw
+ bfK9v7x2L/sizEv1WoyIQKmD3SbuEe+GRXUVCKUC0szqZdrz1arhnl1APSY1DTenxUyzmQv5DVE
+ SA6lJ3KJNlLKAp2u9kNPij6Vrt0c4ZWUAtCh1mUaM6/KSRulHNIO341nBzCAnfHwUxvor3xkDw9
+ 4vPTbOjnNxQ+S4ex6GaJd+W8x9snOmZS8HhDtwZO7gvS62X1Pi5atmck17AEfWtn1prs0lL8kYQ
+ OhBstniUoLPbowQVJ6w==
+X-Authority-Analysis: v=2.4 cv=DaiCOftW c=1 sm=1 tr=0 ts=6b340d5b cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=OmVn7CZJonkx5R5zMQLL:22 a=VwQbUJbxAAAA:8 a=gAnH3GRIAAAA:8
+ a=dW5LfX1VIPHQG_tkTpMA:9
+X-Proofpoint-GUID: P6n0Ymt6s9ncsFI6ZNGr29N7s0nWQQ5k
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX/6nJLJtEuAgx
+ +Q3btj5WeQLv7CXzwp/8CLj3jMcZJ4/PSit1f8A/PGxXkLBG6/WYEhu189kB/ujdveMZP1w3HUO
+ QcWclrH4P7GcPWSUkDADKD+ZbY/W1QQ+jeuLJgADBnD55ZPy7l2e
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_05,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 phishscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612290078
 
-On Mon, 21 Dec 2026 10:16:05 +0000
-Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+ADA4355 (and ADA4356) are programmable transimpedance, current to bits receivers.
+ADA4356 main difference from ADA4355 is the set of configurable transimpedance
+(Tz) options which result in different scaling to miliampere units.
 
-> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> 
-> Document the device-specific sysfs attributes of the ADMV1355 driver:
-> 
-> - band selection for channels served by per-band signal chains.
-> - mixer sideband selection for the LO channel.
-> - unscaled I/Q phase calibration.
-> - calibbias_calibration, to run the automatic offset calibration of a
->   channel, such as the LO leakage nulling.
-> - filter_preset and hardwaregain_preset, to select the predefined
->   settings, such as the LUT entries, applied by the device.
-> - filter_low_pass_raw and filter_high_pass_raw, the unscaled settings
->   of filters whose cutoff frequency is not characterized for each
->   setting.
-> 
-> Extend the generic filter_type ABI to altvoltage channels, add the
-> "narrowband" value, and describe "wideband" for tunable filters, as
-> used by the LO harmonic-reject filters.
-> 
-> Also document the standard attributes of altvoltage channels that the
-> driver creates: add them to the generic hardwaregain, label and
-> calibbias_available entries, and add an entry for the frequency of
-> altvoltage inputs.
-> 
-> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
+Change log v3 -> v4:
+[device tree]
+- Picked up Conor's tag.
+[IIO]
+- Dropped explicit iio mailing list from ADA4355 MAINTAINERS file entry.
+- Use correct gpio string for the GPIO connected to FSEL pin.
+- Open-coded endian converted MSBybtes and LSBytes that go into device registers.
+- Now using regmap reg_sequence instead of bulk_write.
+  It's not much more compact compared to v3 or v2. Though, it might help regmap
+  know these writes can be run in batch-like mode.
+- Dropped spurious includes (debugfs.h, device.h).
+- Indented register defines for better readability.
+- Revised ADA4355 calibration procedures for error path improvement.
+- Allowed recalibration at same clock rate.
+  If clock update fails for any reason (clock change fail, device write
+  fail, or calibration fail), rolling back to the previous clock rate
+  might not put the device back to a proper configuration. So, return the
+  error code and let the user retry clock/sample rate update.
+- ada4355_state struct fields adjusted to become pahole compliant.
+- Codestyle minor adjustments (mostly line length).
 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355 b/Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
-> new file mode 100644
-> index 000000000000..9ea7bc484127
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
-> @@ -0,0 +1,105 @@
-> +What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_band
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_band
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Select the frequency band of the channel, when the channel is
-> +		served by separate signal chains, each covering a frequency
-> +		band. Valid values are listed in the corresponding
-> +		_band_available attribute.
-> +
-> +What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_band_available
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_band_available
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		List of frequency bands supported by the channel, for example
-> +		"low" and "high".
+Previous submissions:
+  v1: https://lore.kernel.org/linux-iio/cover.1795003864.git.marcelo.schmitt@analog.com/
+  v2: https://lore.kernel.org/linux-iio/cover.1795816065.git.marcelo.schmitt@analog.com/
+  v3: https://lore.kernel.org/linux-iio/cover.1797961545.git.marcelo.schmitt@analog.com/
 
-I'm never keen on things as vague as low and high. Why can't we give a numeric value
-of some type?
+With best regards,
+Marcelo
 
-> +
+Marcelo Schmitt (5):
+  iio: backend: Add calibration source interface
+  dt-bindings: iio: adc: Add AXI ADA4355 IP CORE
+  iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
+  dt-bindings: iio: adc: Add ADA4355
+  iio: adc: Add support for ADA4355 and similar ADCs
 
-> +What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_calibbias_calibration
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Write 1 to run the automatic offset calibration of the channel,
-> +		for example LO leakage nulling of a local oscillator (LO)
-> +		channel. The offsets found by the calibration are applied by
-> +		the device, and may not be reflected in the calibbias
-> +		attributes of the channel components. Writing one of those
-> +		attributes afterwards replaces all the calibrated offsets of
-> +		the channel with the values of those attributes. Returns
-> +		-EOPNOTSUPP if the calibration is not supported by the device
-> +		configuration.
+ .../bindings/iio/adc/adi,ada4355.yaml         | 106 +++
+ .../bindings/iio/adc/adi,axi-adc.yaml         |   1 +
+ MAINTAINERS                                   |   7 +
+ drivers/iio/adc/Kconfig                       |  11 +
+ drivers/iio/adc/Makefile                      |   1 +
+ drivers/iio/adc/ada4355.c                     | 814 ++++++++++++++++++
+ drivers/iio/adc/adi-axi-adc.c                 |  66 ++
+ drivers/iio/industrialio-backend.c            |  28 +
+ include/linux/iio/backend.h                   |  22 +
+ 9 files changed, 1056 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+ create mode 100644 drivers/iio/adc/ada4355.c
 
-Do we need a control for this? Sort of sounds like it could be run on driver probe.
 
-> +
-> +What:		/sys/bus/iio/devices/iio:deviceX/filter_preset
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_hardwaregain_preset
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Index of the predefined filter settings, or hardwaregain, preset
-> +		applied by the device, such as an entry of a device lookup table
-> +		(LUT). Writing a non-negative index applies that preset, and
-> +		writing a negative value stops applying presets, reading back
-> +		as -1. Writing an index returns -ENODATA while the presets are
-> +		not loaded. If the presets are selected by hardware, such as
-> +		input pins or a sequencer, writing a non-negative index enables
-> +		them, along with any part of the selection that the hardware
-> +		does not make, such as a LUT page, and reading returns the
-> +		preset currently applied. While a preset is applied, reading
-> +		the attributes of the settings it controls returns the applied
-> +		values, or -EBUSY if a value cannot be represented by the
-> +		attribute, and writing them returns -EBUSY, unless the device
-> +		can override the preset for that setting: the written value
-> +		then applies until a preset is written again.
-
-I'm a little confused why we need the sw select version of this. Is that to kick
-off the state machine from a particular preset choice?
-
-> +
-> +What:		/sys/bus/iio/devices/iio:deviceX/filter_preset_available
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_hardwaregain_preset_available
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Range of valid presets, given as [min step max], where -1
-> +		stands for no preset.
-> +
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_low_pass_raw
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_high_pass_raw
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Unscaled setting of a controllable low pass or high pass
-> +		filter applied to the channel, for filters whose cutoff
-> +		frequency is not characterized for each setting, so that
-> +		filter_low_pass_3db_frequency or filter_high_pass_3db_frequency
-> +		cannot be provided. How the setting relates to the cutoff
-> +		frequency is device specific. The valid settings are given by
-> +		the corresponding _available attribute.
-
-when you say device specific. What device? If it's this one I don't understand why
-we don't know more about it.
-
-> +
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_low_pass_raw_available
-> +What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_high_pass_raw_available
-> +KernelVersion:	7.5
-> +Contact:	linux-iio@vger.kernel.org
-> +Description:
-> +		Range of valid unscaled filter settings, given as
-> +		[min step max].
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index aa81bd248658..47ac77ddc649 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1897,6 +1897,7 @@ ANALOG DEVICES INC ADMV1355 DRIVER
->  M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
->  S:	Supported
->  W:	https://ez.analog.com/linux-software-drivers
-> +F:	Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
->  F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
->  F:	drivers/iio/frequency/admv1355.c
->  
-> 
+base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+-- 
+2.47.3
 
