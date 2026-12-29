@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798533650;
-	b=YwrwXRMp2W6d4ZSqfSJ/3zaWWhPJbd5kQaeuNo4nWV/jOr+X2dyhqMOfDA0uQGghc+Ax
-	 pPvlYR9dOFUuJ+x9uVj6YN9ug/QAvH2Q1TsAYOcc8YHFG/gyfSCBz7OUkYZmQA0AIlSWN
-	 qNqhOxk5SoWwNxQ96NNtznHHYloxfsGfx7/8iICJQ/zli/5W5prkS8Oon2eaQFqHiXf9a
-	 ZdjnFwZAOhE37f6WtXcC7grKPHKu9cLKgbrn6L+TrzWJYDvxVnv6gFIEUDigQ8pFKC2uw
-	 HapSCSUf0FK+ArKHpU8Haz3lPZysEn4vxPCqEa2W8X8pgwMFQE/KW/SGQbXFe8s1c3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533650;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9VLfATHuP7jdgL/ADpyfK1KQKVxM8ZjfySiHbzKKh/Q=;
-	b=PboQKdzPBxLZxFi4GdMkO4DIspfggKigmpg+Fs1ftdYyuvzU8ioiJOw7EAG7EEF/kHgn
-	 9reKhYoITsBrwHFUdS2ZQlf4aH0PX1fJ7PSS/aApq3UDB0kbV+5/VptxV95/d11jg+We3
-	 TYTF5E4XkA47OE4Uy/o0udgz7o7yyLeNHpca+gwxPu7/vPqgSmiZD/+MSiEnlA386R8Em
-	 sJCH7dXz0fd2zUxxbIl+B90RzDAx6P5b2aWmyjtDoeNKbqQaQnLb7uGgc3BlB/OsmzCeK
-	 Gm/cKgdfNn/0XC7Lil7GbKoG8yU2zWQ/nV6pcxY7pNMD1QtNfH+gaCXeET/kJ8Fp17g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZSvf2CR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC0F606A31F
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 08:40:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZSvf2CR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798533649;
-	b=ko1p+ELOTXpaQUwTipEnY5WIb8Vl3x8EACEBH+fp7QBxVTgMwe2SKwhlnmHckZoI+n2A
-	 ZuMp0Q3IhEep59XpSLQyG8xz2FNeXU7c/MSUzD/w/g6255JLGxksihTFc4ZOKg8Vf7pKC
-	 8v6NVRy1BPyJ30WxsBlRQusc7vgDooJJ9qT+abec7hKq2+5bdNejHGJ7q8yBz24pvYRU5
-	 efQtbHZ7JHg3ig69hRKXYPRB+gYwM2BOJ10vQzDZTjfRwIyiCFbsPEw0EpedUG0AJBxpZ
-	 5sR6i/R1Q4NtstZrzpJfDsbYJ/BO5eIkGb3qxQ3DuT3PGlda5Il5jXqANxv0M5vjEvw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798533649;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9VLfATHuP7jdgL/ADpyfK1KQKVxM8ZjfySiHbzKKh/Q=;
-	b=ZgGxTrSFlIdXIL/jfQCNerUSN8svHORyBAcJ1BHVpUFsq4vh0ksPaZfiw0pXy1BnA1T9
-	 dnZZyAYqan9McoD7s4zDVv9GEbf0x5OVRL5EOKNAc1FUTmiRMkIbBOF/vYoI8cDgiOwQy
-	 WbPela0Xs2VEFltQ9feUFjAE6rhw8X0O7m/knqMDcKuxcpNL1dJTWmvGbK5YPd6h7Oxnb
-	 CaN1az/1kxxaT8BldkSLYCjI8FlPAb2+W9B3sHw+QqvvxkCsUkoNOzFTTgxcSkGu8q/L4
-	 8/9uICQSC75fL6iYZbH53kLBXCdSN24YRj0hwQ6Q38h1fKX3AGGGxNWAQZaZz3OjYBQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798534728;
+	b=S3CQDpM3Sc/OXiiftoX7KMp+K/H3XYwx7WyuojKG7S3ycULAwCwNky2hy1hN1hbdPcc6
+	 2x0eR3AasPJMYKZRKJkuQOfJuZCulpPYKt8wh5NKj8fZ47KPS2ITAwpi7OM9YX+bPNulr
+	 nnGzw7QGpFrkOT0XydRKitSODVYeN8NpoYGhkFx3NUAYmQY3e80YdKKc+jQsZOSAqURxK
+	 1NPEychGqpQAcJQTCCaYxNXIL/c6IH0F8/ocB3f8gvHOgNdVHVxaB+VFvAqqjEIYjDIch
+	 VRSjv4UsTIJ2PkJOFf2iBVlCq235yx8Ve6zN6WWQ709lvLMwlaIIV5lKyyPDZ9yUjng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534728;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:Content-Transfer-Encoding:Mime-Version:X-Mailer:References:
+	 In-Reply-To;
+	bh=YpE09tI/PG/8asnl6I9T54UWprxf2qr82Eq+6+Tw7PQ=;
+	b=V6O0lfadeEbF4Jh84FxYJSogUdMcqmwBSQ8paHpZeW4qgkocaEeUeEFdf6ZrWf5SBGur
+	 GU13CNaqhx0WSVrQou4T6VfIrZR4LTFkMk3ITonbl66No0lG7/Wh8xFgC9Esw7J6oG4rO
+	 mWjGT/cU4HeMP6TE/+5ov9hHrJHXfz5/06aVZbjW+y/4sdLGLIfs2JiRvYTvlDPpeDFK3
+	 QGTl2T+VTRHrr114JoXYWXC09pmeFEhRIvsnumWYiQfRF/lyJzF11TspSGibEdF/RuRxU
+	 TTSiqO1mDtzfNpiHhS3CFjooaBt5GpBabBCUQK7QFplUAGygUD+KnWlizk+27D9hjMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=inWB+AYW;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=tE4B3nDm;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1371C1F000DA;
-	Tue, 29 Dec 2026 08:40:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533649;
-	bh=9VLfATHuP7jdgL/ADpyfK1KQKVxM8ZjfySiHbzKKh/Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=JZSvf2CRsv5ut0YM9dG/nGVWbGzX9NQjKBl6DOhdd4WdJUg4rTjO9gfvjlKlBw0Cf
-	 xdJl32cSHwNzEp9psQT/0NkFEV3W+/rCwHBSlPSu9U+so8dBytVdeAcB1/kQrWpubF
-	 ttMwJ2zNC2om8b40yyo9Ab1BsUX36oOqPYMzdrbFs3u6rt4gr+7S2pL4EcyK2sjSL5
-	 jFzbZWULfd9OtrmFlxblh5JgnghtB+YdZodwbKGT7E5NpGEeFsS2m7RV9tbTgK22g8
-	 mUy1gel9D4RCZV2+BWAhTBjNVulQo+DKLf8k/hc3t/WUq/C9zikM05kYCyDbdkEMZm
-	 R9pN17vTf3XNA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BF48585C1;
-	Tue, 29 Dec 2026 08:40:48 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:40:48 +0800
-Subject: [PATCH] iio: accel: kionix-kx022a: Check for FIFO status read
- errors
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9E6606A31F
+	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 08:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9E6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=inWB+AYW;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=tE4B3nDm
+DKIM-Signature: a=rsa-sha256; b=inWB+AYWQ95PsY6pKKsY3KwFssJKPBJUlNSAXc8ftaf6MWYj3hT2Y/YOup6gG/5IJjd6KLKF6tkVpnfTACOncyR1U9FpHtfQEZ2dz2M0CJWBksxyDEq8GJp3wks/9HRb5BSnUcZU+kemOBdlQzN2M0mFw9X6H0ZI9tclssFsHqXZeV51E7q2/Y4RH0Mmt3Y8W+tIM1dIBEoR1rtzWDDRAWyRx+3zyH5JRwI95VwVeDzfEbu2Di+4495McsfQoEinxN01k8M64O0H7cCpKvB86tzeYEaFIblbWZW9dhW8Ybd88WSdlPEKt9T3vg5Dn+4FkGCEwLTkd8DLOdoY9MjFuQ==; s=purelymail1; c=relaxed/simple; d=jakkapong.dev; v=1; bh=t2EcQtvOimPdqB/1jIIFv5DUt7ZvaOJxRWPbMHIhgSs=; h=Received:Date:Message-Id:Subject:From:To;
+DKIM-Signature: a=rsa-sha256; b=tE4B3nDmAfcRoS6fbY9LQuq9Ni58I2IN4P18mKoBdsTeSeZ+/5HYWjRJnAbzMg2OMqUVSsG78a3pHOpV7l1rOeOwyc20iNkEQgQqPA9fBzag3KSGNF9pKb3BUZZXiT7NeCHnDtfxhiFsd4lcYSM32wAI7RB0eBlLoNknOievTsEVsZrHpiAJD76TKY9sRye3eJRFuL2gPBW2lMXUJCPwFxNrNW/Bz8mMwfajaC91Ucj0+n1iucv2SYufz25Qb4XdL+ztY7gzkWSgBJqMvZKlvCjYoX2WlrZrdYAvm6ZJeSAKayQ7GKj+BebEZbUjw7lxvTedU57yH/1PqxziKEb3TQ==; s=purelymail1; c=relaxed/simple; d=purelymail.com; v=1; bh=t2EcQtvOimPdqB/1jIIFv5DUt7ZvaOJxRWPbMHIhgSs=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: linux-iio@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 196065039;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 29 Dec 2026 08:58:20 +0000 (UTC)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 15:58:15 +0700
+Message-Id: <DNX3C8RUCRKW.21I6W6Q140TJ0@jakkapong.dev>
+Cc: "David Lechner" <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, <linux-iio@vger.kernel.org>,
+ <devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/2] iio: magnetometer: Add Bosch BMM350 driver
+From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+To: "Jonathan Cameron" <jic23@kernel.org>, "Jakkapong Saksrisuwan"
+ <me@jakkapong.dev>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,81 +65,533 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-kx022a-fifo-status-error-v1-1-0e7212757de6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAA9yM2sC/3WMQQrCMBBFr1Jm7UA72IBeRVxM0omNQiIzbSmU3
- t1G1y7f5/23gYkmMbg2G6gsyVLJB3SnBsLI+SGYhoOBWnId0QVfa0vEGFMsaBNPs6GoFsW+6wd
- /dj1TdHDc3yoxrd/07f5jm/1TwlR71fBsgl45h7FOf8vVg33/ACOhiHisAAAA
-X-Change-ID: 20261229-kx022a-fifo-status-error-515db465a2f6
-To: Matti Vaittinen <mazziesaccount@gmail.com>, 
- Jonathan Cameron <jic23@kernel.org>
-Cc: Mehdi Djait <mehdi.djait@linux.intel.com>, 
- Maoyi Xie <maoyixie.tju@gmail.com>, Andy Shevchenko <andy@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798533647; l=1820;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=qEXNm/armfssAuizzr9a2MQpgxtpoAV29gv4qZKIow4=;
- b=Cdfn8rIrSC4bXO63+WbI5vBkVukZfmMHoOkXQss+ZYetNz50mTNfecqQC6cqnKEN4bUrYHNVq
- QmZyRlfFFBpDbTZntjZ9qx5cYSrEvkrANyIJjI9FMLOA4GbpVvYBXiE
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: aerc 0.22.0
+References: <cover.1797947225.git.me@jakkapong.dev>
+ <893553c2247f0de388dc73965b76af5e66c047ee.1797947225.git.me@jakkapong.dev>
+ <20261222171549.3788bbd0@jic23-hlaptop>
+In-Reply-To: <20261222171549.3788bbd0@jic23-hlaptop>
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Thanks for the review Jonathan,
 
-get_fifo_bytes_available() returns a negative error code when the buffer
-status read fails, but __kx022a_fifo_flush() uses the value as a byte
-count. With -ENXIO, for example after a missing ACK on I2C, the sample
-count becomes -1. The comparison with the unsigned number of requested
-samples then sets the count to that number, which can exceed the FIFO
-length.
+>> This first version supports direct reads of the X, Y and Z axes at a fix=
+ed
+>> output data rate of 100 Hz with two-sample averaging. The VDD and VDDIO
+>> supplies are enabled at probe, and the chip is put into suspend on remov=
+al
+>> and on system suspend. The interrupt pin, buffered capture, events and a
+>> temperature channel are not supported yet.
+>
+> Don't bother listing what isn't supported in a patch. The part you have o=
+n what
+> is supported is enough.  Also, the supply and power management stuff is t=
+oo
+> much information.
+>
+> Looks to support i3c as well, so my earlier comment on sharing a dt bindi=
+ng may
+> not hold - however the binding doc should include i3c.
+>
+> https://sashiko.dev/#/patchset/cover.1797947225.git.me%40jakkapong.dev
+> notes that the MAINTAINERS reference to this file was in previous patch.
+> I agree that line should be added here.
+>
+> Various other valid looking feedback in here including things I missed.
+>
+I'll integrate them in v2, with i3c example in DT
 
-If the next transfer works, a non-blocking read of 44 samples from a
-KX022A can write 264 bytes into the 258 bytes of fifo_buffer.
+>
+>> diff --git a/drivers/iio/magnetometer/bmm350.c b/drivers/iio/magnetomete=
+r/bmm350.c
+>> new file mode 100644
+>> index 0000000000000..d83e9d08c8130
+>> --- /dev/null
+>> +++ b/drivers/iio/magnetometer/bmm350.c
+>
+> I think we can drop the parts of this covered by the BSD-3-Clause SPDX
+> statement.  Which is pretty much everything other than the copyright whic=
+h
+> you should make clear refers to the code in the library you are basing th=
+is
+> on, not this driver.  Usually that's done with a more specific reference =
+along
+> the lines of
+>
+>    * Aspects of maths and OTP layout based on ....
+>    * Copyright (c)...
+>
+> quite a while back now tree wide patches dropped most of this boilerplate
+> though there are still some copies left or that have been introduced in t=
+he
+> meantime.
+>
+> I'm assuming you aren't working for Bosch, in which case feel free to add
+> your own copyright after this block if you like. Entirely up to you.
+>
+Updating copyright for v2
 
-Return the error, as the driver did before the status read was moved
-into a callback.
+> Todo lists always end up out of date, so don't bother having one. Anyone =
+who
+> wants a feature list can take a look.
+removing the comments on the missing features.
 
-Fixes: 774c3fabc9ff ("iio: accel: kionix-kx022a: Add a function to retrieve number of bytes in buffer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under AddressSanitizer. Not tested on
-hardware.
+>> + */
 
-I used an LLM to help write the harness and this patch.
----
- drivers/iio/accel/kionix-kx022a.c | 2 ++
- 1 file changed, 2 insertions(+)
+>> +
+>> +#include <linux/array_size.h>
+>> +#include <linux/bitfield.h>
+>> +#include <linux/bits.h>
+>> +#include <linux/cleanup.h>
+>> +#include <linux/delay.h>
+>> +#include <linux/device.h>
+>> +#include <linux/err.h>
+>> +#include <linux/errno.h>
+>> +#include <linux/i2c.h>
+>> +#include <linux/iio/iio.h>
+>> +#include <linux/limits.h>
+>> +#include <linux/math64.h>
+>> +#include <linux/mod_devicetable.h>
+>
+> Check the many many recent posts on this. That header is going away.
+> (look for replies by Uwe)
+>
+removing mod_devicetable.h for v2
 
-diff --git a/drivers/iio/accel/kionix-kx022a.c b/drivers/iio/accel/kionix-kx022a.c
-index a132af87fb5e..77cae979dad4 100644
---- a/drivers/iio/accel/kionix-kx022a.c
-+++ b/drivers/iio/accel/kionix-kx022a.c
-@@ -789,6 +789,8 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	int ret, i;
- 
- 	fifo_bytes = data->chip_info->get_fifo_bytes_available(data);
-+	if (fifo_bytes < 0)
-+		return fifo_bytes;
- 
- 	if (fifo_bytes % KX022A_FIFO_SAMPLES_SIZE_BYTES)
- 		dev_warn(data->dev, "Bad FIFO alignment. Data may be corrupt\n");
+>> +
+>> +/* OTP field masks used by bmm350_update_comp(). */
+>> +#define BMM350_OTP_LOW_BYTE_MASK	GENMASK(7, 0)
+>> +#define BMM350_OTP_HIGH_BYTE_MASK	GENMASK(15, 8)
+>> +#define BMM350_OTP_OFFSET_X_LOW_MASK	GENMASK(11, 0)
+>> +#define BMM350_OTP_OFFSET_X_HIGH_MASK	GENMASK(15, 12)
+>> +#define BMM350_OTP_OFFSET_Y_HIGH_MASK	GENMASK(11, 8)
+>> +
+>> +#define BMM350_AVG_MASK			GENMASK(5, 4)
+> This should be named in a fashion that makes it obvious what register
+> they are fields in .
 
----
-base-commit: 319efe8b5c29fc5ebdd095e9e2727b2b2ce3666d
-change-id: 20261229-kx022a-fifo-status-error-515db465a2f6
+> Define all the possible values, not just the ones that happen to be used.
+> At the moment it looks like you are allowing through undefined values.
+>
+>> +#define BMM350_ODR_1_5625HZ		0x0a
+>> +#define BMM350_AXIS_EN_ALL		GENMASK(2, 0)
+>
+> A common trick to avoid confusion of field and values is to use
+> indentation.
+>
+> #define X_REG			0
+> #define   X_FIELDY_MASK		GENMASK()
+> #define     X_FIELDY_VALZ	3
+>
+> So that field masks are indented more than register addresses, values
+> more again and everything is in one place for a given regsiter.
+>
 
+With your recommendation I'm renaming the variables and masks. With the aim
+to be more self explanatory, moving from MSB/LSB mask notation to naming
+them out right.
+
+#define BMM350_OTP_WORD_TEMP			0x0d
+#define   BMM350_OTP_TEMP_OFFSET_MASK		GENMASK(7, 0)
+#define   BMM350_OTP_TEMP_SENS_MASK		GENMASK(15, 8)
+#define BMM350_OTP_WORD_OFFSET_X_Y		0x0e
+#define   BMM350_OTP_OFFSET_X_MASK		GENMASK(11, 0)
+#define   BMM350_OTP_OFFSET_Y_MSB_MASK		GENMASK(15, 12)
+#define BMM350_OTP_WORD_OFFSET_Y_Z		0x0f
+
+
+>
+>> +
+>> +/*
+>> + * Delays, in microseconds unless noted. The datasheet gives upper boun=
+ds
+>> + * (normal mode: 70 ms, magnetic reset: 8 ms); the others follow the Bo=
+sch
+>> + * SensorAPI.
+>> + */
+>> +#define BMM350_POR_DELAY_US		3000
+>> +#define BMM350_SOFTRESET_DELAY_US	24000
+>> +#define BMM350_SUSPEND_DELAY_US		6000
+>> +#define BMM350_BR_DELAY_US		20000
+>> +#define BMM350_FGR_DELAY_US		25000
+>> +#define BMM350_NORMAL_DELAY_MS		100
+>> +
+>> +struct bmm350_comp {
+>> +	s64 offset[3];
+>> +	s64 sens[3];
+>> +	s64 tco[3];
+>> +	s64 tcs[3];
+>> +	s64 cross[4];	/* X<-Y, Y<-X, Z<-X, Z<-Y */
+>> +	s64 t_off;
+>> +	s64 t_sens;
+>> +	s64 t0;
+>> +};
+>> +
+>> +struct bmm350_data {
+>> +	struct i2c_client *client;
+>> +	struct regmap *regmap;
+>> +	/* Protects chip access and power-mode changes. */
+>> +	struct mutex lock;
+>> +	struct bmm350_comp comp;
+>> +	/* DMA-safe buffer for I2C reads; keep it last. */
+>> +	u8 rx_buf[BMM350_MAX_DATA_LEN + BMM350_DUMMY_BYTES] __aligned(IIO_DMA_=
+MINALIGN);
+>
+> Why do you need a dma safe buffer?  This doesn't seem to be opting into t=
+he i2c
+> calls that need it. I think things get more interesting when you add i3c
+> support, but for now, this isn't necessary.
+
+removing DMA safe in v2
+
+>> +};
+>> +
+>> +static const char * const bmm350_supplies[] =3D { "vdd", "vddio" };
+>> +
+>> +struct bmm350_odr {
+>> +	int val;
+>> +	int val2;
+>> +	u8 reg;
+>> +};
+>> +
+>> +static const struct bmm350_odr bmm350_odrs[] =3D {
+>> +	{ 400, 0, 0x02 },
+>
+> Use defines for that first value. sot hat it matches up with=20
+> where you use them elsewhere.  Or index this with an enum and
+> look up the value from here for all places you currently use the
+> value.
+>
+> That is replace BMM350_ODR_400HZ with
+>
+> bm350_odrs[ODR_400HZ].reg
+>
+>
+doing enum for v2, update the stuct to something like
+static const struct bmm350_odr bmm350_odrs[] =3D {
+	[ODR_400HZ]	=3D { 400, 0, 0x02 },
+	[ODR_200HZ]	=3D { 200, 0, 0x03 },
+}
+
+>> +
+>> +static int bmm350_read_otp_word(struct bmm350_data *data, u8 word_addr,=
+ u16 *word)
+>> +{
+>> +	struct regmap *regmap =3D data->regmap;
+>> +	u8 command =3D BMM350_OTP_CMD_DIR_READ |
+>> +		(word_addr & BMM350_OTP_WORD_ADDR_MASK);
+>> +	unsigned int status =3D 0, msb, lsb;
+>> +	int i, ret;
+>> +
+>> +	ret =3D regmap_write(regmap, BMM350_REG_OTP_CMD_REG, command);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	for (i =3D 0; i < BMM350_OTP_POLL_COUNT; i++) {
+>> +		usleep_range(BMM350_OTP_POLL_US, BMM350_OTP_POLL_US + 100);
+>
+> fsleep() for all sleeps with slack.  Why do we need a sleep here? It is c=
+ommon
+> to not sleep before checking status because we may have been had the CPU =
+go
+> off and do some other work between the write and the first poll so perhap=
+s
+> it is already done.  As such I'd expect the sleep after the various check=
+s not
+> up here at the start of the for loop block.
+>
+replacing all sleep with fsleep,
+moving sleep to behind checking for v2.
+
+>> +		ret =3D regmap_read(regmap, BMM350_REG_OTP_STATUS_REG, &status);
+>> +		if (ret)
+>> +			return ret;
+>> +		if (status & BMM350_OTP_STATUS_ERROR_MASK)
+>> +			return -EIO;
+>> +		if (status & BMM350_OTP_STATUS_CMD_DONE)
+>> +			break;
+>> +	}
+>> +
+>> +	if (!(status & BMM350_OTP_STATUS_CMD_DONE))
+>> +		return -ETIMEDOUT;
+>> +
+>> +	ret =3D regmap_read(regmap, BMM350_REG_OTP_DATA_MSB_REG, &msb);
+>> +	if (ret)
+>> +		return ret;
+>> +	ret =3D regmap_read(regmap, BMM350_REG_OTP_DATA_LSB_REG, &lsb);
+>> +	if (ret)
+>> +		return ret;
+>
+> Bulk read then an endian conversion?  That will be more performant and al=
+so
+> makes it clearer what this is doing.
+>
+regmap_bulk_read for v2
+
+>> +
+>> +static int bmm350_soft_reset(struct bmm350_data *data)
+>> +{
+>> +	unsigned int chip_id;
+>> +	int ret;
+>> +
+>> +	/* The vendor API waits 3 ms after POR before soft resetting. */
+>> +	fsleep(BMM350_POR_DELAY_US);
+>> +
+>> +	/* A soft reset makes OTP accessible again after a previous probe. */
+>> +	ret =3D regmap_write(data->regmap, BMM350_REG_CMD, BMM350_CMD_SOFTRESE=
+T);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	fsleep(BMM350_SOFTRESET_DELAY_US);
+>> +	ret =3D regmap_read(data->regmap, BMM350_REG_CHIP_ID, &chip_id);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return chip_id =3D=3D BMM350_CHIP_ID ? 0 : -ENODEV;
+>
+> Generally we don't fail probe on a mismatch on chip_id because that preve=
+nts
+> DT fallback compatibles from working as expected if we get some future de=
+vice
+> that is full backwards compatible with this one.
+removing chip_id check.
+also removing them from DT in v2, as we will add the BMM350 support to
+bmp150 instead of having its own binding.
+
+>> +}
+>> +
+>> +/* 100 Hz, two-sample averaging, and all three axes. */
+>> +static int bmm350_configure(struct bmm350_data *data)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret =3D regmap_write(data->regmap, BMM350_REG_PMU_CMD_AGGR_SET,
+>> +			   FIELD_PREP(BMM350_AVG_MASK, BMM350_AVG_2) |
+>> +			   FIELD_PREP(BMM350_ODR_MASK, BMM350_ODR_100HZ));
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return regmap_write(data->regmap, BMM350_REG_PMU_CMD_AXIS_EN,
+>> +			    BMM350_AXIS_EN_ALL);
+>> +}
+>> +
+>> +static int bmm350_init(struct bmm350_data *data)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret =3D bmm350_soft_reset(data);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret =3D bmm350_load_otp(data);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret =3D bmm350_magnetic_reset(data);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret =3D bmm350_configure(data);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return bmm350_set_normal(data);
+>> +}
+>> +
+>> +/* Raw sample to Q16 (uT or degrees C); the factors are stored x4. */
+>
+> If they are x4, how is this Q16?  Doesn't that make it Q14 / Q18 (I'm not=
+ sure
+> how this works) or something like that?
+>
+Only the conversion factor are stored as 4x actual value.
+We shifted the multiplication result down by 2 position to bring it down to=
+ real=20
+value at q16.
+
+>> +	int i;
+>> +
+>> +	for (i =3D 0; i < 4; i++)
+>
+> 	for (unsigned int i =3D 0; i < ...
+>
+Noted for all loop.
+
+>> +static int bmm350_read_config(struct bmm350_data *data, u8 *odr, u8 *av=
+g)
+>> +{
+>> +	unsigned int reg;
+>> +	int ret;
+>> +
+>> +	ret =3D regmap_read(data->regmap, BMM350_REG_PMU_CMD_AGGR_SET, &reg);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	*odr =3D FIELD_GET(BMM350_ODR_MASK, reg);
+>> +	*avg =3D FIELD_GET(BMM350_AVG_MASK, reg);
+>> +	if (*odr < BMM350_ODR_400HZ || *odr > BMM350_ODR_1_5625HZ)
+>
+> See above for comment on defining all the values.  This briefly had me ve=
+ry
+> confused as only a couple of possible values in this range appeared to ex=
+ist.
+>
+> You'll need them later anyway when you add control of this.
+>
+adding enums for all possible value in v2.
+
+
+>> +		return -EIO;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int bmm350_read_odr(struct bmm350_data *data, int *val, int *val=
+2)
+>
+> This one is perhaps complex enough to have a helper. (See below)
+> I'd not do so but it is more marginal than the others.
+>
+Will revise the helpers for v2, They were mostly there for readability,
+avoiding function calls with 3 lines of masks, and long variable names,
+With the help of added enums, and better organized variables, I can clean
+up a little more.
+
+>> +{
+>> +	u8 odr, avg;
+>> +	int i, ret;
+>> +
+>> +	guard(mutex)(&data->lock);
+>
+> Blank line after guards. Makes them more obvious.
+>
+noted for all mutex lock
+
+>> +static int bmm350_read_raw(struct iio_dev *indio_dev,
+>> +			   const struct iio_chan_spec *chan, int *val,
+>> +			   int *val2, long mask)
+>> +{
+>> +	struct bmm350_data *data =3D iio_priv(indio_dev);
+>> +	int ret;
+>> +
+>> +	switch (mask) {
+>> +	case IIO_CHAN_INFO_RAW:
+>> +		ret =3D bmm350_read_axis(data, chan->address, val);
+>> +		return ret ? ret : IIO_VAL_INT;
+> If you want to do this, elvis operator
+> 		return ret ?: IIO_VAL_INT;
+> I'm equally happy with
+>
+> 		if (ret)
+> 			return ret;
+>
+> 		return IIO_VAL_INT;
+>
+I will avoid elvis operator, was worrying about being concise.
+Will modify as suggested in v2.
+
+> The functions called are pretty small though so I'm not really convinced
+> it is worth having them vs just having the code inline. E.g.
+>
+> 	case IIO_CHAN_INFO_RAW: {
+> 		s32_values[3];
+>
+> 		guard(mutex)(&data->lock);
+> 		ret =3D bmm350_read_xyz(data, values);
+> 		if (ret)
+> 			return ret;
+>
+> 		*val =3D values[axis];
+>
+> 		return IIO_VAL_INT;
+> 	}
+will revise in v2 as part of the readability.
+
+>> +	ret =3D devm_add_action_or_reset(dev, bmm350_suspend_action, data);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	i2c_set_clientdata(client, indio_dev);
+>> +
+>> +	indio_dev->info =3D &bmm350_info;
+>> +	indio_dev->name =3D "bmm350";
+>> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+>> +	indio_dev->channels =3D bmm350_channels;
+>> +	indio_dev->num_channels =3D ARRAY_SIZE(bmm350_channels);
+>> +
+>> +	return devm_iio_device_register(dev, indio_dev);
+>> +}
+>> +
+>> +static int bmm350_suspend(struct device *dev)
+>> +{
+>> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
+>> +	struct bmm350_data *data =3D iio_priv(indio_dev);
+>> +
+>> +	guard(mutex)(&data->lock);
+>> +
+>> +	return bmm350_set_suspend(data);
+>> +}
+>> +
+>> +static int bmm350_resume(struct device *dev)
+>> +{
+>> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
+>
+> dev_get_drvdata()  That i2c client data goes in there is well enough know=
+n
+> that long ago most copies of the back and forth dance you have here were
+> removed and replaced with the direct call.
+>
+direct call noted for v2.
+
+>> +	struct bmm350_data *data =3D iio_priv(indio_dev);
+>> +
+>> +	guard(mutex)(&data->lock);
+>> +
+>> +	return bmm350_set_normal(data);
+>> +}
+>
+>> +
+>> +static DEFINE_SIMPLE_DEV_PM_OPS(bmm350_pm_ops, bmm350_suspend, bmm350_r=
+esume);
+>
+> There is some sashiko feedback on what happens if the power lines are dis=
+abled
+> during suspend.  The device probably needs to cache and then restore sett=
+ings.
+>
+> No power management is fine in an initial driver because this can get com=
+plex!
+>
+Yeah.. I have some idea how it should work with in a state machine.
+I hope to clean up the basic functionalities first before jumping there.=20
+It would also be cleaner with a dedicated patch.
+
+>> +
+>> +static const struct i2c_device_id bmm350_id[] =3D {
+>> +	{ .name =3D "bmm350" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(i2c, bmm350_id);
+>> +
+>> +static const struct of_device_id bmm350_of_match[] =3D {
+>> +	{ .compatible =3D "bosch,bmm350" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, bmm350_of_match);
+>> +
+>> +static struct i2c_driver bmm350_driver =3D {
+>> +	.driver =3D {
+>> +		.name =3D "bmm350",
+>> +		.of_match_table =3D bmm350_of_match,
+>> +		.pm =3D &bmm350_pm_ops,
+>
+> Sashiko got that this needs pm_sleep_ptr() to allow the unused structures
+> to be dropped if power management isn't built.
+>
+adding pm_sleep_ptr() for v2
+
+
+--=20
 Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
+Jakkapong Saksrisuwan
 
