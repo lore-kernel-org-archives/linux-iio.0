@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656423;
-	b=3kBbQm+2+QG2hHckxqDr+EdJXSlJMQ0M4daAsPHjw8e+utb7u7yEVcrLIyCittOQndrm
-	 GG6WJo4He6ucn/CeGfIKwk/WgmHTnxL3w60SolFVKl3jQffmsw37YXzhfDGQTlMFGS8kJ
-	 8xx0xCyZySBZaHxvQSFfwWVZY7C63l8FboLy91FpQ0S8+XIy0HNZ9NwQ5r2H6OHdRXRqf
-	 IqzqaYFWG8sbzyfnou4MupFwCADJUn3MtyzGwX1ZADsHLRHCTDy+ey4vxjYzMHAl60leD
-	 U3exj5tVHlXwMJUpxORuHSDcB/Fd+jh826E/wy66qH6r/k1qAs4m7ebLlbP6Ni0gi7g==
+	t=1798656506;
+	b=w0/Hq5+BfSjFbo+pjhBZw9BOsN6Lt3dfb/CbYT9sCts1n3PbodzfQjBTYdZxKSEo1znJ
+	 FDkNPzeNRPGrGd8GWxvXFM863c55qK8AZ/5Akfgq+B0O1vKiP3iXhfAeFtxYQ3JvKV6U0
+	 IZq4hfylcj6S51ricUOldT0Oq7S35Tiho0sY8GF4jeIRSvQp5y8qCtyXEh5oJGFNEt74G
+	 G0fW7veUqD6z3WYLFSgcQ8COWmk/7f/m9rEHuFvy6URifk8jZncKISMVwr97LVKd4gl6I
+	 dI4U5yfkVjQa+rRP6pWffGu2gWjxEVn1cANWF0bzluETMwg5f8ADya3/JTFFud8YXSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656506;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P96Ch6Uv25ex4H0rpcSVHGlcPhVQcvcisk9Me6ZFvfM=;
-	b=1iR7s3HpiZ0dVKGwZ9v4JhMez0M1A4KkK7IAACK+37Sk86T6adqtJ+9TVD7bDZRlg0bL
-	 1B7yQaivRdXVum6+Ho6zq95eLkD+3vC8JgV/k+S8IvC0qZH22KjHw785hCQup+UcLtnq+
-	 EYDnqHDu/9HaxUaApr/wcb1XLJGsBS8qoind9iDfraVJA3wMV0fJztzei4P5RI+tzwZnv
-	 dB/XwCm+6LjLTPsFfYWUdMfkU1KufFAPNXuJXNKRN0yX3kLNDrrEHjpTUszvBsyH+yuHe
-	 Wi40xk4eZlpu0AWlf2vYPwmnnHXrpiGzDPyOtf1IC76mK4Oh+1dMFY1lsHL2AmLpv3w==
+	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
+	b=if3gOC5GU8M0+FLIAHaZLdVgVRdyosbKckOm1ZwlISfNlFxe5kG/OnAxUbfcI35ziVn/
+	 sdt9n+g5Y+Mi3Pzm7u/67bKHLKTl4qWYbGSGx19OTjwD4oAq6FBFIt/L/iJ4uIH9NmbER
+	 hmPyAUxY2uu5ZUR2eMko6j8tm0SADMQTphTLGA0VcAKpMJxjmLHY4AQRAk8rfzgimifE/
+	 YT7y/uXsntxYs5vkgSRbL655FI1fV3uQGN4P5nU1KsYzqqg/oIKqQ0reitBqTfCNCrqIA
+	 jecSFPk9gh83fFEXnzbYiapZUxxRsvM7zNhcAoZnSfkA68FlKrlFqZDqxRlnqjZyJ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTMfy3A7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36FB606A31F;
-	Wed, 30 Dec 2026 18:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2FC606A31F;
+	Wed, 30 Dec 2026 18:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTMfy3A7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9879E1F000DA;
-	Wed, 30 Dec 2026 18:46:58 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ECF1F000DB;
+	Wed, 30 Dec 2026 18:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656423;
-	bh=P96Ch6Uv25ex4H0rpcSVHGlcPhVQcvcisk9Me6ZFvfM=;
+	s=k20260515; t=1798656505;
+	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mTMfy3A7VL0Ay1jM/B7qdv3u5Vt0BgiK8TL1gbWJf7VHf6t4rs+HaTQWBl2QcXmEt
-	 bpvFp6Kko9JZpSrSP+/Oowyz/VDZb7ZtUqQViWDgMVPVwx7RQ1rQcsYNuK834Jd02/
-	 /RO3SNNslN6nW9dnIdYoKWlHh9ePTYMio+XJMHH47d44calQzfhQuPj0l+42JzTzFQ
-	 eJiN7EuIOMR/hWCwe4vidtgczd682tU7D8gcO1szlLHOXEQWVNH9WA9Pwl+aq/IPys
-	 lBFJt2vUe9uwoCu8s8gmDMlp6GW5cn/3UtlANH2db/Fr6bxl+Um8l3tdSrg2kAmEIf
-	 iultNST8+lUFQ==
-Date: Wed, 30 Dec 2026 18:46:53 +0000
+	b=SXaCeKlZXye4EYS78Jh/ilS+t4ZJIIc/ctiENPOSrqPw9BTeoBiOtr3+4dfaVjy0P
+	 Ziu8MVE208Ke+D58OImAQsF/0Qp6Mfm2t9VksoCnChIDw6s8/C2vJALPl2epAHfcp0
+	 DkAHOmfAU9mfmzLXye3tt9eVPYZEmOQnhu+4E/+3CMUva3yStUPJ9aZQA4bSyO+ny5
+	 /qyQ+KahPWIkiBWXbqX9ZlJZ2xjf87iUfsc5cgdGFKW8Ye7dQRMATXY9JcgmOCqHrh
+	 TaXyw5PddcbLDP3OueLzHeL3u+gHhuaHy9fRvYuvM+vPLOxoQHxHvdZDMuZ7BvF3J1
+	 f/7Qozz7nsf6w==
+Date: Wed, 30 Dec 2026 18:48:16 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
 Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -48,12 +48,12 @@ Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
  <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
  Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
  Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
- firmware support
-Message-ID: <20261230184653.6a9c825b@jic23-hlaptop>
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
+ Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v3 9/9] iio: adc: ad7793: add firmware support
+Message-ID: <20261230184816.09802916@jic23-hlaptop>
+In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
 References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
+	<20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,73 +67,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 12:01:43 +0000
+On Wed, 16 Dec 2026 12:01:52 +0000
 Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-> The ad7793 driver can still only be configured through platform data,
-> which nothing in tree provides anymore, and it refuses to probe without
-> it. That leaves the driver unusable on any modern system. This series
-> drops the platform data and adds a binding and firmware properties
-> instead.
+> The driver refuses to probe without platform data, which no one can
+> provide anymore. That means the driver can not be used at all on a
+> modern system.
 >=20
-> The ad7266, ad7887 and ad7791 patches from previous revisions were
-> already applied, so only the ad7793 ones are left.
+> Get the configuration from firmware properties instead, following the
+> binding:
 >=20
-> I want to keep the changes to a minimum and not end up with a big
-> refactor.
+> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
+>   refin2-supply is present, and the internal 1.17 V reference otherwise.
+>   Parts without an internal reference need refin-supply.
+> - An external clock on the CLK pin is used if given. A 128 kHz clock
+>   is divided by 2 internally.
+> - The input buffer stays enabled (as it is at power-up) unless
+>   adi,low-source-impedance is set, and unipolar coding is used unless
+>   bipolar is set.
+> - The bias voltage generator and the excitation current sources get
+>   their own properties.
 >=20
-> This series was also prepared with the help of AI tools.
-With tweaks applied patches 2-8.
+> Also add an OF match table.
+>=20
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+> Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
+Looks good to me, so just that spi question on the binding to resolve.
 
 Thanks,
 
 Jonathan
-
->=20
-> Changes in v3:
-> - Drop the ad7887, ad7266 and ad7791 patches (applied).
-> - Collect Reviewed-by tags from Rob and Andy.
-> - Patches 2-3 (new):
->   - Sort the includes alphabetically and follow IWYU, as requested by
->     Andy, before the firmware support adds more of them.
-> - Patch 4:
->   - Return -ENODATA instead of -ENODEV if there's no match data.
-> - Patch 9:
->   - Check for adi,excitation-current-microamp presence first, so that
->     errors reading a present property are no longer ignored.
->   - Split the adi,excitation-pins error handling so that a read error
->     and a wrong number of entries are reported separately.
->   - Add a comment explaining why device_property_match_string() can
->     not be used for adi,excitation-pins.
->   - Use _mV for the new reference voltage variables.
->   - Put the ad7793_parse_excitation() prototype on a single line.
-> - Link to v2: https://patch.msgid.link/20261202-iio-adi-legacy-platdata-v=
-2-0-0fd64abe73f4@analog.com
->=20
-> ---
-> Nuno S=C3=A1 (9):
->       dt-bindings: iio: adc: add AD7793 and similar ADCs
->       iio: adc: ad7793: sort includes alphabetically
->       iio: adc: ad7793: follow IWYU principle for includes
->       iio: adc: ad7793: use spi_get_device_match_data()
->       iio: adc: ad7793: enable the AVDD and DVDD supplies
->       iio: adc: ad7793: move platform data definitions into the driver
->       iio: adc: ad7793: rename platform data to config
->       iio: adc: ad7793: drop burnout current support
->       iio: adc: ad7793: add firmware support
->=20
->  .../devicetree/bindings/iio/adc/adi,ad7793.yaml    | 228 +++++++++++++
->  MAINTAINERS                                        |   9 +
->  drivers/iio/adc/ad7793.c                           | 378 +++++++++++++++=
-++----
->  include/linux/platform_data/ad7793.h               | 111 ------
->  4 files changed, 551 insertions(+), 175 deletions(-)
-> ---
-> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-> change-id: 20261111-iio-adi-legacy-platdata-63eaa0e33063
-> --
->=20
-> Thanks!
-> - Nuno S=C3=A1
->=20
-
