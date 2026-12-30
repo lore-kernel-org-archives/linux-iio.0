@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658226;
-	b=u4zPD+t2R+a+IcwL08qV5jGYKdYyop7OZA9xrOylR4E6M7GtjoEziVHmb7pWiZj/unaN
-	 TIGuTsmTL3Eyms9EYyPc20T1sqYJdUOXVJ/6HTj1CrRKO4FIYpzhdVb9T3FeeXoaC3l/d
-	 8ARy5eEQBevsVWTIFFNdxWo/8KwcSd2Gtbg0WyZm9VN6QxEmnmdcOQ6yxRh3QIwdC53CB
-	 933SfOsgd1Or1LBIMSqi/l1qegTGqs7aFZMDotbXM/TwbiWIC1Nel/V2JNLoF4RIJDUIe
-	 4GH8RMNHXU4x6/0RHoNXw3FOUukiuc+zSdg/HsdZB37wXFTg6RVN+tWAqrT7itXd2rQ==
+	t=1798658344;
+	b=cl5tUpNm+1OnhG5WynMdiAqjNVhpXkZDnF1bDMCw+ipbs8YnpBmHkCieluoBRzD02DjC
+	 05sV3t94OJU2NZQp+vcpQV48Z5bHxMC6XTix8Moiwup2K4XBAFzAq/gJ64prNHGlbscFZ
+	 P9GtaOsu1Emmm4JCtTNmw8WnxILNKaKUp6nermXU/BynclEHgXKsbYu3EEEZrrIRQD9A2
+	 ZD4AgIb3Ile1phZvRkLt8Fx5Jr8ucZg0/YxNDRaJ5wsacXMsk86SFsf04j7Mbv9CuzA49
+	 4yVDNrULwnLoeiiZLQBn7ZxeWnChYnGiwNUz4Xv1b28w0vyuSnqXOJG4XNFyNzQc0Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658344;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZvA7oIb1UyoWiUxCHR5j4fRaBbtIyrBQ2C+GvX7mCCg=;
-	b=rbCE8ROJcxZpjXNrvHXSGVjWBgrVWdD+AYW0KioXcUHE6M3pFs6b1XIkXmE9vNh0qka9
-	 iXZDGmhFB74e0M0gbeilNNqJhtw/F0GHvxotefVcntyBiBE4S1/U3q/sfwDgbaCpVcW0M
-	 zLPFnlRw12tqvpgSja47FFu/lUWVHD8qr84hP0K34iZMQy1BwVCBsG/ueXuQ8b2ON2ULN
-	 ZjpVnS0ZQb/+kvC1kfC9vtQcwXFIRCoICi++Ulr7/tjk8MkzQZH2XkOYP3oxMnTZsHqXP
-	 U6Zx2bcCvNzKqzjU9hSVA8ifmF7HkQV0bVzKVPAS68YJJ0nS9TFGAVlyyvHPYpIVzuw==
+	bh=ar2FkcBerglC2PuOly0pK/BWr1i2016yI6OXXWdA6cA=;
+	b=rj+KVA32mMgn55DIPNTqHw2Zpv1bxk4Y8Hy6aUmdF+fq/jqMGxvT/lFz0haEKfofRde7
+	 WDDIMO+Xra4+ZNFufyoZ2i4mc3qJBpY4l/Woru0CY/j+9vL7f7FJb3bqJhyUOR0kclqTB
+	 SNUmBEgjYxvVb4g0PuHI7s2dRee+Q3ZXbPtSRb0TXhPi9ZJuDlggep6GgN0QJ7YvRvjle
+	 ZttVk/usykRdzeVA2OcNj3gCagiVt7g01TSaABINhP4F4Q9JvRVG6cRUcOxIj/wk/bCHa
+	 Kj2gJONMT1kWimSl2HZq+GmJ8COUHVgKmtkKszgnEaD2zg1FEtqNoyV2xFGmJ/7iQEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3+WHN4u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdvkKP6y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570BC606A31F;
-	Wed, 30 Dec 2026 19:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D282606A31F;
+	Wed, 30 Dec 2026 19:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3+WHN4u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 414D01F000DA;
-	Wed, 30 Dec 2026 19:16:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdvkKP6y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21AED1F000DA;
+	Wed, 30 Dec 2026 19:18:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658225;
-	bh=ZvA7oIb1UyoWiUxCHR5j4fRaBbtIyrBQ2C+GvX7mCCg=;
+	s=k20260515; t=1798658343;
+	bh=ar2FkcBerglC2PuOly0pK/BWr1i2016yI6OXXWdA6cA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=A3+WHN4uhYkM8nQNTz7VSnqF/JawUB+98sneOgu2LOXOMgn+9gSkGukxT8liHHYFU
-	 Gj6R9fuHS0CZAFgd42Lkb7o/rHeIss+hVrn/c0we+quIcyoNWokn0pFhHEPHjvdCl7
-	 PgiN7oLfKYK5k/XqzvhJy+BKFQQyCFBPFuAZ5GPy6xklcA3rg8Q7N+KTDiaq4kXLgf
-	 /5xRyAFoXMvlJKgrmm6QpREVcBTv7q7vP+7zfcfeMVKl9ytz3zKzH5okWOyiIA83u9
-	 D62/fZGIQSqQ0tAVfBTfg1VV7wRIvGSfEV0cv48DQlf2/k8IjkG7FhpqRYgDSX2jRu
-	 HPpZQtgXD2pjA==
-Date: Wed, 30 Dec 2026 19:16:54 +0000
+	b=PdvkKP6ywxgqlkCuyY5E70Mx6zeAW57vxtiMBZmFts45JR4xNHYa1O8J2l5so35KC
+	 NqnXRxSmV/fHaExTduoTTME9GYWtPBVz0BAOBMDJkfM5myBWo5LJ6IlxS7vCjgP2Bv
+	 Iqn2hNePxG815fWmjy5NgnKWAiwQboDIah/FjCTEhDZy2IkotxrqENxQsYabWHdRfr
+	 DHIOqxIuNKMTkx3VTTo8rpZwb158K6uS/ERzReH0pG9QCBgDmJVFCGLuYCG3ly98Yv
+	 F30NCEClQRX2I5eU7RXCicNdOauq6nbEla55E7YHvQemjoQfAo0Wk9oBFDjDWcUPB7
+	 eTAOwQnXJWTaw==
+Date: Wed, 30 Dec 2026 19:18:53 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: rva333@protonmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
-Subject: Re: [PATCH 0/4] iio: adc: mt6577_auxadc: modernize driver, add
- efuse calibration and mt6768
-Message-ID: <20261230191654.0ac79769@jic23-hlaptop>
-In-Reply-To: <5a862955-f9a3-494f-ae3d-dc9f8f9d41da@collabora.com>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-	<5a862955-f9a3-494f-ae3d-dc9f8f9d41da@collabora.com>
+To: "Tsao, Bruce" <Bruce.Tsao@analog.com>
+Cc: "Hennerich, Michael" <Michael.Hennerich@analog.com>, Philipp Zabel
+ <p.zabel@pengutronix.de>, "linux-iio@vger.kernel.org"
+ <linux-iio@vger.kernel.org>, David Lechner <dlechner@baylibre.com>, "Sa,
+ Nuno" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, "devicetree@vger.kernel.org"
+ <devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, linux <linux@analog.com>
+Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
+Message-ID: <20261230191853.53efeff2@jic23-hlaptop>
+In-Reply-To: <DS2PR03MB8418FACD86BA870006182F1FFB22A@DS2PR03MB8418.namprd03.prod.outlook.com>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+	<20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
+	<20261220143035.3c3a7291@jic23-hlaptop>
+	<DS2PR03MB8418FACD86BA870006182F1FFB22A@DS2PR03MB8418.namprd03.prod.outlook.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -70,54 +71,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 12:18:44 +0100
-AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
+On Mon, 28 Dec 2026 10:34:24 +0000
+"Tsao, Bruce" <Bruce.Tsao@analog.com> wrote:
 
-> On 12/19/26 16:04, Roman Vivchar via B4 Relay wrote:
-> > This patch series refactors mt6577 auxadc driver to use modern kernel
-> > APIs like devm_* and guard(). It also adds calibration for mt6765-compatible
-> > AuxADCs for better results. While thermal driver already has calibration,
-> > it applies only to SoC-wide thermal. MediaTek boards routinely have
-> > external board NTCs connected to this ADC. This change helps to provide
-> > better thermal reporting on such boards.
-> > 
-> > Tested on Xiaomi Redmi Note 9 and Realme C3.
-> > 
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>  
+> On Sun, 20 Dec 2026 14:30:35 +0000
+> Jonathan Cameron <jic23@kernel.org> wrote:
 > 
-> The entire series is
+> > Andy raised this. Flip to the reset controller approach with fallback to software
+> > reset.  If it turns out there is a corner case this breaks on the older device
+> > (would probably be a path to getting that hardware wedged so software reset isn't enough)
+> > then we can strengthen the Kconfig dependencies to ensure we have the reset stuff
+> > available.  
 > 
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> Hi Jonathan, Andy,
+> 
+> I looked at this for v3 and found a case that breaks the older device,
+> so I would like to check the direction with you before I send it.
+> 
+> The existing AD5758 code uses the GPIO flag as the line level, not as
+> the asserted state. ad5758_reset() does
+> 
+>     gpiod_set_value(st->gpio_reset, 0);
+>     usleep_range(100, 1000);
+>     gpiod_set_value(st->gpio_reset, 1);
+> 
+> and the binding example has "reset-gpios = <&gpio 22 0>;". The RESET
+> pin is active low, so a device tree written for this driver has
+> GPIO_ACTIVE_HIGH.
+> 
+> If the AD5758 moves to the reset framework, such a device tree goes
+> through the reset-gpios fallback in drivers/reset/core.c, which passes
+> the flag on unchanged, and reset-gpio.c sets 1 on assert and 0 on
+> deassert. With GPIO_ACTIVE_HIGH the assert drives the line high and
+> the deassert drives it low, so the chip is left in reset after the
+> sequence. The reset calls return 0, and the software reset is not used
+> because a reset control was found.
+> 
+> This is from reading the code. I have not run it: my board has a
+> vendor 6.6 kernel without the reset-gpios fallback.
+> 
+> I asked about the polarity in the patch 1 thread, and Krzysztof
+> answered that the meaning of the existing reset GPIO must not change,
+> while the new device should use the true polarity:
+> 
+> https://lore.kernel.org/all/20261228-rich-opalescent-yak-bad6e8@quoll/
+> 
+> So for v3 I plan to:
+> 
+> - leave the AD5758 reset GPIO handling as it is today;
+> - use the reset framework for the AD5413 only, with the software reset
+>   as fallback, and GPIO_ACTIVE_LOW in the binding example.
+> 
+> Is that acceptable?
+> 
+Yes. That sounds like it is the best we can do.
 
-Treating my comment on breaking up the modernization as a 'next time consider doing it
-in multiple patches' comment. Applied to the testing branch of iio.git.
-
-thanks,
-
-Jonathan
-
-> 
-> Thanks!
-> 
-> > ---
-> > Ben Grisdale (2):
-> >        dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add support for calibration
-> >        iio: adc: mt6577_auxadc: Add efuse calibration support
-> > 
-> > Roman Vivchar (2):
-> >        dt-bindings: iio: adc: mediatek,mt2701-auxadc: add mt6768
-> >        iio: adc: mt6577_auxadc: convert driver to modern APIs
-> > 
-> >   .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml   |  22 ++++-
-> >   drivers/iio/adc/mt6577_auxadc.c                    | 110 +++++++++++++++------
-> >   2 files changed, 103 insertions(+), 29 deletions(-)
-> > ---
-> > base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-> > change-id: 20261217-6768-adc-fe52a201a959
-> > 
-> > Best regards,
-> > --
-> > Roman Vivchar <rva333@protonmail.com>  
-> 
-> 
-
+> Thanks,
+> Bruce
