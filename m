@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.158.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.127.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798637920;
-	b=lcnjtLJSH+3cVQzXQt/pgTT3CqvU1s5m41TWnlRMRfVsnHnD0IAxaE7ANSl6a5Mgkgek
-	 5ZZ1P/5X+ATggnxk0tBj4e/z/1XmGCxnBNyfG/cbX3zyGeD5gOUzA2FHFosvMq/yoLyrA
-	 i6LJYAMfxs83zr4fXak+6IsOumq8PC04+G++hxk8NBtLUPmu8kniuNeAPCpPnq4okJxtg
-	 KjDlaezAmELRdHTAHykDPzHvDlT4NWDLybBoknWCiisrLDOhS4ALP19cQ+fs5H4P/VENs
-	 zVULbfn+8dK0KgZPq6wpewIy7WFoLVDHUCE6Ciuxsn11bJCA7hdeBhvVG3I1GngXU/Q==
+	b=W+/G+vlvjWWebxexoQ68gh52OM50Z7tVsHqlzpSRfVERUAxGW72fHicZnL8CMaAiqdZJ
+	 4TQGD0qcPCnKwO4zgudA8S9I6YrXsfdtAcW68exqZkvvzIHGwz+N7TMXYbB8FmvxyMbQz
+	 w4LKAk7ryMSF+YTjS8hE6ZF33yCShDuThRrNeJTKU+TsrfS73e9MHs8teuntso1yYGZh6
+	 rsjfhRPPr8P58R3x4QH8rYk5padEisE0zsQ0OuXB3KbrH8PLwoJCHsnfQbsBTUmF2J/LD
+	 Aj5Hfct0qt52YPKMOfnPhGgIsMzFkpSwABlGVCKiO6MgjyTNKX6UgOnpmrQukX979aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798637920;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=Tr2mD2EvmPe5Q54utpnZoeh4PkKnYILCUJ53qfYAcgc=;
-	b=YoqJgX9r19nU4CGmXj0zKUhIUWOYffWOTnyxsOU//Xf1vzMzyFB8Fx8vcQ7L4QQLuSUi
-	 RHi1K7EpMbzy5Sx19EBwz7bmDf0CXYCSJZ8VMkSHLjk+9TfK7pPUnZfAMDH/jsASRDP+V
-	 kNmjfmg7M6luyDnpVhfm64Vu2FImYniw8YkvhALmjoUWnqiPg86DsFGUvhzYl6amJjS2N
-	 ccAT6GgrKue+DTFwkXr4GCLdlt/mFNe8Ex7TmgC3yKPLt9Oyfzb6jd6rmMdy0gWtf0jmj
-	 Kc0lTkXgPylXLRb7Z8DTmBl8iOe6AdGlZRhUdrJYNtaF4fY4JQcCvPFNKorbpGGV8FQ==
+	bh=naQd9wIGcVE//iJ+XQRjFyBy+sYgUFNIfMAhxFlVmN0=;
+	b=pFpq0JIA2W5b8442RkS4+ok0LU0OVNo7EOo/TAfuUxH7xdFZnRkng1R8QLpHoGtA7/4/
+	 UM+Fs7MXxTbuctL5FSGqfh8gJLxkk3M8CuSMzwXZBaGBgSi3FgCEVLUrjH/07F1EQdeNR
+	 HsSovKSQAkp4zAneOG1LUDT2dhxeXM3lBd7WPSWVTGV/QxfTE6o/ZQ9S5XaYllC7eKsnb
+	 VcsaBthTpeRch2yNPCKxuGITQulYETF/ITMiUMQWz2q4lnjYOAlwL+J7oGuXaksDKR+XH
+	 z32Cisn+ybqE2cEkEJfyZLz7HZACVNHQyoufxGxn6cCsmNgowxW1ljhWDXiLvRumvgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=87.98.158.110
-Received: from 7.mo550.mail-out.ovh.net (7.mo550.mail-out.ovh.net [87.98.158.110])
+	arc=none smtp.remote-ip=178.32.127.22
+Received: from 1.mo550.mail-out.ovh.net (1.mo550.mail-out.ovh.net [178.32.127.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85182606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DF3606A693
 	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 13:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85182606A68E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5DF3606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director11.ghost.mail-out.ovh.net (unknown [10.110.43.142])
-	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jzrkb5K5bz5x03
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 13:38:31 +0000 (UTC)
+Received: from director11.ghost.mail-out.ovh.net (unknown [10.110.43.155])
+	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jzrkc1MLJz5xJZ
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 13:38:32 +0000 (UTC)
 Received: from ghost-submission-5ff4cb4fd7-c7prl (unknown [10.110.168.82])
-	by director11.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 59386C290C;
+	by director11.ghost.mail-out.ovh.net (Postfix) with ESMTPS id CFAE0C2A01;
 	Wed, 30 Dec 2026 13:38:31 +0000 (UTC)
 Received: from axos-project.com ([37.59.142.109])
 	by ghost-submission-5ff4cb4fd7-c7prl with ESMTPSA
-	id rOGrCFYJNWswEgMAryvmLw:T3
+	id rOGrCFYJNWswEgMAryvmLw:T4
 	(envelope-from <ardox@axos-project.com>); Wed, 30 Dec 2026 13:38:31 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-109S003875c24b9-cad8-4139-98ca-437d43f07b34,
+Authentication-Results:garm.ovh; auth=pass (GARM-109S003db78c9d2-ff2c-46cc-a7e3-8a775b41a551,
                     E03DE417A2298C30D69F14E6336AC09E6FAAE612) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:88.188.1.141
 From: Adrian Arjoca <ardox@axos-project.com>
@@ -53,9 +53,9 @@ Cc: linux-input@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v3 2/4] HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD sensor
-Date: Wed, 30 Dec 2026 14:38:38 +0100
-Message-ID: <20261230133840.35156-3-ardox@axos-project.com>
+Subject: [PATCH v3 3/4] iio: light: hid-sensor-prox: Validate logical bounds and handle signedness
+Date: Wed, 30 Dec 2026 14:38:39 +0100
+Message-ID: <20261230133840.35156-4-ardox@axos-project.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230133840.35156-1-ardox@axos-project.com>
 References: <20261230133840.35156-1-ardox@axos-project.com>
@@ -69,97 +69,184 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 673006673306905322
+x-ovh-tracer-id: 673288148100508394
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGswId2RauQOdqz9HNgpTmqTLRVtUaRzxCehlBhxX65VITMcA0f97l8tXCqZ4KAph4ymY8/ZPV6Te1V3qLiemNfKYV9XFOnKDsIDj13Sy/KweLycFSDtBePljET8k8zi4w4KFEHg+0CNJHaRRt9yi8UZbIchtl8BcV1JjzHNhAqyVJhUrDwjIBzdILfL5lDqhFdN5GTd8OseA92o23cgPprV4NDe0rSCNoR4aW+VLPsUpZ6pIqgpvjKucy9piLqu6Usjn4CDFrYA/mX6GCIihwmKlwy3zuaFmgM+X32V3BWuMd7pO7z8+puxrLfcEBixDWpWgcP4CNSEyJ4WxKgTiufEostGhB6x0GXeYr4IM2KQfOjeFikTrHLxCr9TuovWBlqikXDrvXi7DbMQrZpVdgzq1N8vaffySaGNuVygPHzM+FxUc4S5Hi6ojfebIzmtdoY10vq4gVUI1gNqR7bsypHtLx3A91DWKKZnMc6qIDQukyt9YQ82ljg0pO6JZPN3B3QFNxcv+LUopspGqMkwSpLRkotmQqTq8yz23rmtYM6PLYzjc0FPwHtk7FHbJR2mUzylCA11jf5ExG8769tki2H0pPh5DjdE7W6hdoLsl7Y3+VOMIJB3ydJqrQ5AX0Qc51GwTAU8ZXyYX7TB1eKAlt+AHDeF/ldA7WKUDvOH2+fUQ
-DKIM-Signature: a=rsa-sha256; bh=Tr2mD2EvmPe5Q54utpnZoeh4PkKnYILCUJ53qfYAcgc=;
+X-VR-SPAMCAUSE: dmFkZTGswId2RauQOdqz9HNgpTmqTLRVtUaRzxCehlBhxX65VITMcA0f97l8tXCqZ4KAph4ymY8/ZPV6Te1V3qLiemNfKYV9XFOnKDsIDj13Sy/KweLycFSDtBePljET8k8zi4w4KFEHg+0CNJHaRRt9yi8UZbIchtl8BcV1JjzHNhAqyVJhUrDwjIBzdILfL5lDqhFdN5GTd8OseA92o23cgPprV4NDe0rSCNoR4aW+VLPsUpZ6pIqgpvjKucy9piLqu6Usjn4CDFrYA/mX6GCIihwmKlwy3zuaFmgM+X32V3BWuMd7pO7z8+puxrLfcEBixDWpWgcP4CNSEyJ4WxKgTiufXyBQPVD430vFvCAMiD8k7Wxd4zMnRpdXhHMzUXYDKHIZXhJhyYROgH/Gk0IaZj+oEEUYHE209d9mDCGov4pqF6eXzzV0KcWa/Mvn7aFVgt/M27FoyZd+eg84c/TlIhqkPJJEVK0ozhRoZ/LxKW02H7+9SulXii7gKVntwVhaLITDNe+xMeimPzhfzMHsObqWwYi1NU6SyLtue+ipWfmCqP4TD25QX9sNdZzBFd7JMIsK+WkVZVAHANp2sfXvV8j03+6F8DhzXaTNSutyd17s35eHjJlET4KxmzEkY8dTvMGUl1ClptjOZwuumi2Y5Hh3t4vAJ54Bs909O2XmVg18KQ
+DKIM-Signature: a=rsa-sha256; bh=naQd9wIGcVE//iJ+XQRjFyBy+sYgUFNIfMAhxFlVmN0=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798637911; v=1;
- b=m1yn6XFEKuP+0nsZf4uRp0UbpWG7ZtDK36/lbdO4ABLfRG+zLDssDOEUEgn4tFzrMSWVErJv
- vEkTbwbBuTLQe8bHKBxkMxf2BA5facQJCs+zRO6U3msp96RpLEiW81jt8H+Ku8dZxqBDQNp8Lik
- ohntjpVTI4RVBBauHdAAbI4u0QRpBMqdd7GYrz/+nDAa1G7rzboL2dQhyszV2Ro1u09MWckfD7J
- iWs5s+LEgotiZjYKI12jW8zicauxw7+lkWS0TEdVuOT6K2nnT80BPHNV85aDoGjpa7Jy93UuqIU
- 6NL9uvGEKEjYNQObwQHeBhTlqwSTNZIWvJnaBAvRao8OA==
+ t=1798637912; v=1;
+ b=KxzFcj2eeX5i0omtO4q+4ZRa2baYMCJ0xYSQ1+TqmRLINo/iuqFAKBO1hmsWGp/TBeVJFgJF
+ /+W4nz5o4YJw6tYToXG3Qvgt6Jfc171nKd6tibLWWwyQRddxxRj2sFk0hSk9tjKrlZbmSuzlb12
+ 0cchF+c46AyDOjgIK3FvW/Rf/ee3azMGbQyj/qh0PjYiqYP5DQdgyZ3chpmJbwQZ4pRfY8hi4xI
+ nG2DAtJeAiqIbsaICE15iZH5SmR+hEzLB8pMBHYGpBPZwuYaX3IW5HwPKGFa94XugrhIQpqfW6c
+ kCJRDUnFGgX0BCzDh1tSmbs7Vr7D8zPxEzlhpp5b6rQ6w==
 
-The Human Presence Detection (HPD) sensor integrated into the Shinetech
-ASUS FHD webcam (3277:0059, found on ASUS Zenbook S 16 UM5606GA) reports
-1-based enum indices (1..N) in its firmware reports, while its 971-byte
-HID report descriptor declares 0-based logical bounds (0..N-1) across
-seven enum collections.
+Proximity and human presence sensors can report out-of-range NullState
+sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
+is uninitialized, and may declare either signed or unsigned logical
+ranges.
 
-Verify the exact descriptor byte patterns at those offsets and shift
-their logical minimum and maximum from 0..N-1 to 1..N so HID core and
-hid-sensor-hub do not reject valid sensor reports as out of range.
+Validate raw readings against [logical_minimum..logical_maximum] in both
+prox_read_raw() and prox_capture_sample(), clamping NullState sentinels
+to logical_maximum for HID_USAGE_SENSOR_HUMAN_PROXIMITY and 0 for
+HID_USAGE_SENSOR_HUMAN_PRESENCE and HID_USAGE_SENSOR_HUMAN_ATTENTION in
+IIO read_raw and buffered samples. Respect attribute signedness and
+alignment using get_unaligned_le*(), set the IIO scan_type format
+accordingly, and add HID_USAGE_SENSOR_HUMAN_PROXIMITY to
+prox_sensitivity_addresses.
 
 Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
 ---
- drivers/hid/hid-sensor-hub.c | 45 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ drivers/iio/light/hid-sensor-prox.c | 75 ++++++++++++++++++++++-------
+ 1 file changed, 58 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 28d5faa3e..971685f46 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -17,6 +17,13 @@
+diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
+index 63fd3eff1..2a756cff4 100644
+--- a/drivers/iio/light/hid-sensor-prox.c
++++ b/drivers/iio/light/hid-sensor-prox.c
+@@ -9,6 +9,7 @@
+ #include <linux/module.h>
+ #include <linux/slab.h>
+ #include <linux/hid-sensor-hub.h>
++#include <linux/unaligned.h>
+ #include <linux/iio/iio.h>
+ #include <linux/iio/buffer.h>
+ #include "../common/hid-sensors/hid-sensor-trigger.h"
+@@ -44,6 +45,7 @@ struct prox_state {
+ static const u32 prox_sensitivity_addresses[] = {
+ 	HID_USAGE_SENSOR_HUMAN_PRESENCE,
+ 	HID_USAGE_SENSOR_DATA_PRESENCE,
++	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
+ };
  
- #define HID_SENSOR_HUB_ENUM_QUIRK	0x01
+ #define PROX_CHANNEL(_is_proximity, _channel) \
+@@ -67,6 +69,26 @@ static const struct iio_chan_spec prox_channels[] = {
+ 	PROX_CHANNEL(false, 0),
+ };
  
-+#ifndef USB_VENDOR_ID_SHINETECH
-+#define USB_VENDOR_ID_SHINETECH			0x3277
-+#endif
-+#ifndef USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM
-+#define USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM	0x0059
-+#endif
++static bool prox_value_in_range(const struct hid_sensor_hub_attribute_info *attr,
++				s32 raw_val)
++{
++	if (attr->logical_minimum < 0)
++		return raw_val >= attr->logical_minimum &&
++		       raw_val <= attr->logical_maximum;
 +
- /**
-  * struct sensor_hub_data - Hold a instance data for a HID hub device
-  * @mutex:		Mutex to serialize synchronous request.
-@@ -889,6 +896,44 @@ EXPORT_SYMBOL_GPL(sensor_hub_device_close);
- static const __u8 *sensor_hub_report_fixup(struct hid_device *hdev, __u8 *rdesc,
- 		unsigned int *rsize)
++	return (u32)raw_val >= (u32)attr->logical_minimum &&
++	       (u32)raw_val <= (u32)attr->logical_maximum;
++}
++
++static s32 prox_null_value(const struct hid_sensor_hub_attribute_info *attr,
++			   u32 usage_id)
++{
++	if (usage_id == HID_USAGE_SENSOR_HUMAN_PROXIMITY)
++		return attr->logical_maximum;
++
++	return 0;
++}
++
+ /* Channel read_raw handler */
+ static int prox_read_raw(struct iio_dev *indio_dev,
+ 			 struct iio_chan_spec const *chan,
+@@ -74,9 +96,11 @@ static int prox_read_raw(struct iio_dev *indio_dev,
  {
-+	/*
-+	 * Shinetech ASUS FHD webcam (3277:0059) HPD sensor uses 1-based enum
-+	 * indices (1..N) in firmware, but declares 0-based logical bounds
-+	 * (15 00 25 0X = 0..N-1) at 7 enum collections in its 971-byte report
-+	 * descriptor. Shift all 7 ranges to 1..N after verifying the bytes.
-+	 */
-+	if (hdev->vendor == USB_VENDOR_ID_SHINETECH &&
-+	    hdev->product == USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM &&
-+	    *rsize == 971) {
-+		static const unsigned int enum_offsets[] = {
-+			19, 44, 72, 106, 140, 450, 487
-+		};
-+		bool all_match = true;
-+		size_t idx;
+ 	struct prox_state *prox_state = iio_priv(indio_dev);
+ 	struct hid_sensor_hub_device *hsdev;
++	const struct hid_sensor_hub_attribute_info *attr;
+ 	int report_id;
+ 	u32 address;
+ 	int ret_type;
++	s32 raw_val;
+ 	s32 min;
+ 
+ 	*val = 0;
+@@ -89,16 +113,19 @@ static int prox_read_raw(struct iio_dev *indio_dev,
+ 		address = prox_state->channel2usage[chan->scan_index];
+ 		report_id = prox_state->prox_attr[chan->scan_index].report_id;
+ 		hsdev = prox_state->common_attributes.hsdev;
+-		min = prox_state->prox_attr[chan->scan_index].logical_minimum;
++		attr = &prox_state->prox_attr[chan->scan_index];
++		min = attr->logical_minimum;
+ 		hid_sensor_power_state(&prox_state->common_attributes, true);
+-		*val = sensor_hub_input_attr_get_raw_value(hsdev,
+-							   hsdev->usage,
+-							   address,
+-							   report_id,
+-							   SENSOR_HUB_SYNC,
+-							   min < 0);
+-		if (prox_state->channel2usage[chan->scan_index] ==
+-		    HID_USAGE_SENSOR_HUMAN_ATTENTION)
++		raw_val = sensor_hub_input_attr_get_raw_value(hsdev,
++							      hsdev->usage,
++							      address,
++							      report_id,
++							      SENSOR_HUB_SYNC,
++							      min < 0);
++		if (!prox_value_in_range(attr, raw_val))
++			raw_val = prox_null_value(attr, address);
++		*val = raw_val;
++		if (address == HID_USAGE_SENSOR_HUMAN_ATTENTION)
+ 			*val *= 100;
+ 		hid_sensor_power_state(&prox_state->common_attributes, false);
+ 		ret_type = IIO_VAL_INT;
+@@ -184,7 +211,9 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
+ {
+ 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
+ 	struct prox_state *prox_state = iio_priv(indio_dev);
++	const struct hid_sensor_hub_attribute_info *attr;
+ 	int multiplier = 1;
++	s32 raw_val;
+ 	int chan;
+ 
+ 	for (chan = 0; chan < prox_state->num_channels; chan++)
+@@ -196,19 +225,29 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
+ 	if (usage_id == HID_USAGE_SENSOR_HUMAN_ATTENTION)
+ 		multiplier = 100;
+ 
++	attr = &prox_state->prox_attr[chan];
+ 	switch (raw_len) {
+ 	case 1:
+-		prox_state->human_presence[chan] = *(u8 *)raw_data * multiplier;
+-		return 0;
++		raw_val = attr->logical_minimum < 0 ?
++			  *(s8 *)raw_data : *(u8 *)raw_data;
++		break;
+ 	case 2:
+-		prox_state->human_presence[chan] = *(u16 *)raw_data * multiplier;
+-		return 0;
++		raw_val = attr->logical_minimum < 0 ?
++			  (s16)get_unaligned_le16(raw_data) :
++			  (u16)get_unaligned_le16(raw_data);
++		break;
+ 	case 4:
+-		prox_state->human_presence[chan] = *(u32 *)raw_data * multiplier;
+-		return 0;
++		raw_val = (s32)get_unaligned_le32(raw_data);
++		break;
++	default:
++		return -EINVAL;
+ 	}
+ 
+-	return -EINVAL;
++	if (!prox_value_in_range(attr, raw_val))
++		raw_val = prox_null_value(attr, usage_id);
 +
-+		for (idx = 0; idx < ARRAY_SIZE(enum_offsets); idx++) {
-+			unsigned int off = enum_offsets[idx];
-+
-+			if (rdesc[off] != 0x15 || rdesc[off + 1] != 0x00 ||
-+			    rdesc[off + 2] != 0x25 || rdesc[off + 3] < 0x02 ||
-+			    rdesc[off + 3] >= 0x7f) {
-+				all_match = false;
-+				break;
-+			}
-+		}
-+
-+		if (all_match) {
-+			for (idx = 0; idx < ARRAY_SIZE(enum_offsets); idx++) {
-+				unsigned int off = enum_offsets[idx];
-+
-+				rdesc[off + 1] = 0x01;
-+				rdesc[off + 3] += 1;
-+			}
-+			hid_info(hdev,
-+				 "Fixed Shinetech HPD report descriptor 1-based enum bounds\n");
-+		}
-+	}
-+
- 	/*
- 	 * Checks if the report descriptor of Thinkpad Helix 2 has a logical
- 	 * minimum for magnetic flux axis greater than the maximum.
++	prox_state->human_presence[chan] = raw_val * multiplier;
++	return 0;
+ }
+ 
+ /* Parse report which is specific to an usage id*/
+@@ -236,7 +275,9 @@ static int prox_parse_report(struct platform_device *pdev,
+ 		channels[index] = prox_channels[i];
+ 		channels[index].scan_index = index;
+ 		channels[index].scan_type = (struct iio_scan_type) {
+-			.format = 's',
++			.format = st->prox_attr[index].logical_minimum < 0 ?
++				  IIO_SCAN_FORMAT_SIGNED_INT :
++				  IIO_SCAN_FORMAT_UNSIGNED_INT,
+ 			.realbits = BYTES_TO_BITS(st->prox_attr[index].size),
+ 			.storagebits = BITS_PER_TYPE(u32),
+ 		};
 -- 
 2.56.1
 
