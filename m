@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656506;
-	b=w0/Hq5+BfSjFbo+pjhBZw9BOsN6Lt3dfb/CbYT9sCts1n3PbodzfQjBTYdZxKSEo1znJ
-	 FDkNPzeNRPGrGd8GWxvXFM863c55qK8AZ/5Akfgq+B0O1vKiP3iXhfAeFtxYQ3JvKV6U0
-	 IZq4hfylcj6S51ricUOldT0Oq7S35Tiho0sY8GF4jeIRSvQp5y8qCtyXEh5oJGFNEt74G
-	 G0fW7veUqD6z3WYLFSgcQ8COWmk/7f/m9rEHuFvy6URifk8jZncKISMVwr97LVKd4gl6I
-	 dI4U5yfkVjQa+rRP6pWffGu2gWjxEVn1cANWF0bzluETMwg5f8ADya3/JTFFud8YXSA==
+	t=1798656838;
+	b=1p5GQJsOsb5LbCCBO3LNLouo/gHSLBT3IKiEPQ4roUrEogJQCwzRZYnU6T8AIiYLh72Q
+	 wc74ooSgD5+l7KSz41jK4DZiY6Y0Ao4suNJic3PhWE95hU8dNdTTRelV0fyhma6YE3ESm
+	 pHQg9PQiOHkb8rkMcMh0Kr35xwQxqqIc2zI7pJX6J5SW2NlghzWC0c8bOoaNOwdD4733L
+	 BJ7j8b5m1AuDgEANTByCjFX5KVpgGZo6Krj9rJ/qaAMoPnrF/6+eYpuRJ6wQ8nCkvVkMj
+	 13oZK9yP2ndvQTOjPhKJ2qQrRW+939btvnxj5+gY+mczglQxwF2G4HJzw+Vn2VDOYTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656838;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
-	b=if3gOC5GU8M0+FLIAHaZLdVgVRdyosbKckOm1ZwlISfNlFxe5kG/OnAxUbfcI35ziVn/
-	 sdt9n+g5Y+Mi3Pzm7u/67bKHLKTl4qWYbGSGx19OTjwD4oAq6FBFIt/L/iJ4uIH9NmbER
-	 hmPyAUxY2uu5ZUR2eMko6j8tm0SADMQTphTLGA0VcAKpMJxjmLHY4AQRAk8rfzgimifE/
-	 YT7y/uXsntxYs5vkgSRbL655FI1fV3uQGN4P5nU1KsYzqqg/oIKqQ0reitBqTfCNCrqIA
-	 jecSFPk9gh83fFEXnzbYiapZUxxRsvM7zNhcAoZnSfkA68FlKrlFqZDqxRlnqjZyJ7A==
+	bh=4P0wMeEwiRFzGJXDORWdgAoNaYPkFuNkbDqHxxHyrK8=;
+	b=5fmSo2nJp72tH8C8GeuaggNpSgrDC092VNjx3f13lT0ZHOew+7KMwRn+7z6nM775ar9Z
+	 +IuxhXpAZ92gda1AlKpZ2kCbwNMA/m5TdZe6t4d8LG+3+DVRZjuiyD6fpWn3S0MIv9EcG
+	 zBEYgPAR7XV/DKFeMo5dQYJQqcEVhVL9i+PsR4uMkUqeZ729tHXrx9JavlCDYwbotsH2+
+	 66l7ajU5n1kt+HWrivb6Ksctf3RDA7SzG//jVntf1W78t5J4G27oqqR5EswwGu5NM3bIG
+	 HGmuMLeFiBIhZVKLPvzcF55h8D6mBGwg+QeyXAcwhzVGHIcM2in9hRgtHn8rt8mmlCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjLd0OGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2FC606A31F;
-	Wed, 30 Dec 2026 18:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E998D606A31F
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 18:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ECF1F000DB;
-	Wed, 30 Dec 2026 18:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjLd0OGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB211F000DD;
+	Wed, 30 Dec 2026 18:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656505;
-	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
+	s=k20260515; t=1798656837;
+	bh=4P0wMeEwiRFzGJXDORWdgAoNaYPkFuNkbDqHxxHyrK8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SXaCeKlZXye4EYS78Jh/ilS+t4ZJIIc/ctiENPOSrqPw9BTeoBiOtr3+4dfaVjy0P
-	 Ziu8MVE208Ke+D58OImAQsF/0Qp6Mfm2t9VksoCnChIDw6s8/C2vJALPl2epAHfcp0
-	 DkAHOmfAU9mfmzLXye3tt9eVPYZEmOQnhu+4E/+3CMUva3yStUPJ9aZQA4bSyO+ny5
-	 /qyQ+KahPWIkiBWXbqX9ZlJZ2xjf87iUfsc5cgdGFKW8Ye7dQRMATXY9JcgmOCqHrh
-	 TaXyw5PddcbLDP3OueLzHeL3u+gHhuaHy9fRvYuvM+vPLOxoQHxHvdZDMuZ7BvF3J1
-	 f/7Qozz7nsf6w==
-Date: Wed, 30 Dec 2026 18:48:16 +0000
+	b=GjLd0OGuQ6l0jb41ZVV66eLAKho/NfA7rk5ShthgAh5k4fgd6DUflPbj+uozTwgHl
+	 wDwiR77wcLv5BbpZmNlY05n2ZOVBP0NF0k0TopKTdiInv2qBxUXVvF/5/Hs8nXLzv7
+	 Zm8X4hgE4twRpekC5pxCAiirn489bHpd/I8mcKE8pxdOKDjqmrVtdrz3MTPIi1htuy
+	 gbD4bvSp/6OKiyhvsTjHRySHLPJNml/B7Ks26DUZdKKys9+k1EjLfm8uzvAjdYKnwE
+	 477DEQoiQyl4Gv5MWFl8qYSa1tPyIYMP02at/rhUP4Q4H+8YjeFhHAysnhryfJvhw6
+	 zpOFmfELOb3bg==
+Date: Wed, 30 Dec 2026 18:53:48 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 9/9] iio: adc: ad7793: add firmware support
-Message-ID: <20261230184816.09802916@jic23-hlaptop>
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
-References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
-	<20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
+To: Varshini Rajendran <varshini.rajendran@microchip.com>
+Cc: Eugen Hristev <ehristev@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ "Alexandre Belloni" <alexandre.belloni@bootlin.com>, Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>, <linux-iio@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 0/2] iio: adc: at91-sama5d2_adc: buffer fixes for sama7
+ devices
+Message-ID: <20261230185348.1fc336b8@jic23-hlaptop>
+In-Reply-To: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
+References: <20261216120806.1636329-1-varshini.rajendran@microchip.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,36 +64,43 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 12:01:52 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+On Wed, 16 Dec 2026 17:38:04 +0530
+Varshini Rajendran <varshini.rajendran@microchip.com> wrote:
 
-> The driver refuses to probe without platform data, which no one can
-> provide anymore. That means the driver can not be used at all on a
-> modern system.
->=20
-> Get the configuration from firmware properties instead, following the
-> binding:
->=20
-> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
->   refin2-supply is present, and the internal 1.17 V reference otherwise.
->   Parts without an internal reference need refin-supply.
-> - An external clock on the CLK pin is used if given. A 128 kHz clock
->   is divided by 2 internally.
-> - The input buffer stays enabled (as it is at power-up) unless
->   adi,low-source-impedance is set, and unipolar coding is used unless
->   bipolar is set.
-> - The bias voltage generator and the excitation current sources get
->   their own properties.
->=20
-> Also add an OF match table.
->=20
-> Acked-by: Arnd Bergmann <arnd@arndb.de>
-> Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-Looks good to me, so just that spi question on the binding to resolve.
+> This series includes several fixes listed below for the IIO device -
+> AT91 ADC. This is a series generated as a follow up for the discussion
+> in the mail chain [1].
+> 
+> - Remove Touch mask activation for unsupported devices
+> - Remove temperature for buffer capture
+> - Fix the corresponding xlate to get channel number for temperature
+>   channel
+> 
+> 
+> [1] https://lore.kernel.org/lkml/b9f6771b-17ad-4e0c-b7bd-ea8d2d475932@microchip.com/
+
+I took a look and have nothing to add to Andy's comments.
+Hopefully one of the folk in CC who are more familiar with these parts and
+drivers than I am can also take a look.
 
 Thanks,
 
 Jonathan
+
+> 
+> 
+> Varshini Rajendran (2):
+>   iio: adc: at91-sama5d2_adc: skip the touch mask for unsupported
+>     devices
+>   iio: adc: at91-sama5d2_adc: do not expose the temperature channel to
+>     buffers
+> 
+>  drivers/iio/adc/at91-sama5d2_adc.c | 36 ++++++++++++++++++++++++------
+>  1 file changed, 29 insertions(+), 7 deletions(-)
+> 
+> 
+> base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+
