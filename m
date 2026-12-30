@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622766;
-	b=LQn6fpRmK+qSxbGdOdbBqJ8GbjETr/aodqyhSkAWM3JjEeUsmLm554NuEsKrwfBgN9dl
-	 ljBP77yjiLs931zJjrS7iTqTH83UIUi/q1Ls4i+5tSxc2C9AssJqgyKX9otR8zhI1+fsO
-	 PzCE74+t8HOXhwoK3tMUQlhnM2xD80t96GpB5wQlmhl7vYLyAp/NJM8IkNzHK+ak84YeC
-	 5JYJh1750OBbeT/1IMH36vyq8zJXSoK1fRb0G8Jen5jMXJXazBLtmekdtCg7ex0Mx7Rp/
-	 ACveaih4g4O3n8lipsRIT2WWzuMU5/EM5WLg1UEfhY1qYVlC0/GWwOXTCLYklM/kkAw==
+	t=1798622776;
+	b=NLjeWh7RqfHGvdUdx0s3S21ybN3SPfyQmN8aT2kOaH1oRJgiTeAxDFIc2me3d7/b8/2v
+	 7pxbeq3YtZjizWs2hPh2Mnd+JvmwWdJPs8iYc2B/Ro8c2cHATaH++PUC+imJ9rifaeary
+	 Cf05gvvbV2zIYOoIDMdpQTHairlPsMOSQ/MjTI3x0VRXUgSX09fnN2YqwHNECrhZyqnrF
+	 225gpU2UHxyQbFod6bB1QGTuVQ+842rLF51nfWMnJDujHHDLZRpfmjx61P2/t7rqqRM8d
+	 RHWKHpiGuLoJ+jI5qMKq9VCY6bBx33nY5SQq5+PP7T+7/bEsd3lviCmD68/lOxhgnsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D1/DJbQi2XlrAFehR1q0GHK2XVmKDWZQMOPy4dNZcZY=;
-	b=hsrUUGYfqdQJOVHperXPy5xcjY2cLg68hUts+jWwPRml0jAZdiwyRWLbe5HseOWUz7o/
-	 vxKdTFJ1cviI+Mu+8hmJOC1gZ/BfWq50PgSexijSNJWiwkXWYqxH7smqG5V/ascFj6UAl
-	 kB7Ds0Zbj9tPrCVwGfQA5mcnuE0a8ACnR4XaE+0D/WOrJ8BQfJs3dcIeRhoW5gC6GfYDj
-	 2TG0oOhE21w3LZ+M8mT4AIJoyo806nzoUU9K+wuH8Pl2xCxEFsBRWucOzLc/T1aUGJNbJ
-	 Pr5hx6yH/p64xPvKIfQFBn93VlLN7z2pNfNfoWPxbzdfcRLUOfR/VQUwK/rEhAiV/Hw==
+	bh=edAt8nD8Y9bwlKT1DX4T9korvVtYt5M1LxnOnqB8Gjk=;
+	b=HDsdE4mtMcgmTVT1eB8/yzSwuFjQ7g3371JfI9s39zIHwXd++FpcxcitgXE03br4H2a1
+	 XjKue93dTJJNclMCCXCXtaeiLL13gD79x24C6rakCJviVZNEWekpvHxq4BSLt1iLyYAGm
+	 BeVkyZseiSLI7bfO3YM7T7EBF06UXAWxy3ZTnWD/uJxAb6aEysMIlZSiJ/u9cZaNptf87
+	 gqRRI9C6bXldbajBjZ8Qh1+mhO9tGPgu1w9OzuYInn5JBNuLo/9BBHkPgfAaYWp/8DH5L
+	 HOFRJex4moHM0b9fy2mxmSv7js74pnkyVGs/88H4MDeaQBLnjD00eE7AHPqQP/j/H5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qRotAvUQ;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzPi9Z6r;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0490606A687
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 09:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0490606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF95606A683
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 09:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF95606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qRotAvUQ
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38d03109f4cso2718055eec.0
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 01:26:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzPi9Z6r
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1d6231bbce7so1938894c88.0
+        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 01:26:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622765; x=1799227565; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798622775; x=1799227575; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D1/DJbQi2XlrAFehR1q0GHK2XVmKDWZQMOPy4dNZcZY=;
-        b=qRotAvUQYFDpHRGWkYdsko48pRocdBq9jHILe6i+n7MTHYvBqLGuOeIaLjJshtbz1/
-         g47KdjH2SYhpfp6Vrnj8ZaZ4QkGeLC7VN0XUL9UvwM30h5eiVtP7xjLNnWWGwO/GvVjA
-         6rsiuP7bVhC0jhSRdJ0jKZQC594tHPTZYR3vDTn+9YCW7NUO1l1tXXs1fgQk7t9q76MY
-         Yjbhj8I0wxsePqntHwI2jTwKNNh6ErgjWMUuJROlR9pf8LDGjc/fm/dkNmQLRM+gO9cD
-         a2pnkcJl2RPSp3ePtPF7U1Eyv/X7KC8P1hl4t0/OJxxt2J7vR76lm3+xUFN9y1nQZNH2
-         sASw==
+        bh=edAt8nD8Y9bwlKT1DX4T9korvVtYt5M1LxnOnqB8Gjk=;
+        b=KzPi9Z6rA/NzSNQdcKgx/APGXA6MSIvOTTZAKV9rbN4eSDXNXahZ3ZP6SjgoJCxvV2
+         RKuQXdn27kMx8GmP3hz7NHN0IFCfDDizgkpyLbdHx9qcEAcHasBywK8WHVHeZYkolLxH
+         XeLwhm50zeyavFt91QBL4JMcSvER4AFPciR2WBY8wObg6yNoIda+H1vSGqaUFlx4aVLF
+         ZRfuX6jOGP2MOTmrwLbQC0E50+5Fb3YIeiPFbBWQPEHZdeZ1eBrU64b360ULYg0ezd4j
+         w1FN0gT7EFXsQJhjnqJH8PF8JVALQwDq/SqvhOQkLPMbF4teVDWVxMSFGr6eKUPafNuD
+         olHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622765; x=1799227565;
+        d=1e100.net; s=20260707; t=1798622775; x=1799227575;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D1/DJbQi2XlrAFehR1q0GHK2XVmKDWZQMOPy4dNZcZY=;
-        b=OrGZMbK8gIeaaXhUDUhLlL3YGHicq00OeGt6sSGtQMDRWTMjvH9HvpgYcnRX3BDJ+D
-         18vgh3LXFvOrPkLoytFRburLf9xZzpEgIvBn0O/u9g/qwtdPgVt870YWpqtdF8+m8wqa
-         2c8epFGvoSuOpeQKhIH1YwqQDwI1S+fjnTBy66F01rePY/2og7S0eGXw5pOT/atpIQSB
-         O8mt5839R2zioLOBgk9Hr4W+tvp0ngWzCAaYFspJWlYq8W4nzmW3Yxf4C3NcaDj8YG8p
-         xRBHONRO7c7XPqM1euPKOShDpnfyGr6TKjTWulTu6HYJWNPRE6NfaUzqO9gLex5FKmGM
-         893g==
-X-Forwarded-Encrypted: i=1; AL+hErHKiHuOqvZohnshh9XOR/JTs7R6G/t2DedgxIbk9qYbSJP6tUG8OReD76LC6Dx5K4VP5OzoqZTpb3Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE76FpaIZMxvTbnZe5ldDAlzpp7tTBNEhnK0CRUywqbIO5ZXHdX
-	uaZuUu8rMJ4HAwwV/7TjY/Xua1LXiZaaZtOBZqW6zIa4L7c63/ucUlyfFg0JGO9ZSIk=
-X-Gm-Gg: AZFdTZd8ECQFDiwrXCrkq7NLVBFduJbj7k0nSilSKzrVGLDRmjejAYA7TUM0FoNUm4c
-	2bRwXdaZnjqubnnQ9lhXw03pYRpHqM5oLzupJ41LR2LDEZVLciegg5ueMh0juJviJb6ffgYLG87
-	dmGzKruJ4KEIY+lVS0dkOhJFhy6/IbamtF/li4NMMzJf/vygrxqZONhzW5711i//OgqzaQ0taDU
-	31ZZ45APeu2NRpICsPp5cCeMo53wwzkyRJ+ZQso0Lv8PIDJCMN5LvWLdsxY7L4vr8b1W8ueggIz
-	0uBnTS4IqKMkACJcmqassC+ZrAezgVpKRdT88gHX0sZXhl59CC0mCo60aKydghVuYooqETr2e5e
-	7mQKFuSd53XvgKYV0QkHgfV4xL5yUh+1PrO0adwqJY9BcwGB+AJcdYuJLzgTMSTbS10Qc40bsQZ
-	dyovtDqOmXeKyMGIJVdKaMpgJDj6RhNiye18l3CnDsLcU/bvWtz0Q0bQwYa6ppJVAsKr9gBITlg
-	Fswn/8/ld2h7Nuxq/q+f7zlRtDRiFQWntKEm2733fiQRgWi1BVy6Gkf9cn7QTNI8GmnWJ4Pk5bD
-	Up19f9+Bha2do0u2FETgexOo0FeqXJQlZMu32qKOE3baak5HC/WIAkSjAQNnFkYbYCn3QRMKbB3
-	W73W3jUAYEzy3bCyFzBm/LK3RkqnhkKiltTZFQLbU4nbsFdB0heMVh7VBrf2hb7/jk8e9BU+j5j
-	hSCeFIC2FU/pnJlUD3vV+qdaKJUxxP0wPuAvrAE9In9w==
-X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38b1829e054mr37093072eec.14.1798622764849;
-        Wed, 30 Dec 2026 01:26:04 -0800 (PST)
+        bh=edAt8nD8Y9bwlKT1DX4T9korvVtYt5M1LxnOnqB8Gjk=;
+        b=KJp7qnyqwTjZ00GovK1gGFyp2IN8MQgSQ6lcIccOBIKVGoC0+ll9dHHHBy/UUGRpaJ
+         YpSzwL9yFgKfpVXRvJArzX2rWkM9OlZD9uF3uZgYPpQspVzl68vRhpEkI66WL7HoGpHw
+         NpECdwiA921RSIRjr9P3vA825D+K1yIjTCIwr1WmJ6w5BfFECHxiUiXGvEkt+wg0TzRH
+         ct9dmJCpT3Ne2UqTxAIQmjwRub0X3ikZxjjrtplLjl1WxPuxCeDrYxJb0uNM67mraNL/
+         s+veMLh6Oin3cDpVl+naUC6yLyl+571PAcMQTXGDb5fRAZHsz3k7soiwJUPAZJRIDMLw
+         ZXeA==
+X-Forwarded-Encrypted: i=1; AL+hErH6UFo4jm0vJ0sEtIm+uNTASFCiXl+oltA3HHkbI29FRfaQDO43AGrPpkr9+j+d2hpT7krKD/+CQsM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJQ8oGv+h3hlrKpnYzYuI6cC0vybo1fjrQ9FburbuTbz3PYh3Z
+	8/H2XwGHJKz526imXw2ETl5vuhz7gDJ4A9ntRkr76fHknG+ftGf8iKDTQgpsWCo9hh8=
+X-Gm-Gg: AZFdTZeT6D8XFKdWUz2s5zl5krRioNZlkhs0+U/c4nN+odLBcJeaD0i4CbYoDs1YjWT
+	kgVvEo2Su/h51oNOfVqYFY6xhxwUOqjh7jhQx7MJArXqfFjaduJQ9GAk9K7uNg6ptHWDMnXBUen
+	ji2cBuXfKkaAa+yT69mpFxMUI/7GNICxU9SyoDlow/+V93vo9aGCCp7V6cLGuvkMrbfK9RZXpB9
+	8RkUb46u0XdxKmwBlTGEtB28+LvIOyuqGIZoSQbOXCVLY8WZCv4HzM3pTV4y/W5rPVfx69d6du7
+	5U2oLg0VkO94QaNagQFqDU5FHXDclHXj8bZR8ghpYuYlQhfGGebaaFVXdPMyIxaGY24mefUAaLA
+	dqxRgdcBvJ9sg2LLKiEGMyArCFxHhM6C0xc4eGhRJXsH3M5uOxunrWouNEHFKNVS+wmChob8bCP
+	cxVm8PMaTPVkUl+21tyDOihEnpAi23J9GazP35IoR0dwpo9Ur1Gxkc2ABeTd7jZGqWXM+fdGpP4
+	vhQ2WSPEH6iArdPz20sm+mZoUpXRvYql3cZUS+9POpDhvufs6Yyz+bg4l+24fSERAc01w39MyXi
+	eaBKsyAGdpUMcB0fiHBnkCr6WQMeSUpT1ZPxMRQV6183qcUdJu5djNDT3Px0e92J7LsFPMniY8s
+	OVPCH9wjFbtahK4NOZYnde3MkAUjksWA0YOkv6taWdWf98/3ybeYh/vaD1yGlN7PkBIAigS3iLL
+	TkWQYi5fzVeAkZ7HXqS0lYUcaKpgnQJg27LRZPtS0/
+X-Received: by 2002:a05:7300:4349:b0:387:5117:e0 with SMTP id 5a478bee46e88-38b2785a3c2mr39211593eec.7.1798622774703;
+        Wed, 30 Dec 2026 01:26:14 -0800 (PST)
 Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:a5e1:a65:ffbb:b3fa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm43234505eec.18.2026.12.30.01.25.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm43234505eec.18.2026.12.30.01.26.05
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 01:26:04 -0800 (PST)
+        Wed, 30 Dec 2026 01:26:14 -0800 (PST)
 From: Gabriel Rondon <grondon@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -89,11 +89,10 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Stepan Ionichev <sozdayvek@gmail.com>,
-	Yash Suthar <yashsuthar983@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v5 2/3] iio: accel: bmc150: take the lock before checking ev_enable_state
-Date: Wed, 30 Dec 2026 06:20:47 -0300
-Message-ID: <20261230092048.59286-3-grondon@gmail.com>
+	Yash Suthar <yashsuthar983@gmail.com>
+Subject: [PATCH v5 3/3] iio: accel: bmc150: use guard(mutex) for mutex handling
+Date: Wed, 30 Dec 2026 06:20:48 -0300
+Message-ID: <20261230092048.59286-4-grondon@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230092048.59286-1-grondon@gmail.com>
 References: <20261230092048.59286-1-grondon@gmail.com>
@@ -108,46 +107,205 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bmc150_accel_write_event_config() compares the requested state against
-data->ev_enable_state before acquiring data->mutex. Each axis has its own
-event enable attribute, but all of them share ev_enable_state, so two
-concurrent writes of the same value can both pass the check and then both
-call bmc150_accel_set_interrupt(), which counts users.
+Replace manual mutex_lock()/mutex_unlock() pairs with guard(mutex) from
+cleanup.h in the functions where the critical section covers the whole
+function body. This simplifies the error paths by removing the explicit
+unlock calls before returning.
 
-After two such enables the count is 2 while ev_enable_state is 1. The next
-disable only drops the count to 1 and clears ev_enable_state, further
-disables return early, and the interrupt is left enabled.
+bmc150_accel_trigger_handler() is left untouched, as its lock scope is
+expected to change with the DMA-safety rework of the scan buffer. The
+remaining open-coded sites either cover part of a function or unlock
+through a goto label, and can be converted separately.
 
-Do the check with the lock held.
-
-Fixes: 3e825ec98d36 ("iio: bmc150: introduce bmc150_accel_interrupt")
-Cc: stable@vger.kernel.org
+Reviewed-by: Stepan Ionichev <sozdayvek@gmail.com>
 Signed-off-by: Gabriel Rondon <grondon@gmail.com>
 ---
- drivers/iio/accel/bmc150-accel-core.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/iio/accel/bmc150-accel-core.c | 67 ++++++++-------------------
+ 1 file changed, 20 insertions(+), 47 deletions(-)
 
 diff --git a/drivers/iio/accel/bmc150-accel-core.c b/drivers/iio/accel/bmc150-accel-core.c
-index bd8fe1f..91642c4 100644
+index 91642c4..d2a0e46 100644
 --- a/drivers/iio/accel/bmc150-accel-core.c
 +++ b/drivers/iio/accel/bmc150-accel-core.c
-@@ -807,11 +807,13 @@ static int bmc150_accel_write_event_config(struct iio_dev *indio_dev,
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/cleanup.h>
+ #include <linux/delay.h>
+ #include <linux/i2c.h>
+ #include <linux/iio/buffer.h>
+@@ -600,18 +601,15 @@ static int bmc150_accel_get_temp(struct bmc150_accel_data *data, int *val)
+ 	int ret;
+ 	unsigned int value;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+ 	ret = regmap_read(data->regmap, BMC150_ACCEL_REG_TEMP, &value);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Error reading reg_temp\n");
+-		mutex_unlock(&data->mutex);
+ 		return ret;
+ 	}
+ 	*val = sign_extend32(value, 7);
+ 
+-	mutex_unlock(&data->mutex);
+-
+ 	return IIO_VAL_INT;
+ }
+ 
+@@ -624,25 +622,22 @@ static int bmc150_accel_get_axis(struct bmc150_accel_data *data,
+ 	int axis = chan->scan_index;
+ 	__le16 raw_val;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
++
+ 	ret = bmc150_accel_set_power_state(data, true);
+-	if (ret < 0) {
+-		mutex_unlock(&data->mutex);
++	if (ret < 0)
+ 		return ret;
+-	}
+ 
+ 	ret = regmap_bulk_read(data->regmap, BMC150_ACCEL_AXIS_TO_REG(axis),
+ 			       &raw_val, sizeof(raw_val));
+ 	if (ret < 0) {
+ 		dev_err(dev, "Error reading axis %d\n", axis);
+ 		bmc150_accel_set_power_state(data, false);
+-		mutex_unlock(&data->mutex);
+ 		return ret;
+ 	}
+ 	*val = sign_extend32(le16_to_cpu(raw_val) >> chan->scan_type.shift,
+ 			     chan->scan_type.realbits - 1);
+ 	ret = bmc150_accel_set_power_state(data, false);
+-	mutex_unlock(&data->mutex);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -807,22 +802,17 @@ static int bmc150_accel_write_event_config(struct iio_dev *indio_dev,
  	struct bmc150_accel_data *data = iio_priv(indio_dev);
  	int ret;
  
--	if (state == data->ev_enable_state)
--		return 0;
--
- 	mutex_lock(&data->mutex);
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
  
-+	if (state == data->ev_enable_state) {
-+		mutex_unlock(&data->mutex);
-+		return 0;
-+	}
-+
+-	if (state == data->ev_enable_state) {
+-		mutex_unlock(&data->mutex);
++	if (state == data->ev_enable_state)
+ 		return 0;
+-	}
+ 
  	ret = bmc150_accel_set_interrupt(data, BMC150_ACCEL_INT_ANY_MOTION,
  					 state);
- 	if (ret < 0) {
+-	if (ret < 0) {
+-		mutex_unlock(&data->mutex);
++	if (ret < 0)
+ 		return ret;
+-	}
+ 
+ 	data->ev_enable_state = state;
+-	mutex_unlock(&data->mutex);
+ 
+ 	return 0;
+ }
+@@ -847,13 +837,10 @@ static ssize_t bmc150_accel_get_fifo_watermark(struct device *dev,
+ {
+ 	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+-	int wm;
+ 
+-	mutex_lock(&data->mutex);
+-	wm = data->watermark;
+-	mutex_unlock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	return sysfs_emit(buf, "%d\n", wm);
++	return sysfs_emit(buf, "%d\n", data->watermark);
+ }
+ 
+ static ssize_t bmc150_accel_get_fifo_state(struct device *dev,
+@@ -862,13 +849,10 @@ static ssize_t bmc150_accel_get_fifo_state(struct device *dev,
+ {
+ 	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+-	bool state;
+ 
+-	mutex_lock(&data->mutex);
+-	state = data->fifo_mode;
+-	mutex_unlock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	return sysfs_emit(buf, "%d\n", state);
++	return sysfs_emit(buf, "%d\n", data->fifo_mode ? 1 : 0);
+ }
+ 
+ static const struct iio_mount_matrix *
+@@ -908,9 +892,9 @@ static int bmc150_accel_set_watermark(struct iio_dev *indio_dev, unsigned val)
+ 	if (val > BMC150_ACCEL_FIFO_LENGTH)
+ 		val = BMC150_ACCEL_FIFO_LENGTH;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
++
+ 	data->watermark = val;
+-	mutex_unlock(&data->mutex);
+ 
+ 	return 0;
+ }
+@@ -1027,13 +1011,10 @@ static int __bmc150_accel_fifo_flush(struct iio_dev *indio_dev,
+ static int bmc150_accel_fifo_flush(struct iio_dev *indio_dev, unsigned samples)
+ {
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+-	int ret;
+ 
+-	mutex_lock(&data->mutex);
+-	ret = __bmc150_accel_fifo_flush(indio_dev, samples, false);
+-	mutex_unlock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	return ret;
++	return __bmc150_accel_fifo_flush(indio_dev, samples, false);
+ }
+ 
+ static IIO_CONST_ATTR_SAMP_FREQ_AVAIL(
+@@ -1236,31 +1217,23 @@ static int bmc150_accel_trigger_set_state(struct iio_trigger *trig,
+ 	struct bmc150_accel_data *data = t->data;
+ 	int ret;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	if (t->enabled == state) {
+-		mutex_unlock(&data->mutex);
++	if (t->enabled == state)
+ 		return 0;
+-	}
+ 
+ 	if (t->setup) {
+ 		ret = t->setup(t, state);
+-		if (ret < 0) {
+-			mutex_unlock(&data->mutex);
++		if (ret < 0)
+ 			return ret;
+-		}
+ 	}
+ 
+ 	ret = bmc150_accel_set_interrupt(data, t->intr, state);
+-	if (ret < 0) {
+-		mutex_unlock(&data->mutex);
++	if (ret < 0)
+ 		return ret;
+-	}
+ 
+ 	t->enabled = state;
+ 
+-	mutex_unlock(&data->mutex);
+-
+ 	return ret;
+ }
+ 
 -- 
 2.56.1
 
