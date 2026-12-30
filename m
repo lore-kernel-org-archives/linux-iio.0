@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624152;
-	b=WALz0uym3eNWvU4cyj/bVDzDczh3ueGnMQSs8JCS/ZunqJ28aAe/SpR694zfJo26Qk7n
-	 WAXAXA0Sz/lGDvdZIMIoztjpzyQsbVTWXHU3hlaB+8euHzgmQIyPDofcJY3fIDwBCGfI0
-	 PAptO4DAOnwc/X0L51pO8jT08PGJ3X0gfs+CleSJP8Vfqg1LRMhq3PeDxD6JoKa8UOtfx
-	 qbnNOMc3KBXSsrm4sm0JTaaxgU2TQhc3oXNmXD4i9mn5t1mbDBkUZN5oJm4bUn5QYdq3I
-	 Az0eMxDIZ0Rk7QFnZrFa9alRuXiQb3D9VPSegM+/05BuRgYU/tyB/8N02vyP8uTu8iw==
+	t=1798624163;
+	b=5Iv/m2U1hFMpf9Jwiap7Gyqkf/SlerpPZI0Y9EF/tjeXP1GMFOz6H2AI2cyJsjFCPb4P
+	 vuBfiRki5/L8+W4XjHIEvOzdZg+p+BqEHZ1eOGAdrdI7jCGthL6taJnnL0o0m/JEeAc0g
+	 rjMwZfqBTOHxs7G4u/Z0QRe7T1UpMdIX0QIB300naOcWy4YYOrobRRsFfDmRhw0hs0WgD
+	 CIH3sZtLnihuhMpCnasuZZA+VtdDlaiI/i3c1U0yZiWxr79kqw62o3O61QkfvLVFncdBO
+	 puIaHgIbTYv9tSC4ctWimKtB91wqksznGN05IivSoJyTXNuLI4LynjjxEHpPv8pSykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q83NkAXe/JRhVC198Uqzzpz74moTOt+jhkMmj58Hbx4=;
-	b=ndqobLpxAi1vZxQHgyIDF5taNGBcPSjtdWDKiQLrou84j5u5hFQSoyLe7OfdAeVAnXkl
-	 PnUNhWq10YqFqUxQjztpyrdYp0yPelofE3WN5Ts4F0m7dXfdXgk9DcwVnmJMRw/hQdiK8
-	 qkZrBuiLc4GZCvdgAMxazwS6CdWtLkStOLYGSV1SZrToD4kP2gciUM1ZTPQ3bRdfUPqg0
-	 xukx9yzQaLAKvZH1bQWNbAmHb9ALWn2WUi5L8wV8HJ92YXSVyHpepv/GX8ZJzw5KBBY/f
-	 0zhs4j3T7D+pZgmORS2pYzpGBwMTpfUpyZeM3+gc7hdbWrSLuV8eD/0d7QYP7qVXoOA==
+	bh=rUFbvIN/csKTWJXGn8qNg540ie4VMhRkSBCUAzxBg/U=;
+	b=smYRJQpofR4Xgan/SLHYA1OPZQ2FHuRrf6ZSF4EJpf2UVSJMrU+ml82iegDlz8CgPNzZ
+	 kDKXNK1l09cCJT0XMaLu5nLKPkrtM2NvTbL0DmCccNdvVPTj1BipwWKA04pQkUyHVL3m1
+	 6hG0T73PZ6gZT4rCohfsKEag8YmE52OOvjZlE58euy8xm0wv+KE9YJzziKKm3D7Jbab9o
+	 QJtzrjEM608byrkJvwMuvkjHSqld4rP1Qll0bEn14grjj60H3TS6EgPKGL3Sr87AOqIm9
+	 2KgJB8SzBpRSielpGzwBaBszdK3/o6dTfWmwgqHEQRmd6sfU9Vzk6wugnwDkLoXKOLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B5jneTtZ;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I4Ub58yU;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7402F606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 09:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7402F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACDD606A684
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 09:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EACDD606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B5jneTtZ
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38af265f23cso15508646eec.1
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 01:49:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I4Ub58yU
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a456f1491so2439164eec.1
+        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 01:49:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624152; x=1799228952; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798624162; x=1799228962; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q83NkAXe/JRhVC198Uqzzpz74moTOt+jhkMmj58Hbx4=;
-        b=B5jneTtZYnxwWXEP1PudVLgGhCAxwMOjmdpvL4edgiP0IMgMFTq4gujbOOP2H5lXT1
-         x0Es9v5nSKUVdSS8GF/Mp0bRs6I1OmAp/aVSfCRzRGXW2vC0FyKKqXX64E56smkYzXYR
-         HVZOqR0hQDF/NGdLED5pDvMT1BGC6p7IxUpz+Afl9HNxfxVJelFuP0vvgRvqVfcB5nkL
-         0MiKaKNyPVRcpRkH0ZZYscttjmedpYQumiKflP9y3M3SsyIfMXdzAw6vq4CHLm4hmQQJ
-         bVvXyBrBBff9QnX9lYmYg6z2icjDt8NqYPKWLpzhivKSC9twAJREwKeVzMKZfTjkfMqJ
-         KLMA==
+        bh=rUFbvIN/csKTWJXGn8qNg540ie4VMhRkSBCUAzxBg/U=;
+        b=I4Ub58yUN1znXUtlmFvZc+lTKqsyk3x2bwjgVptfNtXU8OBExMwsiEi31wR30/Rteq
+         dmltlfiRQ5nA8/WEU0YCdrTzK3osPqQJi99xr6OLLXXb2yvOLeOlVG0WH/EDXbbY24pk
+         +OV4ev+sTpAiMnUQoonZO5o78H2xqRm4RFZ2D7jycoYrVj2do6kQ6+QrwIiRYSOmw0h/
+         GdK9hvt6z8HlWzw6t1duKHZeP4GRgJ4vqBHX//jBnAEVCQTW3TA4jAhPTan/T6tqCmST
+         TrWrGxQztDfdMGCXKfAQq0gKei2pDkNASrqqQKrXdUKRIYZsufphcZoVQXFQO42y0UhI
+         QBtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624152; x=1799228952;
+        d=1e100.net; s=20260707; t=1798624162; x=1799228962;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q83NkAXe/JRhVC198Uqzzpz74moTOt+jhkMmj58Hbx4=;
-        b=sqS4rItIUu0cGSZlRJXGbGfHkL1KhkyezAoSLyVMXmkTn6NvIMbGry8YbFfsbcWlLm
-         PH8qua7ZzYlvkD/01dk3OlJk1D/xgKvD1uhiHMyxonJLSV7F9VJR4mdnHj4Snc6oJMNb
-         Utmml2IgbKMPEX961uItpiMwcj7jGDFPtPRJvyvOQ88iZBDc5WTVpaFPrMGHUvoCMfd0
-         vR36G4iAeLoJ5sUTW4do52l/e0+/HzKypS5cEiNJuqQGR7kKxJhe1IZ2fl3o1nycsFVz
-         Ix/CU6rOj7vT1tBQcZ7iJyqz8If9AcNiLL8fGNeMpCOA4gdgHN2Cpp2J2/+N12fWQNb1
-         I03A==
-X-Forwarded-Encrypted: i=1; AL+hErHtbGXoUgpyHSSeUEmtRPTe0sypsTSyjtdAijs9bu8UJb1wC57zl1y2QxOzAz8EEvW07c/eYB8qXg0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeBhJlTI5bfuz9UHyT0z9JXF4IDR+3hhVLhD5PTMQxVHWDouzB
-	w7BuHMYzdXanAK2dhTm0fTApN5DKZq/bwHm/rguW0FquFWPhxyS2dwrR
-X-Gm-Gg: AZFdTZdifXU/Z3Tyv3iUQwiAdMAi+CseqrmWckkXYwo5kK0eJa2nX5EMvUffYp4evYx
-	yRV8GcrNjaGqlZcSCsifC76vbmE4+r04mYOejC4J8eTfI7Q4n636GQ7EMUGwXj4iF6cwIcyM5nS
-	NpxVaywkIOZ1wtuVEkgeepdpleB4VVWlD8dff+k58XNCmoqGyiDHCDsEC3qMUFH/e1ehTemRnxG
-	uyFIQG2LgtFK2fYxSpFuxAYDu2VEgzUBKAvgncT0JS8GD1/YsHJQGlje8fzrNiCu2kArrV0NTU6
-	8ghIQH9oldr4A1dX7n2OZGNcn6pXmH26sjbpbQmKWW5NgzCx4wxjziae1LeS+L6lZcO7J0ABWCf
-	W/y8Dvm2PQMn8ru0n+VkVgxD/soVMjf2fGEH8uyrNLNZRpcZW8K1Q1MLFIRtzdKNWs7zjDGXq/x
-	1JTzcW9WtzJmE9bKjpxWjA38mNflLudCjNCeWAjkzOAcpGIgSXsmXfEmtjjIvgKzMLKQe91egBj
-	WLEBxoFFO5/GErHnBzWbATvDDSEzUIXIvenf5i38UfHMXTO2zGp5B0gxsI+cyJHHTaLHWgkglYc
-	cBGK0DFcabT2W5LCcQIGcWsjpg+arOsQydHbOVCOXlzxZ72bP+rDdI+zlT7Zasbj2E7fowSBsLz
-	CRlgldxAcJv8CElGWXZKi3Ph1Wqqfjx2AKVbYzNRkGhd3PFSZfTdh3KPIcCwMK5lTiJIsdJTqxU
-	/o2ZUW/bpLnol9vroLbmI=
-X-Received: by 2002:a05:693c:a8cb:20b0:38d:24ee:596f with SMTP id 5a478bee46e88-38d24ee74bbmr17873001eec.29.1798624151493;
-        Wed, 30 Dec 2026 01:49:11 -0800 (PST)
+        bh=rUFbvIN/csKTWJXGn8qNg540ie4VMhRkSBCUAzxBg/U=;
+        b=UZ2JB9RkrP1ml+WqvlIH40HH6hOH4oNYAOhirIPNUqfmB2ZW5JiRtvU/WiInU2IzmV
+         yXAwZdn8TG/cI1JePcrG0iDE6L2kIwIb/zyiozIcdLIH41D61rUebyNAXPGbqrT93vOB
+         7SnWcR9hbHj6OQDXYltPYgIDGOkcaRTCQvETpx6IuiF//qidzgVUZsZ1T45mBKMahm+t
+         YnXm1Y0pGByrTonYvgJQSpeBLfcbM3vRaau57mAadrBqM+oB4T3hLClTXWH/YmmZF3Pb
+         95sWAohOzNlDoGJuvmLCUPE51FcQWW9x7UBKxd4LkGhlzONCv6CPI2CQNmq7RMWNbngj
+         8vzA==
+X-Forwarded-Encrypted: i=1; AL+hErEIfJFJc3C+bUJzxgfVT7MF5c3XbXwT5/oG6tBTMrjifBjB7SZcoxszJsuqdpUru7ElzKtepPmKs2M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbhATHYYlPpeTVeMSj57BWSRioxsG+YES2UVrP2tEO2aE2lw7H
+	Tu5SBBYddSD9pEYydTiMPnBUztjepjuB4D1SU5e6wpIdAyS9TDXK65tK
+X-Gm-Gg: AZFdTZePc0COeGDgrpW3Q0RXl6mxqbCZ11jmobalIdAc/tDa2KKkhRyov0tswKJczrr
+	L6D75nXTz7aE/l2AFU0WWImWCE3KfJBrLHPex2IXRmf3vKcOGf4CutUHRJzcq4r8/yF0PgK1hL8
+	TDdLvlEkole41SCaPNnF1fTf224rB7QtCg3lClMS8htj2Fmdji7u8LuCksVSWvGsJH354eCOTAw
+	3S7jDWSnxHy2jMAmdhq1IqGnkxMymO48LC8qWEl1+WfNeF4E1ln2feahxonxsYAsb/UosFD3YDH
+	sTtTDvcUb3X7Gf4zm9wiMdLTh6aIQT7E5Rs1SkBBBDJ7Df+tbapoOBG04C7NiVp7eL0sTokFxe0
+	twGXIIL+GZ4JaqEu6FRX8hX6kdA0kZKiBgDv9rSQwt+ZOntqEoHN2VapqwYZVM+/LmA7SDINBj3
+	bCW040vU2Wz005kPJhjS4sXxVdKDce87eaiVUqF8YYm8BrN092IChjq4K+xIhyZXhcxtEy6s2b2
+	v+SC3xKef+9E2LPjh1/Eg4jibOR8TO3gkH2ytwcNpJtNH6OW3kinJmyA0StOahWzYimr3MQus8+
+	B1z/TBHlSFmYxykCsXTCQ1mo9C4T7m8fy8c2NAZgapkamklgr/Y8MGgDRFJrHGMSy9BrZSr3xQw
+	/MVUak5zOp5h9tT0mgH+Or4SZVqcCZTRlz/lVcPFDi86OgaMrH6t70aW8KVu98NZFFZnS3QnDpa
+	nwtdjtLMcC4i2nH9BwC5Q=
+X-Received: by 2002:a05:693c:87d4:10b0:38d:32e6:865e with SMTP id 5a478bee46e88-38d32e68c68mr15631481eec.24.1798624162026;
+        Wed, 30 Dec 2026 01:49:22 -0800 (PST)
 Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:a5e1:a65:ffbb:b3fa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm60263673eec.27.2026.12.30.01.49.07
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm60263673eec.27.2026.12.30.01.49.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 01:49:11 -0800 (PST)
+        Wed, 30 Dec 2026 01:49:21 -0800 (PST)
 From: Gabriel Rondon <grondon@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -89,9 +89,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime suspend and resume
-Date: Wed, 30 Dec 2026 06:48:54 -0300
-Message-ID: <20261230094856.66025-2-grondon@gmail.com>
+Subject: [PATCH 3/3] iio: imu: kmx61: fix runtime PM leak when event and trigger overlap
+Date: Wed, 30 Dec 2026 06:48:56 -0300
+Message-ID: <20261230094856.66025-4-grondon@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230094856.66025-1-grondon@gmail.com>
 References: <20261230094856.66025-1-grondon@gmail.com>
@@ -106,55 +106,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-kmx61_set_power_state() is called with data->lock held, and resumes the
-device with pm_runtime_resume_and_get(). If an autosuspend has already
-started by then, the runtime PM core waits for it to finish, but
-kmx61_runtime_suspend() itself waits for data->lock, so neither makes
-progress. Everything that needs the lock after that hangs as well.
+The motion event and the any-motion trigger share an interrupt, and each
+takes its own runtime PM reference when enabled. When one of them is
+disabled while the other is still on, the interrupt has to stay enabled,
+so the function returns early, but it does so without dropping the
+reference. The usage count never goes back to 0 and the device no longer
+suspends.
 
-The window is widest when reading one sensor while the other is still
-powered, as kmx61_set_power_state() then writes the operating mode over
-I2C before taking the runtime PM reference.
+Drop the reference in both early return paths. This also clears acc_ps
+while the accelerometer is still in use, as a raw read already does. That
+is fine, because acc_ps only decides what to power up on a resume or when
+another user comes in, and the remaining reference keeps the device from
+suspending until then.
 
-Do not wait for the lock in the runtime suspend callback. If it is taken,
-return -EBUSY and update the last busy time, so that the runtime PM core
-schedules another autosuspend.
-
-Fixes: aff8609addd0 ("iio: imu: kmx61: Add PM runtime support")
+Fixes: fd3ae7a9f21c ("iio: imu: kmx61: Add support for any motion trigger")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gabriel Rondon <grondon@gmail.com>
 ---
- drivers/iio/imu/kmx61.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/iio/imu/kmx61.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
-index b181484..f7e44a9 100644
+index 591881f..1326397 100644
 --- a/drivers/iio/imu/kmx61.c
 +++ b/drivers/iio/imu/kmx61.c
-@@ -1454,10 +1454,21 @@ static int kmx61_resume(struct device *dev)
- static int kmx61_runtime_suspend(struct device *dev)
- {
- 	struct kmx61_data *data = i2c_get_clientdata(to_i2c_client(dev));
-+	int ret;
+@@ -941,6 +941,7 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
  
--	guard(mutex)(&data->lock);
-+	/*
-+	 * The lock is held across pm_runtime_resume_and_get(), which waits for
-+	 * a suspend in progress to finish, so do not wait for the lock here.
-+	 */
-+	if (!mutex_trylock(&data->lock)) {
-+		pm_runtime_mark_last_busy(dev);
-+		return -EBUSY;
-+	}
-+
-+	ret = kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
-+	mutex_unlock(&data->lock);
+ 	if (!state && data->motion_trig_on) {
+ 		data->ev_enable_state = false;
++		kmx61_set_power_state(data, false, KMX61_ACC);
+ 		return ret;
+ 	}
  
--	return kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
-+	return ret;
- }
+@@ -1013,6 +1014,7 @@ static int kmx61_data_rdy_trigger_set_state(struct iio_trigger *trig,
  
- static int kmx61_runtime_resume(struct device *dev)
+ 	if (!state && data->ev_enable_state && data->motion_trig_on) {
+ 		data->motion_trig_on = false;
++		kmx61_set_power_state(data, false, KMX61_ACC);
+ 		return ret;
+ 	}
+ 
 -- 
 2.56.1
 
