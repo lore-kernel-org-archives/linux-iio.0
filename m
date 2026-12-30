@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619062;
-	b=pPg6nSmN6cGCTKp1qcwmZgPG7/od46L217Q9kdVzVsgVJXUKGwGUln4xxDod7+6BWCDK
-	 pyC0ESnY3zqtjB3gECmbEU9PTETayZQkabZxqXaIk0wgjinGVJASofsvvZkGOzSsefQ3z
-	 fLtw9wznEObrMJdx4lnsq+4dj/BSUG2hAFfJs2yGIOzAUNRvvtZxg6sK87GK4ulMqca+D
-	 OvPG+btDg9+ef8MoNNEh683IrVUfu9/t+nGyi8rlF2nYiyjMlmc8j7jyeC0Sdv3fIqKNu
-	 dnxh5XLFxVupQXubWEYjCuVkj6ePFgw2Q6sS7dWJdP5Vy8DK8KCaMoMRoechQNWjK/A==
+	t=1798619066;
+	b=Nk/FJkvpC6F/3lswzJxdRsEAex3sK3O2XhoBSI2xBhNjKCexVuI0NFyoJHvfLVQr7bnT
+	 RbTug+8FDA7Nasdykju5kVm4v1EFeeOK/PkHIrIa32tvM8iAVLIzXihnHkmBkB685itBN
+	 4lqe0e0JIZzz2K/2lWwc82Bhm0tTGBeWIPK4GznKyhWhm9tM3W1x0TJr6Ij0fCnK4rXfT
+	 K20CyVW8gGGKFH6Re4k8ZDLWNmj5NJmmLpnwP4k4LFCq2o+PQ9cLIn7KzFGuP12/2Jb/q
+	 cfCI3dT7gk7Et8gtYFTxkdn621m+FPujpGLVcCF3x6ODQh58BoaFbpIvVHFn58CswWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TiZUb+9gSaPwDVofYUIfWhSTqoRFYBM/g0lkI9VBdys=;
-	b=1gwF8c4qMyMALU069G4Wknm/cHn79xfvoHBVh1e1zc+b1XuaWqCsJyyjchO88HL15Jm7
-	 sqBHmgLg6j9NohjuT4EmpVekw4NAApZzkHbaWhC1VUnVoHryJ8uwqIouVFzXwTursRGFB
-	 pbojP2AfAe62S+PeUcmA4j+YMsVf1HIugZFYI9TtkdLzcSzZ61SUaaWkdKJwujTRJYDG+
-	 9DAuzVbtIx836/86kWjl8YDJdtpHDBZUlk28WBue7sWQFZ6WufzEdE3/gDtR4lcd6KEV6
-	 WjjoM5ib4RjzTCHRwPsZieaq82lj2aRGLt7UUtidbPDtZw1aCdEpA04JI+GXgHmcYDQ==
+	bh=+odnqc675EpIMMWE3yhViD85J5kJtNdMR90LVBlMMl8=;
+	b=aqh5HT/PNFI0MyPDS//cTMajN4OzeJDkGaqQ0NVnnsx2MXPt+J5n9aLa5MQPceNonp5Z
+	 UghuVQkLbvY0fBAfc1Kf4quNrp6y4S93TjiA2IQgXC4bLa70zq2vuVMnw5MCXGiElF9Wf
+	 3CQpSjIEk1UBi94bfdTlYu0mmY7re4sPWo9XNLaYyV4NsQzK3IlQ4yXKYz59MaE12g37U
+	 GiIqJbobFy4BV6tW+eBZ7w62em4sz9wVWI5Knimo4IJCsDXMHvUSOh0XSjAYfjZM5RwqA
+	 hyu9yE0uRjuwKbNBV0yJn6JbEAytDOaVaYGmDPFXRyM1s1Ft3m1WFLm7fv/Evy+1gZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fbX1/8H6";
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6N8Rf2y;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAA1606A335
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 08:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EAA1606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D74A606A683
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 08:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D74A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbX1/8H6
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f5a104417eso55791035ad.0
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 00:24:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p6N8Rf2y
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f7656669f6so40466255ad.3
+        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 00:24:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619061; x=1799223861; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798619066; x=1799223866; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TiZUb+9gSaPwDVofYUIfWhSTqoRFYBM/g0lkI9VBdys=;
-        b=fbX1/8H66Uzhm3XjlxN8gfCcjNLdAa/s1xgKeahlJuV3ZZzEyTG56TveTxeXajXpma
-         UCzZTP44RJv+yMkmELCO4gDk2MfZPJGJ5cdvuvE7l+QeQSprn4t5r9LXSFaoFRmIebFf
-         B7P6NaNpA+WFoZsKLnXT8UoYrRkLzUDjURmLVwI+ukg6RoTtwUyx80+7QxkRWdjKK7I1
-         gBVc99ROX4S/MepNm+JPIuHpcZwziybmJA2NESrculWiSP94yEd8AsdvxeURSSp0ZM3U
-         GZAjatYAOhFGdDhMCzx/LasLMsnNLN44SRFSuv+Oq8CdN21b1qz/ZuCsPIcu0cbh1RGm
-         eCWw==
+        bh=+odnqc675EpIMMWE3yhViD85J5kJtNdMR90LVBlMMl8=;
+        b=p6N8Rf2yAGU/6Y0QTycTY0b9x313A0ydJx6mZl94AWr9MS9NdVWll1sXUSepM1rEMv
+         qIqpg7TsPgdhOAWCwJ7IqOqi3moeA5XESpHZyvoegKdFr1cgKFqKfgGa0JFGzsomwOCT
+         LKgofHmG7q1UtusmPEyI093BZgTwXlA7Jk1FDQBakGRLtBCWratzRKHut6a3fP6IX3n2
+         ENE2XinReomQy0gDL0jrniVlXlWVCiRAuTLHfXtSPKnYx+WGk1geAYJRtPO+3XCXvRqD
+         ZsW4eil9nnDPpt/zE5IGkJAX5/h7gy/6IXjGdWLzU9ihQfyP9/i2DgA8gIQgq26IOw1J
+         I1eA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619061; x=1799223861;
+        d=1e100.net; s=20260707; t=1798619066; x=1799223866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TiZUb+9gSaPwDVofYUIfWhSTqoRFYBM/g0lkI9VBdys=;
-        b=iZ4vl5ic2dMXu8lH1aspIY/Ne/jOWnPK1m4zZgIpoIIRtCwMhs6RptbJy8X1OE/oy1
-         NleJs3Tk0bbx317Cc2DL1u9wwpFSB06phv1slKUKH7asvx3phk5AXVOvXFdL5ysLR0Li
-         FmuvZsDmqrLQ6UiRv2FaMSGJ/BBTl+aQUAvNX5UlmKKGd3YWSSL10/AZNdXGg15Uz/BC
-         J+ke+ijx2nqD6jqAaduDlZAb3Vj3MwcyypQ4C7KbZR6KQxusufJOpbmAlDl7DxZ0zOmc
-         7j+Dw8b8HIcXw77tgsY1s2wuNIiiz90yszx3gdurc8PphQ5EtEPsLrstHyxXOtNHH7bD
-         i7hA==
-X-Gm-Message-State: AB4q+uEfVFbUJTFhh6FIPv4j3bXWvwY4cZwkunMIwpcIpKbfYolyI3te
-	6Ou5w7C+F1fduKgOZ/wWX/BPYxaRQrGeQnmy/47aHj1Iib0FQchHUlIG
-X-Gm-Gg: AZFdTZc0d7kw9ogV1lDx4kt3kJf3WzWgPBknIWOrmPHKAmkhHe74NU/sRcdpmHHZ6/O
-	4HkyZ2qrStkq17asA0SpSWV2MqG54XVpjB6WCco8YWJLJSoo8CKyatn0TeGhBTXuS9IuqPdUN8S
-	CnsBV4ey8kzWLMdcpZLxeBmVvf5lMjeo5q7ahXYGWOKQ9QGAwUvAqyxlVt2AReiLa3dO3bLFDUS
-	mC29/ETJTlt2GMwF2vF5OK5Ysez8jVzZdg/AJGknQ1ejQO+UBFhkTOqlVxsI96jgIG8L9GyMY6i
-	ubkIH5+xh0h9vg1DBsAWdeN9qpae74XH94Jbnh4aaZuLBhQlx8Nax7//1lR3W+B8+fZENlqTght
-	hPyC29G/HIohfWyi7ibshxTzOwkq0lqcOy3KFHWXBE0OpMoq8i+HYqsQujIL45rQZMCaJ2/p/6/
-	HWvjL6rlZQ9NCHvHXqBwpXsrRO985+97ZPG6tr17Y6NDZ2IqY1l+1+NLbGVRckm/DXlJq0l8uBQ
-	QkR8Va3Yi8QVkpxgG3W3FbZItbCn3mze06FOUDkSJ/qbagFABJNVH+XZZyZUvV2L9pmsNf0WU4E
-	d7rX8ehQg22UkhTBL86NsDdBf4Pg/44Tz5U5zeOsR2RlJUK6qROpM0IZa53CixWaFSpf8MG7pUi
-	6aadElpKD97sknwMOpqT+RQ==
-X-Received: by 2002:a17:902:ec81:b0:2f7:5b57:b34e with SMTP id d9443c01a7336-2f77225aca7mr149012945ad.33.1798619060794;
-        Wed, 30 Dec 2026 00:24:20 -0800 (PST)
+        bh=+odnqc675EpIMMWE3yhViD85J5kJtNdMR90LVBlMMl8=;
+        b=JSrYfaMOHIN2hYgtBd5UnAoOohy1AnTVLrrDalTY5+VCNgbsRaP2FF4eZaBtwgcrzN
+         oZvuvGyOXHZdDAliVwsie/xctpiVD7ZMyaPoXoXE6hg0WusczzULeb260Duntqbhl7bU
+         WU0CLQbYp6FwhRpPHCPJeBwSrA7D1d7OSJB2+EodTMajWfWI7Lebc2Xta29fOZWwY4MT
+         bI8pL2Wqw3lBSnQ47VLp8811q2JGBWCzJiwIMoro19R/mb9z5bVYKELF6WWWo4V+YLDC
+         y2+bRaBhF1zc4+6sZ0SMs8T511BnIftH65RV1K9jJyLnCdQShdyJdnKiWnSupNDyNXVd
+         0yYg==
+X-Gm-Message-State: AB4q+uH9wBVGivn83aYnsCiYloMCxlgt4jHrynkhJGf7F5/UpqjYTE2/
+	4XYnl6k4BB8uDPuwy/tvDWEmFmerTiezaHiTVBSTnOyhi+AOU9qJpCBD
+X-Gm-Gg: AZFdTZe6xGl95c2KQiRBFQOKDSV2ufqJhGKwPwKqaPQtf1sEb7VItpZO1cRrf4DaAbM
+	6IV+fqR0AWpzXPw0oDmgOygh57ZJFUn/6H7ihJuzffYMx7QK/oGmxOioayIHGupCG2b2CCIFF38
+	vXzX+0WU9AUa+UicX+x3vgKehQFlfXSdOZ0geFph5gjhqNXtH/vmNJZb2fQ8sxdy87wMAgSNdMk
+	0+oukH8N4P6kz74CpeeOkajDT0yzbK8JogrjqM5Z7k7c7wiqJba3CukCZ+hxZivm1AW3vg4HwOk
+	tFz4whUWcly7n3pCoKKipmRGbpWVN3lGB9pOHkqKKhEdB4dd/gnXCFMmQyYepBXVdBYvzYBLSkk
+	NOSPuB7nQabu3eUFxHaJstqxn+//xlyt0f7Lf3iid+gBeeLVY5PhGRTN2hjxmPxpU20jq3rJGwW
+	d0SGWcwckqUZYLGB23/GECXvnO9x/JdL2HxARqArvSzmt/6Yr0Pf++AL2ha7tyv5mSZkLdX9ehz
+	cvPp0+8R4cKUplhXBbB5Jrh1Q23X3LJrXtuACry0xbjMxw3IwMM0P2h4fhz4SaJuxaicg41EPHe
+	QqOqI+/oytpBIrmpoS1TyhgI40bHftu8q23CP8pMCVEpYetxyuY87mGdgRbabieIZbt+IhE7Bzc
+	LHu+lP3wVsdC/tLKjL7Lg4R0T6culzZQe+q298KwELUM=
+X-Received: by 2002:a17:902:d4c3:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f77237ab3dmr205768835ad.24.1798619065874;
+        Wed, 30 Dec 2026 00:24:25 -0800 (PST)
 Received: from arch.localdomain ([152.175.35.207])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm213826705ad.28.2026.12.30.00.24.14
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm213826705ad.28.2026.12.30.00.24.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:24:20 -0800 (PST)
+        Wed, 30 Dec 2026 00:24:25 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
@@ -90,9 +90,9 @@ Cc: linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH 01/12] dt-bindings: iio: accel: bosch,bmi088: fix interrupt trigger type
-Date: Wed, 30 Dec 2026 16:23:22 +0800
-Message-ID: <20261230082334.1664618-2-jerrysteve1101@gmail.com>
+Subject: [PATCH 02/12] dt-bindings: iio: accel: bosch,bmi088: document drive-open-drain
+Date: Wed, 30 Dec 2026 16:23:23 +0800
+Message-ID: <20261230082334.1664618-3-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
 References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
@@ -107,53 +107,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BMI088 accelerometer sets the interrupt pin polarity via the LVL
-bit in INT1_IO_CONF and INT2_IO_CONF.  An active-high output produces a
-rising edge on the host side and an active-low output produces a
-falling edge, so the interrupt is edge-triggered; the Bosch
-BST-MIS-AN006 application note also recommends edge-triggered
-interrupts on the host MCU.
+The BMI088 accelerometer interrupt pins can be configured as open-drain
+outputs through the OD bits in the INT1/INT2_IO_CONF registers.  Boards
+that use open-drain interrupt lines need a way to describe this in the
+device tree, so document the drive-open-drain property.
 
-The binding described the interrupts as level-triggered and used
-IRQ_TYPE_LEVEL_LOW in the example, which does not match the hardware
-behavior.  Update the interrupt description and example to
-edge-triggered interrupts, and document that without interrupt-names
-the first interrupt is assumed to be INT1 and the second INT2.  There
-are no in-tree users of this binding.
-
-Fixes: 14aae60174db ("dt-bindings: iio: accel: Add bmi088 accelerometer bindings")
-Link: https://www.bosch-sensortec.com/media/boschsensortec/downloads/application_notes_1/bst-mis-an006.pdf
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- .../devicetree/bindings/iio/accel/bosch,bmi088.yaml        | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../devicetree/bindings/iio/accel/bosch,bmi088.yaml         | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml b/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml
-index 3cb82576d758..13f6e3a08073 100644
+index 13f6e3a08073..27f950dccf0a 100644
 --- a/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml
 +++ b/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml
-@@ -32,8 +32,11 @@ properties:
+@@ -47,6 +47,12 @@ properties:
      minItems: 1
      maxItems: 2
-     description: |
--      Type should be either IRQ_TYPE_LEVEL_HIGH or IRQ_TYPE_LEVEL_LOW.
-+      Should be configured with type IRQ_TYPE_EDGE_RISING or
-+      IRQ_TYPE_EDGE_FALLING.
-       Two configurable interrupt lines exist.
-+      Without interrupt-names, the first interrupt is assumed to be INT1
-+      and the second (if present) INT2.
  
-   interrupt-names:
-     description: Specify which interrupt line is in use.
-@@ -64,7 +67,7 @@ examples:
-         reg = <1>;
-         spi-max-frequency = <10000000>;
-         interrupt-parent = <&gpio6>;
--        interrupts = <19 IRQ_TYPE_LEVEL_LOW>;
-+        interrupts = <19 IRQ_TYPE_EDGE_RISING>;
-         interrupt-names = "INT2";
-       };
-     };
++  drive-open-drain:
++    type: boolean
++    description:
++      Set if the interrupt pin should be configured as open drain.
++      If not set, defaults to push-pull.
++
+ required:
+   - compatible
+   - reg
 -- 
 2.56.1
 
