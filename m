@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630662;
-	b=QEXnXLrlrILvKO1NCbQaNmG8NCtZ2anpc3Pgfgp4l0TRrVnl4PIEt25tdvCFkduWlwjb
-	 TqaeLL6V/sSKkSkF0lOhxdOTvIRZGYkd6ccMfSUw5olBMsEPMw7KqYa06qimHAlUpgeNj
-	 3er4LaK99+Zk5AQbw9y46qV6lwbpGF9pp4s1km2gLKPq69d+cQOa2L8dW0J6pbJcIm8Wb
-	 TogNZivsXAGFRA29D2Fk46YZozhMittB0YQILj0ycRfZWL6SphRuCIkwKZxKfL3h3uXC1
-	 jQfRzg+uWI2AStzDFYRYH1sZIIbd1iLr8qNXLXl9OtFW1R9qMRK6ltzKGFcnH1ZacaA==
+	t=1798630785;
+	b=k1WhCEisL5bRDsWriE2ybIydOkM7Gq+/IZuH6QWYJDjXabbyFOwN/3ROZHQMYJASykOl
+	 y2Bi+mBjNyTfhYzxcz/QVBx/myVdZHuE5KEn77Y6acD0UHfT1DgHiM9VPJLdKYb5l96kM
+	 +c81PZafmDw0m+h5ik3tlSSPuYlOyQNh16Xoq3fstyjokchwUMZIevtoH/DhH+Xf6iDkJ
+	 KZwgJSOTiPXLQf9yUx2+oWAlgW3a2vsDTSCHj62GeczwYTX44R+tZ8kdxaH1sRL7gVNxH
+	 vqWQNePTRPO/YuSDy2YxCZl8vrfy/Y3PeSDIZd1L6C/YoyfnNx0mUWW+JYUKKj+AiXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630662;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630785;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lLMKkFgzQoAR53GSnyHJZr60Z929bpQb04kfvxMhHCs=;
-	b=GFoQXg8yuAkrDp6iXo2BGO//KplR9WsWz8+5PSFQKpDZuw+Zm/mhz1gBATnxqZGNapO1
-	 ky1B5Wf4d84QiOG1b4ROBCU5iRePM1ngCLZwLPxrgX58hvLyCtI1RvWhsVIRRWOQNEw2Z
-	 4eSHq0reeBn5NhbpoEOots+JTvcY2/JmAHTqLPQu/PGMpvwuAn+QFPI0Fb2wxIl0ADrsD
-	 Y3QGFNciULQNa37dssof+kVZxOVn4aLFGi9OrPClDYem3wkff7XWj0LRBocgdFLmFq6Qf
-	 Ov61hYJ0dUkMlgy2qGBNXKCbMyIZUlmmTZZXZJQcEzbT156fbfefRhsLzC3jd7qCYdw==
+	bh=22YBFBXJr64HuoRQNSyJed0pUhYgLR25RMAqxogHyY8=;
+	b=IueU4rVp1AKjw3wGShen+zsS/tH5KuCTimspzK4XYjTdNZ2YqCbMrbPpCbEEwLBFaAMj
+	 pvgajt3RRVVXJBoGkk/J/XpmiBVRO64Vi6SEo1jB0DERgA9dtej4ZO5soztHjMlMhzCNH
+	 BTV7NhdZvx8BMLPhkN09a3BWOiNlYirEcqsjXxZzrXmP9VtTfQWo2MUH2XSup9PdZwZLI
+	 Sc5VDcgrVFEAe4061gs48oLoS16jI13/bEQOeC2GoLBCx4c1BVRzJhkR8eZLntGOukaM6
+	 38GYJeJwpKtitxud4TulpuTwRB4b2gBfPIi0cS0mFKUdSQHl0mkacdfB/qWe9ZGJedg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYlb9PBg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S1K62/eV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4F6606A68C;
-	Wed, 30 Dec 2026 11:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B07F606A31F
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 11:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYlb9PBg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6AD51F000D9;
-	Wed, 30 Dec 2026 11:37:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1K62/eV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885221F000DA;
+	Wed, 30 Dec 2026 11:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798630662;
-	bh=lLMKkFgzQoAR53GSnyHJZr60Z929bpQb04kfvxMhHCs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SYlb9PBg6KYdbmIAaB/SIKAMcoFsQmTCG6xf8cKpEpFDwJRwcuGhsM5HCk5TteEiC
-	 xaRSV92OP4zAvIEMTOu4VRszmHs0bFMH1bUu7bQ89b3NWygqQZUTZfP3OJn6R7SHs/
-	 lazv9E+2hJnFhOuhKWC0UIemK6KBn/RgxoE8Gr7/vtYqGtnMWHlNS6mUKPxMLTvCwy
-	 Wceek3ItapMdZi94bLSxS5seeWJIAH1qVSV8mJtEU0i8TvmIbILmGOhtxo66z14RV4
-	 v7b1gh7yb0hC3IYOy4xJobmQGAdlWUe0xRh7wjsIegGGLlP28gIF6tWyBgwQL1APWV
-	 dhX3T8RCu6aGA==
-Date: Wed, 30 Dec 2026 11:37:32 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Wenqiang Zhao <berringtoni36@gmail.com>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Lothar Rubusch <l.rubusch@gmail.com>,
- linux@analog.com, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: adxl345: check ACT_INACT_CTRL for activity
- axes in IRQ
-Message-ID: <20261230113732.19a784d8@jic23-hlaptop>
-In-Reply-To: <20261207003101.09afa35a@jic23-hlaptop>
-References: <20261206100513.89195-1-berringtoni36@gmail.com>
-	<20261207003101.09afa35a@jic23-hlaptop>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798630784;
+	bh=22YBFBXJr64HuoRQNSyJed0pUhYgLR25RMAqxogHyY8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=S1K62/eV4azWzYCnDzRH3H1mN4WWrBDmU0RZ1/NxjXL8TSaZc5Uc7BWSnASAIK5lE
+	 /LI0FdCKtMRKT+a6dyDn7JEl/vS0nMN/dhD96BqxuDs8kGo5BsK0uVy+AncMEuLe3w
+	 gDBt96V5QFzIwJZiTzt6y5BQ6gDYNsrFStqcfHTYzqGRc0u9xa5n0bwwlwgRwcn54C
+	 hcdtPqHJo1r4rm/GiX9Ca/cm7dS/3ssFRdrHCN97RXcSaKXfqlL9xXOrBuGR+aUD82
+	 50rZoZnu/I5kn4ewSoalUIGwEjHZyMwMqdjQLNda3ZRDekB4ebke5E2/tz8lp32xCT
+	 Nvl/YpjRWIxvQ==
+Message-ID: <fb3bb98b-b54e-49bc-af33-a2f83389c76d@kernel.org>
+Date: Wed, 30 Dec 2026 12:39:40 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -63,105 +51,42 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Subject: Re: [PATCH v2 0/3] iio: chemical: sgp40: cleanups and BIT()
+ conversion
+To: Congqiang Gao <2653430692@qq.com>, Andreas Klinger <ak@it-klinger.de>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+References: <tencent_75BDE587EBF6809D74472903AEB6443D1505@qq.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <tencent_75BDE587EBF6809D74472903AEB6443D1505@qq.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, 7 Dec 2026 00:31:01 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On 30-Dec-26 11:23, Congqiang Gao wrote:
+> This series cleans up whitespace issues in the Sensirion SGP40 driver
+> reported by checkpatch.pl and converts open-coded bit shifts to BIT().
+> 
+> v1 -> v2:
+> - Split the sgp40_calc_voc() whitespace fix into a separate patch.
+> - Sort local variables in reverse xmas tree order in sgp40_exp().
+> - Add a patch converting open-coded shifts to BIT(), as suggested
+>   during review.
+> 
+> Congqiang Gao (3):
+>   iio: chemical: sgp40: fix indentation in sgp40_exp()
+>   iio: chemical: sgp40: use BIT() macro
+>   iio: chemical: sgp40: fix whitespace in sgp40_calc_voc()
+> 
+>  drivers/iio/chemical/sgp40.c | 74 ++++++++++++++++++------------------
+>  1 file changed, 37 insertions(+), 37 deletions(-)
+> 
 
-> On Sun,  6 Dec 2026 18:05:13 +0800
-> Wenqiang Zhao <berringtoni36@gmail.com> wrote:
-> 
-> > In adxl345_irq_handler(), checking whether to read the volatile
-> > ADXL345_REG_ACT_TAP_STATUS (0x2B) register before ADXL345_REG_INT_SOURCE
-> > clears the interrupt mistakenly tests ADXL345_ACT_XYZ_EN against
-> > axis_ctrl, which was read from ADXL345_REG_TAP_AXIS (0x2A).
-> > 
-> > In the ADXL345 register map, ADXL345_REG_TAP_AXIS only contains tap axis
-> > enable bits in bits 2:0 and TAP_SUPPRESS in bit 3, while bits 7:4 are
-> > reserved and read as 0. The activity axis enable bits
-> > (ADXL345_ACT_XYZ_EN, bits 6:4) reside in ADXL345_REG_ACT_INACT_CTRL
-> > (0x27). As a result, FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl) always
-> > evaluates to 0, so whenever activity detection is enabled without tap
-> > detection, ADXL345_REG_ACT_TAP_STATUS is never read and pushed activity
-> > events always carry IIO_NO_MOD instead of the triggering X/Y/Z axis.
-> > 
-> > Read ADXL345_REG_ACT_INACT_CTRL into a separate variable and check
-> > ADXL345_ACT_XYZ_EN against it. ADXL345_REG_ACT_INACT_CTRL is non-volatile
-> > and initialized during adxl345_core_probe(), so reading it in the IRQ
-> > handler is served from regcache without extra bus transactions.
-> > 
-> > Fixes: 66a1af6d8a63 ("iio: accel: adxl345: add activity event feature")
-> > Signed-off-by: Wenqiang Zhao <berringtoni36@gmail.com>  
-> 
-> Excellent example of why in remotely modern drivers I tend to insist
-> that field names should always be named such that we can tell which
-> register they are in!  Avoid this sort of confusion.
-> 
-> Looks correct to me.  Lothar, can you take a look and confirm?
+Something must be wrong with your workflow, as the patches themselves aren't replies
+to the cover letter.
 
-I've applied this to the fixes-togreg branch of iio.git and marked it for stable.
-Note I'll be rebasing that on rc1 once available.  Feedback therefore still
-easy to incorporate if anyone has time to look.
-
-thanks
-
-Jonathan
-
-> 
-> Thanks,
-> 
-> Jonathan
-> 
-> > ---
-> > Testing and limitations:
-> > - Linux kernel Kbuild compile-tested on x86_64 (Linux v7.4-rc5, GCC 11.4.0,
-> >   CONFIG_ADXL345=m, CONFIG_ADXL345_I2C=m, CONFIG_ADXL345_SPI=m) with
-> >   `make W=1` and objtool:
-> >   * drivers/iio/accel/adxl345_core.o, adxl345_i2c.o, adxl345_spi.o built
-> >     with 0 warnings and 0 errors.
-> > - Host reproducer extracting production adxl345_push_event() and
-> >   adxl345_irq_handler() compiled with clang -std=gnu11 -Wall -Wextra
-> >   -Wno-unused-parameter -Werror -fsanitize=undefined:
-> >   * Unpatched fixes-togreg (23c47e17ad8c): 6/14 passed, 8/14 failed (all
-> >     6 DC/AC activity-only X/Y/Z cases lost axis modifier, reserved
-> >     TAP_AXIS upper bits triggered spurious status read, and
-> >     ACT_INACT_CTRL read error was not checked).
-> >   * Patched: 14/14 passed with no UBSan diagnostics.
-> > - Verified clean apply on jic23/iio.git fixes-togreg (23c47e17ad8c),
-> >   testing (27bae9cc834c), and Linux v7.4-rc5 (fe6ff8d5d675); full-tree
-> >   checkpatch.pl --strict reported 0 errors, 0 warnings, 0 checks.
-> > - Not tested on physical ADXL345 hardware.
-> > 
-> >  drivers/iio/accel/adxl345_core.c | 7 ++++++-
-> >  1 file changed, 6 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
-> > index 6c9080d88..66d96c230 100644
-> > --- a/drivers/iio/accel/adxl345_core.c
-> > +++ b/drivers/iio/accel/adxl345_core.c
-> > @@ -1789,6 +1789,7 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
-> >  {
-> >  	struct iio_dev *indio_dev = p;
-> >  	struct adxl345_state *st = iio_priv(indio_dev);
-> > +	unsigned int act_ctrl;
-> >  	unsigned int regval;
-> >  	enum iio_modifier tap_dir = IIO_NO_MOD;
-> >  	enum iio_modifier act_dir = IIO_NO_MOD;
-> > @@ -1800,8 +1801,12 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
-> >  	if (ret)
-> >  		return IRQ_NONE;
-> >  
-> > +	ret = regmap_read(st->regmap, ADXL345_REG_ACT_INACT_CTRL, &act_ctrl);
-> > +	if (ret)
-> > +		return IRQ_NONE;
-> > +
-> >  	if (FIELD_GET(ADXL345_REG_TAP_AXIS_MSK, axis_ctrl) ||
-> > -	    FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl)) {
-> > +	    FIELD_GET(ADXL345_ACT_XYZ_EN, act_ctrl)) {
-> >  		ret = regmap_read(st->regmap, ADXL345_REG_ACT_TAP_STATUS, &regval);
-> >  		if (ret)
-> >  			return IRQ_NONE;  
-> 
-> 
+-- 
+Kind regards,
+Joshua Crofts
 
