@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634876;
-	b=k1OaLlA0RxDKlN9eiwp/mGK0MJ9harvR2w2V9xEYqxDt7ru7eOQgYbmAm2RHyyVAUkFm
-	 00N5d0w4i/cF09hdD22b28bAQwUqorQ48d++Bm3GpecNmfCtr3AkPjqFg18MgUZeGVDHw
-	 xqo+pY3JiH+Wbi4nH6SP2u/v7DE7Jnkv9AdCLA+No2uYCs6zkJFDV3pFfh8Ug2pLLoUb9
-	 tTCmKKOzmL3ZSHr8SGlEPoolYtovtm7lHhYjmivVUEx5W/5k7lm5dvdVFdq7/wM2N9T3f
-	 uw5A9I8xk7dVzxCkt9mwr1Chi8MrQVGI1LUQ6PUNzSr14HvR7EG16ho9FqnvwwjiKfQ==
+	t=1798635274;
+	b=xYFpT59XVA9tv97e+u0OKcDoEv4T13cv7Gm195wHNfQkIKNgqO0+cm1pM17R73E71KJt
+	 72r8R94U79sRjz7qnMmrFjVwdsgJt26epAkv9iYfT2Y7tu+WenebUfMNp6GAAVy62+rSZ
+	 b/IXIjVVRecn75BRfuvsQLVJEzDaNlQC8DMueaj++oBSrS4Jkozcq/LeYO0sF7eu3Orem
+	 qcbJfLn3KLbduuxl+dFlDsGb4THyAT4wWpwr6C0rqgtEbNcriCzMnatqxX802jVqzw9fI
+	 FX1P6/o3MeqjiunWnY0aeYAKQNMYWbwaOw1JnWC3Tp9KXvxr6leoKkiqzieFV8+7RZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KxYk+hHtsCkmQkMyqvBRgDmNyWSYh4/VwGO58SjuY20=;
-	b=qyex9ipQ967padKNzYWO5GGlyq/rEplcuJH53QYekJq1LKJZqVOw5s5z2ngTiFLuai6+
-	 eKci5BzSe9E2Rra8eIVnm+JTc5gtvFvD6/GzNpEBzoHRg32i1PSbnxr/mcD3FuRk/cCOq
-	 /NmgTaLjjOnAgnhev20JFscBo+NuPhTGNQS6tybpybns7a7O5qnUWVnK5b+EeFKzhNjqi
-	 9XgbsM03OZqEeYdJgPP36bYEGIrsRvlluyFmDgKEuvi2kyShlbdf0nhPvagevKuqHizyH
-	 pZxnhPDflU0SU+0zpbt6Ydm7xsM8CwRW+5CXpkkguNN/OZBStIVXzdfX6AKBJUJbLMQ==
+	bh=IR1vqDITIZv7GIK75eRr12QX+Xb7KPh1WgUgjsb0Jmk=;
+	b=McJ3XEd+sEYLie5q6rCF9p/9hgB0NH5Z93Vf+Y2bgQUxTmAjKfkV2y63vi32L/SvnkLO
+	 BAN++Qy0/qaCW0TI7AvlgYUvj1OcIm6i5oFEk//sJLjigLkTjkFln1NDAaNLqB3F9P2z9
+	 cDKkq4P/fpCibdGlB8B1K9E9M+3ZsDf+WEp+g8C5AymTvKmv4e1f6ibO/h1EEzaMKm2R4
+	 rFEHpVuQMVB3tYJaEwOIa8SZO4j1Sqah/Op+J25kdwfUN3XN6k017KBoaXaILrQdrwdN/
+	 fLdyc5GuVnIRLnT1lgZMd0mm6W6pTugomJ23/k8Rkjud0cgDwKCSmBLFmEP+tKkWqKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJJDZ5QK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJuxxUdu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B48606A31F;
-	Wed, 30 Dec 2026 12:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6078606A31F;
+	Wed, 30 Dec 2026 12:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJJDZ5QK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94551F000D9;
-	Wed, 30 Dec 2026 12:47:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJuxxUdu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08FCD1F000DB;
+	Wed, 30 Dec 2026 12:54:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634875;
-	bh=KxYk+hHtsCkmQkMyqvBRgDmNyWSYh4/VwGO58SjuY20=;
+	s=k20260515; t=1798635274;
+	bh=IR1vqDITIZv7GIK75eRr12QX+Xb7KPh1WgUgjsb0Jmk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BJJDZ5QKiS3K6Qgn0g3i7q4PIw5NZlOhwAOq+0PMznhuvK3FgtrKLLEDNbw+By5Es
-	 bhCbGwsOen32BVD1agFgeScDVN85/ezaHXexPrqnPou2HYpYmiPcdbSz/xukMBceQT
-	 UEegx/CIt2U8kp+LPb5dm7CJ6mKUHmuayz2ig+I8vQS/H/OsNRmPsxz3Dlajg2ohe4
-	 PiFOFYZZkbA/ezqojBP+VM2wf2+kr8VFnbWVUbh/XurUNXJKpGq935avm7uYVrSbNb
-	 oPZQwaIxo7K6tjwJQhXGx5XK0r92F7qLBYHZBAivuMPbcCI2EtskCNVsCug6b6OPeS
-	 aTOffX7bWUQuA==
-Date: Wed, 30 Dec 2026 12:47:44 +0000
+	b=dJuxxUduQuTqiBX45frCghYNi/TRnEhOsdsuJHVxmSx9dtPyYTAj727OUVzTqzyCU
+	 kWBEXcs2/34nMOAj+jJ4mqS5hhIIIxzD6z+8n/V+G7GD3nFxDr0+Po7n0IiTno07p/
+	 /7N4TOOks2TQ8+Wi2k3WgqyDKoNbbFk7/74ofs2EniqXb4ikcmwDzMCn1woIfHC6or
+	 P8d8W8PeO/H4sXnFchmoOxZvFXQ8v29NxWIr2C6ht/vaF156lswzln4+3LZS0gDnVo
+	 6K1nzoS3AQLge0dsuwinRyWUPuO9s0gaPS9DNZA60Jju4ymv1zgzCJeTLSzu3OvdpP
+	 AH+PXyL9yC7IQ==
+Date: Wed, 30 Dec 2026 12:54:27 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Adrian Fluturel <fluturel.adrian@gmail.com>, Andy
- Shevchenko <andy@kernel.org>, Archana Patni <archana.patni@intel.com>,
- Carlos Song <carlos.song@nxp.com>, David Lechner <dlechner@baylibre.com>,
- Frank Li <Frank.Li@nxp.com>, Jiri Kosina <jikos@kernel.org>,
- linux-iio@vger.kernel.org, linux-input@vger.kernel.org, Sanjay Chitroda
- <sanjayembeddedse@gmail.com>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, Ye Xiang <xiang.ye@intel.com>
-Subject: Re: [PATCH v3 0/3] iio: Fix I3C DMA buffer alignment and HID sensor
- sample length checks
-Message-ID: <20261230124744.05c47e36@jic23-hlaptop>
-In-Reply-To: <20261216170556.2647145-1-lee@kernel.org>
-References: <20261216170556.2647145-1-lee@kernel.org>
+To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org, crofts@kernel.org, sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] iio: proximity: add Imagis ISG5320A SAR sensor
+ driver
+Message-ID: <20261230125427.7f1741cf@jic23-hlaptop>
+In-Reply-To: <20261214070108.1262207-1-tadilhusrev@gmail.com>
+References: <20261214-isg5320a-v5-2-de5c0b012d65@gmail.com>
+	<sashiko-outbox-267334@kernel.org>
+	<20261214070108.1262207-1-tadilhusrev@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -69,65 +69,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 17:05:33 +0000
-Lee Jones <lee@kernel.org> wrote:
+On Mon, 14 Dec 2026 10:01:08 +0300
+Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
 
-> These issues were reported by Sashiko.
+> Thanks. Going through the seven:
 >=20
-> This v3 updates the three remaining patches from IIO batch 2 following
-> review feedback from Andy Shevchenko and Acked-by tags from Srinivas
-> Pandruvada.
-Ah I missed this.  Dropped v2 and applied this.
+> 1) [Medium] pm_ops omits system sleep and IRQ suspend callbacks
+>=20
+> This one is deliberate. The driver is runtime-PM only on purpose: on
+> system sleep the chip is left in whatever runtime state it is in, which
+> matches the vendor driver (its suspend/resume only stop and restart its
+> work items; they don't sleep the chip).
+>=20
+> The concrete failure modes don't seem to apply here:
+>  - The IRQ is not a wakeup source, so suspend_device_irqs() masks it for
+>    the whole suspend. The threaded handler therefore cannot run while
+>    the parent I2C adapter is suspended, so the __i2c_check_suspended() /
+>    -ESHUTDOWN path isn't reachable.
+>  - A grip transition during suspend latches INT low; on resume
+>    resume_device_irqs() re-enables the line and genirq resends the
+>    pending edge (check_irq_resend()), so the handler runs, reads IRQSRC
+>    and resyncs data->close. It does not stay wedged.
+> I've verified an s2idle (freeze) suspend/resume cycle on the hardware; I
+> have not verified a full mem suspend.
+>=20
+> The one case I can't dismiss is hibernation with actual power loss,
+> where the setup table and IRQFUNC state would be lost. If the
+> belt-and-braces form is preferred I'm happy to go back to
+> DEFINE_RUNTIME_DEV_PM_OPS() so the chip is force-suspended/resumed
+> across system sleep (that was in an earlier revision). I'll defer to
+> Jonathan on which he'd rather see.
 
-Thanks,
+I'm fine with not covering all power management types fully.
+It is common enough that they don't matter for a given usecase and
+they can add a lot of complexity + verification requirements.
+Those who need them can deal with that later.
 
-Jonathan
 
->=20
-> v2 =3D> v3:
->  - Rebase onto latest linux-next
->  - mmc5633 (patch 1): use guard(mutex) scoped to case IIO_CHAN_INFO_RAW
->    per Andy Shevchenko
->  - hid-sensor-gyro-3d (patch 2): fold Acked-by from Srinivas Pandruvada
->  - hid-sensor-press (patch 3): add missing Fixes tag for the timestamp
->    channel commit and fold Acked-by from Srinivas Pandruvada
->=20
-> v1 =3D> v2:
->  - Rebase onto latest linux-next
->  - Drop already-applied patches (hx9023s, ad74413r, mcp4821, mcp3911),
->    confirmed false positive (kxcjk-1013), and patches awaiting driver
->    owners (scmi, hid-sensor-rotation, hid-sensor-accel-3d)
->  - mmc5633: place __aligned(IIO_DMA_MINALIGN) only on the first DMA
->    buffer at the end of struct mmc5633_data per Nuno Sa
->  - hid-sensor-gyro-3d, hid-sensor-press: handle 4-byte samples via an
->    explicit case 4: with default: return -EINVAL, and require
->    raw_len =3D=3D sizeof(s64) for timestamps per Jonathan Cameron
->  - hid-sensor-gyro-3d: add Fixes tag for the timestamp channel commit
->=20
-> Cc: "Nuno S=C3=A1" <nuno.sa@analog.com>
-> Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
-> Cc: Andy Shevchenko <andy@kernel.org>
-> Cc: Archana Patni <archana.patni@intel.com>
-> Cc: Carlos Song <carlos.song@nxp.com>
-> Cc: David Lechner <dlechner@baylibre.com>
-> Cc: Frank Li <Frank.Li@nxp.com>
-> Cc: Jiri Kosina <jikos@kernel.org>
-> Cc: Jonathan Cameron <jic23@kernel.org>
-> Cc: linux-iio@vger.kernel.org
-> Cc: linux-input@vger.kernel.org
-> Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-> Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-> Cc: Ye Xiang <xiang.ye@intel.com>
->=20
-> Lee Jones (3):
->   iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
->   iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
->   iio: pressure: hid-sensor-press: Validate raw_len before reading
->     samples
->=20
->  drivers/iio/gyro/hid-sensor-gyro-3d.c   | 29 ++++++++++++++---
->  drivers/iio/magnetometer/mmc5633.c      | 42 ++++++++++++++-----------
->  drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++--
->  3 files changed, 66 insertions(+), 25 deletions(-)
->=20
 
