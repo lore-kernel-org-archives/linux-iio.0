@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798586478;
-	b=ohebyP43h4xFeHYmxzP0eioHriCZCkx0CVQQZXvKcJuqyQnKIWSXVGJm7SCBu8V2eJgO
-	 okdfkTeIb/2pT44XqtSvMjDaAAaTbLTdJicRfU+4J71uwXb19bnezYLr/LValvXiXhH3I
-	 gxrtf1nolorFO0DDd6zTolhvH1sgkdgjyB+KbJ3F4DRPAiiuS99caIoe2KBhVDxqcii+1
-	 AmRMX8+TLdDd3tZ+7aBozuODj9HMQWftJg36C499tOfe4C1i1ke8IlelHxNwXR5EcsCqU
-	 yp0pn1hJt3dMR1MygOEW9wLcPRtw1TKFroaGPXfKtoK67ybg1V96Q/8YF/4uQMEqn7Q==
+	t=1798592961;
+	b=26QH+KtPtFIOSYQTa1MaRkYAg5/As8Lqlk6QD1RE+tscZrhqcsO5vRi1hdmViBUhtFbo
+	 pSU8kbHv8GcfuOhunaD7FXVTGVEFKTU8GFB2vKFkJHSidXLotSK4GGO44yyb78v93/sd5
+	 jHqTIW/1L5nJ+z3MCEqOymZcKO+IptYukif515Ncq4C5r5jXAyEjc+kV8eN0HFX56mkOc
+	 mWJV31krTvPdwmvmSs+u74jtqrVccjnt1dVgjPqinFO6dpdvInNFmn3LzMTcto/HM5G/a
+	 SHZEmFOGc4BgQhA0WL4PzQ3DxsuWZZIxx1/5Sy7PpQ5BdMkqjxlUNrhsRhFPP60crYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798586478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RdZdCaINz/2XyM0ZHuEJrJ5HNDVWk4aXn9ugv4NhGhw=;
-	b=ugHB4o3IFk6Cf8v99NuGEhwdqwaHX646tVBV3xFaCXxMDDPmtpf1g8BZ8fSB2apFdvPt
-	 B2g+XqZTBJ5p3vdBmyVsDYiKygiu7UmD8Yub3DQG2lPvg1aEgpG3gLhRcboyAIfO1w76s
-	 0C+9CVFs706P99dKp5wLkM6jHoPvv4BN61hGgrsLKVXPAth2+pgCrArgqKRU2DpSDXf0+
-	 7m9X4v6Ti5oDTtNHp/urHXnhexju02JAm2o945kLxgcnnyM4clgps7RHXh+SHZ7e7m1Nv
-	 tIhy/dkOvFwjb3uztTClYZn64oAFm2dzIZzNP1feDnw5wS8+TPkjzi7aZ/GCINlUNLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592961;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=xWoPTD7cdsAfsDYj+oTPE79cjJHNTelClPOhfJd+y0w=;
+	b=C1ORjSBlwl5VsIJcLNvsbR1s2k4KcdD6xiDweS4iM5gug9tFXeuHQeQh7f3mhs3u8ghD
+	 wFf9ZlbdksAbHGMBbz/DvAUPZetB6zhnfnoZu6Wkbm1hladKoCQKDWtBt4W5+tjwASKBz
+	 dF584NZTbcsKqGizVgJpsa3cw+yI+3meTM8j5xPwkPsyRhproeTiByc5wjaxuH6IOVzwr
+	 amr3hezTJ+rw/yrptqv8iNHfGwHE2IY5xou7gC5le8PFm+e/NikXOM8ZVWWmyryz6j2/E
+	 uwzfJtISE9w0ICyJCFYoK4QpM31lva6BrifY/jpIVbiqbZ51yk8Is52V0yNe6NnozEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbu6n1IW;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=LOQtkxhr;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB53606A335
-	for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 23:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB53606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40289606A335;
+	Wed, 30 Dec 2026 01:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40289606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbu6n1IW
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso6052759f8f.1
-        for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 15:21:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798586476; x=1799191276; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RdZdCaINz/2XyM0ZHuEJrJ5HNDVWk4aXn9ugv4NhGhw=;
-        b=rbu6n1IWxXPgnPkGOuFRC4Oeedcbj/s8kIM2v6jBp7jXGiMI5f6i0Zx05vSR4qZ5lM
-         9+iHldkfNu963wOw0sXdfxL3TrQRHe/E+fY+AK9o43rkuMi1ye1l7FiciNePtIR5jxyT
-         w1Yb0OiWtDRONv13Ip30EZnyMSj3XqhBqDPhS9uI2tUlamKpJtt8zK0jdC7UmgztHqpp
-         eeG0+cZlKmsRbBafVk0pxe6gMc0itSOSNeiKacK0urUUyeT3/6ZzZ+soECccAVH6fXyM
-         9ZrcKuM8/97t3Xq2rZpaoNqx6mvXR/tp2+oGbkCc40VozYsxRuX+KBTvLpzH4I2JzJUj
-         +Wpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798586476; x=1799191276;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RdZdCaINz/2XyM0ZHuEJrJ5HNDVWk4aXn9ugv4NhGhw=;
-        b=SOGm6vDmmlpeaVmMQcJY9ZBCW9en7V+BgfBPQz8hc/46d/que0OFfONNFhJk58xwLv
-         40mGndgkWduV7/x3UwGukdHAoPlKFDT9b6rSO1M6rVtL8Rq/Pz7sIMwxXG019981BVN3
-         iiuL+2onxEhSNl/gz+PbtIs222k6WieC5Sxkx84yu8DINHQcM997Ge83HxSOo3bPJOSy
-         r8tss4kVgTmU+zgtwzjksVu2QT9IeznAGzecYPRdlXGIvVkvgB4FINd8YG4rT2+74Grp
-         Vb2RPbnaBew9hjCJsYzgHKJ7dRmM5RNIuPdGXOQkIuOkVBmQFI81B/sug2xCVckg5Y2J
-         3JCg==
-X-Gm-Message-State: AB4q+uEI8utk5Uf+2v9CqHCcEgmu78W2qvcnkAnC9Gbc7r0nL5HCxsru
-	yTcQtutjM4r1X17zKVxrPq2MwVNDSoYF7CF0Krkkz8OjKjHe9FlnC1O8
-X-Gm-Gg: AZFdTZdWVNGDdtVtbVnCxMXXdyRJ7yLjP7SY/+UAVXkY2T5A8PPNR2NoMhfwB0y+Qra
-	snBB/skWD7rkC8D4KgfeizP0N3LOWIp2zVhCv0VFikf32SXOSmDgKXiK0JhHGyFdzSA6S7PPiRm
-	nRaaJnV8br4YvjxSSlCYlAtyxQi3tJ50jumbguK3TSpiuf3FouzZboTPeWJgTCxbldN/5N3DzKH
-	Xue9A4gccw7q3x6EEOHE9Hb0COyO1SlnbLqQ/7zDxs9VOewHpODPvhk3o4rlako+3Xphzm/Gjs9
-	vDWzp21Izr6IEEV8EHs90YHtKMyD8X2D8Th6/yxXebr/tv38b2oL+n7ljYXO046iZENGE4H9iAp
-	uXIQYVVS+lfOMYovrD1tagQrWjjmncQsscwVf9Gqt6P5kxp82dhgUW1x9QdU9ydLk4lwv48mv/F
-	1k4jKAH3TkUZvVskPWcdqSIdJeq7yz9iSVWqWHrrRY6Q7iFwGa0oUThjuqD76Cc/RxlkVkXgEsd
-	fgv49P7ponmCk69ovX5MmiXfoF7cCEOR8cKEW29L358qN2oVD7ifG/kvxsR+tpYmNhYNWF1Q3Rv
-	0KBAZZ5yR4IarS2ygaZpgFrpEhTq1ixsLCMr5G9hIg763s1nAsiq8GJAds40pOQw
-X-Received: by 2002:a05:6000:601:b0:4f1:6ddc:e1f3 with SMTP id ffacd0b85a97d-4f17c32eeadmr359842f8f.25.1798586476167;
-        Tue, 29 Dec 2026 15:21:16 -0800 (PST)
-Received: from localhost.localdomain ([196.235.239.71])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm43610032f8f.28.2026.12.29.15.21.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 15:21:15 -0800 (PST)
-From: Salah Triki <salah.triki@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=LOQtkxhr
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A7603177F9B;
+	Wed, 30 Dec 2026 02:09:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798592952; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=xWoPTD7cdsAfsDYj+oTPE79cjJHNTelClPOhfJd+y0w=;
+	b=LOQtkxhrDCMShWGF/GdfvbZiVk3YYsqVZSqoECpsnyM1ls2fFK4oKi9Mf2Z/QpmeyDYetK
+	8jhoe0wL8Q2Mhz9zvoYrRk7d0P2sqtG4edCssUUnaGWSCbPu8gxkZhppX2gVtCjN2m+sWw
+	6amv5NVVKvRCMGP1aCoGEaDJeDYNSzN+XNEi8LkOFqUF1v6uNlnsPy3MXs0Jklga+Ye0x8
+	Od/Hm6A+Dtb89Ob46PKcvf7ggf0bRwdfAhchjQLlH4/zGQOQfvXEVkqbQaKvWn5B8fuSkM
+	IV6Lthmye0jsS1iH51cXj/I23N2fhrnT0sT0aPLPUUymdEHmv/T0fN164l94pg==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Salah Triki <salah.triki@gmail.com>
-Subject: [PATCH] iio: adc: hi8435: propagate SPI read errors before decoding values
-Date: Wed, 30 Dec 2026 00:21:06 +0100
-Message-ID: <20261229232106.42575-1-salah.triki@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Andy Shevchenko <andy@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Chris Morgan <macromorgan@hotmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: adc: axp20x_adc: Fix the AXP717 battery current scale
+Date: Wed, 30 Dec 2026 02:09:05 +0100
+Message-ID: <20261230010905.2072708-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -97,48 +67,65 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Avoid writing uninitialized data into *val when spi_write_then_read() fails
-in hi8435_readw() and hi8435_readl(), and return the error code directly.
+The AXP717 reports the battery charge current in steps of 0.5 mA, but the
+driver uses 1 mA. With a charge limit of 512 mA, it reads 1127 mA.
 
-Fixes: 72aa29ce0a59 ("iio: adc: hi8435: Holt HI-8435 threshold detector")
-Signed-off-by: Salah Triki <salah.triki@gmail.com>
+The offset of this channel is still unknown, so the reading does not drop
+to 0 when the battery is not charging.
+
+Fixes: 5ba0cb92584b ("iio: adc: axp20x_adc: add support for AXP717 ADC")
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
 ---
- drivers/iio/adc/hi8435.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+I measured this on a TrimUI Smart Pro with a USB meter in the charging
+cable, at different charge current limits. The last column is calculated
+from the additional input power (minus 10 % losses) and the battery
+voltage:
 
-diff --git a/drivers/iio/adc/hi8435.c b/drivers/iio/adc/hi8435.c
-index 9fa63de4b9ca..c0c07db412dc 100644
---- a/drivers/iio/adc/hi8435.c
-+++ b/drivers/iio/adc/hi8435.c
-@@ -62,9 +62,12 @@ static int hi8435_readw(struct hi8435_priv *priv, u8 reg, u16 *val)
+  limit      raw    raw / 2    from input power
+   128 mA    286     143 mA    about  153 mA
+   512 mA   1127     564 mA    about  532 mA
+  1024 mA   2172    1086 mA    about 1035 mA
+
+The vendor driver for the AXP2202, which has the same registers, halves
+the value as well.
+
+The patch and its description were written with Claude Opus 5.6, an AI
+coding assistant.
+
+ drivers/iio/adc/axp20x_adc.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iio/adc/axp20x_adc.c b/drivers/iio/adc/axp20x_adc.c
+index d9016fe1a..0f7b3d92b 100644
+--- a/drivers/iio/adc/axp20x_adc.c
++++ b/drivers/iio/adc/axp20x_adc.c
+@@ -285,8 +285,8 @@ static const struct iio_chan_spec axp22x_adc_channels[] = {
+ };
  
- 	reg |= HI8435_READ_OPCODE;
- 	ret = spi_write_then_read(priv->spi, &reg, 1, &be_val, 2);
-+	if (ret < 0)
-+		return ret;
-+
- 	*val = be16_to_cpu(be_val);
+ /*
+- * Scale and offset is unknown for temp, ts, batt_chrg_i, vmid_v, and
+- * bkup_batt_v channels. Leaving scale and offset undefined for now.
++ * Scale and offset is unknown for temp, ts, vmid_v, and bkup_batt_v
++ * channels, and the offset for batt_chrg_i. Leaving them undefined for now.
+  */
+ static const struct iio_chan_spec axp717_adc_channels[] = {
+ 	AXP20X_ADC_CHANNEL(AXP717_BATT_V, "batt_v", IIO_VOLTAGE,
+@@ -658,8 +658,10 @@ static int axp717_adc_scale(struct iio_chan_spec const *chan, int *val,
+ 		return IIO_VAL_INT;
  
--	return ret;
-+	return 0;
- }
+ 	case IIO_CURRENT:
++		/* Battery charge current: 0.5 mA per count */
+ 		*val = 1;
+-		return IIO_VAL_INT;
++		*val2 = 2;
++		return IIO_VAL_FRACTIONAL;
  
- static int hi8435_readl(struct hi8435_priv *priv, u8 reg, u32 *val)
-@@ -74,9 +77,12 @@ static int hi8435_readl(struct hi8435_priv *priv, u8 reg, u32 *val)
- 
- 	reg |= HI8435_READ_OPCODE;
- 	ret = spi_write_then_read(priv->spi, &reg, 1, &be_val, 4);
-+	if (ret < 0)
-+		return ret;
-+
- 	*val = be32_to_cpu(be_val);
- 
--	return ret;
-+	return 0;
- }
- 
- static int hi8435_writeb(struct hi8435_priv *priv, u8 reg, u8 val)
+ 	case IIO_TEMP:
+ 		*val = 100;
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-2.43.0
+2.98.0
 
