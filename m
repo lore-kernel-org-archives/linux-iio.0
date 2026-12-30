@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612081;
-	b=j6YLIgCREl5rIbse0fi15srD5vrr7WVVkD1IDE/QKtAO7pONgXaCioGfk7/lBEewVMFY
-	 fWDDzZa5UiK4lGx7SEU6HShoRMelgm4X7a64VVUytjEU8nceYZvtBfAqqnM22p6ig/6Jn
-	 Yphwer0ZG00FG4+D0er7VUDk+naROi6TaizoDE+018EH0oQh0aJZv8XENBkydIX5w9IBJ
-	 2B3A4ymtb7NmV1MZwRtPLt2IkXcekcKyB+YwIK9d+N6NT3m3TpkNv9Dk4FqDJTKTTRKYI
-	 Je/dHWmGFkFqaLd4xz76zRnHtFS0bTkroAu/LT65n1brHv18nclvksfOwPB6KBvCQ4w==
+	t=1798612088;
+	b=AIPH3qXRU4hGZxu9NptBszbHWgdtOibWC6CBj5NHUxPrY3QQ3xtj4tM5Chp8yYJk6B3p
+	 rD+XE0DMnRww+lBVCqYHCU6sjn6b9m0eHVaauscq/XW0NMYYChDzaUteN4RpUz5T0Vqdz
+	 DVO3NbzrhIXC9N7XSAjkKOKiEtX/CFCYn1twbZQ7fDUHMAczchyzqWKZELY+76p/x2yrD
+	 +ldy2yXuhAUSDgpjmzF7AoI701zRGSI6LEmknMdNyZ+1S0KeIQP39IidqBJk1h6QHd00n
+	 IdsL1cuB8PbMxHAn5zjiC7PfEmUILAXaiWqkzQVVw7T0+DgjokxIXnDJ9erRl3C6ygA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QfUxNRXO3MAvYJhGZ/Oryv2BXLsBrLodIMJrFGzbtSM=;
-	b=mGNJgX65R0bkhq8PtyChk4qkaeuLQJOlDUd4giCU5X+bzyIOr894swNY1o6evYWQgNfM
-	 LnuB7QyQomX6YfndPMdui5/BV/UT+baZfI2xP5J0eWsiMCrIEY8zuhXMDab64wSq3mb+D
-	 +a09h8ow/2qrtv7KjBa8yb6uR17BiD27aqMGKzVnxLoTdtnGcIv/qsnyHwex4nA13h6Jw
-	 5pWF2L3iyYvF5zotVmxm8v01ah9fUIwktZitJfYujTH5hMk8JqI8uAhplufQ8Yb7CPeRA
-	 h/N3/MweaVYIniZYDMiD+PiB7GS+OG0dPM8yhbYEeAUzMCi8Pl67OoIQF8eNKHVRUcA==
+	bh=Cw1Xl7nXwwS+3I0Qx+INg+TU7rKgdOkKi5l4/zg9ilE=;
+	b=ZM1bL69jyxuS/404ALhTS+LmDlnEOYw8mJyxmHTpZKeeBdA4PxDk8HfA+9L+w5VaWHfM
+	 /dH0VLkYVMqm60DYF5o+BAUJ6J+jnaX8VpOaG6GJg/HFr25JfBCJcj6dJFTlUbLmaKmua
+	 ON4ijXnaXCjFuXoLG9nvTZz/hYJHSYTZ74W0+o9itBRsNdKE6VMj1oMwozzZLhgshPOrQ
+	 DaKXR1rQxOC6kdqYRoloDJxNHRC9tE7TobWeguDtGeNafMw3gJGBGLHGBu4AnpE1ooCaw
+	 bZ/bQccUvdMhOe79KfLZGEXOsWuzI5kyQ4ijo68rTAjWc1ZwN6Em/MVD1CL+4Jeh2Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzepU4Hh;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="myPsUm/Z";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A91B606A682
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 06:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A91B606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D85606A31F
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 06:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D85606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzepU4Hh
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso3190194a91.2
-        for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 22:28:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=myPsUm/Z
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso4707546b3a.0
+        for <linux-iio@vger.kernel.org>; Tue, 29 Dec 2026 22:28:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798612081; x=1799216881; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798612087; x=1799216887; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QfUxNRXO3MAvYJhGZ/Oryv2BXLsBrLodIMJrFGzbtSM=;
-        b=kzepU4HhYf2ioD9yQvze3NuNYNlQFK+o0crt/M71Ki6cpYDIcjbYVFdcOrFIFdXQIF
-         i7uN0YPLQGmi/Z0vtogwDLQpg3vGEC7uAx9CpTO5S9GtSWWrbPflJ6av/iENQfThhuO7
-         exmhC598Z2hxseF9+uAW/LOX6hckc2VjEndo8+EPr60nSucQIklFzFDOhkO8TqipWLww
-         CPK8ChtKrkXXAxdNW6WgdquK9V8BvKXVWkS+gcoM080BIfkflZzhDL815fhsZaOQY6sU
-         qXCyFcTYEpiwFk1Nbdi32thV0POWg6H8DoFsMy71Dk0k9jGDEOsCtycy9XXg1SXDdD4D
-         NY1A==
+        bh=Cw1Xl7nXwwS+3I0Qx+INg+TU7rKgdOkKi5l4/zg9ilE=;
+        b=myPsUm/ZY7P8I8Es9XxM72pw3fbZcVT1mnFPSpLqxwQt2Rl+hAfVbErRneiNKmLleM
+         T3cO1UOBmhuocuIdUjNQERZIdWnqrGvZgqSgcbz/CN5WnFFbWbsFZM/n0sIGLHDiAo1S
+         rsQxMoMFMOv7c/5nbpCD9JBc9gZ7DzfWx4U6zG9nEaoe02M8ev9YqcwXonx42pEb7pm0
+         0vJuLs89H1C1lFloexGzBOYHP7bp+xRIbQkbWWB+s/b5npot9D+GtvHCG27PtqPwiwlp
+         suZBXogxRFaQ2+FcP9tcKjAVALtWZS7xquiASNuyyITayW8/sHhMIeiEIgKzsYSzC2yJ
+         qONw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612081; x=1799216881;
+        d=1e100.net; s=20260707; t=1798612087; x=1799216887;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QfUxNRXO3MAvYJhGZ/Oryv2BXLsBrLodIMJrFGzbtSM=;
-        b=pC062s1UEH729BWzNADlzfo+80xJK2a4EZQxcJC9972AiYMhLiwMlw0obnqVMHI17E
-         pCoG4gaZUnCFe4+I5VkZw3YC6FljpXMivULHDvmrMiSzMrxyLkLgQMJt7/0N9KL68tpk
-         idgJlXI3+0oSPFXMG5NyWUJIAIBSz6NrACrMEQBn4ipcpriewOQDpbt35DR9qAoJSF0s
-         dKkB7JhINKFWSXf6CdplMFb2lZjiJR+je+wimYHgcHavJudLFcPJfNSa4YP6J0gGs5NQ
-         a9U4UiH7flrIZwrXjcj2h6izy/FzrIf6r7zKhLvV21Gb1UI284pOeyKkfVWj3kcxrZgD
-         DTYQ==
-X-Forwarded-Encrypted: i=1; AL+hErH6CI36aZe56KzvWgm2e4xIQBAvvWXcPKHpQ0l0JeX9SnT0pU9NnIAhEFmt9jqkCJmkfpK6doA5YZc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSn/E3p3r2GFbqE8IanM+lhDR4vJq+a3D8EcbqgP2Ma5qj0uQ9
-	8CZ8QkWFiv4zZ1yu+hF/DfIB5f6qrzRwiYmWPzHB0yANO0+p6n3gJ7tK
-X-Gm-Gg: AZFdTZff/t8r3QpBJGs033sr5/HJG2R5EmSoEa/QOi6v2xlM+3wYdwOw4/Mei00og55
-	k8vG8jKHdw2Tu5vh3kY9GUK4bmGVZznNBlGfFAf/s8rpDINqAIwiyQ7kg3G1GVRvgsQsqdDlS12
-	hDH0bn7Do9CR+naWg71CiAn+hjS1nyEvWe1thKNb5I5vsdadeHGk5b4MdV/ETsQBeGTg8Di+P5q
-	xKr2wToXJRdsgyf5Ro4esovCrQOta0ickSe8WeXB8/Pu8Fcg37SZ31BkYDAKA0O28949s6UHXMI
-	bTN8C46j7xhQfelxSYA8BaUKyNuA0le2CsVcTW/t5laHLHwUtCq8osObUEwu1NhHsm9sErF2mh0
-	euWdVLMw1RbOBW3fiWDMpuhHhI7t/icI95q9rA7cFi+FnVnUNJIG96ozJN6Ie1EjYlxNoOOzDcu
-	QrJHkST65ngT35RgaoHq8faT5r1TxUmkDguDzGjKIQolWuAeYH/xJ/w6cCD85CiCNBTBs0wTAwS
-	I9srJ3Re4ZhR7xzFt9oxs8urSXoHsmdUJFUQOV9seVWrA8mawL8vFh4gbsOy8DuyaArwL1zLFJD
-	89n+gVIwvTZ0idH//WYfABe4IeWwzwa0Qa8=
-X-Received: by 2002:a17:90b:2f07:b0:3bc:95d5:61a4 with SMTP id 98e67ed59e1d1-3bc95d56551mr5912244a91.48.1798612080536;
-        Tue, 29 Dec 2026 22:28:00 -0800 (PST)
+        bh=Cw1Xl7nXwwS+3I0Qx+INg+TU7rKgdOkKi5l4/zg9ilE=;
+        b=Gb6UCKmzzeSdYg2dk5VyxtwRKohIg9Y7P4cJkhzfppZnAYjSCrkr/Dm6H68jUT8xD4
+         D2yMku3XDTBt9InM5d3JH26IPZ37GhdPuYaZpUrCf8nnAoq18OH4PdVJaXlSrVEQP8oj
+         ugmwoLXTl1p/PNu9e78SwdznWDpOOOsRySe+q8JguIfRjuHJgqz9g6sgNhlefxE3tZrh
+         CqZzYpahf1LkaJJ+ePI69lhpgj2gfBUcCfJKsI4z2BVHGV3XTO9P/16vKel3mUv0rxaF
+         oM3QyEUHP6c4Ile6hb1x1EwqCTE5rmI+FN5LzQW8pL1zWx3bCkz0Z2z/ZcSa1+HOAxdd
+         GEHA==
+X-Forwarded-Encrypted: i=1; AL+hErGIp1SnHf5qpvj5dlvXSLgLR109eYTvbFbpdhDnvx5lh+BZ3teWhODDTn11KGQJEJQO6rKNgHBQkWk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8wAF4t7Wla/zOFrBhLbUe5XtrUH73uyk/pgF0qd50Xc4HYkGv
+	juX3zm0/TJWPxj+VIoqIrw9thUSQ5lSg3nr0UO5d5H+lt3vzk8X2Cbs6
+X-Gm-Gg: AZFdTZeBw2ae9Z6bVN62DSezRgeRpZlmdGgU1aM3BwsEpbP75x/5vQpjJAgJfGyWuaU
+	6ClWTBAw0y3V1mSGOQ7YAydGed6EvGcAS2h0nznqqAwkDANGVSSMeE+HwU1HQdRuUaXtpsl38WA
+	vKmPhmEJ5dVChuBzsaRKqduheA+BY3EK0F2Jh/Uqat+dKEl+DW7qVQ9/vE903ODMyi8W1vs5da8
+	TouLqagm1Thf0gqZ6s0aMigO7H8zydqmLGhFwGnhVJwR57l16UirLoLa05ZzychvKZFxa1sNW8D
+	eBYFEFaAvYN8X+qDILH8Lanw9GeEY5brwmCoVjDK6Rf68OIjFXEdda2i8qElDIAeUUMIBqh2lu2
+	TeHhCqMxnPkE1lsr+iMUl0TFmmhWTwG06nUubpsnR9Kax7t27GXpKj17e9s7pJwP2YVRYB63FFk
+	LiW/T6voTK/kpr/YojyGh6fYWFz1JVRW5aDsMiatKm61uHGg6C95WJQsqLG5JfX/x3RfWjYCzkd
+	ynfXSR/lvD6KaJ9dlpzf2koQRGDyVa2Bo2CcOl/i0K03lgdWTdC5TJRZpD86vfgp47ClSt/9ZLm
+	iK6347kviN0TuJvJz2YPGF2w0fdabS3Dm30=
+X-Received: by 2002:a17:90b:4c42:b0:3bc:a1cd:2e8b with SMTP id 98e67ed59e1d1-3bca1cd30a6mr5118584a91.36.1798612087350;
+        Tue, 29 Dec 2026 22:28:07 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm49909511a91.5.2026.12.29.22.27.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm49909511a91.5.2026.12.29.22.28.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:28:00 -0800 (PST)
+        Tue, 29 Dec 2026 22:28:07 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -86,9 +86,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4 1/2] iio: trigger: serialize pollfunc attach and detach with pool_lock
-Date: Wed, 30 Dec 2026 14:27:48 +0800
-Message-ID: <20261230062749.1388607-2-0xbeac@gmail.com>
+Subject: [PATCH v4 2/2] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Wed, 30 Dec 2026 14:27:49 +0800
+Message-ID: <20261230062749.1388607-3-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230062749.1388607-1-0xbeac@gmail.com>
 References: <20261230062749.1388607-1-0xbeac@gmail.com>
@@ -103,140 +103,153 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iio_trigger_attach_poll_func() and iio_trigger_detach_poll_func() only
-take trig->pool_lock inside iio_trigger_get_irq() and
-iio_trigger_put_irq(). Checking whether the trigger pool is empty or has
-a single remaining user, calling trig->ops->set_trigger_state(), and
-updating trig->attached_own_device are all performed outside
-trig->pool_lock.
+Removing a loop trigger via configfs frees struct iio_loop_info in
+iio_loop_release() while the trigger is still referenced by an IIO
+device, and leaves any running loop kthread behind. Later disabling or
+re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+the freed iio_loop_info via iio_trigger_get_drvdata():
 
-Callers serialize per consumer device via iio_dev_opaque->mlock rather
-than per trigger. When two consumer devices share a trigger and attach
-or detach concurrently:
+  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+  Call Trace:
+   iio_loop_trigger_set_state
+   iio_trigger_detach_poll_func
+   iio_disable_buffers
+   __iio_update_buffers
+   enable_store
 
-- Two attaches can both see bitmap_empty(trig->pool, ...) == true and
-  call set_trigger_state(trig, true) twice (for example, leaking a
-  running kthread in iio-trig-loop).
-- Two detaches from the last two consumers can both see
-  bitmap_weight(trig->pool, ...) == 2 and skip set_trigger_state(trig,
-  false), leaving the trigger active with no consumers attached.
-- Concurrent attach and detach can run set_trigger_state() transitions
-  out of order with respect to trig->pool updates.
+Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+the trigger's drvdata to NULL before calling iio_trigger_free(). In
+iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+if kthread_run() fails.
 
-Hold trig->pool_lock across iio_trigger_attach_poll_func() and
-iio_trigger_detach_poll_func(), moving the goto-based attach path into
-__iio_trigger_attach_poll_func() to avoid mixing guard() with goto, and
-replace the inner pool_lock guards in iio_trigger_get_irq() and
-iio_trigger_put_irq() with lockdep_assert_held().
-
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
-Fixes: d96d1337e339 ("staging:iio: Add infrastructure for irq_chip based triggers")
-Cc: stable@vger.kernel.org
+Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
+Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v4:
-- New patch to close the pollfunc attach/detach race at the IIO trigger
-  core level, removing the need for the -EBUSY check in iio-trig-loop.
+- Drop `if (loop_trig->task) return -EBUSY;` in
+  iio_loop_trigger_set_state(), now that patch 1/2 serializes pollfunc
+  attach and detach under trig->pool_lock.
+- Move `struct iio_loop_info *trig_info` inside scoped_guard() in
+  iio_trig_loop_remove() and drop the redundant NULL check on trig_info.
+
+Changes in v3:
+- Fold the NULL checks on loop_trig into the existing if (state) / else
+  branches while keeping iio_trigger_get_drvdata(trig) inside
+  guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
+  iio_trig_loop_remove() and iio_loop_release().
+- Move the AI-assistance note below the '---' line.
+- Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
+  onto mainline (which now includes 8fb20cdf9c86).
+
+Changes in v2:
+- Rewrite the commit message to be concise and document the ERR_PTR()
+  handling in iio_loop_trigger_set_state().
+- Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
+
+v3: https://lore.kernel.org/r/20261229095310.2922822-1-0xbeac@gmail.com
+v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
+v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
+
+Related hrtimer trigger UAF report:
+  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
 
 Gemini was used to assist with code path verification, QEMU KASAN
-testing, and drafting this patch; the final code and changelog were
-reviewed and edited by me.
+reproduction, and drafting the initial patch; the final code and this
+changelog were reviewed and edited by me.
 
- drivers/iio/industrialio-trigger.c | 45 ++++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 14 deletions(-)
+Notes:
+  Compile-tested with `make W=1 drivers/iio/industrialio-trigger.o
+  drivers/iio/trigger/iio-trig-loop.o` (0 warnings). Verified 10/10
+  iterations of the configfs mkdir/bind/enable/rmdir/disable/re-enable
+  sequence plus concurrent two-consumer shared-trigger attach/detach
+  stress loops in an x86_64 KASAN + PROVE_LOCKING QEMU guest with 0
+  KASAN/lockdep/BUG/WARNING diagnostics.
 
-diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-index edd00eeaddae..e89014a4e478 100644
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -11,6 +11,8 @@
- #include <linux/device.h>
- #include <linux/interrupt.h>
- #include <linux/list.h>
-+#include <linux/lockdep.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- 
- #include <linux/iio/iio.h>
-@@ -252,20 +254,21 @@ static int iio_trigger_get_irq(struct iio_trigger *trig)
- {
- 	int ret;
- 
--	scoped_guard(mutex, &trig->pool_lock) {
--		ret = bitmap_find_free_region(trig->pool,
--					      CONFIG_IIO_CONSUMERS_PER_TRIGGER,
--					      ilog2(1));
--		if (ret < 0)
--			return ret;
--	}
-+	lockdep_assert_held(&trig->pool_lock);
-+
-+	ret = bitmap_find_free_region(trig->pool,
-+				      CONFIG_IIO_CONSUMERS_PER_TRIGGER,
-+				      ilog2(1));
-+	if (ret < 0)
-+		return ret;
- 
- 	return ret + trig->subirq_base;
- }
- 
- static void iio_trigger_put_irq(struct iio_trigger *trig, int irq)
- {
--	guard(mutex)(&trig->pool_lock);
-+	lockdep_assert_held(&trig->pool_lock);
-+
- 	clear_bit(irq - trig->subirq_base, trig->pool);
- }
- 
-@@ -276,14 +279,17 @@ static void iio_trigger_put_irq(struct iio_trigger *trig, int irq)
-  * the relevant function is in there may be the best option.
+ drivers/iio/trigger/iio-trig-loop.c | 40 ++++++++++++++++++++++++-----
+ 1 file changed, 34 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+index e6bea96cc565..fabd6ded8f58 100644
+--- a/drivers/iio/trigger/iio-trig-loop.c
++++ b/drivers/iio/trigger/iio-trig-loop.c
+@@ -18,8 +18,10 @@
+  * element kfifo buffer.
   */
- /* Worth protecting against double additions? */
--int iio_trigger_attach_poll_func(struct iio_trigger *trig,
--				 struct iio_poll_func *pf)
-+static int __iio_trigger_attach_poll_func(struct iio_trigger *trig,
-+					  struct iio_poll_func *pf)
+ 
++#include <linux/cleanup.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/irq_work.h>
+@@ -35,6 +37,12 @@ struct iio_loop_info {
+ 	struct task_struct *task;
+ };
+ 
++/*
++ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
++ * configfs release while a consumer still holds a reference to iio_trigger.
++ */
++static DEFINE_MUTEX(iio_loop_lock);
++
+ static void iio_loop_release(struct config_item *item)
  {
- 	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(pf->indio_dev);
--	bool notinuse =
--		bitmap_empty(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
-+	bool notinuse;
- 	int ret = 0;
+ 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+@@ -66,18 +74,26 @@ static int iio_loop_thread(void *data)
  
-+	lockdep_assert_held(&trig->pool_lock);
-+
-+	notinuse = bitmap_empty(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
-+
- 	/* Prevent the module from being removed whilst attached to a trigger */
- 	__module_get(iio_dev_opaque->driver_module);
- 
-@@ -329,14 +335,25 @@ out_put_module:
- 	return ret;
- }
- 
-+int iio_trigger_attach_poll_func(struct iio_trigger *trig,
-+				 struct iio_poll_func *pf)
-+{
-+	guard(mutex)(&trig->pool_lock);
-+
-+	return __iio_trigger_attach_poll_func(trig, pf);
-+}
-+
- int iio_trigger_detach_poll_func(struct iio_trigger *trig,
- 				 struct iio_poll_func *pf)
+ static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
  {
- 	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(pf->indio_dev);
--	bool no_other_users =
--		bitmap_weight(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER) == 1;
-+	bool no_other_users;
- 	int ret = 0;
- 
-+	guard(mutex)(&trig->pool_lock);
+-	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
++	struct iio_loop_info *loop_trig;
++	struct task_struct *task;
 +
-+	no_other_users =
-+		bitmap_weight(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER) == 1;
- 	if (trig->ops && trig->ops->set_trigger_state && no_other_users) {
- 		ret = trig->ops->set_trigger_state(trig, false);
- 		if (ret)
++	guard(mutex)(&iio_loop_lock);
+ 
++	loop_trig = iio_trigger_get_drvdata(trig);
+ 	if (state) {
+-		loop_trig->task = kthread_run(iio_loop_thread,
+-					      trig, trig->name);
+-		if (IS_ERR(loop_trig->task)) {
++		if (!loop_trig)
++			return -ENODEV;
++
++		task = kthread_run(iio_loop_thread, trig, trig->name);
++		if (IS_ERR(task)) {
+ 			dev_err(&trig->dev,
+ 				"failed to create trigger loop thread\n");
+-			return PTR_ERR(loop_trig->task);
++			return PTR_ERR(task);
+ 		}
+-	} else {
++		loop_trig->task = task;
++	} else if (loop_trig && loop_trig->task) {
+ 		kthread_stop(loop_trig->task);
++		loop_trig->task = NULL;
+ 	}
+ 
+ 	return 0;
+@@ -124,6 +140,18 @@ err_free_trig_info:
+ static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+ {
+ 	iio_trigger_unregister(swt->trigger);
++
++	scoped_guard(mutex, &iio_loop_lock) {
++		struct iio_loop_info *trig_info =
++			iio_trigger_get_drvdata(swt->trigger);
++
++		if (trig_info->task) {
++			kthread_stop(trig_info->task);
++			trig_info->task = NULL;
++		}
++		iio_trigger_set_drvdata(swt->trigger, NULL);
++	}
++
+ 	iio_trigger_free(swt->trigger);
+ 
+ 	return 0;
 -- 
 2.53.0
