@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798598298;
-	b=sPK30Z5DHaKudGU2IyamFRJI4v01eldXmzysMXTXBPw0d79Su81VBpFJ7uJGjvZyvsi8
-	 VqhlgJLd0ttvzJF+vvg+R5GXvFTpJJLh08NdDhDY7FlzHETNNfs1HdSN+lx5f653HB4cF
-	 6/JcP/oGnx65xE+sF0YNz9wJhBlu1Rvoal/e90UaT6Mv6yqd4uBFm6FyrZefBrQE2IsP+
-	 huczxe3SYu12d9q98b6yjzkWn77YB3EMk6Zv6cqxGQO65WOEN8LYooOXJJWN4gNlOUSa/
-	 Bwar2THsMSOelF82VkdOXGEOp7cTtO5bCeX1ZqEj/gZYJFpwHHxSt+ogP5O8C4vxaZg==
+	t=1798598299;
+	b=fviw7rXihiQbUjjTa2kwJTBgrcxK3qXUgFhselTXU5PpyvCQcAGAKUjL7jLDXk7Uz0Mq
+	 rCDhFpw8a/30p8P6r+9u8HGk2y8GrNEqkg/QqUZlRM01NR0jJLZhWHDFaZrCxhdTWjwRj
+	 j3Md0wtv3fytUuVFW/BcKoDIoS9xDPBNVNotp9TRHkS/bU9SGolJp6rGjTIl7BcAN5cpC
+	 zN7K+BHUkSxcOu45wd0SPTDXlyNDHpjvL5Zq9YjaxUR47JHofbexK/i1DYIxZ8T1VFBd/
+	 EfQEbffIatsziJktVf0H7GZ8D/cU/8JqIGtc+QMnVA5gFaZrmU7JbgOPjQs91w8q2MA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598298;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=jvmTwdZnPRqCklpDPYAPb5+krINx22r1DpYYcDAc/g0=;
-	b=1fBHAtKKyv68brufoRGlrcow+rIKM6iGiPiFAY/uz8p4z7eui9KFnRPkrDUM5SiTveNG
-	 mDmPNoOuUsNVssJPO9eyCydwBTtIUcVNlx9sQxiWbheP1fpwZ+uu4NwBfGA3ghUW3GbSM
-	 MJQ+j6X5Wb3t38a9MeEUzeK/at3r6sy9tt+GMbKC3/wb0yqh4hMSx/LcR2+MJzrU2ckAT
-	 E4G2nTM2LzHQNVOilPFMIP4NJsYNKRa3gMp//LE5rJSS/1qFxXlzxveChWXEE+VOVXTro
-	 1/tjhZy9Rkm5ZlggLIrhBtW51wxsnCPVNLV3AkZD8FThMAjand4+riSCNVfCqrsFykQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598299;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0mQw5ysJc2/06e2Kgw5iopnxGjiEwFj+aRJImWV+MAo=;
+	b=vaSZz5a8NHliO6RcAarr7luqT0Br+ZT+ekFLLrx9txMTR1guqY5/9JFx+2z/pvCSGhUY
+	 5Qy6PWqmi/Er26XY+1hKTf5l3mqjlPPVWT8HtWLVqlsLhmiAjnNu65JcGsW4Hdhc/FfWe
+	 pLVShJz8rsUpLWDMbDRHniXrkEwZg/Fdu/W9bHn9oxUlNIYadk5irSiIR7s3qmxLhmcgg
+	 4jCmZoK4firV/jAOkLQEf72l0Zz7fuutDlpgDDTy0A6GBHfav3x+w/66vTybYVZMMlGe1
+	 aYiIGXAI/3KMGAIN0xZwnh9vw9toWoGcSyRk6gWMWiIJPTGlHMelUyiUeAKDMySK3uA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ72kLXd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpdWhTol;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A572B606A68B;
-	Wed, 30 Dec 2026 02:38:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9448E606A688;
+	Wed, 30 Dec 2026 02:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ72kLXd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpdWhTol
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798598298;
-	b=ZLjf7LFruFWzznE5hxhwY6W5LFl8wHQ1s0Qt2MgqQr3IBzx/u7PCYbl/lIqR3k977Wm1
-	 M534Z8bq1k5Z3tUTx/GZs2UtD0am6yWdeHeJsKQhrpIJnEsYl0RIZFhPW9uNRPTWrnUh6
-	 5hkDhStAhoSjdF/5hJd8lVFGP3k1ykUUE7Cwm6tEM2nBWzcwz1zUGxsmzdBT6GVB9SWXU
-	 qUgoUJ36gWvWs82SzYKUJMGVdfd87ZoGKulbizEHbxBIigwbBpTSh7vkW3cGA/JbAYvvc
-	 b4/8rt3xUDSq8qlXaqCh8qQZskBLRa0rhyTT76mIsxWGpoIANmyO3zNzcsEDfr1sG/Q==
+	t=1798598299;
+	b=rHlfA8V/zf2htzgi/cmORK2mzENLXoTWPqlm4lK7b30ItjSOtJaEvWcTxF55D1qy5DLW
+	 wRIEfwidSUdm+7twCkJZLlGXFXAVsbGLs/jHw+aqcX05qwKVO6S3/FG3EVyfUakGAmr6g
+	 ZYmaGH6NeuRytVAWByYd42SEgepZbM6H2Cjmn5K2Dewoynmcl2Jxs8MyCVadj8b6e2Ku5
+	 B/QXuYN3PBi2G+x2rjMvjX7IZBv2q7WX1+QCZkz+H14Fngug1AmHZhDUUOpKSf3AGzwCS
+	 AnfkTC4F2TK3m5R2JdhI1gofixc2S85j8g/xzCSiwTzeC2rsp/IgEri3HBMu/dYYKzQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798598298;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=jvmTwdZnPRqCklpDPYAPb5+krINx22r1DpYYcDAc/g0=;
-	b=2XqE5HjIpgO6rxvo22ReztUMFII7NskUtsd1L9NPIzIrUGZDdBihgerAdKbqDYVp42pt
-	 diw95EfJtFjOY+sAimrEvQk7dxGhtcen8FoIz46qKaVql+3zoqtBJyzfxPE5g7lfXh2Ck
-	 kojFdY+bjp/nsN+nirjN/JXWdCs2FMGBnitVQlRmMFUhjPtYk92KbI/o5x8UJyy4XUvDD
-	 ySR5acy/BfSAzTldLnWCpkoWs1CFjRxc+sK92OjpORL49e3YhMyD3GPB3hrD1YzAj3GCd
-	 1wuAXxcrPh3NKtY1yp8Hn336P8Vq7UEJLqz0uftWiGJz20bsEJRo6HAY1oPdc2GFPDg==
+	c=relaxed/relaxed; t=1798598299;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0mQw5ysJc2/06e2Kgw5iopnxGjiEwFj+aRJImWV+MAo=;
+	b=IHdJggAwyZs8/yQPktoauhoh/EcecERCMtts1zu+fMaI/Fhp4y0jNLJZO6KoatpZZd06
+	 +WBEgckqETD7ho9ZgEGFlKA6Nq4PpOqWLTzrV4GFoinNex27JQAHtpZJ3AwbT4QOxkFAn
+	 bnIMHkNPt1VvCtjeyEtill4GmB8a8MhCgyvGOkueofCvZJoIW6rwL3vTii7zgSoYR2mD/
+	 azTNT7RZ+AqH5UHi2ROqkupk+ig3PhGvqoApj0ZEUNdGa8PYbgrAxlnbPGo2F8eJRmQ2O
+	 7T0nxvfiqmpJ/SeBD895sCp5eBlGceNqcIl1hxVEQ06oomRQEdkTvPIplPlvslu1szg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5DD11F000DA;
-	Wed, 30 Dec 2026 02:38:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7FA6B1F000E7;
+	Wed, 30 Dec 2026 02:38:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598298;
-	bh=jvmTwdZnPRqCklpDPYAPb5+krINx22r1DpYYcDAc/g0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=JJ72kLXdb3ohmqaXzzfZY+rjFepl3uJTwunrsmqg6IRGPe/H9s3mSn3yY1/K+//kp
-	 jqq88O12dNEgt57xNeKFi+pCFbyU2CCXd2RlLwodeAp/elzoRE9B6sELMh0u5Z2XWD
-	 zHDic+HSB5Emy/qbEcwtvDtPxYBosPv0MlouuGaV0Om0AFabQEc5SqtIBVyAB8rXeq
-	 aTMEmbUvr4s0RV8Q9Um3AkPnwaEzWCgobbW5L28JHJ5k4/StxKWDvwFD/ic42YlzY7
-	 ktXdfLHTjxCxUtjo7Maj+NnilywcvSPDbdXtkBm8OYAAdl8j3VrIWzUa/xiKPpr99I
-	 LqiysI1EPn+sQ==
+	s=k20260515; t=1798598299;
+	bh=0mQw5ysJc2/06e2Kgw5iopnxGjiEwFj+aRJImWV+MAo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SpdWhTolkOdwGaKu8WRZOUt9vgWqcZlpXNPVucDT24TNTurCPhKKtGmXrkCCnbODs
+	 LxZNjd8BQvxneBquFh5LvMcrFrotOWn5C9HH6F6wyoIqk54bq7wbHVia3T4VNfxEop
+	 VGRmGnO4bDPeWJFDrjM5AAcajMiTuWD0OrYww/WFMBP18+sH07jXaOWFaLksopzvrO
+	 BVXRafpjqNEdpPK64TmXDKkUVaFT2XdFtPPMGXN6kynd4hTaQ+8aLaNlyBmmZmG0Tt
+	 q/ZHb/3oCvhC1cWdlGh6cwpJ53+rc7JhrUOrqzCt4UXL/7pSg4ZNVUWhNA1unlNzaf
+	 /mnT5/M7JYHCw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 328F558955;
-	Wed, 30 Dec 2026 02:38:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0BF0F58982;
+	Wed, 30 Dec 2026 02:38:18 +0000 (UTC)
 From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Subject: [PATCH v5 0/3] iio: adc: add NXP PCF8591 driver
-Date: Wed, 30 Dec 2026 10:38:33 +0800
-Message-Id: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
+Date: Wed, 30 Dec 2026 10:38:36 +0800
+Subject: [PATCH v5 3/3] hwmon: (pcf8591) deprecate the driver
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,105 +83,94 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQrCMBAF0KtI1kYykzRtXHkPcZGMo0bQaqNFk
- d7dtIJURGE2H/778xCJm8hJzCcP0XAbU6yPORTTiaCdP25ZxnXOAhVaQAAZYy1PtKkKB7IFCQE
- rZ6hEX7DI6NTwJt6GweXqldM17Jku/Urf2MV0qZv78LGFvvdzPJ+SDuyaSs0WnFqczzOqD6Jfb
- vG/xWwrpY3FEk0o/YfVY4tfVmfLHgjYWmVM+LBmZFF9WZNtERhIea2A3Nt2XfcEfzmhf28BAAA
- =
-X-Change-ID: 20261211-iio-pcf8591-v1-1b2894c72a5e
+Message-Id: <20261230-iio-pcf8591-v1-v5-3-e28a37bc427b@qq.com>
+References: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
+In-Reply-To: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor.dooley@microchip.com>, 
  Guenter Roeck <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>, 
  Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Miao Tianzhong <3514767322@qq.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798598317; l=3443;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798598317; l=2233;
  i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=WnxaLCdGQZPvkHKNsc0TRi4Aiag/BSFND+kmLNGJdMg=;
- b=UqH9aVyE7eRf/ZnT0V4UavN8oq3QAZWIN3Xvome4DD1DEVJwsjQn2jiI2+Tl8zD+SLtApIRfy
- dbCVxY697ZVBEvEFSlAsIp3KzKgv/3NlB2iNvm7P8451rygChDQKC4g
+ bh=emp20XxgH4RZ2ziyJOzWxpaSG9nghxiqMNrdZqFY248=;
+ b=pcAh+L2Nb4NrN9yUJClMQn/5gnraJWi1j3JwIhedb6o6Lx1FezxG/xD2B3dRaLecsV7TlOxVR
+ nVXZp8VuswKA/wO8gC5igaQ26TDVGJabsU3ajLxkG6asgk/oioGw21L
 X-Developer-Key: i=3514767322@qq.com; a=ed25519;
  pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
 X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
  auth_id=1791
 X-Original-From: Miao Tianzhong <3514767322@qq.com>
 Reply-To: 3514767322@qq.com
+Content-Transfer-Encoding: 7bit
 
-The NXP PCF8591 is an 8-bit A/D and D/A converter with four analog inputs
-(single-ended or differential), one analog output, VDD and VREF supplies,
-and an optional external clock input. It is currently supported by the
-hwmon driver; since it is primarily an A/D converter with a single D/A
-output, this series adds an IIO driver and devicetree binding and marks
-the hwmon driver as deprecated.
+From: Miao Tianzhong <3514767322@qq.com>
 
-The chip is still used on embedded boards for simple analog sensors
-(thermistors, light sensors, potentiometers); its DAC output is useful
-for setpoints and control signals.
+The PCF8591 is an A/D converter with a single D/A output, so its support
+belongs in IIO. An IIO driver for the chip is being added, and the chip
+is also usable as a hardware monitoring device, but the hwmon driver
+should not stay around forever.
 
-Patch 1 adds the binding, patch 2 the driver, and patch 3 deprecates the
-hwmon driver and makes it depend on PCF8591_ADC = n.
+Mark the driver as deprecated, make it depend on PCF8591_ADC = n so that
+both drivers cannot be built for the same device, and document the
+deprecation in the hwmon documentation. The driver can be removed once
+users have moved to the IIO driver.
 
-I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
-PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
-check. Thanks to Aurelien Jarno for confirming the direction.
-
-Changes in v5:
-- Enable vdd-supply before the optional external clock input, so the clock
-  is not driven into an unpowered chip and devres disables the clock
-  before the supply.
-- Replace the verbose control byte comment with a define for the AINC bit.
-- Link to v4: https://patch.msgid.link/20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com
-
-Changes in v4:
-- The hwmon driver depends on PCF8591_ADC = n, so SENSORS_PCF8591 is also
-  excluded when the IIO driver is built as a module.
-- The binding documents the one-cell channel mapping used by the driver:
-  channels 0-3 single-ended, 4-7 differential, 8 output.
-- The optional external clock input is enabled by the driver.
-- The driver requires vdd-supply and falls back to raw values when
-  vref-supply is not available (e.g. for manually instantiated devices);
-  the binding requires both supplies for devicetree.
-- Link to v3: https://patch.msgid.link/20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com
-
-Changes in v3:
-- The binding uses the #io-channel-cells property name and documents the
-  channel mapping through it.
-- Guenter's Acked-by is on the hwmon deprecation patch.
-- The header keeps only the copyright reference to the original driver.
-- Link to v2: https://patch.msgid.link/20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com
-
-Changes in v2:
-- The binding describes the supplies, the optional clock and the channel
-  cells.
-- The hwmon deprecation patch was added with the Kconfig dependency.
-- The driver drops unneeded includes, adds a guard() scope, returns
-  -ERANGE for out-of-range DAC values, and keeps only the copyright
-  reference to the original driver.
-- Link to v1: https://patch.msgid.link/20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com
-
+Acked-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Miao Tianzhong <3514767322@qq.com>
 ---
-Miao Tianzhong (3):
-      dt-bindings: iio: adc: add NXP PCF8591
-      iio: adc: add NXP PCF8591 driver
-      hwmon: (pcf8591) deprecate the driver
+ Documentation/hwmon/pcf8591.rst | 6 ++++++
+ drivers/hwmon/Kconfig           | 8 ++++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
- .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  63 ++++
- Documentation/hwmon/pcf8591.rst                    |   6 +
- drivers/hwmon/Kconfig                              |   8 +-
- drivers/iio/adc/Kconfig                            |  10 +
- drivers/iio/adc/Makefile                           |   1 +
- drivers/iio/adc/pcf8591-adc.c                      | 364 +++++++++++++++++++++
- 6 files changed, 450 insertions(+), 2 deletions(-)
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
+diff --git a/Documentation/hwmon/pcf8591.rst b/Documentation/hwmon/pcf8591.rst
+index 5c4e85f53177..3d7a5993852f 100644
+--- a/Documentation/hwmon/pcf8591.rst
++++ b/Documentation/hwmon/pcf8591.rst
+@@ -1,6 +1,12 @@
+ Kernel driver pcf8591
+ =====================
+ 
++.. note::
++
++   This driver is deprecated. The PCF8591 is an A/D converter and its
++   support has moved to the IIO subsystem (CONFIG_PCF8591_ADC). This
++   driver will be removed in the future.
++
+ Supported chips:
+ 
+   * Philips/NXP PCF8591
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 37d8611932f1..3621e83bc7d4 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1962,8 +1962,8 @@ config SENSORS_NZXT_SMART2
+ source "drivers/hwmon/occ/Kconfig"
+ 
+ config SENSORS_PCF8591
+-	tristate "Philips PCF8591 ADC/DAC"
+-	depends on I2C
++	tristate "Philips PCF8591 ADC/DAC (deprecated)"
++	depends on I2C && PCF8591_ADC = n
+ 	help
+ 	  If you say yes here you get support for Philips PCF8591 4-channel
+ 	  ADC, 1-channel DAC chips.
+@@ -1974,6 +1974,10 @@ config SENSORS_PCF8591
+ 	  These devices are hard to detect and rarely found on mainstream
+ 	  hardware. If unsure, say N.
+ 
++	  This driver is deprecated. The PCF8591 is an A/D converter and is
++	  supported by the IIO driver (CONFIG_PCF8591_ADC) instead; this
++	  driver will be removed in the future.
++
+ source "drivers/hwmon/peci/Kconfig"
+ 
+ source "drivers/hwmon/pmbus/Kconfig"
 
-Best regards,
---  
-Miao Tianzhong <3514767322@qq.com>
+-- 
+2.98.0
 
 
