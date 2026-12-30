@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658517;
-	b=abFLNm0hmxFZ9g28wuLKPj2+i5WYcw50tvrem+AztFnrEUG+TdV3XaQ5NNHKehBJCRCT
-	 rD7iE8GEktV9ZexypX+TQpkkLp+DYzFSLwJmRMXF7gBvUzzU7lZPlTpa0vnRj5d4SpIQu
-	 N/rQl4xOU3pCJmuHolfZfhTkGQeeQ0LYf4xLyI8+NQqtRRC5g7LgSbUuzWWwmrntNT/SH
-	 vf5WQQQIir4B/3GFVtJEWmziSe/Gh/UHT1vCEgLgf3yyov4i8Xd+NLl32uEfRTpMrJwtW
-	 4jfu0ooqfXkrCyYJ20L5myjLRfsq9G4pr7eM0t08magBxBIEGmv0jXO3zFWYpPOY43w==
+	t=1798658636;
+	b=DlLj22m9K9oknxZV0boUHO/5JNwSXtr4LAVMWfqbD1ay//TLyH0arh+jXfJkVavGYdRg
+	 f98CZZa+N3bSjwbCRITkoUZKRJxsgsIV0ozhGSM7Ja1w8PwT0hjaVmc1UXbFjRmKdXgNy
+	 e3j+QTKfJjZvLkxHr0DuZU/XoUgV0YYFSAqhqXPfol7gOjiYQLugGEKa8HwcxpYbrYYp8
+	 nDmiP/VS02KlubO/E/mjZ61OeG+XGzGVWuz01hXkZAdwsLRW+SvGeP38p1NPuefFixbIc
+	 lOwncjWoktpJFD9Qu43xDRUzVN6MufW1S95EBXtv/Jt1UCdZNmbQtxHh9Tx/ejKmaqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658517;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=87DXCwb8WuuztLh0ZWdGDWVC2JQr9nAdatFrSspKA0I=;
-	b=eBw2m78rfUpOi23nkIMHRzP82SQEDwS7gBcZUFrOkkcEf5IoDuMAseLD0FTS4uDkBZDO
-	 xnj/dNDrPwSN5fKej/jK1iOriEZZJOEZFCoWVozl+Bp1qnGxJdwpyqcdH9T+gRkOMxfFy
-	 QBMgd62J6VzJ//SLKKVKG+TS2luL5dGVkqFBnU7D1g2CzR4WPBWJtMmFwjMtW8uvPgHCm
-	 vTIwq5jdYBK2ZuVwU0PP4rd7h9T/IouYtX+nVwq9hv7I/n3BVh0vA4/jiOr2J7cTQHNL5
-	 dxAK3he1Cgp9/aTmqJlHn38p7Qvbv+k4Kv3QxUeNLMfYsv1Qeo6tfmeZ5+N4yQyGGpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658636;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Stzcwbkf5bmO0+KNlpvdgB5/p4n7+04GeeUHcYBrOuk=;
+	b=GWE0HAnTQNfiuHbP9KPzMufsBlHQ1wgyi62at7GV7yL1OYJuzDMcVf3zXl6OIfeEcLZP
+	 OUAae+v0jqcOLz+xrkSD/fDydsRDG4b1AyYCQ9+nBkVl1YXK5sXei+vkFlW/Bwd9XGLA/
+	 OtYoC1v4t3Citx18vqoZ4lBuwnm/ySmu711qHb7XB8byvSRbCDEO6T5Dx/5T2PwnM7WtZ
+	 BBMguj9v1TZF5qaO3nIhIPrXEa9Y1bDnx1PNBstI0CNpsS0wUN+R7vltpw4BxsughN7b/
+	 YrMmD9Oea5B2ZK8VccfEOGJjizgLlV9M+fW3daaBwNfQjicfIXVe1KDbG+BnLWgUnOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/yp9QuS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="LXHLyP+/";
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381EE606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 19:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAC3606A31F
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 19:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAAC3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/yp9QuS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CD1D1F000DB;
-	Wed, 30 Dec 2026 19:21:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658517;
-	bh=87DXCwb8WuuztLh0ZWdGDWVC2JQr9nAdatFrSspKA0I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=R/yp9QuSnnWcrhGJHldBuOdqMJ512avg9sas5wjZnV9v1N84++1Wvjm/JNYorlqbt
-	 eF6XFdoCgYh+uOiZWVvJUjlAq8erHpZvs8kEiPDkJSs1SXcO/P/5U9N/IIX42xtQe0
-	 sPENAO6Qb5xIfyvZsLY3j72Wi+HVUoLPvHJ7LRrbJuHW6iuyEzBxEMrW9aLPRPhdim
-	 WwURjphpQA9c/GoGAKID5IRNVozeBOD1lKkekysAuw9NQIqQlzqdH5c4sAfGUCt17n
-	 xQX/CbNRtwmE5QGKshYXNsRYpe2wRn1US93wdL/qxhdfoyQM8PLRL0XJkpLWbPrVEJ
-	 rjEdk/LhEsezg==
-Date: Wed, 30 Dec 2026 19:21:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jeronimo Garcia via B4 Relay <devnull+garciaj.uk.gmail.com@kernel.org>
-Cc: garciaj.uk@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Zhu Jun <zhujun2@cmss.chinamobile.com>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] tools/iio: Fix memory leak of trig_dev_name in
- iio_generic_buffer
-Message-ID: <20261230192149.610d04b7@jic23-hlaptop>
-In-Reply-To: <20261220-iio-trig-leak-v1-1-9a8f6d7b3a05@gmail.com>
-References: <20261220-iio-trig-leak-v1-1-9a8f6d7b3a05@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LXHLyP+/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798658635; x=1830194635;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Stzcwbkf5bmO0+KNlpvdgB5/p4n7+04GeeUHcYBrOuk=;
+  b=LXHLyP+/gei3srU+DsPOTrddDG1gbuQ7QEloFRkXXniTZjDrL8ASkTsw
+   3Sa23zg+qHrxTzYtd0MpKsZHfadNis5H/ri9TpjiztDJTcVRpaynCfErm
+   cdocj/m8wYkxHXVeYQLuMoVSswx1ufcuCOjCmj7Cj+8Fsjoh3xYxFVeCn
+   lZF8mB7Ex5NBokdag+ngsvsGGKHdcK4HEXCyA/nfGWIBrQeEgdrGDWyMn
+   xy+cs3CShpOOZ+QCJnmiptsubHL6gKzh+smf/lbzWNC/TTQNE4FHdfqaY
+   E13cKW4RtVmRbCB7katiGGhhTcXejjn/tf7Kmy+nKW1ItrA38VU4k571w
+   Q==;
+X-CSE-ConnectionGUID: bobtN/NAQveFcnAEC+ufKA==
+X-CSE-MsgGUID: 1d/QoBydSkmwb1bfnFU7qQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7597776"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7597776"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:23:54 -0800
+X-CSE-ConnectionGUID: japJC81YSkWvrx9Ev+VAfQ==
+X-CSE-MsgGUID: PGzv7K1KScer3TP/nxzTNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="21048932"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:23:52 -0800
+Date: Wed, 30 Dec 2026 21:23:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: weidongw@illinois.edu, Crt Mori <cmo@melexis.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] iio: temperature: mlx90632: Reject zero emissivity
+Message-ID: <azVaRhG2huDA4how@ashevche-desk.local>
+References: <20261221-kbug-l2491-v3-0-b059ea89621c@illinois.edu>
+ <20261221-kbug-l2491-v3-1-b059ea89621c@illinois.edu>
+ <ayqa8CvXqEIDRbc4@ashevche-desk.local>
+ <20261229142052.643b0b8b@jic23-hlaptop>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,63 +83,43 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229142052.643b0b8b@jic23-hlaptop>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, 20 Dec 2026 15:19:53 +0000
-Jeronimo Garcia via B4 Relay <devnull+garciaj.uk.gmail.com@kernel.org> wrote:
+On Tue, Dec 29, 2026 at 02:20:52PM +0000, Jonathan Cameron wrote:
+> On Tue, 22 Dec 2026 17:44:48 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > On Mon, Dec 21, 2026 at 04:42:49PM -0600, Weidong Wang via B4 Relay wrote:
 
-> From: Jeronimo Garcia <garciaj.uk@gmail.com>
-> 
-> When a trigger number is given, main() builds the trigger path with
-> asprintf() and then allocates trigger_name with malloc(). If that
-> malloc() fails, the code jumps to the error label without freeing
-> trig_dev_name, so the string is leaked.
-> 
-> Free trig_dev_name before jumping to the error label.
-> 
-> I checked this by building the tool with AddressSanitizer and running it
-> against a fake sysfs tree with the second malloc() of
-> IIO_MAX_NAME_LENGTH forced to fail. Before the change LeakSanitizer
-> reports a 25 byte leak from the asprintf() call, after the change it
-> reports nothing.
-> 
-> Fixes: 3c6b818b097d ("tools/iio: Add memory allocation failure check for trigger_name")
-> Signed-off-by: Jeronimo Garcia <garciaj.uk@gmail.com>
-Applied to the testing branch of iio.git which means it's 7.6 material.
+...
 
-Good to cleanup up but I find it hard to care about a leak in the
-tool that I hope is only used by driver developers or as inspiration for
-those writing proper libraries!
+> > > +		/* Accept only positive values */
+> > > +		if (val < 0 || val2 < 0)
+> > >  			return -EINVAL;
+> > > +
+> > > +		/* Confirm we are within 0.001 and 1.0 */
+> > > +		if (val > 1 || (val == 1 && val2 != 0) || (val == 0 && val2 < 1000))
+> > 
+> > Now you can use just 'val2 > 0' instead of 'val2 != 0'. It makes line shorter
+> > by one character.
+> 
+> True the effect is the same but I think it looses the association with
+> the comment if we do that as this is checking if the value is exactly 1.0
 
-Thanks,
+Hmm... The first condition is for > 1, so changing to > will use same approach.
+But, as you like!
 
-Jonathan
+> So I'd prefer to keep it as it stands.
 
-> ---
->  tools/iio/iio_generic_buffer.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/tools/iio/iio_generic_buffer.c b/tools/iio/iio_generic_buffer.c
-> index 000193612aad..78d0a29e04a1 100644
-> --- a/tools/iio/iio_generic_buffer.c
-> +++ b/tools/iio/iio_generic_buffer.c
-> @@ -553,6 +553,7 @@ int main(int argc, char **argv)
->  		}
->  		trigger_name = malloc(IIO_MAX_NAME_LENGTH);
->  		if (!trigger_name) {
-> +			free(trig_dev_name);
->  			ret = -ENOMEM;
->  			goto error;
->  		}
-> 
-> ---
-> base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
-> change-id: 20261220-iio-trig-leak-4e2f2fbe34d6
-> 
-> Best regards,
-> --  
-> Jeronimo Garcia <garciaj.uk@gmail.com>
-> 
-> 
+OK.
+
+> > > +			return -ERANGE;  
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
