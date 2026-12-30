@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631511;
-	b=Y1wnC0YZ4ZMotSg6M7aB7DBQUt7QsxEkV4lLvnYRV2ZKWRdz9cow3HUygTZ8TqdZTg7H
-	 6UC1tUBUUgR1VDoD7bwK+2nhyjjfSYEf3mXyhunQM2eHkmr6OtfrkqQ2UXSLtm4kgMj9b
-	 +XMoZ37dvCkRyhymcNM3qqkRXL8IiCsd1/Oms8MPclli1MqSe6/2h8FfhGN7raZiT8OEK
-	 wbCp/cvW42Mq21EFU+ZS8jphhQVSivo9BdMdDWRI68WzX22FKxBKtX12h/XpjOyo/4588
-	 GpaBmsu7YXiusOh2kN3JBZhe8CkVVnKCDL3ozyJ1QtUrjGbjuWLLZNrIvPirVJl/kNw==
+	t=1798631807;
+	b=LCLUjOGJWwXsHqXKi1CEnMgYgoCx8nozZ8gvftEUQVNF+GlywIZy54pR21qPawGy/yI7
+	 JoGRnuwafMLUiQphIybFuU6JF+1kBLpBFxdGeqhm/l/jCtHBv/IX4UWcUxskXyT1eXZts
+	 U/1Pb8tGam9rLpu2lAnYDuySM2EO67adHJvY9u4nkys4rNLPxMTyVEUeqQwQaVdsH/Acx
+	 dVNonxuq6Z+MhUjHkDKmXxOIMMj1PquCBCoAveX2ArY3CpbUIrTePOFmOOl60R0L/8eZ6
+	 80WsBxbhq6eabpMsMYLIAbZrSXvy1B8BLQYcHSno1Rp0eKoLy3ZDuvyj20Z8IMx8Uww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631807;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YFruGKmZVgj6Y8PjKye2nbFdgFmrNXIhyr2eMY7/LP4=;
-	b=TqJglB0W1kdIOZcK3kesS5WYtykoraybjyMQhaiT/fQ/Pt3Q1NHu5ut4L8DHlWmZmnBe
-	 WCygqKX+mfJptHckKb20QOBWGTkfOTrleznDE33XTlYqOvhHT5Z/pg3SWx8OgTACaHIPd
-	 4OYL4gFWr2vAr72PxRxw/Gk2/OBOQjhorRv9BCSEbS9l0IZaJJrYUYGERddzNgHzwicBp
-	 fEeBfAvnrJa8zL3ekqe+m32/nYSHORCoZ7EidZEADqe8rORIglpbHUDTdFy99euXsBFWw
-	 4FFbgjosTFOkA0sMAS1C+iJS/r//znsp3kWzDuO3vMOL2yzRclMR7gNNV76vldc4zKQ==
+	bh=4zDAUKYfJ1kzw8XLp94JIGQyfy2FC+V9KoPVC6isFi8=;
+	b=cqX/k5lcGCyAROQQVutXY+fsPpUsl0rAlJDZboztkmCxtPZcPNWTwEj0vmnXORLDa8Kq
+	 8k/ZfEC9mMqwdnMmU8Qy6F7zGORDaN81lPOU7HdN9odaxDEd+RazXZHFRD2vXAV5LF1hC
+	 KmBKeyH7ZOP5oBUf22P56crQ5W24tZBanLMMwOuL5YoZMEkfkC1yx12YoPdMjAyeDIhjv
+	 ifEz3m8tg+YMxqMnm1pGALlsdLScN1oNZzAnFb+ogxS5rGbzqG+JPoE27RCh24LDYhgcy
+	 Y7L5L7EqI4LuD0hXUBpuyaexMs5X/H9olBqxf51jf9/CsKF8x8npjTsRSYhiiawhNFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl4RWtlb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPwmHKHi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC2C606A31F;
-	Wed, 30 Dec 2026 11:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF7D606A31F;
+	Wed, 30 Dec 2026 11:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl4RWtlb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CAF1F000D9;
-	Wed, 30 Dec 2026 11:51:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPwmHKHi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A131F000DA;
+	Wed, 30 Dec 2026 11:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798631511;
-	bh=YFruGKmZVgj6Y8PjKye2nbFdgFmrNXIhyr2eMY7/LP4=;
+	s=k20260515; t=1798631806;
+	bh=4zDAUKYfJ1kzw8XLp94JIGQyfy2FC+V9KoPVC6isFi8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Jl4RWtlbCTyUc7a6IVvYzaniN8k1l4ZEu4rdnUq75pRirhn2V0teaYFk8/a9jw4+2
-	 teT2xn6MBSCGOowiZ38jb1e6pxR9YkS22nI0SpRSrhktI6jWZTHpcl3YmZkeBBmRUO
-	 TO8bK8KUdD8iCM4/yTFUmOtjjznOLKlyNE2eT+s+vKxI4xm6+A7cHfxA6AIFZLCGC8
-	 6A4KISPt/z4A8hn0qRpyKEgPFJCblGU0p9JcB93NxyIDnROrFl1BT5YtHlF3ZNmMG8
-	 q0vtqR+z1aoWxQBdM+xhJJ/ExHvls0Z03VLd9IOKg56zjXXbbPqkhM8q6geA9WnvNA
-	 aBvShvVcuBsBA==
-Date: Wed, 30 Dec 2026 11:51:43 +0000
+	b=cPwmHKHiGTxuo75SjgV78ROWcSWJh9/qQpMahwldxH8fpdItHHvaQ85+6UlBnkW/G
+	 diEEdgdn0ksyQiz6HsAIb69w8yqmmnRh52EAgIObBNBVS/2J23qyHVYZFIZ8h93Tfy
+	 nvRcOX+CF65lP/oS0ZiqGHZFgkv7xSQl5ZzqrFCyQ0Uw3ro5fGRasjBGPnaZ32slM6
+	 AAs9huvZFIQ9h03BhNyGAe7mTHRyxJtJDaL9bsQp+R4V2KxhqGv3KsbVB6o0WaRxCK
+	 i+JaUad2qJUWcQKlAqvgbZyVKMjINwjo+k0piDG76C/dts/7IPo+ySmaQPZBTc1R2w
+	 OkwilpqBQW5bw==
+Date: Wed, 30 Dec 2026 11:56:38 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: bentiss@kernel.org, jikos@kernel.org, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261230114549.58156c1b@jic23-hlaptop>
-In-Reply-To: <20261214123631.49292-1-ardox@axos-project.com>
-References: <20261213190001.19e397b4@jic23-hlaptop>
-	<20261214123631.49292-1-ardox@axos-project.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, sozdayvek@gmail.com,
+ nuno.sa@analog.com, dlechner@baylibre.com, linux-kernel@vger.kernel.org,
+ andy@kernel.org, linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: light: apds9960: Disable runtime PM on probe
+ failure
+Message-ID: <20261230115638.4b1405d7@jic23-hlaptop>
+In-Reply-To: <CA+X8SdgN5gnR+106S9gspW-285TGEZEhRoOSOge4orFOdsnY3w@mail.gmail.com>
+References: <20261213-apds9960-v1-1-969115b7febf@gmail.com>
+	<ax6mAljFY9q-g094@ashevche-desk.local>
+	<CA+X8SdgN5gnR+106S9gspW-285TGEZEhRoOSOge4orFOdsnY3w@mail.gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -62,91 +63,86 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 14 Dec 2026 13:36:31 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+On Sun, 13 Dec 2026 22:26:17 +0800
+Wong Steve <shyckless@gmail.com> wrote:
 
-> On Sun, 13 Dec 2026 19:00:01 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
-> 
-> > > On some HID Human Presence Detection (HPD) sensors (such as the
-> > > Shinetech ASUS HPD sensor), the low presence distance threshold
-> > > feature defaults to 0 on cold boot and after system resume, preventing
-> > > presence state transitions from firing.
-> > >
-> > > Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> > > resume; if unset or out of range, initialize it to a sensible default
-> > > (1200 mm, clamped to the device's reported min/max feature bounds and
-> > > converted to the attribute's HID linear unit exponent).  
-> >
-> > What is the impact of it not being set?  Can userspace turn it on later
-> > for example?  I'm not entirely clear why a kernel fix is the right choice.  
-> 
-> Without this threshold set, the firmware leaves it at 0 on cold boot and
-> after s2idle resume, which causes presence detection transitions to never
-> fire at all (presence stays stuck at 0 regardless of distance).
-> 
-> Currently hid-sensor-prox does not expose
-> HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW via IIO sysfs/events, so userspace
-> (such as iio-sensor-proxy) has no way to configure it. Initializing a
-> sensible non-zero default in the driver makes HPD functional out of the
-> box, while still preserving any valid non-zero value already configured by
-> firmware or userspace. If exposing it as a configurable IIO attribute is
-> also desirable, that could be added on top as a follow-up.
+>   Hi Andy,
+>=20
+>   Thanks for the review.
+>=20
+>   I will move that line below the "---" if I need to send a v2, and I
+>   will do the same in future IIO patches. Jonathan, if you take this
+>   version, please feel free to drop the line when applying.
+>=20
+>   Best regards,
+>   Suyuan
+I tweaked it and applied to the fixes-togreg branch of iio.git and
+marked it for stable.
 
-Ok, given this is a the only purpose of the sensor I'm not that bothered
-if a threshold is set by default.  If it were a device that had DT we
-have some precedence for putting that threshold in there (as it is kind
-of a device specific thing). Here, if there isn't an 'always good' value to
-use then we'd have to expose controls and set it via udev or similar.
+Note that branch will be rebased on rc1 once available, so there is
+still time to easily take additional feedback into account.
 
-If we want to add control it would generally be around the event detection
-rather than the proximity channel. I'm not entirely sure how that would work
-here.  I vaguely recall some precedence for doing this but can't remember
-what driver it was in.
-
-I'd like a bit more on how this device actually presents its data.
-1) Fixed frequency output of whether presence detected or not?
-2) Event on change of status e.g. 0/1 value (which should really
-   be going via the events interface, not the buffer). 
-3) Something else? (hysteresis based change detection and range 0-X values
-   for example).
+Thanks,
 
 Jonathan
 
-> 
-> > > +static int __maybe_unused hid_prox_suspend(struct device *dev)
-> > > +{
-> > > +	if (!hid_sensor_pm_ops.suspend)
-> > > +		return 0;
-> > > +
-> > > +	return hid_sensor_pm_ops.suspend(dev);
-> > > +}  
+>=20
+> Andy Shevchenko <andriy.shevchenko@intel.com> =E4=BA=8E2026=E5=B9=B412=E6=
+=9C=8813=E6=97=A5=E5=91=A8=E6=97=A5 22:04=E5=86=99=E9=81=93=EF=BC=9A
 > >
-> > Should this be using the pm_runtime_force_suspend() helper to avoid bothering
-> > to suspend the already suspended?
-> >  
-> > > +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> > > +{
-> > > +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> > > +	struct prox_state *prox_state = iio_priv(indio_dev);
-> > > +	int ret;
-> > > +
-> > > +	if (!hid_sensor_pm_ops.runtime_resume)
-> > > +		return 0;
-> > > +
-> > > +	ret = hid_sensor_pm_ops.runtime_resume(dev);  
+> > On Sun, Dec 13, 2026 at 10:41:28AM +0000, Suyuan Wang via B4 Relay wrot=
+e: =20
+> > >
+> > > apds9960_probe() enables runtime PM and takes a usage reference in
+> > > apds9960_power_on(). If a later step fails, for example because there
+> > > is no valid IRQ, the error path only calls pm_runtime_put_autosuspend=
+().
+> > > Runtime PM stays enabled for a device that has no driver.
+> > >
+> > > If the probe is tried again, pm_runtime_set_active() returns -EAGAIN
+> > > because runtime PM is still enabled. The error path then drops a usage
+> > > reference that this probe never took:
+> > >
+> > >   apds9960 0-0039: no valid irq defined
+> > >   apds9960 0-0039: probe with driver apds9960 failed with error -22
+> > >   apds9960 0-0039: Runtime PM usage count underflow!
+> > >   apds9960 0-0039: probe with driver apds9960 failed with error -11
+> > >
+> > > Undo the runtime PM setup in the error path and power the chip off, as
+> > > apds9960_remove() does. Return directly if pm_runtime_set_active()
+> > > fails, because there is nothing to undo at that point. =20
+> > =20
+> > > Found with a static analysis tool and checked by hand. =20
 > >
-> > Similar to above. There are helpers for this corner.  
-> 
-> Makes sense, I'll check how hid_sensor_pm_ops in hid-sensor-trigger.c
-> interacts with runtime PM and switch to the standard PM helpers
-> (pm_runtime_force_suspend()/pm_runtime_force_resume() or equivalent) in v3
-> once we also have feedback from the HID sensor maintainers.
-> 
-> Thanks,
-> Adrian
-> 
+> > This may be moved to the comment block below.
+> > =20
+> > > Fixes: aff268cd532e ("iio: light: add APDS9960 ALS + promixity driver=
+")
+> > > Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> > > Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> > > Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> > > ---
+> > > Tested in QEMU with i2c-stub and no IRQ, binding the driver three tim=
+es.
+> > > Before the patch, the second and third probe fail with -11 as shown
+> > > above. With the patch, every probe fails with -22 and there is no
+> > > underflow message. I don't have the hardware.
+> > >
+> > > Stepan Ionichev sent a devm version of this fix in May [1]. The review
+> > > asked not to mix devm with the goto cleanup, so this patch unwinds by
+> > > hand.
+> > >
+> > > [1] https://lore.kernel.org/linux-iio/abf95e4e9a43c08ce429578ea067155=
+ff5178d73.1780051096.git.sozdayvek@gmail.com/ =20
+> >
+> > Code wise looks okay,
+> >
+> > --
+> > With Best Regards,
+> > Andy Shevchenko
+> >
+> > =20
 
