@@ -1,96 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647779;
-	b=krQuApTVXgUPgwa7r0mO+XH2R116pZ6tOM7a/4WghZACybxFaIfgEm35/0bO6nByt6PI
-	 CHqxWyE5tsxHI7H9QFpUyvknvb8tJAG7sbJ7Q5gNmvu9DTdOgGH+hFlabHPnK/o4yU+N8
-	 DnKxSMMf2t9Frbs0exWKkwV1FaXDRXUP4elPq0uCZV5qg+p51SAMVbX3LoMSfEGLw43aU
-	 p4+KHOQPTqPsw0FRDdnSQehvof9P+NVG+StjJCgOHpj0yEgAvyWPpuX4qxIO7YtUBlLve
-	 rMyvy0FLR0sy8D/bU9xI0+pQA21HWtaE0junyz06A10tUMsNZhppgAFwawHymNPU6CA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647779;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KOLGLe4pf6NtT1WTZKNo8mongAlSah80tQ04ZZPXY/M=;
-	b=TJJS1gvTryQD5b7nUNrXyb5L46WKDWnnzG7l0xceLUYcr3I2fTqP03PpbmHVXzUUnfha
-	 jx+EHjXTw29QGiSjLTITyawzxpleb8lW37euhQHwq7ZEX7OsxmfNvTZnJrertJTEGxTNN
-	 E7BchHV/syxIXoMc0uBDMLF3yUtGxRtZYvxrOcqQZwB/8IVMGl2UHQ5W5QG9KA8csrTOp
-	 hG/FYJnAOtPRpHXe+0AXKiUnyhTImVcvkS/tIz2zYl2jRSDI4k4vV6U9JWGZbDYBAdxdi
-	 ve/hEfoVo7V65oEH0lRLXm6Z/3wRCOBwbqu7k2ij/s93pDuDI84MUxPm6Z/WpzOC1oQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aacIA/aS";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798649499;
+	b=0XzqvGVkKjRKJiOQz9EFj1FOu2KrMFqdD/C7EAD4TrXdL0Qcj/NBTZF2hNLBk0olNIM3
+	 xruo7hDPD5Tf8DXWzN3HfWGUzmTKm02+8ya+2Ugo9Fdxltw7sL8XQnFSnPr6ACrjv+OLt
+	 CA4GC5UZ6jJIWD764nT0H9HgYPrXBdmb5hTgl0P+eSXamXiFzwBGATFi2sl07XqejsrOv
+	 KtismAH01RYzpo/9F4QJ/+v4thKjdRC1uqomGVo4oCH626fRIgLbDToPPoFq9eMR0hlPr
+	 PYe0rgGPgzdPIQdbmmU1iWKCuX3/usRAgTIFxh1677jQhxV59JLwt5HUjBOYk925D7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649499;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zZ2NTRVIxWISsTqBRgqrAe5I5MDZRC0QJzV5pAR8WHs=;
+	b=lepaEnC4mOwxkIVD6yOa1oxWFvK6fjVmY2GippZQ7weVNcsaOEbMXTIaxQodK2v5s3J0
+	 Zze9S2iYbELbptMRUWnoR5++JTKPmrEygO8zfvQt0r5aSo8cw+ZftnAtfOGXni4oX37Aj
+	 c/QhThI6luvXnjYntDOluxng/2Jwt4ZZ0i6vbW23q1qgB4vGe9Dy6UFaqptU1jpgFoLqK
+	 HR9hgu2xsv5fnXIBMg/pKVulLEYB9bJQyEFjFADQoC/6wOFX56Q+GLkGe8vxqW5sky464
+	 Bo3dXnbTLSPfcsH9Rfw0GxxC/etUzlTX659xLSIJ/K3TtBU91iAR3vfxXr14sbt70cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vxs/ZAWg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE5C606A31F;
+	Wed, 30 Dec 2026 16:51:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxs/ZAWg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798649499;
+	b=v9Lz13mQxAW7HELev2/bSnulsIHh7m5kavwpnOBaKPBXS/5OieUWfHXEJMnrgOpUIxaF
+	 c5J5ltgHzYqh9jvz3bFaWwqCBj3JCLC1ogBw03J6EycpcB1eHBECC1EcxWoD613PRu6Vr
+	 T8QxKEx5OQkTPqR//SKDCtyF0a6/NI9WkY9U4D9YwHIvYoUPjpLs2p3cd3OdI8ap0n/NE
+	 D0u2espIqJgp2G34Y3x5K8EqJhPCihwJiykqUa/cchPHlSb3zfo6BWlbKfT/L3S2p+zzd
+	 Op0vhwYSHGdJH2NqDoVyVCRGj06N+Q7y923I3XfbfsFn93pREL3i8fS/ov8Vd9Mg6QA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798649499;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zZ2NTRVIxWISsTqBRgqrAe5I5MDZRC0QJzV5pAR8WHs=;
+	b=AWGfka7kK4i9hfFjQeTs2eyQ7HfchPwoUik5pvho8YAoP06SlMJru/5Rh4jfYcy6P72x
+	 SQu7+wf3xAA4uICO6PjNkqcqmv2T9PqJotJb/5m5/Xl3dpKiPr7zK8CrHToNLatwKhsM3
+	 aKxJFDF13Fd52wCiuxMtTagTlXALNxrx1xr76K9imvi+ObayybJFNbpUJT9ikClSh3+5Q
+	 mYkEUe+QkMnx7EABSPb2jAxRdjTqzFIFqBfQ5crQNbHC5anuZ3ua99CLL57psjmQRD9vS
+	 3MWRtW3OR7Kjl/H5bKyM6fw0YoORi/YKUFhkq2ZYJlVg8nqmkJeecdgnple1Mum0IUQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86175606A685
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 16:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86175606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aacIA/aS
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdd03bf9e9so5413805e9.0
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 08:22:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798647778; x=1799252578; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KOLGLe4pf6NtT1WTZKNo8mongAlSah80tQ04ZZPXY/M=;
-        b=aacIA/aSrx3TW7u1oHjxrkgqwKBLhM3Z5UPE4O49XCStW3/0xhAvDp5COf//uWODhy
-         pwxhuD2klZbFyq4LO+J/r+0YTfUYg7SPR00H97r9ckDTZevJzOsRdCL5UylgiBbKAGdw
-         JQ1+ns2hCHfhDbvPOrp/sN0TCGrAGfdrgh6RcMcyh70lfiV1HJERWT8dCZPfCnHO7f1D
-         ZKUQ6xfSKHViqBo5BZre0nuHrrZbDfHR5rJpJIdRc0fDuWeN5FX90ydCQ26KIRjkNmhC
-         y3z8tj7kY0nrItqjmIwQeOF03I2Yy4+QToye/aTIseJOQyHF/rPHcSMjOIHtOV4voGAv
-         JEqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798647778; x=1799252578;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KOLGLe4pf6NtT1WTZKNo8mongAlSah80tQ04ZZPXY/M=;
-        b=PeeCfPEbWATvJQm7zlWPciAzYg6l2g/WMAZnYRuZSafSro86X3QcQQA02/xqE/+Mkw
-         Jj/eeJpzRZ3S5ZiEo5I7oFTn14GI1S/JtEXbUG7oYM+Vxyxod5EWrbz8xvm9fhAKMXfa
-         pWV3ISl3dyXt7EOoGmLIMCFulBjNqO6/ZEPlYFrJyPYXJ9BoMTeJUtQXZN2qy8VOVaR7
-         Q9eXcuqZa3d+058kyJA74VprydDDFnLqgxhWYHjG5nP+Ye5nIP4lvcg53OcFRkdEW1CA
-         WLtEoibPffbQKTu8jg2B/pG2Malu2VX+2A/HVzdsU9xo6/6Mh7SZ2r/nIqOziRQDLj/U
-         ZjtA==
-X-Forwarded-Encrypted: i=1; AL+hErFzQkqJKrZMOYRpMl5vKNjSAK1g8P6Iao39nizF3rv/ur3qAZ+rR+cKdlez8tL4GoVTpvs8DlfEOkc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5BmgHcVbwgArYaUCF6xlKSpBEhTU0FfyP2rSgwgOB1SqYjdar
-	ml6YPt/KhEE9BwgmDqyH8JDd9k6S4Upv6iukdP2UFyLrLx8c223mgjhN
-X-Gm-Gg: AZFdTZesr6rsBdiHPEEibN2JFWUiHfabntCgXyAxzG9VSBdNVKkjUrf1jyoi5JWewrO
-	uptZOLg1Q9Usa/SsSUFWXvrj3WQabVMZtAmiqzNRpQtpG05qPoqyKfmo7yKh4RNdh6b0vlu/MOM
-	gbEy8LP7norrzLmTp1mi1aF5M1TRq9iogNSpXjuLHtURnc0a75ExTHK4vyhnp8oOZuj+J0bacF5
-	IA2HwsefcoInuSBbTrO01DqNHp2o8LE3bcesBknKq1eFtnmnAyMeaIzz2bc57I5TOJ1C0wmGt0l
-	Y7AaaCkPIAOXwMjENA/nqRn7zZzp6FNX1S8AVc3YEQcvKwm+JXr4oxlQDhd869XqYTwsaIOs3ke
-	M1f4SbHcZ0IQR3W38wvPiUngOdV+mNFWmob4qxMyI9dBpRFRM+EMh0C6GFkM9enHRQqW2h0peDb
-	5UcYQy9KkUqvhqSE7DK0vQTiTP5n1mflfMHLaDonRfbUlcYDP+Oq4FR+J5XAVcBiFiXSL7TRtKp
-	+VYm2YeDHX9cW31i7G/Vt4tCA7XfK8Fiyk5GZ2ON8ueRTeAWFI1ObHSsPAtU86MIrH2mwq3f0fV
-	jYjZbZJY43FruVF7eXvHOMIjQaopg/KRlVP8cY/Ncnjiyjjd0GB4LLaxj9QN7YTm4bUePtC51lt
-	8BYhp2HRwP1D94TaMchOVQL1lqOw2092Qc7BDMyFqI0636CMgeFgsSMY=
-X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr309228725e9.1.1798647777698;
-        Wed, 30 Dec 2026 08:22:57 -0800 (PST)
-Received: from aether.tail04ad90.ts.net ([151.135.219.163])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm64403966f8f.6.2026.12.30.08.22.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:22:57 -0800 (PST)
-From: =?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	=?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>
-Subject: [PATCH] HID: sensor: custom: Fix out-of-bounds access in sysfs attributes
-Date: Wed, 30 Dec 2026 19:22:54 +0300
-Message-ID: <20261230162254.494795-1-yigitturan29@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 6C5751F000C2;
+	Wed, 30 Dec 2026 16:51:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798649498;
+	bh=zZ2NTRVIxWISsTqBRgqrAe5I5MDZRC0QJzV5pAR8WHs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Vxs/ZAWgH4nyk/3oqeYMwqMIdybwwoKPY6nhgYB9z6LLNDs1hPj7fZvAMxaDgRtSC
+	 4wxxdhmor8f5G0IdZUG6lxX56NGvp0lNF7qGckDK/FEn9eG6LhdnQOIx4FWrO04l57
+	 ta77Xsex/7mJKyRyCvqFVcykFScTfLnTQSDoTaTDQ8dGYxWUZwmql+EvoAbxHxhQYy
+	 DAogrcw/csyd9UJd9cKe0lOCEnp6kiqV1c5vmOt8Q0UP4B2KMGW5rI52lGDC79nz92
+	 8pvcndA3YSgbDedQSVldOuN3oWL4QAgK4ihKNMjsFF6mIWd0FQbmuIVI2KIOImZH1j
+	 ZIAFOa/SInfvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E293B58BDC;
+	Wed, 30 Dec 2026 16:51:37 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 19:51:36 +0300
+Subject: [PATCH v2] iio: magnetometer: ak8975: Fix the scale of the AK09918
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -100,182 +82,159 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-ak8975-ak09918-asa-v2-1-739287cae196@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CMBBEf4Xs2Rq2TYF68j8Mh1JWWBVqWiQaw
+ r9L8e5p8pKZeQtECkwRTtkCgWaO7McN5CED19uxI8HtxiBzWaBELey9MmWK3BishI1WkEJlm0K
+ rgkrYhs9AV37vp5f6x/HV3MhN6Sk1eo6TD5/dOmPq/RXMKFBoqWRrtDLGuXM3WH4cnR+gXtf1C
+ 0Fd3oPGAAAA
+X-Change-ID: 20261215-ak8975-ak09918-asa-e313ab6536e7
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ linux-iio@vger.kernel.org, Danila Tikhonov <danila@mainlining.org>, 
+ stable@vger.kernel.org, Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798649497; l=4457;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=GlzPT3pj9XJJtf5Mfo0QhCOkt2Wi3OdULdPVfvmpPDc=;
+ b=/fHc1qdtiyZeU2eDRGyollqlBaJAqjya+bWZGmpNwN/IFwfjCY/weO0kmpcPOTg3ARdQ7vrtp
+ aIA7obh0RJFCost+dm8JG5UpmA3wDcERY0aHf9q/yhPXeEfoeAciQcf
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Reply-To: karpacho8@gmail.com
 Content-Transfer-Encoding: 8bit
 
-The custom sensor sysfs groups are named "input-<index>-<usage>" and
-"feature-<index>-<usage>", where <index> is the index of the field in its
-HID report. show_value() and store_value() parse it back from the
-attribute name and use it as an index into sensor_inst->fields[]. That
-array only has the fields in the collection of this sensor, taken from all
-reports, so the two indexes differ when:
+From: Karp Arabachyan <karpacho8@gmail.com>
 
- - a report has fields of more than one sensor. The first field of the
-   second sensor has a non-zero index, and the access can be beyond the
-   end of the array.
+The AK09918 is handled like the AK09912, so at probe the driver writes
+the AK09912's fuse ROM access mode (0x1f) to CNTL2 and reads the
+sensitivity adjustment values (ASA) from registers 0x60-0x62. The
+AK09918 datasheet lists neither that mode nor those registers: the
+chip has no fuse ROM, and its sensitivity is fixed at 0.15 uT/LSB. On
+a Samsung Galaxy A13 those registers read 0xff, so the reported scale
+is (255 + 128) / 256 = 1.5 times the true one.
 
- - a sensor uses more than one report ID of the same type. The index
-   restarts at 0 for each report, so the attributes of the second report
-   show the properties of the first one, and a write to a feature value is
-   sent to the wrong report.
+Mark the AK09918 as having no fuse ROM, skip the fuse ROM access for
+it and use an ASA of 128, which means no adjustment. Setting power-down
+mode, so far a part of reading the fuse ROM, stays for all the chips.
 
-The attributes are world-readable. Reading the "minimum" attribute of a
-custom sensor that shares its input report with another sensor gives:
-
-  BUG: KASAN: slab-out-of-bounds in show_value+0xb05/0xb50
-  Read of size 4 at addr ffff888004ec0640 by task python3/57
-
-Look up the field that embeds the device attribute instead of computing
-its position from the name. The sysfs attribute names are unchanged.
-input_field_count has no users left, so remove it.
-
-Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
+Fixes: 89cf93bfb3be ("iio: magnetometer: ak8975: Add AK09118 support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yiğit Turan <yigitturan29@gmail.com>
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
 ---
-Found by code review, not on real hardware. Tested in QEMU with KASAN and
-lockdep on virtual uhid devices, for both cases above: without the patch
-the attributes are wrong and KASAN reports the read, with it all values
-match the report descriptor and there is no report.
+Datasheet: https://www.akm.com/content/dam/documents/products/electronic-compass/ak09918c/ak09918c-en-datasheet.pdf
+(register map in 11.2, CNTL2 modes in 11.3.8)
 
-Tool use: the bug was found, and the patch and the test were written, with
-the help of Claude (an AI assistant).
+The AK09916 may be in the same position, but I have neither the chip
+nor its datasheet, so this patch leaves it alone.
 
- drivers/hid/hid-sensor-custom.c | 60 +-
- 1 file changed, 41 insertions(+), 19 deletions(-)
+Tested on the phone with v7.3, using an earlier version of this patch
+that writes the same registers in the same order.
 
-diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
---- a/drivers/hid/hid-sensor-custom.c
-+++ b/drivers/hid/hid-sensor-custom.c
-@@ -46,7 +46,6 @@ struct hid_sensor_custom {
- 	struct hid_sensor_hub_callbacks callbacks;
- 	int sensor_field_count;
- 	struct hid_sensor_custom_field *fields;
--	int input_field_count;
- 	int input_report_size;
- 	int input_report_recd_size;
- 	bool input_skip_sample;
-@@ -278,12 +277,34 @@ static const struct attribute_group enab
- 	.attrs = enable_sensor_attrs,
+The fix comes from my port of Linux to this phone, written together with
+Claude (an AI coding assistant by Anthropic). Claude wrote the upstream
+version and the commit message. I reviewed the code and moved the
+power-down write in v2, as Claude suggested.
+---
+Changes in v2:
+- Set power-down mode at probe for the AK09918 too (Sashiko, Jonathan)
+- Link to v1: https://patch.msgid.link/20261215-ak8975-ak09918-asa-v1-1-5232d95399cc@gmail.com
+
+To: Jonathan Cameron <jic23@kernel.org>
+To: David Lechner <dlechner@baylibre.com>
+To: Nuno Sá <nuno.sa@analog.com>
+To: Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org
+---
+ drivers/iio/magnetometer/ak8975.c | 33 +++++++++++++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
+index 5e32a61ae..78d21f309 100644
+--- a/drivers/iio/magnetometer/ak8975.c
++++ b/drivers/iio/magnetometer/ak8975.c
+@@ -23,6 +23,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/string.h>
+ #include <linux/time.h>
+ #include <linux/types.h>
+ #include <linux/wait.h>
+@@ -245,6 +246,7 @@ struct ak_def {
+ 	u8 ctrl_masks[MASK_END];
+ 	u8 ctrl_modes[MODE_END];
+ 	u8 data_regs[3];
++	bool no_fuse_rom;
  };
  
-+/*
-+ * The index in an attribute name is the index of the field in its report. It is
-+ * not an index into sensor_inst->fields[], which only has the fields of this
-+ * sensor, from all of its reports. So look up the field that embeds @attr.
-+ */
-+static struct hid_sensor_custom_field *
-+hid_sensor_custom_attr_to_field(struct hid_sensor_custom *sensor_inst,
-+				struct device_attribute *attr)
-+{
-+	int i, j;
-+
-+	for (i = 0; i < sensor_inst->sensor_field_count; ++i) {
-+		for (j = 0; j < HID_CUSTOM_MAX_CORE_ATTRS; ++j) {
-+			if (attr == &sensor_inst->fields[i].sd_attrs[j])
-+				return &sensor_inst->fields[i];
-+		}
-+	}
-+
-+	return NULL;
+ static const struct ak_def ak_def_array[] = {
+@@ -400,6 +402,8 @@ static const struct ak_def ak_def_array[] = {
+ 			AK09912_REG_HXL,
+ 			AK09912_REG_HYL,
+ 			AK09912_REG_HZL},
++		/* Sensitivity is fixed at 0.15 uT/LSB, there is no ASA */
++		.no_fuse_rom = true,
+ 	}
+ };
+ 
+@@ -602,10 +606,9 @@ static int ak8975_setup_irq(struct ak8975_data *data)
+ }
+ 
+ /*
+- * Perform some start-of-day setup, including reading the asa calibration
+- * values and caching them.
++ * Read the sensitivity adjustment values from the fuse ROM.
+  */
+-static int ak8975_setup(struct ak8975_data *data)
++static int ak8975_read_asa(struct ak8975_data *data)
+ {
+ 	struct i2c_client *client = data->client;
+ 	struct device *dev = &client->dev;
+@@ -626,7 +629,29 @@ static int ak8975_setup(struct ak8975_data *data)
+ 	if (ret != sizeof(data->asa))
+ 		return dev_err_probe(dev, -EIO, "Error reading asa data\n");
+ 
+-	/* After reading fuse ROM data set power-down mode */
++	return 0;
 +}
 +
- static ssize_t show_value(struct device *dev, struct device_attribute *attr,
- 			  char *buf)
- {
- 	struct hid_sensor_custom *sensor_inst = dev_get_drvdata(dev);
- 	struct hid_sensor_hub_attribute_info *attribute;
--	int index, usage, field_index;
-+	struct hid_sensor_custom_field *field;
-+	int index, usage;
- 	char name[HID_CUSTOM_NAME_LENGTH];
- 	bool feature = false;
- 	bool input = false;
-@@ -292,19 +313,21 @@ static ssize_t show_value(struct device
- 	if (sscanf(attr->attr.name, "feature-%x-%x-%s", &index, &usage,
- 		   name) == 3) {
- 		feature = true;
--		field_index = index + sensor_inst->input_field_count;
- 	} else if (sscanf(attr->attr.name, "input-%x-%x-%s", &index, &usage,
- 		   name) == 3) {
- 		input = true;
--		field_index = index;
- 	} else
- 		return -EINVAL;
- 
-+	field = hid_sensor_custom_attr_to_field(sensor_inst, attr);
-+	if (!field)
-+		return -EINVAL;
-+	attribute = &field->attribute;
++/*
++ * Perform some start-of-day setup, including reading the asa calibration
++ * values and caching them.
++ */
++static int ak8975_setup(struct ak8975_data *data)
++{
++	struct i2c_client *client = data->client;
++	struct device *dev = &client->dev;
++	int ret;
 +
- 	if (!strncmp(name, "value", strlen("value"))) {
- 		u32 report_id;
- 		int ret;
- 
--		attribute = &sensor_inst->fields[field_index].attribute;
- 		report_id = attribute->report_id;
- 		if (feature) {
- 			u8 values[HID_CUSTOM_MAX_FEATURE_BYTES];
-@@ -357,17 +380,15 @@ static ssize_t show_value(struct device
- 						usage, report_id,
- 						SENSOR_HUB_SYNC, false);
- 	} else if (!strncmp(name, "units", strlen("units")))
--		value = sensor_inst->fields[field_index].attribute.units;
-+		value = attribute->units;
- 	else if (!strncmp(name, "unit-expo", strlen("unit-expo")))
--		value = sensor_inst->fields[field_index].attribute.unit_expo;
-+		value = attribute->unit_expo;
- 	else if (!strncmp(name, "size", strlen("size")))
--		value = sensor_inst->fields[field_index].attribute.size;
-+		value = attribute->size;
- 	else if (!strncmp(name, "minimum", strlen("minimum")))
--		value = sensor_inst->fields[field_index].attribute.
--							logical_minimum;
-+		value = attribute->logical_minimum;
- 	else if (!strncmp(name, "maximum", strlen("maximum")))
--		value = sensor_inst->fields[field_index].attribute.
--							logical_maximum;
-+		value = attribute->logical_maximum;
- 	else if (!strncmp(name, "name", strlen("name"))) {
- 		struct hid_custom_usage_desc *usage_desc;
- 
-@@ -389,14 +410,17 @@ static ssize_t store_value(struct device
- 			   const char *buf, size_t count)
- {
- 	struct hid_sensor_custom *sensor_inst = dev_get_drvdata(dev);
--	int index, field_index, usage;
-+	struct hid_sensor_custom_field *field;
-+	int index, usage;
- 	char name[HID_CUSTOM_NAME_LENGTH];
- 	int value, ret;
- 
- 	if (sscanf(attr->attr.name, "feature-%x-%x-%s", &index, &usage,
--		   name) == 3) {
--		field_index = index + sensor_inst->input_field_count;
--	} else
-+		   name) != 3)
-+		return -EINVAL;
++	if (data->def->no_fuse_rom) {
++		/* ASA = 128 means no adjustment in raw_to_gauss() */
++		memset(data->asa, 128, sizeof(data->asa));
++	} else {
++		ret = ak8975_read_asa(data);
++		if (ret)
++			return ret;
++	}
 +
-+	field = hid_sensor_custom_attr_to_field(sensor_inst, attr);
-+	if (!field)
- 		return -EINVAL;
- 
- 	if (!strncmp(name, "value", strlen("value"))) {
-@@ -405,8 +429,7 @@ static ssize_t store_value(struct device
- 		if (kstrtoint(buf, 0, &value) != 0)
- 			return -EINVAL;
- 
--		report_id = sensor_inst->fields[field_index].attribute.
--								report_id;
-+		report_id = field->attribute.report_id;
- 		ret = sensor_hub_set_feature(sensor_inst->hsdev, report_id,
- 					     index, sizeof(value), &value);
- 		if (ret)
-@@ -516,7 +539,6 @@ static int hid_sensor_custom_add_field(s
- 			 sizeof(sensor_field->group_name),
- 			 "input-%x-%x", sensor_field->attribute.index,
- 			 sensor_field->attribute.attrib_id);
--		sensor_inst->input_field_count++;
- 		sensor_inst->input_report_size += (field->report_size *
- 						   field->report_count) / 8;
- 	}
++	/* Leave the chip in power-down mode until the first reading */
+ 	ret = ak8975_set_mode(data, POWER_DOWN);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret, "Error in setting power-down mode\n");
+
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-ak8975-ak09918-asa-e313ab6536e7
+
+Best regards,
+--  
+Karp Arabachyan <karpacho8@gmail.com>
+
+
