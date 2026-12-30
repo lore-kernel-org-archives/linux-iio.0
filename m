@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639219;
-	b=K4LH5AgSKetO4SFzFKMEGBU6IptMyXu6x29ZO8g2kBzvYSuO04/Z+QMmrVPkQl9w5pqI
-	 cNYwv3xhf8v6bsC8Cq0N0sFxEMC8Mtaip/LFO3HLQ4puE0VuXwdwCuqGN79JUIIRW4qTL
-	 29XRFnaobqjvJ1VEwg46OkjCBIcXIYiSj+Z6pDmFEeybLZsdZ+oefnul8Glw98YCf6ac3
-	 JgttUjLfVWvK1LYMSU/izd7IvWAHt4z0xaQdbeohXWut5jvl4EThbIj8tA8JmgGXsp7BZ
-	 amA116fGMg27U5QVPdAqntsAHB5vJFUb/PLpTcu/MBAb+iIGA9F1PvgvmJJe90bBLzw==
+	t=1798639335;
+	b=YWbtwkUUKcejpiXPRTsFbbUi5L9pXB3IgQ2RHdM+Phq9mA2jk2/qb5sz9JKEkurUA/Kq
+	 Pxcp2tRBusRUi5GiTTQKTR9JFo/MDby3ALK3dLKsH4VFoHU/8pnLjVsp+dA6w9ROPv4LL
+	 dTg3t1hqAhHwNc+tCwuBbUU192RPlxK4Xgu9ee9+8XfR6q0+8wKqiCd5qpYHPpR/81wtc
+	 9I+TW/D2I2Lc8ohFnRXLUozEumrn6J8/XeP9TjMXsG3oohjRqkfYU7Kw51W9rDuf8ZUVf
+	 P5rU7ad8PurSQcstj8TIch0szztSNDoMyW3eysWWguMSRMtyGBwQxtwEf00eVOkvwow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639335;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qWxIdRA31bts0aRGGyzJ4tOlsPe3pVgcJA7SVFP/cQE=;
-	b=4iq6hIt6m6aWw421Knzr7fwP0u3cCfAT/a/Lh+orxCUS5/K6fIJ2R2RbtXacn+p7mwk/
-	 ZPJEnkyEN2+sbUGw85YS4uSUBks+JY1xdxeVNgl5Wf9v3oqeiJPokjAGvP5mNxVAVs3Qh
-	 RB174Y++Dl5VGfCL1DglXU4rbKbh7t7qVT+ts1MF5o0CYdrWN8mSlgK4nCxSYEog/Am0K
-	 8EOUOF94Kmj4BFJCAEmCyfDs8XfGMq5xJKJLm/nt2/nTx8eHyBzvy8QGxfhDqV9rhPGuI
-	 SLz3Zi0NjQk+RboFYXcUpxJYEaVM31dN40N7wO21Ke6BsXZSajPv3yj0Ka6PdB2nf0Q==
+	bh=nE6jRhZX9l8O/5nAiNxNPRv+2XFwHY7jDNSiT+CtoEI=;
+	b=0rk9G+P2mATOG6pf4gwKQuB+BT6RpKCNQVyzCw3aXzpo98IPq231G9MHYiNKyY/pBsw4
+	 i2LnET6F14lPRW7FWadEvCuTBKdzlHXcmpdvWA/aXsu037YX/KSEkV7iCqNLyJZk/IePR
+	 8pAxhAsN9Y3WL9JjmjEagjfEqEiKDGr7erw32ASCNDZiU/g2VaPWfko0k1mjDI8B3HitW
+	 ENShyd4rC54mMFMSJ294d2iWrwh0N2wB6d1dq3iAmWErfQSLXzi8CBWKfsCCffhEprphA
+	 hXfods9Z0SflHBGiLQEQhEIRu9DF8bQB33ROexfobQNJurv+PbvrLT+dABq33zlDJzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UogwUFzB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U273901f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696BC606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 14:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B38F606A31F
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 14:02:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UogwUFzB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3861F000D9;
-	Wed, 30 Dec 2026 14:00:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U273901f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A73F1F000D9;
+	Wed, 30 Dec 2026 14:02:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798639218;
-	bh=qWxIdRA31bts0aRGGyzJ4tOlsPe3pVgcJA7SVFP/cQE=;
+	s=k20260515; t=1798639335;
+	bh=nE6jRhZX9l8O/5nAiNxNPRv+2XFwHY7jDNSiT+CtoEI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UogwUFzBadSYDQCzSdZz5piZ8Mczn9NsJzR9A/5ibjbYXYAex8ZoZoBoq59vMIfBt
-	 dkLjgswkLCqYY3HmaOX9g9UAazAJaHHHE7TPfggdWWVlWWYY64IC4wWwMs5VN/m4sh
-	 4NGMW9uxLG9grXnglsq4G5TyIvTG9BMhvMUkI0sWnfbjS634NcIKInIR3gTeeLj4iA
-	 1KK5yLe3726TyJoUCWaTLg0xHEm62y1OZvYa996lsdPvYkbaeD9SqEVIxMLmNtKBrT
-	 gPAGp4BxKZkkV/8hDBEgfZr/Ti8YGvzuAATUAa/X/BDG/vYggYWkEtSix+ft+s3Ni9
-	 XTKYWI3UbmqAA==
-Date: Wed, 30 Dec 2026 14:00:13 +0000
+	b=U273901fLB5X3NnmKQj83lm72uCs/qreG9cUZ2fAs/A/xjeD03bpGo0+DNAsDwfKP
+	 lfxjA1LgDzhCofswKGYrP6C9XfdhtTnZTe00eaRzyzy/y2LcKbABdr2sjBaErtWVyU
+	 sdyWJNEMwV2Qw6ihdCSXYaqLTJpJbn2TMbUSjxecy8eXQFFFBvbPv1lB5kJYAroMfK
+	 4Zac/lzrVqobJRoRPWsyCL0q6+MnOAfIrU5ejbaMnf/sr769AHW3xq5yeStYZiRf/j
+	 rQtYvUt3zMt0VNddzbgh9N6yzISpPzHRhfEpKfyMFykWbdnHocu9WHRBsYut1kU3ar
+	 RUv2TqZJ2cISg==
+Date: Wed, 30 Dec 2026 14:02:03 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
 Cc: maoyixie.tju@gmail.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
@@ -52,12 +52,12 @@ Cc: maoyixie.tju@gmail.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
  <marcelo.schmitt@analog.com>, Marek Vasut <marek.vasut@mailbox.org>,
  Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, linux@analog.com,
  linux-iio@vger.kernel.org
-Subject: Re: [PATCH 7/8] iio: gyro: adxrs290: check the HPF index in
- adxrs290_read_raw()
-Message-ID: <20261230140013.0c2f9ad5@jic23-hlaptop>
-In-Reply-To: <20261214-iio-register-value-checks-v1-7-2b1df35ea10b@gmail.com>
+Subject: Re: [PATCH 8/8] iio: magnetometer: yamaha-yas530: handle unknown
+ YAS530 versions
+Message-ID: <20261230140203.47d8fe5c@jic23-hlaptop>
+In-Reply-To: <20261214-iio-register-value-checks-v1-8-2b1df35ea10b@gmail.com>
 References: <20261214-iio-register-value-checks-v1-0-2b1df35ea10b@gmail.com>
-	<20261214-iio-register-value-checks-v1-7-2b1df35ea10b@gmail.com>
+	<20261214-iio-register-value-checks-v1-8-2b1df35ea10b@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,49 +71,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 14:44:07 +0800
+On Mon, 14 Dec 2026 14:44:08 +0800
 Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org> wrote:
 
 > From: Maoyi Xie <maoyixie.tju@gmail.com>
 > 
-> adxrs290_probe() caches the 4-bit HPF field of the FILTER register.
-> adxrs290_read_raw() uses it as an index into
-> adxrs290_hpf_3db_freq_hz_table[] without a check. The table has 11
-> rows, so codes 11 to 15 read past its end. The data sheet defines only
-> codes 0 to 10, and the driver selects no other code. So this needs a
-> chip or bus that returns a value it should not.
+> yas530_get_calibration_data() takes the YAS530 version from two bits.
+> yas5xx_probe() prints version_names[version], and that array has two
+> entries. Version 2 or 3 reads past it into other fields of the chip
+> info. Version 2 prints a garbage name. On a 64-bit kernel, version 3
+> takes two integer fields as the string pointer.
 > 
-> Check the index against the table size and return -ERANGE.
+> The measurement code already uses the version B coefficient for any
+> version other than A. Warn about an unknown version and keep the
+> version B settings.
 > 
 > Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Applied.
-Thanks,
+Applied thanks.
 
 Jonathan
-
-> ---
-> Found with a CodeQL-based static analysis tool that we are developing.
-> Reproduced in a userspace harness under ASan and UBSan. Not tested on
-> hardware.
-> 
-> I used an LLM to help write the harness and this patch.
-> ---
->  drivers/iio/gyro/adxrs290.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/iio/gyro/adxrs290.c b/drivers/iio/gyro/adxrs290.c
-> index 4e6977ece304..e1bba27760b5 100644
-> --- a/drivers/iio/gyro/adxrs290.c
-> +++ b/drivers/iio/gyro/adxrs290.c
-> @@ -333,6 +333,9 @@ static int adxrs290_read_raw(struct iio_dev *indio_dev,
->  		switch (chan->type) {
->  		case IIO_ANGL_VEL:
->  			t = st->hpf_3db_freq_idx;
-> +			if (t >= ARRAY_SIZE(adxrs290_hpf_3db_freq_hz_table))
-> +				return -ERANGE;
-> +
->  			*val = adxrs290_hpf_3db_freq_hz_table[t][0];
->  			*val2 = adxrs290_hpf_3db_freq_hz_table[t][1];
->  			return IIO_VAL_INT_PLUS_MICRO;
-> 
-
