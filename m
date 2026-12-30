@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640169;
-	b=Xoo68azgPTQ3BvZDbPMG6kbVwSsOuZVllqhWvLelpxy41obfD7aCGORmFqTblx+lCA/t
-	 o3gYhQUJrhp3M/SII7b5iql4bfHOe5CS1TSjdWznGaqqOM75noWDrMbJu+URC0IQy17zd
-	 59LljjJGLC6bp6XkQHKKmb/NAMDqTdoRv1Fkp/4PcANlYuPwUMPZLP4cMtl6wWRowG3Zu
-	 x6LVcEBlQofXjidPE8LD/3skKVGy0AfTmA1uK5sTLPf/DSCtOU8CBGh3I3cxHpwkgkRG8
-	 jWVsiEqet8rO7mD9uEiwx7IZH6cM4zanY3JHeIxo9So4H6vdRAPhyC3IjOQvZ8syJjA==
+	t=1798640326;
+	b=kkhs1srWjOL71jsxTfnW2M2EKbhGJq5BsyGXi9HebBQhWIGd65hmnlljZOluhwubK9vb
+	 3jJea5Q6x3DkapHyR071KEhRr2Dwm9p1pGL/XTLvZAs7d7vHbEHtGOnwDYqov54J6Eo5m
+	 2JxHlxE7nHaYc9KenPU8yYGNhd1g2T+PSoCoTJpmgxYp14FdOrxWmNplrktDS3IQdYoOS
+	 IcCVOlazHGALVjECkxnZOU/oua2YBleZNU6dgusNEWzCwNtOsc7KWIZQsDMIWecL1+XQ0
+	 96qhcBhHH4nZyM4iQLS4w1TV7tPv2VLrSbR6kWjEW3imbnNEGyhiiF/1gL43r9SWfbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640326;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VKBNffB1IrbntqIjfAXD5FqNT95lNWKsj61Cn+L1Znk=;
-	b=ldkcpwR56ewl2LiuZNg9VSBfM0DWkNpt7iXAkq5j1xa/SxKih0RJTWWlgIIJE2bZdCdp
-	 cUlXoBoHvmlrqvoMe/LiQj/Qm+EV7eWMOXOMISjZUkE4+fHBo4alvTwoujHMMcufX+WnD
-	 84GDrFzSkyBmc3G3z3flujNSjdqimCn0BrizoMkhJ64V79lXaPJxQtbqhAOuHOf0ZVRWb
-	 cDFf2xnk0UhqWz+Xwi9cfCAfoFwoi2tqUSnpaRxwLDFm1Ozk6Sh7g+e5BUukX1uoinBWi
-	 Kk+pCzjW5nGEDG6whSvbWV8hQx0uP1A97xXNiNziMNWzqQMD6DGi4UKcQkDaDvkpJuA==
+	bh=ILjKVa3Pl6xUoBHkaBCu4bvhFeE+zVN4n/O8iTqIY5k=;
+	b=s8Q9zTx026f7s5ftvi6E7OVRZHdFF5/f2+izyaQEWqiLdj+t2ERelcZSEipR0QzRkUvW
+	 Mqnv8XMExAe3dHKnrMICOcYTtY85jgDFW8X0HUOm26XTfZH+rO+kwn2sxYud0AaLibtUr
+	 IqQuxusNhz039oou3aqiFD+PLltEA+RlNux0C872KCB2v8Ad0ET0ntTc/FRnYSAMB4URF
+	 IBhvGL8kNJItLZTmN335hWibTJLueDUHDTZ5VdYAvuIRc1SzMtKUX+vyao5m3Fxpwk3QT
+	 6pqKG7XuHvZWpGyUG4lNoz/s2BIdGRgYc1zqEndTu3SmLYgHt/MyUwx8FMJh/OOUqBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK7w0Ify;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKR9vWAo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BBE606A31F;
-	Wed, 30 Dec 2026 14:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC2A606A68A
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 14:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK7w0Ify
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007A11F000DA;
-	Wed, 30 Dec 2026 14:16:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKR9vWAo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B87C1F000D9;
+	Wed, 30 Dec 2026 14:18:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640168;
-	bh=VKBNffB1IrbntqIjfAXD5FqNT95lNWKsj61Cn+L1Znk=;
+	s=k20260515; t=1798640326;
+	bh=ILjKVa3Pl6xUoBHkaBCu4bvhFeE+zVN4n/O8iTqIY5k=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DK7w0IfyE/uDtXJSo73/2X2xU+JcyuyW3bmTNi+3LnSeYwruoma3UCORc1QryTQiZ
-	 HWK4XltHccuzIm64oKPB9RTnrDejrr9rA1pepy4PeBanGwFB5Rghc7Hf7nnPbxnttb
-	 gz6M9FYdh0YdRNwAgDnmBxNWRxIFAmXzKawRWBjflmWFkS9hJ6h6/LNgRy9RkYfkN2
-	 wKia7pVxc3jCvMAO2LSkDNFINzl+UgRWKKQyS4NjzFC5OsngXDjGt7E6WQuASlcjVF
-	 mk/ekEIh4Lo+VlQF0SCw2w9sc3LsHcsfUcYaL3nYPF/Qwd/mHRf4y+eT/0wYl2wTNf
-	 z2waN7mgPlCpg==
-Date: Wed, 30 Dec 2026 14:15:59 +0000
+	b=EKR9vWAoB6l2DwOPcxVBoVYEBTeC/64xhSnvjMwbugSfTrYn+9QNGSVYamSDCXHNf
+	 8zo6MEF7rQh2OAvTg9WkIvzhk3FgsJaL9kNmNU6NixZF55rFwJCmNQLcbLAGf2wbo9
+	 K/sHpj9kPlptTv1L/AL/M58tDg7jfrHyqrxrydXCk1J9Afc/+YZoodr2vneYv5YcgQ
+	 7p7mVJzyAr1ZY7Fweel9ZlN/Rh2eP1KfVcqYsJmKyPV4XMn5n0giRQF3n+Xv0FxkTL
+	 FI0dP51aaniU5C+zUhJ5d1+VbBQyP5Z5FX0CZKYRgm0iuCnOV1h6Qt3idPFWBQ4YA7
+	 dNTXfnLoxzgHA==
+Date: Wed, 30 Dec 2026 14:18:38 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-iio@vger.kernel.org,
- linux-staging@lists.linux.dev, linux@analog.com, Marcelo Schmitt
- <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v4 6/8] staging: iio: impedance-analyzer: ad5933: clean
- up frequency handling
-Message-ID: <20261230141559.5b8e87a6@jic23-hlaptop>
-In-Reply-To: <20261214145256.196744-7-punnaysharma805@gmail.com>
-References: <20261214145256.196744-1-punnaysharma805@gmail.com>
-	<20261214145256.196744-7-punnaysharma805@gmail.com>
+To: "Kurt Borja" <kuurtb@gmail.com>
+Cc: "David Lechner (TI)" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>,
+ <linux-iio@vger.kernel.org>, "Chris Hall" <c-hall@ti.com>, "Patrick
+ Edwards" <pedwards@ti.com>, "Joshua Crofts" <crofts@kernel.org>
+Subject: Re: [PATCH v2] iio: adc: ti-ads1018: enable vdd supply
+Message-ID: <20261230141838.4ab0f16d@jic23-hlaptop>
+In-Reply-To: <DNKW0JDH9E10.9SY5EV3ZXAHK@gmail.com>
+References: <20261214-ti-ads1018-vdd-supply-v2-1-214c636f3c92@baylibre.com>
+	<DNKW0JDH9E10.9SY5EV3ZXAHK@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,22 +65,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 20:22:54 +0530
-Punnay Sharma <punnaysharma805@gmail.com> wrote:
+On Mon, 14 Dec 2026 21:41:50 -0300
+"Kurt Borja" <kuurtb@gmail.com> wrote:
 
-> ad5933_set_freq() takes the frequency as unsigned long, but it is at
-> most 100 kHz and gets stored in an unsigned int. ad5933_show_frequency()
-> still uses BIT(27) and 0xFFFFFF, and casts both sides of a multiply to
-> u64 although freqreg already is u64.
+> On Mon Dec 14, 2026 at 1:37 PM -03, David Lechner (TI) wrote:
+> > Get and enable the vdd supply in probe, and wait for the power-up reset.
+> >
+> > The devicetree binding requires vdd-supply, but the driver never enabled
+> > it, so the chip only worked if the regulator happened to be on already.
+> > The datasheet says to wait about 50 us after VDD is stable before
+> > communicating with the chip.
+> >
+> > Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> > Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>  
 > 
-> Take an unsigned int in ad5933_set_freq(), like the helpers, use the
-> frequency defines in ad5933_show_frequency() and drop the casts. No
-> functional change.
-> 
-> Suggested-by: Andy Shevchenko <andy@kernel.org>
-> Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
-Stands on it's own, so applied.
+> Reviewed-by: Kurt Borja <kuurtb@gmail.com>
+Applied,
 
-thanks,
+Thanks,
 
 Jonathan
