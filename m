@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645082;
-	b=CT5Jtnv2PalyJf/fH1Js1nxqd37KRmwYti8+KRBMJ8qfQ3twlCXipfDC8ON9DlMaw0zw
-	 0E+j4SNGnJ8ZMPob1rGLL/ymiF1ejlGwXnhWNXD9Psd4lC/A72tfchnQ2o+cXxWyqG0bL
-	 HBJP60SGmr3XdMeVaqDINAFSmr2Pqot6axP3XTEqZOYITiU9U9xXORLydgDBLtyygOTwq
-	 hjL5NLNracsPpED0Q0UddQAuolPQxI7EaJUcwwc3zGDqBC0j6NT0JyBXV25nUJ2s66K7K
-	 85EoY8l5v2fpdLWBfxz5EWJqLBvo3X/sui6n5Uv+IfP1MXYSTB4mIrY9TVyAFKkisrQ==
+	t=1798645592;
+	b=nNq0vQv144S2LcQfk61EMYV0k86794QgHyNlRYYfINokZ9aLBMhGoPf79FIbIWTcCsLZ
+	 bGKQbW7CbKUbXigsv8VNgpeKtWlgFSapT0stxBtzNUq4hMRYddDyu8UVreiGjcM+NBrEL
+	 ZImwyFLsE9qXNHBzL/VfHA4uzU1XsNZ9floe4BM+bVhE+mUI7baLHPdC2h2dXCE+zP8g/
+	 X96FYQ2upFosCFDy+wHrJPc9zGvy3FWsoOmu93sBmQ8lvQ7Zd2sA+MFvSt7KOi9qyiv0t
+	 8EYuKHOzVM2hPV6zZNBeEDCLAjPzcy4lIPRx044d2TBYdL1vTEl1OhmBjjwr5JVShBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645592;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sV/x8QHi6iTBY/aW2Ey0GnWT3tXr8Oilzm1M7LIjPhg=;
-	b=SGHwdxaHez2s+WgXClEwLuyQad2UVjbOlZ2pSftViMSHN1psUc4j6hTcArQZTeY+QyVO
-	 tMromoMYUAkHzJFrdnv4KQRUplSHREbNBAKNY8GADBGlbmQGHPrVCYoA5WdtudNypWztd
-	 jKFcXagVjRClWv1JN92C6tnq8qM6hqWpnCEVSKBu/N0xUkAdHvbI+AJ40t0TyqdmtzVTe
-	 4qMOgBD08Rf3YBqh0xRBlkWHhdYTnkdi6MCASsppztNDwc0PxgGjXmNAeFlBj/lfGlU4Z
-	 Z4NlK5/rVcLmgCMDhLzgPuboFyNNNfnb36jha+EW6Vdn5FfxYRb5hIoaFgFQhsYI1lQ==
+	bh=C+om5HrqJX4X5PeJGWkXRXc7ryHAe33O4CK3wr7C9jc=;
+	b=K/CvOoivZAgSlxE9HJvYCUVEiIMGblBREP2GhrSU/AzxeqoyymAmJ2RDQqWZD7ZXlgVQ
+	 Qeqfugo8EKoscN+Pp/5JWElgKRWfD2Zh7aY3iHZH4CxzN3U9Gtk/F1Z/t+dbK820b054w
+	 mydsgyjF/jhL0gS0uRQhwu3n/BTgCWZgta2rqr8AmkanH6+B/NK7FAuffzJD+a/Dwh0Ro
+	 WdI9t1mezTnw7RKY45s/uzCqC69MqNTtLvV6Nz0pdmNr3e1FQTw4nKIf5wHUEoAdKrobT
+	 Ws5h5tgAoPTiG/F8hROgqsgcVdy3VDJJPqkzxJEtpMoOI2NkIrDJBY+Flko/WmPvpBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acRrMxOB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKbgjfPE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4044606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 15:38:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF631606A31F;
+	Wed, 30 Dec 2026 15:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acRrMxOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB041F000D9;
-	Wed, 30 Dec 2026 15:37:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKbgjfPE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C5F1F000D9;
+	Wed, 30 Dec 2026 15:46:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645082;
-	bh=sV/x8QHi6iTBY/aW2Ey0GnWT3tXr8Oilzm1M7LIjPhg=;
+	s=k20260515; t=1798645591;
+	bh=C+om5HrqJX4X5PeJGWkXRXc7ryHAe33O4CK3wr7C9jc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=acRrMxOBI0OpX7cVjMyKtS9IXFXSiG4Kv8QvlgS2nL+R9yE5qq/Ebny3kQVtcsLhs
-	 NAVYGkFeNmhZGOaMxdUlODpB6kPNg58iiEwjhCCT/w0qECmJYqff7Ru2H1yfSVem3u
-	 SyxAPZz3G74WZj3D82Ne/JRobv51REZXN2BaFcqsw9L66PkPT1M+5ULwO1woP2N7zc
-	 k08MuzCBWFP/O5WZ5/UTGRQlGeBUkCnxI4nvyljdqyP+TOe+FH9T3P6peWqPdOekxY
-	 g36d/V6vJdx8BMTU5cBgv3lFng8N+GQJCFy0dqb3abAHREs+bKprH9ltVzq5VmKN1e
-	 2j7lBEGdxcyUA==
-Date: Wed, 30 Dec 2026 15:37:54 +0000
+	b=EKbgjfPEi/9vGd5nteLqWPQ5oT1J6RbDJQ2Lk/uBtu5IDNs02kTOjQjcc5XGAZFVJ
+	 gGpqO3YKmpg4EdRVKOtDsUoomOfkVTEAD3LVDDbIeO06qel1IhgDHkj1M3ZKAJQW9i
+	 VlxLu8qTlumJK7A4lWFh1rX2yY1QR9HmQ4y1mjk3/sZ1+XDVcjYe/Pz/vtyYtGUB7C
+	 No+hXweNgBawiGdFy011nAcAEUUfpHEtfzP9xLjWtToAZf5OcaN2UQrZh/DSWLwRQq
+	 CqVpUOXJcNSN0l5yFdhrSsvPtZpwwo7JwBzk72ib6jseOtIQKAgwVqmj0EjRLiBBlm
+	 8WUOnZFNLOAfg==
+Date: Wed, 30 Dec 2026 15:46:23 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: "Siratul Islam" <siratul.islam@linux.dev>
-Cc: "He Xin" <hexin@hexin.host>, "Andy Shevchenko"
- <andriy.shevchenko@intel.com>, "David Lechner" <dlechner@baylibre.com>,
- "Nuno =?UTF-8?B?U8Oh?=" <nuno.sa@analog.com>, "Andy Shevchenko"
- <andy@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH RFC 0/4] iio: add mount matrix helpers to core
-Message-ID: <20261230153754.5931ea65@jic23-hlaptop>
-In-Reply-To: <7b83a19a0b5d403c413df47e2f1b2e2398e9650c@linux.dev>
-References: <20261216-rfc-iio-core-mount-matrix-v1-0-6401b319bd8e@linux.dev>
-	<ayHptuaj_4fey7r-@ashevche-desk.local>
-	<921f1dee-0575-431b-abb3-72ba271870c5@hexin.host>
-	<7b83a19a0b5d403c413df47e2f1b2e2398e9650c@linux.dev>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Joscha Loos <j.loos@posteo.net>, dlechner@baylibre.com, andy@kernel.org,
+ nuno.sa@analog.com, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] iio: buffer-dma: reset next_dequeue when buffer is
+ enabled
+Message-ID: <20261230154623.047e9f46@jic23-hlaptop>
+In-Reply-To: <aymHd8t9GmQQuMv4@ashevche-desk.local>
+References: <20261217150207.d773ad75835c4f47@analog.com>
+	<20261221195059.384822-1-j.loos@posteo.net>
+	<aymHd8t9GmQQuMv4@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,82 +65,70 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 16:17:42 +0000
-"Siratul Islam" <siratul.islam@linux.dev> wrote:
+On Mon, 21 Dec 2026 22:09:27 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> December 16, 2026 at 5:19 PM, "He Xin" <hexin@hexin.host> wrote:
-> 
-> 
+> On Mon, Dec 21, 2026 at 07:51:16PM +0000, Joscha Loos wrote:
+> > Reading an odd number of times from a DMA buffer can lead to a
+> > desynchronization between which buffer is submitted and which is
+> > marked as next dequeue.
 > > 
-> > Hi Andy, Siratul,
+> > When the buffer is created or reconfigured,
+> > `iio_dma_buffer_request_update()` appends each block to
+> > `queue->incoming` starting from block 0.
+> > Later when the buffer is disabled and re-enabled,
+> > `iio_dma_buffer_enable()` submits block 0 first, regardless of which
+> > block was read last. The value in `queue->fileio.next_dequeue`,
+> > however, is not reset and therefore depends on which buffer
+> > was read last.
+> > 
+> > As a result, if userspace disables the buffer while `next_dequeue` is on
+> > any block other than the first, userspace reads stale data for one
+> > block-read after the next enable.
+> > 
+> > The fix resets the `next_dequeue` to 0 before the buffer block is
+> > submitted.  
+> 
+> ...
+> 
+> >  	queue->fileio.block_size = size;
+> >  	queue->fileio.active_block = NULL;  
+> 
 > >   
-> > > 
-> > > Yes, this is almost good. We need to think how to get rid of that
-> > >  ext_info (or minimise it to some boolean flag) to get better approach.
-> > >   
-> > In a separate QEMU prototype I tried a channel flag and had the core
-> > create just the sysfs attribute. On a synthetic device the name, mode
-> > and contents of in_accel_mount_matrix were unchanged, but
-> > iio_read_channel_ext_info(chan, "mount_matrix", buf) returned
-> > -EINVAL instead of 28 bytes.  
-> We want to move "mount_matrix" out of ext_info so I think this is expected.
-> Do we need to preserve this very specific behavior of calling this function with 
-> these exact arguments ("mount_matrix")?. iio_read_channel_ext_info
-> still behaves the same. We are not breaking userspace, 
-> as far as I can tell (or are we?)
-> > 
-> > iio-mux and iio-rescale copy the source channel's ext_info array.
-> > If we use a flag, could the core populate an ext_info entry at
-> > registration and preserve the driver's sharing mode? In my prototype,
-> > keeping IIO_MOUNT_MATRIX() with a common getter preserved both sysfs
-> > and consumer reads for all four sharing modes.  
-> We can keep some predefined ext_info tables in the core and fill ext_info entry at
-> registration. But many drivers define iio_chan_spec arrays as const so I'm not sure how we can 
-> modify it inside the core. I'm also not yet sure if the added complexity for this would be worth it.
-> I'd need some opinion on this. Otherwise the flag approach sound the simplest to me.
-> Something like
 > 
-> .has_mount_matrix = 1, .mount_matrix_shared_by = IIO_SHARED_BY_*
-
-One option that leaves things less flexible would be to just decide that
-for all new drivers that mount_matrix is device side.  At that point it
-isn't a channel specific thing and we can treat it like some of the other
-core generated attributes name / label etc.  Create it automatically if
-any mount matrix was stored before iio_device_register().
-
-Shared by dir is easy to handle. Do we have many more specific ones?
-Seems there are some.  So, how about
-
-iio_register_mount_matrix_from_fw(struct device *dev, struct iio_dev *indio_dev,
-				  char *acpi_method, enum iio_shared_by,
-				  bool output, enum iio_chan_type)
-(let's rule out separate!)
-
-and stash the information to build the attribute in the iio_dev_opaque?
-
-Then generate it directly.  Add a note that for new drivers expectation is
-IIO_SHARED_BY_ALL, perhaps even providing and _ext version with all the properties
-and a default one with the signature or your original form.
-
+> This blank line is not needed as the new code belongs to the above group of
+> initialisations.
 > 
-> > 
-> > One case for a separate firmware reader [1] is st_lsm6dsx. It reads
-> > one matrix per chip before registering several IIO devices. Would it
-> > make sense to factor the lookup out of the registration helper so
-> > that driver can keep a single firmware read and its shared storage?  
-> Nice find! It depends on how many drivers use this and if it's really worth the additional 
-> complexity. I'm not sure we really need to cover every possible case. 
-> We are adding helpers to minimize duplications that most drivers end up with.
-> A few drivers with complex requirements can still use the old way. But I think 
-> we need more opinions on this.
-
-I'd leave the fiddly cases alone at least for now.
-
-> > 
-> > [1] https://lore.kernel.org/r/axfCttxe1PJyTLWr@ashevche-desk.local/
-> > 
-> > Thanks,
-> > He Xin
-> >  
+> > +	queue->fileio.next_dequeue = 0;
+> > +  
 > 
+> But do not resend just for this, I hope Jonathan can tweak this.
+> 
+
+It's an area I haven't looked at for a long time and is complex so I'll
+be wanting a tag from Nuno before considering pick this up.
+Also, sashiko seems to disagree about stale data
+
+https://sashiko.dev/#/patchset/20261221195059.384822-1-j.loos%40posteo.net
+
+Does userspace actually read stale data here?
+iio_dma_buffer_request_update() sets all input fileio blocks to
+IIO_BLOCK_STATE_QUEUED, and iio_dma_buffer_enable() submits them as
+IIO_BLOCK_STATE_ACTIVE.  iio_dma_buffer_dequeue() returns NULL until
+block->state is IIO_BLOCK_STATE_DONE, so unwritten stale data is not read.
+Once block 0 finishes while block 1 is still active, iio_dma_buffer_usage()
+reports available data while iio_dma_buffer_dequeue() checks block 1 and
+returns NULL.  O_NONBLOCK reads get -EAGAIN and blocking reads in
+iio_buffer_read() spin until block 1 completes, delivering it before block 0
+
+I haven't looked at why you are seeing different from this or where it
+is going wrong, so please take a look.
+
+Also, please send new versions as new threads. Deeply nested versions
+like you have here are both hard to read and end up way back in
+reviewer's inboxes!
+
+Thanks
+
+Jonathan
 
