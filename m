@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661419;
-	b=2ahQPMwECtQkLGB6j3L7m8hv+yo9Uzp7Zp2PDPnzhP34EBZwi7xg6rN+94/RokxNIcQa
-	 Rapq06E5DifjRV7Z1MBrBKOns3Vdgh4Y+horzZ8j7+KkOSSya9EBx6QktvAoKfWCJhexD
-	 Z+BbenRNeVgDEm31nRljLxOtPj71KkDv2Kx2tBXF7gkBwqnXRaKlCBh50nQk5p9mZnniE
-	 SOPR6/K60Sg6hXKUwgx4iyfNAuu5vfAyTx2mjh5RlPv4EpOm7a6UmPJVdfRrmRhKk8uTs
-	 /qqEWsd+2FrI3kM7uyswrt7tn5gZFoVUHJVVihdmRRE69iFyLwUSZpw1akfemI6QE1w==
+	t=1798661420;
+	b=1I+kvaaoGQeoCFYwqKkg8MzI950pNEagjJXgIf/+CjWBHBPw+PpA1L4LmmQtcyCZZwJg
+	 dK6v0ch0UH4LwbdhVE7Ig4Z7+gJLlp0AtFEfSW6y6kOWNDc3QKQ5KaC18BUvlxXPCJE+F
+	 B5v1BCetFx+R0ceaUZj1qM57KucjfOzV0wJq9dn2gIuqGPPQCd0NHbm6L2IlV54AKNiIK
+	 47SM4c/jgEqzLeWpIE3BGPNtMsYAvT26JNwDGGFGWFg79yhCI1LkyM70/FmEHgGBtjMJy
+	 MBcE105xgM9mLh2MGMNOSTx8SFKZsL22TDgba8B+eHxswoariiSBawr5475ajGxol+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/gPpQQxXjbhgSA/a7oTkVU4Gr8YwazMThGswTSMx9B0=;
-	b=X6SgsNjMZEIXfmCMZX0lfKD+FPxP55LxTKqZ9nx2PLSKm1p7tJ+RaYvoXjmEZ7iR+rRf
-	 OFspgy5AMBrNTy2T53pV724eLvSugi+/S0p1OHUBLBSExNw1/6Z9OnZMf3yur2gLZvHt2
-	 oEYrTEomSshusoQnz1g3+S6m52gg0uXk0NfqSa4lp/QhdU3MWI8pFk8N/SF974qSR6xZM
-	 ADkpUcrrIRjAbDqO693fve9SkQbZ/ZC267OQJ2sIq0N5zgbqs6G/ZO2kWax/8+qZkJAq+
-	 dt2QvsIFwQNNu1zqTw18fkf/5K9V2DMusqUndkEe6ANRATiWov2lg0m893nd3gbQwnA==
+	bh=m/ck+SSRexQnox6Sr4ummB2qjvVtsWW0IPAcJaS+arQ=;
+	b=nPWe/9g19+plKPVPw3z43+P/qSJH2oxKmNn2uxi37DYSI0qfOewBpZH8sQDQdy6YVg/h
+	 FW1fEVD515NNzJY4mZZgSJ5aO4tV6VKabc7EkD/UVqCBzhprw/y1pcPXeShDJFC9m1yj6
+	 5lNIOYMMZdDKG0BLHI/MtdC7jNP1o7kZ4lSf3m1o10z3L3q8hndqfV36W/V6lz31AFkpZ
+	 Lx0HhY79Uuc3a1YVv98Qfa2sv2MtcCiKeBXUJDacwe88vbz6j7SR6JZPEO6fFhmYMMcUL
+	 8tv71JLKNNroMjcUPBJDkTKBI2J/P7uCugLqE9BgWC24z4J/FI76coiYDkiPDeo9zgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ndS1GOtm;
-	arc=none smtp.remote-ip=74.125.225.74
-Received: from mail-wr2-f10.google.com (mail-wr2-f10.google.com [74.125.225.74])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/xJX/NC";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161CC606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 20:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161CC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A7E606A31F
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 20:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A7E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ndS1GOtm
-Received: by mail-wr2-f10.google.com with SMTP id ffacd0b85a97d-4f164c2a17eso1801937f8f.1
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 12:10:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/xJX/NC
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso5463546f8f.0
+        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 12:10:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798661417; x=1799266217; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798661418; x=1799266218; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/gPpQQxXjbhgSA/a7oTkVU4Gr8YwazMThGswTSMx9B0=;
-        b=ndS1GOtmQJQ+E5oI/zWhgQNCHyUy9FDfPQ3vdRuu7LOEfq3mnG5Dik8xJQLaqIYjuC
-         yb/T1hogidW9Z8hDVHAEU877AzVxW51qJdXetZ0vLIBvXWKbGg+QjDr+00FJrrcnNQWv
-         Khj87WJbIqXX54EekIG6+59wRGcH4isN45QFfmIQ3BA458NUVzd1oNPFD7Ewk2dDDncR
-         yNvJ3NgFT44lBwd1oPE8ltNtCokrDWoXzNcIjQeJu/HPJ2OFEtp8pe51ZCtacc4WMy20
-         lSJsBz7i0YoFMEIE6Z+2B2LA3EKPvvThLyZ96M3Jt6GxgGKZEla5a3r3JYaozT3suyCj
-         t/uA==
+        bh=m/ck+SSRexQnox6Sr4ummB2qjvVtsWW0IPAcJaS+arQ=;
+        b=J/xJX/NCzAN/+69zYBj9v/25aVGyneobyS8gokF48fBxslgwfJLH59gJnEGewcUnRp
+         dqG/NPXZtY7Q4pdkemXuwdYUmUjAd2y7KKIZKPLDgMQeX14QAdOgUEbRXOPqs6LZFrHe
+         aEd0x1CSoANoynp2LJCY6MxbiHiOxZpuQ4+WmJjSsevsDrcm2wsSgVYoICIMy80uOb2+
+         tde3LzPGvovbzjhy9Ium3RruU1yqbBu4nY7ivCDcst03SIE/41Bbs7J45TkJjg+oBAs2
+         0bvHP5QMhl4MF2yAehnzdPtcgKZd++Akdha1POFbEARqXAt53i7q12qIOjz26xrTdFFz
+         6i5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798661417; x=1799266217;
+        d=1e100.net; s=20260707; t=1798661418; x=1799266218;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/gPpQQxXjbhgSA/a7oTkVU4Gr8YwazMThGswTSMx9B0=;
-        b=WziZZ9jXG7eDYUJHQGBx1DvE/H8+0EQ7U5sH0jWV+kO9rFeaSQPCRj9rRwi0ULELfa
-         L+ZusjQvSwjBofRVmNjDW7QRRkxFxE5VJFia2qwdG3lYvgMtLhVm32lEWXS7r4VT7w2G
-         jui/YIXhLLoZLBBkmeuZywh/+jgLRjkCsAiDr40S972njYoFX9enRctzxWt5aGyrXUwV
-         vmTe2yyVUheSO3vtFeuzago1IC5IodAwRV6dOrKaRJyakGUXK2MQ8IJpqotES4z5tnyf
-         ainx2kkggGMiGUWExzvbBVorJj/KMohdcTK1Yk8K7yP5DtTZw6capZafvXN5urN8yRxR
-         z+XQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCaakvJyB7ysRrUQnlRx+1bJtFSzAajOR2wGTQZImoGho8KJquifMfo2tNqXQeCKWTB3OKCFxOXVg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEX7Mts8fZjc4tDJXVq0sUgV+jozo8xj+qsuoqrCw3U77TA+04E
-	NAd+5HcUXADDjoaE4BaMz9kaWiAdqatp9IMnI6sFzWrh+1877PJ25eKL
-X-Gm-Gg: AZFdTZcXzbekQgubbi/TYvArK7WjM2SQh/DbMmC9YpJwh9ZNMn+T4Uu7ATJDvpDQ8Fn
-	C8Jjm3CW70vfHCPWndHZLjXLgBEIrDXiysgb+d1VtSS5FF6PiXOXn8a6znuZePLpjh1qPcqXgGH
-	IAlrDoILp3Mu48afZJujhMBqP/xJ5sR5q7rYwFdsZybPnt0haVyR6jOtA6+0U1vZlQNZoLhcf+r
-	CSJTof05V+VM3PEChdgj+H0EKknaw0V3CuvOf65OGHejn0bYa0epSSFfpe649mosNddxSr2SX3f
-	5wEnS6YZjl0HDOmu4EhZDEg5xj5e/wqSc+hBFgj3b4AWeX6HSxCkZew/rZeKcfPZSk1q6i5Yo68
-	Ixne504SsS62LlN8GireS1qTMdza71dQn3xc0CLRN+yRgLI4MIQ7n8Le0Hg48IRqfWGCdEFHZ2x
-	o16ssaCJnka5GD2mArGvPveIKBRevNjKCwbNPq0xDCMyGRtqO6TRAoD+cIfbXvuWZ3ELujDg77a
-	jXftmc4fG0Bfq5dYGUeiXrKkUYaKDF9eHYp0JxTx1RXdvbyg0/Y0HXHdN9qzlxmtkBaxcVo5YWN
-	wP2ZkHcMKiJV90YN6Y36/w7u750XeMHkv/HjN+07Qux/PYk=
-X-Received: by 2002:a05:6000:2405:b0:4f1:580e:4517 with SMTP id ffacd0b85a97d-4f177e7c4c5mr8365361f8f.11.1798661417423;
-        Wed, 30 Dec 2026 12:10:17 -0800 (PST)
+        bh=m/ck+SSRexQnox6Sr4ummB2qjvVtsWW0IPAcJaS+arQ=;
+        b=BdHNi1qIHxs8YNReexRFdVv5eEaY+A9eWVJp/TufPs0vR0wFKcGrIFK5s3lQ44oKzV
+         SwbKPOAugeoNMIu8u6OMeV7rKsYW5kpa6FA5vMLkYatwBgXYkx0UMryJwa2wZqLa6a4B
+         qw4ewBDhrsOwCbxcfbiaUbNkH/QiDEzKcpqCCeI5eXXde26YWKbcs1ArlSmxrvFT/NSy
+         aBi5xLOf6mtpwK3wA8tX66//mRSuEWVgSDEa7GSktExAZ3pw4tPDxcN1qObD2rrSsX8c
+         UdKqxvnlpZqLL58R9pbpwWmVZWKxUCoK9AFYWPzS4irk0SU694YJg7UieLooznojpIfS
+         SoUw==
+X-Forwarded-Encrypted: i=1; AL+hErF4wkDJul3URa73RUZt0ogyuwTlSVGhg5fOYNzqDjPAzT3ujiFDSm/kq1iJKmF+orFZrT9YZikPLS4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFP9kCSugRvVlWZu1jNbnzCx3qVW8jg99IVHE5y7Crrh75E6qEA
+	W0IGyjIq7rXK1k/3dFPDZjVp4+qJpASjEkVcM9QDwtNIYm6m2rZXfSVDSbf7veOMG1L/bw==
+X-Gm-Gg: AZFdTZfxLE68HT0F2t9JVp0UG0z2ak3YmVWpu3Fq0vWPbmOjvD9QLOvcD4hQuMBxJUA
+	aLd82p/vcEDZCql+mL9hItAk22GF8AswxKG2xvEUh+C2eyeB40D8Z4hLcnvYmhumcqb0Un6sEft
+	Bs8SwuEwZIWOD7YXtIuui6vPsl1KnVPwKbl/2svCPpd6o/f7xCZDCT4bWHRnIWzwpzyiYDIDTu8
+	x94/LWigDgBcbwbSl/zuYHw189HHD+il1wK5qoNdVmzqj9aBLReVaLBrnvyIdJoHjAO4iTkhyOG
+	70aTkF62zkKite5qFT8l1mFiTaZO720QwOBXDIQZXubtZ9mJRlQwgX1Laihlakvp/gnjrvsw9tk
+	zjNWd/4Dr7sMcVwlsXd4eKEP9O4nCgOSx56I1Ku25KqAwfzbX852BWGBzdgQ19+DlQ8LSTqSbN8
+	19qXqDXfMD5jVWtyMDey7tivD443zfMhUJFgHeVQXe6kNY00zVOPgUyBY3gffg6zT8Vbvhl3EoF
+	jV/n77AycgEFK+19TOqaewfI7HZ/IwB9loC9t7Htalhp+TC2/0LDlJMXRrzbRjspfbyMIoU7ym5
+	i2ZSUOxzfnd8gPHA0gDX2gZHxx2fMtv135em/unur/9G4PqyzwHOKVtXKAPa/Ud73j9f
+X-Received: by 2002:a05:6000:290a:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4effee7c909mr45379877f8f.12.1798661418420;
+        Wed, 30 Dec 2026 12:10:18 -0800 (PST)
 Received: from bayram ([151.250.255.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm55476317f8f.8.2026.12.30.12.10.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm55476317f8f.8.2026.12.30.12.10.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 12:10:17 -0800 (PST)
+        Wed, 30 Dec 2026 12:10:18 -0800 (PST)
 From: =?UTF-8?q?Bayram=20G=C3=B6k?= <bayramgokdev@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -86,9 +86,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	Andy Shevchenko <andy@kernel.org>,
 	Rui Miguel Silva <rmfrfs@gmail.com>,
 	linux-iio@vger.kernel.org
-Subject: [PATCH 2/6] iio: gyro: fxas21002c: Report the scale in rad/s
-Date: Wed, 30 Dec 2026 23:10:07 +0300
-Message-ID: <20261230201012.1070-3-bayramgokdev@gmail.com>
+Subject: [PATCH 3/6] iio: imu: fxos8700: Report the accelerometer scale in m/s^2
+Date: Wed, 30 Dec 2026 23:10:08 +0300
+Message-ID: <20261230201012.1070-4-bayramgokdev@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.5
 In-Reply-To: <20261230201012.1070-1-bayramgokdev@gmail.com>
 References: <20261230201012.1070-1-bayramgokdev@gmail.com>
@@ -104,15 +104,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The IIO ABI defines the unit of in_anglvel_*_raw after applying the scale
-as radians per second. The driver reports the sensitivity in mdps/LSB
-instead, for example 62.5 rather than 0.001090831 in the 2000 dps range,
-so the result is about 57296 times too large.
+The IIO ABI defines the unit of in_accel_*_raw after applying the scale
+as m/s^2. The driver reports g instead, so a device at rest reads about
+1 rather than 9.8.
 
-Use a table of scales in rad/s and look up the range from it on write.
+Convert the scales, which are 0.244, 0.488 and 0.976 mg/LSB in the data
+sheet, to m/s^2.
 
 This changes the values user space reads from and writes to
-in_anglvel_scale.
+in_accel_scale.
 
 The problem was found, the fix written and the checks done with the
 assistance of the AI coding assistant Claude Opus 5.6 (Anthropic, model
@@ -120,170 +120,40 @@ claude-opus-5-6), operating as Claude Code under developer supervision
 and review. The values were checked against the data sheet. Build tested
 only, no hardware was available.
 
-Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
+Fixes: 84e5ddd5c46e ("iio: imu: Add support for the FXOS8700 IMU")
 Signed-off-by: Bayram Gök <bayramgokdev@gmail.com>
 ---
- drivers/iio/gyro/fxas21002c_core.c | 71 ++++++++++++++++++++++--------
- 1 file changed, 53 insertions(+), 18 deletions(-)
+ drivers/iio/imu/fxos8700_core.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iio/gyro/fxas21002c_core.c b/drivers/iio/gyro/fxas21002c_core.c
-index b48dd886e..6c1bb055c 100644
---- a/drivers/iio/gyro/fxas21002c_core.c
-+++ b/drivers/iio/gyro/fxas21002c_core.c
-@@ -38,7 +38,6 @@ enum fxas21002c_mode_state {
- 
- #define FXAS21002C_ODR_LIST_MAX		10
- 
--#define FXAS21002C_SCALE_FRACTIONAL	32
- #define FXAS21002C_RANGE_LIMIT_DOUBLE	2000
- 
- #define FXAS21002C_AXIS_TO_REG(axis) (FXAS21002C_REG_OUT_X_MSB + ((axis) * 2))
-@@ -135,6 +134,14 @@ static const int fxas21002c_range_values[] = {
- 	4000, 2000, 1000, 500, 250
+diff --git a/drivers/iio/imu/fxos8700_core.c b/drivers/iio/imu/fxos8700_core.c
+index 9d2eb6fba..6cf8a9c28 100644
+--- a/drivers/iio/imu/fxos8700_core.c
++++ b/drivers/iio/imu/fxos8700_core.c
+@@ -282,10 +282,11 @@ struct fxos8700_odr {
+ 	int uodr;
  };
  
-+/* Range / 32000 per LSB, converted from deg/s to nano rad/s */
-+static const int fxas21002c_scale_nano[] = {
-+	2181662, 1090831, 545415, 272708, 136354
-+};
-+
-+static_assert(ARRAY_SIZE(fxas21002c_scale_nano) ==
-+	      ARRAY_SIZE(fxas21002c_range_values));
-+
- enum fxas21002c_channel_index {
- 	CHANNEL_SCAN_INDEX_X,
- 	CHANNEL_SCAN_INDEX_Y,
-@@ -506,11 +513,12 @@ static int fxas21002c_hpf_set(struct fxas21002c_data *data, int sel)
- 	return fxas21002c_write(data, F_SEL, sel_bits);
- }
- 
--static int fxas21002c_scale_get(struct fxas21002c_data *data, int *val)
-+static int fxas21002c_scale_get(struct fxas21002c_data *data, int *nano)
- {
- 	int fs_bits;
--	int scale;
-+	int range;
- 	int ret;
-+	int i;
- 
- 	guard(mutex)(&data->lock);
- 
-@@ -518,20 +526,34 @@ static int fxas21002c_scale_get(struct fxas21002c_data *data, int *val)
- 	if (ret < 0)
- 		return ret;
- 
--	scale = fxas21002c_range_fs_from_value(data, fs_bits);
--	if (scale < 0)
--		return scale;
-+	range = fxas21002c_range_fs_from_value(data, fs_bits);
-+	if (range < 0)
-+		return range;
- 
--	*val = scale;
-+	for (i = 0; i < ARRAY_SIZE(fxas21002c_range_values); i++) {
-+		if (fxas21002c_range_values[i] == range) {
-+			*nano = fxas21002c_scale_nano[i];
-+			return 0;
-+		}
-+	}
- 
--	return 0;
-+	return -EINVAL;
- }
- 
--static int fxas21002c_scale_set(struct fxas21002c_data *data, int range)
-+static int fxas21002c_scale_set(struct fxas21002c_data *data, int nano)
- {
- 	int fs_bits;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(fxas21002c_scale_nano); i++)
-+		if (fxas21002c_scale_nano[i] == nano)
-+			break;
-+
-+	if (i == ARRAY_SIZE(fxas21002c_scale_nano))
-+		return -EINVAL;
- 
--	fs_bits = fxas21002c_range_value_from_fs(data, range);
-+	fs_bits = fxas21002c_range_value_from_fs(data,
-+						 fxas21002c_range_values[i]);
- 	if (fs_bits < 0)
- 		return fs_bits;
- 
-@@ -558,12 +580,12 @@ static int fxas21002c_read_raw(struct iio_dev *indio_dev,
- 	case IIO_CHAN_INFO_SCALE:
- 		switch (chan->type) {
- 		case IIO_ANGL_VEL:
--			*val2 = FXAS21002C_SCALE_FRACTIONAL;
--			ret = fxas21002c_scale_get(data, val);
-+			*val = 0;
-+			ret = fxas21002c_scale_get(data, val2);
- 			if (ret < 0)
- 				return ret;
- 
--			return IIO_VAL_FRACTIONAL;
-+			return IIO_VAL_INT_PLUS_NANO;
- 		default:
- 			return -EINVAL;
- 		}
-@@ -586,7 +608,6 @@ static int fxas21002c_write_raw(struct iio_dev *indio_dev,
- 				int val2, long mask)
- {
- 	struct fxas21002c_data *data = iio_priv(indio_dev);
--	int range;
- 
- 	switch (mask) {
- 	case IIO_CHAN_INFO_SAMP_FREQ:
-@@ -603,9 +624,10 @@ static int fxas21002c_write_raw(struct iio_dev *indio_dev,
- 	case IIO_CHAN_INFO_SCALE:
- 		switch (chan->type) {
- 		case IIO_ANGL_VEL:
--			range = (((val * 1000 + val2 / 1000) *
--				  FXAS21002C_SCALE_FRACTIONAL) / 1000);
--			return fxas21002c_scale_set(data, range);
-+			if (val)
-+				return -EINVAL;
-+
-+			return fxas21002c_scale_set(data, val2);
- 		default:
- 			return -EINVAL;
- 		}
-@@ -616,6 +638,18 @@ static int fxas21002c_write_raw(struct iio_dev *indio_dev,
- 	}
- }
- 
-+static int fxas21002c_write_raw_get_fmt(struct iio_dev *indio_dev,
-+					struct iio_chan_spec const *chan,
-+					long mask)
-+{
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		return IIO_VAL_INT_PLUS_NANO;
-+	default:
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	}
-+}
-+
- static IIO_CONST_ATTR_SAMP_FREQ_AVAIL("12.5 25 50 100 200 400 800");
- 
- static IIO_CONST_ATTR(in_anglvel_filter_low_pass_3db_frequency_available,
-@@ -625,7 +659,7 @@ static IIO_CONST_ATTR(in_anglvel_filter_high_pass_3db_frequency_available,
- 		      "0.018750 0.009625 0.004875 0.002475");
- 
- static IIO_CONST_ATTR(in_anglvel_scale_available,
--		      "125.0 62.5 31.25 15.625 7.8125");
-+		      "0.002181662 0.001090831 0.000545415 0.000272708 0.000136354");
- 
- static struct attribute *fxas21002c_attributes[] = {
- 	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
-@@ -677,6 +711,7 @@ static const struct iio_info fxas21002c_info = {
- 	.attrs			= &fxas21002c_attrs_group,
- 	.read_raw		= &fxas21002c_read_raw,
- 	.write_raw		= &fxas21002c_write_raw,
-+	.write_raw_get_fmt	= &fxas21002c_write_raw_get_fmt,
++/* 0.244, 0.488 and 0.976 mg/LSB, converted to m/s^2 */
+ static const struct fxos8700_scale fxos8700_accel_scale[] = {
+-	{ MODE_2G, 244},
+-	{ MODE_4G, 488},
+-	{ MODE_8G, 976},
++	{ MODE_2G, 2394},
++	{ MODE_4G, 4788},
++	{ MODE_8G, 9577},
  };
  
- static irqreturn_t fxas21002c_trigger_handler(int irq, void *p)
+ /*
+@@ -586,7 +587,7 @@ static IIO_CONST_ATTR(in_accel_sampling_frequency_available,
+ 		      "1.5625 6.25 12.5 50 100 200 400 800");
+ static IIO_CONST_ATTR(in_magn_sampling_frequency_available,
+ 		      "1.5625 6.25 12.5 50 100 200 400 800");
+-static IIO_CONST_ATTR(in_accel_scale_available, "0.000244 0.000488 0.000976");
++static IIO_CONST_ATTR(in_accel_scale_available, "0.002394 0.004788 0.009577");
+ static IIO_CONST_ATTR(in_magn_scale_available, "0.001000");
+ 
+ static struct attribute *fxos8700_attrs[] = {
 -- 
 2.43.0
 
