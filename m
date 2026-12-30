@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620559;
-	b=JISVfsAUePT2dJ0gBFm06qyGG0pjFOwFtX1OzGFP/ebOfLKfOdpx3f67Z4jFfBDT/lxM
-	 G1KwTehzsxzwc8spcf/w+CVmGMU/OR1l5OvRE75nKbKZpfm0lXKbcv51D8TfNBlKsJVtA
-	 0JqD70vMRy/RLdZfdGycDtIzYJJaJV4Wrtp3Fqmcf7KD3SWuLsDDaP7xH1CdVeGUW15jg
-	 5BdXDg1htV/n/rcR92jMFowTCcFDUppPaNWXx6/LVuuPbCafOwgINuXQ29XkJpj9u6pu9
-	 eLD/dw1RE+aYpMpYGRY/zLAmZIxkh1+HASgu00Jub/UV4UxX/5vDL0QajB4/LlQgJHw==
+	t=1798620751;
+	b=Bo0QtKhx4awUPo7P/20WEPIFYRVoWoWC7KdyPxeuPIwKreQXJDyDSjd82/mfRy1tfYCl
+	 4t3yfvigdiiPY67OnDcZq6e0n7qqPkZBIpPUhHzC20PdBT+pNY3bRiBEdVP0/eSSl3Y0z
+	 sfMLrjClSm51Hh3vcUxb9gy4/j48aRRu7W+ZY3gqgEKuozMQAKxx8XJ9NM6JbgllT8h66
+	 aHJ90Fc+kdiWtBD/wco3YtBpxWuXE+Gp0tZDKrLQYdbfN2ejf7YgluYAZPI/6ix1Rxvhm
+	 upJj2OvsjP5GO4K7u4Vl+KxLRRndHIKam9UKPl/gQBE+bCFZZF5H3iWcVW8iDrS7NRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620751;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0HKOEpjAnmI4fN+Vcw6L5r0mp5+mdQfMY9/6b84wIkg=;
-	b=hfl/D+K1e/qxhWbLmYigxqqizcgjheszjQu0PNmREFcxRxOwo3YQjCbKXcmYJ76OEdjo
-	 d3G53GhT+KOpXC1XRoj+Kpt5jHFRFpSKwJwH4rJZhzazgA70RumOEB60y+ZM8s6g0ZWOa
-	 oq7rjOcQUI1pSrZyyOnRUjDsFRSBaE4o/e4ZwqGE2TQPtmI/21UJ1MecJHlBz15AAsVoV
-	 erKHKCWaTKRoU+CXBOOjZjfaa3M09y8RKKhWDqJ8C6elL0V3DYEyBS69e9fVNHJ1AV9VZ
-	 BmdhWRPWYffZZVCNp001lAJZwX7Fe+vli+0Wz7VaAChLGD7n1eoKiqrbm3+m6bea7og==
+	bh=75Phg5PxlTNMi7qsk5lE9Z/DwZ1bFtMftG9qTnPiaRA=;
+	b=eRW2nJM03RkEdMXQT2vahC7kIRLHX6B6wywOemQ8ZjjVC5cQOdLDfoA3bsop+8yVMccU
+	 //Y2UFexeZkn4UDdOhJoiPe+3SNmOdiFV7rVS7s3kv4bc8KoDb0MCAnBACS1H7ocA5poW
+	 3h26fK5Msbm8NyBz0041jnK0m5gN+P+zSb7sBDYtq+Ag7oVIMsXTarGeR4TsIIKpl1R+O
+	 dlE4GJzB3js1pWlodsjOC3d5bUTLcBkjOuKr620dk8O/aBmQN6ltihqAh9+2sFh91WXpt
+	 ItDSAx30BaaITwrXOWpLOblCBVSNE44h1SpnGOxmTTEWvelyjO5phDSSJX1CQggj/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItFWcjlj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLj3B05i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF468606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 08:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA18606A31F;
+	Wed, 30 Dec 2026 08:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItFWcjlj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5DF1F000DA;
-	Wed, 30 Dec 2026 08:49:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLj3B05i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA9F1F000DA;
+	Wed, 30 Dec 2026 08:52:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620558;
-	bh=0HKOEpjAnmI4fN+Vcw6L5r0mp5+mdQfMY9/6b84wIkg=;
+	s=k20260515; t=1798620750;
+	bh=75Phg5PxlTNMi7qsk5lE9Z/DwZ1bFtMftG9qTnPiaRA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ItFWcjlj978wmCW2vMgDho2AWkIHmYE3kgLYBh9pbveiEXJc4pQ8/CYKBry1O+KhV
-	 zjkhe2LafFjzUeDZ6OXKyfBm/N6WZS6JUleB2UdxtjBS9eeTSlVtHh8RddneYFinTU
-	 NGcA36fKgij+pBh71S5sC/WN8mlHqtM7ikR3gVu7CYGVgTRJRydp+XvyR1Y2otQHb1
-	 8cwm+XYGugxg9dKMGgSaOee01hxcDUN9+DE8T4zCFGsB/AQlSI4Kt5yw8l/CyWs+Yu
-	 i65s8RzftCWAn4pnFVOhny3sLsy+tYlQM60CCwTuJgKhZ6QWsf/XD5XKPfLEoVEiUB
-	 o6/ZmSVFwigsw==
-Message-ID: <6f2dfc40-44f7-4ac9-b28f-a15a14921de5@kernel.org>
-Date: Wed, 30 Dec 2026 09:49:20 +0100
+	b=VLj3B05igK54xi78bWMvBV6hnPKsN5Pap7h3ZKIElUyGwoQSZHqeCPfi/hU804jx+
+	 Eqz8wHI9rsAzNI+lxeJl+sX346Jd3otBj3Yf0wxgDxvUPxAJs9xi9UEK5cKO61gsKc
+	 xmHRadx6i3gyRAPSHo/+Ra4iMzHfByMe6SLLRIdqDl5GCxPt48FwFgWM9e9joKjY36
+	 gAp1rciAB+EvTasUDU3mG87liaPXyOz4aTkocOh56YJx222Mcid13xMrmdLVyKcycy
+	 WQeL0zL8W2kSx/j1vwA3tsJvekCHMmWjepscG6BcUjNyAvcnrg9fZ+YDDRZqEucXxO
+	 IWA65sJW/tOKg==
+Message-ID: <8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
+Date: Wed, 30 Dec 2026 09:52:32 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,43 +51,42 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH] iio: adc: nxp-sar-adc: Don't return old data when
- interrupted
-To: Jonathan Cameron <jic23@kernel.org>, Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Frank Li <Frank.Li@nxp.com>
-References: <20261226170022.3020-1-sinha.aryan03@gmail.com>
- <20261228161712.41971ac0@jic23-hlaptop>
+Subject: Re: [PATCH v3] iio: dac: mcp47feb02: fix powerdown state read back at
+ probe
+To: Luciano Nery <luciano@lucianonery.dev>, jic23@kernel.org,
+ ariana.lazar@microchip.com
+Cc: vidhu.linux@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261229231620.428139-1-luciano@lucianonery.dev>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261228161712.41971ac0@jic23-hlaptop>
+In-Reply-To: <20261229231620.428139-1-luciano@lucianonery.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 28-Dec-26 17:17, Jonathan Cameron wrote:
-> On Sat, 26 Dec 2026 22:29:36 +0530
-> Aryan Sinha <sinha.aryan03@gmail.com> wrote:
+On 30-Dec-26 0:16, Luciano Nery wrote:
+> At probe the driver reads the power-down bits of each channel, but it
+> derives the powerdown flag from the mode index, which is the register
+> value minus one. For a channel that is powered down with 1 kOhm to
+> ground, the default mode, the index is 0, so out_voltageY_powerdown reads
+> 0 although the output is off. This happens when the driver is bound again
+> while the chip keeps its state.
 > 
->> the function wait_for_completion_interruptible_timeout() returns -ERESTARTSYS 
->> when a signal arrives, but only the timeout is checked in it. The raw read then
->> succeeds and gives the value of an earlier conversion and also maybe even from
->> another channel.
->> 
->> Hence Return the error in that case and fix it.
->> 
->> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
->> Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+> It can also happen on the first probe after power-on. store_eeprom saves
+> the power-down register too, and the datasheet (DS20005375A, section
+> 4.1.1) says that the nonvolatile configuration bits are latched into the
+> volatile ones at power-on. Probe then reads 1 for a channel that was
+> stored while powered down with 1 kOhm to ground.
 > 
-> +CC Daniel and Frank.
+> Use the register value instead.
 > 
-> Seems straight forward though so I'll apply it now, but note this is to the
-> temporary iio-fixes-for-7.5 branch that I'll rebase on rc1 so there is time
-> for more feedback.
-> 
+> Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> ---
 
-Frank's email address seems to have gotten mangled, so CC the right address.
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
 -- 
 Kind regards,
