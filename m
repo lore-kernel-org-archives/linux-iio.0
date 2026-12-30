@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.48.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637921;
-	b=nnaBjxsHvhl7sxHXf7l02MbC97478nKiEkHMmPVoGqaLTTT3vQ1F5WybPIw8ecmQoOJd
-	 qDKQsEm3GSZcnyQ5elFvZnzN8T5D8dPRfu64gjaQFNLvZXuWiAPR0+2Uheh1sPWkfdFQ5
-	 zWkG016jDypW/pOq3w4+8SLjj23mM0KCLmssk3RyCUXnD/B/4IjCIiQuySYeV3ms96Iz6
-	 KnSJ+7CC3LZNkLua+ndF/V+7GcjUJ5QC+ubMmBOn1z/TFDif8fVdnrU7BSy4uShXHkizg
-	 t1VFeLnM9016mdT7QVI7wB99FO/agHj9s8QGkYe2Hvtvv7TVNxwVYIB6hfUxh3K6mZA==
+	t=1798638046;
+	b=CGm4dN6xtZHZwl0ChHgQvleWkMshmb+mwy+mAteC1pddINQFcke47uk/mLp/zgnkxeYD
+	 QHJl437+WicBbVyqZXFrOoZLAp09dd3Y9r+D3mJkcFf5nEpqNs4Z++MwpHYkaPxvvw2z6
+	 ykn7C243tyQrqIhOEXSlLg8qtGvV2908jFhTpcb+IVkO+habksFoiZOtHnl0duNW9BTdX
+	 eiJ5eZ6WhdgJWFHGBHtoCz2g/ethpg/Z2JMkTn2vA9rmvgCVHfcrR2JkYp7KbL9qsoQKk
+	 phW15geqGL58gEAj967Z1aAGE5vAQRY4OEVzlIvsygSzQNadtirdJMu6Gm4maNzO4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637921;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=+5M3UjwGMLchDtG6vG4Qhx0kONgxewEQnkO3S9omx/g=;
-	b=az6/JwjLl6sZe+md+WzdOdy+KObTliD1m5XaOGql6NF87PtHLhdFlnVIQxA23G1sk1tV
-	 T/QC2z4ZSnQJ75u2D8dhYi3b++hzQFV3ggvPuyTMqLqgs8JRGq/xFDjXMLVUxIvlzjLXD
-	 nRZXhQFEUlp0Rjaq2s/E1yQwTQ9MQlib/BARJvP7bnaE360EuVx4L9jPjzij9j9OWhavM
-	 ZMpBuIrgQc0zpmOqX7GaBK+yCREOqnFID36avj7yjMIIdA/kxiATl07CXs8bYAteYbjq0
-	 dluM0Cc7Grd4GDoEFTALD/LGtoY2lFcQcyC4f3Mqrk8J4e4Tj5YPsCdZb/W+GD5W6nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638046;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JVxYvc9bKyfUrxucFNwUIrTePw7562jqHE09bsutrO4=;
+	b=lsDzd7I5la0+xZMt7tchd8uT1oj/cr+Bm2ZACElWxB48tmbMygbsfBFBcxBdEPlNqB34
+	 vAzA8QO0I1sX4lIo1VLtYioPczWK3sqNKYTnv6aiHPbDRAp3C8s07dpoA9znrYjM8p9R7
+	 KTXhKwIS7y6P6NyGgmlDWUq96i/2lHObo9hSR0XZEzgFFtft8dSu8fbQ8a76UBQKaBbml
+	 MvF3L5V6hrHRY74VzVpCDnKvmKrzudmeKJ6zIu2eVjyMUH79oVyWKNOEQnuXpuxxMaSxe
+	 uWcxkyECyYRq0KF6X7FLy3S9PkL+ofy4xrbPv3uH7cTPK7xQAog38SBI6fxMk6FIqng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=188.165.48.29
-Received: from 11.mo550.mail-out.ovh.net (11.mo550.mail-out.ovh.net [188.165.48.29])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaAKB22L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8AA606A688
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 13:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B8AA606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director11.ghost.mail-out.ovh.net (unknown [10.110.43.142])
-	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jzrkc4XqNz5xPP
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 13:38:32 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-c7prl (unknown [10.110.168.82])
-	by director11.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 4C846C290C;
-	Wed, 30 Dec 2026 13:38:32 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.109])
-	by ghost-submission-5ff4cb4fd7-c7prl with ESMTPSA
-	id rOGrCFYJNWswEgMAryvmLw:T5
-	(envelope-from <ardox@axos-project.com>); Wed, 30 Dec 2026 13:38:32 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-109S0031990c4d7-01f2-4aad-9b31-860402e2aac2,
-                    E03DE417A2298C30D69F14E6336AC09E6FAAE612) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:88.188.1.141
-From: Adrian Arjoca <ardox@axos-project.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v3 4/4] iio: light: hid-sensor-prox: Initialize default low presence threshold
-Date: Wed, 30 Dec 2026 14:38:40 +0100
-Message-ID: <20261230133840.35156-5-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230133840.35156-1-ardox@axos-project.com>
-References: <20261230133840.35156-1-ardox@axos-project.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA40606A31F;
+	Wed, 30 Dec 2026 13:40:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaAKB22L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01F81F000D9;
+	Wed, 30 Dec 2026 13:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798638046;
+	bh=JVxYvc9bKyfUrxucFNwUIrTePw7562jqHE09bsutrO4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PaAKB22LVE1e66WZUDl525hOmk+G2EvdllEdVwTA0iyHmWFxY11d3ArmtpE7xqf01
+	 9eQmgdIou/J+XI9dJrVkS2P3PmStL3aZFP5cMsfjhrrf8MAW1uc81bzFCU9RWk3HYr
+	 clfeuHmdu5ybobN7cbyHr4pSASiWibKPrd6esJJ7zsX+CRd9MunAaCnNxZHpesAnJj
+	 QBs9DeeUi4Z/1yZKtYv573T3cKLcjntQM8t9Aa8rxtBqTB1moUpvd/U1j+cub2NLvW
+	 z1rfEbSA35lIujKkfA67xE5SJuEZplCKovZg31qlcMM2SikZ4Mj2+bMGiv0jkQzxUW
+	 P2hun24vOXEaQ==
+Date: Wed, 30 Dec 2026 13:40:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Cc: jimmie.lin@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: accel: add a driver for the Bosch BMA530
+ and BMA580
+Message-ID: <20261230134036.1d81e455@jic23-hlaptop>
+In-Reply-To: <20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
+References: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
+	<20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -68,316 +64,374 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 673288144734710506
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGswId2RauQOdqz9HNgpTmqTLRVtUaRzxCehlBhxX65VITMcA0f97l8tXCqZ4KAph4ymY8/ZPV6Te1V3qLiemNfKYV9XFOnKDsIDj13Sy/KweLycFSDtBePljET8k8zi4w4KFEHg+0CNJHaRRt9yi8UZbIchtl8BcV1JjzHNhAqyVJhUrDwjIBzdILfL5lDqhFdN5GTd8OseA92o23cgPprV4NDe0rSCNoR4aW+VLPsUpZ6pIqgpvjKucy9piLqu6Usjn4CDFrYA/mX6GCIihwmKlwy3zuaFmgM+X32V3BWuMd7pO7z8+puxrLfcEBixDWpWgcP4CNSEyJ4WxKgTiufXyBQPVD430vFvCAMiD8k7Wxd4zMnRpdXhHMzUXYDKHIZXhJhyYROgH/Gk0IaZj+oEEUYHE209d9mDCGov4pqF6eXzzV0KcWa/Mvn7aFVgt/M27FoyZd+eg84c/TlIhqkPJJEVK0ozhRoZ/LxKW02H7+9SulXii7gKVntwVhaLITDNe+xMeimPzhfzMHsObqWwYi1NU6SyLtue+ipWfmCqP4TD25QX9sNdZzBFd7JMIsK+WkVZVAHANp2sfXvV8j03+6F8DhzXaTNSutyd17s35eHjJlET4KxmzEkY8dTvMGUl1ClptjOZwuumi2Y5Hh3t4vAJ54Bs909O2XmVg18KQ
-DKIM-Signature: a=rsa-sha256; bh=+5M3UjwGMLchDtG6vG4Qhx0kONgxewEQnkO3S9omx/g=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798637912; v=1;
- b=vjq1Qe1xETmpojeKRvIqCS/wxJQguQgMolAfSYk2LtVNlAsA/KQIt9qTIUpSbVOUz70RHRVD
- xdypSsXMWpP4WuCmHkJaeY2WJZksN9gO/u+sVHDEOq0MG64Gk6GErMIJ5CeUbGQKUHj14h0/hyV
- dcFN6R/iyn2/mhp0iDyd8gyXPVPbPWNDrLRSU/AR2p1F8GKul3aOW55931G+4zeIoklklUS59ln
- 94yGZx6Rh6JTpuyvTEbkuvd4jdPySo2zR4n1/DUCA4lQ6z3Zk5NqW7BfuOzRDxmJ4VoQw4lKHYU
- lqNJ+22jkMUuIgvg5omojvqzmfge13lVqRO5iH1Z8uL+Q==
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On some HID Human Presence Detection (HPD) sensors (such as the
-Shinetech ASUS HPD sensor), the low presence distance threshold
-feature defaults to 0 on cold boot and after system resume, preventing
-presence state transitions from firing.
+On Mon, 14 Dec 2026 19:15:51 -0500
+Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
 
-Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-resume; if unset or out of range, initialize it to a sensible default
-(1200 mm, clamped to the device's reported min/max feature bounds and
-converted to the attribute's HID linear unit exponent).
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+> 
+> Add a basic I2C driver for the BMA5 family of accelerometers with raw
+> acceleration and temperature read on demand with selectable range and
+> output data rate in continuous mode, and a mount matrix.
+> 
+> Feature engine and FIFO are not implemented and left unused.
+> 
+> Add the driver to the MAINTAINERS entry.
+> 
+> The datasheets specify BMA530 (0xc2) and BMA580 (0xc4) so these IDs are
+> recognized by the driver.
+> 
+> Feature tested on Motorola Moto Pad (2026) XT2575 with BMA530 (0xc0).
+> The feature-engine configuration registers of the chip on this device
+> accept the BMA530's documented reset values but has ID 0xc0 for an
 
-Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
----
- drivers/iio/light/hid-sensor-prox.c | 212 +++++++++++++++++++++++++++-
- 1 file changed, 210 insertions(+), 2 deletions(-)
+Probably yet another variant that was never on general release.
 
-diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
-index 2a756cff4..2e3cd3c52 100644
---- a/drivers/iio/light/hid-sensor-prox.c
-+++ b/drivers/iio/light/hid-sensor-prox.c
-@@ -4,9 +4,15 @@
-  * Copyright (c) 2014, Intel Corporation.
-  */
- #include <linux/bitops.h>
-+#include <linux/cleanup.h>
- #include <linux/device.h>
--#include <linux/platform_device.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/pm_runtime.h>
- #include <linux/slab.h>
- #include <linux/hid-sensor-hub.h>
- #include <linux/unaligned.h>
-@@ -14,6 +20,14 @@
- #include <linux/iio/buffer.h>
- #include "../common/hid-sensors/hid-sensor-trigger.h"
- 
-+#define HID_USAGE_SENSOR_DATA_MOD_MAXIMUM		0x2000
-+#define HID_USAGE_SENSOR_DATA_MOD_MINIMUM		0x3000
-+#define HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW		0x7000
-+
-+#define PROX_DEFAULT_PRESENCE_THRESHOLD_MM		1200
-+#define PROX_MIN_PRESENCE_THRESHOLD_MM			50
-+#define PROX_MAX_PRESENCE_THRESHOLD_MM			6000
-+
- static const u32 prox_usage_ids[] = {
- 	HID_USAGE_SENSOR_HUMAN_PRESENCE,
- 	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
-@@ -40,6 +54,9 @@ struct prox_state {
- 	int scale_precision[MAX_CHANNELS];
- 	unsigned long scan_mask[2]; /* One entry plus one terminator. */
- 	int num_channels;
-+	struct mutex threshold_lock; /* Protects threshold_configured */
-+	struct hid_sensor_hub_attribute_info threshold_low;
-+	bool threshold_configured;
- };
- 
- static const u32 prox_sensitivity_addresses[] = {
-@@ -89,6 +106,134 @@ static s32 prox_null_value(const struct hid_sensor_hub_attribute_info *attr,
- 	return 0;
- }
- 
-+/*
-+ * Convert a distance in millimeters to the raw unit of a HID threshold
-+ * attribute. Per HID Sensor Usages (and hid-sensor-attributes.c), when
-+ * Unit is unspecified (0) the base unit for proximity distance is meters;
-+ * if an explicit HID SI Linear length unit is given (0x11), the base unit
-+ * is centimeters (10^-2 m). Fall back to raw millimeters if the resulting
-+ * exponent is outside standard sub-meter resolutions (0.1 mm .. 100 mm).
-+ */
-+static s32 prox_mm_to_threshold_raw(const struct hid_sensor_hub_attribute_info *attr,
-+				    s32 mm)
-+{
-+	int meter_exp;
-+
-+	if (attr->units == HID_USAGE_SENSOR_UNITS_NOT_SPECIFIED)
-+		meter_exp = hid_sensor_convert_exponent(attr->unit_expo);
-+	else if (attr->units == HID_USAGE_SENSOR_UNITS_CENTIMETER)
-+		meter_exp = hid_sensor_convert_exponent(attr->unit_expo) - 2;
-+	else
-+		return mm;
-+
-+	switch (meter_exp) {
-+	case -4: /* 0.1 mm */
-+		return mm * 10;
-+	case -3: /* 1 mm */
-+		return mm;
-+	case -2: /* 10 mm */
-+		return max(1, DIV_ROUND_CLOSEST(mm, 10));
-+	case -1: /* 100 mm */
-+		return max(1, DIV_ROUND_CLOSEST(mm, 100));
-+	default:
-+		return mm;
-+	}
-+}
-+
-+static void prox_ensure_presence_threshold(struct prox_state *st,
-+					   bool in_active_power)
-+{
-+	struct hid_sensor_hub_device *hsdev = st->common_attributes.hsdev;
-+	struct hid_sensor_hub_attribute_info min_info, max_info;
-+	u32 min_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
-+		       HID_USAGE_SENSOR_DATA_MOD_MINIMUM;
-+	u32 max_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
-+		       HID_USAGE_SENSOR_DATA_MOD_MAXIMUM;
-+	s32 low_bound, high_bound, default_val;
-+	s32 cur_val = 0, target_val, readback = 0;
-+	s32 min_cap = 0, max_cap = 0;
-+	int ret;
-+
-+	if (st->threshold_low.report_id < 0 || st->threshold_low.index < 0)
-+		return;
-+
-+	guard(mutex)(&st->threshold_lock);
-+
-+	if (st->threshold_configured)
-+		return;
-+
-+	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-+				     st->threshold_low.index,
-+				     sizeof(cur_val), &cur_val);
-+	if (ret < 0)
-+		return;
-+
-+	if (cur_val > 0 && prox_value_in_range(&st->threshold_low, cur_val)) {
-+		st->threshold_configured = true;
-+		return;
-+	}
-+
-+	low_bound = prox_mm_to_threshold_raw(&st->threshold_low,
-+					     PROX_MIN_PRESENCE_THRESHOLD_MM);
-+	high_bound = prox_mm_to_threshold_raw(&st->threshold_low,
-+					      PROX_MAX_PRESENCE_THRESHOLD_MM);
-+	default_val = prox_mm_to_threshold_raw(&st->threshold_low,
-+					       PROX_DEFAULT_PRESENCE_THRESHOLD_MM);
-+
-+	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-+						hsdev->usage, min_attr,
-+						&min_info) == 0 &&
-+	    min_info.units == st->threshold_low.units &&
-+	    min_info.unit_expo == st->threshold_low.unit_expo &&
-+	    sensor_hub_get_feature(hsdev, min_info.report_id, min_info.index,
-+				   sizeof(min_cap), &min_cap) >= 0 &&
-+	    min_cap > 0 && prox_value_in_range(&min_info, min_cap))
-+		low_bound = max(low_bound, min_cap);
-+
-+	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-+						hsdev->usage, max_attr,
-+						&max_info) == 0 &&
-+	    max_info.units == st->threshold_low.units &&
-+	    max_info.unit_expo == st->threshold_low.unit_expo &&
-+	    sensor_hub_get_feature(hsdev, max_info.report_id, max_info.index,
-+				   sizeof(max_cap), &max_cap) >= 0 &&
-+	    max_cap > 0 && prox_value_in_range(&max_info, max_cap))
-+		high_bound = min(high_bound, max_cap);
-+
-+	if (st->threshold_low.logical_minimum >= 0 &&
-+	    (u32)st->threshold_low.logical_maximum > 0)
-+		high_bound = (s32)min_t(u32, (u32)high_bound,
-+					(u32)st->threshold_low.logical_maximum);
-+	else if (st->threshold_low.logical_maximum > 0)
-+		high_bound = min(high_bound, st->threshold_low.logical_maximum);
-+
-+	low_bound = min(low_bound, high_bound);
-+
-+	target_val = clamp(default_val, low_bound, high_bound);
-+
-+	ret = sensor_hub_set_feature(hsdev, st->threshold_low.report_id,
-+				     st->threshold_low.index,
-+				     sizeof(target_val), &target_val);
-+	if (ret < 0) {
-+		if (in_active_power)
-+			st->threshold_configured = true;
-+		return;
-+	}
-+
-+	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-+				     st->threshold_low.index,
-+				     sizeof(readback), &readback);
-+	if (ret >= 0 && readback > 0 &&
-+	    prox_value_in_range(&st->threshold_low, readback)) {
-+		st->threshold_configured = true;
-+		dev_dbg(&st->common_attributes.pdev->dev,
-+			"Initialized HPD presence threshold low to %d\n",
-+			readback);
-+	} else if (in_active_power) {
-+		st->threshold_configured = true;
-+	}
-+}
-+
- /* Channel read_raw handler */
- static int prox_read_raw(struct iio_dev *indio_dev,
- 			 struct iio_chan_spec const *chan,
-@@ -116,6 +261,8 @@ static int prox_read_raw(struct iio_dev *indio_dev,
- 		attr = &prox_state->prox_attr[chan->scan_index];
- 		min = attr->logical_minimum;
- 		hid_sensor_power_state(&prox_state->common_attributes, true);
-+		if (!prox_state->threshold_configured)
-+			prox_ensure_presence_threshold(prox_state, true);
- 		raw_val = sensor_hub_input_attr_get_raw_value(hsdev,
- 							      hsdev->usage,
- 							      address,
-@@ -313,6 +460,10 @@ static int hid_prox_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, indio_dev);
- 
- 	prox_state = iio_priv(indio_dev);
-+	ret = devm_mutex_init(&pdev->dev, &prox_state->threshold_lock);
-+	if (ret)
-+		return ret;
-+
- 	prox_state->common_attributes.hsdev = hsdev;
- 	prox_state->common_attributes.pdev = pdev;
- 
-@@ -331,6 +482,13 @@ static int hid_prox_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
-+	sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-+					    hsdev->usage,
-+					    HID_USAGE_SENSOR_HUMAN_PRESENCE |
-+						HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW,
-+					    &prox_state->threshold_low);
-+	prox_ensure_presence_threshold(prox_state, false);
-+
- 	indio_dev->num_channels = prox_state->num_channels;
- 	indio_dev->channels = prox_state->channels;
- 	indio_dev->available_scan_masks = prox_state->scan_mask;
-@@ -384,6 +542,56 @@ static void hid_prox_remove(struct platform_device *pdev)
- 	hid_sensor_remove_trigger(indio_dev, &prox_state->common_attributes);
- }
- 
-+static int __maybe_unused hid_prox_resume(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct prox_state *prox_state = iio_priv(indio_dev);
-+	int ret;
-+
-+	scoped_guard(mutex, &prox_state->threshold_lock)
-+		prox_state->threshold_configured = false;
-+
-+	ret = pm_runtime_force_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	prox_ensure_presence_threshold(prox_state, false);
-+
-+	return 0;
-+}
-+
-+static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
-+{
-+	if (!hid_sensor_pm_ops.runtime_suspend)
-+		return 0;
-+
-+	return hid_sensor_pm_ops.runtime_suspend(dev);
-+}
-+
-+static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct prox_state *prox_state = iio_priv(indio_dev);
-+	int ret;
-+
-+	if (!hid_sensor_pm_ops.runtime_resume)
-+		return 0;
-+
-+	ret = hid_sensor_pm_ops.runtime_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	prox_ensure_presence_threshold(prox_state, true);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops hid_prox_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, hid_prox_resume)
-+	SET_RUNTIME_PM_OPS(hid_prox_runtime_suspend,
-+			   hid_prox_runtime_resume, NULL)
-+};
-+
- static const struct platform_device_id hid_prox_ids[] = {
- 	{
- 		/* Format: HID-SENSOR-usage_id_in_hex_lowercase */
-@@ -401,7 +609,7 @@ static struct platform_driver hid_prox_platform_driver = {
- 	.id_table = hid_prox_ids,
- 	.driver = {
- 		.name	= KBUILD_MODNAME,
--		.pm	= &hid_sensor_pm_ops,
-+		.pm	= &hid_prox_pm_ops,
- 	},
- 	.probe		= hid_prox_probe,
- 	.remove		= hid_prox_remove,
--- 
-2.56.1
+> unknown reason.
+> 
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+
+https://sashiko.dev/#/patchset/20261214-b4-bma530-v2-0-b309a8948973%40gmail.com
+Has some useful feedback, particularly around locking.
+
+Fairly clean for a new driver submission so only minor feedback inline.
+
+Thanks,
+
+Jonathan
+
+> diff --git a/drivers/iio/accel/bma530.c b/drivers/iio/accel/bma530.c
+> new file mode 100644
+> index 000000000000..83192ff5f2c8
+> --- /dev/null
+> +++ b/drivers/iio/accel/bma530.c
+
+> +/*
+> + * Wait for a valid sample for up to two periods of the slowest output
+> + * data rate (12.5 Hz) after a configuration change.
+> + */
+> +#define BMA530_ACC_DATA_POLL_US		2000
+> +#define BMA530_ACC_DATA_TIMEOUT_US	160000
+> +
+> +#define BMA530_ODR_MIN			3	/* 12.5 Hz (0x3) */
+
+Not sure we need this when we can just use the define you'll be adding for 12_5
+
+> +#define BMA530_ODR_DEFAULT		6	/* 100 Hz (0x6) */
+
+Add defines for the various ODR values rather than having a _DEFAULT + comment.
+Then we can see at the call what you are setting it to by default.
+
+> +#define BMA530_RANGE_DEFAULT		1	/* +-4 g (0x1) */
+
+Same for this.
+
+
+> +static int bma530_set_config(struct bma530_data *data, u8 odr, u8 range)
+> +{
+> +	unsigned int status;
+> +	int ret;
+> +
+> +	/* The accelerometer must be disabled while it is being configured. */
+> +	ret = bma530_set_enabled(data, false);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_write(data->regmap, BMA530_REG_ACC_CONF_1,
+> +			   BMA530_POWER_MODE_HPM |
+> +			   FIELD_PREP(BMA530_ACC_BWP, BMA530_ACC_BWP_NORMAL) |
+> +			   FIELD_PREP(BMA530_ACC_ODR, odr));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_update_bits(data->regmap, BMA530_REG_ACC_CONF_2,
+> +				 BMA530_ACC_RANGE,
+> +				 FIELD_PREP(BMA530_ACC_RANGE, range));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(data->regmap, BMA530_REG_CONFIG_STATUS, &status);
+> +	if (ret)
+> +		return ret;
+> +	if (status & BMA530_ACC_CONF_ERR)
+> +		return -EINVAL;
+> +
+> +	ret = bma530_set_enabled(data, true);
+
+Sashiko calls this out.  Roll back is tricky on error and another attempt
+to set the config should clean things up. So probably leave it as it stands
+rather than attempting to get back to a valid state.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->odr = odr;
+> +	data->range = range;
+> +
+> +	return 0;
+> +}
+
+> +/*
+> + * The first transaction selects the I2C or SPI interface after power-on.
+> + * The result is invalid and is not acknowledged on I2C.
+> + * Discard it and read the chip ID again.
+
+This is odd enough I'd not hide it in this helper which one day may get called
+in other locations than power up.  Just put this code inline in both places
+it is used with the comment on why the first read is there.
+
+> + */
+> +static int bma530_read_chip_id(struct bma530_data *data, unsigned int *chip_id)
+> +{
+> +	regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
+> +
+> +	return regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
+> +}
+> +
+> +static int bma530_read_accel(struct bma530_data *data, unsigned int axis,
+> +			     int *val)
+> +{
+> +	__le16 sample[BMA530_NUM_AXES];
+> +	int ret, err;
+> +
+> +	/*
+> +	 * ACC_DATA_0 through ACC_DATA_5 must be read in a single burst.
+> +	 * Reads as 0x8000 (ACC_DATA_INVALID) until ready.
+The datasheet is a little unclear on whether this sequence is needed to prevent
+individual axis value tearing or whether it is just about consistent sets.
+Ah well, I guess doing it this way avoids any potential problems.
+
+
+> +	 */
+> +	ret = read_poll_timeout(regmap_bulk_read, err,
+> +				err || sample[axis] != BMA530_ACC_DATA_INVALID,
+> +				BMA530_ACC_DATA_POLL_US,
+> +				BMA530_ACC_DATA_TIMEOUT_US, false,
+> +				data->regmap, BMA530_REG_ACC_DATA_X,
+> +				sample, sizeof(sample));
+> +	if (ret)
+> +		return ret;
+> +	if (err)
+> +		return err;
+> +
+> +	*val = sign_extend32(le16_to_cpu(sample[axis]), 15);
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int bma530_read_temp(struct bma530_data *data, int *val)
+> +{
+> +	unsigned int regval;
+> +	int ret;
+> +
+> +	ret = regmap_read(data->regmap, BMA530_REG_TEMP_DATA, &regval);
+> +	if (ret)
+> +		return ret;
+> +	if (regval == BMA530_TEMP_DATA_INVALID)
+> +		return -EAGAIN;
+
+Add a comment on why we'd expect a future read to succeed.
+
+> +
+> +	*val = sign_extend32(regval, 7);
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int bma530_read_raw(struct iio_dev *indio_dev,
+> +			   struct iio_chan_spec const *chan,
+> +			   int *val, int *val2, long mask)
+> +{
+> +	struct bma530_data *data = iio_priv(indio_dev);
+> +	unsigned int regval;
+> +	int ret;
+> +
+> +	switch (mask) {
+> +	case IIO_CHAN_INFO_RAW: {
+> +		if (chan->type == IIO_TEMP)
+> +			return bma530_read_temp(data, val);
+> +
+> +		guard(mutex)(&data->lock);
+> +		return bma530_read_accel(data, chan->address, val);
+> +	}
+> +	case IIO_CHAN_INFO_OFFSET:
+> +		*val = BMA530_TEMP_OFFSET;
+> +		return IIO_VAL_INT;
+> +	case IIO_CHAN_INFO_SCALE:
+> +		if (chan->type == IIO_TEMP) {
+> +			*val = MILLIDEGREE_PER_DEGREE;
+> +			return IIO_VAL_INT;
+> +		}
+> +		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_2, &regval);
+> +		if (ret)
+> +			return ret;
+> +		regval = FIELD_GET(BMA530_ACC_RANGE, regval);
+> +		*val = bma530_scale_table[regval][0];
+> +		*val2 = bma530_scale_table[regval][1];
+> +		return IIO_VAL_INT_PLUS_NANO;
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_1, &regval);
+
+It came up in v1 review. I'd enable the regmap cache from the start.
+Whilst doing so adds a fair line count, it is all easy to check stuff and
+then we don't need to think about whether it makes sense to cache data here etc.
+
+> +		if (ret)
+> +			return ret;
+> +		regval = FIELD_GET(BMA530_ACC_ODR, regval);
+> +		if (regval < BMA530_ODR_MIN ||
+> +		    regval >= BMA530_ODR_MIN + ARRAY_SIZE(bma530_odr_table))
+> +			return -EINVAL;
+> +		regval -= BMA530_ODR_MIN;
+> +		*val = bma530_odr_table[regval][0];
+> +		*val2 = bma530_odr_table[regval][1];
+> +		return IIO_VAL_INT_PLUS_MICRO;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+> +
+> +static int bma530_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct bma530_data *data;
+> +	unsigned int val;
+> +	size_t max_read;
+> +	int ret;
+> +
+> +	/*
+> +	 * All three axes must be read in one burst so that they belong to
+> +	 * the same sample. Require I2C block reads.
+
+Hmm. As above. The data sheet is vague on whether appropriate register pair reads
+are guaranteed not to tear or if that protection only works for the whole
+6 register set. 
+
+> +	 */
+> +	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
+> +	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
+> +		return dev_err_probe(dev, -EOPNOTSUPP, "burst reads required\n");
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	data = iio_priv(indio_dev);
+> +	ret = devm_mutex_init(dev, &data->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->regmap = devm_regmap_init_i2c(client, &bma530_regmap_config);
+> +	if (IS_ERR(data->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(data->regmap),
+> +				     "failed to set up the register map\n");
+> +
+> +	max_read = regmap_get_raw_read_max(data->regmap);
+> +	if (max_read && max_read < BMA530_NUM_AXES * sizeof(__le16))
+> +		return dev_err_probe(dev, -EOPNOTSUPP, "short maximum read length\n");
+> +
+> +	ret = devm_regulator_get_enable(dev, "vdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to enable VDD\n");
+> +
+> +	/*
+> +	 * Recommended waiting time before the first register access
+> +	 * (BMA530 Datasheet Figure 1)
+> +	 */
+> +	fsleep(3000);
+> +
+> +	ret = iio_read_mount_matrix(dev, &data->orientation);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = bma530_read_chip_id(data, &val);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read the chip ID\n");
+> +
+> +	if (val != BMA530_CHIP_ID && val != BMA580_CHIP_ID)
+> +		dev_info(dev, "unknown chip ID 0x%02x\n", val);
+> +
+> +	ret = bma530_wake(data);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to wake sensor\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, bma530_disable, data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(data->regmap, BMA530_REG_HEALTH_STATUS, &val);
+> +	if (ret)
+> +		return ret;
+> +	if ((val & BMA530_HEALTH_OK) != BMA530_HEALTH_OK)
+> +		dev_warn(dev, "sensor health status 0x%02x\n", val);
+> +
+> +	ret = bma530_set_config(data, BMA530_ODR_DEFAULT, BMA530_RANGE_DEFAULT);
+
+See above. I'd rather see defines used here that tell me what those default values
+are than a magic _DEFAULT.
+
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to configure\n");
+> +
+> +	indio_dev->name = client->name;
+
+Hard code this, or get it from a chip specfic table via data in the tables.
+There are all sorts of fun corner cases that occur in getting names from other
+sources.  You might be fine here, but I'd rather not think about it!
+
+> +	indio_dev->info = &bma530_info;
+> +	indio_dev->channels = bma530_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(bma530_channels);
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +
+> +	i2c_set_clientdata(client, indio_dev);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+> +
+> +static int bma530_suspend(struct device *dev)
+> +{
+> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	return bma530_set_sleep_state(data, true);
+> +}
+> +
+> +static int bma530_resume(struct device *dev)
+> +{
+> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
+> +	unsigned int chip_id;
+> +	int ret;
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	/*
+> +	 * VDD may have been cut while suspended, e.g. across hibernation,
+> +	 * which resets the interface selection and the configuration
+> +	 * registers.
+
+If we are supporting vdd getting cut, good to actually control it.
+So do a regulator disable in the suspend path and reenable it here.
+That may allow it to power down on devices where it isn't just cut
+during suspend.  That will mean you can't use devm_regulator_get_enabled() though
+and will have to register your own disable callback.
+
+
+> +	 */
+> +	ret = bma530_read_chip_id(data, &chip_id);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = bma530_wake(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return bma530_set_config(data, data->odr, data->range);
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(bma530_pm_ops, bma530_suspend, bma530_resume);
+
 
