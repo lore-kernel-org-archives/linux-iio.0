@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641185;
-	b=jEiCyvsxtpewAcVdXObUBAGrs+MEw+qApJEaoL8TTf60uU/dxMTyG997TrDKevFtyMda
-	 VbaDewo4QDVE6NJkEa8pnQf0wCg4wcqDuCrQBS2mpumKgfzTzk+BEf5ZkVwkrZxr298dK
-	 eZXVX0xhEH5L1asBCbcSbJGAARvfolm3JjHSwPspe5zgBXWZcu8JlIPNJn/W8jtnkrGbC
-	 QDQ1RO/m4ZMb/Mc6kPf0ivdNiMFdQFOSfLWVaiKjOvc56aQ0ledVV0zw7v/4lnIjiMUKZ
-	 jJYdhSAgJQ6pT4pBNkeDgZ8qqSQc8kZGlzzG7alv2/v/s+2bN6I0w8zRjrjWCxIPWvA==
+	t=1798641372;
+	b=aEJ8odQJNF7iu9Iuj450I5I6UtJrS4JPCs3UcvykLEEe9OPbWDkz+NCNyQX2dse6YUhP
+	 2b/vGFDj1QMXMTFDJdtlxgjDyG42supU+Cd0Kp2jbWm5Ifky0xxMfoidheoSA1qgG4oAD
+	 xJgNyxURWv49gNu8lB8eIaqbF33zaPcxwWgOtaD9/SLG65N90FKECYNKILTIQ/d/pf4Gu
+	 IG0+xGbVsdLch4SX67nQ2H3XebwcKJXTkyBK+ebeB96EqIrbVt/EvBrFYULxSdPv8stq6
+	 JV+VvUFlboGtuLiMhsiafrxrgtI3aGQ+XkthwiJMGdxiTkOnqcWYiI1oFPyduqDnJrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641372;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pJpUbm3EyUGX8oQxhB1y7Ef46ph75YotELuAlGlf/Tc=;
-	b=GabZQzzXQxPHvRODai+PcIozzEeQ72+1vC6yxqo0sWEIVgLrsq5kWFQzYetwL/QMJvxa
-	 pguqcoY49Z/1WZyA4BZqk6VxV7RmggLAxEUGBKkD+mJ/R1CKY/ThRQOJW4RYhkAmE/epg
-	 j44Y4lmstPZnwZkvhNuDTTZcHlUKe7ddRj3E60usaVVAtHvSs1tHx5IIUKp2iAIWjT4tj
-	 b+LnxT0ntxK8JhJ77COgl+q7pdOBfJ/SHnpV5caYP6zhUrp0oHfKzj2FCRUKsAo/3HMDn
-	 Y39dsJVAQtPGQ9VqeP4VB5k5QhuzvKaHfe8to04UiAWTdUfP2ax2g8fWNOtgHULMOKw==
+	bh=y4pX6yxFKpgH/D8SYTkyrqVlHr9WFxg+ZctOZh7kvAk=;
+	b=mf/DhNnJvdDAEmm2KtyFfzZ3KtOwA32qBv+zRbrQPSEIewLx/XhCR1318wRy0TxQkR1W
+	 Vc8PnnXN7DeVkesKyZg6Ng1sQJqF2lyVrV7hmBU9RPqIPmlpFpm8iL+u9C/2WbWvieeev
+	 RTs8316wzPbO1jg2x9D9SCqdFCwQxmlD9ih8MlP7hL7Bioyy5NJCHST/Yccvbno0KSZSb
+	 IwC8VcCgP66vmG1frxvdTVQsLU6foCHQbZwZu+PPfPUv+D8K15NA3iaN7gwdxyNlrT4G8
+	 SOidqwiU2AqhzZ1Q+g/qkQqb0+Y35PAX+IN0gOoe4RhMSHLmAZWo4luglyqpSrLh+Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcKgkJGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAMUJV8c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0AB606A31F;
-	Wed, 30 Dec 2026 14:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7089C606A31F;
+	Wed, 30 Dec 2026 14:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcKgkJGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39A861F000DA;
-	Wed, 30 Dec 2026 14:33:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAMUJV8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671E41F000D9;
+	Wed, 30 Dec 2026 14:36:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798641184;
-	bh=pJpUbm3EyUGX8oQxhB1y7Ef46ph75YotELuAlGlf/Tc=;
+	s=k20260515; t=1798641371;
+	bh=y4pX6yxFKpgH/D8SYTkyrqVlHr9WFxg+ZctOZh7kvAk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kcKgkJGeFQt/PWw3QXxAFE+eHvLZV8I2rGqHe5zcN8e0SvHoFq846q4w65Yt7OrMo
-	 XkDvtgcVynDld8nEQyccKh9492uVWZOpMNzmcP47bulA/r2TlQItNOC80WLVvPC+cv
-	 DNmXmlu4A9FFVwttpx8F3lHggINaZhWEh5FNmhc97SFdiP7T58kObeJazG/huNxbEf
-	 MfMX2bW+/ioffBpjLHZXmjthXYol7HeQOOfxQf/JsA5dtIH+zc/euKkwRCW62zuqiV
-	 DV6DAk7lcSFMXRKzooSdk7j0h5PjRROOYOaHV1e6s0fTM/uQsDUCVrC16j9jKmvlma
-	 INlcHGwwJQwYA==
-Date: Wed, 30 Dec 2026 14:32:55 +0000
+	b=gAMUJV8cBupK19gTQq92pqsqnqBlFRKpzg9GOB76T28lR8oCRaCNmX1tvfbZmK4Yo
+	 2tmuMh+uD/tp84/QvYqYEJyg7yuTA5Q/SXzqNw5OaaF1CbzrD/YQhAYBw8T+/ixTia
+	 ylODrfQV0HIHFpEie+xVfLlOtskKPZlewClJBzMIf9Bcnb1gpVP1ZNbXb3sxCATS6s
+	 gaQ0HArcBKYFr8BTisCIkL1ts7ijRaxwVlPWdIhR4qMSRKsOVKSHa8KXiCAA8j/uBd
+	 K6S7yUXe1ED4e2h1IqAF9bUEDS5y/3DrAhRg9CVSjPJvJwd3YG2I3b8a2IaM/yUGz+
+	 OpsfHwc//RjDg==
+Date: Wed, 30 Dec 2026 14:36:02 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
 Cc: karpacho8@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
  =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
- linux-iio@vger.kernel.org, Danila Tikhonov <danila@mainlining.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH] iio: magnetometer: ak8975: Fix the scale of the AK09918
-Message-ID: <20261230143255.29617dd5@jic23-hlaptop>
-In-Reply-To: <20261215-ak8975-ak09918-asa-v1-1-5232d95399cc@gmail.com>
-References: <20261215-ak8975-ak09918-asa-v1-1-5232d95399cc@gmail.com>
+ Kaustabh Chakraborty <kauschluss@disroot.org>, Joshua Crofts
+ <crofts@kernel.org>, linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] iio: accel: st_accel: Fix the LIS2DS12
+Message-ID: <20261230143602.03b25a93@jic23-hlaptop>
+In-Reply-To: <20261217-st-accel-lis2ds12-v2-0-ec9e5383b73c@gmail.com>
+References: <20261217-st-accel-lis2ds12-v2-0-ec9e5383b73c@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,136 +64,77 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 01:53:04 +0300
+On Thu, 17 Dec 2026 14:53:21 +0300
 Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org> wrote:
 
-> From: Karp Arabachyan <karpacho8@gmail.com>
+> The LIS2DS12 support added in v6.11 does not work over SPI and reports
+> a wrong scale over any bus. Found on a Samsung Galaxy A13 (SM-A137F),
+> which has the LIS2DS12 on a bit-banged SPI bus (spi-gpio, mode 3):
 > 
-> The AK09918 is handled like the AK09912, so at probe the driver writes
-> the AK09912's fuse ROM access mode (0x1f) to CNTL2 and reads the
-> sensitivity adjustment values (ASA) from registers 0x60-0x62. The
-> AK09918 datasheet lists neither that mode nor those registers: the
-> chip has no fuse ROM, and its sensitivity is fixed at 0.15 uT/LSB. On
-> a Samsung Galaxy A13 those registers read 0xff, so the reported scale
-> is (255 + 128) / 256 = 1.5 times the true one.
+> 1. The entry sets multi_read_bit, which this chip does not have, so
+>    every SPI read addresses the wrong register: "WhoAmI mismatch
+>    (0xff)" at probe, and every channel reads -1.
 > 
-> Mark the AK09918 as having no fuse ROM, skip the fuse ROM access for
-> it and use an ASA of 128, which means no adjustment.
+> 2. The entry writes the default axis enable bits, which on this chip
+>    are FS0, HF_ODR and BDU in CTRL1: the range becomes +-16 g while
+>    the driver reports the +-2 g scale.
 > 
-> Fixes: 89cf93bfb3be ("iio: magnetometer: ak8975: Add AK09118 support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+> With both, CTRL1 keeps FS = 00 and the phone lying flat reads z =
+> 16424 counts, 9.82 m/s^2 at the reported scale of 0.000598 (before
+> the second patch: 1960 counts, 1.17 m/s^2, with CTRL1 = 0x07).
+> 
+> On spi-gpio the very first transfer was also lost, for a reason in
+> spi-gpio itself (SCK is not at its idle level when CS first goes
+> active); that fix will be sent separately to the SPI list.
+> 
+> Tested over SPI only, in 4-wire mode. Over I2C the first patch changes
+> nothing: the datasheet takes only the 7 low bits of the I2C sub-address
+> as the register address, and auto-increment comes from IF_ADD_INC on
+> both buses.
+> 
+> Datasheet: https://www.st.com/resource/en/datasheet/lis2ds12.pdf
+> (SPI protocol in 6.2, I2C sub-address in 6.1.1, CTRL1 in 8.9)
+> 
+> These were tested on v7.3 with our tree for the phone; the series is
+> rebased onto next-20261214, where it builds without new warnings with
+> W=1 (arm64) and passes checkpatch --strict.
+> 
+> How these patches were made: the fixes come from my port of Linux to
+> this phone, whose code Claude (an AI coding assistant by Anthropic)
+> and I write together. I decided what to fix and how, and tested the
+> fixes on the phone. The versions posted here are Claude's work: Claude
+> brought them to upstream standards, rebased them onto linux-next,
+> checked the facts against the LIS2DS12 datasheet and wrote these
+> messages. I have read the code and I am responsible for them.
+Maybe the 1st patch should have been split, but I don't care enough to ask
+for a v3.
 
-Sashiko raises a question about power down mode:
-
-https://sashiko.dev/#/patchset/20261215-ak8975-ak09918-asa-v1-1-5232d95399cc%40gmail.com
-
-Seems like that might want lifting out of the fuse rom reading function.
+Applied to the fixes-togreg branch of iio.git.
 
 thanks,
 
 Jonathan
 
-
+> 
 > ---
-> Datasheet: https://www.akm.com/content/dam/documents/products/electronic-compass/ak09918c/ak09918c-en-datasheet.pdf
-> (register map in 11.2, CNTL2 modes in 11.3.8)
+> Changes in v2:
+> - 1/2: keep CTRL2.IF_ADD_INC set in the 3-wire mode write to CTRL2,
+>   which replaced the whole register (Sashiko, forwarded by Joshua
+>   Crofts). On the phone CTRL2 reads 0x04 after reset; the 3-wire mode
+>   itself is not tested, the phone's bus is 4-wire.
+> - 2/2: add Joshua's Reviewed-by.
+> - Link to v1: https://patch.msgid.link/20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com
 > 
-> The AK09916 may be in the same position, but I have neither the chip
-> nor its datasheet, so this patch leaves it alone.
-> 
-> Tested on v7.3 on the phone with an earlier version of this change,
-> which skipped the fuse ROM by chip type; this version keeps that
-> behaviour in a field of ak_def. Rebased onto next-20261214, where it
-> builds without new warnings with W=1 (arm64) and passes checkpatch
-> --strict.
-> 
-> How this patch was made: the fix comes from my port of Linux to this
-> phone, whose code Claude (an AI coding assistant by Anthropic) and I
-> write together. I decided what to fix and how, and tested the fix on
-> the phone. The version posted here is Claude's work: Claude brought it
-> to upstream standards, rebased it onto linux-next, checked the facts
-> against the AK09918 datasheet and wrote this message. I have read the
-> code and I am responsible for it.
 > ---
->  drivers/iio/magnetometer/ak8975.c | 31 ++++++++++++++++++++++++++++---
->  1 file changed, 28 insertions(+), 3 deletions(-)
+> Karp Arabachyan (2):
+>       iio: accel: st_accel: Fix register reads over SPI on the LIS2DS12
+>       iio: accel: st_accel: Don't write axis enable bits on the LIS2DS12
 > 
-> diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
-> index 5e32a61ae..144933eaa 100644
-> --- a/drivers/iio/magnetometer/ak8975.c
-> +++ b/drivers/iio/magnetometer/ak8975.c
-> @@ -23,6 +23,7 @@
->  #include <linux/pm_runtime.h>
->  #include <linux/property.h>
->  #include <linux/regulator/consumer.h>
-> +#include <linux/string.h>
->  #include <linux/time.h>
->  #include <linux/types.h>
->  #include <linux/wait.h>
-> @@ -245,6 +246,7 @@ struct ak_def {
->  	u8 ctrl_masks[MASK_END];
->  	u8 ctrl_modes[MODE_END];
->  	u8 data_regs[3];
-> +	bool no_fuse_rom;
->  };
->  
->  static const struct ak_def ak_def_array[] = {
-> @@ -400,6 +402,8 @@ static const struct ak_def ak_def_array[] = {
->  			AK09912_REG_HXL,
->  			AK09912_REG_HYL,
->  			AK09912_REG_HZL},
-> +		/* Sensitivity is fixed at 0.15 uT/LSB, there is no ASA */
-> +		.no_fuse_rom = true,
->  	}
->  };
->  
-> @@ -602,10 +606,9 @@ static int ak8975_setup_irq(struct ak8975_data *data)
->  }
->  
->  /*
-> - * Perform some start-of-day setup, including reading the asa calibration
-> - * values and caching them.
-> + * Read the sensitivity adjustment values from the fuse ROM.
->   */
-> -static int ak8975_setup(struct ak8975_data *data)
-> +static int ak8975_read_asa(struct ak8975_data *data)
->  {
->  	struct i2c_client *client = data->client;
->  	struct device *dev = &client->dev;
-> @@ -631,6 +634,28 @@ static int ak8975_setup(struct ak8975_data *data)
->  	if (ret < 0)
->  		return dev_err_probe(dev, ret, "Error in setting power-down mode\n");
->  
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Perform some start-of-day setup, including reading the asa calibration
-> + * values and caching them.
-> + */
-> +static int ak8975_setup(struct ak8975_data *data)
-> +{
-> +	struct i2c_client *client = data->client;
-> +	struct device *dev = &client->dev;
-> +	int ret;
-> +
-> +	if (data->def->no_fuse_rom) {
-> +		/* ASA = 128 means no adjustment in raw_to_gauss() */
-> +		memset(data->asa, 128, sizeof(data->asa));
-> +	} else {
-> +		ret = ak8975_read_asa(data);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	if (data->eoc_gpiod || client->irq > 0) {
->  		ret = ak8975_setup_irq(data);
->  		if (ret < 0)
-> 
+>  drivers/iio/accel/st_accel_core.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
 > ---
 > base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-> change-id: 20261215-ak8975-ak09918-asa-e313ab6536e7
+> change-id: 20261215-st-accel-lis2ds12-d37122775cc2
 > 
 > Best regards,
 > --  
