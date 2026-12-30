@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624148;
-	b=MjqeU50EWGh+vK3s5gdLjflPFLlyHnRnw1JhZazTvR63PltxNoy8gVncc6fB44VcJKzd
-	 XkH55JKDpEOadttV5oS3obuWBJReY6BBSP1fdHs14AY+JLz7yCgdWGR+srR0DQDF0De0v
-	 /19/pVXy+8Ar2t4g0LnBgxY59+k6ijq7mfrKVH2Y8cS4uwAJxmk5ftNo2fsQ7uvf8Oxn+
-	 l/ZyLz3ualH9fhKIzn6w5tFn4pTrJNtXDz9tZo6nEs7G4kqwKIBCShTbFrwpVp8dU5RdU
-	 bCCUzrbKeGKhrxh69hYDMVkwlIgIr5GvsQQorKvcEByBq9lpBBie1QET5d/9xo2qCrA==
+	t=1798624158;
+	b=FO4H7eCihXeKj3VfHAJt/zVVl1Z1tQAY1RmlZlAPWgezGr5nnJupTZG/mhSfoGzSs5T0
+	 65/xn3JBCFQZkSMZh4AsqlKP/HxTyD0Bzh6eicMud2BxALMy5TuSTmne6t7hN+cNlLzGY
+	 yAD2O1uHda0qJ2Ei4qFejpni50PxnTCe119twzt8wxVTLPq19Fot5c1hOgnvWk8IqS/rY
+	 EByewB3DEBKrA0X4CwT54duAELS8+yysKBRrV+z4x7hv3kiqQZ0gSIXITA5kLCQ8yaUtP
+	 D0SsklrJaljK7rQWrnU301yiwKY7g3pIEAQ8aZc0Ekf5f/K4QeLr4DQ+8bY2jcQZyXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624158;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nLHRivMDRyvUT9rmTo0k/FdM9Ygm1AejiKyavQkdhiQ=;
-	b=SuxbjI8EoM+3P4oRO91rZ1oYcdrgAVYb0f8ja0BnlC2AKFtCxapKz31Rx16EhhOQDm9J
-	 494zylre61fJQ3S5qOq3ZzRKLhB1iLxh/Ho8koivI71ZqZhJOid7grxkrDKCPC24y9IAc
-	 VKWk1RZXI4TwBnAFYc+TpfNXQNmAit1IL/LQivEF29lv1fU/uIpU48LIDmvlvgUJtzt9C
-	 j7FH0KSsWRzZ/eF6PuZa+SHqqebmKF9pjr0zoSZmEJLe7Lq31NsYUKupDw9kszo/ERia3
-	 3V2E5IOE8aFS+AYWALPK18hwLMNwEsgBjaKOGEjXGJyYCTh0zqh/REq6rdYZG6FMlCg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wgBkUngTDV9e+ZoSWFTi4Jk7PIvkJJuSc87ar26EIEY=;
+	b=w6OhFMWSWV/Yb92U2hcYzrpM+T72EDyoAlhBBGO3si2ohwXRLHaO8AYmo4s8+OHxve0Y
+	 BRQvH9hzbrserSnwM3UDsascXYpKsEjPk4t+Zwnll5p0Lg18nGLYsLUGc+60xFBXtMdun
+	 cQ6K3UIme09QLBhVWtWdDzcNmXoo9S/jIE+2TBTxYYtpNLq6eozskbBuXRVDv8Vd2UeGz
+	 GolbWy1rWyA05efKQ6VdNxZK9IYyTBp7jNckrsNNL9OczyXm5t39LcF5P7KqJB2U7P8Fd
+	 YZ6jTySkeZJGAZQ6qcQC/w1E/l+669pdBloe1bL7pMIAyRTCG9vDwHHxb+aYektREYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9O6iM3P;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWzBtt+O;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B925606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 09:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B925606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2DC606A684
+	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 09:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC2DC606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9O6iM3P
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a3a7cb097so13200048eec.0
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 01:49:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWzBtt+O
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38abd922fc3so11040096eec.0
+        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 01:49:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624147; x=1799228947; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nLHRivMDRyvUT9rmTo0k/FdM9Ygm1AejiKyavQkdhiQ=;
-        b=q9O6iM3PDsBSpg3dTrOXEYyehb+5bruo757EHCEK/WRHEGeSqgDlyiet2TqapQkcNo
-         xpYJAB0VQxYz9vJGwv1dxXVfVpfTP6d1WxZbUvNPCyiK6Qw/++C/oMylbrG2kO8JR89+
-         id2YwdYNIwv/8h28/VHcbqyGicc32RzViZMWMUjmoPDLZgD0WiYg5QCOi9orGqOaYfO/
-         3vfai+IJA5Y0VtIDhMgyHjoO3gxJQBb9XFS0OAuTKJDgXc7sv81CPi4oNZlW/KyG7k0P
-         2uLG5BO1BfiTplojIghvcSnyGo/MwgPjqJbx6HyUDIWfZeKTPeITYuyV+yziSBmNY8s/
-         jD7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624147; x=1799228947;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798624157; x=1799228957; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nLHRivMDRyvUT9rmTo0k/FdM9Ygm1AejiKyavQkdhiQ=;
-        b=nyguQWyNcMhgozFQBvzw/hxUWCDjjC42qbq7HEPlxmTI1chJyK+YJVcQ5gWnJyvx4t
-         fLnKaNIDPHv9ubeT/jG2Ax91f+Ad93GcZKowIpfWTMqyVSG3gibn+tlAps2VbWQdGeaX
-         TCs1hK4V+6QTW7NFFGqO3LikolGmXLned8U9RPFmor0eztzd83DMCNWN4NVWwNVNmNbw
-         2xFf4P+8z0zJjpqE6pzkB20FWHvtgvqa5f8YcKn1MdtnHFkpGEdsdqeGbqtAiQqNd0im
-         EkEzNc6JA+ckvi8oX7ictaJzgm3tWj+HJGqgp6N5NDQzA7B/PN6WZV2XSGEgCZ1QqFhp
-         6unA==
-X-Forwarded-Encrypted: i=1; AL+hErHMm5UbX71Azr/riHGYsczAnU+gIu6xYbisBLiPg+3EGrK+Gc7d3UvBsHHB5tvRCDi1v8GZrYY9VI4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDOKCil+pUxOxrXZGkrCyGZ3AFKJENSBpwNBwpo+bg66UnFbzN
-	87XTniVaX53GusUwUbOBdiCnZipKpk4yCZ47M5cV4QMrYeXgMwWXOwws
-X-Gm-Gg: AZFdTZc9zjYEtM06omokR6JCSa3rvcEzI/oIe/2Wo0WRTEuoNR2jmdPwj+6BqNoptUO
-	20cLoEqYHV84hgcpqb5fljFwIIQfzcfqTcnvEOqeo/4ozkB6a+6KCzaestGgBpg0CDbIhDoECk4
-	xWgSaUU8JkygrW4oYmdTYlYsH45WjkMpX1NH88vVYf7b/sx/IRrcbfKnNjAo3S41qz9Rm2DlbYY
-	GP9ViXWkBMKnySy9+9H3yZfPlOGuqLBgk2NFPrOACbSon2KkD5rfTdiT71+rbrEW0sIsITqY7ln
-	t7UvdMRznOe+dKlOiZFaamR9aMurNsqCLyRtptS1Zcx60yXGiRRXGO0xTf106ZeSbpx2l7QLxa4
-	2kyBfKnrZ87sT769l05HQDgKwP3JFPrXFa/bBYjLXlTgVRU64mMrsiOOME20dnhnCMOivOpaLBi
-	CXamR0avsxAKv98p3COMiFKFxDCp3J1J4IQKWDo7lk3DNF4WfAUWuMn4+TS4SjQcOpSIetlFmZV
-	XOAt5O7FaTY4H5bNKq6OpNnLBG25O++JjlK9oRSx0n13Pn7kPiOIBDaJXG1gCILMWDGup72VPT/
-	yddSe4hD6fQGG17R7mH6yNX/mXglzTXZa9MYa/uAKFE5SSD2BDXuygAkZnaieFHoNN5Cp8kITYr
-	ywadaXcqNCSvYJoPlr8jAZvHy4cWfVf9rzO0oR74qlrSQqVzomf/nB2D/c0/SC7k06MgTTKYp9c
-	nGtZj1IUNt8dc9l27L9Ps=
-X-Received: by 2002:a05:7300:80d5:b0:386:548e:e533 with SMTP id 5a478bee46e88-38b278b7c7emr36143857eec.18.1798624147085;
-        Wed, 30 Dec 2026 01:49:07 -0800 (PST)
+        bh=wgBkUngTDV9e+ZoSWFTi4Jk7PIvkJJuSc87ar26EIEY=;
+        b=GWzBtt+OpnbU8kuum811kFFwnIm/YfsGZSycYSSk9im5HKIH3kWRaNaZqyzYLx6e3o
+         AVgqv1wXe6v91IfKCqwUCGLXeOX1+YktpJYybDtu+bBJ7OdSeKrlLMXUp6wbExjUNzWJ
+         WDLZrKKJjC0i7aZq7SbBjiqThZGRxpUOICN6Qrw8mr1ZdEBtU1uac5xseH6fLAYmTgZC
+         MCrSPXZjse9oVxv+W5zRgApBz3N1yclTFfOuKTq/rckL+H5h3GSDdQfXmc8HL+JPbKXN
+         8ccLVe6nsM/tYPoMwJcMQbXPmEb4MC4grVW40i7B/7ykVwT/FM8LMMpnVuWxR7qJC4MA
+         Azpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798624157; x=1799228957;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wgBkUngTDV9e+ZoSWFTi4Jk7PIvkJJuSc87ar26EIEY=;
+        b=nmcOnfqFwDkqUKQkt5ynh/S1qV3qb0fSsdqlhexRkoJQ/uxtMZycOfezoO1/9Pcopz
+         +GHaK/ZAWypkLw1nnQwe4P1WChXFbHDl/nkimSwhG8WaoveG+vLQAD5SQ6L1kBSXFSxa
+         20DpIqxxyP1awrDBlWrhSDT2ZTsllR0itZP0la/lmIlPVEiov+gPCQ26BzZFfa9RsxCk
+         G0s7qHURv1P7kGXp40D9HGcht6O6SM9LzzAhmhfJ3oB5yDUas/MZIwQShYqx0Zk27GBx
+         +ysddumK3+0C1lWTDwMw0xjECIadpW1vXMAmAk0dNvEOu1dcCwnf48DPTn832VL8x2Oe
+         ptew==
+X-Forwarded-Encrypted: i=1; AL+hErGiiL26jwTc5PbTxIwUdXMKeOjDrdBlNM6Nxg/lR+Be2I3CS0TQzRXIfFgHQA6jjIxoBiLMpE9Ri7M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxPXvqmG3WwMgqWg5LMPlu3JQtZtSaJxuzF4FbKCQ7hyKuulOo
+	8IVruoJMEv4X8+rzePz/pn7clZuzsNd9oidDXfjMBFQDmNYQ6M7pOL712Pe9/gGqobs=
+X-Gm-Gg: AZFdTZdTQA4isyE/XHWh7u9QzabUkMwmrIZWgoSNtW1SLPDvYKC/kvaHfE4sR+NaXyl
+	4hGdJ7NtJ73ex8HOlI7OErF0EKnRCe0mtnQwrqt7lnca84JQWY5hAptHrLbXwCxJGmHtgdG9k6q
+	y6+u8X8vP0dU9F2j0Z0XoIJwpv8CQZtbo0mZHKx9YPJ//lp5Q7gS5nQu/vVli6E6QqChrveyxci
+	2POOGdPxFMx/kxcKlZ5SuNd3ecjTQnUNXM+mJ28TokO5JEIhuOUaKKNqQdRNNVrmtWSFVLNpbRL
+	scDrbKndXt2vrOaYqwQF543qn9OdAlcLzkmS9jH1ya9DRI0DdAVgE9MMQS+LXgh/Lu3tJj4bt7N
+	4Y6uvYeQt19W24ZCsibjIYJiGmaIFrRmEniEZ2QscAElZQuFer9u4zY2T1DAZvOHfZ4U1m/QsdS
+	WraGAu87S8R1kE5y8woE90RASCixzObER5Tq6QpwbU9nppXrLvNghvFlG9N0ti8v7ZM8LjuQvCm
+	2IeJD9sGXMbKztztf4ZNYjdCq+dEsanDFT2M1MCiWJak06RgRvO4CbxvPVt2TlZ9GBe4aZPlMHr
+	sHB7iOhrCtvXuRWQLawk3R/vDLQUPTugC/plVtEurHaBO2CjI+0Ycs5hUT6UngmwodpD4j0jpQC
+	SO7qdNSs5UwK8gME6cZX/+NgZyT7sxNsJa6AZHRXBHJWfqGx0WCZ5i+UWmfMRCP4V++q0xYstcr
+	qzCLXsU4ZtkD8ZKAsCN9Y=
+X-Received: by 2002:a05:7300:dc11:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38b181e7552mr36158269eec.3.1798624156670;
+        Wed, 30 Dec 2026 01:49:16 -0800 (PST)
 Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:a5e1:a65:ffbb:b3fa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm60263673eec.27.2026.12.30.01.49.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm60263673eec.27.2026.12.30.01.49.12
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 01:49:06 -0800 (PST)
+        Wed, 30 Dec 2026 01:49:16 -0800 (PST)
 From: Gabriel Rondon <grondon@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -86,11 +87,14 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	Andy Shevchenko <andy@kernel.org>,
 	Maxwell Doose <m32285159@gmail.com>,
 	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] iio: imu: kmx61: fix runtime PM deadlock and reference leaks
-Date: Wed, 30 Dec 2026 06:48:53 -0300
-Message-ID: <20261230094856.66025-1-grondon@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 2/3] iio: imu: kmx61: take the lock before checking ev_enable_state
+Date: Wed, 30 Dec 2026 06:48:55 -0300
+Message-ID: <20261230094856.66025-3-grondon@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230094856.66025-1-grondon@gmail.com>
+References: <20261230094856.66025-1-grondon@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -102,51 +106,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 fixes a deadlock between runtime suspend and resume. Patch 2 fixes
-the event enable race Maxwell sent a fix for in May [1]. Patch 3 fixes the
-reference leak Jonathan suspected while reviewing it.
+kmx61_write_event_config() compares the requested state against
+data->ev_enable_state before acquiring data->lock. Each axis and direction
+has its own event enable attribute, but all of them share ev_enable_state,
+so two concurrent enables can both pass the check and then each take a
+runtime PM reference.
 
-As asked in that thread, this was tested with emulation, as I do not have
-the hardware. The driver from mainline was run in QEMU on a v7.4 kernel,
-with the new default_trigger assignment replaced by its v7.4 equivalent,
-on top of an emulated SMBus that takes 300 us per transfer, and with a
-simulated interrupt. The autosuspend delay was lowered to 10 ms to hit the
-window in patch 1 often.
+Only one reference is dropped on disable, as further disables return
+early, so the usage count never goes back to 0 and the device no longer
+suspends.
 
-                                         before      after
-  deadlock, reading accel and magn       4/4 boots   0/4 boots
-  leaked references, racing enables      100/100     0/100
-  usage count left after event and
-  any-motion trigger, all four orders    1           0
+Do the check with the lock held.
 
-With patch 1 applied, each of the 4 boots completed 1200 reads and the
-device suspended at the end. Without it they hang on the second read:
+Fixes: fd3ae7a9f21c ("iio: imu: kmx61: Add support for any motion trigger")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gabriel Rondon <grondon@gmail.com>
+---
+ drivers/iio/imu/kmx61.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  task init:
-    rpm_resume
-    __pm_runtime_resume
-    kmx61_set_power_state
-    kmx61_read_raw                 <- holds data->lock
-
-  workqueue pm, pm_runtime_work:
-    mutex_lock_nested              <- waits for data->lock
-    kmx61_runtime_suspend
-    rpm_suspend
-
-The same race and leak in kxcjk-1013 and bmg160 are handled separately,
-the leak in [2].
-
-[1] https://lore.kernel.org/r/20260513013638.147606-1-m32285159@gmail.com
-[2] https://lore.kernel.org/r/20261230092615.60433-1-grondon@gmail.com
-
-Gabriel Rondon (3):
-  iio: imu: kmx61: fix deadlock between runtime suspend and resume
-  iio: imu: kmx61: take the lock before checking ev_enable_state
-  iio: imu: kmx61: fix runtime PM leak when event and trigger overlap
-
- drivers/iio/imu/kmx61.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
-
+diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
+index f7e44a9..591881f 100644
+--- a/drivers/iio/imu/kmx61.c
++++ b/drivers/iio/imu/kmx61.c
+@@ -934,11 +934,11 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
+ 	struct kmx61_data *data = kmx61_get_data(indio_dev);
+ 	int ret = 0;
+ 
++	guard(mutex)(&data->lock);
++
+ 	if (state == data->ev_enable_state)
+ 		return 0;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	if (!state && data->motion_trig_on) {
+ 		data->ev_enable_state = false;
+ 		return ret;
 -- 
 2.56.1
 
