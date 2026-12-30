@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798616616;
-	b=QoYcL+kZ5dwU+L+Uo1Vez8eRCNN67tHP04nCdh2BN+wfrmuuOTC3Nnuyip0Ud+7/z+Hk
-	 69IvmnLDEmQeQIG7UV11o/I8UKpRPuP2TiBx05SYlmrKnyw2PpZg9yjVZwHSqLLpueCi2
-	 KI8PLLILkwF9dUandv5sf/hj58f1P1BgBcFcjLf8hfNwM6b1p7RbRRXWVLJXlSQTC8xnU
-	 3Spz7/iwJ8bPw5XgffJxfLkDf1G9WRVbQzNkbwEjkFK5MyqYNd1NBj0SXuW0bhkcs1X3z
-	 ugL7nsFcFjSfy9GLbHeLDCj1SpXZR+oVgBIhX+dXPvVuN4NJqiic8GNaqFC+SB4bKnQ==
+	t=1798618035;
+	b=phwekHOBm6HbveKg6HbVe+DOUNB4UcZ/xc0j8+Aw22XF2QIiO94Gq0OrQBf8ZBesSkfF
+	 ffrRF9+jVHDcGNRZGsefippbUUnYiu3N3Y2uoiaHTDvYqg0v40aaVOYPseuACjH9juLmd
+	 Ia4xXE78UxJVt/guiWQKwRKZx+aBa+TR+yetOAIuhUUCYlA9RaMyxeXxvSgz7/PsJIkXc
+	 jeN4ududlcKNI6WOnYw9iTa5yS4pStVzAVjbypTO+erwlxtX18U5TOfOrFBntUIrluSoS
+	 daZhbfjiz2zhZOXdB3BEeNxZJptI+wy2zXKdr2j/sD7EVfz4XmxnFgJJ8wyZc3FvgCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798616616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618035;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=a2kUem24U6pWKQ3fBylEbAHEV4rDQ1BFhfBnzYuZDvc=;
-	b=mqq8F/Zu44TnaCKdhUkImbfwN+zIGJBnReniFeQbTjMc2Pu8/+dA7wf1vSKEqZ8UU4sR
-	 mhDNKzcx1VXZ4xX7FQE/tBxtCJ6WQrCOJ8BNWL3EreMZHLcL70xFIZ+ZgjP0rpgjV1ifb
-	 hM4Uu219t+JwcEOJUpc8BC9xt/X/2kyMs7zc4h+cze93+e0OXMtnekhpobOWGyyqElOhw
-	 fnLxw8Lzrs0ElRFC65J8F4A9/2K69hbXNeIsNthVWz+wBCFBJ412RU0erficDDuT4iH4u
-	 5H7urjugD0OxfTPexrVSNC7ziTuRJZCGD824zRQUD2XQDWWUASuspD8TEd5/EwKejQA==
+	bh=xFMAcyY5EvtF9rJtEzDyD7uHFXjOJa3+Cie48gYeHu0=;
+	b=V1L/Ttfo/X3txzzo6VYPN8UMbXGP2yntQiCxk3JQnTbhgM36L7v3eXAdO1AcDjh2N7mf
+	 lr2cnb6vhDgY+xIWnD/W/0JsKKPbBvl+MZH4++bdCpdGo2rRmYJZxSTjEWv0nko7gXF8k
+	 43u2dzw6hkS5H1A2LfXGWAuvYoF+FXWNctv+vS865CYyOL9V1LPqFeCQF+48c6AjBBeHf
+	 zNlj4QTeWXDbJjKrBCaQMP3OtYF7d1+9M8y6Qa08OG9OWspYLKbLAvJRJOFi3hrP91n/h
+	 1w5YXlOHD5vZgGKI7ADFU69528Hzu4uqzSnwdGGeSw5dD3FhhW52PNmAii2KNWMDfeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=il3IyngS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFAYuWPo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F71606A31F;
-	Wed, 30 Dec 2026 07:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EEB606A31F;
+	Wed, 30 Dec 2026 08:07:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=il3IyngS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FDDD1F000D9;
-	Wed, 30 Dec 2026 07:43:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFAYuWPo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBDCC1F000D9;
+	Wed, 30 Dec 2026 08:07:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798616616;
-	bh=a2kUem24U6pWKQ3fBylEbAHEV4rDQ1BFhfBnzYuZDvc=;
+	s=k20260515; t=1798618035;
+	bh=xFMAcyY5EvtF9rJtEzDyD7uHFXjOJa3+Cie48gYeHu0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=il3IyngSbvEvNG+nf3OaYFBWs9oK2WYU/WBpiz8DoQ8StY41t9U3KIV/zQCI2thn8
-	 5pmNA2eWTopCZDd7i0nD4vFo1s4PT+3r9oSX9v3MRwkSCEFZRvjg3GXf0wTIi90xtk
-	 oeGWTZuRdJ4wMdDM7/sSS+nsEbVlwCrpp2fuaDHhV2ULZJXDgG4Q1eEYwFVtcuqWQO
-	 4SEKiY6gVJ17TtiJk2dWEwUK7hZthXeVTDu03gniDNnRE4GLWxkmSE/BtZVpMZQynK
-	 EX0tGszAkf43sMxGI7wxalpxmsuwCZXatB8V2gg2VdmBUqFX3jVUBfzUNgQM6uawm4
-	 1ogfBCQzLpgqQ==
-Message-ID: <b4959b58-89a8-44e0-a984-3c9fac2a9448@kernel.org>
-Date: Wed, 30 Dec 2026 08:43:37 +0100
+	b=FFAYuWPovw/U1V+E/wavo9xnv1cKyLjVe+31zQVnPg0iVD6dNKsNhEFWjstfK5jtl
+	 OjUwKRRs5d61Ewo/5aR0oMZHPFhICSjGqxj5PulMX4oVvpWfVcEpQEpii8wGcZalXf
+	 lFlcNGcYvviG0muM/W8zG+JkuH/dMGNrno9jMYevVGtEUg3pjTCHG1L7Vm+GqnNtTY
+	 lWhQcsJleia3iQZpLLNfnNQxjjBeNTC2/VmNWof9QLds0y49wSZ2jTl+SafioaSqlq
+	 tJazwHNroqHb/eR52HTzOeMZs/B78Dx/m3uHETbeer6KDq8UniWVD5x3OrwEGNXKew
+	 6OazJWx7poQeg==
+Message-ID: <65b3f9e0-1d2e-4aba-a8f7-d079e15f8c5c@kernel.org>
+Date: Wed, 30 Dec 2026 09:07:16 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,34 +51,40 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH] iio: adc: axp20x_adc: Fix the AXP717 battery current
- scale
-To: Leonard Widler <leow149@lucidmail.xyz>,
- Jonathan Cameron <jic23@kernel.org>
+Subject: Re: [PATCH 0/2] iio: Disable runtime PM when registering the device
+ fails
+To: Yuho Choi <oss.patchbox@gmail.com>, Jonathan Cameron <jic23@kernel.org>,
+ Crt Mori <cmo@melexis.com>
 Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Chen-Yu Tsai <wens@kernel.org>, Chris Morgan <macromorgan@hotmail.com>,
- linux-iio@vger.kernel.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261230010905.2072708-1-leow149@lucidmail.xyz>
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261230052143.663096-4-oss.patchbox@gmail.com>
 Content-Language: en-US
 From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261230010905.2072708-1-leow149@lucidmail.xyz>
+In-Reply-To: <20261230052143.663096-4-oss.patchbox@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 30-Dec-26 2:09, Leonard Widler wrote:
-> The AXP717 reports the battery charge current in steps of 0.5 mA, but the
-> driver uses 1 mA. With a charge limit of 512 mA, it reads 1127 mA.
+On 30-Dec-26 6:21, Yuho Choi wrote:
+> pa12203001 and mlx90614 enable runtime PM before iio_device_register() and
+> leave it enabled when that fails. These two patches undo it the way the
+> remove() functions do.
 > 
-> The offset of this channel is still unknown, so the reading does not drop
-> to 0 when the battery is not charging.
+> The patches do not depend on each other.
 > 
-> Fixes: 5ba0cb92584b ("iio: adc: axp20x_adc: add support for AXP717 ADC")
-> Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
-> ---
-
-Good catch!
+> An LLM helped write and run the reproduction tests.
+> 
+> Tested on next-20261221 with KASAN, on the QEMU arm "virt" machine with
+> test-only fake I2C devices and a kprobe that makes registering the IIO
+> device fail. Before, runtime PM stays enabled; the next bind of pa12203001
+> fails with -EAGAIN and the next bind of mlx90614 prints "Unbalanced
+> pm_runtime_enable!". After, both bind without a warning.
+> 
+> Yuho Choi (2):
+>   iio: light: pa12203001: Disable runtime PM on registration failure
+>   iio: temperature: mlx90614: Disable runtime PM on registration failure
+> 
+For the series,
 
 Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
