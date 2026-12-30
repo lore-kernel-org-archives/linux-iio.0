@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641556;
-	b=xgWUZ1r77c/JCFzX3pJ3pBJ4mcFpXTr2EEfPfqLYtzfFQ8/9QINZT+hS6yiqHLl1m4XH
-	 na82c0/OK5LdT4pJyHvX1D1XFpbiIKvBuJDUXfNKl1DXxRMUFCY9P3Ry/bPMz7OZ/xfCF
-	 OHgV94J0tMtUUqGdSpLQlXc6v+7j6LiEyR3zgTFpnjLouRTq68L83FA+KhY+vj7ZhhDMt
-	 0O27YQrGs5g9UbrfO70R64fQCpwxqiug7h1ggj6BLx2G9+acPUmTqSTBoRSBIRl8y9snl
-	 xgGbkxgXDSSoQvi6fuLqtyCCnlEJGa5r+gOHC8ZxpWol/4SoFWhA811vUbB9Ecwp9Ow==
+	t=1798641741;
+	b=jsc46Z7qYp2wbWD+lfB0WF3DT71jLXUnTEeMDw0iINjS7ZMfV7sCxoQrdxkx3qq0H5Ms
+	 Eu0te5EHSFsNUYg403vqLm+RGknjb3S31dej0vs6i2Te2KpVZvSwqF+9Noj4hEAin8/BH
+	 861Cg6izFe6bAVYoWuCFFqMtjJFwYVXMGOM56cc7ID5p80ge3kuewCMQQPfvmpjIjwYuG
+	 uUGOR23GGSJlYDP8U6Q4O+EbWk1PsAIvknRfk6+8RozuloDvCTPlE0Bmx/ks7RallYL8z
+	 Hxc339TuJIinV2J6IwULqcmFSMIESp5xiWJ9ne1qk4VLjXclYb3v/eh4tDjnRhFHfTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641741;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JbKR9MArLQNTgCTUWW9SOSNxrJFSUGFdlecf7FusPWc=;
-	b=pdlfueht6z9boXAqYh3fO+vzgqtCR7sSjIhT/ybFbRfosmZiL0JqhsuvSq6zorop3M4u
-	 1y/ozleot1rgJ9KXhO1vGwNHRvt1dqQ7ubxUW0T/agSxF4YCAhPY92tF0V2blZFV41YkF
-	 TcYcazpXNB725Xeb3ETigVs7r2Yl4PQZnwm3Lz3AG/g1Lm95nGGEkCAiIbE6ZFJgLAi06
-	 pb8/AEURbwTEc4QVBlcuVZsiqNY8xdt/tVHdu5xPxGNxd8vgNyPzG5Chcx52+tABoIzuh
-	 GjEu1bFGigmzzwzvP+X+IoxYcSlYHeBygq5S7mnKqL6JYsNVHeCn2kDvB1U6TgkzRHw==
+	bh=X0dq3EdEhFyCTY/ez1R7piUe86ee0ZpVK5j5fAWJYxc=;
+	b=i6OlmPbljgDOpzasJZEHcbTCiaeWyV3+puJUdg4rJnqhdpDl4gj2wSzVZQEep4MY4Pk+
+	 D1gRO8BmnElRRsjuzGEAaO1Xim1UycqWaCgai0/agBGHo6Uf26+lp/3vFDTj6JoB6i0XZ
+	 P2tG+h1zhiBo72LkaZGaGViQ7UNuUhnS6O6j9Dn+pvl1Ac//IbVzfPQWO+HoVgNwzkH6i
+	 gnFUFwAwpn29kI2zYoJoFRzG/8wHvhj0mTDHqFBwHwCmwr26C6wSdpm0R9NXSQADPEpzs
+	 fw9rVPuVsoYE8j5/ViBMjKBJrpWl11cM7C63Rh+bKReupQefHCPpTq6eOvo9RBVzHKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompq44GB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIm36VYz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DBF606A31F;
-	Wed, 30 Dec 2026 14:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1059606A683;
+	Wed, 30 Dec 2026 14:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompq44GB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E839A1F000D9;
-	Wed, 30 Dec 2026 14:39:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIm36VYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404801F000D9;
+	Wed, 30 Dec 2026 14:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798641556;
-	bh=JbKR9MArLQNTgCTUWW9SOSNxrJFSUGFdlecf7FusPWc=;
+	s=k20260515; t=1798641740;
+	bh=X0dq3EdEhFyCTY/ez1R7piUe86ee0ZpVK5j5fAWJYxc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ompq44GBhpB7XhztZamC9BmqshYsqhf1nxHR3TvFleG5fd1MF9e/gzjcQIowsUlwt
-	 S7QQa64TM/QSnxddwHmQI5j7a55w81SCdb4Gk0d4nGhgJCBG5fo3KFGHMQBctMKDcr
-	 7+pCaO/BS4x0Nyj/+igOxh0EaAAR5ecMvGI7mK5Wrft3IV4Te2l9ewwsxM434tpXXL
-	 B043uB3QyXqeSU2NN/a/A/hbEYASiu/ZlKO0tMM9D5dhV2e65uiwyWUNHr16kRiD6C
-	 u6BXR1Gl6FgMvT4OlVhKBUneXmPYucaAu31Xa7VCAnaOv1N7/Lp9A/pKNEEHEVRyWr
-	 JkvcZVROps79w==
-Date: Wed, 30 Dec 2026 14:39:07 +0000
+	b=dIm36VYzyTkHjtbLCTB9v7b0DWty2NcAViuUoAqn+0NPfvphaSGKGrxDIzI4aEo9k
+	 kOchc8K0VoBAQqh1Svq5A9UdUYU0BKfrExEmzUzGscW4W9gc5jI7IfpzX8vDzXptwh
+	 y2i3VsUk7jNJx8JEdjgu8osIbMm2w36XatLWDVFbiYQ4bHyO6JqFbDUUyM3TbglOuW
+	 VL6E7Q0pNO/hS1OXc1J09Ug6nQcoymTA+lYBms+sTRqI0yzCCRGCiyd1mtpTdIx+7g
+	 5VcPsgp83Hw1O7ZTkNoAGSIBLrtyNrIvCFqolTkbqMwGYm/bFovb0ofX+wUX6v94fX
+	 iEW4SQ4egYJzw==
+Date: Wed, 30 Dec 2026 14:42:12 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Matti Vaittinen
- <matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
- <matti.vaittinen@linux.dev>, David Lechner <dlechner@baylibre.com>, Nuno
+To: Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: Vaibhav Chahar <vaibhav.chahar26@gmail.com>, Marius Cristea
+ <marius.cristea@microchip.com>, David Lechner <dlechner@baylibre.com>, Nuno
  =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
  linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] documentation: iio: Add temperature scale
-Message-ID: <20261230143907.19757f3f@jic23-hlaptop>
-In-Reply-To: <3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
-References: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
-	<3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
+Subject: Re: [PATCH] iio: adc: mcp3564: Pass new oversampling index into
+ FIELD_PREP()
+Message-ID: <20261230144212.0ab86f9b@jic23-hlaptop>
+In-Reply-To: <CAHp75VcSN647rBdviFfWFcYuJWjPBU6M1Ug41RsR7byW=+kFjA@mail.gmail.com>
+References: <20261215114347.137106-1-vaibhav.chahar26@gmail.com>
+	<CAHp75VcSN647rBdviFfWFcYuJWjPBU6M1Ug41RsR7byW=+kFjA@mail.gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,38 +63,30 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 17 Dec 2026 12:35:26 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+On Tue, 15 Dec 2026 13:58:04 +0200
+Andy Shevchenko <andy.shevchenko@gmail.com> wrote:
 
-> On 15-Dec-26 8:11, Matti Vaittinen wrote:
-> > From: Matti Vaittinen <mazziesaccount@gmail.com>
-> > 
-> > While drafting some IIO guide, I noticed the scaling file for raw
-> > temperature values is not listed. This was a bit confusing and for a
-> > second I was thinking that I may have misunderstood something. It is
-> > reasonable to assume, that while I am unique, there may be others who
-> > are somewhat similar, and can thus end up having that second of
-> > confusion as well.
-> > 
-> > Prevent accumulating more confusing seconds and add the missing
-> > temperature scale file to the list of documented files.
-> > 
-> > Ps.
-> > I still have a nagging feeling that maybe there is a reason for omitting
-> > this file, and maybe I missed something. So second of confusion has
-> > already become a good minute of feeling unsure!  
-> 
-> This should probably go under the ---.
-> 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
+> On Tue, Dec 15, 2026 at 1:44=E2=80=AFPM Vaibhav Chahar
+> <vaibhav.chahar26@gmail.com> wrote:
+> >
+> > In mcp3564_write_raw(), the IIO_CHAN_INFO_OVERSAMPLING_RATIO case
+> > calculates the new oversampling index in tmp, but passes the old
+> > cached value adc->oversampling into FIELD_PREP() when updating
+> > MCP3564_CONFIG1_REG. On the next line, adc->oversampling is updated to
+> > tmp, leaving the hardware in the previous state.
+> >
+> > Pass tmp instead of adc->oversampling to FIELD_PREP() so the hardware
+> > register matches the cached state. =20
+>=20
+> Looks legit to me. FWIW,
+> Reviewed-by: Andy Shevchenko <andy@kernel.org>
+>=20
 
-Applied with a rewritten commit message to just say it's used a lot
-and is missing.  There are probably quite a few of these :(
+Applied to the fixes-togreg branch of iio.git and marked for stable.
 
-Thanks,
+thanks,
 
 Jonathan
