@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630785;
-	b=k1WhCEisL5bRDsWriE2ybIydOkM7Gq+/IZuH6QWYJDjXabbyFOwN/3ROZHQMYJASykOl
-	 y2Bi+mBjNyTfhYzxcz/QVBx/myVdZHuE5KEn77Y6acD0UHfT1DgHiM9VPJLdKYb5l96kM
-	 +c81PZafmDw0m+h5ik3tlSSPuYlOyQNh16Xoq3fstyjokchwUMZIevtoH/DhH+Xf6iDkJ
-	 KZwgJSOTiPXLQf9yUx2+oWAlgW3a2vsDTSCHj62GeczwYTX44R+tZ8kdxaH1sRL7gVNxH
-	 vqWQNePTRPO/YuSDy2YxCZl8vrfy/Y3PeSDIZd1L6C/YoyfnNx0mUWW+JYUKKj+AiXQ==
+	t=1798630916;
+	b=kKECUFyhi8bnFEuTT8jQCl74dSMF5FugVxjQPaPljlA6MsFj0GtwfbOi7GAhYoJO1A+S
+	 4SoJkyQMU9OBI2eQOAftnOgFmjW8grKJVsTCeH5Q2v/lQ41oszptLiquNwX6v9m4l53wV
+	 bRfvvfbF3+JsAERlhxcJ9gm9iDF3czFHs5+HPiY7miYg7IyzYDWrp8DTAEKdc9kGPJyMo
+	 KOI3vi9FF0Lb/pRoCgFXfKswjbinRmR0b//R76c+vbRqb7eXKApvQfRJx3KN/NT+LHHES
+	 FbG4D9Pj7Po5pdJok73desXuuiI8E312EDriyANvaFmu+7JZWg7eqyWYSTUU8UuFAxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630785;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630916;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=22YBFBXJr64HuoRQNSyJed0pUhYgLR25RMAqxogHyY8=;
-	b=IueU4rVp1AKjw3wGShen+zsS/tH5KuCTimspzK4XYjTdNZ2YqCbMrbPpCbEEwLBFaAMj
-	 pvgajt3RRVVXJBoGkk/J/XpmiBVRO64Vi6SEo1jB0DERgA9dtej4ZO5soztHjMlMhzCNH
-	 BTV7NhdZvx8BMLPhkN09a3BWOiNlYirEcqsjXxZzrXmP9VtTfQWo2MUH2XSup9PdZwZLI
-	 Sc5VDcgrVFEAe4061gs48oLoS16jI13/bEQOeC2GoLBCx4c1BVRzJhkR8eZLntGOukaM6
-	 38GYJeJwpKtitxud4TulpuTwRB4b2gBfPIi0cS0mFKUdSQHl0mkacdfB/qWe9ZGJedg==
+	bh=RGRTDw1dTKejR2lenI+ncPr1XMZEVg4/KvoZ2Y99SEM=;
+	b=QkB5iw02P+stISeUa39RvVCHy1czyijAhoCbC4zf0xmU5LQaQxwhs74gAz6iMyHAf+y5
+	 Bos2c/KXDEmpMJd0nYPP31DYzIcue47No3J/2bmMunA2zIOdgImHcbSUbGh8An94vtffX
+	 6ZsuuJrBFEOct4R6AVJWOsdDrHGWOIKARvG4CzusM/nHofndyCqjvPDW3a8kprIsBsV4M
+	 +XbFi4xbMai4STaWZM3VPbbWEG3T7J6fXZ4yTlc67lIKHyGfLlU1ZYrv96eWYs6EoHa0S
+	 5rsJq6WvCyHt//ZnHnOAm/bdHk3ZOk6IU9HX2YraqC9WC9Z6x42r1wO3dTJSFGNYr8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S1K62/eV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Ma16Gh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B07F606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 11:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8786606A685;
+	Wed, 30 Dec 2026 11:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1K62/eV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885221F000DA;
-	Wed, 30 Dec 2026 11:39:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Ma16Gh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BAC1F000DB;
+	Wed, 30 Dec 2026 11:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798630784;
-	bh=22YBFBXJr64HuoRQNSyJed0pUhYgLR25RMAqxogHyY8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S1K62/eV4azWzYCnDzRH3H1mN4WWrBDmU0RZ1/NxjXL8TSaZc5Uc7BWSnASAIK5lE
-	 /LI0FdCKtMRKT+a6dyDn7JEl/vS0nMN/dhD96BqxuDs8kGo5BsK0uVy+AncMEuLe3w
-	 gDBt96V5QFzIwJZiTzt6y5BQ6gDYNsrFStqcfHTYzqGRc0u9xa5n0bwwlwgRwcn54C
-	 hcdtPqHJo1r4rm/GiX9Ca/cm7dS/3ssFRdrHCN97RXcSaKXfqlL9xXOrBuGR+aUD82
-	 50rZoZnu/I5kn4ewSoalUIGwEjHZyMwMqdjQLNda3ZRDekB4ebke5E2/tz8lp32xCT
-	 Nvl/YpjRWIxvQ==
-Message-ID: <fb3bb98b-b54e-49bc-af33-a2f83389c76d@kernel.org>
-Date: Wed, 30 Dec 2026 12:39:40 +0100
+	s=k20260515; t=1798630916;
+	bh=RGRTDw1dTKejR2lenI+ncPr1XMZEVg4/KvoZ2Y99SEM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=l2Ma16Gh0RF7jIzx9pJsngW7EJlFRfz05989TZFog/8KVFMeAqfcmtEjK+jR0SMsI
+	 nvtbaJEjkWh+PuKmYs1qCCYoQuntqgerCOIJwzxYbReliqgO8r+AGCA6LB+ptB6lXw
+	 FAKEQroffzUmVpH05GqXdv8TKI95PiAxbYN3MxcQfXhlRMCtoQprXUG3g3LPwtc7Vf
+	 wQ/y8McEUsAyHq7sRmGboXIUieL4bfSLgWY2HLgOPEL4kn/G3SlcMHFDJFqd0bbx+s
+	 s98c4KvgfuY4psevEQCwXz0TqXmNW4scwREhKuNW2DPTb334YwoSHMDAYr42n5yKh+
+	 5ikns93ZGC38w==
+Date: Wed, 30 Dec 2026 11:41:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] iio: light: hid-sensor-prox: Validate logical
+ bounds and handle signedness
+Message-ID: <20261230114148.69ab551d@jic23-hlaptop>
+In-Reply-To: <20261213184806.39863534@jic23-hlaptop>
+References: <20261210184910.14167-1-ardox@axos-project.com>
+	<20261210184910.14167-4-ardox@axos-project.com>
+	<20261213184806.39863534@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -51,42 +64,48 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v2 0/3] iio: chemical: sgp40: cleanups and BIT()
- conversion
-To: Congqiang Gao <2653430692@qq.com>, Andreas Klinger <ak@it-klinger.de>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-References: <tencent_75BDE587EBF6809D74472903AEB6443D1505@qq.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <tencent_75BDE587EBF6809D74472903AEB6443D1505@qq.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 30-Dec-26 11:23, Congqiang Gao wrote:
-> This series cleans up whitespace issues in the Sensirion SGP40 driver
-> reported by checkpatch.pl and converts open-coded bit shifts to BIT().
-> 
-> v1 -> v2:
-> - Split the sgp40_calc_voc() whitespace fix into a separate patch.
-> - Sort local variables in reverse xmas tree order in sgp40_exp().
-> - Add a patch converting open-coded shifts to BIT(), as suggested
->   during review.
-> 
-> Congqiang Gao (3):
->   iio: chemical: sgp40: fix indentation in sgp40_exp()
->   iio: chemical: sgp40: use BIT() macro
->   iio: chemical: sgp40: fix whitespace in sgp40_calc_voc()
-> 
->  drivers/iio/chemical/sgp40.c | 74 ++++++++++++++++++------------------
->  1 file changed, 37 insertions(+), 37 deletions(-)
-> 
+On Sun, 13 Dec 2026 18:48:06 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-Something must be wrong with your workflow, as the patches themselves aren't replies
-to the cover letter.
+> On Thu, 10 Dec 2026 19:49:09 +0100
+> Adrian Arjoca <ardox@axos-project.com> wrote:
+> 
+> > Proximity and human presence sensors can report out-of-range NullState
+> > sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
+> > is uninitialized, and may declare either signed or unsigned logical
+> > ranges.  
+> Makes me curious as to what they return if the sensor has full range of
+> the storage. E.g 8 bit or 16 bit?  Do they just not return the maximum
+> value except under this condition?
+> 
+> > 
+> > Validate raw readings against [logical_minimum..logical_maximum] in both
+> > prox_read_raw() and prox_capture_sample(), reporting 0 to IIO read_raw
+> > and buffered samples when an out-of-range NullState sentinel is
+> > encountered. Respect attribute signedness and alignment using
+> > get_unaligned_le*(), set the IIO scan_type format accordingly, and add
+> > HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses.  
+> 
+> What does 0 mean if it isn't an out of range thing?  I assume
+> zero distance, so touching the sensor?  Superficially seems like
+> lack of reading maybe wants to represented as a max value (within
+> the expected range) in the buffer.
+> 
+> IIO generally doesn't carry status meta data because it would require
+> significantly more storage. As such we don't have a great answer for
+> corners like this.
+> 
+> We could define a convention for read_raw though of returning
+> -ERANGE to indicate out of range values. That would need documentation
+> and might trip up existing user space.
 
--- 
-Kind regards,
-Joshua Crofts
+Seems like the best we can do if we don't want to surprise userspace.
+However I'd prefer to get a view on this from Srinivas (can be on updated
+code though!)
+
+Jonathan
+
 
