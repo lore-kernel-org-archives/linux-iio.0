@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.33.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.251.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741600;
-	b=wdNqMEAct7O/0opjC20YMJoqCSqkFjNhYC2ueRtzuceRfFDgqcr+g3uAcSliaEU1JSlO
-	 qIDs/KYhCVpJGYXn9Foh3/rgC2CBWPB0W9iZq6z5FP1SlRvA1sv7/xtdZMfBea+S4HmUS
-	 huGMdwvE+nnqUO3zXlEIC1aAnFQTgv7SaLpleHekrB0tc64l9EYIAjT5oUzOteMWG9foG
-	 zEGBCG169OXSlo+dtHayEXmYObnP0A8CRlzD9dsSKK8ymOsLwEJHFvD8FxVeUZM+pak/Y
-	 Qf6DN+C5S5hRQODDxPWhhInFU7srK0h5DLR6OTli/RxZtsxnTm1H9jwVPAFx1TT3W4Q==
+	t=1798741978;
+	b=SlJyyLW1SjO5SDtRw3q7a7ZB1wBRwVxKdW9oeDHu/Nhghi8i8vltAG8iWdrkl6S2LDMA
+	 NTXuZCqEiTkBDuAiFTMCLq84tJf6Ox/Pxo3rg8t0W9txVbaJeUoji4QO+nW9pwGdxuqwo
+	 prOk6X94hefgtjtwhL8d/G8tR5EwVT8cNgBR3+EeUFNrAD9AlRRvgE4dRiWy3X5iPy5l6
+	 J+9V+YdWKUdbolumuMzvgDRYbG9a6eBW04dbG+5PYP1y0ecggz56K6PxM9g6Aj8agux3s
+	 JTV8DZxK9gpYGzE3g6hiOVv7Pev1UokmT5njqtk8D1XSxGkv9cwBZY46nW1cyi0qjlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741978;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Date:From:
 	 Subject:To:Cc:Message-Id:In-Reply-To:References:X-Mailer:MIME-Version:
 	 Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
 	 X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=BNqWuNMS8F+WZ0zS+uZlYfUjhMVr9KqXpzjuWE8QDtQ=;
-	b=YJqk+KViq6ImDMTiSDjRlw8g6/Eg/4JXUQlIDn4PwEK2jN3IGjXMWT0xh6XBnrmQupjs
-	 H86gT9qaajCAQuq9XX+jhSFSjoOoTFbR4QAXoP3DJD7eVa1dRfJwkCnnMWwc00fp4pFwB
-	 Vf/OHeavAGyuW+A9KnHosOvOdt6XKlC6CZATC39VE5tiAbVE1PUTqDrmIqkPZHIXEbNW0
-	 4iL1OOgiYUWZ2036YZzmvKeT3O7lA99yyPR4TWpuh4IMXa40M/BRRvipRauCd7MAXqoIS
-	 FrSiQOaGr5q+TYtKJcLCDrUVHSMX5offHZAbm7CuGu/GzQp+an4PKYaeAF/MVAUlObw==
+	bh=XsFZJZiD+MeYKjDHIk2Bs527FC2Uwx6qrQuCWH/7fVo=;
+	b=NGTKAKcmBkYw0RK0Jmu9qnIQAVR+Mi9BDe38XJtknPvHdPAVBjwBlBc5wBj9BQnsRjC6
+	 c+XdggF7khnpGJ8DET6S6/Eu5v4DmPsgAOy+5KMTzoaz9r0CBdz88NGIEhWVO5J9V9rcn
+	 QlZfKeWidwdcuUL4f6b8m7S358p6UycTWDKmiK3jfyHSI57K9ayoVCtqX4o6arpjlKVz/
+	 LRW+gm3Uch+6akyDTov+nL4ncEpKxG60Xk9zvMflRV5U+cqDs0F5IoCHORrTmsuI99t11
+	 0SQtup9s4aq6xGaYX4F7edh6/2MDH/S9bcqCit3RP6ve3VCDCBxjRrwYeoBWJjPFqbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=188.165.33.202
-Received: from 13.mo561.mail-out.ovh.net (13.mo561.mail-out.ovh.net [188.165.33.202])
+	arc=none smtp.remote-ip=178.33.251.8
+Received: from 13.mo584.mail-out.ovh.net (13.mo584.mail-out.ovh.net [178.33.251.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C48606A684
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 18:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39C48606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4BD606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 18:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4BD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director6.ghost.mail-out.ovh.net (unknown [10.110.43.163])
-	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4k0b4S1lC1z60BR
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 18:26:32 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-q6slb (unknown [10.108.54.171])
-	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 1AA0980191;
-	Thu, 31 Dec 2026 18:26:31 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.114])
-	by ghost-submission-5ff4cb4fd7-q6slb with ESMTPSA
-	id HBMXMFaeNms/HQUAmCtBqA
-	(envelope-from <ardox@axos-project.com>); Thu, 31 Dec 2026 18:26:31 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-114S0084696b617-b1f2-496f-9527-4ea58e4fbfcf,
+Received: from director11.ghost.mail-out.ovh.net (unknown [10.110.0.52])
+	by mo584.mail-out.ovh.net (Postfix) with ESMTP id 4k0bCj4MYMz7ycn
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 18:32:49 +0000 (UTC)
+Received: from ghost-submission-5ff4cb4fd7-gp54s (unknown [10.111.174.14])
+	by director11.ghost.mail-out.ovh.net (Postfix) with ESMTPS id D7216C2914;
+	Thu, 31 Dec 2026 18:32:48 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.108])
+	by ghost-submission-5ff4cb4fd7-gp54s with ESMTPSA
+	id 8zfDKNCfNmvAGgUA+x9ulg
+	(envelope-from <ardox@axos-project.com>); Thu, 31 Dec 2026 18:32:48 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-108S002fdf6478a-f477-48fd-93ae-fdf5e98ad2ae,
                     E1AFDC45E35E22F67BE3F86402259F9F462CD13C) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:78.123.62.154
-Date: Thu, 31 Dec 2026 19:26:46 +0100
+Date: Thu, 31 Dec 2026 19:33:04 +0100
 From: ardox@axos-project.com
-Subject: Re: [PATCH v3 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and
- harden hid-sensor-prox
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Message-Id: <MW9XQT.20S3C8NF0LGU1@axos-project.com>
-In-Reply-To: <20261231131900.381a36ca@jic23-hlaptop>
-References: <20261230133840.35156-1-ardox@axos-project.com>
-	<20261231131900.381a36ca@jic23-hlaptop>
+Subject: Re: [REPORT] Shinetech ASUS HPD 3277:0059 also affected on Zenbook
+ S14 UX5406AA (PATCH v2 0/4)
+To: lxldev.contact@gmail.com
+Cc: jikos@kernel.org, bentiss@kernel.org, jic23@kernel.org,
+	srinivas.pandruvada@linux.intel.com, linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Message-Id: <47AXQT.ZJKC2XWEHQV81@axos-project.com>
+In-Reply-To: <CAN0v7Ap1dxQjPTYMUf=kUWXuGUV9+kDcsMsug4xOROe5C1wKXQ@mail.gmail.com>
+References: <CAN0v7Ap1dxQjPTYMUf=kUWXuGUV9+kDcsMsug4xOROe5C1wKXQ@mail.gmail.com>
 X-Mailer: org.gnome.Geary/46.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,66 +66,97 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii; format=flowed
-x-ovh-tracer-id: 11409869659815078460
+x-ovh-tracer-id: 11515985723990338204
 X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEtvDm7JD1cEPJvkxWodUGlyehI6HrYrz7XkH7TGqbdO8J2sQIdyXnMRbrh/+LdXN+0hwHVR3Rj2Z7RHc7gWqIYRAqDwZJg44/w+43HS811LtJ5DgdbSJazzgK7JSf+rojVnFr1oGmtYvDrCl+GuUGUooOh2mY7iNVKptPCkYpXr8iL4q8AUl77I8YHf0uV/h/46qEDPN3GM9rpIKcZqr8/7HMjU7wDJ1mNLbucCqb2xhhYb3/0lkRAXwHKtgxkOqE7hJ+E20V0NzuTb8B7LZB9rKBOt1dRbe+4oEoVbbVgNg3SlT8yiOviIQYU2/Xac/C8WsV++DcOVPI14OoFz2JvODejT/hefMfrLjfi2ajd4kt8q4TTyT/ppm+GxFA0C8pWk2y/XcjNhY1s/CdFgQ0kXrZriXPsdvfKvg1sqU6eWCxQ+3NkFiBDrAoYah5cSc3wZBiSQ5nT4olYYJ5GkKRqQHN5gTz+5LUneWXFgGq4AZPjM5OmHBmRJCBolJk76UeUXdiQfW9W2MjH1tOTdyurBHVzBjcreOQrGLhEHaLb2bUpACLcw305PrRvFD2gd+YcJQjxyTGmQ9H42eMCITH93IeTjluDgT0yNPaqIhLFyq/z2w5IsVWRWDlPqIJpeg9WJZ0vibu/kBB0ZmLSVmGUD8RuSyxOSJaWU4+lzciHWg
-DKIM-Signature: a=rsa-sha256; bh=BNqWuNMS8F+WZ0zS+uZlYfUjhMVr9KqXpzjuWE8QDtQ=;
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTE4bpbiHVXBFfiCJ6CNeH5OXAaGKQO/2ugvW8xyZm7R9UKWIiLOlKPhIkLKKmBldzm8QUsEonJSs52I4HFGHUYBM+/lsACdQuxjSVJfNEn5phmKUqc2KGawXaNu6sO0FW2VNPDRmWmh3gL2IdUK1uEFyJhgXc59Y5dDISWfqohU0cbblj+WDwyXgMpluVHCDmJcPI+AlEc21rdJ4eLaKH2Nkm5fQwO6u1LoFZIgVfKM2SQIc56dHRaJ69pbkwWCWp0TJzCjJXDYqPRnS/nvL1faP6lFr1tUlbgzqgaMswSCijbzLRqx2TmPVT6Sw6AZSkS1ua9meURNdytx45ZlONWjB3T2V33khZECT3Ru4zXyfVQ2ERa8vrsXIbszAKrvQlYZ8emLZuuIUOKoPC/OlgdkZxxKpNZ+hm+SILy8OHf/zlyjBFb8977l0h+gCzIZAJ7Pjiwche/MVY7hPQeP7CklrFfILgXQa+0D9LZIbOcvh9t6BwGj9WDWvqd5WfQnYTcX0CwUPWqlFoBFMrIRVrnSr0+fQZy3/s/1ZvKmrAVSSkWcyM+ssqrmwo/i9Gcyq5WuEQf2fpRWRIX7DJ1yTZNl12N+FL17kvMlBchmKuxUzTuQHtMQDmu2+glVSEelKu678pvNPHG0t0cG+LP/OwOHfdZWBkIa1GpvcnO7UiGX8A
+DKIM-Signature: a=rsa-sha256; bh=XsFZJZiD+MeYKjDHIk2Bs527FC2Uwx6qrQuCWH/7fVo=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798741592; v=1;
- b=FkBEyzf/iY8rIQ74w84phV3QUVXoT3F12Y7Dt1G9L3oCZJ1HB1CGHjTI6O4oN2m86T7VPtYD
- xUUfyA9k+GCq5tEM9YJfRTFAoRJ7J/Cuw6wWZ5H9ye5pw9vgFj23GGDBqw8Gva4czC1QafscXl7
- jXZl4m+e3rXEeBaYXz9IZij49Jyah9nV3mUIUKRWLuXLYtmpTWEXVj2sCSwerSvpeUVBiVUj5Co
- iZnY5Loi4cmd24nmrbvvjFbYg4d/VTwwAbW2Yh1oW2PlQDwmtrw5blI+xViDzVlPsTEnMT6Itdz
- W2SFsz8v0blpocb8SvBOsenH9AR2su3ajbPYmhVBaNyzA==
+ t=1798741969; v=1;
+ b=L6riAD8UhwsppuN1qLKlGjPtJ/yeCBGUtwfUOaj8Oda7CCtv3pou7wRpuMy+Ij2mU9sfoQ97
+ P6cDUKKC3a3TMNhHmgHrvCSR15yib98fvIYHIUXafC9T8jjjlRD8GIequFgEa1LViHA23UwFXDJ
+ B0TUqYrxMIRH3uCBS0adbOrCet46SRxN8MmBTus9MDYWEnSsSvwCjhC8POIMXgriRg0x/Ja8CVL
+ YIC2lM4XFPxbIrlufiRJS7xc3aVRwiZ4XpMkTWvh1REBhA1kMb5251tBhHHXtkPIUebs6rrAsVM
+ VDCqDFb/XddpEBDOxIANUbB1+A5HErNPlJwG04S7ieFCg==
 
 
-
-On Thu, 31 Dec 2026 13:19:00 +0000, Jonathan Cameron <jic23@kernel.org> 
-wrote:
+On Sun, Dec 13, 2026 07:19:41 -0800, lxldev.contact@gmail.com wrote:
+> Hello Adrian and maintainers,
 > 
-> The discussion on v2 and how to handle some of the values needs to 
-> resolve
-> before this can move forward. For now I'll just take a very quick 
-> look at this
-> version.  Right now the scheme really doesn't present the data 
-> accurately at all!
+> I found the December 10 v2 series "HID/IIO: Support Shinetech ASUS HPD
+> sensor and harden hid-sensor-prox" and would like to report another
+> ASUS model with the same USB device ID and similar symptoms.
 > 
-> Thanks,
+> Series reference:
+> https://lore-kernel.gnuweeb.org/all/20261210184910.14167-3-ardox%40axos-project.com/T/
 > 
-> Jonathan
+> System:
+>   ASUS Zenbook S14 UX5406AA (Intel Core Ultra 9 386H)
+>   BIOS UX5406AA.310
+>   Arch Linux, kernel 7.3.8-arch1-1
+>   iio-sensor-proxy 3.9-1
+> 
+> lsusb:
+>   ID 3277:0059 Shinetech ASUS FHD webcam
+> 
+> The proximity IIO device is associated with USB interface 3-5:1.4, HID
+> device 0003:3277:0059.0004 and HID-SENSOR-200011.2.auto. Its name is
+> "prox".
+> 
+> Observed sysfs values:
+>   in_proximity0_raw: 1
+>   in_proximity0_scale: 1.000000000
+>   in_proximity1_raw: 50
+>   in_proximity1_scale: 0.001000000
+>   Both proximity channels report sampling_frequency 10.000000.
+> 
+> During an informal test involving changes in position relative to the
+> laptop, the two proximity values remained unchanged.
+> in_attention_input changed from 0 to 255. I have not established the
+> meaning of these values or measured the firmware's presence threshold.
+> 
+> udev sets IIO_SENSOR_PROXY_TYPE=iio-poll-proximity. iio-sensor-proxy 
+> logs:
+>   Found proximity sensor but no PROXIMITY_NEAR_LEVEL udev property
+> 
+> monitor-sensor reports no proximity sensor. The separate ambient light
+> sensor is working through Intel ISH, not the USB webcam.
+> 
+> These observations appear relevant to your patch series, although I
+> have not applied or tested it. I am reporting the additional affected
+> model, not providing a Tested-by or asserting that the series fixes
+> the symptoms on this hardware.
+> 
+> If additional HID descriptors or raw sensor diagnostics would help,
+> please let me know.
+> 
+> This report was prepared with AI assistance; the logs and observations
+> are from my actual hardware.
+> 
+> Best regards,
+> Eser Kubali
 
+Hi Eser,
 
-Hi Jonathan,
+Thanks for the report. Great to see another model affected with the
+same sensor (and on Intel too, my testing is on an AMD Zenbook
+S 16 UM5606GA).
 
-Sorry for jumping ahead to v3 before closing out the v2 discussion.
-I'll hold off on sending v4 until we agree on the right ABI.
+Seeing `in_attention_input` jump to 255 (0xFF) matches the NullState
+sentinel issue this series is trying to address. We're currently pausing
+v4 to finalize the IIO ABI design with Jonathan Cameron (handling
+presence via IIO events and exposing sentinel values cleanly instead of
+clamping them in the driver).
 
-Summarizing where things stand based on your comments:
+If you're willing to share your HID report descriptor dump (e.g. from
+/sys/kernel/debug/hid/0003:3277:0059.*/rdesc or hid-recorder), it would
+be really helpful to verify whether the UX5406AA ships the exact same
+971-byte descriptor and enum offsets as the UM5606GA.
 
-- Patch 1/4 (hid-sensor-hub): I'll split the refactor (no functional
-  change: `field` local, `ptr += sz`, inverted 
-`!callback->capture_sample`
-  check) into a precursor patch ahead of the Ordinal 1 / NullState fix,
-  use `for (int j = ...)`, drop the redundant `if (!pending->status)`
-  guard, and keep lines readable up to 100 columns.
+And once we land on the v4 design, having a second machine to test it on
+would be awesome if you're up for it!
 
-- Patch 2/4 (Shinetech 3277:0059 enum fixup): No changes planned.
-
-- Patch 3/4 (NullState sentinels): Agreed that clamping in the driver
-  loses information. Exposing a dedicated sysfs attribute (e.g.
-  `in_proximity*_nodataval` / `in_distance*_nodataval`. Happy to go
-  with whatever naming you prefer in IIO).
-
-- Patch 4/4 (presence threshold): I'll drop the hardcoded 1200 mm
-  default and rework this to expose presence as an IIO event with
-  standard event threshold controls, while keeping the logic to
-  read/restore the threshold across power-saving and resume cycles.
-
-Does that direction sound good before I start drafting v4 ?
-
-Thanks,
+Best,
 Adrian
-
 
 
