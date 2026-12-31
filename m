@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712165;
-	b=Tfqzd8t+BGYQRHGDmtdnaS9/d4sHkJP6aFWyM7iz1gqIkFc7Xcby08fDGsxJIgobZKUr
-	 4BnDaq/zeWbkIRCddNQxm+zpd70vJpFr469BScDTuuqLO1aT/bLWw/ZbPIYfm4vNoy682
-	 hbOWUyhhnf6AaN3oap4PZGPUF2Pz9kFxKYFKI3AjyzU5HNMs9F49Glr8WtlK9ImtztkLk
-	 DTirLkJ3II/xs9lavMcbEVuAF2rcvzO13+tkXq91xSHXP5sfqRDEK9QifFI8fWYK2PI7V
-	 A5NNEGABi17W/1T0lEaBFUKrs7LuI7AwYBZSxmtCNDF2lfCTOE5OoG6dt8l7r5SWzVw==
+	t=1798716065;
+	b=VupZ6Nja+0aoYpyJW5Z9OOUSwEso7eLQSC+yQxl5+uzAxD70c0Y3zU7c56ruuVwfFeDb
+	 bMXQYLzEevsVyVTJ2zQxpDY8E+LkciNR0rvXWomBIxSpk7FoyICiSYiYNtK00mtfCh2yz
+	 ak8thT5jgiTjiYGwmKj98WeO/R3Hdnwr1/iGnCs4NzoHJWGChD/nyDi8cwXDBEdW8obEk
+	 UOQTq70MxgWAiGAofROQgdSqb0rlx35m3Pl6q9mpTL9AAhG0587u7GOKVY0Ng1DE4ylSv
+	 LsLr7lUM8TPTry4wVtAL4TOzAfHtB419RQB7Ra7pWCoaJx/wyY+mwqzpi/kLfwIjuDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716065;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oi2o6MPDdHcpN1C0sjzdJ2bMMc+bDGdG3yiZMK+eB6E=;
-	b=Juw+rrrrTuIsGrL9vlqJAAeYLA+aK9W78aARLBKI/mPKk3RzCiY9vk+TIam6Awow8M/Z
-	 O90ECbIp5MbP07NGb2p4aS2NyONLy2cJlEFmocVa4zgLYnQiNtFmVJbqllKRCeOwUd/Cd
-	 YTSysKsMgkaglepeQlKo/5QXduW0EBaMjE4b8Oo0Asy3mS/r3SF6lJSyiyvbDJ64Oresi
-	 Ne7D3mbblN6t22WF+26Quj1kbJRS89sQpoQ5ocPcI5JtXCotAnQx2J23Pdcozj0Vmss3+
-	 WrLCZMT3bXa/3IkM+TMHB0K5wShXQnuAnrQGzKxLqOr08GoDZ7oQkSEzXohf7BvPALA==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RCrOm38bslcCxIYUUA5WajcshVI7CtEqAYg/sP6Ir+E=;
+	b=a/P2atI6FG2sdZ8ldD4esSwHN2m88iYuYXGBvu5dVAxW4983dyBYeRptAgsS9wT/JMOT
+	 jYyVatdY6CL2mW5omc4dVga69lL39IsNTwM0ACCklsNa1aX5pBGNoREf1PndyuLo0Gt6+
+	 YtTBWsrGTO1IgttgOPIi+3Pnh9KNumJoXw8v0WnLO9b1hOv6WYCWtagKGzEhO98WZ7YdA
+	 TDvjCuubVi0u4pqd7zCnDGZOA4O13VlZb+1HPcrH/bJAeyqLpZ4aCyUhoMvg2HAMZJkVi
+	 Kt67fg+48JtzIdgvv8Raz/FcBdaLjelU/c/KAgAKhmmZT0ILArv5lPXFRs7oqzqmjjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfF6GFBf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4yKYBxq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8676606A31F;
-	Thu, 31 Dec 2026 10:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BC8606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 11:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfF6GFBf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F01F000DB;
-	Thu, 31 Dec 2026 10:16:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4yKYBxq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AB3C1F000DA;
+	Thu, 31 Dec 2026 11:21:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712165;
-	bh=oi2o6MPDdHcpN1C0sjzdJ2bMMc+bDGdG3yiZMK+eB6E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LfF6GFBfplgIYXrvmB7VQ49Q8vTPuyvetj4tRdbW/n5SIOJNkjMRN5irP5jXRwc/q
-	 Azehc2IvNA3UExPpCxFLsjFuqH8yR2UgA3ffEHv7WMk2ba6szHKANAAC2cYUG9EJ5g
-	 vpDAqDmRXi6SlC4arcZH8cqD0mwchHPx9i4lSe4NvWb1YTWcqaozLLdZ1hpi2Q2Fij
-	 advPNNfS6ouCXIBneA+WMmL4iqXeQ+kd+EmrwRb0JqYALa5iPaBcRGTiESnoEq57vP
-	 f+4Bs3nyD9n7IHdZ/NO8I2yUbVOKqmp7QXQVqCfiMVxxQ0HP3S8kyHfGA5kBOmcUmx
-	 TKO5rI+Z8Ch9w==
-Date: Thu, 31 Dec 2026 11:16:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 08/12] dt-bindings: iio: gyroscope: bosch,bmg160:
- document interrupt-names
-Message-ID: <20261231-vegan-calm-pegasus-a5f87b@quoll>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-9-jerrysteve1101@gmail.com>
+	s=k20260515; t=1798716065;
+	bh=RCrOm38bslcCxIYUUA5WajcshVI7CtEqAYg/sP6Ir+E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d4yKYBxqG2KwQgAWB98xE9zqcIx6VQngL00WQZvMxB81BwKOp5gGNFou+ME60DHbz
+	 ASbao/bU2taEdzKE8j/AlKv8/fp1bZU6i0pYay7bfs3fFvK/8MWi2kSsHGEQPvcvIH
+	 k3kjzGOsZzjb4eWCVZs0LrM2TzTmtvUR/DDe8OW1BiwwXdpxm56QHGhYXvPplrPQ/7
+	 7YFento70BCuoixS1BEZOM+7Nfqv8h4vprfF43sQW2ZcHJvyo6Xbreoe3hrbvey/W0
+	 wg1SVAJw/EneqBEt0CfDH5itHHvNtfIt9rmlPZlGtI+aD7TNZPZSYPvqfelORGYimR
+	 W9TFhQEeHIoxA==
+Date: Thu, 31 Dec 2026 11:20:57 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Marius Cristea
+ <marius.cristea@microchip.com>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: mcp3564: Set .have_vref to true for mcp3461r
+Message-ID: <20261231112057.5ab4bc8d@jic23-hlaptop>
+In-Reply-To: <azViKP9TFc0TP7kP@omarchy>
+References: <20261216170337.202936-1-vaibhav.chahar26@gmail.com>
+	<ayLXg_yfzgJvTCni@ashevche-desk.local>
+	<20261230190542.3fbe51d7@jic23-hlaptop>
+	<azViKP9TFc0TP7kP@omarchy>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,45 +64,84 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230082334.1664618-9-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 04:23:29PM +0800, Jun Yan wrote:
-> The BMG160 routes its interrupt sources to either INT1 or INT2, and
-> boards may wire either pin.  Without interrupt-names the driver cannot
-> identify the wired pin when only INT2 is described.
-> 
-> Document interrupt-names with the INT1 and INT2 values so the wired pin
-> can be selected.
-> 
-> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-> ---
->  .../bindings/iio/gyroscope/bosch,bmg160.yaml          | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml b/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> index e298443de933..d044ba06f0ba 100644
-> --- a/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> +++ b/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> @@ -38,7 +38,16 @@ properties:
->      description:
->        Should be configured with type IRQ_TYPE_EDGE_RISING or
->        IRQ_TYPE_EDGE_FALLING.
-> -      If two interrupts are provided, expected order is INT1 and INT2.
-> +      Without interrupt-names, the first interrupt is assumed to be INT1
-> +      and the second (if present) INT2.
-> +
-> +  interrupt-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +    items:
-> +      enum:
-> +        - INT1
-> +        - INT2
+On Thu, 31 Dec 2026 11:07:33 +0530
+Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
 
-Same comment as first patch.
+> Hi Andy, Jonathan,
+> 
+> Thanks for the feedback. After Andy's review, I was waiting to get my
+> hardware to test this patch on for v2, but some work came up which
+> delayed it longer than I expected.
+> 
+> On Wed, Dec 30, 2026 at 07:05:42PM +0000, Jonathan Cameron wrote:
+> > On Wed, 16 Dec 2026 20:25:07 +0200
+> > Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> >   
+> > > On Wed, Dec 16, 2026 at 10:33:37PM +0530, Vaibhav Chahar wrote:  
+> > > > In mcp3564_chip_infos_tbl[] for mcp3461r value of .have_vref
+> > > > is set to false whereas all *r variants of the chip include
+> > > > an internal 2.4V reference and have .have_vref set to true.
+> > > > 
+> > > > For known chips adc->have_vref is set directly from
+> > > > MCP3564_RESERVED_C_REG. However in case of unknown chip found
+> > > > err = true and mcp3564_config() falls to err branch and sets
+> > > > adc->have_vref to adc->chip_info->have_vref, causing probe to
+> > > > fail with -ENODEV ("Unknown Vref") when using internal
+> > > > reference.  
+> > 
+> > I have no idea what this bit is about. It doesn't seem to be talking about this
+> > device which is known.  
+> 
+> That would be on me, the commit message is ambiguous. To clarify
+> paragraph 2: I wasn't referring to an unsupported device, but the "Unknown
+> chip found" path in mcp3564_config(). When register based identification
+> succeeds, adc->have_vref comes from MCP3564_RESERVED_C_REG and
+> chip_info->have_vref isn't used. If MCP3564_RESERVED_C_REG or HW ID in
+> MCP3564_RESERVED_E_REG fails to match (like on newer part number or
+> revision), err is set to true. (missed stating the HW ID path in para 2)
+> mcp3564_chip_infos_tbl[mcp3461r].have_vref is only copied to
+> adc->have_vref on the if (err) path, which uses
+> spi_get_device_match_data().
+> 
+> > Also wrap to 75 chars.  
+> 
+> Will do in v2.
+> 
+> > > You can't fix something related to HW without at least reading the datasheet(s)
+> > > which you didn't. Better to test on real HW.
+> > > NAK (even if it is correct, which has to be proven first).
+> > >  
+> >
+> > Minimum we'd be looking for here is a specific datasheet reference.  
+> 
+> Checking Microchip datasheet DS20006404C (Rev C, April 2021),
+> MCP3461R is listed with the internal 2.4 V reference:
+> 
+> 1. Section 1.0, Electrical Characteristics (p. 7), "Internal Voltage
+> Reference": specifies I_VREF = 2.4 V typ (+/-2% at +25 C) with
+> VREF_SEL = 1.
+> 
+> 2. Table 3-1 (p. 29) and Functional Block Diagram (p. 4) describe
+> MCP3461R's REFIN+/OUT pin as "Noninverting Reference Input Pin or
+> Internal Voltage Reference Output" and show the internal 2.4 V
+> reference controlled by VREF_SEL.
+> 
+> 3. Section 5.7.1, Table 5-9 (pp. 50-51), and Section 8.2, Register 8-2
+> (CONFIG0 at 0x1, bit 7 VREF_SEL, p. 91): VREF_SEL = 1 selects the
+> internal 2.4 V buffered reference (POR default = 1). Section 5.7.2 (p. 51)
+> covers the internal reference buffer.
+> 
+> Would stating the datasheet in v2 of this patch now, and correcting
+> the commit message to remove the ambiguity be enough, or should I wait for
+> the hardware to test it on?
 
-Best regards,
-Krzysztof
+Ideally test it in on hardware.  The bug has been there a while without
+anyone noticing so no huge rush to fix it.
+
+> 
+> Thanks,
+> Vaibhav Chahar
 
