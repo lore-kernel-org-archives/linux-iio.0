@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798722992;
-	b=vwIC6Uq/ei7t0Femmj1SQ3mUnwQ7zjoENXsH05rM+4KywcoyoZ6xfpvUXMZVlaijPW+c
-	 pgf3dWsN19VH2Hlqy3W2u9WBWEniRUs60stN5aSOc3j0Oo9K7ansDwraR6XOqD5Y9GVTp
-	 LG0j+WFkkUs0tTzjjfJEJzMmS/QZdAkvrhNYEt+H4tm/TNEyyb/84hvDG67bBzw9OI/wa
-	 ywGmZxrqlokx/XXeBRA2jiwfoq+I40gjT84yXA+w+Tog03NcMRkARJ0GAVs1zN9XFQueR
-	 zJiEr4jTQlZ6Q33FpJcFlKoATfAAR9yYuxOMLdTqrUf8QOBRwekzyeqCtu/SGiIuhLQ==
+	t=1798723148;
+	b=X+JGhDYbIXZxhI9KdvuJaj5hfW/FLWSy60Ujhzgkm4AojWzvbMGLQx6kGzut/5Nvf/BR
+	 y7INDrJPeWNC/ge28CVpSBiwjtHMk/9dUUQ7yQ01GNEAGOhparSOL/zWocvLT2hnazaXK
+	 k3Fyah5Bb9Y6UDIaMka4yrCGpbBk3y1Jp+8NtVzIY9H2QfgOcbHvwCN1p+mehAUXxQvo6
+	 TrXIbC5nZ+ROChQk+ErlYNwOKgRbJAnwfUYBVfjOzFf9rmdkInB1m2sM65HDYb8+cKemd
+	 i060bxCy+grAjhG2XhTaTDVdfCNULd9vFUML02tByLr+1ire3bHDUg1u9jy56EgTZiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798722992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723148;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Q4vmV+2JcCI950w1h0rcXEtHNVIa9yeDKCFmkS73WXc=;
-	b=qBOXcOaEqrNjFi2SoguqKzSr4jXpPUiBRzx1fcPq+S8VrGai48QVc9mOjJXcDRINRqSQ
-	 amHjWZ9NgMZHAjfARtPUf/7zC1VERHODloPaLbBgEpl+lBqOJajpqfFha0yJMBTvqdSXS
-	 lLZYHgxp6GotupzmmbfeC+DTtMQtmKbiUUqXCauz4CRkzep9Yl4EiqbeOWQfNgaPYq/l4
-	 DvGG1mIjGN/ZA2lhN5ujy9poQaozcSgKfRLYd3H+cDmVksko8ap2+6LEF8z3WtW8KbPgT
-	 LuFkU8SvAdctaTQCSnjYnpXqagBZ8NfrMBqNIrrSwP4NU4YV4KPCMQjViWacqglSU0Q==
+	bh=+CjHGAAbBIEDDbUnhIUqf4BPrv8+2iuelPOPNaqxfEA=;
+	b=1saId1UJhUpxmQWq1DpykuT3CM8JjSYKzk+ecGzXe47yCptLPei5X+8blAVevzLjcmsZ
+	 /dVFaUap3Sk1OBhX5eF9o5ZytSrbQNAvKGiG76ooJimsncUBptHKERNDbGr5yG6v8v6OM
+	 y3h5MzXQd0YVwq6PlaQtcRo2EGIj7wUUStY+vdJofLaT+t1hC1Hr39crP7rudUxG+9d12
+	 RJfB5MWtbfRKo4+hTza5U31RyMR5nzpVt8vJGAISybYLVW1el4aehD0iUu1JzIKqryy8N
+	 okX5tRdzmKZRWjaMZfg+7Fb8wht6OP0IDJAIqdsT4UC9tIQA/aLQGC5g/ub+pfzBXDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGzr5LJQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wu38FES6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF43F606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:16:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33007606A31F;
+	Thu, 31 Dec 2026 13:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGzr5LJQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969581F000DA;
-	Thu, 31 Dec 2026 13:16:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wu38FES6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43C61F000DA;
+	Thu, 31 Dec 2026 13:19:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798722992;
-	bh=Q4vmV+2JcCI950w1h0rcXEtHNVIa9yeDKCFmkS73WXc=;
+	s=k20260515; t=1798723147;
+	bh=+CjHGAAbBIEDDbUnhIUqf4BPrv8+2iuelPOPNaqxfEA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TGzr5LJQbnRz9sBvyiNZd1mgxGAFXoitX5Cp+YIvH9IPRSiD6zXgKSpmibS+ap1OD
-	 9Qmp5dTkQZLgDvq/tsgJPv9gkE1jFEuOwuoJlHhQlzVyAra40A3NcWk0jTdTtTgklP
-	 GoBJMfl2RqFIlj1athcYg6yRl/FWXA629VJqG3/aQ6y/IaKcZoQoWHzJYZ3lUvfh/8
-	 k75CAeg52JhbHqIXkv4qfDM4n9Fx0EwAoIxSV1mWb3AAW87MYOSb8FiYKdLUHNFrwO
-	 1E5TraTX66Ut+p5fSLjqXYWbZqiqjbDahusobRy2cDCkWryln/JzutWne4gy/GYqPh
-	 lBD2hl5TTQ7uA==
-Date: Thu, 31 Dec 2026 13:16:27 +0000
+	b=Wu38FES6D294xme7aywpvWXjNxsUVztPutijhAshydF3yjAkMLRH5n5lp6Kca2+Ba
+	 axYUbyD0rr6gFRwufwQNVtmDo8OYrV0fXN8PdAGjxI1r7FUwgG7r6r+uAjVTBW7/Ea
+	 EXuboji6Us5tPtK3+f/u4aP89BfNaHwuwuVYNl+MCeNp9UODX1X4HphpPgF4ks0y93
+	 3ZPJWpyNsPNqW5dZBgMm8lHBIYk5xdtNjFp6asKtu3JPSok2iV3w360XSsYED220US
+	 YFsHG5Il3ebypa9Ay5tI0zyvZ/5PekF/qKfEl2jy9VqaClF5TxRqhEHaPeGRSRf+KP
+	 LYJVziLtFb44Q==
+Date: Thu, 31 Dec 2026 13:19:00 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Bayram =?UTF-8?B?R8O2aw==?= <bayramgokdev@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rui Miguel Silva
- <rmfrfs@gmail.com>, linux-iio@vger.kernel.org, Jianping Shen
- <Jianping.Shen@de.bosch.com>
-Subject: Re: [PATCH 6/6] iio: imu: smi330: Report the scales in m/s^2 and
- rad/s
-Message-ID: <20261231131627.664a3a38@jic23-hlaptop>
-In-Reply-To: <20261230201012.1070-7-bayramgokdev@gmail.com>
-References: <20261230201012.1070-1-bayramgokdev@gmail.com>
-	<20261230201012.1070-7-bayramgokdev@gmail.com>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and
+ harden hid-sensor-prox
+Message-ID: <20261231131900.381a36ca@jic23-hlaptop>
+In-Reply-To: <20261230133840.35156-1-ardox@axos-project.com>
+References: <20261230133840.35156-1-ardox@axos-project.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,74 +62,72 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 23:10:11 +0300
-Bayram G=C3=B6k <bayramgokdev@gmail.com> wrote:
+On Wed, 30 Dec 2026 14:38:36 +0100
+Adrian Arjoca <ardox@axos-project.com> wrote:
 
-> The IIO ABI defines the units after applying the scale as m/s^2 for
-> acceleration and radians per second for angular velocity. The driver
-> reports g and degrees per second instead, which is off by a factor of
-> 9.8 and 57.3.
->=20
-> Convert the scales, which follow from 16384 LSB/g in the 2 g range and
-> 262.144 LSB/dps in the 125 dps range, to the ABI units.
->=20
-> This changes the values user space reads from and writes to
-> in_accel_scale and in_anglvel_scale.
->=20
-> The problem was found, the fix written and the checks done with the
-> assistance of the AI coding assistant Claude Opus 5.6 (Anthropic, model
-> claude-opus-5-6), operating as Claude Code under developer supervision
-> and review. The values were checked against the data sheet. Build tested
-> only, no hardware was available.
->=20
-> Fixes: 6f3d8de8886d ("iio: imu: smi330: Add driver")
-> Signed-off-by: Bayram G=C3=B6k <bayramgokdev@gmail.com>
-
-+CC Jianping Shen who wrote this driver.
-
-Same comments on moving the llm text + add a datasheet reference for those
-who are looking to check the numbers
+The discussion on v2 and how to handle some of the values needs to resolve
+before this can move forward. For now I'll just take a very quick look at this
+version.  Right now the scheme really doesn't present the data accurately at all!
 
 Thanks,
 
 Jonathan
 
 
-> ---
->  drivers/iio/imu/smi330/smi330_core.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/iio/imu/smi330/smi330_core.c b/drivers/iio/imu/smi33=
-0/smi330_core.c
-> index de9a0ea15..b48751c6a 100644
-> --- a/drivers/iio/imu/smi330/smi330_core.c
-> +++ b/drivers/iio/imu/smi330/smi330_core.c
-> @@ -248,19 +248,21 @@ static const unsigned long smi330_avail_scan_masks[=
-] =3D {
->  	0
->  };
-> =20
-> +/* range / 2^15, converted from g to m/s^2 */
->  static const struct smi330_attributes smi330_accel_scale_attr =3D {
->  	.reg_vals =3D (int[]){ SMI330_ACCEL_RANGE_2G, SMI330_ACCEL_RANGE_4G,
->  			     SMI330_ACCEL_RANGE_8G, SMI330_ACCEL_RANGE_16G },
-> -	.vals =3D (int[]){ 0, 61035, 0, 122070, 0, 244140, 0, 488281 },
-> +	.vals =3D (int[]){ 0, 598550, 0, 1197101, 0, 2394202, 0, 4788403 },
->  	.len =3D 8,
->  	.type =3D IIO_VAL_INT_PLUS_NANO,
->  	.mask =3D SMI330_CFG_RANGE_MASK
->  };
-> =20
-> +/* range / 2^15, converted from deg/s to rad/s */
->  static const struct smi330_attributes smi330_gyro_scale_attr =3D {
->  	.reg_vals =3D (int[]){ SMI330_GYRO_RANGE_125, SMI330_GYRO_RANGE_250,
->  			     SMI330_GYRO_RANGE_500 },
-> -	.vals =3D (int[]){ 0, 3814697, 0, 7629395, 0, 15258789 },
-> +	.vals =3D (int[]){ 0, 66579, 0, 133158, 0, 266316 },
->  	.len =3D 6,
->  	.type =3D IIO_VAL_INT_PLUS_NANO,
->  	.mask =3D SMI330_CFG_RANGE_MASK
+> This series enables out-of-the-box Human Presence Detection (HPD) on
+> laptops equipped with the Shinetech ASUS FHD webcam sensor hub
+> (3277:0059), such as the ASUS Zenbook S 16 (UM5606GA), and fixes several
+> general issues in hid-sensor-hub and hid-sensor-prox uncovered during
+> bring-up:
+> 
+> 1. Filter HID NullState out-of-range sentinels and fall back to Ordinal 1
+>    fields when top-level fields report zero/invalid values.
+> 2. Patch the 0-based enum logical bounds in the Shinetech 3277:0059 report
+>    descriptor to match its 1-based firmware values.
+> 3. Validate logical bounds, signedness, and alignment in hid-sensor-prox.
+> 4. Initialize a default low presence threshold (1200 mm) on probe and
+>    system resume when firmware leaves it at 0.
+> 
+> Tested on an ASUS Zenbook S 16 (UM5606GA) by verifying presence state and
+> distance readings via /sys/bus/iio/devices/iio:device* across cold boots
+> and s2idle suspend/resume cycles.
+> 
+> Changes in v3:
+> - Patch 3: Clamp out-of-range NullState readings to attr->logical_maximum
+>   for HID_USAGE_SENSOR_HUMAN_PROXIMITY (keeping 0 for HUMAN_PRESENCE and
+>   HUMAN_ATTENTION) in both prox_read_raw() and prox_capture_sample(), and
+>   update the commit message accordingly.
+> - Patch 4: Use pm_runtime_force_suspend() and pm_runtime_force_resume()
+>   for the system sleep PM callbacks to avoid redundant suspend/resume on
+>   already runtime-suspended devices (keeping the runtime PM callbacks
+>   separate since pm_runtime_force_*() are system-sleep helpers).
+> 
+> Changes in v2:
+> - Drop the pending buffer locking patch (already addressed by Lee Jones's
+>   "HID: sensor-hub: Serialise synchronous read teardown under data->lock").
+> - Add Fixes tag to the Ordinal 1 / NullState patch and restore block
+>   comment formatting in hid-sensor-hub.c.
+> - Clarify in the commit message that out-of-range NullState readings are
+>   reported as 0 in IIO read_raw and buffers.
+> - Use guard(mutex), devm_mutex_init(), dev_dbg(), min(), early returns in
+>   PM callbacks, and express sub-meter unit resolutions in mm in
+>   hid-sensor-prox.c.
+> - Use full legal name in From and Signed-off-by.
+> 
+> Adrian Arjoca (4):
+>   HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState
+>     values
+>   HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD
+>     sensor
+>   iio: light: hid-sensor-prox: Validate logical bounds and handle
+>     signedness
+>   iio: light: hid-sensor-prox: Initialize default low presence threshold
+> 
+>  drivers/hid/hid-sensor-hub.c        | 384 ++++++++++++++++++++++++----
+>  drivers/iio/light/hid-sensor-prox.c | 287 +++++++++++++++++++--
+>  2 files changed, 600 insertions(+), 71 deletions(-)
+> 
 
