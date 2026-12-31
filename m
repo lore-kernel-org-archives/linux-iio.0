@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798723247;
-	b=DRbqhT7bpFIwghC+iTzGN10AXhnsK2UAvl59IhVDcI8+fGElr+MiwBWRZX+pFqGLD1pZ
-	 foklxtgcbEVdRXgW3xmrcF6dj/8UU432eQiGyRV36Qmi4krmfPylnKlauxKV9o7tlO7C2
-	 QN6JrwyTgZ4WhI2xnbQGt2SmXGQKsfFp0Wzq/qJQ7Uay992HXUk/QJ6VMcHcUIUIciGat
-	 CAwX8cgQx1yNG2jGbGwfhVjD5aiZCshXC0m8sxwUgk8I6lXrEXpUIaAGgxmPHKutP39Fu
-	 SRfl6Ya4rY/V+GBDEL7phQiNHJybTmnxSRwbaAslYpe+kt7aAjYigfwCV5hnMAGdHuw==
+	t=1798723249;
+	b=b2oFb7vOFa2MtQ0cis3Fdcus/dUQdFEwMiNSABSNeR2fEBSl4CIOZD4OmZJB1txfcc20
+	 qtBRnQQnlmUkUicwbtcDqwTRWlIXi0+KxvaHB2QyztbI1ket22ff+7bFvbGCNyNO8HOc9
+	 bO9oY8JacQxljcn4VlVR7MenGEVXUfBAG0EfiJ0Hifmjst9la71fhpHmZWNpMSfzw2m5B
+	 YOlDXfr0E19vTcxTDRV1iCq8NqY+34wQJkGQvjRtEn2Z/qcjurMfjAUEVdmqJsnoMARRc
+	 5z9NKdMRhxcPbqYECmAvse3kmQim77TJyOqjn5MgEDInyaxsOn3QMX6BE0/Y7GpQBRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-	b=h77pjDMFRmKVUP07x/TDR89JMlJuHETrY8YF2XxKMCQnMicfyao3PPJo8Ehq3ThinJHq
-	 4E7uzNuPxGGDcOrG7wYJqfYih1vGYUpIRwlaz316/R0xbZEFiNrwbOMQuf0H54dyT6EYR
-	 aK+kpe0KeuQnZAxmVQNlZPcDxUlrc2oSnFCAqRgtxM9o+TXrzocytVNYEGbBiBuiKwJnp
-	 2t/yDLcisLT9ZSHn5Uuphd3Bq29KEwwwBlqeBRsz7X+HktIyAy6QI1Pehc48xfOwguMGZ
-	 GAptP6stY26vLIc2mqdI+M6bd1VK8INWBS7wRvjq2evVc2cqy29g8thDKeHFnkqhJmQ==
+	bh=ndgojpaiC1Tb1p1QELqZqXluwQwLp5f9DnvY1AGn8MU=;
+	b=Hbgygd1TZDqGUGRymPplFwKQm5zd4X7nSAtEZQUVSgi+Ev+8V7RdvkQhBFCkYOiTw19s
+	 ll1w3aQRvlchfSE3dEJMSqFeRFU5BfKmRjExQLEEmKKnkXRg5QkCEGGFehm+5OdjMU+ol
+	 IapxoegbFPHLKqCy+mtKa94pbhyV9amwJQ89qpZxXn6qE9OZTPewyB3C/1Ba6qPvP4CwA
+	 HLRNRLkSNCniDnsbfviQUyeA97RKtzOThNXdFQrlcEnWCA4IoxzIK+JESc5jyYH0yzj0z
+	 g3d1gz61achefNeJ0zccNKpIdpZ7AOQ261vBecvzijUdIFp1DMgMUE4T5xH5sa74BOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMGJeh08;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjEyDryT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979A4606A684
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979A4606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED89606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED89606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMGJeh08
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-56226c4b58aso46993831cf.2
-        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 05:20:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798723245; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjEyDryT
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5624fb87361so15218891cf.1
+        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 05:20:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798723248; cv=none;
         d=google.com; s=arc-20260327;
-        b=dQ6UYH4iuWvPv/JPTgNpJmlZ5N2gjpUCmlTgtvWMCuMwsdEsfAQqQZqIxASZewrCr7
-         eHHw8CfUBEgPUXy4rvn0pTq9cQ8CdCXV/hv/c9dHzoCz+Us0ZnQ4Ag4/4vToawX03WZq
-         yNvDQrqhq8Yz6/TET3KIh4yPeXeyw4U3s04egpup09/ztIc3oRL+m9NqvK4iBirRYlmI
-         nRxc7QvXuwhmqhd0gKwqryi8ivfY4u/qPh94y/5JTOLcL26ZWmcMdUPORQZJr4QV76+7
-         9fZ/XSAMS/jqXt6tJaOrZ+QuqHgE0lt+ehhqXeeVcHpkWqs+jVF0P/1Y2KOOrD6DAboY
-         J88Q==
+        b=g1JdyfQKH6tJvvu4EFyCW5IT6x42ByyFSDIZBVd93VI3Mc8QiAO78jTVWbL7q/4Fuu
+         KNq6eZtYejg4zz713/IssRhKE0U0GFAIdf7L+WzIXs4MTtIwbI0Abq1XjRSVSnRAeDJj
+         Uk62yZ6f8M4oElaALSNjfotLwSLDf+tDeC6HC5/Y5/k73KN9I9zbW8xodwu0s9/T9gBh
+         t4TsdNPpnoLhuYanKYYsjQn0CayTRUiqFMlrF39VWVl9PKrGF/bVCxWB/XzZIwRRmf3f
+         Rrt7+WEj9fBGLBWaLOKLIplXfsmEQ2C4lHEWoj2I+Nomdcm6pxgzhoycrXQ4nmWj84cI
+         ghxg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-        fh=f8uxAy6DgS/Q3YNumLhRkoDOhARJeJCJs2nhMwpTaB4=;
-        b=dZpwxczB2Gj4OVHUoaCEO2FjVGdOhVOnKxtxViAmdHmHG3j6F7gnQROAsfsN/XT1iy
-         mbjXUhyoUvV54hH9C2KYCM0qSDbKKdNYHKAqBQPabPCwvPIQoA2vo1MKfplJRX7jpZ35
-         /ftLj9NrmTLx0HmYxPD3u3kj0aM6OoeuHhtMUSRDkUvIkkekqGzlqYOn+/ofMflO3bD7
-         Tm9Xlz+clXoPoSbQFLSJfFZtO+HPjQEOk1WHNMliSCaUG+rNX3ctyuROnwuJTGaX7fI0
-         04o9ZRyyYExrl/DtOHxyxUNDYdiN5ujLwSX2i4l4OtzoAivag5ZUlz6W2WDjgc+jcgyW
-         lIAg==;
+        bh=ndgojpaiC1Tb1p1QELqZqXluwQwLp5f9DnvY1AGn8MU=;
+        fh=NskD4t3Akka+6XeA8vD5LuX9b+iMyO8ShUannxd7UNc=;
+        b=W0gX3zv1vm0IBdyStlt2Zetz0stM0KrlBANiUpnoewyNAmhYIKHZiduVCu2p7KUY5y
+         +Io65X6OH+lYVJFfsr92VgAofubeM8wpGpuIlJ1CwRkZ3yK6X986o4f+y8XfINEL9Z4M
+         sRXnh6AP0JRfofIZg5M2vrGMC2YK1WT6ZjY2VwJoOJ50cL48U8ynu6EBCN5qoUGD/chz
+         yrvneDAFGRV3OG+WYxTO7D8oVgEQ8BGLNfiQD3q2ixvylaa6UX3Pt+jMNmFkjIdeF+80
+         BWrr4dfQX6Df80K7t/dhOtGjTUXQR0Iuy+xS7paIUnCPLDCvnV7gTyVEUI4RWnqo2zhX
+         mwtw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798723245; x=1799328045; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798723248; x=1799328048; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-        b=zMGJeh08EpQRqcfkWbzNfS6UgspQGNkr8VT6BA9YzZJgHx7wnW7dvmIjGobucnrv/K
-         1SViS9wsjQ2x0NxAUUrN0BzjnCOUa7WJgWnJp2HeExhdQLqMAKteBfljY9kR5oNis5XB
-         i7De8VniZOyTkOwf8xZ5cQvXBvNvC95VYs6/q28ZPgKX2BEmOj56TE3AoyU4QN+vokno
-         UV7Hmr0q+HDSuC5H4/PTniqQ3nqQu4TjGuLeCGyrYktqFuVzjufICbIBuOXVuEKhjdVs
-         tM2xRuQ9NHyfNcACbv916QUvUA3qcXh6oSzMmrSO0UjmswTm7bUTIOsjHt9dgEK3R2GR
-         LbRA==
+        bh=ndgojpaiC1Tb1p1QELqZqXluwQwLp5f9DnvY1AGn8MU=;
+        b=PjEyDryTq1HeDbrCj7ppUHqdp50sTbL+QFvGn41PyF25WdoOHd/ZIlsODQIpVuKy8j
+         ayricvhqARS8L3jvl0tMfDljZ6yilMGBmuYoBzbOHdF5KQWxNm0qADI/Houzu60eEddG
+         jQnqi2SMlX0grihYj+sK7bOg0LgSrkntHr/VUMlFrj5gSOJrAdxw7yA+9GkcIhtcP10h
+         5kJyYr8SdqDO0EgLj+T1xiGVe6QyAzcXJOBksaEUhFZB7w1E7ZXYApQSyYVyD5cIqIkH
+         J8pULc0lkmIRpMxcL+RQLBg+BJ22onpt3mPdRxSuls5RqdWSP9353aGeXPCbCXq7CVpA
+         Ck9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798723245; x=1799328045;
+        d=1e100.net; s=20260707; t=1798723248; x=1799328048;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-        b=k9elaiKGVb7ncDVyI77Rwc4CrKjSDFw8cMUzY/wtBNSlalL6ojMXy0W8SlAMN1ZACh
-         TmQ28t4+f0IgU/XAE5HN6SPC9eP7WpRNLa1+GAvR6m6NmSwXz6ggJbLhKca/MIklyLZx
-         jCvwqvf6mmtBkUvB64adZufsaIXHbqRSfGqbA7CiF6WhncANAGynyXNoTzjTnWmB4Zwf
-         wk4OrFzU5F02ij3HFsqvGMczg/0hR1VVp4m5f/9sqCouSX4rAvxGDWjCenCklxL+bm1N
-         KybQgGcmNPACI2H7DgTlfMk5ws8d23s2ZZ5My/zIvtya0zBTNwRBqbdZ6OQB/2E8/h+H
-         qHsg==
-X-Forwarded-Encrypted: i=1; AL+hErGm4ZrzmyiBsoXZAE1m4Izj0cBfvxhPAWwnlelOUsl2KH3J9gNp4SPTJBDfS19kUjKUD8jj2BdyMXk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTCuwKKzoijZBvDi/Q/zKW8ZIkM5/jwH41Elh0xfvnKnDN0oEa
-	d3l88qL6H5tKAnVxMNsN6lzSIO+OjYxndVJSIDKEwRji+HY028yQwJ2EsBaG9WDMcXMTI3oldXJ
-	rsRJ04lTMSJfBhHla3v9kQQhgbBBkfg8=
-X-Gm-Gg: AZFdTZeOX8aGl8RiyGO4pflbi+N/FvVzhV+UVnb3U1uLAZJEu+wiz3XIbLLmG8O2ckD
-	hsqlSZ3JZqjeCEgM3o+gcSiCF3QYDl/q3bf5fg2aPLKbg4bqDWhaITEQcWubF385TqH3bfEEmAi
-	0EjScDHiDfb12YppAijqwuAKG2EKO2LOHenDDDAUYAi0lL4uKeyPi2YNUeSlmjvL8aOADjm2SAm
-	xHuSCCjeIyOqXZQUduzgLvmJrWllksee+GOMcq72qaVEnu0DDGWxEo18C2bdbOGvyscZikkrhYn
-	6E9T4Gl/qpL4REA8T64drVsw1HLvf57PnqWDBlu0CWVjjcNAX6V7CkO9gZy1cs2zNvBc0oslx6r
-	ySaJUhx5F64vozp9xuVG/SRHAe9g+L9AHjjr/tzMfBtAmuMzNG3ohw54bNm6Rqvt3WaZ8atQ95U
-	DY7dpdVCGDfXlFQ2Q49tiwxpH5ur0ItZweaGpCn8FKhvsPBlv1UamJuACobliWHSCDbeZHEYkf
-X-Received: by 2002:ac8:5f4d:0:b0:560:21ec:18f4 with SMTP id
- d75a77b69052e-5608f524bddmr463835181cf.57.1798723245201; Thu, 31 Dec 2026
- 05:20:45 -0800 (PST)
+        bh=ndgojpaiC1Tb1p1QELqZqXluwQwLp5f9DnvY1AGn8MU=;
+        b=u8DyWKZ2NyLC0v0CWKp/aFaUv4YBG6vmXdUmTAjQzlDowcQFIIOvPSgluKtgEv5tLQ
+         X0wCOcs1bVfG9oaq4bd8mjv1CG4Y5BAzuzyjbJx3OV+nvMNlVYIRndpcVydXTRvVdQRl
+         aH3dOzqOz3a+Tza5tLJ4rRE91gSgE0VK8NwyNtio3U8rWJ/ooDk7WNjajOXV9fjT95E7
+         2dtaAxjR+gJNrg6TLcKzuhkA3aBg0YFIt3c59YCxIgP9BcHShWZk1N0f/fmEjH+5IafD
+         R6ejZB91864v2mbjWJRCRbhKbj69jjjQ9o8iUI56FY7s3wRe5iiSdZ8XfgnuNeVNWoVy
+         /sOw==
+X-Forwarded-Encrypted: i=1; AL+hErHzpH4rmEkJgOWoooQ7ZXzvf/l9mFwfcEFmnLLwCygo8Ama04DPed6dZ23860Mk4uMr6O7D7tHzHz8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyh97iNr5V5UsgrAsKtxf0rYuzkgVfIqvbf7GVw5wVJbFCs2Ua
+	LkpVfNxRghXIA1Q9fKy6n3Phs6mCfff4iBWr4SfINFH0Wj1ajTOZfiMTZCY9Ck39iHqzKi6Wruq
+	qudNbwn6EgxqwmkhjNi61DtR4I4IBaFM=
+X-Gm-Gg: AZFdTZfGjk7jsJMvTv6ZA8FAATxUM/HAz5GqMW8+S2bMlWZ0ByOcI6RhHOcZMW7pv8+
+	IsYKtyNmTkFgDozBWLkZ/50UOdxOq3iHjNUF7N+124kzj68CdvVUKykzp8zS4+Xwbas76+FbWjZ
+	gjY58NRV6yrWG82rER8yDxyGRy7EUBBZghTMGDAEXgT/nD6PwJJLA0C0nEll0ffwluYaEadW6Hl
+	uonpnZiVwgh+ZgyZL3a7G0P2cwFPGfIYjMILZyUmmcPUkTLt3l0LddIjodZkNK4dS43Uk4MBAuZ
+	sYL2HYxXserm/Z2nOtLfsHYvH9otA26Kj3ieOuhX81A0a71nVPC1bjgin+Q3CkqauN1tjS5TSjj
+	/g3n8rZo3WveTlK7RjfamME4L07QR59+7Ozqj4i4VzV9LpKB1VYmcH2Rg7Wb8XG4RSyh3Y0f+bl
+	BW3jecfRXrSiPEud1pC65FG08m6Bxpfc3ye4XkMqmp+LUqInMaTwU7dRdsq5snViwAe08F+5VJ
+X-Received: by 2002:a05:622a:8d0e:b0:560:70d0:9995 with SMTP id
+ d75a77b69052e-5608f4b24bbmr379533331cf.21.1798723248480; Thu, 31 Dec 2026
+ 05:20:48 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,123 +104,72 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231031457.56-1-carsonwhite060@gmail.com> <20261231122428.697126dd@jic23-hlaptop>
-In-Reply-To: <20261231122428.697126dd@jic23-hlaptop>
+References: <20261231031421.614-1-carsonwhite060@gmail.com>
+ <20261231031421.614-2-carsonwhite060@gmail.com> <20261231122833.4803e4b2@jic23-hlaptop>
+In-Reply-To: <20261231122833.4803e4b2@jic23-hlaptop>
 From: Carson White <carsonwhite060@gmail.com>
-Date: Thu, 31 Dec 2026 22:20:33 +0900
-X-Gm-Features: Aa3M54pPzoQfOoca5Wwo3Mv_jNCxdsX2vBtcu-CY15397P6RsXe65x0ANOo2T_g
-Message-ID: <CAMrKeeGofNgistm-QXtPBEhigW2LwZ-RKMo9G4r9zK4rHb4UfQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for the
- Galaxy Tab 2 ALS
+Date: Thu, 31 Dec 2026 22:20:37 +0900
+X-Gm-Features: Aa3M54pTS1pBZZ-iPW1iHMgjrhm-8ruYo94qYw7cWUr7jT7W5-EW9KwzOd85NeM
+Message-ID: <CAMrKeeGoQj=tCCOj+mVLnM1vZqk9=mox0NLk+0kH4740GMUTTg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] iio: afe: rescale: Widen fixed-point operands before
+ taking abs()
 To: Jonathan Cameron <jic23@kernel.org>
-Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi, 
-	andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org, 
-	linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com, 
-	robh@kernel.org, rogerq@kernel.org, tony@atomide.com
+Cc: peda@lysator.liu.se, andy@kernel.org, dlechner@baylibre.com, 
+	liambeguin@gmail.com, linux-iio@vger.kernel.org, nuno.sa@analog.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Jonathan and Andreas,
+Hi Jonathan,
 
-> I'm curious to how the old route gave anything at all. Would have
-> expected an error return.
+> Is there a known path to hit this in real drivers with realistic firmware?
 
-You're right. I read the ADC directly with iio_read_channel_raw()
-before setting up the shunt. With a simulated ADC code of 2048 and
-zero trim, that read returned 2048. rescale_configure_channel() then
-returned -EINVAL as expected. The old path never produced a lux
-reading. Sorry for the ambiguity in the cover letter.
+I haven't found one, and I have no hardware report. I don't think
+this needs the fast path or a stable backport.
 
-> Is there any temperature specific
-> circuitry or is the assumption that it is wired to an external temperature
-> sensor?
+I reproduced this with a synthetic KUnit case under QEMU on x86_64
+and i386. The (S32_MIN, 0) pair is the input scale, not a raw
+sample. With a gain of 1/2, both the MICRO and NANO cases gave
++1073741824 instead of -1073741824.
 
-By "dual use" I meant the external wiring. The TWL6032 calibration
-table describes input 4 as external temperature / general purpose.
-It uses the same trim as input 5 and the driver does no conversion
-to degrees. TI's public block diagram [1] shows GPADC_IN4, but I
-don't have the full data sheet (SWCS057) to check for a bias circuit.
+I checked 145 rescale nodes across 31 in-tree board configurations.
+None of the modelled paths supplied that fixed-point scale or an
+S32_MIN gain coefficient. I also haven't found an in-tree provider
+returning that scale.
 
-The only in-tree TWL6032 input 4 consumer I found was the ALS shunt
-in omap4-samsung-espresso-common.dtsi. I agree that a board using an
-external thermistor should describe that separately in DT.
-
-I tried changing just the TWL6032 channel 4 entry to IIO_VOLTAGE
-with IIO_CHAN_INFO_PROCESSED. Changing the type alone would still
-leave the shunt without a scale, offset or processed value. With
-selector 4 unchanged, the shunt configured successfully in QEMU on
-x86_64 and the same code gave 624 mV, 26 mA and 398 lux. I haven't
-tested this on a tablet.
-
-I'd drop selector 15 and the binding and DTS changes. My remaining
-concern is that this would replace in_temp4_raw with
-in_voltage4_input. Does anyone know of userspace relying on the old
-attribute?
-
-[1] https://www.ti.com/lit/ds/symlink/twl6032.pdf#page=3
+I'm happy to drop the Fixes tag and let this go through the normal
+development cycle. I'll wait for further feedback on the list.
 
 Thanks,
 Carson White
 
 
-On Thu, 31 Dec 2026 12:24:28 +0000, Jonathan Cameron <jic23@kernel.org> wrote:
-> On Thu, 31 Dec 2026 12:14:53 +0900
+On Thu, 31 Dec 2026 12:28:33 +0000, Jonathan Cameron <jic23@kernel.org> wrote:
+> On Thu, 31 Dec 2026 12:14:19 +0900
 > Carson White <carsonwhite060@gmail.com> wrote:
 >
-> > The Galaxy Tab 2 7.0 and 10.1 connect GP2AP002 ALSOUT to TWL6032
-> > input 4 through a 24 ohm shunt. The channel selected by the current
-> > DT exposes only raw temperature codes. The shunt needs either a
-> > processed value or a raw value with scale or offset information.
-> > rescale_configure_channel() therefore returns -EINVAL.
+> > rescale_process_scale() takes the absolute value of the integer
+> > component before widening it. The magnitude of S32_MIN does not fit
+> > in an int. With a gain of 1/2 the resulting sign is reversed even
+> > though the final scale is representable.
 > >
-> > I would appreciate feedback on how to represent the dual use of
-> > input 4. This RFC appends logical selector 15 for calibrated voltage
-> > while keeping selector 4 and in_temp4_raw intact. Both select the
-> > same physical input. Is this preferable to describing the pin mode
-> > in the firmware?
->
-> In what senses is is dual use? Is there any temperature specific
-> circuitry or is the assumption that it is wired to an external temperature
-> sensor?
->
-> If it's an external temperature sensor that should be defined for
-> other dt and the channel should always be voltage.
->
-> So my immediate assumption would be this is a simple bug and we should
-> just change the channel type, but perhaps I'm missing something.
->
->
->
->
->
+> > Widen the input components and the rescaler coefficients before
+> > taking their absolute values. Use an unsigned divisor so that the
+> > magnitude of a minimum denominator also fits. Keep the integer
+> > part in s64 while adding the fractional carry and restoring the
+> > sign. Check the signed result before writing either output.
 > >
-> > Patch 1 documents the selector, patch 2 adds it to the ADC driver
-> > and patch 3 switches the two tablets. Please take the driver before
-> > the DTS change. Old firmware retains the original raw-only route.
-> > An old driver cannot resolve the new selector.
+> > This preserves S32_MIN at unity gain while returning -ERANGE for
+> > its unrepresentable positive counterpart.
 > >
-> > I have no tablet for hardware testing. I traced the firmware and
-> > driver paths with Coevon. In a separate QEMU test on x86_64 and
-> > i386 I used the actual ADC conversion, rescale and lux routines,
-> > with simulated register reads, trim data and completion. The new
-> > route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
-> > raw reading remained 2048. These are software test values.
-> I'm curious to how the old route gave anything at all. Would have
-> expected an error return.
+> > Fixes: 701ee14da95d ("iio: afe: rescale: add INT_PLUS_{MICRO,NANO} support")
+> Is there a known path to hit this in real drivers with realistic firmware?
 >
-> Ah well, mysterious.
+> I don't mind it as an improvement and removal of a corner case, but Fixes
+> tags tend to trigger backports + suggest I take the fast path to get things
+> upstream.  Hence I'd like to know how urgent this is!
+>
+> Otherwise seems fine to me but I'll want to leave it on list for a while for
+> others to take a look.
+>
+> Thanks,
 >
 > Jonathan
->
-> >
-> > Both board trees compiled. The binding passed dt-doc-validate and
-> > the two DTBs passed the targeted dt-validate check. Codex assisted
-> > with the changes, harness, test runs and patch descriptions.
-> >
-> > Carson White (3):
-> >   dt-bindings: iio: adc: ti,twl6030-gpadc: Describe input 4 voltage
-> >   iio: adc: twl6030-gpadc: Expose TWL6032 input 4 voltage
-> >   ARM: dts: ti: omap: espresso-common: Use voltage for ALSOUT
-> >
-> > base-commit: a999f037d999464714494a93d3c784a0b8014c43
-> >
