@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798718279;
-	b=HSbIWLocHOqzgqMWYgfcslzBGR+cE+wZwEGpWE0EDgYp4TdMEzWQ4TdxyDVw7idcpqvu
-	 kLARUrQmk10PY4AdS0SwqmLBBytJYfYrTgYrqHrdqPBg9Phy2TbGJ7LvNDStDlA0+ESGp
-	 vew7ZUsEYY2Os/gJ8gOYb9t3LrmUOibCXk11K8RH9WXZj/ZEhIwj4pCsRiA+g37qQXPJg
-	 ixLX1w6hrmfiLhjo3jyc5JqwJLNAMkNqPofjPnqsvlVr7PMFjaelQKKPI4XuV+HbmaxwK
-	 mOj5triZAy42xo9ZI1wlEwVyJKcqGQ4YSZbUy3z/wQCcoC+TKMUx5byO5TuiShpAjrg==
+	t=1798718870;
+	b=1NEA4Tm48LoN65qnb6zxZxEDtxvHU0+38hK8LAgQm9BY8wRMkahXHFMmwy/T+8dYcGrf
+	 G3DrFrqVck8Be1pW1SdAut4Qy2unQjoaY2smFxJvxef67ttVYkxtLx6Kulp4UCAl8OF0r
+	 4oTlxD07YepiF4aOEboJKHzZZzgBfmW8MBe4+29YRE9ZE9I+hX9KKztzMY6cbHsH5K8Te
+	 S5xeTa6wTZRpHYLwPfwgXSuHj1R7QtR7RttlpXA2UW4j6PdAjoOjy/u2C+UxmpDTiwKk9
+	 rawhZY0xRRWbMxQE+mIdGj0B1ghWz6JNKomy3l/TmOA2dKcEJ14hQWBAoz129p3ypCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718870;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qdrIt1EIvKZUk4naxzz1wkgZp6ZU0LwphmTuUeX6OA4=;
-	b=OVFn+9Etag+qNaVQptPEbO3pzfOZ/eGzt+ePdTqEn9NlzULoxuJujAWU5d1213DqzN97
-	 UJj6rjgXcDQFfR+Gzs8qKGSr2LNEzJ/16qo1v4vakqP3aWo6a/z4KJc56heRW1ATqJ5j6
-	 rvcAglJk7w8+Af/HJ4l69FBi492srwe8i3wyZ2Jxx/NfcHsWnDVTOCsULd94ALbR0+GRu
-	 XvggTHecHLscKwdTQgMMuRgTrO1YoU1lKqSpqo3c040fDmJmMXYmq6PP4avuL+eEU/PvP
-	 KxBnqesBxD2dwvGRavkusqXLNA7a4NY7N9qC+nMxcHeYkgLSoCX5WdRrp+oVbwvYU+g==
+	bh=zYelNiWHAqr+ze/t18yPub4Zm71TK1tPYuHQGgBwgKc=;
+	b=l5ojuRU2mcTvYvBKoHYMrNZ+YuIjz1FRz/yVb6DeLc2FRWDOK7kdrp+gV+BZ6tBaGUge
+	 JvHHEfh0EXAaBL056stMXy5TsDvNdRwjiJ2Luhvn7JlPDoxXv0Xm+q0wuS+GQ7GnBsgw1
+	 yBmeERe6kHCoxqP78ImySRyIXlXNbI4ZSuqfRGU3ynRRIcUoHi+0wNkPvozIs0Mqhm1MQ
+	 ip7inkCPjk0ZdGTjyUtg8XNwbYPNo5TdTSQQZuqQku4kvjJNeiqCwjQ2cUiLHJkXzAa+n
+	 15hNMWhO5T98hy1vwbieqBwuHaMYLEijf/8XsrGIzhHFqmhLgVT0F6Xth413Cl/GzPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp5GOhae;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inuZDFuH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D203606A31F;
-	Thu, 31 Dec 2026 11:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDF6606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 12:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp5GOhae
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4747F1F000DA;
-	Thu, 31 Dec 2026 11:57:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inuZDFuH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F94C1F000DA;
+	Thu, 31 Dec 2026 12:07:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798718279;
-	bh=qdrIt1EIvKZUk4naxzz1wkgZp6ZU0LwphmTuUeX6OA4=;
+	s=k20260515; t=1798718870;
+	bh=zYelNiWHAqr+ze/t18yPub4Zm71TK1tPYuHQGgBwgKc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lp5GOhaejX9i7IxaIrK3dAgzToR814ev2nAA+cCKeDfBw6iYYQN3ybKiD0gUjIkOO
-	 5HAUawvjpo7ID82cX9qAcUvP4CeeaLULPnVCg4d6kLeU/XG4rFz+WmV9xhc3quK0X3
-	 42a/jyNZ2A3trHTFPZuFnZ9iV/bERsV1sEsDsq8hEmbUqlSxVTdLA0NE7Jf4hocP+s
-	 RsUr1UcH5ITZ1ECXYQKBeBSzhdkh33PUzHwBZV+bhCjIrJzPdtifuXvToOyAv3R3lf
-	 bk4BVzVudB/8WSwlpPddRlkUwQHzVa7m+jeLp7bX3USLMrhrkp0FKaYOh9QCdoKSp2
-	 EvuRa8n0fvwlQ==
-Date: Thu, 31 Dec 2026 11:57:47 +0000
+	b=inuZDFuHwMuAn58bnwVOzJYCAVKojF/2BKmnrwB3ChURc4HKIr0O0GCBacOPt83ND
+	 O6DA5NHbdY5T/vTnHwWTUghtCqV8McfgaWgnkgM0XwmmuAx2Y3BvzlvTHBpup4lzi2
+	 Wn+KHq88WOOLzcMiO4WYncSmkJVsjUlfz0P977DCZX6yBvpKjjxLYHchM/9ZPmszen
+	 JIUMI/rT5cYn1ZFOrK6mfY82pxf2G+JQNdkgRlMOmgHQEd+9b6ejKkq9brB3JAlIZJ
+	 3VmfpeuSLvq8G5A11GRqplwnjikTqCiYdaN3Gc7G8p/PnHDepr61HIh5S+xhaMUZKH
+	 HdQ0hcuri1hmw==
+Date: Thu, 31 Dec 2026 12:07:42 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
- <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
- Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
- <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
- <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
- <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v3 10/10] iio: adc: qcom-spmi-adc5-gen3: Add support for
- Gen4 ADC master PMICs
-Message-ID: <20261231115747.587e8533@jic23-hlaptop>
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-	<20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
+To: Congqiang Gao <2653430692@qq.com>
+Cc: Andreas Klinger <ak@it-klinger.de>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] iio: chemical: sgp40: fix indentation in
+ sgp40_exp()
+Message-ID: <20261231120742.296d2436@jic23-hlaptop>
+In-Reply-To: <tencent_577A2ED88311D23BA57338F71292548D9607@qq.com>
+References: <tencent_A25B89482A4CCB0757D6812669B5D228DC06@qq.com>
+	<tencent_577A2ED88311D23BA57338F71292548D9607@qq.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -75,62 +65,130 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 15:07:40 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
+On Thu, 31 Dec 2026 14:52:31 +0800
+Congqiang Gao <2653430692@qq.com> wrote:
 
-> At present, support is present for Gen4 ADC channels under a master PMIC
-> with Gen3 ADC, through the ADC channel property "qcom,adc5-gen4". Add a
-> compatible string "qcom,spmi-adc5-gen4" to support a master PMIC with Gen4
-> ADC.
+> Use tabs instead of spaces for indentation as reported by
+> checkpatch.pl. While at it, sort local variables in reverse xmas tree
+> order.
 > 
-> For Gen4 master PMIC, add a new DT property "qcom,adc5-gen3" to distinguish
-> Gen3 channels under a Gen4 master, similar to the channel property
-> "qcom,adc5-gen4". A channel without either of these properties is
-> considered to be of the same type indicated by the top-level compatible
-> string.
+> No functional change.
 > 
-> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Another thing sashiko picked up on that I missed entirely is that
-the name indio_dev->name is suppose to reflect the part number.
-To do that you'd have to add the name string to the adc5_genX_data_pmic.
+> Signed-off-by: Congqiang Gao <2653430692@qq.com>
 
-If there is a strong reason to keep the device identifying as gen3 then
-add a note on it here.
+Don't rush to resend. Typically wait at least 48 hours and perhaps a bit
+longer given some of us will probably have a hang over tomorrow ;)
 
-Thanks,
+Don't need two patches if both are white spaces fixes in the same driver.
+One patch is fine.
 
-Jonathan
+Comments below are mostly other trivial style stuff that needs tidying up here.
+
+
 
 > ---
->  drivers/iio/adc/qcom-spmi-adc5-gen3.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+>  drivers/iio/chemical/sgp40.c | 66 ++++++++++++++++++------------------
+>  1 file changed, 33 insertions(+), 33 deletions(-)
 > 
-> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> index 24937648776a..a2dcb7cdf77e 100644
-> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> @@ -527,8 +527,10 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
+> diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
+> index b2b5e32a9eb2..356ab207304e 100644
+> --- a/drivers/iio/chemical/sgp40.c
+> +++ b/drivers/iio/chemical/sgp40.c
+> @@ -105,41 +105,41 @@ static const struct iio_chan_spec sgp40_channels[] = {
 >  
->  	if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen4"))
->  		data = &adc5_gen4_data_pmic;
-> -	else
-> +	else if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen3"))
->  		data = &adc5_gen3_data_pmic;
+>  static u32 sgp40_exp(int exp, u32 power, u32 rounds)
+>  {
+> -        u32 x, y, xp;
+> -        u32 factorial, divider, xmax;
+> -        int sign = 1;
+> +	u32 factorial, divider, xmax;
+> +	u32 x, y, xp;
+> +	int sign = 1;
+>  	int i;
+>  
+> -        if (exp == 0)
+> -                return 1 << power;
+> -        else if (exp < 0) {
+> -                sign = -1;
+> -                exp *= -1;
+> -        }
+> -
+> -        xmax = 0x7FFFFFFF / exp;
+> -        x = exp;
+> -        xp = 1;
+> -        factorial = 1;
+> -        y = 1 << power;
+> -        divider = 0;
+> -
+> -        for (i = 1; i <= rounds; i++) {
+> -                xp *= x;
+> -                factorial *= i;
+> -                y += (xp >> divider) / factorial;
+> -                divider += power;
+> -                /* divide when next multiplication would overflow */
+> -                if (xp >= xmax) {
+> -                        xp >>= power;
+> -                        divider -= power;
+> -                }
+> -        }
+> -
+> -        if (sign == -1)
+> -                return (1 << (power * 2)) / y;
+> -        else
+> -                return y;
+> +	if (exp == 0)
+> +		return 1 << power;
+
+Style wise this should have { }
+
+however,
+	if (exp == 0)
+		return 1 << power;
+
+	if (exp < 0) {
+	}
+
+probably makes more sense.
+
+> +	else if (exp < 0) {
+> +		sign = -1;
+> +		exp *= -1;
+> +	}
+> +
+> +	xmax = 0x7FFFFFFF / exp;
+
+You already called out S32_MAX - that perhaps does belong in an additional patch.
+
+> +	x = exp;
+> +	xp = 1;
+> +	factorial = 1;
+> +	y = 1 << power;
+> +	divider = 0;
+> +
+> +	for (i = 1; i <= rounds; i++) {
+
+	for (int i = 1; ...
+
+> +		xp *= x;
+> +		factorial *= i;
+> +		y += (xp >> divider) / factorial;
+> +		divider += power;
+> +		/* divide when next multiplication would overflow */
+> +		if (xp >= xmax) {
+> +			xp >>= power;
+> +			divider -= power;
+> +		}
+> +	}
+> +
+> +	if (sign == -1)
+> +		return (1 << (power * 2)) / y;
 > +	else
-> +		data = adc->data;
->  	prop->common_props.data = data;
+> +		return y;
+
+This if / else is fine as it really is an either or unlike the
+one above where there are 3 conditions.
+
+>  }
 >  
->  	if (!data->adc_chans[chan].info_mask)
-> @@ -597,6 +599,10 @@ static const struct of_device_id adc5_match_table[] = {
->  		.compatible = "qcom,spmi-adc5-gen3",
->  		.data = &adc5_gen3_data_pmic,
->  	},
-> +	{
-> +		.compatible = "qcom,spmi-adc5-gen4",
-> +		.data = &adc5_gen4_data_pmic,
-> +	},
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, adc5_match_table);
-> 
+>  static int sgp40_calc_voc(struct sgp40_data *data, u16 resistance_raw, int *voc)
 
