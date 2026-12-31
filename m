@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798722848;
-	b=djerlcSxB7DfIyhSuPiaAxlKObITTV+Rx1yEw1VkKyDYrjKgfLBix0FvUO1dRj95HH99
-	 LTYqnr8Tg/aGPXBTRru/O2DPNKVjsoq3BXWVWObXPh6GTuuGvETCfwJZP2enDOWQFAhSc
-	 L1/shtOmFDxbga+t6GJ++y3nuJODB5p4bYf79ELqo0lOhzzDM3GWLLs8zJndVHRy5Yd3+
-	 CRVQHtyyhsbq02WqO1Axl1FKpRc6cekAw+BKmq3vJdg9WZoiDbsK3REwKQeUtbLZaj9yX
-	 7cQiLl0MUuwh446tfv2is7bCQt3DboJhOS0ZmA0tx0LRKfepy63wMbA/YCai6tFZavw==
+	t=1798722923;
+	b=I3cGH2oZic+RCTfLN6wOV7wETNkPt1432PTuDMTyvaxtPYxP0sx1zgLja2tDCRQhv2wp
+	 kxCRM5blamUWO4Tot/BIRpPrLOn1foKc5Xj1vVE605RGSMArMUwOMkydqNrolsIQo7Po5
+	 98Np8sXu/y9vfj114N8Sht3jAN7Jeb6iDLo0QNP+adrN4T/Bm1lc6y8i6XI56TR/TrrEE
+	 Lqg9wl+Sfs7+cLrjFartM/WVbmKeYoIC8DJokf104cdPxmkS7ImA5lgGKsbnJoVQN/fkU
+	 gaRUVgPAXyBaEediDVG2hhAQg89oGj44Du2Gqv6dSNeU4JFcjnOufahcz/MJNo80AMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798722848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798722923;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=g+E7eBKzf499PrTHtb7NHXYa0JfcLQ7i62C0K2SkFjM=;
-	b=GHpo5ETzm2gR6Bss5FK1t3XiEMTDqju82PIyt0iNphO4X00gtI9OiN4h1Fw8jPBk+iyM
-	 BikucR0zs9TFab47ySXXi4SyHGfqMOw74Y6494vgowXGjjmbFSF8kvHzlKTYosPdnxiyA
-	 Dr2FTBO85UqLn+k/6B1rX2ycg3ueH941YWU94JQOWcnpRkgAGQ6o9pmNyQiJcAJxa4/hB
-	 D931RTxIlD/7D/90uQqpaMdiktziu4hQ9LtfJhr+eNo9ogoAYy9qQfdHQLF/kSkYEaQcD
-	 ucI4k6g8XN2qkAxqY2NUma5h1fSKZ/5rRxXoZ+crSZdsaaPKLuKRZBVKv2xF79KwajA==
+	bh=09Hd5Fmv3/3B+2QKye2NQfZEbEdNsGo/OC3zyiRVylY=;
+	b=qKmkr2QcFik4PQnErzhVeBogPKmms53qRwCGCjX3ILOD476BJgDB4gBrmZ6IlzNuENr5
+	 Z73ueOB893z562yJjiJGmD7a9ASsrVaeilj4zQtMhxO3T2QTfRAVoGQSWP8l6+GsbPtzV
+	 wS5ho4aDOPZNLtAHbub8Ifw+zbtPzNYEuZfifMrXZgCe3i8A+2s8KtuYzgu5L2ufiFvNP
+	 SWMC+PUx58B/aJBuIkZju38OvvucQNDvgpGTci1zy/0bzIaGJiWxsmpUtmPfE+shLPm5d
+	 O+IV/kxtyVulKyhvwl4SdJjO7HhlUZN3fIMf+YgYtOrlEaplkXpDnSEaEbS9e/pTQ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njg0HAHJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhs+Owko;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F50606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F8A606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njg0HAHJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1AE81F000DA;
-	Thu, 31 Dec 2026 13:14:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhs+Owko
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C4C1F000DB;
+	Thu, 31 Dec 2026 13:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798722848;
-	bh=g+E7eBKzf499PrTHtb7NHXYa0JfcLQ7i62C0K2SkFjM=;
+	s=k20260515; t=1798722923;
+	bh=09Hd5Fmv3/3B+2QKye2NQfZEbEdNsGo/OC3zyiRVylY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=njg0HAHJqVz7BcnGe07my5dUJwqy7zNLbCvvrW2eeQhcXt2p9Nz7TbVX0F/QZ9/cT
-	 GZpvA5YDJln+kXS6vcoP8mDtOi2nn7nQKz75hRPjuTaLB9uqUBwZulNQvL9q0YS95O
-	 StLAjTla+IfbqJjaLIdruFpcZajMgBF/HkLHn5nmaydfRdHYKKpBWtVQ/a781WVpsp
-	 KEvDtsR0dijWjqrzK+O0qRio939uWN/OqTuobfieEAv5uzRta3VSqYlubHmZxRSpn5
-	 hmsyjEzJfrawXZCybOFFD+zcH6uiYnbzVk7Y4V6cEdfRUfexod6+ShgwgcGQQTYp6W
-	 PUXFbKeNPDZhw==
-Date: Thu, 31 Dec 2026 13:14:00 +0000
+	b=bhs+OwkoXdhNseLLzEBck9uVyxHzQv/OWjGN9UzMwCGAo5w+jD9lDBXYNhxo1aXER
+	 GNWlDT/02x9c50GLq+rhvM3a41iItV5ykE6LV2hWsh94B+yL0ffIC0N9ZW22of6kJu
+	 1JezRjogjhLTh2SBef50uf+YZxpi5sOhDNsp6fltQiDhCzsbCSSn+7PDDxBg1Q/j9P
+	 54abqLUuGjFT8xolNczZcci1nfxZO8gLdjQjw21hsEY2x2w0SCTKCFEe/Lk9z419qZ
+	 NNC3La+Qo/SEObwapanSs6uZ8TLGqVMYnnw7Xd4sjozkyyBdsUNs8CeYSYOx2uin4O
+	 Yz2U5+47GaBUQ==
+Date: Thu, 31 Dec 2026 13:15:14 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Bayram =?UTF-8?B?R8O2aw==?= <bayramgokdev@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rui Miguel Silva
  <rmfrfs@gmail.com>, linux-iio@vger.kernel.org, Shen Jianping
  <Jianping.Shen@de.bosch.com>
-Subject: Re: [PATCH 4/6] iio: accel: sca3300: Report the acceleration scale
- in m/s^2
-Message-ID: <20261231131400.74bbae63@jic23-hlaptop>
-In-Reply-To: <20261230201012.1070-5-bayramgokdev@gmail.com>
+Subject: Re: [PATCH 5/6] iio: imu: smi240: Report the scales in m/s^2 and
+ rad/s
+Message-ID: <20261231131514.509d9bf4@jic23-hlaptop>
+In-Reply-To: <20261230201012.1070-6-bayramgokdev@gmail.com>
 References: <20261230201012.1070-1-bayramgokdev@gmail.com>
-	<20261230201012.1070-5-bayramgokdev@gmail.com>
+	<20261230201012.1070-6-bayramgokdev@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,62 +66,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 30 Dec 2026 23:10:09 +0300
+On Wed, 30 Dec 2026 23:10:10 +0300
 Bayram G=C3=B6k <bayramgokdev@gmail.com> wrote:
 
-> The IIO ABI defines the unit of in_accel_*_raw after applying the scale
-> as m/s^2. The driver reports g instead, for both the SCA3300 and the
-> SCL3300, so a device at rest reads about 1 rather than 9.8.
+> The IIO ABI defines the units after applying the scale as m/s^2 for
+> acceleration and radians per second for angular velocity. The driver
+> reports g and degrees per second instead, which is off by a factor of
+> 9.8 and 57.3.
 >=20
-> Convert the scales, which follow from 2700, 1350 and 5400 LSB/g for the
-> SCA3300 and 6000, 3000 and 12000 LSB/g for the SCL3300, to m/s^2.
+> Convert the scales, which follow from 2000 LSB/g and 100 LSB/dps, and
+> report them with nano precision.
 >=20
-> This changes the values user space reads from and writes to
-> in_accel_scale.
+> This changes the values user space reads from in_accel_scale and
+> in_anglvel_scale.
 >=20
 > The problem was found, the fix written and the checks done with the
 > assistance of the AI coding assistant Claude Opus 5.6 (Anthropic, model
 > claude-opus-5-6), operating as Claude Code under developer supervision
-> and review. The values were checked against the data sheet. Build tested
-> only, no hardware was available.
+> and review. The values were checked against the vendor's product page.
+> Build tested only, no hardware was available.
 >=20
-> Fixes: 9cc9806e2217 ("iio: accel: Add driver for Murata SCA3300 accelerom=
-eter")
-> Fixes: 24fb2d3c4620 ("iio: accel: sca3300: Add support for SCL3300")
+> Fixes: 99918e786a76 ("iio: imu: smi240: add driver")
 > Signed-off-by: Bayram G=C3=B6k <bayramgokdev@gmail.com>
 
-+CC Shen who is the author of this driver  - it is fairly new unlike most
-of the others!
+Oops. Meant to add Shen to this one.  Sorry!
 
-As before, drop the LLM bit below the -- and add a reference to the datashe=
-et
-you used to check these values.
+Same comments on dropping the LLM text below the --- and adding a reference
+to the specific place to find these numbers in the datasheet.
+
 
 > ---
->  drivers/iio/accel/sca3300.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+>  drivers/iio/imu/smi240.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 >=20
-> diff --git a/drivers/iio/accel/sca3300.c b/drivers/iio/accel/sca3300.c
-> index 67582cc34..a8dc911e5 100644
-> --- a/drivers/iio/accel/sca3300.c
-> +++ b/drivers/iio/accel/sca3300.c
-> @@ -121,10 +121,11 @@ static const int sca3300_lp_freq_map[] =3D {0, 0, 0=
-, 1};
->  static const int scl3300_lp_freq[] =3D {40, 70, 10};
->  static const int scl3300_lp_freq_map[] =3D {0, 1, 2};
+> diff --git a/drivers/iio/imu/smi240.c b/drivers/iio/imu/smi240.c
+> index a9d9600be..1bdbd174d 100644
+> --- a/drivers/iio/imu/smi240.c
+> +++ b/drivers/iio/imu/smi240.c
+> @@ -60,8 +60,8 @@
+>  #define SMI240_TEMP_OFFSET 6400   /* 25 * 256 */
+>  #define SMI240_TEMP_SCALE 3906250 /* (1 / 256) * 1e9 */
 > =20
-> -static const int sca3300_accel_scale[][2] =3D {{0, 370}, {0, 741}, {0, 1=
-85}};
-> +/* 1 / sensitivity in LSB/g, converted to m/s^2 */
-> +static const int sca3300_accel_scale[][2] =3D {{0, 3632}, {0, 7264}, {0,=
- 1816}};
->  static const int sca3300_accel_scale_map[] =3D {0, 1, 2, 2};
+> -#define SMI240_ACCEL_SCALE 500  /* (1 / 2000) * 1e6 */
+> -#define SMI240_GYRO_SCALE 10000 /* (1 /  100) * 1e6 */
+> +#define SMI240_ACCEL_SCALE 4903325 /* (1 / 2000) g in m/s^2 * 1e9 */
+> +#define SMI240_GYRO_SCALE 174533   /* (1 / 100) deg/s in rad/s * 1e9 */
 > =20
-> -static const int scl3300_accel_scale[][2] =3D {{0, 167}, {0, 333}, {0, 8=
-3}};
-> +static const int scl3300_accel_scale[][2] =3D {{0, 1634}, {0, 3269}, {0,=
- 817}};
->  static const int scl3300_accel_scale_map[] =3D {0, 1, 2};
-> =20
->  static const int scl3300_incli_scale[][2] =3D {{0, 5495}};
+>  #define SMI240_LOW_BANDWIDTH_HZ 50
+>  #define SMI240_HIGH_BANDWIDTH_HZ 400
+> @@ -430,11 +430,11 @@ static int smi240_read_raw(struct iio_dev *indio_de=
+v,
+>  		case IIO_ACCEL:
+>  			*val =3D 0;
+>  			*val2 =3D SMI240_ACCEL_SCALE;
+> -			return IIO_VAL_INT_PLUS_MICRO;
+> +			return IIO_VAL_INT_PLUS_NANO;
+>  		case IIO_ANGL_VEL:
+>  			*val =3D 0;
+>  			*val2 =3D SMI240_GYRO_SCALE;
+> -			return IIO_VAL_INT_PLUS_MICRO;
+> +			return IIO_VAL_INT_PLUS_NANO;
+>  		default:
+>  			return -EINVAL;
+>  		}
 
