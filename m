@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699956;
-	b=QMz5AvS53ENtF5jSI//73vVXPQJaSAw1liSngtUjVAhUr9n8yCkcaDIXJeU1HSVnLxd7
-	 zMsGLW3xs/1vzMVSX8hvN7HTni/rG8YjAUfBl5KGHexOY51p9JPUP1NIPyJMGG92u4GMe
-	 hhjYqDic821RH0XKYjWzFEUvLr27Q9mdnxHY0VtpMAnDkz0nzYKp5eblFKSdvvp5bKODp
-	 5BPlUSKfAA1TzlJ6MIZmLhF0ai7T1kbg4UggAaQWRVODzwt3GwWl5/DqmAudhg+uzI/AT
-	 3kbzfP5fNHGwdqG0knde+o1SJhliPfKpobqEvmwwr492N5Uxf9V1us36qZ6hzdTzUbg==
+	t=1798699957;
+	b=yEamDwXEgLFpC/d9Yu3oUkUTHmjAtTtjtdRRXoFZNOJEJhpp1wx2Gw6AQXPIy35vW2A0
+	 4EdhHvbnYLZJCXTrrcAvkWu5tTR8X2PO22OGQzeaxF+IUmukHfRKRxe+CCIwCzm42rIP6
+	 ST5GH8Yreh5+xx2CZg42T1hlPFljRmKmHiD4wwXyZ8mGAVXe/WzXDJ/YtxnTmTepxxMCe
+	 IkRCzzIJKjPotre5ESZhDvy2TPWGCyx9K03K6hV0z/O2xyLefQ+lZO8FjSHZ5T39TB4yZ
+	 At/+nYUo5pdWlNGT1hyRpCiR7mHIvJijaH7Zw05T+VXwFZBsmVWpdbERZbQv3b7Rcxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699957;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nWF5Vsub2sQtHg8P+SCivGRDsO9Vzu9gHKsHpVFFFoI=;
-	b=fRhIPyxMthFrLR2eYIfFqHTloI1Ki3Pv5SOiZ7h2Q0nn79UJ2N0tiOcyaKV0x80joi0h
-	 9u4HsBzZY3/HGsgvPsru5/GIFpXAbmSv5ANxzE8ie5Zs+d5KMYSQXU4FTusJaUZcLRtzl
-	 Vwk5FdHKcd2LZcQlfPu+cDIitahd4x5ajNDUb5t8j+cZlRSk1FLM7aVJnZ2a/3EPwyDL1
-	 2iFPmrVuByfP0vYlxApS27u+UVVOFBFdZt0zEhY/TuTthoKv0OL3rTnTE5feqEWF/82dL
-	 H2AobCK4MA0uiTGWh3tc9MMhzTh5GsE2vTN6sB8AaOjj2sO6Z4ENYnQ4l5JtJZSEE4Q==
+	bh=4w6gny5dt/4AfIiwWFH+Yu3EtpaAuOKsbJKypjlFBNU=;
+	b=nEIMVPwEq8ltKosp22sV3z72v5yOWI25JtXLlneEjrzbzwWbdEZ5LDyfFifzW6q20Un1
+	 NcLo9McG/vL36q+Xqzl8TXv6yxyupCEZczpxMOEUSOG3da09fhyTgJE0oJ75Qz4/KFj06
+	 RAHo7wYD+IbeIb0E5+HM33FqeF2xGdy+LS8Qpv1RzcZbkIiukzptx44zymTIdMOsCYIha
+	 1PZKiuerO7Iy5Jqw87RxroQAZqQI1B1j0e9TDu6hOKwH+xg9jzbihHlTrJOftbLW97IXb
+	 Jj/2+lD8JfdUCHvymopGCWXJqriEnL1a/Tuo0fL7uXq3cDE870AS750mxDYhhFhlU8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mmIaafWN;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=l06vGigU;
+	arc=none smtp.remote-ip=43.163.128.50
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3D8606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72E5606A31F
 	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 06:52:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3D8606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B72E5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mmIaafWN
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=l06vGigU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798699953; bh=nWF5Vsub2sQtHg8P+SCivGRDsO9Vzu9gHKsHpVFFFoI=;
+	t=1798699952; bh=4w6gny5dt/4AfIiwWFH+Yu3EtpaAuOKsbJKypjlFBNU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mmIaafWNqSxP8qFDFHFz425VoFgtXbUbee3hrHppInw855pC1q/XAu0h+hAJ2qPW7
-	 zZuzlCeHpeQtqKVdXQKfs1ex7dLdnBzar+fwLo+XnkP1/bAJZwnNuGjOS3BjdeJkI1
-	 kvKsu4q7Bd459ErQ6ogjIQ+4eMwFMrX6JGEElRks=
+	b=l06vGigUM+zHWNCREkPxl/fftgR1Qa10mY7ijf2rTmjvtDzcVucqRFB+yC/KO5GVP
+	 zyODksqbV6ThO2H30KwjDt140+PLDMbizDSKnVGMchbf+LAcjoMJ2psziT4zucjmJD
+	 Bk8SGGwouPCXomCBewaaChUcJ3YNhGf+wL3hYYpg=
 Received: from DESKTOP-W23V6AM.localdomain ([36.62.198.248])
 	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
 	id D1E08C84; Thu, 31 Dec 2026 14:52:30 +0800
-X-QQ-mid: xmsmtpt1798699951tkezf0myq
-Message-ID: <tencent_9E2989C37194B8A62AB754723D1D2490F60A@qq.com>
-X-QQ-XMAILINFO: MQAOa38Yz/8/4BzKKn5wX7DC95UiWbxHD8HsCYKiouXZYEslG+mhy7tlyNklAJ
-	 NFvBRpHT2UyegC2vEMPbKk9XbK80VJiYOdTF7EHi7Y9Rp78Yt1HitMY++8hlh9EpcsZIEPVRyRp/
-	 KG//VJ/v4nlE/g6XLDUdoWuS4Rvo/My+reWOSvJDwmSEP1ylL+PBfamrR2NX+vvmuFw8wZm+jpVk
-	 G3zGjoRZsdmgOiA2dsaIHVFQQWRGQN0vb97TPoko1w5XnMWNuZFiiW63KcZVNa6TXEe2sRYOKik0
-	 aMsSS2j6ZK4+x09f7KWgpT6acmtL7xpJ4uElgtB42BzVvNKFEkThXHFvz85ZrG3jf/8RDqu5Grvn
-	 6HEHS6fg/BfCENd15mzTu+GWVV2A/8u6i+2Uo7LestbYTLmvanzkQoXpHz2jEJ9gjxAtuTdSFFqa
-	 Fb9Ntog/x8bByH6tBBCwvx5H2bLE526hEUKw1FYIBwgS8vAZes+keFt8pKRd2L5QEsEbfpSXa8U9
-	 Xk9QzNZLyLVxql+FfxX7y4hcvjxMpLa+PgXwanyiSaUC3LE12eiqrLgI06oN+BEG4whSmiF5cyki
-	 ZFnpaPWHLUzqc9GfVCyTg/HXEfvr25Cfk4/X/LWAFeUbXQ/HuGwR78M0F7fE5Cv6b+EXViHa6xxa
-	 aDOWy42jVkz6gCBUsObS2zhIO7WqkwQDo5J8wGNRRz35b1xdu5h4bKI59V231JsmwCrT3dIumzSi
-	 NQMeLZUZ+sgKNCaM1SxuN6yv1G+B9LrjMX3kd80RwZm4YwgiSflgb2++w23uWYV4LvkPO04R7/Dm
-	 xQD7kH9PA1QrR9fyWziAWVOVEYBmx2x2gYo7V8uFCgmLUE26M08XR+N03DY2wbN7fwjmJ90qbNpx
-	 wxT1YLKrhoSjV/lhsm+gCuJQANyjFqh1sWXE1DWsUAJMTTB3YKjIjC3OAc790v+m9FfCejrB1SFr
-	 bZ9riGQgey7EcAY5nNz0Zf47FC4VNGx65ZQnMXbw7r1tri7/4lSW9Q34qGK+8+bqEHF0uyCvpixg
-	 wlGAdbdyqr6iH3CZoSOH/4augibXau67r6MgtqKpIztXmJ/u4iOEbes+O7rvXsukGMKb8bV8IXll
-	 h2Ll8rzD2hjNdqexBdnz5IWl7HGg==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-mid: xmsmtpt1798699950ta8b43axp
+Message-ID: <tencent_577A2ED88311D23BA57338F71292548D9607@qq.com>
+X-QQ-XMAILINFO: OQac6g2KrvnWwqTxBBZBGc5Bun3KpXFc4gj9qbCQDj6l0Ib81l9cKwUEleXQ6Y
+	 M9CMoXYm5yQfyZVhKGv+oxT22d05DuMEBQvdsomeASC9xDBkxQofnn5JPQK+bvXLM7sUEirQR0XQ
+	 8h/fEJy856fZ5ihIXPkLrCbQKiBqED4HhQP1SKt+Nb6+eqqXIRcSp0gB3ZpnfdGbWGNBMHBKxAI4
+	 2n7AR9R+V6AY4Lh9syTJU0ZHZ6gLKEmLq4xROjRZmXkBLUg5M4iQblq3da34JK6dKjlkvFQI+YPs
+	 G76FzvWTSKvOsRdbl80dV2f8/Y5xcFhhrEL+kQb/UAcHiR5h9cxQyAryISYj7gNaa6Kl6awx9DiP
+	 AJlDIFoxpDDf93eH9nO0UhAM6Ke2FNuJsPlEB0usYOE5GRULNSau3VKUdXDiEWxJ1ul4nLnM9Au4
+	 8ThxGOTyaor9XpNhOtWqnvnyb43r/le4EnG384c3m1PUiBmOgmjyKyxYhWdbi4OOLEw3jLDQTGY5
+	 T07B7o5K6nG/cX4U88jl87ZYIXWeqnQ5/4DmVam5fkRpA/aw7oi+ypzL3awEpg+dLsinlrI07Ite
+	 Ouu5wiEDbVskjYO489Re9NCXfIB/nE+6AK/TVSWhawJv6g1y2MLSw53v8iiLkihitClJhqTwa0yL
+	 osfxmLIXSUnAxd1d97fN+45Y2C6oId5XTCyR1+sfI484vBt+6tIYLzzOuVbRr7LrIZ5/NdzgnLTl
+	 2/tY6JYsfzQk1YtHoLszwmBEgKsjJ8yj9li/q2XIJiCwzwbwLcp/AE3W40JXDuvLaIwoD8gWOF/K
+	 o8GBOUFytGU0VLvJs212meP0W+IXvNgwmG1rOQBNBNe6dORQjUAJIwM6hJIbufZaBJ0DnLxbzcP4
+	 L5HHckc686KlnDWuXvOYkqYZMx3nApG0b6rNnoAcwwwlQ7PvH4u4SxdRKZ8PvX/2+Sa3i5Bvsi25
+	 JR4fsYuh0op7yv52xdcZzVgQtZauR4jAdQ9EvmipZHumsh+NwFWKlkrU+fdYq/JyJReZu9MstaF5
+	 BKgkbFwTneSkREDwquiYCwa2cNN1wP9Bi5sWHZN07tUAHiSSpf22QXLw9Ry19djuLsyFmahLL28Z
+	 5blVVE9Hc71SUg2IYb1IRFFRGvX68abnEi/2hpO267X3/g+eY=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
 From: Congqiang Gao <2653430692@qq.com>
 To: Andreas Klinger <ak@it-klinger.de>
 Cc: Jonathan Cameron <jic23@kernel.org>,
@@ -69,9 +69,9 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	Andy Shevchenko <andy@kernel.org>,
 	linux-iio@vger.kernel.org,
 	Congqiang Gao <2653430692@qq.com>
-Subject: [PATCH v3 2/2] iio: chemical: sgp40: fix whitespace in sgp40_calc_voc()
-Date: Thu, 31 Dec 2026 14:52:32 +0800
-X-OQ-MSGID: <20261231065232.10272-2-2653430692@qq.com>
+Subject: [PATCH v3 1/2] iio: chemical: sgp40: fix indentation in sgp40_exp()
+Date: Thu, 31 Dec 2026 14:52:31 +0800
+X-OQ-MSGID: <20261231065232.10272-1-2653430692@qq.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <tencent_A25B89482A4CCB0757D6812669B5D228DC06@qq.com>
 References: <tencent_A25B89482A4CCB0757D6812669B5D228DC06@qq.com>
@@ -84,32 +84,98 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove a superfluous space before the closing parenthesis as
-reported by checkpatch.pl.
+Use tabs instead of spaces for indentation as reported by
+checkpatch.pl. While at it, sort local variables in reverse xmas tree
+order.
 
 No functional change.
 
 Signed-off-by: Congqiang Gao <2653430692@qq.com>
 ---
- drivers/iio/chemical/sgp40.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iio/chemical/sgp40.c | 66 ++++++++++++++++++------------------
+ 1 file changed, 33 insertions(+), 33 deletions(-)
 
 diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
-index 356ab207304e..c4bb4980243c 100644
+index b2b5e32a9eb2..356ab207304e 100644
 --- a/drivers/iio/chemical/sgp40.c
 +++ b/drivers/iio/chemical/sgp40.c
-@@ -179,7 +179,7 @@ static int sgp40_measure_resistance_raw(struct sgp40_data *data, u16 *resistance
- 	tg.rht_ticks = cpu_to_be16(ticks16);
- 	tg.rht_crc = crc8(sgp40_crc8_table, (u8 *)&tg.rht_ticks, 2, SGP40_CRC8_INIT);
+@@ -105,41 +105,41 @@ static const struct iio_chan_spec sgp40_channels[] = {
  
--	ticks = ((data->temp + 45000) / 10 ) * 65535 / 17500;
-+	ticks = ((data->temp + 45000) / 10) * 65535 / 17500;
- 	ticks16 = (u16)clamp(ticks, 0u, 65535u); /* clamp between -45 .. +130 °C */
- 	tg.temp_ticks = cpu_to_be16(ticks16);
- 	tg.temp_crc = crc8(sgp40_crc8_table, (u8 *)&tg.temp_ticks, 2, SGP40_CRC8_INIT);
+ static u32 sgp40_exp(int exp, u32 power, u32 rounds)
+ {
+-        u32 x, y, xp;
+-        u32 factorial, divider, xmax;
+-        int sign = 1;
++	u32 factorial, divider, xmax;
++	u32 x, y, xp;
++	int sign = 1;
+ 	int i;
+ 
+-        if (exp == 0)
+-                return 1 << power;
+-        else if (exp < 0) {
+-                sign = -1;
+-                exp *= -1;
+-        }
+-
+-        xmax = 0x7FFFFFFF / exp;
+-        x = exp;
+-        xp = 1;
+-        factorial = 1;
+-        y = 1 << power;
+-        divider = 0;
+-
+-        for (i = 1; i <= rounds; i++) {
+-                xp *= x;
+-                factorial *= i;
+-                y += (xp >> divider) / factorial;
+-                divider += power;
+-                /* divide when next multiplication would overflow */
+-                if (xp >= xmax) {
+-                        xp >>= power;
+-                        divider -= power;
+-                }
+-        }
+-
+-        if (sign == -1)
+-                return (1 << (power * 2)) / y;
+-        else
+-                return y;
++	if (exp == 0)
++		return 1 << power;
++	else if (exp < 0) {
++		sign = -1;
++		exp *= -1;
++	}
++
++	xmax = 0x7FFFFFFF / exp;
++	x = exp;
++	xp = 1;
++	factorial = 1;
++	y = 1 << power;
++	divider = 0;
++
++	for (i = 1; i <= rounds; i++) {
++		xp *= x;
++		factorial *= i;
++		y += (xp >> divider) / factorial;
++		divider += power;
++		/* divide when next multiplication would overflow */
++		if (xp >= xmax) {
++			xp >>= power;
++			divider -= power;
++		}
++	}
++
++	if (sign == -1)
++		return (1 << (power * 2)) / y;
++	else
++		return y;
+ }
+ 
+ static int sgp40_calc_voc(struct sgp40_data *data, u16 resistance_raw, int *voc)
 -- 
 2.34.1
 
