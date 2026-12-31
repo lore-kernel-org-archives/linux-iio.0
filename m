@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733224;
-	b=ZkOfk3YS5AEQ4Uw578Kz8hb32yaJ9hM1WuwdzGoyzw5esdclqo0cknQjB9QkMHx5uPxK
-	 P/hA9MN+Ci1OOvO+9yLqUHT3XpA3kaxzod/1Ul8zkAui+7Ew6Fx8o5I+t3Ntew4m6wiwM
-	 rYWOIyMSpcc0h6DGZXgtBapCLyKLcWOW/CbCmM6UtINuxH+kRCdjYhFl1tZdt3LgITOvU
-	 iQ0ZZeHM/KOLh0tN+SFXrPbLbAClSkBAVpiL8wtBs8f2Zxy5KC0EMqhJ9eTZPNovC3DiA
-	 p1mN1wehntpKdwm80dEJrp3pbMphDEqvwPwhQorLCYpBLRsGA8BvifAEgOIc5WtRCyw==
+	t=1798733580;
+	b=L8VJ//NU6Y7AbWuWwF33vZqMxrPzqsOMrTaOGjxiQxRwchQdjey3VC08WUEwHWl+8QES
+	 QMyquZ0hB9MRBuEqJH6FECzeqj0RTtQEbsrqq/Sqnhx5xtf6udw9lzq8KC7J+UjtCjcwY
+	 Li52yVHqA/mSpBf7DOz8DQSpdeqNXbH3soB3L0cIAvAC/DzS9szczn42DDoc4ijQzmRE+
+	 d5sAS8BnRHheHi2d3AtU/qWBsrGSCuFA1FIT8UC0YJOZqgy8sYP+OVKJmBBIbPEEMO/se
+	 v2CfJtfZ1uaI48xKSId9c1ihS2u3LwgPXmZlhNt/d3ycqqTizro4sPko4WzUzCBizig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733580;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=De4rhDF8VxR6ZcERkaLEKBkAmQJ7OqCqm7HeJOAKvLo=;
-	b=GvxJvjhaRB2/NT5+SZ3rW7ORej8eHi3rAur316/Qv5p9siCqbrklCvFgMvynintP2XsO
-	 UlzPWKoW0+pHuDTiHqhW5u3QPfnaeMJR13MzRjhyRShjZWA29ksbla2Tuqc763bgTjsL/
-	 AhXgrgnOG9RcpTO0nGkDjcxOOhQTkDbAkfuKoOcJrV7cVy58JLCXJsbp0OY75secuUvEq
-	 A048OMddrHA+MTmtsgJOPJFB7bszUz0FbWYK3TxWN6ZR6o77OE8t1kLBYXUJgpRk5G0dB
-	 a881zZh5Cb0HoTUUjY5RU63PEqGa7OhVmVPXBk3IOQtY6nhAgmdqyc1/dvdHhg6KarQ==
+	bh=1eQczzbZG23g50Y6ap0DhEjnisujmvMrUdCpn9xc5M4=;
+	b=fOtG2aAxMw11VVYYYFzef2JPEE9W07dLDKxpfdam64hyMJHlxiByT7xhJPcSoskLPuwS
+	 5g2y/Clz2WYF7o9H4nNfeGNBRhbzj3Rr8K4zkkSvxSfS/7RT/ymN+XmrohxAF+lzTvMyS
+	 6728AacegCc2g59j3pYE61/qsZ8B/nTLPML0Pb+XVfDsxWtdmaJ10ITW8pJyzgBSeTRRq
+	 2iSNLoG3lhrvZDHXfRwIvTF+bwyw87R6+aYOckA7H2dV2dCXwva79+Qqf1DACXjHiIDO3
+	 ZP6ejOrwJ46RbSTO0deo47qwzKFoRrp7dzkGULbAj0BCYykUHB8EIT+R1QP0Q07lT1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h10fdSm0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqvdQzNA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED08606A31F;
-	Thu, 31 Dec 2026 16:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0083606A31F;
+	Thu, 31 Dec 2026 16:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h10fdSm0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4A11F000C4;
-	Thu, 31 Dec 2026 16:07:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqvdQzNA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C72C11F000C4;
+	Thu, 31 Dec 2026 16:12:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798733224;
-	bh=De4rhDF8VxR6ZcERkaLEKBkAmQJ7OqCqm7HeJOAKvLo=;
+	s=k20260515; t=1798733579;
+	bh=1eQczzbZG23g50Y6ap0DhEjnisujmvMrUdCpn9xc5M4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=h10fdSm0VBD+TdZYObxjkQoJ/AfAjy6irKlrr8sjU7q30bnwwPoWLMPuCHgv89mkd
-	 RmYdF3uMGVdABRzl1IhMasC2Pna7rnkTgBOM0Wyrq8KpYsLMzbCTYmYUkUrBJElEKV
-	 p5RnPtYiEsznNezULW0gepUMpHBN5zjrYu1CheIi2v7km8LndR2T5yy03SFmcnUjdM
-	 N+GAUjKZozM2gR/6QiIBCYn/HvzAqC2m4/9KgVK0fVL3GCVpN5F+hWvnmDcU5nWu4r
-	 LL/j+QeqQPWyD8NWseKN/iSGV1SNC1J6oiO1+93IwhTT2Vui1rQB4R6xcT2xE7XT/a
-	 amWne9HQA5fbg==
-Date: Thu, 31 Dec 2026 16:06:55 +0000
+	b=aqvdQzNADXCDDGmL+HlaVIqERCHIkFBSJ5zMDPPR6Zdqteq3TgLtlKC7VFcPotqIk
+	 Is+Ldjog4X/0LcxpBVQK0ICx16+HHBIF7fdtKLH2qa+MG3trIkGQ/mEzW9fnzcy54a
+	 SU74OnxxYx53ZJU1NgH4gUvslgwvA/fo8H3OPTMcMEHEVAVI5+sFFVU57HMiHmHTLJ
+	 F2HJi5MzufRKP86AF70BELCO3ZxabdbyDmZvMCx5GnCahp0Wc/cnLHA6/xUsFgi/Om
+	 r5ohRfme+qtvuqYy5Et7z55ggNdbzVMoih6Hc8t0bZ/M8xDrSrgHqCLLX4UPYjA0Yi
+	 jPUBG8aRHjZPQ==
+Date: Thu, 31 Dec 2026 16:12:54 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Gabriel Rondon <grondon@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Maxwell Doose
  <m32285159@gmail.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime
- suspend and resume
-Message-ID: <20261231160655.52ae9b40@jic23-hlaptop>
-In-Reply-To: <20261231160439.3340f5ec@jic23-hlaptop>
-References: <20261230094856.66025-1-grondon@gmail.com>
-	<20261230094856.66025-2-grondon@gmail.com>
-	<20261231160439.3340f5ec@jic23-hlaptop>
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] iio: fix runtime PM leak in kxcjk-1013 and bmg160
+Message-ID: <20261231161254.397b6a7b@jic23-hlaptop>
+In-Reply-To: <20261230092615.60433-1-grondon@gmail.com>
+References: <20261230092615.60433-1-grondon@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -67,74 +64,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 16:04:39 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On Wed, 30 Dec 2026 06:26:13 -0300
+Gabriel Rondon <grondon@gmail.com> wrote:
 
-> On Wed, 30 Dec 2026 06:48:54 -0300
-> Gabriel Rondon <grondon@gmail.com> wrote:
+> Both drivers lose a runtime PM reference whenever the motion event and the
+> any-motion trigger have been enabled at the same time. Jonathan suspected
+> this in kmx61 while reviewing a different fix [1]. kmx61 has the same early
+> return, but its power state helper also tracks per-sensor state, so I left
+> it out of this series.
 > 
-> > kmx61_set_power_state() is called with data->lock held, and resumes the
-> > device with pm_runtime_resume_and_get(). If an autosuspend has already
-> > started by then, the runtime PM core waits for it to finish, but
-> > kmx61_runtime_suspend() itself waits for data->lock, so neither makes
-> > progress. Everything that needs the lock after that hangs as well.
-> > 
-> > The window is widest when reading one sensor while the other is still
-> > powered, as kmx61_set_power_state() then writes the operating mode over
-> > I2C before taking the runtime PM reference.
-> > 
-> > Do not wait for the lock in the runtime suspend callback. If it is taken,
-> > return -EBUSY and update the last busy time, so that the runtime PM core
-> > schedules another autosuspend.
-> > 
-> > Fixes: aff8609addd0 ("iio: imu: kmx61: Add PM runtime support")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Gabriel Rondon <grondon@gmail.com>
-> > ---
-> >  drivers/iio/imu/kmx61.c | 15 +++++++++++++--
-> >  1 file changed, 13 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
-> > index b181484..f7e44a9 100644
-> > --- a/drivers/iio/imu/kmx61.c
-> > +++ b/drivers/iio/imu/kmx61.c
-> > @@ -1454,10 +1454,21 @@ static int kmx61_resume(struct device *dev)
-> >  static int kmx61_runtime_suspend(struct device *dev)
-> >  {
-> >  	struct kmx61_data *data = i2c_get_clientdata(to_i2c_client(dev));
-> > +	int ret;
-> >  
-> > -	guard(mutex)(&data->lock);
-> > +	/*
-> > +	 * The lock is held across pm_runtime_resume_and_get(), which waits for
-> > +	 * a suspend in progress to finish, so do not wait for the lock here.
-> > +	 */
-> > +	if (!mutex_trylock(&data->lock)) {  
+> I do not have the hardware. This was reproduced with the real drivers in
+> QEMU, on top of i2c-stub and a simulated interrupt, reading
+> power/runtime_usage. The test kernel was v7.4 with the two drivers from
+> mainline, with the new default_trigger assignment replaced by its v7.4
+> equivalent.
 > 
-> Try lock is not a good solution. Sashiko points out one reason why:
-> https://sashiko.dev/#/patchset/20261230094856.66025-1-grondon%40gmail.com
+> Usage count after each step, same for both drivers:
 > 
-> I'd look instead at whether the lock should be held at all in the runtime_suspend / runtime_resume()
-> In general I'd not expect those to be able to race with anything else.
+>                                     before          after
+>   enable event                      1               1
+>   enable buffer (any-motion trig)   3               3
+>   disable event                     3               2
+>   disable buffer                    1, active       0, suspended
 > 
-> What condition actually requires the locking that is in here?
+> The other enable/disable orders leak one reference as well, and end at 0
+> with the fix.
+> 
+> [1] https://lore.kernel.org/r/20260512120356.40839-1-m32285159@gmail.com
+> 
+> Gabriel Rondon (2):
+>   iio: accel: kxcjk-1013: fix runtime PM leak when event and trigger
+>     overlap
+>   iio: gyro: bmg160: fix runtime PM leak when event and trigger overlap
+> 
+>  drivers/iio/accel/kxcjk-1013.c | 2 ++
+>  drivers/iio/gyro/bmg160_core.c | 2 ++
+>  2 files changed, 4 insertions(+)
+> 
 
-If there is a condition that needs it can we resolve the problem by flipping order
-of runtime pm and the lock acquisition? 
-> 
-> 
-> > +		pm_runtime_mark_last_busy(dev);
-> > +		return -EBUSY;
-> > +	}
-> > +
-> > +	ret = kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
-> > +	mutex_unlock(&data->lock);
-> >  
-> > -	return kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
-> > +	return ret;
-> >  }
-> >  
-> >  static int kmx61_runtime_resume(struct device *dev)  
-> 
-> 
+Applied to the fixes-togreg branch of iio.git.
+I'll be rebasing that on rc1 sometime next week so if anyone else has
+time to look that would be great.
+
+thanks,
+
+Jonathan
 
