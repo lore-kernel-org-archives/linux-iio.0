@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719143;
-	b=j8DurCew0r9amsrb0nQULXKJdocr1vfCANCpxdoCSf1C2tc0p9PZxKHIoV1C/ZRP6K/y
-	 QywGYY65oGnVp+jR1zN7YksUI8+Wd6S8AEjSP6zniCDKtloBCiJhWCnoYKYJO1rtGoZId
-	 4EsgVPFyys0b8Y2No9v61WrKXrifJN4vvz++UMUMgtL/jxyEI4dlvvPvhzt/3pTlUzzuY
-	 uVNSFnQVGhtsuaq+yr3q7ndbwp2Q6Ijh1Ws0bqQc4KF7bXeaAm7AroB1Hao1gu7vlXwn0
-	 SKxxzmskbU1ToFn04l59CtYFfO1uLNL+025G9nESzkjEO/vSqzefs/W0JivOQgDXA3Q==
+	t=1798719879;
+	b=r4TmnjXOol8DfkWbmcZ6k+6GHWFfyQtcm/YP/5jzQqtNsOhtJxpUQxuIvWBgWk3WI4Wk
+	 aeL4y/lAy/GMFGjI41u2X0DpAgjqF100jNK5/8HHOp5xw2I3pmjp6vJRkEvtwiZJB0t4v
+	 l0KVlsW1d/IHqAqdr15h2nFv+NcRHeDZbhQbxWvdm32Sq4I8iagDzK9KXps0AlM99kez0
+	 RkvSfgL0tVoXBm7IqmPKN9eLr6HYGdq9TaKrTO7bbrgQ652NFfQLgb2f+QwBvRvTQIJJH
+	 do+aDRV41hnMIyIPwFJFvw2cBU3KoqZ7x+eY+aiO5VxPhgqwgrO5Ym3aIeBChulDJmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719879;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5qMOL6QCeyOHK8+nj3imu4d7MtcppPZLrEEKRl9MP64=;
-	b=rIGZNsOetYU22jU8Cnx+24jpQIkhRK7yZEh2PuL+pDUb+mqoVQqOWgiaT2oze5DPZPiP
-	 IWlPfGfYwogH/uPNcO2DBgow3LPUYYujKt6EUozwErQP4VLdIYAN6sfZ8wsVtrrhz+OKu
-	 RAROo4dF/4uF67rN0DXjrqVAQGZ6Lhp3fTvjd3NGUMxTeieYHUCo1OVfvyeWINRj9MNOm
-	 wkUZfDObQaWgluExdjxv9XZmgkT0+Jvojsl8Qygi8UHvNGiAKQj6eui6mKye3rSMqDTP9
-	 HkvS3M0fWTUMIkvQD5Nal5e0PLArzpC6ExX/pBcYnSZE29garx8ZKYRHsMLs6M/k2Fg==
+	bh=qZEqjez8eRmDXY0cxGsjo9n2XF1e0p9zaDTCGSa4jS4=;
+	b=Y47KACdDvbmHdSZLxTPCol+L7udEaGccNlaCetFTN31HToEenIelQ51NfT+HLsGU0FxM
+	 6SuVcPpQOBt73UxD0bxVIfiulMkKS86Fs5BFNOSA87mL+Q3Uif7A/0eqKKxRU2v3ienzQ
+	 +QFSwH0Nv+p16NzIYhghyq19NUUxv5dzBy5I6o7kw7gxcobi/9bM2EZhp5q/jvFb61tKX
+	 l3z8EC3oDRsOxzRrt2GluaZ8Vu4U9tkuDExKc22tpDpsj/9tLQsqsEVlmQ/DY0O2ycUrr
+	 9bbAVv1HwNugLkt4FDQh6vA+ZluBNH2AV8JDBXREr2M911bFy1pbsSFawI1IjjIaI9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E13Butlo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYE4Ylh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EFD606A31F;
-	Thu, 31 Dec 2026 12:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E574A606A31F;
+	Thu, 31 Dec 2026 12:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E13Butlo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBEA1F000DD;
-	Thu, 31 Dec 2026 12:12:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYE4Ylh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61DB1F000DB;
+	Thu, 31 Dec 2026 12:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798719143;
-	bh=5qMOL6QCeyOHK8+nj3imu4d7MtcppPZLrEEKRl9MP64=;
+	s=k20260515; t=1798719878;
+	bh=qZEqjez8eRmDXY0cxGsjo9n2XF1e0p9zaDTCGSa4jS4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E13ButloPJTgI4LDfOt2gumFvEM2d+VLViW4sDAsQKIPsuOnMu8VrqBI7QDlf/A9e
-	 5XKa1JjMJxFTB5SHD19MLKtz70AYwyu4S2X9Xtu7ZqyP3+9Cc2MKQdWySuNPfL6Pbr
-	 bGmv1APoKVj8XSLplqss3ZBcnvOSnOMrTms45FwP7tD5c68Uie4UGlya+EdgZdKOSq
-	 iAj+5yFJYN/li9VEI2oFkdvG8lfuX8hXuqD/YsEqg+9wBYlF4CW+PMpAJ0HTTRiTTy
-	 ToxlxaBKC02ghJLsavXvg9a5xmxVvqrOKgHVoAJUGhfSnewFh4PY7nz3gXBmFosGP8
-	 dKLSA4eacBrsg==
-Date: Thu, 31 Dec 2026 12:12:12 +0000
+	b=RJYE4YlhRih/tvT+rDk+czID9wcWqwzmDRNTxKrt9IQWPcBKuO6QKJtam9mVj0iNA
+	 YROhNj0p7z7ifLTTERA93juwIwS/VspifPyC5FEAAD4uHzFtRUEkojaRg9h2FDhF/6
+	 TT2U2E2JlYQIH0Vh2SUmstS5+uVqoqPwzP8K3frUNOlrFM3/vo8v9Ew9CaDop8VXne
+	 ALV55yX2k3pIfeHmJbGHSuuIOx9FG9x2wSjh0KW8F21XCZPOJATWOaFBconv3SpUHV
+	 C9jOml24U3RMPE0UdekyR9J6XbHIn4UiLFU7G6SQx5e/B0nQXsekFp29nAXosELEIy
+	 A6+UcqasEpFOA==
+Date: Thu, 31 Dec 2026 12:24:28 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Cc: maoyixie.tju@gmail.com, David Lechner <dlechner@baylibre.com>,
- Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, Cai
- Huoqing <cai.huoqing@linux.dev>, Sascha Hauer <s.hauer@pengutronix.de>,
- Frank Li <Frank.Li@nxp.com>, Haibo Chen <haibo.chen@nxp.com>,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, Fabio
- Estevam <festevam@gmail.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
- imx8qxp_adc_isr()
-Message-ID: <20261231121212.4ec537f8@jic23-hlaptop>
-In-Reply-To: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
-References: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi,
+ andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org,
+ linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com,
+ robh@kernel.org, rogerq@kernel.org, tony@atomide.com
+Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
+ the Galaxy Tab 2 ALS
+Message-ID: <20261231122428.697126dd@jic23-hlaptop>
+In-Reply-To: <20261231031457.56-1-carsonwhite060@gmail.com>
+References: <20261231031457.56-1-carsonwhite060@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -68,50 +66,64 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 14:41:20 +0800
-Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org> wrote:
+On Thu, 31 Dec 2026 12:14:53 +0900
+Carson White <carsonwhite060@gmail.com> wrote:
 
-> From: Maoyi Xie <maoyixie.tju@gmail.com>
+> The Galaxy Tab 2 7.0 and 10.1 connect GP2AP002 ALSOUT to TWL6032
+> input 4 through a 24 ohm shunt. The channel selected by the current
+> DT exposes only raw temperature codes. The shunt needs either a
+> processed value or a raw value with scale or offset information.
+> rescale_configure_channel() therefore returns -EINVAL.
 > 
-> imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
-> and stores that many RESFIFO entries in adc->fifo[]. The array has
-> IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
-> private data, so a count of 17 to 31 writes up to 60 bytes past it.
-> This needs an ADC that reports more than 16 entries.
-> 
-> Clamp the count to the size of adc->fifo.
-> 
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Sashiko is assuming that there are devices that have large fifos, but given
-the naming of the define, I'm going to assume that's not true.
+> I would appreciate feedback on how to represent the dual use of
+> input 4. This RFC appends logical selector 15 for calibrated voltage
+> while keeping selector 4 and in_temp4_raw intact. Both select the
+> same physical input. Is this preferable to describing the pin mode
+> in the firmware?
 
-So applied.
+In what senses is is dual use? Is there any temperature specific
+circuitry or is the assumption that it is wired to an external temperature
+sensor?
 
-> ---
-> Found with a CodeQL-based static analysis tool and compile-tested only
-> with W=1.
+If it's an external temperature sensor that should be defined for
+other dt and the channel should always be voltage.
+
+So my immediate assumption would be this is a simple bug and we should
+just change the channel type, but perhaps I'm missing something.
+
+
+
+
+
 > 
-> I used an LLM to help write the harness and this patch.
-> ---
->  drivers/iio/adc/imx8qxp-adc.c | 1 +
->  1 file changed, 1 insertion(+)
+> Patch 1 documents the selector, patch 2 adds it to the ADC driver
+> and patch 3 switches the two tablets. Please take the driver before
+> the DTS change. Old firmware retains the original raw-only route.
+> An old driver cannot resolve the new selector.
 > 
-> diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
-> index d7cc9774359e..b5ef5cc6a87c 100644
-> --- a/drivers/iio/adc/imx8qxp-adc.c
-> +++ b/drivers/iio/adc/imx8qxp-adc.c
-> @@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev_id)
->  
->  	fifo_count = FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
->  			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
-> +	fifo_count = min(fifo_count, ARRAY_SIZE(adc->fifo));
->  
->  	for (i = 0; i < fifo_count; i++)
->  		adc->fifo[i] = FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
+> I have no tablet for hardware testing. I traced the firmware and
+> driver paths with Coevon. In a separate QEMU test on x86_64 and
+> i386 I used the actual ADC conversion, rescale and lux routines,
+> with simulated register reads, trim data and completion. The new
+> route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
+> raw reading remained 2048. These are software test values.
+I'm curious to how the old route gave anything at all. Would have
+expected an error return.
+
+Ah well, mysterious.
+
+Jonathan
+
 > 
-> ---
-> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-> change-id: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
+> Both board trees compiled. The binding passed dt-doc-validate and
+> the two DTBs passed the targeted dt-validate check. Codex assisted
+> with the changes, harness, test runs and patch descriptions.
 > 
-> Best regards,
+> Carson White (3):
+>   dt-bindings: iio: adc: ti,twl6030-gpadc: Describe input 4 voltage
+>   iio: adc: twl6030-gpadc: Expose TWL6032 input 4 voltage
+>   ARM: dts: ti: omap: espresso-common: Use voltage for ALSOUT
+> 
+> base-commit: a999f037d999464714494a93d3c784a0b8014c43
+> 
 
