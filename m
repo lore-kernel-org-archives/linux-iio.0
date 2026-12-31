@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746317;
-	b=hDU0fu7ERE2GZpaekh6VpeoiT+XEzPGayrTkhbzSExaVw2WzOtlsaDmK2VYfER53saMh
-	 Ji1t7gnwrcx73BS8102tKp26ffS3auZyvEAD6gAGNsSl7VTELjpwt86rA6NP//reOmMee
-	 aCCgVpmpq6TrKWEhVrfZ32eNPuWsFf0d9WOwni810V5cvubQ/nnaXqqWmlQSv0HmJo7ND
-	 XyyRBNtepDCBXdXXpZJnmsGZJqqDVtQ4XFkHgJiG5jGMo/yFYjO02jdf55qresukQ0Amw
-	 buwtCdtBeANPpJq5GPyajolrQJ+a+3AgYTHdFzPqMRUUArhsLSSNQwuDUcjZhrJ/ixQ==
+	t=1798746625;
+	b=Tcijyf6CiHcFcenXt381xVgOP4clixOVtiOtparXUFviYCURdM0+2mFexj3EpcHQIgqU
+	 kSWO/B5OvBNJ3Jw0dUcp1vZaJeGIi7Shc2cWFUI4wwdpk7Nm7MFMaYhj9jNb0YEs9MUJv
+	 ecgvpcZ0TRB7WAtlGZdPhT2+I32WeHnSgZ3IQylACvXakjcuLj5ZAC+M+ScOeqo/NUt/c
+	 CFe7gnkBd7kUOTIVXBuDKpHZ2+SlbTZxNSLXPYtCFaCeFDcl1FJLb+JnqbsGpSRl7HZup
+	 /DFo1t+kWmstvM6IX2GS8vkcX8zwORqpo3QCF0LNa7DPY3B4z2zafFPf2enAY+rEvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746317;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XeMfsfX8Tyf4A94LYUjJjn33WmwbQjwG9BKv3594q7M=;
-	b=fVGeqPRKeDIcz0CIhW8QzYsT4kTSdu+Oui2bNJsp950b+HVhZyVDXqnbUqjxVbDCvxrG
-	 M1OSsQhjqBCaleYlKcUdAleDsIfBumogTGRQCj7GWV7d0M1Uxb8MBEbyzoZRF7mOyQ456
-	 QcM35t8Qs/yvYxj6uW9FXLN7bVrJrfM6MAMZMTJUelMFq5TTXmyxxIGbQjfzzcSzVvZNV
-	 4lfr9WWjyrH6TG/h4MzPfvZysIJrwkDoH//UCL8qVZoscX6DP8X9ZJZl9D/NSgfp9X0Fo
-	 iajXou53fKevzhfpCIzLjetBAC/kn9Z4Yu5bZr/SeoEXBToBZBrPDzpYBXNzD9kCMqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
+	b=o9JCo6R5Oh+IluNZoNN6AHH3xPLuut0r7nfl7bcO/auDXRKDpvmi9xUbSa7ow+zUangO
+	 DcdVhUCNTVACzllxxELXMMSZ7bPBtKZhjgub9UIVqXXm+1L/pFMh8jz22+dnx2Rz95rJX
+	 ++CIPvG1D8KfSDUL+ZQrLmoHiavFSAGg2n6PJ+DA5btzi3XaUZyMruje2w44LC2dCjm92
+	 e93ZhX7rtMIx3WCeKasRRzCQihwBuhOJEC3X771IS4us9AGY1rQDzDVYEBIB10L3TOd6Y
+	 oczl7icUpIbrtFmg7v7QR41Uv2Szr91V/e97Q4DqAWipdrmu+GORNYOwarkirUn77DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPjfFT75;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B426606A685
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 19:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B426606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9931606A685;
+	Thu, 31 Dec 2026 19:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPjfFT75
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38ab8092b33so12545364eec.1
-        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 11:45:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798746316; x=1799351116; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XeMfsfX8Tyf4A94LYUjJjn33WmwbQjwG9BKv3594q7M=;
-        b=sPjfFT75CPa1mvGy2XU0PWzrayx1m8JJTLXN7JRU3H39gqtlxs/v4WnSI8t5I+RwPe
-         X2UbrQ26fsRKDLiRTJc5j6UMMDZfJ/pvIMV71vfzGrg8aLU5RTZA3ByRaVaKvFjJ2HNL
-         tXE4vz3IDT4iuhEzPqT0EMNAP9kSNydqDr6d+87w90QOsm6pBRyMThzptEpOtYSeJ+5T
-         G0peiXsCa2Moz0lZcwmpaD+C0ECG8qDBbAkzTkAg4ak3aBqL7mebANHSafTM4E+IaVQ0
-         Fo6d96CAFmeUl/Ylen2IzVhqLKRl7A1iL+MR10SMTXW950FWeishG70C0kj14S+jPZFq
-         ai9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798746316; x=1799351116;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XeMfsfX8Tyf4A94LYUjJjn33WmwbQjwG9BKv3594q7M=;
-        b=A95fbTHFfHkb+Hv8GkKpkYfKLaZzdqOI3Blu0s0Ezz5gTVIr4OZh5C/ZkTSq/+FDV0
-         2hyWRtxqCqrHliewa2EIUuM87r7U7RHbWaodKs0j9GEce0NSAN2EKt0zoCASYX7dcEoJ
-         AIq31m3hO75QS+KUdolTsSgx5QatD8Eq+3b4WMmWyNrhvKl/X93Kp61C3iPSPh3y8Oyl
-         C4DyHQxcM7zIFWjYH0l3v1Sr9cau0mq3uhzLLsf5pt2I2yRo9Z2UKy1+QhM7y91nD3QT
-         g65Uq3y23HrkAF/ecejKz64GBtsY9zx4erk9Jhm4S8mhXbQSlJHGA5mN98RfmU/2LxLu
-         ZfzQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0I4U1ReDc31DRuJprp0GS+UH9/x47qJvdmM4rs+p6sUmIBA2Ee+VwaZ0fpa9Hyh7HQNQ47Hl1OZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmOw3KlFMqbS6uJu3WBUN1DUrPlo3y4lf+hrwaUPOfYdayxgrj
-	Kw8i/ewFyIeptb9+OPutX1OBnLPzEkKPyFhJwe+0UM68EjJiji2R0wzi
-X-Gm-Gg: AZFdTZdhPnJAMhAyvVSybn7FCX2jjE18FYwD3oHi98Aw0VYLS+0Fe5HNGs184FAmoqL
-	A7Fpmz9VOpFdqiixSK2v4EF1eH2lT3E8bcdxur17HRW9SZqiEnM7VAjUM49PVtwB3fLbuTNBztJ
-	d2CxKgGBYJMUjy6MArJCnFZ6aOe4y1Fsj6BRzaj0y3dFstZK92qxZk72fgh5ODqWv0P8AGtDCJC
-	zNHANP/In9AEcfnN7sgK6VKWmKhTx7ANMsrPzjmjdPShaRWhxY8vVBPMSSxGpXwVSEAjF6KiLE+
-	6CiZGF0UWu/yRkXX5HOYzmN2XkpEyPqvq//6Ags9aYqu3DpceNAVCZbMw+BIhby/Pmd2cjZWUpm
-	kHNIay/8zP2G29SJO1KScHMGx1Fb5YZmpsjEcdLhIFC66Eh9a3UEBiFP8rhXEzRf2TBNtMrsxoJ
-	MFgu8UWRkuW7YFs4CeuD+aR9LaWVUz8EXJUiBFUyIi4sVsbkkf3jm6jMyfzcBOO265kD1vFLSx5
-	5phi9iaBOvJViHp36sqS8kqYq971aI6KkaDqhXw4UVJHEID7bCLVmpuj8UePekF+KEIbHwPJhzl
-	5rDjL1ik0fQ/FPtFzNUIKJAqJms8gEbTygYgFZG/ju3ITJF4cUJPcGGCzYTSUtm1wUVMXM51LkT
-	w30qUftN5/XdGydtqykfM4gvgIXo1iIRqMWUMpBsZ3UoX2AfodvS/hfIxc15vOa20YGgwf0lkib
-	QkbgdWIdB+s283OMQneOH9
-X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr42501322eec.14.1798746316379;
-        Thu, 31 Dec 2026 11:45:16 -0800 (PST)
-Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:348e:c8de:1152:4d17])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86102398eec.11.2026.12.31.11.45.13
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 11:45:15 -0800 (PST)
-From: Gabriel Rondon <grondon@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Maxwell Doose <m32285159@gmail.com>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime suspend and resume
-Date: Thu, 31 Dec 2026 16:45:11 -0300
-Message-ID: <20261231194511.41994-1-grondon@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231160655.52ae9b40@jic23-hlaptop>
-References: <20261231160655.52ae9b40@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFAEB1F000D0;
+	Thu, 31 Dec 2026 19:50:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798746625;
+	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=AV+mHG+RrPtrdog9gWIsC82Os5rEYLwI7gvkis7cu/BP7CWCyWtV2JhuJBPOcY6tk
+	 e98mRl09M+DWqxr53r689/fA8gY0ei4bMRXQJIGTtu1xdir+wICI1OkdyBQ3kpVnV0
+	 s5fWf/UVw2dkWPOUmTbmwBOZcW4lLqi3Bg8XJqasVcV1iob0QnBngtsUQc6kwY9a+U
+	 B1aaNsXUwyXUDoThANd3pcEwKwaYhGNoITobv9fI0cudCPrQM2ozlixi/gthausulE
+	 vkgCGKLlieuM1LYJdXQnAzKwDprrHsVUDNdDOktQ1cKlQhr9bjzRPumYuxMBMJgSHk
+	 85kxsYvIl/FqQ==
+Date: Thu, 31 Dec 2026 19:50:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 08/12] iio: adc: stm32-mdf: add dma buffered
+ acquisition support
+Message-ID: <20261231195010.73d232cd@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,30 +76,111 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 16:06:55 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On Tue, 15 Dec 2026 18:38:13 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-> > What condition actually requires the locking that is in here?
->
-> If there is a condition that needs it can we resolve the problem by flipping order
-> of runtime pm and the lock acquisition?
+> Add optional cyclic DMA acquisition with buffer enable and disable
+> operations. Push completed DMA scans to the IIO buffer or deliver periods
+> to a registered consumer callback.
+> 
+> Add the buffer watermark callback to size a cyclic DMA buffer with two
+> periods. Limit the requested watermark to the available buffer capacity
+> and reject invalid scan sizes.
+> 
+> Set up analog IIO buffers when DMA is available, retaining direct-only
+> operation without DMA. Keep internal TRGO triggering for synchronized
+> and interleaved acquisition.
+> 
+> Stop active buffers during system suspend and restore their configuration
+> and acquisition on resume. External timer trigger support follows in a
+> separate commit.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+A couple of quick comments as I'm running out time for 2026 ;)
 
-The lock is needed because some paths change the operating mode without
-holding a runtime PM reference:
+> +
+> +static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int i = 0;
+> +
+> +	stm32_mdf_adc_stop_conv(indio_dev);
+> +
+> +	stm32_mdf_adc_dma_stop(indio_dev);
+> +
+> +	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
+> +			  MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
+> +
+> +	stm32_mdf_adc_stop_mdf(indio_dev);
+> +
+> +	while (i < indio_dev->num_channels && adc->channels[i].backend) {
+> +		iio_backend_disable(adc->channels[i].backend);
+> +		i++;
 
-- kmx61_set_power_state() sets the mode before taking the reference
-- on disable, kmx61_write_event_config() and
-  kmx61_data_rdy_trigger_set_state() drop the reference before
-  reprogramming the interrupt
-- kmx61_write_raw() takes no reference when changing the ODR or the scale
+Smells more like a for loop with early exit.  Brings i to local scope.
 
-They all read, modify and write KMX61_REG_STBY, so a runtime suspend in
-the middle can be undone.
+	for (int i = 0; i < indio_dev->num_channels; i++) {
+		if (!adc->channels[i].backend)
+			break;
 
-If they hold a reference while doing that, runtime_suspend() no longer
-needs the lock. runtime_resume() already runs without taking it. I'll do
-that in v2 and drop the trylock.
+Same applies in other locations.
 
-Gabriel
+> +	}
+> +
+> +	return 0;
+> +}
+
+> @@ -1499,10 +1805,64 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
+>  	}
+>  }
+>  
+> +static int stm32_mdf_adc_suspend(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int ret = 0;
+> +
+> +	if (iio_buffer_enabled(indio_dev))
+> +		ret = stm32_mdf_adc_predisable(indio_dev);
+> +
+> +	regcache_cache_only(adc->regmap, true);
+> +	regcache_mark_dirty(adc->regmap);
+> +
+> +	return ret;
+> +}
+> +
+> +static int stm32_mdf_adc_resume(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int ret;
+> +
+> +	regcache_cache_only(adc->regmap, false);
+> +	ret = regcache_sync(adc->regmap);
+
+This stuff feels independent of dma buffered support.
+perhaps introduce it earlier.
+
+> +
+> +	if (!ret && iio_buffer_enabled(indio_dev)) {
+This might make sense in later patches but for now
+
+	if (ret)
+		return ret;
+
+	if (iio_buffer_enabled()...
+
+> +		/* Issue TRGO once all filters have resumed and are armed */
+> +		adc->resume_trgo = true;
+> +		ret = stm32_mdf_adc_postenable(indio_dev);
+> +		if (ret)
+> +			adc->resume_trgo = false;
+> +	}
+> +
+> +	return ret;
+> +}
+
+
