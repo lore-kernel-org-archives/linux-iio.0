@@ -1,57 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708565;
-	b=MQeYYuO9gsq/H4XjtYiLL30xId8YgPuDsSL9C86LEwjARaVk18ahBv1EnXheNPo3qAK2
-	 hKr7EBaXtF0UBTaay7xH6SifDl/lgzJZhu2BLHV5zKrT80e8T42CXnpMhyEeynDv1HDWG
-	 AnZxkVPjTUpAj56Aek6T/8znr0fVFmiWKWY2lIHZB+dQO2bvLMwK7DgTChizAQ8AJARu6
-	 NBe8RLBqK1FZCJvfKG7IG4n3+yJ6ff2vxsk9vtrKEUKZTekTLuxKQLhoQSvLecU2EcKqP
-	 CiT6La13IhbhOK+AR8lSFq97gCpX/uA+ZAWXdOJwPUfjJ4ZHLr5mC6jF7FphhNdhTsQ==
+	t=1798709884;
+	b=3BWojUSppYAb/ArH+5+3zXF02thq9eD2GhTDFMjYcDTrqQ5QCJ6r7BcHiNCAm6xHL94E
+	 aX3wCm4RazM+RWcpwbdIHynBFBVop5NAvd7rIx8KCPrPX830tmPRbAyMJkpDhddQ9IiIP
+	 5aQE8G2/tRxq3HK/U8T36xlwjmCsWJ7qoepEbI9ltRTru5+uDtfo/t1tL4C2H3x7Xvi21
+	 0mS71rQwqS4q2wkaiv1+dJENojmV6AWJ6q8esWXv6BUzb90BjfGyCD5H1TlzpCNaF1nMX
+	 AWNjwwhRbUc7sqi7AG5CCKz2+b54vlPLfX8nZmuclAlFTWL1m42JM6I53Q+hWNrKuCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708565;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YXvWPBgJClliLoiH7VfvzKdzvaoQw7R0UQHKfK7RKLo=;
-	b=mx29IyVWNAdPcUebCOQx7rVuMiYQqNCKMdhsKGGtZiLnbE6wNDKHO27KmITfGEZlsTXR
-	 084NR9WO/DWvWbf8ButGUl0yLnaTEeuJVxgntLMM58ZvMQlAJRiKcIoz+kXzt9jZccFeH
-	 QeUOvN/PkF8UDG/F5ExM5K/PNblTHbce3JwbKQT67wCk/kwsxgWZNJIdPhbiWem60UvBw
-	 aiVFh+JGhR1tfjtlWf9buQxP3jShICmBj29mL2YHyxT2Bj8MeGFfGIriDR7LK3tTqh+XS
-	 4g/EXKhphulA1NvUZfx251s7Mx/NRJvG3a1DXNziPtRBoHtnlfJ549FhtnDjXy8IorA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709884;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Sq8Ev7xL6kBbSYG0pgEX/F5CUKIjsasYyptTH3+2kHA=;
+	b=eqGElDYD1hxMK2YPRIVorDjIxW1UixR8iX/tu64CF/OxCiltj1YrVRBYqxTw2wtas3pc
+	 ZpQSRK435LnQxElbpL5nHP1EdacpkcN8VEcAbnTkBjgQgzeAQ9kQYt8MqdD6qG1zLS4SL
+	 WwbSoLgO9WG2wZCAbYuBxc7eJk75Bwh0VfCmcYH+a9GOW6JGdOgteZMiuDp+sE4q1GjPh
+	 ztFs3YX605bmuxetCGnI7CzSx7xIsPENCcfVvcB24b0UEqbwgY6NWGRNpCBEuFrM78xVg
+	 qKskvvofQECakEgmZTdm9/cYeJpiD4S++LTvtcc1AdZL9HycZ7EyIyKMu9RMKvcCMkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILiNs79q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="lPNeO/8J";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="htFb//qF";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89211606A31F;
-	Thu, 31 Dec 2026 09:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCBC606A68B
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 09:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCBC606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILiNs79q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049681F000DA;
-	Thu, 31 Dec 2026 09:16:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798708565;
-	bh=YXvWPBgJClliLoiH7VfvzKdzvaoQw7R0UQHKfK7RKLo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ILiNs79qHNLjg2K3H14HLInjdf2XP+4Uqiwspn4WCDxmxemJNGotfOD3tFxloWG5A
-	 QUZiwm0EjRE61cvCOun71fsQT72x2ZGZ5h3X9RTPepg+V6PmKxOVvLTyolCbypPjmf
-	 OXynrV1sSChEGC3Vfkpr513zMLhh9yQn1ruHnW3sXHPG5IcicUx7nzXxXEBzSYD7Hz
-	 Uebkc+18JOZRbjziBHuFU/3qEYVBNZDmQaHuQs8bR6YY2wjxyejUhirzPC6yfS4w06
-	 ULDmiHzgFGgg/f3i53SSXHZ8WCSGfdccvdJRrV8i9RklkP9SsJv0D3fweLRXBb83uY
-	 b7I/YH1tkz0jw==
-Date: Thu, 31 Dec 2026 10:16:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 01/12] dt-bindings: iio: accel: bosch,bmi088: fix
- interrupt trigger type
-Message-ID: <20261231-diligent-saffron-myna-47abd7@quoll>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-2-jerrysteve1101@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lPNeO/8J;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=htFb//qF
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV9VhNB2732651
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 09:38:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Sq8Ev7xL6kBbSYG0pgEX/F
+	5CUKIjsasYyptTH3+2kHA=; b=lPNeO/8J0rE7OSJpTMGC1gj4ICarUze4RrOPY4
+	80Bmh3goOxeje3gWJpU6duzhgm7JtyaF4HjXALRskndNsjD7ZfX8DzXD8FvjDEj2
+	/aq28fAvzir/xlF/CaAW5LPEQYo9gFz5g/c+tU8QK73UvjvhbLVEslSgII5rHb/4
+	cXa3lzxCXauXh2cMFulqBAG4Sw0CkP81onIlBoIJv9G16Kfu9GJwVXRfhb/PaX/P
+	YWBubDd4tZyMMM1ryki5HBV5/AJ91hS5fRfAFshFJPR0P9hUOaRa7ef2Jx7Dl+E3
+	wSR7RVdk1JFYbMymeTI943l/df6w2rr2auDH9QmGAhEVEK8Q==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw3m6tfhe-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 09:38:02 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bc73849f6fso3374622a91.3
+        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 01:38:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798709882; x=1799314682; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Sq8Ev7xL6kBbSYG0pgEX/F5CUKIjsasYyptTH3+2kHA=;
+        b=htFb//qFv1WZjXeskAVkuAq3ld36+iT3mhtPep29X4PXwkB3M9MBtQMObuKm7TvA2s
+         HWVfxBrUc761jlG715wxxnrmRNV4L+Zm70XhF0YHyzVekAh11NlYKf5PyIivxWHgIA1U
+         dNFy6gb56ptseaZxDOuaVm/sOaPVdeaapKVSQmzysVdqO4FhRgJoCKWaMpo3/N3+eG4Y
+         /ur+zF3JyzZeqSdgtdzm0k0ffp0eGN819YWmsIfZPUi7g6KHuLmiROp0XBjhskfYaXOe
+         9H2EG9j1293IpSLiY46Lps3mIH/Km87TF+2a9bmHguVvGPsF0bFPuRxMZJua2hgnHrY8
+         P/Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798709882; x=1799314682;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Sq8Ev7xL6kBbSYG0pgEX/F5CUKIjsasYyptTH3+2kHA=;
+        b=kXzXTh44wGwXOiW5NNsF/pMgNPr1nnKh6DlWIANElP4tz3tM6owlC6PbNQL/YIgrkY
+         UfkPjwfb3waCAXXVzG50bkCMvYGkkFsLWsIdkE1RtNdrwuwsJOyWV7XB9U0G+vx2ilPt
+         Q5kqWec48RrXgnsoC7bHQz+MCjm3hbTH3MQBRqwWV7Xc5d3XKFmem1fgb3foRaPEs9je
+         lbYZuHMswz/+Qjamx2s8lILmQZVOfqmVaHLGzVYyKXkpmvYnireMvW3Rngt7r7dFbt3/
+         pv5oUsBHBRQ7iaGsVokHmue+YfbgPeomr5w8BwyugISJZVnjOMbQ+o14MYnAF8DKVKfb
+         LuQA==
+X-Gm-Message-State: AB4q+uGv24p83DYJO6oIvh3zE/I+03P0giM0/Pl5N1npr3nN6Frh4s3s
+	7G+sHne3YzQHE1btqzALcuTF4B1g0GMyDxQYYOHapFZtXW3EyeV+iFNSgKM//UPlvyWNe4UWPFV
+	l+s6nDT0Q8TgkeyzZVY9XiZnkf3fV+XCON6RIIo2kCeOWXdM6/3TLZDdSUOV9GJKseLxC6Hg=
+X-Gm-Gg: AZFdTZfeUCvv3uJv7sB5174XCNNZufevw8mTrKbpLlGS8hP87PiZPRGqUnXoknNnl2i
+	fk5ZZslOK13+SWS+AIHVGytmkLImlrOkwbGsucZp8V495o4nQfoNlK69gviEI6OuOJhVhqoZRzg
+	VltXhggtgtCtxoepTRKJgpTzw509batRGflVLeLzVeJ4OZtVp/LnrceKzmBkhRzk5SRDnUTBn5H
+	rEQdltPeOm0HBUpHKHHpueXNCovsGbPzyykPXMyrnTpQka5dzVQJzF3j7COjYY3jS6uZbaZuafD
+	VGtPAWZr1ZqeJ1Gf14tEd7kd1XCbwkW7B3UB1XkGoBWvnz4aaj9a4Q6xCvmiBZhcASe6snRYSPE
+	PtP1ZNOG/k4jZ9pfW/43wFkkToUqygIqKfjJ4HUFzIq9UM9kZZFlEqRWqS+U0tchU/MQhICrcUc
+	eHL/o=
+X-Received: by 2002:a17:90b:1847:b0:3b8:b65e:264b with SMTP id 98e67ed59e1d1-3bbbb8e08bdmr23618046a91.55.1798709882059;
+        Thu, 31 Dec 2026 01:38:02 -0800 (PST)
+X-Received: by 2002:a17:90b:1847:b0:3b8:b65e:264b with SMTP id 98e67ed59e1d1-3bbbb8e08bdmr23618026a91.55.1798709881539;
+        Thu, 31 Dec 2026 01:38:01 -0800 (PST)
+Received: from [10.213.109.130] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm24041395a91.6.2026.12.31.01.37.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 01:38:01 -0800 (PST)
+From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Subject: [PATCH v3 00/10] Add support for QCOM SPMI PMIC5 Gen4 ADC
+Date: Thu, 31 Dec 2026 15:07:30 +0530
+Message-Id: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,55 +113,166 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230082334.1664618-2-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFoiNmsC/22O2w6CMBBEf8X02ZK2QBGf/A9jSGkXqJFbC42G8
+ O8WvCXqyyazmTkzE7JgNFi030zIgNNWt40X4XaDZCWaErBWXiNGGCdJSHBXaxlnJTRRJpTERRi
+ qJOZ5LmKJfKgzUOjrCjyeHtqO+RnksFCeDgP96JuGj63SdmjNbZ3h6PJ9NdLvRkcxwamM0pwBC
+ F6kh9baoB/FRbZ1HfiDFqJjbwql7Ge3YwslUgRoofguSv5Q5nm+A3IAKbMgAQAA
+X-Change-ID: 20260730-pmic5_gen4_adc-f33d756bba5c
+To: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+        =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-pm@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>,
+        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
+        Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+        Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798709874; l=5333;
+ i=jishnu.prakash@oss.qualcomm.com; s=20251014; h=from:subject:message-id;
+ bh=+1o/V7sfaGES6yBLqExu1VogGUPB+ipud0e4UaTK/bI=;
+ b=zrcBVpPruLeXSFTWLiJtCETqyPdYLq8l6c4zztCv4Ha2vKB2EWMq+NvUuOqNkG9bCWvu/30PG
+ z5XtIe1kIN5Dd0S3v/mHO2p5owNKsmPOmlr2dX8lgTr1XQXmWUxMyk6
+X-Developer-Key: i=jishnu.prakash@oss.qualcomm.com; a=ed25519;
+ pk=g89pXdLVwRjdTeQ+uX1QzvBO346E3hQAc1N7fcTXgmk=
+X-Proofpoint-ORIG-GUID: _lsHsw_P1fX2YS7BVNjcxGIsYX5fXFcl
+X-Authority-Analysis: v=2.4 cv=G/uJgNk5 c=1 sm=1 tr=0 ts=6b36227a cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=wqDyO2HRtVuthz5HTF8A:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfX+r3pjmHVa+c6
+ sED7kHUNBWajwGLj4MhE8L82tk0WEKbac6QHU4fRDY2w+mFF+jHPZU4uNnPOOE5xHdTHrF/l3Yb
+ b70S+wSXOrz44KrOmqG/5HHAGRDcd+U=
+X-Proofpoint-GUID: _lsHsw_P1fX2YS7BVNjcxGIsYX5fXFcl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfXw0kh17QErVl9
+ ya4QQwd+pPqdPsHDDu5STHeV4npmccI3nudI8g5CMc/6ruUJHG00A/C+Z+LtHwy7KCmJVXtJTh/
+ onP42wz2sHCVWO/q+PbM0sjEhJRrj5Ksv4iYB+ksA9j+PqLUMezkgQpzjT+Pyk8G9zzgJjRVo1q
+ PWmRbnx6A0YuIBJjc6MTYlL8TDNGznJxmzgkDRbTElenvlFJ2bmtibElRC/sxwEfgyYVxsTR42z
+ k/xhwI5Rg23obF92C6lI4VP3ZHE3hrNONT9e9QSk0uabroyNYpHS8K+aFmuw2K+QGcIhIHw/BvJ
+ Ol6aXObRpKod/SlKIgN9KFE3IRYATqkrUtfBv198/XSjWEzSZ6eyMiGNhcAAWceLJHOVyDE3fe6
+ T0Hg/BynxlLNjyAKZf0j781p1kBw8hgAvTfXVIj0fUk0C6B6nJ9EvnY+NJzRqq0phNCaO0ZeGke
+ eXLizr225U574Engu9w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 phishscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ adultscore=0 impostorscore=0 malwarescore=0 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310038
 
-On Wed, Dec 30, 2026 at 04:23:22PM +0800, Jun Yan wrote:
-> The BMI088 accelerometer sets the interrupt pin polarity via the LVL
-> bit in INT1_IO_CONF and INT2_IO_CONF.  An active-high output produces a
-> rising edge on the host side and an active-low output produces a
-> falling edge, so the interrupt is edge-triggered; the Bosch
-> BST-MIS-AN006 application note also recommends edge-triggered
-> interrupts on the host MCU.
-> 
-> The binding described the interrupts as level-triggered and used
-> IRQ_TYPE_LEVEL_LOW in the example, which does not match the hardware
-> behavior.  Update the interrupt description and example to
-> edge-triggered interrupts, and document that without interrupt-names
-> the first interrupt is assumed to be INT1 and the second INT2.  There
-> are no in-tree users of this binding.
-> 
-> Fixes: 14aae60174db ("dt-bindings: iio: accel: Add bmi088 accelerometer bindings")
-> Link: https://www.bosch-sensortec.com/media/boschsensortec/downloads/application_notes_1/bst-mis-an006.pdf
-> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-> ---
->  .../devicetree/bindings/iio/accel/bosch,bmi088.yaml        | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml b/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml
-> index 3cb82576d758..13f6e3a08073 100644
-> --- a/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml
-> +++ b/Documentation/devicetree/bindings/iio/accel/bosch,bmi088.yaml
-> @@ -32,8 +32,11 @@ properties:
->      minItems: 1
->      maxItems: 2
->      description: |
-> -      Type should be either IRQ_TYPE_LEVEL_HIGH or IRQ_TYPE_LEVEL_LOW.
-> +      Should be configured with type IRQ_TYPE_EDGE_RISING or
-> +      IRQ_TYPE_EDGE_FALLING.
->        Two configurable interrupt lines exist.
-> +      Without interrupt-names, the first interrupt is assumed to be INT1
-> +      and the second (if present) INT2.
+PMIC5 Gen4 ADC is the next generation following PMIC5 Gen3 ADC, with
+several hardware changes for improved performance. In software
+implementation, it is mostly similar to Gen3 ADC with the following
+key differences:
 
-Then this should be expressed in schema for interrupt-names:
+- Increased ratiometric conversion resolution from 14 bits to 16 bits.
+- Extended SID field from 4 to 5 bits and addition of a 2-bit bus index
+  field in the SID register, to support communication with up to 32 PMICs
+  per bus across up to 4 buses under the latest PMIC arbiter (v8).
 
-interrupt-names:
-  minItems: 1
-  items:
-    - enum: [ INT1, INT2 ]
-    - const: INT2
+This series adds support for the PMIC5 Gen4 ADC:
 
-    Best regards,
-    Krzysztof
+Patches 1, 6 and 7 add the dt-bindings, IIO ADC driver, and thermal ADC-TM
+driver support respectively within the existing files, to support
+Gen4 ADC channels under existing master PMICs with Gen3 ADC peripheral.
+
+Patch 2 is a fix to explicitly assign any enum values used in hardware
+to avoid issues later from enum modifications in the middle.
+
+Patches 3 and 4 are refactoring changes to add a new parameter in adc5_data
+and update some existing functions to use that parameter to distinguish
+between Gen3/Gen4 ADC, to avoid code duplication by adding new
+Gen4-specific functions.
+
+Patch 5 is a minor prerequisite change to move the adc5_gen3_data_pmic
+struct.
+
+Patch 8 is a cleanup to remove Gen3 virtual channel macros after they
+have been updated in both the IIO ADC and thermal ADC-TM drivers.
+
+Patches 9 and 10 add the dt-bindings and IIO ADC driver support for
+having a master PMIC with Gen4 ADC (with channels under it being Gen4 by
+default).
+
+DT patches have been dropped from this series, they will be sent in a
+separate series.
+
+Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+---
+Changes in v3:
+- Made following changes to address Jonathan's comments:
+  - Updated wording in descriptions of new per-channel properties and reduced
+    line length, in the Gen3 ADC documentation file.
+  - Added .full_scale_code_raw and .default_decimation fields in adc5_data
+    structs and used them in Gen3 drivers to distinguish Gen3/Gen4 ADCs.
+  - Added helper function adc_code_to_resistance() which uses full_scale_code_raw,
+    in qcom_vadc7_scale_hw_calib_therm(), to enable reusing it for Gen4 ADC.
+  - Added full scale raw code parameter to qcom_adc_tm5_gen2_temp_res_scale(),
+    to reuse it for Gen4 ADC.
+  - Removed qcom_adc5_gen4_scale_hw_calib_therm() and qcom_adc_tm5_gen4_temp_res_scale(),
+    as they are not needed due to the above two changes.
+  - Removed the adc_generation enum and its variable in adc5_channel_common_prop.
+- Made following changes to address Andy's comments:
+  - Added a separate prerequisite patch to move adc5_gen3_data_pmic struct.
+  - Fixed formatting in comments.
+- Added ADC5_GEN4_USB_SNS_DIV20 and ADC5_GEN4_VIN_DIV20_MUX channels in adc5_gen4_chans_pmic.
+- Link to v2: https://patch.msgid.link/20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com
+
+Changes in v2:
+- Made following changes to address comments from Jonathan:
+  - Split documentation and IIO driver patches to first add support for Gen4
+    ADC channels under master PMICs with Gen3 ADC peripheral, and then
+    remaining Gen4 support, for master PMICs with Gen4 ADC peripheral.
+  - Reversed order of if() checks in adc5_gen3_read_voltage_data.
+  - Avoided moving adc5_match_table.
+  - Made formatting fixes in adc5_gen4_chans_pmic and other places to
+    keep code on a single line.
+- Added patch to explicitly assign enums used in HW as Andy suggested.
+- Added a cleanup patch to remove replaced ADC Gen3 virtual channel macros.
+- Added kernel-doc comments for new members added to struct
+  adc5_channel_common_prop.
+- Link to v1: https://patch.msgid.link/20260731-pmic5_gen4_adc-v1-0-9c49b2eea6f9@oss.qualcomm.com
+
+---
+Jishnu Prakash (10):
+      dt-bindings: iio: adc: Add "qcom,adc5-gen4" property for ADC channels
+      iio: adc: qcom-adc5-gen3: Explicitly assign enum values used in hardware
+      iio: adc: qcom-vadc-common: refactor code to limit code duplication
+      iio: adc: qcom-vadc-common: add a parameter to qcom_adc_tm5_gen2_temp_res_scale()
+      iio: adc: qcom-spmi-adc5-gen3: Move adc5_gen3_data_pmic definition
+      iio: adc: qcom-spmi-adc5-gen3: Add support for QCOM PMIC5 Gen4 ADC
+      thermal: qcom: qcom-spmi-adc-tm5-gen3: Add support for QCOM PMIC5 Gen4 ADC
+      iio: adc: qcom-spmi-adc5-gen3: Remove Gen3 virtual channel macros
+      dt-bindings: iio: adc: Add support for QCOM PMIC5 Gen4 ADC
+      iio: adc: qcom-spmi-adc5-gen3: Add support for Gen4 ADC master PMICs
+
+ .../bindings/iio/adc/qcom,spmi-adc5-gen3.yaml      |  48 +++++++-
+ drivers/iio/adc/qcom-spmi-adc5-gen3.c              | 132 +++++++++++++++------
+ drivers/iio/adc/qcom-spmi-adc5.c                   |   6 +
+ drivers/iio/adc/qcom-vadc-common.c                 |  23 ++--
+ drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c      |  14 ++-
+ drivers/thermal/qcom/qcom-spmi-adc-tm5.c           |   4 +-
+ include/linux/iio/adc/qcom-adc5-gen3-common.h      |  52 ++++++--
+ include/linux/iio/adc/qcom-vadc-common.h           |   4 +-
+ 8 files changed, 218 insertions(+), 65 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20260730-pmic5_gen4_adc-f33d756bba5c
+
+Best regards,
+--  
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
