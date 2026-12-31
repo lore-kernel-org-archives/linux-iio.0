@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798722762;
-	b=Ehc9EFTKk50FWFARbA9DOpV9y2Q42aOv5opr6wb6iW2cGWpPbYrsN7sFfLk+hEU/dmj0
-	 agMrz04qfn+g7fy0BtyVc5brYscO8Cp83R9LmsAFemey99JloLvtq4tR2t/2A5xRngOTG
-	 JY4UVpNaQDQZxWF90J6mG04zrO1WVMNq+9TCJ9eAYvQJcgnU8QQDRst/BNqSOu/6Uf1RO
-	 S1bfMUS94ZPrwAdHQ7jAWNvXQa18h5GR32tlSP8qeC1lxHEslMtoxJKTaSpE0OXcWvmbP
-	 nmqk4fDzq927yFsH/8QS/tz2Dm2HTEr3/dUj05uraYHWT9yBgpZGgHikT0/VWFCuZnw==
+	t=1798722848;
+	b=djerlcSxB7DfIyhSuPiaAxlKObITTV+Rx1yEw1VkKyDYrjKgfLBix0FvUO1dRj95HH99
+	 LTYqnr8Tg/aGPXBTRru/O2DPNKVjsoq3BXWVWObXPh6GTuuGvETCfwJZP2enDOWQFAhSc
+	 L1/shtOmFDxbga+t6GJ++y3nuJODB5p4bYf79ELqo0lOhzzDM3GWLLs8zJndVHRy5Yd3+
+	 CRVQHtyyhsbq02WqO1Axl1FKpRc6cekAw+BKmq3vJdg9WZoiDbsK3REwKQeUtbLZaj9yX
+	 7cQiLl0MUuwh446tfv2is7bCQt3DboJhOS0ZmA0tx0LRKfepy63wMbA/YCai6tFZavw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798722762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798722848;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6F7CUIotXOAVd5UDSiwoiEsqonF1pZHv55pk5RQ68vw=;
-	b=MIZ4rMVNklymPqmRCz/q+2Cq0bS5MOEmTb1cQAoSlAJjlVoJspEOQgsc8TgI3Xy2MJR7
-	 LDl0jR79Jol9C5Gfb+osbKAjxx6gx7J+Bv6oKvfmulJdUg/W/0qUNIstn0VVHgqOjHQFS
-	 ZV2vjD9Ua5MGdc4HEa70Xyd/W5+SbARZGsHBTfpaC4cnwj4QCalwTBiwztEGbwD8x1NE6
-	 HjYCVi03/7OofPgKJvCNzBomCGhrebCa6I5x1xJ0OQLD+ps8IkjCRsJRI2fZ2jZX8EaQ1
-	 MYb41JR/Ui0oEc4FkCakzWWkwx/kCpopBhGV5wCl4x+KD2CFpFI8+Fik9OW4bu59b0w==
+	bh=g+E7eBKzf499PrTHtb7NHXYa0JfcLQ7i62C0K2SkFjM=;
+	b=GHpo5ETzm2gR6Bss5FK1t3XiEMTDqju82PIyt0iNphO4X00gtI9OiN4h1Fw8jPBk+iyM
+	 BikucR0zs9TFab47ySXXi4SyHGfqMOw74Y6494vgowXGjjmbFSF8kvHzlKTYosPdnxiyA
+	 Dr2FTBO85UqLn+k/6B1rX2ycg3ueH941YWU94JQOWcnpRkgAGQ6o9pmNyQiJcAJxa4/hB
+	 D931RTxIlD/7D/90uQqpaMdiktziu4hQ9LtfJhr+eNo9ogoAYy9qQfdHQLF/kSkYEaQcD
+	 ucI4k6g8XN2qkAxqY2NUma5h1fSKZ/5rRxXoZ+crSZdsaaPKLuKRZBVKv2xF79KwajA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrxmqzrA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njg0HAHJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4BE606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F50606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrxmqzrA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3FB1F000DB;
-	Thu, 31 Dec 2026 13:12:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njg0HAHJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1AE81F000DA;
+	Thu, 31 Dec 2026 13:14:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798722762;
-	bh=6F7CUIotXOAVd5UDSiwoiEsqonF1pZHv55pk5RQ68vw=;
+	s=k20260515; t=1798722848;
+	bh=g+E7eBKzf499PrTHtb7NHXYa0JfcLQ7i62C0K2SkFjM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QrxmqzrALBRtT8wHWMdOkXMRYrxMO1L1Gg4pPj1kym9m55wcnkg1iIlK4kvdMCkjq
-	 c8eiIbmSxpRFXNAY1vJKv9LCuhJGdMBvy2EhRBh3gsVDYMcvWSWHL4xlbMgKjfp8Ac
-	 GVyY0K0pxE3+5aE27OUSPm5eM886vu+qXRks+iAx6eASCs8bN6Gv2xnGKmWIZcYMan
-	 II8bwhE1+D5hnlc/pdDPvGxpNe5qj4e/dhDavYaMvIdDOC2UyehdyWpG+M8NV/oAO+
-	 HhuXma9qabpnLFmsU65HrB9EOuHUV4+b+cL9HfRDsBh/Jg/fZ3fhg7ylUitkv+6hEW
-	 PUHduLMLqPq7A==
-Date: Thu, 31 Dec 2026 13:12:34 +0000
+	b=njg0HAHJqVz7BcnGe07my5dUJwqy7zNLbCvvrW2eeQhcXt2p9Nz7TbVX0F/QZ9/cT
+	 GZpvA5YDJln+kXS6vcoP8mDtOi2nn7nQKz75hRPjuTaLB9uqUBwZulNQvL9q0YS95O
+	 StLAjTla+IfbqJjaLIdruFpcZajMgBF/HkLHn5nmaydfRdHYKKpBWtVQ/a781WVpsp
+	 KEvDtsR0dijWjqrzK+O0qRio939uWN/OqTuobfieEAv5uzRta3VSqYlubHmZxRSpn5
+	 hmsyjEzJfrawXZCybOFFD+zcH6uiYnbzVk7Y4V6cEdfRUfexod6+ShgwgcGQQTYp6W
+	 PUXFbKeNPDZhw==
+Date: Thu, 31 Dec 2026 13:14:00 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Bayram =?UTF-8?B?R8O2aw==?= <bayramgokdev@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rui Miguel Silva
- <rmfrfs@gmail.com>, linux-iio@vger.kernel.org
+ <rmfrfs@gmail.com>, linux-iio@vger.kernel.org, Shen Jianping
+ <Jianping.Shen@de.bosch.com>
 Subject: Re: [PATCH 4/6] iio: accel: sca3300: Report the acceleration scale
  in m/s^2
-Message-ID: <20261231131234.01f7d476@jic23-hlaptop>
+Message-ID: <20261231131400.74bbae63@jic23-hlaptop>
 In-Reply-To: <20261230201012.1070-5-bayramgokdev@gmail.com>
 References: <20261230201012.1070-1-bayramgokdev@gmail.com>
 	<20261230201012.1070-5-bayramgokdev@gmail.com>
@@ -88,16 +89,13 @@ Bayram G=C3=B6k <bayramgokdev@gmail.com> wrote:
 eter")
 > Fixes: 24fb2d3c4620 ("iio: accel: sca3300: Add support for SCL3300")
 > Signed-off-by: Bayram G=C3=B6k <bayramgokdev@gmail.com>
-For each of these please include a reference to the datasheet you verified
-the numbers against. Makes it easy to sanity check.  Here it is table 12
-of https://www.murata.com/-/media/webrenewal/products/sensor/pdf/datasheet/=
-datasheet_sca3300-d01.ashx?la=3Den
-with 1 / value as those numbers are lsb/g
 
-Seems correct and long shot that anyone active on the list has one of these
-to test. So probably just a case of fixing the commit message as for the
-other ones.
++CC Shen who is the author of this driver  - it is fairly new unlike most
+of the others!
 
+As before, drop the LLM bit below the -- and add a reference to the datashe=
+et
+you used to check these values.
 
 > ---
 >  drivers/iio/accel/sca3300.c | 5 +++--
