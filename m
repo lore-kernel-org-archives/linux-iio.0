@@ -1,81 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700177;
-	b=pjFmzoIQy+lepktoDF1tj/P0o35JUBjxQb7bWzngRCUVTUkdrhZZCBbXTku2HI1wDreP
-	 QQZFbMscsDeVKn57irupLIXi2akmCL5d/p0zb9xyS4N9uPbrnWAJ9STFfm6/GhVTlYUA/
-	 wD7rfr3f8vUWdE6eItGFav5kTH1KtxhClP3rEnk3kUpRU+kCiLJ5XC6rgoAAxVQ+YCHjQ
-	 qsvDR0FtyuHuPV4DLUbhpVcSnzPu7miszxHI0TrRwVPCpk/xGLkF7ZggdAZbDGxxt7v9n
-	 tfJXvl4w31Hvn6HQa8AuHxRDjMhPdgGsVboj/n0+qrNhaXYc0SFj8Uzbz3NPOe7McwA==
+	t=1798702711;
+	b=5c0+419+WRcuzRU7++8NCg4+86AM+45kYlWnPwDwPNSJRj7e4elIuGSrbotB8PwX/rIM
+	 bHhNIvT7mQlasDC1eHtgxIHw4KOkfh3YP/GUPFjJr5vj+Nd7Xc0xF4Vo3VWc+fft4Ayd3
+	 lPmcXy19g2MPRdMG0ghBokXjkQ4Snr7KfKhVScE1YevWWcDzZol+n9s6SelUxGi1yAvH8
+	 +h7g3wxY7ZmualFOmqy+XDSXo7w5tj1k6kCim26IRMDTsfCumRFk38hNCMxmwPl2BIsC+
+	 yKCy6B4JTSIv/6dGHNmYsXaeJY4D+Ebmlz5s4Jq+CPwuyL6mGIY5yzpCqVpl+zj8NHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700177;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=s/ee8lKfGelVMOFi7JjoXvDf64mdjvTMoZF9gW6ihx4=;
-	b=qfQE9EnuJC04zUKNrDFEMmyIZprgRC07XJcMinCkt4JVVr45SxxyTstyZDwL36452jSr
-	 O+LebsQtQt2b/Cwo7WUkQk5jKGAsyggbqhKN0lJ2MV2/Fe2SXIEZM5QXlPU0eTVVatlQ8
-	 ZY1tgAZlbP6K3CQ8JVwocd6oyvoWos1PoCwl8N+LbDk6+s9sYXeXMvx7Qe01lDIzRwtyd
-	 zH54C6cGKuBMxWSJJDnQ8nBJtfLRy7Sh9FMGcvOV9Ok4KXIPD8CA/+R7y6bdKvGStGjsy
-	 6L3w79GR0vg8HJTASDpNaJGgg5XOZ3LxwvTMSXmb5noB6T1dEU4Lp2qrhuN7HF0TRzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702711;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NZ28Clv334qL29CcnEZHxuYDAgeXBlnrt+G35GqhwNM=;
+	b=ZgGxU2vvbIvuqCKJW3++byYdZ3pvZdLU7ZlOWqwpqcG/eghUijAr4dIWXuRTYPtRSGVx
+	 tRRCdW+omdSIYuNU5jiqjRCg0+cPgJmNBJ2/D4+wnLT4j7DCBxCTSfT+0bFzwJNwAjMl9
+	 Q14Gr81Gu9eUkJ3SVYV6lAJMMj0eSZB1985Dk3RRwWhzWvwO7TvCCygUsZeRC+7157kCT
+	 A9LwtkWm10vFng6qPcmTVnqIBahgKi9YHWiM2y4lswvXpXlEDRAZ47I7C5E+fjgeJwhOA
+	 qC8Sbh5PfzVgzKaJLZMQp2oJh5NVT62nCAKgB9+kzrUO1hbqx4ehETDps48+uHAr4mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PPHarXAB;
-	arc=none smtp.remote-ip=43.163.128.52
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F0/i3fUX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8600606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 06:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8600606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1284D606A31F;
+	Thu, 31 Dec 2026 07:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PPHarXAB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798700167; bh=s/ee8lKfGelVMOFi7JjoXvDf64mdjvTMoZF9gW6ihx4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PPHarXABvEd5gR8vYI5tJ3o+YgQvwS7oHQrmBmPPYwQvLyMTG31vI6eEBsGwi5IE/
-	 /qjvoz72QIIMaPId+xOwDvOrYKQGPHfmao+G3+EyqcLNFXw4gihQGaWE2PbqVja4V/
-	 Ny7jqb4s8RiRiKHnE44elaoAWOOqpsJ9gp+BkdpM=
-Received: from DESKTOP-W23V6AM.localdomain ([36.62.198.248])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id E051B45B; Thu, 31 Dec 2026 14:56:05 +0800
-X-QQ-mid: xmsmtpt1798700165tyzzhewzi
-Message-ID: <tencent_AB8126A992920EDC54C946AA7BCB2A57CE06@qq.com>
-X-QQ-XMAILINFO: MoDgCP4/4Q6U58vlmFoaTUE8uwGI9Yve9EqO13aLlQ2i7PX2T0I8Hny3SRdG5j
-	 nZQKiu662lt79YoXHEyY1XZWsl6d/vmU+82G8jcZiHXYh2x7sce9iHYjjxtSkF8hTK1lXLC02FY+
-	 mmHjM9OjrpnC1ijBgnmMqgvrTOY3k4Syh8SwWlZQPyhTIjeLJwC/HUr1na0mVk+emO+chnNr73Wf
-	 jzo2N5bTTvLNbsP5WtAfFIVA0GhOUVw4n1qQPPoP8uL/PEYEH2UO7BAsjTqA+2S7zGv4xYLQdf91
-	 SI9Qb4k9w9gZJmQC2ThLKHnMMknNo0u59b1Ek7tXOIXf+k36ejLy1NO3IA722ei7sCKvVCO02BMH
-	 VhaNvfB453NP7yErOSak0naWOcIfiqOQN4gyAjE++PHYfMgx8Zwvs14+FU32GqTId+umQR1xgrXW
-	 6KkMBytx5UCzT/F24naxZ5pZagY29SBwLOUn8wINMW9zWHaWBUAZv687XVlL/3z1ZS0GUTJ0Zb2q
-	 Uu0rrqvNR8V2hNx5RivKjaNCOod6WJ7QqJ4Sny2rE1U2x5BLHHy379y/1Kx4xTxbQ/2IM2hHd54K
-	 za8gTqdRea4ly3rqv5hZQMnIwsSVTka+DbziOyNhq3wNy+VuVOdPpZhuoPJnJHqdQ1bpPtvvZMsp
-	 9NfG1XJu7PtbNvaOMY/fLBTthzj0cxf1F9+vghkfwaoU4Q18GlJ2Vaiu2HAJ9AhbgW+Ze9roFWb6
-	 fLfOoUOrCCNTzXB0ozQdEpsSDBMywvbK6u5MHb10T76jKK2kwpfpap7y8ieO8nE/ExV0BJWSytla
-	 a9SjtbOBNtv3QFOsONtrW1adaKhQH49KuuvhmDc9feRtUlYimKmWwCeXDavHVK+KDupoLieBVJAG
-	 ltCU63kHja/5Spkj5JbzLTC/wBsI27ibGANrYn4n+TrkJhjwxC9NbdbCSYiZxuSd9zpMhV9Gh+hl
-	 AU1wpqimSAc3UHpWDPNOq7vv7ReGtQ+Ej8Z/a3a1y+rbJb6rp8rWURCpomSzwjFPYqUtXvjL0kI6
-	 pytkDMEDeYxblQBfEfNHvCJuiOdvCl4zZi36zHrx3p/zTaKPvfLZPDhRB1caJ6BDy0iPeKqYDoYb
-	 u0L+eDXOrdKi+4Nc4yJAuuUWG0reSZqKgbQuHn
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Congqiang Gao <2653430692@qq.com>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Andreas Klinger <ak@it-klinger.de>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: chemical: sgp40: fix whitespace issues
-Date: Thu, 31 Dec 2026 14:56:06 +0800
-X-OQ-MSGID: <179870016675.10588.8349358386196503883@qq.com>
-In-Reply-To: <67b9827a-64c0-4b71-a439-4f147e91daeb@kernel.org>
-References: <tencent_78EBF66094F45B49010EB3E42BD5BF858305@qq.com>
- <azPABT4oBpiZrRh3@ashevche-desk.local>
- <67b9827a-64c0-4b71-a439-4f147e91daeb@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0/i3fUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DA91F000DA;
+	Thu, 31 Dec 2026 07:38:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702710;
+	bh=NZ28Clv334qL29CcnEZHxuYDAgeXBlnrt+G35GqhwNM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F0/i3fUXvjlqHeFi0VhJtfaqUqFAL4xvHDM4clHElV3EOjSHqLBE1faMoZhgzar/Z
+	 ryL97Mt1KGLBYCik1PMdB6FihkGIXAUMKOzRF+084H9fGVtfHICXm8FTvfJKjQPspN
+	 1AK/rE+2TMlrIeyamn68YkbzBMjpQPwTxzWg8KJydpjEnJmOa8zGTLQe4jhPSdB6r0
+	 Y5lceFD5ODehvC1tCGGKh/B+8JHam6Itey0u7LWu0KYYMRjmBjmEuQGacPaxtMY4Wj
+	 5izG0vX7JFjky10Rf27V15AhWwbt/v+nf6NuAsTh+Ul+HDstHaXPMfnsYkjh6WQkbq
+	 64zLLkvQifzrg==
+Date: Thu, 31 Dec 2026 07:38:27 +0000
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Scott Collyer <scollyer@google.com>
+Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] platform/chrome: sensorhub: Reset FIFO state on
+ EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <azYGc4A2Rl1FzoEw@google.com>
+References: <20261229210923.3313101-1-scollyer@google.com>
+ <20261229210923.3313101-2-scollyer@google.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -85,21 +64,199 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229210923.3313101-2-scollyer@google.com>
 
-On Wed, Dec 30, 2026 at 12:47:11PM +0100, Joshua Crofts wrote:
-> On 29-Dec-26 15:13, Andy Shevchenko wrote:
-> > I have a mixing feeling about this. The code can be improved in other aspects,
-> > such as use of BIT() instead of plain (1 << ...) cases. So, gradually it may be
-> > moved towards better indentation while doing real improvements.
->
-> I'd be a bit weary of using BIT() here, as these are calculations, not masks.
->
-> Sashiko also points out that this causes type promotion as BIT() expands to unsigned
-> long, promoting and messing up signed types.
+On Tue, Dec 29, 2026 at 01:09:22PM -0800, Scott Collyer wrote:
+> Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() under
+> sensorhub->cmd_lock:
 
-Agreed, thanks for pointing this out. These values are arithmetic
-scale factors, not bit masks, and BIT() expands to unsigned long, which
-changes the type promotion rules in this fixed-point code. I've dropped
-the BIT() conversion patch and sent v3 with only the whitespace
-cleanups.
+The patch mixes several independent fixes with the reset handling.  Please
+split them into separate patches.
 
+> +/**
+> + * cros_ec_sensorhub_ring_fifo_enable() - Enable or disable interrupt generation
+> + *					  for FIFO events.
+> + * @sensorhub: Sensor Hub object
+> + * @on: true when events are requested.
+> + *
+> + * To be called before sleeping or when no one is listening.
+> + * Return: 0 on success, or an error when we can not communicate with the EC.
+> + *
+> + */
+> +int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
+> +				       bool on)
+> +{
+> +	int ret;
+> +
+> +	mutex_lock(&sensorhub->cmd_lock);
+> +	ret = cros_ec_sensorhub_ring_fifo_enable_locked(sensorhub, on);
+> +	if (on || !ret)
+> +		sensorhub->fifo_enabled = on;
+
+Why the check?  Need a code comment.
+
+> @@ -297,10 +313,32 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
+>  	/* y is the offset between AP and EC times, in ns */
+>  	y = c - b * 1000;
+>  
+> +	if (state->history_len == 0) {
+> +		dx = 0;
+> +		dy = 0;
+> +		m = 0;
+> +		goto seed_history;
+> +	}
+
+This looks like an independent fix.
+
+>  	dx = (state->x_history[0] + state->x_offset) - x;
+>  	if (dx == 0)
+>  		return; /* we already have this irq in the history */
+>  	dy = (state->y_history[0] + state->y_offset) - y;
+> +
+> +	/*
+> +	 * Empty filter if we haven't seen any action in a while or if the EC
+> +	 * and the AP disagree on the elapsed time (dy, in ns), for instance
+> +	 * when b was unwrapped to the wrong overflow period after a long gap
+> +	 * without events. Check before computing dy * M_PRECISION to avoid
+> +	 * signed 64-bit overflow when dy is large.
+> +	 */
+> +	if (-dx > TS_HISTORY_BORED_US ||
+> +	    abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC) {
+> +		state->history_len = 0;
+> +		m = 0;
+> +		goto seed_history;
+> +	}
+> +
+>  	m = div64_s64(dy * M_PRECISION, dx);
+>  	/*
+>  	 * Clamp the slope to the maximum expected clock drift. Interrupt
+> @@ -323,18 +361,7 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
+>  			state->history_len = 0;
+>  	}
+>  
+> -	/* Empty filter if we haven't seen any action in a while. */
+> -	if (-dx > TS_HISTORY_BORED_US)
+> -		state->history_len = 0;
+> -
+> -	/*
+> -	 * Also empty it if the EC and the AP disagree on the elapsed time
+> -	 * (dy, in ns), for instance when b was unwrapped to the wrong
+> -	 * overflow period after a long gap without events.
+> -	 */
+> -	if (abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC)
+> -		state->history_len = 0;
+> -
+> +seed_history:
+
+Same here: this looks like an independent fix.
+
+> @@ -882,10 +909,15 @@ cros_ec_sensor_ring_spread_add_legacy(struct cros_ec_sensorhub *sensorhub,
+>   * cros_ec_sensorhub_ring_handler() - The trigger handler function
+>   *
+>   * @sensorhub: Sensor Hub object.
+> + * @info: FIFO info snapshot from the MKBP sensor FIFO event.
+> + * @new_ts: AP timestamp when the FIFO event arrived.
+>   *
+>   * Called by the notifier, process the EC sensor FIFO queue.
+>   */
+> -static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+> +static void
+> +cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub,
+> +			       const struct ec_response_motion_sense_fifo_info *info,
+> +			       ktime_t new_ts)
+>  {
+>  	struct ec_response_motion_sense_fifo_info *fifo_info =
+>  		sensorhub->fifo_info;
+> @@ -898,6 +930,9 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  
+>  	mutex_lock(&sensorhub->cmd_lock);
+>  
+> +	memcpy(fifo_info, info, sizeof(*fifo_info));
+> +	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] = new_ts;
+> +
+
+Why do they need to be copied inside cros_ec_sensorhub_ring_handler()?
+
+>  	/* Get FIFO information if there are lost vectors. */
+>  	if (fifo_info->total_lost) {
+>  		int fifo_info_length =
+> @@ -998,7 +1033,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  			}
+>  		}
+>  	}
+> -	mutex_unlock(&sensorhub->cmd_lock);
+>  	last_out = out;
+>  
+>  	if (out == sensorhub->ring)
+> @@ -1042,8 +1076,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  
+>  ring_handler_end:
+>  	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] = current_timestamp;
+> -	return;
+> -
+>  error:
+>  	mutex_unlock(&sensorhub->cmd_lock);
+>  }
+
+I don't understand the change.  What concurrent path can actually race
+with the reset path?  If extending cmd_lock across the whole handler is
+needed, please split it into a separate patch with the exact race explained.
+
+> @@ -1069,11 +1143,9 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
+>  	if (queued_during_suspend)
+>  		return NOTIFY_OK;
+>  
+> -	memcpy(sensorhub->fifo_info, &ec_dev->event_data.data.sensor_fifo.info,
+> -	       sizeof(*sensorhub->fifo_info));
+> -	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] =
+> -		ec_dev->last_event_time;
+> -	cros_ec_sensorhub_ring_handler(sensorhub);
+> +	fifo_info = ec_dev->event_data.data.sensor_fifo.info;
+> +	new_ts = ec_dev->last_event_time;
+> +	cros_ec_sensorhub_ring_handler(sensorhub, &fifo_info, new_ts);
+
+Why copy fifo_info here instead of passing
+&ec_dev->event_data.data.sensor_fifo.info directly?
+
+>  	/* Start collection samples. */
+> -	return cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
+> +	ret = cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
+> +	if (ret < 0) {
+> +		blocking_notifier_chain_unregister(&ec->ec_dev->event_notifier,
+> +						   &sensorhub->notifier);
+> +		return ret;
+> +	}
+
+This also fixes a pre-existing issue and should be sent separately.
+
+> @@ -1178,8 +1262,12 @@ void cros_ec_sensorhub_ring_remove(void *arg)
+>  	struct cros_ec_sensorhub *sensorhub = arg;
+>  	struct cros_ec_device *ec_dev = sensorhub->ec->ec_dev;
+>  
+> -	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
+> -	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
+> +	/*
+> +	 * Unregister the notifier first so no in-flight reset event can
+> +	 * re-enable FIFO interrupts after we disable them.
+> +	 */
+>  	blocking_notifier_chain_unregister(&ec_dev->event_notifier,
+>  					   &sensorhub->notifier);
+> +	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
+> +	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
+
+This looks like an independent fix.
+
+> diff --git a/include/linux/platform_data/cros_ec_sensorhub.h b/include/linux/platform_data/cros_ec_sensorhub.h
+> index 96eaad22bae2..e9ee7934b6c7 100644
+> --- a/include/linux/platform_data/cros_ec_sensorhub.h
+> +++ b/include/linux/platform_data/cros_ec_sensorhub.h
+> @@ -126,6 +126,8 @@ struct cros_ec_sensors_ts_batch_state {
+>   * @fifo_timestamp: Array for event timestamp and spreading.
+>   * @fifo_info: Copy of FIFO information coming from the EC.
+>   * @fifo_size: Size of the ring.
+> + * @fifo_enabled: True when FIFO interrupts should be enabled (tracks active
+> + *		  state across suspend/resume).
+
+Is it "across suspend/resume"?
