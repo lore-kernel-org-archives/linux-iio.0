@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739153;
-	b=ZvUtGVf+MWuYyqEQpYb11HHyzDTJcdvzU+OTP69kJ8F2U1NPr7SEEsoUGA0fpxQ2vD7R
-	 ptIV0pdh9KBOP2xj2ceM5O9W3Gb+YKGS/mhgyNFQrx75c2dxH77lQpoViYcaJgqzH3JEj
-	 +zvoMD30nJNfpbNmLbDoJasb5Jwy62ktJdhZl8gR8qaLARS2OkFbna46cxzY0VSvwkTbH
-	 Ko8Dfi9znhs54sN2kVdb67R9GkRHISKK37h5AdK63zW+q7NQ4ewu8AMALwEjHfYIzudC1
-	 MA1p07u5xWiiogEZLlI5ej12+nVk4yFm9HCC2iJJhTXjkfeCmktuGx/VUHTNdmfOPeg==
+	t=1798739305;
+	b=W7BYZneUcVlUHQU+bWr1EAij2fKKQCZuFluqzGhcc9L9VruJF+pkxD6gyNAqHOU7QayW
+	 0r7xjUflOfyMPvR9wsncoyYbnH/1NmTEed0J1GzgmP9xuwJ536NobbV92L3fWV3cC4bkV
+	 Tddm1fUhgui5UHaSI5xzEuVbzt8sqBScq7hNt3jMniogVN5zYF1eM3/x+nvrtCFQ728HI
+	 o9i0WkfPEdHFi8YiVWbWsoZZvR2B8ghsTb+6ZJHpdc8RAFCRAme+NwsoxJqCQQl5ZpMYN
+	 BHmQF3zCBzngGmWtzaW6wIwUmOth/ZYKW+a6qXPTO+8f5NCdLA15kf729lssuvYK5gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739305;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DYSdj+jFcOId90dT3gYqx68HzvbJxj8VXEX0Fc12RTM=;
-	b=RXC2RkziW0UoDQkAotXXDB+dpTlMoc6JE5Mm8yB8tqyrQg4CyhQVLAJYW7Z86AxPOuWZ
-	 Xp1hTDFFy8/uNNZysNNbdrce7LDMLkHsSQCOWq1H9vAtfQ7LQMFnL6raGg++ya6oqkTGw
-	 zdJr2xX53DS5WxRtqRgHLxQmdoswuB3N46OnFKvzeezKZtCbH8PxXnITyO/6dCRguxPGG
-	 yqTQL+qOu8VCK119ZP/lGf2XTmkRhRBBs59rfZqbmbqnzK9zyu3lgndRAC81alIflmEX5
-	 lKKI7ymQrIkgUde0C9ge7qLyIcWPTMr7NB5K+vkMMPFCwic0wzc12kzfxOl9YgJMc+g==
+	bh=izzj9fUCJUxYnyJVmVzexxRa9IkePjsvU0sPiEBpUDQ=;
+	b=U7at0fexqvVFY9vCNTjtTKf9CyFQjlNKru5iW380CQB1S9GYBBmrLuAa4mB2c7nYH+BI
+	 ruPHdCdUfzLneepk7oBz5t7R0YNwgn+mt7PRQOsUtFlQy7DCJBd+tN4FuMO7RArzSslBd
+	 qa26ULMups7VW9mISCzY7NjvqNaVgevK+ImmSzOn/Eq96j2JyzSbabzpwDzo1lXKSJzxn
+	 0St4ii8DDp1K6+/r1zdApvq3gpYDsQmRLiO6xIis1OKa2WRFjfZt0v9MWKhsvtYqtemYo
+	 GgTSFHR+WCF7uLyZWJeqTEuorjp+l14i95sXMo895eyveM39oG1sBgcOMMuZHzd0zSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpR5aNpb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6DSYwJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920F6606A68A;
-	Thu, 31 Dec 2026 17:45:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC105606A31F;
+	Thu, 31 Dec 2026 17:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpR5aNpb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0637F1F000D0;
-	Thu, 31 Dec 2026 17:45:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6DSYwJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E741F000C4;
+	Thu, 31 Dec 2026 17:48:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739153;
-	bh=DYSdj+jFcOId90dT3gYqx68HzvbJxj8VXEX0Fc12RTM=;
+	s=k20260515; t=1798739304;
+	bh=izzj9fUCJUxYnyJVmVzexxRa9IkePjsvU0sPiEBpUDQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bpR5aNpbyTsXVSmoA/baW+qpvxpnLC/F+ce0oa72bQEvzxarMgFG2L6EPcMSVw0Yq
-	 5Y8KskLdWMkgYD/sFJ2AYHCezYaxdo0ndy6PKhV4iFzChS8rxnfo2byiJtCD+KcHM9
-	 uun4vvLNvlIt5UeuBGDEGVyh/AuPHRaRdjjm03WPPYeHin+kz8osGBASJQn9+mdqPp
-	 Z1r3VcI4vBplMKA6VhKxV3vvfFrHQHBbUOIUrYpyaRv9sqkeA9x3qvaYWhjYGRm+/D
-	 heGQvwIgIaK8MuKJidZKKzkR20RS34IjeWe3/M8/Gw7BpNxrSEvKjr8f51Toefl/0R
-	 U7novnacHkI7g==
-Date: Thu, 31 Dec 2026 17:45:46 +0000
+	b=Q6DSYwJasbG8KydVS4W78XMdIR3sF+WeJb9kFRko9yM/qTp7kaogX53PQDLeGa+H1
+	 aM2YBzmWJw2meUu/ORiwEpheOTYWifLIAMb+KbzUaUGWQ1Gby7EPPAGJLGotQ8+eG0
+	 AykguMDe2nYKlLTeJh6d6CuHl2497Uui4PEwcMtwjqmu/AynLCCv1i5CDBkFtCWDaD
+	 kZ3PlT/xI44oo0d4NEYPT3LehnVHiFuRgIzCKFTTd4bzlFJcqDQdpB4e9JOgT6BG1j
+	 n8uW9ZfCD90IfaWaK9iYlq/eb/hWTsn7+U1PyHgK0AWeSkTZtUPWkU+cuA7nf4a7PM
+	 DY8LQqqzLSs4A==
+Date: Thu, 31 Dec 2026 17:48:16 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Salah Triki <salah.triki@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: hi8435: propagate SPI read errors before
- decoding values
-Message-ID: <20261231174546.00a3205f@jic23-hlaptop>
-In-Reply-To: <20261229232106.42575-1-salah.triki@gmail.com>
-References: <20261229232106.42575-1-salah.triki@gmail.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Luciano Nery <luciano@lucianonery.dev>, ariana.lazar@microchip.com,
+ vidhu.linux@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v3] iio: dac: mcp47feb02: fix powerdown state read back
+ at probe
+Message-ID: <20261231174816.2effb2f0@jic23-hlaptop>
+In-Reply-To: <8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
+References: <20261229231620.428139-1-luciano@lucianonery.dev>
+	<8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,55 +66,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 00:21:06 +0100
-Salah Triki <salah.triki@gmail.com> wrote:
+On Wed, 30 Dec 2026 09:52:32 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-> Avoid writing uninitialized data into *val when spi_write_then_read() fails
-> in hi8435_readw() and hi8435_readl(), and return the error code directly.
+> On 30-Dec-26 0:16, Luciano Nery wrote:
+> > At probe the driver reads the power-down bits of each channel, but it
+> > derives the powerdown flag from the mode index, which is the register
+> > value minus one. For a channel that is powered down with 1 kOhm to
+> > ground, the default mode, the index is 0, so out_voltageY_powerdown reads
+> > 0 although the output is off. This happens when the driver is bound again
+> > while the chip keeps its state.
+> > 
+> > It can also happen on the first probe after power-on. store_eeprom saves
+> > the power-down register too, and the datasheet (DS20005375A, section
+> > 4.1.1) says that the nonvolatile configuration bits are latched into the
+> > volatile ones at power-on. Probe then reads 1 for a channel that was
+> > stored while powered down with 1 kOhm to ground.
+> > 
+> > Use the register value instead.
+> > 
+> > Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> > ---  
 > 
-> Fixes: 72aa29ce0a59 ("iio: adc: hi8435: Holt HI-8435 threshold detector")
-> Signed-off-by: Salah Triki <salah.triki@gmail.com>
-
-It is indeed passing on garbage and we should change that, but what is the
-effect of this bug?  Far as I can tell nothing as all reads are into
-local buffers and only return of a negative they all get dropped unused.
-
-So probably just drop the fixes tag.
-
-> ---
->  drivers/iio/adc/hi8435.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
 > 
-> diff --git a/drivers/iio/adc/hi8435.c b/drivers/iio/adc/hi8435.c
-> index 9fa63de4b9ca..c0c07db412dc 100644
-> --- a/drivers/iio/adc/hi8435.c
-> +++ b/drivers/iio/adc/hi8435.c
-> @@ -62,9 +62,12 @@ static int hi8435_readw(struct hi8435_priv *priv, u8 reg, u16 *val)
->  
->  	reg |= HI8435_READ_OPCODE;
->  	ret = spi_write_then_read(priv->spi, &reg, 1, &be_val, 2);
-> +	if (ret < 0)
-> +		return ret;
-> +
->  	*val = be16_to_cpu(be_val);
->  
-> -	return ret;
-> +	return 0;
->  }
->  
->  static int hi8435_readl(struct hi8435_priv *priv, u8 reg, u32 *val)
-> @@ -74,9 +77,12 @@ static int hi8435_readl(struct hi8435_priv *priv, u8 reg, u32 *val)
->  
->  	reg |= HI8435_READ_OPCODE;
->  	ret = spi_write_then_read(priv->spi, &reg, 1, &be_val, 4);
-> +	if (ret < 0)
-> +		return ret;
-> +
->  	*val = be32_to_cpu(be_val);
->  
-> -	return ret;
-> +	return 0;
->  }
->  
->  static int hi8435_writeb(struct hi8435_priv *priv, u8 reg, u8 val)
 
+Applied to the fixes-togreg branch of iio.git.
