@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686876;
-	b=4Hi9/qz4dY6BZpL8cAOl0nSEYpz9YLCAmBOxYx5ZnxKk0pW/H95h4hfv/+V6eYEZeb/F
-	 lPVptB0IpVd4w9shEKKGqXRlOyzBD/ZVfKCWT/lxqSufU9mt1b63L2Q124NmnqfhfYmqO
-	 Zu57Dd+9N+1BoVmHKBPhE+RJe8jCdjGWk0FHT0LRJ6IsHny+OgyjxByWW1dhq5Sd+M6tm
-	 bwUin8NLfHHdoZcWSuMIRr0pbuAEaN3YKZZV++/rGiEMhxalkFRKo0Zbxboh47NWoofzn
-	 yV5VPyReEmMcW1F5PBatcp7W5SvGCOFrTMbvvwU66rzP+T/cU372tEry4eQ/J+dpN8Q==
+	t=1798686889;
+	b=IEf7pGHQULdbh2X93I/9WhuMmZuTFFmh4/uNy1mdEb19nAAIserWFtc7xDfeuhnAHuoy
+	 W/jP1zlNJgMHw7SwK0T4R4BRFlFApJaT8/ZekA6nFRTRbxO5rrIV3RG+kSOvU+6Fw/xpu
+	 ZGcbtCBfRdLlfg82ke7/Qq/Lvbp96EQqjzbCE6YTBz/OAblFjwf/oHUaqXY6CVBSblG0s
+	 1QkyHCMK1bQDyrjBR4RNhS9HbVWU7E/InPvNcimy+3OKe+y0Bkuqrq0gmogUxaDfUvgJy
+	 sumGVC50jZU4KHeK6QClDowI4ND+/DxOm598Ni4MCMiTRX1V/9LtTqWNVYuN0NjAmUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686889;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5lv9h5/vhMS5iylhdMvfwom0uaBgqjwnovnZAw6ulQs=;
-	b=s2KsQNXROaDwJKLX0+Otl70IQ3LiEdEqwVz47eBlbbiwxZh3AgPx7Nr7q9mA7ozWy0WS
-	 V8hwFUgx+5SfY6aTyMoHFXQvwMTuPZJqn1eREE9AX00mXcTMgDI4hPraTW6fu0Ag+I5ol
-	 9qLYfx2zLR4F390mhd3CFHZpj3hyxYCEVVX6M8Dmw0AwTnn3Jdxq7b1mW8yZMScyk319q
-	 H4VBEbHiXtYBuL5MJpTvPMT1HNQe/wGAJJFwwdloysAxHl09gAqX7x8z5H6zIdehmE2Fm
-	 vrDxvN5x4QDjf24YN0vIR5jz5znGws7hsOEj/Cra2nLg3JCZvbCw0mT9MYTeZe8JhMA==
+	bh=xgFPPuWZgcwMiUrIBVgM9tFfDk8tb6rKqti0p2KeSBk=;
+	b=rQvULZ8ERS4DBMNaRmtTknQFAhviRtIrzy0nOqa//c6f3BtNaHGbgcRTHgaxkEKnZS0R
+	 n1B8PHCLK1OFBHebyhAgaxt6Ulf8E1JSgEV2PmhMY8D+vpAJEKejLBd4OuCwLHwISSUn8
+	 lt8M5S8YsMCGd55st/eh6dOdIAJxqFMdyz7IiKaKawh8c9UW5nRPCY6tfCcQp5IaYq5MQ
+	 tmODCvItIq+9iBuUqJ2kvDJdZ+91Ahm5e20iJJu/Q4zmWJ1oHwVrcXwc1ge4zOi9ZDx49
+	 ksyJw4DiMtj5iskrqXZ5UbFHcvIvO/Jhj+b5UioIWJFHR5o0oh30t33r0JrOQNyLGLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIuNLaHY;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CugUYI5P;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56327606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 03:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56327606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3591F606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 03:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3591F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIuNLaHY
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f86bf51a28so7837575ad.3
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 19:14:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CugUYI5P
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f775b08c86so42612975ad.0
+        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 19:14:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798686875; x=1799291675; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798686888; x=1799291688; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5lv9h5/vhMS5iylhdMvfwom0uaBgqjwnovnZAw6ulQs=;
-        b=UIuNLaHYVzLQ/7TzqnscqhNF/tSwocHG24NrsCiozxWYX+KMjjE6/RK2dJNXT0Y/V1
-         IR4tPpvHyXbajoUz9ikgc8dQZ2PP3hIKEQfRsNYiMoFSj2m3WQ9fWWNMpVlXME6bV5NZ
-         +T4RuGseecd0rEbT1DFYLUrDo0s3jPeszvTI39xNSvBLDNJi2oVTn9l9Q4ypH5pkT9uD
-         tmVOxPPVj7vItntaLqy2Z9rShbn9juq6vDG/yFj6IN+NHOJpFJg1ZjAUyVseo4jEWtuT
-         cYWukrtlOcZnHbKDV8zw1kLRmQn51VmZEWzJRFsmbymwM3ogyTjlzuhCfKQZTaA/dDdR
-         s3GA==
+        bh=xgFPPuWZgcwMiUrIBVgM9tFfDk8tb6rKqti0p2KeSBk=;
+        b=CugUYI5PXJr54dXy4ZylHI0U2SHyXRCVVtumYUl3fxwtKDD15rkmrmzAFTTlT2H+TR
+         yfVhoTVfNcv1cayYrs8fYntd9wXJ18sEshNlxaj32c2WC6bux3lSA4InxbOxxj1TLVcF
+         HgZHvPfkN0eo25NYEA3w2Im1/04J1/M0qpIBuL5sLlWth8aJb0V4QBBKfEVOca+9gl2f
+         BXBixHBDCnlhmKDhksBE5LU03p2gASgdrTN5bVcf1nI6J1MHbrhdi0MMhKSzmxEQAwNh
+         wTMf1Onhcm4L3Wl84Yjpy9Hkarwww+TLn7Lem1GcW+yAg7fpkK96hVw2cHWWx8N3HU5r
+         hHUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798686875; x=1799291675;
+        d=1e100.net; s=20260707; t=1798686888; x=1799291688;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5lv9h5/vhMS5iylhdMvfwom0uaBgqjwnovnZAw6ulQs=;
-        b=yJ3p8Km+Yyb1UoyrTNd+6lj5unw99J+tQgQBXk8wLc538rMkYqsSIBx+RoxuLJF7EI
-         uUbodGmLXrbcYeXcDSm9/rjqkem6KoFGaENwBa1S3BNKnFb2GbWk16qH8iv0/jfRw3js
-         joG05T2ErQZ/vbAlpVc55+BQLCwGo/smF3WRV5ENDvTNeldmgJxx6CZLaT/MUlMMijMg
-         kzBqJksepgSxET+nYqzbOW+yfj2XLQ2dcD+nJpD9ajf6D3kSxVNBZd/Q5U0gL9d9WD8Q
-         oHI6dRIchT9INXu8S8IwqBMHgXcLtiZxvjj0HY+RC4e09ILbyRPr6yIcOtlyV57URumM
-         fbEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgn4x3oa6p/NHRHWnYWdHVygTQCqY1ItQSfj5eayYDGQyu6qL54ffa880KveemPxt4XGMRvRwCJ0Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0WpLTP7BqQOcMjM+WkwfVgWAIGAHpGgoq4ePp6Xm8R2jlV4SO
-	JApM0mIQvZeluBAl8DClEQNVQP8qnzSZ5khIGxrnLcfjR9qRNag9KY08
-X-Gm-Gg: AZFdTZfn6i3Rlw7YJgoQhH0UXknVjDvUwALCfA+B4EpxrRUkYc6898zBEKKEU6Vt7Hi
-	bbjxDbKoCVOq0dHChNeed6vEEqoQXoc4Khy4aPGWdvViXTli3KXwLjrgITnpGPXBRvxH50emA9Y
-	M9smxNoHs+vDhTzSvP1IsUPUyRGwbvTIBwJSgotxPo9zq/siRHBL+S19H0DTni/rESyt5vXJ4a/
-	GxEIe1xknqFWGL4Rg4yRM30SIMtBE7c5Rq52zaQec17pR8KmAL2j/H6w0h9xpdImptyIaTbbddY
-	rSt+YhwC8AkEHNfdUUDYyMqB+9yLFpBlSqXHgjbBl25HIl1IcR+bTgsTydkZ5i5CC2EFtUQXw7y
-	zlkCjYWWZMcVr3Y2R7Xi6bTknVgbBPHem6ccjcUl+dXuNd6/S2CLULFwEdFwFJoodV5e13xG0Nx
-	W3/Y5psFOm1TnNWK3P91bWrRzuUB4AZY2IysqshpXaqnstMW5mVbVwWNiCzxuSAkgnX/Q90FAcX
-	dMhKoQ2HZAqNOK3zGdjs1KtWaZpfUrKxDiPrCdVKqIBLRFYXQ+jGZtPJ+e51pxHWORed1bXgbB6
-	4ufcDB14+bTmC1NK4CP1w7z1i9di7k+Z6GKDxXUsCBtrJX8NbhfLbGXqMNNDjdaczjA5wwxvwr0
-	HfkgvuaWInG2mZT0ldYVucmMEj83X9Rpuoy1yPTO/wpBi6/tqJZs5Cmqo5smWVTqyZ5qseCdBTe
-	c=
-X-Received: by 2002:a17:903:41c1:b0:2e5:54b9:6b5c with SMTP id d9443c01a7336-2f7722e7700mr210577665ad.20.1798686875553;
-        Wed, 30 Dec 2026 19:14:35 -0800 (PST)
+        bh=xgFPPuWZgcwMiUrIBVgM9tFfDk8tb6rKqti0p2KeSBk=;
+        b=fyZJI5pRtzEUpFpLvOb2jZJZwcPCcM0fzVX9FA7wki++Uf9NZ+tGKa17H4YxLms76P
+         D+ilVgmTdlcBOvNmOfotFdtLWRf+eescG1ZJHo3L848K8Xeo6TJCQS5AgtIi1+LpXZbJ
+         1quHmKIHF1j/el/FwbNwf2Ftk8pNZN02oIbkAC6P0m/wgTvKHu2gMJfljedxqyoMfPCv
+         H3/8XgrmGCqntsPzLEkqFEIQDLlqyxq1bKHlGG6F2IReue+8Lca6FCrA184z87mQpKOI
+         C2kL7Igr0XK2AMamQmOmHvdAyPWWcNIDCHJseQV02MufViFiqivmGVw8QS7FWmoIdDec
+         TKBQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/LsRFzb1D29qLJ/ZeY0AHdwT7U7BRqBfZWp3F55PP+2rtrsM+oUmooYzFnis9spZyOq9o/fUOPfU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5YTcGOW3zEWm+hZSEPip8kaiJoyRkVzXAl3JMWvtjf5YZBd6L
+	mhomuPpw/ZWaz3U0C52NDOAjabcw58pPEBUL97ugh88WadkP6JdVqAwm
+X-Gm-Gg: AZFdTZeDXPcM+MsgSS4+8r7LN15TxZeJUFq+iCjwJawYxllLuExIHRb5iFSlLJW1yfQ
+	GfeLMpGrlWa5tS4KxGD02dDpM5QoCoIIiRB4LyRQ4t0R95lG4iLrp4kX7EHmIwA+o47JVxUkSPT
+	8R25Y2QoCE9sNOH21MfzN9csV8oubvs6dQl1EusP9trpbcMrg0mkGt9y24U62bEhEZS1O4LTrRL
+	A6T/m/1+/8xnUxtnTR1KW2ez8tEhUn1q4cZ4lSHB0vUYAgoz+ku2OGb/MdS2p7VkIs3Mtm5f3Hy
+	1YOrlx6YbkRbZzy8J0jATJOlnVfvGeVWel2LxXA0/MuDhGe8ndAZfd/5AutXhq2DpZcmKweOdLn
+	XGJlZ/vjPO3vMTwn1gJu8kEINkxsDfh62PcVPdZYyLm/Z4QvipkxN4jjKmCnuSNEpqAQ2KI3MOc
+	sWnFfmP718NnHxV3e5K+uOQB5W6hxw4tGODWS2Z0U6AvZUcQ0Or47HjEKNBuxugkegsYtymru6S
+	gnKxi4YIoM9QSQPFV2u0h6zdKbY3dskA3Ub/MSuUS6p/jUOfApOmhp5wye56HS33bA9SeXREP4F
+	Uibi0/Narg4Lz+RmzRnTKXkezVvna038zVdae5sNVZSZEuG+/WAetIzs/OeZdn/M2iS+Eq4sqzQ
+	FMI7RayNcDliJAB3FEcqn4g/I4qax9gDdWtYeILA7REed6ShqNqQBEbiGlcHhiblsyiDGhHf2PW
+	xpcm0sF8xD//wD2yALZ3Ku
+X-Received: by 2002:a17:903:22c1:b0:2f7:71b0:5082 with SMTP id d9443c01a7336-2f772395a79mr237615115ad.28.1798686888392;
+        Wed, 30 Dec 2026 19:14:48 -0800 (PST)
 Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm226386985ad.53.2026.12.30.19.14.32
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm226386985ad.53.2026.12.30.19.14.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:14:35 -0800 (PST)
+        Wed, 30 Dec 2026 19:14:47 -0800 (PST)
 From: Carson White <carsonwhite060@gmail.com>
 To: peda@lysator.liu.se,
 	jic23@kernel.org
@@ -88,9 +88,9 @@ Cc: andy@kernel.org,
 	liambeguin@gmail.com,
 	linux-iio@vger.kernel.org,
 	nuno.sa@analog.com
-Subject: [PATCH 1/2] iio: afe: rescale: Widen fixed-point operands before taking abs()
-Date: Thu, 31 Dec 2026 12:14:19 +0900
-Message-ID: <20261231031421.614-2-carsonwhite060@gmail.com>
+Subject: [PATCH 2/2] iio: test: rescale: Exercise minimum fixed-point operands
+Date: Thu, 31 Dec 2026 12:14:20 +0900
+Message-ID: <20261231031421.614-3-carsonwhite060@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
 In-Reply-To: <20261231031421.614-1-carsonwhite060@gmail.com>
 References: <20261231031421.614-1-carsonwhite060@gmail.com>
@@ -105,85 +105,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rescale_process_scale() takes the absolute value of the integer
-component before widening it. The magnitude of S32_MIN does not fit
-in an int. With a gain of 1/2 the resulting sign is reversed even
-though the final scale is representable.
+Check the returned format and both components when halving S32_MIN
+in MICRO and NANO units, including a negative rescaler gain. Cover
+unity gain, a minimum numerator or denominator, and a positive
+result one past S32_MAX.
 
-Widen the input components and the rescaler coefficients before
-taking their absolute values. Use an unsigned divisor so that the
-magnitude of a minimum denominator also fits. Keep the integer
-part in s64 while adding the fractional carry and restoring the
-sign. Check the signed result before writing either output.
+Compare the raw components so that formatting and relative error
+calculations do not affect the boundary checks.
 
-This preserves S32_MIN at unity gain while returning -ERANGE for
-its unrepresentable positive counterpart.
-
-Fixes: 701ee14da95d ("iio: afe: rescale: add INT_PLUS_{MICRO,NANO} support")
 Signed-off-by: Carson White <carsonwhite060@gmail.com>
 ---
- drivers/iio/afe/iio-rescale.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ drivers/iio/test/iio-test-rescale.c | 39 +++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-diff --git a/drivers/iio/afe/iio-rescale.c b/drivers/iio/afe/iio-rescale.c
-index 74f5451da..ba8234513 100644
---- a/drivers/iio/afe/iio-rescale.c
-+++ b/drivers/iio/afe/iio-rescale.c
-@@ -10,6 +10,7 @@
+diff --git a/drivers/iio/test/iio-test-rescale.c b/drivers/iio/test/iio-test-rescale.c
+index e37a20ea1..a2f821473 100644
+--- a/drivers/iio/test/iio-test-rescale.c
++++ b/drivers/iio/test/iio-test-rescale.c
+@@ -687,7 +687,46 @@ static void iio_rescale_test_offset(struct kunit *test)
+ 	KUNIT_EXPECT_STREQ(test, strim(buff_off), t->expected_off);
+ }
  
- #include <linux/err.h>
- #include <linux/gcd.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-@@ -26,6 +27,8 @@ int rescale_process_scale(struct rescale *rescale, int scale_type,
- 	s32 rem, rem2;
- 	u32 mult;
- 	u32 neg;
-+	s64 numerator, scaled;
-+	u32 denominator, remainder;
- 
- 	switch (scale_type) {
- 	case IIO_VAL_INT:
-@@ -82,25 +85,32 @@ int rescale_process_scale(struct rescale *rescale, int scale_type,
- 		 */
- 		neg = *val < 0 || *val2 < 0;
- 
--		tmp = (s64)abs(*val) * abs(rescale->numerator);
--		*val = div_s64_rem(tmp, abs(rescale->denominator), &rem);
-+		numerator = abs((s64)rescale->numerator);
-+		denominator = abs((s64)rescale->denominator);
-+		tmp = abs((s64)*val) * numerator;
-+		scaled = div_u64_rem(tmp, denominator, &remainder);
- 
--		tmp = (s64)rem * mult + (s64)abs(*val2) * abs(rescale->numerator);
--		tmp = div_s64(tmp, abs(rescale->denominator));
-+		tmp = (s64)remainder * mult + abs((s64)*val2) * numerator;
-+		tmp = div_u64(tmp, denominator);
- 
--		*val += div_s64_rem(tmp, mult, val2);
-+		scaled += div_s64_rem(tmp, mult, &rem);
- 
- 		/*
- 		 * If only one of the rescaler elements or the schan scale is
- 		 * negative, the combined scale is negative.
- 		 */
- 		if (neg ^ ((rescale->numerator < 0) ^ (rescale->denominator < 0))) {
--			if (*val)
--				*val = -*val;
-+			if (scaled)
-+				scaled = -scaled;
- 			else
--				*val2 = -*val2;
-+				rem = -rem;
- 		}
- 
-+		if (scaled < S32_MIN || scaled > S32_MAX)
-+			return -ERANGE;
++static void iio_rescale_test_min_scale(struct kunit *test)
++{
++	static const int formats[] = { IIO_VAL_INT_PLUS_MICRO, IIO_VAL_INT_PLUS_NANO };
++	static const struct {
++		int val, numerator, denominator, expected;
++	} cases[] = {
++		{ S32_MIN, 1, 2, S32_MIN / 2 },
++		{ S32_MIN, -1, 2, -(S32_MIN / 2) },
++		{ S32_MIN, 1, 1, S32_MIN },
++		{ 1, S32_MIN, 2, S32_MIN / 2 },
++		{ S32_MIN, 1, S32_MIN, 1 },
++	};
++	struct rescale rescale = {};
++	int val, val2, ret;
++	size_t format, idx;
 +
-+		*val = scaled;
-+		*val2 = rem;
- 		return scale_type;
- 	default:
- 		return -EOPNOTSUPP;
++	for (format = 0; format < ARRAY_SIZE(formats); format++) {
++		for (idx = 0; idx < ARRAY_SIZE(cases); idx++) {
++			rescale.numerator = cases[idx].numerator;
++			rescale.denominator = cases[idx].denominator;
++			val = cases[idx].val;
++			val2 = 0;
++			ret = rescale_process_scale(&rescale, formats[format], &val, &val2);
++			KUNIT_ASSERT_EQ(test, ret, formats[format]);
++			KUNIT_EXPECT_EQ_MSG(test, val, cases[idx].expected,
++					    "format %d case %zu", formats[format], idx);
++			KUNIT_EXPECT_EQ(test, val2, 0);
++		}
++
++		rescale.numerator = -1;
++		rescale.denominator = 1;
++		val = S32_MIN;
++		val2 = 0;
++		ret = rescale_process_scale(&rescale, formats[format], &val, &val2);
++		KUNIT_EXPECT_EQ(test, ret, -ERANGE);
++	}
++}
++
+ static struct kunit_case iio_rescale_test_cases[] = {
++	KUNIT_CASE(iio_rescale_test_min_scale),
+ 	KUNIT_CASE_PARAM(iio_rescale_test_scale, iio_rescale_scale_gen_params),
+ 	KUNIT_CASE_PARAM(iio_rescale_test_offset, iio_rescale_offset_gen_params),
+ 	{ }
