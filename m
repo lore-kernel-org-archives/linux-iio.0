@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798699282;
-	b=c7cZIIbsne5jMaW6WugTjuwg7dkiA+n/cqHaMB/K51REWvVY/nlS7Dtd/srJHtyu1mQE
-	 GC/NDtQ6feR36BI4hMOc+Mbrrh3IWpqqC81R3UYinKJExrYtKFmqi03AFVOLFVo08AiEZ
-	 DHoxmFsKm2581XrMlRHMpM35R71ZpjXIVK1h8cigQl4lzNbZk9ak0E4CkAvlA9/twgPB/
-	 FN+o2kqwy+5/HqCjUtRnsJNyvqz2VN+O/uzQ81hBEYEbPpT5bUd+Bt8UjbxrOajglepgU
-	 Y8Vr54zoEORid8st4N/h0TFF0x9ZV+4bMKiqSVYlFw+EugnSoUFcV6Q8+D2eq/eBuog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699282;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	b=pjBlciRtXWbZKJVLhO9JRga/VnU/RZgUY1J0SovY4S/56vBJ7DduQryAhsz4Luemb1no
-	 koGDCnSzXw68lV6OPBB4awbHaqX+VQYKLQF4t7nhFihqcymWpA63L2KJglL2XDhoOTf1W
-	 Iu+ZWl84ncsNl8vfQnx48nBkF9E3/KDskXwocIH14IKxrX4YLalfiwaKEuX5Y5i1Iddf1
-	 0FsTDw8Ri+zDhff1RMub3eB7mPReNew64I9RwjNi78YNnCfQHL81e3OoB/hv7/e4TBQSc
-	 iOAdROaUCGjyn5sHsid90DJG7fijG7eOuisqFh6vEuNnydGKvsQ1zRpfLLXVEuQ44rg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Erhh0aq8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798699942;
+	b=sT4/TBBu654YOuQ9BtiEB+ibWNiPIhDx4Salwaa0JexZ3iS3sZUltg0xbMD/f/xubGCa
+	 KA8eqQVTJMQlf7pyg+ylfYzXKdu8h8b20r9DX48GkQleqtNDwIKQ6CnjkD1p1+pTL3Rw5
+	 VDDlm7Ah6M+0l12V8kgyO1jIICh7Ja5y2EbngKc0vQ+zPZEdlKGCBtg6Jg2jehYq+T9E+
+	 y1SmjOYaF3H2GUB9vz6+uwPzkemr5RHtKUEWWtvWdlbGcsiECiI8fgNh+VOl67UtsLCzH
+	 wV8KEhZsey80RCQ8w5hDx/u2BXLI/59FWFnQGyZS3hQUPS+NMfZgaWOqkfnYlbQgk7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699942;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=HNOF+g7I9d0kBrxMAGIUk7yjgqWMjUAdt/OadgX8zJg=;
+	b=yrsPRhGwnhxe0ktIAYnKi3YVBI/D0KjQYOVNUwA1lbOu6i2tdMzbng4T3ggKGisn817f
+	 aeq/q+f8vefd310Iufe/cyXmZ3DtVTChnOCRrc00+EqBjR6seEOJNUw3rAT+jDq3G0Dt9
+	 KG+8+9T0L4evN5OP2DIbxPWf23xcBUXFcqjxtkBGbWAkfJIGdLTLgMFkuuAJPulC98FVD
+	 xdRibOB0snwu698nX3p5g5jyP3Qqr/jMB5xHCiupLlMM+hDawsiKTn+7PmglL2kUBZYDc
+	 VFwIe1L/ISQ4EQIWIRRgFjHOlhA1qXvn856czsnAiL3mzfUr2a6atFlvHQ+FESG6/VA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=iUkC2GSR;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C248606A31F;
-	Thu, 31 Dec 2026 06:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89839606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 06:52:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89839606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Erhh0aq8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798699281;
-	b=Ip/ASg9qouzfX9cLySouGDQy5OudFMyi3Bqr6lAYK/A+qXpOAgj3JaG+s/KXwu/NjwuA
-	 kSHtEePoL/fIU/QSjDgVWnAQDrblqIUUoUinlIePBwiFh1lqQ4odnu8geIkWSXknluD6w
-	 Dhfypnvf1cw85HdcSTyS2JkUxAfdEe5HTqpmXVXodQs7J6wpzjPhRJjfbskpM7B0qmFhS
-	 bX2icwNI6qNXR7YDYr8lwTodBNMI00hKp/+NGWWF4ECLeUtAaxoRo2Oy61Cn+gfRK/s1e
-	 CdplKCASLKS68l9/qCELYknltR7FeIkqUBYSI1k6F1ffkhcFx88qmR523pmVJ9eS69g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798699281;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	b=DqgO+HzKWNvBpwWeHK6lJDTCqx5YwsLzEW3UTr/XP0wKcY/LFI2JKokBYyEKMCmrpz12
-	 mZ/eyJIvnokaryKHJoKzujYwSBW/svhhiTPOoGvKxgrowBXbKASYuzQxzAPzHDHKMIcem
-	 28VoTtjW8pfzy28/ONHp8g/OT79GZGhGfmKjgEvuPBqkCkT/KTf5OAE4Rw7pGf5VRWCIN
-	 zhSToi5y13LalTyuK8YQuYhOw7d8UvyZzdpYG8a5DQ4JpyuE3/hDF4S/Kw0cdolJdJkTI
-	 vHrz3IQS8ABITnBNY97HxSW3o9AVumDfCz6ZtBVICFB3oFHGux0tFxhHh5sRoGQEIBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6964C1F000DA;
-	Thu, 31 Dec 2026 06:41:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798699281;
-	bh=HxktEtYlnjvssJkD/XISmVbe011jouEK7cz9IxYUfZk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Erhh0aq80r8OB0SwilxOn70tOCZwjpF682tVxdpt3hFnmUoAa8QISwy0PmvaRq112
-	 6O/dEZaKEwsbJAWdT3llTT1OHoHwOjd9eahuAyRn9ASznu5CcvKfVbBHwnKQYgvELx
-	 3mhkH6q/NE59xdaCLP9Edcbl/W/yNdbd5s9D3PXrf1Y0d1Qhf6GBQttto17TLXHxFX
-	 IsEy9zn+TSBcDwRmSldJ6Uw7OTedRJIVxwXipwia4wOyqDD9z/hOtzhPmTqgSqZzwV
-	 zHChuS+LL7oT7O78gPo2WCFb9mKJrKcfT3Cgu+ae9/u/rwApBw2RxSTsIfzoFri/9u
-	 Ku8yIeOh3RJ/w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9B1958D9F;
-	Thu, 31 Dec 2026 06:41:20 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 14:41:20 +0800
-Subject: [PATCH] iio: adc: imx8qxp-adc: clamp the FIFO count in
- imx8qxp_adc_isr()
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=iUkC2GSR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798699938; bh=HNOF+g7I9d0kBrxMAGIUk7yjgqWMjUAdt/OadgX8zJg=;
+	h=From:To:Cc:Subject:Date;
+	b=iUkC2GSR5Gv2uxTOGTPU2mrVk1SRczljuROtmPkHXnH8eIEN9HjfB80CUNjO4QZ2y
+	 8e/NFXW1UkPP1mVdC78uR/rsZ8r7Y3Fx4FoYVlDChxuu8ftf/fJTmnePoxq1im1SiZ
+	 WLj0Rs9GYLNj+RIHQIa7IK4evBeMv1PGdOH9o8GI=
+Received: from DESKTOP-W23V6AM.localdomain ([36.62.198.248])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id D0F9686B; Thu, 31 Dec 2026 14:52:15 +0800
+X-QQ-mid: xmsmtpt1798699935tby8k5xfe
+Message-ID: <tencent_A25B89482A4CCB0757D6812669B5D228DC06@qq.com>
+X-QQ-XMAILINFO: Nte9/BsRzcsz4KV7/QG0UUbtYuHaigWqQ8H+Qf0UgKzkBRh2QCRFuHmItewK7c
+	 5ViqcSIvWL3JcJRrv3rKOzNhbJ3J/+8t0KBlV3xuWCAT2IXcxUBw5PqzLYmF0cTTAImkshX5+ExW
+	 wsRTAKehI3/PyikSaLmxP2t1HrhJ+vuHdCV+LG47IdBc6f4c6ZiLPsle33aV3fOOgHLmdUaQdtwv
+	 qcXFfJIwJt7PSzkROlFI4Sj2Pv157iPjnVFttPSWqsn4qZZQa7OSRJ7BZpdqAQznBlUlrJrNbwed
+	 HvnWw+U6Xjv2YyHujTkJkjpF9wtVj9sh6lX6hM/PIm9u26JapwuKDM4VhSgQEc4QqKqNmH/x0Eug
+	 E8GMQ1RuA4DT19RNUr0F8ajII+N8WhK5UQL8rq4wMS06VWfeIN6ox/Iao5afF42b1RjCudijG3i4
+	 js/dsKwoYGjVrKKdaCCzFnOMbwZVJRlIwVauJgOHvGikzuZzuuOzTroaFgaVCkB2Mpc4R+fTX9r9
+	 rr5uoKw8wHS8VzbH4j6K04rGZHbN64N0WSyJRTPw35jzkdfVkeAcMGiy7lNEZuzc8ZbM/cGDQk4N
+	 wieFh2JRgMcJuM82gjPS+dqPGwhcD+htAsjqrCp6CgMFoycD3UR9O4A2TBIm/D21ZSVBOKYLv7c2
+	 S5ZD/B/oPkHBPP60sIx4EukNGWh35/SwuBKpLJNDhrYLRRp30yjxJXv/FWjI/2P8wxThaGjVHCLI
+	 NCYd1P6xRN9L5IDmNFTrhpupEJIQYxNuT9mU5RZkpWGy5mQU6R9BLDRwRZQFEMtntKnF1OSVg9Ey
+	 +V0F4P0NO+ucYp/7Mmuj4snNYujs/ByEwpHWOGhxgN42hoKuZootmRH5QzgPtCJ5/wmOa8bA9U97
+	 nmkXvssYKInV6xnM1W7Zf5+ewEbWAwSx6JFpS6FLouXprLLG9FuLNJ6q+cikDlAM6G7DOlPUdSDj
+	 BvQy1Rmjqspt8dguWJzTDo1ZKFce3y5AT+hhO/pFIyZA6a3eKdv+496IaWdp+9mUZexbHa4nXo7Q
+	 XitRp/dHws/4kwHw0ykr0huUAkPAz52/YNmLBepzGGvrkVXfQKht61HEu6qiGpqcyWQCQ9NkH0Vu
+	 oE4Bh10sqTdjW+Ey7b7SmGfWlMtLvcziQBJpjELEWyCYg9kWY=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Congqiang Gao <2653430692@qq.com>
+To: Andreas Klinger <ak@it-klinger.de>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	Congqiang Gao <2653430692@qq.com>
+Subject: [PATCH v3 0/2] iio: chemical: sgp40: fix whitespace issues
+Date: Thu, 31 Dec 2026 14:52:17 +0800
+X-OQ-MSGID: <20261231065217.10235-1-2653430692@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,74 +81,23 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-imx8qxp-adc-fifo-count-v1-1-ca11d576d67d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAA/5NWsC/3WMQQ7CIBBFr9LM2kmAGlK9inEBdLBjIlRoG5Kmd
- xd07fL9vP92yJSYMly7HRJtnDmGCvLUgZtMeBDyWBmUUFqqXiK/yvAuM5rRoWcf0cU1LKgH54W
- /9GdhNNTznMhz+YZv9x/n1T7JLa3WDGsyoU0muKlNf7rNguP4AC8HxTKoAAAA
-X-Change-ID: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
- Maoyi Xie <maoyixie.tju@gmail.com>, Cai Huoqing <cai.huoqing@linux.dev>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
- Haibo Chen <haibo.chen@nxp.com>, linux-arm-kernel@lists.infradead.org, 
- linux-iio@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798699280; l=1370;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=OxANk40rx6Xp2IqVXX5qg6xHm4fi/+wZwIRmju/FJtk=;
- b=hxvyggFBU95qvhBkhnkhmDWs3SRDCMdFfPYAbJY0Y1JdT40YDYcOzj/fEZdAUtTz0W19E5hkr
- Yc3rA8jTK++Cf1Je+6tVwFThWRAkr98i16g9bxC3q/bp/huArTutjPF
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+This series fixes whitespace issues in the Sensirion SGP40 driver
+reported by checkpatch.pl.
 
-imx8qxp_adc_isr() reads the 5-bit FCOUNT field of the FCTRL register
-and stores that many RESFIFO entries in adc->fifo[]. The array has
-IMX8QXP_ADC_MAX_FIFO_SIZE (16) entries and is the last member of the
-private data, so a count of 17 to 31 writes up to 60 bytes past it.
-This needs an ADC that reports more than 16 entries.
+v2 -> v3:
+- Drop the BIT() conversion patch. BIT() is intended for bit masks and
+  expands to unsigned long, which changes type promotion in the
+  fixed-point calculations.
 
-Clamp the count to the size of adc->fifo.
+Congqiang Gao (2):
+  iio: chemical: sgp40: fix indentation in sgp40_exp()
+  iio: chemical: sgp40: fix whitespace in sgp40_calc_voc()
 
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-Found with a CodeQL-based static analysis tool and compile-tested only
-with W=1.
+ drivers/iio/chemical/sgp40.c | 68 ++++++++++++++++++------------------
+ 1 file changed, 34 insertions(+), 34 deletions(-)
 
-I used an LLM to help write the harness and this patch.
----
- drivers/iio/adc/imx8qxp-adc.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
-index d7cc9774359e..b5ef5cc6a87c 100644
---- a/drivers/iio/adc/imx8qxp-adc.c
-+++ b/drivers/iio/adc/imx8qxp-adc.c
-@@ -269,6 +269,7 @@ static irqreturn_t imx8qxp_adc_isr(int irq, void *dev_id)
- 
- 	fifo_count = FIELD_GET(IMX8QXP_ADC_FCTRL_FCOUNT_MASK,
- 			       readl(adc->regs + IMX8QXP_ADR_ADC_FCTRL));
-+	fifo_count = min(fifo_count, ARRAY_SIZE(adc->fifo));
- 
- 	for (i = 0; i < fifo_count; i++)
- 		adc->fifo[i] = FIELD_GET(IMX8QXP_ADC_RESFIFO_VAL_MASK,
-
----
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261231-imx8qxp-adc-fifo-count-68cf0f9340a6
-
-Best regards,
 -- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
+2.34.1
 
