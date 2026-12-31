@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798728356;
-	b=wysEWxr4F3q81MtHE9Jq6HEtLM8sqxKtoOMkDHMJIEhd1AAXcm8Y5FZFQwpB9NbEgbDX
-	 a/Uj1VylGWFroa6J7p15SF77aEP6EmvVKTqZ2xsvklR4wh+fE1yOza8tuQYPJG+b1MDEn
-	 mj7jKvoBOvRGHL/iVLzZH7bp7Zx8CyD+5Tg94+PelstjDbZS25upZlhW7d/1rTOqEf1wz
-	 xNKb+4G45GKBh8Gdq31JPFKDWNiU+5bQgqRv5q+XZJYdKIoGD5uGPC24YUeGxkxM+yJri
-	 qlYppYv5naCPZS6IUg7KCNuFQzH+lBmSz7nX5YdB80xReS7WTmdlCsDOZEQow6Vk+ZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728356;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=/gl5AkScyR5mGcDlO7vCkzVDuHEL5/9eGFsw/rKJXQw=;
-	b=5FfnYedtIDwcK4qisPv3jBIcjQMOVM9CfMeI+pvM2ZMU5rxmzjzHxjXtMfqPYnmLSBeC
-	 fk7LHpCyQb4SSP0E+ldk8uSrL0kUcPyHFWWSMcd5reypkYZfvGkCDwNJo0qrW7kccBj8x
-	 uPN2g2m2nR2cmo+6u9Z8SMhbxYZsQEnvIREneUXJHZgdGtnvWKRV0KIXJdn3Nak33WUki
-	 LIqwJGenk2o3Fv0p537CpljgvjgUK+mYTHsoSqEf2LLeH25fT0CijUkISYiIHiDC+yeeY
-	 v1q2Tsm+ASX2bNUak0tTWgCRR53YGtzJ145mKW9/6PJ94vXAnagDPfj0bKdRUzRL3nw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcDtKsX7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798733087;
+	b=AgDnACU9pkO75qlELKnd2/MDCGbqwH0rbZztcxaf0/RV3M4Lz7FERJuq6wO8VuWUsWuQ
+	 YoSWMN8apoxqqWaV0JGtD1RWR53CVwnnog2XEW8AFrmm6Kziwlq3+oemR5ARG82iCc944
+	 lMvB/5kefjV05mxLYjhVQuQGhPXj5VZtbl0vjxVXaWC5oP0l7llLFxGt/NYLsSKTMQqdX
+	 yQxTY4a7wM7lRLU5RZcXVTkykIyHtKfUeHOgD1EH9N2KfkhVShkIJzVinxWwk0ebYkdeb
+	 dPU/m4PoQv8piYo9wpTVAAVWeuqeRaVlowD/gGFyy/IuS8UpngF7FoSX3IYDrc4qwAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733087;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hcAhI7/kXTzjuIAqhl96E3Aqm3RciHvO+A4xZ8EoP1w=;
+	b=WK9RbErMtyhUERCpwD+uuQxaYZNLJaDoY+9y9KP1daOVff1F7qeJU/RFWwz0iYLoOCDH
+	 Zg6yKcgoh6bOAfNtEE63JTQTC3H6EB4zdi/L2N+zngxRRZEM6yJy4Mr45VfnTLecZ8o4v
+	 8O5YkqBwg+0FPWKIhQLiA4WJHZx/Q4K4zvkX5snlExTqlLukKxMgExN/i98J9LhQ6MVl0
+	 7qmMKN1NS/FT/oS89W/aFhrVNRJ0UG+8HAbtjNwCizxwaWZhELdP8vxfymSmJQiQgiqQD
+	 vwg7Lhh2owbOuE2KcDyPT8B1xUhmI7xeKncJG9g2L+blnPESnhob/9mHSzjpkXvh79w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax3tTYwh;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C74E606A31F;
-	Thu, 31 Dec 2026 14:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B61C8606A31F;
+	Thu, 31 Dec 2026 16:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcDtKsX7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798728356;
-	b=OtQoNpVx79nhR3FKA3cGBMd0MUhcQ2T5Ex+10FKBaNCWmCWl4+x8SKpGuh1lbVLfJ7II
-	 ikIQEzcb2R9d2o8hJAeasMxWHO9TuPXp1/PZGN2/58I1i5ibFARoetFPDXdOy41kC4JCE
-	 L+98xHlqpq5alBQpkVA69ju9CuLv9/50yshs4aVzeqEFUd6LuRlM1A+dsvP3ixLEYj4Im
-	 cGxdWBX5doKsv2e5k7jSyYgiJo/nrSUbtDuGAVBUGDwU6J56aO0fhAuJl4AeMejo1qAbU
-	 CknKnVqpX4vcf/cRAodER1pjCLQn4rdARHZDLVU5wkEVVgs5tBU5W25zq56ms0Bs4CA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798728356;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/gl5AkScyR5mGcDlO7vCkzVDuHEL5/9eGFsw/rKJXQw=;
-	b=xT1YUYxTQYmnSnucIAJsYCF4ciUfM8sIoHmHStZguU6Lympnmn1FiFOZzLTDr/grIRq+
-	 8tK02WeYnKjtqfkQxPfEugbzJarL+Oi37FWUAQV0muBX2/m6MWIJnPvrLiKHUdv6RVbi6
-	 UdjuvwIAy4W/I8eT70FiXzpERYKg2Jg0Bj+fVCLASQuJjZinTInn1mwzGrlsiyqXg4PZJ
-	 XyR083G6cJH8ljA4nLlbXl2fou0CZgXKuxDiChfWIRZD40LRjCVX4lmMwJNl2+yIFWpBl
-	 SnMqKqUVQnRdReq8gaWvuIWzina6gEvSBenqkEZwJUCmcmRaEDTIC9scsY2rGaUCNaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 186F11F000DA;
-	Thu, 31 Dec 2026 14:45:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax3tTYwh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8B61F000C4;
+	Thu, 31 Dec 2026 16:04:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728356;
-	bh=/gl5AkScyR5mGcDlO7vCkzVDuHEL5/9eGFsw/rKJXQw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dcDtKsX7Xb8GZBienE5pkoMtDwCvzwug9eND0CZxmDBt8btOr+tRUviNIu+MWM2Uz
-	 knp5mIJ2LCEfoYg3ISaaVJITid1OnQXk4VA4IaWJ4EMQFeRZ6ro9uFigwulQIgY9zJ
-	 qlHfBeH2YqPJZp3nlbfh/rQbtJ0Fg0nVN1E0t4LssLw4DMoNwIyVNRc4vqa2/mo2K8
-	 6TQG5J6KqCv9qfPb4NQyoIQqTacrnrUsR/Lw/BJdQd8nU2Kxrj5Q3xc6tEQTL5xJzn
-	 QYdAQI13EIpp1J7achdi6DgzksqieiWmRFA4/kLq3KNa0K9JtFMPFoL0wavMXby/MF
-	 TKI56sfyaaQYw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6917658ECF;
-	Thu, 31 Dec 2026 14:45:54 +0000 (UTC)
-From: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
-Subject: [PATCH v3 0/9] iio: dac: add support for AD5413
-Date: Thu, 31 Dec 2026 22:45:36 +0800
-Message-Id: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+	s=k20260515; t=1798733087;
+	bh=hcAhI7/kXTzjuIAqhl96E3Aqm3RciHvO+A4xZ8EoP1w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ax3tTYwhF8fe9PxsykMtX9cpSUxQJjmzrheTP19dmOPoHK6KPVQ3k95ntRfvAdoLN
+	 GrybHkDavLsL9REVbWjU3jT1ORSTppMqp2X+oG1FWaPWOY1BI4AKGtLdhtg3ynvgSd
+	 +jMeg5no3sUjFTUn4ZAsftbfByWlx4gmIpuO2+DTQsN84f7FaxNGSRP237mjnUmmF3
+	 /+bkav4gU+UP9AQBBkOUyXF0n5MkpY5ettSGUUno42wK0c3FCAfu2TzGFXJQDCD9U0
+	 Wf5T9SsRmc5Yf3htgYedht+ZOM/veLGVBtS/IKWNlMfacNf62DjxGVi4SDosR/VC7G
+	 CqpEp9rK0Vang==
+Date: Thu, 31 Dec 2026 16:04:39 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Gabriel Rondon <grondon@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Maxwell Doose
+ <m32285159@gmail.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime
+ suspend and resume
+Message-ID: <20261231160439.3340f5ec@jic23-hlaptop>
+In-Reply-To: <20261230094856.66025-2-grondon@gmail.com>
+References: <20261230094856.66025-1-grondon@gmail.com>
+	<20261230094856.66025-2-grondon@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,240 +63,69 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ7CIBAFf6XZsxigFBtP/ofpAWG3JbGlgUo0D
- f8u9u5xJnnzdkgYPSa4NjtEzD75sFRoTw3YySwjMu8qg+RSCy4uzLhOiZa91rRFNDOjXmtFRIr
- cA+pqjUj+fRTvQ+XJpy3Ez3GQxc/+b2XBONOCFLc9IcnuZhbzDOPZhhmGUsoXEdctHq8AAAA=
-X-Change-ID: 20261017-ad5413-upstream-f8664fff4fdb
-To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Bruce Tsao <bruce.tsao@analog.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798728353; l=10700;
- i=bruce.tsao@analog.com; s=20261017; h=from:subject:message-id;
- bh=YSsZoRj6oHPXtbpb3IUQfG2ft74Ms+XIYlSWpWnbGo0=;
- b=VespYj1AK7sPXlUYz2mwfatZ/bJBeAWWEOYJlTbxAW78M2NUBZOGGuUXFxT9PsDp9bWvJCCjl
- HbVgKY4zjEyAHhhxSUeLT/MioHxSCteKPErTiokAap3Gw/2w1Vu2BcA
-X-Developer-Key: i=bruce.tsao@analog.com; a=ed25519;
- pk=dT7qI1i91oYvnYmY2ljmdZ0ZQoCZIzrQ8hnsyjuBedg=
-X-Endpoint-Received: by B4 Relay for bruce.tsao@analog.com/20261017 with
- auth_id=1215
-X-Original-From: Bruce Tsao <bruce.tsao@analog.com>
-Reply-To: bruce.tsao@analog.com
 
-This series adds support for the Analog Devices AD5413 to the ad5758
-driver and binding. The AD5413 is a single-channel, 14-bit DAC with a
-voltage output (+/-10.5 V) and a current output (0 mA to 24 mA). It
-shares the register map and the SPI protocol of the AD5758 and differs
-in having 14 bits, no dc-to-dc converter, one range per output function
-and the SPI CRC enabled after reset.
+On Wed, 30 Dec 2026 06:48:54 -0300
+Gabriel Rondon <grondon@gmail.com> wrote:
 
-v3 follows the review of v2. The series grew from four to nine patches
-because the preparation is now split into one patch per change:
+> kmx61_set_power_state() is called with data->lock held, and resumes the
+> device with pm_runtime_resume_and_get(). If an autosuspend has already
+> started by then, the runtime PM core waits for it to finish, but
+> kmx61_runtime_suspend() itself waits for data->lock, so neither makes
+> progress. Everything that needs the lock after that hangs as well.
+> 
+> The window is widest when reading one sensor while the other is still
+> powered, as kmx61_set_power_state() then writes the operating mode over
+> I2C before taking the runtime PM reference.
+> 
+> Do not wait for the lock in the runtime suspend callback. If it is taken,
+> return -EBUSY and update the last busy time, so that the runtime PM core
+> schedules another autosuspend.
+> 
+> Fixes: aff8609addd0 ("iio: imu: kmx61: Add PM runtime support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gabriel Rondon <grondon@gmail.com>
+> ---
+>  drivers/iio/imu/kmx61.c | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
+> index b181484..f7e44a9 100644
+> --- a/drivers/iio/imu/kmx61.c
+> +++ b/drivers/iio/imu/kmx61.c
+> @@ -1454,10 +1454,21 @@ static int kmx61_resume(struct device *dev)
+>  static int kmx61_runtime_suspend(struct device *dev)
+>  {
+>  	struct kmx61_data *data = i2c_get_clientdata(to_i2c_client(dev));
+> +	int ret;
+>  
+> -	guard(mutex)(&data->lock);
+> +	/*
+> +	 * The lock is held across pm_runtime_resume_and_get(), which waits for
+> +	 * a suspend in progress to finish, so do not wait for the lock here.
+> +	 */
+> +	if (!mutex_trylock(&data->lock)) {
 
-- Patches 1 and 2 are the binding: the supplies of the AD5758, which
-  the binding did not describe, and then the AD5413.
-- Patches 3 to 8 prepare the driver: chip_info, the SPI frames in a
-  byte buffer, the two feature flags, the supplies, the CRC and the
-  spelling of the full scale constant.
-- Patch 9 adds the AD5413.
+Try lock is not a good solution. Sashiko points out one reason why:
+https://sashiko.dev/#/patchset/20261230094856.66025-1-grondon%40gmail.com
 
-What changes for the AD5758:
+I'd look instead at whether the lock should be held at all in the runtime_suspend / runtime_resume()
+In general I'd not expect those to be able to race with anything else.
 
-- The driver now enables the supplies (patch 6). A device tree without
-  them gets dummy regulators and a warning, and dtbs_check warns
-  (patch 1). I found no users in the tree.
-- adi,slew-time-us that is present but cannot be read now fails the
-  probe instead of silently disabling the slew rate control (patch 9).
-- A debugfs register read with an address above 0xFFFF no longer ORs
-  the excess bits into the command byte (patch 4).
+What condition actually requires the locking that is in here?
 
-Everything else is meant to leave the AD5758 as it is, including its
-reset GPIO handling and its power-up sequence.
 
-Reset (Jonathan, Andy, Krzysztof): the AD5413 uses the reset controller
-framework with the software reset as fallback. The AD5758 keeps its
-GPIO handling: its driver and binding example use the flag as the line
-level, so moving it to the framework would leave a device tree written
-for the current driver in reset. This was discussed in
-https://lore.kernel.org/all/20261228-rich-opalescent-yak-bad6e8@quoll/
-and
-https://lore.kernel.org/all/20261230191853.53efeff2@jic23-hlaptop/
-
-Two points from the Sashiko review of v2 were checked on hardware:
-
-- Slew rate of the AD5413: the report was right. v2 computed the slew
-  time with a full scale of 16383 codes, but the slew rate step counts
-  LSBs of the 16-bit register as on the AD5758. With
-  adi,slew-time-us = <16000000> half the range took 32 s instead of
-  8 s. v3 uses the same full scale for both devices; half the range
-  now takes 8 s.
-
-  While measuring this I found that with the slew rate control enabled
-  the output went to -10.4 V at probe and ramped to 0 V, because the
-  write of the DAC input register before the output is enabled was
-  slewed as well. The data sheet lists the slew rate before that write
-  in its power-up sequence. Patch 9 enables the slew rate control after
-  the write for the AD5413; the output then stays at 0 V at probe.
-
-- Powerdown of the AD5413 in current mode: not reproduced. After
-  powerdown and power-up without a new write the output returns to the
-  value it had (0.00 mA after probe, 11.92 mA at mid scale), so the
-  code is unchanged.
-
-Open point: adi,range-microamp. Its negative ranges do not pass the
-schema check, because -microamp is typed as an unsigned array. The
-property is unchanged from the original binding and this series does
-not touch it; the avss-supply rule of patch 1 only tests whether the
-lower limit is 0 or 4000, so it does not depend on the sign. I asked
-about this in the v2 thread and am happy to fix it in a separate patch
-if that is the preferred way.
-
-Testing:
-
-The host is an NXP i.MX93 FRDM board running the NXP 6.6.36 kernel, so
-the driver of this series was built as an out-of-tree module for that
-kernel, with two small compatibility headers (devm_mutex_init() and
-linux/unaligned.h). On iio/togreg each patch was build-tested (arm64,
-W=1), and the series was checked with dt_binding_check and
-checkpatch --strict. The outputs were measured with a multimeter. The
-measurements from 2026-12-28 through 12-30 used the office PSU and
-meter; the 2026-12-31 final check used a different PSU and meter at
-home, so I do not claim calibration between the two sets.
-
-AD5413 (EVAL-AD5413SDZ):
-- Voltage output, final check on 2026-12-31: 0.000 V after probe;
-  -10.56 V at raw 0, +10.55 V at raw 16383 and 0.000 V at raw 8192.
-  At raw 0, powerdown makes the measured output 0.000 V;
-  power-up restores the programmed -10.56 V DAC value without rewriting
-  the DAC.
-- Current output, 2026-12-30: 0.001 mA after an explicit raw 0 write;
-  5.96, 11.92, 17.89 and 23.86 mA from one quarter to full scale. Both
-  S3 cases passed: with raw 0 and with a programmed mid-scale code,
-  powerdown and power-up return the expected output without a new raw
-  write.
-- Slew rate, voltage output, adi,slew-time-us = <16000000>: 0 V after
-  probe, half the range in 32 s with v2's 16383-code full scale and in
-  8 s with the fix in this series, in both directions. DAC_OUTPUT
-  stepped at about 4100 codes per second after the fix.
-- The digital and analog diagnostic result registers read 0 after
-  probe and after the writes, except for the noted sticky flags on the
-  AD5758 current run below.
-
-AD5758 (EVAL-AD5758SDZ), final check on 2026-12-31:
-- Voltage output: after probe the existing raw-0 behaviour gives
-  -10.70 V. Raw 16384 gives -5.029 V and raw 32768 gives 0.000 V.
-  At mid scale, powerdown gives 0.002 V and power-up returns to
-  0.000 V without rewriting the DAC.
-- Current output: after probe raw 0 still gives 24.33 mA (the existing
-  behaviour); an explicit raw 0 write gives 0.001 mA, then raw 16384,
-  32768 and 65535 give 5.99, 12.00 and 23.99 mA. At mid scale,
-  powerdown gives 0.01 mA and power-up returns to 12.00 mA without a
-  new raw write.
-- During the current run the sticky ANALOG_DIAG_RESULTS bits
-  DCDC_P_PWR_ERR and IOUT_OC_ERR were set (0x15 = 0x280). The live
-  status register 0x16 remained 0 and every current point, including
-  power-up after powerdown, was correct. A reboot for the slew test
-  cleared the bits. The 24 V supply read 24.00 V, 0.004 A during the
-  measurement, and the observed output did not show an active fault.
-- Slew rate, voltage output, adi,slew-time-us = <16000000>: raw 0 to
-  mid scale took 8.13 s by stopwatch and ended at 0.000 V. DAC_OUTPUT
-  moved at about 4070 codes per second and SLEW_BUSY cleared between
-  7.78 s and 8.30 s.
-- CHIP_ID reads 0x0202 in all modes. The diagnostic registers in the
-  voltage and slew runs read 0.
-
-The observation reported with v2 still holds for the AD5758 and does
-not come from this series: between probe and the first write the
-output is at the negative limit of a bipolar voltage range, or about
-24 mA in the 0 mA to 24 mA range.
-
-Not tested:
-- The supplies. The test device trees have none, so dummy regulators
-  were used.
-- The reset of the AD5413 through reset-gpios. On the vendor kernel
-  the reset control came from a "resets" phandle to that kernel's GPIO
-  reset driver. The software reset fallback was not exercised either.
-- The slew rate control in current mode, and slew times other than
-  the one above.
-
-Use of tools: an AI coding assistant (GitHub Copilot with Claude
-models) was used throughout this series. Under my direction it wrote
-most of the driver and binding changes, the commit messages and this
-cover letter, ran the build and schema checks and ran the test
-commands on the board. I chose the design following the reviews of v1
-and v2, took the measurements above myself and reviewed the patches.
-
-Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
----
-Changes in v3:
-- Binding: describe the supplies of the AD5758 in a precursor patch;
-  avdd1, avdd2 and vlogic are required, avss is required for the
-  voltage output and for the current ranges with a lower limit other
-  than 0 or 4000 uA (Jonathan).
-- Binding: document the polarity expected for reset-gpios for each
-  device (Sashiko review, Krzysztof).
-- Driver: split the preparation into one patch per change; has_dcdc
-  and the CRC flag are added in a patch of their own (Andy).
-- Driver: name the CRC flag has_crc (Andy).
-- Driver: start the kernel-doc of chip_info in the patch that adds the
-  structure; use BIT() and BIT_ULL(); return -ENODATA when there is no
-  match data (Andy).
-- Driver: take the 16-bit value as u16 in the frame helper and give
-  the CRC byte of the CRC disable frame as a separate byte (Andy).
-- Driver: enable the supplies for both devices; avss is optional
-  (Jonathan).
-- Driver: fill the CRC table only once and give the polynomial at the
-  call (Jonathan, Sashiko review).
-- Driver: write the full scale constant with MICRO (Jonathan).
-- Driver: use device_property_present() for adi,slew-time-us and
-  adi,ch-func and report a property that cannot be read (Jonathan).
-- Driver: request the reset control before the supplies are enabled
-  and report a failing init with dev_err_probe() (Sashiko review).
-- Driver: sort the match tables, list the devices in Kconfig and use
-  "AD5758 and similar" in the Kconfig entry, the file header and the
-  module description (Jonathan, Andy).
-- Driver: use temporaries with their own names in the zero code
-  calculation and a local struct device pointer in the new functions
-  (Andy).
-- Driver: use the full scale of the 16-bit register for the slew time
-  of the AD5413 (Sashiko review) and enable the slew rate control
-  after the DAC input register is written (found while testing).
-- Driver: drop the "if (ret < 0)" to "if (ret)" changes in existing
-  code that v2 carried along (Jonathan, Andy).
-- Link to v2: https://lore.kernel.org/r/20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com
-
-Changes in v2:
-  (unchanged from the v2 cover letter)
-
----
-Bruce Tsao (9):
-      dt-bindings: iio: dac: adi,ad5758: add the supplies
-      dt-bindings: iio: dac: adi,ad5758: add AD5413
-      iio: dac: ad5758: add chip_info
-      iio: dac: ad5758: build SPI frames in a byte buffer
-      iio: dac: ad5758: add has_dcdc and has_crc to chip_info
-      iio: dac: ad5758: enable the supplies
-      iio: dac: ad5758: add CRC support for the SPI frames
-      iio: dac: ad5758: use MICRO for the full scale constant
-      iio: dac: ad5758: add support for AD5413
-
- .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 144 ++++++++-
- drivers/iio/dac/Kconfig                            |  10 +-
- drivers/iio/dac/ad5758.c                           | 351 +++++++++++++++++----
- 3 files changed, 433 insertions(+), 72 deletions(-)
----
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261017-ad5413-upstream-f8664fff4fdb
-
-Best regards,
--- 
-Bruce Tsao <bruce.tsao@analog.com>
-
+> +		pm_runtime_mark_last_busy(dev);
+> +		return -EBUSY;
+> +	}
+> +
+> +	ret = kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
+> +	mutex_unlock(&data->lock);
+>  
+> -	return kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
+> +	return ret;
+>  }
+>  
+>  static int kmx61_runtime_resume(struct device *dev)
 
