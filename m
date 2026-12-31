@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798728357;
-	b=qgzUXw6Mfn5Xg6gvvaj6F0TmtYX8b66f4vCepvQirWMs0H3fj3Yn3YCvWyngeQs4vCl8
-	 D34T5vvmjjyp+g58HVmLqwk+wiaMa6R5asRaO8wi4enlO9ubjK3+KzE9P0QsdjSB7RdFe
-	 CeUaVkXr3coJsIbl52XLvLT7eX1SUWJPqIACN3m4hFe3yJc3m+/ROmrScVNATkeF6RT5j
-	 oXe3BXS0mugeV+sgnZfbj/7vnrXTPm5iPZVYcDB3pWqYBbhm4NznsDpN4sMTUfz7LXS3Z
-	 wlmeL3yiMTdd04LQo8O7RqNwPNrHLY59gemVMAF61Yb82dqNjt6HHPERti6YEHHJ3+w==
+	b=DQwzIJSuG6PsIrxTCzsof19IsMyeAOZlEkbjG9Aei5oMN16uZlDYmHRaOyUBkzqpGrr5
+	 R7Y0nQTpGTcePcuXjxVndMMVyDxEioRSyVtoqMlG/5b+kRT9LgFwkIIPGzbmpMIq+hjaF
+	 HvBykbDiexlTeRgseV4fMd7cFAYr8gcHhF/mT9slzdyN0rqtuDqX6XU4ANgWf9RxdNab7
+	 KXHR6UGhBpPfs1joq0jCpQqWBLfFW61pbAbB74WNZ0XWRPBlHcGabZOjNJGgwMi8q/V0z
+	 Is4RAUW/EJeomWELxuTYFTb3dVSwcBGsbeeT+hwr4qrg0E9M40xqOuqY3V+WmFs6wFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798728357;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lwZxeZtu2+JVOjsAq7ISP3uHp2HxqJstRoaPhnktLvI=;
-	b=mpsylAO4mapPcbdq2PY+M2iNXAozABio1jPVDaVtgrpDeBl2zWagwbCSqW4aQ+yUg/WV
-	 wJjigtfHI05sfi6FSbU/FEKlvDvaq/W1LG3W9BUScBaKneoAHjVcU7CCzQtkHmP2GIlux
-	 KtN4iQhZqxuQYnkkFmoz+gTDdw7pwtGpqtqmNLRkVHmICbW56PmznBA3RWm8AlN9mPdt7
-	 4LtAI+t3tSQnbWbLwGlP5fWkMB7m4P3imsACTwioPjWVSlRhbH0H9+mQM8krUANkceNJB
-	 W4skbXQIEB1Y5UMBIkJwMGPgTRslwk6jtbenLFOneX/w0mlMHmw7N1x42YwRQDUY9kA==
+	bh=vSH7O9k8LHA1hAICecSgc0PRwETiek8jd4+NkhMRVYQ=;
+	b=MemOmlO9GOistu2FIh+X2wf3q+zIsCg0hu1/EGZtb5iPsD8IufCcebIf8eYP+YZGVjtO
+	 /0MmVsuzL5zup0XwP8ix9ThmmZQE6Shg4iZRczNkPtFbXCASNDaZxtFsAhFts4ILrkOGe
+	 laN6Ig7xtogi3M7M6aI4L0upW1xp7+ZnOsavGWH8mAIMPvBdUa4F8Bwj6y9hq5IN7GSce
+	 FFsca5+lnUT29023ZOmPX9nNffs26+yJAnS4QnOb8gQISiDB/GOu0kh8RE4uzvHGgrInt
+	 uUNAF1cPSZro13ZYt7nGpddom8K1ns7L1384SybmFgFDi6LzxGrMH0IAWckvhj+IfdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4T3yrxt;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3KS6F9+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DAE606A6A2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A988606A6A4;
 	Thu, 31 Dec 2026 14:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4T3yrxt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3KS6F9+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798728357;
-	b=CqwMOn3/b5LIdqmNeWuzs4sSwGfMrRox46K5dzBBv7tSfK3c2wI+iBj7hMSTb9fZOnke
-	 SwZKmSx24MdyZu6eA7b4xvYkvvImFfGxaNTwMyPWQTP6pDc0ueNvVjYsuxSD/e6BxLEwA
-	 UYbbW0bswR+PiHfAL+xoJn+GwOfqeCymLTW7x9EKBPrkZ/U99vKTmmoHc0swXyoUXeUMk
-	 FYqVcC2bMvVxcR6zSS42GMFNCLUZkBgMK/SBjyogvMaAaMn3EXeBXAfwqxncOHwo7liid
-	 fUqt9qH3UmXccYyu9Mc3hNtsTJrwCewp5Lvp8TtjaYnr5N4F1OWwnEwfHU/AjINTC5Q==
+	b=vSjkHtJM5F5HfMcO2C+yjR3kcR2djhvTvb/CBx+zPOKCzCId5jIELKBWtudjxK99Az3h
+	 VXc2/CHt4xN4lmyGdwW4OP3KzwZUWAsl7RpJ68kldAZqr19jvdcLvIfXGITEYRWdwJkJT
+	 OzVAoJtLGU1JrGGAOHFiSg4wrYYq+W71u1HwP80TzPSSg+k6yVF/vMETZ3yDtBOnjdVJt
+	 oTE9FeSXAICwWNRV++xB0vI+ghpwjRDSRBfvshAOnibpyZh+eoIkILaQciQqinxvDG2LZ
+	 tSp54tG5P+uGh/ogrq/dgKS/ViN2qFvXpp3OsrGqX6SLCGHI0Iap3FB3Hc6rye54DnQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798728357;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lwZxeZtu2+JVOjsAq7ISP3uHp2HxqJstRoaPhnktLvI=;
-	b=WXxjlTYmuAY3qEBguQ23US+QHfBjhNjwSiVj27H4y8WtDFpdleIeRYGxUF9WIqMCFNdq
-	 RXQhioo0ejDEODaNpsDFhL38bkA3qGk1veE6qgXH5i5xKBe/l2addnnkdIFeGeKVfnQNG
-	 09GhdkDjNIQ7FLEmQ3qxgyMyXQEVjN/gM8bzMZnHdzlLIv1tJphT7f4C0HbEpDSciBp5Y
-	 si+CsJblyt/GopATbFXQ6YG409VSFMGGuht2KvQiMrlYzFSalm2tRsZj6vWddXxi7W3xq
-	 WsF4iQf/1qLJ46IFND2pRKkaWAdHFmr/FsuiT47k4B8IBQuLKSCmUIrDGNlPWGvT/bg==
+	bh=vSH7O9k8LHA1hAICecSgc0PRwETiek8jd4+NkhMRVYQ=;
+	b=TYUNs9RdB3Su6Ywoo0dJ6tLwgz1EfJUiYt7e5tKrRRsD6Lg+IzRKqGvCWqpb6Iqd9/dg
+	 YF19sKdb32hr/0Wcu4k2wX/wypeC29mzo5/SoHBbanGAesSvVGqBrlhAh9in64pCWnv6p
+	 sU6sCi8DnsObomfaLuMYnCkppKIwZT/MpvWH63Vs4HszQhh55reJQ8xC/q+6tECuRbcCl
+	 8xoIw5Ot87y04lG/cx519mGDDgJZJeLHA9Cxmxu/kEP61n4Kv9VyAYFKvdv0pZ85PEwAS
+	 NTR3Q9Oth7C2HxvX2R2Q8k7bo+71EjCIPELinUic+1xM2LjC7qvhodIEhVCQT77pQ2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F1371F000DA;
-	Thu, 31 Dec 2026 14:45:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C8A1B1F000DD;
+	Thu, 31 Dec 2026 14:45:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798728357;
-	bh=lwZxeZtu2+JVOjsAq7ISP3uHp2HxqJstRoaPhnktLvI=;
+	bh=vSH7O9k8LHA1hAICecSgc0PRwETiek8jd4+NkhMRVYQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q4T3yrxtuXPaXlJNt7fH9jwrBgOOFWtsTn6fOsYyiiVRRZkIzWwQBtn8T/b5bqp98
-	 zTWK1rk2gZxlW/OZjtdQefnYrD8cKE6/ihSnVhDRj7dGGi9/FWJrYPAAgb1B59Xhpn
-	 TdSXDgIACc1klajpOarshn/rsGGTuHQZWAIUiqrAsRN3eVvNeLu+pIkjgYrTACljc9
-	 ziWTr6EVxIk/vdM1DzEosJv+5FKTgjCPEXZDFdqdXr7EM78KvVGlh/fckuIGp/EBj1
-	 kasf8JkTmvbQoW8QtoTM8aDvJyI6IuiQ8CkynAHJdmvgIguPSd8UBzColDvGvgBqGB
-	 lQYTJ2OUE63EA==
+	b=k3KS6F9+ec52MIKVEx1FaKaP90mYRq+KPaAkr6IPInfUe5iUOtbDt82h4jei2JVti
+	 LD5AUhyKwCHV6Fpgt3sH+hxixJTAnW+MnkhF7FAkHIg9Z7Grg6rZ3QJIGK2g8mJqsT
+	 yTXxJA3qcOtovlZU9noJt82+8e943/muLhcwirtZY14+23xhhO2joZYBHHIpYGItsY
+	 MVD6s+CTHIec83QVZ8ryJYlgKOUvsQShm6sGeqfKm8LejLB/uuMh6RO3+yHUi8xCwQ
+	 /eFCwqBkQzI9Bxi5ks5j34uJDY9xLesMTJiLCw2otZs6jh8Om0QR9zeoUvha/oM0WX
+	 zlBcEQrC+2UCg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D414F58EDF;
+	by lkml.kernel.org (Postfix) with ESMTP id 4D2E058ED7;
 	Thu, 31 Dec 2026 14:45:55 +0000 (UTC)
 From: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
-Date: Thu, 31 Dec 2026 22:45:41 +0800
-Subject: [PATCH v3 5/9] iio: dac: ad5758: add has_dcdc and has_crc to
- chip_info
+Date: Thu, 31 Dec 2026 22:45:39 +0800
+Subject: [PATCH v3 3/9] iio: dac: ad5758: add chip_info
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ad5413-upstream-v3-5-cdb880ce3280@analog.com>
+Message-Id: <20261231-ad5413-upstream-v3-3-cdb880ce3280@analog.com>
 References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
 In-Reply-To: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -96,11 +95,11 @@ To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
 Cc: linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Bruce Tsao <bruce.tsao@analog.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798728353; l=2914;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798728353; l=3669;
  i=bruce.tsao@analog.com; s=20261017; h=from:subject:message-id;
- bh=7rv0u8hjY6VT45bz5axsvNRS2XQCqKiuQtI8pUbz8P4=;
- b=Bhc5OxjVChee4NF6k2o/yV1kwqE2BIrylWYairok2kRNu2HExwwy1CYd+Jfv4QIppgagHKoKH
- cdqdzrbKmPVCOv+1d6hTdx6jMO7vq4DwdGdN06+xXhKyCD+pG0sDylp
+ bh=DWnftS1669xNGIJ1UDs2TZV3ENqFxC4G77O7bgqusZ0=;
+ b=SoZUqxa8iXKw4Qm6RAbxbEPm2YoF75yuQ2ZdgYdyLxd+WqnFJAiX2BQzyEeyNZVHK+othwrQM
+ vnWxebwM6ByCu+ZjuEFc3tyRj8ygXiXU5HTMhCLWm0tHVq0Is/GraBP
 X-Developer-Key: i=bruce.tsao@analog.com; a=ed25519;
  pk=dT7qI1i91oYvnYmY2ljmdZ0ZQoCZIzrQ8hnsyjuBedg=
 X-Endpoint-Received: by B4 Relay for bruce.tsao@analog.com/20261017 with
@@ -111,105 +110,124 @@ Content-Transfer-Encoding: 7bit
 
 From: Bruce Tsao <bruce.tsao@analog.com>
 
-Add two flags to the chip_info for features in which the devices of
-the family differ: whether the device has a dc-to-dc converter and
-whether the SPI frames carry a CRC. The AD5758 has the converter and
-does not use the CRC, so its behaviour does not change.
+Move the per-device constants (device name and DAC resolution) out of
+the code and into an ad5758_chip_info structure selected via the OF/SPI
+match data. This allows further DACs of the same family to be added as
+chip_info entries.
 
-This prepares for adding the AD5413, which has no dc-to-dc converter
-and keeps the CRC enabled.
+The resolution also sets the range of the raw value and the offset,
+which now use BIT() and BIT_ULL().
 
-No functional change intended.
+No functional change intended: the structure holds the existing AD5758
+values.
 
 Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
 ---
- drivers/iio/dac/ad5758.c | 40 ++++++++++++++++++++++++++--------------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+ drivers/iio/dac/ad5758.c | 35 ++++++++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-index f75cd1f06752..1e5e41d87865 100644
+index 4c15447ccb6b..614f421bdb03 100644
 --- a/drivers/iio/dac/ad5758.c
 +++ b/drivers/iio/dac/ad5758.c
-@@ -96,10 +96,14 @@
-  * struct ad5758_chip_info - chip specific information
-  * @name:		device name
-  * @realbits:		DAC resolution in bits
-+ * @has_dcdc:		the device has a dc-to-dc converter
-+ * @has_crc:		the SPI frames carry a CRC
-  */
- struct ad5758_chip_info {
- 	const char *name;
- 	u8 realbits;
-+	bool has_dcdc;
-+	bool has_crc;
- };
+@@ -91,6 +91,16 @@
  
+ #define AD5758_FULL_SCALE_MICRO	65535000000ULL
+ 
++/**
++ * struct ad5758_chip_info - chip specific information
++ * @name:		device name
++ * @realbits:		DAC resolution in bits
++ */
++struct ad5758_chip_info {
++	const char *name;
++	u8 realbits;
++};
++
  struct ad5758_range {
-@@ -794,9 +798,11 @@ static int ad5758_init(struct ad5758_state *st)
- 		return PTR_ERR(st->gpio_reset);
+ 	int reg;
+ 	int min;
+@@ -102,6 +112,7 @@ struct ad5758_range {
+  * @spi:	spi_device
+  * @lock:	mutex lock
+  * @gpio_reset:	gpio descriptor for the reset line
++ * @chip:	chip specific information
+  * @out_range:	struct which stores the output range
+  * @dc_dc_mode:	variable which stores the mode of operation
+  * @dc_dc_ilim:	variable which stores the dc-to-dc converter current limit
+@@ -113,6 +124,7 @@ struct ad5758_state {
+ 	struct spi_device *spi;
+ 	struct mutex lock;
+ 	struct gpio_desc *gpio_reset;
++	const struct ad5758_chip_info *chip;
+ 	struct ad5758_range out_range;
+ 	unsigned int dc_dc_mode;
+ 	unsigned int dc_dc_ilim;
+@@ -536,12 +548,12 @@ static int ad5758_read_raw(struct iio_dev *indio_dev,
+ 		min = st->out_range.min;
+ 		max = st->out_range.max;
+ 		*val = (max - min) / 1000;
+-		*val2 = 16;
++		*val2 = st->chip->realbits;
+ 		return IIO_VAL_FRACTIONAL_LOG2;
+ 	case IIO_CHAN_INFO_OFFSET:
+ 		min = st->out_range.min;
+ 		max = st->out_range.max;
+-		*val = div_s64((s64)min * (1 << 16), max - min);
++		*val = div_s64(min * BIT_ULL(st->chip->realbits), max - min);
+ 		return IIO_VAL_INT;
+ 	default:
+ 		return -EINVAL;
+@@ -557,7 +569,7 @@ static int ad5758_write_raw(struct iio_dev *indio_dev,
  
- 	/* Disable CRC checks */
--	ret = ad5758_crc_disable(st);
--	if (ret < 0)
--		return ret;
-+	if (!st->chip->has_crc) {
-+		ret = ad5758_crc_disable(st);
-+		if (ret < 0)
-+			return ret;
-+	}
+ 	switch (info) {
+ 	case IIO_CHAN_INFO_RAW:
+-		if (val < 0 || val > U16_MAX)
++		if (val < 0 || val >= BIT(st->chip->realbits))
+ 			return -EINVAL;
  
- 	/* Perform a reset */
- 	ret = ad5758_reset(st);
-@@ -804,9 +810,11 @@ static int ad5758_init(struct ad5758_state *st)
+ 		mutex_lock(&st->lock);
+@@ -854,11 +866,15 @@ static int ad5758_probe(struct spi_device *spi)
+ 
+ 	st->spi = spi;
+ 
++	st->chip = spi_get_device_match_data(spi);
++	if (!st->chip)
++		return -ENODATA;
++
+ 	ret = devm_mutex_init(&spi->dev, &st->lock);
+ 	if (ret)
  		return ret;
  
- 	/* Disable CRC checks */
--	ret = ad5758_crc_disable(st);
--	if (ret < 0)
--		return ret;
-+	if (!st->chip->has_crc) {
-+		ret = ad5758_crc_disable(st);
-+		if (ret < 0)
-+			return ret;
-+	}
+-	indio_dev->name = spi_get_device_id(spi)->name;
++	indio_dev->name = st->chip->name;
+ 	indio_dev->info = &ad5758_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->num_channels = 1;
+@@ -881,15 +897,20 @@ static int ad5758_probe(struct spi_device *spi)
+ 	return devm_iio_device_register(&st->spi->dev, indio_dev);
+ }
  
- 	/* Perform a calibration memory refresh */
- 	ret = ad5758_calib_mem_refresh(st);
-@@ -822,15 +830,17 @@ static int ad5758_init(struct ad5758_state *st)
- 	if (ret < 0)
- 		return ret;
- 
--	/* Set the dc-to-dc current limit */
--	ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
--	if (ret < 0)
--		return ret;
-+	if (st->chip->has_dcdc) {
-+		/* Set the dc-to-dc current limit */
-+		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
-+		if (ret < 0)
-+			return ret;
- 
--	/* Configure the dc-to-dc controller mode */
--	ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
--	if (ret < 0)
--		return ret;
-+		/* Configure the dc-to-dc controller mode */
-+		ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
- 	/* Configure the output range */
- 	ret = ad5758_set_out_range(st, st->out_range.reg);
-@@ -904,6 +914,8 @@ static int ad5758_probe(struct spi_device *spi)
- static const struct ad5758_chip_info ad5758_chip_info = {
- 	.name = "ad5758",
- 	.realbits = 16,
-+	.has_dcdc = true,
-+	.has_crc = false,
- };
- 
++static const struct ad5758_chip_info ad5758_chip_info = {
++	.name = "ad5758",
++	.realbits = 16,
++};
++
  static const struct spi_device_id ad5758_id[] = {
+-	{ .name = "ad5758" },
++	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, ad5758_id);
+ 
+ static const struct of_device_id ad5758_of_match[] = {
+-        { .compatible = "adi,ad5758" },
+-        { },
++	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ad5758_of_match);
+ 
 
 -- 
 2.53.0
