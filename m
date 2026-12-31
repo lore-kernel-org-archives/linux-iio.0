@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721022;
-	b=uYEiNWO0jZoOkAgfZnpsdWIhxJ7OKvzjOm8hsOFxHox1BCMi8muZXxEbcrkrcZm1tfP2
-	 0u+1GXRsCamkWYJsXGqBQ/meuDZw+uCcKkyuihWuhq29e1nFs6pxJ3zBM6Wbc1Z1r3K43
-	 G4+q8aFqSaEw6ckLZg7uhLCOvgcxVgFZ0pvbLn0k1j4nxfs96B/HsYVw+08E1Iq223Qv9
-	 leeZGjBBI0BV7eTXJ0h0lapvRklPIi8VWVe3TYSZ2boeK+g42vckTA/YcMrmccROxjMbx
-	 6jQjV4v2kcjQV2v4DNCQzGkELgBV3TjDPcyQWztgn64tBkrdZ1X0K0VeGjNMIgLnfLw==
+	t=1798721150;
+	b=1nXfjMNx6HtLOVZqcVUmGW7QYyZm8SSNkEq1kCs/vigXKmH31WQo3NIsPiEsyuc7yK0u
+	 3NcSVPwKhy/mKsZWRigwIkiso7Ohxk92+8N5NoZsdazlaisAPMTiXypL8d8U3IOZgP3Oy
+	 99gjb9lKFpkNzfv0H3BcTOrRn31NznD1pcfy6NcExKkZvyjPSKQe4/IGbsBC+BkbwdkqN
+	 j1dOgIr7scTFcf5ZhZ84zLTuUGlBf54vQB2A256b3aY4pU040wcvSvEKFp8a8QnQH7Oqb
+	 wkhbqIDVPGeGgffvtb9QvvyuHJjOsg1BBcwPTDdjDw5OWhLcT/xVOxhPcxOBf5qM0+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721150;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lx6iPXkinI5z5zQjPZd/ktaoIYCTZqF0yd4ErepBMJM=;
-	b=INl4LJO9fGpZcHnfQVWtd6o/w8aykoVDEt2hnQk8mWp/ubLROmB99VxH/VEw1SbU2nYI
-	 IPjfJUf1c85zvBsq/wgU0u1t1THa0yElHH2mZV05cMx10oF25AVkh/zil+DGtI4q1Q+KK
-	 MhXTDEz64HRCTrOKC1h0sFaq+ZhZEaBUwLQ9HWaBIVrSKvmFUkmXVhJYSrX2WrnY8sH7k
-	 KC3UWqeQ6rSJ94YpQgJWTAqOdqiUvOq7fvf3m2p1APRrdS4E3RGX4rmFsIvRatdZcoJQ7
-	 YAjbYV5xoEozTijf+J2tU1CXFkrsZ8AIaD7HlV33Hy9OEwImKBt1/GjM6jhu6NYaFNg==
+	bh=m+MOdtH4D0ADY9FaiqGeJxGN7wkQs+E7/yLZuEZ/Pco=;
+	b=NkgjhRb2ZDe04Rmw98Fv35COyNeNIWkaZInRCCz0FoEPeZVqrMWXQ/+q8Jso6KkDDzTu
+	 rB6y22US6N+I4w/5DS/5BTE2Bb9efT+hUERgSo8LOJZhUW8MjqechdJT8IJZnMDo3B1m+
+	 tRPxg0rVklQGjs1mZ5ERmnigf34UqnJOesiFmGgNOtzAlSBl4dwtXiDbwycvd/5en1PvG
+	 QNYIYYy19Ks3KGZSjAVz4F1HDQrWohR6P2SMM+R7UQStoMr69AgpiPmaDbpH/VSjIy8w3
+	 Qoregg1enTXgEXYnkQ2O5LZ5Og3erV8HMtNf2MZ9jsyowodRulRazJKCQgB87k6K7kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxunusMB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8aZ4aax;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31778606A31F;
-	Thu, 31 Dec 2026 12:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7938606A683;
+	Thu, 31 Dec 2026 12:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxunusMB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06081F000DA;
-	Thu, 31 Dec 2026 12:43:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8aZ4aax
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C05B1F000DC;
+	Thu, 31 Dec 2026 12:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798721022;
-	bh=lx6iPXkinI5z5zQjPZd/ktaoIYCTZqF0yd4ErepBMJM=;
+	s=k20260515; t=1798721150;
+	bh=m+MOdtH4D0ADY9FaiqGeJxGN7wkQs+E7/yLZuEZ/Pco=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BxunusMBihZVRDX+5xH90PJecu0Aim2wQ5CuDmv+fN2BGgfDbh5dgHgJrkdreo2S5
-	 9Qnyb/4Fc+kzwzBGUYNPJitfqxicKRYNAYIBJm7nW1Vv92hD9xlJZwlRgCXWSRnrtB
-	 ZYW4WP7OrPITi0saP/wu+G0by/CKmrTF5oy/QEHHCU8xhC/A0l/AAsrZm5RV5b2czz
-	 2x4RcdI5cV/+b6hz3F1op9WcE5XU7UcmKj+48AWU7n7YlwkcESNtXhOjMfZux5nKIk
-	 dlK4zVu4Sd4+SbTo62c4j7l8KPN7skVo18hfEWLh250CBZt7DGNsS0mWcrFF8hJbbI
-	 iWTckGTOHFH6Q==
-Date: Thu, 31 Dec 2026 12:43:33 +0000
+	b=O8aZ4aaxVQEtq9pDBqyGl2L+0AHEAnnYTA8rV5BocW8FIgapwxWVIu9hd8vaTEjUr
+	 rjF+4BeKnLXzvkbpxIHy3eGCXrM8NB13usxYRya/zTAiik1fm0tNN0y+SgQwTfzKtZ
+	 qxZlxF7+AB5Pr7uMD0EWPCfp6eTvq2JUMqjqZhDQJSvT8COtU2PqMOu7P523D7WfDi
+	 FdBUi5UHOtPJWyn/LqD6lppeikqt2REcPD/nV6wbLge7/1mK4ZyzSHAJRJNOAzJEcF
+	 k/+YA66vCFPnBU0Jkqv5I7hwAKhSr0gUJqH2YuOH5f0jftPj9fcaCaxQ5gVe7CmzBU
+	 Wh2htqloZy/EA==
+Date: Thu, 31 Dec 2026 12:45:42 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Cc: karpacho8@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
- linux-iio@vger.kernel.org, Danila Tikhonov <danila@mainlining.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: magnetometer: ak8975: Fix the scale of the
- AK09918
-Message-ID: <20261231124333.0a804789@jic23-hlaptop>
-In-Reply-To: <20261230-ak8975-ak09918-asa-v2-1-739287cae196@gmail.com>
-References: <20261230-ak8975-ak09918-asa-v2-1-739287cae196@gmail.com>
+To: Pablo Gonzalez via B4 Relay <devnull+pablogs.pablogs.dev@kernel.org>
+Cc: pablogs@pablogs.dev, Alex Lanzano <lanzano.alex@gmail.com>, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: imu: bmi270: export SPI device ID table for module
+ autoloading
+Message-ID: <20261231124542.31fed7ef@jic23-hlaptop>
+In-Reply-To: <20261230-bmi270-spi-modtable-v1-1-ccce15a4af91@pablogs.dev>
+References: <20261230-bmi270-spi-modtable-v1-1-ccce15a4af91@pablogs.dev>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,27 +65,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 19:51:36 +0300
-Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org> wrote:
+On Wed, 30 Dec 2026 19:20:41 +0100
+Pablo Gonzalez via B4 Relay <devnull+pablogs.pablogs.dev@kernel.org> wrote:
 
-> From: Karp Arabachyan <karpacho8@gmail.com>
+> From: Pablo Gonzalez <pablogs@pablogs.dev>
 > 
-> The AK09918 is handled like the AK09912, so at probe the driver writes
-> the AK09912's fuse ROM access mode (0x1f) to CNTL2 and reads the
-> sensitivity adjustment values (ASA) from registers 0x60-0x62. The
-> AK09918 datasheet lists neither that mode nor those registers: the
-> chip has no fuse ROM, and its sensitivity is fixed at 0.15 uT/LSB. On
-> a Samsung Galaxy A13 those registers read 0xff, so the reported scale
-> is (255 + 128) / 256 = 1.5 times the true one.
+> The SPI core reports devices to user space with a "spi:" modalias, even
+> when they are described in devicetree: spi_uevent() emits
+> MODALIAS=spi:bmi270 for a "bosch,bmi270" node. The driver only exports
+> its OF match table, so the module has no "spi:" alias and is not loaded
+> automatically when the device is registered.
 > 
-> Mark the AK09918 as having no fuse ROM, skip the fuse ROM access for
-> it and use an ASA of 128, which means no adjustment. Setting power-down
-> mode, so far a part of reading the fuse ROM, stays for all the chips.
+> Export the SPI device ID table with MODULE_DEVICE_TABLE() so that the
+> "spi:bmi260" and "spi:bmi270" aliases are generated.
 > 
-> Fixes: 89cf93bfb3be ("iio: magnetometer: ak8975: Add AK09118 support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
-Applied to the fixes-togreg branch of iio.git.
+> The issue was found with Claude, an AI assistant, which also helped to
+> draft this changelog. The code change was written by hand. The new
+> aliases were checked with modinfo, and modprobe -R resolves them to
+> bmi270_spi. Not tested on hardware.
+
+This extra info belongs below the --- not in the commit log.
+
+Dropped that whilst applying. Applied to the fixes-togreg branch of iio.git.
 
 Thanks,
 
