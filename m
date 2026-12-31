@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661424;
-	b=jbBI4N5ILFsGB+jFMyesLkjX0xNN5kcDKQoKw84MtSylZC+ll8tnV0SlVb5x+zyi1pY3
-	 +iy+k0UL1/gZ34I1dMWGsPV431jM395DW5y2ow5903jt2JuRwGE8ilaHKTUa8NtaOzI8v
-	 DU8jucEgRWXXtP062CRQRZyn7TulPNN7faKBtgb8GtgtEtA395fglTsCwGXhuJzJRz8BL
-	 egEBk2zjtktmwePNdVfb8f2JtG/lhb5x4FietqcYhxxbsN01M9LlR+apBwrkkI0D4OzKE
-	 hGIh4qe8zNlo3pt8Hn3yN/T5c4FRUIWEhEsajLo0Q5VmFjKaucCZzXpsU6oOFpF6p7A==
+	t=1798683283;
+	b=djF4alHmb8jKPIfXXeP7+6VOx/58Fz3v+cYRF5fz37+blOSWUX9y4jVg8x1ls/iE4cUU
+	 FFqoi5chkSTfiuO8ReCo+1Yu30pq1+9+Mo+p8CNmCYUT1mPv+/3hM+sFPBhKy5mfZEhsV
+	 6qd7khbMGutUdIYlbKA5CKxgyyMx2EoY08iUdbYHgN2JgHUXgtcZzsk98UTL+6mntPwF1
+	 9Dti8HA8xEd1Xge2ekaJXUJEqBsg8Vozn1/Nb27HenZg1X/H0iiC0w0jO07UMGTi7SM8y
+	 QWkrurDK5JwFpoU5Z21q9bGDHcz3rnAyyLSVN6bjwjUojVgNuVUJFviXZPtisPnIqLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fUDvyDK1CxklzYib/qlfgsofQe+R0zPixE6EiE8O7Mg=;
-	b=piJWsuZDDzci+dl+hb3DDmz/6pD51d0hoiz3crgVLE1PQpdeaV1rKqFOAm3VsU3XikvR
-	 bH9CDD/Qx0PSNnt0+skYcUj+VvFBzuhHuCs6q9vKWXMJ0uRKdPnZnz8zDKGTj0TRKie2d
-	 zwkudI3yMQZVVd80khCZrbIZDEfH2jrMVs0Le6Ue/x/HpEPxWhMofElvhHPSLGCqQJISO
-	 WgXWWBdGCdV3SZWi15GYyfEqnEg94E7RHwynA9k7ICTeSfmJ5nZnlWpBXSPtgH43usQLe
-	 +BFSBcn33BKAf0moxhNQtwYB8o524eyXeaQ4S/LFYOlKMDjoObOyi7t+zoHGeM9lMgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683283;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=xVwHvqyo6JK5FB5XpKD1kX4bYumPC8zhGqfU+ZW5zRY=;
+	b=aX3hcYFHhUKbj/MUu6hNQhG3JFF0mh/U7BpUdm2L4rnfIz29WT7NmeMNPShEzYYVaFVU
+	 NsVbQ8jC9QFf7xLymI+KafsT15iKSdiMUphQww/anuRc808R3XnAuhq96/BHFjM1Hqztx
+	 /dbtSLZ5yFSicDd5AmCVMbzxALFbK82jSmtDfZdHLcanGzzEpC0aDNhT/n1G/Dp5ii0jD
+	 9PyAKpz1PTsnhpiSMFezyzJOEqhpYaPdT2i9rBIYbemIb9PSH3eJ+bPc9AXsoFcG1Z0Ly
+	 v/tFSjgHsrVe2u4hdNDD0sTSf4q/bk+BCJB2Zh01nb3/Vx1QYk4G5RG0s1mI+USS4TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNZaLRqd;
-	arc=none smtp.remote-ip=74.125.225.74
-Received: from mail-wr2-f10.google.com (mail-wr2-f10.google.com [74.125.225.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VKe1Bwch;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E5F606A31F
-	for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 20:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E5F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06821606A695
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 02:14:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06821606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNZaLRqd
-Received: by mail-wr2-f10.google.com with SMTP id ffacd0b85a97d-4f13d8d6e9bso2644067f8f.1
-        for <linux-iio@vger.kernel.org>; Wed, 30 Dec 2026 12:10:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798661422; x=1799266222; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fUDvyDK1CxklzYib/qlfgsofQe+R0zPixE6EiE8O7Mg=;
-        b=BNZaLRqdPp/j2vitPKm7+RK8Nt2pFFMgjNuSrt/fo+OPymr55wGmcvBbkWm+6/LNMV
-         7vON1bfCFKfEKtZqrTVZ9UliR7NQOUpk+FmMQPqUYNVADOsCacdXcS4752TE3plN1be7
-         tKa1BvqEPmuLJFYu9LUL7tIcZCmcEdZPfhCy26iyQlM4q+8uhMJaWEiVv7lIww1KaClb
-         BOozZ1JocbuawYPnFjqZsuFH62mX3bMzTT5EiVOpRz6c32OaaMoOPOGP1wJZd1tQPi8X
-         Q2KnorDARNQjGIZFPFsKYSyzg3+Eva58HuX+qgRF7d6aK3CrEGpyBLB8b00BOs3JmqX/
-         kekQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798661422; x=1799266222;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fUDvyDK1CxklzYib/qlfgsofQe+R0zPixE6EiE8O7Mg=;
-        b=HIHecz5+u1/3q2T3shno65WAH3zqlLWDyoDzDMD+9JRPxXpBGEe9slBokbm/sSEVW3
-         ZqqcYXPeOABirLlt9xFq+V30wDVwfTWJ3Oe8ngMnqO30a57/hRu/Ga8nbQKvE3eWN0Ix
-         QsW8kMwTq0Cgh7KNfBSzB3mXTQqxjKS6R/UzLuTcrC0Q1bkiMlg+YbT5It5KtXkM6B2Y
-         h8AzarccL0FRQBwAcIgzcrXEc9gysCJoJqjVF1vxb5IwpUDbKAEoz++q+wiGjzMuLaab
-         H60DrPHhvtOBrtNk4oBuAIjDY9gu+qSGmwHDrwT5L4K65h3PlI4iOc+4Jo8s1fO51Xga
-         /XiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhOzDxgRYoo+0zKXtUK0prjIFpoI8nFeKGhKQ/xSWAZH0Lv/3mXznkfR+PNHLP3RR4E5HIKBZjycI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2/G/YrQUTyw6Y2Pxjv3wNRwy1d/zvBrHIyX+xcSECLSNU/k1V
-	wutxCD9SzrGqzmQUDhNvhf5lDaTBxZKXtmHruL3eKaKacsYu7igVV1do
-X-Gm-Gg: AZFdTZewORn+jeVLIGh5Rx0wvrV8tROw0g3Zrp+QGM64AtwhKL8fm1O7+e4gbt2F1EP
-	WpPoYMbb3iXn2ZSUIYuTvICjMcHCSxsecrqXW2amAr/KkGuBDkYlPktrRAO47qKifq8qDPF+VIm
-	wgqnZQ9qsBvsQ+CLXATzvyBfXZR2Z4fEIjEe8rJQBosFgzrmYrCJ2h+nPp4RjBxMX7cNX2fgDBB
-	T41Sh/NrGf5Zp5wM6pA7onmZ7bTBLSrjoQf++wohxm8FswsqWQITsQW1P4kh5luGIzEPhW+jWd2
-	MHr5pCjrLyOHdKYB10N79kW+ujR70LS/4v9bnjvkG/RSHNdHRU1PIYkG5zTdp4mJS92YtBjp1S1
-	AjSZGT7NIx+wL2ULN1Gmy00/GQAB6RULQo6UoxRFVJ1hX6/FX3AnQUg4ikC8T+m/CohvHqYRhUA
-	d/Ky0318vAatqGXJ7RPRgNLftnadA8K8RUTxhbS7h2oYrM/InpUOiDzRBboHYLggR4z74cYFG+8
-	rZo432zFoAOFmQK12Ebdd40KVrTK1jpNbIr2KfwPpyeRFe51W8SZu2jXXJxbHNN34gBk24p61KV
-	KY2qocxnyGLr7VxHS0a4gWfKrjCwxkQPmSZiS/GIugvDMRA=
-X-Received: by 2002:a05:6000:2301:b0:4f1:4e90:4d24 with SMTP id ffacd0b85a97d-4f14e904db0mr30750529f8f.37.1798661422065;
-        Wed, 30 Dec 2026 12:10:22 -0800 (PST)
-Received: from bayram ([151.250.255.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm55476317f8f.8.2026.12.30.12.10.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 12:10:21 -0800 (PST)
-From: =?UTF-8?q?Bayram=20G=C3=B6k?= <bayramgokdev@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Rui Miguel Silva <rmfrfs@gmail.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VKe1Bwch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=xV
+	wHvqyo6JK5FB5XpKD1kX4bYumPC8zhGqfU+ZW5zRY=; b=VKe1BwchoMrSlES0uz
+	4M8zbx4+Sk90XuEgQWaoq6A+8HiyWaOhChAhXib0qbeYMBUrfNNtrwzGlBN3GIer
+	2y9Pa4W5XmnLEGVo6jAexgetvHmPBiPukB8efp00r7LyKi2I3oR+BhNmO5nfR4LV
+	c8Ofmg7YgE0vBNkhqGk2FWY1g=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDnd6J9ujVrxxnvOw--.64439S2;
+	Thu, 31 Dec 2026 10:14:22 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	zoone.rupert@gmail.com,
 	linux-iio@vger.kernel.org
-Subject: [PATCH 6/6] iio: imu: smi330: Report the scales in m/s^2 and rad/s
-Date: Wed, 30 Dec 2026 23:10:11 +0300
-Message-ID: <20261230201012.1070-7-bayramgokdev@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261230201012.1070-1-bayramgokdev@gmail.com>
-References: <20261230201012.1070-1-bayramgokdev@gmail.com>
+Subject: [PATCH] iio: buffer-dma: preserve queued DMA-BUFs on attach
+Date: Thu, 31 Dec 2026 02:14:21 +0000
+Message-Id: <20261231021421.1002242-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,60 +62,64 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDnd6J9ujVrxxnvOw--.64439S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zry7AF1fXF1DWr4UXF1DKFg_yoW8Kr48pF
+	90gr47tw1kXrZ2qa4jqw45XFyYyan5JrWUurW8u3W3Za45Cr1SvrnrK39rtr18trs7X3Z2
+	vryxWrWrCr47JFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UJ-BiUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8h71BGs1un54gAAA3-
 
-The IIO ABI defines the units after applying the scale as m/s^2 for
-acceleration and radians per second for angular velocity. The driver
-reports g and degrees per second instead, which is off by a factor of
-9.8 and 57.3.
+iio_dma_buffer_attach_dmabuf() calls iio_dma_buffer_fileio_free() for every
+attachment. That helper reinitializes the queue's shared incoming list. If
+an inactive buffer already has a DMA-BUF queued, attaching a second
+DMA-BUF discards the first block from the list, so enabling the queue never
+submits it and its completion fence is never signaled.
 
-Convert the scales, which follow from 16384 LSB/g in the 2 g range and
-262.144 LSB/dps in the 125 dps range, to the ABI units.
+Remove queued file-I/O blocks from the incoming list before freeing them,
+and reset the shared list only when the DMA queue is exiting.
 
-This changes the values user space reads from and writes to
-in_accel_scale and in_anglvel_scale.
-
-The problem was found, the fix written and the checks done with the
-assistance of the AI coding assistant Claude Opus 5.6 (Anthropic, model
-claude-opus-5-6), operating as Claude Code under developer supervision
-and review. The values were checked against the data sheet. Build tested
-only, no hardware was available.
-
-Fixes: 6f3d8de8886d ("iio: imu: smi330: Add driver")
-Signed-off-by: Bayram Gök <bayramgokdev@gmail.com>
+Fixes: d85318900c1c ("iio: buffer-dma: Enable support for DMABUFs")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- drivers/iio/imu/smi330/smi330_core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Tested: With an in-kernel IIO DMA test device and udmabuf in QEMU, the test
+attached and enqueued one DMA-BUF while the queue was inactive, attached a
+second DMA-BUF, and then enabled the queue. The baseline completion fence
+remained unsignaled; the patched kernel signaled it. A single-attachment
+control also completed.
 
-diff --git a/drivers/iio/imu/smi330/smi330_core.c b/drivers/iio/imu/smi330/smi330_core.c
-index de9a0ea15..b48751c6a 100644
---- a/drivers/iio/imu/smi330/smi330_core.c
-+++ b/drivers/iio/imu/smi330/smi330_core.c
-@@ -248,19 +248,21 @@ static const unsigned long smi330_avail_scan_masks[] = {
- 	0
- };
+Reproduction material: https://gist.github.com/shaos26/8808452122a485dd0628abf5ea4539e7
+
+ drivers/iio/buffer/industrialio-buffer-dma.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/buffer/industrialio-buffer-dma.c b/drivers/iio/buffer/industrialio-buffer-dma.c
+index b42b70e9b06d6..18c29c3ea2a09 100644
+--- a/drivers/iio/buffer/industrialio-buffer-dma.c
++++ b/drivers/iio/buffer/industrialio-buffer-dma.c
+@@ -419,12 +419,12 @@ static void iio_dma_buffer_fileio_free(struct iio_dma_buffer_queue *queue)
+ 		for (i = 0; i < ARRAY_SIZE(queue->fileio.blocks); i++) {
+ 			if (!queue->fileio.blocks[i])
+ 				continue;
++			if (queue->fileio.blocks[i]->state == IIO_BLOCK_STATE_QUEUED)
++				list_del_init(&queue->fileio.blocks[i]->head);
+ 			queue->fileio.blocks[i]->state = IIO_BLOCK_STATE_DEAD;
+ 		}
+ 	}
  
-+/* range / 2^15, converted from g to m/s^2 */
- static const struct smi330_attributes smi330_accel_scale_attr = {
- 	.reg_vals = (int[]){ SMI330_ACCEL_RANGE_2G, SMI330_ACCEL_RANGE_4G,
- 			     SMI330_ACCEL_RANGE_8G, SMI330_ACCEL_RANGE_16G },
--	.vals = (int[]){ 0, 61035, 0, 122070, 0, 244140, 0, 488281 },
-+	.vals = (int[]){ 0, 598550, 0, 1197101, 0, 2394202, 0, 4788403 },
- 	.len = 8,
- 	.type = IIO_VAL_INT_PLUS_NANO,
- 	.mask = SMI330_CFG_RANGE_MASK
- };
+-	INIT_LIST_HEAD(&queue->incoming);
+-
+ 	for (i = 0; i < ARRAY_SIZE(queue->fileio.blocks); i++) {
+ 		if (!queue->fileio.blocks[i])
+ 			continue;
+@@ -854,6 +854,7 @@ void iio_dma_buffer_exit(struct iio_dma_buffer_queue *queue)
+ 	guard(mutex)(&queue->lock);
  
-+/* range / 2^15, converted from deg/s to rad/s */
- static const struct smi330_attributes smi330_gyro_scale_attr = {
- 	.reg_vals = (int[]){ SMI330_GYRO_RANGE_125, SMI330_GYRO_RANGE_250,
- 			     SMI330_GYRO_RANGE_500 },
--	.vals = (int[]){ 0, 3814697, 0, 7629395, 0, 15258789 },
-+	.vals = (int[]){ 0, 66579, 0, 133158, 0, 266316 },
- 	.len = 6,
- 	.type = IIO_VAL_INT_PLUS_NANO,
- 	.mask = SMI330_CFG_RANGE_MASK
+ 	iio_dma_buffer_fileio_free(queue);
++	INIT_LIST_HEAD(&queue->incoming);
+ 	queue->ops = NULL;
+ }
+ EXPORT_SYMBOL_NS_GPL(iio_dma_buffer_exit, "IIO_DMA_BUFFER");
 -- 
-2.43.0
+2.34.1
 
