@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798755751;
-	b=os729/xEcEnLf4H80pB2gZpB48Deb237xo+zNH0R0nXRk3Z/Pe+aLANxhuiOl3XVFIjG
-	 VsdOA8HHNgglBql8KY10+i1b86AITUOjMdEEwFLKfkTHl47GxopsFXinG6F1SQ0WAVs3V
-	 EDf76Q/8I7V1VA14FDh/MqCqtVHfog2Ri2khUdadLIm9sOfYNQcYnRfDKKcLgDE7jJ2Al
-	 HTQjs2wBgjojV2U6NC4J1rO8ewPjJDOeWOfMqQSxM1OYfq7T7GvXDvo3OHQdIt8WmPXtK
-	 qPsICnUV/YDaZKFjA0jJF9uiygjHYZL82A+PkOt3HTCcasIUOkZJC+GweDDeyrlbIGQ==
+	t=1798755753;
+	b=jieklMZ4ejiV+lGJkYakbuSXGQ+I432qngNeJ6Ju4SGC7FMWUnWBE20VIXSjp2zpotKA
+	 DhhsZ+yN/ZnBDOBDhQDoEPOaoY6EwLVkokcyxu6/b8P8DV8kmdyE2S6YuzsD6Eh9SKaY/
+	 wyHWuhkIkgm+NSltInIQTQktOXs8uPSkpXDQkmMO3hdt+MMBRv54DotwVqPnHjuyyIotu
+	 TI8QgUz6pBShbKyY8uaY8RxcaNg56FXk4HK80OrvgjmbXUz5X6cv6XosLR50SotorjnEo
+	 tcxrO50+oc2S6Fa7A0jA3mqjO6VbZN4o1nOM6XS7OH6hce9sgl9Ue86m3XY27Nh2WNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798755751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798755753;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QmgfpwoiE15yX1E9EM04F9kOaN7jBnXGFstm5AiDvAY=;
-	b=sI7kydBVqHszN8xjifmhwSJpq2wZx3voj8XFxYzTgJWpC6+YJGYQeBFMI8IsBMELeeod
-	 CkHf0zGvObEqoLaSg53vV4SIz1XCG+k9Sr6V1qOJBgXYZkhHWD6Kz5ass2vqPJnl84Bkv
-	 WZJN4mNZUuDJqtKDzYYsJ7vdP/6dDF/8Tx+HWFGpqnV5TX81sXLiUlMl+CEbv8m7oXVDY
-	 SXw38aqKx7QdMbRS6KrWRUAAjlIyezYD0Ola4w2ltwNsTBRsL1tIAoOP5FG9LaFxpIdgn
-	 QHSo9UZhIYKnzOYKoKFXuN+oax28J2TL28iVVf2A88vGOGXf6D9BafkaFfBS09j2qAw==
+	bh=dnfG5fIDVbU/YOZbKJsZaxnaGacET0fH9RnXDX14Gz4=;
+	b=ZabVYVC/pyEujb0H7GhEojZEB64b2YHuHUASLPRlu+DEhXNh88hg3dHuq6BnBX8PERVz
+	 TAA7/N/AV3NBn4nt8JMgYjylLwq9JhBlmYdvbBWpjIBuGe39KrgnOZ6pR6qsIfh3xgqcz
+	 3wGJ/YE7MUc0TDrqBj5rLVHbxIgMLQmmm12nSadI78dEd52S8RKdzPGKyA4ptYVPCT8un
+	 X64AjhA7ZgKV7jQJj03atuUpGl/ErAvPISvx5xZnTNLnRIiJkHlK8EaSfCp8xuGMd5t9b
+	 YEHRXlZ3GnEYyKjmqCIX1Wpm7OslHMozf8Dh50nG+q8/9Hx/SpzHGpNdu+JB+xhonng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sTrvwCZr;
-	arc=none smtp.remote-ip=91.218.175.114
-Received: from out-114.mta0.migadu.com (out-114.mta0.migadu.com [91.218.175.114])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OLbc7W7B;
+	arc=none smtp.remote-ip=91.218.175.118
+Received: from out-118.mta0.migadu.com (out-118.mta0.migadu.com [91.218.175.118])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A16E606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A16E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612B4606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612B4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sTrvwCZr
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OLbc7W7B
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7+WJlmE0DTlD2vuQQojdLwIStfuCkoX9qDaA+8xSxdE=;
+DKIM-Signature: a=rsa-sha256; bh=4zg4fYn2ZOWmPlS/IxFu68pkhRU4AfQcgL9jFQ9AHQw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798755748; v=1; x=1799360548;
- b=sTrvwCZrFJYYWdmrQoRH9ycIaaHd20UqQ9sYRogi5H2wvnmBxzXaasX6jalArgQ/EdlKtIyG
- CR/peJfa1j9ssw5efUOEmGsF/VREHVKbWS5pFhK4GS6IvAn0SM3bvh2/k9vMVInXm1e9kky6Rva
- R3oBdRfbICQC/8ySfOSd3vm4=
+ t=1798755750; v=1; x=1799360550;
+ b=OLbc7W7BoajU8UvcPZWAbaIApho2yZRrvZ8xijOKibX+2O/v9tmRaKNdIJ2A8eQlNYIlzG7R
+ n1xjLhE/HjluMujJIfbe4rq6MmfaT6Hi9Tv71wmzMQik8z+evNXQoG6t9wX/ufhWe4J26JT0Zgn
+ RVldmxq1Li9V7LIjwRL4Pp1g=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4e1c279ffbf340fb;
-	Thu, 31 Dec 2026 22:22:28 +0000
-X-Mizu-Trace-ID: 4e1c279ffbf340fb
+Received: by smtp.migadu.com with ESMTPS id e1e1842b11cdb02f;
+	Thu, 31 Dec 2026 22:22:30 +0000
+X-Mizu-Trace-ID: e1e1842b11cdb02f
 X-Migadu-Flow: FLOW_OUT
 From: Siratul Islam <siratul.islam@linux.dev>
-Date: Fri, 01 Jan 2027 04:22:20 +0600
-Subject: [PATCH RFC v2 1/4] iio: core: add mount matrix helpers
+Date: Fri, 01 Jan 2027 04:22:21 +0600
+Subject: [PATCH RFC v2 2/4] iio: magnetometer: mmc5633: use mount matrix
+ helpers from core
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -61,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270101-rfc-iio-core-mount-matrix-v2-1-64ac5debb4b0@linux.dev>
+Message-Id: <20270101-rfc-iio-core-mount-matrix-v2-2-64ac5debb4b0@linux.dev>
 References: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
 In-Reply-To: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -69,304 +70,84 @@ To: Jonathan Cameron <jic23@kernel.org>,
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Andy Shevchenko <andy@kernel.org>
 Cc: linux-iio@vger.kernel.org, Siratul Islam <siratul.islam@linux.dev>, 
- hexin@hexin.host, Andy Shevchenko <andriy.shevchenko@intel.com>
+ hexin@hexin.host
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798755743; l=10684;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798755743; l=2311;
  i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=7+WJlmE0DTlD2vuQQojdLwIStfuCkoX9qDaA+8xSxdE=;
+ bh=4zg4fYn2ZOWmPlS/IxFu68pkhRU4AfQcgL9jFQ9AHQw=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
  3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QHktq/KG7F0D5KBlTrtlROpMf5K5wcQNC4lY42Yw0ZcQ9cyJAdupPR7Uku3cIq9bho9LUxfft7C
- JLP2BX7mdWwU=
+ QPDwl/mqMuRFMhCM33EMATeVAxTEQCZjqvAbrodrYeqT5aUV1/4gXBpN6QP8ZrYbLcReUdpKMDw
+ C6G8j6/k6rA8=
 X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
  fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-- Add helpers to core for mount matrix registration
-  so that drivers don't have to reinvent the same process everytime.
-- Add struct iio_mount_matrix_info* to iio_dev_opaque and allocate it for
-  the drivers internally, only when needed. This struct contains the
-  mount matrix and other information passed by the registration helpers.
-- Generate sysfs attributes automatically based on
-  iio_mount_matrix_info
+Use the mount matrix helpers from iio core
+and remove the driver-specific orientation member
+and mount matrix getter.
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
 Signed-off-by: Siratul Islam <siratul.islam@linux.dev>
 ---
- drivers/iio/industrialio-core.c | 150 ++++++++++++++++++++++++++++++++++++++--
- include/linux/iio/iio-opaque.h  |   2 +
- include/linux/iio/iio.h         |   5 ++
- 3 files changed, 153 insertions(+), 4 deletions(-)
+ drivers/iio/magnetometer/mmc5633.c | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/iio/industrialio-core.c b/drivers/iio/industrialio-core.c
-index e96cb271755f..756741bc25bc 100644
---- a/drivers/iio/industrialio-core.c
-+++ b/drivers/iio/industrialio-core.c
-@@ -529,6 +529,13 @@ ssize_t iio_enum_write(struct iio_dev *indio_dev,
+diff --git a/drivers/iio/magnetometer/mmc5633.c b/drivers/iio/magnetometer/mmc5633.c
+index 26c99db1a13a..443cd2873061 100644
+--- a/drivers/iio/magnetometer/mmc5633.c
++++ b/drivers/iio/magnetometer/mmc5633.c
+@@ -95,7 +95,6 @@ struct mmc5633_data {
+ 	struct regmap *regmap;
+ 	struct i3c_device *i3cdev;
+ 	struct mutex mutex; /* protect to finish one whole measurement */
+-	struct iio_mount_matrix orientation;
+ };
+ 
+ static int mmc5633_samp_freq[][2] = {
+@@ -105,20 +104,6 @@ static int mmc5633_samp_freq[][2] = {
+ 	{ 6, 600000 },
+ };
+ 
+-static const struct iio_mount_matrix *
+-mmc5633_get_mount_matrix(const struct iio_dev *indio_dev,
+-			 const struct iio_chan_spec *chan)
+-{
+-	struct mmc5633_data *data = iio_priv(indio_dev);
+-
+-	return &data->orientation;
+-}
+-
+-static const struct iio_chan_spec_ext_info mmc5633_ext_info[] = {
+-	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, mmc5633_get_mount_matrix),
+-	{ }
+-};
+-
+ #define MMC5633_CHANNEL(_axis) { \
+ 	.type = IIO_MAGN, \
+ 	.modified = 1, \
+@@ -127,7 +112,6 @@ static const struct iio_chan_spec_ext_info mmc5633_ext_info[] = {
+ 	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW), \
+ 	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SAMP_FREQ) | \
+ 				    BIT(IIO_CHAN_INFO_SCALE), \
+-	.ext_info = mmc5633_ext_info, \
  }
- EXPORT_SYMBOL_GPL(iio_enum_write);
  
-+struct iio_mount_matrix_info {
-+	struct iio_mount_matrix matrix;
-+	enum iio_shared_by shared_by;
-+	enum iio_chan_type type;
-+	bool output;
-+};
-+
- static const struct iio_mount_matrix iio_mount_idmatrix = {
- 	.rotation = {
- 		"1", "0", "0",
-@@ -545,6 +552,14 @@ static int iio_setup_mount_idmatrix(const struct device *dev,
- 	return 0;
- }
+ static const struct iio_chan_spec mmc5633_channels[] = {
+@@ -498,7 +482,9 @@ static int mmc5633_common_probe(struct regmap *regmap, char *name,
+ 	if (ret)
+ 		return ret;
  
-+static ssize_t iio_emit_mount_matrix(const struct iio_mount_matrix *mtx, char *buf)
-+{
-+	return sysfs_emit(buf, "%s, %s, %s; %s, %s, %s; %s, %s, %s\n",
-+			  mtx->rotation[0], mtx->rotation[1], mtx->rotation[2],
-+			  mtx->rotation[3], mtx->rotation[4], mtx->rotation[5],
-+			  mtx->rotation[6], mtx->rotation[7], mtx->rotation[8]);
-+}
-+
- ssize_t iio_show_mount_matrix(struct iio_dev *indio_dev, uintptr_t priv,
- 			      const struct iio_chan_spec *chan, char *buf)
- {
-@@ -557,10 +572,7 @@ ssize_t iio_show_mount_matrix(struct iio_dev *indio_dev, uintptr_t priv,
- 	if (!mtx)
- 		mtx = &iio_mount_idmatrix;
+-	ret = iio_read_mount_matrix(dev, &data->orientation);
++	ret = iio_register_mount_matrix_from_fw_ext(dev, indio_dev, NULL,
++						    IIO_SHARED_BY_DIR, false,
++						    IIO_MAGN);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to read mount matrix\n");
  
--	return sysfs_emit(buf, "%s, %s, %s; %s, %s, %s; %s, %s, %s\n",
--			  mtx->rotation[0], mtx->rotation[1], mtx->rotation[2],
--			  mtx->rotation[3], mtx->rotation[4], mtx->rotation[5],
--			  mtx->rotation[6], mtx->rotation[7], mtx->rotation[8]);
-+	return iio_emit_mount_matrix(mtx, buf);
- }
- EXPORT_SYMBOL_GPL(iio_show_mount_matrix);
- 
-@@ -597,6 +609,82 @@ int iio_read_mount_matrix(struct device *dev, struct iio_mount_matrix *matrix)
- }
- EXPORT_SYMBOL(iio_read_mount_matrix);
- 
-+/**
-+ * iio_register_mount_matrix_from_fw_ext() - register firmware provided mount matrix
-+ *
-+ * @dev:		device the mounting matrix is read from
-+ * @indio_dev:		IIO device to associate the mount matrix with
-+ * @acpi_method:	(Optional) ACPI method name
-+ * @shared_by:		IIO_SHARED_BY_ALL, IIO_SHARED_BY_DIR or IIO_SHARED_BY_TYPE
-+ * @output:		output if true, input channels otherwise
-+ * @type:		channel type for IIO_SHARED_BY_TYPE
-+ *
-+ * Use this when configurability provided by iio_register_mount_matrix_from_fw
-+ * is not enough, or IIO_SHARED_BY_ALL is not desired.
-+ *
-+ * Returns: 0 if success, or a negative error code on failure.
-+ */
-+int iio_register_mount_matrix_from_fw_ext(struct device *dev, struct iio_dev *indio_dev,
-+					  char *acpi_method, enum iio_shared_by shared_by,
-+					  bool output, enum iio_chan_type type)
-+{
-+	struct iio_dev_opaque *dev_opaque = to_iio_dev_opaque(indio_dev);
-+	struct iio_mount_matrix_info *matrix_info;
-+	int ret;
-+
-+	if (dev_opaque->mount_matrix_info)
-+		return -EEXIST;
-+
-+	if (shared_by != IIO_SHARED_BY_ALL && shared_by != IIO_SHARED_BY_DIR &&
-+	    shared_by != IIO_SHARED_BY_TYPE)
-+		return -EINVAL;
-+
-+	matrix_info = kzalloc_obj(*matrix_info);
-+	if (!matrix_info)
-+		return -ENOMEM;
-+
-+	if (!iio_read_acpi_mount_matrix(dev, &matrix_info->matrix, acpi_method)) {
-+		ret = iio_read_mount_matrix(dev, &matrix_info->matrix);
-+		if (ret) {
-+			kfree(matrix_info);
-+			return ret;
-+		}
-+	}
-+
-+	matrix_info->output = output;
-+	matrix_info->shared_by = shared_by;
-+	matrix_info->type = type;
-+
-+	dev_opaque->mount_matrix_info = matrix_info;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(iio_register_mount_matrix_from_fw_ext, "IIO");
-+
-+/**
-+ * iio_register_mount_matrix_from_fw() - register firmware provided mount matrix
-+ *
-+ * @dev:		device the mounting matrix is read from
-+ * @indio_dev:		IIO device to associate the mount matrix with
-+ * @acpi_method:	(Optional) ACPI method name
-+ *
-+ * New drivers are recommended to use IIO_SHARED_BY_ALL and hence this helper
-+ * to register mount matrix.
-+ *
-+ * Read the mount matrix from firmware. A matrix provided by
-+ * @acpi_method takes precedence over the "mount-matrix" property.
-+ *
-+ * Returns: 0 if success, or a negative error code on failure.
-+ */
-+int iio_register_mount_matrix_from_fw(struct device *dev, struct iio_dev *indio_dev,
-+				      char *acpi_method)
-+{
-+	return iio_register_mount_matrix_from_fw_ext(dev, indio_dev, acpi_method,
-+						     IIO_SHARED_BY_ALL,
-+						     false, 0);
-+}
-+EXPORT_SYMBOL_NS_GPL(iio_register_mount_matrix_from_fw, "IIO");
-+
- /*
-  * Regular abs(LLONG_MIN) causes signed overflow, which is undefined
-  * behavior. This variant avoids that by performing the computation in an
-@@ -1449,6 +1537,15 @@ static ssize_t label_show(struct device *dev, struct device_attribute *attr,
- 
- static DEVICE_ATTR_RO(label);
- 
-+static ssize_t mount_matrix_show(struct device *dev, struct device_attribute *attr,
-+				 char *buf)
-+{
-+	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(dev_to_iio_dev(dev));
-+
-+	return iio_emit_mount_matrix(&iio_dev_opaque->mount_matrix_info->matrix, buf);
-+}
-+static DEVICE_ATTR_RO(mount_matrix);
-+
- static const char * const clock_names[] = {
- 	[CLOCK_REALTIME]	 	= "realtime",
- 	[CLOCK_MONOTONIC]	 	= "monotonic",
-@@ -1541,9 +1638,30 @@ int iio_device_register_sysfs_group(struct iio_dev *indio_dev,
- 
- static DEVICE_ATTR_RW(current_timestamp_clock);
- 
-+static bool iio_mount_matrix_matches_channel(const struct iio_mount_matrix_info *matrix,
-+					     const struct iio_chan_spec *chan)
-+{
-+	if (chan->channel < 0)
-+		return false;
-+
-+	if (chan->output != matrix->output)
-+		return false;
-+
-+	switch (matrix->shared_by) {
-+	case IIO_SHARED_BY_DIR:
-+		return true;
-+	case IIO_SHARED_BY_TYPE:
-+		return chan->type == matrix->type;
-+	default:
-+		return false;
-+	}
-+}
-+
- static int iio_device_register_sysfs(struct iio_dev *indio_dev)
- {
- 	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(indio_dev);
-+	const struct iio_mount_matrix_info *matrix = iio_dev_opaque->mount_matrix_info;
-+	const struct iio_chan_spec *matrix_chan = NULL;
- 	int i, ret = 0, attrcount, attrn, attrcount_orig = 0;
- 	struct iio_chan_attr *p;
- 	struct attribute **attr, *clk = NULL;
-@@ -1567,12 +1685,30 @@ static int iio_device_register_sysfs(struct iio_dev *indio_dev)
- 			if (chan->type == IIO_TIMESTAMP)
- 				clk = &dev_attr_current_timestamp_clock.attr;
- 
-+			if (matrix && !matrix_chan &&
-+			    iio_mount_matrix_matches_channel(matrix, chan))
-+				matrix_chan = chan;
-+
- 			ret = iio_device_add_channel_sysfs(indio_dev, chan);
- 			if (ret < 0)
- 				goto error_clear_attrs;
- 			attrcount += ret;
- 		}
- 
-+	if (matrix && matrix->shared_by != IIO_SHARED_BY_ALL) {
-+		if (!matrix_chan) {
-+			ret = -EINVAL;
-+			goto error_clear_attrs;
-+		}
-+
-+		ret = iio_device_add_chan_devattr(indio_dev, "mount_matrix",
-+						  matrix_chan, mount_matrix_show,
-+						  NULL, 0,
-+						  matrix->shared_by);
-+		if (ret)
-+			goto error_clear_attrs;
-+	}
-+
- 	if (iio_dev_opaque->event_interface)
- 		clk = &dev_attr_current_timestamp_clock.attr;
- 
-@@ -1580,6 +1716,8 @@ static int iio_device_register_sysfs(struct iio_dev *indio_dev)
- 		attrcount++;
- 	if (indio_dev->label)
- 		attrcount++;
-+	if (matrix)
-+		attrcount++;
- 	if (clk)
- 		attrcount++;
- 
-@@ -1607,6 +1745,8 @@ static int iio_device_register_sysfs(struct iio_dev *indio_dev)
- 		iio_dev_opaque->chan_attr_group.attrs[attrn++] = &p->iio_attr.dev_attr.attr;
- 	if (indio_dev->name)
- 		iio_dev_opaque->chan_attr_group.attrs[attrn++] = &dev_attr_name.attr;
-+	if (matrix && matrix->shared_by == IIO_SHARED_BY_ALL)
-+		iio_dev_opaque->chan_attr_group.attrs[attrn++] = &dev_attr_mount_matrix.attr;
- 	if (indio_dev->label)
- 		iio_dev_opaque->chan_attr_group.attrs[attrn++] = &dev_attr_label.attr;
- 	if (clk)
-@@ -1657,6 +1797,8 @@ static void iio_dev_release(struct device *device)
- 	lockdep_unregister_key(&iio_dev_opaque->info_exist_key);
- 	lockdep_unregister_key(&iio_dev_opaque->mlock_key);
- 
-+	kfree(iio_dev_opaque->mount_matrix_info);
-+
- 	ida_free(&iio_ida, iio_dev_opaque->id);
- 	kfree(iio_dev_opaque);
- }
-diff --git a/include/linux/iio/iio-opaque.h b/include/linux/iio/iio-opaque.h
-index 98330385e08d..ffc4a23307d5 100644
---- a/include/linux/iio/iio-opaque.h
-+++ b/include/linux/iio/iio-opaque.h
-@@ -31,6 +31,7 @@
-  * @legacy_buffer_group:	attribute group for legacy buffer attributes group
-  * @bounce_buffer:		for devices that call iio_push_to_buffers_with_ts_unaligned()
-  * @bounce_buffer_size:		size of currently allocate bounce buffer
-+ * @mount_matrix_info:		mounting matrix info of a device.
-  * @scan_index_timestamp:	cache of the index to the timestamp
-  * @clock_id:			timestamping clock posix identifier
-  * @chrdev:			associated character device
-@@ -64,6 +65,7 @@ struct iio_dev_opaque {
- 	struct attribute_group		legacy_buffer_group;
- 	void				*bounce_buffer;
- 	size_t				bounce_buffer_size;
-+	struct iio_mount_matrix_info	*mount_matrix_info;
- 
- 	unsigned int			scan_index_timestamp;
- 	clockid_t			clock_id;
-diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
-index 8b3fd7673293..f7eaaf98aed4 100644
---- a/include/linux/iio/iio.h
-+++ b/include/linux/iio/iio.h
-@@ -135,6 +135,11 @@ struct iio_mount_matrix {
- ssize_t iio_show_mount_matrix(struct iio_dev *indio_dev, uintptr_t priv,
- 			      const struct iio_chan_spec *chan, char *buf);
- int iio_read_mount_matrix(struct device *dev, struct iio_mount_matrix *matrix);
-+int iio_register_mount_matrix_from_fw(struct device *dev, struct iio_dev *indio_dev,
-+				      char *acpi_method);
-+int iio_register_mount_matrix_from_fw_ext(struct device *dev, struct iio_dev *indio_dev,
-+					  char *acpi_method, enum iio_shared_by shared_by,
-+					  bool output, enum iio_chan_type type);
- 
- typedef const struct iio_mount_matrix *
- 	(iio_get_mount_matrix_t)(const struct iio_dev *indio_dev,
+@@ -618,3 +604,4 @@ module_i3c_i2c_driver(mmc5633_i3c_driver, &mmc5633_i2c_driver)
+ MODULE_AUTHOR("Frank Li <Frank.li@nxp.com>");
+ MODULE_DESCRIPTION("MEMSIC MMC5633 magnetic sensor driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO");
 
 -- 
 2.56.1
