@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721150;
-	b=1nXfjMNx6HtLOVZqcVUmGW7QYyZm8SSNkEq1kCs/vigXKmH31WQo3NIsPiEsyuc7yK0u
-	 3NcSVPwKhy/mKsZWRigwIkiso7Ohxk92+8N5NoZsdazlaisAPMTiXypL8d8U3IOZgP3Oy
-	 99gjb9lKFpkNzfv0H3BcTOrRn31NznD1pcfy6NcExKkZvyjPSKQe4/IGbsBC+BkbwdkqN
-	 j1dOgIr7scTFcf5ZhZ84zLTuUGlBf54vQB2A256b3aY4pU040wcvSvEKFp8a8QnQH7Oqb
-	 wkhbqIDVPGeGgffvtb9QvvyuHJjOsg1BBcwPTDdjDw5OWhLcT/xVOxhPcxOBf5qM0+Q==
+	t=1798721623;
+	b=ofxaSnx8cFrxglEQXoHLfJ3425lF/1sYJ5PfFObDuwFOqddA7FRjT+TocdPGTky3FFBY
+	 aupf3daMVV1RBr25Nwc2MtFAxFwe/qM8QNTH4NroEg3JM0PxYfxt1qnvy2L6x4XfdnYkG
+	 idM8Lgp/EEFfhmqtYkLUnzcX7NyKl0NL60j2egHmPh8RW3SpSttHdZyQjhiNP/DtPMs8d
+	 oEFx7b3Tg+Viay+p3JOn1L1C7zzOl4jjbj3u0g1tXqL7hjonBRicWLdJduovaL1dBgjON
+	 Ktn6OFOAaluF34mwQsUKDAo57O8BgtULs1fNxnKv1wdR9bMneJ6gQ4vtFI1RQYSDAwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721623;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=m+MOdtH4D0ADY9FaiqGeJxGN7wkQs+E7/yLZuEZ/Pco=;
-	b=NkgjhRb2ZDe04Rmw98Fv35COyNeNIWkaZInRCCz0FoEPeZVqrMWXQ/+q8Jso6KkDDzTu
-	 rB6y22US6N+I4w/5DS/5BTE2Bb9efT+hUERgSo8LOJZhUW8MjqechdJT8IJZnMDo3B1m+
-	 tRPxg0rVklQGjs1mZ5ERmnigf34UqnJOesiFmGgNOtzAlSBl4dwtXiDbwycvd/5en1PvG
-	 QNYIYYy19Ks3KGZSjAVz4F1HDQrWohR6P2SMM+R7UQStoMr69AgpiPmaDbpH/VSjIy8w3
-	 Qoregg1enTXgEXYnkQ2O5LZ5Og3erV8HMtNf2MZ9jsyowodRulRazJKCQgB87k6K7kA==
+	bh=tQHwHcT6T5gorQsqb3F8dy64ABB5iHcbVpVT0S/pl/s=;
+	b=2T2VGit5D7cIaEoHa+4NV8DusuE5Tb5ofKuEsSAQ5dcQANJGvT+it+PPUQWORoXD5TMP
+	 9426ZzniThvtiMZjbuTdWCzEd9FA8rA4zrstF8bJBlmKTesocgMSYK9mvjnuklgyXfuy1
+	 7rXsUHVV2oBQWo1xY77WDQ1YjEd6mma24SnMSD5yFR/aMhTo4K9G536bYTLWaWY4bU33W
+	 BWjfCuQ9H7AGQKjJ+/UYTlamGPYiTGF9InJmq2/hF1C/lZRcKai5vht7Iz0G3eXGXcpHE
+	 hBTkM0ltEKMhmIQLBeJnK9tLZDRFM41tOnZv8IS9s59KUziaiyTzbhnLNtQBCy4AnSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8aZ4aax;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mI1sJH9r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7938606A683;
-	Thu, 31 Dec 2026 12:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A8D606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 12:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8aZ4aax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C05B1F000DC;
-	Thu, 31 Dec 2026 12:45:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mI1sJH9r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67F121F000DB;
+	Thu, 31 Dec 2026 12:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798721150;
-	bh=m+MOdtH4D0ADY9FaiqGeJxGN7wkQs+E7/yLZuEZ/Pco=;
+	s=k20260515; t=1798721623;
+	bh=tQHwHcT6T5gorQsqb3F8dy64ABB5iHcbVpVT0S/pl/s=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=O8aZ4aaxVQEtq9pDBqyGl2L+0AHEAnnYTA8rV5BocW8FIgapwxWVIu9hd8vaTEjUr
-	 rjF+4BeKnLXzvkbpxIHy3eGCXrM8NB13usxYRya/zTAiik1fm0tNN0y+SgQwTfzKtZ
-	 qxZlxF7+AB5Pr7uMD0EWPCfp6eTvq2JUMqjqZhDQJSvT8COtU2PqMOu7P523D7WfDi
-	 FdBUi5UHOtPJWyn/LqD6lppeikqt2REcPD/nV6wbLge7/1mK4ZyzSHAJRJNOAzJEcF
-	 k/+YA66vCFPnBU0Jkqv5I7hwAKhSr0gUJqH2YuOH5f0jftPj9fcaCaxQ5gVe7CmzBU
-	 Wh2htqloZy/EA==
-Date: Thu, 31 Dec 2026 12:45:42 +0000
+	b=mI1sJH9rRLh8ZIJ46mhn+NSi1X4mwCB96YQRg2mMVRVu8TCojX8pH5pfxOf2MJR53
+	 giKthuKy6CRANAEyjY4yvZixReUYudCGDhDFMvnE0fqaXbUgAa2Xbuu6Jhu8Mt/fmz
+	 cvjHgjptNGQwq3ky/IUEzGTt4P+vUUt/WrdtXGVDoSAkz9/GKJo+STLxg5rQO2fYs7
+	 9j26RLBnTd3EcF8dZs9FOzPi+iPo9+4RdBA6vII8EgVOGQCFJRXPLleRUNIttFmfUo
+	 KAJHH7ikt1IVisMikxB91DKj8ujfkSD3eVnD0QkuXTLWkPzHliWlPGBxsWdRjryv96
+	 mRs8lAI9rrS5w==
+Date: Thu, 31 Dec 2026 12:53:36 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Pablo Gonzalez via B4 Relay <devnull+pablogs.pablogs.dev@kernel.org>
-Cc: pablogs@pablogs.dev, Alex Lanzano <lanzano.alex@gmail.com>, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: imu: bmi270: export SPI device ID table for module
- autoloading
-Message-ID: <20261231124542.31fed7ef@jic23-hlaptop>
-In-Reply-To: <20261230-bmi270-spi-modtable-v1-1-ccce15a4af91@pablogs.dev>
-References: <20261230-bmi270-spi-modtable-v1-1-ccce15a4af91@pablogs.dev>
+To: Bayram =?UTF-8?B?R8O2aw==?= <bayramgokdev@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rui Miguel Silva
+ <rmfrfs@gmail.com>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH 1/6] iio: gyro: fxas21002c: Fix selection of the
+ full-scale range
+Message-ID: <20261231125336.15268b2b@jic23-hlaptop>
+In-Reply-To: <20261230201012.1070-2-bayramgokdev@gmail.com>
+References: <20261230201012.1070-1-bayramgokdev@gmail.com>
+	<20261230201012.1070-2-bayramgokdev@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -62,32 +62,67 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 30 Dec 2026 19:20:41 +0100
-Pablo Gonzalez via B4 Relay <devnull+pablogs.pablogs.dev@kernel.org> wrote:
+On Wed, 30 Dec 2026 23:10:06 +0300
+Bayram G=C3=B6k <bayramgokdev@gmail.com> wrote:
 
-> From: Pablo Gonzalez <pablogs@pablogs.dev>
-> 
-> The SPI core reports devices to user space with a "spi:" modalias, even
-> when they are described in devicetree: spi_uevent() emits
-> MODALIAS=spi:bmi270 for a "bosch,bmi270" node. The driver only exports
-> its OF match table, so the module has no "spi:" alias and is not loaded
-> automatically when the device is registered.
-> 
-> Export the SPI device ID table with MODULE_DEVICE_TABLE() so that the
-> "spi:bmi260" and "spi:bmi270" aliases are generated.
-> 
-> The issue was found with Claude, an AI assistant, which also helped to
-> draft this changelog. The code change was written by hand. The new
-> aliases were checked with modinfo, and modprobe -R resolves them to
-> bmi270_spi. Not tested on hardware.
+> fxas21002c_range_value_from_fs() returns the index in the range table as
+> the value of CTRL_REG0[FS]. The first entry of that table, 4000 dps, is
+> only reachable with CTRL_REG3[FS_DOUBLE] set, so with FS_DOUBLE cleared
+> the field value is one less than the index. The read path takes this into
+> account, the write path does not.
 
-This extra info belongs below the --- not in the commit log.
+When referring to the read path I would explicitly call out
+fxas21002c_range_fs_from_value() as it is easy to compare the two functions=
+ and
+see the mismatch.
 
-Dropped that whilst applying. Applied to the fixes-togreg branch of iio.git.
+>=20
+> As a result, asking for 2000, 1000 or 500 dps selects 1000, 500 or
+> 250 dps. Asking for 250 dps writes 4 to a two bit field, which selects
+> 2000 dps.
+>=20
+> Return the index minus one when FS_DOUBLE is not used.
+>=20
+> The problem was found, the fix written and the checks done with the
+> assistance of the AI coding assistant Claude Opus 5.6 (Anthropic, model
+> claude-opus-5-6), operating as Claude Code under developer supervision
+> and review. The field values were checked against the data sheet and the
+> selection logic was run in a small user space program. Build tested
+> only, no hardware was available.
 
-Thanks,
+All this information either belongs in the cover letter or below the ---
+We don't want detailed info on use of LLMs in the commit log where it
+is effectively noise.
+
+Hopefully someone can sanity check this on the actual hardware.
+Your logic seems correct.
 
 Jonathan
+
+>=20
+> Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
+> Signed-off-by: Bayram G=C3=B6k <bayramgokdev@gmail.com>
+> ---
+>  drivers/iio/gyro/fxas21002c_core.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/iio/gyro/fxas21002c_core.c b/drivers/iio/gyro/fxas21=
+002c_core.c
+> index c2feac450..b48dd886e 100644
+> --- a/drivers/iio/gyro/fxas21002c_core.c
+> +++ b/drivers/iio/gyro/fxas21002c_core.c
+> @@ -278,7 +278,8 @@ static int fxas21002c_range_value_from_fs(struct fxas=
+21002c_data *data,
+>  	if (ret < 0)
+>  		return ret;
+> =20
+> -	return i;
+> +	/* The first entry of the table is only reachable with FS_DOUBLE set */
+> +	return fs_double ? i : i - 1;
+>  }
+> =20
+>  static int fxas21002c_mode_get(struct fxas21002c_data *data)
+
