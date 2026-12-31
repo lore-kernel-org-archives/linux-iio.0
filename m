@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726176;
-	b=QEeIF6HaUb8RbIKEQpD0Bx6SznjWsQ24uCGEmszEgKaVKdd7IjSAmqbUxmfAce2FGNFW
-	 z70fJnX548Y4g8fHXX0puk5Ite+YOraK5pifd1se8VhdSETtvk8fymV098nff3BuowUHC
-	 EGPzss5K9SHh1bYYKFpLVSDtmKH6Np7T+7REMjdoIZYuFCwgQOFQjD2iUlLlmBwKfpFEf
-	 mpx1Z+3jOwhWn00carakxzIC06VctoR3mPzixXja49PqMUTWKqpzq9FGTp2fUaqz+hy5J
-	 cXfmbhon0oydF/BYJJAZoCjpM4mNzlyWgud/1y97vXsJrPm03m33EdFpIY5IuvHAFHQ==
+	t=1798726522;
+	b=QU+froD2BxZH/KdARzeVy75eVhUofFTOi5yIqHKiai5WNd5rOT3x/QzDoZxU5s2b8cRP
+	 Ja4AM7EZOx7/mhv+7d2UhDJWhYBfCblhjWNz9W753pjSMjUjPW2vtTcMgVRxI4mEfv2JW
+	 3bB42sNL/Ap+j7TLEEYomq/2FgQZ1GI2OkQwiSF6yM/3EYncrnR2Bo5IYtJINv9kCESEq
+	 6NNaLQxUFd5CHAZQMERdgqPbcH/KfhHbMbOfRVD438/NeZV8vdCudo5JW72oSOsqEDoN+
+	 PC+qvbwKtiDSVhlr6Cm18nYcFNrkNAtwDP8UstzJI6XV93RCV3DB2U5mFMzLI1BNaKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726176;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726522;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nbPIEcPVHJ+XLZ6HHm4fkVfLotNFeEvJq+dLCuezrBs=;
-	b=5GOMgzUmXC2VnTr37NCmxfFQzejlM2BumDPTAIfo72/1zQthcBln6JOg+eLmaJk2E/C+
-	 5oqqRDjIYaO35mfX35KJSeWS2T5E1Fnhy2LB3N/XgYuT/K5SY8BH6n+dW1apdq7b7vejd
-	 UcRdgkG5MpucNK6xdcK5UAehCWQbEguvRbHHbPBBkfRtMIde7X3iS51e/zE3kKrxMNyCU
-	 MjJJHP3qsqRApPIcPXUkNWa7w7iFJ4v/+6DY7UKPq5ZbVFJVGcLBdgnM39Z0GeT7DxNgG
-	 xcxzaZUjOycqlUbPFHmlw+FZhlcY0np8mwXg8GEhT43j1vuqjBQlXNMVegQa7OfHMLw==
+	bh=jZaBMneG2RUstzMh5CWMDQEvOQaNieYoHNnYHYljO4s=;
+	b=GzzYGUSqosNYsDUos8h5BdMES5uq2/N5N8y4kZGXuR41V1CfClqwRTPqObs9SBl/wDyk
+	 WaL83scPxU1tXMkMpbrZJSF61IWtTWsKHsaL2An8r7HZfgw8LbN4Bja8wObEXgKyy1YKx
+	 5Azr0FBzx+v1b+qfkyghEAGm9RAUsdJ8bpATheFcCBkDKyBBvvRBvIGVArl3bwvZRSTxt
+	 aiE5+QmazjfxqVpjTl7xaZ8Ae+yAKH/vjHanYNA0Nh1UeS6hmz8vkTWciBESePJUmwg9m
+	 iiHPqAYhEa5A2i0p3AEhYqSqzwtKDRpvC8HDxLmb3VnRhT1+nwAr5K7IZX9fQVqnErA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmzlgQAH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WR8I4hCL;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E233C606A31F;
-	Thu, 31 Dec 2026 14:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12B6606A683;
+	Thu, 31 Dec 2026 14:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12B6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmzlgQAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5611F000DB;
-	Thu, 31 Dec 2026 14:09:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726175;
-	bh=nbPIEcPVHJ+XLZ6HHm4fkVfLotNFeEvJq+dLCuezrBs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jmzlgQAHm6+Qp8hIQQU8XKMzQM3zRQcEFz2vCt/9qlmmNt0OU+5qFLnSVDMtF2gJS
-	 RtOyhy/DhK/4a1WerRHUv7pnIcl+GkuQX8t2U2yaCdE7IGwsH2QPi7RJxf/6zIra1d
-	 TLqc5ldeUgQ03g+XkaxZ636okPYXZZKjh6qtVFJjREx9VdPt4bNGq4MEnjZKLIXy9N
-	 /tI//YMZQZ2A+vXepQK/Ga8a+diUlYLQpfayZyra/3MmqMPUXcw0P7lQWnX0VhKcAW
-	 NwxUKzNJ1ycqdnOh+5R203HKmt0mUMQjIywwPfqBAJcAOVbk0TdVJMMbN/REWIeo0p
-	 QLsKv+laT2Nrg==
-Date: Thu, 31 Dec 2026 14:09:27 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iio: magnetometer: Add Bosch BMM350 driver
-Message-ID: <20261231140927.253cbd6a@jic23-hlaptop>
-In-Reply-To: <20261230095035.33492-1-me@jakkapong.dev>
-References: <20261230095035.33492-1-me@jakkapong.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WR8I4hCL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=jZaBMneG2RUstzMh5CWMDQEvOQaNieYoHNnYHYljO4s=; t=1798726521; x=1799936121; 
+	b=WR8I4hCLpy3BITrlbt7qYKDSin0jq9nue3/AzDWpX8N9NmnfwQLC3Z//4mK9kzk3l4MNuenpIm0
+	6qH7CVoaaqZHxLE7Ghy2q5bwI35UCmxid4SoxdJy6NKnJETocM156pza6qMCkFdGGfLebYBR6+KXJ
+	D0dxTmxbYMOz7xAbb23RR6axxF3Jyw7TVtD/fKRnIC62w2lo1dQDW5UQTz2ricPR7vt2clTQm4Ti6
+	+cKBYxDxBx4GSHts0C17KkrNDY4WPu2Iv8t8TRgHeze5tCEu2LgTPVVLx4OiGeYgUPjc4SO40uOG9
+	asT2QojRZ1Pbae5f028B3mzaoiL0yIV/M2/A==;
+Date: Thu, 31 Dec 2026 15:15:09 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Carson White <carsonwhite060@gmail.com>, khilman@baylibre.com,
+ aaro.koskinen@iki.fi, andy@kernel.org, bavishimithil@gmail.com,
+ conor+dt@kernel.org, devicetree@vger.kernel.org, dlechner@baylibre.com,
+ krzk+dt@kernel.org, linux-iio@vger.kernel.org, linux-omap@vger.kernel.org,
+ nuno.sa@analog.com, robh@kernel.org, rogerq@kernel.org, tony@atomide.com
+Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
+ the Galaxy Tab 2 ALS
+Message-ID: <20261231151509.6215461e@kemnade.info>
+In-Reply-To: <20261231122428.697126dd@jic23-hlaptop>
+References: <20261231031457.56-1-carsonwhite060@gmail.com>
+	<20261231122428.697126dd@jic23-hlaptop>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,75 +69,42 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 16:50:33 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
-
-> Add a driver for the Bosch BMM350 three-axis magnetometer on I2C, and
-> add the part to the existing BMC150 magnetometer binding.
+On Thu, 31 Dec 2026 12:24:28 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
+[...]
+> If it's an external temperature sensor that should be defined for
+> other dt and the channel should always be voltage.
 > 
-> Direct reads of X, Y and Z at a fixed 100 Hz with two-sample averaging.
-> Compensation uses the Bosch SensorAPI v1.10.0 fixed-point arithmetic.
+> So my immediate assumption would be this is a simple bug and we should
+> just change the channel type, but perhaps I'm missing something.
 > 
-> Tested on a Raspberry Pi 4 (5.10, compatibility build of the driver) with
-> a DFRobot SEN0619: probe, reads, suspend and resume callbacks, remove and
-> re-probe. For the same raw samples and OTP words the output is identical
-> to the Bosch SensorAPI, on all three axes. Not tested: current
-> kernel, DT supplies, I3C.
-> 
-> Changes in v2:
->  - Patch 1: add to bosch,bmc150_magn.yaml instead of a new file, and add
->    an I3C example (Krzysztof).
->  - Patch 2:
->    - Renamed masks, ODR table, regmap_bulk_read() for the OTP, no chip
->      ID check, no DMA-safe buffer, inlined small read helpers,
-
-Ah. That wasn't my intent. It can still be useful to do an ID check, just
-don't error out on failure to match. Typically we do dev_info(dev, "Unknown chip id\n")
-or something like that but then carry on.
-
->      dev_get_drvdata() and pm_sleep_ptr() for PM, SPDX line alone for
->      the license (Jonathan).
->    - Range check in the Q16 division, length check in the regmap bus
->      read (sashiko).
->  - PMU_CMD_UPD_OAE is not needed: the ODR and averaging are written once
->    at probe, with the chip in suspend mode, and apply when it enters
->    normal mode. The command is only for changing them in normal mode.
->  - Restoring the configuration after a power loss on resume is left for
->    a later patch.
-
-https://sashiko.dev/#/patchset/20261230095035.33492-1-me%40jakkapong.dev
-
-Has some feedback. Some of it is roll back from error which is only
-necessary if a repeat of what ever action got us to the error will not
-correct it.
-
-The one about committing staging registers looks interesting but I didn't
-dive into the datasheet to check it.
-
-
-I'm not bothered by the power management one.
-
-Anyhow, please take a look.
-
-thanks,
-
-Jonathan
+That is also my opinion here, given the fact that there are just a few
+device trees in the kernel using it. There is a similar issue with the
+twl6030 btw. But there I must check. 
 
 > 
-> v1: https://lore.kernel.org/r/cover.1797947225.git.me@jakkapong.dev
+> > 
+> > Patch 1 documents the selector, patch 2 adds it to the ADC driver
+> > and patch 3 switches the two tablets. Please take the driver before
+> > the DTS change. Old firmware retains the original raw-only route.
+> > An old driver cannot resolve the new selector.
+> > 
+> > I have no tablet for hardware testing. I traced the firmware and
+> > driver paths with Coevon. In a separate QEMU test on x86_64 and
+> > i386 I used the actual ADC conversion, rescale and lux routines,
+> > with simulated register reads, trim data and completion. The new
+> > route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
+> > raw reading remained 2048. These are software test values.  
+> I'm curious to how the old route gave anything at all. Would have
+> expected an error return.
 > 
-> Jakkapong Saksrisuwan (2):
->   dt-bindings: iio: magnetometer: bosch,bmc150: Add BMM350
->   iio: magnetometer: Add Bosch BMM350 driver
+> Ah well, mysterious.
 > 
->  .../iio/magnetometer/bosch,bmc150_magn.yaml   |  24 +-
->  MAINTAINERS                                   |   5 +
->  drivers/iio/magnetometer/Kconfig              |  11 +
->  drivers/iio/magnetometer/Makefile             |   1 +
->  drivers/iio/magnetometer/bmm350.c             | 902 ++++++++++++++++++
->  5 files changed, 942 insertions(+), 1 deletion(-)
->  create mode 100644 drivers/iio/magnetometer/bmm350.c
-> 
-> 
-> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+Added that snippet to a system with a twl6032:
+[    7.672943] iio-rescale current-sense-shunt: source channel is not supported
+[    7.672943] iio-rescale current-sense-shunt: probe with driver iio-rescale failed with error -22
 
+I guess it just flipped through during testing.
+
+Regards,
+Andreas
