@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798755755;
-	b=kapIiGQiP3UUWvzELD1Zx8YT3oTmykgw4sWKgej201VP6nskF0uXjJ5sasm7B48qbOCy
-	 uFckLTKiyuR51TiAk0/vab89jzGbg6BxnYUSO0uC/mY6GoDIrLLmD48OymadkHd4HqgMK
-	 6hWdqSIigF6b+hrjlpxyopSARrqK9DA0jSS13z9NrWS4IyYrkS8U4UfVAPZomrotx+iMC
-	 0v1jc0cpcLK4zAElQPe5ZRsSlMlBQlOp6vUGPNJ+gjKqEObxkSbRXJKFqRRG2GGgEzM3Q
-	 MmYxF6awhtWV5jEMIOsab8BBHhR24GL+g+Iwcm4DJMmasAhwwFoFMvBLq2ADC9GfWlA==
+	t=1798755757;
+	b=BIsOfW13gr8IfPXBeLDebmv32Oaei7audxYuwssDyPNPoYMnoNuohXsO6uqamxBPEGKu
+	 iMrYVd8L0dC/E1MkV1vJgk0LHEKsVSgeCoXtHHYnagPgYC503+hjSq0ws6ZkYW2jIYUOF
+	 jdlHAGDbiufhV8kyEnQCAKoqJb5pNqa40RBKYUdewCll7ocrGDGXcmomOIPCGCb+gUzFF
+	 DEefgNxBF9S1pIMksSXvSK1IlM/MXV3VNi3zvbp7VHZh4sii1HmzJy88pCqlXggYamrTP
+	 +N+jhaKcreSbDSzHuzcNFRI9y+rJfW9myAHsPQHADAchl26ZeC1wa+cNrpuT+t7mUXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798755755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798755757;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kX+fWZ7wt33UAZCerQ1q0+K/QAcExv7PU0z7RnoZ2mY=;
-	b=Yjd6e3Kj78Y+if9q1PBVYO4WXHaqCETXLNIf+wKUEyQxT8Xj0uSOoWZvBNDwts7W6drt
-	 Ag5ZwUQINGdtSTXEtz/a/HbFi3qv71ntSy9UIS+AQHHQLNVMljnsQAxOhZqDLLMzkiI2u
-	 abVZeyEdHt5Gm5mW1pOCBOh+AENbWLGotRqIN2WoYPlFkLLAAjAeCUr7N0AYWdVICYeZ5
-	 /kJsJHBHZOBKm8A7Oc9pfCS9Ak/aafw7JlHp1Ko0ol0DPl35pOLXZuUo8K3nOGnint6jU
-	 FeKoL0XYBOK6NTZkeJVRleCAdUeZBsIhUJWzGNwiGfrQK5cvQ+NhQTtVpFaTaO4UU7Q==
+	bh=7diyPVchOPCfq7dsi1VK3wSy5FJRLtyAyhQKj1R0jpE=;
+	b=Ajpp5phlFRP8m5V2KkzyUA7L5yiWzr3yuWCKnEqTvrnZeNWcH7M4d0JgY6OmPcMC4zW8
+	 t9TDFAuVydHo+wyZlUGhaElOR5A6gC99S4fbsRQLhMoI5n0b8Q69MclWH6XDI8Dym8TAZ
+	 xdjQxDdQcXLicfCP5wtsZoDWqhhq/2oYNYyu/pqIKlI34mVUrZK0pXieEMDWDn9+vXEup
+	 fKysjjrv/yZvtPOYANVwUnXT0vhq/+2LUm4OWklXMXOI8BlsWvC7Mx8W5EJ51XLWzptQ7
+	 ylguY+wGh/dtVoJOIZaFk2hocgfHD34QlJqhd9auF2s+9Xn74YSKz0wE52d7RvxvjdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cuDhWqkY;
-	arc=none smtp.remote-ip=91.218.175.121
-Received: from out-121.mta0.migadu.com (out-121.mta0.migadu.com [91.218.175.121])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="P/xIwKSX";
+	arc=none smtp.remote-ip=91.218.175.125
+Received: from out-125.mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F445606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F445606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0477606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0477606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cuDhWqkY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P/xIwKSX
 X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=z9JGnNovAIV4iSIhmDB2h9rCt1nqiKIMYhcLoRLYOMo=;
+DKIM-Signature: a=rsa-sha256; bh=RAEYduqzLXV7lzdj/HZxqoLxBVgSmUeIH6XLJ2rzvyY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798755752; v=1; x=1799360552;
- b=cuDhWqkYO6CGY7ToxdAqlyCE8FeEDV8QUdVSTKZiDfx+mrRIpkS2s5jAZOyFQGs21NXYMZU5
- wJspmaet8uwo9sx5k9zGG/weF6s7DWc1JEtBrg0KvdDcWm12AwIAWLIbTLYrZzOCF1DQXII0yz2
- Z4C/7IZDG/76dNBuqfF9gOaA=
+ t=1798755754; v=1; x=1799360554;
+ b=P/xIwKSXSvtAHF+xzHZDqEE87nj57n5OrljBsjAh/OmPQn8KPnh/o0yBmAFzFrMPxAUkExOg
+ PwbIVbSH/j80XRwAh+x2xgcRHn0wW+BlPhGFGIWbeb/Q8v+qqyZniJX9jlkMp2VdTa2Dq9BPYjZ
+ 5XTp+wlhR+ypwv98rqBCXFbQ=
 X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5e5b1776d6c4fcc3;
-	Thu, 31 Dec 2026 22:22:32 +0000
-X-Mizu-Trace-ID: 5e5b1776d6c4fcc3
+Received: by smtp.migadu.com with ESMTPS id 21f73a46b418e4e6;
+	Thu, 31 Dec 2026 22:22:34 +0000
+X-Mizu-Trace-ID: 21f73a46b418e4e6
 X-Migadu-Flow: FLOW_OUT
 From: Siratul Islam <siratul.islam@linux.dev>
-Date: Fri, 01 Jan 2027 04:22:22 +0600
-Subject: [PATCH RFC v2 3/4] iio: accel: bma180: use mount matrix helpers
+Date: Fri, 01 Jan 2027 04:22:23 +0600
+Subject: [PATCH RFC v2 4/4] iio: accel: stk8ba50: use mount matrix helpers
  from core
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270101-rfc-iio-core-mount-matrix-v2-3-64ac5debb4b0@linux.dev>
+Message-Id: <20270101-rfc-iio-core-mount-matrix-v2-4-64ac5debb4b0@linux.dev>
 References: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
 In-Reply-To: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -72,92 +72,78 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: linux-iio@vger.kernel.org, Siratul Islam <siratul.islam@linux.dev>, 
  hexin@hexin.host
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798755743; l=2665;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798755743; l=2080;
  i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=z9JGnNovAIV4iSIhmDB2h9rCt1nqiKIMYhcLoRLYOMo=;
+ bh=RAEYduqzLXV7lzdj/HZxqoLxBVgSmUeIH6XLJ2rzvyY=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
  3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QP2YvxMWH2Lr+ZrOq7jHSfInWFAeJ+htxGawhzEdl6Ey8Gp9HyG5WPrStB56teyRZBRGRpoEZ/7
- Z9sIbmCuaZgk=
+ QNW3xvPGtr9vwC6hb+qi4frh7q+fLdRN38fRRji2x7xJcDa/f+2akIVktHXRmCLKEoe5t/+hK/Q
+ pi4zJOrl9+AU=
 X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
  fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
 Use the mount matrix helpers from iio core
 and remove the driver-specific orientation member
-and mount matrix getter.
+and mount matrix getter. The core now handles the ACPI
+to "mount-matrix" property fallback too.
 
 Signed-off-by: Siratul Islam <siratul.islam@linux.dev>
 ---
- drivers/iio/accel/bma180.c | 22 ++++------------------
- 1 file changed, 4 insertions(+), 18 deletions(-)
+ drivers/iio/accel/stk8ba50.c | 27 ++++++---------------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/iio/accel/bma180.c b/drivers/iio/accel/bma180.c
-index fb10e5c2897c..6f2508f8f14b 100644
---- a/drivers/iio/accel/bma180.c
-+++ b/drivers/iio/accel/bma180.c
-@@ -132,7 +132,6 @@ struct bma180_data {
- 	struct i2c_client *client;
- 	struct iio_trigger *trig;
- 	const struct bma180_part_info *part_info;
+diff --git a/drivers/iio/accel/stk8ba50.c b/drivers/iio/accel/stk8ba50.c
+index 1ba15ac9f621..c600ade0a182 100644
+--- a/drivers/iio/accel/stk8ba50.c
++++ b/drivers/iio/accel/stk8ba50.c
+@@ -102,26 +102,10 @@ struct stk8ba50_data {
+ 		s16 chans[3];
+ 		aligned_s64 timetamp;
+ 	} scan;
 -	struct iio_mount_matrix orientation;
- 	struct mutex mutex;
- 	bool sleep_state;
- 	int scale;
-@@ -625,15 +624,6 @@ static int bma180_set_power_mode(struct iio_dev *indio_dev,
- 	return ret;
- }
- 
+-};
+-
 -static const struct iio_mount_matrix *
--bma180_accel_get_mount_matrix(const struct iio_dev *indio_dev,
--				const struct iio_chan_spec *chan)
+-stk8ba50_get_mount_matrix(const struct iio_dev *indio_dev,
+-			  const struct iio_chan_spec *chan)
 -{
--	struct bma180_data *data = iio_priv(indio_dev);
+-	struct stk8ba50_data *data = iio_priv(indio_dev);
 -
 -	return &data->orientation;
 -}
 -
- static const struct iio_enum bma180_power_mode_enum = {
- 	.items = bma180_power_modes,
- 	.num_items = ARRAY_SIZE(bma180_power_modes),
-@@ -641,15 +631,9 @@ static const struct iio_enum bma180_power_mode_enum = {
- 	.set = bma180_set_power_mode,
- };
- 
--static const struct iio_chan_spec_ext_info bma023_ext_info[] = {
--	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, bma180_accel_get_mount_matrix),
+-static const struct iio_chan_spec_ext_info stk8ba50_ext_info[] = {
+-	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, stk8ba50_get_mount_matrix),
 -	{ }
--};
--
- static const struct iio_chan_spec_ext_info bma180_ext_info[] = {
- 	IIO_ENUM("power_mode", IIO_SHARED_BY_TYPE, &bma180_power_mode_enum),
- 	IIO_ENUM_AVAILABLE("power_mode", IIO_SHARED_BY_TYPE, &bma180_power_mode_enum),
--	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, bma180_accel_get_mount_matrix),
- 	{ }
  };
  
-@@ -667,7 +651,6 @@ static const struct iio_chan_spec_ext_info bma180_ext_info[] = {
- 		.storagebits = 16,					\
- 		.shift = 16 - _bits,					\
- 	},								\
--	.ext_info = bma023_ext_info,					\
- }
+ #define STK8BA50_ACCEL_CHANNEL(index, reg, axis) {			\
+ 	.type = IIO_ACCEL,						\
+-	.ext_info = stk8ba50_ext_info,					\
+ 	.address = reg,							\
+ 	.modified = 1,							\
+ 	.channel2 = IIO_MOD_##axis,					\
+@@ -413,11 +397,11 @@ static int stk8ba50_probe(struct i2c_client *client)
  
- #define BMA150_TEMP_CHANNEL {						\
-@@ -931,7 +914,9 @@ static int bma180_probe(struct i2c_client *client)
- 	data->client = client;
- 	data->part_info = i2c_get_match_data(client);
+ 	data = iio_priv(indio_dev);
  
--	ret = iio_read_mount_matrix(dev, &data->orientation);
-+	ret = iio_register_mount_matrix_from_fw_ext(dev, indio_dev, NULL,
-+						    IIO_SHARED_BY_DIR, false,
+-	if (!iio_read_acpi_mount_matrix(dev, &data->orientation, "ROTM")) {
+-		ret = iio_read_mount_matrix(dev, &data->orientation);
+-		if (ret)
+-			return ret;
+-	}
++	ret = iio_register_mount_matrix_from_fw_ext(dev, indio_dev, "ROTM",
++						    IIO_SHARED_BY_TYPE, false,
 +						    IIO_ACCEL);
- 	if (ret)
- 		return ret;
++	if (ret)
++		return ret;
  
-@@ -1132,3 +1117,4 @@ MODULE_AUTHOR("Kravchenko Oleksandr <x0199363@ti.com>");
- MODULE_AUTHOR("Texas Instruments, Inc.");
- MODULE_DESCRIPTION("Bosch BMA023/BMA1x0/BMA250 triaxial acceleration sensor");
- MODULE_LICENSE("GPL");
+ 	data->client = client;
+ 	i2c_set_clientdata(client, indio_dev);
+@@ -574,3 +558,4 @@ module_i2c_driver(stk8ba50_driver);
+ MODULE_AUTHOR("Tiberiu Breana <tiberiu.a.breana@intel.com>");
+ MODULE_DESCRIPTION("STK8BA50 3-Axis Accelerometer driver");
+ MODULE_LICENSE("GPL v2");
 +MODULE_IMPORT_NS("IIO");
 
 -- 
