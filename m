@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725084;
-	b=QHgzQodZCPiHOWeZj3hDn0mc0UhT2Q6HxT32PhUckCZsyAMPHDJnOyPCOPBFuEPdhrNG
-	 ItM1amxb8DD69yw0iQEu+2qxXWwZTxie7stYrczlgDmijD612iPwPQul5+Z4MmK0rM6e7
-	 V4eXGtiVX6SaeiFx3ZJJKxjvyPy4mlnuYOQ7cWans439Cn5wFGbCl8B5neNlF35x2RnxA
-	 wq3EslUzMFCaIvuclcsgGSC8sOlM1Wlu1tCleBnS17sVc4kUFcRDzWYqn14LrwfSNrsb8
-	 pl6MwrJjEbM9ct4g2m7HiJdukZ/ULNeGkHYPCdSODZSmsSdxtj/jmXd+psPBbtwM9jg==
+	t=1798725989;
+	b=0Ztbb+tYJf0ktETjQggEUYuZuOFTWbSbvY9OySMniPJmPWPEW68B4CmRs0KVD8RBin2v
+	 gtgVPI1Peh8e2mSsRAHNLH7BvHYwL38Hln3Q3S9YkkM+6afJ5V4HRQERSmO2OcRGa0Oj3
+	 S+JK6kZazr5ulY1ijtaUuSsEDh/o0viJ3iw4AvwP4UJMnqZNAqsvU1f/ZiRzPVqEmjT9E
+	 um2jaQIPgXu3eqaA/EiRyo+yLsPe4xTvuyazVrNcxh1gkDQGytfGhdYzXU4vrW9n9/ft1
+	 cmDM4KieO0Zg9haKAsgMBmPK0+gzsjC/mVv4xDuil0uKZmudKZwsZyW+AZ71NRJfAIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725084;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TeX5Fe+6yAy4clvI9aU1GGOfVDvFnvymeIH9XorErsY=;
-	b=CY9h6T90w5nMdx1lyPZbvyjJ3S7ui8jnjJoCzJIygJU+hyKY9m5Elsa9b9IChbnCIeyW
-	 WyD/wg8P6HqS7io1ZBYvzaaVb8jzFV4dB0Oj9ESVL8z5rzuahHzDPoV0sSRsGiUMrUs3a
-	 ja63FbrcFAd85MaVhh2qzRLB3Z2X5Mz7/zv4+J/lEx3oeoy9+A5vRZv4ycjhWQuOymDPc
-	 UkFsNmAGNCnCH/1gHv8GuobUPw2VMP2PB6t6EtJoWWu3l28Ix4FZskvwCQhRZX0KqFfXs
-	 NZpX38pkZz7qTKOPIX3a//QIOHtua8eAbuMKMS96Ct8mcR2PisBDA0ZmyPYv6aEfKwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725989;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
+	 Date;
+	bh=r1yKn497AnpAC5GrrL/s4PM8Vm1pfxRY8vgDjZh2hyI=;
+	b=lf+GWcucc1c7fA/eb7jlH2cZ5A1vZvcgEvbzp04kDvILCCFGYLu5MPwoK6GbeGhZSOi6
+	 dIbU1/Nchvt3aaYq3odi91CcSmEpts8+j86Jb1/2C37Pk6PlnYTLc1ZT32DrlT/wjhi1G
+	 4CdC34iBjCpIQQd8zSTAVHfwTzp1rBhcJUYmYJQOQltyb62e+yYEQAxpuxc7GCEjF5Y5L
+	 yhC3OcpYi34f//7Zq71XJPz8b9ZUSr1AeQVLk8VeEa28GVEF6lFg/2IqRFL0FrEZXaq8b
+	 kXEo126PNTAcbOECVkXxsF3SSm+fyZjuJpdnvgpVxlNwVLFvExAl3JJdv6Al29F1XAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2xhAOg1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L9YwE11H;
+	arc=none smtp.remote-ip=95.215.58.66
+Received: from out-66.mta1.migadu.com (out-66.mta1.migadu.com [95.215.58.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF73606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 13:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C09606A31F
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 14:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C09606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2xhAOg1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520801F000DA;
-	Thu, 31 Dec 2026 13:51:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798725084;
-	bh=TeX5Fe+6yAy4clvI9aU1GGOfVDvFnvymeIH9XorErsY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=O2xhAOg1mkDDY+o2v4VlhmxhmHYFTHnP3NwUpApg2HuRsYFWLHdlPozGlUHPawcGt
-	 0k8DTynSrVEc1s6IeEajKqIqIOqliDAUzBBVavFhQPRdZpbpn3Y+AS94mUpSTSYH17
-	 BqYgsT4k+YimJZPIQQ4d4/EVooIe0pcLRPDbA4nwt/QUzI0ikcHeVJVWIK2TwNlZQE
-	 oWrLJf5wPcndiDgSonxtC8jYKBwBaKyROCGFcQr3uxkEIk83Ahwu1kpcdalTDyIdhK
-	 Y0JOp4jU/OErJd8HeDmlU958mXNX1Kj7wLuyeYoaDINNOnIqwZhBmhRaNvZtLK86CT
-	 xTbkxth0ttWXA==
-Date: Thu, 31 Dec 2026 13:51:15 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Alexandra Diupina <adiupina@astralinux.ru>
-Cc: Mudit Sharma <muditsharma.info@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Javier Carrasco
- <javier.carrasco.cruz@gmail.com>, Ivan Orlov <ivan.orlov0322@gmail.com>,
- linux-iio@vger.kernel.org, lvc-project@linuxtesting.org
-Subject: Re: [PATCH] iio: light: bh1745: validate gain and integration time
- selectors
-Message-ID: <20261231135115.22f54bf8@jic23-hlaptop>
-In-Reply-To: <20261230110038.22794-1-adiupina@astralinux.ru>
-References: <20261230110038.22794-1-adiupina@astralinux.ru>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L9YwE11H
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uiN3ndVxyQHgqJZ6BKi4dSB6d4bOVn6LrISaRnS5v04=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798725987; v=1; x=1799330787;
+ b=L9YwE11HBXFPMhOCfN/lHTaSf8JxXjcZeUhcX2z1kyrbzmdaCYLT1YYSPvH4szfsmpkMF+2y
+ RPYVS4Lzdzm6M7AB4KiqVrk3jexg6/aeGPQtDHY+yMsDNSTEE+AWkwEY7qJLtzXbMERr94c/ZJE
+ WXbusWrTKtT6fVY+19i71NBg=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3cf9a7d80415ff9f;
+	Thu, 31 Dec 2026 14:06:26 +0000
+X-Mizu-Trace-ID: 3cf9a7d80415ff9f
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -62,87 +55,73 @@ List-Subscribe: <mailto:linux-iio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-
-On Wed, 30 Dec 2026 14:00:38 +0300
-Alexandra Diupina <adiupina@astralinux.ru> wrote:
-
-> BH1745_CTRL1_MEASUREMENT_TIME_MASK is 3 bits wide (values 0-7),
-> while bh1745_itimes[] only defines selectors 0-5. Values 6 and 7
-> are marked as forbidden in the datasheet. If the device returns
-> one of them, iio_gts_find_itime_by_sel() returns NULL and
-> bh1745_get_scale() dereferences it unconditionally.
-> 
-> A gain selector missing from bh1745_gain[] is currently only
-> rejected indirectly inside iio_gts_get_scale().
-> 
-> Use iio_gts_find_int_time_by_sel() and check both selector lookups
-> for errors, returning the lookup error for unsupported register
-> values.
-> 
-> Found by Linux Verification Center (linuxtesting.org) with SVACE.
-> 
-> Fixes: eab35358aae7 ("iio: light: ROHM BH1745 colour sensor")
-
-Unless correctly functioning hardware actually returns the problem values
-we don't consider it a fix (in IIO anyway). 
-
-I don't mind hardening a driver against bad / malicious hardware where it
-is relatively simple and doesn't add maintenance burden though so the
-patch is reasonable (just no fixes tag)
-
-Given it is a fairly recent driver, hopefully Mudit is still around and
-can take a look.  However seems simple enough I'll queue it up now.
-Applied to the testing branch of iio.git which I'll rebase on rc1 once
-available.
-
-Thanks,
-
-Jonathan
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Message-Id: <DNYZ5ARZZQ2P.3Q6ILMFKQSPL@alps1.migadu.com>
+References: <20261230153754.5931ea65@jic23-hlaptop>
+In-Reply-To: <20261230153754.5931ea65@jic23-hlaptop>
+Subject: Re: [PATCH RFC 0/4] iio: add mount matrix helpers to core
+Cc: "He Xin" <hexin@hexin.host>, "Andy Shevchenko"
+ <andriy.shevchenko@intel.com>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, "Andy Shevchenko"
+ <andy@kernel.org>, <linux-iio@vger.kernel.org>
+To: "Jonathan Cameron" <jic23@kernel.org>
+From: "Sirat" <siratul.islam@linux.dev>
+Date: Thu, 31 Dec 2026 14:06:26 +0000
 
 
-> Signed-off-by: Alexandra Diupina <adiupina@astralinux.ru>
-> ---
->  drivers/iio/light/bh1745.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/iio/light/bh1745.c b/drivers/iio/light/bh1745.c
-> index 68baf5cc14b5..b2e3186ed2cf 100644
-> --- a/drivers/iio/light/bh1745.c
-> +++ b/drivers/iio/light/bh1745.c
-> @@ -255,8 +255,7 @@ static int bh1745_get_scale(struct bh1745_data *data, int *val, int *val2)
->  	int ret;
->  	int value;
->  	int gain_sel, int_time_sel;
-> -	int gain;
-> -	const struct iio_itime_sel_mul *int_time;
-> +	int gain, int_time;
->  
->  	ret = regmap_read(data->regmap, BH1745_MODE_CTRL2, &value);
->  	if (ret)
-> @@ -264,16 +263,19 @@ static int bh1745_get_scale(struct bh1745_data *data, int *val, int *val2)
->  
->  	gain_sel = FIELD_GET(BH1745_CTRL2_ADC_GAIN_MASK, value);
->  	gain = iio_gts_find_gain_by_sel(&data->gts, gain_sel);
-> +	if (gain < 0)
-> +		return gain;
->  
->  	ret = regmap_read(data->regmap, BH1745_MODE_CTRL1, &value);
->  	if (ret)
->  		return ret;
->  
->  	int_time_sel = FIELD_GET(BH1745_CTRL1_MEASUREMENT_TIME_MASK, value);
-> -	int_time = iio_gts_find_itime_by_sel(&data->gts, int_time_sel);
-> +	int_time = iio_gts_find_int_time_by_sel(&data->gts, int_time_sel);
-> +	if (int_time < 0)
-> +		return int_time;
->  
-> -	return iio_gts_get_scale(&data->gts, gain, int_time->time_us, val,
-> -				 val2);
-> +	return iio_gts_get_scale(&data->gts, gain, int_time, val, val2);
->  }
->  
->  static int bh1745_set_scale(struct bh1745_data *data, int val)
 
+On 12/30/2026 09:37 PM, Jonathan Cameron wrote:
+...
+> > >=20
+> > > iio-mux and iio-rescale copy the source channel's ext_info array.
+> > > If we use a flag, could the core populate an ext_info entry at
+> > > registration and preserve the driver's sharing mode? In my prototype,
+> > > keeping IIO_MOUNT_MATRIX() with a common getter preserved both sysfs
+> > > and consumer reads for all four sharing modes. =20
+> > We can keep some predefined ext_info tables in the core and fill ext_in=
+fo entry at
+> > registration. But many drivers define iio_chan_spec arrays as const so =
+I'm not sure how we can=20
+> > modify it inside the core. I'm also not yet sure if the added complexit=
+y for this would be worth it.
+> > I'd need some opinion on this. Otherwise the flag approach sound the si=
+mplest to me.
+> > Something like
+> >=20
+> > .has_mount_matrix =3D 1, .mount_matrix_shared_by =3D IIO_SHARED_BY_*
+>=20
+> One option that leaves things less flexible would be to just decide that
+> for all new drivers that mount_matrix is device side.  At that point it
+> isn't a channel specific thing and we can treat it like some of the other
+> core generated attributes name / label etc.  Create it automatically if
+> any mount matrix was stored before iio_device_register().
+>=20
+> Shared by dir is easy to handle. Do we have many more specific ones?
+> Seems there are some.  So, how about
+I ran grep and foud 9 IIO_SHARED_BY_TYPE and 0 SEPARATE so omitting it soun=
+ds sound.
+>=20
+> iio_register_mount_matrix_from_fw(struct device *dev, struct iio_dev *ind=
+io_dev,
+> 				  char *acpi_method, enum iio_shared_by,
+> 				  bool output, enum iio_chan_type)
+> (let's rule out separate!)
+>=20
+> and stash the information to build the attribute in the iio_dev_opaque?
+>=20
+> Then generate it directly.  Add a note that for new drivers expectation i=
+s
+> IIO_SHARED_BY_ALL, perhaps even providing and _ext version with all the p=
+roperties
+> and a default one with the signature or your original form.
+>
+Yeah this is simpler. I'll give this a try in v2. Thanks!
+...
+>=20
+>=20
+
+__
+Best regards,
+Sirat
