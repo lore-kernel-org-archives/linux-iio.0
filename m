@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798716574;
-	b=nxEmmjCRAb2thmoRLJAxTeb328GADVUdS3ztb1fVVimouBmtxLCab3bgf5yipxcYdYEc
-	 bIsm1Tps70J42iHiamtTk6j1R/eZFmUpmwuQCQLY9H0d3dZpNYHmRPbCj29p99r7UhV/3
-	 mbA2LGGEZ+mhRDPWmuPyD6J4bPUZytA9zFvpqkCnqQI9X3y5NM/57T+iZ7tUZH4WLsunG
-	 9sNh9i26Rp4HoKfLjrDP12QgdnD2pnnNwn4sW91GtMM9YM44cg45q4dZkCDNeZNgatp2N
-	 dyOw0WUsrBebhpeIUKZEopIUOBIEx12DsKylLsN6rWiUx704YLMg1Qe8wt9qXeBTXSg==
+	t=1798717046;
+	b=2scGypvLmYj5M11r/7ax2K5iyoRwHS5DFAKvCYF9JVc4trUVfIT10NlgC6ZgN8elQ0bp
+	 wsYqQXeBqpwG+I2JjEgO0plIrL/E2wUjL99ZsSmXZP8BtPWZGmHgcKXBs+W7TiD8ro8+G
+	 rI//VPzgxKcnhyy1D8RMKJs857j1f6x3Sx4TPgkuBImo0soQei1Vk+qeQFUrE9+2rg5S3
+	 hBpvYIj+HZT0u7+PB6Jc4Ndcuum3hLTx7kBZM9/FMepeW2y/pnDiH6EC53HlDBKBhzTSV
+	 9f6wjYJIV3dEYJ5bf9mTjdUdvNvuTPBbKJd7juGPA08yCZ1LOuMHXybR9DkZtAjrHsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798716574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717046;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
-	b=zcw5fVAGs28IMaIFPuHnpJj6zknUka+Np7p+oRqdASwIyzlCrZP546YSaIbloNdaTrhO
-	 U0gjGGny05CLHTEMZdAcoxFiPsAX6IfddoRN7S0DL3tHeBdCtSzjKViRP8afTVSbh8Bb/
-	 S7RB6PgK/seW9oBYoQn9NPNhFBh1ONbpKnjiFJpQfaKH1XxLxeKXWuwFSXKc6giNNBfv1
-	 BlnoNDWvRtBJh7yJr0AWQWMRIkAs3cRB0oOTiQlU/M2QJJ7Zr9KFJT1y9UKUVptQk5P5u
-	 ITNT/pwPlbR2vBprTaHF/PbeHR1QpI/YBiuNDTrK3ygOkEIyK8XUzvyR3X5cQlJIiUw==
+	bh=wJb/WVCDeMcuSVIcyAUORsxo5Z2r4izuVD6zdn0fBo0=;
+	b=Sp35hCq0be7lDRuJ3f3Yej5tBGnP2rez4zQfxlPqsrLW4S2bKLJU9rNL/yLDaF+PEWJc
+	 +ihKjQt+83YQ77dQvhSqSKyM6zoPhBF3ywKLWCdtTA78NtGoVyeKMHj8rR+uBAZaAuibD
+	 3JbPF3SaWSUzHZWIYG6WRAkrph+eBdCUZdPD+j9eQgRi+ScBPax0vb0jUSACuq8M/bwPC
+	 dgy72amCnprByadfuC3dsFiIsLnedHCsQzzJem3kl1WRr0kEXvX0wGHfmB39XuQM9AkUf
+	 4RChPoQXbZ4A6EQrfsaPsIBLZQdYPiuPiEO8w1G+pkHa8i9xKxqVttNN/ibykZ2kOqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HL12/gqa";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DVojq/hR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9959606A31F;
-	Thu, 31 Dec 2026 11:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF4A606A31F;
+	Thu, 31 Dec 2026 11:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL12/gqa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645551F000DA;
-	Thu, 31 Dec 2026 11:29:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVojq/hR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED69A1F000DA;
+	Thu, 31 Dec 2026 11:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798716573;
-	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
+	s=k20260515; t=1798717046;
+	bh=wJb/WVCDeMcuSVIcyAUORsxo5Z2r4izuVD6zdn0fBo0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HL12/gqaaoEoQ29ddQz+3B7GVkTqo5GVJOTzaBDv2nMkx3K1mzLOA6TMC3mWs9EnK
-	 cYUjKeemJ4+Ea1bdhP79bsLQcMfkmz5KuI7iolHfQVTosh2qyOZk63iOYJS0g6Sa44
-	 QjjPrL0qn22yimSfNY/GWdgJh+LA5nvA2S4fOVy35DhQnv1fTkIcCVzFNVvGyK1tjl
-	 Y6CHxlm53L7MIyiymxbWbnUiSqEJRkiNDslap4pW72Bqt6Z+O7azlnfHspjXgF7XzX
-	 IUdNbp0vOS7LcCPo1WWPl4xH59kJcEJWtuHu7kyX0e3al4nHdqpZCAs6SFfEVoEhTB
-	 XHeDHAOKGl50Q==
-Date: Thu, 31 Dec 2026 11:29:24 +0000
+	b=DVojq/hRASGmCZeC+cWIFVaOWjTS4AVt9GcJ2kVt6nAJeILVYRJEwqepppu0bZ26G
+	 p93g44ZvKGvRu79X2aMLGbdqy/TqvmK3CPhiAovpKtFz4qrH7IooKON2Nd1jGvScot
+	 Fem14KRCSuZESSg+TJ2myXCp1dVGo6bZcqXGyzCvUM2+UBw8HEmcvamGaf31jldBPt
+	 A88Z22Vb6gRsmHujysPrHnbwzRMaw1yuFQeG29R9qD6EIBeYrW0KtnJV9HeohffSV1
+	 o5VuUgPWauyOYKYNE7NY8Qv4RtSRGhFsnXpRlVZMYpaq4U1BXjHcg+BDFfv42xzbZ+
+	 LzGgM2ZcZFUtw==
+Date: Thu, 31 Dec 2026 11:37:13 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: bentiss@kernel.org, jikos@kernel.org, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261231112924.61c6db55@jic23-hlaptop>
-In-Reply-To: <20261230131615.28714-1-ardox@axos-project.com>
-References: <20261230131615.28714-1-ardox@axos-project.com>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
+ <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
+ Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
+ <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
+ <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
+ <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
+ <priyansh.jain@oss.qualcomm.com>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v3 02/10] iio: adc: qcom-adc5-gen3: Explicitly assign
+ enum values used in hardware
+Message-ID: <20261231113637.076802a9@jic23-hlaptop>
+In-Reply-To: <20261231-pmic5_gen4_adc-v3-2-e0a9dd66e52a@oss.qualcomm.com>
+References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
+	<20261231-pmic5_gen4_adc-v3-2-e0a9dd66e52a@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,81 +76,51 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 14:16:15 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+On Thu, 31 Dec 2026 15:07:32 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-> On Wed, 30 Dec 2026 11:51:43 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
-> > I'd like a bit more on how this device actually presents its data.
-> > 1) Fixed frequency output of whether presence detected or not?
-> > 2) Event on change of status e.g. 0/1 value (which should really
-> >    be going via the events interface, not the buffer).
-> > 3) Something else? (hysteresis based change detection and range 0-X values
-> >    for example).  
+> Give explicit assignments for enum values meant to be written into hardware
+> registers to avoid errors due to later additions in the middle of the
+> enums.
 > 
-> I captured raw hidraw traffic alongside the 971-byte report descriptor
-> on the UM5606GA (3277:0059) while moving in front of the sensor (distance
-> between 344 mm and 650 mm, below the 1200 mm low threshold):
-> 
-> It is closest to (3); a continuous multi-field Data Updated stream,
-> not a standalone 0/1 presence event:
-> 
-> - Feature Report ID 1 reports ReportingState = All Events (0x0841),
->   PowerState = D0 Full Power (0x0851), ReportInterval = 100 ms
->   (MinimumReportInterval = 50 ms), distance sensitivity = 0 mm,
->   THRESHOLD_LOW = 1200 mm (with MIN = 50 mm, MAX = 6000 mm), and
->   head-orientation sensitivities (az/al = 10, roll/pitch/yaw = 20).
-> 
-> - Input Report ID 2 (43 bytes) carries SensorState (0x0201), SensorEvent
->   (0x0202, consistently 4 = 0x0813 "Data Updated" in this capture),
->   global boolean human presence (0x04b1), global boolean human attention
->   (0x04bd), global distance in mm (0x04b2, 0..65534 mm, unit exp -3),
->   plus three Ordinal logical collections (1..3) tracking up to 3 targets
->   (distance, attention, head orientation angles, correlation ID).
-> 
-> - Unused Ordinal slots emit NullState sentinels: 0xFF/0xFFFF on unsigned
->   fields and logical_max + 1 on signed angle fields (e.g. 91 for
->   -90..90, 181 for -180..180).
-> 
-> - Timing: while distance/head pose were changing, asynchronous Report ID 2
->   updates arrived at a steady ~330 ms cadence (~3 Hz, likely the sensor's
->   internal CV frame rate) rather than the configured 100 ms interval.
->   During the first ~1.5 s when distance stayed at 650 mm and angles were
->   nearly static, no standalone asynchronous report fired (only cached
->   echoes from synchronous reads).
-> 
-> - In this trace a second person also briefly appeared in Ordinal 2
->   (691-791 mm, attention=0) for ~1.6 s before returning to NullState,
->   while global presence and attention stayed 1 throughout. I haven't yet
->   captured a presence 1->0 crossing past the 1200 mm threshold, so I
->   can't yet confirm whether the firmware adds hysteresis on 0x04b1.
-> 
-> So from the device side it continuously streams distance and presence/
-> attention state at ~3 Hz when active, which fits the existing buffered
-> proximity/attention channels, while THRESHOLD_LOW controls the internal
-> presence boolean (0x04b1) computed by the firmware.
-> 
+> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+This stands on its own and I'm keen to reduce the sheer volume of patches
+under review, so applied to the testing branch of iio.git.
 
-Good info, thanks. So that presence boolean should probably be conveyed as
-an event whilst the data output goes through the buffered path (or sysfs).
+Other parts of the set will need to wait a little longer for dt-review
+etc.  You might speed that up by replying to the sashiko review feedback
 
-The 3 targets part is trickier.  That perhaps maps to 3 channels with appropriate
-events on each?  Possibly multiple channels for each given different types of
-measurement.
-
-The presence of data on only some of those channels will have to use those
-special values.  Those are odd and we need to somehow let userspace know about that.
-Two options come to mind.
-
-1. Much discussed but never implemented - add meta data channels. The problem there
-   has always been how to describe the content in a generic way.
-2. Extra sysfs attributes for each channel to say what the 'no data value' is .
-
-I think 2 works better for this given they are fixed values.
-in_distance0_nodataval or something like that?  Name subject to discussion.
-
-Jonathan
-
-> Thanks,
-> Adrian
+> ---
+>  include/linux/iio/adc/qcom-adc5-gen3-common.h | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
+> 
+> diff --git a/include/linux/iio/adc/qcom-adc5-gen3-common.h b/include/linux/iio/adc/qcom-adc5-gen3-common.h
+> index b3e2c2f50e8f..ec7238e93396 100644
+> --- a/include/linux/iio/adc/qcom-adc5-gen3-common.h
+> +++ b/include/linux/iio/adc/qcom-adc5-gen3-common.h
+> @@ -104,16 +104,16 @@
+>  
+>  enum adc5_cal_method {
+>  	ADC5_NO_CAL = 0,
+> -	ADC5_RATIOMETRIC_CAL,
+> -	ADC5_ABSOLUTE_CAL,
+> +	ADC5_RATIOMETRIC_CAL = 1,
+> +	ADC5_ABSOLUTE_CAL = 2,
+>  };
+>  
+>  enum adc5_time_select {
+>  	MEAS_INT_DISABLE = 0,
+> -	MEAS_INT_IMMEDIATE,
+> -	MEAS_INT_50MS,
+> -	MEAS_INT_100MS,
+> -	MEAS_INT_1S,
+> +	MEAS_INT_IMMEDIATE = 1,
+> +	MEAS_INT_50MS = 2,
+> +	MEAS_INT_100MS = 3,
+> +	MEAS_INT_1S = 4,
+>  	MEAS_INT_NONE,
+>  };
+>  
+> 
 
