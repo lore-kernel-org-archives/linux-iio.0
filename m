@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798819782;
-	b=fwqdyHo0naLksVO9LCtyKZUqCtLsqa31R0Rc9ODVBL7yaNyxIEYcNOmHrhz96vJpNQq8
-	 P31RmSRVqDfS8mUJTz885w3ci70PSa3QVYOnr1N4viEkCn3naH3f5g0S0TZ6tiQkOKIP/
-	 AMn5cWVGgD03q4FUq713tDj9yqbKXyxj0eQI+PGvzpYsCrbSVyeNNqWL/tK2EFUpXwjEb
-	 Dph08VmZbAWH9H6MAazW5voqphdpp75aSN9fWMv415wHsCtTTtB+bmbhDIwGc9NcWhUeP
-	 dRuDphcetqHK721p1avF6a1E8KVu398CzjkJIoiWj9tdSugvpI222A8oJvCyHcBGkGg==
+	t=1798820006;
+	b=X/WZZdrEiI7O7b1vHnzdX2FxY31o3ZSm5H8/Zer6rJiTMr/o7S/oXiVrvFoGViCB6bfO
+	 1K1Pko1FBZrb3Rrv122uRFecJ4wWoGAaglle/W9PvT/mv5zLBZ384KjPrnhZ+SUL9jW5z
+	 jUv7MtwZ6eaUOIrig9muZbiysQjLCJRVXf/z78SQMRV6axhR2oW+8sN/1s8aWgHYjiAhR
+	 1+8UsOvwCD8AFNH50hoKnKjUg+kU1YyEtqP186ZUHcVWWBk4ctfrMi6vKhk6EN2jG37kL
+	 jReVK2+mh4bpjQOIP8Kchkxk0x1bceS4EO9u56y2KDiyW/rMGiVLyMuusJ0RGULSGIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798819782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820006;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RjXZdX9T0XdCeX6VLTqKPC9Irrq/TmdE6kas2Qt5458=;
-	b=Jq9RBTRc4Z8/kR8b7oK8rw8xTB6GKv04gueC5gyI//AnOps/rz08Q4GU/IL6ORQMAt5i
-	 j/bqGWx5GsloXJB0BNoN7VA25KnHbHB4EIjmVI2Rh9V0xDUaZHfzhR/9F4xnns6x3+PG5
-	 1P36/CiK2ljsyX2moTNVjg0Ua7MwkGwvc7A2N0m1a8ogp5diEa7HSS4chh/LfuxqV/Co/
-	 dRXV/RlhMZBoF7DfeuFDPMRIqGHTkp9sbAzqs8Z96rFfFEEDk1c3KsIac8MwLirTa7ZBP
-	 Y9c9I643WxrH7/zBso0Idl34QF3Kai7673W1lnbzcRqftRRi9K1a0Nok6IajleDOGAQ==
+	bh=lDj2HcgRWv0mQCkBJnqQ5fjSScHDngutbnwysBLKa8A=;
+	b=5Da0RhGHhSDv461y0XAZyque25kvUrExcXK6Y/emzNQpn05HFE8MCXVexIY0DULNS3uS
+	 xG3nR7fjHybdu3SbjL/aVg6g1+2jAm43g9tuEVoD+B0IvGKPkKe+GJR463xROun+MqEbP
+	 EnLprX76d22rS5wmK6FA9Ltb3jNyN/tKoSWv19UHVxnSlq2ubNA3cEjyb9/nyevVIKyTk
+	 N7Ev0XdtRdLkYRZXbwZLAu4K1qRfDEATfRmv6QXSDWcm/Fnn3GMbBCkph4e39C+P+gP10
+	 JF9Ou277Tbp11Fzzdbhiptsuh981yAalOCT6IBbUEUJY6e6tsurAQ2rnUDjIhs4th7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuGMOyGc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5+ST2Ee;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9F1606A31F
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 16:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12104606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 16:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuGMOyGc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C95041F000C4;
-	Fri,  1 Jan 2027 16:09:38 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5+ST2Ee
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A62071F000C4;
+	Fri,  1 Jan 2027 16:13:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798819781;
-	bh=RjXZdX9T0XdCeX6VLTqKPC9Irrq/TmdE6kas2Qt5458=;
+	s=k20260515; t=1798820005;
+	bh=lDj2HcgRWv0mQCkBJnqQ5fjSScHDngutbnwysBLKa8A=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=cuGMOyGcPwueAfUBhqfN10TUowC+zU9R8FOW513IKSz1tTIm2NY5YH0luXFojdEri
-	 JbUy84+HaZBIfhpvsiJiuI7RMcgEbTywYT5V5jMxGFmENlSYJZVJcZMEtdR344OoFf
-	 KXcBMDajCDqSj46D74PfIs169LDGM5IRecKyiTv5of5ZvwZukfLxbByGFDnA9tIEND
-	 Cp15f/O6v1aysZpC6dSFO5BGB8zMjoEByZsbGwxCps/ILKQfqYq4IURYUUoL2FxSRO
-	 E8FUTpqBDzk49wjXQhKeUknAs1qdNBhq7CXYNVkH4b9jNENv2xIC9aO3dMJ8hu8CLx
-	 gv2b2bVhYcfdg==
-Date: Fri, 1 Jan 2027 16:09:34 +0000
+	b=c5+ST2Ee4DFtJrYC2zvBO0tja8BjXsJMo98FVrZBlxvAfxj3pYghneF938+Q22V57
+	 2MY3Lrw8hT+vRoqQq7PKEXk/Zj61OA4BxF7edIOaFSBwuURLT3tTn1iTtkAIab7gTM
+	 I1E+a5ipVTaXQMJcV9W0w3M2YGuPls5HmAA8aDOyawv/0OUBcCOJEc4LLcTNV2MbCm
+	 a/SyZQak22+XfbefBxCkl7ZKh/mVeVWXuP+u8WCj1OWKmKmA/kFUfzQV4B/TMgB/Xu
+	 Emm36MMp6Z6lfe05ShYkCrsqr7bMBX+BuHRvFO7KXegWU196i6Zt9KnBDa3weghGsh
+	 zTqg4efR41b0Q==
+Date: Fri, 1 Jan 2027 16:13:17 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Siratul Islam <siratul.islam@linux.dev>
+To: Bayram =?UTF-8?B?R8O2aw==?= <bayramgokdev@gmail.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, hexin@hexin.host, Andy Shevchenko
- <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH RFC v2 0/4] iio: add mount matrix helpers to core
-Message-ID: <20270101160934.6e7b6e00@jic23-hlaptop>
-In-Reply-To: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
-References: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rui Miguel Silva
+ <rmfrfs@gmail.com>, Carlos Song <carlos.song@nxp.com>, Jianping Shen
+ <Jianping.Shen@de.bosch.com>, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] iio: gyro: fxas21002c: Fix selection of the
+ full-scale range
+Message-ID: <20270101161317.1a8aebcf@jic23-hlaptop>
+In-Reply-To: <20270101015632.1437-2-bayramgokdev@gmail.com>
+References: <20270101015632.1437-1-bayramgokdev@gmail.com>
+	<20270101015632.1437-2-bayramgokdev@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -61,38 +63,41 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 01 Jan 2027 04:22:19 +0600
-Siratul Islam <siratul.islam@linux.dev> wrote:
+On Fri,  1 Jan 2027 04:56:27 +0300
+Bayram G=C3=B6k <bayramgokdev@gmail.com> wrote:
 
-> This series adds helpers to core for mount matrix registration
-> so that drivers don't have to reinvent the same process every time.
-> 
-> Add iio_mount_matrix_info* to iio_dev_opaque and allocate it for
-> the drivers internally, only when needed. The commonly used check for
-> ACPI and fall back to "mount-matrix" property is now also handled internally
-> so one function call for both.
-> 
-> All of the mount matrix logic of most drivers can now be moved to the
-> core bar the registration. New drivers are expected to use
-> SHARED_BY_ALL. An _ext helper exists for backwards compatibility and for
-> drivers that cant work with SHARED_BY_ALL.
-> 
-> Also updated 3 drivers to use the new API for demo. 
-> 
-> I think the idea works. But I'm not sure if I executed it perfectly. I'm
-> learning the internals of IIO as I'm going and always love feedback.
-> 
-> This RFC was motivated by discussions between Andy and Jonathan[1]
-> 
-> [1]: https://lore.kernel.org/all/20261205004836.6dc38fa0@jic23-hlaptop/
-> 
-> Signed-off-by: Siratul Islam <siratul.islam@linux.dev>
-> ---
-Coming together nicely.  Drop the RFC for v3 though as this looks nearly
-ready to merge to me so we want normal review rather than the 'special
-attention' RFCs get (i.e. mostly ignored by some reviewers ;)
+> fxas21002c_range_value_from_fs() returns the index in the range table as
+> the value of CTRL_REG0[FS]. The first entry of that table, 4000 dps, is
+> only reachable with CTRL_REG3[FS_DOUBLE] set, so with FS_DOUBLE cleared
+> the field value is one less than the index.
+>=20
+> fxas21002c_range_fs_from_value(), which does the opposite conversion on
+> the read path, adds one to the field value when FS_DOUBLE is cleared.
+> fxas21002c_range_value_from_fs() lacks the matching subtraction.
+>=20
+> As a result, asking for 2000, 1000 or 500 dps selects 1000, 500 or
+> 250 dps. Asking for 250 dps writes 4 to a two bit field, which selects
+> 2000 dps.
+>=20
+> Return the index minus one when FS_DOUBLE is not used.
+>=20
+> The field values are listed in table 35 (CTRL_REG0[FS]) and table 54
+> (effect of FS_DOUBLE) of the FXAS21002C data sheet, rev. 2.1.
+>=20
+> Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
+> Link: https://www.nxp.com/docs/en/data-sheet/FXAS21002.pdf
+> Signed-off-by: Bayram G=C3=B6k <bayramgokdev@gmail.com>
+All look good to me but I'm going to let these sit for a little while
+so hopefully we get more eyes on them + anyone who is going to be
+affected by the ABI nature of these fixes has an opportunity to comment.
+
+I track this sort of series in patchwork, so should be no need to pin but
+depending no how much new stuff comes in I may or may not come back to
+a given series each review session.
+
+Thanks,
 
 Jonathan
