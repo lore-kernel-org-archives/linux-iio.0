@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768607;
-	b=icO+9Sf5DltsB+4PxVI0sNKhYh1gtqo//42X8LNMa+NhEUMtOynv7Yuxcnhmih3dakat
-	 mvPbxklCx6CY+ABVzCTCYF/uTgh2JG+LQXwy6nlob1E1NdysKhOPeMYPb93YWmfSS6px7
-	 NfuTkb8B/JFAuV57nU+ql6gVlztpeN84K3s/DDGt2eY4Gx62xMIb5rrhW7DwQF6ztcVHc
-	 GU3sIIGlc7gSGywVQ/Ggj71sGcTtRG6DE6M3KcSBPdOud0QkG2jE6FMlHKMHiHTLPCf6R
-	 ZmL50U41G2Bcq/zJio80vPM47e5jpL9SyWbyeWkzeUrVg6v4n2Nvqyg7K4nYxwZzTKw==
+	t=1798768609;
+	b=rdM7Srvh5dmdGN9miOVOOhx2MBcgO2TyxLmtldU4REoWTLioDY2jVzSnWCQl6wqSRoXR
+	 4U8fOOjSBIQ+BlLOsG3mhux0irCTZIXwYw/cao6f89KY9sD58LN8E7xfKMjMfthLbxW+o
+	 FwQDSNG3GFH3ZHlD4A1OuFZUHmSk0tZJ91Tx9pnYPH6h0PQvPE9TD70bGQgbc3DIkTcOr
+	 wnZMNsvX/9kBzoGMsJ7v3CQwcn3NDkUmCpsEP5r7xih8110C5WaFu6HfmDMkjLa5nsNRy
+	 os0rwJOOyqDPG6mSU7I+SgdpP1aRGT9QksRZUqS/AitiBuS8W5d517kyU/iWHLqd0EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798768609;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DOBDKgqucAEFcEgeFRCcM0+unkrjhrz4jcy9vka0+5E=;
-	b=eyAuVRUM6sYLSDDHERIgCZTm9O26kl/4qY52WeBOyDONuVMwX8EVhbRKJGBvwF1qJ/dJ
-	 EICu86DTBrGp1kxteOrIKw1r6quBUpZYjrjMD17gi2wT1lOVOvnsqCiqwVKoGszzSCiWX
-	 uNce4I3K66EVvjf7EdTfnEOjuTRwHEFazLaCQQ6kJqA9/5XbShZEWMcu8K0fQvfeT8Wj/
-	 peptI5c/hQTDryPLI2bnJ0Zv52n+qD3Fz+KF0YaE81TQNInAJTAo0F3IvvZsitftjb9Dw
-	 nBkrZmE0RkbwdW4XRo7Zzrs2RrlBUgAkQ5XVTr06kWbExWL0T4ymDuTNa7RnOO71lmg==
+	bh=ZaNf5sxZcaD2MXcdENYAA44QvG3rmJI3nxJPPcYJg6o=;
+	b=4XY/058kP+1gZwlWT7uXBBp6Utcm7/3Cmfn8BR+6ejoEScSLF2IG3q7r9mEGs30tkG/B
+	 rdmzwD/iwe4ed2Isfxi4ab0cnIfFkFUVRVgZj6vfISv6mOVNib5X7GlqzQ0A+18lP4YuR
+	 4+mVdm1iyg4b4+GS+AmX39+FODndOa3mLE5Vvvb823gzD8gaEuBRdiU7qv24AMFDiT/xu
+	 26mABG/8Ad6D2rFRhsmkE4b7el9M4DesfOtsLU+YSu8E7FS83b1XwhYyCT1zrAvt9G8l9
+	 RtktKOnH31cJaopImXj1fmvEWUPzvN6/9tcH0EGOmKJGKmBBBxkR+f3gSs1EETduz/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VM+uaoQF;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kp1gJ8ol;
+	arc=none smtp.remote-ip=74.125.225.136
+Received: from mail-wm2-f8.google.com (mail-wm2-f8.google.com [74.125.225.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D7E606A31F
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 01:56:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7D7E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B36606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 01:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B36606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VM+uaoQF
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso60588365e9.3
-        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 17:56:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kp1gJ8ol
+Received: by mail-wm2-f8.google.com with SMTP id 5b1f17b1804b1-4bf40abef56so13660905e9.0
+        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 17:56:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798768605; x=1799373405; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798768607; x=1799373407; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=DOBDKgqucAEFcEgeFRCcM0+unkrjhrz4jcy9vka0+5E=;
-        b=VM+uaoQFj4Vhxw6IUkfBeoNIWi8uJQiGWDXsuWERDyE8Z9odT0H3DQKMzo8FORpPj4
-         Y1W1op15IzNeXwoeEFpAKbWQW/LQHpu1F+HsZzSfY4HhoOhzw6nTZosVaXypd4l2FtuK
-         GeviWd5T3eNMwPP4csXBYHKvnZqOcRSvnXOSDW+fwxIZS0+GA97rbLSrHStugQ9x3CeP
-         V2u8IbcCd97dOC5SATWF6166sTMDpwXf/C6BFQYYSqZlUtl2yvTWij6rwjXoW/tClcei
-         qCaGg8yuDb/oWy5qeTIC6vCHrHuTrFtV81EX7YZ9aKfAzbfAO8v8ngiRT+BknPFno/tV
-         vAmA==
+        bh=ZaNf5sxZcaD2MXcdENYAA44QvG3rmJI3nxJPPcYJg6o=;
+        b=kp1gJ8oloZOoDlY1OMqs+dD9hhWTPFUcOcZN9uK0HUZQ9zUOYXV2UX6NbM6WVhwn+L
+         Uw0syhoyIVUMDPK6WxAdERgdvbPtAKQpDqKJfhhxx/LMVQSOrQWvYcSVPLn1av4NBwqi
+         yo1rlE+O8duPH1JH3I3fACVtaRctf+KAxzkBIeBJ/mn+tg2GZ3DbNaNeUptsB4S6zFjo
+         kpy+GzBNiw8cvffRByepD8xv7ApRTm7XFWJuI6x+9FkbLDKbnQ3B/QrhVlVOJL8pDs8O
+         qm4SB5PGN0K5UZNIctXoD/CrbyBbd0H2/0snJL9htyS9NwivohLQLPIRF/vuneUIF3jU
+         2Kiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798768605; x=1799373405;
+        d=1e100.net; s=20260707; t=1798768607; x=1799373407;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DOBDKgqucAEFcEgeFRCcM0+unkrjhrz4jcy9vka0+5E=;
-        b=X9PyZpRvOm8apqMMy6yaGtiL/8nPi0TotprA109UdwiMzwID98aspl51YXrjzM20Lu
-         dVSjwUBIQPhmtEYMLeXsNlENQ5tZZmKSfllA1GYhywLdWMtGeGVtiQE/Gb9sCIjv5AvH
-         ywelur+N0zzOOfPZV4U0v34ipd07m1Za1VjuYNdqCGCa1WC97U/wSgXKmg1sLifP7iuV
-         /eCPFz7roYPePNJBUEqRxEE+Go5ul3j8XygV/RANCU6RKnk5O9j/Ec3pf/8gEaHDNu9t
-         EHc0Ze/rE+gcyvst/kPtGutHFpRv/N/f88bj+eeZ2KzTeGI1nKBMckrTa/CB9xORtlhs
-         0U1g==
-X-Forwarded-Encrypted: i=1; AL+hErGU/Xm2RdLt0ew9ZGb8DQYR9PoiYbIAIf1i8KLQ0XRC6gBb7QRr+QmfSPwmjuJaXMRxNdtQ5uknfTA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeXC/Jle7pnb9Sp63ynCytwo94YA3uvBidoQZJmR+9WSZomYDq
-	GaAJObVnQfdUVPiCJwKZ4DlQVoTE3jRYnnG6R6YZm84k4Sh7ifkiI9s0
-X-Gm-Gg: AZFdTZcLsR9yLjYhnfax7Z5mjBPXG4Z0MCVcIuWg/468pUC+0/l7vrMqnlJxjCD/Ukv
-	TpHWshBijxaIo8JPlFmhXNIJduUXQGoKN70P74VXQObYuyWfprSkbgJCH0OXJV+LwhW49CPqaud
-	su76aJkqSlcXwaP2k9+3f+i8h1B6x6h21P7uhFQYqDVMt2TURvqI2f7k9z226tTy3N4CI8kKTPI
-	rus0Kcdp85/kM2VUX9OMl/fV5vGWhW9pkQhWmd2wO06GHviuflBENy6dFMZwVVseG4oBN595KOJ
-	ecI9GlaKfiP7WI2BTCCNbFr7uLakUytPKTK9c8LjcbKiLuq2IMYf9fJ2/wXVye0vGbXShQnbB24
-	fYU3jtYXXDrPbxJBTEIVIu3wng2ezJzt/s1tnBqxx+wej4AzFAq4OYHZ1+D+WCUXj5vuLDkEkFA
-	LcgF6ACk6efD11suZfEcmMGoH2YImaC0oOfYhkqx22/iThC8UWRZNEnUjK8eFvhZQe2Qqyzd3FB
-	HSSZG3zO9PKYlfo5it/QeyqC58Z3J0tKLDYyjkPVCp9DOVgEOwDfhQc83E3BKFnXHwcJlpcEb2t
-	mCdQHPVOZEf4Hf0PkQUz+HXqWRECWs0rf5RayJQ2okbmMyg=
-X-Received: by 2002:a05:600c:198b:b0:4bd:d50f:5342 with SMTP id 5b1f17b1804b1-4bdd50f5b43mr579595135e9.15.1798768605217;
-        Thu, 31 Dec 2026 17:56:45 -0800 (PST)
+        bh=ZaNf5sxZcaD2MXcdENYAA44QvG3rmJI3nxJPPcYJg6o=;
+        b=aI2QMY+iajpZYfqtfRC6NZa6kyLdDsbYJ2f5ystAEKT1byFtl4YdxUV2qNZ+BlbD7n
+         HIwD4iJRXVEXpig54b1YzS03j0OVMFg6ZCqrNKknhMKWJ7AOK3IWAfQimHX3Ykjqe8a4
+         M7KUDMCLED450m422KCXAeuxOMjG4Wpz+9QndBFuglpoUOEVM1nKl9mzfc44lugHJzw3
+         KlLJYONregOnnjXL/6y3KPgMpe25+pO1/mzn9KRaXnxQOjVi8s5t5LwZs8KJwtIJAwlj
+         4xY0VIpYb6BhoRQcKYuZ7PSuGn2/HHhsLOSb1KncItQefINAwlDH1P/DDP72Lb276gn2
+         AUsw==
+X-Forwarded-Encrypted: i=1; AL+hErGrQMnkXcffh+t1+teql/QHOhsqkg7H950ds7bRfk31s47RdJQ7nurtXNHS0uFOdD2hbwsMn8wCV8k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8iLV+OD2i6Nj9sA74nCYpVFRKH/cYSu15cC/xzABTOoNkYLDw
+	IpxxJ1a8Nq/pA2A3j2gVFyLUhpfxrYZ7c74gZCysGD+cg9rBv3GAU23f
+X-Gm-Gg: AZFdTZca5pEIjEDzbQaQ7ls66g1FX8D6BpYP2nT9CDKH6Sjg+NmC95gmjhO4LpWHXk8
+	D6PS7dK10a9hrz5Pvhr5sO6c7ARi0FkSF8olxflIDzVCrlK9MYdnYDNMU7U5YacoN7ge5TkEksN
+	YfGgNWj3q1FPP5w78vVsogViAz8HJbHObxMS9vc83CXvn0LkRo69CFCoh8g/lY1BrqsiJpaEnDO
+	RrmXLwpZhNqTCdWfalldsAJx+HzAmH+mFyE1kciNWLbiJfPT3dwH25oza90tHa9xmYjSPJRcHxr
+	TbMYv+VaV+3F6mTRhd7ge+T7NiFtcrUNsxJjwTCCr18sJIFLjxoC9lOkzVvKCuF0N7yvkO6Umu8
+	GltzEiiNF7+rG0bcZFnQcg++MXB5FS+ehfzZ1B+GVBFpjofLI7oej6+rNohKC51RrQopyX3FWEN
+	q/85IZj/+oebMEypaPjqM/O3+LMLgxq9+pRobidgLYhZh6tc4x2TSrVF2EvcsUjtxmwWdYHXbp1
+	qTSAI2E1Is+ImpZpHmE6VA8g7RszvHO+IC/DVApnbK//ubtNldQiuhAdkzi0+5ttbx6PhLqUZ/g
+	y6IwruA7N5tO0ISMA6p2NiCXqYOhxok0UboQS/BclROerQc=
+X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr454149005e9.25.1798768606986;
+        Thu, 31 Dec 2026 17:56:46 -0800 (PST)
 Received: from bayram ([151.250.255.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1005195435e9.6.2026.12.31.17.56.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1005195435e9.6.2026.12.31.17.56.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 17:56:44 -0800 (PST)
+        Thu, 31 Dec 2026 17:56:46 -0800 (PST)
 From: =?UTF-8?q?Bayram=20G=C3=B6k?= <bayramgokdev@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -88,9 +88,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	Carlos Song <carlos.song@nxp.com>,
 	Jianping Shen <Jianping.Shen@de.bosch.com>,
 	linux-iio@vger.kernel.org
-Subject: [PATCH v2 4/6] iio: accel: sca3300: Report the acceleration scale in m/s^2
-Date: Fri,  1 Jan 2027 04:56:30 +0300
-Message-ID: <20270101015632.1437-5-bayramgokdev@gmail.com>
+Subject: [PATCH v2 5/6] iio: imu: smi240: Report the scales in m/s^2 and rad/s
+Date: Fri,  1 Jan 2027 04:56:31 +0300
+Message-ID: <20270101015632.1437-6-bayramgokdev@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.5
 In-Reply-To: <20270101015632.1437-1-bayramgokdev@gmail.com>
 References: <20270101015632.1437-1-bayramgokdev@gmail.com>
@@ -106,51 +106,61 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The IIO ABI defines the unit of in_accel_*_raw after applying the scale
-as m/s^2. The driver reports g instead, for both the SCA3300 and the
-SCL3300, so a device at rest reads about 1 rather than 9.8.
+The IIO ABI defines the units after applying the scale as m/s^2 for
+acceleration and radians per second for angular velocity. The driver
+reports g and degrees per second instead, which is off by a factor of
+9.8 and 57.3.
 
-Convert the scales to m/s^2. They are the inverse of the sensitivities in
-LSB/g, which are listed in table 12 of both data sheets: 2700, 1350 and
-5400 LSB/g for the SCA3300 [1] and 6000, 3000 and 12000 LSB/g for the
-SCL3300 [2].
+Convert the scales and report them with nano precision. They follow from
+100 LSB/dps and 2000 LSB/g, see sections 5.2.1.5 and 5.2.2.5
+("Sensitivity") of the SMI240 Technical Customer Documentation,
+version 1.2. The same values are given on the product page.
 
-This changes the values user space reads from and writes to
-in_accel_scale.
+This changes the values user space reads from in_accel_scale and
+in_anglvel_scale.
 
-Fixes: 9cc9806e2217 ("iio: accel: Add driver for Murata SCA3300 accelerometer")
-Fixes: 24fb2d3c4620 ("iio: accel: sca3300: Add support for SCL3300")
-Link: https://www.murata.com/-/media/webrenewal/products/sensor/pdf/datasheet/datasheet_sca3300-d01.ashx?la=en [1]
-Link: https://www.murata.com/-/media/webrenewal/products/sensor/pdf/datasheet/datasheet_scl3300-d01.ashx [2]
+Fixes: 99918e786a76 ("iio: imu: smi240: add driver")
+Link: https://www.bosch-semiconductors.com/products/mems-sensors/adas/smi240/
 Signed-off-by: Bayram Gök <bayramgokdev@gmail.com>
 ---
 Changes in v2:
-- Add the data sheet references
+- Add the data sheet reference
 - Move the notes on tools and testing out of the commit message
 
 Testing: build tested. Not tested on hardware.
 ---
- drivers/iio/accel/sca3300.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/iio/imu/smi240.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iio/accel/sca3300.c b/drivers/iio/accel/sca3300.c
-index 67582cc34..a8dc911e5 100644
---- a/drivers/iio/accel/sca3300.c
-+++ b/drivers/iio/accel/sca3300.c
-@@ -121,10 +121,11 @@ static const int sca3300_lp_freq_map[] = {0, 0, 0, 1};
- static const int scl3300_lp_freq[] = {40, 70, 10};
- static const int scl3300_lp_freq_map[] = {0, 1, 2};
+diff --git a/drivers/iio/imu/smi240.c b/drivers/iio/imu/smi240.c
+index a9d9600be..1bdbd174d 100644
+--- a/drivers/iio/imu/smi240.c
++++ b/drivers/iio/imu/smi240.c
+@@ -60,8 +60,8 @@
+ #define SMI240_TEMP_OFFSET 6400   /* 25 * 256 */
+ #define SMI240_TEMP_SCALE 3906250 /* (1 / 256) * 1e9 */
  
--static const int sca3300_accel_scale[][2] = {{0, 370}, {0, 741}, {0, 185}};
-+/* 1 / sensitivity in LSB/g, converted to m/s^2 */
-+static const int sca3300_accel_scale[][2] = {{0, 3632}, {0, 7264}, {0, 1816}};
- static const int sca3300_accel_scale_map[] = {0, 1, 2, 2};
+-#define SMI240_ACCEL_SCALE 500  /* (1 / 2000) * 1e6 */
+-#define SMI240_GYRO_SCALE 10000 /* (1 /  100) * 1e6 */
++#define SMI240_ACCEL_SCALE 4903325 /* (1 / 2000) g in m/s^2 * 1e9 */
++#define SMI240_GYRO_SCALE 174533   /* (1 / 100) deg/s in rad/s * 1e9 */
  
--static const int scl3300_accel_scale[][2] = {{0, 167}, {0, 333}, {0, 83}};
-+static const int scl3300_accel_scale[][2] = {{0, 1634}, {0, 3269}, {0, 817}};
- static const int scl3300_accel_scale_map[] = {0, 1, 2};
- 
- static const int scl3300_incli_scale[][2] = {{0, 5495}};
+ #define SMI240_LOW_BANDWIDTH_HZ 50
+ #define SMI240_HIGH_BANDWIDTH_HZ 400
+@@ -430,11 +430,11 @@ static int smi240_read_raw(struct iio_dev *indio_dev,
+ 		case IIO_ACCEL:
+ 			*val = 0;
+ 			*val2 = SMI240_ACCEL_SCALE;
+-			return IIO_VAL_INT_PLUS_MICRO;
++			return IIO_VAL_INT_PLUS_NANO;
+ 		case IIO_ANGL_VEL:
+ 			*val = 0;
+ 			*val2 = SMI240_GYRO_SCALE;
+-			return IIO_VAL_INT_PLUS_MICRO;
++			return IIO_VAL_INT_PLUS_NANO;
+ 		default:
+ 			return -EINVAL;
+ 		}
 -- 
 2.43.0
 
