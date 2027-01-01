@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798798480;
-	b=XPa8Ymrydo2aI/I4OYE4WwxpNp0qdPBRjuyJ9AJV+Z0AdhMgLs4c+lWLU2bRyu230wvJ
-	 W4P9JgO6MPfAAdFGvc5lsKwge4zoueAOpGM9e0zR95RWiJ+ntI3LJdecnqER1+8+AjIDK
-	 da+3KGY7/VIacbtIqCLkp5V7fqFrENqiRkYgxCN0cVjnoN6trp0sGS/D3S/xUXTvwVxrt
-	 hp0VZe/SmGysI8xMmVTMc+cImQtyvzdpY1khhCXj/+sCALznim7RstvdE+o0K3VsIpxRZ
-	 LVmW+SwB9CkgQb0aXhc+UQEuusVREGxgWF+8el6rm8QgcreB8xlvYG4TVgJuGiUGiCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
-	b=ERR39lX03pyWJMMEyJkjBa9jGTjWBY6QU4sb/frr7zjMLCp4ADHI5DTdRSGpS1M2MkQc
-	 yXZG8PQULIijbZGcEwSTAoxTxYrDWvP3yvrFbzhYWr+lrDofY2QE0KSlbWZhWFV8s3a8M
-	 lMjycAdz84PqqXk0ewWtiM4540Tw6ENJoYYoBsshMY9UMoEtAyvlNUIu+5P8DQwoWx0h2
-	 MwxSRExN0d+wsoRicrrpJd9LlsdllFYqH2s6lADLhvfKAm2RdmgqaryyLP7wTXPO3Gsp0
-	 QJBiveUx0f83CohnNFmS/ZLdkg82NDS0hjx3OLsRQhLUpoZMH7gB9jL1tuongKNmKtw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHmVOrb1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798804975;
+	b=06Nq4GZ8mLtsoHsTd4h4g+bumRSOn2hp1ca89wcdosnVqVTL1NPG/OfVOcrl/2NODoXu
+	 4dhNeTI2nTyriaoWI649XOgoAkoE9ELswhYv+qTi6FZfhru+znvoqNqHRKitBU464SrzM
+	 wOo6/loMNUZyeYtHrM+NeCgMjAM2cGZBBOyFmxEYSaKOURdp5/Yb/A8gNV9zSQMQzANrL
+	 JDJAs8Jma7gFFdi4CGtMbjoGQNwYnt5qrlWBueRpCU+v9RzxJ6kzlwW8uoA1vzOqk6cb3
+	 yI/Ol83rn7KFJYCN3kHC7FefehPQRtYekxHrqECEFdYfLlNWURnVa96hQwh7GIyXxIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798804975;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TufbRIUDSYMAlPT/ToOayBgdIEmjtUPtu2YGDlARgkg=;
+	b=hIfIbRcWDT+cdQeFxHnpM5bw5WMhpFYAkj7iVv9mXi35n4kRXacBn86U0LtXZi4RduXZ
+	 3QyTUmZkHS6yl/Y+IXGu5lFBoMXZWUX5kSHGrikenVEPczfShyfDBdcJkqYd9xqnfGVUm
+	 k4Y1v1CrM5ts1RnfOaMO0jaCdO4VVQLgFwaA9D9sUJrBIdyUAzTZa9T6gE//8SPkJedYr
+	 xXInKBW3f4WGyJgNlQr48r2uB9UR0dYRR52JHrVgZcrRLD2Qf/Yu6hjhQLsG/TgrgJ51Y
+	 edOeTvRONP/j4SBzDm6urxGe2F9z/9yFttcN/ZC9/7lwpiDOf3Kg2UH3x2KQPnlvtwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+rr8kgG;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C3B606A690;
-	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86653606A31F;
+	Fri,  1 Jan 2027 12:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHmVOrb1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798798479;
-	b=A9zaJMeHGKiORFLI6hnL4UTxnrthEuOTE/Q+PSqr7vxrcVyLDdZIX147a69qdrned6J8
-	 gn1OwmHKpwUg0nf6dw9oUatpEy3+jB6r9gV1X/73HhbRj4Byd1wNmGRLZXKlfMC1TCXWc
-	 8VbJsvgNqiGw1r2WvODx3aUb3H5AAQtRTU97DZoKMWfsabtJ5HJLaMaJk7CNmbNA0efTP
-	 qDUnqzWysy33jKZ5W3sL7+u2gU2qMgNUpFIdf5C8qoAPhdAG+Q1DSW0SBGUvhAUDv8TC8
-	 fAcLSyR21Fhjs/dJDqmUDL2gwAqqJ+8lYmPe2sB6l28nyEowcr850S9de3EW+LUY0kA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798798479;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
-	b=k9CZHV1XyzrVY58kHdkWQixu2QQEwHMLNiHPy3+BS3ZvJA/rELiV0vyrl+sJI3HY9s9o
-	 DMsE0vM7xi56CPNqUaFNxM7x+XzVCalfL382EGn0LojuIc59p8/cJytteuESEtuuHiiyR
-	 vKeJneSKjUkA5P6A6vfRMenxI5FwDdzMzrjgu6MVTNv0Io7VThzaEjHmJmpnIjSEjkQT0
-	 O7napwBmve9Uz1ncDztAAy0dVQZJ8z8EaFo5HZDueimwoj+5QlKIFTxTtLLnvct4Iq3r8
-	 WIdJk9TwH5lOi/TW2fRuNL8v4oDXg+0B8xby3tFNqgg8dpaueVics1kAOLdU38J6Tew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 439371F000D2;
-	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+rr8kgG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371EB1F000CA;
+	Fri,  1 Jan 2027 12:02:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798798479;
-	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XHmVOrb1Bk9JzTwOXVN2LPSp2DDFk9ZDZTM4AX6bAAUC9futRCiKgssNM/7BKqEaS
-	 RgpPu0zc/g1UotouQJM8tHu8T1SFwyZyZIykKWCTI4F+Kk+BCnUwBzHCf3OknvqdZo
-	 mr5mrfMYy30fg5SfeBMlu+fcHA9EHiUwXeWxYvwJ0mPdcMfw8lCNg/BGz08nr2tH/o
-	 acLnpApjJN+UofNBJa0VB7UpEPB00ewRW9eKTQMyIiW4l3zMBpo1dqm5J9zB3k+A0r
-	 R/6vYtTJh4tEXpKFkokWN0EHDHGtO9eeEaWDpHGJ70nxwHxtwLK7aR7TLS7jL8dH+B
-	 oh/HXK04nwQhA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BE22B5505E;
-	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
-From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Fri, 01 Jan 2027 18:14:25 +0800
-Subject: [PATCH 3/3] riscv: dts: canaan: k230: Add SAR ADC node
+	s=k20260515; t=1798804975;
+	bh=TufbRIUDSYMAlPT/ToOayBgdIEmjtUPtu2YGDlARgkg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=V+rr8kgGbwlNPiGtUOzbJsc97VDx5Rg+xH0HHiguql0zEZlSrdFxmxQnXfE3lozAQ
+	 2eLVyVYH6OGKqg7WAEtxIc21if8lAxFftnhkvM64edLATTcFkLBz3qHBNsRnNA+zg+
+	 PfIDQY6d2sNN2jO0UM3ykYA/Laem4ftQr66nSaOtdz3GcxvkLraf9GKgoevggvFUN4
+	 zb8YvTzwZd05km4khoJWFIzlXyTj/KeYB35qgoP4MPIPAyxvg8SCrrjs3DoKGwTIVs
+	 pSWc5+Vd+uNuNV3iuLpAzOWuxf6RJAhnUaGEzBY03KV232eelcsp2MCKjSGKCk4WuU
+	 R//1dg+zTrkpw==
+Date: Fri, 1 Jan 2027 12:02:46 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Gabriel Rondon <grondon@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Maxwell Doose
+ <m32285159@gmail.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime
+ suspend and resume
+Message-ID: <20270101120246.4982a2f0@jic23-hlaptop>
+In-Reply-To: <20261231194511.41994-1-grondon@gmail.com>
+References: <20261231160655.52ae9b40@jic23-hlaptop>
+	<20261231194511.41994-1-grondon@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -82,71 +63,40 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-k230-adc-v1-v1-3-44bda47fdd35@yosoro.hk>
-References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
-In-Reply-To: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
-To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=968;
- i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=PXHi3RMJkfuMuKxLoddXpkbJ753KIKKLhfdkJAagTeM=;
- b=tWlBKqxa4eqgHhWBpnWcXXS5aKKK858O8V+P384fqdTHRjH2BZonZSrHaXAnw61rh/Xa05tZa
- UmlYYUPiO/eAzZDFrwwCSkWhPDiga2NI9aWsJ9/+sju8+pBE25Irk+Q
-X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
- pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
-X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
- auth_id=1742
-X-Original-From: Albert Wong <nanami@yosoro.hk>
-Reply-To: nanami@yosoro.hk
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Albert Wong <nanami@yosoro.hk>
+On Thu, 31 Dec 2026 16:45:11 -0300
+Gabriel Rondon <grondon@gmail.com> wrote:
 
-Add the low-speed SAR ADC node (adc@9140d000) to the Canaan Kendryte
-K230 SoC Device Tree.
+> On Thu, 31 Dec 2026 16:06:55 +0000
+> Jonathan Cameron <jic23@kernel.org> wrote:
+> 
+> > > What condition actually requires the locking that is in here?  
+> >
+> > If there is a condition that needs it can we resolve the problem by flipping order
+> > of runtime pm and the lock acquisition?  
+> 
+> The lock is needed because some paths change the operating mode without
+> holding a runtime PM reference:
+> 
+> - kmx61_set_power_state() sets the mode before taking the reference
+> - on disable, kmx61_write_event_config() and
+>   kmx61_data_rdy_trigger_set_state() drop the reference before
+>   reprogramming the interrupt
+> - kmx61_write_raw() takes no reference when changing the ODR or the scale
 
-Signed-off-by: Albert Wong <nanami@yosoro.hk>
----
- arch/riscv/boot/dts/canaan/k230.dtsi | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+So that one is interesting.  I think that is fine left as is.  Can only
+hit the deadlock if they are in the wrong order, not if one of the two
+'locks' is not taken.
 
-diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/canaan/k230.dtsi
-index 6dcb628a9..ba82f3c98 100644
---- a/arch/riscv/boot/dts/canaan/k230.dtsi
-+++ b/arch/riscv/boot/dts/canaan/k230.dtsi
-@@ -163,5 +163,19 @@ uart4: serial@91404000 {
- 			resets = <&rst RST_UART4>;
- 			status = "disabled";
- 		};
-+
-+		adc: adc@9140d000 {
-+			compatible = "canaan,k230-adc";
-+			reg = <0x0 0x9140d000 0x0 0x1000>;
-+			clocks = <&sysclk K230_LS_ADC_APB_GATE>,
-+				 <&sysclk K230_LS_ADC_RATE>;
-+			clock-names = "apb", "adc";
-+			resets = <&rst RST_ADC_APB>,
-+				 <&rst RST_ADC>;
-+			reset-names = "apb", "adc";
-+			#io-channel-cells = <1>;
-+
-+			status = "disabled";
-+		};
- 	};
- };
-
--- 
-2.56.1
-
+> 
+> They all read, modify and write KMX61_REG_STBY, so a runtime suspend in
+> the middle can be undone.
+> 
+> If they hold a reference while doing that, runtime_suspend() no longer
+> needs the lock. runtime_resume() already runs without taking it. I'll do
+> that in v2 and drop the trylock.
+> 
+> Gabriel
 
