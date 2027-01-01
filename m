@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798789199;
-	b=fFAcIKooy1KPS670v4R9vT+Nr6Y2jaUaxa1fJj7TwXGq43EPcU7eKhQNDG/LjYyEhYkc
-	 0BsLDEX5UQb3D/vxuEgMy4yoWDvPY+xv/obb7r8WVfx3axK15UmG/jcM1/Vj0z7GnNdSD
-	 m5nbNFnZWExOaa0qx7kiLYGLVgzOQ22BRq+r9RUFXCEVP+nwfc+VSMMepgHlGo+LU+7yQ
-	 lRnap7OJCDVaNQeWPH8oX4dv+wXZkN2L+UKVSTTSR/BXuGlaaoPi1mWXlTQ0awdlivB3/
-	 gGj0bAqI9FTxRFDM8DggFyRRsFgo8g4a43L1/O2hrUD+WdAvSx1KqXXftn3Rp9F/DAA==
+	t=1798789925;
+	b=ovTrKv6dalrf5W3dFZV44sAC5UMIFxa38ADdb0tARGEn4Jpsg+VMHl/tv94PNP1WoBHr
+	 qTA7aFKthsPi+jELpBlmD6zrmAD4WQl1ID/fwPyRc58qjwSdnSxv0Bep6+m4m+UtFCP+b
+	 K6oxzo4VPpsCCzHJyDiIQBSQhoCRUYufB720qNQ8+Dc70DDW7LVJkGso2aGy50s6cq0tH
+	 MhoPbvRK0h7t0YYBo4X7DQaUHf6es7Un2aJGaV3J+MxMNQHUxiAnVwwRJ01wOKIqhM2tu
+	 HwOpzTBCSrhk4CWAXFB5LhG/BdYaqrE05xdOpLBzQHlJbJ5G1/x7uB3RdDP55hr0R2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798789199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798789925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=avgtmYI7GRlE36Yd9B8i3eIqhAky4bwbqx4GelosJfU=;
-	b=z7ZTOLMV0OmxKvMelldXYHCTmG3YmHuexhbDSgkPHi3KITTNxfSrs3BZaAmGMXDEgREG
-	 y0xLczDxdJ0nyADCuT1hMLO9opE5d5oL41oU3GFwtt2/aNmzo5UJS/rnlkV9yVkBEL/v7
-	 TVCHyDLQx98tQZHXs6/Fjeck6ADmnyMlblwI+HSnUoxiokT7Tt5Rkhx3jLoxIgYOEgy88
-	 72cfAFVAJ3wemB2ILY/Fos0QF0ohE4fsSw5oJm36KPxn0Vm1xDN5Ef8rl5vkFOI6Smj7c
-	 LLoa9umXghIzbX6XwEt3T8/t6k59ZtYrHmshQB/2eDsYhaCc+pcznhfWnQFdHsj20PA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PgGIiSGQNFAWYwJiK9GhI5JAPxIgUZLTHV97Mkb679w=;
+	b=lAPQ+5FfEd1QF6314lM2Hh1NThiGWWOII7TI+FDUUXCqbGmFFWqrDQIUtHS6Aq43hFl7
+	 6EkoC58qqLIj1LcU31K44PGC7SAKWR8EPQgImZRcgchZ5je6WmmLL4EVSQUkfByCS9/dI
+	 3iHrzTinoCnZYla7qUnoBfpWuS0HqXQujMQw68CUxs+/saQDMZeldd8dvE+FmP6geZjX5
+	 88iRpNjSTHjCxsnK48XxgEGZPBq2a66DB6s4BzyC3TFxQ2BhpsEqJ93WU6TXVYdK5+296
+	 FBSS7Q9OxL0Uey21F+/wr4kLkzwRLSSFSUeOUYDWc5CPCKIIT88Jp0bKV5OjbQQQ+Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xl6luhyT;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TLSwyg/R";
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1597B606A31F
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 07:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1597B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62850606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 07:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62850606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xl6luhyT
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab8092b33so12969546eec.1
-        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 23:39:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TLSwyg/R
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3c3d6b90f8eso44705391fa.2
+        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 23:52:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798789198; x=1799393998; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=avgtmYI7GRlE36Yd9B8i3eIqhAky4bwbqx4GelosJfU=;
-        b=Xl6luhyTR7Rg5N68DXdU/zwh0dE3nVkRbfoPxh3S9Harmifx6RmyxSVj5I+nX0UXtt
-         swJTSe6pImz/Vh4VylwOvoRVUXQ2vOvz7Xz5XupD0+GL8LF+on2O0dxO8HWt4tLN8A1B
-         jyMygxE42JHwnYrRPMyKnOcRAX+ktJOWpDHhn2JYo0j2NK2ihPD7cn6po5qBZzbV63Y3
-         jyiJkFzhGcUGH1dhWY3xLnxj5Cbhham5wE3VKcsAVMchDAX8o2mMjr+y726NbyIp8SBL
-         1k5tw8y5tTmIrR6DIK6mMQ8QPscmYdfvBCimPbpMAtKZSXpuhyB12BY3pe8ycChIFT2g
-         dwGw==
+        d=gmail.com; s=20260707; t=1798789923; x=1799394723; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PgGIiSGQNFAWYwJiK9GhI5JAPxIgUZLTHV97Mkb679w=;
+        b=TLSwyg/R9nCdwZIj4TCWVjj547V4YAvakOrkwk9AAegSjtqdT4lJ0ByB6v0q53Bpka
+         j2wIMhDdxd82sSMZuQ+2IhDuE2k8c05MPIUnYGurATbXJM1QBPB95CdWb+JWGaFASX6i
+         O51NuOc0Qih1bgoN7oW51L6TcksQZpmP/O/vEl9xZpYjbnuWFwH8O/HFJyfZ9ZAGd0/m
+         D7aghjRngJqjZ9bY+kSXddjuTzFReJTRxhkd0/MordU6dhttTeB8W3ojfRRe8UIwWDnh
+         vLuwqvsm3bTfpj0At5T+x9ig+ouJrpEktgkDiO7BspvMw7WziLMs/cQUQiPdwDENOacD
+         0WwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798789198; x=1799393998;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=avgtmYI7GRlE36Yd9B8i3eIqhAky4bwbqx4GelosJfU=;
-        b=NsGZBQirJkZM6k6x2kr6Ob5g9NGmbSpN0Wf2nK50GMYL3z8AYqdNcDGQJazQuc2vFj
-         x+mJ1uMx9kAw3EEaMMoODL1WU4S7Os3yBSVR05MLMdV4kamsgnBiKw94tGmzTIf+uxik
-         9hoDcnTK3AcPPjLUdrNEj5abaKJecLdUrPcMGHtE/sizzLw/KmMSO6FVs2UciTZFw7Dg
-         kbGfQ4uWEJUqsmxyhNBTmzY7cKQTbW94lZVX/Jow91kDhjq4pFhzWcdretGD6qNFDJAy
-         mrDva6tnreHiz2hVQE8c0KwV0xJaM3D3Qin5z1MSkC0gZRlpZXUBuQI7jIpooeUYlQz9
-         qIxA==
-X-Forwarded-Encrypted: i=1; AL+hErGVi7UIGf2PcDrlIMVHX4PmFcKHCCDpRIG+SLiIOZkiamI2sEfXNl+z4NdsAv/B//YIHWXeD0pBuco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE42Lq8BUjgTW8vNiQsaZc+dCKhhZ3Yr8KkWhH7CGTU3EFm8oqX
-	kTwxhSRcTIKqQfvWXa21DNxetjXsFs9SelvYVRAfkTWhQKHia7E56tCR
-X-Gm-Gg: AZFdTZd00oIApJjARcsN94vI9I9nxMoh65nqD72rMxwCs/MvdjFMJ2UxIjtYxAjNu5n
-	TYfiopx20OFftnrII50ju8Osu72UoHlHC2Bq97KGrRJVFJUcq+FAtRaLPOTJEeOn16bp1/O+fCa
-	jxDEKs4nCr2hibBcqL47hGEY8IbjqeGrehOF7wCXgoFA7x2GKG33yvXl2gIUWAwRTRb9h1PsQD1
-	lchvrG2lSgwlzLk1VBWXsEpjXQdfFFIKFXAdW3TMZdIml2uRuPjz9ZWTmYlmA+RXQIYJ3gWPIxj
-	gJoAx8CfDBvAUNuLmtZPKzUZyUQ4ln1uKJBZs5N3ZEA7OvVySD/ScglFDnevoN6K0QW6AH/v/IC
-	CkwcZZsTPWalUg5UVAf94e5bmN8DEOc6hP9boLRJSdvYWPZ/CezdpAjBi+URT47rZP5weq9V4y4
-	WpnRuzcSW3ZTXeAbfEsdyKJFyeUYC7nXam8vkTuDW0/APvmAH9AzEO1BGhUnF0snIZBbykFpXad
-	u2CcjaR4s8+rePuyB+KUJlISEuLDdNRuOmBZreDMyXtX8cA+lW4tco6m3U7YruVUzsPJHLhElkP
-	XuHMFJISXY30Vdd1PmOV+2Fi1ZRO0g4d+wc=
-X-Received: by 2002:a05:7300:6901:b0:38d:5a8:66eb with SMTP id 5a478bee46e88-38d05a86bb0mr43199361eec.27.1798789198214;
-        Thu, 31 Dec 2026 23:39:58 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm59967420eec.18.2026.12.31.23.39.54
+        d=1e100.net; s=20260707; t=1798789923; x=1799394723;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PgGIiSGQNFAWYwJiK9GhI5JAPxIgUZLTHV97Mkb679w=;
+        b=I/CaWWdLzPBcRbHCfyGg/cbpe3tBuTTvljzbrdTMbrIUv3hUQzMeHY3AOCbXZDsvrk
+         uzWUQGKylqBnOZvzHJ3xWGvsKHCHphNVHcS/mOBqVXyB8FoHCpyjX5N5xLhUPENnVis8
+         Dd8tKhUGAB2b2HT9L4EkZ4QpqAALhcvMhrJJzbuCPHuNjLswNbqt7nFT34TdU8HqzBmp
+         U6zey9VMc3YtOSjLO2UY557/pEno/o7/lhSB4Gj0tyyvj3c/dW+erMVi8qI3cRHlZfzU
+         OV44xIHlE6UEXzEQA5wuOFpMYhv3tGLdhWRij0vxxYYQi/p+eHwWlxWpzwK9SEyxjrB6
+         JXrQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZJm0sVDBZRfmAvsdM4WueY74LvKOYvADHtvK9FxxlBSLaCjR0Vs8TTvzatzPk3MNT6LFgRf3rh0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvzn/Vq3QYnkX1zO87tigoEEKVrDXFSS68oZqkySsnq90c5/aT
+	fefEXMTI4CIUg8SN5+uKAydgRmQk0s7oDeE0NKYKRMpZRX5nDnJHtDfz
+X-Gm-Gg: AZFdTZcrD1jELqRdnKLLZ+0VLYNJcDhclnX5fPpE2XuNfNR3jVdL6By7IPyOQHBBrm/
+	e+jzdTOl1GqA5IOKjn9n6n9USa+rnNb16Xn5QYaXcmx4Kt6pnaR3uL6mhJHBbwOOPnOL6UMyq45
+	TYO8ooesrUH1JZD0BoznC/grMwDdMX+MY2QEDIN1V9rgVB4ucQaJu7off9OpN8PxhzPkER35zHj
+	1Fg0VjA3tw2NGaIFmIhfJl/MPDLQG2YXXsHf+xWkUfK/6GzQ/EGqsIL5Vo+cxRnoIW18qxJjWLh
+	K6AqTgqMItpZuot7Q7pTRARd3POWWyjJ8F55Fgb8+VBQRmaZdeTwDJzRi14YuFb/f2hyg4dURhI
+	WjId8+uPIhZCZ5HgnJue4vwKadaLX6r9FCOh1YfocKDjSzAP/q7zT3NVKPjxcO/HyQ+5bsGl7eY
+	9miwpBKtnIWcXOxcZofs4eQLu8UjStZCU7WLwksYr5owIYapdR4PfKySjmnf9s1ZwgL8ACS9s5y
+	VIZESo/MMCLqLGPKHZqBtLS2HZcWah7D2rfF2v5taa50GVbnaxCUkpVi7rn2l7bqwWuVeklqs+m
+	ueHwNms+F+brhz8jZCGsV19t6uu7S7u7K5kXC5M5RWrj1y2rxuY=
+X-Received: by 2002:a05:651c:a336:b0:3b0:22b1:5f63 with SMTP id 38308e7fff4ca-3c253b5a0b4mr64535331fa.14.1798789923096;
+        Thu, 31 Dec 2026 23:52:03 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c775898a2asm48940391fa.28.2026.12.31.23.52.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:39:57 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
+        Thu, 31 Dec 2026 23:52:02 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v5 2/2] iio: trigger: loop: fix use-after-free on configfs removal
-Date: Fri,  1 Jan 2027 15:39:43 +0800
-Message-ID: <20270101073943.3638705-3-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101073943.3638705-1-0xbeac@gmail.com>
-References: <20270101073943.3638705-1-0xbeac@gmail.com>
+	Linus Walleij <linusw@kernel.org>,
+	linux-iio@vger.kernel.org
+Subject: [PATCH] iio: magnetometer: yas530: Handle runtime resume failures
+Date: Fri,  1 Jan 2027 11:45:57 +0400
+Message-Id: <20270101074557.408-1-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -104,158 +99,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removing a loop trigger via configfs frees struct iio_loop_info in
-iio_loop_release() while the trigger is still referenced by an IIO
-device, and leaves any running loop kthread behind. Later disabling or
-re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
-the freed iio_loop_info via iio_trigger_get_drvdata():
+YAS530 raw and buffered reads can measure after runtime resume
+fails to enable supplies or initialize the sensor. Remove can then
+disable regulator references already released by the failed resume.
 
-  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
-  Call Trace:
-   iio_loop_trigger_set_state
-   iio_trigger_detach_poll_func
-   iio_disable_buffers
-   __iio_update_buffers
-   enable_store
+Return resume errors before measurement and enable runtime PM before
+IIO registration. Add PM and supply cleanup on registration failure.
+If remove cannot resume a SUSPENDED device, skip its final bulk
+disable. Propagate a regulator disable error from runtime suspend.
 
-Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
-a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
-the trigger's drvdata to NULL before calling iio_trigger_free(). In
-iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
-when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
-if kthread_run() fails.
+AI helped review and draft the changes. QEMU/KUnit covered read, probe,
+remove and suspend faults with a shared supply counter; it did not test
+two-rail rollback or physical hardware.
 
-Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
-Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Fixes: de8860b1ed47 ("iio: magnetometer: Add driver for Yamaha YAS530")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-Changes in v5:
-- No code changes (kept -ENODEV per discussion on v4).
 
-Changes in v4:
-- Drop `if (loop_trig->task) return -EBUSY;` in
-  iio_loop_trigger_set_state(), now that patch 1/2 serializes pollfunc
-  attach and detach under trig->pool_lock.
-- Move `struct iio_loop_info *trig_info` inside scoped_guard() in
-  iio_trig_loop_remove() and drop the redundant NULL check on trig_info.
-
-Changes in v3:
-- Fold the NULL checks on loop_trig into the existing if (state) / else
-  branches while keeping iio_trigger_get_drvdata(trig) inside
-  guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
-  iio_trig_loop_remove() and iio_loop_release().
-- Move the AI-assistance note below the '---' line.
-- Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
-  onto mainline (which now includes 8fb20cdf9c86).
-
-Changes in v2:
-- Rewrite the commit message to be concise and document the ERR_PTR()
-  handling in iio_loop_trigger_set_state().
-- Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
-
-v4: https://lore.kernel.org/r/20261230062749.1388607-1-0xbeac@gmail.com
-v3: https://lore.kernel.org/r/20261229095310.2922822-1-0xbeac@gmail.com
-v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
-v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
-
-Related hrtimer trigger UAF report:
-  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
-
-Gemini was used to assist with code path verification, QEMU KASAN
-reproduction, and drafting the initial patch; the final code and this
-changelog were reviewed and edited by me.
-
-Notes:
-  Compile-tested with GCC (`make W=1`) and Clang (`CC=clang W=1`) on
-  `drivers/iio/industrialio-trigger.o` and
-  `drivers/iio/trigger/iio-trig-loop.o` (0 warnings). Verified 10/10
-  iterations of the configfs mkdir/bind/enable/rmdir/disable/re-enable
-  sequence plus concurrent two-consumer shared-trigger attach/detach
-  stress loops in an x86_64 KASAN + PROVE_LOCKING QEMU guest with 0
-  KASAN/lockdep/BUG/WARNING diagnostics.
-
- drivers/iio/trigger/iio-trig-loop.c | 40 ++++++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
-index e6bea96cc565..fabd6ded8f58 100644
---- a/drivers/iio/trigger/iio-trig-loop.c
-+++ b/drivers/iio/trigger/iio-trig-loop.c
-@@ -18,8 +18,10 @@
-  * element kfifo buffer.
-  */
+diff --git a/drivers/iio/magnetometer/yamaha-yas530.c b/drivers/iio/magnetometer/yamaha-yas530.c
+index f9afe9a59464..6f695912c91b 100644
+--- a/drivers/iio/magnetometer/yamaha-yas530.c
++++ b/drivers/iio/magnetometer/yamaha-yas530.c
+@@ -622,7 +622,9 @@ static int yas5xx_read_raw(struct iio_dev *indio_dev,
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_PROCESSED:
+ 	case IIO_CHAN_INFO_RAW:
+-		pm_runtime_get_sync(yas5xx->dev);
++		ret = pm_runtime_resume_and_get(yas5xx->dev);
++		if (ret)
++			return ret;
+ 		ret = ci->get_measure(yas5xx, &t, &x, &y, &z);
+ 		pm_runtime_put_autosuspend(yas5xx->dev);
+ 		if (ret)
+@@ -662,7 +664,11 @@ static void yas5xx_fill_buffer(struct iio_dev *indio_dev)
+ 	s32 t, x, y, z;
+ 	int ret;
  
-+#include <linux/cleanup.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- #include <linux/irq_work.h>
-@@ -35,6 +37,12 @@ struct iio_loop_info {
- 	struct task_struct *task;
- };
+-	pm_runtime_get_sync(yas5xx->dev);
++	ret = pm_runtime_resume_and_get(yas5xx->dev);
++	if (ret) {
++		dev_err(yas5xx->dev, "error resuming device\n");
++		return;
++	}
+ 	ret = ci->get_measure(yas5xx, &t, &x, &y, &z);
+ 	pm_runtime_put_autosuspend(yas5xx->dev);
+ 	if (ret) {
+@@ -1394,6 +1400,7 @@ static int yas5xx_probe(struct i2c_client *i2c)
+ 	struct device *dev = &i2c->dev;
+ 	struct yas5xx *yas5xx;
+ 	const struct yas5xx_chip_info *ci;
++	bool pm_needs_suspend = false;
+ 	int id_check;
+ 	int ret;
  
-+/*
-+ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
-+ * configfs release while a consumer still holds a reference to iio_trigger.
-+ */
-+static DEFINE_MUTEX(iio_loop_lock);
-+
- static void iio_loop_release(struct config_item *item)
- {
- 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
-@@ -66,18 +74,26 @@ static int iio_loop_thread(void *data)
- 
- static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
- {
--	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
-+	struct iio_loop_info *loop_trig;
-+	struct task_struct *task;
-+
-+	guard(mutex)(&iio_loop_lock);
- 
-+	loop_trig = iio_trigger_get_drvdata(trig);
- 	if (state) {
--		loop_trig->task = kthread_run(iio_loop_thread,
--					      trig, trig->name);
--		if (IS_ERR(loop_trig->task)) {
-+		if (!loop_trig)
-+			return -ENODEV;
-+
-+		task = kthread_run(iio_loop_thread, trig, trig->name);
-+		if (IS_ERR(task)) {
- 			dev_err(&trig->dev,
- 				"failed to create trigger loop thread\n");
--			return PTR_ERR(loop_trig->task);
-+			return PTR_ERR(task);
- 		}
--	} else {
-+		loop_trig->task = task;
-+	} else if (loop_trig && loop_trig->task) {
- 		kthread_stop(loop_trig->task);
-+		loop_trig->task = NULL;
+@@ -1488,19 +1495,27 @@ static int yas5xx_probe(struct i2c_client *i2c)
+ 		goto assert_reset;
  	}
  
- 	return 0;
-@@ -124,6 +140,18 @@ err_free_trig_info:
- static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
- {
- 	iio_trigger_unregister(swt->trigger);
+-	ret = iio_device_register(indio_dev);
++	/* Take runtime PM online */
++	pm_runtime_get_noresume(dev);
++	ret = pm_runtime_set_active(dev);
+ 	if (ret) {
+-		dev_err_probe(dev, ret, "device register failed\n");
++		pm_runtime_put_noidle(dev);
+ 		goto cleanup_buffer;
+ 	}
+-
+-	/* Take runtime PM online */
+-	pm_runtime_get_noresume(dev);
+-	pm_runtime_set_active(dev);
+ 	pm_runtime_enable(dev);
+ 
+ 	pm_runtime_set_autosuspend_delay(dev, YAS5XX_AUTOSUSPEND_DELAY_MS);
+ 	pm_runtime_use_autosuspend(dev);
 +
-+	scoped_guard(mutex, &iio_loop_lock) {
-+		struct iio_loop_info *trig_info =
-+			iio_trigger_get_drvdata(swt->trigger);
-+
-+		if (trig_info->task) {
-+			kthread_stop(trig_info->task);
-+			trig_info->task = NULL;
-+		}
-+		iio_trigger_set_drvdata(swt->trigger, NULL);
++	ret = iio_device_register(indio_dev);
++	if (ret) {
++		dev_err_probe(dev, ret, "device register failed\n");
++		pm_runtime_disable(dev);
++		pm_runtime_put_noidle(dev);
++		pm_needs_suspend = true;
++		goto cleanup_buffer;
 +	}
 +
- 	iio_trigger_free(swt->trigger);
+ 	pm_runtime_put(dev);
  
  	return 0;
+@@ -1511,6 +1526,8 @@ assert_reset:
+ 	gpiod_set_value_cansleep(yas5xx->reset, 1);
+ reg_off:
+ 	regulator_bulk_disable(ARRAY_SIZE(yas5xx->regs), yas5xx->regs);
++	if (pm_needs_suspend)
++		pm_runtime_set_suspended(dev);
+ 
+ 	return ret;
+ }
+@@ -1520,6 +1537,7 @@ static void yas5xx_remove(struct i2c_client *i2c)
+ 	struct iio_dev *indio_dev = i2c_get_clientdata(i2c);
+ 	struct yas5xx *yas5xx = iio_priv(indio_dev);
+ 	struct device *dev = &i2c->dev;
++	int ret;
+ 
+ 	iio_device_unregister(indio_dev);
+ 	iio_triggered_buffer_cleanup(indio_dev);
+@@ -1528,11 +1546,15 @@ static void yas5xx_remove(struct i2c_client *i2c)
+ 	 * also call pm_runtime* functions and race with our disable
+ 	 * code. Disable PM runtime in orderly fashion and power down.
+ 	 */
+-	pm_runtime_get_sync(dev);
+-	pm_runtime_put_noidle(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret)
++		dev_warn(dev, "failed to resume before removal: %d\n", ret);
++	else
++		pm_runtime_put_noidle(dev);
+ 	pm_runtime_disable(dev);
+ 	gpiod_set_value_cansleep(yas5xx->reset, 1);
+-	regulator_bulk_disable(ARRAY_SIZE(yas5xx->regs), yas5xx->regs);
++	if (!pm_runtime_status_suspended(dev))
++		regulator_bulk_disable(ARRAY_SIZE(yas5xx->regs), yas5xx->regs);
+ }
+ 
+ static int yas5xx_runtime_suspend(struct device *dev)
+@@ -1541,9 +1563,7 @@ static int yas5xx_runtime_suspend(struct device *dev)
+ 	struct yas5xx *yas5xx = iio_priv(indio_dev);
+ 
+ 	gpiod_set_value_cansleep(yas5xx->reset, 1);
+-	regulator_bulk_disable(ARRAY_SIZE(yas5xx->regs), yas5xx->regs);
+-
+-	return 0;
++	return regulator_bulk_disable(ARRAY_SIZE(yas5xx->regs), yas5xx->regs);
+ }
+ 
+ static int yas5xx_runtime_resume(struct device *dev)
 -- 
-2.53.0
+2.34.1
+
