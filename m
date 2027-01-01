@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790553;
-	b=NPKMGl9fmSWNpfiWLgeznfjrGhA2eHDidEm3lwiq1URaiSaq6tLXa16LkdmJxZsjFWFQ
-	 IsBtsdWxzZwB+RfxW84S0nvtxxdInjdGRox8JrEFaLZIHpGVlDPxgPHclcyc5gmjnscdz
-	 hZyPUNZ5O72+/Dy4ZjI/gvA9PihxmVUGFjvmmBmfKlCnzw03yjEid3DW4U45x2P6GRkem
-	 1LVdGL9zR6F22CbhLn4LEsCm/dlynXKduwTC3Wne3sjgbdvvyvOkl7UlQhVHNXwShoHnj
-	 nMh4qh36QpgaAD1dycLoplx+49NoMVXOd6iqSNkkCUcoSZbj1Yyy+EZpKnqvELyy1Vg==
+	t=1798794809;
+	b=dxfqiHTZoYk+n7MP9oWwgBupHnjGn70ps7IPHrc+tvdFCLCOlZVGjC3x6YRfpc/TYxP4
+	 cGoAznQdtFwbuZybtkmaDMTyqgkQaY4vfz5VS8jEed+qDFHZm4ztLI63WeZQhjHBQfaxi
+	 gFHNJ0J1lP1TA0hhoYSo/uJv2iSAwZxFuTktCpn50XPJRrIMzLgefkWBDkZu/iopbda3V
+	 PTv2VP9/Tn8KlLdZ8kCHzESWboyWLAleJb3oESmhbkbGe86AANvifxhNPbFt3CWGej5fD
+	 Dbi80brDPJUCPy1TzgsOJbkMYZgzA1P5NE86Lf0G9GLavWFDQ4twnQqUW6bbDbVeigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790553;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kI+Zi6u1i2S30qz3hIbro64fj5EfM1TKiYEjgzfmWsI=;
-	b=EKNysxX/8lxsCDST04dNUDOy7PnGMysha+vh9wQBDGTiltYc9RfQfvy0k4u1uwpks0ei
-	 EiXDYnYgozNZr7y4Niq92WtwVspaLHUN0WHNAcY5IxTeubESjewsdxklbW6VvjqbER6Q3
-	 +8Al9bLS5HtIeH14Lmsj2ufz/iDxXsnTYWfx04NHm0sFFg/7fS8W3qMGSOEb7HAaEzgHL
-	 Ma/G3r3MajO23KNT81LJR4K1XPzsSvrDMhiT7eCuKeqshnKXxdkmYTSjAVqsBda6dJV1A
-	 lbXkrS+E+RgLrUd8isrUWZUAZN0D5sIju5wGEMw/XFptUFeeY5cZA10PYuDytQTB8MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798794809;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=sOHOz+0T8IdIB4QwmVp5VBMb2eCg1jesnLB7uOBcF1Q=;
+	b=wKJ+spk5SBZll74NbUSe5fGNp0aUL0RFbPGrRDGhuZGRlOdhgPKbl6WF6yB2JyLq7uDe
+	 HnItslOsf23aALubGFOjRzJPeecMNWwikc9evmAbQH3eSti3pQq7aRid54Y4o9NSEYUFg
+	 8yo6AP3vy5+Jj0JQIe2Mop2yLnQ5G6GqObX26tWN617dbt5wa4j+a7JzGdniL84ZlVBcX
+	 8bNeD7XU3khftShAdIxd2lNkkjRpAsThTFxFVcf/kDnNZhirkUGcnqQo/19tI0aJ6F4tM
+	 SwNhDg0tSq+MOpoSPbUjp1TmCIOm/OziA6FkP48y9FA7cXQ87pl4ibdRB3R46oQNS4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COZxgJY3;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC30606A31F
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 08:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC30606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KcE3gLOa;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B9C2606A684;
+	Fri,  1 Jan 2027 09:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9C2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COZxgJY3
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3c4a50a7f89so60828821fa.2
-        for <linux-iio@vger.kernel.org>; Fri, 01 Jan 2027 00:02:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KcE3gLOa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790551; x=1799395351; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kI+Zi6u1i2S30qz3hIbro64fj5EfM1TKiYEjgzfmWsI=;
-        b=COZxgJY3zsre997ebMCuxwqc/wvo1PlP3Pyxp64LGQPRCM9GRyYDH5gN+x2oODRqer
-         ixU2jTX/wAqsNzkyx1PaP2GnPUWU8HBiHHNremLD/+Ntn6SY49hSWvkFcFO+AwgAtB2C
-         GCkYhHbvKMHlB7wVHkwXbAgB0e4weGbX1lHi9hiMWHS8wMtedexoNwFYcMaECh3LjUjR
-         QyJpn/zGjrP2QA14x4+qqdRTGK17pbcsvKu5rH+cgvn+TDbk17RxedFMbwM/StuoqU1N
-         zkyAulhzTmVUMjaRuKfOugXlHpUv7Izy94GGAPlc/8aTsU+ifvxZ++ZGwnd0CIujAuEY
-         tqCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790551; x=1799395351;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kI+Zi6u1i2S30qz3hIbro64fj5EfM1TKiYEjgzfmWsI=;
-        b=qHmB7VUQbMqgcSIWDl1zUa++Hxw2pneXEYpz4JemCZllXu73gvYJKbSO22prezAlN7
-         dqtnDNDat/ezxX+FPJ0HQY7hQQD1r1riBQCkFEwVGTDGoTbPZppIvAaiyvHEqD5hgFAe
-         cu1713UNoESD+eCo6nBYZUIclRPUqJI0YMRI6rBK8juP9V/Yyz4Yx4g0UYKD1S6IoJMn
-         CCv7NTyhhPcdS0YLNR6szNSR8zT4zAnPJI83FEE3S+GG81DFUi9UYo58Aisv5EW2Z/bU
-         JtugizKZ4q+l22YWo6LAFbgnIVD7h5/QKEAalua06ELZYSrxAl47UIE9Wec8KFtm6GPM
-         74dA==
-X-Forwarded-Encrypted: i=1; AL+hErEZgq35bHbT6+dTQBto6Qe0m93aYZgWKGCUVYNO3QZdCuAWq2HPZUHiBlLqxSbgC4gMnEjZS8ulXRc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2DAeZbf5LCISyh/CD8NxI6d8EMT9vn4xFrSBtzsxhCKGzQPDa
-	SaB1Ipn2wB4l9RZGSJ/0ZK3VePYThZTTrK0vQ9adoyMYb0zr/CKsg/So
-X-Gm-Gg: AZFdTZcPDR5WvrAVYDbvwzzdOCHGpZuBQGO6HE2vNNygSh08GSowoVsokCuPaZle3Qa
-	Xfg7mgZI6miVp25cNFg7Q/70lUZsrFRbdU7SgC+WIUQxqbIvceM87gOvKWqOmsWngWmn9tGcCQX
-	RQQyZyfo8gCWot4VdzqAw9TDfqYNTw0X84cEdtMHMb3Mnw3MYTRnNwhm/4JtJkFR6WkMFblXpWq
-	NX/Rj9x0bUYOMQkwlEY1i02Di6vJ0bXArDP1w+oiVbLxuRFT2sZi+RPkK1Ia1Csl0A0a6vT3XBS
-	WQUeqK4mPb0wfOZM/zkwXNJhuRZRC+EitZYJqV1mfyewHIMUc1Qj/JNVee1R40ELPGRgD/b60Bt
-	J2T/w+cOrvCUbXGHLpevtXWSLTmjN9rWzBKIYc1Gi2sz6yQy29EhtlmvFd7Vz9ThTigZyNqEkij
-	HUowscLF7eSpO8/o1bZysApW5ymoNxnPDeCVAEvr591tMR5MgutomVAPBm4BPsD8oeEKikSD4Uf
-	fDQG9gpCwvXc4uy5Oq2pwImThPC9mPae2zUET3kO7Jis/ragJiTS0FiJkMd1xZC0m9wJIY0BgRM
-	lQOS44rX87fgzZ3T2BOgoXTaRi5lq6Ewol9UFe2bwyXevG+dr8Q=
-X-Received: by 2002:a2e:bea1:0:b0:3c6:414c:a536 with SMTP id 38308e7fff4ca-3c6414cb2d2mr52744701fa.1.1798790551325;
-        Fri, 01 Jan 2027 00:02:31 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.02.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:02:30 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=sOHOz+0T8IdIB4QwmVp5VBMb2eCg1jesnLB7uOBcF1Q=;
+	b=KcE3gLOaTdaZtHzS6t7Rrt5WPG6W2BMWVTC8t1NOPQp+4vswbzh2tKVtUVkyN3
+	j7Atc8bp52kNCyvslHuov8UaMKHofr9HhiMIZiuqZSPOiKBLxN6/kU4Tkfp/ozpl
+	fx2jBpea2szs6wyrTELiFfhrwQbWNS7jVRtgC9iGNBWnk=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3bxowbjdrAQKWAA--.3644S2;
+	Fri, 01 Jan 2027 17:13:20 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.96.199])
+	by mtasvr (Coremail) with SMTP id _____wCXn18lbjdrkH8uAQ--.9702S3;
+	Fri, 01 Jan 2027 17:13:20 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+ Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-iio@vger.kernel.org
-Subject: [PATCH] iio: magnetometer: ak8975: handle runtime resume failures
-Date: Fri,  1 Jan 2027 11:45:58 +0400
-Message-Id: <20270101074558.534-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] iio: accel: kionix-kx022a: disable IRQ outside data->mutex
+ in kx022a_fifo_flush()
+Date: Fri, 01 Jan 2027 17:13:04 +0800
+Message-ID: <179879478467.8468.2534703483257677229@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -98,57 +65,138 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bw4BCgA3bxowbjdrAQKWAA--.3644S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxWFyDGrWUJw1kAFWfXr1kZrb_yoWrAFWfpr
+	Waga9xtrsrXF10gr18A3WUu3Wrtr47GFWxJF1kGa4fAw1YkF9agrW8GFyFqFWrArZ3Aa9F
+	qa93KrWY9FsrAFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUXV
+	WUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
+	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIecxE
+	wVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4
+	AY6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
+	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6x
+	IIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAI
+	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x
+	0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUerhL5UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYTCGs2dWcTPwAAs-
 
-AK8975 runtime resume enables Vdd and Vid before writing the
-power-down mode. If that I2C write fails, the callback leaves both
-regulator references held while PM keeps the device suspended. A later
-resume can acquire them again.
+kx022a_fifo_flush() acquires data->mutex and calls
+__kx022a_fifo_flush(..., false), which calls disable_irq(data->irq)
+while still holding data->mutex.  Meanwhile, the threaded IRQ handler
+kx022a_irq_thread_handler() acquires data->mutex at entry.  If the IRQ
+thread is running concurrently with a userspace FIFO flush,
+disable_irq() waits for kx022a_irq_thread_handler() to finish while the
+IRQ thread blocks on data->mutex, causing a deadlock.
 
-Attempt to disable the regulators when the mode write fails. Direct
-reads also ignore a failed runtime resume; use
-pm_runtime_resume_and_get() to return that error before measurement.
+Return early in kx022a_fifo_flush() when the device is in
+INDIO_BUFFER_TRIGGERED mode (where the hardware FIFO is not in use,
+matching kx022a_buffer_postenable() and kx022a_buffer_predisable()),
+and move disable_irq(data->irq) before mutex_lock(&data->mutex) and
+enable_irq(data->irq) after mutex_unlock(&data->mutex).  This preserves
+synchronization with hardirq timestamp updates while avoiding the
+deadlock and avoiding unnecessary IRQ disable during normal data-ready
+triggered operation.
 
-AI helped review and draft the changes. QEMU injected resume and
-mode-write failures without a magnetometer.
+Found by code inspection and compile-tested only (no Kionix KX022A
+hardware available).
 
-Fixes: cde4cb5dd422 ("iio: magn: ak8975: deploy runtime and system PM")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Fixes: 7c1d1677b322 ("iio: accel: Support Kionix/ROHM KX022A accelerometer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
+Changes in v2:
+- Shortcut kx022a_fifo_flush() early when iio_device_get_current_mode(idev)
+  == INDIO_BUFFER_TRIGGERED so the hardware FIFO is not flushed and the IRQ
+  is not disabled under normal data-ready trigger usage (per Jonathan
+  Cameron).
+- Link to v1: https://lore.kernel.org/r/179788996581.243262.16158307742188111027@whu.edu.cn
 
-diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
-index 5e32a61aedb4..c18844d919fd 100644
---- a/drivers/iio/magnetometer/ak8975.c
-+++ b/drivers/iio/magnetometer/ak8975.c
-@@ -742,7 +742,9 @@ static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
- 	__le16 rval;
- 	int ret;
+ drivers/iio/accel/kionix-kx022a.c | 33 +++++++++++--------------------
+ 1 file changed, 12 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/iio/accel/kionix-kx022a.c b/drivers/iio/accel/kionix-kx022a.c
+index add89512a..8f2df4b97 100644
+--- a/drivers/iio/accel/kionix-kx022a.c
++++ b/drivers/iio/accel/kionix-kx022a.c
+@@ -782,7 +782,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+ 	struct kx022a_data *data = iio_priv(idev);
+ 	uint64_t sample_period;
+ 	int count, fifo_bytes;
+-	bool renable = false;
+ 	int64_t tstamp;
+ 	int ret, i;
  
--	pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
+@@ -804,18 +803,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+ 	 * case is at most one sample period.
+ 	 */
+ 	if (!irq) {
+-		/*
+-		 * We need to have the IRQ disabled or we risk of messing-up
+-		 * the timestamps. If we are ran from IRQ, then the
+-		 * IRQF_ONESHOT has us covered - but if we are ran by the
+-		 * user-space read we need to disable the IRQ to be on a safe
+-		 * side. We do this using synchronous disable so that if the
+-		 * IRQ thread is being ran on other CPU we wait for it to be
+-		 * finished.
+-		 */
+-		disable_irq(data->irq);
+-		renable = true;
+-
+ 		data->old_timestamp = data->timestamp;
+ 		data->timestamp = iio_get_time_ns(idev);
+ 	}
+@@ -853,7 +840,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+ 	ret = regmap_noinc_read(data->regmap, data->chip_info->buf_read,
+ 				data->fifo_buffer, fifo_bytes);
+ 	if (ret)
+-		goto renable_out;
 +		return ret;
  
- 	mutex_lock(&data->lock);
- 
-@@ -1094,7 +1096,10 @@ static int ak8975_runtime_resume(struct device *dev)
- 	int ret;
- 
- 	/* Take up the regulators */
--	ak8975_power_on(data);
-+	ret = ak8975_power_on(data);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * We come up in powered down mode, the reading routines will
- 	 * put us in the mode to read values later.
-@@ -1102,6 +1107,7 @@ static int ak8975_runtime_resume(struct device *dev)
- 	ret = ak8975_set_mode(data, POWER_DOWN);
- 	if (ret < 0) {
- 		dev_err(dev, "Error in setting power-down mode\n");
-+		ak8975_power_off(data);
- 		return ret;
+ 	for (i = 0; i < count; i++) {
+ 		__le16 *sam = &data->fifo_buffer[i * 3];
+@@ -870,13 +857,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
+ 		tstamp += sample_period;
  	}
  
+-	ret = count;
+-
+-renable_out:
+-	if (renable)
+-		enable_irq(data->irq);
+-
+-	return ret;
++	return count;
+ }
+ 
+ static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
+@@ -884,9 +865,19 @@ static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
+ 	struct kx022a_data *data = iio_priv(idev);
+ 	int ret;
+ 
++	if (iio_device_get_current_mode(idev) == INDIO_BUFFER_TRIGGERED)
++		return 0;
++
++	/*
++	 * Disable the IRQ before acquiring data->mutex so we neither race with
++	 * hardirq timestamp updates nor deadlock with kx022a_irq_thread_handler()
++	 * waiting on data->mutex.
++	 */
++	disable_irq(data->irq);
+ 	mutex_lock(&data->mutex);
+ 	ret = __kx022a_fifo_flush(idev, samples, false);
+ 	mutex_unlock(&data->mutex);
++	enable_irq(data->irq);
+ 
+ 	return ret;
+ }
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
