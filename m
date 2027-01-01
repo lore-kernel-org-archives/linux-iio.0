@@ -1,109 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798775458;
-	b=qo0pXVFL83/q4Fw3slGgnxYxTYhxu7o5ki0tnDP43DA6hgKZaDGWUXaBfXBSbyW/QlJj
-	 MvoIy7Jvo13O0kLVtjRN/rzRmwm9UqOJaE7kpgwbanL26Tg15BV3MFT1oAj17kA0tKtqj
-	 gGtGhDzgBW9qbHt91WiEvd9auEjl4qwTaaPqy2IeciJT6tGlLfFcy2VuZB/WQZJGvueyx
-	 mjMkQTawQC7Xe0ApfPfZEeVRhKbIMbcX+t1Glk071ogEMdDcf73iyOs1bpGTp5PSyLVaG
-	 vE10shpkIiDB61CbgMffkins2WY5AglngPJWLrN3SMtmlcOunH2ovEHFAGNsGgEBUhg==
+	t=1798775463;
+	b=l5YDE0yBjy21qnxgK4uVD17L4wMZDop8owjuSMRTg6cPSu8Xpe04LIRvIJPW1/hjxYkJ
+	 3gGV9PL80uP+TRmiZmYOA2joXQlEv1utf+vbpQrLVHHAld1apjwzxa6LlUbkXnO+ZL/ar
+	 m6jQuGEM7Hs+tHSPEaEfcbVyP1ni74AGfSp0Es5fT9kvliXKQ5w87lagsXWcs5IGmDIO6
+	 BvjJYip4/jRAwcTd9ejoKzF2ekcPLa73JM4zu1OtwppG2azDuiYtHedZceVB8KTir2MbH
+	 GM01WhVvpUbGIajS2Ch1nJ3Qs5kQpBNfHboATltUN8X9qCTxUQaGxzSvY461O6fH2rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798775458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798775463;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kccXWxR/lHmuprxkrUDjAVwmFlBQSb7UwWBIKEJp4R0=;
-	b=4tDtsWWpEZtl0krtfGXKtWIy5lASXxjmI83uPmbXvb91lRQ5x9loqdofqT1z4KcEmyqx
-	 m+EYTGClJKIaV6KMuD9Em6zZX8mRY+l3HZB88dg2wQAlEPYIK42LcuF3pR0XcnSButKbj
-	 3AbebJ6jfB8wSHFW7iUExJye9ICnN/GXHRfvXOTJBCkGybGPeFDkFlzP/cRTOYHxKg6Ie
-	 vyXs6kYeEVH9smmHB7832YVAEfO1FDb97WRAtzGCNAawrkCUWhDORmukZ/C8hymsQ2e2P
-	 3Zg2rvxHbDBzQTbSwqtop8JxgdVxYiR2cuTBPXMr6QnhCQcUnpvRWnqR2560klM6+5g==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=sRENwK3qTHvT5TpnZIwgGHJx/fEGNvoW8QsAqXwrJiM=;
+	b=GFmFjlGBz2w20N3YCAdea9AkeA7lHvieyiK+oYhklJbLaSjBY41VSjFuiMFVXGw/BYoy
+	 Z+eb0+qrWFqxLly17DNwrZNNXO0tyU47FxaeFC0jLCM1f4scO2PkTIDC5RryzDx2WqmH4
+	 d0dtVBd7b6K464Qrv0mZKE2iOM28DvIodnyznQvmyIGloWcG3v8Q+kivhd4XGHfp0C4Wo
+	 8/dcGaiHC5aWbv5rWwJ+FikDfmrBmX2W2dtW2jhHMvx67rksvJjfdGALgjI9pNHUIFinu
+	 d4TKTTqurDYv6kzmAIB5NsmRzlikgQmCzSYwnLpisjZRI+v1qc99sOoFNb4ifRhKovw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=eastwillow.dev;
 	spf=pass smtp.mailfrom=eastwillow.dev;
-	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=FfMAz6iL;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA4CPsZA;
+	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=QVzbBeBI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L6SlfgCB;
 	arc=none smtp.remote-ip=202.12.124.139
 Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F8E606A685
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 03:50:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F8E606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4166606A684
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 03:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4166606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=FfMAz6iL;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA4CPsZA
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailflow.stl.internal (Postfix) with ESMTP id 757041308F1C
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:50:56 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=QVzbBeBI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L6SlfgCB
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 3B1321308F1C
+	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:51:02 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Thu, 31 Dec 2026 22:50:56 -0500
+  by phl-compute-02.internal (MEProxy); Thu, 31 Dec 2026 22:51:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm2; t=1798775454; x=1798779054; bh=kccXWxR/lH
-	muprxkrUDjAVwmFlBQSb7UwWBIKEJp4R0=; b=FfMAz6iLmbqV9MsRi8ruCdw5zN
-	4qF+amtfIabFPnzWiZMHD5bGCcBb03hG3TqcqYfchV0q2uX1gIWO6GQtfZNtd5aR
-	/CSBLal6uN9nb0ElLfGzfjwA9imf52ZurF2aVUwHYxPqDm0Dy8kO4wApyS2DS4zf
-	fOhT+RluuicwwvBv4/u30k20MVYA2LuhKf1jjUVnID5db8ocBsHxkMsQlfULVFhk
-	FOESWYVioVVM5I19EHd6cciTfU/eBDUrwpgszdaL2Ob1hFHGEgBg+ngL8qDe6MfR
-	/ueWfrdtRqrKH+yCFJ7K0Xx4ZEuCiU3seL4sPfTwVD8I6YgxAhHG0OmB3vrw==
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1798775461; x=
+	1798779061; bh=sRENwK3qTHvT5TpnZIwgGHJx/fEGNvoW8QsAqXwrJiM=; b=Q
+	VzbBeBImtDsJDNSutahKvGm0ASCWRLs8Fi8fVLglaKuyiAI+zS5QBOZ/t3tjJWR4
+	qh/fjohdNSEqihNG5G78c7EuzL0YH8gTG2/fdDE6fFWrGTqiiMQO0Jm7ZVV10Rru
+	6mP/cU1H39dQGO0UCXmrU0K34k9T6M+I0uuJgbq6gXJtaFCIiVRQ6D7kpvWxjLMz
+	JRGSOuiqG3sqQ152Pir9Gs/GzTzGR+AbtR9kN5OFNWGG/VBx0uP12iGrcY6vMSB3
+	b/IbjzWlqPXI3n9SizG+a48iqqbPixJUrQjkaOM+u5+zRba5reHR4av2RdWBsHks
+	7r+S6ON91hX7a7NvfA57g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798775454; x=1798779054; bh=kccXWxR/lHmuprxkrUDjAVwmFlBQSb7UwWB
-	IKEJp4R0=; b=FA4CPsZAC2oe+nkz8rjqCViwGRS9y3t7h5YXvxfH0PDS7NLIUZ3
-	yyaLdQ6JlGpsQ6n4KjtSrON/qhkkXBRO7fH96D923L5tiJnD/Af/CGwTenu+0EFw
-	WOxmT2OVwdpyAPPenEyllfj2ZCKbRM0Ee9XjNmUCXbuY7eGykKbWieuB3RhKHkLO
-	9gYDlBvR62HEbdfLmW409ly0HawZpKWbRupOG1Tmc1L0Jnu5BAE5TmZFRI3Bki6u
-	pgpIn1Fp/jIF1nA/GpEbQFBj2DEem8Z0f1AcWMM/J7Pz/5HaitMzxVv+IetuSMhv
-	fFY81MqxamR95R2qP8dXdhSXNHemGbgH4Qg==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798775461; x=1798779061; bh=s
+	RENwK3qTHvT5TpnZIwgGHJx/fEGNvoW8QsAqXwrJiM=; b=L6SlfgCBB7gvJfo6k
+	xHfZtRMct+8WfCguD60fRxDKNTrNKnJrnNABxCVb6915IearPWfHBU6P0vlnngnW
+	A6dJWdOCn7inf6VyS97hy5SsAOoxt1DPqF7wV8zOc/TwWnietzpykvYHzkQ2baun
+	MGnCmoNtUqQhXM2+E5WgCYdv2Vh3XbSQ8/UQOl82IajL/9Hdry0BaFnP9lJt8i4j
+	rEurSUruItNbI8Fuqj1HikOziLAEgyRdQajiI4q/LVkDLU9+tPX1w0MENfR4tQVl
+	G0SjMfWJTiqixKwVbRpDQuYQx1crlpgmsreXhEo4U2E3FeBNXjts4zfysFHen9PP
+	jcTzg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=eastwillow.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798775454; d=eastwillow.dev;
+DKIM2-Signature: i=1; m=1; t=1798775461; d=eastwillow.dev;
 	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
 	rt=PGxpbnV4LWlpb0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:TDXZKPwliy5iLzPOjw1lY1DTHR2nJNt8ctr76uc6yZNvwNQ
-	HV7LWnZqsC2Jx3y//ANZCmugEH+ATryioVKdLWBQPNKkWwukUDZFlZZD+0hGkJKW
-	3rkMP6jO3xdfijCZITTuQOjcKgBMlu9/GYwca9ZjAgREoBKXZkxHN4/MyQBgVQQz
-	VHL9OEFG07a5A9dhbT4obVODBg77fKzHOC1BaXiRd98i4vpf2d9nvWh07ScfIUwH
-	ygF5fZ4OvT4UFAqJUDApQh0/o2bkbTDfunvcSP2EA+flPH1Nznz221QjhVqsLfB2
-	qRTUqzHHurqfarY/ScEZbtH61WT7x5OEQD9mFZQ==;
+	s=fm2:rsa-sha256:WlatLcE+dqJgnwvsa3oOhtjLW1YnZPc9fm0ZYKRzOvHSY+j
+	OXzsoBAGS+Dy4kE8h+7KW5LkaVPLA21aey8ndsE8ooJVuCQWhSS9pQadY32DfYvU
+	x7cTszzsUGZHE4rtq3+SjuQOw2q2WoUNaOLN3NSwdWANLyJPh6ZxuwxmRUX+GVgP
+	6hmzU7fsQfWX/u/4H5oFy0atIezqbGlNoxhxlqT1lpPTkiT4Ukt4k++9UKf1dQkr
+	GUEZg4VWrSGPYjzS5Ecedb2qste3bdw1UHVIV6GidMxcSGP88HtagJu3oHhxL+zx
+	phrw6qyEUmORAEvk6iWCDDuS9Oe7yNvUj9nGPJw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:2+tjUbwYg1oRoCnav2myPN+RybAHeW+H6Oa24JdGJK4=:3bAZ/CMSKh/HnsH9DdOvoruslVDyyQIZd/ywYCpELGI=;
-X-ME-Sender: <xms:niI3a1XBcyNaqrAwtTamurYQeq3rE032KhDBprJKy_2LjovCT48neQ>
-    <xme:niI3a2QdB5caoF5Jh-RwlKuY7PvbbAluCpLETU4BlefohYXT42DN20fAwRwCXYYaQ
-    TGSyczNp3fmDqAWoH3MQfUpxTb3I8udAJWSF54ycQ2Zb0_pFd4YtssA>
-X-ME-Received: <xmr:niI3a_kvVMp0Iu7pAiz3J06Z_yEyvRQIyAV6xqs0Xi1KrtemVB0gYgVo1749y1oUccg8cYL_DtwL6WWeks-WK46HaijYSiAeFO0MGy4>
-X-ME-Proxy-Cause: dmFkZTE4SFQekk84Ih5GxUQdXVxs8Lf8Zzp+QJbiCsnp5JWRT6IUI+/6VBIUEKZ/iuEZ8D
-    NlnHQAOtFlX8mPUzT1X/Hnz9hi2R4MEg/M970NAM+LPkGL7m0UOPti0xn0nsRMgF4peHsK
-    /TOcKFABfVj7T+X36AJ/MBm/l/cvBDBxwbBgtVnCdf2yoK3s8z3aF/WCZr/QZtwO2WGL8H
-    WNQlmv2q/WF8ywotZQ8YI19PmbC9R19oTQgOkVnn0ohQP5i1w7IApUXAoR5XJuZTuj//u2
-    fdNz9kv5eoms0OnDAMjvG1POkbAkaZnlO7V3aATtaG+cc4fADCWDqTGqgPA37OCt6l7PKf
-    8NVOCXHP4o9LMDCi2p9kdLIh7PHmf63IM1PAC6ESOWShbPgKhG9fnyWa51Db+yXLJoT7s9
-    aXz0iQpX2tH3YQvuv1RgF3C7GygrqJnUOiWo660kAhfkzdADPjMqOXK4GazAPSsn7aQa7M
-    7DdF2nPoG4A12Px30WnyS+N527m0QsGev/wyPAPicpU2xjJgw8/QO0VrUA+3WWVdnLoaLl
-    1SOvuzztf1T+2xZ5PJ9MrGXQOfQhMCYYVv9wV6otkMckUGaDTnmQoW3YiDKlREEAoCOn+h
-    tEDkQ9vUU9F8B3zBn4AM+IO/P27Oz5zf9nyIWWk+qhs6hoifsMsPIpQcVLFw
-X-ME-Proxy: <xmx:niI3a86Cy0LeGqheOp-rQNsEj1OWGuZmXzVkj7hsJt-qwNw_1_BwGA>
-    <xmx:niI3a1gh7vUY2COw2vFVNQWpqth11JbQCLdzxp-gNiOZ2BNy5xUe7g>
-    <xmx:niI3a5E94kMqRtkfUfNgJcSPyXMz5_zkIXWS7GARYEmOZkQJsM5DfA>
-    <xmx:niI3a7Q63T2NGOo9NjkL3mT2bTdA-TrVX0MjiweTPrhmUpOY3At3EA>
-    <xmx:niI3a-yjBDarv_GW7GvRRkirlNevGTcYW4IB69XrL194Kr-dMTixQQsD>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1bo2I4dqzAeO26YGT1U/GKacy8PstlGelITfVjLyhmw=:YNMwgSEMqukkOqralYu035LbXyYsVkJnmZI4tqH8Pxs=;
+X-ME-Sender: <xms:pSI3a6OAONduIoX7UNTZvnRnl8OeMCzdoraQY5arrEN2JtQBo4QTTg>
+    <xme:pSI3a5qllOXM54ZBLHcvlG0oJJauM8HhZ89HdQ4ZF-QdEOWgGT0oIghEtUsH2_T4h
+    aNwLRziBDHIaM7uYuS88ocjGCgwztWY2nDB_Q1Z3P6o0ponDTrmVqJX>
+X-ME-Received: <xmr:pSI3a_eyv8ok_PZTQ8dKyYgJUEQGckRnZGYRaXszg9wayDsq8HofiNCB_FzBI2kUYtbvl6cNtupTR2btqoUbSYxkv0eUuCCSKtZY6qc>
+X-ME-Proxy-Cause: dmFkZTE45jM6XrpCqzkqNpEqtwmJTombacVqbJlP+JBSu6rzc/yDmwGurf5oX1n0B/wo2T
+    928m9tGiz8VpTQ1sgQ+FH+n4FNwEC8H+9JoGsMW/0nuZbzOoloNFqDhlZblTRU0GbO7wN1
+    +4GCTGGHng+x2UKFdTGXERnBYYp9rpPQ8pScMdj1PKMtJzKjMYtCy7rz3eTJpSJq4z4aUs
+    2MRWh6TE3recphmYLulU5ATfCqjYbhcB3yp4m0aDQMnU8w6ZDXExWfjxvxIDcbsclVyedW
+    j+uYPoffs+wIv5KrzYDUvG44SbzOsWeZQHEZkKXsIq1rYz8Rx7YIY4DDG83f7skS9Si/a/
+    2QWiEtFHBb0rYpVLyOU0ZvYADI5YP5cqkn2e5bJciNt8gWdNFBBTZAvbxFrlyCCA22SPig
+    Y1i0ydmRQoKHc7NVBpfvuf6EMt6q8NsfW2qz/PzRtGd1NEl0npnrMTsyGAzrCbs66xl+0q
+    uUBYkB6bnq3yGZJs5cROFDrCxuNaZjMlCS7SZIJT2dISIrgBRAbvoxyTRiA1lPrOvG2oxV
+    D3xGXrhcayXY8kZSsYiysr/A3EWhhcV4S+swBFTshu6dqBV6ripMPcRaFO2L7GIschFYaP
+    fKc/eJ/Z+f/IabI2iV2ShTOIOjFbIAe5+sKv6CPy78mhgOPhDLGPRcxY6Gtw
+X-ME-Proxy: <xmx:pSI3a_R8ag6oabFSX26Fr9j2lZdlUNidozs_Df46WVzVd4kV9i5xlQ>
+    <xmx:pSI3a4bHZAwrNqrbqmab6CVeFOlNPB4izeANtA-MEfri7tLhaQp-aQ>
+    <xmx:pSI3aydTHIQ9UvEjjbtEgqasovYSbN1DCQqwG5YNsNyvcxJiSvSe_Q>
+    <xmx:pSI3a5IvRcBSyysQulGspZQ31ZEt8DJAgnHPFO31nP8mt_hKJ2XBPg>
+    <xmx:pSI3a-qrAE6YcFmsfOLPm_xM3xKotg7HSldtIrbZovthB33KnNlqX7AC>
 Feedback-ID: i2ab64a9a:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 22:50:51 -0500 (EST)
+ 31 Dec 2026 22:50:58 -0500 (EST)
 From: Yu-Ti Kuo <yuti@eastwillow.dev>
 To: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
@@ -112,10 +114,12 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Marc Titinger <mtitinger@baylibre.com>
-Subject: [PATCH 0/3] iio: adc: ina2xx: Fix config/max_register and use regmap_fields
-Date: Fri,  1 Jan 2027 11:48:29 +0800
-Message-ID: <20270101034835.3000344-1-yuti@eastwillow.dev>
+Subject: [PATCH 1/3] iio: adc: ina2xx: Fix power-down mode bitmask
+Date: Fri,  1 Jan 2027 11:48:30 +0800
+Message-ID: <20270101034835.3000344-2-yuti@eastwillow.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101034835.3000344-1-yuti@eastwillow.dev>
+References: <20270101034835.3000344-1-yuti@eastwillow.dev>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -127,31 +131,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes two register definitions in ina2xx-adc and converts
-the CONFIG register fields to regmap_fields:
+On all supported INA2xx chips (INA219, INA220, INA226, INA230, INA231,
+and INA236), the operating mode occupies CONFIG[2:0], while bit 3 is
+the LSB of the shunt conversion time field (SADC[6:3] on
+INA219/INA220, VSHCT[5:3] on INA226/INA230/INA231/INA236).
 
-- Patch 1 (Cc: stable): narrow INA2XX_MODE_MASK to GENMASK(2, 0) to
-  match CONFIG[2:0].
-- Patch 2 (Fixes:): set per-family max_register (0x05 for INA219/INA220,
-  0x07 for INA226/INA230/INA231/INA236).
-- Patch 3: convert INA2XX_CONFIG fields to regmap_fields, initialize
-  cached defaults directly in probe, and update cached state after
-  successful register writes.
+Fixes: c43a102e67db ("iio: ina2xx: add support for TI INA2xx Power Monitors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+---
+Tested on Orange Pi 5 Plus (RK3588) i2c-5 with TI INA219 (0x40),
+INA226 (0x41), and INA236B (0x48): device removal preserved bit 3
+while clearing MODE[2:0].
 
-Compiled with ARCH=arm64 W=1 (0 warnings) and tested on Orange Pi 5
-Plus (RK3588) i2c-5 with TI INA219 (0x40), INA226 (0x41), and INA236B
-(0x48).
+ drivers/iio/adc/ina2xx-adc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yu-Ti Kuo (3):
-  iio: adc: ina2xx: Fix power-down mode bitmask
-  iio: adc: ina2xx: Use per-chip max_register
-  iio: adc: ina2xx: Use regmap_fields for config
-
- drivers/iio/adc/ina2xx-adc.c | 243 +++++++++++++++++++----------------
- 1 file changed, 130 insertions(+), 113 deletions(-)
-
-
-base-commit: a999f037d999464714494a93d3c784a0b8014c43
+diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
+index d4b2dc25df54..7228c370192e 100644
+--- a/drivers/iio/adc/ina2xx-adc.c
++++ b/drivers/iio/adc/ina2xx-adc.c
+@@ -61,7 +61,7 @@
+  * bit masks for reading the settings in the configuration register
+  * FIXME: use regmap_fields.
+  */
+-#define INA2XX_MODE_MASK	GENMASK(3, 0)
++#define INA2XX_MODE_MASK	GENMASK(2, 0)
+ 
+ /* Gain for VShunt: 1/8 (default), 1/4, 1/2, 1 */
+ #define INA219_PGA_MASK		GENMASK(12, 11)
 -- 
 2.53.0
 
