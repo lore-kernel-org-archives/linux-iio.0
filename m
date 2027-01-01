@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790139;
-	b=2xWxwPwUTbjiCZspci1t/6vOoO20MDMKTOmjQI3kP2rJguzHT6d2BLwZgCwLE6jvdFrY
-	 vkjMlQ3BZ43KWXEuvFq3E/KEC3LOIEexsHoGNv24EuR+ryQALHdMWB1ChdXalgMQTX19I
-	 DbEmKNtzAJKPpEVA2Y+xYwZp1fKc5z/8K9lAmn6snggohOoWBfeDKdKPCwjOSiUIQ6SEe
-	 AUklm15sHB7DFZ9Q8hIIx//19SC9qkgh2w/BvE2jGDNVan3ZK6I95mqqmDLgd9mUT77ti
-	 mhlUywuZV+s8qSFI/PRWJQqOPCZvfMVmarQQ7thYLwAKswTKosjY901qXBi5aUMEQww==
+	t=1798790154;
+	b=jt3WMagprqy4hqn7qzo2i8rip1x4Gut4NgJLb+TV3svCuKcKNvPflor0rexfZkkzrylp
+	 rNkmlj2A8/hjFUbMaHeWJQKzRx5Iz3VhPtnYbfosu3sOSp2o7/r9SnLfEB+DtUKRlRoJY
+	 /rXaL91lrfmllJOR0iI0SvCHtIQtxUydg4gGaoVc6sWgdUwtcUCL6f1T1NjvinmvWDdp5
+	 luFMySYVi1aqkzpcHeCd2PswRT2CS1uTDvMMf3gqmKSzqXJL0mF04ekn7JoiRotqt7VQw
+	 OLLrwjNQ7aOoGcOP5AgoQ49owa30r3i0JbwM+lnOCjYAmnN1vCQM5bQDWqlLRvtJjBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790154;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y+xj+G07J20IR943qi5pVNFpM2iBIaBq2toXj3FzkmM=;
-	b=OE1gisghIVd4r3i6Qi8h1IxBzOVUK41QXsLKboZuXPcY3uATW3aRl60x/euqwwa2UDpf
-	 Rp+nlJt1wZPHnokkptIU24179cAPqy1uSlzZ7yK7JV4P4PgNqNe2isVTNuXceJztly3yy
-	 0nxPVTgR1Ft3bm4NnX/0eMb4J3OAC/XoyO+ylM8BSa61X8c1mYArpQlBA2NBOJbv4WOYw
-	 EiG/9qXCSX9c8RW4mXKDvwKSEWeFwCu1KCnq4Sq0MiZM86u/B281u8omIepClYtwygNBy
-	 UyP6vi/1ZWpMBkFLweXzw3LgSw/DHY+L4R6QFkOpVefkRwr2jyLXPHcrdYTyZ5njZgg==
+	bh=8NZvHgKetZzry6wYA2SfEV4QlR365mWswui+WH9xcOE=;
+	b=Atn1rvV3F0yq/pt461F5sT2nTPBShkP1J08ywhRx0FVXe+Be9guYKSzUQSkp3y07EogH
+	 cwNYJqAXukac0NTTvpkgn1unaQNPYSuLWtpz5npUus7VWpGYS8ytgbV/6C+r8M8Ps6JBT
+	 XOnvJ7QNgc3fBrB80SecT98JjW+0DfeQ1N92wcYU8R/aPFEmNgXcxUh5hvbh6oJIuTFrx
+	 1HxBcxjyGpgwsQoSv76/63kOUD4KLc7MKDGjgRgbfBROadj3ioTyJoZqt3LrNwQdkPDxd
+	 lUtwTg9VRGQZEUPYJb6MB1fjby86A8bE/tobunjio/+lOdmgF4mdKce1inmH1rxEOyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5VYLuyS;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+Q5egKi;
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D87606A683
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 07:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D87606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7606D606A683
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 07:55:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7606D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5VYLuyS
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3c9deb9c5ccso34466921fa.2
-        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 23:55:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+Q5egKi
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3bec6810a57so77642471fa.0
+        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 23:55:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790138; x=1799394938; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790152; x=1799394952; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y+xj+G07J20IR943qi5pVNFpM2iBIaBq2toXj3FzkmM=;
-        b=v5VYLuySYWJzL09WWTt3ANsioW0skejkah7kUoV//4Q95pqBc2TgI/fMkf3d57TrSy
-         o1v+ZXkgu+BYUwef2jyv/cYYZcl+PUYpw3l4txBjBcFxUUCnPoA6+BVZu2uVh10zp4V8
-         4V56S2CL2l0ZP1mcETSf6kgkKBSl+z4No45dAp5caZMA/b64hPNfc6n+3PdfUP1JK2iY
-         ebcXbt7Q7fdkOOg5TlCl5bAzkdwjesLyxjh/ymlgVCPu9l2zupqrq6yFkfH3KERitnag
-         GQ0tpb1UzQ/w1EVUokLDEy2x+I+B6vp18X3P1QaK8Xca0c5L26PptqY/JDSvz7Dz2CRB
-         YYWA==
+        bh=8NZvHgKetZzry6wYA2SfEV4QlR365mWswui+WH9xcOE=;
+        b=u+Q5egKis5fKVgBETPq8yO2nH1bD264PLk8R+YB23AaD2LIduQy0C5VCEyjjpv00Lf
+         sKxh+5ODxEw+49MloazQO+XiKVAcrAKWjppjobmXbzqHb4aIObOmm83zLLlKt7wU9c8F
+         sCAEY/pFcoEqXSautpmPlNruH7HLBLp+dAsuvt1LmIuuQciAOHQ5Xt8QxZ3U84uZobwz
+         VVagN0VzflY6mqewr1JZ8+4jzt5a6hUmxPmKjPdOzPnQ5ifJCguLfTmBHpQs5oQj6nFp
+         o9qRKH9aaVzxUoRV5KbSdidgy2Y4ySHSqY7+p77l/Qv+8Y5lFP5WFs3WUf2onO+be0hu
+         6AjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790138; x=1799394938;
+        d=1e100.net; s=20260707; t=1798790152; x=1799394952;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y+xj+G07J20IR943qi5pVNFpM2iBIaBq2toXj3FzkmM=;
-        b=nPA5U6wNg6AumRc3z0ZfJIlJkkTCf0l5ciO7EKgXpOiJM2mRTPNwbiiygDbgmPPv7i
-         r2776D/x+PwBUOfeD6E09oasZ5O9QRsqGJR1YKiD9Wi8iLXBYLfmR0QsmwzfO2RAuNJN
-         +XdOveDSYv5ytbDiwUwt+UIvqOtVSTdDBgB20GtX7V9K0i+opUPruNG4p+SM27uPW4Ni
-         Qj2vNnWLJqbCo8q2xUYUmXanQ2Aa2NdHiMFLYI6HC2/AxaF7xEsxlmAOI52OystUOv4z
-         FtYzPwQxPrWIEIZEDHEsmvw9/9czvBbWTHTfDCbXIIBErrXNOhMNaCWWyTXBjpdFiqtO
-         U5bQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOuMyJ4owpNac1MgQTOQjDaUy70DHsUZ5nudz/puLHdqJTruwEpT4m8J5+lqU2v7A0Sw9H9FSD5dU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBNWil+DZR1ahMejbb72nTKJgQviNqSsqWVAzqn5C75788O21J
-	XtmWCzq1/S5mRLZKkrKt7H6BPXVuK7u5xGv9jtyUHMM3yAEymwHE0a/H
-X-Gm-Gg: AZFdTZeouH/LeXhxxvUa0XmUu6ZBnPzg4dp8411kmHG3tjvRIlaA8PMTcjw/1HLmThu
-	LEzuZAgDEaiNU7W4y/WnFOOfKaAHn0FOpFSHFBVdLrVdU7Ypbm6q8O/mFVIb0nV7yN9vx8X1FFM
-	nYLvd+wkeZXksalI0bA/nnZ7giOb7Pljq5JSSo6yPOd522bQzfQcRuCKA4RlGysQAHB46TgfBy4
-	oKEeVnYoPGYU4aBK7Q5B1fi0kxoizHdyGc/TJCqNxLC1GuNabXKzgOU5XJ1wcQmzUCDin8rN140
-	NALS4xNhapCKZox4llLU6dg7CmjLcTa3W4uKah6Yi6EtC2PYGZXFeh59i1uYJD1CWkwHWb1BQMT
-	9CZVoxg1Cc3P4YHkxfw/1OoNePV2PXqYJ4ZHcLlDW5y9NnbTZxC9a9KCQgB/Z3WnReuVGqHT2JP
-	+RQUc6mj7Lo6ImohH0iJqhBAXzxSILPFDJ738ktCXYr5nTNX+ZbdJ6HiUMNfodXxAIE+BjlEkvQ
-	W55F106j9faeLbRc1zZcD8wzrGjCJzX0vbIvzs0CAPYG+psk7PPwBdpQUQvUAr/8ClHF6ca9uKs
-	42VKBtTCB6lzvFPv3XqDdb9wBkCfTOftq+UemfptRKXwI1QrW7U=
-X-Received: by 2002:a2e:a815:0:b0:3ce:e052:98d6 with SMTP id 38308e7fff4ca-3cee061db8emr14093681fa.11.1798790137659;
-        Thu, 31 Dec 2026 23:55:37 -0800 (PST)
+        bh=8NZvHgKetZzry6wYA2SfEV4QlR365mWswui+WH9xcOE=;
+        b=cP3RPJv+NrRuuyWfhh/3bduRSmvqEwialwdvN9i+m22eU6+KNV1JuI7tUyFAQBSUtC
+         j2M55TAtzKSjt/g9W6jQUSyoraGtWODX1QMK7S9J1kZ2TzEqx6uasGZDTYaU9MxMgwqu
+         CNb/sUcK5B1+yO/RHwoHsyCctOPitsYRakhQmnSE/JAPHfmatocFTxcBqrxIfW71FxO5
+         nevNYwbFgFRr/dUi15TG42CkaeEOAYkzIyBhY1GD5hedoGioYeRlCSNo6vJSZ+j2JrnG
+         bZhuJ088ZoNFpZBO3oh0+ApNozfc46xtleSELXHAmvyFoUQys1PMgnpR5p6l3ICL+8zQ
+         99rw==
+X-Forwarded-Encrypted: i=1; AL+hErEzuUL14Rnrnaq4EV4nuzty5latgJ3vE2KgXxzr+FfHVF04P1whhcNkj174pVIioCkv7dhGRLPTwNo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF250y59+3RrA2/aNcKYpIb5d38TzWr522xdNzwP+GESiSY/vDc
+	SK3tbRfYZ4HwtdXsxJIx/X3zQwLOomSiqEYut37wqumMLUAFcQ30GIcu
+X-Gm-Gg: AZFdTZeFc88ZkwjW6o5eEVeZkxAaw9E82gtz/C07UxjL75RQLM8lYGPo884nZaZtHj1
+	do0R/pD3TX1hlrWf4zNO7LYsYsLWTQDOI/EDzA4b7zCcezhnvZcY9YIIEEh9xHmQBvl3V7+MekB
+	wtaoX+mBXBU2Sa6heVHGhARTRvzfWsuYqOfIJOPjqXkjaMndUzLhWy7Yzl2xX35X53Agc2PEtOc
+	mpUn673SvuWRiz4ewDY6RaPZn1vOmpD3xWHBl+PrqdDNfCZQFw0dcFvOre0D6fpmdLlcwm2A/A8
+	oHOOQMuhQtqg4Tg2+LDRZueIIFH6hL35eJLG12/oBKrX/D2sA9suXQOzYB5BOybAeqDhPRcTlDi
+	oTBMc93PCb9dRC2JKI/VkszTkXoSsZNJXIS229jcCFlcWQn/53Bl9775lV+rMDluGlGcGztFGDz
+	bJcdr5RtrtDl4q6kVw58ZRqN74QjChT5D8h6/sQ5nycDtUcVUmRaQ7haDJnOuieZ4mnSbqnHVL9
+	0F4fhUFB1Gmk2eizeWD9KMCN3+htIq4WeYI4e0RVZrr4KzEhibDphWwu7DON/LH5pfVKOiHSF+t
+	3kFHOjfHWqzwkoIUmXcH7MjmFJ7oD7tAe/CG3wgpEBdedAzjuU8=
+X-Received: by 2002:a2e:be05:0:b0:3b0:2d2f:19bf with SMTP id 38308e7fff4ca-3c254333274mr67765421fa.21.1798790151499;
+        Thu, 31 Dec 2026 23:55:51 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.55.35
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.55.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:55:37 -0800 (PST)
+        Thu, 31 Dec 2026 23:55:50 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: Haibo Chen <haibo.chen@nxp.com>,
+	Cai Huoqing <cai.huoqing@linux.dev>,
 	David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
@@ -89,9 +90,9 @@ Cc: Haibo Chen <haibo.chen@nxp.com>,
 	linux-iio@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH 1/2] iio: adc: imx93: handle runtime resume errors
-Date: Fri,  1 Jan 2027 11:45:54 +0400
-Message-Id: <20270101074555.110-2-liu1298662399@gmail.com>
+Subject: [PATCH 2/2] iio: adc: imx8qxp: handle runtime resume errors
+Date: Fri,  1 Jan 2027 11:45:55 +0400
+Message-Id: <20270101074555.110-3-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20270101074555.110-1-liu1298662399@gmail.com>
 References: <20270101074555.110-1-liu1298662399@gmail.com>
@@ -106,27 +107,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An SCMI IPG clock error can make the i.MX95 ADC runtime resume
-fail. A raw read still starts a conversion, and remove still accesses
-registers and releases resources that the failed resume may have
-released already.
+An SCU clock error can make i.MX8QXP ADC runtime resume fail.
+Raw and debugfs reads still access registers, while remove accesses
+them and tears down resources after the failed resume.
 
-Enable runtime PM before IIO registration. Stop raw reads on resume
-failure, and avoid a second powered-resource teardown in remove. On
-registration failure, clear the PM active-child state after shutdown.
+Return resume errors before register access, and avoid a second
+powered-resource teardown in remove. Enable runtime PM before IIO
+registration; clear the active-child state if registration fails
+after shutdown.
 
-AI helped review and draft the changes. QEMU injected resume failure
-into read and remove; no ADC was tested.
+AI helped review and draft the changes. QEMU exercised read, debugfs,
+probe and remove faults without an ADC.
 
-Fixes: 7d02296ac8b8 ("iio: adc: add imx93 adc support")
+Fixes: 1e23dcaa1a9f ("iio: imx8qxp-adc: Add driver support for NXP IMX8QXP ADC")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
 
-diff --git a/drivers/iio/adc/imx93_adc.c b/drivers/iio/adc/imx93_adc.c
-index 1ced0c59609c..e231da42129e 100644
---- a/drivers/iio/adc/imx93_adc.c
-+++ b/drivers/iio/adc/imx93_adc.c
-@@ -255,7 +255,10 @@ static int imx93_adc_read_raw(struct iio_dev *indio_dev,
+diff --git a/drivers/iio/adc/imx8qxp-adc.c b/drivers/iio/adc/imx8qxp-adc.c
+index d7cc9774359e..ef4920abff46 100644
+--- a/drivers/iio/adc/imx8qxp-adc.c
++++ b/drivers/iio/adc/imx8qxp-adc.c
+@@ -209,7 +209,9 @@ static int imx8qxp_adc_read_raw(struct iio_dev *indio_dev,
  
  	switch (mask) {
  	case IIO_CHAN_INFO_RAW:
@@ -134,35 +135,50 @@ index 1ced0c59609c..e231da42129e 100644
 +		ret = pm_runtime_resume_and_get(dev);
 +		if (ret < 0)
 +			return ret;
-+
+ 
  		mutex_lock(&adc->lock);
- 		ret = imx93_adc_read_channel_conversion(adc, chan->channel, val);
- 		mutex_unlock(&adc->lock);
-@@ -314,6 +317,7 @@ static int imx93_adc_probe(struct platform_device *pdev)
- 	struct imx93_adc *adc;
+ 		reinit_completion(&adc->completion);
+@@ -285,11 +287,14 @@ static int imx8qxp_adc_reg_access(struct iio_dev *indio_dev, unsigned int reg,
+ {
+ 	struct imx8qxp_adc *adc = iio_priv(indio_dev);
+ 	struct device *dev = adc->dev;
++	int ret;
+ 
+ 	if (!readval || reg % 4 || reg > IMX8QXP_ADR_ADC_TST)
+ 		return -EINVAL;
+ 
+-	pm_runtime_get_sync(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0)
++		return ret;
+ 
+ 	*readval = readl(adc->regs + reg);
+ 
+@@ -308,6 +313,7 @@ static int imx8qxp_adc_probe(struct platform_device *pdev)
+ 	struct imx8qxp_adc *adc;
  	struct iio_dev *indio_dev;
  	struct device *dev = &pdev->dev;
-+	bool pm_active = false;
++	bool pm_enabled = false;
+ 	int irq;
  	int ret;
  
- 	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
-@@ -379,20 +383,25 @@ static int imx93_adc_probe(struct platform_device *pdev)
+@@ -375,26 +381,34 @@ static int imx8qxp_adc_probe(struct platform_device *pdev)
  
- 	imx93_adc_config_ad_clk(adc);
+ 	imx8qxp_adc_reset(adc);
  
 +	ret = pm_runtime_set_active(dev);
 +	if (ret)
-+		goto error_adc_power_down;
-+	pm_active = true;
++		goto error_adc_disable;
 +	pm_runtime_set_autosuspend_delay(dev, 50);
 +	pm_runtime_use_autosuspend(dev);
 +	pm_runtime_enable(dev);
++	pm_enabled = true;
 +
  	ret = iio_device_register(indio_dev);
  	if (ret) {
- 		dev_err_probe(dev, ret,
- 			      "Failed to register this iio device.\n");
--		goto error_adc_power_down;
+-		imx8qxp_adc_disable(adc);
+ 		dev_err(dev, "Couldn't register the device.\n");
+-		goto error_ipg_clk_disable;
 +		goto error_pm_disable;
  	}
  
@@ -175,47 +191,49 @@ index 1ced0c59609c..e231da42129e 100644
  
 +error_pm_disable:
 +	pm_runtime_disable(dev);
- error_adc_power_down:
- 	imx93_adc_power_down(adc);
- error_free_adc_irq:
-@@ -401,6 +410,8 @@ static int imx93_adc_probe(struct platform_device *pdev)
++error_adc_disable:
++	imx8qxp_adc_disable(adc);
+ error_ipg_clk_disable:
  	clk_disable_unprepare(adc->ipg_clk);
+ error_adc_clk_disable:
+ 	clk_disable_unprepare(adc->clk);
  error_regulator_disable:
  	regulator_disable(adc->vref);
-+	if (pm_active)
++	if (pm_enabled)
 +		pm_runtime_set_suspended(dev);
  
  	return ret;
  }
-@@ -410,18 +421,25 @@ static void imx93_adc_remove(struct platform_device *pdev)
+@@ -404,19 +418,25 @@ static void imx8qxp_adc_remove(struct platform_device *pdev)
  	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
- 	struct imx93_adc *adc = iio_priv(indio_dev);
+ 	struct imx8qxp_adc *adc = iio_priv(indio_dev);
  	struct device *dev = adc->dev;
 +	int ret;
  
- 	/* adc power down need clock on */
 -	pm_runtime_get_sync(dev);
 +	ret = pm_runtime_resume_and_get(dev);
 +	if (ret < 0)
 +		dev_warn(dev, "Failed to resume ADC for removal: %d\n", ret);
  
+ 	iio_device_unregister(indio_dev);
+ 
+-	imx8qxp_adc_disable(adc);
++	if (ret >= 0) {
++		imx8qxp_adc_disable(adc);
+ 
+-	clk_disable_unprepare(adc->clk);
+-	clk_disable_unprepare(adc->ipg_clk);
+-	regulator_disable(adc->vref);
++		clk_disable_unprepare(adc->clk);
++		clk_disable_unprepare(adc->ipg_clk);
++		regulator_disable(adc->vref);
++	}
+ 
  	pm_runtime_disable(dev);
 -	pm_runtime_put_noidle(dev);
 +	if (ret >= 0)
 +		pm_runtime_put_noidle(dev);
- 
- 	iio_device_unregister(indio_dev);
--	imx93_adc_power_down(adc);
-+	if (ret >= 0)
-+		imx93_adc_power_down(adc);
- 	free_irq(adc->irq, adc);
--	clk_disable_unprepare(adc->ipg_clk);
--	regulator_disable(adc->vref);
-+	if (ret >= 0) {
-+		clk_disable_unprepare(adc->ipg_clk);
-+		regulator_disable(adc->vref);
-+	}
  }
  
- static int imx93_adc_runtime_suspend(struct device *dev)
+ static int imx8qxp_adc_runtime_suspend(struct device *dev)
 
