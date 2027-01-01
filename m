@@ -1,94 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.59.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812888;
-	b=gW5zVFwyQe0/+efm4HggTWOoy54EiOKYiuJQPTKMsEzJpi9LbErBV3iQJA74aJkyeM+L
-	 VpRAmroY5PRS2/0xv0us3jfFaIfo7c9Hp7OwIO6a+CoP56SdAzfOXwCYqYNCVzb0GZR7d
-	 ONleu0WY4ogRJOIbrq5jEJe2Huavnr5YUZIcK6jfx01iJp0NzSdogcPlwq5kNDWeaZ5Hw
-	 Q6rnIgEEQAnMFLd2160IkYksSWutuXmOxeSVVyxZ9KAontxnOGa50dYsstoVCFbiX5Wvf
-	 t/cvDrzrI2NUH/yu0gZzkw9krtXNQnSux+W1pUFTVICG5jT4O9GvjobV1eSID7QSPwQ==
+	t=1798813177;
+	b=eeHA9m6t8Nm4h9qJB/9b9wvwzUdLRU3xbe+b+zma34aQmbkCQ9qKWseNcwqxg12QytXl
+	 5CJC3NfnQAGfSxCLCjNwHP/lACmK+qIhEdNyLJhb4uADybvjks+eD4P+AUijzHsubriOX
+	 FF06JSMAISd7yJX7Er71JKMcsMf7Boundka7oPZJChfkxNsR/5ifjuy6+vSF64/75O7gq
+	 EenN/Pu2kSK51L7/N7cLjMiY+pm5p/jsGgbv+atIVQv+o9kg34Dgu07tX5rzE3xwG32dI
+	 PUh6KelsJHqY39fbVP0KJBW9pZ/9WHGLGafEc8BED+rDx4jUzKwPy6WFDxP6/qOjUVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812888;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5QVCc/i5jc0ad1qviYP/NKquvh6t0eoESw61GuhGxpU=;
-	b=GwJR1diPJFBVoMvKau0Kvj/swu3+WGOSrmNRCbAX3isu3w2jrcNku7uK8JkZH2F2JF2M
-	 lXmub8Pmubj4q3oJlkWPrzu1ovV8n0lNrKXC3dccKl/ur2HWor1usxHvV1Pedtq3MmUe5
-	 jbK88LwLxdshEwBViqs4IbrOyxSQTuE1LuTtBqqHCpA5Z7IFmkBWwEKlI1B37htypGSxY
-	 CdnoISlmlc4pm7XzKpX9PqTlDg0o80g8mZxbP2cXUa29W/TIN6L2gE3kGevRGg30oeO+M
-	 4+rwv9llche2OkDO0Odr36J6scbTrjsGbtGGPxpODbI0LEdpyN9CvcgcD21CCKuN0DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813177;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=lHWbpX+4tNqpM6/NyXUqRpdzUO21kIp1Iq6k4FgyO3Y=;
+	b=Jkd4YVfEHvKM+rHL+V8BAIDoAeticUTmwVV3Z7tVqq1Cspo+yXoIyQcl5XRGTTaXW3wk
+	 HIgN2Ekm+0D/QsMwbIr1JRW+V64EXfQ2mNJk8W2MkXgDIHMvW+Q1vq4OBx5MUpN8TV06r
+	 PWRmKGQoTQwgWkEGMGDP57i6au2P8xxgySr2lzP05VHliQrl34lkYja66XyRBHWKuRLoJ
+	 XZtH5YV6QOg1A8YGYGPR7ePy8TnYW9Nhv1wDfCtisnPGVm9dnOMC1K28bQbBtbuAM10hA
+	 RkjqUECddGwtxpF9Ut35CzqzrRYo8LSU0fhzs37fK81iu3rOrQB+xagzocLiyDlcV+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rzl9uhNp;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=46.105.59.196
+Received: from 7.mo582.mail-out.ovh.net (7.mo582.mail-out.ovh.net [46.105.59.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C39D7606A31F
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C39D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rzl9uhNp
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f22cb83019so4071677b3a.0
-        for <linux-iio@vger.kernel.org>; Fri, 01 Jan 2027 06:14:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798812887; x=1799417687; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5QVCc/i5jc0ad1qviYP/NKquvh6t0eoESw61GuhGxpU=;
-        b=rzl9uhNpmAEc3sCdgxK32cFCiU1qpe6JTxQT9G9Ex+/0uc5ljXEhrWSkb1toHQf/8y
-         U35HNqmkZabQk+KgZ5VBE/A/ttaEN2HK8d94UjfIuYrm1CSOKN8pX4FfXAkF0U77a3aJ
-         931Bu9sztIreFoKhHusQbcGA24EnDsbpK5nqNdQ037w+fhrB1Kw6d2yqv/EYZ6aaLMpK
-         gDEqlcZnfwuEuKrq4PX3eKj6ZPahRJ3fwlcIWpIMKZj+o5IlyvAoTANaHJ1HB57Ob/5/
-         8YN4vyB5OZsB2+3ZFZOF1fU3NY1CVH7xtaj6Dv14eB4VcCaD4q8jRWEQsZh8qnVGkztJ
-         VQEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798812887; x=1799417687;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5QVCc/i5jc0ad1qviYP/NKquvh6t0eoESw61GuhGxpU=;
-        b=yDDoz+jhR2Ls9NMXhiDe+8Sbk1z4TeYvaLVNQW8/Q7MWkeDKTl0nwWfxhC/8W2dto0
-         23Bkt9uIzOJHQB6jrUG5Mpgmwsdd1MUADk6HRzJr0y/o8IAixYaIrYFM/DrrbLCGGSUY
-         jC6tfp4zjMmd8oi6F/gGPm5xZ8TxGEeOr00NARVfnAqkq232EBO0VAFBn8rS5N+LO+bE
-         swPOJQTUS4N5gzgorrsxuoOtOgy07k+Mqq9yIO2p8jvjaGYHiqh3WZevgCfIORgVeDdX
-         XQk+oJecwr5ThsgPC6OShsHLOHIt8g8lnbr9mLDcIGKH/O5EhHtLVZoCHGi848UVmKk/
-         Sp1A==
-X-Forwarded-Encrypted: i=1; AL+hErGp5B9uF2JctJfMpUuObf9eS5yYFikgy3/n8N0bqWQO24FvktQheQ0dIPYvTaWuUpLuGlrFOpX7cxY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpn58ZcPFqD18vVX9S2AAbuEyFTAEtsRbWD3IN1uw7bqYxBjy7
-	qzH4GL90B4wOaPoOKdVfG20/4D5GHGw5s14FxXI08aT4WB70n+HtTazUDaRFckq1CZcymfFR
-X-Gm-Gg: AZFdTZeXLPzPHi9ByxCwokh8Az3VNrSSU9qm1/SWHlQaUD6WFooKO9v8jMJ7IXzzjaH
-	vZPUrfMQAOPmBz+140BfM+Ix1JIIFbEAoc2zQH2as4ER14Wt5K8TZJmNvLHhyBp6dsMscEMGsbl
-	LcSDMxvZJf3bM8fw5rwPaaCdQH1OzEdz49Dp+aWE/63j3npVX7LiXDAhbyrp3aJZjFJ7v8d4ivh
-	IT5b+aR9bve+kTwnzTd59fkn/cuwIGfVaRMe/T9TiVC3VK1Eievm58FqUq+63iTWDaNleF5UZUf
-	22JPporLpNmwb2SHJt+t7NMKUpm/4tCmQIPCLoh007IFANzdqn8WBkzpykw/iVoRIi2k0njwqsF
-	RzIeuudhTbsdk3Hi3EZ/NvVxkP0PReZzok8CJjuuzWlVy856yi4FvXHXZRA3xvqff4AwfmK3E2F
-	/4bY+KKvlC7PUBn+TO+6muoFkS5uCdUClh1jd8XxePD/lhRCZBBcW6nYGKBMBWq0UCWkrmHPfFk
-	AljcrNs2OwVovl2gnpiwDCZZDAlqNDa/uEi2BevAZVYHsiTVD5LWP/LDfxZ/9rVMOPoBJhr+GSy
-	VpQN4mXsL+wwLiwxMc+xwwsw7kcnh3NmIODei6oC5PwNQlbTZBnQke22kV9+CNUvXLOgTXX+t4A
-	l8FwtWee0289JwOnvXTjOPqN5xyo6h6GxpXq3m+L3ZcoVZem+xsHlcKGQpdD3VQskMslC017H
-X-Received: by 2002:a05:6a00:929d:b0:8f2:2b71:6da6 with SMTP id d2e1a72fcca58-8f274d70715mr23041003b3a.27.1798812887109;
-        Fri, 01 Jan 2027 06:14:47 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([89.167.172.7])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm28417565b3a.10.2027.01.01.06.14.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:14:46 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: rmfrfs@gmail.com,
-	jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org
-Subject: [PATCH] iio: gyro: fxas21002c: Support the advertised 12.5 Hz rate
-Date: Fri,  1 Jan 2027 23:14:38 +0900
-Message-ID: <20270101141439.1713-1-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32713606A684
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32713606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.54.35])
+	by mo582.mail-out.ovh.net (Postfix) with ESMTP id 4k15Xw5wrnz5wys
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:19:28 +0000 (UTC)
+Received: from ghost-submission-5ff4cb4fd7-94qxv (unknown [10.110.58.234])
+	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id A6C03C22FB;
+	Fri,  1 Jan 2027 14:19:28 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.96])
+	by ghost-submission-5ff4cb4fd7-94qxv with ESMTPSA
+	id 05kaO+61N2uhWwYA2SdpGw:T6
+	(envelope-from <ardox@axos-project.com>); Fri, 01 Jan 2027 14:19:28 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-96R0018b557228-d50a-486e-94f9-2e4ef36202dd,
+                    C0AE4B5A74269D7861B7958D6CE7F1C8C7669332) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:78.123.62.154
+From: Adrian Arjoca <ardox@axos-project.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Adrian Arjoca <ardox@axos-project.com>
+Subject: [PATCH v4 5/5] iio: light: hid-sensor-prox: Expose presence as IIO event with threshold controls
+Date: Fri,  1 Jan 2027 15:19:39 +0100
+Message-ID: <20270101141939.61434-6-ardox@axos-project.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101141939.61434-1-ardox@axos-project.com>
+References: <20270101141939.61434-1-ardox@axos-project.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -99,165 +69,518 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 13109978519540919018
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEnbWj3DUj6NlA0VRYBXTVl+FgZS0YbxzrHomrQFC2HJ6Vt3KY49C/civoTcABeEW6SZYk3cfB02Jv9SlJL24tzWH7dLucSS/p+XExHv7HjkUVUIOI6QPHYyf9XSijDHrag4MmL5NIOrWaYXcIabTnmhEUsSKuhv0o5Glhxf7Ruv1hTvaDMSdBhyZ1zauJfJFOLVE0+IrGJ7Ja9l9/wCyRqLfylhX8uKHO7ZwLQuO5KPBCbBwQvYCPGTK4lABlR0P1ozT2ZpdpB7vMZOapdoTeg/NY6xucRlFhBauj1Bq6kwzahutfzMTRiqSm6dSV+aoHIy6CzoqH47iMIPcee0ZVcnHu8hGU0gRLd0WHt5ywQmUQG7O82zdSxTm/bIIxKclPcMwOEzUBu4IXJOW/AOqm+QRzZJWitO3eMGNFfJaruVe9Gyf0Rj8fXM/WdyptnluDl5x7L3YyBCPU6Ws18lH4zV+BvpnXjQ1iuwnxTZjx8FGGiirIVQxocUzX17nSSmhLqRnemGMQleorQAXkYIfWonZtMzwHhJnJoW7yWnzjwnvsZ2jJn0Y6K5Ug/BwxKYKhOy2AcFSvnMySnxNOHJ3aUidxKNDGJQ8vEtX1UhS+IweO3dMfwHlhkPiH3GguVDFwtESfFIWk2hWBo8WM7K/qdvlA9GpXNB8JCs2KirAzGRg
+DKIM-Signature: a=rsa-sha256; bh=lHWbpX+4tNqpM6/NyXUqRpdzUO21kIp1Iq6k4FgyO3Y=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1798813168; v=1;
+ b=xMleUGigjdbj3UN9RDtFbnDD9hd/eJ7YmU25MPFANls7m95CzYyK1gDbYk/0DsIddkxdKBRQ
+ 8yFn/It3D9wZdfFuX+iSSroN7EaEmiwx4+Y9TuiVo38iAg/JziIvPlW9JkkT2FnuWGAN229yg6t
+ wuruhnBBGZGiRiHQLeYwYtp3LvamR1xadcV7Osd48iN8MwbJLAXPmsLYGHGuiI2YG1hQtH9FSiZ
+ vdzzcZEl0rD8szLAw70qE3nrp65TLlklvJthjkQh/AkHcm8qM71DRTcg/zvuNzj0TygytO3oTSy
+ h7LQR+UdZQhikCkCnq4TLLlBuYPsCayhtIr5MemU08U9g==
 
-The sampling frequency list includes 12.5 Hz, but the write path
-rejects any fractional part. The read path reports 12 Hz for both
-DR encodings of 12.5 Hz.
+On some HID Human Presence Detection (HPD) sensors (such as the
+Shinetech ASUS HPD sensor), presence detection transitions depend on
+configuring the HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW feature, which
+firmware resets to 0 on cold boot and after system resume.
 
-Store the integer and fractional parts in the rate table and use
-both for matching and readback. Keep integer formatting for whole
-rates and continue to accept 12 as an alias for 12.5 Hz so that
-existing users can still select the lowest rate.
+Rather than hardcoding a default threshold in the kernel, expose human
+presence transitions as standard IIO threshold events
+(IIO_EV_TYPE_THRESH / IIO_EV_DIR_EITHER) on the presence channel with
+userspace enable and threshold value controls (read/write_event_config
+and read/write_event_value), validated against the device's min/max and
+logical bounds. Cache any userspace-configured threshold and restore it
+across system and runtime PM resume cycles.
 
-Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
+Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
 ---
-See table 47 of the FXAS21002C data sheet:
-https://www.nxp.com/docs/en/data-sheet/FXAS21002.pdf#page=46
+ drivers/iio/light/hid-sensor-prox.c | 366 +++++++++++++++++++++++++++-
+ 1 file changed, 364 insertions(+), 2 deletions(-)
 
-The KUnit fixture checked the seven advertised rates, both low-rate
-encodings, the legacy 12 request, the 200 Hz default and the filter
-restriction at the lowest rate.
-
-Coevon helped trace the driver callbacks. Codex assisted with the
-analysis, changes, local tests and write-up. No hardware test.
-
- drivers/iio/gyro/fxas21002c_core.c | 62 ++++++++++--------------------
- 1 file changed, 21 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/iio/gyro/fxas21002c_core.c b/drivers/iio/gyro/fxas21002c_core.c
-index c2feac450..78befe332 100644
---- a/drivers/iio/gyro/fxas21002c_core.c
-+++ b/drivers/iio/gyro/fxas21002c_core.c
-@@ -109,8 +109,9 @@ static const struct reg_field fxas21002c_reg_fields[] = {
- 	[F_FS_DOUBLE]		= REG_FIELD(FXAS21002C_REG_CTRL3, 0, 0),
+diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
+index 713045c06..7f8c1adf0 100644
+--- a/drivers/iio/light/hid-sensor-prox.c
++++ b/drivers/iio/light/hid-sensor-prox.c
+@@ -4,17 +4,27 @@
+  * Copyright (c) 2014, Intel Corporation.
+  */
+ #include <linux/bitops.h>
++#include <linux/cleanup.h>
+ #include <linux/device.h>
+-#include <linux/platform_device.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/pm_runtime.h>
+ #include <linux/slab.h>
+ #include <linux/hid-sensor-hub.h>
+ #include <linux/sysfs.h>
+ #include <linux/unaligned.h>
+ #include <linux/iio/iio.h>
+ #include <linux/iio/buffer.h>
++#include <linux/iio/events.h>
+ #include "../common/hid-sensors/hid-sensor-trigger.h"
+ 
++#define HID_USAGE_SENSOR_DATA_MOD_MAXIMUM		0x2000
++#define HID_USAGE_SENSOR_DATA_MOD_MINIMUM		0x3000
++#define HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW		0x7000
++
+ static const u32 prox_usage_ids[] = {
+ 	HID_USAGE_SENSOR_HUMAN_PRESENCE,
+ 	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
+@@ -41,6 +51,15 @@ struct prox_state {
+ 	int scale_precision[MAX_CHANNELS];
+ 	unsigned long scan_mask[2]; /* One entry plus one terminator. */
+ 	int num_channels;
++	struct mutex threshold_lock; /* Protects threshold and event state */
++	struct hid_sensor_hub_attribute_info threshold_low;
++	s32 threshold_val;
++	bool threshold_set;
++	bool threshold_needs_restore;
++	bool event_enabled;
++	int last_presence;
++	int presence_chan;
++	bool presence_valid;
  };
  
--static const int fxas21002c_odr_values[] = {
--	800, 400, 200, 100, 50, 25, 12, 12
-+static const int fxas21002c_odr_values[][2] = {
-+	{ 800, 0 }, { 400, 0 }, { 200, 0 }, { 100, 0 },
-+	{ 50, 0 }, { 25, 0 }, { 12, 500000 }, { 12, 500000 },
+ static const u32 prox_sensitivity_addresses[] = {
+@@ -139,6 +158,112 @@ static const struct iio_chan_spec_ext_info prox_ext_info[] = {
+ 	{ }
  };
  
- /*
-@@ -167,28 +168,6 @@ struct fxas21002c_data {
- 	} scan __aligned(IIO_DMA_MINALIGN);
++static const struct iio_event_spec prox_presence_events[] = {
++	{
++		.type = IIO_EV_TYPE_THRESH,
++		.dir = IIO_EV_DIR_EITHER,
++		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
++	},
++};
++
++static const struct iio_event_spec prox_presence_events_with_thresh[] = {
++	{
++		.type = IIO_EV_TYPE_THRESH,
++		.dir = IIO_EV_DIR_EITHER,
++		.mask_separate = BIT(IIO_EV_INFO_ENABLE) |
++				 BIT(IIO_EV_INFO_VALUE),
++	},
++};
++
++static bool prox_has_threshold_low(const struct prox_state *st)
++{
++	return st->threshold_low.report_id >= 0 && st->threshold_low.index >= 0;
++}
++
++static bool prox_threshold_in_device_bounds(struct prox_state *st, s32 val)
++{
++	struct hid_sensor_hub_device *hsdev = st->common_attributes.hsdev;
++	struct hid_sensor_hub_attribute_info bound_info;
++	u32 min_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
++		       HID_USAGE_SENSOR_DATA_MOD_MINIMUM;
++	u32 max_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
++		       HID_USAGE_SENSOR_DATA_MOD_MAXIMUM;
++	s32 min_cap = 0, max_cap = 0;
++
++	if (!prox_value_in_range(&st->threshold_low, val))
++		return false;
++
++	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
++						hsdev->usage, min_attr,
++						&bound_info) == 0 &&
++	    bound_info.units == st->threshold_low.units &&
++	    bound_info.unit_expo == st->threshold_low.unit_expo &&
++	    sensor_hub_get_feature(hsdev, bound_info.report_id,
++				   bound_info.index, sizeof(min_cap),
++				   &min_cap) >= 0 &&
++	    min_cap > 0 && prox_value_in_range(&bound_info, min_cap) &&
++	    val < min_cap)
++		return false;
++
++	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
++						hsdev->usage, max_attr,
++						&bound_info) == 0 &&
++	    bound_info.units == st->threshold_low.units &&
++	    bound_info.unit_expo == st->threshold_low.unit_expo &&
++	    sensor_hub_get_feature(hsdev, bound_info.report_id,
++				   bound_info.index, sizeof(max_cap),
++				   &max_cap) >= 0 &&
++	    max_cap > 0 && prox_value_in_range(&bound_info, max_cap) &&
++	    val > max_cap)
++		return false;
++
++	return true;
++}
++
++static void prox_restore_presence_threshold_locked(struct prox_state *st,
++						   bool in_active_power)
++{
++	struct hid_sensor_hub_device *hsdev = st->common_attributes.hsdev;
++	s32 readback = 0;
++	int ret;
++
++	if (!prox_has_threshold_low(st) || !st->threshold_set ||
++	    !st->threshold_needs_restore)
++		return;
++
++	ret = sensor_hub_set_feature(hsdev, st->threshold_low.report_id,
++				     st->threshold_low.index,
++				     sizeof(st->threshold_val),
++				     &st->threshold_val);
++	if (ret < 0) {
++		if (in_active_power)
++			st->threshold_needs_restore = false;
++		return;
++	}
++
++	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
++				     st->threshold_low.index,
++				     sizeof(readback), &readback);
++	if (ret >= 0 && readback == st->threshold_val) {
++		st->threshold_needs_restore = false;
++		dev_dbg(&st->common_attributes.pdev->dev,
++			"Restored HPD presence threshold low to %d\n",
++			readback);
++	} else if (in_active_power) {
++		st->threshold_needs_restore = false;
++	}
++}
++
++static void prox_restore_presence_threshold(struct prox_state *st,
++					    bool in_active_power)
++{
++	if (!prox_has_threshold_low(st))
++		return;
++
++	guard(mutex)(&st->threshold_lock);
++	prox_restore_presence_threshold_locked(st, in_active_power);
++}
++
+ /* Channel read_raw handler */
+ static int prox_read_raw(struct iio_dev *indio_dev,
+ 			 struct iio_chan_spec const *chan,
+@@ -167,6 +292,8 @@ static int prox_read_raw(struct iio_dev *indio_dev,
+ 		attr = &prox_state->prox_attr[chan->scan_index];
+ 		min = attr->logical_minimum;
+ 		hid_sensor_power_state(&prox_state->common_attributes, true);
++		if (READ_ONCE(prox_state->threshold_needs_restore))
++			prox_restore_presence_threshold(prox_state, true);
+ 		raw_val = sensor_hub_input_attr_get_raw_value(hsdev,
+ 							      hsdev->usage,
+ 							      address,
+@@ -236,9 +363,139 @@ static int prox_write_raw(struct iio_dev *indio_dev,
+ 	return ret;
+ }
+ 
++static int prox_read_event_config(struct iio_dev *indio_dev,
++				  const struct iio_chan_spec *chan,
++				  enum iio_event_type type,
++				  enum iio_event_direction dir)
++{
++	struct prox_state *prox_state = iio_priv(indio_dev);
++
++	if (chan->type != IIO_PROXIMITY || chan->channel != HID_HUMAN_PRESENCE ||
++	    type != IIO_EV_TYPE_THRESH || dir != IIO_EV_DIR_EITHER)
++		return -EINVAL;
++
++	return READ_ONCE(prox_state->event_enabled);
++}
++
++static int prox_write_event_config(struct iio_dev *indio_dev,
++				   const struct iio_chan_spec *chan,
++				   enum iio_event_type type,
++				   enum iio_event_direction dir,
++				   bool state)
++{
++	struct prox_state *prox_state = iio_priv(indio_dev);
++	int ret;
++
++	if (chan->type != IIO_PROXIMITY || chan->channel != HID_HUMAN_PRESENCE ||
++	    type != IIO_EV_TYPE_THRESH || dir != IIO_EV_DIR_EITHER)
++		return -EINVAL;
++
++	guard(mutex)(&prox_state->threshold_lock);
++
++	if (state == prox_state->event_enabled)
++		return 0;
++
++	ret = hid_sensor_power_state(&prox_state->common_attributes, state);
++	if (ret < 0)
++		return ret;
++
++	if (state) {
++		prox_state->last_presence = -1;
++		prox_restore_presence_threshold_locked(prox_state, true);
++	}
++
++	WRITE_ONCE(prox_state->event_enabled, state);
++
++	return 0;
++}
++
++static int prox_read_event_value(struct iio_dev *indio_dev,
++				 const struct iio_chan_spec *chan,
++				 enum iio_event_type type,
++				 enum iio_event_direction dir,
++				 enum iio_event_info info,
++				 int *val, int *val2)
++{
++	struct prox_state *prox_state = iio_priv(indio_dev);
++	struct hid_sensor_hub_device *hsdev = prox_state->common_attributes.hsdev;
++	s32 cur_val = 0;
++	int ret;
++
++	if (chan->type != IIO_PROXIMITY || chan->channel != HID_HUMAN_PRESENCE ||
++	    type != IIO_EV_TYPE_THRESH || dir != IIO_EV_DIR_EITHER ||
++	    info != IIO_EV_INFO_VALUE || !prox_has_threshold_low(prox_state))
++		return -EINVAL;
++
++	guard(mutex)(&prox_state->threshold_lock);
++
++	ret = hid_sensor_power_state(&prox_state->common_attributes, true);
++	if (ret < 0)
++		return ret;
++
++	prox_restore_presence_threshold_locked(prox_state, true);
++	ret = sensor_hub_get_feature(hsdev, prox_state->threshold_low.report_id,
++				     prox_state->threshold_low.index,
++				     sizeof(cur_val), &cur_val);
++	hid_sensor_power_state(&prox_state->common_attributes, false);
++	if (ret < 0)
++		return ret;
++
++	*val = cur_val;
++	*val2 = 0;
++
++	return IIO_VAL_INT;
++}
++
++static int prox_write_event_value(struct iio_dev *indio_dev,
++				  const struct iio_chan_spec *chan,
++				  enum iio_event_type type,
++				  enum iio_event_direction dir,
++				  enum iio_event_info info,
++				  int val, int val2)
++{
++	struct prox_state *prox_state = iio_priv(indio_dev);
++	struct hid_sensor_hub_device *hsdev = prox_state->common_attributes.hsdev;
++	s32 target_val = val;
++	int ret;
++
++	if (chan->type != IIO_PROXIMITY || chan->channel != HID_HUMAN_PRESENCE ||
++	    type != IIO_EV_TYPE_THRESH || dir != IIO_EV_DIR_EITHER ||
++	    info != IIO_EV_INFO_VALUE || val2 != 0 ||
++	    !prox_has_threshold_low(prox_state))
++		return -EINVAL;
++
++	guard(mutex)(&prox_state->threshold_lock);
++
++	ret = hid_sensor_power_state(&prox_state->common_attributes, true);
++	if (ret < 0)
++		return ret;
++
++	if (!prox_threshold_in_device_bounds(prox_state, target_val)) {
++		hid_sensor_power_state(&prox_state->common_attributes, false);
++		return -EINVAL;
++	}
++
++	ret = sensor_hub_set_feature(hsdev, prox_state->threshold_low.report_id,
++				     prox_state->threshold_low.index,
++				     sizeof(target_val), &target_val);
++	hid_sensor_power_state(&prox_state->common_attributes, false);
++	if (ret < 0)
++		return ret;
++
++	prox_state->threshold_val = target_val;
++	prox_state->threshold_set = true;
++	prox_state->threshold_needs_restore = false;
++
++	return 0;
++}
++
+ static const struct iio_info prox_info = {
+ 	.read_raw = &prox_read_raw,
+ 	.write_raw = &prox_write_raw,
++	.read_event_config = &prox_read_event_config,
++	.write_event_config = &prox_write_event_config,
++	.read_event_value = &prox_read_event_value,
++	.write_event_value = &prox_write_event_value,
  };
  
--static int fxas21002c_odr_hz_from_value(struct fxas21002c_data *data, u8 value)
--{
--	int odr_value_max = ARRAY_SIZE(fxas21002c_odr_values) - 1;
--
--	value = min_t(u8, value, odr_value_max);
--
--	return fxas21002c_odr_values[value];
--}
--
--static int fxas21002c_odr_value_from_hz(struct fxas21002c_data *data,
--					unsigned int hz)
--{
--	int odr_table_size = ARRAY_SIZE(fxas21002c_odr_values);
--	int i;
--
--	for (i = 0; i < odr_table_size; i++)
--		if (fxas21002c_odr_values[i] == hz)
--			return i;
--
--	return -EINVAL;
--}
--
- static int fxas21002c_lpf_bw_from_value(struct fxas21002c_data *data, u8 value)
- {
- 	int lpf_value_max = ARRAY_SIZE(fxas21002c_lpf_values) - 1;
-@@ -411,7 +390,7 @@ static int fxas21002c_axis_get(struct fxas21002c_data *data,
- 	return IIO_VAL_INT;
- }
+ /* Callback handler to send event after all samples are received and captured */
+@@ -249,6 +506,25 @@ static int prox_proc_event(struct hid_sensor_hub_device *hsdev,
+ 	struct prox_state *prox_state = iio_priv(indio_dev);
  
--static int fxas21002c_odr_get(struct fxas21002c_data *data, int *odr)
-+static int fxas21002c_odr_get(struct fxas21002c_data *data, int *odr, int *micro)
- {
- 	unsigned int odr_bits;
- 	int ret;
-@@ -422,20 +401,22 @@ static int fxas21002c_odr_get(struct fxas21002c_data *data, int *odr)
- 	if (ret < 0)
- 		return ret;
+ 	dev_dbg(&indio_dev->dev, "prox_proc_event\n");
++	if (READ_ONCE(prox_state->event_enabled) &&
++	    prox_state->presence_chan >= 0 && prox_state->presence_valid) {
++		int cur = !!prox_state->human_presence[prox_state->presence_chan];
++
++		if (cur != prox_state->last_presence) {
++			enum iio_event_direction dir =
++				cur ? IIO_EV_DIR_RISING : IIO_EV_DIR_FALLING;
++
++			prox_state->last_presence = cur;
++			iio_push_event(indio_dev,
++				       IIO_UNMOD_EVENT_CODE(IIO_PROXIMITY,
++							    HID_HUMAN_PRESENCE,
++							    IIO_EV_TYPE_THRESH,
++							    dir),
++				       iio_get_time_ns(indio_dev));
++		}
++	}
++	prox_state->presence_valid = false;
++
+ 	if (atomic_read(&prox_state->common_attributes.data_ready)) {
+ 		dev_dbg(&indio_dev->dev, "hid_sensor_push_data\n");
+ 		iio_push_to_buffers(indio_dev, &prox_state->human_presence);
+@@ -300,10 +576,15 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
  
--	*odr = fxas21002c_odr_hz_from_value(data, odr_bits);
-+	*odr = fxas21002c_odr_values[odr_bits][0];
-+	*micro = fxas21002c_odr_values[odr_bits][1];
- 
--	return IIO_VAL_INT;
-+	return *micro ? IIO_VAL_INT_PLUS_MICRO : IIO_VAL_INT;
- }
- 
--static int fxas21002c_odr_set(struct fxas21002c_data *data, int odr)
-+static int fxas21002c_odr_set(struct fxas21002c_data *data, int odr, int micro)
- {
--	int odr_bits;
-+	int i;
- 
--	odr_bits = fxas21002c_odr_value_from_hz(data, odr);
--	if (odr_bits < 0)
--		return odr_bits;
-+	for (i = 0; i < ARRAY_SIZE(fxas21002c_odr_values); i++)
-+		if (fxas21002c_odr_values[i][0] == odr &&
-+		    fxas21002c_odr_values[i][1] == micro)
-+			return fxas21002c_write(data, F_DR, i);
- 
--	return fxas21002c_write(data, F_DR, odr_bits);
-+	return -EINVAL;
- }
- 
- static int fxas21002c_lpf_get(struct fxas21002c_data *data, int *val2)
-@@ -457,7 +438,7 @@ static int fxas21002c_lpf_get(struct fxas21002c_data *data, int *val2)
- static int fxas21002c_lpf_set(struct fxas21002c_data *data, int bw)
- {
- 	int bw_bits;
--	int odr;
-+	int odr, micro;
- 	int ret;
- 
- 	bw_bits = fxas21002c_lpf_value_from_bw(data, bw);
-@@ -468,7 +449,7 @@ static int fxas21002c_lpf_set(struct fxas21002c_data *data, int bw)
- 	 * From table 33 of the device spec, for ODR = 25Hz and 12.5 value 0.08
- 	 * is not allowed and for ODR = 12.5 value 0.16 is also not allowed
- 	 */
--	ret = fxas21002c_odr_get(data, &odr);
-+	ret = fxas21002c_odr_get(data, &odr, &micro);
- 	if (ret < 0)
- 		return -EINVAL;
- 
-@@ -573,8 +554,7 @@ static int fxas21002c_read_raw(struct iio_dev *indio_dev,
- 		*val = 0;
- 		return fxas21002c_hpf_get(data, val2);
- 	case IIO_CHAN_INFO_SAMP_FREQ:
--		*val2 = 0;
--		return fxas21002c_odr_get(data, val);
-+		return fxas21002c_odr_get(data, val, val2);
- 	default:
- 		return -EINVAL;
+ 	if (!prox_value_in_range(attr, raw_val) &&
+ 	    prox_nodataval(attr, &nodata)) {
++		if (usage_id == HID_USAGE_SENSOR_HUMAN_PRESENCE)
++			prox_state->presence_valid = false;
+ 		prox_state->human_presence[chan] = nodata;
+ 		return 0;
  	}
-@@ -589,10 +569,10 @@ static int fxas21002c_write_raw(struct iio_dev *indio_dev,
  
- 	switch (mask) {
- 	case IIO_CHAN_INFO_SAMP_FREQ:
--		if (val2)
--			return -EINVAL;
-+		if (val == 12 && !val2)
-+			val2 = 500000;
++	if (usage_id == HID_USAGE_SENSOR_HUMAN_PRESENCE)
++		prox_state->presence_valid = true;
++
+ 	prox_state->human_presence[chan] = raw_val * multiplier;
+ 	return 0;
+ }
+@@ -318,6 +599,9 @@ static int prox_parse_report(struct platform_device *pdev,
+ 	int ret;
+ 	int i;
  
--		return fxas21002c_odr_set(data, val);
-+		return fxas21002c_odr_set(data, val, val2);
- 	case IIO_CHAN_INFO_LOW_PASS_FILTER_3DB_FREQUENCY:
- 		if (val)
- 			return -EINVAL;
-@@ -733,7 +713,7 @@ static int fxas21002c_chip_init(struct fxas21002c_data *data)
++	st->presence_chan = -1;
++	st->last_presence = -1;
++
+ 	for (i = 0; i < MAX_CHANNELS; i++) {
+ 		u32 usage_id = prox_usage_ids[i];
+ 
+@@ -332,6 +616,20 @@ static int prox_parse_report(struct platform_device *pdev,
+ 		st->scan_mask[0] |= BIT(index);
+ 		channels[index] = prox_channels[i];
+ 		channels[index].scan_index = index;
++		if (usage_id == HID_USAGE_SENSOR_HUMAN_PRESENCE) {
++			st->presence_chan = index;
++			if (prox_has_threshold_low(st)) {
++				channels[index].event_spec =
++					prox_presence_events_with_thresh;
++				channels[index].num_event_specs =
++					ARRAY_SIZE(prox_presence_events_with_thresh);
++			} else {
++				channels[index].event_spec =
++					prox_presence_events;
++				channels[index].num_event_specs =
++					ARRAY_SIZE(prox_presence_events);
++			}
++		}
+ 		if (channels[index].type == IIO_PROXIMITY) {
+ 			s32 nodata;
+ 
+@@ -377,6 +675,10 @@ static int hid_prox_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+ 	prox_state = iio_priv(indio_dev);
++	ret = devm_mutex_init(&pdev->dev, &prox_state->threshold_lock);
++	if (ret)
++		return ret;
++
+ 	prox_state->common_attributes.hsdev = hsdev;
+ 	prox_state->common_attributes.pdev = pdev;
+ 
+@@ -389,6 +691,12 @@ static int hid_prox_probe(struct platform_device *pdev)
  		return ret;
+ 	}
  
- 	/* Set ODR to 200HZ as default */
--	ret = fxas21002c_odr_set(data, 200);
-+	ret = fxas21002c_odr_set(data, 200, 0);
- 	if (ret < 0)
- 		dev_err(dev, "failed to set ODR: %d\n", ret);
++	sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
++					    hsdev->usage,
++					    HID_USAGE_SENSOR_HUMAN_PRESENCE |
++						HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW,
++					    &prox_state->threshold_low);
++
+ 	ret = prox_parse_report(pdev, hsdev, prox_state);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to setup attributes\n");
+@@ -445,9 +753,63 @@ static void hid_prox_remove(struct platform_device *pdev)
  
+ 	iio_device_unregister(indio_dev);
+ 	sensor_hub_remove_callback(hsdev, hsdev->usage);
++	if (prox_state->event_enabled)
++		hid_sensor_power_state(&prox_state->common_attributes, false);
+ 	hid_sensor_remove_trigger(indio_dev, &prox_state->common_attributes);
+ }
+ 
++static int __maybe_unused hid_prox_resume(struct device *dev)
++{
++	struct iio_dev *indio_dev = dev_get_drvdata(dev);
++	struct prox_state *prox_state = iio_priv(indio_dev);
++	int ret;
++
++	scoped_guard(mutex, &prox_state->threshold_lock) {
++		if (prox_state->threshold_set)
++			prox_state->threshold_needs_restore = true;
++	}
++
++	ret = pm_runtime_force_resume(dev);
++	if (ret)
++		return ret;
++
++	prox_restore_presence_threshold(prox_state, false);
++
++	return 0;
++}
++
++static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
++{
++	if (!hid_sensor_pm_ops.runtime_suspend)
++		return 0;
++
++	return hid_sensor_pm_ops.runtime_suspend(dev);
++}
++
++static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
++{
++	struct iio_dev *indio_dev = dev_get_drvdata(dev);
++	struct prox_state *prox_state = iio_priv(indio_dev);
++	int ret;
++
++	if (!hid_sensor_pm_ops.runtime_resume)
++		return 0;
++
++	ret = hid_sensor_pm_ops.runtime_resume(dev);
++	if (ret)
++		return ret;
++
++	prox_restore_presence_threshold(prox_state, true);
++
++	return 0;
++}
++
++static const struct dev_pm_ops hid_prox_pm_ops = {
++	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, hid_prox_resume)
++	SET_RUNTIME_PM_OPS(hid_prox_runtime_suspend,
++			   hid_prox_runtime_resume, NULL)
++};
++
+ static const struct platform_device_id hid_prox_ids[] = {
+ 	{
+ 		/* Format: HID-SENSOR-usage_id_in_hex_lowercase */
+@@ -465,7 +827,7 @@ static struct platform_driver hid_prox_platform_driver = {
+ 	.id_table = hid_prox_ids,
+ 	.driver = {
+ 		.name	= KBUILD_MODNAME,
+-		.pm	= &hid_sensor_pm_ops,
++		.pm	= &hid_prox_pm_ops,
+ 	},
+ 	.probe		= hid_prox_probe,
+ 	.remove		= hid_prox_remove,
+-- 
+2.56.1
+
