@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.162.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813177;
-	b=vLkIZeuc372lZnqh5e2jCY/egaHvt3dCTgDVTDrTsKkTBYQiWNTtFEN1Nhn+LWu/yKHU
-	 XQWSmDIR06XVYNSAVnh8oSkIN9MbgVQPlk9X69Ek1ElYrsOy4KvRc31hELDztye9uB+M+
-	 hvjKvmFnk84kgNDfeAHTQlS9HgHJ1eq81CtghOavj0GNiAnC28U5R/+npNo3xrV4m7C5A
-	 06HbDpX8zg0SBGomicRKw1INStVwQZgHMlShJdV0vrRWsopfy17kRRBJ222EZcPCsM2um
-	 X5onBD1ptMUKH9SEKU9zID9NbEmB2qiVbZTDPneZ0Jpz9oLgPITgTqQzB4lB9ZWKXUA==
+	t=1798815319;
+	b=iDmqdFo60iRk9QrrgaobpECT3k19skFv6FvqP+uNd3MSzUG9kzdtaZO1wF7cbVjuPkJw
+	 LvvWQ1K/JXpqs+S9FlS1Hz4GsTnnGmpL16m7CiKvGF6XjF51JGEDGg8tfiSKqYFWDZUTA
+	 k6Jxi4uXVVHJhUbk2LjOuRTi2eDU+Ga0q7/nq1Ltn36LNrAYRmy6OKWa/1q2vukQQM1we
+	 WOtlceuAJ2ShBmdhZBspMm5/wwWgaGrcIkWCvhakFihvZsbR4gtYI3DTbZQLrTj2gnM8w
+	 Znk6AlIbLu1qeXVopAkldd8yrcjSGP1KzEEa0FHz5/5mgJPY72IvOUvEWaZ+iRg/ZnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813177;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=saqowy+DBqK2ZVLtAh3BY6SPSkTAxtrKiyezY5qdVtI=;
-	b=c0yTpt6wbTd3o4ckJPHRk+GP4nDm1Ng+VevKrEC4mJQ7py3rC980pC/5REAdYn4ULp/D
-	 UxU6F4cga60yUGp0Oj/wx91J6ricc/xzzapaXFTQBiKHX4UqU6NbIRzPZq9CvPFzPkwIP
-	 krXYaePXrVr3oS4W58N1xx961cwmI6EBM+tGQa0gcwVHLybY50fG5bA+fsRe9K8ckyZqA
-	 cf+fFgiA6+1M3Jv++gs9MJolpMpB+aE63z+z6HKxI8ztHzoqQVfdELD0lbZFuUXImOCjU
-	 qa0t53j0WPkQK96GS9Hqxb1M/8gTOsZuAUtW0pFbxLR56UOfAuUEkAoNTpkzz4O6jgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815319;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=k/Z6ns2DBupV7xDeu2THTPnOecNiN6mU7/UHN6gA2EI=;
+	b=QIkxm+40hwQr981NQT8JBGOw5EUsegoF4obcMhqYtPnLt+wGTqSeihYbFWs/qdL6RVxU
+	 rdJWP0oafcmWIYk7EmlUokcFxfaDJaq8Qzc2yksyDdCWPeHpG7UVZix+DLztYIKFt7sYt
+	 bBh6yC9CMl0/WX48+0HduyStJnLdWmFeI6jqlUV+OobYGCBPXD3PgtD80WZBzmZjtHIgq
+	 lD/IHmtS03oka5YHvWQYt2v/ccKGEGGL7rcSS+hOSkWbWOOTaZ+qXbk5PMy9ssXI+JwZ1
+	 gril/uFVemMOnivJr3tUDFh7zXtynrQCqORuTEt6pu4w8BWJyttcNSNeG1TAF/rvC/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=87.98.162.229
-Received: from 12.mo550.mail-out.ovh.net (12.mo550.mail-out.ovh.net [87.98.162.229])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=htxLUXqb;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75AAA606A690
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75AAA606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director4.ghost.mail-out.ovh.net (unknown [10.109.231.29])
-	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4k15Xv6X3gz5xHL
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:19:27 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-94qxv (unknown [10.110.58.234])
-	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 2CF68C22FB;
-	Fri,  1 Jan 2027 14:19:27 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.96])
-	by ghost-submission-5ff4cb4fd7-94qxv with ESMTPSA
-	id 05kaO+61N2uhWwYA2SdpGw
-	(envelope-from <ardox@axos-project.com>); Fri, 01 Jan 2027 14:19:27 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-96R001284c8fa5-76b7-4cec-bc6d-d76732c76ec8,
-                    C0AE4B5A74269D7861B7958D6CE7F1C8C7669332) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:78.123.62.154
-From: Adrian Arjoca <ardox@axos-project.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v4 0/5] HID/IIO: Support Shinetech ASUS HPD sensor and harden hid-sensor-prox
-Date: Fri,  1 Jan 2027 15:19:34 +0100
-Message-ID: <20270101141939.61434-1-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6399C606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6399C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=htxLUXqb
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 11D3553407E6;
+	Fri, 01 Jan 2027 15:55:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798815314;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=k/Z6ns2DBupV7xDeu2THTPnOecNiN6mU7/UHN6gA2EI=;
+	b=htxLUXqbVfTAC835C/RZ6nXZHFULV/CMKA5bw85UDizXqR5GM++iT4StmSd/ysE9699pJf
+	iweFx591X5ssEKOfQ8eOp1/0JuvB6BIeKKm+8nvFsajHIjdioek32AXG+bphkgCVO04yUH
+	NZdWsB39azdmjORL3X/Z5eQI+J1VvSo=
+Message-ID: <4650208e-279e-42d3-9e5f-9debdf48ba23@ixit.cz>
+Date: Fri, 1 Jan 2027 15:55:13 +0100
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -66,94 +60,85 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 13109697043127462634
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGcR+lxcFPChHS2VlPcHXIv8REg90AJ+vGvKBsJqQaJY7AY5RRj1Qc+Hke+BYrzQsl6+zz29dzC4/YXBhp+LnMPsq4e2zDUxus2x997VotpU5MCra7e8rIVUTrSvUfi/Lremi9eZ9+amAykNoI3R+j7gK5twa6itZMz8oTN6d5+YMuH+0xDDGCLAqB3xYVBfqGOvGnNy2IqTZHvNdQ3cums61cAEwmYjZa2qxDIIuB1n+7qPRXsddg5njzugdVXg0gkYb5ZEAR8/7f3xmuiL8QUDdmACsSssPkG6x2dsTNI1LcuLW0KfrEji9u6SDlkO1tajemcg3aVdesUtb5jr+wrcuTqmg8cQnWF0faUT1aRxCQZTkuA/L8cZcvEE/DCzm0ggnpCBYmceIjUy4a6oI1oLm94OW5nr5aflXrAxmIOBIKhC74HvDHuYQG+RyEpyORR8FW7DyDJ8kUTsDfSRyEzlEn6qNyYZYjTdNxjXU/4Ps6rrtrgivvbhq51WWenSmwZb9iu27VqVyzzxPoNwB4bRq94tbL0KwF+WSCyY+EVkUeQIi4xdlUD56QVkrzRM4859xfnCOib82VM83hpsUVVBrJOJvkZlLr9FPNoOdmXjzU4dOavk30LvluUlKK5VEiIv74InUQbpwL6OaLCuKl48cnVqGQT7rfu9bxMTd7fWw
-DKIM-Signature: a=rsa-sha256; bh=saqowy+DBqK2ZVLtAh3BY6SPSkTAxtrKiyezY5qdVtI=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798813167; v=1;
- b=FQZfglSSt2ZIBBWyIRYADsQ1ILJEnKb0unPkwhIAWnWwZqAQQ/jZCemNiSZY6II3TvdGRBGW
- N+NYP2Hbfa4/R6tpLxLYS0o1DVq4GZEYm/3vrgxuiB1/LDsm449qJ+tymEkX7yFWoi4v5BvNPGG
- 6aNY22ZU25Wnl3foYP4xznopy3z4U3iczt8jPfjhPxcwf2eRZ21admwXC+ipcC4C3Lx/Qln/Bmg
- pqISLKeJOPJwm6CcJsolH2mC5k78uyBFXhFxK0gTKliteXo8WiGd17jxtj+KyecXh0M8WO35Okx
- 7361ibG/otW7JocRQ4RTrwZbzeDbkwBD+U2OexNTVDj9A==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iio: light: al3010: Advertise the writable scale for the
+ lowest range
+To: Carson White <carsonwhite060@gmail.com>, jic23@kernel.org
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, digetx@gmail.com
+References: <20270101141429.994-1-carsonwhite060@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20270101141429.994-1-carsonwhite060@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-This series enables Human Presence Detection (HPD) on laptops equipped
-with the Shinetech ASUS FHD webcam sensor hub (3277:0059), such as the
-ASUS Zenbook S 16 (UM5606GA), and fixes several general issues in
-hid-sensor-hub and hid-sensor-prox uncovered during bring-up:
-
-1. Refactor sensor_hub_raw_event() into smaller helpers (no functional
-   changes) as a precursor to the Ordinal 1 / NullState fix.
-2. Filter HID NullState out-of-range sentinels and fall back to Ordinal 1
-   fields when top-level fields report zero/invalid values.
-3. Patch the 0-based enum logical bounds in the Shinetech 3277:0059 report
-   descriptor to match its 1-based firmware values.
-4. Handle signedness and alignment in hid-sensor-prox, and expose a
-   per-channel nodataval sysfs attribute (in_proximity*_nodataval /
-   in_distance*_nodataval) for HID NullState sentinels.
-5. Expose human presence transitions as standard IIO threshold events
-   with userspace enable and threshold value controls, preserving and
-   restoring the configured threshold across suspend/resume.
-
-Changes in v4:
-- Split Patch 1 (hid-sensor-hub) into a pure no-functional-change
-  refactor precursor (Patch 1) and the Ordinal 1 / NullState fix
-  (Patch 2), applying style feedback (for-loop scoped index variables,
-  removing redundant pending->status check, using up to 100 chars where
-  wrapping hurt readability).
-- Patch 3 (Shinetech 3277:0059 report fixup): unchanged.
-- Patch 4 (hid-sensor-prox NullState): drop silent clamping to 0 /
-  logical_maximum; normalize out-of-range NullState values to a
-  deterministic per-channel sentinel and expose it via
-  in_proximity*_nodataval (documented alongside in_distance*_nodataval
-  in Documentation/ABI/testing/sysfs-bus-iio).
-- Patch 5 (hid-sensor-prox threshold): drop the hardcoded 1200 mm default
-  threshold; expose human presence transitions as IIO threshold events
-  (IIO_EV_TYPE_THRESH / IIO_EV_DIR_EITHER) with standard userspace
-  enable and threshold value controls, while keeping PM suspend/resume
-  restoration of the userspace-configured threshold.
-
-Changes in v3:
-- Patch 3: Clamp out-of-range NullState readings to attr->logical_maximum
-  for HID_USAGE_SENSOR_HUMAN_PROXIMITY (keeping 0 for HUMAN_PRESENCE and
-  HUMAN_ATTENTION) in both prox_read_raw() and prox_capture_sample(), and
-  update the commit message accordingly.
-- Patch 4: Use pm_runtime_force_suspend() and pm_runtime_force_resume()
-  for the system sleep PM callbacks to avoid redundant suspend/resume on
-  already runtime-suspended devices (keeping the runtime PM callbacks
-  separate since pm_runtime_force_*() are system-sleep helpers).
-
-Changes in v2:
-- Drop the pending buffer locking patch (already addressed by Lee Jones's
-  "HID: sensor-hub: Serialise synchronous read teardown under data->lock").
-- Add Fixes tag to the Ordinal 1 / NullState patch and restore block
-  comment formatting in hid-sensor-hub.c.
-- Clarify in the commit message that out-of-range NullState readings are
-  reported as 0 in IIO read_raw and buffers.
-- Use guard(mutex), devm_mutex_init(), dev_dbg(), min(), early returns in
-  PM callbacks, and express sub-meter unit resolutions in mm in
-  hid-sensor-prox.c.
-- Use full legal name in From and Signed-off-by.
-
-Adrian Arjoca (5):
-  HID: hid-sensor-hub: Refactor sensor_hub_raw_event() for readability
-  HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState
-    values
-  HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD
-    sensor
-  iio: light: hid-sensor-prox: Handle signedness, alignment, and expose
-    NullState nodataval
-  iio: light: hid-sensor-prox: Expose presence as IIO event with
-    threshold controls
-
- Documentation/ABI/testing/sysfs-bus-iio |  13 +
- drivers/hid/hid-sensor-hub.c            | 362 ++++++++++++++---
- drivers/iio/light/hid-sensor-prox.c     | 505 +++++++++++++++++++++++-
- 3 files changed, 807 insertions(+), 73 deletions(-)
-
--- 
-2.56.1
-
+On 01/01/2027 15:14, Carson White wrote:
+> The last entry of in_illuminance_scale_available is 0.018, but
+> the scale table used by the read and write callbacks contains
+> 0.0186. Writing the advertised value returns -EINVAL.
+> 
+> Make the list match the table. The gain settings and the scale
+> reported by the driver are unchanged.
+> 
+> Fixes: c36b5195ab70 ("iio: light: add Dyna-Image AL3010 driver")
+> Signed-off-by: Carson White <carsonwhite060@gmail.com>
+> ---
+> A local KUnit test in QEMU on x86_64 wrote each advertised scale
+> through the IIO attribute callbacks using a simulated regmap.
+> Three of four passed before the fix and all four passed afterwards.
+> The last entry selects 0x30 and reads back as 0.018600.
+> 
+> I cross-compiled the driver for ARM and arm64 and checked the sensor
+> nodes in the compiled Nexus 7 Grouper E1565 and PM269 device trees.
+> 
+> Coevon helped trace the driver callbacks. Codex assisted with the
+> analysis, changes, local tests and write-up. No hardware test.
+> 
+>   drivers/iio/light/al3010.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+Reviewed-by: David Heidelberg <david@ixit.cz>
