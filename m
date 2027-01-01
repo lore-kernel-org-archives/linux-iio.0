@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823573;
-	b=Jej42FUUVKMRhLQOSMxm5oHrI3OTUnEBFDzCTmc8DU0YomeCUP6o83eeUmIdx47B/qFR
-	 EFLAJ76SnD4CEMLeJuphcWvzcRbmm0yisDPWC6b9+mzpRoKVmUU/Xb72PW3yi7U/IlKBY
-	 J71eSHxeWfXWyPng0SjhDCaIqJTMDw4RUunvwbWihP8NQlG4wOQ/S0mpibCSM/0Y8uxG5
-	 Ax5BdHe7aHtDY21B42jxBWKoZE+EddVI5giPqzKDCmePq566szuX46Tx8iLAEVL821gI2
-	 VK09YfWzpB6qftTxN7r64Cct7LEiz0wQz1ZHTu2DtaleEr2oe1ROAzaMHXCFD0CkN/w==
+	t=1798826451;
+	b=VvBMtvK5AeMUei4JQWKO5E8sQIxDtErnJxBXJiJptYxvNq4qZ+Q86U1d0ryFd+SJLOMv
+	 +D44+UPk0Sy0DaXhxuxMt4IHqXWwR477AEvcKyckFjxQKZ6Sxhx/Yrhh5+ecvPTbz/J+W
+	 QB9LyVXKp19pXzPwspkC/OQWLs1OoNe6KB66fMZcOzR0njMAYgubFaQIUt4d1fEBdHO0a
+	 pBn5jrMGYgfaP3w4TK11/SpJDs6qqDir7Sfmhw4S2z5lkE4AbFfd6Yy4fN2aFvMwpaKwH
+	 r8tYHMoZpyPTYsIT+e/WlskILni08FA6FwDtySC6eJR0GAod9zFjS/IYxQLqOHPedVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823573;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
-	b=rPTgoaSw2YpjSPYHK6lWMAEq3hkRDXcoXZr6xXkTvDhqFgKjUUxahnhIyr/JUoFd0OyI
-	 JxHQamq+mFT9d1H3R2hl3WG9ZOMPz4yZMfA3i+qLSX70A7jWroepVV97Fbyj/kapXvDla
-	 ziERU1QlUJES001Ebeel7aEGbrku8a8Egy7fnQ+wD+NXkCREcza875AUDeBKkn7U4AG28
-	 oMiZOYf0x9nszjmBd2EZrVK6x68rUyCz5yykFGR/XjrTFE9urwVnLuwDR8pQ4KwDdAFD6
-	 oGDPYYxOXcyBk1hJx8+BWH7fGNxEWtA3qm6jjZ2tI17PclJs3nMa+/qsQ/bVccIqiwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826451;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bf60ETDd17ozEe3YI4vZTkdKtBvaOeEJkxz/tfbT+cY=;
+	b=y+woxQVz4Sk6J5mZIXxtxS7hh0+NLgUX0wayAFf3kWedVXAQE+i84u8XKNdRrYM0DEDp
+	 DF2OzCC/cGgvS/UVrgE3XBL0anhW/oPR8g2+FaBPT9Yw8Aia7T5jzMGnDMmz3FLvHhuIt
+	 6zmoc1EFYa613K3rRweDzATUKbz9Cn/s2sZedPXbsTV3S41Ch5aUn4hVkF4LNFu8mT5zg
+	 pImGGBMhcdrwYIU2wmO4PtbEUf8cKj2wbDdA9aXBOZbz3/fQphgpePBG8RrS+EyKB97xV
+	 +Vewb0zwVZJBj/KIMXaVLNJ0I4iOuvuCEhwCuuAxHLEfJaxGXlPtjMZnUPv2AoVMzDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3+PqeD;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k9WVCEe9;
+	arc=none smtp.remote-ip=91.218.175.75
+Received: from out-75.mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCBD606A683
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 17:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBCBD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AC1606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 18:00:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AC1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3+PqeD
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7607efdb3so78264395ad.3
-        for <linux-iio@vger.kernel.org>; Fri, 01 Jan 2027 09:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798823572; x=1799428372; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
-        b=vK3+PqeDhUQR84yAITQjlnITHr3x1aSXYqLQqJKaB/TEq3HsMCJcCl7iXlbeNpMEvO
-         Pc+4b6bEVl6ZQpunGNRAG0WPdZfxHQ4O4rhvuYhSOySi868DpuJ6HiurEVHrGQypK0pT
-         Ir7F4QKIo3etrUTJNVkhKASE2EOOrbkBc7IHmeW6WfGw67Ng6feyqgQMeUy+MybUBUT7
-         wPSbsrSQR1i+EBmXWbPpBbfC8HKFfF4pxzBBelp7pr3/S0cPVzsCns3h6IB/VeoSzuCR
-         ahqaOl0nzB6Yq1TfQOb6JJzrGl/b6k99ltjagOBnbg1cnJ6TnTUBkhBQ0xfDGQDInjdB
-         HZDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798823572; x=1799428372;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
-        b=mT8THn8CvbUDVu6ea1P/ownxaOWS42HXRA0l9PaP7AQbBS7BSNIoBM6LQJEq4NelQl
-         3w1a58c22lHdTBZ9ezojoNV7rUyMZ5SBrW9xtid/iOLPhhKGP+QnnsX1661ISLYQ320i
-         eT38NLlkhp0E7mmow9D5/sRPcAtMeJ1BrEvRYtjXWBDvoYUIBKbriT3iZSiZeyCVXrpC
-         3Uc8B9hic/TapgfH7QO6ysfHqPA9ELj7Qd36tPbVmKtKFPE7+YS7SchXqq/RGsELMjuB
-         C3d5o7sLu9MKE3TATlLkYc4jbps/J2oJ8TV0ERxUshhGibz/ZZZ8y7beiIJG5qrOXKOu
-         w7Tg==
-X-Forwarded-Encrypted: i=1; AL+hErG/5QX6lGCH2ti9MA8CTMax45LIBf+FzBiQlU1sk7CwVkcjhwgBbIe5i8CGipbvWO1LllgLEJvamAk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCJSJHmlwkI4LDecjUsJIbCh9/Sl1vsTKsCuO3KgwrRFr0DnsS
-	gg2UbY2MjWV3XYmelinSe16qoStVDSVwRx2hY1LeAYiOvmM/ytzeGVvM
-X-Gm-Gg: AZFdTZeSctrK9i5g2Ku8KkZR7Lt3i//Yo/8VhZ3Z552tKr3N/4Ct5cozz3AgrKJvCZM
-	tlk+UdLSXDinyl9KkxuC5aPhT12s5/i9tpZjiyLOpvq0NvkPkqeuG8fLVyYdOvvThVs3YAOJAbm
-	oCINUfQ4WMyLVCv58Hkx4c0vxtoWchePLzd3QrO4EYCgo4U7N4ffnOmBPIflPPqUfOFviSdITdR
-	Qo+/8OTgkurLJYp/86xuhX/5KlX5ascRBR4Ny44d0ETy+NwqQUps03TljskmQxCn46kv1NoQcig
-	JuraKqn03nYwEVEfxUSB7O0FtqkXv4dXDfHA9MR26H7gxfwFvYdII2EVRZ84pUAIwN60tw4GUHQ
-	Mrkd6dte7sjuONm7HDP7WR3SXsU8Q/0CY0G51FuaJvml+kH8iqogFCWZaTq+tEw2oMtfQ0PGRPj
-	wHMtGkf4F1kpzYYaBagglrdLKb5BvrC77rFmBr4OCAixX5d5DCBAcBH5gWa1CMwyzCetGJ5CKkg
-	6cbEH1ATsBUdqxVZeK5G0/NrazvSifBCkKx9Xmu5dAsx4m5a2WSpTOCyP7mUIND5DHuS+1qfdhh
-	F0rwEI40XoOanR2Xhc132AZXlwysLY34JDKW7pEjDPLgEJpfFIURKmI9PznPOHesWFN7iXTaDiI
-	Nr3DOeyw=
-X-Received: by 2002:a17:902:cf42:b0:2f5:7ba1:2b15 with SMTP id d9443c01a7336-2f772386f2bmr269438965ad.56.1798823572204;
-        Fri, 01 Jan 2027 09:12:52 -0800 (PST)
-Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ff1855sm89832985ad.51.2027.01.01.09.12.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 09:12:51 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: jic23@kernel.org
-Cc: Vineet Thakran <vineet789thakran@gmail.com>,
-	Michael.Hennerich@analog.com,
-	nuno.sa@analog.com,
-	dlechner@baylibre.com,
-	andy@kernel.org,
-	eblanc@baylibre.com,
-	linux@analog.com,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k9WVCEe9
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YWr64Nl2bz2s0Q67QjDYxDHazQfc2AH6Rd4ve6YLa5o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798826448; v=1; x=1799431248;
+ b=k9WVCEe9SKR94rYtTH+06ek8mjwhCGWgt/Joczxr7CqA4kqLZaUuxyLIwXfkARvTg/QVKkLn
+ 5jqoOWM775YePpxYDZCWNpGGINly3VeeXcfu15RQ/VZDD6NJBbUjF+vmVbmtVJ85+zWL85JGOwJ
+ wr1AOOzYCTRakUB7N0RiljOE=
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f1f2c00ecd3eaf20;
+	Fri, 01 Jan 2027 18:00:48 +0000
+X-Mizu-Trace-ID: f1f2c00ecd3eaf20
+X-Migadu-Flow: FLOW_OUT
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+To: Roan van Dijk <roan@protonic.nl>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
 	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] iio: adc: ad4030: do not divide by a zero-rounded PGA gain
-Date: Fri,  1 Jan 2027 17:12:45 +0000
-Message-ID: <20270101171245.1083542-1-vineet789thakran@gmail.com>
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Subject: [PATCH v4] iio: chemical: scd4x: cache measurements to improve performance
+Date: Fri,  1 Jan 2027 18:00:42 +0000
+Message-ID: <20270101180042.148676-1-vadim.fedorenko@linux.dev>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -104,69 +69,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ad4030_set_pga() turns the requested gain into a fixed-point divisor
-and divides the reference voltage by it:
+SCD4x sensors cannot update measurement values immediately, and it takes
+up to 15 seconds to sequentially read all 3 values. Actually, the sensor
+returns all values in one command, but only 1 value is consumed at once.
 
-	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
-	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
+Cache all values for 5 seconds to avoid extensive readings. The basic
+usecase is to report last measurements to sequential reads of channels.
 
-The only range check is in_range(gain_nano, 1,
-ADAQ4616_PGA_GAIN_MAX_NANO), which lets very small gains through.
-mag_bits is 15 or 23. With mag_bits = 15 a gain_nano of 1 gives tmp =
-DIV_ROUND_CLOSEST_ULL(32768, NANO) = 0, and the division is by zero.
-Architectures that trap an integer division by zero, x86 for one, oops
-on a sysfs write. arm64 silently returns 0.
-
-Return -EINVAL if the divisor rounds to 0.
-
-Fixes: 185f7b6cee61 ("iio: adc: ad4030: Add support for ADAQ4216 and ADAQ4224")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Signed-off-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
 ---
+v3 -> v4:
+* introduce flags to indicate forced read of values.
+* change comment regarding stored time of readings.
+* change cache time to 5 seconds.
+* add locking in suspend()/resume() code
+v2 -> v3:
+* change the logic around checking last readings time. Use 0 as indication to
+  force-read values.
+v1 -> v2:
+* change jiffies to ktime_t boot time to avoid stale data readings after
+  suspend/resume and empty reading right after boot on 32 bit platforms.
+  Based on review from Sashiko.
+* explicitly invalidate cache on every CMD_STOP_MEAS/CMD_START_MEAS and
+  on every interrupt trigger 
 
-Notes:
-    Changes in v3:
-     - Use a mag_bits value that the driver really has in the example (Jonathan,
-       sashiko).
-     - Sent alone, as the ad7768-1 patch of v2 has been applied.
-    
-    Changes in v2 (Andy, Jonathan):
-     - Split the ad7768-1 and ad4030 changes into one patch per driver.
-     - Add Fixes: and Cc: stable.
-    
-    v2: https://lore.kernel.org/r/20261221094625.69396-1-vineet789thakran@gmail.com
-    v1: https://lore.kernel.org/r/20261219181335.348114-1-vineet789thakran@gmail.com
-    
-    No hardware is available for the ad7768-1 / ad4030 ADAQ parts and there is no
-    SPI slave emulation rig for them, so this is a code reading fix with no
-    kernel-level reproduction. The arithmetic was checked in a small userspace
-    program: built with -fsanitize=undefined, it reports "division by zero" for
-    gain_nano = 1 with mag_bits = 15 and 23.
-    Compile-tested (no new warnings) with the driver and its dependencies
-    enabled; checkpatch --strict is clean.
-    
-    In ad4030, gain_nano = 1 passes the in_range() check and gives tmp = 0 with
-    both mag_bits = 15 and mag_bits = 23.
+ drivers/iio/chemical/scd4x.c | 37 ++++++++++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
 
- drivers/iio/adc/ad4030.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/iio/adc/ad4030.c b/drivers/iio/adc/ad4030.c
-index d619501290831..7847d6e278b09 100644
---- a/drivers/iio/adc/ad4030.c
-+++ b/drivers/iio/adc/ad4030.c
-@@ -504,6 +504,9 @@ static int ad4030_set_pga(struct iio_dev *indio_dev, int gain_int, int gain_frac
- 		return -EINVAL;
+diff --git a/drivers/iio/chemical/scd4x.c b/drivers/iio/chemical/scd4x.c
+index 23a326fb62a7..0af6f1a4e04a 100644
+--- a/drivers/iio/chemical/scd4x.c
++++ b/drivers/iio/chemical/scd4x.c
+@@ -28,6 +28,7 @@
+ #include <linux/string.h>
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
++#include <linux/timekeeping.h>
  
- 	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
-+	if (!tmp)
-+		return -EINVAL;
+ #define SCD4X_CRC8_POLYNOMIAL 0x31
+ #define SCD4X_TIMEOUT_ERR 1000
+@@ -39,6 +40,7 @@
+ #define SCD4X_PRESSURE_COMP_MIN_MBAR 700
+ #define SCD4X_PRESSURE_COMP_MAX_MBAR 1200
+ #define SCD4X_READY_MASK 0x01
++#define SCD4X_FORCE_READ_FLAG BIT(0)
+ 
+ /*Commands SCD4X*/
+ enum scd4x_cmd {
+@@ -68,6 +70,10 @@ struct scd4x_state {
+ 	/* maintain access to device, to prevent concurrent reads/writes */
+ 	struct mutex lock;
+ 	struct regulator *vdd;
++	/* time of last readings in boot time ns */
++	ktime_t readings_time;
++	u32 flags;
++	u16 buf[3];
+ };
+ 
+ DECLARE_CRC8_TABLE(scd4x_crc8_table);
+@@ -114,6 +120,9 @@ static int scd4x_send_command(struct scd4x_state *state, enum scd4x_cmd cmd)
+ 
+ 		/* execution time for stopping measurement */
+ 		msleep_interruptible(500);
++	} else {
++		/* invalidate cached values on stop/start measurements */
++		state->flags |= SCD4X_FORCE_READ_FLAG;
+ 	}
+ 
+ 	put_unaligned_be16(cmd, buf);
+@@ -317,13 +326,30 @@ static int scd4x_wait_meas_poll(struct scd4x_state *state)
+ 
+ static int scd4x_read_poll(struct scd4x_state *state, uint16_t *buf)
+ {
++	ktime_t readings_stale;
+ 	int ret;
+ 
++	readings_stale = ktime_add_ms(state->readings_time, 5000);
++	if (!(state->flags & SCD4X_FORCE_READ_FLAG) &&
++	    ktime_after(readings_stale, ktime_get_boottime())) {
++		memcpy(buf, state->buf, sizeof(state->buf));
++		return 0;
++	}
 +
- 	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
- 	st->pga_index = find_closest(gain_nano, adaq4216_hw_gains_vpv,
- 				     ARRAY_SIZE(adaq4216_hw_gains_vpv));
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+ 	ret = scd4x_wait_meas_poll(state);
+ 	if (ret)
+ 		return ret;
+ 
+-	return scd4x_read_meas(state, buf);
++	ret = scd4x_read_meas(state, state->buf);
++	if (ret)
++		return ret;
++
++	state->readings_time = ktime_get_boottime();
++	state->flags &= ~SCD4X_FORCE_READ_FLAG;
++	memcpy(buf, state->buf, sizeof(state->buf));
++
++	return 0;
++
+ }
+ 
+ static int scd4x_read_channel(struct scd4x_state *state, int chan)
+@@ -626,7 +652,9 @@ static int scd4x_suspend(struct device *dev)
+ 	struct scd4x_state *state  = iio_priv(indio_dev);
+ 	int ret;
+ 
++	mutex_lock(&state->lock);
+ 	ret = scd4x_send_command(state, CMD_STOP_MEAS);
++	mutex_unlock(&state->lock);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -643,7 +671,10 @@ static int scd4x_resume(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	return scd4x_send_command(state, CMD_START_MEAS);
++	mutex_lock(&state->lock);
++	ret = scd4x_send_command(state, CMD_START_MEAS);
++	mutex_unlock(&state->lock);
++	return ret;
+ }
+ 
+ static DEFINE_SIMPLE_DEV_PM_OPS(scd4x_pm_ops, scd4x_suspend, scd4x_resume);
+@@ -672,6 +703,7 @@ static irqreturn_t scd4x_trigger_handler(int irq, void *p)
+ 	int ret;
+ 
+ 	mutex_lock(&state->lock);
++	state->flags |= SCD4X_FORCE_READ_FLAG;
+ 	ret = scd4x_read_poll(state, scan.data);
+ 	mutex_unlock(&state->lock);
+ 	if (ret)
+@@ -699,6 +731,7 @@ static int scd4x_probe(struct i2c_client *client)
+ 	state = iio_priv(indio_dev);
+ 	mutex_init(&state->lock);
+ 	state->client = client;
++	state->flags = SCD4X_FORCE_READ_FLAG;
+ 	crc8_populate_msb(scd4x_crc8_table, SCD4X_CRC8_POLYNOMIAL);
+ 
+ 	indio_dev->info = &scd4x_info;
 -- 
 2.43.0
 
