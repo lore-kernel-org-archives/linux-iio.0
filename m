@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812846;
-	b=MCmmEieLd09tA5PmGYz7F/WnfBjXOB8+GZf3PGAudndEn4gPbWKGzjSFFT/HeZiQ56pk
-	 1KOpaT0urq25Jw46C2mN+H4WGUcXyB69bZ6vEnP+KsFakNu6q4KwEjKFUuQ2KuTXl0QYh
-	 N8X/wny8DpSEGp+TUJrKfW/lfouAbmvUzI6EIO3+PT74jRcm0iS2+5TiKon7jpJx43AA9
-	 AEbQ4/DqyJDLt2e6f5LsIp3/bqWlvCMTvTDKpP9k9RILoH2LLFSnj5wNgctiL2/m67H8N
-	 98ZMMHCJIVO81MkyQ2pijWKPxxndbgGZ/ceKmIe/aaxoKcGpDnmZg//ZwtIfeXM9K1g==
+	t=1798812855;
+	b=I3IF46dgYYCQ9PKgQ5GR8YBVSDeYIctD2VVLjOunjR/j9bkuSgHQDBe+JQDnWz8O5Lxh
+	 zKQlN5Et83KZFXOFRlbKvdNRu8cMbdjLW4k3BUJR4hCpHHxRy+NQGb7O4tcsPuPTvJ45S
+	 iswv4XKMdpl6k2Gukr/VcUaclWswgzjQY1XYRN3tg5MvE6cMdk93Mn4Kl/B+2PRrjDAj/
+	 Z0TuYXf6cATw3vWPxyIzqL0+lD/6mxizRVguzw/P79rYKVTpm3/jBISzMglOTGlZS3NiI
+	 A372GjbyeuvRfYr8ioD35IU2kqxB5sU1u4A8TeHjUpbatJXxJzahhgK9NDZtlJlpYqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812855;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BHvYeGELNXbtiFuRlKh7/v7x4ElYw+pecuv/3/lujII=;
-	b=2S6+wsdsy58HG2LRnmmTFbs+FVMvKwhbu4rwZ4ndRm1rNa42BW3t417cFW35R6S26GmC
-	 Rb+jLTKKuxSCKc6/LF+rLSQNvE2IoaS2s8zwWL/e5ono1m2AMruhrFkOWo+YVM/6froCc
-	 EEGJGSO/xoegFAD8sCfurd0P7H+lHi0B+txxKqDbqvVMmJ0MWdPprTGRb/eIfQWygNWbN
-	 yO2xh+W7j43iLODfBFD29zKc/230cltABLm+1XIhJM0+h1vfK+2LpbjQcNwkfVs71gH2r
-	 ET/ypq3Ci2auR8YaiND7ETbEuSknUIq/VmT/XgG8NP42Ocjb/Vy8eVxrhTndjCHAXrA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lHWQ9ShtdKUva0W+BHo9xJE8wgG7upJfcqIIqx3jMxw=;
+	b=wSRP8h4cjAtW4REGtHzsGeCbx/CGa+cR/g7BkIZRBIqgR2Ivwbysb2QkPYbw4ozpbl5e
+	 zbkJ6RKPld72mlndZolCFn2ZEHbIcYZAMf/3eOJhKjnMajnjuuxSFDFTO9KM4i+vraurR
+	 4lMeix8Iqw68WprFr5gK0JNW3l3b3Of9eG9AjkFM4RGCkd2g34qTIlNqANIzZB40I8h6q
+	 fJ85QI1fFwg5RslbsfKjLK1to30Tg9eDUr1qHpLbQNvKBb/Fi/paDxtCvFWekRjqOG0te
+	 T2nc72ENQ5aUx+boJ04sW+aKJ1yQHgyQsH3HQ+mG69iZYnn9eS0d/F3RK26wX80ITQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=viEsTg6I;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C5JF3lBh;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800AD606A31F
-	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800AD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0896606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 14:14:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0896606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=viEsTg6I
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so3985469a91.0
-        for <linux-iio@vger.kernel.org>; Fri, 01 Jan 2027 06:14:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C5JF3lBh
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so3166197b3a.3
+        for <linux-iio@vger.kernel.org>; Fri, 01 Jan 2027 06:14:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798812846; x=1799417646; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BHvYeGELNXbtiFuRlKh7/v7x4ElYw+pecuv/3/lujII=;
-        b=viEsTg6IAbdDEXK+UpMUuiAdkKUznk0M5jg84QSV5eNFJ8k7zZTF7X+zmuaYvNMg+P
-         qlzn04yrACQFO7I68Sr9y1UO5v4EyAcAcU95WgaPQqMkiKKi0jCUuqn+1PzNI1L0h3fB
-         af/lCteLjTXYSk/Bc4fncBHnDJFNRWxZK/WUFveNrS9ErbzLT2557BbB2OfF2efxxgqk
-         gmZOeF5RVoZaY9ggEeKZ+hN+RzSwIqhXPX5Lqn9+7eVsSunTTymj2ioLhunWXcaJwpI5
-         mLqaOisBWDC3wDyOkqZM7tHWLe3ctQVDgtY9/gyC6P+txuA8HmlLT1u9/sTzjmEwg1Na
-         T+gQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798812846; x=1799417646;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798812854; x=1799417654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BHvYeGELNXbtiFuRlKh7/v7x4ElYw+pecuv/3/lujII=;
-        b=TVlPL5g87y7sW+shEwc8dM2AQBeDwoqGGKijEK9WD73286BKAGSQRy5QkvM2IgnG58
-         VkO8FjEN8DnYrOrs5UrnhJm71CaI2C7YANoOU3yNaNfXHZWOUWhS/k61MrK23n84+nXA
-         lOr1st98DaOcuuYP1e+rmooAvDqILrUCXo4eRzoj2odPOGN9ebae4POxzEcJN5yJFDFt
-         6Jbxap12rRngKTW6zoUXIabmRLqfpO++8rSC6Ub1JGlm9RlOtWyfEGR17kAds4hy58pn
-         EdK7ZgCI+tu3HrKge+q9M0XYMfDH6O+xoJfOXW16dpbBgHxmRqkgnp1ZKWoECk/DMilP
-         /A3Q==
-X-Forwarded-Encrypted: i=1; AL+hErF09sGbvCyD7xJaoaw3ZPMw7yd/gD7O+QuMRg0fBJWFew1SKakhMFXIWrOQEpHqpInGOblLBUiV+Oc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGrt2b6sZSgyLk3Q0rWzOLxTxutg1oKMbMSaA/suPBFBhphAz5
-	Niy7vrzzJYhetuWP1YsJsha89DCYJsg0kPdPEX/W+xHb3X8j0BUKgQ3O
-X-Gm-Gg: AZFdTZevp6BF1KI6t5D2P23JXRWyEVC+cC8aQiUB/wrrcI5w3rvpRLD223LrQw8eNQu
-	7sqNj/JjIpKqtPgGnqh+Qkx+HoaZOZHy6VjrwXy/5P+XOrMIrVWTt2e3vxwUkYB+1IMxc6Hz6Ge
-	cvrhQSrfV8ZCG0v+zIZKtZzvxBJGHU1leQUoVretc2pJcRAXHhloa2DF4Liy0K+CTM2FISV4LuD
-	/1LLTTzFCk0Lrq7i4/hAV2rdLR0pg1+5ayW7fezu5vNls+gjX7BB/M58PlFlP+LlNy+1/Sx8Wsb
-	d+WjVZrBopF245HbURVzTwEVXvGC5IWs98bDME0zERs1RLoJpI7GTUpW69ff3uoDDQOUxzbMuyG
-	ixUt8usSFkLKmN3syIufpoitw/i986Nw82OQH1ns92guJW+0NlB/NpVwFVA+8/CHYaKlThuH6xk
-	wqOkqd1LzprXzRxlztg43oPNJHX55jSaHmZReVGRUn+su5dTehp1oeQIuXfQx7R/X6Cj9v0+fyR
-	qw1xT/3dzl//d4rtA+4hqeyZlL1pyMgMSzt4WzqFaRD8j7Ba9Ngpg78ec48rJcjaCwg1Uo0v0sh
-	DDCmdprPJdkUV0gnqfwjvmzZwyzjCbeVzF9vD3D5zesYTggxtfU1I8mW43nkQDRn2ARr9LJXVcm
-	ynIV5bMF7q+ebUsn0XTdyu5ij6vw13jIa/xD+gTL4EzAsSkwsMr1ATNjgPh2BvAn6dT4LK23y
-X-Received: by 2002:a17:90b:478f:b0:3bb:7487:6390 with SMTP id 98e67ed59e1d1-3bbbb48b57fmr18941910a91.17.1798812845885;
-        Fri, 01 Jan 2027 06:14:05 -0800 (PST)
+        bh=lHWQ9ShtdKUva0W+BHo9xJE8wgG7upJfcqIIqx3jMxw=;
+        b=C5JF3lBhrg3IanbNXveen48FZHNSGQCIMXnlyE45Eiy4wHiv+v0FtMcxK+WHbFndql
+         Y4uIS6rKqSrmTCIuPEpOtTcKnVwomZfMyEM/AIoggkheKST/6zdVSx9LVzdfQ8hYB9BB
+         rEZTJer/5l2gEIwE9EYF628Q7v9oxumOTstaH8emUUJZAGHdj+P9s1HY+N7sOtfFrqgf
+         JMCTtwfzonNa5/o2UGLJVItwDhvGROY+2H0ysxcrOiqINcPzb2mdp22CA1GXS3E9WpIi
+         /sGrOyIjNhUc81nuiHdd/NGU0uDY0mX4n1RU8PTYUJFaAPDqQs5LHJtERGyLWZABd7fH
+         LMyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798812854; x=1799417654;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lHWQ9ShtdKUva0W+BHo9xJE8wgG7upJfcqIIqx3jMxw=;
+        b=KnkWc7/5GLKpzU11hudk1LbKUrMAB6m29CfiMvifTYPCQSOUlE/XepEpInDqxsYuTp
+         kMZuYHpGA7Eq9zII9rAme3T4sTY6KJrH+rw5+n3f/CBjgbpzAMhnTHXIVhUUUf8astXb
+         2GS40sQdfn+do1BYml26cJuEhHCXskD2LnAh6E7mku6SOt+jm5U4IcYmVchSG5FKhmis
+         ekM7Tqgf3JmeEueQRPMuu0I+wLBY/TRkGbr4+LL70wDdM7Q5Z3SY86bJGvn2o9fqNkdn
+         PWQsLHJQYmAq3V0LTTy5nNvEyBOLZ9A2Uug+iH11AWSiYWNW7Ezrmrhsu8o7sTHhUGLW
+         VP1g==
+X-Forwarded-Encrypted: i=1; AL+hErGWH2Z+j9eiYd7V4N1J/oJJWVhjc+EzK1osg3xgh7Gu8a9ZY6b41sNNyokB7ISwcBCzWjO2Q38O1uI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp+BU9LDIWofZy/z/87yexkcYUE7dWSiu4l1qfOntkhwldKloV
+	PcyaWqFHqUkxGgw1uueDfQxxcbXYdtZ+OL5WVp49Z0R9t9RuVPvqpe05
+X-Gm-Gg: AZFdTZdfgLJyRmE0OCcyFay+wsNOXtI+kylEKsiSkWSyS9B83D/wJAMozKY3XYg+c0R
+	6XLv+XSvNAiCp6XRrLUQjw2aO1yYKfsAY2AL9h1hGnsD5AeNjBj2GDlvnfYma7dhvSLtTpesDEP
+	e8bYpaDFrO4gFD1Ye+nKRrCAKyHnWjuTwL6Jy7KNAtnUkhL+hyaEiZDM8LeXi2TdYm4kSK+E2p2
+	8kIdjFr2IrwZ9Gt5/BrW9TJUhIZtMGKMiAutciZu1oY4hRna2NRt688Ab5189hiuMj5SlcFn22J
+	JUe39k07i4Qj4cvKOagQq0Qz7VyGxkbtzoCUkQD6mCC9ytXQLIu9RWbEsc+0YZgo9ckH8pux3dU
+	CabF8DheY4ZCoAEt7Roy4nxcDPQNsa8vdNBrpQPwxQE/osks4HCsrFCsRK1QTc8JVfD4UMBoww7
+	WeS+QVly4fOAttFF0ylJeqBIq6w0Yy+EUH7TutUdP0ekkUOLBgABPea7u24FxDZTk0TR0K9wQrT
+	7DH83sFbEQ7sWpwIpQOoet0H5OtTeksRFb+R9eQUhVV3Cz6e/yjwfTctsy1z8yWVGt3KDg91tE7
+	1q0+XGsbiZm6AE3IE74qgPqEs41DLFb0Lsu/zfyI5PL2J8Y3ng/RutR22Q/tQgMhUf9YNbfeGpC
+	TBHePBoTFgeyaMwVX8O+O5fN4J7ox4n9M1PXJxDCMaKVBI7q+deKaHMZyRMbLQQwPkF9ySg8Zos
+	jDP5odNmEUjpdPHPiTWQ==
+X-Received: by 2002:a05:6a00:2c89:b0:8e1:3ccf:bc3f with SMTP id d2e1a72fcca58-8f274ba89b6mr24626498b3a.1.1798812854122;
+        Fri, 01 Jan 2027 06:14:14 -0800 (PST)
 Received: from LAPTOP-OTIGOKOF ([89.167.172.7])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm28131955b3a.5.2027.01.01.06.14.03
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm28131955b3a.5.2027.01.01.06.14.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:14:05 -0800 (PST)
+        Fri, 01 Jan 2027 06:14:13 -0800 (PST)
 From: Carson White <carsonwhite060@gmail.com>
 To: jic23@kernel.org
 Cc: dlechner@baylibre.com,
@@ -86,10 +88,12 @@ Cc: dlechner@baylibre.com,
 	linux-iio@vger.kernel.org,
 	carlos.song@nxp.com,
 	rjones@gateworks.com
-Subject: [PATCH 0/4] iio: imu: fxos8700: Preserve settings during configuration changes
-Date: Fri,  1 Jan 2027 23:13:52 +0900
-Message-ID: <20270101141356.66-1-carsonwhite060@gmail.com>
+Subject: [PATCH 1/4] iio: imu: fxos8700: Preserve the sampling rate on scale changes
+Date: Fri,  1 Jan 2027 23:13:53 +0900
+Message-ID: <20270101141356.66-2-carsonwhite060@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20270101141356.66-1-carsonwhite060@gmail.com>
+References: <20270101141356.66-1-carsonwhite060@gmail.com>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -101,34 +105,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changing the accelerometer scale can silently change the sampling
-frequency reported for both sensors. For example, after selecting
-100 and writing 0.000488 to in_accel_scale, the frequency reads
-back as 800. This series fixes the control register restore, keeps
-failed requests from leaving the device in standby, serializes the
-transactions and checks the integer part of the scale.
+Changing the accelerometer range requires switching the device to
+standby. The driver saves CTRL_REG1 but writes only the Boolean
+active state back to it. This clears the data rate field shared by
+the accelerometer and magnetometer.
 
-With a local KUnit fixture in QEMU on x86_64, I exercised the IIO
-attribute callbacks against an in-memory regmap. Across two frequency
-attributes, eight rates and three scales, 42 of 48 combinations
-changed the selected rate before the fix and none did afterwards.
-This checks register settings and IIO readback, not physical rates.
+For example, a scale change turns CTRL_REG1 from 0x19 into 0x01.
+The selected sampling frequency then reads back as 800 instead of
+100 even though the user only changed the range.
 
-I also checked error paths and concurrent updates, cross-compiled
-the driver for ARM and arm64, and built DTBs for boards including
-the Gateworks GW52xx and the LS1012A RDB.
+Look up the requested range before entering standby. If the device
+was active, restore the full register even if writing the new range
+fails. Preserve the first error and leave an idle device in standby.
 
-These changes do not change the advertised scale units. The test
-values above refer to the base tree, before the separate proposal
-to report acceleration in m/s^2.
+Fixes: 9d61c1820598 ("iio: imu: fxos8700: fix ACCEL measurement range selection")
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
+---
+The local KUnit test checked all 48 rate/scale combinations, a
+standby device and failed register writes with a simulated regmap.
 
 Coevon helped trace the driver callbacks. Codex assisted with the
 analysis, changes, local tests and write-up. No hardware test.
 
-Carson White (4):
-  iio: imu: fxos8700: Preserve the sampling rate on scale changes
-  iio: imu: fxos8700: Validate the sampling rate before standby
-  iio: imu: fxos8700: Serialize configuration and sample access
-  iio: imu: fxos8700: Check the integer part of scale requests
+ drivers/iio/imu/fxos8700_core.c | 34 ++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+diff --git a/drivers/iio/imu/fxos8700_core.c b/drivers/iio/imu/fxos8700_core.c
+index 9d2eb6fba..cd9e0f221 100644
+--- a/drivers/iio/imu/fxos8700_core.c
++++ b/drivers/iio/imu/fxos8700_core.c
+@@ -344,8 +344,8 @@ static int fxos8700_set_active_mode(struct fxos8700_data *data,
+ static int fxos8700_set_scale(struct fxos8700_data *data,
+ 			      enum fxos8700_sensor t, int uscale)
+ {
+-	int i, ret, val;
+-	bool active_mode;
++	unsigned int ctrl;
++	int i, ret, restore;
+ 	static const int scale_num = ARRAY_SIZE(fxos8700_accel_scale);
+ 	struct device *dev = regmap_get_device(data->regmap);
+ 
+@@ -354,6 +354,13 @@ static int fxos8700_set_scale(struct fxos8700_data *data,
+ 		return -EINVAL;
+ 	}
+ 
++	for (i = 0; i < scale_num; i++)
++		if (fxos8700_accel_scale[i].uscale == uscale)
++			break;
++
++	if (i == scale_num)
++		return -EINVAL;
++
+ 	/*
+ 	 * When device is in active mode, it failed to set an ACCEL
+ 	 * full-scale range(2g/4g/8g) in FXOS8700_XYZ_DATA_CFG.
+@@ -361,31 +368,24 @@ static int fxos8700_set_scale(struct fxos8700_data *data,
+ 	 * chip behavier. Set the device in standby mode before setting
+ 	 * an ACCEL full-scale range.
+ 	 */
+-	ret = regmap_read(data->regmap, FXOS8700_CTRL_REG1, &val);
++	ret = regmap_read(data->regmap, FXOS8700_CTRL_REG1, &ctrl);
+ 	if (ret)
+ 		return ret;
+ 
+-	active_mode = val & FXOS8700_ACTIVE;
+-	if (active_mode) {
++	if (ctrl & FXOS8700_ACTIVE) {
+ 		ret = regmap_write(data->regmap, FXOS8700_CTRL_REG1,
+-				   val & ~FXOS8700_ACTIVE);
++				   ctrl & ~FXOS8700_ACTIVE);
+ 		if (ret)
+ 			return ret;
+ 	}
+ 
+-	for (i = 0; i < scale_num; i++)
+-		if (fxos8700_accel_scale[i].uscale == uscale)
+-			break;
+-
+-	if (i == scale_num)
+-		return -EINVAL;
+-
+ 	ret = regmap_write(data->regmap, FXOS8700_XYZ_DATA_CFG,
+-			    fxos8700_accel_scale[i].bits);
+-	if (ret)
++			   fxos8700_accel_scale[i].bits);
++	if (!(ctrl & FXOS8700_ACTIVE))
+ 		return ret;
+-	return regmap_write(data->regmap, FXOS8700_CTRL_REG1,
+-				  active_mode);
++
++	restore = regmap_write(data->regmap, FXOS8700_CTRL_REG1, ctrl);
++	return ret ?: restore;
+ }
+ 
+ static int fxos8700_get_scale(struct fxos8700_data *data,
