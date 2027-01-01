@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798804975;
-	b=06Nq4GZ8mLtsoHsTd4h4g+bumRSOn2hp1ca89wcdosnVqVTL1NPG/OfVOcrl/2NODoXu
-	 4dhNeTI2nTyriaoWI649XOgoAkoE9ELswhYv+qTi6FZfhru+znvoqNqHRKitBU464SrzM
-	 wOo6/loMNUZyeYtHrM+NeCgMjAM2cGZBBOyFmxEYSaKOURdp5/Yb/A8gNV9zSQMQzANrL
-	 JDJAs8Jma7gFFdi4CGtMbjoGQNwYnt5qrlWBueRpCU+v9RzxJ6kzlwW8uoA1vzOqk6cb3
-	 yI/Ol83rn7KFJYCN3kHC7FefehPQRtYekxHrqECEFdYfLlNWURnVa96hQwh7GIyXxIg==
+	t=1798805084;
+	b=38zHG736pKdIDcZ7HFLdfjVmRgI8gaWaZinoOfX2PkZo2+/8znVX14IDgLTKb67+g34H
+	 //LmdALVAK42hV6F8GUhoxk9SePmWQDUopKl21ulTpKgdrosQSJXrX7USZmmyRHam0XpR
+	 1t2g16KR8XYQdLD7/uSx/SAPVriThn8/pgvTjMzohSwsOcUuLQOMoFRmYLAmtt2asy6Ys
+	 ut32zIMcC+PPNvMLtKyhszzMn5cZQoWr60sNcol7v1SndihHsyp/wRg/abSm5AS4PJpjq
+	 O7XwK05TI2ughxe1uLUb9ywIg83PN4Fk4RhslZ+GsS2y3+gXqVaGeHkODpV3dlrhQMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798804975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805084;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TufbRIUDSYMAlPT/ToOayBgdIEmjtUPtu2YGDlARgkg=;
-	b=hIfIbRcWDT+cdQeFxHnpM5bw5WMhpFYAkj7iVv9mXi35n4kRXacBn86U0LtXZi4RduXZ
-	 3QyTUmZkHS6yl/Y+IXGu5lFBoMXZWUX5kSHGrikenVEPczfShyfDBdcJkqYd9xqnfGVUm
-	 k4Y1v1CrM5ts1RnfOaMO0jaCdO4VVQLgFwaA9D9sUJrBIdyUAzTZa9T6gE//8SPkJedYr
-	 xXInKBW3f4WGyJgNlQr48r2uB9UR0dYRR52JHrVgZcrRLD2Qf/Yu6hjhQLsG/TgrgJ51Y
-	 edOeTvRONP/j4SBzDm6urxGe2F9z/9yFttcN/ZC9/7lwpiDOf3Kg2UH3x2KQPnlvtwA==
+	bh=Ia1FabNY57hX/ObymX/eWzLyUYs2WrQ+8Pu3K0o/jFs=;
+	b=pJERdFax/rEphz+G+ye8ukHace6dD5Ac1jNh8VYyRWFgYK6m4p+KvDcK4xd91lLpKIdD
+	 IG/kT05ZdVHtfySgIF7ATKenv0JmcnqpJegMe6sP9sSz8GX4jTH2W2jtxKKlravxCD+lE
+	 6oNdyBQmCNgpmfUOpb6Gsc1FjGG4CWwfW8YxVXAl/Oxg4qLF6Dk+JSDh/4dKo1zP9im3R
+	 Lex4jMlNR0piLxxoQwTNW/YRE0okyeWVbq2ndf5OBMiFRRivuF/MFauKA3TdWMn8Jh9AN
+	 2AzDV5fzvD0wRO2wcopWFSQCgxMNziRuvqX2zr78N/jsYSORH4themzMGEsGjP9kTFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+rr8kgG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBdP8Iwc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86653606A31F;
-	Fri,  1 Jan 2027 12:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80556606A31F;
+	Fri,  1 Jan 2027 12:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+rr8kgG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371EB1F000CA;
-	Fri,  1 Jan 2027 12:02:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBdP8Iwc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130451F000C4;
+	Fri,  1 Jan 2027 12:04:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798804975;
-	bh=TufbRIUDSYMAlPT/ToOayBgdIEmjtUPtu2YGDlARgkg=;
+	s=k20260515; t=1798805084;
+	bh=Ia1FabNY57hX/ObymX/eWzLyUYs2WrQ+8Pu3K0o/jFs=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=V+rr8kgGbwlNPiGtUOzbJsc97VDx5Rg+xH0HHiguql0zEZlSrdFxmxQnXfE3lozAQ
-	 2eLVyVYH6OGKqg7WAEtxIc21if8lAxFftnhkvM64edLATTcFkLBz3qHBNsRnNA+zg+
-	 PfIDQY6d2sNN2jO0UM3ykYA/Laem4ftQr66nSaOtdz3GcxvkLraf9GKgoevggvFUN4
-	 zb8YvTzwZd05km4khoJWFIzlXyTj/KeYB35qgoP4MPIPAyxvg8SCrrjs3DoKGwTIVs
-	 pSWc5+Vd+uNuNV3iuLpAzOWuxf6RJAhnUaGEzBY03KV232eelcsp2MCKjSGKCk4WuU
-	 R//1dg+zTrkpw==
-Date: Fri, 1 Jan 2027 12:02:46 +0000
+	b=VBdP8Iwc2bShrTcpo2iSm+CxkztQ9nZHPMLNMmbU1/p/53rjkJdxmdIGQtCfQAM29
+	 wQc6AVXLS4CCGK5HoTjxM4B/6lh92UdEwFAQKcuaPbTSDzzXo+CoeFv/FSnjSx3DaQ
+	 luzFMq6iWRFKKN6sSCDRP5vN09CyyeAonprub1YkKjzv7xHSYOuij2M0a4n6cv+PAG
+	 Wk36NrgvuDj0LqUrEwoqTqAchgDqW1SEmwzJ7IVCjvrAVFdRDpau0OhhstN8Mz42gk
+	 8LEX2GuW9lDDGsiQ93r0pBl77K/92VBgN6GvZW8zQrII2zgRYseZ0JiOVy+9Y2CGoy
+	 YeD9GyvjGjUOw==
+Date: Fri, 1 Jan 2027 12:04:36 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Gabriel Rondon <grondon@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Maxwell Doose
- <m32285159@gmail.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime
- suspend and resume
-Message-ID: <20270101120246.4982a2f0@jic23-hlaptop>
-In-Reply-To: <20261231194511.41994-1-grondon@gmail.com>
-References: <20261231160655.52ae9b40@jic23-hlaptop>
-	<20261231194511.41994-1-grondon@gmail.com>
+To: ardox@axos-project.com
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and
+ harden hid-sensor-prox
+Message-ID: <20270101120436.166ccd94@jic23-hlaptop>
+In-Reply-To: <MW9XQT.20S3C8NF0LGU1@axos-project.com>
+References: <20261230133840.35156-1-ardox@axos-project.com>
+	<20261231131900.381a36ca@jic23-hlaptop>
+	<MW9XQT.20S3C8NF0LGU1@axos-project.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -66,37 +67,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 16:45:11 -0300
-Gabriel Rondon <grondon@gmail.com> wrote:
+On Thu, 31 Dec 2026 19:26:46 +0100
+ardox@axos-project.com wrote:
 
-> On Thu, 31 Dec 2026 16:06:55 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
+> On Thu, 31 Dec 2026 13:19:00 +0000, Jonathan Cameron <jic23@kernel.org> 
+> wrote:
+> > 
+> > The discussion on v2 and how to handle some of the values needs to 
+> > resolve
+> > before this can move forward. For now I'll just take a very quick 
+> > look at this
+> > version.  Right now the scheme really doesn't present the data 
+> > accurately at all!
+> > 
+> > Thanks,
+> > 
+> > Jonathan  
 > 
-> > > What condition actually requires the locking that is in here?  
-> >
-> > If there is a condition that needs it can we resolve the problem by flipping order
-> > of runtime pm and the lock acquisition?  
 > 
-> The lock is needed because some paths change the operating mode without
-> holding a runtime PM reference:
+> Hi Jonathan,
 > 
-> - kmx61_set_power_state() sets the mode before taking the reference
-> - on disable, kmx61_write_event_config() and
->   kmx61_data_rdy_trigger_set_state() drop the reference before
->   reprogramming the interrupt
-> - kmx61_write_raw() takes no reference when changing the ODR or the scale
+> Sorry for jumping ahead to v3 before closing out the v2 discussion.
+> I'll hold off on sending v4 until we agree on the right ABI.
+> 
+> Summarizing where things stand based on your comments:
+> 
+> - Patch 1/4 (hid-sensor-hub): I'll split the refactor (no functional
+>   change: `field` local, `ptr += sz`, inverted 
+> `!callback->capture_sample`
+>   check) into a precursor patch ahead of the Ordinal 1 / NullState fix,
+>   use `for (int j = ...)`, drop the redundant `if (!pending->status)`
+>   guard, and keep lines readable up to 100 columns.
+> 
+> - Patch 2/4 (Shinetech 3277:0059 enum fixup): No changes planned.
+> 
+> - Patch 3/4 (NullState sentinels): Agreed that clamping in the driver
+>   loses information. Exposing a dedicated sysfs attribute (e.g.
+>   `in_proximity*_nodataval` / `in_distance*_nodataval`. Happy to go
+>   with whatever naming you prefer in IIO).
 
-So that one is interesting.  I think that is fine left as is.  Can only
-hit the deadlock if they are in the wrong order, not if one of the two
-'locks' is not taken.
+We'll probably only get other reviewers attention on the proposal once
+there is code to look at.  Easy to change a name later, so go with
+that for now and let's see what people think!
 
 > 
-> They all read, modify and write KMX61_REG_STBY, so a runtime suspend in
-> the middle can be undone.
+> - Patch 4/4 (presence threshold): I'll drop the hardcoded 1200 mm
+>   default and rework this to expose presence as an IIO event with
+>   standard event threshold controls, while keeping the logic to
+>   read/restore the threshold across power-saving and resume cycles.
 > 
-> If they hold a reference while doing that, runtime_suspend() no longer
-> needs the lock. runtime_resume() already runs without taking it. I'll do
-> that in v2 and drop the trylock.
+> Does that direction sound good before I start drafting v4 ?
+
+Yes, sounds good.
+
+Thanks
+
+Jonathan
+
 > 
-> Gabriel
+> Thanks,
+> Adrian
+> 
+> 
+> 
 
