@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798794809;
-	b=dxfqiHTZoYk+n7MP9oWwgBupHnjGn70ps7IPHrc+tvdFCLCOlZVGjC3x6YRfpc/TYxP4
-	 cGoAznQdtFwbuZybtkmaDMTyqgkQaY4vfz5VS8jEed+qDFHZm4ztLI63WeZQhjHBQfaxi
-	 gFHNJ0J1lP1TA0hhoYSo/uJv2iSAwZxFuTktCpn50XPJRrIMzLgefkWBDkZu/iopbda3V
-	 PTv2VP9/Tn8KlLdZ8kCHzESWboyWLAleJb3oESmhbkbGe86AANvifxhNPbFt3CWGej5fD
-	 Dbi80brDPJUCPy1TzgsOJbkMYZgzA1P5NE86Lf0G9GLavWFDQ4twnQqUW6bbDbVeigw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798794809;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=sOHOz+0T8IdIB4QwmVp5VBMb2eCg1jesnLB7uOBcF1Q=;
-	b=wKJ+spk5SBZll74NbUSe5fGNp0aUL0RFbPGrRDGhuZGRlOdhgPKbl6WF6yB2JyLq7uDe
-	 HnItslOsf23aALubGFOjRzJPeecMNWwikc9evmAbQH3eSti3pQq7aRid54Y4o9NSEYUFg
-	 8yo6AP3vy5+Jj0JQIe2Mop2yLnQ5G6GqObX26tWN617dbt5wa4j+a7JzGdniL84ZlVBcX
-	 8bNeD7XU3khftShAdIxd2lNkkjRpAsThTFxFVcf/kDnNZhirkUGcnqQo/19tI0aJ6F4tM
-	 SwNhDg0tSq+MOpoSPbUjp1TmCIOm/OziA6FkP48y9FA7cXQ87pl4ibdRB3R46oQNS4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KcE3gLOa;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B9C2606A684;
-	Fri,  1 Jan 2027 09:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9C2606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798798479;
+	b=EWviufzTjEslfCyCOuhaIUUHYEwUqGQrFfUakHvQs9G/xDtcjBRZi8ZQvauYgfnJUpQf
+	 tGn6+0HTSI5UCur8THqNRj4InE7trMtf9BqeTr/E4ir3vU6dqWXsuPMNl+dsVdf5aaBEH
+	 t9SiuMiYBeryyXqeYKms98BHxht9JOO3kS/EakfBxeGvOo/I+oTPKIpG4aVeaFtgptfJo
+	 LjQGyYYnv+SyGvrMWxS3JLm5SSlpQtvF/1oLG5rc3Q6wj8ZV9qWRU4Ozid8bGTQE9qQ84
+	 M/69JWVWOBH/lWEdRJIALM9C1/I5DUbpYkwsDghqIEBP+peRO0wClUIKUUHTXk+g68A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798479;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=+xaCnI5T9NdtoN6zuCtVqE7Dui7DLjyIDbl3VOgKF28=;
+	b=TNsBCbXZCQqTKHkNJ7Ox03w8PXPN8jVEW5Cdgq0RcS1Oq6hNbb3w3MmBghtB2elqMQuD
+	 w8bYi2Wi5Da33hLTvMvzvM2B9cPJdLlJeahqjpevixLuVm7KOQ7wh7bKd9Z6SBOy4EEoB
+	 QEgaP4PYNCAXNkyyiKHVgvEZ5KWs3zhTlA9QkAFZyo0fwiQOqFlGqR68nEkRPg2K7tptp
+	 SmCjyox4zK8VPhhkXu4Fzt6bGBocbvD1l19pWN3X1wmjOGZ3GSWuwAVV+HIUy0gTy6PJA
+	 t9BZEUVhY7SCNKZ2LTvAgIxncMFRb2M552NBDlrlTxY+4dO3z5gd9UmR3s2YUz02OyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="REX/CFHN";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7BC606A31F;
+	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KcE3gLOa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=sOHOz+0T8IdIB4QwmVp5VBMb2eCg1jesnLB7uOBcF1Q=;
-	b=KcE3gLOaTdaZtHzS6t7Rrt5WPG6W2BMWVTC8t1NOPQp+4vswbzh2tKVtUVkyN3
-	j7Atc8bp52kNCyvslHuov8UaMKHofr9HhiMIZiuqZSPOiKBLxN6/kU4Tkfp/ozpl
-	fx2jBpea2szs6wyrTELiFfhrwQbWNS7jVRtgC9iGNBWnk=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3bxowbjdrAQKWAA--.3644S2;
-	Fri, 01 Jan 2027 17:13:20 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.199])
-	by mtasvr (Coremail) with SMTP id _____wCXn18lbjdrkH8uAQ--.9702S3;
-	Fri, 01 Jan 2027 17:13:20 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] iio: accel: kionix-kx022a: disable IRQ outside data->mutex
- in kx022a_fifo_flush()
-Date: Fri, 01 Jan 2027 17:13:04 +0800
-Message-ID: <179879478467.8468.2534703483257677229@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REX/CFHN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798798478;
+	b=M0+f2hUXoNPQm2AAG/s2tWhMs0+cUHiKL83t8HbbecR0Q0qc+4Ugw7LY5yvsgzZaspJy
+	 atspkaA+46VtS/mDuxAu5kt6WZrHIKW5OkPAhdqXvj27kKHsHU1K5XBDIMp/sXSAi5Pix
+	 etrizrUF+BJSebVoi8CqJjA6uP7Xm1YVWVmMhXHB8KuWXugFkMSvMdCXczrDGmHNFJvp+
+	 J+tK0ap61K3oVkrRiylBXz43cKE7R2PuE6m2RSkFu+vhwqXZh3CKZuc3bOJcKu+GwEj4S
+	 klYIIK/U8SH7NRzOIm+DgsfmufjrLyaea6a7Hy61J+w2KugtK7qeXNXHqz23rOrHkyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798798478;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+xaCnI5T9NdtoN6zuCtVqE7Dui7DLjyIDbl3VOgKF28=;
+	b=WmNthqcw+zzTDvlmZcedu7BONRnKFnvLNHRPx1cJNgIyr+Eo5eGw36taEUG8nJ/It83c
+	 zZpCJckwelT+FC29J//anmQrJ8wSoh4ki7Qnesr8hhqkauYjLIXU/StrE3gDIUTRD3Yc+
+	 Q2uqTs9crcf6PY1iwoX5otSN5vv9LTyxl/NIWe1K7WGC7ZwTmRonjYWkvndRcIWuY20Tp
+	 nRpPmCgdJhQO8DSlzgFhzPRN4UpJdLd7eFQpZ32bjKA7+kXXz42XElbnYlfqaFT0S/0YT
+	 dkGYKRo3YXhz+tfyzSpUp8gDv99jnp6L4s61zcEv8DsyXwx3BV2AcL7FyO7xN58eHIA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 20CC51F000C4;
+	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798798478;
+	bh=+xaCnI5T9NdtoN6zuCtVqE7Dui7DLjyIDbl3VOgKF28=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=REX/CFHNAgIvg/p4QszizpQGqcN0YOU5sSJepFTwk02gTtnnRJCZmFtv3LZNdoQ84
+	 YCCEYSUktpD0BD54Q5N3iSfr8sfrgGRQacMv92wDY2z/cpnfYpWijzxzooMtO2J71j
+	 B50zY5AADXOc1jhPhyYxf6XwrRRXNQd648j0a9DD4ylROi6qaUIWpgKbj5mO1WxEFf
+	 jOdeTUjec3mIV7uXLRY0SqttBduxAnTfYgtuQJZilBc+tiDqtXq6O/197t580T5nb4
+	 fq3S6BwftPcxcYCM2HNFCHZHjcQ5pNc6ipVOOFd5bdWFoYNReryV0h1NFLxTUoXWk0
+	 hiPilNejreh2A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D34B55056;
+	Fri,  1 Jan 2027 10:14:37 +0000 (UTC)
+From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
+Subject: [PATCH 0/3] iio: adc: Add Canaan Kendryte K230 SAR ADC driver
+Date: Fri, 01 Jan 2027 18:14:22 +0800
+Message-Id: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -65,138 +83,90 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgA3bxowbjdrAQKWAA--.3644S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxWFyDGrWUJw1kAFWfXr1kZrb_yoWrAFWfpr
-	Waga9xtrsrXF10gr18A3WUu3Wrtr47GFWxJF1kGa4fAw1YkF9agrW8GFyFqFWrArZ3Aa9F
-	qa93KrWY9FsrAFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUXV
-	WUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
-	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIecxE
-	wVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4
-	AY6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
-	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6x
-	IIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAI
-	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x
-	0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUerhL5UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYTCGs2dWcTPwAAs-
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuE/9lAUtFhrzJ8KDXVMNDRggji3
+ Qf7DvDdaFbdGiLdqHZ682NHJO0IeUv7auwLIiFIeImK8if0wmnJfCpPYygly6BlSOgI32rFr//
+ 2np/nB9ykjHhdAAAA
+X-Change-ID: 20270101-k230-adc-v1-962ffc051f5a
+To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=2643;
+ i=nanami@yosoro.hk; h=from:subject:message-id;
+ bh=ckiH5wKL4VGxr5/sEqkp1PahWmfCMFZ45StfXl+US10=;
+ b=xk0ak4oN0MjBHQvxtDQuGSodS9p0mF2we/XkxVBLSYlTLcxeeXwagl2oPHhW8MQFjDe34reGT
+ efyFFkY4y+KCRBINbsk2PUpQR2AlGrkbtBrFX1+el6AezXgDU5y6SUU
+X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
+ pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
+X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
+ auth_id=1742
+X-Original-From: Albert Wong <nanami@yosoro.hk>
+Reply-To: nanami@yosoro.hk
 
-kx022a_fifo_flush() acquires data->mutex and calls
-__kx022a_fifo_flush(..., false), which calls disable_irq(data->irq)
-while still holding data->mutex.  Meanwhile, the threaded IRQ handler
-kx022a_irq_thread_handler() acquires data->mutex at entry.  If the IRQ
-thread is running concurrently with a userspace FIFO flush,
-disable_irq() waits for kx022a_irq_thread_handler() to finish while the
-IRQ thread blocks on data->mutex, causing a deadlock.
+This series adds the Device Tree binding, IIO driver, and SoC DT node
+for the 6-channel 12-bit low-speed SAR ADC (LSADC) in the Canaan
+Kendryte K230 SoC.
 
-Return early in kx022a_fifo_flush() when the device is in
-INDIO_BUFFER_TRIGGERED mode (where the hardware FIFO is not in use,
-matching kx022a_buffer_postenable() and kx022a_buffer_predisable()),
-and move disable_irq(data->irq) before mutex_lock(&data->mutex) and
-enable_irq(data->irq) after mutex_unlock(&data->mutex).  This preserves
-synchronization with hardirq timestamp updates while avoiding the
-deadlock and avoiding unnecessary IRQ disable during normal data-ready
-triggered operation.
+Mainline has no Canaan/Kendryte IIO ADC driver, and the K230 LSADC is a
+Canaan in-house IP block with its own register layout and calibration
+sequence, so it is added as a standalone driver. This v1 intentionally
+supports single-shot direct mode only (raw and scale from avdd-supply);
+continuous/DMA modes, threshold interrupts, and runtime PM are left for
+follow-up work.
 
-Found by code inspection and compile-tested only (no Kionix KX022A
-hardware available).
+Two observed hardware behaviors differ from TRM V0.3.1:
+- TRIM_REG.OSCAL_DONE (BIT(24)) was not observed to assert on tested
+  hardware (consistent with vendor SDK and RT-Smart drivers), so probe
+  waits the documented 2064-cycle calibration window (+ 100 us margin)
+  via fsleep() before clearing OSCAL_EN.
+- CFG_REG status flags (OUTEN, EOC, BUSY) are latched read-to-clear and
+  not cleared by writes; the driver flushes stale flags with a dummy
+  read before asserting SOC and polls OUTEN alone.
 
-Fixes: 7c1d1677b322 ("iio: accel: Support Kionix/ROHM KX022A accelerometer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Tested on a 01Studio CanMV-K230 board (AVDD1P8_ADC wired to VDD_1V8)
+using an out-of-tree board DTS; mainline k230-canmv.dts is left
+untouched as that board was not available for testing. Verified probe
+with clk-k230 (16 MHz adc / 100 MHz apb), reset-k230, and 1.8 V
+avdd-supply, rmmod/insmod reload, 60 alternating reads across all
+6 channels without errors, in_voltage_scale = 0.439453125 mV, and raw
+readings at GND (0) and 3.3 V via a 1:2 board divider (3768..3774,
+~1.65 V nominal at the chip pin).
+
+All referenced clock and reset IDs in canaan,k230-clk.h and
+canaan,k230-rst.h are already upstream, so there are no cross-tree
+build dependencies. Checked on this base with checkpatch.pl --strict,
+dt_binding_check, CHECK_DTBS on canaan/k230-canmv.dtb, and ARCH=riscv
+W=1 C=1.
+
 ---
-Changes in v2:
-- Shortcut kx022a_fifo_flush() early when iio_device_get_current_mode(idev)
-  == INDIO_BUFFER_TRIGGERED so the hardware FIFO is not flushed and the IRQ
-  is not disabled under normal data-ready trigger usage (per Jonathan
-  Cameron).
-- Link to v1: https://lore.kernel.org/r/179788996581.243262.16158307742188111027@whu.edu.cn
+Albert Wong (3):
+      dt-bindings: iio: adc: Add Canaan Kendryte K230 SAR ADC
+      iio: adc: canaan-k230: Add Canaan Kendryte K230 SAR ADC driver
+      riscv: dts: canaan: k230: Add SAR ADC node
 
- drivers/iio/accel/kionix-kx022a.c | 33 +++++++++++--------------------
- 1 file changed, 12 insertions(+), 21 deletions(-)
+ .../bindings/iio/adc/canaan,k230-adc.yaml          |  84 ++++++
+ MAINTAINERS                                        |   7 +
+ arch/riscv/boot/dts/canaan/k230.dtsi               |  14 +
+ drivers/iio/adc/Kconfig                            |  13 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/canaan-k230-adc.c                  | 311 +++++++++++++++++++++
+ 6 files changed, 430 insertions(+)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270101-k230-adc-v1-962ffc051f5a
 
-diff --git a/drivers/iio/accel/kionix-kx022a.c b/drivers/iio/accel/kionix-kx022a.c
-index add89512a..8f2df4b97 100644
---- a/drivers/iio/accel/kionix-kx022a.c
-+++ b/drivers/iio/accel/kionix-kx022a.c
-@@ -782,7 +782,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	struct kx022a_data *data = iio_priv(idev);
- 	uint64_t sample_period;
- 	int count, fifo_bytes;
--	bool renable = false;
- 	int64_t tstamp;
- 	int ret, i;
- 
-@@ -804,18 +803,6 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	 * case is at most one sample period.
- 	 */
- 	if (!irq) {
--		/*
--		 * We need to have the IRQ disabled or we risk of messing-up
--		 * the timestamps. If we are ran from IRQ, then the
--		 * IRQF_ONESHOT has us covered - but if we are ran by the
--		 * user-space read we need to disable the IRQ to be on a safe
--		 * side. We do this using synchronous disable so that if the
--		 * IRQ thread is being ran on other CPU we wait for it to be
--		 * finished.
--		 */
--		disable_irq(data->irq);
--		renable = true;
--
- 		data->old_timestamp = data->timestamp;
- 		data->timestamp = iio_get_time_ns(idev);
- 	}
-@@ -853,7 +840,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 	ret = regmap_noinc_read(data->regmap, data->chip_info->buf_read,
- 				data->fifo_buffer, fifo_bytes);
- 	if (ret)
--		goto renable_out;
-+		return ret;
- 
- 	for (i = 0; i < count; i++) {
- 		__le16 *sam = &data->fifo_buffer[i * 3];
-@@ -870,13 +857,7 @@ static int __kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples,
- 		tstamp += sample_period;
- 	}
- 
--	ret = count;
--
--renable_out:
--	if (renable)
--		enable_irq(data->irq);
--
--	return ret;
-+	return count;
- }
- 
- static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
-@@ -884,9 +865,19 @@ static int kx022a_fifo_flush(struct iio_dev *idev, unsigned int samples)
- 	struct kx022a_data *data = iio_priv(idev);
- 	int ret;
- 
-+	if (iio_device_get_current_mode(idev) == INDIO_BUFFER_TRIGGERED)
-+		return 0;
-+
-+	/*
-+	 * Disable the IRQ before acquiring data->mutex so we neither race with
-+	 * hardirq timestamp updates nor deadlock with kx022a_irq_thread_handler()
-+	 * waiting on data->mutex.
-+	 */
-+	disable_irq(data->irq);
- 	mutex_lock(&data->mutex);
- 	ret = __kx022a_fifo_flush(idev, samples, false);
- 	mutex_unlock(&data->mutex);
-+	enable_irq(data->irq);
- 
- 	return ret;
- }
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+Best regards,
 -- 
-2.43.0
+Albert Wong <nanami@yosoro.hk>
+
 
