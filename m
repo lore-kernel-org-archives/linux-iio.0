@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798755757;
-	b=BIsOfW13gr8IfPXBeLDebmv32Oaei7audxYuwssDyPNPoYMnoNuohXsO6uqamxBPEGKu
-	 iMrYVd8L0dC/E1MkV1vJgk0LHEKsVSgeCoXtHHYnagPgYC503+hjSq0ws6ZkYW2jIYUOF
-	 jdlHAGDbiufhV8kyEnQCAKoqJb5pNqa40RBKYUdewCll7ocrGDGXcmomOIPCGCb+gUzFF
-	 DEefgNxBF9S1pIMksSXvSK1IlM/MXV3VNi3zvbp7VHZh4sii1HmzJy88pCqlXggYamrTP
-	 +N+jhaKcreSbDSzHuzcNFRI9y+rJfW9myAHsPQHADAchl26ZeC1wa+cNrpuT+t7mUXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798755757;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7diyPVchOPCfq7dsi1VK3wSy5FJRLtyAyhQKj1R0jpE=;
-	b=Ajpp5phlFRP8m5V2KkzyUA7L5yiWzr3yuWCKnEqTvrnZeNWcH7M4d0JgY6OmPcMC4zW8
-	 t9TDFAuVydHo+wyZlUGhaElOR5A6gC99S4fbsRQLhMoI5n0b8Q69MclWH6XDI8Dym8TAZ
-	 xdjQxDdQcXLicfCP5wtsZoDWqhhq/2oYNYyu/pqIKlI34mVUrZK0pXieEMDWDn9+vXEup
-	 fKysjjrv/yZvtPOYANVwUnXT0vhq/+2LUm4OWklXMXOI8BlsWvC7Mx8W5EJ51XLWzptQ7
-	 ylguY+wGh/dtVoJOIZaFk2hocgfHD34QlJqhd9auF2s+9Xn74YSKz0wE52d7RvxvjdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="P/xIwKSX";
-	arc=none smtp.remote-ip=91.218.175.125
-Received: from out-125.mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798766974;
+	b=j3SHcWAI8FbHg0c9h3ws6xYDAnZU4AkE+8vPGSskvqqXQilxcODT/3cRa9DkQjOheubu
+	 KaKey6Vlks8KAqRMz/6C+bhwBaem3Ucu3CCYF4LvgZuof0O4ZVznqYrXUD1plcg77ZPq8
+	 MtF0jQxsN9+aG8rV4V16D7VW2tTO3/I8d3RYQCZ5ak04qrGfvq5q3RX/c0AumIMgDP209
+	 rYfNyqNXaV/acO4HibnCj2hb6LFaR334gD0F9UQ06mFUWZlJBIe9TsdeghgrrtrUcSB0w
+	 uZr2EQQXKMjOvXKlhNti9vCh+1kec0DIlkrQqCnY3vxsCkC2YAI3LLyA2/LPtD4LhPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798766974;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
+	b=OYwtXcn1M9y9NRBihPwrXA4c/ooDaLh8EMbIAXARWDNAOeIhpkfa3HFj3owzgffwuzpn
+	 jpjipWOPBH9P7K9g3xWOwwh14dmNHASP6XYY5fTZYa8FvYogsyLgeeCYkzEToWxz2qvFR
+	 2i3v+U8wkxZmVupdCYahJiaiZ87kXZk7GDhMUYIZr6f3OvDXXuvsXr0429cN7n0Hryyaq
+	 AJ4yJspydfgokwHd+RdvxJZVFPAJBcLX2nZkzZyQsjVIkT+NbYDYRrT2/r27WZIS9Q2X6
+	 bEAarcKfKJCmXNdU12ZsHr3nuWVW0cFXpIHWaz7XHHRBXA0YbUc9Hx7IlQ2nVVvm9Zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fnw8GX06;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0477606A31F
-	for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 22:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0477606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D11B606A31F
+	for <linux-iio@vger.kernel.org>; Fri,  1 Jan 2027 01:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D11B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P/xIwKSX
-X-Envelope-To: linux-iio@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RAEYduqzLXV7lzdj/HZxqoLxBVgSmUeIH6XLJ2rzvyY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798755754; v=1; x=1799360554;
- b=P/xIwKSXSvtAHF+xzHZDqEE87nj57n5OrljBsjAh/OmPQn8KPnh/o0yBmAFzFrMPxAUkExOg
- PwbIVbSH/j80XRwAh+x2xgcRHn0wW+BlPhGFGIWbeb/Q8v+qqyZniJX9jlkMp2VdTa2Dq9BPYjZ
- 5XTp+wlhR+ypwv98rqBCXFbQ=
-X-Envelope-To: linux-iio@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 21f73a46b418e4e6;
-	Thu, 31 Dec 2026 22:22:34 +0000
-X-Mizu-Trace-ID: 21f73a46b418e4e6
-X-Migadu-Flow: FLOW_OUT
-From: Siratul Islam <siratul.islam@linux.dev>
-Date: Fri, 01 Jan 2027 04:22:23 +0600
-Subject: [PATCH RFC v2 4/4] iio: accel: stk8ba50: use mount matrix helpers
- from core
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fnw8GX06
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3bed8664bbcso71069381fa.1
+        for <linux-iio@vger.kernel.org>; Thu, 31 Dec 2026 17:29:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798766972; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gMdZ2j8TtNQkkASqWE39ZZiCmurMEQ4yB4DSk/w8V64YbILQL/Adbq6CLCPrrjn73e
+         Bevy9tf3fsyyHMPWrfVXsUjgdAXdmSGwVfnslYO4CrueGm1vYqjIR9HKfFRk0OdTJbRT
+         xYof/Yhm4fEEfAOm3U/z8He3xAF5zexv1Z22/d++GiQFBIsD8Ip2mj2qCDc1S8saxdPb
+         Sa+aEs0QEvWDKO3R6gC7/4rw+rzejDLUKvKRoNC9GscisvhEJYCB0ngjYx4xHEtENsR0
+         RgDq++aUzgD+BhZRm1+33haucqYsOjeGNNqo978dnKsnXg++mMxWf50L6IZgkx2wFkA2
+         KkaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
+        fh=qQoCZGYZMSMk5dHMdhfvtgKhqWFLsP99ZvtpyvleUHA=;
+        b=IibBj+ZsdLE30Q+3c8Wxjc0g6wxxnNAjNp+MQNYpLPVqFld9Agobb/vAAzvkN/xvjZ
+         lIMb1dHmZQ3xgYrMg9Flaibb1vEYrfrw4eSIOCeSz2jpofbjIXotZXYCR5KEwDfkQpWw
+         hv5Z7ewfggH+UkyiwOF+kV+7hGpKKo4Pqnzlj+gviwFjGeZjqzWj+AQ5Clv8V0hC9dkf
+         RHE6t7rV7ophYgSAEqMmNdI3RvzxXK/4MTzS8Z5qKZwnpHX/cFvAfAXN5KH+q2jxC8KS
+         g5y/OdIfry3TIHt5B1GYlMMPrcWItQyhB2L2Q2JaU5F1HBOuGfvhVUby9FvqblLoi86o
+         9+dw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798766972; x=1799371772; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
+        b=Fnw8GX06y5DkGBK0jAkqqsJzxFEB96W65bW4W3mXNcTYy1k2yxFLzsYgEf+pL7LvFu
+         7/HJIR2lixrZoNE61wboPP1ZpejwS8SzECIq5DrFCfdN8CDDLUzKSWKB/kbR5XEYWTt9
+         IH+AmSZJL9fFDMqDmQTGrDfFj4geST7yXRTSiFbiUN/yCfkTXOPUHkFrpUAk1dxCWSQP
+         W8fHqpRSUZ7kMjRqXqN30v4D/hLzjPEapqEtz4uvm5+8hi3xGJVd6QiDLhhNsQY44P/d
+         sFf3edvs2wXOnc+cvAqg181AzwDHW/D1TgSHOrPTzfw1C2o3ml63mAl/8PMoxnk94Bmn
+         wnuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798766972; x=1799371772;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
+        b=VP7THB/zBB321bab6QPpdicw/No/ZfUqTUmJisBfNJkPiKOz+9mXrdVtFbBePApijY
+         G4mjVGmHlYQyRv6LMebR7667WzE1Pi28AfdxLxM/yxv4VVj3Vdg1sEaM05Wh/jcFqQN0
+         Krrtmrvriw1jBrrqeeV9sJdOwoy6E2VbQjPRh1Qo9t/F7GKQU/LvguTSpogUk9LvPfAP
+         4rehqj4GQXAjXnBVfHICjIyOsQ3tBOsr3Wqq/3Uf096zXdvJYd8+OuS+YqiQUAS6BLrK
+         WWa3UKzMzS8jt59hc0ybpDImkK6Q3KqRYCKwgLW2MoVt6UActHDqGoKa5oaaEZXIdA42
+         17TA==
+X-Forwarded-Encrypted: i=1; AL+hErFle6088ItFxmglJafFgBXj+Y0BJ0p2GSKHTSZBkfU0Jf+5iS5Ot1Q8FmDzow+n7GHnd5Ah/KCBw5Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcMS4oIPQdvT7waDmg4nkqv2Sa9WhUL3q3b5jRtR38onaDxQ6c
+	594XasWM8dZYYP8gxYDmn/lnaD9yLcVGxycaq8mZw+wLbXHgSMUNHXvOBxSQxi4klx/kV0KeaVO
+	O+gQMalk9V6FL71dKIT3YDOYsbf1VOUA=
+X-Gm-Gg: AZFdTZfG721mWqZ7TnqJs9TKqcvnbFscGFQhn+LECP9ia2E5Wx0se8+ztXO5wIEOPfk
+	pYUKw5PDIdvtpNtUEGd/mxFBhWDq0PaLIrYm/s7DgtAzZ6uN0uB7LHFB+b9zvCT8eDQe5AXEKsc
+	oSEiY6VDAPl1A/iwxekrRc7t5Vr33CR9PvBCU1zFkiKt8EJ2RDNAK2aagHI2M7648njS85qhyEF
+	+ZdjxqaDVoro+aCa0DJp88ZiQ/Q4EBF/JZPcbCSSHDmhiuaaOknkxdGhC9+66o9HO6F99bYq2qR
+	kjnVzvrPlEXvPERtl7zYsp3ntJap0cR0Oy2xpLm2aNdkVLbfaq9E8o6WI+4UasF77TpogM/dZ9v
+	pCGHWnV5bJQyp+tAaQQ5nTUH2HMAisL54AO22LKMCStYavCGbsX8pTrso7Xy7ujHxwmAwuhGXf6
+	8YnGzwYv0UwnNZ5i8/G8b8k44a07kEs/XjfR0UymEdnUR+avEZrYXoRA3kNiNPBw==
+X-Received: by 2002:a2e:be9c:0:b0:3b0:2b04:e3ef with SMTP id
+ 38308e7fff4ca-3c24ecf50d2mr55385181fa.0.1798766972291; Thu, 31 Dec 2026
+ 17:29:32 -0800 (PST)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -60,92 +104,39 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270101-rfc-iio-core-mount-matrix-v2-4-64ac5debb4b0@linux.dev>
-References: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
-In-Reply-To: <20270101-rfc-iio-core-mount-matrix-v2-0-64ac5debb4b0@linux.dev>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, Siratul Islam <siratul.islam@linux.dev>, 
- hexin@hexin.host
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798755743; l=2080;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=RAEYduqzLXV7lzdj/HZxqoLxBVgSmUeIH6XLJ2rzvyY=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QNW3xvPGtr9vwC6hb+qi4frh7q+fLdRN38fRRji2x7xJcDa/f+2akIVktHXRmCLKEoe5t/+hK/Q
- pi4zJOrl9+AU=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+References: <20261230042634.107495-1-zichun.zhang.dev@gmail.com>
+ <20261230042634.107495-3-zichun.zhang.dev@gmail.com> <20261231173744.4719672c@jic23-hlaptop>
+In-Reply-To: <20261231173744.4719672c@jic23-hlaptop>
+From: zichun zhang <zichun.zhang.dev@gmail.com>
+Date: Fri, 1 Jan 2027 09:29:19 +0800
+X-Gm-Features: Aa3M54pZGHBpc8wGVAOAwrS1-WUNjlgzxkcaIAVbK1jQZvxQgh4vhsHxkM99Bh8
+Message-ID: <CAHp7He6S0qwV6OfAej95x2fw9AWGx7ZEdLtHczad7Ej0YqDZBw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] iio: imu: Add initial support for Bosch BMI423
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: jagathjog1996@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com, 
+	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Use the mount matrix helpers from iio core
-and remove the driver-specific orientation member
-and mount matrix getter. The core now handles the ACPI
-to "mount-matrix" property fallback too.
+Hi Jonathan,
 
-Signed-off-by: Siratul Islam <siratul.islam@linux.dev>
----
- drivers/iio/accel/stk8ba50.c | 27 ++++++---------------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+Thanks for the review!
 
-diff --git a/drivers/iio/accel/stk8ba50.c b/drivers/iio/accel/stk8ba50.c
-index 1ba15ac9f621..c600ade0a182 100644
---- a/drivers/iio/accel/stk8ba50.c
-+++ b/drivers/iio/accel/stk8ba50.c
-@@ -102,26 +102,10 @@ struct stk8ba50_data {
- 		s16 chans[3];
- 		aligned_s64 timetamp;
- 	} scan;
--	struct iio_mount_matrix orientation;
--};
--
--static const struct iio_mount_matrix *
--stk8ba50_get_mount_matrix(const struct iio_dev *indio_dev,
--			  const struct iio_chan_spec *chan)
--{
--	struct stk8ba50_data *data = iio_priv(indio_dev);
--
--	return &data->orientation;
--}
--
--static const struct iio_chan_spec_ext_info stk8ba50_ext_info[] = {
--	IIO_MOUNT_MATRIX(IIO_SHARED_BY_TYPE, stk8ba50_get_mount_matrix),
--	{ }
- };
- 
- #define STK8BA50_ACCEL_CHANNEL(index, reg, axis) {			\
- 	.type = IIO_ACCEL,						\
--	.ext_info = stk8ba50_ext_info,					\
- 	.address = reg,							\
- 	.modified = 1,							\
- 	.channel2 = IIO_MOD_##axis,					\
-@@ -413,11 +397,11 @@ static int stk8ba50_probe(struct i2c_client *client)
- 
- 	data = iio_priv(indio_dev);
- 
--	if (!iio_read_acpi_mount_matrix(dev, &data->orientation, "ROTM")) {
--		ret = iio_read_mount_matrix(dev, &data->orientation);
--		if (ret)
--			return ret;
--	}
-+	ret = iio_register_mount_matrix_from_fw_ext(dev, indio_dev, "ROTM",
-+						    IIO_SHARED_BY_TYPE, false,
-+						    IIO_ACCEL);
-+	if (ret)
-+		return ret;
- 
- 	data->client = client;
- 	i2c_set_clientdata(client, indio_dev);
-@@ -574,3 +558,4 @@ module_i2c_driver(stk8ba50_driver);
- MODULE_AUTHOR("Tiberiu Breana <tiberiu.a.breana@intel.com>");
- MODULE_DESCRIPTION("STK8BA50 3-Axis Accelerometer driver");
- MODULE_LICENSE("GPL v2");
-+MODULE_IMPORT_NS("IIO");
+> A couple of trivial things given you'll be doing a v3 for those headers
+> Joshua spotted.
 
--- 
-2.56.1
+I'll add the missing headers Joshua pointed out and use unsigned int
+for the register values as suggested by Sashiko in v3.
 
+> Inconsistent spacing. I don't mind if you have a line here of not but
+> you don't on the one above and you do here. Pick one or the other.
+
+I'll remove the extra blank lines for consistency.
+
+> I'd do that unconditionally.  It adds a trivial sleep on error and who
+> knows where the error occurred it might need it anyway!
+
+That makes sense. I'll make the delay unconditional.
+
+Best regards,
+Zhang Zichun
