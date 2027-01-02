@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898193;
-	b=xAKbpxqDzANe8OO0tUlvshOxTomaStutXYosMtigQs6RLrUIw5DI+xNRzZcOTCR8Lqsf
-	 nT9n37YEcYzz2DMpkAwARU0A99W0+qSRksADynRA/zBc8n9V9KWN1/OoC6WsaWybcaJ8r
-	 e16NIk8+JBPweNoMiPy7vK2V9ckzIV8OCh11VaPUYC+2nu260NaydfIvDyinYAw9NDu/r
-	 TVrX5dFVR0tPZghnfKTtvf8gzuppp3TBypZFf1ZsmmpgM/IM5D6kLAMgepBoAPS4ZoDqw
-	 /KYIMEsLrOiHBU2v5oAAYO/Hiw5bJLtOpb9hlgJV8SJ5pDtxthS3BhIBxMVhxeT4f/Q==
+	t=1798898407;
+	b=yi6RrIYtEnyCSuDcZ403E7b3yDgxiSrR2c0B572EYQRLPjeuPukAWvKjiUCl9b9Ma7lY
+	 gvmwDHWMk0ivIm9+zKT2ALG0VTfqBc9dpRRXUTrI8N3t8Zt/6xZjz0Dnq7+VUFR128KVq
+	 DKIm62AKMnfjHQB4wUCtVzpX6TkNq64aKEwoFKRbRF8W5jFIp8IAQUoIozIY//QGIFCdW
+	 DJdbmOM/o9VJBqbOMBO0TLdq1OpFFK4BAeHSRZGHeSyHwd35RaDogyAKMVQUcpnoDFDHR
+	 ZqYGGq1eRkXjAC1OvcgGaQswGCxdg7+RJArgdey13Ts+T0IRESc9cjR+OCFDomDMIbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898407;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OgJCaPGE9TGqvBwOyV3aVyWQefsPNzToGcwZWDfThLU=;
-	b=SlI0gvJI81Rc74bWF046SQ6tCLwwBaeCAtGyX98jYDwQFXfY8JoEndp2R06uQTwgtbL6
-	 f5WHELa4hsruvNgHs4PfTI8RoNvopLkakXKirXe6VoJzlxpAATZ/orcXFadh4zCgw2NS5
-	 /6NRGNnA3nVjyOKq6tXAyreQFaxWiEVKjLe6DOktu1riKhoONZdY2aEQ7x7wB6chR2Y6q
-	 p7izo78vkQDH1fiv5unxGs/gKwbfHj9r7Q14w0DkFVDYQDoZCwDxZQgX4wlx1x0CDQ5hV
-	 zBv32qrReSy/Z2A1yn26v5UeHcLw1iAfY+HfPpph//ZnYaFx3o1iXJ+xAJnCI+lmIjg==
+	bh=Z8zzmKD6DJ+ffme4uQsAlSHM+ARermleLtq19tY8ni4=;
+	b=X91ihGGb9tP5fmsSKBVVPyuTbQJTZxzbdNbJG/mgfSjD3EubUlEGDqzeMCZwx+vQ2SjR
+	 +tlMpjn/0ZWwF/WdvlfHFVZ6qGSM6sI54tAepfMa52VF9mFv/9Sh6SdlKAxAB2Va7ZVP6
+	 9AEAgGkWvHmxq8tiPb/L68VDdZwPBfPpLp0lbnKAQ7WCKie0fZbZALdJALKPJwMKvNHu4
+	 hGFMNerIe7NZuQOTCWu0G6JcyU5NeyQAL9FN9W/r5vTvwCtslfqgy2AeW7xoQQl/LL0rT
+	 R7fKy3Zf7cdo+9X9lfIWc3O3DIwLWxk3GL/FsUOeFgjm0e6M1TbUEinmDCsY8johjzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOYo7BU6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuWilc8y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788E5606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 13:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF3C606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOYo7BU6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3211F000C4;
-	Sat,  2 Jan 2027 13:56:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuWilc8y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481861F000CA;
+	Sat,  2 Jan 2027 14:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798898192;
-	bh=OgJCaPGE9TGqvBwOyV3aVyWQefsPNzToGcwZWDfThLU=;
+	s=k20260515; t=1798898407;
+	bh=Z8zzmKD6DJ+ffme4uQsAlSHM+ARermleLtq19tY8ni4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FOYo7BU6Wy03H8WWG3WKutt7RNp9T8lqdBn5WMAdue6/8ga37bgWFmRFkxDfx9JSR
-	 MzWw3s85KhBbX/XhEPupQ/jGb4XK3sUdf7ALiqHozJI/wyJ9PfWAd8yKCWTJ2XMDUc
-	 FKBzbCq7GLMeOI9DJx/enVp48/n239FNYTlo+e8Ry5bRPInwPdYyn2gvLDyJ4SloD1
-	 m4OpBHka/EgYyEFI4PhOo1YUXbXsM8EXFcKKrOvnKqVmwx7IWudKDwSf4jmho5YFPi
-	 gn6mzQIILFiHwYgIP+ZXo/kVib40XwVSgC8rtwiVHF/3/QdEU3rAMioqFWbnphwyS4
-	 AulCJxMSXS3Ow==
-Date: Sat, 2 Jan 2027 13:56:24 +0000
+	b=fuWilc8yWayBx5XF0G2hD/v4URjlu8QDl2Hkacv6O3t1DaklsR5nmbSc0H/6qBYnI
+	 5OVVQQcrcOt7BDkCovaZHMTF+RBwNx4bMRRdMxtgG/MJPImPPhXbVnlSbfuliNeciC
+	 LhLMvFtkTaxX0B20nKdvephwY0mC1bFPYUON59voq4PjTe/Tw+dNlGW64Sqb/4K0LZ
+	 TdCjTtNqawZOBhexYc3YGDlYDIHr0KnKwCael2EriAOKGzmQ6kKSGinoHXEcoPbuwr
+	 0Y0jRpYSYOjtQPbAvAdcrmqndEKsh2sBG13/dG6M6585WLmxMU24+jyYsIvNPlEr6I
+	 w+pq+aGqQWEeQ==
+Date: Sat, 2 Jan 2027 13:59:59 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Gregor Boirie <gregor.boirie@parrot.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: pressure: zpa2326: Propagate enable errors from
- resume
-Message-ID: <20270102135624.0a829d73@jic23-hlaptop>
-In-Reply-To: <20270101074557.492-1-liu1298662399@gmail.com>
-References: <20270101074557.492-1-liu1298662399@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Ulf Hansson
+ <ulfh@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: magnetometer: ak8975: handle runtime resume
+ failures
+Message-ID: <20270102135959.0b03e043@jic23-hlaptop>
+In-Reply-To: <20270101074558.534-1-liu1298662399@gmail.com>
+References: <20270101074558.534-1-liu1298662399@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,59 +65,63 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 11:45:57 +0400
+On Fri,  1 Jan 2027 11:45:58 +0400
 Jiawen Liu <liu1298662399@gmail.com> wrote:
 
-> zpa2326_resume() ignores an error while taking an already
-> powered device out of low power mode. The !CONFIG_PM branch ignores
-> the same write error. Direct and buffered reads can then continue
-> while the device may still be asleep.
+> AK8975 runtime resume enables Vdd and Vid before writing the
+> power-down mode. If that I2C write fails, the callback leaves both
+> regulator references held while PM keeps the device suspended. A later
+> resume can acquire them again.
 > 
-> Return the write error. In the runtime PM branch, release the
-> reference acquired by pm_runtime_get_sync() on failure because the
-> callers skip zpa2326_suspend() in that case.
+> Attempt to disable the regulators when the mode write fails. Direct
+> reads also ignore a failed runtime resume; use
+> pm_runtime_resume_and_get() to return that error before measurement.
 > 
-> AI helped review and draft the changes. QEMU injected the enable write
-> error without a barometer.
+> AI helped review and draft the changes. QEMU injected resume and
+> mode-write failures without a magnetometer.
+I think this one is fine other than this needing bit about aI usage
+and testing moving below the ---
+
 > 
-> Fixes: 03b262f2bbf4 ("iio:pressure: initial zpa2326 barometer support")
+> Fixes: cde4cb5dd422 ("iio: magn: ak8975: deploy runtime and system PM")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
-
-This code is rather odd.  When we want to ensure a runtime pm state
-from system suspend / resume, it should be using
-pm_runtime_force_suspend / resume()
-
-Otherwise the handling looks correct.    I think you may be
-able to drop the !CONFIG_PM cases but I haven't checked carefully.
-
 > ---
 > 
-> diff --git a/drivers/iio/pressure/zpa2326.c b/drivers/iio/pressure/zpa2326.c
-> index b38493ff3b8b..b0014cfb4372 100644
-> --- a/drivers/iio/pressure/zpa2326.c
-> +++ b/drivers/iio/pressure/zpa2326.c
-> @@ -675,7 +675,11 @@ static int zpa2326_resume(const struct iio_dev *indio_dev)
->  		 * Device was already power supplied: get it out of low power
->  		 * mode and inform caller.
->  		 */
-> -		zpa2326_enable_device(indio_dev);
-> +		err = zpa2326_enable_device(indio_dev);
-> +		if (err) {
-> +			pm_runtime_put(indio_dev->dev.parent);
-> +			return err;
-> +		}
->  		return 1;
+> diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
+> index 5e32a61aedb4..c18844d919fd 100644
+> --- a/drivers/iio/magnetometer/ak8975.c
+> +++ b/drivers/iio/magnetometer/ak8975.c
+> @@ -742,7 +742,9 @@ static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
+>  	__le16 rval;
+>  	int ret;
+>  
+> -	pm_runtime_get_sync(dev);
+> +	ret = pm_runtime_resume_and_get(dev);
+> +	if (ret < 0)
+> +		return ret;
+>  
+>  	mutex_lock(&data->lock);
+>  
+> @@ -1094,7 +1096,10 @@ static int ak8975_runtime_resume(struct device *dev)
+>  	int ret;
+>  
+>  	/* Take up the regulators */
+> -	ak8975_power_on(data);
+> +	ret = ak8975_power_on(data);
+> +	if (ret)
+> +		return ret;
+> +
+>  	/*
+>  	 * We come up in powered down mode, the reading routines will
+>  	 * put us in the mode to read values later.
+> @@ -1102,6 +1107,7 @@ static int ak8975_runtime_resume(struct device *dev)
+>  	ret = ak8975_set_mode(data, POWER_DOWN);
+>  	if (ret < 0) {
+>  		dev_err(dev, "Error in setting power-down mode\n");
+> +		ak8975_power_off(data);
+>  		return ret;
 >  	}
 >  
-> @@ -718,9 +722,7 @@ static void zpa2326_fini_runtime(struct device *parent)
->  #else /* !CONFIG_PM */
->  static int zpa2326_resume(const struct iio_dev *indio_dev)
->  {
-> -	zpa2326_enable_device(indio_dev);
-> -
-> -	return 0;
-> +	return zpa2326_enable_device(indio_dev);
->  }
->  
->  static void zpa2326_suspend(struct iio_dev *indio_dev)
+> 
+> 
 
