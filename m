@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898407;
-	b=yi6RrIYtEnyCSuDcZ403E7b3yDgxiSrR2c0B572EYQRLPjeuPukAWvKjiUCl9b9Ma7lY
-	 gvmwDHWMk0ivIm9+zKT2ALG0VTfqBc9dpRRXUTrI8N3t8Zt/6xZjz0Dnq7+VUFR128KVq
-	 DKIm62AKMnfjHQB4wUCtVzpX6TkNq64aKEwoFKRbRF8W5jFIp8IAQUoIozIY//QGIFCdW
-	 DJdbmOM/o9VJBqbOMBO0TLdq1OpFFK4BAeHSRZGHeSyHwd35RaDogyAKMVQUcpnoDFDHR
-	 ZqYGGq1eRkXjAC1OvcgGaQswGCxdg7+RJArgdey13Ts+T0IRESc9cjR+OCFDomDMIbg==
+	t=1798898566;
+	b=jWQaDy3NV3VDwtz/7R4GAsgsmiSjMzOZfX/BaMBuPg5xSSERACKqDMtOwhcqDiGos0iD
+	 0cGYC1KOyhDLJWNSjFKw0lTlvD+ZGrUw2nsZHpEzyYX6I4+qv0x6UuEAwgdTUDOlWlvyS
+	 sE6A4e+8uDea0kigBrvqjJoBrgUdtYkBMRvX/Js/wjpM6drFszgkeJ+o0klTClwby4VFM
+	 GjAu2dlL1ZNJ1z4xr+R8UznDoli3Yt3vhNOTs79YAvhj8yNfDx6eis88DUxxy0YS2/CMT
+	 zDOL94YfHwGLYkdPt96Hz6nmaoTdAEAT7qB8sC1t2l1vhIY3MweMfwhVwh/TZMtAHVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898566;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Z8zzmKD6DJ+ffme4uQsAlSHM+ARermleLtq19tY8ni4=;
-	b=X91ihGGb9tP5fmsSKBVVPyuTbQJTZxzbdNbJG/mgfSjD3EubUlEGDqzeMCZwx+vQ2SjR
-	 +tlMpjn/0ZWwF/WdvlfHFVZ6qGSM6sI54tAepfMa52VF9mFv/9Sh6SdlKAxAB2Va7ZVP6
-	 9AEAgGkWvHmxq8tiPb/L68VDdZwPBfPpLp0lbnKAQ7WCKie0fZbZALdJALKPJwMKvNHu4
-	 hGFMNerIe7NZuQOTCWu0G6JcyU5NeyQAL9FN9W/r5vTvwCtslfqgy2AeW7xoQQl/LL0rT
-	 R7fKy3Zf7cdo+9X9lfIWc3O3DIwLWxk3GL/FsUOeFgjm0e6M1TbUEinmDCsY8johjzg==
+	bh=oHzyMYJ5TX72FkNDqwlUQzvau524NA1rRwpHurL2Fkw=;
+	b=WmYtFpEm0eNqvbMl0dPBd1RmGb/QGr31vGYZjgvYb08oRjRcBZSsb7XeZqa2oMMp//+b
+	 iIzq85FwMdKyjyuuQOFlE/bF1USMgW2Ssxqso6R/Hhs6LGD1vNVodaOmEjdSQIkyDY7Mm
+	 7+wCGRUtjGG35VzSv2ZJjT0OsLX+bl83W9Tp00+5QQ3yTbNxTddKPJABy3eaq0JUS7HU0
+	 xiXMnxNTid3EI6wWoU1OZHwDoy+IYV0sVUqM5/h85jTm3/Rvq2Ud47HVGnl8ryLx2R7dY
+	 tulqMWigCl6SUsoC1k3q+Sma38NB7aeO7RI9dN0nGCf+XE3Y4LrO7k2HpaRW1ZVkpKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuWilc8y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhtvPijm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF3C606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4842C606A683;
+	Sat,  2 Jan 2027 14:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuWilc8y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481861F000CA;
-	Sat,  2 Jan 2027 14:00:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhtvPijm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA9B1F000C4;
+	Sat,  2 Jan 2027 14:02:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798898407;
-	bh=Z8zzmKD6DJ+ffme4uQsAlSHM+ARermleLtq19tY8ni4=;
+	s=k20260515; t=1798898565;
+	bh=oHzyMYJ5TX72FkNDqwlUQzvau524NA1rRwpHurL2Fkw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fuWilc8yWayBx5XF0G2hD/v4URjlu8QDl2Hkacv6O3t1DaklsR5nmbSc0H/6qBYnI
-	 5OVVQQcrcOt7BDkCovaZHMTF+RBwNx4bMRRdMxtgG/MJPImPPhXbVnlSbfuliNeciC
-	 LhLMvFtkTaxX0B20nKdvephwY0mC1bFPYUON59voq4PjTe/Tw+dNlGW64Sqb/4K0LZ
-	 TdCjTtNqawZOBhexYc3YGDlYDIHr0KnKwCael2EriAOKGzmQ6kKSGinoHXEcoPbuwr
-	 0Y0jRpYSYOjtQPbAvAdcrmqndEKsh2sBG13/dG6M6585WLmxMU24+jyYsIvNPlEr6I
-	 w+pq+aGqQWEeQ==
-Date: Sat, 2 Jan 2027 13:59:59 +0000
+	b=hhtvPijmenShFkQP19NxBqJd5Z2bxrPZ7NacCvua0NbTvbv+7b/FTn+M12JFu/s2h
+	 0zPLUxt//+UKWLSaq7iSZclHoZ83l7CJqX7WS2vNRllQ2+7lNHhADc0tCYSDSFKyRL
+	 uvN3mSL1PPtWQp5gqn/W3eS4Z6/AtmZ6H3jNLcljrXKBE4WmL3x5FrRScxNEZqv6n/
+	 Ezpt1qLaQfNAyyw1ubnbYElDBJwFVQ7IzPmAX4aE5u9+EPsQnPdwVaXDZLnRC+mjvn
+	 fhiCAoJ+Pu+bNvejseygUiZcOirYVGKjZ4hdCap7nYFeDAV0nXyPFWwkoi4mfdS39n
+	 ptuTw84wX/Fcw==
+Date: Sat, 2 Jan 2027 14:02:38 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Ulf Hansson
- <ulfh@kernel.org>, Linus Walleij <linusw@kernel.org>,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: magnetometer: ak8975: handle runtime resume
- failures
-Message-ID: <20270102135959.0b03e043@jic23-hlaptop>
-In-Reply-To: <20270101074558.534-1-liu1298662399@gmail.com>
-References: <20270101074558.534-1-liu1298662399@gmail.com>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] iio: accel: kionix-kx022a: disable IRQ outside
+ data->mutex in kx022a_fifo_flush()
+Message-ID: <20270102140238.682298ed@jic23-hlaptop>
+In-Reply-To: <179879478467.8468.2534703483257677229@whu.edu.cn>
+References: <179879478467.8468.2534703483257677229@whu.edu.cn>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,63 +65,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 11:45:58 +0400
-Jiawen Liu <liu1298662399@gmail.com> wrote:
+On Fri, 01 Jan 2027 17:13:04 +0800
+Keqin Zhang <2024302183046@whu.edu.cn> wrote:
 
-> AK8975 runtime resume enables Vdd and Vid before writing the
-> power-down mode. If that I2C write fails, the callback leaves both
-> regulator references held while PM keeps the device suspended. A later
-> resume can acquire them again.
+> kx022a_fifo_flush() acquires data->mutex and calls
+> __kx022a_fifo_flush(..., false), which calls disable_irq(data->irq)
+> while still holding data->mutex.  Meanwhile, the threaded IRQ handler
+> kx022a_irq_thread_handler() acquires data->mutex at entry.  If the IRQ
+> thread is running concurrently with a userspace FIFO flush,
+> disable_irq() waits for kx022a_irq_thread_handler() to finish while the
+> IRQ thread blocks on data->mutex, causing a deadlock.
 > 
-> Attempt to disable the regulators when the mode write fails. Direct
-> reads also ignore a failed runtime resume; use
-> pm_runtime_resume_and_get() to return that error before measurement.
+> Return early in kx022a_fifo_flush() when the device is in
+> INDIO_BUFFER_TRIGGERED mode (where the hardware FIFO is not in use,
+> matching kx022a_buffer_postenable() and kx022a_buffer_predisable()),
+> and move disable_irq(data->irq) before mutex_lock(&data->mutex) and
+> enable_irq(data->irq) after mutex_unlock(&data->mutex).  This preserves
+> synchronization with hardirq timestamp updates while avoiding the
+> deadlock and avoiding unnecessary IRQ disable during normal data-ready
+> triggered operation.
 > 
-> AI helped review and draft the changes. QEMU injected resume and
-> mode-write failures without a magnetometer.
-I think this one is fine other than this needing bit about aI usage
-and testing moving below the ---
+> Found by code inspection and compile-tested only (no Kionix KX022A
+> hardware available).
+> 
+> Fixes: 7c1d1677b322 ("iio: accel: Support Kionix/ROHM KX022A accelerometer")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Applied to the fixes-togreg branch of iio.git.
+I'll be rebasing that next week on rc1. Any feedback therefore still
+easy to incorporate!
 
-> 
-> Fixes: cde4cb5dd422 ("iio: magn: ak8975: deploy runtime and system PM")
-> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
-> ---
-> 
-> diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
-> index 5e32a61aedb4..c18844d919fd 100644
-> --- a/drivers/iio/magnetometer/ak8975.c
-> +++ b/drivers/iio/magnetometer/ak8975.c
-> @@ -742,7 +742,9 @@ static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
->  	__le16 rval;
->  	int ret;
->  
-> -	pm_runtime_get_sync(dev);
-> +	ret = pm_runtime_resume_and_get(dev);
-> +	if (ret < 0)
-> +		return ret;
->  
->  	mutex_lock(&data->lock);
->  
-> @@ -1094,7 +1096,10 @@ static int ak8975_runtime_resume(struct device *dev)
->  	int ret;
->  
->  	/* Take up the regulators */
-> -	ak8975_power_on(data);
-> +	ret = ak8975_power_on(data);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * We come up in powered down mode, the reading routines will
->  	 * put us in the mode to read values later.
-> @@ -1102,6 +1107,7 @@ static int ak8975_runtime_resume(struct device *dev)
->  	ret = ak8975_set_mode(data, POWER_DOWN);
->  	if (ret < 0) {
->  		dev_err(dev, "Error in setting power-down mode\n");
-> +		ak8975_power_off(data);
->  		return ret;
->  	}
->  
-> 
-> 
+Thanks,
 
+Jonathan
