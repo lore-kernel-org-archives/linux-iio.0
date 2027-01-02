@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798910775;
-	b=Sbn0eWmoeA2Lc7y1ofHZic/CR4nMesjxoIAgpt6i7Nr6ywSRGUwQIeAlIG3Qx9hGIOZi
-	 SKgI10hc1SB/wejZ1Hli11MbwfHwwmqsH/e/YI0WCyTRVRM5z0+4+UyUfqE2aQLUbbdaJ
-	 xZcnZiRiuy6Ham91pms3L6n3nMvpS4VnXXMW0YjGvt5YJ1H0GDE3I70yLLVd01QHcpNkm
-	 bA7y0XjmYuXphhJTzwlfsaMClj7ijUYNbT4C9T/M0CDU6YjQJwTh5Ogius8dEqUFcPFhI
-	 t/3UHT5/+CJ2lcRMMIUyVuVA7Di0GQPPaAsF7isovhlMLA+EjsD4B0TD2Ba4cQD13Ew==
+	b=Tqx8bxt6DKWMKNkeZM9GThSiG7qrepxNPtO8Zt1EE22UnFJ31HzxNWiZSpX2TSBP7OwD
+	 zpR0sf7pEzsp5JnNRlJbP+bwFa49ZbBdZm34LTJfeRzgTEbCLjfc2lxV/ZbzMG+aYQVrn
+	 NFT3Eppn09EdH9tQwV36HJrWr+yaUiH1GiVYxJXUE2vzVn3WxSVYH6LGxF6mNuhDF3fku
+	 n+FUpsSh9oyO+MjErW1tgW3Ds75+13YxR+EYuTtn5jueTrcpElgjCii+RF/Yug+9uJAkq
+	 0h52K8K1jHyyMP0gC8v7xmdV3fWm1iH6+NognSI/zILpe59+mdPOihS7sGB6xn+MDEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798910775;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z3vf77CRZ64YHeVJ9YqgZV8xe3IXLpKl3pslpcmvjHU=;
-	b=g9IAB0HoIkp8XMs5u4qm4mjcnn3GZK5M0C7puJNk/05OZ6/IVQu5C6spmQd9VmiqHxcV
-	 JGfk2gi1eXf0fdGXLKiRlnXAU9zzYKQPBDI71TXvsFriFvfFtVSn/nI3pWYHkpaP/qhSH
-	 KHCvb+5Yzjv0o5eRLV8nrt2PoAMX8ldwWVpqr7O5Eqv5pUVRn8qhhSGk8m23QolN6iGtD
-	 eKP88Ul9uIS7jTldQdpeHakhfnGJx8rxbSe2oRf8OYPiS9prOkTaXKJ+3SlRn1uk9Yg44
-	 HMhAo3z81ZmmvP2zGdY27fiyAu2NjqLkNXjVXChpTka//CNwye69ccFnAHiRtqDJWSg==
+	bh=gsbl+hTrsW0DoweUK0bIy3L3yDMZFMk2Xl5hUrW9w4A=;
+	b=wCJMCL0bVL0dSFZwL1wBNwOvNYa4I9uChdBdH97CKpZzQn8vG+1lBUAJEX5Y+MQTfW3O
+	 qw0i1DSugqcnTn+V+IiiGUcPAA1/NfgBF3ooEC2xs1PdyR9rMHRJH/oAG+ljQP+JYkpe+
+	 NMv72q/bwEyP+0URiNIYaCamy1q28hkiINOPqUDFh95xqzDSG8Qp5HDlkU48U897bIsgO
+	 1taBh2iP4qAwyeu5rJ+VUmd0i/hQvNOTx24EG+KwA6pu0M3Xq5cdb8gKavK3LHolVcjp9
+	 mOaYueOCxPAZzJCyJVIrdTPI8v2V8WCP8vwbaLOjBjKdoP1GV/q1Yu81MH6e7QPffPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJfJqp8N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2bNt+xY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEE2606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BAA606A689
 	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 17:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJfJqp8N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2bNt+xY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798910775;
-	b=uF6a2hBiCkfztuLwwIKDr2XRPnScod2n/XCz+aDz/Mak2l3A9Eg+37WMKNS06om/7Yzy
-	 7jTJy7W2xHZdlsaAFV7eRdYOf2PyW//WEMmqYw9HCRSnzNZGmkkLbIUh5S5qcJ23WWvuU
-	 ScVlmGUK6HFk+UyTIg948ks9W6/v9+D/8/1LxF76g1iHEZchmWdfdQh/+UnJXzYvZlQq9
-	 v6aja9JDL35b//2gAA4WGDSjqAaq+dzA2AnkiikF1+kWB8AWSlHaxOV/tDKeq7QlYXNy1
-	 LS2XrqNpHwVDeEnpzpan+6Hwj60Ya6yh8qjZ3zCKcWEhImUXg5Z3FOdZTIRU3A7UKWg==
+	b=VjCoWriJV7Y721QiixH5UjK4byIm8P5+yYpDXqwspHhDoiOnyn9B06OgHLtl4Tu5GjQJ
+	 8jhrAaqQ9bhfyBZuZ38Pj9+smKzCbDNFWpIzOXChHHf8egPjEPhzuytbVYAomizXldanf
+	 EEpGtov6TqilKkqzV2FloEtcUq6gns4u6qE+hw4RlOpN+DZcnglmXYhknTPJ48e2P6xGx
+	 8qLEK9E0oK+FIaxOjDWlHqNtxFS+DT5e2zvEbbJ/Qp3aL7MMgRwHQBxnWThsyvHZCbmIZ
+	 rK2BN7Xx2wBvblwULa0zoVYgiGvieL3EfYgPXmWtshAaPoQ8qDFSDwHE3aVKXjqWGAg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798910775;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z3vf77CRZ64YHeVJ9YqgZV8xe3IXLpKl3pslpcmvjHU=;
-	b=K5B2PEJBHRKc4smTzCDyRb7mKcoU2dNB8F0YEB7gUlvixCV6LLZDF85peyExyi0DIAmc
-	 UZaME5QMXbrWqZ+KJU7E9K81uazVNfZ3l4s7JgtpFj8iNy/p/4j/CHzZtRRSapz8CDnFA
-	 5f3L2dkyWdXwQL90VkREbjjnKTWQ/H5rsbdoQL2FJP79S3ygZgHWuV3tSKDvLoMA/shfZ
-	 8oqSg7wJjspTI6GuZl2qJEIwntqasdvQjmMaQmcnRnlMgHqh6YYtqc5oW3gaLGZzWw9Jm
-	 wyS9X+DAqSR/W5OsdivYTbWEBm7DA1a4YbtGEhPTv5sKjuVxxX4qT4DhfS/nkvX36JQ==
+	bh=gsbl+hTrsW0DoweUK0bIy3L3yDMZFMk2Xl5hUrW9w4A=;
+	b=p8ilHR3wrGevgNPmsbclocmbjVRiJlzq67j+sFAXFVTVrVOHbvqkyr0tP1bI0O+2QVzp
+	 H6MDIJRona5Xtky9cRk3fGKtdKlhC99LxFZz0CyTT4pml0yyFkB4gM+JgUzD2vq9NZTmV
+	 LVQZQ+cRhneNRba9OIDk4rFfZBwmRJHmF0y6lhosDU8EErh/HTbXHBtWMh8/7DneBmGxv
+	 dA7vKo5+m4zrLT5qIBbpL2HaW7HbQyim3euWVuadAVZP1rqkSu+Dm9GM6Emzw/wKS+Cag
+	 BMN+fHNZ+T7/ecQU6RJtFaLJ//spOiaqaaa4+5+8dxrE44nE4XQDnGKQvDwMXqwaRmA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A61541F000D0;
+	by smtp.kernel.org (Postfix) with ESMTPS id EF4831F000CA;
 	Sat,  2 Jan 2027 17:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798910775;
-	bh=Z3vf77CRZ64YHeVJ9YqgZV8xe3IXLpKl3pslpcmvjHU=;
+	bh=gsbl+hTrsW0DoweUK0bIy3L3yDMZFMk2Xl5hUrW9w4A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YJfJqp8Noj89dC2iQe4sWcEtL1R8DMzp7dVQg6PEdlQZfklv6KG4t9SE20daIwT65
-	 CpCC9d4URXJiplNtrssQVIpK9WyXXOlBlMv+zxZgq6LJHYMkO3IBBi58nEUrlxPb6e
-	 AANsn1bUcc8nkxSucX6KAwAxEtrdnzoKj0cU0FW42hHhaTOp/ExcEa+mTJq60oYr3N
-	 sA/0AjqAnfFrtJDr/PWXgpFKsS5Vxlwy7hjZNswhE+NwlqhjS3m7WycGPgCWIk5CHr
-	 hFuRsA45mTxvP8oZ57xPluSSkvPAx8AWFsJ4TdNmN3YHcoHRVx+KlMrHV0ukH1+CNN
-	 J6VY39TxpMD1Q==
+	b=k2bNt+xYMhwxLFlRCqHuFMgcG21U+8rZBwrswwZCTKR+cHIzECPO2AenDrFrnYJea
+	 MbS7UYLX+MtFrRFTHBrU4bzyRdNPzwr537dSPZEUwvLr7lUg12HS1enk1aj4jLaU92
+	 Cw8MWuFhkdh3MoP+HbrdKq/epIP81vqtrsHblfvBjOy8lmMp2n2IwvrK16aR9MApd/
+	 CAcjO/qzXr/1KE1lkq41vr7+kQu241+3oqMWpCDI36IrzkEtYw4ZjspN9tiEuNwVG+
+	 4j5k2+V2I59/E3VPih9Zsnq05SIXJe/M++uhqxuGVwQngnuNuW3xtXt4ss1X7Op78T
+	 UL8iHsiAgDwyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3757C5967D;
+	by lkml.kernel.org (Postfix) with ESMTP id 7D1CD59680;
 	Sat,  2 Jan 2027 17:26:14 +0000 (UTC)
 From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 12:25:50 -0500
-Subject: [PATCH 2/3] iio: proximity: srf08: use guard(mutex) and
+Date: Sat, 02 Jan 2027 12:25:51 -0500
+Subject: [PATCH 3/3] iio: amplifiers: hmc425a: use guard(mutex) and
  scoped_guard() for locking
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-iio-guard-mutex-series-v1-2-53fb28228eef@mailum.com>
+Message-Id: <20270102-iio-guard-mutex-series-v1-3-53fb28228eef@mailum.com>
 References: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
 In-Reply-To: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -94,11 +94,11 @@ To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
 Cc: linux@analog.com, linux-iio@vger.kernel.org, 
  Joseph Morse <still_@mailum.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798910767; l=3864;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798910767; l=2968;
  i=still_@mailum.com; h=from:subject:message-id;
- bh=NhioDNetfhV5AfJszJtryIi+BW0WXlBIXtrHu+dY854=;
- b=1r2qCOTcpjBeBr1d0FMzF+TGWdAsCHPUFhKa06DwfZWTX3q2GaNQIz0uDBghqUWdkY+/e7C95
- JsLpTiz4VT3DxBgb/UyRStGhyDMKoO5cFfkY/EQZOAu1kbyzjt20S2j
+ bh=OWg8J7peCaZLyq8bn6mGyeKKPB4ruF/g5skkoCxRu5Q=;
+ b=nRr0OU8Z2+0jjCGtDqz9TK88h6QRSpsXYXKtaPQZTGCWeonAzqgBK83FhBjhYb4vkMXaBbcu2
+ Nzs5FPlcw1uDWaChHEpTAHvqpAdSEzqpM2xweL0oYPsrrGg60gdBzTb
 X-Developer-Key: i=still_@mailum.com; a=ed25519;
  pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
 X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
@@ -109,132 +109,112 @@ Content-Transfer-Encoding: 7bit
 
 From: Joseph Morse <still_@mailum.com>
 
-Replace manual mutex_lock() and mutex_unlock() calls in srf08 with
-guard(mutex) and scoped_guard(mutex). Right now, functions like
-srf08_read_ranging(), srf08_write_range_mm(), and
-srf08_write_sensitivity() have to repeat mutex_unlock() before every
-single error return. Switching to guard(mutex) lets the compiler drop the
-lock automatically as soon as each function exits, while scoped_guard()
-keeps the buffer push in srf08_trigger_handler() neatly wrapped without
-jumping over a goto label. This trims repetitive unlock boilerplate and
-ensures future edits cannot accidentally return with data->lock still
-held. Include linux/cleanup.h and linux/mutex.h explicitly.
+Replace manual mutex_lock() and mutex_unlock() calls with guard(mutex)
+and scoped_guard(mutex) in the read, write, and powerdown callbacks.
+This lets each branch return directly instead of breaking out to a
+shared unlock dance at the bottom of the function. As a bonus, nobody
+can accidentally add a new early return later and leave the mutex
+locked forever.
 
 Signed-off-by: Joseph Morse <still_@mailum.com>
 ---
- drivers/iio/proximity/srf08.c | 27 +++++++++------------------
- 1 file changed, 9 insertions(+), 18 deletions(-)
+ drivers/iio/amplifiers/hmc425a.c | 42 +++++++++++++++++++---------------------
+ 1 file changed, 20 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/iio/proximity/srf08.c b/drivers/iio/proximity/srf08.c
-index 35eb3fd7e700c42043b55abbf7ff55dd58112111..1fb02f2f2946e7b4acc120d4790862a14d070273 100644
---- a/drivers/iio/proximity/srf08.c
-+++ b/drivers/iio/proximity/srf08.c
-@@ -12,10 +12,12 @@
-  * https://www.robot-electronics.co.uk/htm/srf02tech.htm
+diff --git a/drivers/iio/amplifiers/hmc425a.c b/drivers/iio/amplifiers/hmc425a.c
+index 85bfc8dcc5fb00b0b0753ceee5bfae90b7dd171a..094ee64a70f22b9b51f4dfabbb430ad37c242d54 100644
+--- a/drivers/iio/amplifiers/hmc425a.c
++++ b/drivers/iio/amplifiers/hmc425a.c
+@@ -6,6 +6,7 @@
   */
  
+ #include <linux/bits.h>
 +#include <linux/cleanup.h>
+ #include <linux/bitops.h>
+ #include <linux/device.h>
  #include <linux/err.h>
- #include <linux/i2c.h>
- #include <linux/delay.h>
+@@ -15,6 +16,7 @@
+ #include <linux/kernel.h>
+ #include <linux/math.h>
  #include <linux/module.h>
 +#include <linux/mutex.h>
- #include <linux/bitops.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
-@@ -120,13 +122,12 @@ static int srf08_read_ranging(struct srf08_data *data)
- 	int ret, i;
- 	int waittime;
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/slab.h>
+@@ -171,20 +173,18 @@ static int hmc425a_read_raw(struct iio_dev *indio_dev,
+ 	struct hmc425a_state *st = iio_priv(indio_dev);
+ 	int ret;
  
--	mutex_lock(&data->lock);
-+	guard(mutex)(&data->lock);
- 
- 	ret = i2c_smbus_write_byte_data(data->client,
- 			SRF08_WRITE_COMMAND, SRF08_CMD_RANGING_CM);
- 	if (ret < 0) {
- 		dev_err(&client->dev, "write command - err: %d\n", ret);
--		mutex_unlock(&data->lock);
- 		return ret;
+-	mutex_lock(&st->lock);
++	guard(mutex)(&st->lock);
++
+ 	switch (m) {
+ 	case IIO_CHAN_INFO_HARDWAREGAIN:
+ 		ret = code_to_gain_dB(st, val, val2);
+ 		if (ret)
+-			break;
+-		ret = IIO_VAL_INT_PLUS_MICRO_DB;
+-		break;
++			return ret;
++
++		return IIO_VAL_INT_PLUS_MICRO_DB;
+ 	default:
+-		ret = -EINVAL;
++		return -EINVAL;
  	}
- 
-@@ -154,7 +155,6 @@ static int srf08_read_ranging(struct srf08_data *data)
- 
- 	if (ret >= 255 || ret <= 0) {
- 		dev_err(&client->dev, "device not ready\n");
--		mutex_unlock(&data->lock);
- 		return -EIO;
- 	}
- 
-@@ -162,13 +162,10 @@ static int srf08_read_ranging(struct srf08_data *data)
- 						SRF08_READ_ECHO_1_HIGH);
- 	if (ret < 0) {
- 		dev_err(&client->dev, "cannot read distance: ret=%d\n", ret);
--		mutex_unlock(&data->lock);
- 		return ret;
- 	}
- 
--	mutex_unlock(&data->lock);
+-	mutex_unlock(&st->lock);
 -
 -	return ret;
-+		return ret;
- }
+ };
  
- static irqreturn_t srf08_trigger_handler(int irq, void *p)
-@@ -185,7 +182,7 @@ static irqreturn_t srf08_trigger_handler(int irq, void *p)
- 	if (scan.chan < 0)
- 		goto err;
+ static int hmc425a_write_raw(struct iio_dev *indio_dev,
+@@ -194,22 +194,19 @@ static int hmc425a_write_raw(struct iio_dev *indio_dev,
+ 	struct hmc425a_state *st = iio_priv(indio_dev);
+ 	int code = 0, ret;
  
--	mutex_lock(&data->lock);
-+	guard(mutex)(&data->lock);
+-	mutex_lock(&st->lock);
++	guard(mutex)(&st->lock);
++
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_HARDWAREGAIN:
+ 		ret = gain_dB_to_code(st, val, val2, &code);
+ 		if (ret)
+-			break;
+-		st->gain = code;
++			return ret;
  
- 	iio_push_to_buffers_with_ts(indio_dev, &scan, sizeof(scan),
- 				    pf->timestamp);
-@@ -268,20 +265,17 @@ static ssize_t srf08_write_range_mm(struct srf08_data *data, unsigned int val)
- 
- 	regval = ret;
- 
--	mutex_lock(&data->lock);
-+	guard(mutex)(&data->lock);
- 
- 	ret = i2c_smbus_write_byte_data(client, SRF08_WRITE_RANGE, regval);
- 	if (ret < 0) {
- 		dev_err(&client->dev, "write_range - err: %d\n", ret);
--		mutex_unlock(&data->lock);
- 		return ret;
+-		ret = hmc425a_write(indio_dev, st->gain);
+-		break;
++		st->gain = code;
++		return hmc425a_write(indio_dev, st->gain);
+ 	default:
+-		ret = -EINVAL;
++		return -EINVAL;
  	}
- 
- 	data->range_mm = val;
- 
--	mutex_unlock(&data->lock);
+-	mutex_unlock(&st->lock);
 -
--	return 0;
-+		return 0;
+-	return ret;
  }
  
- static ssize_t srf08_store_range_mm(struct device *dev,
-@@ -355,20 +349,17 @@ static ssize_t srf08_write_sensitivity(struct srf08_data *data,
- 	if (i >= data->chip_info->num_sensitivity_avail)
- 		return -EINVAL;
- 
--	mutex_lock(&data->lock);
-+	guard(mutex)(&data->lock);
- 
- 	ret = i2c_smbus_write_byte_data(client, SRF08_WRITE_MAX_GAIN, regval);
- 	if (ret < 0) {
- 		dev_err(&client->dev, "write_sensitivity - err: %d\n", ret);
--		mutex_unlock(&data->lock);
+ static int hmc425a_write_raw_get_fmt(struct iio_dev *indio_dev,
+@@ -254,11 +251,12 @@ static ssize_t ltc6373_write_powerdown(struct iio_dev *indio_dev,
+ 	if (ret)
  		return ret;
- 	}
  
- 	data->sensitivity = val;
- 
--	mutex_unlock(&data->lock);
--
--	return 0;
-+		return 0;
+-	mutex_lock(&st->lock);
+-	st->powerdown = powerdown;
+-	code = (powerdown) ? LTC6373_SHUTDOWN : st->gain;
+-	hmc425a_write(indio_dev, code);
+-	mutex_unlock(&st->lock);
++	scoped_guard(mutex, &st->lock) {
++		st->powerdown = powerdown;
++		code = (powerdown) ? LTC6373_SHUTDOWN : st->gain;
++		hmc425a_write(indio_dev, code);
++	}
++
+ 	return len;
  }
  
- static ssize_t srf08_store_sensitivity(struct device *dev,
 
 -- 
 2.47.3
