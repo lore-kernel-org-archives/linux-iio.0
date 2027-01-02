@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798901082;
-	b=YKr75K94YeF8udM2K2Kcvv/dBNVpa7a5iXwh8O4J5+NUoI3ZTK0cY7hofkt3bNfXwaD8
-	 I7O4A0bdLcQisbuaW0cW9revqqI68fpJb8xdLEBKYCyih/EI9Z9GzIgUjmvrcnEMDAdmd
-	 LEPoCNgt5ejpzRNHbCj0r/uhk7JunyIkrsU4Bf8IpmPmpqrm8TTN27d+H3VmHBuuQpfF5
-	 cwweeOhiTFj7zAyewDUFrUox2K+f3G3fPHFMunrVcsmkmC/BKx0xvwksucaV/Jo56jzyk
-	 P3BetuYeVRs6smkynRBMYqBaXUZg+TCXuZWZ0eoc6NDke4d+tSikx+o/wje4zmJw7uw==
+	t=1798901453;
+	b=pD7jWdPE9rskiHvra6yi2S5ONr4zm8rYiOGiyXlT4OGYOi7FOz1kEWqZOZw74hPxUUKq
+	 fIG/bUiwiDxWW/FueRnY50g7dxYw6LSh39OkH015clqcEqoelQSGD7yVbzYSL5B4tnRPC
+	 4R0kMHuzzyFhwF0aVLgZzqAykZZHbOPXAcC6XPHBlDAludEvITMqFT60DZzwWkQJ0pU/l
+	 HnczUCF7c4Xn56y5Es1GyzWB3kAyxEbMuJ6z5Kz4lR/YKpr6vxub2WMcxAfe4gFvAmVCI
+	 7UVEEl8wSbiFeUOSGm7KGaWrU0L6DNHs6yjOzJ/5g9zsA50ToCqS07w4s92I+3LaVjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798901082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798901453;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zXqhdzq52H9/WUpTC5mRLeZl+3N3ZdfNfXiHuju1CuI=;
-	b=nOCDT6Pnu1OY2ALKczWWx2RJ8sXrlSPqj69lmTJApdOw07xO7vYe4kF5e/6qoszmGHdw
-	 G/E7eKULYdyBtCvTR2PDal9M7a1Uvd3tTHLlY9uVRb0FdzKfL/inRnnenEceZeRwuKv9Z
-	 gaJI4nqWDyk/nb+KEmOx8BWZ71p6kut1DUnXpcnL+rzn//eh3e65sizu/n6otbfvbtIxs
-	 qJwa/FQqXTFxgVGQStfiak5X3KqbxLosmyYwdQIsW6blrm3Z4zxneG1sViRCK3Ln9URPo
-	 xzFBJXqP1M2cnNxO1lYLpiBEk+emsvj4SCp+Sr0WKBJ7ULk+9ky/bdJ+0e5k5v1atGQ==
+	bh=kB/arTSpVbd+2mm8OI0IaY2YgxAEzmdgqG2tCDX4yqU=;
+	b=eu3O4wqeFWiVL88XSk2JJS60aLelUWSQZpU6/LzKCw7WZ+1ZamDAmRgGsMK0ZleZI2qF
+	 ua9nLK9WKc/p9ZtQUxqXLZTVlBXXKzTAYhVohtWK16YE5iS8TUquMZ2vC0z6hou8FHg0t
+	 YzwVDg9BVE95Wc6DpnywyJvvmVtshqFdXdPXE/lbvtBcOheMm36cRAgej+SUobmUmcPah
+	 RmoRoVPDe2tQzRFWWJJ5Efmtz0ioW57f2v4THS3T9LS4TrJzg2EyrCjlgI1bQfS8gQZVD
+	 IWL7Qfe7ZNj5+qj3Rw9XLdIRD6zYNDnZlPEsYedN2Mv5uxX1eNwLZGRmWpxzUDF9orA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oi9zkqch;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb1AVSvV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394B2606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BEE606A31F;
+	Sat,  2 Jan 2027 14:50:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oi9zkqch
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C4B1F000C4;
-	Sat,  2 Jan 2027 14:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb1AVSvV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689761F000C4;
+	Sat,  2 Jan 2027 14:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798901082;
-	bh=zXqhdzq52H9/WUpTC5mRLeZl+3N3ZdfNfXiHuju1CuI=;
+	s=k20260515; t=1798901453;
+	bh=kB/arTSpVbd+2mm8OI0IaY2YgxAEzmdgqG2tCDX4yqU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Oi9zkqchJwvygr282YZ+85mxsiAcVdhxNiEIULLR/9cpY3Pqa+8iiHaTReWSAFZzN
-	 s1ETRC18/2E8S29UmY4tu3xV+pM2b3EPTyvSL6dCfPmhC6NcoEyGCGMcD37nQ3Y0f4
-	 cEgtrxwDy9n4Dlo8MOc96LF56fEHi0vwGGox+PLJEK/aeDneJ8iT7b2/PbmWOS0TGM
-	 NaeP8xVfco4Mk3ADeNkWk0tsK1oH8anIph4JHB88hEr6A/lWFE0HWwlRgpqyYyMWF8
-	 Y8c4iRIlj6EqCOH6CqKWG0Xi6edHED2RMA/asBCZmWeXnulXydKQRYNRV3ts7sMq6l
-	 i60eLHkaWt/BQ==
-Date: Sat, 2 Jan 2027 14:44:33 +0000
+	b=Xb1AVSvV+d9ZnIUG5M59zmJUTxpV1t1FrO4pFWdgy8v/XT6o0LsxuNkEuQ4vzvwzJ
+	 hqgasyukHDSglhsyyOpyhKXUXsXfilbr7NbibsgSF8rAFxZxYRh8PJo4Dc75SjRy8W
+	 0JCSFy6sqnh5TARWVVYub9tdTSwlj3ViuLCKi8lcDouWGtNAbKeLVuisH5XyJA6Fjw
+	 3eofH5OM3US3oX3FZJb+hMMH8M13dhTxs275jxQ/9onE00EQiyOmkauMefoTJhKRpk
+	 go+Vp0zZzKeDzov2sCMC0PHsg9rpEC3nEk9zdf9iZE/QEOq9wl08r4VICbeKWs/YNu
+	 kgQnx5sjfr6kw==
+Date: Sat, 2 Jan 2027 14:50:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Carson White <carsonwhite060@gmail.com>
-Cc: rmfrfs@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: gyro: fxas21002c: Support the advertised 12.5 Hz
- rate
-Message-ID: <20270102144433.24f0114a@jic23-hlaptop>
-In-Reply-To: <20270101141439.1713-1-carsonwhite060@gmail.com>
-References: <20270101141439.1713-1-carsonwhite060@gmail.com>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/5] HID: hid-sensor-hub: Refactor
+ sensor_hub_raw_event() for readability
+Message-ID: <20270102145044.0118afb1@jic23-hlaptop>
+In-Reply-To: <20270101141939.61434-2-ardox@axos-project.com>
+References: <20270101141939.61434-1-ardox@axos-project.com>
+	<20270101141939.61434-2-ardox@axos-project.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -63,63 +66,200 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 23:14:38 +0900
-Carson White <carsonwhite060@gmail.com> wrote:
+On Fri,  1 Jan 2027 15:19:35 +0100
+Adrian Arjoca <ardox@axos-project.com> wrote:
 
-> The sampling frequency list includes 12.5 Hz, but the write path
-> rejects any fractional part. The read path reports 12 Hz for both
-> DR encodings of 12.5 Hz.
+> Factor pending field handling out of sensor_hub_raw_event() into small
+> helpers, introduce a local field pointer, move the report buffer pointer
+> advance into the loop increment, and invert the capture_sample check to
+> reduce indentation.
 > 
-> Store the integer and fractional parts in the rate table and use
-> both for matching and readback. Keep integer formatting for whole
-> rates and continue to accept 12 as an alias for 12.5 Hz so that
-> existing users can still select the lowest rate.
+> No functional changes intended.
 > 
-> Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
-> Signed-off-by: Carson White <carsonwhite060@gmail.com>
-Really small thing inline.
-
-This is another one where it would be good to move to read_avail
-and avoid duplication of the source of truth for these values.
-
+> Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
 > ---
-> See table 47 of the FXAS21002C data sheet:
-> https://www.nxp.com/docs/en/data-sheet/FXAS21002.pdf#page=46
+>  drivers/hid/hid-sensor-hub.c | 126 +++++++++++++++++++----------------
+>  1 file changed, 69 insertions(+), 57 deletions(-)
 > 
-> The KUnit fixture checked the seven advertised rates, both low-rate
-> encodings, the legacy 12 request, the 200 Hz default and the filter
-> restriction at the lowest rate.
-> 
-> Coevon helped trace the driver callbacks. Codex assisted with the
-> analysis, changes, local tests and write-up. No hardware test.
-> 
->  drivers/iio/gyro/fxas21002c_core.c | 62 ++++++++++--------------------
->  1 file changed, 21 insertions(+), 41 deletions(-)
-> 
-> diff --git a/drivers/iio/gyro/fxas21002c_core.c b/drivers/iio/gyro/fxas21002c_core.c
-> index c2feac450..78befe332 100644
-> --- a/drivers/iio/gyro/fxas21002c_core.c
-> +++ b/drivers/iio/gyro/fxas21002c_core.c
-
-> -static int fxas21002c_odr_set(struct fxas21002c_data *data, int odr)
-> +static int fxas21002c_odr_set(struct fxas21002c_data *data, int odr, int micro)
->  {
-> -	int odr_bits;
-> +	int i;
->  
-> -	odr_bits = fxas21002c_odr_value_from_hz(data, odr);
-> -	if (odr_bits < 0)
-> -		return odr_bits;
-> +	for (i = 0; i < ARRAY_SIZE(fxas21002c_odr_values); i++)
-
-	for (unsigned int i = 0; ...
-
-> +		if (fxas21002c_odr_values[i][0] == odr &&
-> +		    fxas21002c_odr_values[i][1] == micro)
-> +			return fxas21002c_write(data, F_DR, i);
->  
-> -	return fxas21002c_write(data, F_DR, odr_bits);
-> +	return -EINVAL;
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index 6470a290e..9ef69c7be 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -519,6 +519,54 @@ static int sensor_hub_reset_resume(struct hid_device *hdev)
+>  	return 0;
 >  }
+>  
+> +static void sensor_hub_append_pending_chunk(struct hid_sensor_hub_device *hsdev,
+> +					    const u8 *ptr, int sz)
+> +{
+> +	struct sensor_hub_pending *pending = &hsdev->pending;
+> +	u32 avail, copy_size;
+> +
+> +	if (pending->index >= pending->max_raw_size)
 
+Is there a path to > ?  If so that sounds like a problem
+that needs fixing. If not == 
+
+> +		return;
+> +
+> +	avail = pending->max_raw_size - pending->index;
+> +	copy_size = clamp(sz, 0U, avail);
+> +
+> +	memcpy(pending->raw_data + pending->index, ptr, copy_size);
+> +	pending->index += copy_size;
+> +	if (pending->index >= pending->max_raw_size) {
+
+We should not be able to get to index > max_raw_size, so good to make
+this == to act of documentation of that.
+
+Note it has been years since I looked at this code in that much detail
+so I may well be missing something fuzzy about 'max' here.
+
+
+ 
+> +		pending->raw_size = pending->index;
+> +		complete(&pending->ready);
+> +	}
+> +}
+> +
+> +static void sensor_hub_store_pending_value(struct hid_sensor_hub_device *hsdev,
+> +					   const u8 *ptr, int sz)
+> +{
+> +	struct sensor_hub_pending *pending = &hsdev->pending;
+> +
+> +	pending->raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
+> +	pending->raw_size = pending->raw_data ? sz : 0;
+> +	complete(&pending->ready);
+> +}
+> +
+> +static void sensor_hub_process_pending_field(struct hid_device *hdev,
+> +					     struct hid_sensor_hub_device *hsdev,
+> +					     const struct hid_field *field,
+> +					     const u8 *ptr, int sz)
+> +{
+> +	struct sensor_hub_pending *pending = &hsdev->pending;
+> +
+> +	if (pending->attr_usage_id != field->usage->hid &&
+> +	    pending->attr_usage_id != field->logical)
+> +		return;
+> +
+> +	hid_dbg(hdev, "data was pending ...\n");
+> +	if (pending->max_raw_size)
+> +		sensor_hub_append_pending_chunk(hsdev, ptr, sz);
+> +	else
+> +		sensor_hub_store_pending_value(hsdev, ptr, sz);
+> +}
+> +
+>  /*
+>   * Handle raw report as sent by device
+>   */
+> @@ -534,8 +582,6 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  	struct hid_collection *collection = NULL;
+>  	void *priv = NULL;
+>  	struct hid_sensor_hub_device *hsdev = NULL;
+> -	u32 copy_size;
+> -	u32 avail;
+>  
+>  	hid_dbg(hdev, "sensor_hub_raw_event report id:0x%x size:%d type:%d\n",
+>  			 report->id, size, report->type);
+> @@ -549,66 +595,32 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  
+>  	spin_lock_irqsave(&pdata->lock, flags);
+>  
+> -	for (i = 0; i < report->maxfield; ++i) {
+> +	for (i = 0; i < report->maxfield; ++i, ptr += sz) {
+> +		struct hid_field *field = report->field[i];
+> +		u32 sample_id;
+> +
+> +		sz = (field->report_size * field->report_count) / 8;
+>  		hid_dbg(hdev, "%d collection_index:%x hid:%x sz:%x\n",
+> -				i, report->field[i]->usage->collection_index,
+> -				report->field[i]->usage->hid,
+> -				(report->field[i]->report_size *
+> -					report->field[i]->report_count)/8);
+> -		sz = (report->field[i]->report_size *
+> -					report->field[i]->report_count)/8;
+> -		collection = &hdev->collection[
+> -				report->field[i]->usage->collection_index];
+> -		hid_dbg(hdev, "collection->usage %x\n",
+> -					collection->usage);
+> +			i, field->usage->collection_index,
+> +			field->usage->hid, sz);
+
+Rewrap unless this wrapping happens to reduce churn in later patches.
+If it does ignore this comment.
+
+> +		collection = &hdev->collection[field->usage->collection_index];
+> +		hid_dbg(hdev, "collection->usage %x\n", collection->usage);
+>  
+>  		callback = sensor_hub_get_callback(hdev,
+> -				report->field[i]->physical ? report->field[i]->physical :
+> -							     report->field[i]->application,
+> -				report->field[i]->usage[0].collection_index,
+> +				field->physical ? field->physical : field->application,
+
+Elvis applies ?: 
+
+> +				field->usage[0].collection_index,
+>  				&hsdev, &priv);
+rewrap probably as above.
+
+> -		if (!callback) {
+> -			ptr += sz;
+> +		if (!callback)
+>  			continue;
+> -		}
+> -		if (hsdev->pending.status && (hsdev->pending.attr_usage_id ==
+> -					      report->field[i]->usage->hid ||
+> -					      hsdev->pending.attr_usage_id ==
+> -					      report->field[i]->logical)) {
+> -			hid_dbg(hdev, "data was pending ...\n");
+> -			if (hsdev->pending.max_raw_size) {
+> -				if (hsdev->pending.index < hsdev->pending.max_raw_size) {
+> -					avail = hsdev->pending.max_raw_size - hsdev->pending.index;
+> -					copy_size = clamp(sz, 0U, avail);
+> -
+> -					memcpy(hsdev->pending.raw_data + hsdev->pending.index,
+> -					       ptr, copy_size);
+> -					hsdev->pending.index += copy_size;
+> -					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
+> -						hsdev->pending.raw_size = hsdev->pending.index;
+> -						complete(&hsdev->pending.ready);
+> -					}
+> -				}
+> -			} else {
+> -				hsdev->pending.raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
+> -				if (hsdev->pending.raw_data)
+> -					hsdev->pending.raw_size = sz;
+> -				else
+> -					hsdev->pending.raw_size = 0;
+> -				complete(&hsdev->pending.ready);
+> -			}
+> -		}
+> -		if (callback->capture_sample) {
+> -			if (report->field[i]->logical)
+> -				callback->capture_sample(hsdev,
+> -					report->field[i]->logical, sz, ptr,
+> -					callback->pdev);
+> -			else
+> -				callback->capture_sample(hsdev,
+> -					report->field[i]->usage->hid, sz, ptr,
+> -					callback->pdev);
+> -		}
+> -		ptr += sz;
+> +
+> +		if (hsdev->pending.status)
+> +			sensor_hub_process_pending_field(hdev, hsdev, field, ptr, sz);
+> +
+> +		if (!callback->capture_sample)
+> +			continue;
+> +
+> +		sample_id = field->logical ? field->logical : field->usage->hid;
+
+Another elvis. ?:
+
+> +		callback->capture_sample(hsdev, sample_id, sz, ptr, callback->pdev);
+>  	}
+>  	if (callback && collection && callback->send_event)
+>  		callback->send_event(hsdev, collection->usage,
 
