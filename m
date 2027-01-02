@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900491;
-	b=a0vK0Pfp9IRaOJjjWUXRoTLZgdhRUvClBZfSvp4pExh6uBuFc/PsiuUVBO8RDyIWx73i
-	 pmIG6RYeAAttzZhivbVE+Y4chkp/v98QFcskSZx9yti9DH6RLCM8t3aQpv6vi9pxCGPOp
-	 cDXEmPRJ+yiYCYpAGq+tXVEzgbKEynlt7W3CUkLgcer3Ebob4Tdmcdg/6GaLLJXZjX29F
-	 spIeFbIxlwBzqzV81heeVkJkmVUXwPBTPZIOZ63QKfrKzFj85ji1MpLGMDM0AumThwBYN
-	 1j+eFy+F/jq3r3zBrhD0+Wn1sCfsgLdyo+4A53X/VSeoCOY1HT9wf3qdz+orzm7neWg==
+	t=1798900785;
+	b=LTDs2qvGZdzh/+IgDnFhUrZ7YroEfZ3642md/7V5hPo4edlumOfoLpnT7NerMyL1a2rW
+	 9yPTMGqwCi6Vpzqz7B7hx3ma6qWLEReGQH4TM3JmeF0emUYNri7DFDzhumwc1eFZrCTsx
+	 zmsGOm/SnNPSWnVWmhMR6W9DWNUh91HQdRhIUtF8UGO0VfkWSTleQGalS4Wn3jmjpOsj+
+	 y1+eJNJymBJc2DpmsZ0udg0UkgrIrCGa/++A37G7LdNFi/T7bnWxH0JDVDyo/mxm56gOz
+	 cY5eRSSQewqoghxJ7UrQykM4qbwaW4oUX0PD+J09AmZYqJdtNdGOBV+nmGn5taiScVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900785;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZqGi7nsfyAinP2tRYurMMh3Ndbn0flwFUNgcb0eGmfA=;
-	b=jKytsJ/rkWtOxjIJPgyDn1Jmy6R99/PBTzA8LSQa49i/15CP4RkXSOu3g527DySlYqBr
-	 Urynq+9Cl47HkJUahPGYn+lElvCSoUHvpZiopCiDC4EEZjMB8CcchYtVi/73WfZfC/lNK
-	 HI3bBT9ALqS6RZDrkaCZs4mkFz1tRhjjjKhrMy+C8PmmCCBkXDpgRVOmb1vCAm6gt/cez
-	 j+6YalFBmPNBm8lQ6VU4F8M4xyroggXTl4Q5nxFyGrW67DR6aQZhQz+vF8FpGljMPynQm
-	 6qnWmEsgq7r6wii3RCLzzb5URCXtXdU5Vhu/e3yeGaZoK4fvfI+6e5UmJXKohs5cfkg==
+	bh=pHaHQoBgMKSd1RCD2Me8B1sEgCI3adACT4k/4rtqrGY=;
+	b=hc8qVdPFJt66hDyIM/G2npBv6tRGxr8PbGaBs9YqdAMSpDNB4mHnCeJDO3SPsilSiZRG
+	 tLBLBoVeTP+WGMmTrCEdjOw0FKZ8ae9jPUBE/l6AW/8sgDxyabWDI0D1zNJbNnAu+dfMr
+	 9ZgfsP9yE5Zy5MUkcOdxncEySRujSqysL2/bhNWOMdJt1AdXJeg10pm1TI1BtmTAqDATr
+	 Okrz+M3t1hTZDhhttf5pBi65wM+Qc9zwO1eUc1Oj7+dAKYXd/pM9IgJ4Rpd0a7Tmds9uy
+	 bpVtxJMSA2HY4xgqD+sCgl6HTvDASd/5FGBh2pXQl4zXuoO/Z8R0PWXQIyahz4G7u/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kwb/1up5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsKIxSoM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D494606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48ECA606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwb/1up5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558681F000CA;
-	Sat,  2 Jan 2027 14:34:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsKIxSoM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 713001F000C4;
+	Sat,  2 Jan 2027 14:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798900491;
-	bh=ZqGi7nsfyAinP2tRYurMMh3Ndbn0flwFUNgcb0eGmfA=;
+	s=k20260515; t=1798900785;
+	bh=pHaHQoBgMKSd1RCD2Me8B1sEgCI3adACT4k/4rtqrGY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Kwb/1up5fmVdtF3n46i70IaCMiXCKt4EMJjeygaBSC2fRwajoNpT/pGZXoNfCDqmf
-	 v+40pJWdG4uBbQmnk3idaSMH590cJjmH/WIATGoB8oSPG84/gDpNNdt/XZpVwOZWSL
-	 oCgugY182Ky7CKD+Ek4xr4sX3bEG6SFEZcY9Sx3PQzXbAP0c8YszhGOuoNV7PYcU0U
-	 HTJxKol7O4gGmDMzCAVgHcX4E/urLSAllpI7LyoUdcfkDCCa85wWoAU5oHTM0peZOm
-	 LXXZC8zZs47oUadkTnBNGh17Za+/1Btoc18MjBfP+oAlBBqUPszQn488ViZkQySYxu
-	 +JqJwZekDTkog==
-Date: Sat, 2 Jan 2027 14:34:42 +0000
+	b=SsKIxSoMvVCpGKOQ4ivE2KSnQrpjoHaUR7eLsyZVgXesv64qh9aMMxMC+VjVvag3V
+	 qdNSczWbhvw76Y9efG6xbXYgeVkgEhjiJkZ0ScQvfUXPbTO5BN8G1BG2b4qtpedLod
+	 cPdGzIzZc5U9g64qHZALDDwivgPq73rZI9+LDu4cOXI5Sa4PTEaQcsD0KzDfNX2BOV
+	 nn4gxcweI82h4/6+ojxCWdE6+41wzcQ3t5qFeLc29Wl2ih4HY++p+cdis7bgi48HvB
+	 ZeyjHYoD9tOKzZ1NtWQlsxsvyhcQ/J/02ZKzQiy8ZOWO34bYpjMJI+ADhe97VJQ2QD
+	 PI3lkwJGLlNsA==
+Date: Sat, 2 Jan 2027 14:39:37 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Carson White <carsonwhite060@gmail.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, carlos.song@nxp.com, rjones@gateworks.com
-Subject: Re: [PATCH 3/4] iio: imu: fxos8700: Serialize configuration and
- sample access
-Message-ID: <20270102143442.300b10e6@jic23-hlaptop>
-In-Reply-To: <20270101141356.66-4-carsonwhite060@gmail.com>
-References: <20270101141356.66-1-carsonwhite060@gmail.com>
-	<20270101141356.66-4-carsonwhite060@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Carson White <carsonwhite060@gmail.com>, dlechner@baylibre.com,
+ nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
+ digetx@gmail.com
+Subject: Re: [PATCH] iio: light: al3010: Advertise the writable scale for
+ the lowest range
+Message-ID: <20270102143937.1fc8079e@jic23-hlaptop>
+In-Reply-To: <4650208e-279e-42d3-9e5f-9debdf48ba23@ixit.cz>
+References: <20270101141429.994-1-carsonwhite060@gmail.com>
+	<4650208e-279e-42d3-9e5f-9debdf48ba23@ixit.cz>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,88 +65,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 23:13:55 +0900
-Carson White <carsonwhite060@gmail.com> wrote:
+On Fri, 1 Jan 2027 15:55:13 +0100
+David Heidelberg <david@ixit.cz> wrote:
 
-> Regmap serializes individual transfers but a range change spans a
-> read, a switch to standby, a range write and a restore. A sampling
-> rate update between the read and the restore can be lost.
-> 
-> Use a per-device mutex for both IIO callbacks. This keeps register
-> updates together and protects the shared sample buffer from the
-> bulk read through extraction of the requested axis.
-> 
-> Fixes: 84e5ddd5c46e ("iio: imu: Add support for the FXOS8700 IMU")
-> Signed-off-by: Carson White <carsonwhite060@gmail.com>
-A few trivial things inline.
+> On 01/01/2027 15:14, Carson White wrote:
+> > The last entry of in_illuminance_scale_available is 0.018, but
+> > the scale table used by the read and write callbacks contains
+> > 0.0186. Writing the advertised value returns -EINVAL.
+> > 
+> > Make the list match the table. The gain settings and the scale
+> > reported by the driver are unchanged.
+> > 
+> > Fixes: c36b5195ab70 ("iio: light: add Dyna-Image AL3010 driver")
+> > Signed-off-by: Carson White <carsonwhite060@gmail.com>
+> > ---
+> > A local KUnit test in QEMU on x86_64 wrote each advertised scale
+> > through the IIO attribute callbacks using a simulated regmap.
+> > Three of four passed before the fix and all four passed afterwards.
+> > The last entry selects 0x30 and reads back as 0.018600.
+> > 
+> > I cross-compiled the driver for ARM and arm64 and checked the sensor
+> > nodes in the compiled Nexus 7 Grouper E1565 and PM269 device trees.
+> > 
+> > Coevon helped trace the driver callbacks. Codex assisted with the
+> > analysis, changes, local tests and write-up. No hardware test.
+> > 
+> >   drivers/iio/light/al3010.c | 2 +-
+> >   1 file changed, 1 insertion(+), 1 deletion(-)
+> >   
+> Reviewed-by: David Heidelberg <david@ixit.cz>
 
-> ---
-> In a local KUnit test, two work items each completed 32 updates.
-> The final scale and rate matched both requests. A separate check
-> observed the mutex held on all 15 register callbacks exercised.
-> These tests do not cover every possible interleaving.
-> 
-> Coevon helped trace the driver callbacks. Codex assisted with the
-> analysis, changes, local tests and write-up. No hardware test.
-> 
->  drivers/iio/imu/fxos8700_core.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/iio/imu/fxos8700_core.c b/drivers/iio/imu/fxos8700_core.c
-> index a3d505e94..0f313e836 100644
-> --- a/drivers/iio/imu/fxos8700_core.c
-> +++ b/drivers/iio/imu/fxos8700_core.c
-> @@ -7,6 +7,7 @@
->   * TODO: Buffer, trigger, and IRQ support
->   */
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
+Applied to the fixes-togreg branch of iio.git.
 
-cleanup.h as well unless it's already there.
+If anyone has time, a good follow up would be to convert this to using
+the read_avail callback so the read / write and available all use
+the same numbers.  Looks like a really simple conversion as that able
+is already in the right form!
 
-
->  #include <linux/regmap.h>
->  #include <linux/bitops.h>
->  #include <linux/bitfield.h>
-> @@ -166,6 +167,8 @@
->  struct fxos8700_data {
->  	struct regmap *regmap;
->  	struct iio_trigger *trig;
-> +	/* Serialize standby transitions and access to the shared sample buffer. */
-> +	struct mutex lock;
->  	__be16 buf[FXOS8700_DATA_BUF_SIZE] __aligned(IIO_DMA_MINALIGN);
->  };
->  
-> @@ -546,6 +549,8 @@ static int fxos8700_read_raw(struct iio_dev *indio_dev,
->  	int ret;
->  	struct fxos8700_data *data = iio_priv(indio_dev);
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	switch (mask) {
->  	case IIO_CHAN_INFO_RAW:
->  		ret = fxos8700_get_data(data, chan->type, chan->channel2, val);
-> @@ -572,6 +577,8 @@ static int fxos8700_write_raw(struct iio_dev *indio_dev,
->  {
->  	struct fxos8700_data *data = iio_priv(indio_dev);
->  
-> +	guard(mutex)(&data->lock);
-> +
->  	switch (mask) {
->  	case IIO_CHAN_INFO_SCALE:
->  		return fxos8700_set_scale(data, fxos8700_to_sensor(chan->type),
-> @@ -692,6 +699,7 @@ int fxos8700_core_probe(struct device *dev, struct regmap *regmap,
->  	data = iio_priv(indio_dev);
->  	dev_set_drvdata(dev, indio_dev);
->  	data->regmap = regmap;
-> +	mutex_init(&data->lock);
-
-	ret = devm_mutex_init();
-	if (ret)
-		return ret;
-
->  
->  	ret = fxos8700_chip_init(data, use_spi);
->  	if (ret)
-> 
-
+Jonathan
