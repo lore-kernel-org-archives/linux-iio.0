@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798910774;
-	b=qgh0/P7LRSa/BMG7HcSByTnpeSDyT6eCemHy92zGiku+TwWCvzxsKqiAL4LUJOTODajq
-	 PbTSDfYcjJlEmgXAcmso2pHB101AiQ5kJ8I8T7hPFTgj+FicMeIxINZUxDwXq1qGY+ZpW
-	 azNioPR4JAWbawvaHWOGh46iGrACkf6Ja2Zvf4nxlju3b62Gxg4wHv6TYYYoNccfZZ6Rj
-	 WwIrVNPYHoWEMxowslfO3wODzDbezmzhAFP9KIku7K/MNCrYPjh3tVvRjWAtupl679i4G
-	 GMZo25RtQAjF6MALQUYBwD+R6AMsbGUaflYaigoxpDRjega8GkIOswk1gzb7KNEGtXw==
+	t=1798910775;
+	b=KW9IAAP/GN2crvOrz7OC7+GoOaKB9EN2N5Fnm2a/zA4bLoR4i93At82c+IdzZihZt9o5
+	 c+RQlUaT7eR4z1l3u5CULPmKaavmcsGlzg+bbxx054zcv8UhBpDyv8vJ30kHU49sf2dia
+	 wiXkRxrRMI026/B6yNiLsbgAHLHRYK6v7wQ69Q62iZE3hLxyf+bbHvdcAUGImokdxCFnA
+	 HZL5uN6/EYvEptT3YbG3cLSWUQN1NM1PZR+d6NTLETUTZd/Hm7OcdZFjSxkpuqD1fdC2b
+	 NAYNylKu6R/GEgrUuw933Xn1jnpL6/sHxH+VC567wmXoVc6TMLeiUQ23zSBwdX1D2Ng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798910774;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=OSsZP0jtffFrNjQFNwdAkVGC5O+gjaeyk+LHAPcPUnA=;
-	b=BkDf+cpbmxQRN1jmW1rnRdJ6s+eIX/PoS/PmfS32/DOXerTgic/ASjAxqWptTtvKH6uc
-	 8Wv7n7kI4GMNg6gqOQOVRs4e2Ysz7XWO7TWprxZUeOAxXnSb6HZLXOlGQDyK9gu/N9O6o
-	 tI87x5KuPlP4jqK5TY6qBNjfuWER0HHbL+CcF+P7Q+Z1pJnGgOw98CJNk4t4zAFcr5HLi
-	 R8XawwWP4QaCpXt9/xB330lAfOMAJaNVGfnBdjb/Hnbjt6IkepD3STPsD8E6LKbZGrwtx
-	 t5BlyCn2ptsCcNZUioJgWdLt+5uUPiDL+/Me6pHRNr0bqrnTQB23SlgpyPJP+BxfRmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798910775;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mLIolOYsD7iid0cImcBKGCIrYocpcCO/HJUVVsXMurU=;
+	b=qV+FY1KN8XW1oD1sEAC+lgE+h0kcQ+tAynhNAZeerJactYwnaC4wMlPCELjaow3nfY+R
+	 xgbbtYkH66+On0KKt3FCwvjD/UvAXW7KhqqViAlI4h2sX4afcSTbPegQb7z4prKOB6B52
+	 kNM5Uu2ZQgw5lVPCgb5IbcbM9qmtuFzaayioE8f1EIJTWjNC3bVuXMppzbpuH53z7QW6z
+	 Ui8e7NYmrVmsD/eKqFyiZbQ1lq/lHEd3HSNuwXyd10XiOFjBq0thaw2oHHZM5p6hkhC83
+	 IaXrvjEpWK4zPtJjTz5Cz9xhFLTRrioAOsKW1meAlOY/uuvaK3OhUrRBuKJ3P4COmHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhYKTj7F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJrQ4ufw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF5C606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 17:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3A0606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 17:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhYKTj7F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJrQ4ufw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798910774;
-	b=CzrAKSviUj9/YNPROJydPQe2CK2MAJ+d+IAP73eZ5RTMWKZCa6FBdLQFexig5B2VTcZu
-	 QmWI88IvWuXBufLmyNeKNFJ5os5Btr2u6Bl0fAZtaQrZeViSpW3zLn2iL94BaJ9anTOf6
-	 05xoGiGoognL5haifY1/uvd5Pzvkq4MUW/MbcC2Vd8V8m1rDpi86N+Fs0aueRAOzfVDV0
-	 5jTyblbHsI2eu81KLu6noivxktfiI6a/LKISpTvl20BVga8Jps1Pe2ngipKtGA+23SweP
-	 6Pi3jz5FFeFesE3eAuwl1RosMMzKGVINLHK4FsTl+og5Pp9HYSdSa1GgvIodzEyHLEw==
+	b=SWzhrYC/RJY5J+WHC00XYW3D8IIn6+dF6ovAUYFo0LaFekz5qWF4Q9YTjeEca9O6yXcN
+	 5GtZid7hzQQPM8hec+0hklIel2SnJHUR2VyoCS12SKCsN+kDCS+KeB6T7xLxnSbjbQL1R
+	 mz+Lew3bm5QG2Eo0sfG7e6Lr7zXxsuqMEKVg/ypJRGQYl41HXRbi0vjsIbWhqkOBAHqBc
+	 qF/ws9mnK4B5YUBHzKrQK9a/aX7e2qU3NmAMySLFDVHEPxV6XXqedcpDXha+E3TMDeeAS
+	 8GwTlS9S22TC56uOTfBasCoVvD2rt6ieaUyLmUl29sRmwi2sHdHd5DcNeknaGGkKiWg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798910774;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=OSsZP0jtffFrNjQFNwdAkVGC5O+gjaeyk+LHAPcPUnA=;
-	b=v94Nn338scezzaBYJwD8LeOY7QMVT5E8tqqxMjykidSTMW2gyumaj/vtmtjsdn6EXCcq
-	 kLgMvpW86MB/nNRvgXXEuNIiz+XM60+4Z0SKZs0hg/E+N4IzQtPYeQJRFW6K3qU7U057J
-	 RjcVqq9GyX3qDiYduu0GsjJ+uPJsJ9exGOjL6FPvRpXx31/0Wlfbxbeoe04t1dxL3HhuW
-	 UvCgRphZr3qKAw3HlkP4a4lhWYW/zLr8JGcKt7W7HnsDxX3PnctoTG5cY2lhycAi9N+wN
-	 XOe5Zyp7GZ/WJb/zGn4UU8e/LFqHyvtt7EHi9ZQXs4Y6zsA5988AAVIB/I0M2YfFnKw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mLIolOYsD7iid0cImcBKGCIrYocpcCO/HJUVVsXMurU=;
+	b=TCxZVn0nNOJ/xfSNsrgVk2muZ03o+MGmDX8aTM8dUdMk2Og0J3kA/ZlHUL58mg49E5Es
+	 pJZFw6pvrjTt41hatZQtUL5FmmAaDOg7gcdjlloPo0c7Oby2S9n22Xx7hmk1DTf2RRGZg
+	 eCwPyU34gpHgvyhWVJ/GWfWkz3A4K608HEHboxI6mdsFiCywMQfNWJGhr1LJ/8XQU6nWJ
+	 dviDAFkYUk0R65vLsuxoV57rPyThbNY6so95yJxhNFl4y1RL5Q4P0H8umG0w6iGU8OFHd
+	 BrH4qtZq/M/Rtl3ptJHSJannLryLiz0EeM9GmIycegk4fq4fiyvu8594OF7OcM+po4g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8EE021F000C4;
-	Sat,  2 Jan 2027 17:26:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6460C1F000D2;
+	Sat,  2 Jan 2027 17:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798910774;
-	bh=OSsZP0jtffFrNjQFNwdAkVGC5O+gjaeyk+LHAPcPUnA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=LhYKTj7F2D+xeILmJ1UIQsvN0zxvEyGQWe3sC7ZdJg+EQGqfQmxHc+Kpo6c3B7n/V
-	 gnHdonMJVpOwk7qjRsG/niAIAEHOWJPtKZ/bfKaq6pz2VDWuqDApxi/AGEyVBQtnKf
-	 1SSGF+ee/5m2ZBl2T1RiMU1Q0QywjuJX9bANWpcJ5hsbmzgrD8+0r/Fhf4EMajC6T8
-	 BEqchtcQby3KvHoT9lgXg6aQIqd++Okx/HCd2bLLohgNbFu1h6bN8Zrhi5WlAmThbj
-	 W4mqG62iMW3HyeM7O4anqsUpdaBYZCHYGEMbmCbL6kE5dzOMYfBs74SKOqRmXfbpXQ
-	 /fYLI2cjBb72Q==
+	bh=mLIolOYsD7iid0cImcBKGCIrYocpcCO/HJUVVsXMurU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TJrQ4ufw/lny0OzSyU2cGgeEtIBXRK1ZhMxg6Z7qgcicrutoVzrQPHHoWeToKqbgo
+	 FnYJlCn8EecCiBehl9g8K/I2fsAdZsxE0mGXSEaD0FPp8XAFp/WWmtHrVAYrbEEDuu
+	 4Iy0r5t6A6DFsu1DCCPhg12TmIlp8BGcdtR3FV3K39oeBvwkCfEuaM9z6StyInOi8h
+	 7hilZl6oKyg9xzxdRKPIDpdnv02NO1JvRIn2sx4z1NgUGD/SxIsgnWUKzPi+BT899j
+	 pda6CwcCfxAFmG+agJkJvTVRFyqZU8qOdtpyEqL5ljRmz78BTGVTJmCPjAgwiVaOF8
+	 T0+imHIutsQ1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE52C59679;
-	Sat,  2 Jan 2027 17:26:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E6A0859672;
+	Sat,  2 Jan 2027 17:26:13 +0000 (UTC)
 From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Subject: [PATCH 0/3] iio: use guard(mutex) and scoped_guard() for locking
-Date: Sat, 02 Jan 2027 12:25:48 -0500
-Message-Id: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
+Date: Sat, 02 Jan 2027 12:25:49 -0500
+Subject: [PATCH 1/3] iio: resolver: ad2s90: use guard(mutex) for locking
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABwzOWsC/yXMQQqAIBBA0avErBswo8KuEi3MpppFGloRiHdPa
- vkX70cI5JkC9EUETzcHdjZHVRZgNm1XQp5zgxSyE5WQyOxwvbSfcb9OevD3KGvVNa3RUy0UZHx
- 4Wvj5xsOY0guyDWfHaAAAAA==
-X-Change-ID: 20270102-iio-guard-mutex-series-239756cab309
+Message-Id: <20270102-iio-guard-mutex-series-v1-1-53fb28228eef@mailum.com>
+References: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
+In-Reply-To: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Michael Hennerich <Michael.Hennerich@analog.com>, 
  Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
@@ -96,38 +93,73 @@ To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
 Cc: linux@analog.com, linux-iio@vger.kernel.org, 
  Joseph Morse <still_@mailum.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798910767; l=863;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798910767; l=1926;
  i=still_@mailum.com; h=from:subject:message-id;
- bh=rVCp+fq4c4OVPAPSxMPebb7hSjKeoXjAjsI12HO0LG4=;
- b=77Q4FTTeQ7ZoJQHPx5mSLWaFFaZT7/ZeDfxaAyQ1/IflHsh3Olod42UUVt6TB5FFy+xSRN2tm
- 1lmovRWJ1WgAqFSnf6bNtbdKemTKIxIAPGl/m0fwvJCCsScq506oQT2
+ bh=qvn7ledfw3BU6+5Fn/CnYse3qhZ8tM3KeHKk+Xcqw4Y=;
+ b=kR768Wn4xJ4enW8QX+nL0cbp9eeZ0DhT3XNP3LRpD980js2td0JFxWWYKiZQzuQOjB/AhH9UM
+ S54HNtcYRI6DoaCvd8V75V8gfhxzMdkH4i826/9zGftsuCWSqgE44dk
 X-Developer-Key: i=still_@mailum.com; a=ed25519;
  pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
 X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
  auth_id=2077
 X-Original-From: Joseph Morse <still_@mailum.com>
 Reply-To: still_@mailum.com
+Content-Transfer-Encoding: 7bit
 
-Convert manual mutex_lock() and mutex_unlock() pairs in three IIO
-drivers (hmc425a, ad2s90, and srf08) to guard(mutex) and scoped_guard().
+From: Joseph Morse <still_@mailum.com>
+
+Replace the manual mutex_lock() and mutex_unlock() calls in
+ad2s90_read_raw() with guard(mutex). Right now, the IIO_CHAN_INFO_RAW
+case has to remember to unlock st->lock in two separate places: once if
+spi_read() fails and again after unpacking the angle value. With
+guard(mutex), the compiler handles unlocking automatically as soon as
+execution leaves the scope. That lets the error path return directly
+without repeating cleanup boilerplate. It also keeps the lock lifetime
+obvious when reading the switch statement from top to bottom. Best of
+all, nobody editing this function later can accidentally add a new early
+return and leave the mutex locked until the next reboot. Include
+linux/cleanup.h so guard() is available.
 
 Signed-off-by: Joseph Morse <still_@mailum.com>
 ---
-Joseph Morse (3):
-      iio: resolver: ad2s90: use guard(mutex) for locking
-      iio: proximity: srf08: use guard(mutex) and scoped_guard() for locking
-      iio: amplifiers: hmc425a: use guard(mutex) and scoped_guard() for locking
+ drivers/iio/resolver/ad2s90.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
- drivers/iio/amplifiers/hmc425a.c | 42 +++++++++++++++++++---------------------
- drivers/iio/proximity/srf08.c    | 27 +++++++++-----------------
- drivers/iio/resolver/ad2s90.c    | 12 +++++-------
- 3 files changed, 34 insertions(+), 47 deletions(-)
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-iio-guard-mutex-series-239756cab309
+diff --git a/drivers/iio/resolver/ad2s90.c b/drivers/iio/resolver/ad2s90.c
+index b7a2dcc42871157141d870556c6a5c51ee036154..98c8e3fdbe6ed9fa32be5e85b83b71a16499514a 100644
+--- a/drivers/iio/resolver/ad2s90.c
++++ b/drivers/iio/resolver/ad2s90.c
+@@ -5,6 +5,7 @@
+  * Copyright (c) 2010-2010 Analog Devices Inc.
+  */
+ #include <linux/types.h>
++#include <linux/cleanup.h>
+ #include <linux/mutex.h>
+ #include <linux/device.h>
+ #include <linux/spi/spi.h>
+@@ -46,16 +47,13 @@ static int ad2s90_read_raw(struct iio_dev *indio_dev,
+ 		*val2 = 12;
+ 		return IIO_VAL_FRACTIONAL_LOG2;
+ 	case IIO_CHAN_INFO_RAW:
+-		mutex_lock(&st->lock);
++		guard(mutex)(&st->lock);
++
+ 		ret = spi_read(st->sdev, st->rx, 2);
+-		if (ret < 0) {
+-			mutex_unlock(&st->lock);
++		if (ret < 0)
+ 			return ret;
+-		}
+-		*val = (((u16)(st->rx[0])) << 4) | ((st->rx[1] & 0xF0) >> 4);
+-
+-		mutex_unlock(&st->lock);
+ 
++		*val = (((u16)(st->rx[0])) << 4) | ((st->rx[1] & 0xF0) >> 4);
+ 		return IIO_VAL_INT;
+ 	default:
+ 		break;
 
-Abra cadabra,
 -- 
-Joseph Morse <still_@mailum.com>
+2.47.3
 
 
