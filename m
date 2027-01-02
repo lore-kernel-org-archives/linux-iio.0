@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900785;
-	b=LTDs2qvGZdzh/+IgDnFhUrZ7YroEfZ3642md/7V5hPo4edlumOfoLpnT7NerMyL1a2rW
-	 9yPTMGqwCi6Vpzqz7B7hx3ma6qWLEReGQH4TM3JmeF0emUYNri7DFDzhumwc1eFZrCTsx
-	 zmsGOm/SnNPSWnVWmhMR6W9DWNUh91HQdRhIUtF8UGO0VfkWSTleQGalS4Wn3jmjpOsj+
-	 y1+eJNJymBJc2DpmsZ0udg0UkgrIrCGa/++A37G7LdNFi/T7bnWxH0JDVDyo/mxm56gOz
-	 cY5eRSSQewqoghxJ7UrQykM4qbwaW4oUX0PD+J09AmZYqJdtNdGOBV+nmGn5taiScVQ==
+	t=1798901082;
+	b=YKr75K94YeF8udM2K2Kcvv/dBNVpa7a5iXwh8O4J5+NUoI3ZTK0cY7hofkt3bNfXwaD8
+	 I7O4A0bdLcQisbuaW0cW9revqqI68fpJb8xdLEBKYCyih/EI9Z9GzIgUjmvrcnEMDAdmd
+	 LEPoCNgt5ejpzRNHbCj0r/uhk7JunyIkrsU4Bf8IpmPmpqrm8TTN27d+H3VmHBuuQpfF5
+	 cwweeOhiTFj7zAyewDUFrUox2K+f3G3fPHFMunrVcsmkmC/BKx0xvwksucaV/Jo56jzyk
+	 P3BetuYeVRs6smkynRBMYqBaXUZg+TCXuZWZ0eoc6NDke4d+tSikx+o/wje4zmJw7uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798901082;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pHaHQoBgMKSd1RCD2Me8B1sEgCI3adACT4k/4rtqrGY=;
-	b=hc8qVdPFJt66hDyIM/G2npBv6tRGxr8PbGaBs9YqdAMSpDNB4mHnCeJDO3SPsilSiZRG
-	 tLBLBoVeTP+WGMmTrCEdjOw0FKZ8ae9jPUBE/l6AW/8sgDxyabWDI0D1zNJbNnAu+dfMr
-	 9ZgfsP9yE5Zy5MUkcOdxncEySRujSqysL2/bhNWOMdJt1AdXJeg10pm1TI1BtmTAqDATr
-	 Okrz+M3t1hTZDhhttf5pBi65wM+Qc9zwO1eUc1Oj7+dAKYXd/pM9IgJ4Rpd0a7Tmds9uy
-	 bpVtxJMSA2HY4xgqD+sCgl6HTvDASd/5FGBh2pXQl4zXuoO/Z8R0PWXQIyahz4G7u/w==
+	bh=zXqhdzq52H9/WUpTC5mRLeZl+3N3ZdfNfXiHuju1CuI=;
+	b=nOCDT6Pnu1OY2ALKczWWx2RJ8sXrlSPqj69lmTJApdOw07xO7vYe4kF5e/6qoszmGHdw
+	 G/E7eKULYdyBtCvTR2PDal9M7a1Uvd3tTHLlY9uVRb0FdzKfL/inRnnenEceZeRwuKv9Z
+	 gaJI4nqWDyk/nb+KEmOx8BWZ71p6kut1DUnXpcnL+rzn//eh3e65sizu/n6otbfvbtIxs
+	 qJwa/FQqXTFxgVGQStfiak5X3KqbxLosmyYwdQIsW6blrm3Z4zxneG1sViRCK3Ln9URPo
+	 xzFBJXqP1M2cnNxO1lYLpiBEk+emsvj4SCp+Sr0WKBJ7ULk+9ky/bdJ+0e5k5v1atGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsKIxSoM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oi9zkqch;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48ECA606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394B2606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsKIxSoM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 713001F000C4;
-	Sat,  2 Jan 2027 14:39:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oi9zkqch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C4B1F000C4;
+	Sat,  2 Jan 2027 14:44:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798900785;
-	bh=pHaHQoBgMKSd1RCD2Me8B1sEgCI3adACT4k/4rtqrGY=;
+	s=k20260515; t=1798901082;
+	bh=zXqhdzq52H9/WUpTC5mRLeZl+3N3ZdfNfXiHuju1CuI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SsKIxSoMvVCpGKOQ4ivE2KSnQrpjoHaUR7eLsyZVgXesv64qh9aMMxMC+VjVvag3V
-	 qdNSczWbhvw76Y9efG6xbXYgeVkgEhjiJkZ0ScQvfUXPbTO5BN8G1BG2b4qtpedLod
-	 cPdGzIzZc5U9g64qHZALDDwivgPq73rZI9+LDu4cOXI5Sa4PTEaQcsD0KzDfNX2BOV
-	 nn4gxcweI82h4/6+ojxCWdE6+41wzcQ3t5qFeLc29Wl2ih4HY++p+cdis7bgi48HvB
-	 ZeyjHYoD9tOKzZ1NtWQlsxsvyhcQ/J/02ZKzQiy8ZOWO34bYpjMJI+ADhe97VJQ2QD
-	 PI3lkwJGLlNsA==
-Date: Sat, 2 Jan 2027 14:39:37 +0000
+	b=Oi9zkqchJwvygr282YZ+85mxsiAcVdhxNiEIULLR/9cpY3Pqa+8iiHaTReWSAFZzN
+	 s1ETRC18/2E8S29UmY4tu3xV+pM2b3EPTyvSL6dCfPmhC6NcoEyGCGMcD37nQ3Y0f4
+	 cEgtrxwDy9n4Dlo8MOc96LF56fEHi0vwGGox+PLJEK/aeDneJ8iT7b2/PbmWOS0TGM
+	 NaeP8xVfco4Mk3ADeNkWk0tsK1oH8anIph4JHB88hEr6A/lWFE0HWwlRgpqyYyMWF8
+	 Y8c4iRIlj6EqCOH6CqKWG0Xi6edHED2RMA/asBCZmWeXnulXydKQRYNRV3ts7sMq6l
+	 i60eLHkaWt/BQ==
+Date: Sat, 2 Jan 2027 14:44:33 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: Carson White <carsonwhite060@gmail.com>, dlechner@baylibre.com,
- nuno.sa@analog.com, andy@kernel.org, linux-iio@vger.kernel.org,
- digetx@gmail.com
-Subject: Re: [PATCH] iio: light: al3010: Advertise the writable scale for
- the lowest range
-Message-ID: <20270102143937.1fc8079e@jic23-hlaptop>
-In-Reply-To: <4650208e-279e-42d3-9e5f-9debdf48ba23@ixit.cz>
-References: <20270101141429.994-1-carsonwhite060@gmail.com>
-	<4650208e-279e-42d3-9e5f-9debdf48ba23@ixit.cz>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: rmfrfs@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: gyro: fxas21002c: Support the advertised 12.5 Hz
+ rate
+Message-ID: <20270102144433.24f0114a@jic23-hlaptop>
+In-Reply-To: <20270101141439.1713-1-carsonwhite060@gmail.com>
+References: <20270101141439.1713-1-carsonwhite060@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,41 +63,63 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 1 Jan 2027 15:55:13 +0100
-David Heidelberg <david@ixit.cz> wrote:
+On Fri,  1 Jan 2027 23:14:38 +0900
+Carson White <carsonwhite060@gmail.com> wrote:
 
-> On 01/01/2027 15:14, Carson White wrote:
-> > The last entry of in_illuminance_scale_available is 0.018, but
-> > the scale table used by the read and write callbacks contains
-> > 0.0186. Writing the advertised value returns -EINVAL.
-> > 
-> > Make the list match the table. The gain settings and the scale
-> > reported by the driver are unchanged.
-> > 
-> > Fixes: c36b5195ab70 ("iio: light: add Dyna-Image AL3010 driver")
-> > Signed-off-by: Carson White <carsonwhite060@gmail.com>
-> > ---
-> > A local KUnit test in QEMU on x86_64 wrote each advertised scale
-> > through the IIO attribute callbacks using a simulated regmap.
-> > Three of four passed before the fix and all four passed afterwards.
-> > The last entry selects 0x30 and reads back as 0.018600.
-> > 
-> > I cross-compiled the driver for ARM and arm64 and checked the sensor
-> > nodes in the compiled Nexus 7 Grouper E1565 and PM269 device trees.
-> > 
-> > Coevon helped trace the driver callbacks. Codex assisted with the
-> > analysis, changes, local tests and write-up. No hardware test.
-> > 
-> >   drivers/iio/light/al3010.c | 2 +-
-> >   1 file changed, 1 insertion(+), 1 deletion(-)
-> >   
-> Reviewed-by: David Heidelberg <david@ixit.cz>
+> The sampling frequency list includes 12.5 Hz, but the write path
+> rejects any fractional part. The read path reports 12 Hz for both
+> DR encodings of 12.5 Hz.
+> 
+> Store the integer and fractional parts in the rate table and use
+> both for matching and readback. Keep integer formatting for whole
+> rates and continue to accept 12 as an alias for 12.5 Hz so that
+> existing users can still select the lowest rate.
+> 
+> Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
+> Signed-off-by: Carson White <carsonwhite060@gmail.com>
+Really small thing inline.
 
-Applied to the fixes-togreg branch of iio.git.
+This is another one where it would be good to move to read_avail
+and avoid duplication of the source of truth for these values.
 
-If anyone has time, a good follow up would be to convert this to using
-the read_avail callback so the read / write and available all use
-the same numbers.  Looks like a really simple conversion as that able
-is already in the right form!
+> ---
+> See table 47 of the FXAS21002C data sheet:
+> https://www.nxp.com/docs/en/data-sheet/FXAS21002.pdf#page=46
+> 
+> The KUnit fixture checked the seven advertised rates, both low-rate
+> encodings, the legacy 12 request, the 200 Hz default and the filter
+> restriction at the lowest rate.
+> 
+> Coevon helped trace the driver callbacks. Codex assisted with the
+> analysis, changes, local tests and write-up. No hardware test.
+> 
+>  drivers/iio/gyro/fxas21002c_core.c | 62 ++++++++++--------------------
+>  1 file changed, 21 insertions(+), 41 deletions(-)
+> 
+> diff --git a/drivers/iio/gyro/fxas21002c_core.c b/drivers/iio/gyro/fxas21002c_core.c
+> index c2feac450..78befe332 100644
+> --- a/drivers/iio/gyro/fxas21002c_core.c
+> +++ b/drivers/iio/gyro/fxas21002c_core.c
 
-Jonathan
+> -static int fxas21002c_odr_set(struct fxas21002c_data *data, int odr)
+> +static int fxas21002c_odr_set(struct fxas21002c_data *data, int odr, int micro)
+>  {
+> -	int odr_bits;
+> +	int i;
+>  
+> -	odr_bits = fxas21002c_odr_value_from_hz(data, odr);
+> -	if (odr_bits < 0)
+> -		return odr_bits;
+> +	for (i = 0; i < ARRAY_SIZE(fxas21002c_odr_values); i++)
+
+	for (unsigned int i = 0; ...
+
+> +		if (fxas21002c_odr_values[i][0] == odr &&
+> +		    fxas21002c_odr_values[i][1] == micro)
+> +			return fxas21002c_write(data, F_DR, i);
+>  
+> -	return fxas21002c_write(data, F_DR, odr_bits);
+> +	return -EINVAL;
+>  }
+
+
