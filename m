@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899086;
-	b=r272rNKs2ku2EEcs/LaP5cdrkobhpy36i28SxOYKKZFRX8niig190GbazGF/UPKkQ76r
-	 DifCQk2jq/xkW5IB79I9/eOxIuMKhaOXll2KGF7JRNgvV/66bUfuslqpLZMtF7D7rfE5x
-	 24KxA7Zbc+5WK/FDArJfkYJh6va5CGN8l0A3yMECKH2E+hh+Ck084ryjKyzhAyNHvOjKk
-	 /cluyLXnGNkIYrkftXgv2zvs0rXfbpwu5JsVM5K3fhoyCwLUPMu04rYmU/sTweZ9jpdGs
-	 6mngITxHvBeZyGJMGfdnwBAJ+6SIPGzQjAeiuDTZZfpWaDf9smCaLqJ2wqWkERozxQg==
+	t=1798899564;
+	b=IR6TgJKlMgOYpprFtCHkCMEvjzdsLVwAqBubj+6N4KB7S1TU2owmXokIXRTZ3ucWBJcm
+	 fCn3uujeO0L5umpqBuNqbPRogIfN4yLlh9Q7scD9V8nSlqeTpKqfgMItAoMeVwko+lMq8
+	 LVVYojzT0y0YiFxT4Iq3k7DyDE1APb886bXiP0KfhaYupqW61mX9+2LC8uuHsCximWyTl
+	 fzBNRPaCTSzdUpkuPtDk8z7Rh6l2pseb3EMw7UOhQZGewxUurP+AlFiyIUYFb1if5hFq3
+	 BljYToge6ksHwqOBzBjUbtKbEWj0tI/uIt7od7NZSDTdKJ7QKAtN9q8tzIuCK7Ao2Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899564;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9JjgrJxnxD5pVXB3S8dgS1QcSd/uGlvUtbwDy+lpWlg=;
-	b=WLnWxdLcUlFwgOdTKnWfb7kIBcGWbKsBDvTUJoCoaQHvB30m3iV8JUUqgSVfXAobVbsa
-	 Z+VxFNbUklBO2+YZEbkJkT5lDae+IQJufnAOMv1/0G+4HHBPkO0QTDPiI6/FVA1juxzuw
-	 +0CTyNOtsZuL+4fzHfKZwYRPYMKaPTl3gJQKm/xhp0N41EE0XZ+FJSe/Z5uaJgQIiTjJ7
-	 qndq20C3j0pknpZ4pcSMazer25zayf6KwHzCLVpvRZMaPrV2ANNXiLl1xp2mDSmtAFf2S
-	 Kx8TfakYQq30fKEKEmi9jQRVubkpSUSLfpMdBA+ou5xlISI40CdTX+pcq1nFd2sGYMA==
+	bh=NwZ09AVHqITgMQT4ZfkZ0vLM37lmnpQy2ytLe92mEYU=;
+	b=ad/ZxdYIsVJT93VjILSQZ6ip4U7YUVwgOrzghgo5mch4Dy6tQi/bGMfb1SqhZOd9MQDx
+	 /HpJyf4u+nGCwBBa07NYYtK5/qXRsFBjTKtSb4mM4FLeE0REwy6R2mJFZAAXtBaANXIZ5
+	 b7i/Z8AZW0xpkr0jb6DnEF5eb2Yty54FaZodCqNvuc8B7q37lzZuBjWzyHP4uum/Z2l/H
+	 MbjJcelS+pGgzmSd0IxiK9HGlkAfLHzX7/Mk34rAEmbanUYBcMO1Ee7G7nMx7JzKHsBys
+	 FZ3nYGxAAfhwzoZzLZFrO8Dwpm8Luai5wNFbuVVQelUl36487YCe1XJ72MkoGqpZWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJA6JpV0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiIKmSnD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CAC606A31F;
-	Sat,  2 Jan 2027 14:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BE7606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:19:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJA6JpV0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C741F000C4;
-	Sat,  2 Jan 2027 14:11:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiIKmSnD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB8B1F000C4;
+	Sat,  2 Jan 2027 14:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798899086;
-	bh=9JjgrJxnxD5pVXB3S8dgS1QcSd/uGlvUtbwDy+lpWlg=;
+	s=k20260515; t=1798899564;
+	bh=NwZ09AVHqITgMQT4ZfkZ0vLM37lmnpQy2ytLe92mEYU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oJA6JpV0nkARBNPQPGprMhSOzi0Kg1IlbSyq4yt7wxFEWkTgtAUrjPmmxID3g8jy/
-	 g+BwLGpFJSeO5xXO7f9DxtaJoYVNA1byehJDJLSn8GHdRIxYQHVEJL8YujquJfI5Mw
-	 fwMLwShXzsJ3dVcpV0H0y6ReOobZA8w/L1ZjeYkSs0hq1AkrtHy5DtwayA1T86jUap
-	 cUztrVvlSbOXmgibLu6cprQq2v9WNwro/zrZlJp18NiBOz4b88Hj0t1FCymYKXvoSB
-	 TYtMKVgFyj3VOVOpxcuWjS6p13mlXejaBY/S9NicEcdxnweht2OQ635YTE1metFAFn
-	 /lHySJW9SZ+2A==
-Date: Sat, 2 Jan 2027 14:11:14 +0000
+	b=XiIKmSnDWpSqRV1LoyALV6KdV7Z6WkIR196pGLusCeCNa7QbSrVZRzJViiCHe8v3x
+	 PpSxZ/BHMrj4/VBBWUcLipruggLAdLwd/AvlZrwxd5xqRcOee+w2oKn3EIgUdNSY0+
+	 fTIslGvv0Qi1QSOc6d5xF1GC85hlcE5p1lmk/BkaXJh8uUoZp1vLqUD1xmASRJvbKc
+	 AYkl3RSxYNqsbP21RRJy0DGFQlDQv66+ywb+eqd44/v42bBG8YScfcA4egqz8GU4aQ
+	 x8tl5cGaeJfnJbUTQetN+MZuFXWGXo8xvJLfaAl59Q0nnorjq9fyPoV1XdRForUFYb
+	 rhJgauKrKc28Q==
+Date: Sat, 2 Jan 2027 14:19:15 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Cc: nanami@yosoro.hk, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer
- Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
- Ghiti <alex@ghiti.fr>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org
-Subject: Re: [PATCH 2/3] iio: adc: canaan-k230: Add Canaan Kendryte K230 SAR
- ADC driver
-Message-ID: <20270102141114.55b7ce66@jic23-hlaptop>
-In-Reply-To: <20270101-k230-adc-v1-v1-2-44bda47fdd35@yosoro.hk>
-References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
-	<20270101-k230-adc-v1-v1-2-44bda47fdd35@yosoro.hk>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: linux-iio@vger.kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, paresh.chaudhary@rockwellcollins.com,
+ patrick.havelange@essensium.com, matthew.weber@rockwellcollins.com, Andrea
+ Merello <andrea.merello@gmail.com>
+Subject: Re: [PATCH] iio: temperature: max31856: Avoid applying the cold
+ junction offset twice
+Message-ID: <20270102141915.4eb1c653@jic23-hlaptop>
+In-Reply-To: <20270101121413.826-1-carsonwhite060@gmail.com>
+References: <20270101121413.826-1-carsonwhite060@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -71,42 +65,98 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 01 Jan 2027 18:14:24 +0800
-Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org> wrote:
+On Fri,  1 Jan 2027 21:14:13 +0900
+Carson White <carsonwhite060@gmail.com> wrote:
 
-> From: Albert Wong <nanami@yosoro.hk>
+> When the internal cold junction sensor is enabled, the MAX31856
+> already includes the offset programmed in CJTO in the temperature
+> reported by CJTH and CJTL. The driver adds the offset a second time,
+> treating the signed byte in units of 1/16 degree C as an unsigned
+> value in units of 1/64 degree C.
 > 
-> Add an IIO driver for the 6-channel 12-bit low-speed SAR ADC integrated
-> in the Canaan Kendryte K230 SoC, supporting single-shot direct reads and
-> voltage scaling from the external AVDD1P8_ADC reference supply.
+> For example, with CJTO set to 0xf0 (-1 degree C) and CJTH:CJTL
+> reporting 0x1800 (24 degrees C), the driver adds 240 to the raw
+> value of 1536 and reports 27.75 degrees C instead.
 > 
-> Datasheet: https://kendryte-download.canaan-creative.com/developer/k230/HDK/K230%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
-> Signed-off-by: Albert Wong <nanami@yosoro.hk>
+> Read just CJTH and CJTL in one transfer and sign-extend the result
+> before discarding the two unused low bits. This leaves the
+> thermocouple channel unchanged.
+> 
+> Fixes: fb55a51310d1 ("iio:temperature: Add MAX31856 thermocouple support")
+> Signed-off-by: Carson White <carsonwhite060@gmail.com>
 
-Very nice. My one comment is really trivial so if nothing else
-comes in I'll probably tweak that whilst applying.
++CC Andrea who contributed various fixes and features to this driver.
 
-Thanks,
+I took a very quick look at the datasheet and agree with your interpretation
+that the value is added by the device.  So it's a calibbias type signal in 
+IIO terms, not an offset one.
+
+It is an odd one as I guess all known boards out there leave the register set to
+0 and so it has no effect as you call out below.  Still that only effects
+whether we call it out as something to backport or not.
+
+Anyhow, hopefully someone familiar with the part can take a look.
 
 Jonathan
 
-> diff --git a/drivers/iio/adc/canaan-k230-adc.c b/drivers/iio/adc/canaan-k230-adc.c
-> new file mode 100644
-> index 000000000..2e9a55c4e
-> --- /dev/null
-> +++ b/drivers/iio/adc/canaan-k230-adc.c
-...
 
 
-
-> +
-> +static const struct of_device_id k230_adc_of_match[] = {
-> +	{ .compatible = "canaan,k230-adc", },
-
-No need for the comma after the "
-
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, k230_adc_of_match);
-
+> ---
+> The MAX31856 data sheet describes registers 0x09 to 0x0b on pp. 23-24:
+> https://www.analog.com/media/en/technical-documentation/data-sheets/max31856.pdf#page=23
+> 
+> I found this by code inspection. The driver does not program CJTO and
+> the reset value is zero, so the default configuration is unaffected.
+> I have no hardware report or known board firmware setting a nonzero
+> offset. I am not requesting an expedited backport.
+> 
+> I cross-compiled max31856.o for ARM and ran the extracted C function
+> with simulated register reads under QEMU. I checked zero, positive
+> and negative offsets, negative temperatures, the thermocouple channel
+> and open-circuit fault handling. I have not tested on hardware.
+> 
+> I used Coevon to trace the read path. Codex assisted with the analysis,
+> patch, tests and write-up.
+> 
+>  drivers/iio/temperature/max31856.c | 18 +++---------------
+>  1 file changed, 3 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/iio/temperature/max31856.c b/drivers/iio/temperature/max31856.c
+> index 061f6fe6d..45ea48ff9 100644
+> --- a/drivers/iio/temperature/max31856.c
+> +++ b/drivers/iio/temperature/max31856.c
+> @@ -157,7 +157,7 @@ static int max31856_thermocouple_read(struct max31856_data *data,
+>  				      struct iio_chan_spec const *chan,
+>  				      int *val)
+>  {
+> -	int ret, offset_cjto;
+> +	int ret;
+>  	u8 reg_val[3];
+>  
+>  	switch (chan->channel2) {
+> @@ -177,22 +177,10 @@ static int max31856_thermocouple_read(struct max31856_data *data,
+>  		break;
+>  
+>  	case IIO_MOD_TEMP_AMBIENT:
+> -		/*
+> -		 * Multibyte Read
+> -		 * MAX31856_CJTO_REG, MAX31856_CJTH_REG, MAX31856_CJTL_REG
+> -		 */
+> -		ret = max31856_read(data, MAX31856_CJTO_REG, reg_val, 3);
+> +		ret = max31856_read(data, MAX31856_CJTH_REG, reg_val, 2);
+>  		if (ret)
+>  			return ret;
+> -		/* Get Cold Junction Temp. offset register value */
+> -		offset_cjto = reg_val[0];
+> -		/* Get CJTH and CJTL value and skip last 2 dead bits of CJTL */
+> -		*val = get_unaligned_be16(&reg_val[1]) >> 2;
+> -		/* As per datasheet add offset into CJTH and CJTL */
+> -		*val += offset_cjto;
+> -		/* Check 7th bit of CJTH reg. value for sign */
+> -		if (reg_val[1] & 0x80)
+> -			*val -= 0x4000;
+> +		*val = (s16)get_unaligned_be16(reg_val) >> 2;
+>  		break;
+>  
+>  	default:
 
