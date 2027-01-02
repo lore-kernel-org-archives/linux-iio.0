@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798910775;
-	b=Tqx8bxt6DKWMKNkeZM9GThSiG7qrepxNPtO8Zt1EE22UnFJ31HzxNWiZSpX2TSBP7OwD
-	 zpR0sf7pEzsp5JnNRlJbP+bwFa49ZbBdZm34LTJfeRzgTEbCLjfc2lxV/ZbzMG+aYQVrn
-	 NFT3Eppn09EdH9tQwV36HJrWr+yaUiH1GiVYxJXUE2vzVn3WxSVYH6LGxF6mNuhDF3fku
-	 n+FUpsSh9oyO+MjErW1tgW3Ds75+13YxR+EYuTtn5jueTrcpElgjCii+RF/Yug+9uJAkq
-	 0h52K8K1jHyyMP0gC8v7xmdV3fWm1iH6+NognSI/zILpe59+mdPOihS7sGB6xn+MDEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798910775;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gsbl+hTrsW0DoweUK0bIy3L3yDMZFMk2Xl5hUrW9w4A=;
-	b=wCJMCL0bVL0dSFZwL1wBNwOvNYa4I9uChdBdH97CKpZzQn8vG+1lBUAJEX5Y+MQTfW3O
-	 qw0i1DSugqcnTn+V+IiiGUcPAA1/NfgBF3ooEC2xs1PdyR9rMHRJH/oAG+ljQP+JYkpe+
-	 NMv72q/bwEyP+0URiNIYaCamy1q28hkiINOPqUDFh95xqzDSG8Qp5HDlkU48U897bIsgO
-	 1taBh2iP4qAwyeu5rJ+VUmd0i/hQvNOTx24EG+KwA6pu0M3Xq5cdb8gKavK3LHolVcjp9
-	 mOaYueOCxPAZzJCyJVIrdTPI8v2V8WCP8vwbaLOjBjKdoP1GV/q1Yu81MH6e7QPffPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2bNt+xY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BAA606A689
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 17:26:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798911398;
+	b=wefESn8XscEWJG6mzqIk1Av1YvYdzq6f+fXpn42AC5TDbjqYNbYBiAxd76H4h278/cEv
+	 dVvfVn9KV8nU5jVqsZFx44SiPcI1OCuhjOuZFdX/y/zKvUHlAEANPssxEVykSogMQax+u
+	 B6CnC+gytua5FmlavdRpwTQpSuB+wszVh+BGuK1J26y0THxxpHDk3mj/di/4i3fwMZPr8
+	 h3Z/70QRz8ZkGeTdRQskjwoxjddQ34LPoN366p13wouImVKZAkvw9DECHrCUX4A5cBAT2
+	 XsJARON32y/5zEO7hM59oRCqXpHMpTfYzJu+e1oni2GG4wOktVU8Nl3lbtWm+J6Yl9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798911398;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Aomt6+r8WJveh/R9vZpLy0wxz1CvwNAA6O4XEWVCRtY=;
+	b=T2gKs5kwm545hPdOCE+Tr+KNI1Rdq58iis4GhNazeFYdwgSict5CY7k8eSXF2nlG2lGN
+	 Lk4O1pESkry+mhmd7xzDJw9Ha2uAjXNgPQ0Ty1jbAA9L2jn62DROedqeZ/1FB7vqqFCxd
+	 6D5zKHrPtPYuk7PPpwMAvozpX0IiED15LfQ9WnA9976Bz2E3yhljeeAdjJLGjSxAoSK6l
+	 8SRhT24OqaiJCfS2YRdoT2eavVcvxAuFxhA4QSgCOVlc6yhas49QTdMlDQIRyGlooinC7
+	 sBO2hGonstMzBAfrnjIKVemJ1cYndpSSunnEaAWk016bFmOgOa1m6X+gLVHtfUz5N8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HBDwAJ+N;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 814A7606A31F;
+	Sat,  2 Jan 2027 17:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814A7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2bNt+xY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798910775;
-	b=VjCoWriJV7Y721QiixH5UjK4byIm8P5+yYpDXqwspHhDoiOnyn9B06OgHLtl4Tu5GjQJ
-	 8jhrAaqQ9bhfyBZuZ38Pj9+smKzCbDNFWpIzOXChHHf8egPjEPhzuytbVYAomizXldanf
-	 EEpGtov6TqilKkqzV2FloEtcUq6gns4u6qE+hw4RlOpN+DZcnglmXYhknTPJ48e2P6xGx
-	 8qLEK9E0oK+FIaxOjDWlHqNtxFS+DT5e2zvEbbJ/Qp3aL7MMgRwHQBxnWThsyvHZCbmIZ
-	 rK2BN7Xx2wBvblwULa0zoVYgiGvieL3EfYgPXmWtshAaPoQ8qDFSDwHE3aVKXjqWGAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798910775;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gsbl+hTrsW0DoweUK0bIy3L3yDMZFMk2Xl5hUrW9w4A=;
-	b=p8ilHR3wrGevgNPmsbclocmbjVRiJlzq67j+sFAXFVTVrVOHbvqkyr0tP1bI0O+2QVzp
-	 H6MDIJRona5Xtky9cRk3fGKtdKlhC99LxFZz0CyTT4pml0yyFkB4gM+JgUzD2vq9NZTmV
-	 LVQZQ+cRhneNRba9OIDk4rFfZBwmRJHmF0y6lhosDU8EErh/HTbXHBtWMh8/7DneBmGxv
-	 dA7vKo5+m4zrLT5qIBbpL2HaW7HbQyim3euWVuadAVZP1rqkSu+Dm9GM6Emzw/wKS+Cag
-	 BMN+fHNZ+T7/ecQU6RJtFaLJ//spOiaqaaa4+5+8dxrE44nE4XQDnGKQvDwMXqwaRmA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF4831F000CA;
-	Sat,  2 Jan 2027 17:26:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798910775;
-	bh=gsbl+hTrsW0DoweUK0bIy3L3yDMZFMk2Xl5hUrW9w4A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k2bNt+xYMhwxLFlRCqHuFMgcG21U+8rZBwrswwZCTKR+cHIzECPO2AenDrFrnYJea
-	 MbS7UYLX+MtFrRFTHBrU4bzyRdNPzwr537dSPZEUwvLr7lUg12HS1enk1aj4jLaU92
-	 Cw8MWuFhkdh3MoP+HbrdKq/epIP81vqtrsHblfvBjOy8lmMp2n2IwvrK16aR9MApd/
-	 CAcjO/qzXr/1KE1lkq41vr7+kQu241+3oqMWpCDI36IrzkEtYw4ZjspN9tiEuNwVG+
-	 4j5k2+V2I59/E3VPih9Zsnq05SIXJe/M++uhqxuGVwQngnuNuW3xtXt4ss1X7Op78T
-	 UL8iHsiAgDwyQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D1CD59680;
-	Sat,  2 Jan 2027 17:26:14 +0000 (UTC)
-From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 12:25:51 -0500
-Subject: [PATCH 3/3] iio: amplifiers: hmc425a: use guard(mutex) and
- scoped_guard() for locking
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HBDwAJ+N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=Aomt6+r8WJveh/R9vZpLy0wxz1CvwNAA6O
+	4XEWVCRtY=; b=HBDwAJ+N8pf/f/aj2lZFqvgffkoYusaHJHsNgqgb5+sQCv38Oo
+	oiG6bOsZkvtLLmxXF2XKMA5RFqjcULxuq/il4mYneZoyhIBe11NcxC7yzF/d374f
+	+kzNyHgweZ6yjqifkwLchN1ULkCiQS3If0IY0Q9wBk3b2P8RrYU8VLSY4=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQC3hjqcNTlrGglXAA--.61424S2;
+	Sun, 03 Jan 2027 01:36:28 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Weidong Wang <weidongw@illinois.edu>,
+	Brian Norris <briannorris@chromium.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] iio: light: rpr0521: runtime PM deadlock between rpr0521_runtime_suspend() and data->lock
+Date: Sun,  3 Jan 2027 01:34:53 +0800
+Message-ID: <20270102173453.1748-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -83,140 +64,96 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-iio-guard-mutex-series-v1-3-53fb28228eef@mailum.com>
-References: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
-In-Reply-To: <20270102-iio-guard-mutex-series-v1-0-53fb28228eef@mailum.com>
-To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- Andy Shevchenko <andy@kernel.org>, Andreas Klinger <ak@it-klinger.de>
-Cc: linux@analog.com, linux-iio@vger.kernel.org, 
- Joseph Morse <still_@mailum.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798910767; l=2968;
- i=still_@mailum.com; h=from:subject:message-id;
- bh=OWg8J7peCaZLyq8bn6mGyeKKPB4ruF/g5skkoCxRu5Q=;
- b=nRr0OU8Z2+0jjCGtDqz9TK88h6QRSpsXYXKtaPQZTGCWeonAzqgBK83FhBjhYb4vkMXaBbcu2
- Nzs5FPlcw1uDWaChHEpTAHvqpAdSEzqpM2xweL0oYPsrrGg60gdBzTb
-X-Developer-Key: i=still_@mailum.com; a=ed25519;
- pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
-X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
- auth_id=2077
-X-Original-From: Joseph Morse <still_@mailum.com>
-Reply-To: still_@mailum.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQC3hjqcNTlrGglXAA--.61424S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZw1DJF4UZw1xuw4kAr43Wrg_yoWrJr4kpr
+	W3uFZ2yw1kG348KrsrZw1F9a95Gws8JFWDJr9Ygas7C3W3C3Z5tF15Z3WIqFWjyrWDJw1q
+	qryxAa45CF1UtFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUydMaDUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQEACWs4JQCQ1wAAs4
 
-From: Joseph Morse <still_@mailum.com>
+Hi maintainers,
 
-Replace manual mutex_lock() and mutex_unlock() calls with guard(mutex)
-and scoped_guard(mutex) in the read, write, and powerdown callbacks.
-This lets each branch return directly instead of breaking out to a
-shared unlock dance at the bottom of the function. As a bonus, nobody
-can accidentally add a new early return later and leave the mutex
-locked forever.
+A static concurrency/deadlock analysis tool flagged a runtime PM
+deadlock in drivers/iio/light/rpr0521.c (inspected on mainline commit
+ec4bfec84a86 and iio.git fixes-togreg), which we confirmed by manual
+inspection and reproduced in QEMU. (Note: this is separate from the
+recently applied runtime PM reference-leak fix on enable failure in
+rpr0521_set_power_state(), Message-ID:
+<20261223-kbug-l3371-v1-1-d0964f98d107@illinois.edu>.)
 
-Signed-off-by: Joseph Morse <still_@mailum.com>
----
- drivers/iio/amplifiers/hmc425a.c | 42 +++++++++++++++++++---------------------
- 1 file changed, 20 insertions(+), 22 deletions(-)
+Root Cause & Locking Cycle
+--------------------------
+rpr0521_probe() enables runtime PM with a 2000 ms autosuspend delay.
+Commit efa86e9fa82e ("iio: light: Add support for ROHM RPR0521 sensor")
+introduced rpr0521_runtime_suspend() acquiring data->lock while the
+runtime PM core holds &data->client->dev in RPM_SUSPENDING, together
+with the rpr0521_read_info_raw() path, and commit e12ffd241c00 ("iio:
+light: rpr0521 triggered buffer") added rpr0521_buffer_preenable() and
+the *_need_en/*_need_dis state tracking.
 
-diff --git a/drivers/iio/amplifiers/hmc425a.c b/drivers/iio/amplifiers/hmc425a.c
-index 85bfc8dcc5fb00b0b0753ceee5bfae90b7dd171a..094ee64a70f22b9b51f4dfabbb430ad37c242d54 100644
---- a/drivers/iio/amplifiers/hmc425a.c
-+++ b/drivers/iio/amplifiers/hmc425a.c
-@@ -6,6 +6,7 @@
-  */
- 
- #include <linux/bits.h>
-+#include <linux/cleanup.h>
- #include <linux/bitops.h>
- #include <linux/device.h>
- #include <linux/err.h>
-@@ -15,6 +16,7 @@
- #include <linux/kernel.h>
- #include <linux/math.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
- #include <linux/slab.h>
-@@ -171,20 +173,18 @@ static int hmc425a_read_raw(struct iio_dev *indio_dev,
- 	struct hmc425a_state *st = iio_priv(indio_dev);
- 	int ret;
- 
--	mutex_lock(&st->lock);
-+	guard(mutex)(&st->lock);
-+
- 	switch (m) {
- 	case IIO_CHAN_INFO_HARDWAREGAIN:
- 		ret = code_to_gain_dB(st, val, val2);
- 		if (ret)
--			break;
--		ret = IIO_VAL_INT_PLUS_MICRO_DB;
--		break;
-+			return ret;
-+
-+		return IIO_VAL_INT_PLUS_MICRO_DB;
- 	default:
--		ret = -EINVAL;
-+		return -EINVAL;
- 	}
--	mutex_unlock(&st->lock);
--
--	return ret;
- };
- 
- static int hmc425a_write_raw(struct iio_dev *indio_dev,
-@@ -194,22 +194,19 @@ static int hmc425a_write_raw(struct iio_dev *indio_dev,
- 	struct hmc425a_state *st = iio_priv(indio_dev);
- 	int code = 0, ret;
- 
--	mutex_lock(&st->lock);
-+	guard(mutex)(&st->lock);
-+
- 	switch (mask) {
- 	case IIO_CHAN_INFO_HARDWAREGAIN:
- 		ret = gain_dB_to_code(st, val, val2, &code);
- 		if (ret)
--			break;
--		st->gain = code;
-+			return ret;
- 
--		ret = hmc425a_write(indio_dev, st->gain);
--		break;
-+		st->gain = code;
-+		return hmc425a_write(indio_dev, st->gain);
- 	default:
--		ret = -EINVAL;
-+		return -EINVAL;
- 	}
--	mutex_unlock(&st->lock);
--
--	return ret;
- }
- 
- static int hmc425a_write_raw_get_fmt(struct iio_dev *indio_dev,
-@@ -254,11 +251,12 @@ static ssize_t ltc6373_write_powerdown(struct iio_dev *indio_dev,
- 	if (ret)
- 		return ret;
- 
--	mutex_lock(&st->lock);
--	st->powerdown = powerdown;
--	code = (powerdown) ? LTC6373_SHUTDOWN : st->gain;
--	hmc425a_write(indio_dev, code);
--	mutex_unlock(&st->lock);
-+	scoped_guard(mutex, &st->lock) {
-+		st->powerdown = powerdown;
-+		code = (powerdown) ? LTC6373_SHUTDOWN : st->gain;
-+		hmc425a_write(indio_dev, code);
-+	}
-+
- 	return len;
- }
- 
+Meanwhile, both rpr0521_read_info_raw() (via guard(mutex)(&data->lock))
+and rpr0521_buffer_preenable() (via mutex_lock(&data->lock)) hold
+data->lock while calling rpr0521_set_power_state(data, true, ...),
+which calls pm_runtime_resume_and_get(&data->client->dev). When runtime
+autosuspend runs concurrently with either entry point, rpm_resume()
+sleeps waiting for RPM_SUSPENDING to complete while
+rpr0521_runtime_suspend() blocks on data->lock:
 
--- 
-2.47.3
+  rpm_suspend() [device in RPM_SUSPENDING]
+    -> rpr0521_runtime_suspend()
+      -> mutex_lock(&data->lock) [blocks]
 
+  rpr0521_read_info_raw() / rpr0521_buffer_preenable() [holds data->lock]
+    -> rpr0521_set_power_state(data, true, ...)
+      -> pm_runtime_resume_and_get(&data->client->dev)
+        -> rpm_resume() [waits for RPM_SUSPENDING]
+
+Because this cycle crosses a mutex and the runtime PM waitqueue,
+lockdep does not report it, and both tasks hang permanently in D state.
+
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y,
+CONFIG_DETECT_HUNG_TASK=y) on ec4bfec84a86, an out-of-tree module with
+a simulated regmap (using a kprobe delay at rpr0521_runtime_suspend())
+raced pm_runtime_suspend() against rpr0521_buffer_preenable(). Both
+tasks blocked in mutual D-state wait across our 4.5s watchdog window
+and produced khungtaskd blocked-task stack traces. No physical RPR0521
+hardware was tested.
+
+Design Questions
+----------------
+1. Currently rpr0521_set_power_state() updates als_ps_need_en /
+   pxs_ps_need_en before calling pm_runtime_resume_and_get() so
+   rpr0521_runtime_resume() knows which channels to enable and sleeps
+   100 ms for the first measurement result. Once
+   pm_runtime_resume_and_get() is moved outside data->lock,
+   rpr0521_runtime_resume() runs before rpr0521_set_power_state() can
+   take data->lock to update those flags. How would you prefer to split
+   channel enablement, error handling (keeping in mind maintainers'
+   feedback on the earlier thread regarding unnecessary rollback
+   complexity), and the 100 ms settling delay between
+   rpr0521_runtime_resume() and rpr0521_set_power_state()?
+2. If the outer data->lock is dropped around rpr0521_set_power_state()
+   in rpr0521_read_info_raw(), should rpr0521_write_raw() (for example
+   IIO_CHAN_INFO_SAMP_FREQ modifying RPR0521_REG_MODE_CTRL without
+   iio_device_claim_direct()) or other regmap accessors while
+   RPM_SUSPENDED also be coordinated with runtime PM / direct mode?
+
+Best regards,
+Pei Wang
 
