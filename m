@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798902475;
-	b=z8TYSIulpYNz/jhKRXgXeSn+lhhpbVbqkrM2Sxq5KrBuMXBzMe+l6YE2GBUE+ZmAkfvY
-	 RTeGScwGtHf7lG8QpKYn5+Dx3QaujM7u7rqpRpjs98+H1ruKCQtp45jDJbyoODWzcweih
-	 H4VkVNCOTqVCSbYhQ9+3ERBmV9rYs4zuE0/AZshjhl8jdIN/cylIXUsrARymmBCnv2SUl
-	 eV7OnuKIRlPR52PSe+6TPDA6hHdDSF0ScIgWWPo/XJ6hZIhVChsDluJH9odfCQ1dcPHAt
-	 c5m3a2kAXzj/2JSrQ5muBAXAD0aasp2FcuRagi2CnNOTL/amDsI2DwoVjT/2paveYCA==
+	t=1798902819;
+	b=5qagYoMssquhMLKjRW22+TqI1ygcqQTJiJgKDtuZb5WmVvygUGqr8i8Lgd5bnVhSz6V7
+	 zScA04c02zOPdpDUsu26ixnGhl8L1gtkYkiCeHp1fuqa6RdwDhotrcd+toquZ/UzQFOsV
+	 lWXkRdd10Sxi6exb7M8TzYl5VcbyXRYsclEARLK9/F0rPAhtVwLA3Pymk2kx141oOaIC+
+	 L2Ea7bD3ottlhmIzwogVoMEPAYtjXs5/t4LaattIDTpV84551YFcJvK/zpG6Wudp7cjWF
+	 PyFqNVoPpA8v1UhcuC9V/42KdyEz9zJRWPFvCdS7SXxF0MN71rNm2MvL2uWxR91+PTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798902475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798902819;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2GXVPE+qfsDLu0RpTvqTsygOQ6C8NcL6z0CLzWDs0eM=;
-	b=uonVitlKzmF0lpPXq/vOb+IOhkrcnsBWcnzSb19afLuF9h9E6Pn7CyUV0Twol1b2Glf1
-	 GQ7sGg4TqkPfuAuLjOkPfeNJWPKvi6vIWB6/vr8pWWVrhtihPa5JIHhG9IVedHEBmOFLI
-	 UmM6wk6Gdzn1mPkINVUGmXPpsGLZ+5wvdc/l4iZCLa9zxdUYTJdytEV5CtBjFuDHrdpxw
-	 kEA8x1r1wcJuhEqBpjTsP8T/paYp7mlJdmYT26wIWZasY8FJ4FC+uqDmj9HLAkWClfVdD
-	 gzdsiorbmDK41r0MjC9Z0qzP5IvnjoC6JT4pP+46TFtlF7kW+fvve/cbDwSup7KIkgw==
+	bh=XvJxUx/7TEwmro2zTNiNEIdVo/3WG4qlTVl5R/QFusI=;
+	b=v0SiwjA8Hp2UZCiDJhczj31Fbt8zve7mJL6d8CNbQdIHiyJYfcR1TFEXVtHgt0XBJtN+
+	 /SUVcFIRPYAN7uL2nb8g9IVKY9O6Wq9MJKqJU/haH6AwAcNQbECkQ8+JsEs/fbdOGg9j2
+	 6TNPiGoXKZiTSQVzbazpbVOLBeDUCMbaZFwimVwrua5I3dC3LRYQmCKoHl4EnxE97xFu3
+	 Wutkx53UHx5ov2dVntZYuwV04v1TgErnRV6WfUYuk8oB5nhe9GvOkVexCuBCLINhWKhTU
+	 Ie/r8fmGa8UO/PF6xQDmzjtALF8sKWC2kl+QZpghF+rwElQ+fN4RZC8ndrUD4LsM1lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fvx202O1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L59NzhFz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FA7606A31F;
-	Sat,  2 Jan 2027 15:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C231606A68A
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 15:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fvx202O1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DCA91F000C4;
-	Sat,  2 Jan 2027 15:07:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L59NzhFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18E91F000C4;
+	Sat,  2 Jan 2027 15:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798902475;
-	bh=2GXVPE+qfsDLu0RpTvqTsygOQ6C8NcL6z0CLzWDs0eM=;
+	s=k20260515; t=1798902819;
+	bh=XvJxUx/7TEwmro2zTNiNEIdVo/3WG4qlTVl5R/QFusI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Fvx202O1jti17cMe713kMqwn6Tt4u0tgb1ckTNANC12cXXISimiYztzqDO8wv38Yy
-	 1lguiJybFANVb0jGgCjWfEqBieanhgzyJ2lO+p9l4IdxdZdsZYjDQLn+XU7CnWlZm3
-	 RMOmnyoOdxYHRfhl8ZtVdxi3FFab7n6JYMXrqr+qFH9GTjaXwVcZR6KaYU5fubzYlG
-	 M+e4ERFJqhT1/DTOankOxe33OC8Bs15oEts9t6P3PoFUloUyhVsyymQd929IiiMO3R
-	 jFexPTmotKOnywi5vYnGOXrOo8lIvR8mH3ezpK7d5MRXamFLMlV8C8GQYn3ceNPtU3
-	 bjrr1wdzmIZWQ==
-Date: Sat, 2 Jan 2027 15:07:46 +0000
+	b=L59NzhFzCMt3TH8TgaVXOFNotM+3tL2zYMsUvohv/++rDIFJnpqZmKG+DxPLBRDDz
+	 ntuONzl8akXxrxO+6QbYIdEZFw5kPLe1ncFFZZN8eJWNOCvmPiba/VPku6lZsuHrBu
+	 gfylkHuxCh21BCKPeYka9h0xym0srMXPFzgB1w6Z+3NZHy5Ga7ReCVJjqhPAH1gYUd
+	 Ez/2msJDud7s43im//GvDZzXfwj6+Mr/qLx2KpKGqWTghjfsjx++FW5chf9bAVG26d
+	 UWf5r7H+Sao2PvCul3RJT9LaDjyuvJ910TA39VraiX0RdOZB7HAreE51FOlhO2x9a1
+	 v9V8Z+gFTmp8w==
+Date: Sat, 2 Jan 2027 15:13:31 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-Cc: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: imu: inv_icm42600: fix suspend deadlock when
- wakeup is enabled
-Message-ID: <20270102150746.21d8e054@jic23-hlaptop>
-In-Reply-To: <20270101154808.5976-1-wang-p23@mails.tsinghua.edu.cn>
-References: <20270101154808.5976-1-wang-p23@mails.tsinghua.edu.cn>
+To: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
+Cc: still_@mailum.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH] iio: common: ms_sensors: use guard(mutex) for locking
+Message-ID: <20270102151331.31e3f352@jic23-hlaptop>
+In-Reply-To: <20270101-iio-ms-sensors-guard-v1-1-67379e4b7600@mailum.com>
+References: <20270101-iio-ms-sensors-guard-v1-1-67379e4b7600@mailum.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,37 +63,45 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 23:48:08 +0800
-Pei Wang <wang-p23@mails.tsinghua.edu.cn> wrote:
+On Fri, 01 Jan 2027 11:36:49 -0500
+Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org> wrote:
 
-> inv_icm42600_suspend() holds st->lock via guard(mutex)(&st->lock) across
-> the entire function and calls disable_irq(st->irq) when Wake-on-Motion
-> wakeup is active (st->apex.on && device_may_wakeup(accel_dev)). Because
-> disable_irq() waits in synchronize_irq() for an already-active threaded
-> IRQ handler to finish while inv_icm42600_irq_handler() still needs to
-> acquire st->lock, a concurrent sensor interrupt during system suspend
-> deadlocks:
+> From: Joseph Morse <still_@mailum.com>
 > 
->   inv_icm42600_suspend() [holds st->lock]
->     -> disable_irq(st->irq)
->       -> synchronize_irq(st->irq) [waits for threaded handler]  
+> Use guard(mutex) instead of manual mutex_lock() and mutex_unlock() calls
+> to clean up the error paths.
 > 
->   inv_icm42600_irq_handler() [threaded IRQ]
->     -> mutex_lock(&st->lock) [blocks]  
+> Signed-off-by: Joseph Morse <still_@mailum.com>
+> ---
+>  drivers/iio/common/ms_sensors/ms_sensors_i2c.c | 27 +++++++++-----------------
+>  1 file changed, 9 insertions(+), 18 deletions(-)
 > 
-> Replace guard(mutex)(&st->lock) with scoped_guard(mutex, &st->lock) so
-> enable_irq_wake(st->irq) and disable_irq(st->irq) are invoked after
-> st->lock is released. Moving IRQ reconfiguration after
-> inv_icm42600_set_pwr_mgmt0() also avoids leaving the IRQ disabled and
-> wake-enabled if power-mode configuration fails.
-> 
-> A static concurrency/deadlock analysis tool flagged this issue. I
-> confirmed the locking dependency by inspecting the code.
-> 
-> Fixes: 7586eb9b6799 ("iio: imu: inv_icm42600: add wakeup functionality for Wake-on-Motion")
-> Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-Looks correct to me, but I'll wait on Jean-Baptiste having time to look 
-at it.
+> diff --git a/drivers/iio/common/ms_sensors/ms_sensors_i2c.c b/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
+> index 1960a2ce82a8ba4895738a6cda67a6950077d272..076a8f12eb23bd0cdc66f9aec2a8f5ec9cae144b 100644
+> --- a/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
+> +++ b/drivers/iio/common/ms_sensors/ms_sensors_i2c.c
+> @@ -5,6 +5,7 @@
+>   * Copyright (c) 2015 Measurement-Specialties
+>   */
+>  
+> +#include <linux/cleanup.h>
+>  #include <linux/module.h>
+>  #include <linux/iio/iio.h>
+>  #include <linux/device.h>
+> @@ -318,9 +319,8 @@ ssize_t ms_sensors_show_battery_low(struct ms_ht_dev *dev_data,
+>  	int ret;
+>  	u8 config_reg;
+>  
+> -	mutex_lock(&dev_data->lock);
+> +	guard(mutex)(&dev_data->lock);
+
+Andy is normally the one to comment on this, but as guards() are a bit special
+an we want people to notice them, add a blank line after them (and before
+if they aren't visually separate for some other reason).
+
+Rather than waste time on a v2, I tweaked whilst applying.
+
+Applied to the testing branch of iio.git
 
 Thanks,
 
