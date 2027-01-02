@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895847;
-	b=Gwmyr/c8Uh4vSSQVAFYgIgW3hj+AepLScikd9stke/rk+Zn0IWrXreriTgLTLQPmjA8V
-	 MBLGaAKRGoMcNISrSVWHmaHCatqXKp+RTJF2oYeS2qKsoXIjojSlZKs9G/NXAZbkOxyis
-	 XIk5oJiM1vEP3uaEZbuqmwzQmMFUvjsLsl1kEZO5gBQryqSnnrTMMqc0m1K/wz4aGlxIx
-	 o9JvGSvTvzBY7ityur2c7GNKzbFRPjQZP1x5GDtfyNtlcxU+I9ZIr5+eGcDi1XfEJO3WY
-	 1H3+0CJ0LbZRb9g5qsdiyzMbwC6WE73d0ig7k4h0Lt+X8dkUDiiV2CQev/6VnelbO/Q==
+	t=1798897155;
+	b=4QdVIjMv4xorGfwqR3ofRvgTxSOm5UQGWfAKzBwTqMXZ/f92EGI/a4quo/lL2k1hgw02
+	 6h4aKRY/N+JHXHli9kyUEDhK310v3pCXSAwbjGutm9hvLRBkbDd5i5lMXcFfir41Bn7x4
+	 pQt29EJQrIHIqu1Pw96/b0+nI2a2a6LxwPAltufOKRiXk0TjxgI6y52XUGXLYb6mRDVH8
+	 Sd1moyutYNpz+Xqs/I0RpKUEqBzCdhDE8r5aAXsw8h4sekOMIII2PGAWq6kwX0P19r3+Z
+	 cARcHtLb94Oal6Mt7Kr8gRvI8aoitcDjmFkAjhIwomBbqF4iT1rk05vajVG7wQntxLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897155;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FPeFKge3R+vHX683HpBIPRfFm7l1YPpuRk3zcjHqfn4=;
-	b=GP7DuWOZBoUrfOeTQIBuuOs6hhEIQKeZVrCOwQomuWzu4AT80wwXXvq+jeKtsYRUExjf
-	 sGkmBk2ELYqCbEqP8nRSiR1WlKvWqgVFoDV68fFrexAzgBI1vtAsof3s/K5oQ+yC6BRjq
-	 9KTSNmMBS7onhZO/J4KixNNdhaGhp/NkGu6X9axXjb5eGPQmIarrrSQ90LWkWVIfz3534
-	 jEF45E69zhEj57N554gJ6Ca8Fq0gwxEYQaSOETaH8ihJassghEIXAxI/TUpRVy2gEO8Cv
-	 Ult6+Xv2cxNwYpa/fcgeyWPt+E/0rRHd1AlQLlbTQd1jYLbr8CavoTOUVk15Ern+UaA==
+	bh=fwqDBSItOw2Hpmaa0AwAb7JdtjGq43QYjqwySVdpOyI=;
+	b=Vw+e96h2kCvF7JMEyTaS3PA1LrQYn8VA5+5ccukvC+RishEHUBUbdRRND5I1oq+IJc83
+	 rXZIMglb4BK0XTCP85QmsqChT6aCXdaE0aS0cS5sf27aLEVwoui+BrFqc0Z2pPj7qJCMF
+	 FCdzphZ72/16C4nkcaX3pdHrLxiF+AcoAI1irWPMEGPRyXTXmBq0Vcirk+imupxSi1uk1
+	 FmteK1625dNm2UecjVrh7r3zE7IVx/X0rmW+B2X9NYEKgMF73a2klV1fQGN+TkTTyxyxS
+	 Lx57E/IIxNZrKonCiPT1BeTzIkDmucraQKTAbtVh6WBXN2rktbpDxNWRRp+0e5XLscA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvNW6BaH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmB03H9z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F959606A31F;
-	Sat,  2 Jan 2027 13:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250A1606A31F;
+	Sat,  2 Jan 2027 13:39:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvNW6BaH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3C01F000C4;
-	Sat,  2 Jan 2027 13:17:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmB03H9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7411F000C4;
+	Sat,  2 Jan 2027 13:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798895846;
-	bh=FPeFKge3R+vHX683HpBIPRfFm7l1YPpuRk3zcjHqfn4=;
+	s=k20260515; t=1798897154;
+	bh=fwqDBSItOw2Hpmaa0AwAb7JdtjGq43QYjqwySVdpOyI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VvNW6BaHI394hhVQSEclcr3Bxzp+lhqL3EIF7Qc5wAuAbOmhQNUyap71PCp+w/9At
-	 8zll/s5lYWU6Fb2EtxDbeT4Pg0TfxtAn4yNXQI42fPb9AyeeG2xsT/J33idMm92sQG
-	 GaC6cXmm5HUmEQ+HHmYGCpEO7U0IPrdZ1V6Td3qPYm827/uwB5z6Djpb80NwVwTsdP
-	 YRc0qB8aMsn7UaBu1oAZbv5ME9X3xhmYNHLtpwOz2K9lm9hufXuPOLEqHvf7WVAPd6
-	 mUzuwCYyooWh8AceP25kHX4uEOy1fF1Dqp9+LJNilAEfS95Po0VvIU4Lw38B+gXsAr
-	 GbjrtDwFbGosQ==
-Date: Sat, 2 Jan 2027 13:17:18 +0000
+	b=PmB03H9zOHyi8cUTa592hkKA70WCpEJk13iAk4U6/nkbVs6yhm8x2pMKEdQpvO7Uj
+	 9M45SfjIcrPA53lqdnaDd0+Y0g0A7W39SuYTvCjYuo/cm/r24MhHWeEcZ3m2bTU3h2
+	 GLorL7MIMc+W+4+/hupBrucKhKMBzNSnXtTQXRJnb36wrG4Gu0FGLKb8JAK9gkW4ak
+	 Ll/UiuxZmLCw9f08+ZUrWp9iHP3Ld8r873V7vrvsCDNBOrzc9P7cwAmcv3juxnSPz+
+	 IHrpuLg2aWAp35YljrtKL5SmGHPIhHFqzkXZFNnpYqNfyplZ4F4EBJ3ceDMO2+L1mM
+	 sjHPE2mSzDffA==
+Date: Sat, 2 Jan 2027 13:39:04 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Joshua Crofts
- <crofts@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] iio: trigger: serialize pollfunc attach/detach
- and fix loop configfs UAF
-Message-ID: <20270102131718.68d0ecc5@jic23-hlaptop>
-In-Reply-To: <20270101073943.3638705-1-0xbeac@gmail.com>
-References: <20270101073943.3638705-1-0xbeac@gmail.com>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: Haibo Chen <haibo.chen@nxp.com>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
+ <s.hauer@pengutronix.de>, linux-iio@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/2] iio: adc: imx93: handle runtime resume errors
+Message-ID: <20270102133904.0529b187@jic23-hlaptop>
+In-Reply-To: <20270101074555.110-2-liu1298662399@gmail.com>
+References: <20270101074555.110-1-liu1298662399@gmail.com>
+	<20270101074555.110-2-liu1298662399@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,60 +66,164 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 15:39:41 +0800
-Yuansheng Yang <0xbeac@gmail.com> wrote:
+On Fri,  1 Jan 2027 11:45:54 +0400
+Jiawen Liu <liu1298662399@gmail.com> wrote:
 
-> This 2-patch series serializes IIO trigger pollfunc attach/detach under
-> trig->pool_lock and fixes the configfs removal use-after-free in
-> iio-trig-loop:
+> An SCMI IPG clock error can make the i.MX95 ADC runtime resume
+> fail. A raw read still starts a conversion, and remove still accesses
+> registers and releases resources that the failed resume may have
+> released already.
 > 
-> 1. Hoist trig->pool_lock to iio_trigger_attach_poll_func() and
->    iio_trigger_detach_poll_func() so pool emptiness/weight checks,
->    set_trigger_state() transitions, and IRQ pool updates are serialized
->    across concurrent consumers sharing a trigger.
-> 2. Fix the configfs removal use-after-free in iio-trig-loop.
+> Enable runtime PM before IIO registration. Stop raw reads on resume
+> failure, and avoid a second powered-resource teardown in remove. On
+> registration failure, clear the PM active-child state after shutdown.
 > 
-Looks good to me.  I'll let this sit for a little while though to allow
-for others to take a look.
+> AI helped review and draft the changes. QEMU injected resume failure
+> into read and remove; no ADC was tested.
 
-Thanks
+This belongs below the ---
+
+Various comments below. Similar applies to the next patch so I'll leave
+reviewing that for v2.
+
+This runtime pm stuff is tricky and I keep meaning to try and write
+up some general notes on preferred patterns for typical IIO flows, but
+to much review to do so I never get time :(
+
+
+> 
+> Fixes: 7d02296ac8b8 ("iio: adc: add imx93 adc support")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+> ---
+> 
+> diff --git a/drivers/iio/adc/imx93_adc.c b/drivers/iio/adc/imx93_adc.c
+> index 1ced0c59609c..e231da42129e 100644
+> --- a/drivers/iio/adc/imx93_adc.c
+> +++ b/drivers/iio/adc/imx93_adc.c
+> @@ -255,7 +255,10 @@ static int imx93_adc_read_raw(struct iio_dev *indio_dev,
+>  
+>  	switch (mask) {
+>  	case IIO_CHAN_INFO_RAW:
+> -		pm_runtime_get_sync(dev);
+> +		ret = pm_runtime_resume_and_get(dev);
+> +		if (ret < 0)
+> +			return ret;
+> +
+>  		mutex_lock(&adc->lock);
+>  		ret = imx93_adc_read_channel_conversion(adc, chan->channel, val);
+>  		mutex_unlock(&adc->lock);
+> @@ -314,6 +317,7 @@ static int imx93_adc_probe(struct platform_device *pdev)
+>  	struct imx93_adc *adc;
+>  	struct iio_dev *indio_dev;
+>  	struct device *dev = &pdev->dev;
+> +	bool pm_active = false;
+>  	int ret;
+>  
+>  	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
+> @@ -379,20 +383,25 @@ static int imx93_adc_probe(struct platform_device *pdev)
+>  
+>  	imx93_adc_config_ad_clk(adc);
+>  
+> +	ret = pm_runtime_set_active(dev);
+> +	if (ret)
+> +		goto error_adc_power_down;
+> +	pm_active = true;
+> +	pm_runtime_set_autosuspend_delay(dev, 50);
+> +	pm_runtime_use_autosuspend(dev);
+> +	pm_runtime_enable(dev);
+This stuff is fiddly. Sashiko had some views
+https://sashiko.dev/#/patchset/20270101074555.110-1-liu1298662399%40gmail.com
+
+The first one about a plausible runtime suspend mid way through iio_device_register()
+seems unlikely but it is possible and the suggested status check would prevent
+it (better than holding a reference which was the other suggestion).
+
+
+> +
+>  	ret = iio_device_register(indio_dev);
+>  	if (ret) {
+>  		dev_err_probe(dev, ret,
+>  			      "Failed to register this iio device.\n");
+> -		goto error_adc_power_down;
+> +		goto error_pm_disable;
+>  	}
+>  
+> -	pm_runtime_set_active(dev);
+> -	pm_runtime_set_autosuspend_delay(dev, 50);
+> -	pm_runtime_use_autosuspend(dev);
+> -	pm_runtime_enable(dev);
+> -
+>  	return 0;
+>  
+> +error_pm_disable:
+> +	pm_runtime_disable(dev);
+>  error_adc_power_down:
+>  	imx93_adc_power_down(adc);
+>  error_free_adc_irq:
+> @@ -401,6 +410,8 @@ static int imx93_adc_probe(struct platform_device *pdev)
+>  	clk_disable_unprepare(adc->ipg_clk);
+>  error_regulator_disable:
+>  	regulator_disable(adc->vref);
+> +	if (pm_active)
+> +		pm_runtime_set_suspended(dev);
+
+This ordering strongly + flag implies that the set active should be earlier in the probe()
+routine such that there is no need for the pm_active flag.
+
+>  
+>  	return ret;
+>  }
+> @@ -410,18 +421,25 @@ static void imx93_adc_remove(struct platform_device *pdev)
+>  	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
+>  	struct imx93_adc *adc = iio_priv(indio_dev);
+>  	struct device *dev = adc->dev;
+> +	int ret;
+>  
+>  	/* adc power down need clock on */
+> -	pm_runtime_get_sync(dev);
+> +	ret = pm_runtime_resume_and_get(dev);
+> +	if (ret < 0)
+> +		dev_warn(dev, "Failed to resume ADC for removal: %d\n", ret);
+
+It's an error so dev_err() even though trying to muddle on.
+
+>  
+>  	pm_runtime_disable(dev);
+> -	pm_runtime_put_noidle(dev);
+> +	if (ret >= 0)
+
+I think we can drop these conditionals. The worst that should happen is
+an error print and things are already wrong...
+
+I don't really mind prints from this, or clk or regulator under those
+circumstances.  An alternative is to just check the status to see if it
+is runtime suspended or not.  It can get a bit fiddly but there have
+been recent IIO examples doing this and it ends up neater than this.
+Sashiko called out that this was probably the way to go as well.
+
+
+The clock one is the biggest pain here as in theory might disable a clock
+someone else is using.  If you want to keep this basic scheme then at least
+use a bool for is_resumed rather than using ret through so many lines of code.
 
 Jonathan
 
-> Changes in v5:
-> - Replace lockdep_assert_held(&trig->pool_lock) with
->   __must_hold(&trig->pool_lock) on iio_trigger_get_irq(),
->   iio_trigger_put_irq(), and __iio_trigger_attach_poll_func() in patch
->   1/2, and drop the now-unused <linux/lockdep.h> include (Jonathan).
-> - Drop the Suggested-by tag in patch 1/2 per Jonathan's review.
-> - No code changes in patch 2/2 (kept -ENODEV per v4 discussion).
+
+> +		pm_runtime_put_noidle(dev);
+>  
+>  	iio_device_unregister(indio_dev);
+> -	imx93_adc_power_down(adc);
+> +	if (ret >= 0)
+> +		imx93_adc_power_down(adc);
+>  	free_irq(adc->irq, adc);
+> -	clk_disable_unprepare(adc->ipg_clk);
+> -	regulator_disable(adc->vref);
+> +	if (ret >= 0) {
+> +		clk_disable_unprepare(adc->ipg_clk);
+> +		regulator_disable(adc->vref);
+> +	}
+>  }
+>  
+>  static int imx93_adc_runtime_suspend(struct device *dev)
 > 
-> Changes in v4:
-> - Add patch 1/2 to close the pollfunc attach/detach race under
->   trig->pool_lock in drivers/iio/industrialio-trigger.c.
-> - Drop `if (loop_trig->task) return -EBUSY;` in
->   iio_loop_trigger_set_state() now that patch 1/2 serializes
->   set_trigger_state() transitions (Jonathan).
-> - Move `struct iio_loop_info *trig_info` inside scoped_guard() in
->   iio_trig_loop_remove() and drop the redundant NULL check on trig_info
->   (Jonathan).
-> 
-> v4: https://lore.kernel.org/r/20261230062749.1388607-1-0xbeac@gmail.com
-> v3: https://lore.kernel.org/r/20261229095310.2922822-1-0xbeac@gmail.com
-> v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
-> v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
-> 
-> Gemini was used to assist with code path verification, QEMU KASAN
-> reproduction, and drafting the patches; the final code and changelogs
-> were reviewed and edited by me.
-> 
-> Yuansheng Yang (2):
->   iio: trigger: serialize pollfunc attach and detach with pool_lock
->   iio: trigger: loop: fix use-after-free on configfs removal
-> 
->  drivers/iio/industrialio-trigger.c  | 36 +++++++++++++++++---------
->  drivers/iio/trigger/iio-trig-loop.c | 40 ++++++++++++++++++++++++-----
->  2 files changed, 58 insertions(+), 18 deletions(-)
-> 
-> base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 
