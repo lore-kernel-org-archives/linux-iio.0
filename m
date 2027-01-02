@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885352;
-	b=AMsObXySQwrtso8wjy8dyofFRYdtYsv6IKqMTZEzWc+YD2IBVZn1P7/biaso+PFnbl46
-	 Gl6IDNlWPYKYeJt6EIDZDfUKRFzG7sSGlhaBQf75bBQvabsQBeBNdS2+L97M1g2TzOng6
-	 K5saqOyY91/7n0uOLxJyrV7y7HuyaqXhKzCWrPDsSDfxgBN9HWPFrOnw0OZaFuwBpyImB
-	 VM92LTsjPVXrkTItCvrKeixdPvIVKagfIV29h870OZmuBV3b0n0rwzxdxhrM40ub6lKip
-	 SKd0AAH42gdEwHRSRgvH4gpbXETcFTs/uJvWaUw50dtI4fmho57FMxBfC24Q/HwqZXg==
+	t=1798891975;
+	b=Ek+XUDXb3/DRixKWW5vErtlt4m5cSpvAhfj4FcOJ/xRrjVOl3EIJ0zfE+kxRD5UdzGxb
+	 h7maqG2YS0Xxi20zulvMeC84tunt1VAoq5RvJaI+ioGhQSU4MF/u+aVztOfwVNCf9Hut9
+	 Hl5ZNqCVOuupT6o+KCEnyM9awr8Jci/z+PZgfNCPKGC77e7KeXaz5kj/0NLlOh3k52GNi
+	 o6bbMETwn4TlxPeo0RujndXemgGUnopH5vgvojYOzizOXRXcRUKyChmqthBFPGE3yCXNK
+	 pSErj+sFPLSyOdrXA9pbtIdNdEHQP5YOM+SI5HP/P1WvQHu1PskbijW65RXrWs1ThwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885352;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5UDzYZvIFHCXZLwBOCJdFsMjSUJUQXqy8HyHIOob7Ks=;
-	b=JytlCyROGdW2Z9QX6+DYDBIloPYseyYADahD+r0sKueLy3C978wL75vnHRGD8Y2tXkrI
-	 aXP4Y7f0StBsyzD/dypDBIpa2AtIcuigBDydsX+WR4lS/PDAq+aez6Dd66RClR+VJjBpJ
-	 X+seNomSji8YDzikYM5BSL8eCSAIbFqmgn1oabnJZ77a0X9L/EiZSc7PIBxQ4IqQE4dRk
-	 sJSeH4ImzkF5XeGiHGdigyg0I4+qtXPONy4WEoZfCTqM53kX1JgNBv0BD2gO+6nXW/LK8
-	 RVQrpyChYrjKZB5Yp3O5GbB/JixFczmR3wuVRKm1BnKsc1oaXP7Yz9+bylyrd1wk1hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891975;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Y3QfHPsAteLF0jWd00ljq9mqF9xlNkw0m//mvCE09f8=;
+	b=Cs+0KUyFMsb/8qSPKCHjrZD2FIyXfhEF0zOur1KKxe7WWQwcI+n0Agf3nJm2Gr29hfy+
+	 4hEAv6fxC7FPFS62CSo3R5rzzuGpZuenNRelPpbNeTcH7cA7BRcdzRRDBGnktXPdhS1Hd
+	 n6n2YD7+d3fpm4ezAloG98mCNex69+zTLhUfZox4lnjxU0LxodlspYuTmu+Et/bxFoobd
+	 Qr+0+2JYXy7IB5RnfDQfybk+ZsJjjmwiqP+XKu1wFSYgXRg+/Hc6CpM7+mUNLQZKCDLIh
+	 uODPXFaeBNEzJOdVUdUizlQjlfnKwn3sUM58Xrzl/nhiledzrJWAxV5PrrtvRI+V1qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASXae8rI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=nura.eco;
+	spf=pass smtp.mailfrom=nura.eco;
+	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=T61oSZxw;
+	arc=none smtp.remote-ip=91.218.175.224
+Received: from out-224.mta0.migadu.com (out-224.mta0.migadu.com [91.218.175.224])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8542606A31F;
-	Sat,  2 Jan 2027 10:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C100606A683
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 12:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C100606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASXae8rI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560701F000C4;
-	Sat,  2 Jan 2027 10:22:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885352;
-	bh=5UDzYZvIFHCXZLwBOCJdFsMjSUJUQXqy8HyHIOob7Ks=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ASXae8rICI290GxfClvBSC1yc0WW8hwGkzcqwZInRgpkzJydkzP/PMB3zaq3hTlLp
-	 2LLk5S/yeVtsekwKRYXarNFUiq18Ium+xDdBq6ngayRjt4NahUFDF8sLyon20hsxw2
-	 F1PI5xSineP4bcGvWeDQqP2aQc1ihQl6wT1fFRcCcijLp8EqoKUzbSCYl0NQKOx/9K
-	 doj56cW14H88SKK+xnm5KUto97C1ypn2QjVq3cA6UzUGCZBYslNQeNt9ffOqhBAdEt
-	 qSX5MsobCpEGUf++8R7HuzClqfCN5zfdpO+ev/jBKCcGeNbbssbNGGDMB52y7AIYhL
-	 nO+2ibyTaFNkw==
-Date: Sat, 2 Jan 2027 10:22:24 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yu-Ti Kuo <yuti@eastwillow.dev>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, Marc Titinger
- <mtitinger@baylibre.com>
-Subject: Re: [PATCH 3/3] iio: adc: ina2xx: Use regmap_fields for config
-Message-ID: <20270102102224.76fac538@jic23-hlaptop>
-In-Reply-To: <20270101034835.3000344-4-yuti@eastwillow.dev>
-References: <20270101034835.3000344-1-yuti@eastwillow.dev>
-	<20270101034835.3000344-4-yuti@eastwillow.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=T61oSZxw
+X-Envelope-To: linux-iio@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BKcER3J+8pftDFOz84dkujSqwlfBOgTHa6jqaf31jkg=;
+ c=simple/simple; d=nura.eco;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798891972; v=1; x=1799496772;
+ b=T61oSZxwqShEqn+ZeYP3DiH+BnwUGWVcoDHUAs6cGta/W5wdX9Lw3r9jdA3Y5qdoxPLB9kVk
+ gcyvfrxNTeOWvS30Z4bowmbFTXqEqvYDrPHLmX0MFLWrK02ekWBJzU2jCT5wA0qv7Ih9ZNWN5C0
+ +q2CR2ojq3vUFDT/sQw7cYuNqidkwsbVw52+RWawdkZswSBM+qz5S8AiHtaodS1EXoZttB/RI2D
+ d0qtSriUmVXZNFyU/jxEGBktYovuijtVbmkgn8V2MRDDnEsUa1FkdDCO8S6a6ufVCsv9wFgefnf
+ lIE/1xWbzVjoYe2XelbteTGmGf3NkOeu6C2Ow3Tsq3HDQ==
+X-Envelope-To: linux-iio@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3453ad33d779fa15;
+	Sat, 02 Jan 2027 12:12:52 +0000
+X-Mizu-Trace-ID: 3453ad33d779fa15
+X-Migadu-Flow: FLOW_OUT
+From: Anton Bambura <jenneron@nura.eco>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	~postmarketos/upstreaming@lists.sr.ht,
+	Vivek Desai <aqemail@gmail.com>
+Subject: [PATCH v2 0/2] input: adc-joystick: support IIO_CHAN_INFO_PROCESSED
+Date: Sat,  2 Jan 2027 14:12:03 +0200
+Message-ID: <20270102121205.101216-1-jenneron@nura.eco>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
 List-Post: <mailto:linux-iio@vger.kernel.org>
@@ -62,157 +71,27 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri,  1 Jan 2027 11:48:32 +0800
-Yu-Ti Kuo <yuti@eastwillow.dev> wrote:
+Adds support for IIO_CHAN_INFO_PROCESSED in adc-joystick, tested on
+AYN Odin handheld with qcom-spmi-adc5.
 
-> Replace INA219_DEFAULT_BRNG (1, the hardwaregain denominator) and the
-> hardcoded 16/32 bus voltage range values with INA219_VBUS_RANGE_16V,
-> INA219_VBUS_RANGE_32V, and INA219_DEFAULT_RANGE_VBUS. Userspace
-> hardwaregain input/output stays 1 or 2 unchanged.
-> 
-> Fix the INA226_DEFAULT_IT typo (1110 -> 1100 us) so the default values
-> match INA219_CONFIG_DEFAULT (0x399F) and INA226_CONFIG_DEFAULT (0x4327).
-> 
-> Replace the manual INA2XX_CONFIG bit masks and shifts with per-family
-> reg_field tables in ina2xx_config[], aliasing F_PGA to F_AVG so the
-> arrays stay dense for devm_regmap_field_bulk_alloc().
-> 
-> Update the config setters to call regmap_field_write() before updating
-> chip->* fields so a failed I2C write does not leave stale cached state,
-> and let invalid writes in ina2xx_write_raw() return -EINVAL before
-> touching I2C.
+---
+Changes in v2:
+- new inkern helper that checks whether a channel advertises an
+attribute
+- moved the logic to probe function
+- CC new people because of inkern.c changes
 
-I was thinking maybe enabling regcache would be simpler, but perhaps
-it isn't worth it given how few registers this device has.
+Anton Bambura (2):
+  iio: inkern: add iio_channel_has_attribute
+  input: adc-joystick: support IIO_CHAN_INFO_PROCESSED
 
-A few minor comments inline.
+ drivers/iio/inkern.c                  | 13 +++++++++++++
+ drivers/input/joystick/adc-joystick.c | 17 +++++++++++++++--
+ include/linux/iio/consumer.h          | 10 ++++++++++
+ 3 files changed, 38 insertions(+), 2 deletions(-)
 
-> 
-> Allocate chip->fields in ina2xx_probe(), initialize the cached defaults
-> directly instead of calling the setters before ina2xx_init(), and use
-> regmap_field_write(chip->fields[F_MODE], 0) in ina2xx_remove().
-> 
-> Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
-> ---
-> Compile-tested with ARCH=arm64 W=1 (0 warnings) stacked atop patches
-> 1 and 2 and tested on Orange Pi 5 Plus (RK3588) i2c-5 with TI INA219
-> (0x40), INA226 (0x41), and INA236B (0x48): probe defaults matched
-> 0x399F (532 us) and 0x4327 (1100 us, avg=4), non-default sysfs writes
-> matched CONFIG readbacks, invalid writes returned -EINVAL, and raw
-> plus 4ch+ts buffered capture passed.
-> 
-> Note: this series keeps the existing REGCACHE_NONE configuration, so
-> ina2xx_is_volatile_reg() is intentionally left unchanged.
-> 
->  drivers/iio/adc/ina2xx-adc.c | 212 ++++++++++++++++++-----------------
->  1 file changed, 109 insertions(+), 103 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
-> index c0d6ab8e54a3..6798e91a7ae7 100644
-> --- a/drivers/iio/adc/ina2xx-adc.c
-> +++ b/drivers/iio/adc/ina2xx-adc.c
-> @@ -48,43 +48,30 @@
->  /* settings - depend on use case */
->  #define INA219_CONFIG_DEFAULT           0x399F	/* PGA=1/8, BRNG=32V */
->  #define INA219_DEFAULT_IT		532
-> -#define INA219_DEFAULT_BRNG             1   /* 32V */
-> +#define INA219_VBUS_RANGE_16V           16
-> +#define INA219_VBUS_RANGE_32V           32
-
-I'd rename the variable where this is used to include the units
-then just use the values inline.
-
-> +#define INA219_DEFAULT_RANGE_VBUS       INA219_VBUS_RANGE_32V
->  #define INA219_DEFAULT_PGA              125 /* 1000/8 */
->  #define INA226_CONFIG_DEFAULT           0x4327
->  #define INA226_DEFAULT_AVG              4
-> -#define INA226_DEFAULT_IT		1110
-> +#define INA226_DEFAULT_IT		1100
-
-
-> @@ -498,7 +513,6 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  			    int val, int val2, long mask)
->  {
->  	struct ina2xx_chip_info *chip = iio_priv(indio_dev);
-> -	unsigned int config, tmp;
->  	int ret;
->  
->  	if (iio_buffer_enabled(indio_dev))
-> @@ -506,15 +520,9 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  
->  	mutex_lock(&chip->state_lock);
-
-Switching this to guard(mutex)(&chip->state_lock);
-whilst you are here would allow direct returns an errors 
-and generally simpler code flow.
-
-It would require various if (ret) return ret; to be added but better
-to make it clear where errors are handled than have that if (!ret) dance
-and the end.
-
->  
-> -	ret = regmap_read(chip->regmap, INA2XX_CONFIG, &config);
-> -	if (ret)
-> -		goto err;
-> -
-> -	tmp = config;
-> -
->  	switch (mask) {
->  	case IIO_CHAN_INFO_OVERSAMPLING_RATIO:
-> -		ret = ina226_set_average(chip, val, &tmp);
-> +		ret = ina226_set_average(chip, val);
->  		break;
->  
->  	case IIO_CHAN_INFO_INT_TIME:
-> @@ -522,19 +530,15 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  		case ina226:
->  		case ina236:
->  			if (chan->address == INA2XX_SHUNT_VOLTAGE)
-> -				ret = ina226_set_int_time_vshunt(chip, val2,
-> -								 &tmp);
-> +				ret = ina226_set_int_time_vshunt(chip, val2);
->  			else
-> -				ret = ina226_set_int_time_vbus(chip, val2,
-> -							       &tmp);
-> +				ret = ina226_set_int_time_vbus(chip, val2);
->  			break;
->  		case ina219:
->  			if (chan->address == INA2XX_SHUNT_VOLTAGE)
-> -				ret = ina219_set_int_time_vshunt(chip, val2,
-> -								 &tmp);
-> +				ret = ina219_set_int_time_vshunt(chip, val2);
->  			else
-> -				ret = ina219_set_int_time_vbus(chip, val2,
-> -							       &tmp);
-> +				ret = ina219_set_int_time_vbus(chip, val2);
->  			break;
->  		default:
->  			ret = -EINVAL;
-> @@ -544,18 +548,15 @@ static int ina2xx_write_raw(struct iio_dev *indio_dev,
->  	case IIO_CHAN_INFO_HARDWAREGAIN:
->  		if (chan->address == INA2XX_SHUNT_VOLTAGE)
->  			ret = ina219_set_vshunt_pga_gain(chip, val * 1000 +
-> -							 val2 / 1000, &tmp);
-> +							 val2 / 1000);
-
-Fine to go longer on this line for readability.
-
->  		else
-> -			ret = ina219_set_vbus_range_denom(chip, val, &tmp);
-> +			ret = ina219_set_vbus_range_denom(chip, val);
->  		break;
->  
->  	default:
->  		ret = -EINVAL;
->  	}
->  
-> -	if (!ret && (tmp != config))
-> -		ret = regmap_write(chip->regmap, INA2XX_CONFIG, tmp);
-> -err:
->  	mutex_unlock(&chip->state_lock);
->  
->  	return ret;
+-- 
+2.56.1
 
