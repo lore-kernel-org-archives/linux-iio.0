@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898566;
-	b=jWQaDy3NV3VDwtz/7R4GAsgsmiSjMzOZfX/BaMBuPg5xSSERACKqDMtOwhcqDiGos0iD
-	 0cGYC1KOyhDLJWNSjFKw0lTlvD+ZGrUw2nsZHpEzyYX6I4+qv0x6UuEAwgdTUDOlWlvyS
-	 sE6A4e+8uDea0kigBrvqjJoBrgUdtYkBMRvX/Js/wjpM6drFszgkeJ+o0klTClwby4VFM
-	 GjAu2dlL1ZNJ1z4xr+R8UznDoli3Yt3vhNOTs79YAvhj8yNfDx6eis88DUxxy0YS2/CMT
-	 zDOL94YfHwGLYkdPt96Hz6nmaoTdAEAT7qB8sC1t2l1vhIY3MweMfwhVwh/TZMtAHVA==
+	t=1798899086;
+	b=r272rNKs2ku2EEcs/LaP5cdrkobhpy36i28SxOYKKZFRX8niig190GbazGF/UPKkQ76r
+	 DifCQk2jq/xkW5IB79I9/eOxIuMKhaOXll2KGF7JRNgvV/66bUfuslqpLZMtF7D7rfE5x
+	 24KxA7Zbc+5WK/FDArJfkYJh6va5CGN8l0A3yMECKH2E+hh+Ck084ryjKyzhAyNHvOjKk
+	 /cluyLXnGNkIYrkftXgv2zvs0rXfbpwu5JsVM5K3fhoyCwLUPMu04rYmU/sTweZ9jpdGs
+	 6mngITxHvBeZyGJMGfdnwBAJ+6SIPGzQjAeiuDTZZfpWaDf9smCaLqJ2wqWkERozxQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899086;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oHzyMYJ5TX72FkNDqwlUQzvau524NA1rRwpHurL2Fkw=;
-	b=WmYtFpEm0eNqvbMl0dPBd1RmGb/QGr31vGYZjgvYb08oRjRcBZSsb7XeZqa2oMMp//+b
-	 iIzq85FwMdKyjyuuQOFlE/bF1USMgW2Ssxqso6R/Hhs6LGD1vNVodaOmEjdSQIkyDY7Mm
-	 7+wCGRUtjGG35VzSv2ZJjT0OsLX+bl83W9Tp00+5QQ3yTbNxTddKPJABy3eaq0JUS7HU0
-	 xiXMnxNTid3EI6wWoU1OZHwDoy+IYV0sVUqM5/h85jTm3/Rvq2Ud47HVGnl8ryLx2R7dY
-	 tulqMWigCl6SUsoC1k3q+Sma38NB7aeO7RI9dN0nGCf+XE3Y4LrO7k2HpaRW1ZVkpKw==
+	bh=9JjgrJxnxD5pVXB3S8dgS1QcSd/uGlvUtbwDy+lpWlg=;
+	b=WLnWxdLcUlFwgOdTKnWfb7kIBcGWbKsBDvTUJoCoaQHvB30m3iV8JUUqgSVfXAobVbsa
+	 Z+VxFNbUklBO2+YZEbkJkT5lDae+IQJufnAOMv1/0G+4HHBPkO0QTDPiI6/FVA1juxzuw
+	 +0CTyNOtsZuL+4fzHfKZwYRPYMKaPTl3gJQKm/xhp0N41EE0XZ+FJSe/Z5uaJgQIiTjJ7
+	 qndq20C3j0pknpZ4pcSMazer25zayf6KwHzCLVpvRZMaPrV2ANNXiLl1xp2mDSmtAFf2S
+	 Kx8TfakYQq30fKEKEmi9jQRVubkpSUSLfpMdBA+ou5xlISI40CdTX+pcq1nFd2sGYMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhtvPijm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJA6JpV0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4842C606A683;
-	Sat,  2 Jan 2027 14:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CAC606A31F;
+	Sat,  2 Jan 2027 14:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhtvPijm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA9B1F000C4;
-	Sat,  2 Jan 2027 14:02:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJA6JpV0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C741F000C4;
+	Sat,  2 Jan 2027 14:11:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798898565;
-	bh=oHzyMYJ5TX72FkNDqwlUQzvau524NA1rRwpHurL2Fkw=;
+	s=k20260515; t=1798899086;
+	bh=9JjgrJxnxD5pVXB3S8dgS1QcSd/uGlvUtbwDy+lpWlg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hhtvPijmenShFkQP19NxBqJd5Z2bxrPZ7NacCvua0NbTvbv+7b/FTn+M12JFu/s2h
-	 0zPLUxt//+UKWLSaq7iSZclHoZ83l7CJqX7WS2vNRllQ2+7lNHhADc0tCYSDSFKyRL
-	 uvN3mSL1PPtWQp5gqn/W3eS4Z6/AtmZ6H3jNLcljrXKBE4WmL3x5FrRScxNEZqv6n/
-	 Ezpt1qLaQfNAyyw1ubnbYElDBJwFVQ7IzPmAX4aE5u9+EPsQnPdwVaXDZLnRC+mjvn
-	 fhiCAoJ+Pu+bNvejseygUiZcOirYVGKjZ4hdCap7nYFeDAV0nXyPFWwkoi4mfdS39n
-	 ptuTw84wX/Fcw==
-Date: Sat, 2 Jan 2027 14:02:38 +0000
+	b=oJA6JpV0nkARBNPQPGprMhSOzi0Kg1IlbSyq4yt7wxFEWkTgtAUrjPmmxID3g8jy/
+	 g+BwLGpFJSeO5xXO7f9DxtaJoYVNA1byehJDJLSn8GHdRIxYQHVEJL8YujquJfI5Mw
+	 fwMLwShXzsJ3dVcpV0H0y6ReOobZA8w/L1ZjeYkSs0hq1AkrtHy5DtwayA1T86jUap
+	 cUztrVvlSbOXmgibLu6cprQq2v9WNwro/zrZlJp18NiBOz4b88Hj0t1FCymYKXvoSB
+	 TYtMKVgFyj3VOVOpxcuWjS6p13mlXejaBY/S9NicEcdxnweht2OQ635YTE1metFAFn
+	 /lHySJW9SZ+2A==
+Date: Sat, 2 Jan 2027 14:11:14 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iio: accel: kionix-kx022a: disable IRQ outside
- data->mutex in kx022a_fifo_flush()
-Message-ID: <20270102140238.682298ed@jic23-hlaptop>
-In-Reply-To: <179879478467.8468.2534703483257677229@whu.edu.cn>
-References: <179879478467.8468.2534703483257677229@whu.edu.cn>
+To: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
+Cc: nanami@yosoro.hk, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org
+Subject: Re: [PATCH 2/3] iio: adc: canaan-k230: Add Canaan Kendryte K230 SAR
+ ADC driver
+Message-ID: <20270102141114.55b7ce66@jic23-hlaptop>
+In-Reply-To: <20270101-k230-adc-v1-v1-2-44bda47fdd35@yosoro.hk>
+References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
+	<20270101-k230-adc-v1-v1-2-44bda47fdd35@yosoro.hk>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -65,36 +71,42 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 01 Jan 2027 17:13:04 +0800
-Keqin Zhang <2024302183046@whu.edu.cn> wrote:
+On Fri, 01 Jan 2027 18:14:24 +0800
+Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org> wrote:
 
-> kx022a_fifo_flush() acquires data->mutex and calls
-> __kx022a_fifo_flush(..., false), which calls disable_irq(data->irq)
-> while still holding data->mutex.  Meanwhile, the threaded IRQ handler
-> kx022a_irq_thread_handler() acquires data->mutex at entry.  If the IRQ
-> thread is running concurrently with a userspace FIFO flush,
-> disable_irq() waits for kx022a_irq_thread_handler() to finish while the
-> IRQ thread blocks on data->mutex, causing a deadlock.
+> From: Albert Wong <nanami@yosoro.hk>
 > 
-> Return early in kx022a_fifo_flush() when the device is in
-> INDIO_BUFFER_TRIGGERED mode (where the hardware FIFO is not in use,
-> matching kx022a_buffer_postenable() and kx022a_buffer_predisable()),
-> and move disable_irq(data->irq) before mutex_lock(&data->mutex) and
-> enable_irq(data->irq) after mutex_unlock(&data->mutex).  This preserves
-> synchronization with hardirq timestamp updates while avoiding the
-> deadlock and avoiding unnecessary IRQ disable during normal data-ready
-> triggered operation.
+> Add an IIO driver for the 6-channel 12-bit low-speed SAR ADC integrated
+> in the Canaan Kendryte K230 SoC, supporting single-shot direct reads and
+> voltage scaling from the external AVDD1P8_ADC reference supply.
 > 
-> Found by code inspection and compile-tested only (no Kionix KX022A
-> hardware available).
-> 
-> Fixes: 7c1d1677b322 ("iio: accel: Support Kionix/ROHM KX022A accelerometer")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
-Applied to the fixes-togreg branch of iio.git.
-I'll be rebasing that next week on rc1. Any feedback therefore still
-easy to incorporate!
+> Datasheet: https://kendryte-download.canaan-creative.com/developer/k230/HDK/K230%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
+> Signed-off-by: Albert Wong <nanami@yosoro.hk>
+
+Very nice. My one comment is really trivial so if nothing else
+comes in I'll probably tweak that whilst applying.
 
 Thanks,
 
 Jonathan
+
+> diff --git a/drivers/iio/adc/canaan-k230-adc.c b/drivers/iio/adc/canaan-k230-adc.c
+> new file mode 100644
+> index 000000000..2e9a55c4e
+> --- /dev/null
+> +++ b/drivers/iio/adc/canaan-k230-adc.c
+...
+
+
+
+> +
+> +static const struct of_device_id k230_adc_of_match[] = {
+> +	{ .compatible = "canaan,k230-adc", },
+
+No need for the comma after the "
+
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, k230_adc_of_match);
+
+
