@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798903104;
-	b=w6Xv0lfIK0FV8GTednhQ/pIoCE1UFgIWeRNRWND8ZcNm7IKyijhPJavHYD8jkDz81j34
-	 DNM44n3ivcAdLPShZHuVhHXfp+vx7d43fQZpbtYUhRMs8tFoEo/3jMIHPAp/ZYtWiYpTT
-	 rtDR5EbBjZiIljRWuKyRTauPNxYT0VZiHx0Ug1Ow3ClZGDGEcgOui5hv31zFhrb3qfVxM
-	 WqlBzgeksDYMDXgmHnna1X/Xxj9VStPGrNCW2hEstV4Ca3UjelVjy9uq+oQ5rR31xrexQ
-	 Pgr98Dj6InSx+YLij8IZlBL8vs0qwj9HIKh1/rNeHuDEF5E94ji1IdoktshwqN7UMhA==
+	t=1798903218;
+	b=gELjtAUOkLDnKitNECtXLcvqSYtHSfTSGI4wCnyptRTNn0WepdjzDef5DTbpwvBcTKGg
+	 ZKi0FM33eW5zPaPgBLQegu4mCx6R1ohqt+Wv860qfiYlDKIPNrQ0Ey68TrOgxoKfJ3e7f
+	 qpydZHD5rqCJnhge+mfxKvlRnqaf6iMFdK5zDhlGke0y0TfV/C9uzLRcyCs8tCjQ++sd7
+	 M82gNtMSYHDwYRnwiYAQjfXXzA/uquQvhL+mYxaj6R0EYAUCA5uiuaZSpzbsD7Q9rAfsC
+	 cCSeygFvJKWA9jTxOxGXIjdKktqEXGQw9YpP/k8lOGMmmDRJurpsDnTxdBLbAl3kzZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798903104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798903218;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=s8iQvuRMzfhZnYM7e5mqJY21BE00RmxjIHs6gcpza1A=;
-	b=20+fy7xAsD3ChcqF6VDyRGG77iRCFTUqu9CWZw8GRi4nbkWfBUEM3A7BKnYDWCkFc/9W
-	 iPChwTKgjqvyYb1cS8OtLk4Y5uQvcIxeqlRIe+r9sNqbU5uZU/eLcE+McQ3X8f6b4jgEN
-	 PmyHxHuRHiGVQSYs3wR9yf9fcpoV1z+pW0gxybecbsshJD7LrJWJoNLFMhisWqa3A/eWh
-	 KEsHY7VkWMBJoXznV5NliU3V/jDaEOk3NC7Y6QNIj1oR2/6eRH11SW70Gq0DgrZLmcPEb
-	 VzJv2+Wmc89YDBrXpkiS4Qs7phKHHIupffmxwFfJk8K9SreFd+Nf0iwYlW5X9ZtL+dA==
+	bh=9ulx+oIgXL9s/U8S4/byfPE6WN8flqWExK3yMgZ8w4w=;
+	b=CAU8x6hvqtKxOfrZY8nya5Takh0R9UfTb1iof8EKi6EoJ6t1jgMbA6UP+y2+71FJCG9n
+	 4vvmC5aHpIK7AlzrbZADrpjmmE5K2ehg8tuEQOQBuesJCw9whVaoP8uK8ZA0ubxEk8r+H
+	 N/R9ozqZfkvkeo+RW0GBxzwQlbrslWJI+x36kJuwy4TfVwxSJHy5EkT0IOcz/TK8Js0Gq
+	 yz+AzwwygmkjOXf4TAueirJd3oYcSWIU3Gz2TLvJ6/MV/l2RroJ+wH5rgTseA8NbAp21d
+	 Oloc3+CTBqVMDRLtrYtbt7MUZVn28vKAJKgGSXWKL61xgf4NHUZU+6HDmlbo6Zlm+Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+VzWpo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cd4DHT50;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE89606A683
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 15:18:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7C2606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 15:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+VzWpo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B161F000C4;
-	Sat,  2 Jan 2027 15:18:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cd4DHT50
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7FE1F000CA;
+	Sat,  2 Jan 2027 15:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798903104;
-	bh=s8iQvuRMzfhZnYM7e5mqJY21BE00RmxjIHs6gcpza1A=;
+	s=k20260515; t=1798903218;
+	bh=9ulx+oIgXL9s/U8S4/byfPE6WN8flqWExK3yMgZ8w4w=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lV+VzWpoipqknpXsF/QUiyBTZ58XVFHR7WErXhCaC7phiCmSdMIiCmYO+MlpXcfJO
-	 WAAC1Ez2Yt/4Dek/r59d8nGgaPKeva5qMUhfVFrvZmIndTVl/yTcOZhj84oh5OeI0L
-	 k3lwlz9JBePoODf9fJ6hgPxCkFUSGPZulq6/Wn+7U4CcBPNghXqM+IL7wkoP3WUnzg
-	 QsgKHt5B7vZgl9Hj9FV3IkBKZbfedMqF3JvOgzV8DGVLkWQ5mVxZKIzt2IE9xymji6
-	 5BSJAlxpSpZZjec/zPUSW6W+023J14RdCP0dWdfaZPV9gZQLmGDvm6GaUaWbPEX9oD
-	 Xf1jQNGD/OSKg==
-Date: Sat, 2 Jan 2027 15:18:15 +0000
+	b=cd4DHT50AzXGAbTXIlX6y5PZZnKLDtqxvDFtNT4EKRN1e8/Q5GE82eww/t0GcAfC5
+	 WKbhu9av8FfXdgLPjhLHODU/8yIKXT3lqAYUnLaKH7CCBKrkJufn9e4x2V/V3BPJgx
+	 7RUtP1hJL2qbJAQo8/IVW0a5oZeHwiImBnwMBJC3eFztoqK/9sJcJEiREUf+/vQJk3
+	 88S7WZQpzJptWPCVXW7xdZztKxAJ1tnJkuEQ6L+4rF3X9tWkw3C0NTxu6ROK7QZXB7
+	 nt6wUS6KtKj1esd/Jl4pMX4br6NOg9LEjtm/4RFl1n8CjekHsStSrbaV6xDk6DyXI0
+	 BZhTgoIYl3kVQ==
+Date: Sat, 2 Jan 2027 15:20:09 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Ramona Gradinariu
- <ramona.gradinariu@analog.com>, linux@analog.com, linux-iio@vger.kernel.org
-Subject: Re: [PATCH] iio: imu: adis16480: Fix build failing without
- CONFIG_IIO_ADIS_LIB_BUFFER
-Message-ID: <20270102151815.750ec244@jic23-hlaptop>
-In-Reply-To: <20270102-kconfig-v1-1-83ef92fddb1d@gmail.com>
-References: <20270102-kconfig-v1-1-83ef92fddb1d@gmail.com>
+To: Miao Li <limiao870622@163.com>
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ crofts@kernel.org, jorijnvdgraaf@catcrafts.net, rva333@protonmail.com,
+ rafael.guimaraes.dias@usp.br, u.kleine-koenig@baylibre.com,
+ linux-iio@vger.kernel.org, Miao Li <limiao@kylinos.cn>
+Subject: Re: [PATCH] iio: light: stk3310: add chip IDs for STK3310-SA and
+ STK3311-9
+Message-ID: <20270102152009.6474485e@jic23-hlaptop>
+In-Reply-To: <20270102085549.290037-1-limiao870622@163.com>
+References: <20270102085549.290037-1-limiao870622@163.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -62,101 +62,64 @@ List-Unsubscribe: <mailto:linux-iio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-iio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, 02 Jan 2027 14:53:16 +0530
-Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
+On Sat,  2 Jan 2027 16:55:49 +0800
+Miao Li <limiao870622@163.com> wrote:
 
-> When CONFIG_IIO_BUFFER is disabled and so CONFIG_IIO_ADIS_LIB_BUFFER too,
-> include/linux/iio/imu/adis.h defines adis_update_scan_mode as NULL,
-> adis16480_update_scan_mode() calls it so, compilation fails with...
->=20
->   drivers/iio/imu/adis16480.c: In function =E2=80=98adis16480_update_scan=
-_mode=E2=80=99:
->   include/linux/stddef.h:8:14: error: called object is not a function or =
-function pointer
->       8 | #define NULL ((void *)0)
->         |              ^
->   include/linux/iio/imu/adis.h:617:31: note: in expansion of macro =E2=80=
-=98NULL=E2=80=99
->     617 | #define adis_update_scan_mode NULL
->         |                               ^~~~
->   drivers/iio/imu/adis16480.c:1522:16: note: in expansion of macro =E2=80=
-=98adis_update_scan_mode=E2=80=99
->    1522 |         return adis_update_scan_mode(indio_dev, scan_mask);
->         |                ^~~~~~~~~~~~~~~~~~~~~
->=20
-> Wrap adis16480_update_scan_mode(..) and .update_scan_mode with
-> CONFIG_IIO_ADIS_LIB_BUFFER condition preventing calling NULL macro
-> when buffer support is disabled.
->=20
-> Fixes: 85b2aeaa2f4c ("iio: adis16480: add support for adis16545/7 familie=
-s")
-> Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+> From: Miao Li <limiao@kylinos.cn>
+> 
+> The STK3310 and STK3311 chips have variants called STK3310-SA and
+> STK3311-9, which report different chip IDs of 0x17 and 0x11.
 
-Does this affect other ADIS IMUs?   Seems possibly given only a few select
-these unconditionally.
+Hi,
 
-I'd prefer adding the dependencies.  We used to very carefully try to
-allow people to not build buffered support. Long ago we gave up caring and
-if it simplifies things to always have it that is the way to go.
-Definitely don't want to see IFDEF mess in c files.
+Do you have datasheets, or example platforms with these on?
+I'd like a bit more info to support adding them if possible.
+
+Thanks,
+
+Jonathan
 
 
+> 
+> Both variants are register-compatible with the other Sensortek
+> proximity and ambient light sensors already supported by this driver,
+> so only their chip IDs need to be added to the known-ID list.
+> 
+> Signed-off-by: Miao Li <limiao@kylinos.cn>
 > ---
-> The error was found using allnoconfig with seed file:
->=20
-> CONFIG_I2C=3Dy
-> CONFIG_SPI=3Dy
-> CONFIG_SPI_MASTER=3Dy
-> CONFIG_ACPI=3Dy
-> CONFIG_GPIOLIB=3Dy
-> CONFIG_IIO=3Dy
-> CONFIG_ADIS16480=3Dy
->=20
-> I added it here because i was not sure if we add it in commit message or
-> not, if not here, please let me know.
-> ---
->  drivers/iio/imu/adis16480.c | 4 ++++
+>  drivers/iio/light/stk3310.c | 4 ++++
 >  1 file changed, 4 insertions(+)
->=20
-> diff --git a/drivers/iio/imu/adis16480.c b/drivers/iio/imu/adis16480.c
-> index d51786874e..4512478320 100644
-> --- a/drivers/iio/imu/adis16480.c
-> +++ b/drivers/iio/imu/adis16480.c
-> @@ -1497,6 +1497,7 @@ static const unsigned long adis16545_channel_masks[=
-] =3D {
->  	0,
->  };
-> =20
-> +#ifdef CONFIG_IIO_ADIS_LIB_BUFFER
->  static int adis16480_update_scan_mode(struct iio_dev *indio_dev,
->  				      const unsigned long *scan_mask)
->  {
-> @@ -1521,11 +1522,14 @@ static int adis16480_update_scan_mode(struct iio_=
-dev *indio_dev,
-> =20
->  	return adis_update_scan_mode(indio_dev, scan_mask);
->  }
-> +#endif
-> =20
->  static const struct iio_info adis16480_info =3D {
->  	.read_raw =3D &adis16480_read_raw,
->  	.write_raw =3D &adis16480_write_raw,
-> +#ifdef CONFIG_IIO_ADIS_LIB_BUFFER
->  	.update_scan_mode =3D &adis16480_update_scan_mode,
-> +#endif
->  	.debugfs_reg_access =3D adis_debugfs_reg_access,
->  };
-> =20
->=20
-> ---
-> base-commit: a999f037d999464714494a93d3c784a0b8014c43
-> change-id: 20270102-kconfig-3cf08dedc6e6
->=20
-> Best regards,
-> -- =20
-> Vaibhav Chahar <vaibhav.chahar26@gmail.com>
->=20
+> 
+> diff --git a/drivers/iio/light/stk3310.c b/drivers/iio/light/stk3310.c
+> index 8f640ab10677..77e8b3b20969 100644
+> --- a/drivers/iio/light/stk3310.c
+> +++ b/drivers/iio/light/stk3310.c
+> @@ -56,10 +56,12 @@
+>  
+>  #define STK3013_CHIP_ID_VAL			0x31
+>  #define STK3310_CHIP_ID_VAL			0x13
+> +#define STK3310SA_CHIP_ID_VAL			0x17
+>  #define STK3311_CHIP_ID_VAL			0x1D
+>  #define STK3311A_CHIP_ID_VAL			0x15
+>  #define STK3311S34_CHIP_ID_VAL			0x1E
+>  #define STK3311X_CHIP_ID_VAL			0x12
+> +#define STK33119_CHIP_ID_VAL			0x11
+>  #define STK3331A_CHIP_ID_VAL			0x5E
+>  #define STK3335_CHIP_ID_VAL			0x51
+>  #define STK3337_CHIP_ID_VAL			0x5F
+> @@ -109,9 +111,11 @@ static const struct reg_field stk3310_reg_field_flag_nf =
+>  static const u8 stk3310_chip_ids[] = {
+>  	STK3013_CHIP_ID_VAL,
+>  	STK3310_CHIP_ID_VAL,
+> +	STK3310SA_CHIP_ID_VAL,
+>  	STK3311A_CHIP_ID_VAL,
+>  	STK3311S34_CHIP_ID_VAL,
+>  	STK3311X_CHIP_ID_VAL,
+> +	STK33119_CHIP_ID_VAL,
+>  	STK3311_CHIP_ID_VAL,
+>  	STK3331A_CHIP_ID_VAL,
+>  	STK3335_CHIP_ID_VAL,
 
