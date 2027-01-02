@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900180;
-	b=ZZCjy1ctMzwfpQ0D5k90TFqRAW0ITKiKhmqWBXR5JWSakKPE9ZqC2I5DMi9cXjpRZxt3
-	 i5FUQN0Chs+hL+BmRaZxmBqRZ+NMupyL1qKrTC7ra/76x9D7qCLn2WlBxiO5/vE3YEFNh
-	 Kxgm4YaSJcf2zyegCCDzuygHxAnc0G7s8IrJB61vZcVm0f+oAI4ZXoY6+webJbkEx98CS
-	 Q8srGIBygau26pkKzDLE5obieY2MWdXP2O9/7vcwEfZgnFDJpHKIdiatmVn0yyTPNKFV4
-	 GDOj5g/Sbntn1nRT2Wg6MhPPxuppF0Zt8XsStJmQyDx/h2zy9jMUvGHBd2xj7VI3p0w==
+	t=1798900400;
+	b=nPM1mcKsKA5JVpotTuDpIKmHTg650v0lELF8MKJXHd+qm+pB+20mxfP/f5DBZm68FCZH
+	 657zSx/hQ0h5ZeQ2QnyHUrH91LXIoyqur3sB6g1LSbSpeLPxXYpNeWikp8rL6N3/8Gezo
+	 fBpCQOESvICt6mC1eZ0JfbxOvBECOjRvA0U2RyZ1BhHzSR5WgeKabfWzh/CZCyLyEliZQ
+	 yL6BV8XW/GffKsXAA1fbmh3909WK68R+GSzDKzCzJPHMeRP9R5f+XMFOoqtrvtXYPxxeK
+	 b0BpMKlEZjSWyR/MLhYdccpadffl4UWmbvtQ2n4jKyPSp7Z/V3OnD/Otkxas7pt5EDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900400;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PVvJWHEdzS6+vkoGdje2i+ZxAtKfEyon8ehn65CL2gE=;
-	b=fWsPsZccYP66rsCzA2+l1z9g5tg/p9cStbjjOgRFEjfDNB1dSVrYP5WBleUPoXpT8hcB
-	 c5VtdcWBPEpWwGG6AwO2LUQxfuJvpJAjRTSQqis0oqlEq4y1vBks2TqtzqLI5ZbBX5PYE
-	 TkfnvorukZyvvrY7TP/BWAvFjxnGzgE11dN2lMiFyrBxlyaCcD+fWR8j06ZYWCCpDPpog
-	 P0ysfPGR27LAvQgTzbWmuRczHSGVjY4xHtQGWMG7uzPFwi2cnbQljJj+xjzObMxg9Ep4g
-	 SE4ZsbWV7waYVFJ0zCo5qq3CCfUXmNNtGPPzxn71TOTK80LASOC9q8fvo4mTlNGF6JA==
+	bh=zlKAESUwIu/seHtb+gX9//ZuXtl21Osv99iiC1VrPRM=;
+	b=2opacU5gMfHkNmtZ9e/Bk3qfeWO7kt8bqSnoc3aU1ExWAE9+2WOgVHk5YmLnVCBBJrdD
+	 9ygrVytOChom2o9JAAQm3PUm9gzY8cReTOxootv/h8TXeDy9ZA1qnRp8kUT5GQpa0cDsa
+	 jCiTgWe1Jn5T9npNMWtmtey6CBzIDdaV5l3QdxwpMo5XBi1uP4k0cvWO53HirailQMzeC
+	 YXYW6GOCn4B/4KoD7YkttxTiUhehKh5PYOGwefY7wWZgjvkCtIOyg3di8HKbUZD1Xh/oo
+	 BjAZO4AkdN+L3PIY/LPCrl3pQlGmFFO1ygA8dCxdZTsvTdiZgLqXK4opwQ6FbfoPxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYH7Ayhl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAoKGkSf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE2B606A31F
-	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2BF606A31F
+	for <linux-iio@vger.kernel.org>; Sat,  2 Jan 2027 14:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYH7Ayhl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5931F000C4;
-	Sat,  2 Jan 2027 14:29:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAoKGkSf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8251F000C4;
+	Sat,  2 Jan 2027 14:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798900180;
-	bh=PVvJWHEdzS6+vkoGdje2i+ZxAtKfEyon8ehn65CL2gE=;
+	s=k20260515; t=1798900400;
+	bh=zlKAESUwIu/seHtb+gX9//ZuXtl21Osv99iiC1VrPRM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VYH7Ayhl1vaxBx/6qnGBvGQQUXD1MFGBraB9fTcEInUD6VLrmNB8yHVqOMPdw8ndt
-	 UE5aiafxMqNmfrHapFgzNNIDQI2nskNygooalW0m9GN2PoAun4H7GmFyUxASi9bdw1
-	 sbpdndZFIQW3I7WSBa33ixAZDBb0Pmsxb5dZRgqnpQoRXPPRomTApw9siweK0qeruN
-	 QyxxMAK8mj4KaCyes+HNLaqaA5y8Bfp2FjkWdZL9fKtdkF99/Nckq7w2DWw+5LXtIP
-	 75hU4lganorj6KXY8YufHvxzxEr30UXisePtDMFP2rbomCVjHy4hsH+oRBEl13d9Uh
-	 pw3LyRo7RUBvw==
-Date: Sat, 2 Jan 2027 14:29:35 +0000
+	b=mAoKGkSfUKa615aPnVdYXYDVaBkuxPMCmppQTw13eOHRsi+jyVijkblyODTEPsFfC
+	 02FP+JeM9Mf/yKwC2wXhSxEXOXXR5kx5RCcvY4BaA+/m8c7BGHOrKFh3a9OLkhtcua
+	 WXX49QC1GB99q7bMReLDyJJRZXbPv2F7Wf8MlkqySgv9fi6gzSA+VuiqY9AeWgga3M
+	 n/XzrPICdlqD9rHcBmmGwJxgu4u1FcTA9ldaJu0327kETSa0Gj95vwH+wysZX1Yeqp
+	 Px/eQWeDLTj/oUAjijGuP6t6k5ETGABkkCHp1gG82Ep+WgjRiuMbnIetQabJMKwCgN
+	 ITlwU6vtcxjmA==
+Date: Sat, 2 Jan 2027 14:33:11 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Carson White <carsonwhite060@gmail.com>
 Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
  linux-iio@vger.kernel.org, carlos.song@nxp.com, rjones@gateworks.com
-Subject: Re: [PATCH 1/4] iio: imu: fxos8700: Preserve the sampling rate on
- scale changes
-Message-ID: <20270102142935.5774dcdf@jic23-hlaptop>
-In-Reply-To: <20270101141356.66-2-carsonwhite060@gmail.com>
+Subject: Re: [PATCH 2/4] iio: imu: fxos8700: Validate the sampling rate
+ before standby
+Message-ID: <20270102143311.3165ccaa@jic23-hlaptop>
+In-Reply-To: <20270101141356.66-3-carsonwhite060@gmail.com>
 References: <20270101141356.66-1-carsonwhite060@gmail.com>
-	<20270101141356.66-2-carsonwhite060@gmail.com>
+	<20270101141356.66-3-carsonwhite060@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-iio@vger.kernel.org
 List-Id: <linux-iio.vger.kernel.org>
@@ -64,90 +64,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  1 Jan 2027 23:13:53 +0900
+On Fri,  1 Jan 2027 23:13:54 +0900
 Carson White <carsonwhite060@gmail.com> wrote:
 
-> Changing the accelerometer range requires switching the device to
-> standby. The driver saves CTRL_REG1 but writes only the Boolean
-> active state back to it. This clears the data rate field shared by
-> the accelerometer and magnetometer.
+> The driver clears ACTIVE before looking up the requested sampling
+> rate. If the lookup fails, it returns -EINVAL without switching
+> the device back on. A failed write of the new rate can also leave
+> the device in standby.
 > 
-> For example, a scale change turns CTRL_REG1 from 0x19 into 0x01.
-> The selected sampling frequency then reads back as 800 instead of
-> 100 even though the user only changed the range.
+> Validate the rate before touching CTRL_REG1. Keep the original
+> register value so that a failed update can attempt to restore it
+> when the device was active. Return the original write error.
 > 
-> Look up the requested range before entering standby. If the device
-
-Say why you look it up earlier. We can see easily that you do, so justify
-the move.
-
-Other that a passing comment inline, looks good to me.
-
-However, can we also fix the naming. The reason this bug wasn't obvious is
-that FXOS8700_ACTIVE has no association with the register.
-#define FXOS8700_CTRL_ACTIVE BIT(0)
-and moving it up to where the other bits are defined would make things
-more obvious.
-
-
-
-
-> was active, restore the full register even if writing the new range
-> fails. Preserve the first error and leave an idle device in standby.
-> 
-> Fixes: 9d61c1820598 ("iio: imu: fxos8700: fix ACCEL measurement range selection")
+> Fixes: 84e5ddd5c46e ("iio: imu: Add support for the FXOS8700 IMU")
 > Signed-off-by: Carson White <carsonwhite060@gmail.com>
+
+Naming thing from previous patch will carry through to here.
+One other minor tweak inline that I think would help readability.
+
 > ---
-> The local KUnit test checked all 48 rate/scale combinations, a
-> standby device and failed register writes with a simulated regmap.
+> With CTRL_REG1 set to 0x19, a request for 75 now returns -EINVAL
+> without a register write. A simulated failure writing a supported
+> rate returns -EIO and the recovery write restores 0x19.
 > 
 > Coevon helped trace the driver callbacks. Codex assisted with the
 > analysis, changes, local tests and write-up. No hardware test.
 > 
->  drivers/iio/imu/fxos8700_core.c | 34 ++++++++++++++++-----------------
->  1 file changed, 17 insertions(+), 17 deletions(-)
+>  drivers/iio/imu/fxos8700_core.c | 34 +++++++++++++++++----------------
+>  1 file changed, 18 insertions(+), 16 deletions(-)
 > 
 > diff --git a/drivers/iio/imu/fxos8700_core.c b/drivers/iio/imu/fxos8700_core.c
-> index 9d2eb6fba..cd9e0f221 100644
+> index cd9e0f221..a3d505e94 100644
 > --- a/drivers/iio/imu/fxos8700_core.c
 > +++ b/drivers/iio/imu/fxos8700_core.c
-> @@ -344,8 +344,8 @@ static int fxos8700_set_active_mode(struct fxos8700_data *data,
->  static int fxos8700_set_scale(struct fxos8700_data *data,
->  			      enum fxos8700_sensor t, int uscale)
+> @@ -479,37 +479,39 @@ static int fxos8700_get_data(struct fxos8700_data *data, int chan_type,
+>  static int fxos8700_set_odr(struct fxos8700_data *data, enum fxos8700_sensor t,
+>  			    int odr, int uodr)
 >  {
 > -	int i, ret, val;
 > -	bool active_mode;
-> +	unsigned int ctrl;
-> +	int i, ret, restore;
->  	static const int scale_num = ARRAY_SIZE(fxos8700_accel_scale);
->  	struct device *dev = regmap_get_device(data->regmap);
+> +	unsigned int ctrl, val;
+> +	int i, ret;
+>  	static const int odr_num = ARRAY_SIZE(fxos8700_odr);
 >  
-> @@ -354,6 +354,13 @@ static int fxos8700_set_scale(struct fxos8700_data *data,
->  		return -EINVAL;
->  	}
->  
-> +	for (i = 0; i < scale_num; i++)
-> +		if (fxos8700_accel_scale[i].uscale == uscale)
+> -	ret = regmap_read(data->regmap, FXOS8700_CTRL_REG1, &val);
+> +	for (i = 0; i < odr_num; i++)
+> +		if (fxos8700_odr[i].odr == odr && fxos8700_odr[i].uodr == uodr)
 > +			break;
 > +
-> +	if (i == scale_num)
+> +	if (i == odr_num)
 > +		return -EINVAL;
 > +
->  	/*
->  	 * When device is in active mode, it failed to set an ACCEL
->  	 * full-scale range(2g/4g/8g) in FXOS8700_XYZ_DATA_CFG.
-> @@ -361,31 +368,24 @@ static int fxos8700_set_scale(struct fxos8700_data *data,
->  	 * chip behavier. Set the device in standby mode before setting
->  	 * an ACCEL full-scale range.
->  	 */
-> -	ret = regmap_read(data->regmap, FXOS8700_CTRL_REG1, &val);
 > +	ret = regmap_read(data->regmap, FXOS8700_CTRL_REG1, &ctrl);
 >  	if (ret)
 >  		return ret;
 >  
 > -	active_mode = val & FXOS8700_ACTIVE;
+> -
 > -	if (active_mode) {
 > +	if (ctrl & FXOS8700_ACTIVE) {
+>  		/*
+>  		 * The device must be in standby mode to change any of the
+>  		 * other fields within CTRL_REG1
+>  		 */
 >  		ret = regmap_write(data->regmap, FXOS8700_CTRL_REG1,
 > -				   val & ~FXOS8700_ACTIVE);
 > +				   ctrl & ~FXOS8700_ACTIVE);
@@ -155,32 +134,33 @@ more obvious.
 >  			return ret;
 >  	}
 >  
-> -	for (i = 0; i < scale_num; i++)
-> -		if (fxos8700_accel_scale[i].uscale == uscale)
+> -	for (i = 0; i < odr_num; i++)
+> -		if (fxos8700_odr[i].odr == odr && fxos8700_odr[i].uodr == uodr)
 > -			break;
 > -
-> -	if (i == scale_num)
+> -	if (i >= odr_num)
 > -		return -EINVAL;
-> -
->  	ret = regmap_write(data->regmap, FXOS8700_XYZ_DATA_CFG,
-> -			    fxos8700_accel_scale[i].bits);
-> -	if (ret)
-> +			   fxos8700_accel_scale[i].bits);
+> +	val = (ctrl & ~FXOS8700_CTRL_ODR_MSK) | FXOS8700_ACTIVE |
+> +	      FIELD_PREP(FXOS8700_CTRL_ODR_MSK, fxos8700_odr[i].bits);
+> +	ret = regmap_write(data->regmap, FXOS8700_CTRL_REG1, val);
+> +	if (ret && (ctrl & FXOS8700_ACTIVE))
+> +		regmap_write(data->regmap, FXOS8700_CTRL_REG1, ctrl);
+Hmm. this is a little subtle to read.  Perhaps burn a few lines and take the
+error path clearly out of line.
+	if (ret) {
+		if (ctrl & FXOS8700_ACTIVE) //renamed
+			regmap_write(...);
 
-Hmm. If there are other white space errors in the file, yank fixing
-those up into a separate patch.  If not I guess it's fine to sneak that
-in here even though it briefly confused me.
+		return ret;
+	}
 
-
-> +	if (!(ctrl & FXOS8700_ACTIVE))
->  		return ret;
-> -	return regmap_write(data->regmap, FXOS8700_CTRL_REG1,
-> -				  active_mode);
-> +
-> +	restore = regmap_write(data->regmap, FXOS8700_CTRL_REG1, ctrl);
-> +	return ret ?: restore;
+	return 0;
+>  
+> -	val &= ~FXOS8700_CTRL_ODR_MSK;
+> -	val |= FIELD_PREP(FXOS8700_CTRL_ODR_MSK, fxos8700_odr[i].bits) | FXOS8700_ACTIVE;
+> -	return regmap_write(data->regmap, FXOS8700_CTRL_REG1, val);
+> +	return ret;
 >  }
 >  
->  static int fxos8700_get_scale(struct fxos8700_data *data,
-> 
+>  static int fxos8700_get_odr(struct fxos8700_data *data, enum fxos8700_sensor t,
 
